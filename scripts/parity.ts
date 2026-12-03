@@ -65,8 +65,26 @@ try {
   await page.getByRole('button', { name: 'Choose model', exact: true }).click();
   await page.locator('.agent-title').click();
   await shot('agent-settings');
+  await page.getByRole('button', { name: 'Change avatar', exact: true }).click();
+  await shot('agent-avatar');
+  await page.getByRole('button', { name: 'Change avatar', exact: true }).click();
   await page.locator('.editing-agent').getByRole('button', { name: 'Skills', exact: true }).click();
   await shot('agent-skills');
+  for (const tab of ['Local', 'Enabled']) {
+    await page
+      .getByRole('dialog', { name: 'Skills', exact: true })
+      .getByRole('button', { name: tab, exact: true })
+      .click();
+    await shot('agent-skills-' + tab.toLowerCase());
+  }
+  await page
+    .getByRole('textbox', { name: 'Search skills', exact: true })
+    .fill('no match in local workspace');
+  await shot('agent-skills-empty-search');
+  await page.getByRole('textbox', { name: 'Search skills', exact: true }).fill('');
+  await page.getByRole('button', { name: 'Create skill', exact: true }).click();
+  await shot('agent-skills-create');
+  await page.getByRole('button', { name: 'Close dialog', exact: true }).last().click();
   await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
   await page.locator('.agent-title').click();
   await page
@@ -97,6 +115,16 @@ try {
   ]) {
     await nav(name);
     await shot('page-' + name.toLowerCase());
+    if (name === 'Providers') {
+      await page.getByRole('button', { name: /OpenRouter Local .env/ }).click();
+      await shot('provider-openrouter');
+    }
+    if (name === 'Marketplace') {
+      for (const tab of ['Agents', 'Skills']) {
+        await page.locator('.marketplace-tabs').getByRole('button', { name: tab }).click();
+        await shot('marketplace-' + tab.toLowerCase());
+      }
+    }
   }
   await nav('Agents');
   await page.getByRole('button', { name: 'Settings', exact: true }).click();

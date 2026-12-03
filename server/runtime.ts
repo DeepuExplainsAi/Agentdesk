@@ -1,3 +1,4 @@
+import { childEnvironment } from './child-environment';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
@@ -154,7 +155,7 @@ export function demoStream(
     const child = spawn(
       process.execPath,
       [fileURLToPath(new URL('./demo-provider.mjs', import.meta.url))],
-      { stdio: ['pipe', 'pipe', 'pipe'], shell: false },
+      { stdio: ['pipe', 'pipe', 'pipe'], shell: false, env: childEnvironment() },
     );
     let completed = false,
       settled = false,

@@ -1,3 +1,4 @@
+import { childEnvironment } from './child-environment';
 import { readFileSync, mkdirSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -26,6 +27,9 @@ export async function chromiumOptions() {
         !a.includes('IsolateOrigins'),
     ),
     headless: true,
-    env: { ...process.env, LD_LIBRARY_PATH: [lib, process.env.LD_LIBRARY_PATH || ''].join(':') },
+    env: {
+      ...childEnvironment(),
+      LD_LIBRARY_PATH: [lib, process.env.LD_LIBRARY_PATH || ''].join(':'),
+    },
   };
 }

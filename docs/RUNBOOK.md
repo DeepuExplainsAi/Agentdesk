@@ -12,6 +12,14 @@ Use Node 22.22 or later with built-in `node:sqlite` (tested on Node 22.22.3/Linu
 
 `npm run dev` starts the API on 3001 and Vite on 5173. Vite proxies relative `/api` calls to the API; browser code never calls sandbox localhost directly. If changing the development API port, update `vite.config.ts`'s proxy target too. `npm start` serves the built `dist/` UI and API together. Servers bind to `0.0.0.0` for the workspace preview, but **must not be exposed as a public service**. Stop with Ctrl+C/SIGTERM; do not run two server instances against one data directory.
 
+The server loads a private local `.env` on startup. `OPENROUTER_API_KEY` enables the read-only environment-managed OpenRouter provider; `OPENROUTER_MODEL` defaults to `openrouter/auto`. The key is held only in process memory, not copied into the database or browser state. A key does not prove connectivity. Do not print `.env`, include it in screenshots, or copy its contents into reports. Restrict permissions and exclude it from source control and ordinary backups. Restart after edits.
+
+`AGENTDESK_ENV_FILE=none` disables automatic file loading for isolated tests/captures (already set for E2E). It does not clear variables already inherited from the process environment. Test fixtures pass explicit provider options and never need a real key.
+
+## Reference captures
+
+Build first. Start a server with a **new empty** `AGENTDESK_DATA_DIR` and `AGENTDESK_ENV_FILE=none`, for example on port 3003. In a separate terminal run `npx tsx scripts/parity.ts` (or set `AGENTDESK_PARITY_URL` for another port). The script begins with onboarding, deliberately seeds the optional demo only in that isolated workspace, and writes PNGs and `captures.json` to `artifacts/parity/`. Do not rerun it against a populated personal workspace or delete personal data to reset it. For repeat captures choose a new isolated data directory. Current comparison details and per-screen estimates live in `docs/PARITY.md` and `PROGRESS.md`.
+
 ## Local-owner security boundary
 
 Host/origin and cross-site checks protect API calls. A same-origin browser session receives an HttpOnly, SameSite=Strict cookie. CLI/MCP read the generated `api-token` file and use Bearer authentication; they restrict token transport to loopback addresses. The token changes on restart.
