@@ -7,3 +7,4 @@ Round 2: close the visual gaps.
 4. Skills, settings and agent-to-agent pages must follow the spec behaviour. Missing behaviour = Coming soon stub + GAPS.md line.
 5. Do not copy OpenBot name, logo, avatars or the email in the screenshots. Never bundle docs/reference in the app or build output. Keep OPENROUTER_API_KEY only in the gitignored .env.
 6. When done, update PROGRESS.md honestly (parity % per screen, remaining gaps), run all tests, and stop. Do not merge or open a new PR.
+7. Theming: every color, font, radius, spacing and shadow must come from ONE design-token file (CSS variables). No hard-coded colors in components. Logo, icons and avatars must live in one assets folder so they can be swapped later. Do not change the look now; only make it swappable.
