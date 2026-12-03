@@ -273,3 +273,74 @@
     'Segoe UI',
     sans-serif;
 }
+/* Main interface: full-size typography and a real compact sidebar, not disappearance. */
+.message-bubble {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.message-content {
+  max-width: min(75%, 720px);
+}
+.message.assistant .message-content {
+  max-width: min(90%, 840px);
+}
+.timeline-date {
+  font-size: 12px;
+}
+.composer textarea {
+  font-size: 14px;
+}
+.conversation-header {
+  font-size: 13px;
+}
+.compact-search {
+  display: none;
+}
+@media (min-width: 701px) {
+  .sidebar.compact-sidebar {
+    width: 88px;
+    min-width: 88px;
+    padding-top: 0;
+  }
+  .compact-sidebar .sidebar-heading,
+  .compact-sidebar .sidebar-search,
+  .compact-sidebar .sidebar-tabs,
+  .compact-sidebar .sidebar-footer,
+  .compact-sidebar .channel-item,
+  .compact-sidebar .sidebar-empty,
+  .compact-sidebar .row-more,
+  .compact-sidebar .agent-hit > span:not(.avatar) {
+    display: none;
+  }
+  .compact-sidebar .chat-list {
+    padding: 4px 8px;
+  }
+  .compact-sidebar .agent-row {
+    height: 64px;
+    padding: 0;
+    border-radius: 9px;
+  }
+  .compact-sidebar .agent-hit {
+    justify-content: center;
+    padding: 8px;
+    gap: 0;
+  }
+  .compact-sidebar .agent-hit > .avatar {
+    --size: 46px !important;
+  }
+  .compact-sidebar .compact-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 56px;
+    color: #999;
+  }
+  .compact-sidebar .unread-dot {
+    position: absolute;
+    right: 6px;
+    top: 6px;
+  }
+  .compact-sidebar .row-menu {
+    left: 65px;
+  }
+}

@@ -10,6 +10,8 @@ All 36 JPG contact sheets in `docs/reference/` were opened on 2026-12-03. The sh
 | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Onboarding / sign-in / language / code boundary | [Full-size sign-in](reference/full/real-run/01_Sign-in/) and [first launch](reference/full/ui-tour/01_App-pehli-baar-kholna/) | [Round 2 captures](../artifacts/parity-round2/captures.json) | 70% partial — corrected typography, 360px auth form, 440px choices, 80px original logo, language wheel and explicit unavailable inbox-code preview. No code sent/account created. |
 
+| Main interface / server rail / compact sidebar | [Four full-size interface views](reference/full/ui-tour/02_Main-interface/) | [Round 2 main captures](../artifacts/parity-round2/main-chat.png) | 83% partial — full-size text sizing, locally bundled Inter, real 88px compact sidebar/search expansion. Native window chrome and tool-event/waiting data remain unavailable. |
+
 The extension promo has been removed, not disguised as an available extension. Avatar geometry is original mathematical radial geometry, with **12 distinct silhouettes** persisted through validated shape IDs 0–11; it does not trace any reference image. Six duplicate shape choices from Round 1 were corrected. Inter is locally bundled from its licensed font package; no external font request or screenshot asset is used.
 
 ## Round 1 capture and assessment

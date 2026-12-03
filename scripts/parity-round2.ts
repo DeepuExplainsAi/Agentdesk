@@ -63,6 +63,10 @@ try {
         await page.getByRole('button', { name: 'Workspace settings', exact: true }).click();
         await page.getByRole('button', { name: 'Server layout', exact: false }).click();
         await shot('server-rail');
+        await page.getByRole('button', { name: 'Toggle sidebar', exact: true }).click();
+        await shot('compact-sidebar');
+        await page.getByRole('button', { name: 'Expand sidebar search', exact: true }).click();
+        await shot('expanded-sidebar');
         break;
       default:
         throw new Error('Unknown section: ' + section);
