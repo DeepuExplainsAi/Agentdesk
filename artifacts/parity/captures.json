@@ -52,8 +52,28 @@
     "file": "artifacts/parity/agent-settings.png"
   },
   {
+    "screen": "agent-avatar",
+    "file": "artifacts/parity/agent-avatar.png"
+  },
+  {
     "screen": "agent-skills",
     "file": "artifacts/parity/agent-skills.png"
+  },
+  {
+    "screen": "agent-skills-local",
+    "file": "artifacts/parity/agent-skills-local.png"
+  },
+  {
+    "screen": "agent-skills-enabled",
+    "file": "artifacts/parity/agent-skills-enabled.png"
+  },
+  {
+    "screen": "agent-skills-empty-search",
+    "file": "artifacts/parity/agent-skills-empty-search.png"
+  },
+  {
+    "screen": "agent-skills-create",
+    "file": "artifacts/parity/agent-skills-create.png"
   },
   {
     "screen": "agent-instructions",
@@ -104,8 +124,20 @@
     "file": "artifacts/parity/page-providers.png"
   },
   {
+    "screen": "provider-openrouter",
+    "file": "artifacts/parity/provider-openrouter.png"
+  },
+  {
     "screen": "page-marketplace",
     "file": "artifacts/parity/page-marketplace.png"
+  },
+  {
+    "screen": "marketplace-agents",
+    "file": "artifacts/parity/marketplace-agents.png"
+  },
+  {
+    "screen": "marketplace-skills",
+    "file": "artifacts/parity/marketplace-skills.png"
   },
   {
     "screen": "settings-general",

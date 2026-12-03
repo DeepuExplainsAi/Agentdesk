@@ -2653,3 +2653,14 @@ h3 {
     gap: 7px;
   }
 }
+/* Keep embedded page actions reachable while avoiding duplicate settings titles. */
+.settings-content .page-content > .page-heading {
+  display: flex;
+  min-height: 0;
+  margin: 0 0 18px;
+  justify-content: flex-end;
+}
+.settings-content .page-content > .page-heading > div,
+.settings-content .page-content > .page-heading > h1 {
+  display: none;
+}

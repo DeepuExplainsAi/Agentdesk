@@ -1,3 +1,4 @@
+import { childEnvironment } from '../server/child-environment';
 import { it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -145,4 +146,14 @@ it('falls back honestly to demo when an environment key is absent', async () => 
   expect(c.require<any>('agents', stale.id).provider).toBe('openrouter-env');
   expect(c.getDelivery(d.id).provider).toBe('demo');
   expect(c.snapshot().messages.at(-1)?.text).toContain('offline demo');
+});
+
+it('does not inherit the server credential into browser or offline subprocesses', () => {
+  const source = {
+    OPENROUTER_API_KEY: 'fixture-not-a-real-key',
+    PATH: '/usr/bin',
+    OTHER: 'preserved',
+  };
+  expect(childEnvironment(source)).toEqual({ PATH: '/usr/bin', OTHER: 'preserved' });
+  expect(source.OPENROUTER_API_KEY).toBe('fixture-not-a-real-key');
 });

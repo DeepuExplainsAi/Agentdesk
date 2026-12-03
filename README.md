@@ -16,7 +16,7 @@ npm run dev
 # Open http://localhost:5173
 ```
 
-Start empty, create an agent, then send a message. New agents use the clearly labeled **Offline demo**. The welcome screen also offers optional demo-workspace seeding; sample data is never added automatically.
+Start empty, create an agent, then send a message. Without a configured key, new agents use the clearly labeled **Offline demo**. With a server-side OpenRouter key, new agents default to OpenRouter; existing agents keep their selected provider. The workspace offers optional demo-workspace seeding; sample data is never added automatically.
 
 ```sh
 npm run build
@@ -26,15 +26,21 @@ npm start
 
 Data lives in `.agentdesk/` (ignored by Git). Keep this folder private. Stop the service before copying it for a complete backup, and include its encryption key. See the [runbook](docs/RUNBOOK.md) for configuration, backup and troubleshooting.
 
+## OpenRouter (optional)
+
+Create the gitignored `.env` file locally with `OPENROUTER_API_KEY` set to your key. Do not use a `VITE_` prefix, paste the key into a chat, or commit it. On POSIX, restrict the file to mode `0600`. Optionally set `OPENROUTER_MODEL` to a model ID; the default is `openrouter/auto`. Restart the server after changing either value.
+
+The key stays server-side and is not stored in SQLite or returned to the browser. Existing agents can select OpenRouter in their model picker once configured. No key means offline demo, including an explicitly demo-attributed fallback for previously OpenRouter-assigned agents. With a key present, failed model requests remain visible errors, not fabricated replies. Provider charges are separate from the application's Coming soon credits UI. Live OpenRouter calls could not be verified in this sandbox because outbound access to that host is restricted; streaming and key handling are covered by local protocol fixtures.
+
 ## Validate
 
 ```sh
-npm run check       # Formatting, 36 unit/integration tests, TypeScript, Vite build
-npm run test:e2e    # 9 browser tests; build first, port 3002 must be free
+npm run check       # Formatting, 39 unit/integration tests, TypeScript, Vite build
+npm run test:e2e    # 10 browser tests; build first, port 3002 must be free
 npm audit
 ```
 
-E2E tests use an isolated data directory and capture nine screenshots under `artifacts/`. Automated accessibility audits cover Providers and Settings. See [QA](docs/QA.md) for coverage and limits.
+E2E tests use an isolated data directory with environment-key loading disabled. Reference-driven captures are in `artifacts/parity/`; see [the parity ledger](docs/PARITY.md) for remaining mismatches. The ledger is not a pixel-perfect claim. Automated accessibility audits cover Providers and Settings. See [QA](docs/QA.md) for coverage and limits.
 
 ## CLI and MCP
 
