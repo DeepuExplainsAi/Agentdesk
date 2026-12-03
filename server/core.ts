@@ -3,13 +3,28 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { EventEmitter } from 'node:events';
 import { commandSchemas, type CommandName } from '../shared/contracts';
-import type { Agent, Snapshot, Settings } from '../shared/types';
+import type { Agent, Snapshot, Settings, Message, Delivery } from '../shared/types';
 import { Store } from './db';
 export const uid=(prefix:string)=>`${prefix}-${randomUUID()}`;
 export const defaultSettings:Settings={workspaceName:'My workspace',profileName:'You',sendShortcut:'enter',showSteps:false,compactActions:true,analytics:false,readAloud:false,speechSpeed:'1',notifications:false,preview:true,movingFaces:true,accent:'#7771f6',bubbleStyle:'Solid'};
 export class Core {
  readonly events=new EventEmitter();
+ onEnqueue:((agentId:string,conversationId:string)=>void)|undefined;
+ onInterrupt:((agentId:string,conversationId?:string)=>void)|undefined;
  constructor(readonly store:Store){}
+ message(value:Message){this.store.db.prepare('INSERT INTO messages VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data').run(value.id,value.conversationId,value.createdAt,JSON.stringify(value));return value;}
+ delivery(value:Delivery){this.store.db.prepare('INSERT INTO deliveries VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status,queue_order=excluded.queue_order,data=excluded.data').run(value.id,value.agentId,value.clientMessageId,value.queueOrder,value.createdAt,value.status,JSON.stringify(value));return value;}
+ getDelivery(id:string):Delivery {const r=this.store.db.prepare('SELECT data FROM deliveries WHERE id=?').get(id);if(!r)throw new Error('Delivery not found');return JSON.parse(r.data as string);}
+ getMessage(id:string):Message {const r=this.store.db.prepare('SELECT data FROM messages WHERE id=?').get(id);if(!r)throw new Error('Message not found');return JSON.parse(r.data as string);}
+ enqueue(input:any):Delivery {
+  const a=this.require<Agent>('agents',input.agentId);const conversationId=input.conversationId||a.id;
+  if(conversationId!==a.id){const thread=this.store.get<any>('threads',conversationId);const channel=this.store.get<any>('channels',conversationId);if(thread?.agentId!==a.id&&!channel?.agentIds.includes(a.id))throw new Error('Conversation does not belong to this agent');}
+  const seen=this.store.db.prepare('SELECT data FROM deliveries WHERE client_message_id=?').get(input.clientMessageId);
+  if(seen){const previous:Delivery=JSON.parse(seen.data as string);if(previous.agentId!==a.id||previous.conversationId!==conversationId||previous.text!==input.text)throw new Error('Client message id already used for another message');return previous;}
+  const now=Date.now();const d:Delivery={id:uid('delivery'),agentId:a.id,conversationId,clientMessageId:input.clientMessageId,text:input.text,status:'queued',queueOrder:now,createdAt:now,lane:conversationId===a.id?'main':conversationId.startsWith('channel-')?'channel':'task',sender:input.sender};
+  this.store.transaction(()=>{this.delivery(d);this.message({id:d.id,conversationId,agentId:a.id,role:'user',text:input.text,status:'complete',createdAt:now,pinned:false,replyTo:input.replyTo,attachments:input.attachments});});
+  this.onEnqueue?.(a.id,conversationId);return d;
+ }
  require<T>(collection:string,id:string):T {const value=this.store.get<T>(collection,id);if(!value)throw new Error(`${collection} not found`);return value;}
  changed(){this.events.emit('change');}
  snapshot():Snapshot {const s=this.store;return {agents:s.all('agents'),messages:s.db.prepare('SELECT data FROM messages ORDER BY created_at,id').all().map(r=>JSON.parse(r.data as string)),deliveries:s.db.prepare('SELECT data FROM deliveries ORDER BY queue_order,created_at,id').all().map(r=>JSON.parse(r.data as string)),channels:s.all('channels'),threads:s.all('threads'),routines:s.all('routines'),memories:s.all('memories'),skills:s.all('skills'),providers:s.all('providers'),workflows:s.all('workflows'),runs:s.all('runs'),vault:s.all('vaultMetadata'),browserTabs:s.all('browserTabs'),settings:{...defaultSettings,...s.get<any>('settings','preferences')},demoSeeded:!!s.get('settings','demoSeeded')};}
@@ -21,7 +36,17 @@ export class Core {
    case 'agent.create': {const now=Date.now();const agent:Agent={...input,id:uid('agent'),status:'idle',createdAt:now,updatedAt:now};mkdirSync(join(this.store.dir,'Agents',agent.id),{recursive:true,mode:0o700});result=this.store.put('agents',agent);break;}
    case 'agent.update': {const old=this.require<Agent>('agents',input.id);result=this.store.put('agents',{...old,...input,updatedAt:Date.now()});break;}
    case 'agent.duplicate': {const old=this.require<Agent>('agents',input.id);return this.execute('agent.create',{...old,name:`${old.name.slice(0,70)} copy`,pinned:false,hidden:false});}
-   case 'agent.delete': {this.require('agents',input.id);this.store.remove('agents',input.id);result={ok:true};break;}
+   case 'agent.delete': {
+    this.require('agents',input.id);this.onInterrupt?.(input.id);
+    this.store.transaction(()=>{this.store.remove('agents',input.id);this.store.db.prepare('DELETE FROM deliveries WHERE agent_id=?').run(input.id);this.store.db.prepare('DELETE FROM messages WHERE conversation_id=?').run(input.id);for(const c of ['threads','memories','routines','browserTabs'])for(const item of this.store.all<any>(c))if(item.agentId===input.id){if(c==='threads')this.store.db.prepare('DELETE FROM messages WHERE conversation_id=?').run(item.id);this.store.remove(c,item.id);}});result={ok:true};break;
+   }
+   case 'message.send':result=this.enqueue(input);break;
+   case 'message.pin':result=this.message({...this.getMessage(input.id),pinned:input.pinned});break;
+   case 'message.delete': {const d=this.store.db.prepare('SELECT status FROM deliveries WHERE id=?').get(input.id);if(d&&['running','queued','held'].includes(d.status as string))throw new Error('Stop or remove the delivery first');this.store.db.prepare('DELETE FROM messages WHERE id=?').run(input.id);result={ok:true};break;}
+   case 'queue.update': {const d=this.getDelivery(input.id);if(!['queued','held'].includes(d.status))throw new Error('Only queued messages can be edited');const updated={...d,text:input.text??d.text,queueOrder:input.queueOrder??d.queueOrder,status:input.hold===undefined?d.status:input.hold?'held':'queued'};this.store.transaction(()=>{this.delivery(updated);this.message({...this.getMessage(d.id),text:updated.text});});result=updated;if(updated.status==='queued')this.onEnqueue?.(d.agentId,d.conversationId);break;}
+   case 'queue.delete': {const d=this.getDelivery(input.id);if(!['queued','held'].includes(d.status))throw new Error('Only queued messages can be removed');this.store.transaction(()=>{this.store.db.prepare('DELETE FROM deliveries WHERE id=?').run(d.id);this.store.db.prepare('DELETE FROM messages WHERE id=?').run(d.id);});result={ok:true};break;}
+   case 'agent.interrupt': {this.require('agents',input.id);this.onInterrupt?.(input.id,input.conversationId);for(const d of this.snapshot().deliveries.filter(d=>d.agentId===input.id&&d.status==='running'&&(!input.conversationId||d.conversationId===input.conversationId)))this.delivery({...d,status:'stopped'});result={ok:true};break;}
+
   }
   this.changed();return result;
  }
