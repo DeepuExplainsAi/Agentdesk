@@ -1,5 +1,5 @@
 export type Agent = {id:string;name:string;title:string;instructions:string;provider:string;model:string;hue:number;shape:number;status:'idle'|'working'|'error';pinned:boolean;hidden:boolean;unread:boolean;muted:boolean;busyMode:'queue'|'steer';createdAt:number;updatedAt:number;folder:string};
-export type Message = {id:string;conversationId:string;agentId:string|null;role:'user'|'assistant'|'system';text:string;status:'complete'|'streaming'|'stopped'|'error';createdAt:number;pinned:boolean;replyTo?:string;attachments?:{name:string;size:number;content:string}[]};
+export type Message = {id:string;conversationId:string;agentId:string|null;role:'user'|'assistant'|'system';text:string;status:'complete'|'streaming'|'stopped'|'error';createdAt:number;pinned:boolean;replyTo?:string;deliveryId?:string;attachments?:{name:string;size:number;content:string}[]};
 export type Delivery = {id:string;agentId:string;conversationId:string;clientMessageId:string;text:string;status:'queued'|'held'|'running'|'complete'|'stopped'|'error';queueOrder:number;createdAt:number;error?:string;lane:'main'|'task'|'channel'|'messaging';sender?:string};
 export type Channel = {id:string;name:string;purpose:string;agentIds:string[];leadId:string;archived:boolean;createdAt:number};
 export type Thread = {id:string;agentId:string;name:string;archived:boolean;createdAt:number};
@@ -11,7 +11,7 @@ export type WorkflowNode = {id:string;kind:'trigger'|'prompt'|'agent'|'model'|'c
 export type WorkflowEdge = {id:string;from:string;to:string;type:'text'|'image'|'file';branch?:'yes'|'no'};
 export type Graph = {nodes:WorkflowNode[];edges:WorkflowEdge[]};
 export type Workflow = {id:string;name:string;revision:number;graph:Graph;paused:boolean;updatedAt:number};
-export type WorkflowRun = {id:string;workflowId:string;graph:Graph;status:'running'|'approval'|'done'|'failed'|'stopped';steps:{nodeId:string;status:'done'|'approval'|'failed'|'skipped';output:string;branch?:'yes'|'no'}[];createdAt:number;error?:string};
+export type WorkflowRun = {id:string;workflowId:string;graph:Graph;status:'running'|'approval'|'done'|'failed'|'stopped';steps:{nodeId:string;status:'running'|'done'|'approval'|'failed'|'skipped';output:string;deliveryId?:string;branch?:'yes'|'no'}[];createdAt:number;error?:string;requestId?:string};
 export type VaultItem = {id:string;name:string;kind:'login'|'apiKey'|'contact'|'card';username:string;website:string;createdAt:number};
 export type BrowserTab = {id:string;agentId:string;url:string;title:string;takeover:boolean};
 export type Settings = {workspaceName:string;profileName:string;sendShortcut:'enter'|'mod-enter';showSteps:boolean;compactActions:boolean;analytics:boolean;readAloud:boolean;speechSpeed:string;notifications:boolean;preview:boolean;movingFaces:boolean;accent:string;bubbleStyle:string;[key:string]:unknown};
