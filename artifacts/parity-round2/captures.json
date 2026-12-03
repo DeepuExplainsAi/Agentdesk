@@ -263,5 +263,160 @@
     "section": "browser",
     "screen": "terminal",
     "file": "artifacts/parity-round2/browser-terminal.png"
+  },
+  {
+    "section": "settings",
+    "screen": "general",
+    "file": "artifacts/parity-round2/settings-general.png"
+  },
+  {
+    "section": "settings",
+    "screen": "appearance",
+    "file": "artifacts/parity-round2/settings-appearance.png"
+  },
+  {
+    "section": "settings",
+    "screen": "notifications",
+    "file": "artifacts/parity-round2/settings-notifications.png"
+  },
+  {
+    "section": "settings",
+    "screen": "voice",
+    "file": "artifacts/parity-round2/settings-voice.png"
+  },
+  {
+    "section": "settings",
+    "screen": "keyboard",
+    "file": "artifacts/parity-round2/settings-keyboard.png"
+  },
+  {
+    "section": "settings",
+    "screen": "profile",
+    "file": "artifacts/parity-round2/settings-profile.png"
+  },
+  {
+    "section": "settings",
+    "screen": "billing",
+    "file": "artifacts/parity-round2/settings-billing.png"
+  },
+  {
+    "section": "settings",
+    "screen": "invite-friends",
+    "file": "artifacts/parity-round2/settings-invite-friends.png"
+  },
+  {
+    "section": "settings",
+    "screen": "mobile-connect",
+    "file": "artifacts/parity-round2/settings-mobile-connect.png"
+  },
+  {
+    "section": "settings",
+    "screen": "app-behavior",
+    "file": "artifacts/parity-round2/settings-app-behavior.png"
+  },
+  {
+    "section": "settings",
+    "screen": "dynamic-island",
+    "file": "artifacts/parity-round2/settings-dynamic-island.png"
+  },
+  {
+    "section": "settings",
+    "screen": "agent-dock",
+    "file": "artifacts/parity-round2/settings-agent-dock.png"
+  },
+  {
+    "section": "settings",
+    "screen": "computer-use",
+    "file": "artifacts/parity-round2/settings-computer-use.png"
+  },
+  {
+    "section": "settings",
+    "screen": "updates",
+    "file": "artifacts/parity-round2/settings-updates.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-general",
+    "file": "artifacts/parity-round2/settings-local-general.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-providers",
+    "file": "artifacts/parity-round2/settings-local-providers.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-personality",
+    "file": "artifacts/parity-round2/settings-local-personality.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-agent-defaults",
+    "file": "artifacts/parity-round2/settings-local-agent-defaults.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-memory",
+    "file": "artifacts/parity-round2/settings-local-memory.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-vault",
+    "file": "artifacts/parity-round2/settings-local-vault.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-browser-profiles",
+    "file": "artifacts/parity-round2/settings-local-browser-profiles.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-routines",
+    "file": "artifacts/parity-round2/settings-local-routines.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-sites",
+    "file": "artifacts/parity-round2/settings-local-sites.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-members",
+    "file": "artifacts/parity-round2/settings-local-members.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-permissions",
+    "file": "artifacts/parity-round2/settings-local-permissions.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-audit-log",
+    "file": "artifacts/parity-round2/settings-local-audit-log.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-storage",
+    "file": "artifacts/parity-round2/settings-local-storage.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-remote-desktop",
+    "file": "artifacts/parity-round2/settings-local-remote-desktop.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-import",
+    "file": "artifacts/parity-round2/settings-local-import.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-transfer",
+    "file": "artifacts/parity-round2/settings-local-transfer.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-experimental",
+    "file": "artifacts/parity-round2/settings-local-experimental.png"
   }
 ]

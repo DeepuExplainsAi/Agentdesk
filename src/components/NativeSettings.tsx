@@ -191,35 +191,40 @@ export default function NativeSettings(props: { name: string }) {
     );
   return (
     <div class="native-settings">
+      <p class="native-capability-label">
+        Coming soon · Native/account preview. Controls do not change system settings.
+      </p>
       <For each={layouts[props.name] || []}>
         {(section) => (
           <>
             <h3 class="settings-section-label">{section.heading}</h3>
-            <For each={section.rows}>
-              {(r) => (
-                <div class="setting-row">
-                  <span>
-                    <strong>{r.name}</strong>
-                    <small>{r.hint}</small>
-                  </span>
-                  <Show
-                    when={r.action || r.choice}
-                    fallback={
-                      <Show when={!r.plain}>
-                        <Toggle label={r.name} disabled value={false} onChange={soon} />
-                      </Show>
-                    }
-                  >
-                    <button
-                      class={`subtle small ${r.action === 'Grant' ? 'blue-action' : ''}`}
-                      onClick={soon}
+            <div class="settings-group">
+              <For each={section.rows}>
+                {(r) => (
+                  <div class="setting-row" aria-disabled="true">
+                    <span>
+                      <strong>{r.name}</strong>
+                      <small>{r.hint}</small>
+                    </span>
+                    <Show
+                      when={r.action || r.choice}
+                      fallback={
+                        <Show when={!r.plain}>
+                          <Toggle label={r.name} disabled value={false} onChange={soon} />
+                        </Show>
+                      }
                     >
-                      {r.action || r.choice}
-                    </button>
-                  </Show>
-                </div>
-              )}
-            </For>
+                      <button
+                        class={`subtle small ${r.action === 'Grant' ? 'blue-action' : ''}`}
+                        onClick={soon}
+                      >
+                        {r.action || r.choice}
+                      </button>
+                    </Show>
+                  </div>
+                )}
+              </For>
+            </div>
           </>
         )}
       </For>
