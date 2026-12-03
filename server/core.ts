@@ -9,6 +9,7 @@ export const uid=(prefix:string)=>`${prefix}-${randomUUID()}`;
 export const defaultSettings:Settings={workspaceName:'My workspace',profileName:'You',sendShortcut:'enter',showSteps:false,compactActions:true,analytics:false,readAloud:false,speechSpeed:'1',notifications:false,preview:true,movingFaces:true,accent:'#7771f6',bubbleStyle:'Solid'};
 export class Core {
  readonly events=new EventEmitter();
+ readonly handlers=new Map<string,(input:any)=>unknown|Promise<unknown>>();
  onEnqueue:((agentId:string,conversationId:string)=>void)|undefined;
  onInterrupt:((agentId:string,conversationId?:string)=>void)|undefined;
  constructor(readonly store:Store){if(!store.get('providers','demo'))store.put('providers',{id:'demo',name:'Offline demo',kind:'demo',baseUrl:'',models:['demo-v1'],enabled:true,hasKey:false});}
@@ -26,11 +27,13 @@ export class Core {
   this.onEnqueue?.(a.id,conversationId);return d;
  }
  require<T>(collection:string,id:string):T {const value=this.store.get<T>(collection,id);if(!value)throw new Error(`${collection} not found`);return value;}
+ validateProvider(provider:string,model:string){const p=this.require<any>('providers',provider);if(!p.enabled||!p.models.includes(model))throw new Error('Choose an enabled provider and a valid model');}
  changed(){this.events.emit('change');}
  snapshot():Snapshot {const s=this.store;return {agents:s.all('agents'),messages:s.db.prepare('SELECT data FROM messages ORDER BY created_at,id').all().map(r=>JSON.parse(r.data as string)),deliveries:s.db.prepare('SELECT data FROM deliveries ORDER BY queue_order,created_at,id').all().map(r=>JSON.parse(r.data as string)),channels:s.all('channels'),threads:s.all('threads'),routines:s.all('routines'),memories:s.all('memories'),skills:s.all('skills'),providers:s.all('providers'),workflows:s.all('workflows'),runs:s.all('runs'),vault:s.all('vaultMetadata'),browserTabs:s.all('browserTabs'),settings:{...defaultSettings,...s.get<any>('settings','preferences')},demoSeeded:!!s.get('settings','demoSeeded')};}
  async execute(command:string,raw:unknown={}):Promise<any>{
   const schema=commandSchemas[command as CommandName];if(!schema)throw new Error('Unknown command');
   const input:any=schema.parse(raw);let result:unknown;
+  const handler=this.handlers.get(command);if(handler){const out=await handler(input);this.changed();return out;}
   switch(command){
    case 'workspace.snapshot':return this.snapshot();
    case 'workspace.demo':{
@@ -43,8 +46,8 @@ export class Core {
     this.message({id:uid('message'),conversationId:a.id,agentId:a.id,role:'assistant',text:'Absolutely. Big ideas don’t need a big first step.\n\nLet’s start with three simple questions:\n\n**What’s the idea?**\nA sentence, a sketch, a messy thought — any of those work.\n\n**Who is it for?**\nThink of one person whose day could get a little easier.\n\n**What would a small win look like?**\nNot the whole vision. Just something real we could make happen this week.\n\nShare what’s on your mind. We’ll figure out the next step together.\n\nOffline demo · Example conversation.',status:'complete',createdAt:now-55000,pinned:false});
     this.store.put('settings',{id:'demoSeeded',value:true});this.changed();return this.snapshot();
    }
-   case 'agent.create': {const now=Date.now();const agent:Agent={...input,id:uid('agent'),status:'idle',createdAt:now,updatedAt:now};mkdirSync(join(this.store.dir,'Agents',agent.id),{recursive:true,mode:0o700});result=this.store.put('agents',agent);break;}
-   case 'agent.update': {const old=this.require<Agent>('agents',input.id);result=this.store.put('agents',{...old,...input,updatedAt:Date.now()});break;}
+   case 'agent.create': {this.validateProvider(input.provider,input.model);const now=Date.now();const agent:Agent={...input,id:uid('agent'),status:'idle',createdAt:now,updatedAt:now};mkdirSync(join(this.store.dir,'Agents',agent.id),{recursive:true,mode:0o700});result=this.store.put('agents',agent);break;}
+   case 'agent.update': {const old=this.require<Agent>('agents',input.id);if(old.status==='working'&&(input.provider&&input.provider!==old.provider||input.model&&input.model!==old.model))throw new Error('Wait for this turn to finish before changing models');this.validateProvider(input.provider??old.provider,input.model??old.model);result=this.store.put('agents',{...old,...input,updatedAt:Date.now()});break;}
    case 'agent.duplicate': {const old=this.require<Agent>('agents',input.id);return this.execute('agent.create',{...old,name:`${old.name.slice(0,70)} copy`,pinned:false,hidden:false});}
    case 'agent.delete': {
     this.require('agents',input.id);this.onInterrupt?.(input.id);

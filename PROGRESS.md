@@ -8,7 +8,7 @@ Web-first implementation in the prescribed order. Percentages describe the **web
 | 4 | App shell | Complete (initial shell) | 90% |
 | 2 | Chat / queue | Complete (FIFO web slice) | 85% |
 | 3 | Provider runner | Complete (demo subprocess) | 90% |
-| 6 | Providers | Pending | 0% |
+| 6 | Providers | Complete (compatible HTTP slice) | 65% |
 | 7 | Channels / threads | Pending | 0% |
 | 8 | Routines | Pending | 0% |
 | 10 | Memories / skills / vault | Pending | 0% |
@@ -26,4 +26,6 @@ Phase 2 validation: 9 tests pass; production build passes.
 
 Phase 3 validation: 11 tests pass; actual subprocess streaming/cancel tested; desktop screenshot captured at 1440×900; no browser errors.
 
-Next: phase 6 provider manager.
+Phase 6 validation: 14 tests pass, including real HTTP/SSE fixture and encryption authentication. Production build passes.
+
+Next: phase 7 channels and threads.
