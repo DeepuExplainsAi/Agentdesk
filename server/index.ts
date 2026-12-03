@@ -1,3 +1,4 @@
+import './environment';
 import express from 'express';
 import { randomBytes, timingSafeEqual } from 'node:crypto';
 import { writeFileSync } from 'node:fs';

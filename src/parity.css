@@ -2515,3 +2515,141 @@ h3 {
 .settings-content .notice {
   max-width: 100%;
 }
+/* The compact skills list still exposes search, including keyboard access. */
+.skills-search {
+  display: flex;
+  height: 27px;
+  margin: 6px 0 8px;
+  background: #222;
+  border-radius: 5px;
+  padding: 0 8px;
+}
+.marketplace-tabs > button.active {
+  border-bottom: 0;
+}
+.settings-boundary {
+  font-size: 12px;
+  color: #aaa;
+  line-height: 1.6;
+  padding-top: 10px;
+}
+.settings-boundary p {
+  margin: 15px 0;
+  max-width: 600px;
+}
+.usage-page {
+  padding: 30px 50px;
+  overflow: auto;
+}
+.usage-page h1 {
+  font-size: 30px;
+  color: #eee;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+}
+.usage-page h2 {
+  font-size: 14px;
+  color: #ddd;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+.usage-page p {
+  font-size: 11px;
+  color: #888;
+}
+.usage-summary {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 40px;
+  min-height: 385px;
+}
+.usage-provider {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #ddd;
+  margin: 16px 0;
+}
+.usage-provider small {
+  margin-left: auto;
+  font-size: 11px;
+  color: #aaa;
+}
+.usage-daily header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.usage-daily header h2 {
+  margin: 0;
+}
+.usage-daily > p {
+  display: grid;
+  place-items: center;
+  height: 220px;
+}
+.usage-totals {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 25px 18px;
+  margin-bottom: 35px;
+}
+.usage-totals > div {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.usage-totals span {
+  font-size: 11px;
+  color: #aaa;
+}
+.usage-totals strong {
+  font-size: 19px;
+  color: #ddd;
+  font-weight: 500;
+}
+.usage-breakdown > div {
+  display: grid;
+  grid-template-columns: 2fr 1fr 0.7fr 0.8fr;
+  font-size: 12px;
+  color: #ccc;
+  border-bottom: 1px solid #ffffff07;
+  padding: 12px 0;
+  gap: 12px;
+}
+.usage-breakdown > div:first-child {
+  font-size: 11px;
+  color: #999;
+}
+.usage-breakdown > div > span:not(:first-child) {
+  text-align: right;
+}
+.usage-page .notice {
+  margin-top: 20px;
+  font-size: 11px;
+}
+@media (max-width: 700px) {
+  .usage-page {
+    padding: 22px 15px;
+  }
+  .usage-page h1 {
+    font-size: 23px;
+  }
+  .usage-summary {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    min-height: 0;
+  }
+  .usage-daily > p {
+    height: 100px;
+  }
+  .usage-totals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px 12px;
+  }
+  .usage-breakdown > div {
+    font-size: 10px;
+    gap: 7px;
+  }
+}

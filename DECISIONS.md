@@ -15,3 +15,6 @@
 
 - Reference availability changed in the parity correction: all 36 repository contact sheets were fetched and opened. Their pixels override the earlier inferred visual design. Historic unavailable-reference notes describe only the initial build. The source guides/JPGs remain documentation, never app assets.
 - Parity percentages are honest manual visual/interaction estimates, not measured image-diff claims. Native-only visual controls remain labeled Coming soon rather than falsely reporting readiness.
+
+- OpenRouter setup uses server-only `.env` loading and a read-only `openrouter-env` provider descriptor. The API key is held in process memory, never copied into SQLite/encrypted storage, API responses or exports. Existing agents are not silently migrated to a paid provider. New agents default to OpenRouter only when a key is configured; optional seeded demos stay offline. A missing key routes previously assigned turns through the explicitly attributed offline demo without overwriting the stored provider assignment. A failed real request is an error, not a silent simulated success.
+- Parity regression coverage now includes unsent-draft preservation across snapshot refreshes, inline editor autosave, and full-height settings focus containment/restoration. Nested dialogs own their own Escape/Tab events.

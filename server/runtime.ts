@@ -58,7 +58,9 @@ export class Runtime {
       });
     }
   }
+  resolveAgent?: (agent: Agent) => Agent;
   async run(d: Delivery, a: Agent, signal: AbortSignal) {
+    a = this.resolveAgent?.(a) || a;
     const c = this.core;
     const message: Message = {
       id: uid('message'),
@@ -75,7 +77,11 @@ export class Runtime {
     };
     c.store.transaction(() => {
       c.delivery({ ...d, status: 'running', provider: a.provider, model: a.model });
-      c.store.put('agents', { ...a, status: 'working', updatedAt: Date.now() });
+      c.store.put('agents', {
+        ...c.require<Agent>('agents', a.id),
+        status: 'working',
+        updatedAt: Date.now(),
+      });
       c.message(message);
     });
     c.changed();

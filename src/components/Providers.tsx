@@ -57,7 +57,11 @@ export default function Providers() {
                 <strong>Default provider</strong>
                 <small>New agents start with this provider.</small>
               </span>
-              <span class="provider-default">Offline demo</span>
+              <span class="provider-default">
+                {snapshot()?.providers.some((p) => p.environmentManaged && p.enabled)
+                  ? 'OpenRouter'
+                  : 'Offline demo'}
+              </span>
             </div>
             <div class="provider-list-heading">
               <h3>Connected</h3>
@@ -89,7 +93,9 @@ export default function Providers() {
                         ? 'Available on this computer · Simulated replies'
                         : p.enabled
                           ? 'Configured on this computer'
-                          : 'Disabled'}
+                          : p.environmentManaged
+                            ? 'Local .env key not configured'
+                            : 'Disabled'}
                     </small>
                   </span>
                   <Icon name="right" size={14} />
@@ -132,7 +138,13 @@ export default function Providers() {
         </button>
         <h1>
           {provider()?.name}{' '}
-          <Badge tone="green">{provider()?.kind === 'demo' ? 'Available' : 'Configured'}</Badge>
+          <Badge tone={provider()?.enabled ? 'green' : undefined}>
+            {provider()?.kind === 'demo'
+              ? 'Available'
+              : provider()?.enabled
+                ? 'Configured'
+                : 'Not configured'}
+          </Badge>
         </h1>
         <h3 class="provider-other-heading">Sign-in</h3>
         <div class="setting-row">
@@ -150,7 +162,7 @@ export default function Providers() {
                 : 'Configuration does not verify network connectivity.'}
             </small>
           </span>
-          <Show when={provider()?.kind !== 'demo'}>
+          <Show when={provider()?.kind !== 'demo' && !provider()?.environmentManaged}>
             <button class="subtle small" onClick={() => setEditing(provider())}>
               Edit
             </button>
@@ -177,13 +189,26 @@ export default function Providers() {
             {busy() ? 'Checking…' : 'Check'}
           </button>
         </div>
+        <Show when={provider()?.environmentManaged}>
+          <div class="notice">
+            The key is managed only in the private local .env file, never in the browser or
+            database. Restart after changing OPENROUTER_API_KEY or OPENROUTER_MODEL. Provider model
+            replies may incur charges; application credits are a separate preview.
+          </div>
+        </Show>
         <h3 class="provider-other-heading">Models</h3>
         <p class="provider-model-note">{models().length} models configured for the model picker.</p>
         <For each={models()}>
           {(m) => (
             <div class="provider-model-row">
               <span>{m}</span>
-              <Badge>Available</Badge>
+              <Badge>
+                {provider()?.kind === 'demo'
+                  ? 'Available'
+                  : provider()?.enabled
+                    ? 'Configured'
+                    : 'Not configured'}
+              </Badge>
             </div>
           )}
         </For>

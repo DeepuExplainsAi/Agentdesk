@@ -3,9 +3,45 @@ import { uid } from './core';
 import type { Runtime } from './runtime';
 import type { Secrets } from './secrets';
 import type { Agent, Delivery, Provider } from '../shared/types';
-export function registerProviders(core: Core, secrets: Secrets, runtime: Runtime) {
+export function registerProviders(
+  core: Core,
+  secrets: Secrets,
+  runtime: Runtime,
+  options: { openRouterKey?: string; openRouterModel?: string } = {
+    openRouterKey: process.env.OPENROUTER_API_KEY,
+    openRouterModel: process.env.OPENROUTER_MODEL,
+  },
+) {
+  const openRouterKey = options.openRouterKey?.trim();
+  const configuredModel = options.openRouterModel?.trim() || 'openrouter/auto';
+  if (!/^[a-zA-Z0-9_./:-]{1,120}$/.test(configuredModel))
+    throw new Error('Invalid OPENROUTER_MODEL');
+  const assigned = core
+    .snapshot()
+    .agents.filter((a) => a.provider === 'openrouter-env')
+    .map((a) => a.model);
+  core.store.put('providers', {
+    id: 'openrouter-env',
+    name: 'OpenRouter',
+    kind: 'openai',
+    baseUrl: 'https://openrouter.ai/api/v1',
+    models: [...new Set([configuredModel, ...assigned])],
+    enabled: !!openRouterKey,
+    hasKey: !!openRouterKey,
+    environmentManaged: true,
+  } satisfies Provider);
+  // A missing key gives an explicit offline-demo delivery, never a fake real reply.
+  runtime.resolveAgent = (a) =>
+    a.provider === 'openrouter-env' && !openRouterKey
+      ? { ...a, provider: 'demo', model: 'demo-v1' }
+      : a;
+  const keyFor = (p: Provider) =>
+    p.id === 'openrouter-env' ? openRouterKey : secrets.get('provider-' + p.id);
+
   core.handlers.set('provider.save', (input) => {
     const existing = input.id ? core.require<Provider>('providers', input.id) : undefined;
+    if (existing?.environmentManaged)
+      throw new Error('OpenRouter is managed by the local .env file. Restart after changing it.');
     if (existing?.kind === 'demo') throw new Error('The demo provider cannot be changed');
     if (
       existing &&
@@ -35,6 +71,7 @@ export function registerProviders(core: Core, secrets: Secrets, runtime: Runtime
     return row;
   });
   core.handlers.set('provider.delete', ({ id }) => {
+    if (id === 'openrouter-env') throw new Error('OpenRouter is managed by the local .env file.');
     if (id === 'demo') throw new Error('The offline demo provider is built in');
     if (core.snapshot().agents.some((a) => a.provider === id))
       throw new Error('This provider is assigned to an agent');
@@ -47,9 +84,13 @@ export function registerProviders(core: Core, secrets: Secrets, runtime: Runtime
   core.handlers.set('provider.probe', async ({ id }) => {
     const p = core.require<Provider>('providers', id);
     if (p.kind === 'demo') return { models: p.models };
+    if (p.environmentManaged && !openRouterKey)
+      throw new Error(
+        'OpenRouter key is missing. Add OPENROUTER_API_KEY to the private .env file and restart. Offline demo is available.',
+      );
     try {
       const response = await fetch(p.baseUrl + '/models', {
-        headers: auth(secrets.get('provider-' + id)),
+        headers: auth(keyFor(p)),
         signal: AbortSignal.timeout(8000),
         redirect: 'error',
       });
@@ -65,7 +106,15 @@ export function registerProviders(core: Core, secrets: Secrets, runtime: Runtime
     }
   });
   runtime.external = async (a, d, delta, signal) =>
-    openAIStream(core, secrets, a, d, delta, signal);
+    openAIStream(
+      core,
+      secrets,
+      a,
+      d,
+      delta,
+      signal,
+      keyFor(core.require<Provider>('providers', a.provider)),
+    );
 }
 const auth = (key?: string) => ({
   'Content-Type': 'application/json',
@@ -101,6 +150,7 @@ export async function openAIStream(
   d: Delivery,
   delta: (text: string) => void,
   signal: AbortSignal,
+  apiKey?: string,
 ) {
   const provider = core.require<Provider>('providers', a.provider);
   if (!provider.enabled) throw new Error('Provider is disabled');
@@ -131,7 +181,7 @@ export async function openAIStream(
   try {
     response = await fetch(provider.baseUrl + '/chat/completions', {
       method: 'POST',
-      headers: auth(secrets.get('provider-' + provider.id)),
+      headers: auth(apiKey ?? secrets.get('provider-' + provider.id)),
       body: JSON.stringify({
         model: a.model,
         messages: [
@@ -140,6 +190,7 @@ export async function openAIStream(
           ...(!history.some((m) => m.id === d.id) ? [{ role: 'user', content: d.text }] : []),
         ],
         stream: true,
+        max_tokens: 2048,
       }),
       signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
       redirect: 'error',

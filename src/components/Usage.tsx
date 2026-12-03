@@ -3,116 +3,127 @@ import { snapshot, notify, act } from '../api';
 import Icon from './Icon';
 import { Badge, Empty, Toggle, Modal, Field } from './UI';
 export function Usage() {
+  const [breakdown, setBreakdown] = createSignal('Agent');
   const deliveries = () => snapshot()?.deliveries || [];
-  const days = () =>
-    Array.from({ length: 7 }, (_, i) => {
-      const date = new Date();
-      date.setDate(date.getDate() - 6 + i);
-      return {
-        label: date.toLocaleDateString([], { weekday: 'short' }),
-        count: deliveries().filter(
-          (d) => new Date(d.createdAt).toDateString() === date.toDateString(),
-        ).length,
-      };
-    });
-  const max = () => Math.max(1, ...days().map((d) => d.count));
+  const complete = () => deliveries().filter((d) => d.status === 'complete');
+  const groups = () =>
+    breakdown() === 'Agent'
+      ? (snapshot()?.agents || []).map((a) => ({
+          id: a.id,
+          name: a.name,
+          count: complete().filter((d) => d.agentId === a.id).length,
+        }))
+      : [
+          ...complete()
+            .reduce((groups, d) => {
+              const name = `${d.provider || 'Unknown provider'} / ${d.model || 'Unknown model'}`;
+              groups.set(name, { id: name, name, count: (groups.get(name)?.count || 0) + 1 });
+              return groups;
+            }, new Map<string, { id: string; name: string; count: number }>())
+            .values(),
+        ];
   return (
-    <div class="page-content">
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">A LITTLE PERSPECTIVE</div>
-          <h1>See your work, at a glance.</h1>
-          <p>A clear view of the conversations and routines moving things forward.</p>
-        </div>
-        <Badge>LOCAL ACTIVITY</Badge>
+    <div class="page-content usage-page">
+      <div class="usage-summary">
+        <section>
+          <h1>No cost estimate</h1>
+          <p>{deliveries().length} sessions · API estimate · USD</p>
+          <For each={snapshot()?.providers}>
+            {(p) => (
+              <div class="usage-provider">
+                <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size={14} />
+                <span>{p.name}</span>
+                <small>No cost estimate</small>
+              </div>
+            )}
+          </For>
+        </section>
+        <section class="usage-daily">
+          <header>
+            <h2>Daily cost</h2>
+            <button
+              class="subtle small"
+              onClick={() => notify('Coming soon · Daily provider billing data is not collected.')}
+            >
+              View daily data
+            </button>
+          </header>
+          <p>No cost estimate</p>
+        </section>
       </div>
-      <div class="usage-stats">
+      <h2>Totals</h2>
+      <div class="usage-totals">
         <For
-          each={
-            [
-              {
-                label: 'Messages delivered',
-                value: deliveries().filter((d) => d.status === 'complete').length,
-                icon: 'chat',
-              },
-              { label: 'Active teammates', value: snapshot()?.agents.length || 0, icon: 'users' },
-              { label: 'Workflow runs', value: snapshot()?.runs.length || 0, icon: 'workflow' },
-              {
-                label: 'Scheduled routines',
-                value: snapshot()?.routines.filter((r) => r.enabled).length || 0,
-                icon: 'calendar',
-              },
-            ] as const
-          }
+          each={[
+            'Tokens without cache reads',
+            'Processed tokens with cache reads',
+            'Cached input',
+            'Uncached input',
+            'Cache creation',
+            'Output',
+          ]}
         >
-          {(s) => (
+          {(label) => (
             <div>
-              <span>
-                <Icon name={s.icon} size={17} />
-                {s.label}
-              </span>
-              <strong>{s.value}</strong>
-              <small>In this workspace</small>
+              <span>{label}</span>
+              <strong>—</strong>
             </div>
           )}
         </For>
+        <div>
+          <span>User messages</span>
+          <strong>{snapshot()?.messages.filter((m) => m.role === 'user').length || 0}</strong>
+        </div>
+        <div>
+          <span>Completed deliveries</span>
+          <strong>{complete().length}</strong>
+        </div>
+        <div>
+          <span>Conversations</span>
+          <strong>{new Set(snapshot()?.messages.map((m) => m.conversationId)).size}</strong>
+        </div>
       </div>
-      <div class="activity-chart">
-        <header>
-          <h2>A little momentum, every day.</h2>
-          <Badge>LAST 7 DAYS · MESSAGES</Badge>
-        </header>
-        <div class="chart-bars">
-          <For each={days()}>
-            {(day) => (
-              <div>
-                <span>{day.count}</span>
-                <i style={{ height: `${Math.max(2, (day.count / max()) * 150)}px` }} />
-                <small>{day.label}</small>
-              </div>
+      <div class="section-heading">
+        <h2>Breakdown</h2>
+        <div class="segment">
+          <For each={['Model', 'Agent', 'Day', 'Skill']}>
+            {(label) => (
+              <button
+                classList={{ active: breakdown() === label }}
+                onClick={() => {
+                  if (label === 'Agent' || label === 'Model') setBreakdown(label);
+                  else notify('Coming soon · ' + label + ' usage breakdown.');
+                }}
+              >
+                {label}
+              </button>
             )}
           </For>
         </div>
       </div>
-      <div class="section-heading space">
-        <h2>By provider</h2>
-        <Badge>DELIVERY COUNTS, NOT TOKEN BILLING</Badge>
-      </div>
-      <div class="record-list">
-        <For each={snapshot()?.providers}>
-          {(p) => (
+      <div class="usage-breakdown">
+        <div>
+          <span>{breakdown() === 'Agent' ? 'Agent' : 'Provider / model'}</span>
+          <span>Cost</span>
+          <span>Completed</span>
+          <span>Tokens</span>
+        </div>
+        <For each={groups()}>
+          {(g) => (
             <div>
-              <span class="list-icon">
-                <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size={18} />
-              </span>
-              <span class="record-title">
-                <strong>{p.name}</strong>
-                <small>
-                  {p.kind === 'demo'
-                    ? 'Offline demo · No model usage costs'
-                    : 'Compatible API · Check provider billing for actual costs'}
-                </small>
-              </span>
-              <Badge>
-                {
-                  deliveries().filter(
-                    (d) =>
-                      (d.provider ||
-                        snapshot()?.agents.find((a) => a.id === d.agentId)?.provider) === p.id &&
-                      d.status === 'complete',
-                  ).length
-                }{' '}
-                completed
-              </Badge>
+              <span>{g.name}</span>
+              <span>No cost estimate</span>
+              <span>{g.count}</span>
+              <span>Unavailable</span>
             </div>
           )}
         </For>
       </div>
       <div class="notice">
         <Icon name="circle" size={15} />
-        Activity is computed from stored deliveries. Provider is recorded when each turn starts;
-        older turns fall back to the agent’s current provider. Token counts, quotas, and costs are
-        coming soon.
+        Coming soon · Token counts, daily costs and model/skill billing. Only stored message and
+        delivery counts are shown; no model charges are inferred. “Model” currently groups by
+        provider, not individual model.
       </div>
     </div>
   );

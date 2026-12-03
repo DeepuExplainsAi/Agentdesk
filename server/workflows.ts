@@ -291,7 +291,8 @@ export class Workflows {
           }
           case 'model': {
             if (!node.agentId) throw new Error('Choose an agent whose model this step should use');
-            const a = c.require<Agent>('agents', node.agentId);
+            const stored = c.require<Agent>('agents', node.agentId);
+            const a = this.runtime.resolveAgent?.(stored) || stored;
             const controller = new AbortController();
             this.controllers.set(id, controller);
             step.status = 'running';

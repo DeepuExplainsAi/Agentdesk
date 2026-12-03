@@ -216,6 +216,8 @@ export class Core {
           agents.push(
             await this.execute('agent.create', {
               ...def,
+              provider: 'demo',
+              model: 'demo-v1',
               pinned: i === 0,
               instructions:
                 'You are a thoughtful, focused teammate. This is an optional demo workspace.',
@@ -327,6 +329,11 @@ export class Core {
         return this.snapshot();
       }
       case 'agent.create': {
+        const defaultProvider = this.store.get<any>('providers', 'openrouter-env');
+        if (!(raw as any)?.provider && defaultProvider?.enabled) {
+          input.provider = defaultProvider.id;
+          input.model = defaultProvider.models[0];
+        }
         this.validateProvider(input.provider, input.model);
         const now = Date.now();
         const agent: Agent = {
