@@ -43,6 +43,8 @@ try {
     await shot('routine-form');
   }
   if (mode === 'workflows') {
+    for (const w of state.workflows) await api('workflow.delete', { id: w.id });
+    await page.reload();
     await nav('Workflows');
     await shot('templates');
     await page.getByRole('button', { name: 'Create a workflow', exact: true }).click();
