@@ -56,7 +56,7 @@ export default function SidePanel(props: {
                             ? 'terminal'
                             : 'settings'
                   }
-                  size={15}
+                  size="var(--size-15px)"
                 />
                 Open {name}
               </button>
@@ -79,7 +79,7 @@ export default function SidePanel(props: {
           >
             {(a) => (
               <a class="attachment" download={a.name} href={a.content}>
-                <Icon name="file" size={15} />
+                <Icon name="file" size="var(--size-15px)" />
                 {a.name}
               </a>
             )}
@@ -108,14 +108,14 @@ export default function SidePanel(props: {
               if (t) props.onThread(t.id);
             }}
           >
-            <Icon name="plus" size={14} />
+            <Icon name="plus" size="var(--size-14px)" />
             New thread
           </button>
           <For each={snapshot()?.threads.filter((t) => t.agentId === props.agent.id)}>
             {(t) => (
               <div class="panel-thread">
                 <button onClick={() => props.onThread(t.id)}>
-                  <Icon name="branch" size={14} />
+                  <Icon name="branch" size="var(--size-14px)" />
                   {t.name}
                 </button>
                 <Badge>{t.archived ? 'Archived' : 'Active'}</Badge>
@@ -166,12 +166,12 @@ export default function SidePanel(props: {
       </Show>
       <Show when={['Settings'].includes(props.tab)}>
         <div class="panel-scroll agent-details">
-          <Avatar hue={props.agent.hue} shape={props.agent.shape} size={88} />
+          <Avatar hue={props.agent.hue} shape={props.agent.shape} size="var(--size-88px)" />
           <h2>{props.agent.name}</h2>
           <p>{props.agent.title}</p>
           <button class="subtle full-width" onClick={props.onEdit}>
             Edit agent
-            <Icon name="edit" size={13} />
+            <Icon name="edit" size="var(--size-13px)" />
           </button>
           <div class="detail-row">
             <span>Provider</span>
@@ -258,7 +258,7 @@ function BrowserPane(props: { agent: Agent }) {
           {(t) => (
             <div classList={{ active: tab()?.id === t.id }}>
               <button onClick={() => setActive(t.id)}>
-                <Icon name="globe" size={10} />
+                <Icon name="globe" size="var(--size-10px)" />
                 {t.title || 'New page'}
               </button>
               <button
@@ -268,7 +268,7 @@ function BrowserPane(props: { agent: Agent }) {
                   if (active() === t.id) setActive('');
                 }}
               >
-                <Icon name="close" size={10} />
+                <Icon name="close" size="var(--size-10px)" />
               </button>
             </div>
           )}
@@ -312,7 +312,7 @@ function BrowserPane(props: { agent: Agent }) {
           onClick={() => void view()}
         />
         <label>
-          <Icon name="lock" size={10} />
+          <Icon name="lock" size="var(--size-10px)" />
           <input
             aria-label="Browser address"
             placeholder="Search or enter a URL"
@@ -321,7 +321,7 @@ function BrowserPane(props: { agent: Agent }) {
           />
         </label>
         <button type="submit" aria-label="Go to address">
-          <Icon name="arrow" size={13} />
+          <Icon name="arrow" size="var(--size-13px)" />
         </button>
       </form>
       <Show when={tab()}>
@@ -365,7 +365,7 @@ function BrowserPane(props: { agent: Agent }) {
                 }}
               >
                 Open playground
-                <Icon name="arrow" size={13} />
+                <Icon name="arrow" size="var(--size-13px)" />
               </button>
             </Empty>
           }
@@ -421,7 +421,7 @@ function BrowserPane(props: { agent: Agent }) {
         </div>
       </Show>
       <div class="browser-footer">
-        <Icon name="shield" size={11} />
+        <Icon name="shield" size="var(--size-11px)" />
         <span>Isolated Chromium · {busy() ? 'Updating…' : 'Snapshot view'}</span>
         <button
           onClick={() =>
@@ -429,7 +429,7 @@ function BrowserPane(props: { agent: Agent }) {
           }
         >
           Teach a task
-          <Icon name="circle" size={10} />
+          <Icon name="circle" size="var(--size-10px)" />
         </button>
       </div>
     </div>

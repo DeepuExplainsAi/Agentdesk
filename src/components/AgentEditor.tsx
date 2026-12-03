@@ -89,11 +89,11 @@ export default function AgentEditor(props: {
     >
       <header class="editor-title">
         <span>
-          <Icon name="bot" size={14} />
+          <Icon name="bot" size="var(--size-14px)" />
           {editing ? 'Agent settings' : 'New agent'}
         </span>
         <button onClick={props.onClose}>
-          {editing ? <Icon name="close" size={14} /> : 'Cancel'}
+          {editing ? <Icon name="close" size="var(--size-14px)" /> : 'Cancel'}
         </button>
       </header>
       <form onSubmit={save}>
@@ -107,7 +107,7 @@ export default function AgentEditor(props: {
             if (editing && (e.key === 'Enter' || e.key === ' ')) setFaces(!faces());
           }}
         >
-          <Avatar hue={hue()} shape={shape()} size={64} />
+          <Avatar hue={hue()} shape={shape()} size="var(--size-64px)" />
         </div>
         <Show when={!editing || faces()}>
           <div class="swatches">
@@ -118,7 +118,16 @@ export default function AgentEditor(props: {
                   aria-label={`Avatar hue ${v} option ${i()}`}
                   aria-pressed={hue() === v}
                   style={{
-                    background: i() > 13 ? `hsl(${v} 18% ${30 + i() * 2}%)` : `hsl(${v} 78% 58%)`,
+                    '--swatch-hue': v,
+                    '--swatch-saturation':
+                      i() > 13
+                        ? 'var(--swatch-muted-saturation)'
+                        : 'var(--swatch-vivid-saturation)',
+                    '--swatch-lightness':
+                      i() > 13
+                        ? `calc(var(--swatch-base-lightness) + ${i()} * var(--swatch-lightness-step))`
+                        : 'var(--swatch-vivid-lightness)',
+                    background: 'var(--swatch-background)',
                   }}
                   onClick={() => setHue(v)}
                 />
@@ -134,7 +143,7 @@ export default function AgentEditor(props: {
                   aria-pressed={shape() === v}
                   onClick={() => setShape(v)}
                 >
-                  <Avatar hue={hue()} shape={v} size={25} />
+                  <Avatar hue={hue()} shape={v} size="var(--size-25px)" />
                 </button>
               )}
             </For>
@@ -206,7 +215,7 @@ export default function AgentEditor(props: {
                     : label === 'Reply format'
                       ? 'Automatic'
                       : 'Ask first'}{' '}
-                  <Icon name="right" size={12} />
+                  <Icon name="right" size="var(--size-12px)" />
                 </span>
               </button>
             )}
@@ -265,11 +274,11 @@ export default function AgentEditor(props: {
                                     ? 'shield'
                                     : 'file'
                       }
-                      size={15}
+                      size="var(--size-15px)"
                     />
                     {label}
                   </span>
-                  <Icon name="right" size={12} />
+                  <Icon name="right" size="var(--size-12px)" />
                 </button>
               </>
             )}
@@ -309,7 +318,7 @@ export default function AgentEditor(props: {
                     setShape(s);
                   }}
                 >
-                  <Avatar hue={h} shape={s} size={34} />
+                  <Avatar hue={h} shape={s} size="var(--size-34px)" />
                   <span>
                     <strong>{n}</strong>
                     <small>{d}</small>

@@ -141,11 +141,11 @@ export default function Conversation(props: {
     <div class="conversation">
       <header class="conversation-header">
         <button class="agent-title" onClick={props.onEdit}>
-          <Avatar hue={props.agent.hue} shape={props.agent.shape} size={37} />
+          <Avatar hue={props.agent.hue} shape={props.agent.shape} size="var(--size-37px)" />
           <span>
             <strong>
               {props.title || props.agent.name}
-              <Icon name="down" size={12} />
+              <Icon name="down" size="var(--size-12px)" />
             </strong>
             <small>
               {props.title ? `Led by ${props.agent.name}` : props.agent.title || 'Your AI teammate'}
@@ -159,9 +159,9 @@ export default function Conversation(props: {
             aria-label="Choose model"
             onClick={() => setModelMenu(!modelMenu())}
           >
-            <Icon name="sparkles" size={14} />
+            <Icon name="sparkles" size="var(--size-14px)" />
             {props.agent.model}
-            <Icon name="down" size={12} />
+            <Icon name="down" size="var(--size-12px)" />
           </button>
           <IconButton
             icon="pin"
@@ -199,7 +199,7 @@ export default function Conversation(props: {
             each={snapshot()?.messages.filter((m) => m.conversationId === cid() && m.pinned)}
             fallback={
               <div class="pins-empty">
-                <Icon name="pin" size={20} />
+                <Icon name="pin" size="var(--size-20px)" />
                 <strong>No pinned messages</strong>
                 <p>
                   Right-click a message and
@@ -248,7 +248,7 @@ export default function Conversation(props: {
                   onClick={() => setModelProvider(p.id)}
                   title={p.enabled ? p.name : p.name + ' · Not configured'}
                 >
-                  <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size={19} />
+                  <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size="var(--size-19px)" />
                 </button>
               )}
             </For>
@@ -299,7 +299,7 @@ export default function Conversation(props: {
                               ? 'check'
                               : 'circle'
                           }
-                          size={15}
+                          size="var(--size-15px)"
                         />
                         {m}
                       </button>
@@ -320,7 +320,7 @@ export default function Conversation(props: {
           classList={{ active: !props.conversationId || props.conversationId === props.agent.id }}
           onClick={() => props.onAgent(props.agent.id)}
         >
-          <Icon name="chat" size={12} />
+          <Icon name="chat" size="var(--size-12px)" />
           Main chat
         </button>
         <For each={snapshot()?.threads.filter((t) => t.agentId === props.agent.id && !t.archived)}>
@@ -329,7 +329,7 @@ export default function Conversation(props: {
               classList={{ active: cid() === t.id }}
               onClick={() => props.onPanel('thread:' + t.id)}
             >
-              <Icon name="branch" size={12} />
+              <Icon name="branch" size="var(--size-12px)" />
               {t.name}
             </button>
           )}
@@ -345,7 +345,7 @@ export default function Conversation(props: {
       </div>
       <Show when={searching()}>
         <label class="message-search">
-          <Icon name="search" size={15} />
+          <Icon name="search" size="var(--size-15px)" />
           <input
             autofocus
             placeholder="Search messages"
@@ -408,7 +408,7 @@ export default function Conversation(props: {
                         }}
                       >
                         {t}
-                        <Icon name="arrow" size={12} />
+                        <Icon name="arrow" size="var(--size-12px)" />
                       </button>
                     )}
                   </For>
@@ -432,7 +432,7 @@ export default function Conversation(props: {
                   <Avatar
                     hue={snapshot()?.agents.find((a) => a.id === m.agentId)?.hue ?? props.agent.hue}
                     shape={props.agent.shape}
-                    size={29}
+                    size="var(--size-29px)"
                   />
                 </Show>
                 <div class="message-content">
@@ -449,11 +449,11 @@ export default function Conversation(props: {
                     <Show when={m.role === 'assistant' && m.provider === 'demo'}>
                       <span class="demo-label">DEMO</span>
                     </Show>
-                    {m.pinned && <Icon name="pin" size={10} />}
+                    {m.pinned && <Icon name="pin" size="var(--size-10px)" />}
                   </div>
                   <Show when={m.replyTo}>
                     <div class="reply-reference">
-                      <Icon name="back" size={10} />
+                      <Icon name="back" size="var(--size-10px)" />
                       {snapshot()
                         ?.messages.find((v) => v.id === m.replyTo)
                         ?.text.slice(0, 100) || 'Original message'}
@@ -474,7 +474,7 @@ export default function Conversation(props: {
                       {(a) => (
                         <a class="attachment" href={a.content} download={a.name}>
                           <span class="attachment-icon">
-                            <Icon name="file" size={20} />
+                            <Icon name="file" size="var(--size-20px)" />
                           </span>
                           <span class="attachment-name">{a.name}</span>
                           <small>{Math.ceil(a.size / 1024)} KB</small>
@@ -485,7 +485,7 @@ export default function Conversation(props: {
                   <Show when={m.deliveryId}>
                     <details class="delivery-trace">
                       <summary aria-label="Run details" role="button">
-                        <Icon name="sliders" size={12} />
+                        <Icon name="sliders" size="var(--size-12px)" />
                         Run details ·{' '}
                         {snapshot()?.deliveries.find((d) => d.id === m.deliveryId)?.status ||
                           m.status}
@@ -495,11 +495,11 @@ export default function Conversation(props: {
                           {(d) => (
                             <>
                               <span>
-                                <Icon name="clock" size={12} />
+                                <Icon name="clock" size="var(--size-12px)" />
                                 Queued {time(d.createdAt)}
                               </span>
                               <span>
-                                <Icon name="sparkles" size={12} />
+                                <Icon name="sparkles" size="var(--size-12px)" />
                                 {d.provider || m.provider || 'Pending provider'} ·{' '}
                                 {d.model || m.model || 'Pending model'}
                               </span>
@@ -512,7 +512,7 @@ export default function Conversation(props: {
                                         ? 'circle'
                                         : 'check'
                                   }
-                                  size={12}
+                                  size="var(--size-12px)"
                                 />
                                 {d.status}
                               </span>
@@ -544,7 +544,7 @@ export default function Conversation(props: {
                             setMessageMenu('');
                           }}
                         >
-                          <Icon name="back" size={15} />
+                          <Icon name="back" size="var(--size-15px)" />
                           Reply
                         </button>
                         <button
@@ -553,13 +553,13 @@ export default function Conversation(props: {
                             setMessageMenu('');
                           }}
                         >
-                          <Icon name="copy" size={15} />
+                          <Icon name="copy" size="var(--size-15px)" />
                           Copy message
                         </button>
                         <button
                           onClick={() => notify('Coming soon · Message reactions are not stored.')}
                         >
-                          <Icon name="sparkles" size={15} />
+                          <Icon name="sparkles" size="var(--size-15px)" />
                           React · Coming soon
                         </button>
                         <button
@@ -568,7 +568,7 @@ export default function Conversation(props: {
                             setMessageMenu('');
                           }}
                         >
-                          <Icon name="pin" size={15} />
+                          <Icon name="pin" size="var(--size-15px)" />
                           {m.pinned ? 'Unpin' : 'Pin'}
                         </button>
                         <button
@@ -577,7 +577,7 @@ export default function Conversation(props: {
                             setMessageMenu('');
                           }}
                         >
-                          <Icon name="read" size={15} />
+                          <Icon name="read" size="var(--size-15px)" />
                           Mark unread
                         </button>
                       </div>
@@ -633,9 +633,9 @@ export default function Conversation(props: {
         <Show when={exchanges().length}>
           <section class="agent-exchanges">
             <button onClick={() => setExchangeOpen(!exchangeOpen())}>
-              <Icon name="chat" size={15} />
+              <Icon name="chat" size="var(--size-15px)" />
               {exchanges().length} {exchanges().length === 1 ? 'message' : 'messages'} with agents
-              <Icon name="down" size={14} />
+              <Icon name="down" size="var(--size-14px)" />
             </button>
             <Show when={exchangeOpen()}>
               <For each={exchanges()}>
@@ -646,7 +646,7 @@ export default function Conversation(props: {
                     );
                   return (
                     <button onClick={() => other() && props.onAgent(other()!.id)}>
-                      <Avatar hue={other()?.hue} shape={other()?.shape} size={18} />
+                      <Avatar hue={other()?.hue} shape={other()?.shape} size="var(--size-18px)" />
                       <strong>{other()?.name || 'Agent'}</strong>
                       <span>{m.text.slice(0, 80)}</span>
                       <small>{m.status}</small>
@@ -660,7 +660,7 @@ export default function Conversation(props: {
         <Show when={queue().length}>
           <div class="queue-list">
             <div class="queue-title">
-              <Icon name="clock" size={12} />
+              <Icon name="clock" size="var(--size-12px)" />
               {queue().length} queued <span>Delivered in order</span>
             </div>
             <For each={queue()}>
@@ -726,7 +726,7 @@ export default function Conversation(props: {
         </Show>
         <Show when={reply()}>
           <div class="reply-banner">
-            <Icon name="back" size={13} />
+            <Icon name="back" size="var(--size-13px)" />
             <span>
               Replying to {reply()!.role === 'user' ? 'your message' : props.agent.name}
               <small>{reply()!.text.slice(0, 90)}</small>
@@ -736,7 +736,7 @@ export default function Conversation(props: {
         </Show>
         <Show when={props.agent.status === 'error'}>
           <div class="notice error">
-            <Icon name="circle" size={14} />
+            <Icon name="circle" size="var(--size-14px)" />
             The last turn could not finish. Check your provider settings and try again.
           </div>
         </Show>
@@ -746,14 +746,14 @@ export default function Conversation(props: {
               <For each={attachments()}>
                 {(a, i) => (
                   <span>
-                    <Icon name="file" size={12} />
+                    <Icon name="file" size="var(--size-12px)" />
                     {a.name}
                     <button
                       type="button"
                       aria-label={`Remove ${a.name}`}
                       onClick={() => setAttachments((v) => v.filter((_, n) => n !== i()))}
                     >
-                      <Icon name="close" size={12} />
+                      <Icon name="close" size="var(--size-12px)" />
                     </button>
                   </span>
                 )}
@@ -796,7 +796,7 @@ export default function Conversation(props: {
                       input.focus();
                     }}
                   >
-                    <Avatar hue={a.hue} shape={a.shape} size={22} />
+                    <Avatar hue={a.hue} shape={a.shape} size="var(--size-22px)" />
                     <strong>{a.name}</strong>
                     <span>{a.title}</span>
                     <Badge>Agent</Badge>
@@ -822,7 +822,7 @@ export default function Conversation(props: {
                         setAddMenu(false);
                       }}
                     >
-                      <Icon name="file" size={14} />
+                      <Icon name="file" size="var(--size-14px)" />
                       Attach files
                     </button>
                     <button
@@ -833,7 +833,7 @@ export default function Conversation(props: {
                         notify('Native teach mode is coming soon.');
                       }}
                     >
-                      <Icon name="globe" size={14} />
+                      <Icon name="globe" size="var(--size-14px)" />
                       Teach a task
                     </button>
                     <button
@@ -843,11 +843,11 @@ export default function Conversation(props: {
                         setAddMenu(false);
                       }}
                     >
-                      <Icon name="sparkles" size={14} />
+                      <Icon name="sparkles" size="var(--size-14px)" />
                       Use a skill
                     </button>
                     <button type="button" onClick={() => notify('Coming soon · Side questions.')}>
-                      <Icon name="help" size={14} />
+                      <Icon name="help" size="var(--size-14px)" />
                       Side question · Coming soon
                     </button>
                     <button
@@ -856,7 +856,7 @@ export default function Conversation(props: {
                         notify('Coming soon · Voice conversation requires the native runtime.')
                       }
                     >
-                      <Icon name="mic" size={14} />
+                      <Icon name="mic" size="var(--size-14px)" />
                       Voice · Coming soon
                     </button>
                   </div>
@@ -897,7 +897,7 @@ export default function Conversation(props: {
                     }}
                     disabled={sending()}
                   >
-                    <Icon name={draft().trim() ? 'up' : 'voice'} size={18} />
+                    <Icon name={draft().trim() ? 'up' : 'voice'} size="var(--size-18px)" />
                   </button>
                 }
               >
@@ -915,7 +915,7 @@ export default function Conversation(props: {
                   aria-label="Queue message"
                   disabled={!draft().trim() || sending()}
                 >
-                  <Icon name="up" size={18} />
+                  <Icon name="up" size="var(--size-18px)" />
                 </button>
               </Show>
             </div>
@@ -930,7 +930,7 @@ export default function Conversation(props: {
         </form>
         <div class="composer-caption">
           <span>
-            <Icon name="shield" size={10} />
+            <Icon name="shield" size="var(--size-10px)" />
             {props.agent.provider === 'demo'
               ? 'Offline demo · Simulated replies'
               : 'Runs on this computer'}

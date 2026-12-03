@@ -15,50 +15,56 @@ const kinds: {
     icon: 'zap',
     name: 'Trigger',
     hint: 'Give your workflow a starting point',
-    color: '#c8af76',
+    color: 'var(--color-c8af76)',
   },
   {
     kind: 'prompt',
     icon: 'file',
     name: 'Prompt',
     hint: 'Set the scene with a little context',
-    color: '#a89dc9',
+    color: 'var(--color-a89dc9)',
   },
   {
     kind: 'agent',
     icon: 'bot',
     name: 'Agent',
     hint: 'Let a teammate take the next step',
-    color: '#b89ed8',
+    color: 'var(--color-b89ed8)',
   },
   {
     kind: 'model',
     icon: 'sparkles',
     name: 'Model',
     hint: 'Generate a reply without tools',
-    color: '#89aac6',
+    color: 'var(--color-89aac6)',
   },
   {
     kind: 'condition',
     icon: 'branch',
     name: 'Condition',
     hint: 'Choose a path based on the result',
-    color: '#c39380',
+    color: 'var(--color-c39380)',
   },
   {
     kind: 'approval',
     icon: 'shield',
     name: 'Approval',
     hint: 'Pause for a human perspective',
-    color: '#b3a078',
+    color: 'var(--color-b3a078)',
   },
-  { kind: 'output', icon: 'send', name: 'Output', hint: 'Bring it all together', color: '#8cb49c' },
+  {
+    kind: 'output',
+    icon: 'send',
+    name: 'Output',
+    hint: 'Bring it all together',
+    color: 'var(--color-8cb49c)',
+  },
   {
     kind: 'note',
     icon: 'edit',
     name: 'Note',
     hint: 'Leave a thought on the canvas',
-    color: '#b5a46d',
+    color: 'var(--color-b5a46d)',
   },
 ];
 const clone = <T,>(v: T): T => JSON.parse(JSON.stringify(v));
@@ -389,7 +395,7 @@ export default function Workflows() {
       <header class="workflow-header">
         <div>
           <span class="workflow-icon">
-            <Icon name="workflow" size={18} />
+            <Icon name="workflow" size="var(--size-18px)" />
           </span>
           <select
             aria-label="Open workflow"
@@ -442,7 +448,7 @@ export default function Workflows() {
             }
           />
           <button class="subtle small" onClick={() => setShowRuns(!showRuns())}>
-            <Icon name="usage" size={12} />
+            <Icon name="usage" size="var(--size-12px)" />
             Runs {runs().length}
           </button>
           <Show
@@ -462,13 +468,13 @@ export default function Workflows() {
                   } catch {}
                 }}
               >
-                <Icon name="play" size={13} />
+                <Icon name="play" size="var(--size-13px)" />
                 Run workflow
               </button>
             }
           >
             <button class="subtle" onClick={() => void act('workflow.stop', { id: run()!.id })}>
-              <Icon name="stop" size={12} />
+              <Icon name="stop" size="var(--size-12px)" />
               Stop run
             </button>
           </Show>
@@ -573,7 +579,7 @@ export default function Workflows() {
                         <div class={`template-diagram diagram-${i()}`}>
                           <Show
                             when={title !== 'Blank canvas'}
-                            fallback={<Icon name="plus" size={20} />}
+                            fallback={<Icon name="plus" size="var(--size-20px)" />}
                           >
                             <span />
                             <i />
@@ -611,17 +617,17 @@ export default function Workflows() {
             </div>
             <Show when={!graph().nodes.length}>
               <div class="canvas-empty">
-                <Icon name="workflow" size={33} />
+                <Icon name="workflow" size="var(--size-33px)" />
                 <h2>Every good flow starts somewhere.</h2>
                 <p>Add a node, connect a few steps, and make it yours.</p>
                 <div>
                   <button class="primary" onClick={() => setAdd(true)}>
-                    <Icon name="plus" size={14} />
+                    <Icon name="plus" size="var(--size-14px)" />
                     Add your first node
                   </button>
                   <button class="subtle" onClick={template}>
                     Use a starter flow
-                    <Icon name="sparkles" size={14} />
+                    <Icon name="sparkles" size="var(--size-14px)" />
                   </button>
                 </div>
               </div>
@@ -641,7 +647,7 @@ export default function Workflows() {
                     markerHeight="5"
                     orient="auto-start-reverse"
                   >
-                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#88729b" />
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-88729b)" />
                   </marker>
                 </defs>
                 <For each={graph().edges}>
@@ -732,7 +738,7 @@ export default function Workflows() {
                       </Show>
                       <header>
                         <span>
-                          <Icon name={kind.icon} size={15} />
+                          <Icon name={kind.icon} size="var(--size-15px)" />
                         </span>
                         <input
                           aria-label="Step name"
@@ -742,10 +748,10 @@ export default function Workflows() {
                           onInput={(e) => updateNode(node.id, { name: e.currentTarget.value })}
                         />
                         <Show when={node.locked}>
-                          <Icon name="lock" size={11} />
+                          <Icon name="lock" size="var(--size-11px)" />
                         </Show>
                         <Show when={status()?.status === 'done'}>
-                          <Icon name="check" size={13} />
+                          <Icon name="check" size="var(--size-13px)" />
                         </Show>
                       </header>
                       <div class="node-kind">
@@ -806,11 +812,11 @@ export default function Workflows() {
                           <div class="condition-branches">
                             <span>
                               Yes
-                              <Icon name="check" size={11} />
+                              <Icon name="check" size="var(--size-11px)" />
                             </span>
                             <span>
                               No
-                              <Icon name="close" size={11} />
+                              <Icon name="close" size="var(--size-11px)" />
                             </span>
                           </div>
                         </Show>
@@ -886,7 +892,7 @@ export default function Workflows() {
               <IconButton icon="redo" label="Redo" disabled={!redo().length} onClick={redoGraph} />
               <span />
               <button class="add-node-button" onClick={() => setAdd(!add())}>
-                <Icon name="plus" size={15} />
+                <Icon name="plus" size="var(--size-15px)" />
                 Add node
               </button>
             </div>
@@ -897,13 +903,13 @@ export default function Workflows() {
                   {(k) => (
                     <button onClick={() => addNode(k.kind)}>
                       <span style={{ color: k.color }}>
-                        <Icon name={k.icon} size={17} />
+                        <Icon name={k.icon} size="var(--size-17px)" />
                       </span>
                       <span>
                         <strong>{k.name}</strong>
                         <small>{k.hint}</small>
                       </span>
-                      <Icon name="plus" size={12} />
+                      <Icon name="plus" size="var(--size-12px)" />
                     </button>
                   )}
                 </For>
@@ -1074,7 +1080,7 @@ function RunCard(props: { run: WorkflowRun }) {
                       ? 'close'
                       : 'clock'
               }
-              size={13}
+              size="var(--size-13px)"
             />
             <span>
               {props.run.graph.nodes.find((n) => n.id === step.nodeId)?.name}
@@ -1092,7 +1098,7 @@ function RunCard(props: { run: WorkflowRun }) {
                   }
                   aria-label="Approve workflow step"
                 >
-                  <Icon name="check" size={13} />
+                  <Icon name="check" size="var(--size-13px)" />
                 </button>
                 <button
                   onClick={() =>
@@ -1104,7 +1110,7 @@ function RunCard(props: { run: WorkflowRun }) {
                   }
                   aria-label="Reject workflow step"
                 >
-                  <Icon name="close" size={13} />
+                  <Icon name="close" size="var(--size-13px)" />
                 </button>
               </div>
             </Show>

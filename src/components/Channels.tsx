@@ -52,7 +52,7 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
         </Field>
         <Field label="Add agents">
           <label class="page-search">
-            <Icon name="search" size={16} />
+            <Icon name="search" size="var(--size-16px)" />
             <input
               aria-label="Search channel agents"
               placeholder="Search agents"
@@ -79,7 +79,7 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
                       if (!next.includes(lead())) setLead(next[0] || '');
                     }}
                   />
-                  <Avatar hue={a.hue} shape={a.shape} size={22} />
+                  <Avatar hue={a.hue} shape={a.shape} size="var(--size-22px)" />
                   <span>
                     {a.name}
                     <small>{a.title}</small>
@@ -106,7 +106,7 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
           </button>
           <button class="primary" disabled={busy() || !ids().length || !lead()}>
             Create channel
-            <Icon name="hash" size={14} />
+            <Icon name="hash" size="var(--size-14px)" />
           </button>
         </footer>
       </form>
@@ -184,12 +184,12 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
           onInput={(e) => setTask(e.currentTarget.value)}
         />
         <button disabled={!task().trim() || !assignee() || sending()} aria-label="Start thread">
-          <Icon name="up" size={18} />
+          <Icon name="up" size="var(--size-18px)" />
         </button>
       </form>
       <div class="list-toolbar">
         <label class="page-search">
-          <Icon name="search" size={15} />
+          <Icon name="search" size="var(--size-15px)" />
           <input
             placeholder="Search threads"
             value={query()}
@@ -220,7 +220,7 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
             {(t) => (
               <div>
                 <span class="list-icon">
-                  <Icon name="branch" size={19} />
+                  <Icon name="branch" size="var(--size-19px)" />
                 </span>
                 <button class="record-title" onClick={() => props.onOpen(t.agentId, t.id)}>
                   <strong>{t.name}</strong>

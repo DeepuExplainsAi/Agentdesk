@@ -1,3 +1,4 @@
+import { paletteColor } from '../theme';
 import { createSignal, For, Show, Switch, Match } from 'solid-js';
 import { act, snapshot, notify, command } from '../api';
 import Icon, { type IconName } from './Icon';
@@ -98,7 +99,7 @@ export default function Settings(props: {
         <nav aria-label="Settings sections">
           <h2 class="settings-nav-title">{local() ? '🟠 Local' : 'Your settings'}</h2>
           <label class="settings-search">
-            <Icon name="search" size={13} />
+            <Icon name="search" size="var(--size-13px)" />
             <input
               placeholder="Search settings…"
               aria-label="Search settings"
@@ -126,7 +127,7 @@ export default function Settings(props: {
                 >
                   {(s) => (
                     <button classList={{ active: tab() === s.name }} onClick={() => setTab(s.name)}>
-                      <Icon name={s.icon} size={14} />
+                      <Icon name={s.icon} size="var(--size-14px)" />
                       {s.name}
                     </button>
                   )}
@@ -142,9 +143,9 @@ export default function Settings(props: {
               setQuery('');
             }}
           >
-            <Icon name={local() ? 'users' : 'monitor'} size={14} />
+            <Icon name={local() ? 'users' : 'monitor'} size="var(--size-14px)" />
             {local() ? 'Your settings' : 'Local server settings'}
-            <Icon name="right" size={12} />
+            <Icon name="right" size="var(--size-12px)" />
           </button>
         </nav>
         <div class="settings-content">
@@ -274,12 +275,12 @@ export default function Settings(props: {
                         if (data) downloadJSON('agentdesk-workspace.json', data);
                       }}
                     >
-                      <Icon name="download" size={12} />
+                      <Icon name="download" size="var(--size-12px)" />
                       Export JSON
                     </button>
                   </div>
                   <div class="notice">
-                    <Icon name="shield" size={16} />
+                    <Icon name="shield" size="var(--size-16px)" />
                     Your data lives in a private folder on the host running AgentDesk. Back up this
                     folder to preserve encrypted secrets.
                   </div>
@@ -370,14 +371,21 @@ export default function Settings(props: {
                     </span>
                     <div class="accent-swatches">
                       <For
-                        each={['#7771f6', '#b28dcf', '#709f96', '#b79868', '#bb8396', '#7293ba']}
+                        each={[
+                          'var(--color-7771f6)',
+                          'var(--color-b28dcf)',
+                          'var(--color-709f96)',
+                          'var(--color-b79868)',
+                          'var(--color-bb8396)',
+                          'var(--color-7293ba)',
+                        ]}
                       >
                         {(c) => (
                           <button
                             aria-label={`Use accent ${c}`}
-                            aria-pressed={settings()?.accent === c}
+                            aria-pressed={settings()?.accent === paletteColor(c)}
                             style={{ background: c }}
-                            onClick={() => save({ accent: c })}
+                            onClick={() => save({ accent: paletteColor(c) })}
                           />
                         )}
                       </For>
@@ -563,7 +571,7 @@ export default function Settings(props: {
                     </span>
                     <div class="button-pair">
                       <button class="subtle small" onClick={listen}>
-                        <Icon name="volume" size={12} />
+                        <Icon name="volume" size="var(--size-12px)" />
                         Listen
                       </button>
                       <button class="subtle small" onClick={() => window.speechSynthesis?.cancel()}>
@@ -572,7 +580,7 @@ export default function Settings(props: {
                     </div>
                   </div>
                   <div class="notice">
-                    <Icon name="circle" size={14} />
+                    <Icon name="circle" size="var(--size-14px)" />
                     Some system voices use online services. Browser speech isn’t guaranteed offline.
                     Live voice and voice profiles are coming soon.
                   </div>
@@ -636,7 +644,7 @@ export default function Settings(props: {
                   />
                 </Field>
                 <div class="notice">
-                  <Icon name="shield" size={16} />
+                  <Icon name="shield" size="var(--size-16px)" />
                   This is a local profile, not a cloud account. Sign-in, account sessions, and
                   cross-device sync are coming soon.
                 </div>

@@ -29,7 +29,7 @@ export function Memories() {
             snapshot()?.agents.length ? setEditor(null) : notify('Create an agent first.')
           }
         >
-          <Icon name="plus" size={14} />
+          <Icon name="plus" size="var(--size-14px)" />
           Add memory
         </button>
       </div>
@@ -47,7 +47,7 @@ export function Memories() {
       </div>
       <div class="list-toolbar">
         <label class="page-search">
-          <Icon name="search" size={15} />
+          <Icon name="search" size="var(--size-15px)" />
           <input
             placeholder="Search memories"
             value={query()}
@@ -106,7 +106,7 @@ export function Memories() {
                         </div>
                         <p>{m.text}</p>
                         <footer>
-                          <Avatar hue={a()?.hue} shape={a()?.shape} size={21} />
+                          <Avatar hue={a()?.hue} shape={a()?.shape} size="var(--size-21px)" />
                           <span>{a()?.name}</span>
                           <small>Added manually</small>
                         </footer>
@@ -121,7 +121,7 @@ export function Memories() {
         <Show when={agent()}>
           <button
             class="danger text-button"
-            style={{ 'margin-top': '25px' }}
+            style={{ 'margin-top': 'var(--size-25px)' }}
             onClick={() => setClear(true)}
           >
             Clear all memories for this agent
@@ -246,7 +246,7 @@ export function Library() {
     <div class="library-workspace">
       <nav class="library-nav" aria-label="Library sections">
         <label class="page-search">
-          <Icon name="search" size={14} />
+          <Icon name="search" size="var(--size-14px)" />
           <input
             aria-label="Search library"
             placeholder="Search library"
@@ -255,7 +255,7 @@ export function Library() {
           />
         </label>
         <button classList={{ active: tab() === 'Files' }} onClick={() => setTab('Files')}>
-          <Icon name="folder" size={14} />
+          <Icon name="folder" size="var(--size-14px)" />
           All files
         </button>
         <button
@@ -264,7 +264,7 @@ export function Library() {
             notify('Coming soon · Recent file filtering.');
           }}
         >
-          <Icon name="clock" size={14} />
+          <Icon name="clock" size="var(--size-14px)" />
           Recent
         </button>
         <button
@@ -273,16 +273,16 @@ export function Library() {
             notify('Coming soon · File-folder filters.');
           }}
         >
-          <Icon name="folder" size={14} />
+          <Icon name="folder" size="var(--size-14px)" />
           Not in a folder
         </button>
         <h3>Libraries</h3>
         <button onClick={() => setTab('Skills')}>
-          <Icon name="sparkles" size={14} />
+          <Icon name="sparkles" size="var(--size-14px)" />
           Skills
         </button>
         <button onClick={() => setTab('MCP servers')}>
-          <Icon name="link" size={14} />
+          <Icon name="link" size="var(--size-14px)" />
           MCP servers
         </button>
         <For each={snapshot()?.agents}>
@@ -293,7 +293,7 @@ export function Library() {
                 notify('Coming soon · Per-agent library view.');
               }}
             >
-              <Avatar hue={a.hue} shape={a.shape} size={18} />
+              <Avatar hue={a.hue} shape={a.shape} size="var(--size-18px)" />
               {a.name}
             </button>
           )}
@@ -307,7 +307,7 @@ export function Library() {
           </div>
           <Show when={tab() === 'Skills'}>
             <button class="primary" onClick={() => setEditor(null)}>
-              <Icon name="plus" size={14} />
+              <Icon name="plus" size="var(--size-14px)" />
               Create skill
             </button>
           </Show>
@@ -323,7 +323,7 @@ export function Library() {
             </For>
           </div>
           <label class="page-search">
-            <Icon name="search" size={14} />
+            <Icon name="search" size="var(--size-14px)" />
             <input
               placeholder="Search your library"
               value={query()}
@@ -342,7 +342,7 @@ export function Library() {
               >
                 <button class="subtle" onClick={() => setEditor(null)}>
                   Create your first skill
-                  <Icon name="plus" size={14} />
+                  <Icon name="plus" size="var(--size-14px)" />
                 </button>
               </Empty>
             }
@@ -353,7 +353,7 @@ export function Library() {
                   <div class="skill-card">
                     <header>
                       <span class="list-icon">
-                        <Icon name="file" size={19} />
+                        <Icon name="file" size="var(--size-19px)" />
                       </span>
                       <Badge>LOCAL · v{s.revision}</Badge>
                       <Toggle
@@ -370,7 +370,7 @@ export function Library() {
                       </span>
                       <button onClick={() => setEditor(s)}>
                         Edit skill
-                        <Icon name="arrow" size={12} />
+                        <Icon name="arrow" size="var(--size-12px)" />
                       </button>
                     </footer>
                   </div>
@@ -389,7 +389,7 @@ export function Library() {
               {(a) => (
                 <div>
                   <span class="list-icon">
-                    <Icon name="file" size={18} />
+                    <Icon name="file" size="var(--size-18px)" />
                   </span>
                   <span class="record-title">
                     <strong>{a.name}</strong>
@@ -397,7 +397,7 @@ export function Library() {
                   </span>
                   <a class="subtle small" href={a.content} download={a.name}>
                     Download
-                    <Icon name="download" size={12} />
+                    <Icon name="download" size="var(--size-12px)" />
                   </a>
                 </div>
               )}
@@ -422,7 +422,7 @@ export function Library() {
               onClick={() => notify('Coming soon · MCP configuration and connection testing.')}
             >
               Add MCP server
-              <Icon name="plus" size={14} />
+              <Icon name="plus" size="var(--size-14px)" />
             </button>
           </Empty>
         </Show>
@@ -503,7 +503,7 @@ function SkillForm(props: { skill?: Skill; onClose: () => void }) {
                       )
                     }
                   />
-                  <Avatar hue={a.hue} size={24} />
+                  <Avatar hue={a.hue} size="var(--size-24px)" />
                   {a.name}
                 </label>
               )}
@@ -551,13 +551,13 @@ export function Vault() {
           <p>A secure place for the details that should stay on this computer.</p>
         </div>
         <button class="primary" onClick={() => setEditor(null)}>
-          <Icon name="plus" size={14} />
+          <Icon name="plus" size="var(--size-14px)" />
           Add item
         </button>
       </div>
       <div class="vault-banner">
         <span>
-          <Icon name="shield" size={27} />
+          <Icon name="shield" size="var(--size-27px)" />
         </span>
         <div>
           <h3>Your secrets stay secret.</h3>
@@ -586,7 +586,7 @@ export function Vault() {
           </For>
         </div>
         <label class="page-search">
-          <Icon name="search" size={14} />
+          <Icon name="search" size="var(--size-14px)" />
           <input
             placeholder="Search vault"
             value={query()}
@@ -619,7 +619,7 @@ export function Vault() {
                             ? 'users'
                             : 'shield'
                     }
-                    size={18}
+                    size="var(--size-18px)"
                   />
                 </span>
                 <button class="record-title" onClick={() => setEditor(v)}>
@@ -639,7 +639,7 @@ export function Vault() {
         </div>
       </Show>
       <div class="notice">
-        <Icon name="circle" size={14} />
+        <Icon name="circle" size="var(--size-14px)" />
         Web vault storage is available. Browser secret handoff and external password managers are
         coming soon.
       </div>
@@ -743,7 +743,7 @@ function VaultForm(props: { item?: VaultItem; onClose: () => void }) {
             Cancel
           </button>
           <button class="primary">
-            <Icon name="lock" size={14} />
+            <Icon name="lock" size="var(--size-14px)" />
             Save securely
           </button>
         </footer>
@@ -781,7 +781,7 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
           </button>
         </div>
         <label class="skills-search">
-          <Icon name="search" size={13} />
+          <Icon name="search" size="var(--size-13px)" />
           <input
             aria-label="Search skills"
             placeholder="Search skills"
@@ -793,7 +793,7 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
           {(s) => (
             <div class="skill-list-row">
               <span class="skill-list-icon">
-                <Icon name="file" size={18} />
+                <Icon name="file" size="var(--size-18px)" />
               </span>
               <button onClick={() => setEditor(s)}>
                 <strong>{s.name}</strong>
