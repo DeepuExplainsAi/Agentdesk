@@ -1,0 +1,29 @@
+import { CronExpressionParser } from 'cron-parser';import type {Core} from './core';import {uid} from './core';import type {Routine} from '../shared/types';
+export function nextOccurrence(r:Pick<Routine,'kind'|'time'|'cron'|'timezone'>&{startAt?:number},after=Date.now()):number{
+ try{new Intl.DateTimeFormat('en',{timeZone:r.timezone});}catch{throw new Error('Choose a valid IANA timezone');}
+ if(r.kind==='once'){if(!r.startAt||r.startAt<=after)throw new Error('Choose a future date for a one-time routine');return r.startAt;}
+ const [hour,minute]=r.time.split(':').map(Number);const date=new Date(r.startAt||after);
+ const parts=new Intl.DateTimeFormat('en-US',{timeZone:r.timezone,weekday:'short',day:'numeric',month:'numeric'}).formatToParts(date);const part=(type:string)=>parts.find(p=>p.type===type)?.value||'1';const weekday=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(part('weekday'));
+ const expressions:Record<string,string>={hourly:`${minute} * * * *`,daily:`${minute} ${hour} * * *`,weekly:`${minute} ${hour} * * ${weekday}`,monthly:`${minute} ${hour} ${part('day')} * *`,yearly:`${minute} ${hour} ${part('day')} ${part('month')} *`,cron:r.cron};
+ try{return CronExpressionParser.parse(expressions[r.kind],{currentDate:after,tz:r.timezone}).next().getTime();}catch{throw new Error('This cron schedule is invalid or has no upcoming run');}
+}
+export class Routines {
+ timer:ReturnType<typeof setInterval>;
+ constructor(readonly core:Core){
+  core.handlers.set('routine.save',input=>{core.require('agents',input.agentId);const old=input.id?core.require<Routine>('routines',input.id):undefined;const nextRun=nextOccurrence(input);return core.store.put('routines',{...old,...input,id:old?.id||uid('routine'),createdAt:old?.createdAt||Date.now(),nextRun});});
+  core.handlers.set('routine.toggle',({id,enabled})=>{const r=core.require<Routine>('routines',id);return core.store.put('routines',{...r,enabled,nextRun:enabled?nextOccurrence(r):r.nextRun});});
+  core.handlers.set('routine.delete',({id})=>{core.require('routines',id);core.store.remove('routines',id);return {ok:true};});
+  core.handlers.set('routine.run',({id,requestId})=>{const r=core.require<Routine>('routines',id);const d=core.enqueue({agentId:r.agentId,text:r.prompt,clientMessageId:requestId,sender:'routine'});core.store.put('routines',{...r,lastRun:Date.now()});return d;});
+  this.timer=setInterval(()=>this.tick(),10000);this.timer.unref();
+ }
+ tick(now=Date.now()){
+  for(const candidate of this.core.store.all<Routine>('routines')){
+   if(!candidate.enabled||candidate.nextRun>now)continue;const r=this.core.store.get<Routine>('routines',candidate.id);if(!r?.enabled)continue;
+   try{this.core.store.transaction(()=>{this.core.store.put('routines',{...r,enabled:r.kind!=='once',nextRun:r.kind==='once'?r.nextRun:nextOccurrence(r,now),lastRun:now});
+     this.core.enqueue({agentId:r.agentId,text:r.prompt,clientMessageId:`${r.id}-${r.nextRun}`,sender:'routine'});
+   });this.core.changed();}
+   catch{this.core.store.put('routines',{...r,enabled:false});this.core.changed();}
+  }
+ }
+ close(){clearInterval(this.timer);}
+}

@@ -3,6 +3,7 @@ import { mkdirSync, chmodSync } from 'node:fs';
 import { join } from 'node:path';
 export class Store {
  db:DatabaseSync;
+ private depth=0;
  constructor(readonly dir:string){
   mkdirSync(dir,{recursive:true,mode:0o700});chmodSync(dir,0o700);
   this.db=new DatabaseSync(join(dir,'agentdesk.db'));
@@ -16,7 +17,7 @@ export class Store {
    CREATE INDEX deliveries_queue ON deliveries(agent_id,status,queue_order,created_at,id);`);
  }
  migrate(version:number,sql:string){if(this.db.prepare('SELECT version FROM migrations WHERE version=?').get(version))return;this.transaction(()=>{this.db.exec(sql);this.db.prepare('INSERT INTO migrations VALUES(?,?)').run(version,Date.now());});}
- transaction<T>(fn:()=>T):T {this.db.exec('BEGIN IMMEDIATE');try{const out=fn();this.db.exec('COMMIT');return out;}catch(e){this.db.exec('ROLLBACK');throw e;}}
+ transaction<T>(fn:()=>T):T {const nested=this.depth>0;const point=`tx_${this.depth}`;this.db.exec(nested?`SAVEPOINT ${point}`:'BEGIN IMMEDIATE');this.depth++;try{const out=fn();this.db.exec(nested?`RELEASE SAVEPOINT ${point}`:'COMMIT');return out;}catch(e){this.db.exec(nested?`ROLLBACK TO SAVEPOINT ${point}`:'ROLLBACK');if(nested)this.db.exec(`RELEASE SAVEPOINT ${point}`);throw e;}finally{this.depth--;}}
  all<T>(collection:string):T[]{return this.db.prepare('SELECT data FROM documents WHERE collection=? ORDER BY rowid').all(collection).map(r=>JSON.parse(r.data as string));}
  get<T>(collection:string,id:string):T|undefined {const r=this.db.prepare('SELECT data FROM documents WHERE collection=? AND id=?').get(collection,id);return r?JSON.parse(r.data as string):undefined;}
  put<T extends {id:string}>(collection:string,value:T):T {this.db.prepare('INSERT INTO documents VALUES(?,?,?) ON CONFLICT(collection,id) DO UPDATE SET data=excluded.data').run(collection,value.id,JSON.stringify(value));return value;}

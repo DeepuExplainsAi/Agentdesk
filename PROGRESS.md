@@ -10,7 +10,7 @@ Web-first implementation in the prescribed order. Percentages describe the **web
 | 3 | Provider runner | Complete (demo subprocess) | 90% |
 | 6 | Providers | Complete (compatible HTTP slice) | 65% |
 | 7 | Channels / threads | Complete (lead/mention routing) | 75% |
-| 8 | Routines | Pending | 0% |
+| 8 | Routines | Complete (server timer) | 90% |
 | 10 | Memories / skills / vault | Pending | 0% |
 | 5 | CLI / MCP | Pending | 0% |
 | 9 | Browser | Pending | 0% |
@@ -30,4 +30,6 @@ Phase 6 validation: 14 tests pass, including real HTTP/SSE fixture and encryptio
 
 Phase 7 validation: 17 tests pass; production build passes.
 
-Next: phase 8 scheduled routines.
+Phase 8 validation: 19 tests pass; production build passes; timezone calculations and exactly-once one-shot delivery tested.
+
+Next: phase 10 memories, skills, vault.
