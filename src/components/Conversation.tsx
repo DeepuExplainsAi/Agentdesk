@@ -34,7 +34,6 @@ export default function Conversation(props: {
     ) || [];
   const [addMenu, setAddMenu] = createSignal(false);
   const [mention, setMention] = createSignal(false);
-  const [panelMenu, setPanelMenu] = createSignal(false);
   const [modelMenu, setModelMenu] = createSignal(false);
   const [modelSearch, setModelSearch] = createSignal('');
   let scroll!: HTMLDivElement;
@@ -215,37 +214,6 @@ export default function Conversation(props: {
                   )}
                 </For>
               </>
-            )}
-          </For>
-        </div>
-      </Show>
-      <Show when={panelMenu()}>
-        <div class="dropdown panel-launcher">
-          <For each={['Browser', 'Files', 'Threads', 'Terminal', 'Agent settings']}>
-            {(name) => (
-              <button
-                onClick={() => {
-                  setPanelMenu(false);
-                  if (name === 'Agent settings') props.onEdit();
-                  else props.onPanel(name);
-                }}
-              >
-                <Icon
-                  name={
-                    name === 'Browser'
-                      ? 'globe'
-                      : name === 'Files'
-                        ? 'folder'
-                        : name === 'Threads'
-                          ? 'branch'
-                          : name === 'Terminal'
-                            ? 'terminal'
-                            : 'settings'
-                  }
-                  size={14}
-                />
-                Open {name}
-              </button>
             )}
           </For>
         </div>

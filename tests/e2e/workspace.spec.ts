@@ -306,3 +306,40 @@ test('parity regressions: drafts survive refresh, settings trap focus and inline
   await page.keyboard.press('Escape');
   await expect(settings).toHaveCount(0);
 });
+
+test('round two boundaries: original avatars, real local activity and no hosted checkout', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByText('Your agents, in Chrome', { exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Add to Chrome' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Open Ava', exact: true }).click();
+  await page.locator('.agent-title').click();
+  await page.getByRole('button', { name: 'Change avatar', exact: true }).click();
+  await expect(page.getByRole('button', { name: /^Avatar shape \d+$/ })).toHaveCount(12);
+  await page.getByRole('button', { name: 'Avatar shape 12', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Avatar shape 12', exact: true })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.getByRole('button', { name: 'Workspace settings', exact: true }).click();
+  const menu = page.locator('.server-menu');
+  await expect(menu).toContainText('Unavailable');
+  await menu.getByRole('button', { name: 'Server settings', exact: true }).click();
+  await expect(page.locator('.settings-nav-title')).toContainText('Local');
+  await expect(page.getByRole('button', { name: 'Your settings', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await expect(page.locator('.settings-nav-title')).toHaveText('Your settings');
+  await page.getByRole('button', { name: 'Profile', exact: true }).click();
+  await expect(page.getByText('Local message records only', { exact: false })).toBeVisible();
+  await expect(page.locator('.profile-stats')).toContainText('Token metering coming soon');
+  await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
+  await page.getByRole('button', { name: 'Workspace settings', exact: true }).click();
+  await menu.getByRole('button', { name: 'Add a server', exact: true }).click();
+  await page.getByRole('button', { name: 'Add a server · Coming soon', exact: true }).click();
+  await expect(
+    page.getByRole('button', { name: 'Create a server · Coming soon', exact: true }),
+  ).toBeDisabled();
+  await expect(page.getByRole('dialog')).toContainText('No payment will be requested');
+});
