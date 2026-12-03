@@ -153,5 +153,50 @@
     "section": "sidebar",
     "screen": "unread",
     "file": "artifacts/parity-round2/sidebar-unread.png"
+  },
+  {
+    "section": "editor",
+    "screen": "create",
+    "file": "artifacts/parity-round2/editor-create.png"
+  },
+  {
+    "section": "editor",
+    "screen": "filled",
+    "file": "artifacts/parity-round2/editor-filled.png"
+  },
+  {
+    "section": "editor",
+    "screen": "created",
+    "file": "artifacts/parity-round2/editor-created.png"
+  },
+  {
+    "section": "editor",
+    "screen": "settings",
+    "file": "artifacts/parity-round2/editor-settings.png"
+  },
+  {
+    "section": "editor",
+    "screen": "twelve-avatars",
+    "file": "artifacts/parity-round2/editor-twelve-avatars.png"
+  },
+  {
+    "section": "editor",
+    "screen": "settings-lower",
+    "file": "artifacts/parity-round2/editor-settings-lower.png"
+  },
+  {
+    "section": "editor",
+    "screen": "skills",
+    "file": "artifacts/parity-round2/editor-skills.png"
+  },
+  {
+    "section": "editor",
+    "screen": "skills-local",
+    "file": "artifacts/parity-round2/editor-skills-local.png"
+  },
+  {
+    "section": "editor",
+    "screen": "skills-enabled",
+    "file": "artifacts/parity-round2/editor-skills-enabled.png"
   }
 ]

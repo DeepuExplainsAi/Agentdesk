@@ -4,7 +4,7 @@ import { act, snapshot, notify } from '../api';
 import Avatar from './Avatar';
 import Icon from './Icon';
 import { Field } from './UI';
-const colors = [260, 0, 24, 45, 85, 150, 173, 195, 215, 235, 275, 305, 330, 350, 28, 48, 210];
+const colors = [260, 0, 24, 45, 85, 150, 173, 195, 215, 235, 275, 305, 330, 350, 28, 48, 210, 0];
 export default function AgentEditor(props: {
   agent?: Agent;
   onClose: () => void;
@@ -192,7 +192,7 @@ export default function AgentEditor(props: {
           </select>
         </label>
         <Show when={editing}>
-          <For each={['Backup models', 'Chat color', 'Reply format']}>
+          <For each={['Backup models', 'Chat color', 'Compact replies', 'Reply format']}>
             {(label) => (
               <button
                 type="button"
@@ -237,16 +237,41 @@ export default function AgentEditor(props: {
             ]}
           >
             {(label) => (
-              <button
-                type="button"
-                class="editor-link"
-                onClick={() =>
-                  props.onPanel ? props.onPanel(label) : notify(`Coming soon · ${label}`)
-                }
-              >
-                {label}
-                <Icon name="right" size={12} />
-              </button>
+              <>
+                <Show when={label === 'Routines' || label === 'Permissions'}>
+                  <h3 class="editor-group-label">{label === 'Routines' ? 'Does' : 'Rules'}</h3>
+                </Show>
+                <button
+                  type="button"
+                  class="editor-link"
+                  onClick={() =>
+                    props.onPanel ? props.onPanel(label) : notify(`Coming soon · ${label}`)
+                  }
+                >
+                  <span class="editor-link-name">
+                    <Icon
+                      name={
+                        label === 'Skills'
+                          ? 'market'
+                          : label === 'Files' || label === 'Folders'
+                            ? 'folder'
+                            : label === 'Routines'
+                              ? 'calendar'
+                              : label === 'Usage'
+                                ? 'usage'
+                                : label === 'Advanced'
+                                  ? 'sliders'
+                                  : label === 'Permissions'
+                                    ? 'shield'
+                                    : 'file'
+                      }
+                      size={15}
+                    />
+                    {label}
+                  </span>
+                  <Icon name="right" size={12} />
+                </button>
+              </>
             )}
           </For>
         </Show>

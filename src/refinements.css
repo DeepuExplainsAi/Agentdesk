@@ -556,3 +556,131 @@
 .member-picker .avatar {
   flex-shrink: 0;
 }
+/* Create/edit section: full-size form rhythm and original 12-face chooser. */
+.creating-agent > form {
+  width: 420px;
+  max-width: calc(100% - 40px);
+}
+.creating-agent .shape-picker {
+  justify-content: space-between;
+  gap: 0;
+}
+.creating-agent .shape-picker button {
+  width: 32px;
+  min-width: 32px;
+  height: 34px;
+}
+.creating-agent .field > label,
+.editing-agent .field > label {
+  font-size: 13px;
+}
+.agent-editor input,
+.agent-editor textarea {
+  font-size: 14px;
+}
+.creating-agent .field input {
+  height: 34px;
+}
+.creating-agent textarea {
+  min-height: 66px;
+}
+.creating-agent .editor-model {
+  min-height: 44px;
+  font-size: 13px;
+}
+.creating-agent footer .primary {
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 9px 20px;
+}
+.agent-suggestions {
+  padding: 0 22px 24px;
+}
+.agent-suggestions > span {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.agent-suggestions > div {
+  gap: 12px;
+}
+.agent-suggestions button {
+  border: 1px solid #242424;
+  border-radius: 16px;
+  padding: 15px !important;
+  min-height: 110px;
+}
+.agent-suggestions strong {
+  font-size: 14px;
+}
+.agent-suggestions small {
+  font-size: 13px;
+}
+.editing-agent {
+  width: 360px;
+  min-width: 360px;
+  flex-basis: 360px;
+}
+.editing-agent > form {
+  padding: 22px 14px;
+}
+.editing-agent .avatar-editor {
+  margin-bottom: 24px;
+}
+.editing-agent .field {
+  margin-bottom: 16px;
+}
+.editing-agent .field input {
+  height: 38px;
+  background: #171717;
+  border: 1px solid #262626;
+  border-radius: 9px;
+}
+.editing-agent textarea {
+  min-height: 72px;
+  background: #171717;
+  border: 1px solid #262626;
+  border-radius: 9px;
+}
+.editing-agent .editor-model,
+.editing-agent .editor-link {
+  min-height: 42px;
+  font-size: 13px;
+  border-radius: 8px;
+  background: #222;
+  border: 1px solid #292929;
+  padding: 10px 12px;
+  margin: 0 0 3px;
+}
+.editor-link-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.editing-agent .editor-group-label {
+  font-size: 12px;
+  font-weight: 400;
+  color: #999;
+  margin: 18px 4px 8px;
+}
+.side-panel {
+  width: 360px;
+  min-width: 360px;
+}
+@media (max-width: 850px) {
+  .editing-agent {
+    width: 310px;
+    min-width: 310px;
+    flex-basis: 310px;
+  }
+  .agent-suggestions > div {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .creating-agent .shape-picker button {
+    width: 27px;
+    min-width: 27px;
+  }
+  .side-panel {
+    width: 310px;
+    min-width: 310px;
+  }
+}
