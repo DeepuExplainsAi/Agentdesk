@@ -35,7 +35,7 @@ export class Core {
  async execute(command:string,raw:unknown={}):Promise<any>{
   const schema=commandSchemas[command as CommandName];if(!schema)throw new Error('Unknown command');
   const input:any=schema.parse(raw);let result:unknown;
-  const handler=this.handlers.get(command);if(handler){const out=await handler(input);this.changed();return out;}
+  const handler=this.handlers.get(command);if(handler){const out=await handler(input);if(!['browser.view','browser.snapshot','provider.probe','workflow.versions','workspace.export'].includes(command))this.changed();return out;}
   switch(command){
    case 'workspace.snapshot':return this.snapshot();
    case 'workspace.demo':{
