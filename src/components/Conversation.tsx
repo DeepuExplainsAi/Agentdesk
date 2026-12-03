@@ -46,7 +46,6 @@ export default function Conversation(props: {
       snapshot()?.messages.filter(
         (m) =>
           m.conversationId === cid() &&
-          (!pinned() || m.pinned) &&
           (!query() || m.text.toLowerCase().includes(query().toLowerCase())),
       ) || [],
   );
@@ -185,6 +184,58 @@ export default function Conversation(props: {
           />
         </div>
       </header>
+      <Show when={pinned()}>
+        <section class="pinned-popover" role="region" aria-label="Pinned messages">
+          <header>
+            Pinned messages
+            <IconButton
+              icon="close"
+              label="Close pinned messages"
+              onClick={() => setPinned(false)}
+            />
+          </header>
+          <For
+            each={snapshot()?.messages.filter((m) => m.conversationId === cid() && m.pinned)}
+            fallback={
+              <div class="pins-empty">
+                <Icon name="pin" size={20} />
+                <strong>No pinned messages</strong>
+                <p>
+                  Right-click a message and
+                  <br />
+                  select Pin to keep it here.
+                </p>
+              </div>
+            }
+          >
+            {(m) => (
+              <div class="pin-entry">
+                <button
+                  onClick={() => {
+                    setPinned(false);
+                    setQuery('');
+                    requestAnimationFrame(() =>
+                      document
+                        .getElementById('message-' + m.id)
+                        ?.scrollIntoView({ block: 'center', behavior: 'smooth' }),
+                    );
+                  }}
+                >
+                  <small>
+                    {time(m.createdAt)} · {m.role}
+                  </small>
+                  <span>{m.text.slice(0, 250)}</span>
+                </button>
+                <IconButton
+                  icon="pin"
+                  label="Unpin saved message"
+                  onClick={() => void act('message.pin', { id: m.id, pinned: false })}
+                />
+              </div>
+            )}
+          </For>
+        </section>
+      </Show>
       <Show when={modelMenu()}>
         <div class="dropdown conversation-model-menu">
           <input
@@ -330,7 +381,7 @@ export default function Conversation(props: {
           </div>
           <For each={messages()}>
             {(m) => (
-              <article class={`message ${m.role} ${m.status}`}>
+              <article id={`message-${m.id}`} class={`message ${m.role} ${m.status}`}>
                 <Show when={m.role !== 'user'}>
                   <Avatar
                     hue={snapshot()?.agents.find((a) => a.id === m.agentId)?.hue ?? props.agent.hue}
