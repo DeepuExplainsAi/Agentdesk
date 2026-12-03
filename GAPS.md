@@ -54,3 +54,4 @@ Every unavailable integration is labeled “Coming soon” in the UI. This file 
 ### Round 3 supported-web boundaries
 
 - Workflow Morning brief / Weekly report templates produce manual local drafts only. No timed news fetching, issue triggers, price scraping or picture generation is implied. Answer new issues, Price watch and Post with a picture remain Coming soon until external tool integrations exist.
+- Chat run details display persisted local delivery records only. Provider autonomous tool-call/task events, approval traces and timing spans are Coming soon; no synthetic 4/4 task list is inferred from plain text. File cards are actual local attachments with download links.

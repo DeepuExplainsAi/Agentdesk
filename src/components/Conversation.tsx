@@ -473,13 +473,62 @@ export default function Conversation(props: {
                     <For each={m.attachments}>
                       {(a) => (
                         <a class="attachment" href={a.content} download={a.name}>
-                          <Icon name="file" size={14} />
-                          {a.name}
+                          <span class="attachment-icon">
+                            <Icon name="file" size={20} />
+                          </span>
+                          <span class="attachment-name">{a.name}</span>
                           <small>{Math.ceil(a.size / 1024)} KB</small>
                         </a>
                       )}
                     </For>
                   </div>
+                  <Show when={m.deliveryId}>
+                    <details class="delivery-trace">
+                      <summary aria-label="Run details" role="button">
+                        <Icon name="sliders" size={12} />
+                        Run details ·{' '}
+                        {snapshot()?.deliveries.find((d) => d.id === m.deliveryId)?.status ||
+                          m.status}
+                      </summary>
+                      <div>
+                        <For each={snapshot()?.deliveries.filter((d) => d.id === m.deliveryId)}>
+                          {(d) => (
+                            <>
+                              <span>
+                                <Icon name="clock" size={12} />
+                                Queued {time(d.createdAt)}
+                              </span>
+                              <span>
+                                <Icon name="sparkles" size={12} />
+                                {d.provider || m.provider || 'Pending provider'} ·{' '}
+                                {d.model || m.model || 'Pending model'}
+                              </span>
+                              <span>
+                                <Icon
+                                  name={
+                                    d.status === 'error'
+                                      ? 'help'
+                                      : d.status === 'running'
+                                        ? 'circle'
+                                        : 'check'
+                                  }
+                                  size={12}
+                                />
+                                {d.status}
+                              </span>
+                              <Show when={d.error}>
+                                <p role="alert">{d.error}</p>
+                              </Show>
+                            </>
+                          )}
+                        </For>
+                        <small>
+                          Tool-call events · Coming soon. This turn does not expose an external tool
+                          trace.
+                        </small>
+                      </div>
+                    </details>
+                  </Show>
                   <div class="message-actions">
                     <IconButton
                       icon="more"
