@@ -1,3 +1,4 @@
+import { BillingPreview, InviteFriendsPreview } from './AccountPreviews';
 import { paletteColor } from '../theme';
 import { createSignal, For, Show, Switch, Match } from 'solid-js';
 import { act, snapshot, notify, command } from '../api';
@@ -189,7 +190,7 @@ export default function Settings(props: {
                 </>
               }
             >
-              <Match when={!local() && hasNativeLayout(tab())}>
+              <Match when={!local() && tab() !== 'Invite friends' && hasNativeLayout(tab())}>
                 <NativeSettings name={tab()} />
               </Match>
               <Match when={tab() === 'General' && !local()}>
@@ -649,55 +650,16 @@ export default function Settings(props: {
                   cross-device sync are coming soon.
                 </div>
               </Match>
+              <Match when={tab() === 'Invite friends' && !local()}>
+                <InviteFriendsPreview />
+              </Match>
               <Match when={tab() === 'Billing'}>
-                <h3 class="settings-section-label">License</h3>
-                <p class="settings-note">For work at a company. It does not include a server.</p>
-                <div class="billing-license">
-                  <div class="setting-row">
-                    <span>
-                      <strong>Personal use</strong>
-                      <small>Free for personal use.</small>
-                    </span>
-                    <Badge>Current</Badge>
-                  </div>
-                  <div class="setting-row">
-                    <span>
-                      <strong>Commercial license</strong>
-                      <small>Coming soon · No license service is connected.</small>
-                    </span>
-                    <button class="subtle small blue-action" onClick={soon}>
-                      Buy a license
-                    </button>
-                  </div>
-                </div>
-                <h3 class="settings-section-label space">Credits</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>0 credits</strong>
-                    <small>Billing preview only. No credit balance or purchases are active.</small>
-                  </span>
-                  <button
-                    class="subtle small blue-action"
-                    onClick={() => {
-                      props.onPage('Credits');
-                      props.onClose();
-                    }}
-                  >
-                    Buy credits
-                  </button>
-                </div>
-                <h3 class="settings-section-label space">Server credits</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>Local</strong>
-                    <small>This computer only · No paid server.</small>
-                  </span>
-                  <Badge>Preview</Badge>
-                </div>
-                <h3 class="settings-section-label space">Activity</h3>
-                <p class="settings-note">
-                  No billing activity. Payments, invoices and subscriptions are coming soon.
-                </p>
+                <BillingPreview
+                  onCredits={() => {
+                    props.onPage('Credits');
+                    props.onClose();
+                  }}
+                />
               </Match>
             </Switch>
           </Show>

@@ -2089,3 +2089,25 @@ kbd {
   --playground-49: #405c4a;
   --playground-50: 20px;
 }
+
+:root {
+  --r4-1: 22px 0 8px;
+  --r4-2: 1px solid #252525;
+  --r4-3: hidden;
+  --r4-4: center;
+  --r4-5: 14px 16px;
+  --r4-6: 1px solid #2a2a2a;
+  --r4-7: block;
+  --r4-8: inline-block;
+  --r4-9: nowrap;
+  --r4-10: 1px solid #242424;
+  --r4-11: 24px 0;
+  --r4-12: 8px 0 12px;
+  --r4-13: grid;
+  --r4-14: repeat(3, 1fr);
+  --r4-15: 202px;
+  --r4-16: 1px solid #292929;
+  --r4-17: 8px 0 4px;
+  --r4-18: -64px;
+  --r4-19: 60%;
+}
