@@ -34,7 +34,7 @@ export function Empty(props: {
   return (
     <div class="empty-state">
       <span class="empty-icon">
-        <Icon name={props.icon} size={25} />
+        <Icon name={props.icon} size="var(--size-25px)" />
       </span>
       <h2>{props.title}</h2>
       <p>{props.description}</p>

@@ -31,7 +31,7 @@ export function Usage() {
           <For each={snapshot()?.providers}>
             {(p) => (
               <div class="usage-provider">
-                <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size={14} />
+                <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size="var(--size-14px)" />
                 <span>{p.name}</span>
                 <small>No cost estimate</small>
               </div>
@@ -120,7 +120,7 @@ export function Usage() {
         </For>
       </div>
       <div class="notice">
-        <Icon name="circle" size={15} />
+        <Icon name="circle" size="var(--size-15px)" />
         Coming soon · Token counts, daily costs and model/skill billing. Only stored message and
         delivery counts are shown; no model charges are inferred. “Model” currently groups by
         provider, not individual model.
@@ -149,7 +149,7 @@ export function Credits() {
           </strong>
           <p>No purchases, transfers, or real balance in this local build.</p>
           <button class="primary" onClick={() => setCheckout(true)}>
-            <Icon name="plus" size={14} />
+            <Icon name="plus" size="var(--size-14px)" />
             Preview checkout
           </button>
         </div>
@@ -216,7 +216,7 @@ export function Credits() {
               }}
             >
               Done
-              <Icon name="check" size={14} />
+              <Icon name="check" size="var(--size-14px)" />
             </button>
           </footer>
         </Modal>

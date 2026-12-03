@@ -66,7 +66,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
               >
                 <Icon
                   name={t === 'Agents' ? 'bot' : t === 'Skills' ? 'sparkles' : 'market'}
-                  size={14}
+                  size="var(--size-14px)"
                 />
                 {t}
                 <span>
@@ -81,7 +81,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
           </For>
         </div>
         <label class="page-search">
-          <Icon name="search" size={14} />
+          <Icon name="search" size="var(--size-14px)" />
           <input
             placeholder="Search"
             value={query()}
@@ -98,7 +98,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                   <div class="featured-art">
                     <span class="art-orbit" />
                     <span class="art-star">✦</span>
-                    <Avatar hue={t.hue} shape={t.shape} size={95} />
+                    <Avatar hue={t.hue} shape={t.shape} size="var(--size-95px)" />
                     <span class="art-dot" />
                   </div>
                   <div class="featured-content">
@@ -107,7 +107,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                     <p>{t.title}</p>
                     <span>
                       Meet your teammate
-                      <Icon name="arrow" size={13} />
+                      <Icon name="arrow" size="var(--size-13px)" />
                     </span>
                   </div>
                 </button>
@@ -132,7 +132,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
             {(t) => (
               <div>
                 <button class="market-agent-hit" onClick={() => setDetail(t.id)}>
-                  <Avatar hue={t.hue} shape={t.shape} size={46} />
+                  <Avatar hue={t.hue} shape={t.shape} size="var(--size-46px)" />
                   <span>
                     <strong>
                       {t.name}
@@ -157,7 +157,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                   }}
                 >
                   {busy() === t.id ? 'Adding…' : installed(t.id) ? 'Open chat' : 'Add agent'}
-                  <Icon name={installed(t.id) ? 'arrow' : 'plus'} size={12} />
+                  <Icon name={installed(t.id) ? 'arrow' : 'plus'} size="var(--size-12px)" />
                 </button>
               </div>
             )}
@@ -173,7 +173,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
       </Show>
       <Show when={tab() === 'Skills'}>
         <div class="market-skills-intro">
-          <Icon name="sparkles" size={24} />
+          <Icon name="sparkles" size="var(--size-24px)" />
           <h2>A little know-how. A lot more capable.</h2>
           <p>Original, reusable instructions. Add a skill to a teammate and make it their own.</p>
         </div>
@@ -187,7 +187,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
               <div class="skill-card">
                 <header>
                   <span class="list-icon">
-                    <Icon name="file" size={19} />
+                    <Icon name="file" size="var(--size-19px)" />
                   </span>
                   <Badge>ORIGINAL · LOCAL</Badge>
                 </header>
@@ -206,7 +206,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                     }}
                   >
                     Add to agents
-                    <Icon name="plus" size={12} />
+                    <Icon name="plus" size="var(--size-12px)" />
                   </button>
                 </footer>
               </div>
@@ -216,7 +216,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
       </Show>
       <Show when={tab() === 'Apps'}>
         <div class="notice">
-          <Icon name="link" size={16} />
+          <Icon name="link" size="var(--size-16px)" />
           External app connections are coming soon. These are integration previews; no accounts are
           connected.
         </div>
@@ -231,7 +231,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                 }
               >
                 <span class="app-logo">
-                  <Icon name={a.icon} size={24} />
+                  <Icon name={a.icon} size="var(--size-24px)" />
                 </span>
                 <div>
                   <h3>{a.name}</h3>
@@ -269,7 +269,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
               </button>
               <button class="primary">
                 Add skill
-                <Icon name="plus" size={14} />
+                <Icon name="plus" size="var(--size-14px)" />
               </button>
             </footer>
           </form>
@@ -281,10 +281,10 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
           return (
             <Modal title={t().name} description={t().title} onClose={() => setDetail('')}>
               <div class="agent-template-detail">
-                <Avatar hue={t().hue} shape={t().shape} size={100} />
+                <Avatar hue={t().hue} shape={t().shape} size="var(--size-100px)" />
                 <p>{t().description}</p>
                 <div class="notice">
-                  <Icon name="shield" size={15} />
+                  <Icon name="shield" size="var(--size-15px)" />
                   Installs locally with the offline demo provider. No files or memories from other
                   workspaces are included.
                 </div>
@@ -306,7 +306,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                   }}
                 >
                   {installed(t().id) ? 'Open chat' : 'Add agent'}
-                  <Icon name="arrow" size={14} />
+                  <Icon name="arrow" size="var(--size-14px)" />
                 </button>
               </footer>
             </Modal>

@@ -39,14 +39,14 @@ export default function Schedule() {
               : notify('Create an agent before adding a routine.')
           }
         >
-          <Icon name="plus" size={15} />
+          <Icon name="plus" size="var(--size-15px)" />
           New routine
         </button>
       </div>
       <div class="schedule-stats">
         <div>
           <span class="stat-icon">
-            <Icon name="calendar" size={18} />
+            <Icon name="calendar" size="var(--size-18px)" />
           </span>
           <span>
             <strong>{routines().length}</strong>
@@ -55,7 +55,7 @@ export default function Schedule() {
         </div>
         <div>
           <span class="stat-icon mint">
-            <Icon name="zap" size={18} />
+            <Icon name="zap" size="var(--size-18px)" />
           </span>
           <span>
             <strong>{routines().filter((r) => r.enabled).length}</strong>
@@ -64,7 +64,7 @@ export default function Schedule() {
         </div>
         <div>
           <span class="stat-icon amber">
-            <Icon name="clock" size={18} />
+            <Icon name="clock" size="var(--size-18px)" />
           </span>
           <span>
             <strong>{routines().filter((r) => r.lastRun).length}</strong>
@@ -93,6 +93,14 @@ export default function Schedule() {
           </button>
         </div>
         <div class="calendar-options">
+          <button
+            class="primary small"
+            onClick={() =>
+              snapshot()?.agents.length ? setEditing(null) : notify('Create an agent first.')
+            }
+          >
+            New routine
+          </button>
           <select
             aria-label="Filter routines by agent"
             value={agent()}
@@ -189,7 +197,7 @@ export default function Schedule() {
               }
             >
               Create your first routine
-              <Icon name="plus" size={14} />
+              <Icon name="plus" size="var(--size-14px)" />
             </button>
           </Empty>
         }
@@ -200,7 +208,7 @@ export default function Schedule() {
               const a = () => snapshot()?.agents.find((a) => a.id === r.agentId);
               return (
                 <div>
-                  <Avatar hue={a()?.hue} shape={a()?.shape} size={35} />
+                  <Avatar hue={a()?.hue} shape={a()?.shape} size="var(--size-35px)" />
                   <button class="record-title" onClick={() => setEditing(r)}>
                     <strong>{r.name}</strong>
                     <small>{format(r)}</small>
@@ -358,7 +366,7 @@ function RoutineForm(props: { routine?: Routine; onClose: () => void }) {
           />
         </Field>
         <div class="notice">
-          <Icon name="monitor" size={15} />
+          <Icon name="monitor" size="var(--size-15px)" />
           This computer and the AgentDesk server must be running. Missed recurring runs are
           collapsed into one.
         </div>

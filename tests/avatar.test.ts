@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { avatarSilhouettes } from '../shared/avatar-shapes';
+import { avatarSilhouettes } from '../src/assets/avatar-shapes';
 import { commandSchemas } from '../shared/contracts';
 it('provides twelve distinct original procedural silhouettes and validates their IDs', () => {
   expect(avatarSilhouettes).toHaveLength(12);

@@ -1,3 +1,4 @@
+import Logo from './assets/Logo';
 import { createSignal, createMemo, createEffect, For, Show, onMount, onCleanup } from 'solid-js';
 import { snapshot, connect, act, notify, toast, setToast, connection } from './api';
 import type { Agent } from '../shared/types';
@@ -180,7 +181,7 @@ export default function App() {
       class="app"
       data-compact={snapshot()?.settings.compactActions !== false}
       data-bubbles={snapshot()?.settings.bubbleStyle || 'Solid'}
-      style={{ '--accent': snapshot()?.settings.accent || '#5b5ef0' }}
+      style={{ '--accent': snapshot()?.settings.accent || 'var(--accent-primary)' }}
     >
       <nav class="page-rail" aria-label="Pages">
         <button
@@ -189,10 +190,7 @@ export default function App() {
           onClick={() => navigate('Agents')}
           aria-label="AgentDesk home"
         >
-          <span />
-          <span />
-          <span />
-          <span />
+          <Logo />
         </button>
         <div class="rail-group">
           <For each={pages}>
@@ -204,7 +202,7 @@ export default function App() {
                 title={p.name}
                 onClick={() => navigate(p.name)}
               >
-                <Icon name={p.icon} size={20} />
+                <Icon name={p.icon} size="var(--size-20px)" />
                 <span class="rail-tooltip">{p.name}</span>
               </button>
             )}
@@ -301,7 +299,7 @@ export default function App() {
                   setMenu('');
                 }}
               >
-                <Icon name={item === 'Guides' ? 'library' : 'help'} size={15} />
+                <Icon name={item === 'Guides' ? 'library' : 'help'} size="var(--size-15px)" />
                 {item}
               </button>
             )}
@@ -320,15 +318,15 @@ export default function App() {
                 setMenu('');
               }}
             >
-              <Icon name="sparkles" size={15} />
+              <Icon name="sparkles" size="var(--size-15px)" />
               Buy credits<span>Preview</span>
             </button>
           </div>
           <span class="menu-label">Servers</span>
           <button onClick={() => setMenu('')}>
-            <Icon name="check" size={14} />
+            <Icon name="check" size="var(--size-14px)" />
             <span class="server-square orange" />
-            Local <Icon name="right" size={12} />
+            Local <Icon name="right" size="var(--size-12px)" />
           </button>
           <button
             onClick={() => {
@@ -345,13 +343,13 @@ export default function App() {
               setMenu('');
             }}
           >
-            <Icon name="monitor" size={15} />
+            <Icon name="monitor" size="var(--size-15px)" />
             Server settings
           </button>
           <button
             onClick={() => notify('Coming soon · Hiding the only local server is unavailable.')}
           >
-            <Icon name="eye" size={15} />
+            <Icon name="eye" size="var(--size-15px)" />
             Hide server · Coming soon
           </button>
           <button
@@ -370,7 +368,7 @@ export default function App() {
             <span class="server-square orange" />
           </button>
           <button title="Add a server" onClick={() => navigate('Team')}>
-            <Icon name="plus" size={16} />
+            <Icon name="plus" size="var(--size-16px)" />
           </button>
         </aside>
       </Show>
@@ -394,7 +392,7 @@ export default function App() {
                 <span class="status-dot" /> Local workspace
               </small>
             </span>
-            <Icon name="down" size={14} />
+            <Icon name="down" size="var(--size-14px)" />
           </button>
           <div class="sidebar-heading">
             <h1>Workspace</h1>
@@ -419,7 +417,7 @@ export default function App() {
                     setMenu('');
                   }}
                 >
-                  <Icon name="bot" size={16} />
+                  <Icon name="bot" size="var(--size-16px)" />
                   New agent<kbd>⇧⌘A</kbd>
                 </button>
                 <button
@@ -428,7 +426,7 @@ export default function App() {
                     setMenu('');
                   }}
                 >
-                  <Icon name="folder" size={16} />
+                  <Icon name="folder" size="var(--size-16px)" />
                   New folder
                 </button>
                 <button
@@ -437,7 +435,7 @@ export default function App() {
                     setMenu('');
                   }}
                 >
-                  <Icon name="hash" size={16} />
+                  <Icon name="hash" size="var(--size-16px)" />
                   New channel
                 </button>
               </div>
@@ -454,7 +452,7 @@ export default function App() {
                       }}
                     >
                       {f}
-                      {filter() === f && <Icon name="check" size={14} />}
+                      {filter() === f && <Icon name="check" size="var(--size-14px)" />}
                     </button>
                   )}
                 </For>
@@ -468,7 +466,7 @@ export default function App() {
                       }}
                     >
                       {s}
-                      {sort() === s && <Icon name="check" size={14} />}
+                      {sort() === s && <Icon name="check" size="var(--size-14px)" />}
                     </button>
                   )}
                 </For>
@@ -476,7 +474,7 @@ export default function App() {
             </Show>
           </div>
           <label class="sidebar-search">
-            <Icon name="search" size={15} />
+            <Icon name="search" size="var(--size-15px)" />
             <input
               placeholder="Search"
               aria-label="Search chats"
@@ -505,7 +503,7 @@ export default function App() {
                     setMenu('');
                   }}
                 >
-                  <Icon name="check" size={14} />
+                  <Icon name="check" size="var(--size-14px)" />
                   Unread · Coming soon
                 </button>
               </div>
@@ -522,12 +520,12 @@ export default function App() {
                 );
               }}
             >
-              <Icon name="search" size={16} />
+              <Icon name="search" size="var(--size-16px)" />
             </button>
           </Show>
           <div class="chat-list">
             <div class="group-label">
-              <Icon name="down" size={12} />
+              <Icon name="down" size="var(--size-12px)" />
               {filter() === 'Hidden'
                 ? 'Hidden'
                 : filter() === 'Working'
@@ -545,11 +543,11 @@ export default function App() {
                   class={`agent-row ${selected() === a.id && page() === 'Agents' ? 'selected' : ''}`}
                 >
                   <button class="agent-hit" title={a.name} onClick={() => openAgent(a.id)}>
-                    <Avatar hue={a.hue} shape={a.shape} size={38} status={a.status} />
+                    <Avatar hue={a.hue} shape={a.shape} size="var(--size-38px)" status={a.status} />
                     <span>
                       <strong>
                         {a.name}
-                        {a.pinned && <Icon name="pin" size={10} />}
+                        {a.pinned && <Icon name="pin" size="var(--size-10px)" />}
                       </strong>
                       <small>
                         {a.status === 'working'
@@ -567,7 +565,7 @@ export default function App() {
                     aria-label={`Actions for ${a.name}`}
                     onClick={() => setMenu(menu() === a.id ? '' : a.id)}
                   >
-                    <Icon name="more" size={16} />
+                    <Icon name="more" size="var(--size-16px)" />
                   </button>
                   <Show when={menu() === a.id}>
                     <div class="dropdown row-menu">
@@ -581,11 +579,11 @@ export default function App() {
                           setMenu('');
                         }}
                       >
-                        <Icon name="branch" size={14} />
+                        <Icon name="branch" size="var(--size-14px)" />
                         New thread
                       </button>
                       <button onClick={() => notify('Coming soon · Open in new window.')}>
-                        <Icon name="external" size={14} />
+                        <Icon name="external" size="var(--size-14px)" />
                         Open in new window
                       </button>
                       <button
@@ -594,7 +592,7 @@ export default function App() {
                           setMenu('');
                         }}
                       >
-                        <Icon name="edit" size={14} />
+                        <Icon name="edit" size="var(--size-14px)" />
                         Edit agent
                       </button>
                       <button
@@ -603,7 +601,7 @@ export default function App() {
                           setMenu('');
                         }}
                       >
-                        <Icon name="copy" size={14} />
+                        <Icon name="copy" size="var(--size-14px)" />
                         Duplicate agent
                       </button>
                       <button
@@ -612,7 +610,7 @@ export default function App() {
                           setMenu('');
                         }}
                       >
-                        <Icon name="pin" size={14} />
+                        <Icon name="pin" size="var(--size-14px)" />
                         {a.pinned ? 'Unpin' : 'Pin'}
                       </button>
                       <button
@@ -621,7 +619,7 @@ export default function App() {
                           setMenu('');
                         }}
                       >
-                        <Icon name="read" size={14} />
+                        <Icon name="read" size="var(--size-14px)" />
                         Mark {a.unread ? 'read' : 'unread'}
                       </button>
                       <button
@@ -630,7 +628,7 @@ export default function App() {
                           setMenu('');
                         }}
                       >
-                        <Icon name="eye" size={14} />
+                        <Icon name="eye" size="var(--size-14px)" />
                         {a.hidden ? 'Restore agent' : 'Hide agent'}
                       </button>
                       <button
@@ -639,7 +637,7 @@ export default function App() {
                           setMenu('delete-' + a.id);
                         }}
                       >
-                        <Icon name="trash" size={14} />
+                        <Icon name="trash" size="var(--size-14px)" />
                         Delete agent
                       </button>
                     </div>
@@ -649,7 +647,7 @@ export default function App() {
             </For>
             <Show when={!['Agents', 'Working', 'Unread', 'Hidden'].includes(filter())}>
               <div class="group-label channel-group">
-                <Icon name="down" size={12} />
+                <Icon name="down" size="var(--size-12px)" />
                 Channels
                 <IconButton
                   icon="plus"
@@ -665,7 +663,7 @@ export default function App() {
                 {(c) => (
                   <div class={`channel-row ${conversationId() === c.id ? 'selected' : ''}`}>
                     <button onClick={() => openChannel(c.id)}>
-                      <Icon name="hash" size={17} />
+                      <Icon name="hash" size="var(--size-17px)" />
                       <span>{c.name}</span>
                       <small>{c.agentIds.length}</small>
                     </button>
@@ -680,7 +678,7 @@ export default function App() {
             </Show>
             <Show when={!agents().length}>
               <div class="sidebar-empty">
-                <Icon name="chat" size={24} />
+                <Icon name="chat" size="var(--size-24px)" />
                 <p>
                   {search() || tab() === 'Unread' || filter() !== 'All chats'
                     ? 'No chats match these filters'
@@ -698,7 +696,7 @@ export default function App() {
                   {search() || tab() === 'Unread' || filter() !== 'All chats'
                     ? 'Clear filters'
                     : 'Create your first agent'}
-                  <Icon name="arrow" size={13} />
+                  <Icon name="arrow" size="var(--size-13px)" />
                 </button>
               </div>
             </Show>
@@ -707,7 +705,7 @@ export default function App() {
             <div class="update-strip">
               <span>Web preview</span>
               <button onClick={() => notify('Coming soon · Native update downloads.')}>
-                <Icon name="download" size={12} />
+                <Icon name="download" size="var(--size-12px)" />
                 Download
               </button>
             </div>
@@ -729,14 +727,14 @@ export default function App() {
               }}
             />
             <span>Workspace</span>
-            <Icon name="right" size={12} />
+            <Icon name="right" size="var(--size-12px)" />
             <strong>{page()}</strong>
           </div>
           <div class="topbar-right">
             <Badge>LOCAL FIRST</Badge>
             <span class="top-divider" />
             <button class="text-button" onClick={() => navigate('Team')}>
-              <Icon name="users" size={14} /> Invite members
+              <Icon name="users" size="var(--size-14px)" /> Invite members
             </button>
           </div>
         </header>
@@ -810,7 +808,7 @@ export default function App() {
       </main>
       <aside class="agent-dock" aria-label="Agent dock">
         <div class="dock-top">
-          <Icon name="panel" size={17} />
+          <Icon name="panel" size="var(--size-17px)" />
         </div>
         <For
           each={snapshot()
@@ -824,7 +822,7 @@ export default function App() {
               aria-label={`Open ${a.name}`}
               onClick={() => openAgent(a.id)}
             >
-              <Avatar hue={a.hue} shape={a.shape} size={30} />
+              <Avatar hue={a.hue} shape={a.shape} size="var(--size-30px)" />
             </button>
           )}
         </For>
@@ -888,7 +886,7 @@ export default function App() {
       </Show>
       <Show when={toast()}>
         <div class="toast" role="status">
-          <Icon name="sparkles" size={17} />
+          <Icon name="sparkles" size="var(--size-17px)" />
           <span>{toast()}</span>
           <IconButton icon="close" label="Dismiss notification" onClick={() => setToast('')} />
         </div>

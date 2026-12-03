@@ -88,7 +88,12 @@ try {
       .getByRole('textbox', { name: 'Browser address', exact: true })
       .fill(base + '/api/health');
     await page.getByRole('button', { name: 'Go to address', exact: true }).click();
-    await page.getByRole('button', { name: 'Take over', exact: true }).click();
+    await page
+      .getByRole('img', { name: 'Live Chromium page screenshot. Click to interact.', exact: true })
+      .waitFor();
+    const takeover = page.getByRole('button', { name: 'Take over', exact: true });
+    if (await takeover.count()) await takeover.click();
+    await page.getByRole('button', { name: 'Return to agent', exact: true }).waitFor();
     await shot('takeover');
   }
 } finally {

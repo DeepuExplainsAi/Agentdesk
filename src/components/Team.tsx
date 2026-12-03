@@ -15,12 +15,12 @@ export default function Team() {
           <p>Your people. Your teammates. One shared sense of what’s next.</p>
         </div>
         <button class="primary" onClick={() => setInvite(true)}>
-          <Icon name="plus" size={14} />
+          <Icon name="plus" size="var(--size-14px)" />
           Invite preview
         </button>
       </div>
       <button class="subtle server-pricing-link" onClick={() => setPricing(true)}>
-        <Icon name="plus" size={15} />
+        <Icon name="plus" size="var(--size-15px)" />
         Add a server · Coming soon
       </button>
       <Show when={pricing()}>
@@ -113,7 +113,7 @@ export default function Team() {
           </div>
         </div>
         <div class="notice">
-          <Icon name="shield" size={16} />
+          <Icon name="shield" size="var(--size-16px)" />
           This server is a trusted local-owner build, not a public multi-user service. Anyone with
           access to the preview can access this workspace. Do not put sensitive production data
           here.
@@ -125,13 +125,13 @@ export default function Team() {
         >
           <button class="subtle" onClick={() => setInvite(true)}>
             Preview an invitation
-            <Icon name="arrow" size={13} />
+            <Icon name="arrow" size="var(--size-13px)" />
           </button>
         </Empty>
       </Show>
       <Show when={tab() === 'Roles & access'}>
         <div class="notice">
-          <Icon name="lock" size={16} />
+          <Icon name="lock" size="var(--size-16px)" />
           Role reference only. Multi-user authorization is not enabled. These are not editable
           access controls.
         </div>
@@ -181,7 +181,7 @@ export default function Team() {
                           ? 'settings'
                           : 'users'
                     }
-                    size={19}
+                    size="var(--size-19px)"
                   />
                 </span>
                 <h3>{role.name}</h3>
@@ -189,7 +189,7 @@ export default function Team() {
                 <For each={role.rights}>
                   {(right) => (
                     <span>
-                      <Icon name="check" size={11} />
+                      <Icon name="check" size="var(--size-11px)" />
                       {right}
                     </span>
                   )}
@@ -256,7 +256,7 @@ export default function Team() {
             {(c) => (
               <div>
                 <span class="list-icon">
-                  <Icon name={c.icon} size={22} />
+                  <Icon name={c.icon} size="var(--size-22px)" />
                 </span>
                 <h3>{c.name}</h3>
                 <p>{c.description}</p>
@@ -267,7 +267,7 @@ export default function Team() {
                   }
                 >
                   Coming soon
-                  <Icon name="arrow" size={12} />
+                  <Icon name="arrow" size="var(--size-12px)" />
                 </button>
               </div>
             )}
@@ -313,7 +313,7 @@ function InvitePreview(props: { onClose: () => void }) {
           </select>
         </Field>
         <div class="notice">
-          <Icon name="shield" size={15} />
+          <Icon name="shield" size="var(--size-15px)" />
           {message() ||
             'Secure account sign-in, invitation delivery, and remote access are coming soon. The email is validated locally by the server but is not stored or sent.'}
         </div>
@@ -323,7 +323,7 @@ function InvitePreview(props: { onClose: () => void }) {
           </button>
           <button class="primary">
             Preview invitation
-            <Icon name="arrow" size={14} />
+            <Icon name="arrow" size="var(--size-14px)" />
           </button>
         </footer>
       </form>
@@ -369,7 +369,7 @@ export function Experimental(props: { kind: 'Email' | 'CRM' }) {
           }
         >
           Coming soon
-          <Icon name="arrow" size={13} />
+          <Icon name="arrow" size="var(--size-13px)" />
         </button>
       </Empty>
     </div>

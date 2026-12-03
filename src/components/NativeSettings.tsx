@@ -233,7 +233,7 @@ export default function NativeSettings(props: { name: string }) {
           {(a) => (
             <div class="setting-row">
               <span class="native-agent-row">
-                <Avatar hue={a.hue} shape={a.shape} size={21} />
+                <Avatar hue={a.hue} shape={a.shape} size="var(--size-21px)" />
                 {a.name}
               </span>
               <Toggle label={`Native dock ${a.name}`} disabled value={false} onChange={soon} />
@@ -242,7 +242,7 @@ export default function NativeSettings(props: { name: string }) {
         </For>
       </Show>
       <div class="native-boundary">
-        <Icon name="circle" size={13} />
+        <Icon name="circle" size="var(--size-13px)" />
         <span>Coming soon · Native and account controls are not available in this web build.</span>
       </div>
     </div>

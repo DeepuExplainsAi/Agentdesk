@@ -7,32 +7,37 @@ const nativeProviders = [
   {
     name: 'Codex',
     letter: '◉',
-    color: '#c8c8c8',
+    color: 'var(--color-c8c8c8)',
     description: 'Your coding partner, powered by OpenAI.',
   },
   {
     name: 'Claude Code',
     letter: '✳',
-    color: '#d5a184',
+    color: 'var(--color-d5a184)',
     description: 'Thoughtful code, from terminal to workspace.',
   },
-  { name: 'Gemini', letter: '✦', color: '#9db0e5', description: 'Explore ideas with Google’s AI.' },
+  {
+    name: 'Gemini',
+    letter: '✦',
+    color: 'var(--color-9db0e5)',
+    description: 'Explore ideas with Google’s AI.',
+  },
   {
     name: 'OpenCode',
     letter: '◧',
-    color: '#aaa0bc',
+    color: 'var(--color-aaa0bc)',
     description: 'An open-source agent for your terminal.',
   },
   {
     name: 'Cursor',
     letter: '◈',
-    color: '#c7c4cb',
+    color: 'var(--color-c7c4cb)',
     description: 'Bring your favorite coding agent along.',
   },
   {
     name: 'Ollama',
     letter: '◌',
-    color: '#ddd5e5',
+    color: 'var(--color-ddd5e5)',
     description: 'Your models. Your machine. Your rules.',
   },
 ];
@@ -85,7 +90,7 @@ export default function Providers() {
                     setModels(p.models);
                   }}
                 >
-                  <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size={20} />
+                  <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size="var(--size-20px)" />
                   <span>
                     <strong>{p.name}</strong>
                     <small>
@@ -98,7 +103,7 @@ export default function Providers() {
                             : 'Disabled'}
                     </small>
                   </span>
-                  <Icon name="right" size={14} />
+                  <Icon name="right" size="var(--size-14px)" />
                 </button>
               )}
             </For>
@@ -117,23 +122,23 @@ export default function Providers() {
                     <strong>{p.name}</strong>
                     <small>Not installed · Coming soon</small>
                   </span>
-                  <Icon name="right" size={14} />
+                  <Icon name="right" size="var(--size-14px)" />
                 </button>
               )}
             </For>
             <button class="provider-list-row" onClick={() => setEditing(null)}>
-              <Icon name="plus" size={20} />
+              <Icon name="plus" size="var(--size-20px)" />
               <span>
                 <strong>Add custom provider</strong>
                 <small>OpenAI-compatible HTTP API</small>
               </span>
-              <Icon name="right" size={14} />
+              <Icon name="right" size="var(--size-14px)" />
             </button>
           </>
         }
       >
         <button class="provider-back" onClick={() => setSelected('')}>
-          <Icon name="back" size={14} />
+          <Icon name="back" size="var(--size-14px)" />
           Providers
         </button>
         <h1>

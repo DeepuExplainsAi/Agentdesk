@@ -60,9 +60,8 @@ export default function ProfileActivity() {
             <span
               title={`${d.date.toLocaleDateString()}: ${d.count} messages`}
               style={{
-                background: d.count
-                  ? `rgba(0,132,255,${Math.min(1, 0.3 + d.count / 12)})`
-                  : '#292929',
+                '--activity-strength': d.count ? Math.min(1, 0.3 + d.count / 12) : 0,
+                background: 'var(--activity-background)',
               }}
             />
           )}
@@ -88,7 +87,7 @@ export default function ProfileActivity() {
             <For each={ranked()} fallback={<p>No agents yet.</p>}>
               {(a) => (
                 <div>
-                  <Avatar hue={a.hue} shape={a.shape} size={22} />
+                  <Avatar hue={a.hue} shape={a.shape} size="var(--size-22px)" />
                   <span>{a.name}</span>
                   <small>{a.count} messages</small>
                 </div>

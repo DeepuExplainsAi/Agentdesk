@@ -1,3 +1,4 @@
+import Logo from '../assets/Logo';
 import { createSignal, For, Show, Switch, Match } from 'solid-js';
 import Avatar from './Avatar';
 import Icon from './Icon';
@@ -6,7 +7,7 @@ function Brand() {
   return (
     <div class="auth-brand">
       <span class="auth-logo">
-        a<span>✳</span>
+        <Logo />
       </span>
       <strong>AgentDesk</strong>
     </div>
@@ -21,7 +22,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
   return (
     <section class="onboarding" aria-label="Welcome to AgentDesk">
       <button class="onboarding-language" onClick={() => setScreen('language')}>
-        <Icon name="globe" size={14} /> English
+        <Icon name="globe" size="var(--size-14px)" /> English
       </button>
       <Switch>
         <Match when={screen() === 'team'}>
@@ -43,12 +44,12 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
               <button onClick={props.onStart}>
                 <strong>Use free models</strong>
                 <small>No AI subscription needed. Offline demo included.</small>
-                <Icon name="right" size={14} />
+                <Icon name="right" size="var(--size-14px)" />
               </button>
               <button onClick={props.onProviders}>
                 <strong>Use my AI subscription</strong>
                 <small>Connect your model provider.</small>
-                <Icon name="right" size={14} />
+                <Icon name="right" size="var(--size-14px)" />
               </button>
             </div>
             <small class="onboarding-terms">
@@ -84,7 +85,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
               </For>
               <div class="language-choice">
                 <span class="language-code">EN</span>English
-                <Icon name="down" size={16} />
+                <Icon name="down" size="var(--size-16px)" />
               </div>
               <For each={['العربية', 'Deutsch']}>
                 {(name) => (
@@ -95,7 +96,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
               </For>
             </div>
             <button class="primary" onClick={() => setScreen('signin')}>
-              Continue <Icon name="arrow" size={16} />
+              Continue <Icon name="arrow" size="var(--size-16px)" />
             </button>
             <small>More languages · Coming soon</small>
           </div>
@@ -160,7 +161,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             <small>Enter all 8 characters to continue.</small>
             <div class="auth-code-actions">
               <button onClick={() => setScreen('signin')}>
-                <Icon name="back" size={14} />
+                <Icon name="back" size="var(--size-14px)" />
                 Change email
               </button>
               <button disabled>Resend · Coming soon</button>
@@ -174,11 +175,11 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
       <Show when={screen() === 'signin' || screen() === 'inbox'}>
         <footer class="auth-footer">
           <button onClick={unavailable}>
-            <Icon name="sparkles" size={13} />
+            <Icon name="sparkles" size="var(--size-13px)" />
             Invite code
           </button>
           <span>
-            <Icon name="lock" size={13} />
+            <Icon name="lock" size="var(--size-13px)" />
             Your chats and files stay on the computer that runs AgentDesk.
           </span>
         </footer>
