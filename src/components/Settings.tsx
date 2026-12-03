@@ -527,6 +527,19 @@ export default function Settings(props: {
                     Send test
                   </button>
                 </div>
+                <For each={['Play a sound when a task finishes', 'Action sounds']}>
+                  {(label) => (
+                    <div class="setting-row">
+                      <span>
+                        <strong>{label}</strong>
+                        <small>Coming soon · Native notification sounds.</small>
+                      </span>
+                      <select disabled aria-label={label}>
+                        <option>Unavailable</option>
+                      </select>
+                    </div>
+                  )}
+                </For>
                 <div class="notice">
                   Browser notifications require permission and an open AgentDesk tab. Native push
                   and per-agent notification levels are coming soon.
@@ -567,11 +580,29 @@ export default function Settings(props: {
                   Spoken replies <Badge>Browser speech</Badge>
                 </h3>
                 <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Model</strong>
+                      <small>Native offline speech models are coming soon.</small>
+                    </span>
+                    <select disabled aria-label="Spoken replies model">
+                      <option>Browser system voice</option>
+                    </select>
+                  </div>
                   {row(
                     'Read replies aloud',
                     'Uses your browser and system voices, not local ONNX.',
                     'readAloud',
                   )}
+                  <div class="setting-row">
+                    <span>
+                      <strong>Voice</strong>
+                      <small>Voice selection is coming soon; the system default is used.</small>
+                    </span>
+                    <select disabled aria-label="Spoken replies voice">
+                      <option>System default</option>
+                    </select>
+                  </div>
                   <div class="setting-row">
                     <span>
                       <strong>Speed</strong>
@@ -608,6 +639,24 @@ export default function Settings(props: {
                     Live voice and voice profiles are coming soon.
                   </div>
                 </div>
+                <h3 class="settings-section-label space">Voice conversation</h3>
+                <div class="setting-row">
+                  <span>
+                    <strong>Push to talk key</strong>
+                    <small>Coming soon · Continuous voice conversations are unavailable.</small>
+                  </span>
+                  <button class="subtle small" disabled>
+                    Not assigned
+                  </button>
+                </div>
+                <h3 class="settings-section-label space">Live voice</h3>
+                <div class="setting-row">
+                  <span>
+                    <strong>Provider live voice</strong>
+                    <small>Coming soon · No live voice session is connected.</small>
+                  </span>
+                  <Toggle label="Provider live voice" value={false} disabled onChange={() => {}} />
+                </div>
               </Match>
               <Match when={tab() === 'Keyboard'}>
                 <h3 class="settings-section-label">Shortcuts</h3>
@@ -635,6 +684,29 @@ export default function Settings(props: {
                     Workflow canvas: Ctrl/⌘ Z to undo, Ctrl/⌘ Shift Z to redo, Delete to remove a
                     selected node. Shortcut recording is coming soon.
                   </div>
+                  <h3 class="settings-section-label space">Navigation · Coming soon</h3>
+                  <For
+                    each={[
+                      'New thread',
+                      'Previous thread',
+                      'Next thread',
+                      'Search in chat',
+                      'Focus the message box',
+                      'Go back',
+                      'Go forward',
+                      'Show or hide the sidebar',
+                      'Show keyboard shortcuts',
+                    ]}
+                  >
+                    {(label) => (
+                      <div class="setting-row">
+                        <span>
+                          <strong>{label}</strong>
+                        </span>
+                        <kbd>Not assigned</kbd>
+                      </div>
+                    )}
+                  </For>
                 </div>
               </Match>
               <Match when={tab() === 'Profile'}>
