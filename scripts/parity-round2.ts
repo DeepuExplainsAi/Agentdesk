@@ -68,6 +68,38 @@ try {
         await page.getByRole('button', { name: 'Expand sidebar search', exact: true }).click();
         await shot('expanded-sidebar');
         break;
+      case 'chat':
+        await page.getByPlaceholder('Message ' + agent.name + '…').fill('@');
+        await shot('mention');
+        await page.getByPlaceholder('Message ' + agent.name + '…').fill('A local review draft');
+        await shot('draft');
+        await page.getByRole('button', { name: 'Add to prompt', exact: true }).click();
+        await shot('add');
+        await page.getByRole('button', { name: 'Add to prompt', exact: true }).click();
+        await page.locator('.message.assistant').first().hover();
+        await shot('hover');
+        await page
+          .getByRole('button', { name: 'More message actions', exact: true })
+          .first()
+          .click();
+        await shot('more');
+        await page.getByRole('button', { name: 'Reply', exact: true }).click();
+        await shot('reply');
+        await page.getByRole('button', { name: 'Cancel reply', exact: true }).click();
+        await page.getByRole('button', { name: 'Pinned messages', exact: true }).click();
+        await shot('pins');
+        await page.getByRole('button', { name: 'Pinned messages', exact: true }).click();
+        await api('agent.message', {
+          fromId: agent.id,
+          toId: state.agents[1].id,
+          text: 'Please review these local notes.',
+          clientMessageId: crypto.randomUUID(),
+        });
+        await page.reload();
+        await page.getByRole('button', { name: 'Open ' + agent.name, exact: true }).click();
+        await page.getByRole('button', { name: /messages? with agents/ }).click();
+        await shot('agent-exchanges');
+        break;
       case 'editor':
         await page.getByRole('button', { name: 'New chat', exact: true }).click();
         await page

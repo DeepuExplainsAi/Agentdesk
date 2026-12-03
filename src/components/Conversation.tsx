@@ -23,6 +23,15 @@ export default function Conversation(props: {
   const [sending, setSending] = createSignal(false);
   const [editing, setEditing] = createSignal('');
   const [editText, setEditText] = createSignal('');
+  const [messageMenu, setMessageMenu] = createSignal('');
+  const [exchangeOpen, setExchangeOpen] = createSignal(false);
+  const exchanges = () =>
+    snapshot()?.deliveries.filter(
+      (m) =>
+        m.sender &&
+        snapshot()?.agents.some((a) => a.id === m.sender) &&
+        (m.agentId === props.agent.id || m.sender === props.agent.id),
+    ) || [];
   const [addMenu, setAddMenu] = createSignal(false);
   const [mention, setMention] = createSignal(false);
   const [panelMenu, setPanelMenu] = createSignal(false);
@@ -57,6 +66,8 @@ export default function Conversation(props: {
       setAttachments([]);
       setQuery('');
       setPinned(false);
+      setMessageMenu('');
+      setExchangeOpen(false);
       nearBottom = true;
     }),
   );
@@ -405,6 +416,58 @@ export default function Conversation(props: {
                     </For>
                   </div>
                   <div class="message-actions">
+                    <IconButton
+                      icon="more"
+                      label="More message actions"
+                      onClick={() => setMessageMenu(messageMenu() === m.id ? '' : m.id)}
+                    />
+                    <Show when={messageMenu() === m.id}>
+                      <div class="dropdown message-more-menu">
+                        <button
+                          onClick={() => {
+                            setReply(m);
+                            input.focus();
+                            setMessageMenu('');
+                          }}
+                        >
+                          <Icon name="back" size={15} />
+                          Reply
+                        </button>
+                        <button
+                          onClick={() => {
+                            void copy(m.text);
+                            setMessageMenu('');
+                          }}
+                        >
+                          <Icon name="copy" size={15} />
+                          Copy message
+                        </button>
+                        <button
+                          onClick={() => notify('Coming soon · Message reactions are not stored.')}
+                        >
+                          <Icon name="sparkles" size={15} />
+                          React · Coming soon
+                        </button>
+                        <button
+                          onClick={() => {
+                            void act('message.pin', { id: m.id, pinned: !m.pinned });
+                            setMessageMenu('');
+                          }}
+                        >
+                          <Icon name="pin" size={15} />
+                          {m.pinned ? 'Unpin' : 'Pin'}
+                        </button>
+                        <button
+                          onClick={() => {
+                            void act('agent.update', { id: props.agent.id, unread: true });
+                            setMessageMenu('');
+                          }}
+                        >
+                          <Icon name="read" size={15} />
+                          Mark unread
+                        </button>
+                      </div>
+                    </Show>
                     <IconButton icon="copy" label="Copy message" onClick={() => copy(m.text)} />
                     <IconButton
                       icon="back"
@@ -453,6 +516,33 @@ export default function Conversation(props: {
         </Show>
       </div>
       <div class="composer-area">
+        <Show when={exchanges().length}>
+          <section class="agent-exchanges">
+            <button onClick={() => setExchangeOpen(!exchangeOpen())}>
+              <Icon name="chat" size={15} />
+              {exchanges().length} {exchanges().length === 1 ? 'message' : 'messages'} with agents
+              <Icon name="down" size={14} />
+            </button>
+            <Show when={exchangeOpen()}>
+              <For each={exchanges()}>
+                {(m) => {
+                  const other = () =>
+                    snapshot()?.agents.find(
+                      (a) => a.id === (m.sender === props.agent.id ? m.agentId : m.sender),
+                    );
+                  return (
+                    <button onClick={() => other() && props.onAgent(other()!.id)}>
+                      <Avatar hue={other()?.hue} shape={other()?.shape} size={18} />
+                      <strong>{other()?.name || 'Agent'}</strong>
+                      <span>{m.text.slice(0, 80)}</span>
+                      <small>{m.status}</small>
+                    </button>
+                  );
+                }}
+              </For>
+            </Show>
+          </section>
+        </Show>
         <Show when={queue().length}>
           <div class="queue-list">
             <div class="queue-title">
@@ -592,8 +682,9 @@ export default function Conversation(props: {
                       input.focus();
                     }}
                   >
-                    <Avatar hue={a.hue} size={22} />
-                    {a.name}
+                    <Avatar hue={a.hue} shape={a.shape} size={22} />
+                    <strong>{a.name}</strong>
+                    <span>{a.title}</span>
                     <Badge>Agent</Badge>
                   </button>
                 )}
@@ -640,6 +731,19 @@ export default function Conversation(props: {
                     >
                       <Icon name="sparkles" size={14} />
                       Use a skill
+                    </button>
+                    <button type="button" onClick={() => notify('Coming soon · Side questions.')}>
+                      <Icon name="help" size={14} />
+                      Side question · Coming soon
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        notify('Coming soon · Voice conversation requires the native runtime.')
+                      }
+                    >
+                      <Icon name="mic" size={14} />
+                      Voice · Coming soon
                     </button>
                   </div>
                 </Show>

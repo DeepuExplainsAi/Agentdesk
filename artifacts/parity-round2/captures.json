@@ -198,5 +198,45 @@
     "section": "editor",
     "screen": "skills-enabled",
     "file": "artifacts/parity-round2/editor-skills-enabled.png"
+  },
+  {
+    "section": "chat",
+    "screen": "mention",
+    "file": "artifacts/parity-round2/chat-mention.png"
+  },
+  {
+    "section": "chat",
+    "screen": "draft",
+    "file": "artifacts/parity-round2/chat-draft.png"
+  },
+  {
+    "section": "chat",
+    "screen": "add",
+    "file": "artifacts/parity-round2/chat-add.png"
+  },
+  {
+    "section": "chat",
+    "screen": "hover",
+    "file": "artifacts/parity-round2/chat-hover.png"
+  },
+  {
+    "section": "chat",
+    "screen": "more",
+    "file": "artifacts/parity-round2/chat-more.png"
+  },
+  {
+    "section": "chat",
+    "screen": "reply",
+    "file": "artifacts/parity-round2/chat-reply.png"
+  },
+  {
+    "section": "chat",
+    "screen": "pins",
+    "file": "artifacts/parity-round2/chat-pins.png"
+  },
+  {
+    "section": "chat",
+    "screen": "agent-exchanges",
+    "file": "artifacts/parity-round2/chat-agent-exchanges.png"
   }
 ]
