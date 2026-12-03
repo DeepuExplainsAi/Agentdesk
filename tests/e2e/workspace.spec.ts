@@ -1,0 +1,260 @@
+import { test, expect, type Page, type APIRequestContext } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+let agentId = '';
+async function api(request: APIRequestContext, command: string, input: unknown = {}) {
+  await request.get('/api/session');
+  const r = await request.post('/api/command', { data: { command, input } });
+  const body = await r.json();
+  expect(r.ok(), body.error).toBeTruthy();
+  return body.result;
+}
+async function pageNav(page: Page, name: string) {
+  await page
+    .getByRole('navigation', { name: 'Pages' })
+    .getByRole('button', { name, exact: true })
+    .click();
+}
+test.describe.configure({ mode: 'serial' });
+test('empty workspace, agent creation, streamed replies and persistence', async ({
+  page,
+  request,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Your next big thing/ })).toBeVisible();
+  await page.screenshot({ path: 'artifacts/01-workspace.png' });
+  await page
+    .getByRole('main')
+    .getByRole('button', { name: 'Create your first agent', exact: true })
+    .click();
+  await page.getByLabel('Name', { exact: true }).fill('Ava');
+  await page.getByLabel('Role', { exact: true }).fill('Projects & planning');
+  await page.getByRole('button', { name: 'Create agent', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Ava', exact: false }).first()).toBeVisible();
+  agentId = (await api(request, 'workspace.snapshot')).agents[0].id;
+  await page
+    .getByRole('textbox', { name: 'Message Ava', exact: true })
+    .fill('Help me make a plan for a thoughtful product launch.');
+  await page.getByRole('button', { name: 'Send message', exact: true }).click();
+  await expect(page.locator('.message.assistant.complete')).toHaveCount(1, { timeout: 15000 });
+  await expect(page.locator('.message.assistant.complete')).toContainText('Offline demo');
+  await page.screenshot({ path: 'artifacts/02-conversation.png' });
+  await page.reload();
+  await expect(page.locator('.message.user')).toContainText('thoughtful product launch');
+  expect(errors).toEqual([]);
+});
+test('queue hold and edit, stop and pin a message', async ({ page, request }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open Ava', exact: true }).click();
+  const first = await api(request, 'message.send', {
+    agentId,
+    clientMessageId: crypto.randomUUID(),
+    text: 'Make a detailed project plan.',
+  });
+  const second = await api(request, 'message.send', {
+    agentId,
+    clientMessageId: crypto.randomUUID(),
+    text: 'A queued follow-up',
+  });
+  await api(request, 'queue.update', { id: second.id, hold: true });
+  await expect(page.locator('.queue-item')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Edit queued message', exact: true }).click();
+  await page
+    .getByRole('textbox', { name: 'Edit queued message', exact: true })
+    .fill('Edited follow-up');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.getByRole('button', { name: 'Stop agent', exact: true }).click();
+  await expect(page.locator('.message.stopped').first()).toBeVisible();
+  await expect
+    .poll(
+      async () => {
+        const s = await api(request, 'workspace.snapshot');
+        return ['complete', 'stopped'].includes(
+          s.deliveries.find((d: any) => d.id === second.id)?.status,
+        );
+      },
+      { timeout: 15000 },
+    )
+    .toBe(true);
+  await page.locator('.message.assistant.complete').first().hover();
+  await page.getByRole('button', { name: 'Pin message', exact: true }).first().click();
+  await page.getByRole('button', { name: 'Pinned messages', exact: true }).click();
+  await expect(page.locator('.message')).toHaveCount(1);
+});
+test('channel creation and isolated thread navigation', async ({ page, request }) => {
+  const other = await api(request, 'agent.create', { name: 'Atlas', title: 'Research' });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'New chat', exact: true }).click();
+  await page.getByRole('button', { name: 'New channel', exact: true }).first().click();
+  await page.getByLabel('Channel name').fill('launch-room');
+  await page.getByLabel('Purpose', { exact: true }).fill('A thoughtful place to plan');
+  await page.locator('.member-picker input[type=checkbox]').first().check();
+  await page.locator('.member-picker input[type=checkbox]').nth(1).check();
+  await page.getByRole('button', { name: 'Create channel', exact: true }).click();
+  await expect(page.locator('.agent-title')).toContainText('launch-room');
+  await page.getByRole('button', { name: 'Open Ava', exact: true }).click();
+  await page.getByRole('button', { name: 'New thread', exact: true }).click();
+  await expect(page.locator('.thread-strip button.active')).toContainText('New thread');
+  await page
+    .getByRole('textbox', { name: 'Message Ava', exact: true })
+    .fill('Hello in a separate thread');
+  await page.getByRole('button', { name: 'Send message', exact: true }).click();
+  await expect(page.locator('.message.assistant.complete')).toHaveCount(1, { timeout: 15000 });
+  await page.getByRole('button', { name: 'Main chat', exact: true }).click();
+  await expect(
+    page.locator('.message.user').filter({ hasText: 'Hello in a separate thread' }),
+  ).toHaveCount(0);
+  await pageNav(page, 'Threads');
+  await expect(page.getByRole('heading', { name: 'A little space to explore.' })).toBeVisible();
+});
+test('knowledge, routine and encrypted vault forms', async ({ page, request }) => {
+  await page.goto('/');
+  await pageNav(page, 'Memories');
+  await page.getByRole('button', { name: 'Add memory', exact: true }).click();
+  await page.getByLabel('Remember this').fill('Prefer concise plans with a clear next step.');
+  await page.getByRole('button', { name: 'Save memory', exact: true }).click();
+  await expect(page.locator('.memory-card')).toContainText('concise plans');
+  await pageNav(page, 'Schedule');
+  await page.getByRole('button', { name: 'New routine', exact: true }).click();
+  await page.getByLabel('Name', { exact: true }).fill('Morning clarity');
+  await page.getByLabel('What should they do?').fill('Review priorities and draft a brief.');
+  await page.getByRole('button', { name: 'Create routine', exact: true }).click();
+  await expect(page.locator('.routine-list')).toContainText('Morning clarity');
+  await page.screenshot({ path: 'artifacts/03-schedule.png' });
+  await page.getByRole('button', { name: 'More pages', exact: true }).click();
+  await page.getByRole('button', { name: 'Vault', exact: true }).click();
+  await page.getByRole('button', { name: 'Add item', exact: true }).click();
+  await page.getByLabel('Name', { exact: true }).fill('Test login');
+  await page.getByLabel('Password', { exact: true }).fill('never-in-a-snapshot');
+  await page.getByRole('button', { name: 'Save securely', exact: true }).click();
+  await expect(page.getByText('Test login', { exact: true })).toBeVisible();
+  const s = await api(request, 'workspace.snapshot');
+  expect(JSON.stringify(s)).not.toContain('never-in-a-snapshot');
+});
+test('workflow starter, actual model run, approval and versions', async ({ page, request }) => {
+  await page.goto('/');
+  await pageNav(page, 'Workflows');
+  await page.getByRole('button', { name: 'Create a workflow', exact: true }).click();
+  await page.getByRole('button', { name: 'Use a starter flow', exact: true }).click();
+  await expect(page.locator('.workflow-node')).toHaveCount(4);
+  await expect(page.getByText('All changes saved', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Run workflow', exact: true }).click();
+  await expect(
+    page.getByRole('button', { name: 'Approve workflow step', exact: true }),
+  ).toBeVisible({ timeout: 15000 });
+  await page.screenshot({ path: 'artifacts/04-workflow.png' });
+  await page.getByRole('button', { name: 'Approve workflow step', exact: true }).click();
+  await expect(page.locator('.run-card>header .badge')).toHaveText('done');
+  await page.getByRole('button', { name: 'Version history', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'A little history' })).toBeVisible();
+  await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
+});
+test('marketplace install, settings persistence and page smoke checks', async ({
+  page,
+  request,
+}) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  await pageNav(page, 'Marketplace');
+  await expect(page.getByRole('heading', { name: 'Find your kind of brilliant.' })).toBeVisible();
+  await page.screenshot({ path: 'artifacts/05-marketplace.png' });
+  await page
+    .locator('.market-agent-list')
+    .getByRole('button', { name: 'Add agent', exact: true })
+    .first()
+    .click();
+  await expect(
+    page
+      .locator('.market-agent-list')
+      .getByRole('button', { name: 'Open chat', exact: true })
+      .first(),
+  ).toBeVisible();
+  await pageNav(page, 'Providers');
+  await expect(page.getByRole('heading', { name: 'A model for every mind.' })).toBeVisible();
+  await page.screenshot({ path: 'artifacts/06-providers.png' });
+  await pageNav(page, 'Library');
+  await pageNav(page, 'Usage');
+  await expect(page.getByRole('heading', { name: 'See your work, at a glance.' })).toBeVisible();
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await page.getByRole('button', { name: 'Profile', exact: true }).click();
+  await page.getByLabel('Your name', { exact: true }).fill('Deepu');
+  await page.getByLabel('Workspace name', { exact: true }).click();
+  await expect
+    .poll(async () => (await api(request, 'workspace.snapshot')).settings.profileName)
+    .toBe('Deepu');
+  await page.getByRole('button', { name: 'Appearance', exact: true }).click();
+  await page.getByRole('combobox', { name: 'Your bubbles', exact: true }).selectOption('Tint');
+  await page.screenshot({ path: 'artifacts/07-settings.png' });
+  await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
+  expect(errors).toEqual([]);
+});
+test('real Chromium pane and narrow-screen navigation', async ({ page, request }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open Ava', exact: true }).click();
+  await page.getByRole('button', { name: 'Open side panel', exact: true }).click();
+  await page.getByRole('button', { name: 'Open playground', exact: true }).click();
+  await expect(
+    page.getByRole('img', { name: 'Live Chromium page screenshot. Click to interact.' }),
+  ).toBeVisible({ timeout: 20000 });
+  await page.getByRole('button', { name: 'Take over', exact: true }).click();
+  await expect(page.getByText('You control this page', { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('textbox', { name: 'Type on browser page', exact: true }),
+  ).toBeEnabled();
+  await page.screenshot({ path: 'artifacts/08-browser.png' });
+  await page.getByRole('button', { name: 'Close side panel', exact: true }).click();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await page.getByRole('button', { name: 'Toggle sidebar', exact: true }).click();
+  await expect(page.getByRole('textbox', { name: 'Search chats', exact: true })).toBeVisible();
+  await page.locator('.agent-hit').filter({ hasText: 'Atlas' }).click();
+  await expect(page.getByRole('textbox', { name: 'Message Atlas', exact: true })).toBeVisible();
+  await page.screenshot({ path: 'artifacts/09-mobile.png' });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
+});
+test('accessibility audit of workspace and settings', async ({ page }) => {
+  await page.goto('/');
+  await pageNav(page, 'Providers');
+  let results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21aa'])
+    .analyze();
+  expect(
+    results.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })),
+  ).toEqual([]);
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
+  expect(
+    results.violations.map((v) => ({ id: v.id, nodes: v.nodes.map((n) => n.target) })),
+  ).toEqual([]);
+});
+
+test('HTTP command boundary rejects unauthenticated, cross-origin and malformed requests', async ({
+  playwright,
+}) => {
+  const context = await playwright.request.newContext({ baseURL: 'http://127.0.0.1:3002' });
+  try {
+    let r = await context.post('/api/command', { data: { command: 'workspace.snapshot' } });
+    expect(r.status()).toBe(401);
+    await context.get('/api/session');
+    r = await context.post('/api/command', {
+      headers: { Origin: 'https://untrusted.example' },
+      data: { command: 'workspace.snapshot' },
+    });
+    expect(r.status()).toBe(403);
+    r = await context.post('/api/command', {
+      headers: { Host: 'untrusted.example' },
+      data: { command: 'workspace.snapshot' },
+    });
+    expect(r.status()).toBe(403);
+    r = await context.post('/api/command', {
+      data: { command: 'agent.create', input: { name: '' } },
+    });
+    expect(r.status()).toBe(400);
+  } finally {
+    await context.dispose();
+  }
+});

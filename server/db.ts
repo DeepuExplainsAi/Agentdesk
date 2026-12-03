@@ -2,25 +2,75 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, chmodSync } from 'node:fs';
 import { join } from 'node:path';
 export class Store {
- db:DatabaseSync;
- private depth=0;
- constructor(readonly dir:string){
-  mkdirSync(dir,{recursive:true,mode:0o700});chmodSync(dir,0o700);
-  this.db=new DatabaseSync(join(dir,'agentdesk.db'));
-  this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
-  if((this.db.prepare('PRAGMA integrity_check').get() as any).integrity_check!=='ok')throw new Error('Database integrity check failed');
-  this.db.exec('CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)');
-  this.migrate(1,`CREATE TABLE documents (collection TEXT NOT NULL,id TEXT NOT NULL,data TEXT NOT NULL,PRIMARY KEY(collection,id));
+  db: DatabaseSync;
+  private depth = 0;
+  constructor(readonly dir: string) {
+    mkdirSync(dir, { recursive: true, mode: 0o700 });
+    chmodSync(dir, 0o700);
+    this.db = new DatabaseSync(join(dir, 'agentdesk.db'));
+    this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
+    if ((this.db.prepare('PRAGMA integrity_check').get() as any).integrity_check !== 'ok')
+      throw new Error('Database integrity check failed');
+    this.db.exec(
+      'CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)',
+    );
+    this.migrate(
+      1,
+      `CREATE TABLE documents (collection TEXT NOT NULL,id TEXT NOT NULL,data TEXT NOT NULL,PRIMARY KEY(collection,id));
    CREATE TABLE messages(id TEXT PRIMARY KEY,conversation_id TEXT NOT NULL,created_at INTEGER NOT NULL,data TEXT NOT NULL);
    CREATE INDEX messages_conversation ON messages(conversation_id,created_at,id);
    CREATE TABLE deliveries(id TEXT PRIMARY KEY,agent_id TEXT NOT NULL,client_message_id TEXT NOT NULL UNIQUE,queue_order INTEGER NOT NULL,created_at INTEGER NOT NULL,status TEXT NOT NULL,data TEXT NOT NULL);
-   CREATE INDEX deliveries_queue ON deliveries(agent_id,status,queue_order,created_at,id);`);
- }
- migrate(version:number,sql:string){if(this.db.prepare('SELECT version FROM migrations WHERE version=?').get(version))return;this.transaction(()=>{this.db.exec(sql);this.db.prepare('INSERT INTO migrations VALUES(?,?)').run(version,Date.now());});}
- transaction<T>(fn:()=>T):T {const nested=this.depth>0;const point=`tx_${this.depth}`;this.db.exec(nested?`SAVEPOINT ${point}`:'BEGIN IMMEDIATE');this.depth++;try{const out=fn();this.db.exec(nested?`RELEASE SAVEPOINT ${point}`:'COMMIT');return out;}catch(e){this.db.exec(nested?`ROLLBACK TO SAVEPOINT ${point}`:'ROLLBACK');if(nested)this.db.exec(`RELEASE SAVEPOINT ${point}`);throw e;}finally{this.depth--;}}
- all<T>(collection:string):T[]{return this.db.prepare('SELECT data FROM documents WHERE collection=? ORDER BY rowid').all(collection).map(r=>JSON.parse(r.data as string));}
- get<T>(collection:string,id:string):T|undefined {const r=this.db.prepare('SELECT data FROM documents WHERE collection=? AND id=?').get(collection,id);return r?JSON.parse(r.data as string):undefined;}
- put<T extends {id:string}>(collection:string,value:T):T {this.db.prepare('INSERT INTO documents VALUES(?,?,?) ON CONFLICT(collection,id) DO UPDATE SET data=excluded.data').run(collection,value.id,JSON.stringify(value));return value;}
- remove(collection:string,id:string){this.db.prepare('DELETE FROM documents WHERE collection=? AND id=?').run(collection,id);}
- close(){this.db.close();}
+   CREATE INDEX deliveries_queue ON deliveries(agent_id,status,queue_order,created_at,id);`,
+    );
+  }
+  migrate(version: number, sql: string) {
+    if (this.db.prepare('SELECT version FROM migrations WHERE version=?').get(version)) return;
+    this.transaction(() => {
+      this.db.exec(sql);
+      this.db.prepare('INSERT INTO migrations VALUES(?,?)').run(version, Date.now());
+    });
+  }
+  transaction<T>(fn: () => T): T {
+    const nested = this.depth > 0;
+    const point = `tx_${this.depth}`;
+    this.db.exec(nested ? `SAVEPOINT ${point}` : 'BEGIN IMMEDIATE');
+    this.depth++;
+    try {
+      const out = fn();
+      this.db.exec(nested ? `RELEASE SAVEPOINT ${point}` : 'COMMIT');
+      return out;
+    } catch (e) {
+      this.db.exec(nested ? `ROLLBACK TO SAVEPOINT ${point}` : 'ROLLBACK');
+      if (nested) this.db.exec(`RELEASE SAVEPOINT ${point}`);
+      throw e;
+    } finally {
+      this.depth--;
+    }
+  }
+  all<T>(collection: string): T[] {
+    return this.db
+      .prepare('SELECT data FROM documents WHERE collection=? ORDER BY rowid')
+      .all(collection)
+      .map((r) => JSON.parse(r.data as string));
+  }
+  get<T>(collection: string, id: string): T | undefined {
+    const r = this.db
+      .prepare('SELECT data FROM documents WHERE collection=? AND id=?')
+      .get(collection, id);
+    return r ? JSON.parse(r.data as string) : undefined;
+  }
+  put<T extends { id: string }>(collection: string, value: T): T {
+    this.db
+      .prepare(
+        'INSERT INTO documents VALUES(?,?,?) ON CONFLICT(collection,id) DO UPDATE SET data=excluded.data',
+      )
+      .run(collection, value.id, JSON.stringify(value));
+    return value;
+  }
+  remove(collection: string, id: string) {
+    this.db.prepare('DELETE FROM documents WHERE collection=? AND id=?').run(collection, id);
+  }
+  close() {
+    this.db.close();
+  }
 }

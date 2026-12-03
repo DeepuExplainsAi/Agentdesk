@@ -5,70 +5,547 @@ import { EventEmitter } from 'node:events';
 import { commandSchemas, type CommandName } from '../shared/contracts';
 import type { Agent, Snapshot, Settings, Message, Delivery } from '../shared/types';
 import { Store } from './db';
-export const uid=(prefix:string)=>`${prefix}-${randomUUID()}`;
-export const defaultSettings:Settings={workspaceName:'My workspace',profileName:'You',sendShortcut:'enter',showSteps:false,compactActions:true,analytics:false,readAloud:false,speechSpeed:'1',notifications:false,preview:true,movingFaces:true,accent:'#7771f6',bubbleStyle:'Solid'};
+export const uid = (prefix: string) => `${prefix}-${randomUUID()}`;
+export const defaultSettings: Settings = {
+  workspaceName: 'My workspace',
+  profileName: 'You',
+  sendShortcut: 'enter',
+  showSteps: false,
+  compactActions: true,
+  analytics: false,
+  readAloud: false,
+  speechSpeed: '1',
+  notifications: false,
+  preview: true,
+  movingFaces: true,
+  accent: '#7771f6',
+  bubbleStyle: 'Solid',
+};
 export class Core {
- readonly events=new EventEmitter();
- readonly handlers=new Map<string,(input:any)=>unknown|Promise<unknown>>();
- onEnqueue:((agentId:string,conversationId:string)=>void)|undefined;
- onInterrupt:((agentId:string,conversationId?:string)=>void)|undefined;
- constructor(readonly store:Store){if(!store.get('providers','demo'))store.put('providers',{id:'demo',name:'Offline demo',kind:'demo',baseUrl:'',models:['demo-v1'],enabled:true,hasKey:false});}
- message(value:Message){this.store.db.prepare('INSERT INTO messages VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data').run(value.id,value.conversationId,value.createdAt,JSON.stringify(value));return value;}
- delivery(value:Delivery){this.store.db.prepare('INSERT INTO deliveries VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status,queue_order=excluded.queue_order,data=excluded.data').run(value.id,value.agentId,value.clientMessageId,value.queueOrder,value.createdAt,value.status,JSON.stringify(value));return value;}
- getDelivery(id:string):Delivery {const r=this.store.db.prepare('SELECT data FROM deliveries WHERE id=?').get(id);if(!r)throw new Error('Delivery not found');return JSON.parse(r.data as string);}
- getMessage(id:string):Message {const r=this.store.db.prepare('SELECT data FROM messages WHERE id=?').get(id);if(!r)throw new Error('Message not found');return JSON.parse(r.data as string);}
- enqueue(input:any):Delivery {
-  let a=this.require<Agent>('agents',input.agentId);const conversationId=input.conversationId||a.id;
-  const channel=this.store.get<any>('channels',conversationId);
-  if(channel){if(channel.archived)throw new Error('Restore this channel before sending');const mentioned=this.snapshot().agents.find(member=>channel.agentIds.includes(member.id)&&input.text.toLowerCase().includes('@'+member.name.toLowerCase()));a=this.require<Agent>('agents',mentioned?.id||channel.leadId);}
-  if(conversationId!==a.id){const thread=this.store.get<any>('threads',conversationId);const channel=this.store.get<any>('channels',conversationId);if(thread?.agentId!==a.id&&!channel?.agentIds.includes(a.id))throw new Error('Conversation does not belong to this agent');}
-  const seen=this.store.db.prepare('SELECT data FROM deliveries WHERE client_message_id=?').get(input.clientMessageId);
-  if(seen){const previous:Delivery=JSON.parse(seen.data as string);if(previous.agentId!==a.id||previous.conversationId!==conversationId||previous.text!==input.text)throw new Error('Client message id already used for another message');return previous;}
-  const now=Date.now();const d:Delivery={id:uid('delivery'),agentId:a.id,conversationId,clientMessageId:input.clientMessageId,text:input.text,status:'queued',queueOrder:now,createdAt:now,lane:conversationId===a.id?'main':conversationId.startsWith('channel-')?'channel':'task',sender:input.sender};
-  this.store.transaction(()=>{this.delivery(d);this.message({id:d.id,conversationId,agentId:a.id,role:'user',text:input.text,status:'complete',createdAt:now,pinned:false,replyTo:input.replyTo,attachments:input.attachments});});
-  this.onEnqueue?.(a.id,conversationId);return d;
- }
- require<T>(collection:string,id:string):T {const value=this.store.get<T>(collection,id);if(!value)throw new Error(`${collection} not found`);return value;}
- validateProvider(provider:string,model:string){const p=this.require<any>('providers',provider);if(!p.enabled||!p.models.includes(model))throw new Error('Choose an enabled provider and a valid model');}
- changed(){this.events.emit('change');}
- snapshot():Snapshot {const s=this.store;return {agents:s.all('agents'),messages:s.db.prepare('SELECT data FROM messages ORDER BY created_at,id').all().map(r=>JSON.parse(r.data as string)),deliveries:s.db.prepare('SELECT data FROM deliveries ORDER BY queue_order,created_at,id').all().map(r=>JSON.parse(r.data as string)),channels:s.all('channels'),threads:s.all('threads'),routines:s.all('routines'),memories:s.all('memories'),skills:s.all('skills'),providers:s.all('providers'),workflows:s.all('workflows'),runs:s.all('runs'),vault:s.all('vaultMetadata'),browserTabs:s.all('browserTabs'),settings:{...defaultSettings,...s.get<any>('settings','preferences')},installations:s.all('installations'),demoSeeded:!!s.get('settings','demoSeeded')};}
- async execute(command:string,raw:unknown={}):Promise<any>{
-  const schema=commandSchemas[command as CommandName];if(!schema)throw new Error('Unknown command');
-  const input:any=schema.parse(raw);let result:unknown;
-  const handler=this.handlers.get(command);if(handler){const out=await handler(input);if(!['browser.view','browser.snapshot','provider.probe','workflow.versions','workspace.export'].includes(command))this.changed();return out;}
-  switch(command){
-   case 'workspace.snapshot':return this.snapshot();
-   case 'workspace.demo':{
-    if(this.store.get('settings','demoSeeded'))return this.snapshot();
-    const definitions=[{name:'Nova',title:'Projects & planning',hue:265,shape:0},{name:'Atlas',title:'Research & discovery',hue:37,shape:2},{name:'Pixel',title:'Design & creative',hue:155,shape:3},{name:'Scout',title:'Everyday operations',hue:205,shape:4}];
-    const agents:Agent[]=[];
-    for(const [i,def]of definitions.entries())agents.push(await this.execute('agent.create',{...def,pinned:i===0,instructions:'You are a thoughtful, focused teammate. This is an optional demo workspace.'}));
-    const a=agents[0],now=Date.now();
-    this.message({id:uid('message'),conversationId:a.id,agentId:a.id,role:'user',text:'I have a few ideas for a new project, but I’m not sure where to start. Can you help me find a little clarity?',status:'complete',createdAt:now-60000,pinned:false});
-    this.message({id:uid('message'),conversationId:a.id,agentId:a.id,role:'assistant',text:'Absolutely. Big ideas don’t need a big first step.\n\nLet’s start with three simple questions:\n\n**What’s the idea?**\nA sentence, a sketch, a messy thought — any of those work.\n\n**Who is it for?**\nThink of one person whose day could get a little easier.\n\n**What would a small win look like?**\nNot the whole vision. Just something real we could make happen this week.\n\nShare what’s on your mind. We’ll figure out the next step together.\n\nOffline demo · Example conversation.',status:'complete',createdAt:now-55000,pinned:false});
-    this.store.put('settings',{id:'demoSeeded',value:true});this.changed();return this.snapshot();
-   }
-   case 'agent.create': {this.validateProvider(input.provider,input.model);const now=Date.now();const agent:Agent={...input,id:uid('agent'),status:'idle',createdAt:now,updatedAt:now};mkdirSync(join(this.store.dir,'Agents',agent.id),{recursive:true,mode:0o700});result=this.store.put('agents',agent);break;}
-   case 'agent.update': {const old=this.require<Agent>('agents',input.id);if(old.status==='working'&&(input.provider&&input.provider!==old.provider||input.model&&input.model!==old.model))throw new Error('Wait for this turn to finish before changing models');this.validateProvider(input.provider??old.provider,input.model??old.model);result=this.store.put('agents',{...old,...input,updatedAt:Date.now()});break;}
-   case 'agent.duplicate': {const old=this.require<Agent>('agents',input.id);return this.execute('agent.create',{...old,name:`${old.name.slice(0,70)} copy`,pinned:false,hidden:false});}
-   case 'channel.save':{if(!input.agentIds.includes(input.leadId))throw new Error('The lead must be a channel member');for(const id of input.agentIds)this.require('agents',id);const old=input.id?this.require<any>('channels',input.id):undefined;result=this.store.put('channels',{...old,...input,id:old?.id||uid('channel'),archived:old?.archived||false,createdAt:old?.createdAt||Date.now()});break;}
-   case 'channel.archive':{const old=this.require<any>('channels',input.id);result=this.store.put('channels',{...old,archived:input.archived});break;}
-   case 'thread.create':{this.require('agents',input.agentId);if(this.snapshot().threads.filter(t=>t.agentId===input.agentId&&!t.archived).length>=50)throw new Error('Up to 50 open threads per agent');const thread={id:uid('thread'),agentId:input.agentId,name:input.name,archived:false,createdAt:Date.now()};let source:Message|undefined;if(input.sourceMessageId){source=this.getMessage(input.sourceMessageId);if(source.agentId!==input.agentId)throw new Error('Cannot branch another agent’s messages');if(source.status==='streaming')throw new Error('Wait until this response finishes');}this.store.transaction(()=>{this.store.put('threads',thread);if(source)for(const m of this.snapshot().messages.filter(m=>m.conversationId===source!.conversationId&&m.createdAt<=source!.createdAt))this.message({...m,id:uid('message'),conversationId:thread.id,replyTo:undefined,pinned:false});});result=thread;break;}
-   case 'thread.update':{const old=this.require<any>('threads',input.id);result=this.store.put('threads',{...old,...input});break;}
-   case 'thread.delete':{this.require('threads',input.id);if(this.snapshot().deliveries.some(d=>d.conversationId===input.id&&['running','queued','held'].includes(d.status)))throw new Error('Stop running turns and clear the queue before deleting');this.store.transaction(()=>{this.store.remove('threads',input.id);this.store.db.prepare('DELETE FROM messages WHERE conversation_id=?').run(input.id);});result={ok:true};break;}
-   case 'agent.message':{const from=this.require<Agent>('agents',input.fromId);if(input.fromId===input.toId)throw new Error('Choose another teammate');result=this.enqueue({agentId:input.toId,text:`[From ${from.name}] ${input.text}`,clientMessageId:input.clientMessageId,sender:from.id});break;}
-   case 'agent.delete': {
-    this.require('agents',input.id);this.onInterrupt?.(input.id);
-    this.store.transaction(()=>{this.store.remove('agents',input.id);for(const ch of this.store.all<any>('channels'))if(ch.agentIds.includes(input.id)){const members=ch.agentIds.filter((v:string)=>v!==input.id);this.store.put('channels',{...ch,agentIds:members,leadId:ch.leadId===input.id?members[0]||'':ch.leadId,archived:!members.length||ch.archived});}this.store.db.prepare('DELETE FROM deliveries WHERE agent_id=?').run(input.id);this.store.db.prepare('DELETE FROM messages WHERE conversation_id=?').run(input.id);for(const c of ['threads','memories','routines','browserTabs'])for(const item of this.store.all<any>(c))if(item.agentId===input.id){if(c==='threads')this.store.db.prepare('DELETE FROM messages WHERE conversation_id=?').run(item.id);this.store.remove(c,item.id);}});result={ok:true};break;
-   }
-   case 'message.send':result=this.enqueue(input);break;
-   case 'message.pin':result=this.message({...this.getMessage(input.id),pinned:input.pinned});break;
-   case 'message.delete': {const d=this.store.db.prepare('SELECT status FROM deliveries WHERE id=?').get(input.id);if(d&&['running','queued','held'].includes(d.status as string))throw new Error('Stop or remove the delivery first');this.store.db.prepare('DELETE FROM messages WHERE id=?').run(input.id);result={ok:true};break;}
-   case 'queue.update': {const d=this.getDelivery(input.id);if(!['queued','held'].includes(d.status))throw new Error('Only queued messages can be edited');const updated={...d,text:input.text??d.text,queueOrder:input.queueOrder??d.queueOrder,status:input.hold===undefined?d.status:input.hold?'held':'queued'};this.store.transaction(()=>{this.delivery(updated);this.message({...this.getMessage(d.id),text:updated.text});});result=updated;if(updated.status==='queued')this.onEnqueue?.(d.agentId,d.conversationId);break;}
-   case 'queue.delete': {const d=this.getDelivery(input.id);if(!['queued','held'].includes(d.status))throw new Error('Only queued messages can be removed');this.store.transaction(()=>{this.store.db.prepare('DELETE FROM deliveries WHERE id=?').run(d.id);this.store.db.prepare('DELETE FROM messages WHERE id=?').run(d.id);});result={ok:true};break;}
-   case 'agent.interrupt': {this.require('agents',input.id);this.onInterrupt?.(input.id,input.conversationId);for(const d of this.snapshot().deliveries.filter(d=>d.agentId===input.id&&d.status==='running'&&(!input.conversationId||d.conversationId===input.conversationId)))this.delivery({...d,status:'stopped'});result={ok:true};break;}
-
+  readonly events = new EventEmitter();
+  readonly handlers = new Map<string, (input: any) => unknown | Promise<unknown>>();
+  onEnqueue: ((agentId: string, conversationId: string) => void) | undefined;
+  onInterrupt: ((agentId: string, conversationId?: string) => void) | undefined;
+  constructor(readonly store: Store) {
+    if (!store.get('providers', 'demo'))
+      store.put('providers', {
+        id: 'demo',
+        name: 'Offline demo',
+        kind: 'demo',
+        baseUrl: '',
+        models: ['demo-v1'],
+        enabled: true,
+        hasKey: false,
+      });
   }
-  this.changed();return result;
- }
+  message(value: Message) {
+    this.store.db
+      .prepare(
+        'INSERT INTO messages VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data',
+      )
+      .run(value.id, value.conversationId, value.createdAt, JSON.stringify(value));
+    return value;
+  }
+  delivery(value: Delivery) {
+    this.store.db
+      .prepare(
+        'INSERT INTO deliveries VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status,queue_order=excluded.queue_order,data=excluded.data',
+      )
+      .run(
+        value.id,
+        value.agentId,
+        value.clientMessageId,
+        value.queueOrder,
+        value.createdAt,
+        value.status,
+        JSON.stringify(value),
+      );
+    return value;
+  }
+  getDelivery(id: string): Delivery {
+    const r = this.store.db.prepare('SELECT data FROM deliveries WHERE id=?').get(id);
+    if (!r) throw new Error('Delivery not found');
+    return JSON.parse(r.data as string);
+  }
+  getMessage(id: string): Message {
+    const r = this.store.db.prepare('SELECT data FROM messages WHERE id=?').get(id);
+    if (!r) throw new Error('Message not found');
+    return JSON.parse(r.data as string);
+  }
+  enqueue(input: any): Delivery {
+    let a = this.require<Agent>('agents', input.agentId);
+    const conversationId = input.conversationId || a.id;
+    const channel = this.store.get<any>('channels', conversationId);
+    if (channel) {
+      if (channel.archived) throw new Error('Restore this channel before sending');
+      const mentioned = this.snapshot().agents.find(
+        (member) =>
+          channel.agentIds.includes(member.id) &&
+          input.text.toLowerCase().includes('@' + member.name.toLowerCase()),
+      );
+      a = this.require<Agent>('agents', mentioned?.id || channel.leadId);
+    }
+    if (conversationId !== a.id) {
+      const thread = this.store.get<any>('threads', conversationId);
+      const channel = this.store.get<any>('channels', conversationId);
+      if (thread?.agentId !== a.id && !channel?.agentIds.includes(a.id))
+        throw new Error('Conversation does not belong to this agent');
+    }
+    const seen = this.store.db
+      .prepare('SELECT data FROM deliveries WHERE client_message_id=?')
+      .get(input.clientMessageId);
+    if (seen) {
+      const previous: Delivery = JSON.parse(seen.data as string);
+      if (
+        previous.agentId !== a.id ||
+        previous.conversationId !== conversationId ||
+        previous.text !== input.text
+      )
+        throw new Error('Client message id already used for another message');
+      return previous;
+    }
+    const now = Date.now();
+    const d: Delivery = {
+      id: uid('delivery'),
+      agentId: a.id,
+      conversationId,
+      clientMessageId: input.clientMessageId,
+      text: input.text,
+      status: 'queued',
+      queueOrder: now,
+      createdAt: now,
+      lane:
+        conversationId === a.id
+          ? 'main'
+          : conversationId.startsWith('channel-')
+            ? 'channel'
+            : 'task',
+      sender: input.sender,
+    };
+    this.store.transaction(() => {
+      this.delivery(d);
+      this.message({
+        id: d.id,
+        conversationId,
+        agentId: a.id,
+        role: 'user',
+        text: input.text,
+        status: 'complete',
+        createdAt: now,
+        pinned: false,
+        replyTo: input.replyTo,
+        attachments: input.attachments,
+      });
+    });
+    this.onEnqueue?.(a.id, conversationId);
+    return d;
+  }
+  require<T>(collection: string, id: string): T {
+    const value = this.store.get<T>(collection, id);
+    if (!value) throw new Error(`${collection} not found`);
+    return value;
+  }
+  validateProvider(provider: string, model: string) {
+    const p = this.require<any>('providers', provider);
+    if (!p.enabled || !p.models.includes(model))
+      throw new Error('Choose an enabled provider and a valid model');
+  }
+  changed() {
+    this.events.emit('change');
+  }
+  snapshot(): Snapshot {
+    const s = this.store;
+    return {
+      agents: s.all('agents'),
+      messages: s.db
+        .prepare('SELECT data FROM messages ORDER BY created_at,id')
+        .all()
+        .map((r) => JSON.parse(r.data as string)),
+      deliveries: s.db
+        .prepare('SELECT data FROM deliveries ORDER BY queue_order,created_at,id')
+        .all()
+        .map((r) => JSON.parse(r.data as string)),
+      channels: s.all('channels'),
+      threads: s.all('threads'),
+      routines: s.all('routines'),
+      memories: s.all('memories'),
+      skills: s.all('skills'),
+      providers: s.all('providers'),
+      workflows: s.all('workflows'),
+      runs: s.all('runs'),
+      vault: s.all('vaultMetadata'),
+      browserTabs: s.all('browserTabs'),
+      settings: { ...defaultSettings, ...s.get<any>('settings', 'preferences') },
+      installations: s.all('installations'),
+      demoSeeded: !!s.get('settings', 'demoSeeded'),
+    };
+  }
+  async execute(command: string, raw: unknown = {}): Promise<any> {
+    const schema = commandSchemas[command as CommandName];
+    if (!schema) throw new Error('Unknown command');
+    const input: any = schema.parse(raw);
+    let result: unknown;
+    const handler = this.handlers.get(command);
+    if (handler) {
+      const out = await handler(input);
+      if (
+        ![
+          'browser.view',
+          'browser.snapshot',
+          'provider.probe',
+          'workflow.versions',
+          'workspace.export',
+        ].includes(command)
+      )
+        this.changed();
+      return out;
+    }
+    switch (command) {
+      case 'workspace.snapshot':
+        return this.snapshot();
+      case 'workspace.demo': {
+        if (this.store.get('settings', 'demoSeeded')) return this.snapshot();
+        const definitions = [
+          { name: 'Nova', title: 'Projects & planning', hue: 265, shape: 0 },
+          { name: 'Atlas', title: 'Research & discovery', hue: 37, shape: 2 },
+          { name: 'Pixel', title: 'Design & creative', hue: 155, shape: 3 },
+          { name: 'Scout', title: 'Everyday operations', hue: 205, shape: 4 },
+        ];
+        const agents: Agent[] = [];
+        for (const [i, def] of definitions.entries())
+          agents.push(
+            await this.execute('agent.create', {
+              ...def,
+              pinned: i === 0,
+              instructions:
+                'You are a thoughtful, focused teammate. This is an optional demo workspace.',
+            }),
+          );
+        const a = agents[0],
+          now = Date.now();
+        this.message({
+          id: uid('message'),
+          conversationId: a.id,
+          agentId: a.id,
+          role: 'user',
+          text: 'I have a few ideas for a new project, but I’m not sure where to start. Can you help me find a little clarity?',
+          status: 'complete',
+          createdAt: now - 60000,
+          pinned: false,
+        });
+        this.message({
+          id: uid('message'),
+          conversationId: a.id,
+          agentId: a.id,
+          role: 'assistant',
+          provider: 'demo',
+          text: 'Absolutely. Big ideas don’t need a big first step.\n\nLet’s start with three simple questions:\n\n**What’s the idea?**\nA sentence, a sketch, a messy thought — any of those work.\n\n**Who is it for?**\nThink of one person whose day could get a little easier.\n\n**What would a small win look like?**\nNot the whole vision. Just something real we could make happen this week.\n\nShare what’s on your mind. We’ll figure out the next step together.\n\nOffline demo · Example conversation.',
+          status: 'complete',
+          createdAt: now - 55000,
+          pinned: false,
+        });
+        if (this.handlers.has('memory.save'))
+          await this.execute('memory.save', {
+            agentId: a.id,
+            text: 'Start with a small useful version, then build from what we learn. (Demo memory)',
+            always: true,
+          });
+        await this.execute('channel.save', {
+          name: 'the-idea-room',
+          purpose: 'A shared place for demo project planning.',
+          agentIds: [agents[0].id, agents[1].id, agents[2].id],
+          leadId: agents[0].id,
+        });
+        if (this.handlers.has('routine.save'))
+          await this.execute('routine.save', {
+            name: 'A little morning clarity',
+            agentId: a.id,
+            prompt: 'Help me choose three useful priorities for today. This is a demo routine.',
+            kind: 'daily',
+            time: '09:00',
+            timezone: 'UTC',
+            startAt: now + 86400000,
+            enabled: false,
+          });
+        if (this.handlers.has('skill.save'))
+          await this.execute('skill.save', {
+            name: 'a-clear-next-step',
+            description: 'Turn an idea into one small, useful action.',
+            content:
+              'Summarize the goal. Identify the smallest useful action. State what remains uncertain. Keep the answer brief.',
+            agentIds: [a.id],
+            enabled: true,
+          });
+        if (this.handlers.has('workflow.create')) {
+          const nodes = [
+            {
+              id: uid('node'),
+              kind: 'prompt',
+              name: 'A spark of an idea',
+              x: 60,
+              y: 180,
+              text: 'Draft a practical plan for a small project.',
+            },
+            {
+              id: uid('node'),
+              kind: 'model',
+              name: 'Think it through',
+              x: 360,
+              y: 180,
+              text: 'Turn this idea into three clear next steps.',
+              agentId: a.id,
+            },
+            {
+              id: uid('node'),
+              kind: 'approval',
+              name: 'A human perspective',
+              x: 660,
+              y: 180,
+              text: 'Does the plan feel right?',
+            },
+            {
+              id: uid('node'),
+              kind: 'output',
+              name: 'Ready for what’s next',
+              x: 960,
+              y: 180,
+              text: 'Here is the approved plan.',
+            },
+          ];
+          await this.execute('workflow.create', {
+            name: 'From idea to action',
+            graph: {
+              nodes,
+              edges: nodes
+                .slice(1)
+                .map((n, i) => ({ id: uid('edge'), from: nodes[i].id, to: n.id, type: 'text' })),
+            },
+          });
+        }
+        this.store.put('settings', { id: 'demoSeeded', value: true });
+        this.changed();
+        return this.snapshot();
+      }
+      case 'agent.create': {
+        this.validateProvider(input.provider, input.model);
+        const now = Date.now();
+        const agent: Agent = {
+          ...input,
+          id: uid('agent'),
+          status: 'idle',
+          createdAt: now,
+          updatedAt: now,
+        };
+        mkdirSync(join(this.store.dir, 'Agents', agent.id), { recursive: true, mode: 0o700 });
+        result = this.store.put('agents', agent);
+        break;
+      }
+      case 'agent.update': {
+        const old = this.require<Agent>('agents', input.id);
+        if (
+          old.status === 'working' &&
+          ((input.provider && input.provider !== old.provider) ||
+            (input.model && input.model !== old.model))
+        )
+          throw new Error('Wait for this turn to finish before changing models');
+        this.validateProvider(input.provider ?? old.provider, input.model ?? old.model);
+        result = this.store.put('agents', { ...old, ...input, updatedAt: Date.now() });
+        break;
+      }
+      case 'agent.duplicate': {
+        const old = this.require<Agent>('agents', input.id);
+        return this.execute('agent.create', {
+          ...old,
+          name: `${old.name.slice(0, 70)} copy`,
+          pinned: false,
+          hidden: false,
+        });
+      }
+      case 'channel.save': {
+        if (!input.agentIds.includes(input.leadId))
+          throw new Error('The lead must be a channel member');
+        for (const id of input.agentIds) this.require('agents', id);
+        const old = input.id ? this.require<any>('channels', input.id) : undefined;
+        result = this.store.put('channels', {
+          ...old,
+          ...input,
+          id: old?.id || uid('channel'),
+          archived: old?.archived || false,
+          createdAt: old?.createdAt || Date.now(),
+        });
+        break;
+      }
+      case 'channel.archive': {
+        const old = this.require<any>('channels', input.id);
+        result = this.store.put('channels', { ...old, archived: input.archived });
+        break;
+      }
+      case 'thread.create': {
+        this.require('agents', input.agentId);
+        if (
+          this.snapshot().threads.filter((t) => t.agentId === input.agentId && !t.archived)
+            .length >= 50
+        )
+          throw new Error('Up to 50 open threads per agent');
+        const thread = {
+          id: uid('thread'),
+          agentId: input.agentId,
+          name: input.name,
+          archived: false,
+          createdAt: Date.now(),
+        };
+        let source: Message | undefined;
+        if (input.sourceMessageId) {
+          source = this.getMessage(input.sourceMessageId);
+          if (source.agentId !== input.agentId)
+            throw new Error('Cannot branch another agent’s messages');
+          if (source.status === 'streaming') throw new Error('Wait until this response finishes');
+        }
+        this.store.transaction(() => {
+          this.store.put('threads', thread);
+          if (source)
+            for (const m of this.snapshot().messages.filter(
+              (m) =>
+                m.conversationId === source!.conversationId && m.createdAt <= source!.createdAt,
+            ))
+              this.message({
+                ...m,
+                id: uid('message'),
+                conversationId: thread.id,
+                replyTo: undefined,
+                pinned: false,
+              });
+        });
+        result = thread;
+        break;
+      }
+      case 'thread.update': {
+        const old = this.require<any>('threads', input.id);
+        result = this.store.put('threads', { ...old, ...input });
+        break;
+      }
+      case 'thread.delete': {
+        this.require('threads', input.id);
+        if (
+          this.snapshot().deliveries.some(
+            (d) =>
+              d.conversationId === input.id && ['running', 'queued', 'held'].includes(d.status),
+          )
+        )
+          throw new Error('Stop running turns and clear the queue before deleting');
+        this.store.transaction(() => {
+          this.store.remove('threads', input.id);
+          this.store.db.prepare('DELETE FROM messages WHERE conversation_id=?').run(input.id);
+        });
+        result = { ok: true };
+        break;
+      }
+      case 'agent.message': {
+        const from = this.require<Agent>('agents', input.fromId);
+        if (input.fromId === input.toId) throw new Error('Choose another teammate');
+        result = this.enqueue({
+          agentId: input.toId,
+          text: `[From ${from.name}] ${input.text}`,
+          clientMessageId: input.clientMessageId,
+          sender: from.id,
+        });
+        break;
+      }
+      case 'agent.delete': {
+        this.require('agents', input.id);
+        this.onInterrupt?.(input.id);
+        this.store.transaction(() => {
+          this.store.remove('agents', input.id);
+          for (const skill of this.store.all<any>('skills'))
+            if (skill.agentIds.includes(input.id))
+              this.store.put('skills', {
+                ...skill,
+                agentIds: skill.agentIds.filter((id: string) => id !== input.id),
+              });
+          for (const ch of this.store.all<any>('channels'))
+            if (ch.agentIds.includes(input.id)) {
+              const members = ch.agentIds.filter((v: string) => v !== input.id);
+              this.store.put('channels', {
+                ...ch,
+                agentIds: members,
+                leadId: ch.leadId === input.id ? members[0] || '' : ch.leadId,
+                archived: !members.length || ch.archived,
+              });
+            }
+          this.store.db.prepare('DELETE FROM deliveries WHERE agent_id=?').run(input.id);
+          this.store.db.prepare('DELETE FROM messages WHERE conversation_id=?').run(input.id);
+          for (const c of ['threads', 'memories', 'routines', 'browserTabs'])
+            for (const item of this.store.all<any>(c))
+              if (item.agentId === input.id) {
+                if (c === 'threads')
+                  this.store.db
+                    .prepare('DELETE FROM messages WHERE conversation_id=?')
+                    .run(item.id);
+                this.store.remove(c, item.id);
+              }
+        });
+        result = { ok: true };
+        break;
+      }
+      case 'message.send':
+        result = this.enqueue(input);
+        break;
+      case 'message.pin':
+        result = this.message({ ...this.getMessage(input.id), pinned: input.pinned });
+        break;
+      case 'message.delete': {
+        const d = this.store.db.prepare('SELECT status FROM deliveries WHERE id=?').get(input.id);
+        if (d && ['running', 'queued', 'held'].includes(d.status as string))
+          throw new Error('Stop or remove the delivery first');
+        this.store.db.prepare('DELETE FROM messages WHERE id=?').run(input.id);
+        result = { ok: true };
+        break;
+      }
+      case 'queue.update': {
+        const d = this.getDelivery(input.id);
+        if (!['queued', 'held'].includes(d.status))
+          throw new Error('Only queued messages can be edited');
+        const updated = {
+          ...d,
+          text: input.text ?? d.text,
+          queueOrder: input.queueOrder ?? d.queueOrder,
+          status: input.hold === undefined ? d.status : input.hold ? 'held' : 'queued',
+        };
+        this.store.transaction(() => {
+          this.delivery(updated);
+          this.message({ ...this.getMessage(d.id), text: updated.text });
+        });
+        result = updated;
+        if (updated.status === 'queued') this.onEnqueue?.(d.agentId, d.conversationId);
+        break;
+      }
+      case 'queue.delete': {
+        const d = this.getDelivery(input.id);
+        if (!['queued', 'held'].includes(d.status))
+          throw new Error('Only queued messages can be removed');
+        this.store.transaction(() => {
+          this.store.db.prepare('DELETE FROM deliveries WHERE id=?').run(d.id);
+          this.store.db.prepare('DELETE FROM messages WHERE id=?').run(d.id);
+        });
+        result = { ok: true };
+        break;
+      }
+      case 'agent.interrupt': {
+        this.require('agents', input.id);
+        this.onInterrupt?.(input.id, input.conversationId);
+        for (const d of this.snapshot().deliveries.filter(
+          (d) =>
+            d.agentId === input.id &&
+            d.status === 'running' &&
+            (!input.conversationId || d.conversationId === input.conversationId),
+        ))
+          this.delivery({ ...d, status: 'stopped' });
+        result = { ok: true };
+        break;
+      }
+    }
+    if (result === undefined) throw new Error('This command is not available in this runtime');
+    this.changed();
+    return result;
+  }
 }

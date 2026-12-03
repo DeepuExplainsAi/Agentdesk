@@ -1,45 +1,356 @@
-import type {Core} from './core';import {uid} from './core';import type {Runtime} from './runtime';import {demoStream} from './runtime';import type {Graph,Workflow,WorkflowRun,WorkflowNode,Agent,Delivery} from '../shared/types';
-export function validateGraph(graph:Graph){const ids=new Set(graph.nodes.map(n=>n.id));if(ids.size!==graph.nodes.length)throw new Error('Node IDs must be unique');const edges=new Set<string>();for(const e of graph.edges){const from=graph.nodes.find(n=>n.id===e.from),to=graph.nodes.find(n=>n.id===e.to);if(!from||!to)throw new Error('Connection refers to a missing node');if(from.id===to.id)throw new Error('A node cannot connect to itself');if(e.type!=='text')throw new Error('These nodes take text, not image or file');if(['note','output'].includes(from.kind)||['note','trigger','prompt'].includes(to.kind))throw new Error('This node has no compatible port');if(from.kind==='condition'&&!e.branch)throw new Error('Choose a Yes or No branch');if(from.kind!=='condition'&&e.branch)throw new Error('Only condition nodes have branches');const key=[e.from,e.to,e.type,e.branch].join(':');if(edges.has(key))throw new Error('Already connected');edges.add(key);}}
-export function topological(graph:Graph){const result:WorkflowNode[]=[];const visited=new Set<string>(),visiting=new Set<string>();const walk=(n:WorkflowNode)=>{if(visiting.has(n.id))throw new Error('Coming soon · Loop execution. Remove the cycle to run this workflow.');if(visited.has(n.id))return;visiting.add(n.id);for(const e of graph.edges.filter(e=>e.to===n.id)){const from=graph.nodes.find(v=>v.id===e.from);if(from)walk(from);}visiting.delete(n.id);visited.add(n.id);result.push(n);};graph.nodes.filter(n=>n.kind!=='note').forEach(walk);return result;}
-export function condition(input:string,check:string){if(check==='not-empty')return !!input.trim();if(check==='empty')return !input.trim();const match=/^(contains|equals|not-contains):\s*(.+)$/i.exec(check.trim());if(!match)throw new Error('Use contains: text, not-contains: text, equals: text, empty, or not-empty');const found=input.toLowerCase().includes(match[2].toLowerCase());return match[1].toLowerCase()==='contains'?found:match[1].toLowerCase()==='not-contains'?!found:input.trim().toLowerCase()===match[2].toLowerCase();}
-export class Workflows {
- scheduled=false;closed=false;locks=new Set<string>();controllers=new Map<string,AbortController>();listener:()=>void;
- constructor(readonly core:Core,readonly runtime:Runtime){
-  core.handlers.set('workflow.create',input=>{const graph:Graph=input.graph||{nodes:[],edges:[]};validateGraph(graph);return core.store.put('workflows',{id:uid('workflow'),name:input.name,graph,revision:0,paused:false,updatedAt:Date.now()});});
-  core.handlers.set('workflow.save',input=>{validateGraph(input.graph);const old=core.require<Workflow>('workflows',input.id);if(old.revision!==input.revision)throw new Error('Revision conflict. Reload the workflow before saving.');const next={...old,...input,revision:old.revision+1,updatedAt:Date.now()};core.store.transaction(()=>{core.store.put('workflows',next);this.version(next,'auto');});return next;});
-  core.handlers.set('workflow.versions',({id})=>{core.require('workflows',id);return core.store.all<any>('versions').filter(v=>v.workflowId===id).sort((a,b)=>b.createdAt-a.createdAt);});
-  core.handlers.set('workflow.restore',({id,versionId,revision})=>{const w=core.require<Workflow>('workflows',id),v=core.require<any>('versions',versionId);if(w.revision!==revision)throw new Error('Revision conflict');if(v.workflowId!==id)throw new Error('Version belongs to another workflow');this.version(w,'restore');return core.store.put('workflows',{...w,graph:v.graph,revision:w.revision+1,updatedAt:Date.now()});});
-  core.handlers.set('workflow.delete',({id})=>{core.require('workflows',id);if(core.store.all<WorkflowRun>('runs').some(r=>r.workflowId===id&&['running','approval'].includes(r.status)))throw new Error('Stop this workflow before deleting');core.store.remove('workflows',id);for(const v of core.store.all<any>('versions'))if(v.workflowId===id)core.store.remove('versions',v.id);return {ok:true};});
-  core.handlers.set('workflow.run',({id,requestId})=>{const w=core.require<Workflow>('workflows',id);const seen=core.store.all<WorkflowRun>('runs').find(r=>r.workflowId===id&&r.requestId===requestId);if(seen)return seen;if(core.store.all<WorkflowRun>('runs').some(r=>r.workflowId===id&&['running','approval'].includes(r.status)))throw new Error('A run is already open');validateGraph(w.graph);if(!w.graph.nodes.some(n=>n.kind!=='note'))throw new Error('Add a step first');topological(w.graph);const run:WorkflowRun={id:uid('run'),workflowId:id,graph:structuredClone(w.graph),status:'running',steps:[],createdAt:Date.now(),requestId};core.store.transaction(()=>{this.version(w,'run');core.store.put('runs',run);});this.schedule();return run;});
-  core.handlers.set('workflow.stop',({id})=>{const run=core.require<WorkflowRun>('runs',id);if(!['running','approval'].includes(run.status))throw new Error('This run has finished');this.controllers.get(id)?.abort();for(const step of run.steps){if(step.deliveryId){const d=core.getDelivery(step.deliveryId);if(d.status==='running')core.onInterrupt?.(d.agentId,d.conversationId);else if(['queued','held'].includes(d.status))core.delivery({...d,status:'stopped'});}}return core.store.put('runs',{...run,status:'stopped'});});
-  core.handlers.set('workflow.decide',({id,nodeId,approved})=>{const run=core.require<WorkflowRun>('runs',id);const step=run.steps.find(s=>s.nodeId===nodeId);if(run.status!=='approval'||step?.status!=='approval')throw new Error('This approval is no longer pending');step.status=approved?'done':'skipped';run.status=approved?'running':'stopped';core.store.put('runs',run);this.schedule();return run;});
-  this.listener=()=>this.schedule();core.events.on('change',this.listener);this.schedule();
- }
- version(w:Workflow,kind:string){const versions=this.core.store.all<any>('versions').filter(v=>v.workflowId===w.id).sort((a,b)=>b.createdAt-a.createdAt);if(kind==='auto'&&versions[0]&&Date.now()-versions[0].createdAt<300000)return;this.core.store.put('versions',{id:uid('version'),workflowId:w.id,revision:w.revision,kind,graph:structuredClone(w.graph),createdAt:Date.now()});const all=this.core.store.all<any>('versions').filter(v=>v.workflowId===w.id).sort((a,b)=>b.createdAt-a.createdAt);for(const v of all.slice(50))this.core.store.remove('versions',v.id);}
- schedule(){if(this.scheduled||this.closed)return;this.scheduled=true;queueMicrotask(()=>{this.scheduled=false;for(const run of this.core.store.all<WorkflowRun>('runs'))if(run.status==='running'&&!this.locks.has(run.id)){this.locks.add(run.id);void this.advance(run.id).finally(()=>this.locks.delete(run.id));}});}
- async advance(id:string){const c=this.core;let run=c.require<WorkflowRun>('runs',id);let mutated=false;
-  try{for(const node of topological(run.graph)){
-   if(this.closed)return;run=c.require<WorkflowRun>('runs',id);if(run.status!=='running')return;
-   let step=run.steps.find(s=>s.nodeId===node.id);
-   if(step?.status==='running'&&step.deliveryId){const d=c.getDelivery(step.deliveryId);if(['queued','held','running'].includes(d.status))return;if(d.status!=='complete')throw new Error(d.error||'Agent step stopped');step.status='done';step.output=c.snapshot().messages.find(m=>m.deliveryId===d.id&&m.role==='assistant')?.text||'';c.store.put('runs',run);mutated=true;}
-   else if(step?.status==='running'&&!this.controllers.has(id)){throw new Error('Model step was interrupted by a restart. Start a new run.');}
-   if(step)continue;
-   const incoming=run.graph.edges.filter(e=>e.to===node.id);if(incoming.some(e=>!run.steps.some(s=>s.nodeId===e.from)))return;
-   const eligible=incoming.filter(e=>{const s=run.steps.find(s=>s.nodeId===e.from)!;return s.status==='done'&&(!e.branch||s.branch===e.branch);});
-   const input=eligible.map(e=>run.steps.find(s=>s.nodeId===e.from)!.output).join('\n\n');step={nodeId:node.id,status:'done',output:''};run.steps.push(step);
-   if(incoming.length&&!eligible.length){step.status='skipped';c.store.put('runs',run);mutated=true;continue;}
-   switch(node.kind){case 'trigger':case 'prompt':step.output=node.text||'Manual trigger';break;
-    case 'condition':step.output=input;step.branch=condition(input,node.check||node.text)?'yes':'no';break;
-    case 'approval':step.status='approval';step.output=input;run.status='approval';c.store.put('runs',run);c.changed();return;
-    case 'output':step.output=[node.text,input].filter(Boolean).join('\n\n');break;
-    case 'agent':{if(!node.agentId)throw new Error('Choose an agent for this step');const d=c.enqueue({agentId:node.agentId,text:[node.text,input].filter(Boolean).join('\n\n')||'Continue the workflow',clientMessageId:`${run.id}-${node.id}`.slice(0,120),sender:'workflow'});step.status='running';step.deliveryId=d.id;c.store.put('runs',run);c.changed();return;}
-    case 'model':{if(!node.agentId)throw new Error('Choose an agent whose model this step should use');const a=c.require<Agent>('agents',node.agentId);const controller=new AbortController();this.controllers.set(id,controller);step.status='running';c.store.put('runs',run);c.changed();let output='';try{const prompt=[node.text,input].filter(Boolean).join('\n\n');if(a.provider==='demo')await demoStream(a,prompt,t=>output+=t,controller.signal);else if(this.runtime.external)await this.runtime.external(a,{id:uid('delivery'),agentId:a.id,conversationId:run.id,clientMessageId:run.id,text:prompt,status:'running',queueOrder:0,createdAt:Date.now(),lane:'task'} as Delivery,t=>output+=t,controller.signal);else throw new Error('Provider not ready');}finally{this.controllers.delete(id);}const current=c.require<WorkflowRun>('runs',id);if(current.status==='stopped')return;step.status='done';step.output=output;break;}
-   }
-   c.store.put('runs',run);mutated=true;
+import type { Core } from './core';
+import { uid } from './core';
+import type { Runtime } from './runtime';
+import { demoStream } from './runtime';
+import type { Graph, Workflow, WorkflowRun, WorkflowNode, Agent, Delivery } from '../shared/types';
+export function validateGraph(graph: Graph) {
+  const ids = new Set(graph.nodes.map((n) => n.id));
+  if (ids.size !== graph.nodes.length) throw new Error('Node IDs must be unique');
+  const edges = new Set<string>();
+  for (const e of graph.edges) {
+    const from = graph.nodes.find((n) => n.id === e.from),
+      to = graph.nodes.find((n) => n.id === e.to);
+    if (!from || !to) throw new Error('Connection refers to a missing node');
+    if (from.id === to.id) throw new Error('A node cannot connect to itself');
+    if (e.type !== 'text') throw new Error('These nodes take text, not image or file');
+    if (['note', 'output'].includes(from.kind) || ['note', 'trigger', 'prompt'].includes(to.kind))
+      throw new Error('This node has no compatible port');
+    if (from.kind === 'condition' && !e.branch) throw new Error('Choose a Yes or No branch');
+    if (from.kind !== 'condition' && e.branch)
+      throw new Error('Only condition nodes have branches');
+    const key = [e.from, e.to, e.type, e.branch].join(':');
+    if (edges.has(key)) throw new Error('Already connected');
+    edges.add(key);
   }
-  run=c.require<WorkflowRun>('runs',id);if(run.status==='running')c.store.put('runs',{...run,status:'done'});mutated=true;
-  }catch(e:any){run=c.require<WorkflowRun>('runs',id);if(run.status!=='stopped'){const step=run.steps.at(-1);if(step)step.status='failed';c.store.put('runs',{...run,status:'failed',error:e.message||'Workflow failed'});mutated=true;}}
-  finally{if(mutated)c.changed();}
- }
- close(){this.closed=true;this.core.events.off('change',this.listener);for(const controller of this.controllers.values())controller.abort();}
+}
+export function topological(graph: Graph) {
+  const result: WorkflowNode[] = [];
+  const visited = new Set<string>(),
+    visiting = new Set<string>();
+  const walk = (n: WorkflowNode) => {
+    if (visiting.has(n.id))
+      throw new Error('Coming soon · Loop execution. Remove the cycle to run this workflow.');
+    if (visited.has(n.id)) return;
+    visiting.add(n.id);
+    for (const e of graph.edges.filter((e) => e.to === n.id)) {
+      const from = graph.nodes.find((v) => v.id === e.from);
+      if (from) walk(from);
+    }
+    visiting.delete(n.id);
+    visited.add(n.id);
+    result.push(n);
+  };
+  graph.nodes.filter((n) => n.kind !== 'note').forEach(walk);
+  return result;
+}
+export function condition(input: string, check: string) {
+  if (check === 'not-empty') return !!input.trim();
+  if (check === 'empty') return !input.trim();
+  const match = /^(contains|equals|not-contains):\s*(.+)$/i.exec(check.trim());
+  if (!match)
+    throw new Error('Use contains: text, not-contains: text, equals: text, empty, or not-empty');
+  const found = input.toLowerCase().includes(match[2].toLowerCase());
+  return match[1].toLowerCase() === 'contains'
+    ? found
+    : match[1].toLowerCase() === 'not-contains'
+      ? !found
+      : input.trim().toLowerCase() === match[2].toLowerCase();
+}
+export class Workflows {
+  scheduled = false;
+  closed = false;
+  locks = new Set<string>();
+  controllers = new Map<string, AbortController>();
+  listener: () => void;
+  constructor(
+    readonly core: Core,
+    readonly runtime: Runtime,
+  ) {
+    core.handlers.set('workflow.create', (input) => {
+      const graph: Graph = input.graph || { nodes: [], edges: [] };
+      validateGraph(graph);
+      return core.store.put('workflows', {
+        id: uid('workflow'),
+        name: input.name,
+        graph,
+        revision: 0,
+        paused: false,
+        updatedAt: Date.now(),
+      });
+    });
+    core.handlers.set('workflow.save', (input) => {
+      validateGraph(input.graph);
+      const old = core.require<Workflow>('workflows', input.id);
+      if (old.revision !== input.revision)
+        throw new Error('Revision conflict. Reload the workflow before saving.');
+      const next = { ...old, ...input, revision: old.revision + 1, updatedAt: Date.now() };
+      core.store.transaction(() => {
+        core.store.put('workflows', next);
+        this.version(next, 'auto');
+      });
+      return next;
+    });
+    core.handlers.set('workflow.versions', ({ id }) => {
+      core.require('workflows', id);
+      return core.store
+        .all<any>('versions')
+        .filter((v) => v.workflowId === id)
+        .sort((a, b) => b.createdAt - a.createdAt);
+    });
+    core.handlers.set('workflow.restore', ({ id, versionId, revision }) => {
+      const w = core.require<Workflow>('workflows', id),
+        v = core.require<any>('versions', versionId);
+      if (w.revision !== revision) throw new Error('Revision conflict');
+      if (v.workflowId !== id) throw new Error('Version belongs to another workflow');
+      this.version(w, 'restore');
+      return core.store.put('workflows', {
+        ...w,
+        graph: v.graph,
+        revision: w.revision + 1,
+        updatedAt: Date.now(),
+      });
+    });
+    core.handlers.set('workflow.delete', ({ id }) => {
+      core.require('workflows', id);
+      if (
+        core.store
+          .all<WorkflowRun>('runs')
+          .some((r) => r.workflowId === id && ['running', 'approval'].includes(r.status))
+      )
+        throw new Error('Stop this workflow before deleting');
+      core.store.remove('workflows', id);
+      for (const v of core.store.all<any>('versions'))
+        if (v.workflowId === id) core.store.remove('versions', v.id);
+      return { ok: true };
+    });
+    core.handlers.set('workflow.run', ({ id, requestId }) => {
+      const w = core.require<Workflow>('workflows', id);
+      const seen = core.store
+        .all<WorkflowRun>('runs')
+        .find((r) => r.workflowId === id && r.requestId === requestId);
+      if (seen) return seen;
+      if (
+        core.store
+          .all<WorkflowRun>('runs')
+          .some((r) => r.workflowId === id && ['running', 'approval'].includes(r.status))
+      )
+        throw new Error('A run is already open');
+      validateGraph(w.graph);
+      if (!w.graph.nodes.some((n) => n.kind !== 'note')) throw new Error('Add a step first');
+      topological(w.graph);
+      const run: WorkflowRun = {
+        id: uid('run'),
+        workflowId: id,
+        graph: structuredClone(w.graph),
+        status: 'running',
+        steps: [],
+        createdAt: Date.now(),
+        requestId,
+      };
+      core.store.transaction(() => {
+        this.version(w, 'run');
+        core.store.put('runs', run);
+      });
+      this.schedule();
+      return run;
+    });
+    core.handlers.set('workflow.stop', ({ id }) => {
+      const run = core.require<WorkflowRun>('runs', id);
+      if (!['running', 'approval'].includes(run.status)) throw new Error('This run has finished');
+      this.controllers.get(id)?.abort();
+      for (const step of run.steps) {
+        if (step.deliveryId) {
+          const d = core.getDelivery(step.deliveryId);
+          if (d.status === 'running') core.onInterrupt?.(d.agentId, d.conversationId);
+          else if (['queued', 'held'].includes(d.status))
+            core.delivery({ ...d, status: 'stopped' });
+        }
+      }
+      return core.store.put('runs', { ...run, status: 'stopped' });
+    });
+    core.handlers.set('workflow.decide', ({ id, nodeId, approved }) => {
+      const run = core.require<WorkflowRun>('runs', id);
+      const step = run.steps.find((s) => s.nodeId === nodeId);
+      if (run.status !== 'approval' || step?.status !== 'approval')
+        throw new Error('This approval is no longer pending');
+      step.status = approved ? 'done' : 'skipped';
+      run.status = approved ? 'running' : 'stopped';
+      core.store.put('runs', run);
+      this.schedule();
+      return run;
+    });
+    this.listener = () => this.schedule();
+    core.events.on('change', this.listener);
+    this.schedule();
+  }
+  version(w: Workflow, kind: string) {
+    const versions = this.core.store
+      .all<any>('versions')
+      .filter((v) => v.workflowId === w.id)
+      .sort((a, b) => b.createdAt - a.createdAt);
+    if (kind === 'auto' && versions[0] && Date.now() - versions[0].createdAt < 300000) return;
+    this.core.store.put('versions', {
+      id: uid('version'),
+      workflowId: w.id,
+      revision: w.revision,
+      kind,
+      graph: structuredClone(w.graph),
+      createdAt: Date.now(),
+    });
+    const all = this.core.store
+      .all<any>('versions')
+      .filter((v) => v.workflowId === w.id)
+      .sort((a, b) => b.createdAt - a.createdAt);
+    for (const v of all.slice(50)) this.core.store.remove('versions', v.id);
+  }
+  schedule() {
+    if (this.scheduled || this.closed) return;
+    this.scheduled = true;
+    queueMicrotask(() => {
+      this.scheduled = false;
+      for (const run of this.core.store.all<WorkflowRun>('runs'))
+        if (run.status === 'running' && !this.locks.has(run.id)) {
+          this.locks.add(run.id);
+          void this.advance(run.id).finally(() => this.locks.delete(run.id));
+        }
+    });
+  }
+  async advance(id: string) {
+    const c = this.core;
+    let run = c.require<WorkflowRun>('runs', id);
+    let mutated = false;
+    try {
+      for (const node of topological(run.graph)) {
+        if (this.closed) return;
+        run = c.require<WorkflowRun>('runs', id);
+        if (run.status !== 'running') return;
+        let step = run.steps.find((s) => s.nodeId === node.id);
+        if (step?.status === 'running' && step.deliveryId) {
+          const d = c.getDelivery(step.deliveryId);
+          if (['queued', 'held', 'running'].includes(d.status)) return;
+          if (d.status !== 'complete') throw new Error(d.error || 'Agent step stopped');
+          step.status = 'done';
+          step.output =
+            c.snapshot().messages.find((m) => m.deliveryId === d.id && m.role === 'assistant')
+              ?.text || '';
+          c.store.put('runs', run);
+          mutated = true;
+        } else if (step?.status === 'running' && !this.controllers.has(id)) {
+          throw new Error('Model step was interrupted by a restart. Start a new run.');
+        }
+        if (step) continue;
+        const incoming = run.graph.edges.filter((e) => e.to === node.id);
+        if (incoming.some((e) => !run.steps.some((s) => s.nodeId === e.from))) return;
+        const eligible = incoming.filter((e) => {
+          const s = run.steps.find((s) => s.nodeId === e.from)!;
+          return s.status === 'done' && (!e.branch || s.branch === e.branch);
+        });
+        const input = eligible
+          .map((e) => run.steps.find((s) => s.nodeId === e.from)!.output)
+          .join('\n\n');
+        step = { nodeId: node.id, status: 'done', output: '' };
+        run.steps.push(step);
+        if (incoming.length && !eligible.length) {
+          step.status = 'skipped';
+          c.store.put('runs', run);
+          mutated = true;
+          continue;
+        }
+        switch (node.kind) {
+          case 'trigger':
+          case 'prompt':
+            step.output = node.text || 'Manual trigger';
+            break;
+          case 'condition':
+            step.output = input;
+            step.branch = condition(input, node.check || node.text) ? 'yes' : 'no';
+            break;
+          case 'approval':
+            step.status = 'approval';
+            step.output = input;
+            run.status = 'approval';
+            c.store.put('runs', run);
+            c.changed();
+            return;
+          case 'output':
+            step.output = [node.text, input].filter(Boolean).join('\n\n');
+            break;
+          case 'agent': {
+            if (!node.agentId) throw new Error('Choose an agent for this step');
+            const d = c.enqueue({
+              agentId: node.agentId,
+              text: [node.text, input].filter(Boolean).join('\n\n') || 'Continue the workflow',
+              clientMessageId: `${run.id}-${node.id}`.slice(0, 120),
+              sender: 'workflow',
+            });
+            step.status = 'running';
+            step.deliveryId = d.id;
+            c.store.put('runs', run);
+            c.changed();
+            return;
+          }
+          case 'model': {
+            if (!node.agentId) throw new Error('Choose an agent whose model this step should use');
+            const a = c.require<Agent>('agents', node.agentId);
+            const controller = new AbortController();
+            this.controllers.set(id, controller);
+            step.status = 'running';
+            c.store.put('runs', run);
+            c.changed();
+            let output = '';
+            try {
+              const prompt = [node.text, input].filter(Boolean).join('\n\n');
+              if (a.provider === 'demo')
+                await demoStream(a, prompt, (t) => (output += t), controller.signal);
+              else if (this.runtime.external)
+                await this.runtime.external(
+                  a,
+                  {
+                    id: uid('delivery'),
+                    agentId: a.id,
+                    conversationId: run.id,
+                    clientMessageId: run.id,
+                    text: prompt,
+                    status: 'running',
+                    queueOrder: 0,
+                    createdAt: Date.now(),
+                    lane: 'task',
+                  } as Delivery,
+                  (t) => (output += t),
+                  controller.signal,
+                );
+              else throw new Error('Provider not ready');
+            } finally {
+              this.controllers.delete(id);
+            }
+            const current = c.require<WorkflowRun>('runs', id);
+            if (current.status === 'stopped') return;
+            step.status = 'done';
+            step.output = output;
+            break;
+          }
+        }
+        c.store.put('runs', run);
+        mutated = true;
+      }
+      run = c.require<WorkflowRun>('runs', id);
+      if (run.status === 'running') c.store.put('runs', { ...run, status: 'done' });
+      mutated = true;
+    } catch (e: any) {
+      run = c.require<WorkflowRun>('runs', id);
+      if (run.status !== 'stopped') {
+        const step = run.steps.at(-1);
+        if (step) step.status = 'failed';
+        c.store.put('runs', { ...run, status: 'failed', error: e.message || 'Workflow failed' });
+        mutated = true;
+      }
+    } finally {
+      if (mutated) c.changed();
+    }
+  }
+  close() {
+    this.closed = true;
+    this.core.events.off('change', this.listener);
+    for (const controller of this.controllers.values()) controller.abort();
+  }
 }
