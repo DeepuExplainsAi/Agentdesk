@@ -2035,3 +2035,57 @@ kbd {
   --layout-formula-100: 1;
   --layout-formula-101: translateX(-50%);
 }
+
+/* Self-contained local browser playground uses the same token source. */
+:root {
+  --playground-1: border-box;
+  --playground-2: 0;
+  --playground-3: #f3f0e9;
+  --playground-4: #333c35;
+  --playground-5: system-ui;
+  --playground-6: 60px 85px;
+  --playground-7: flex;
+  --playground-8: space-between;
+  --playground-9: 14px;
+  --playground-10: 1px solid #333c351a;
+  --playground-11: 25px;
+  --playground-12: 650;
+  --playground-13: 19px;
+  --playground-14: 700px;
+  --playground-15: 95px auto;
+  --playground-16: 10px;
+  --playground-17: 3px;
+  --playground-18: #768375;
+  --playground-19: 59px;
+  --playground-20: 500;
+  --playground-21: -3px;
+  --playground-22: 1.05;
+  --playground-23: 20px 0 25px;
+  --playground-24: 17px;
+  --playground-25: 1.9;
+  --playground-26: #788175;
+  --playground-27: flex;
+  --playground-28: 10px;
+  --playground-29: 35px;
+  --playground-30: 1px solid #d7dace;
+  --playground-31: 8px;
+  --playground-32: #fff9;
+  --playground-33: 15px 18px;
+  --playground-34: 1;
+  --playground-35: 0;
+  --playground-36: #405c4a;
+  --playground-37: #f7f7ec;
+  --playground-38: 14px 20px;
+  --playground-39: 8px;
+  --playground-40: pointer;
+  --playground-41: 11px;
+  --playground-42: #929b8f;
+  --playground-43: 90px;
+  --playground-44: 55px;
+  --playground-45: right;
+  --playground-46: #809677;
+  --playground-47: 17px;
+  --playground-48: 500;
+  --playground-49: #405c4a;
+  --playground-50: 20px;
+}

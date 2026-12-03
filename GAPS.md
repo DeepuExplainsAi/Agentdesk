@@ -33,7 +33,7 @@ Every unavailable integration is labeled “Coming soon” in the UI. This file 
 - docs/reference/10_Side-panel-browser-files__1.jpg | Terminal | Coming soon; no arbitrary host terminal is exposed.
 - docs/reference/12_Server-aur-team__1.jpg | Remote server asleep / host version mismatch / pricing | Coming soon; local-only service must not invent real hosts or transactions.
 
-- OpenRouter live acceptance | server-side streaming / key safety / missing-key fallback have fixture coverage. Live replies remain unverified: sandbox outbound hosts do not include openrouter.ai. The earlier user-supplied secret is unavailable in the current conversation context; no valid key is claimed configured. Configure it only through the private ignored .env, never through tracked files or logs.
+- OpenRouter live acceptance | server-side streaming / key safety / missing-key error behavior have fixture coverage. Live replies remain unverified: sandbox outbound hosts do not include openrouter.ai. The earlier user-supplied secret is unavailable in the current conversation context; no valid key is claimed configured. Configure it only through the private ignored .env, never through tracked files or logs.
 - Usage | Reference-shaped No cost estimate, Totals and Breakdown now use actual local counts. Tokens, daily vendor costs, quota limits, cache metrics and skill attribution are Coming soon; unavailable metrics show a dash rather than fictional values.
 - Reference parity | 69 implemented UI states are captured, not every populated screenshot journey. Browser takeover/fullscreen, tool-event timelines, handoff waiting, hosting sleep/version mismatch, inbox and native Computer Use errors still need comparison or explicit native/account boundaries. Exact visual/behavior parity remains unfinished; docs/PARITY.md names the gaps.
 
@@ -56,3 +56,8 @@ Every unavailable integration is labeled “Coming soon” in the UI. This file 
 - Workflow Morning brief / Weekly report templates produce manual local drafts only. No timed news fetching, issue triggers, price scraping or picture generation is implied. Answer new issues, Price watch and Post with a picture remain Coming soon until external tool integrations exist.
 - Chat run details display persisted local delivery records only. Provider autonomous tool-call/task events, approval traces and timing spans are Coming soon; no synthetic 4/4 task list is inferred from plain text. File cards are actual local attachments with download links.
 - Fullscreen browser is an expanded web panel, not a native browser window or PiP. Owner takeover guards real snapshot clicks/typing; continuous streamed video, OS windows and autonomous provider browser tools remain Coming soon.
+
+### Round 3 provider/mock clarification
+
+- Supersedes earlier missing-key fallback notes: an assigned OpenRouter turn now errors when the key is missing or rejected. It never silently becomes a mock reply. Fresh workspaces can explicitly choose Offline demo; `demo-v1` / `demo-concise` are deterministic fixture modes only.
+- Mock context inspection consumes actual enabled assigned skills and always-included memories, but it is not model reasoning or a general tool executor. Live OpenRouter is not tested here; `docs/LOCAL-RUN.md` provides exact local setup and manual checks.

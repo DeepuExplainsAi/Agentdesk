@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>A little room to explore</title>
+    <style>
+      {{tokens}}
+      *{box-sizing:var(--playground-1)}body{margin:var(--playground-2);background:var(--playground-3);color:var(--playground-4);font-family:var(--playground-5);padding:var(--playground-6)}nav{display:var(--playground-7);justify-content:var(--playground-8);font-size:var(--playground-9);border-bottom:var(--playground-10);padding-bottom:var(--playground-11)}.logo{font-weight:var(--playground-12);font-size:var(--playground-13)}main{max-width:var(--playground-14);margin:var(--playground-15)}small{font-size:var(--playground-16);letter-spacing:var(--playground-17);color:var(--playground-18)}h1{font-size:var(--playground-19);font-weight:var(--playground-20);letter-spacing:var(--playground-21);line-height:var(--playground-22);margin:var(--playground-23)}p{font-size:var(--playground-24);line-height:var(--playground-25);color:var(--playground-26)}form{display:var(--playground-27);gap:var(--playground-28);margin-top:var(--playground-29)}input{border:var(--playground-30);border-radius:var(--playground-31);background:var(--playground-32);padding:var(--playground-33);font:inherit;flex:var(--playground-34)}button{border:var(--playground-35);background:var(--playground-36);color:var(--playground-37);padding:var(--playground-38);border-radius:var(--playground-39);font:inherit;cursor:var(--playground-40)}footer{font-size:var(--playground-41);color:var(--playground-42);margin-top:var(--playground-43)}.leaf{font-size:var(--playground-44);float:var(--playground-45);color:var(--playground-46)}#result{font-size:var(--playground-47);font-weight:var(--playground-48);color:var(--playground-49);margin-top:var(--playground-50)}
+    </style>
+  </head>
+  <body>
+    <nav><span class="logo">✳ little field</span><span>An AgentDesk browser playground</span></nav>
+    <main>
+      <span class="leaf">✳</span><small>ROOM TO WANDER</small>
+      <h1>Good ideas grow<br />with a little space.</h1>
+      <p>
+        This is a real page, in a real Chromium browser.<br />Try the form below, or head somewhere
+        new.
+      </p>
+      <form
+        onsubmit="
+          event.preventDefault();
+          document.getElementById('result').textContent =
+            'A little more ' +
+            document.getElementById('idea').value +
+            '. That sounds like a good start.';
+        "
+      >
+        <input
+          id="idea"
+          placeholder="What would you like more of?"
+          aria-label="Your idea"
+        /><button>Plant an idea →</button>
+      </form>
+      <div id="result"></div>
+      <footer>Made here, for exploring. No data leaves this page.</footer>
+    </main>
+  </body>
+</html>

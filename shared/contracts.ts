@@ -156,7 +156,7 @@ export const commandSchemas = {
       preview: z.boolean().optional(),
       accent: z
         .string()
-        .regex(/^#[0-9a-fA-F]{6}$/)
+        .regex(/^(#[0-9a-fA-F]{6}|var\(--accent-primary\))$/)
         .optional(),
       bubbleStyle: z.enum(['Solid', 'Tint', 'Classic']).optional(),
       chatOrder: z.enum(['Manual', 'Recent activity']).optional(),

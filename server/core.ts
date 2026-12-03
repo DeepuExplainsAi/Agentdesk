@@ -18,7 +18,7 @@ export const defaultSettings: Settings = {
   notifications: false,
   preview: true,
   movingFaces: true,
-  accent: '#5b5ef0',
+  accent: 'var(--accent-primary)',
   bubbleStyle: 'Solid',
 };
 export class Core {
@@ -27,16 +27,15 @@ export class Core {
   onEnqueue: ((agentId: string, conversationId: string) => void) | undefined;
   onInterrupt: ((agentId: string, conversationId?: string) => void) | undefined;
   constructor(readonly store: Store) {
-    if (!store.get('providers', 'demo'))
-      store.put('providers', {
-        id: 'demo',
-        name: 'Offline demo',
-        kind: 'demo',
-        baseUrl: '',
-        models: ['demo-v1'],
-        enabled: true,
-        hasKey: false,
-      });
+    store.put('providers', {
+      id: 'demo',
+      name: 'Offline demo',
+      kind: 'demo',
+      baseUrl: '',
+      models: ['demo-v1', 'demo-concise'],
+      enabled: true,
+      hasKey: false,
+    });
   }
   message(value: Message) {
     this.store.db

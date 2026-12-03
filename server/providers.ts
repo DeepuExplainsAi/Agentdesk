@@ -30,11 +30,8 @@ export function registerProviders(
     hasKey: !!openRouterKey,
     environmentManaged: true,
   } satisfies Provider);
-  // A missing key gives an explicit offline-demo delivery, never a fake real reply.
-  runtime.resolveAgent = (a) =>
-    a.provider === 'openrouter-env' && !openRouterKey
-      ? { ...a, provider: 'demo', model: 'demo-v1' }
-      : a;
+  // Never silently replace an assigned live provider with the offline demo.
+  runtime.resolveAgent = undefined;
   const keyFor = (p: Provider) =>
     p.id === 'openrouter-env' ? openRouterKey : secrets.get('provider-' + p.id);
 
@@ -153,6 +150,10 @@ export async function openAIStream(
   apiKey?: string,
 ) {
   const provider = core.require<Provider>('providers', a.provider);
+  if (provider.id === 'openrouter-env' && !apiKey)
+    throw new Error(
+      'OpenRouter key is missing. Add OPENROUTER_API_KEY to your private local .env file and restart. Choose Offline demo explicitly to work without a key.',
+    );
   if (!provider.enabled) throw new Error('Provider is disabled');
   const history = core
     .snapshot()

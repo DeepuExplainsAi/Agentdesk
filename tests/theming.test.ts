@@ -9,8 +9,8 @@ const files = (dir: string): string[] =>
   });
 it('keeps all application color literals in the single token file', () => {
   const violations: string[] = [];
-  for (const file of files('src').filter(
-    (p) => /\.(css|tsx?|svg)$/.test(p) && p !== 'src/tokens.css',
+  for (const file of [...files('src'), ...files('server'), ...files('shared'), 'index.html'].filter(
+    (p) => /\.(css|tsx?|svg|html)$/.test(p) && p !== 'src/tokens.css',
   )) {
     const text = readFileSync(file, 'utf8');
     if (

@@ -130,7 +130,7 @@ it('uses the environment-only OpenRouter key without storing or returning it', a
   expect(c.snapshot().messages.at(-1)?.text).toBe('Real protocol fixture');
   expect(c.snapshot().messages.at(-1)?.provider).toBe('openrouter-env');
 });
-it('falls back honestly to demo when an environment key is absent', async () => {
+it('shows an error instead of a fake reply when an assigned OpenRouter key is absent', async () => {
   registerProviders(c, s, r, { openRouterKey: 'fixture-key' });
   const stale = await c.execute('agent.create', { name: 'Previously connected' });
   registerProviders(c, s, r, {});
@@ -142,10 +142,11 @@ it('falls back honestly to demo when an environment key is absent', async () => 
     clientMessageId: 'missing-key-send',
     text: 'hello',
   });
-  await expect.poll(() => c.getDelivery(d.id).status, { timeout: 10000 }).toBe('complete');
+  await expect.poll(() => c.getDelivery(d.id).status, { timeout: 10000 }).toBe('error');
   expect(c.require<any>('agents', stale.id).provider).toBe('openrouter-env');
-  expect(c.getDelivery(d.id).provider).toBe('demo');
-  expect(c.snapshot().messages.at(-1)?.text).toContain('offline demo');
+  expect(c.getDelivery(d.id).provider).toBe('openrouter-env');
+  expect(c.snapshot().messages.at(-1)?.text).toContain('OpenRouter key is missing');
+  expect(c.snapshot().messages.at(-1)?.status).toBe('error');
 });
 
 it('does not inherit the server credential into browser or offline subprocesses', () => {
@@ -156,4 +157,23 @@ it('does not inherit the server credential into browser or offline subprocesses'
   };
   expect(childEnvironment(source)).toEqual({ PATH: '/usr/bin', OTHER: 'preserved' });
   expect(source.OPENROUTER_API_KEY).toBe('fixture-not-a-real-key');
+});
+
+it('shows a clear chat error on rejected OpenRouter credentials without leaking or falling back', async () => {
+  registerProviders(c, s, r, { openRouterKey: 'fixture-invalid-key' });
+  vi.stubGlobal('fetch', async () => new Response('do not echo upstream secrets', { status: 401 }));
+  const a = await c.execute('agent.create', { name: 'Rejected credentials' });
+  const d = await c.execute('message.send', {
+    agentId: a.id,
+    clientMessageId: 'bad-key',
+    text: 'hello',
+  });
+  await expect.poll(() => c.getDelivery(d.id).status).toBe('error');
+  const m = c.snapshot().messages.at(-1)!;
+  expect(m.provider).toBe('openrouter-env');
+  expect(m.status).toBe('error');
+  expect(m.text).toContain('HTTP 401');
+  expect(m.text).not.toContain('fixture-invalid-key');
+  expect(m.text).not.toContain('do not echo');
+  expect(m.text).not.toContain('offline demo');
 });

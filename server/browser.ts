@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import type { Browser, Page, BrowserContext } from 'playwright-core';
 import type { Core } from './core';
 import { uid } from './core';
@@ -285,4 +286,7 @@ export class BrowserService {
     this.contexts.clear();
   }
 }
-const welcome = `<!doctype html><html lang="en"><head><title>A little room to explore</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f0e9;color:#333c35;font-family:system-ui;padding:60px 85px}nav{display:flex;justify-content:space-between;font-size:14px;border-bottom:1px solid #333c351a;padding-bottom:25px}.logo{font-weight:650;font-size:19px}main{max-width:700px;margin:95px auto}small{font-size:10px;letter-spacing:3px;color:#768375}h1{font-size:59px;font-weight:500;letter-spacing:-3px;line-height:1.05;margin:20px 0 25px}p{font-size:17px;line-height:1.9;color:#788175}form{display:flex;gap:10px;margin-top:35px}input{border:1px solid #d7dace;border-radius:8px;background:#fff9;padding:15px 18px;font:inherit;flex:1}button{border:0;background:#405c4a;color:#f7f7ec;padding:14px 20px;border-radius:8px;font:inherit;cursor:pointer}footer{font-size:11px;color:#929b8f;margin-top:90px}.leaf{font-size:55px;float:right;color:#809677}#result{font-size:17px;font-weight:500;color:#405c4a;margin-top:20px}</style></head><body><nav><span class="logo">✳ little field</span><span>An AgentDesk browser playground</span></nav><main><span class="leaf">✳</span><small>ROOM TO WANDER</small><h1>Good ideas grow<br>with a little space.</h1><p>This is a real page, in a real Chromium browser.<br>Try the form below, or head somewhere new.</p><form onsubmit="event.preventDefault();document.getElementById('result').textContent='A little more '+document.getElementById('idea').value+'. That sounds like a good start.'"><input id="idea" placeholder="What would you like more of?" aria-label="Your idea"/><button>Plant an idea →</button></form><div id="result"></div><footer>Made here, for exploring. No data leaves this page.</footer></main></body></html>`;
+const welcome = readFileSync(
+  new URL('../src/assets/browser-playground.html', import.meta.url),
+  'utf8',
+).replace('{{tokens}}', readFileSync(new URL('../src/tokens.css', import.meta.url), 'utf8'));
