@@ -20,3 +20,6 @@
 - Parity regression coverage now includes unsent-draft preservation across snapshot refreshes, inline editor autosave, and full-height settings focus containment/restoration. Nested dialogs own their own Escape/Tab events.
 
 - Round 2 reads full-size reference PNGs in the requested section order. The fetched files number 141 PNGs plus notes; expected counts in NEXT-PROMPT.md do not match the tree. No source image is imported into runtime code. Original avatar outlines are independent sampled radial functions (12 distinct parameter sets), not traced silhouettes. Locally licensed Inter font assets eliminate machine-dependent fallback typography.
+
+- Round 2 server/team uses only the actual local server. Hosting plans are original, disabled previews with no copied prices, fictional protocol failures or invented team membership. Server settings selects local scope directly. Profile heatmap/rankings count stored local messages; unknown token/cost/model/account measurements stay unavailable.
+- End-of-pass percentages distinguish primary layout estimates from per-screen behavior and shell-only stubs. Sparse local tabs without full-size content references are not promoted into an invented match. Ninety captures and full regression results are recorded before stopping; this is not exact parity signoff.

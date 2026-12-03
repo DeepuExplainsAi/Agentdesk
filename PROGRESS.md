@@ -1,5 +1,122 @@
 # AgentDesk build progress
 
+## Current checkpoint — Round 2 visual correction pass, 2026-12-03
+
+**Correction pass finished; full product/visual parity is not complete.** Stayed on `arena/cc634776-agentdesk`, retained the existing cumulative PR, no merge or new PR. Each of the nine requested sections was captured, logged and committed in order. Actual reference tree: 89 ui-tour + 52 real-run = 141 full-size PNGs; assets remain documentation-only.
+
+- Removed the Chrome extension promo. Added 12 independent original procedural avatar silhouettes with validated IDs and unit/browser coverage. No reference logo, avatar or screenshot email is used in the UI.
+- Refined onboarding, compact shell/list, More/Help, channel/member entry, create/edit/skills, chat actions/actual delivery status, browser launcher, all settings tabs and server menu. Local settings now opens directly from Server settings. Profile activity uses real stored local records, not invented token/cost/account metrics.
+- **90 Round 2 captures** in `artifacts/parity-round2/`; manifest `captures.json`, repeatable section script `scripts/parity-round2.ts`. Onboarding recaptured in a fresh isolated workspace and chat recaptured after grammar fixes. Older 69 Round 1 captures are historical, not current acceptance evidence.
+- **Validation:** 40/40 unit/integration tests across 13 files (including original silhouette validation); 11/11 production-browser E2E tests; TypeScript/Vite production build and full Prettier check pass. New E2E covers no extension promo, 12 selectable shapes, local/personal settings scopes, local profile boundaries and disabled hosted checkout. An initial new-test failure was a test setup omission (avatar picker closed); corrected by opening Change avatar before asserting choices.
+- Exact parity is **not** claimed. Missing services stay Coming soon; no false sign-in, purchases, team membership, permissions or live provider success. Live OpenRouter replies remain unverified in restricted egress; key is not claimed configured. Secret may only be configured in ignored local `.env`, never reconstructed or stored elsewhere.
+
+### Remaining gaps / resume
+
+Stop at this checkpoint unless asked to continue. Prioritize supported web visual gaps: routine calendar/template chooser, pins popup (currently conversation filter), model/provider popovers, attachment/tool timeline, browser fullscreen/takeover geometry. Folder/custom-tab persistence, automatic agent reply forwarding, live voice, account/email authentication, native OS integration, remote/team/relay hosting, billing and checkout remain unavailable. Many local settings tabs have only a navigation reference and intentionally sparse Coming soon content; these have **not** been inflated to 70–80% complete. See `GAPS.md` and the current per-screen ledger in `docs/PARITY.md`.
+
+Preview on port 3006 uses isolated `.agentdesk/parity-round2-2`, optional demo/review fixtures and disabled env loading. Do not reuse historical API 3001 for credential work. Never bundle `docs/reference` in app/build output.
+
+### Current per-screen estimates
+
+Manual visual/interaction estimates, not pixel-diff scores. All partial. Shell-only percentages do not rate missing content; unsupported populated journeys (live-provider chat, external website runs, native/hosted errors) remain unverified/not rated. Reference/capture links and individual caveats are in `docs/PARITY.md`.
+
+| Screen/state                      | Estimate  |
+| --------------------------------- | --------- |
+| `onboarding-team`                 | 80%       |
+| `onboarding-language`             | 75%       |
+| `onboarding-signin`               | 70%       |
+| `onboarding-unavailable`          | 70%       |
+| `onboarding-code-unavailable`     | 60%       |
+| `onboarding-create-empty`         | 80%       |
+| `main-chat`                       | 83%       |
+| `main-server-rail`                | 83%       |
+| `main-compact-sidebar`            | 83%       |
+| `main-expanded-sidebar`           | 83%       |
+| `left-rail-more`                  | 85%       |
+| `left-rail-threads`               | 80%       |
+| `left-rail-workflows`             | 50%       |
+| `left-rail-schedule`              | 55%       |
+| `left-rail-usage`                 | 75%       |
+| `left-rail-library`               | 80%       |
+| `left-rail-providers`             | 70%       |
+| `left-rail-marketplace`           | 75%       |
+| `left-rail-crm`                   | 35%       |
+| `left-rail-email`                 | 35%       |
+| `left-rail-credits`               | 35%       |
+| `left-rail-help`                  | 80%       |
+| `left-rail-thread-created`        | 80%       |
+| `sidebar-new`                     | 80%       |
+| `sidebar-folder-unavailable`      | 60%       |
+| `sidebar-channel`                 | 80%       |
+| `sidebar-channel-search`          | 80%       |
+| `sidebar-filters`                 | 80%       |
+| `sidebar-edit-tabs`               | 60%       |
+| `sidebar-context`                 | 80%       |
+| `sidebar-unread`                  | 80%       |
+| `editor-create`                   | 80%       |
+| `editor-filled`                   | 80%       |
+| `editor-created`                  | 80%       |
+| `editor-settings`                 | 80%       |
+| `editor-twelve-avatars`           | 85%       |
+| `editor-settings-lower`           | 80%       |
+| `editor-skills`                   | 80%       |
+| `editor-skills-local`             | 80%       |
+| `editor-skills-enabled`           | 80%       |
+| `chat-mention`                    | 78%       |
+| `chat-draft`                      | 78%       |
+| `chat-add`                        | 78%       |
+| `chat-hover`                      | 78%       |
+| `chat-more`                       | 78%       |
+| `chat-reply`                      | 78%       |
+| `chat-pins`                       | 60%       |
+| `chat-agent-exchanges`            | 75%       |
+| `browser-launcher`                | 85%       |
+| `browser-browser-empty`           | 75%       |
+| `browser-files`                   | 75%       |
+| `browser-threads`                 | 75%       |
+| `browser-terminal`                | 25% shell |
+| `settings-general`                | 85%       |
+| `settings-appearance`             | 75%       |
+| `settings-notifications`          | 60%       |
+| `settings-voice`                  | 65%       |
+| `settings-keyboard`               | 70%       |
+| `settings-profile`                | 70%       |
+| `settings-billing`                | 45%       |
+| `settings-invite-friends`         | 40%       |
+| `settings-mobile-connect`         | 25% shell |
+| `settings-app-behavior`           | 60%       |
+| `settings-dynamic-island`         | 55%       |
+| `settings-agent-dock`             | 55%       |
+| `settings-computer-use`           | 50%       |
+| `settings-updates`                | 55%       |
+| `settings-local-general`          | 80%       |
+| `settings-local-providers`        | 70%       |
+| `settings-local-personality`      | 25% shell |
+| `settings-local-agent-defaults`   | 25% shell |
+| `settings-local-memory`           | 55%       |
+| `settings-local-vault`            | 55%       |
+| `settings-local-browser-profiles` | 25% shell |
+| `settings-local-routines`         | 50%       |
+| `settings-local-sites`            | 25% shell |
+| `settings-local-members`          | 35% shell |
+| `settings-local-permissions`      | 25% shell |
+| `settings-local-audit-log`        | 25% shell |
+| `settings-local-storage`          | 25% shell |
+| `settings-local-remote-desktop`   | 25% shell |
+| `settings-local-import`           | 25% shell |
+| `settings-local-transfer`         | 25% shell |
+| `settings-local-experimental`     | 25% shell |
+| `server-menu`                     | 75%       |
+| `server-local-settings`           | 80%       |
+| `server-team`                     | 35%       |
+| `server-pricing-unavailable`      | 40%       |
+| `server-roles-unavailable`        | 30%       |
+| `server-remote-unavailable`       | 25% shell |
+
+## Historical implementation and Round 1 notes
+
+The dated results below are retained for history; the checkpoint above supersedes them.
+
 Web-first implementation in the prescribed order. Percentages describe the **web slice**, not full product parity; see GAPS.md for omissions.
 
 | Phase | Scope                          | Status                             | Web slice |
@@ -67,82 +184,4 @@ The notes above describe the first correction pass; the checkpoint below superse
 - Current validation: **39 unit/integration tests in 12 files; 10/10 browser E2E tests; production TypeScript/Vite build pass**. E2E includes axe workspace/settings, narrow navigation, draft retention across external refresh, inline autosave and settings focus wrap/Escape.
 - OpenRouter is server-side and environment-managed, with fixture-tested streaming, key non-disclosure, read-only endpoint protection and correctly attributed missing-key demo fallback. Existing assignments survive that fallback. Live model replies remain **blocked/unverified** by restricted sandbox egress; no valid key is currently claimed configured. Do not reconstruct or fabricate the earlier key. Only a private ignored local `.env` is authorized for it.
 
-### Per-screen parity estimates
-
-Manual visual/interaction estimates only, not pixel-diff scores. Full details and reference links are in `docs/PARITY.md`. Pending populated reference journeys are **not rated**, not silently counted as complete.
-
-| Screen/state                      | Parity estimate |
-| --------------------------------- | --------------- |
-| `onboarding-team`                 | 75%             |
-| `onboarding-language`             | 45%             |
-| `onboarding-sign-in`              | 45%             |
-| `onboarding-sign-in-unavailable`  | 45%             |
-| `agent-create`                    | 80%             |
-| `main-chat`                       | 80%             |
-| `server-menu`                     | 55%             |
-| `server-rail`                     | 80%             |
-| `sidebar-filters`                 | 75%             |
-| `sidebar-new-menu`                | 75%             |
-| `sidebar-context-menu`            | 75%             |
-| `model-picker`                    | 60%             |
-| `agent-settings`                  | 75%             |
-| `agent-avatar`                    | 75%             |
-| `agent-skills`                    | 80%             |
-| `agent-skills-local`              | 80%             |
-| `agent-skills-enabled`            | 80%             |
-| `agent-skills-empty-search`       | 80%             |
-| `agent-skills-create`             | 65%             |
-| `agent-instructions`              | 65%             |
-| `side-panel-launcher`             | 60%             |
-| `side-panel-files`                | 60%             |
-| `side-panel-threads`              | 60%             |
-| `side-panel-terminal-unavailable` | 25%             |
-| `side-panel-browser-empty`        | 60%             |
-| `page-threads`                    | 65%             |
-| `page-schedule`                   | 50%             |
-| `page-workflows`                  | 50%             |
-| `page-usage`                      | 70%             |
-| `page-library`                    | 80%             |
-| `page-providers`                  | 70%             |
-| `provider-openrouter`             | 55%             |
-| `page-marketplace`                | 65%             |
-| `marketplace-agents`              | 65%             |
-| `marketplace-skills`              | 50%             |
-| `settings-general`                | 80%             |
-| `settings-appearance`             | 65%             |
-| `settings-notifications`          | 45%             |
-| `settings-voice`                  | 55%             |
-| `settings-keyboard`               | 55%             |
-| `settings-profile`                | 35%             |
-| `settings-billing`                | 50%             |
-| `settings-invite-friends`         | 30%             |
-| `settings-mobile-connect`         | 20%             |
-| `settings-app-behavior`           | 45%             |
-| `settings-dynamic-island`         | 45%             |
-| `settings-agent-dock`             | 45%             |
-| `settings-computer-use`           | 40%             |
-| `settings-updates`                | 45%             |
-| `local-general`                   | 65%             |
-| `local-providers`                 | 70%             |
-| `local-personality`               | 15%             |
-| `local-agent-defaults`            | 15%             |
-| `local-memory`                    | 50%             |
-| `local-vault`                     | 50%             |
-| `local-browser-profiles`          | 15%             |
-| `local-routines`                  | 45%             |
-| `local-sites`                     | 15%             |
-| `local-members`                   | 30%             |
-| `local-storage`                   | 15%             |
-| `local-remote-desktop`            | 15%             |
-| `local-import`                    | 15%             |
-| `local-transfer`                  | 15%             |
-| `local-experimental`              | 15%             |
-| `page-email`                      | 25%             |
-| `page-crm`                        | 25%             |
-| `page-team`                       | 30%             |
-| `page-credits`                    | 25%             |
-| `mobile-chat`                     | 55%             |
-
-### Resume here
-
-Prioritize the low-estimate visual/behavior screens and uncaptured populated journeys, not new product features. Next: workflow empty-template chooser, chat action/queue/thread states, per-server notifications/appearance controls and browser takeover/fullscreen geometry. Keep native/account/payment/hosting actions honest Coming soon boundaries; do not fake remote state or successful provider replies. Rebuild and use a fresh isolated data directory for another full parity capture. Current capture preview runs on port 3003 using `.agentdesk/parity-review-5`; it contains optional demo data only. Reference assets must stay outside the runtime build. The earlier 13-phase implementation summary does not mean parity acceptance is complete.
+The Round 1 per-screen estimates have been superseded by the Round 2 checkpoint at the top of this file and the historical baseline remains in `docs/PARITY.md`.
