@@ -521,3 +521,154 @@ body .workflow-stage .node-port {
     min-height: var(--size-zero);
   }
 }
+/* Expanded visual parity: grouped app catalog and understated empty-data surfaces. */
+.marketplace-page > .page-heading p {
+  display: var(--r4-7);
+  font-size: var(--size-14px);
+  color: var(--text-muted);
+  margin-top: var(--size-6px);
+}
+.marketplace-toolbar {
+  gap: var(--size-8px);
+}
+.marketplace-toolbar > .page-search {
+  flex: var(--design-523);
+  min-width: var(--size-zero);
+  width: var(--design-21);
+}
+.market-add-custom {
+  flex-shrink: var(--size-zero);
+  white-space: var(--r4-9);
+}
+.marketplace-your-apps {
+  padding: var(--audit-19);
+  font-size: var(--size-12px);
+  color: var(--text-muted);
+}
+.marketplace-your-apps h3 {
+  font-size: var(--size-12px);
+  font-weight: var(--design-28);
+  margin-bottom: var(--size-12px);
+}
+.marketplace-your-apps small {
+  font-size: var(--size-11px);
+  display: var(--r4-7);
+  line-height: var(--design-401);
+}
+.app-category {
+  margin: var(--audit-20);
+  border-top: var(--audit-11);
+  padding-top: var(--size-20px);
+}
+.app-category > header {
+  display: var(--playground-7);
+  align-items: var(--r4-4);
+  justify-content: var(--playground-8);
+  margin-bottom: var(--size-16px);
+  gap: var(--size-12px);
+}
+.app-category h2 {
+  font-size: var(--size-14px);
+  font-weight: var(--design-42);
+  color: var(--text-primary);
+}
+.app-category > header > button {
+  display: var(--playground-7);
+  align-items: var(--r4-4);
+  gap: var(--size-6px);
+  color: var(--text-muted);
+  font-size: var(--size-13px);
+}
+.marketplace-page .app-category .apps-grid {
+  gap: var(--audit-21);
+}
+.marketplace-tabs > button.active:after {
+  display: var(--design-2);
+}
+.threads-page .page-heading h1 > .thread-muted-heading {
+  color: var(--text-muted);
+  font-family: inherit;
+}
+.usage-page h1 {
+  font-size: var(--size-40px);
+}
+.usage-daily > p {
+  min-height: var(--size-260px);
+  border-bottom: var(--audit-11);
+  background: var(--audit-22);
+  color: var(--text-muted);
+}
+@media (max-width: 700px) {
+  .marketplace-page {
+    padding: var(--audit-23);
+    min-height: var(--size-zero);
+    overflow: var(--design-21);
+  }
+  .marketplace-tabs {
+    width: var(--size-100pct);
+    height: var(--size-110px);
+    min-height: var(--size-zero);
+    flex-direction: var(--audit-14);
+    flex-wrap: var(--audit-5);
+    padding: var(--size-12px);
+    gap: var(--size-6px);
+    border-bottom: var(--audit-11);
+  }
+  .marketplace-tabs > h2 {
+    width: var(--size-100pct);
+    margin: var(--design-400);
+  }
+  .marketplace-tabs > button {
+    width: var(--design-21);
+    margin: var(--size-zero);
+    height: var(--size-30px);
+    font-size: var(--size-12px);
+  }
+  .marketplace-your-apps {
+    display: var(--design-2);
+  }
+  .marketplace-toolbar {
+    flex-wrap: var(--audit-5);
+  }
+  .market-add-custom {
+    font-size: var(--size-12px);
+  }
+  .usage-page h1 {
+    font-size: var(--size-28px);
+  }
+  .usage-daily > p {
+    min-height: var(--size-160px);
+  }
+}
+.side-panel .memory-grid {
+  grid-template-columns: var(--audit-24);
+}
+.side-panel .memory-card > div {
+  flex-wrap: var(--audit-5);
+  gap: var(--size-8px);
+}
+.template-flow {
+  width: var(--size-100pct);
+  height: var(--size-100pct);
+  overflow: var(--audit-16);
+}
+.template-flow path {
+  fill: var(--design-2);
+  stroke: var(--text-muted);
+  stroke-width: var(--design-401);
+}
+.template-flow rect {
+  stroke-width: var(--design-401);
+}
+.template-flow .flow-input {
+  fill: var(--color-4d3616);
+  stroke: var(--color-a06b20);
+}
+.template-flow .flow-agent {
+  fill: var(--color-163f2e);
+  stroke: var(--color-298756);
+}
+.template-flow .flow-output {
+  fill: var(--color-19334d);
+  stroke: var(--color-34638e);
+}

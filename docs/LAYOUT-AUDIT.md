@@ -44,4 +44,4 @@ npm run layout:audit:fast
 npx tsx scripts/layout-audit.ts --only='local-|settings-|marketplace'
 ```
 
-A filtered run currently writes the standard results location, so run the full command again before publishing final evidence. All browser state is isolated per screen; shared localStorage from a previous screen is not allowed to change which UI the next screen starts in.
+Filtered runs write `artifacts/layout-audit-subset/` so they cannot overwrite the published full matrix. Run the full command again after application changes before publishing final evidence. All browser state is isolated per screen; shared localStorage from a previous screen is not allowed to change which UI the next screen starts in.

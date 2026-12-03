@@ -6,23 +6,53 @@ import Icon from './Icon';
 import { Badge, Field, Modal, Empty } from './UI';
 const apps = [
   {
+    name: 'Slack',
+    icon: 'hash',
+    description: 'Team conversations in one place.',
+    group: 'Productivity',
+  },
+  {
+    name: 'Discord',
+    icon: 'chat',
+    description: 'A workspace for community conversations.',
+    group: 'Productivity',
+  },
+  {
+    name: 'Telegram',
+    icon: 'send',
+    description: 'Bring messaging into your workspace.',
+    group: 'Productivity',
+  },
+  {
     name: 'GitHub',
     icon: 'branch',
-    description: 'Bring issues and pull requests into the conversation.',
+    description: 'Issues, repositories and pull requests.',
+    group: 'Productivity',
   },
-  { name: 'Slack', icon: 'hash', description: 'A little help, right where your team talks.' },
   {
     name: 'Notion',
     icon: 'library',
-    description: 'Connect the thinking you’ve already written down.',
+    description: 'Notes and shared project knowledge.',
+    group: 'Documents',
   },
-  { name: 'Telegram', icon: 'send', description: 'Keep your team a message away.' },
   {
     name: 'Google Drive',
     icon: 'folder',
-    description: 'Make room for the files your work runs on.',
+    description: 'Documents and files for your projects.',
+    group: 'Documents',
   },
-  { name: 'Discord', icon: 'chat', description: 'Meet your community where it lives.' },
+  {
+    name: 'Canva',
+    icon: 'file',
+    description: 'Visual ideas and design documents.',
+    group: 'Design',
+  },
+  {
+    name: 'Figma',
+    icon: 'file',
+    description: 'Design files and collaborative feedback.',
+    group: 'Design',
+  },
 ] as const;
 export default function Marketplace(props: { onAgent: (id: string) => void }) {
   const [tab, setTab] = createSignal('Apps');
@@ -48,7 +78,11 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
         <div>
           <div class="eyebrow">A LITTLE HELP GOES A LONG WAY</div>
           <h1>{tab()}</h1>
-          <p>Thoughtful teammates. Useful skills. More ways to make it happen.</p>
+          <p>
+            {tab() === 'Apps'
+              ? 'Connect the tools and services that your agents work with.'
+              : 'Thoughtful teammates. Useful skills. More ways to make it happen.'}
+          </p>
         </div>
         <Badge>ORIGINAL LOCAL COLLECTION</Badge>
       </div>
@@ -79,6 +113,10 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
               </button>
             )}
           </For>
+          <div class="marketplace-your-apps">
+            <h3>Your apps</h3>
+            <small>Coming soon · No apps connected</small>
+          </div>
         </div>
         <label class="page-search">
           <Icon name="search" size="var(--size-14px)" />
@@ -88,6 +126,17 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
         </label>
+        <Show when={tab() === 'Apps'}>
+          <button
+            class="primary market-add-custom"
+            onClick={() =>
+              notify('Coming soon · Custom app connections require a secure integration runtime.')
+            }
+          >
+            <Icon name="plus" size="var(--size-14px)" />
+            Add custom
+          </button>
+        </Show>
       </div>
       <Show when={tab() === 'Agents'}>
         <Show when={!query() && category() === 'All'}>
@@ -220,28 +269,55 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
           External app connections are coming soon. These are integration previews; no accounts are
           connected.
         </div>
-        <div class="apps-grid">
-          <For each={apps.filter((a) => a.name.toLowerCase().includes(query().toLowerCase()))}>
-            {(a) => (
-              <button
-                onClick={() =>
-                  notify(
-                    `Coming soon · ${a.name} requires an integration runtime and account authorization.`,
-                  )
-                }
-              >
-                <span class="app-logo">
-                  <Icon name={a.icon} size="var(--size-24px)" />
-                </span>
-                <div>
-                  <h3>{a.name}</h3>
-                  <p>{a.description}</p>
+        <For each={['Productivity', 'Documents', 'Design']}>
+          {(group) => (
+            <Show
+              when={apps.some(
+                (a) => a.group === group && a.name.toLowerCase().includes(query().toLowerCase()),
+              )}
+            >
+              <section class="app-category">
+                <header>
+                  <h2>{group}</h2>
+                  <button
+                    onClick={() =>
+                      notify('Coming soon · The full integration catalog is not connected.')
+                    }
+                  >
+                    See all <Icon name="right" size="var(--size-14px)" />
+                  </button>
+                </header>
+                <div class="apps-grid">
+                  <For
+                    each={apps.filter(
+                      (a) =>
+                        a.group === group && a.name.toLowerCase().includes(query().toLowerCase()),
+                    )}
+                  >
+                    {(a) => (
+                      <button
+                        onClick={() =>
+                          notify(
+                            `Coming soon · ${a.name} requires an integration runtime and account authorization.`,
+                          )
+                        }
+                      >
+                        <span class="app-logo">
+                          <Icon name={a.icon} size="var(--size-24px)" />
+                        </span>
+                        <div>
+                          <h3>{a.name}</h3>
+                          <p>{a.description}</p>
+                        </div>
+                        <span class="connect-preview">+ Connect</span>
+                      </button>
+                    )}
+                  </For>
                 </div>
-                <span class="connect-preview">+ Connect</span>
-              </button>
-            )}
-          </For>
-        </div>
+              </section>
+            </Show>
+          )}
+        </For>
       </Show>
       <Show when={skill()}>
         <Modal
