@@ -853,3 +853,84 @@ body .workflow-stage .node-port {
 .pricing-checkout {
   min-width: var(--size-zero);
 }
+.folder-access-preview h2 {
+  font-size: var(--size-18px);
+  margin-bottom: var(--size-24px);
+}
+.folder-access-preview h3 {
+  font-size: var(--size-13px);
+  color: var(--text-muted);
+  margin: var(--audit-40);
+}
+.folder-access-preview .notice {
+  align-items: var(--audit-15);
+}
+.folder-access-preview .notice svg {
+  flex-shrink: var(--size-zero);
+}
+.folder-access-preview > .full-width {
+  display: var(--playground-7);
+  align-items: var(--r4-4);
+  gap: var(--size-8px);
+  justify-content: var(--audit-15);
+  padding: var(--size-12px);
+  white-space: var(--audit-10);
+  text-align: var(--r4-25);
+}
+.instructions-file-header {
+  display: var(--playground-7);
+  align-items: var(--r4-4);
+  gap: var(--size-10px);
+  margin: var(--r4-11);
+  padding-bottom: var(--size-16px);
+  border-bottom: var(--audit-11);
+}
+.instructions-file-header > span:not(.badge) {
+  flex: var(--design-523);
+  min-width: var(--size-zero);
+}
+.instructions-file-header strong,
+.instructions-file-header small {
+  display: var(--r4-7);
+}
+.instructions-file-header small {
+  color: var(--text-muted);
+  font-size: var(--size-12px);
+  margin-top: var(--size-4px);
+}
+.agent-advanced-preview > h2,
+.agent-routines-preview h2 {
+  font-size: var(--size-18px);
+}
+.agent-advanced-preview > .preview-group {
+  margin-top: var(--size-16px);
+}
+.agent-advanced-preview .preview-row {
+  align-items: var(--r4-4);
+  gap: var(--size-12px);
+  flex-wrap: var(--audit-5);
+}
+.agent-advanced-preview .preview-row > span:first-child {
+  flex: var(--design-523);
+  min-width: var(--size-120px);
+}
+.agent-advanced-preview .preview-row small {
+  white-space: var(--audit-10);
+  line-height: var(--design-594);
+}
+.agent-routines-preview > header {
+  display: var(--playground-7);
+  align-items: var(--r4-4);
+  justify-content: var(--playground-8);
+  margin-bottom: var(--size-32px);
+}
+.agent-routines-preview > p,
+.agent-routines-preview > small {
+  color: var(--text-muted);
+}
+.agent-routines-preview > small {
+  display: var(--r4-7);
+  margin-top: var(--size-24px);
+  font-size: var(--size-12px);
+  line-height: var(--design-455);
+}

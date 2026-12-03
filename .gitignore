@@ -12,3 +12,5 @@ test-results/
 artifacts/layout-audit-fast/*.png
 artifacts/click-audit/*.png
 artifacts/layout-audit-subset/
+
+artifacts/click-audit-subset/

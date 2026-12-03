@@ -253,7 +253,9 @@ export default function App() {
         <div class="rail-bottom">
           <button
             class="usage-ring"
-            title="Demo provider · no usage limits"
+            aria-label="Provider usage"
+            aria-current={page() === 'Usage' ? 'page' : undefined}
+            title="Local usage · Provider cost accounting is unavailable"
             onClick={() => navigate('Usage')}
           >
             ∞
@@ -810,6 +812,12 @@ export default function App() {
                   }}
                   onCreated={openAgent}
                   onPanel={(name) => {
+                    if (name === 'Usage') {
+                      setEditor(undefined);
+                      setPanel('');
+                      navigate('Usage');
+                      return;
+                    }
                     if (name !== 'Skills') setEditor(undefined);
                     setPanel(name);
                   }}

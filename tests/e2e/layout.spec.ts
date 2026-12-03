@@ -54,3 +54,13 @@ test('click observer retains transient notices but not focus or pre-existing sta
   });
   expect(await page.evaluate(() => (window as any).__clickEffects)).toEqual(['notice']);
 });
+
+test('fixture rollback waits for direct workflow model steps without delivery rows', async () => {
+  const { fixtureBusy } = await import('../../scripts/click-audit');
+  expect(fixtureBusy({ deliveries: [], runs: [{ status: 'running' }] })).toBe(true);
+  expect(fixtureBusy({ deliveries: [{ status: 'queued' }], runs: [] })).toBe(true);
+  expect(fixtureBusy({ deliveries: [{ status: 'running' }], runs: [] })).toBe(true);
+  expect(
+    fixtureBusy({ deliveries: [{ status: 'complete' }], runs: [{ status: 'approval' }] }),
+  ).toBe(false);
+});

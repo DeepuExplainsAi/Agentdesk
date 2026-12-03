@@ -92,8 +92,19 @@ export async function observeClickNotices(page: Page) {
     (window as any).__noticeObserver = observer;
   });
 }
+/** Direct workflow model steps do not create delivery rows. Both must settle. */
+export function fixtureBusy(state: {
+  deliveries: { status: string }[];
+  runs: { status: string }[];
+}) {
+  return (
+    state.deliveries.some((d) => ['queued', 'running'].includes(d.status)) ||
+    state.runs.some((r) => r.status === 'running')
+  );
+}
 export async function runClickAudit(options: { only?: string; fast?: boolean } = {}) {
-  mkdirSync('artifacts/click-audit', { recursive: true });
+  const out = options.only ? 'artifacts/click-audit-subset' : 'artifacts/click-audit';
+  mkdirSync(out, { recursive: true });
   const browser = await chromium.launch(await chromiumOptions());
   const outcomes: Outcome[] = [],
     disabled = new Set<string>(),
@@ -103,7 +114,7 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
   );
   const save = () =>
     writeFileSync(
-      'artifacts/click-audit/results.json',
+      out + '/results.json',
       JSON.stringify(
         {
           generatedAt: new Date().toISOString(),
@@ -137,17 +148,13 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
       );
       const restore = async () => {
         let live = await data.api('workspace.snapshot');
-        for (
-          let attempt = 0;
-          live.deliveries.some((d: any) => ['queued', 'running'].includes(d.status)) &&
-          attempt < 100;
-          attempt++
-        ) {
+        const busy = () => fixtureBusy(live);
+        for (let attempt = 0; busy() && attempt < 100; attempt++) {
           await new Promise((r) => setTimeout(r, 200));
           live = await data.api('workspace.snapshot');
         }
-        if (live.deliveries.some((d: any) => ['queued', 'running'].includes(d.status)))
-          throw new Error('Background fixture delivery did not settle before rollback');
+        if (busy())
+          throw new Error('Background fixture delivery/workflow did not settle before rollback');
         for (const tab of live.browserTabs) await data.api('browser.close', { id: tab.id });
         db.exec('BEGIN IMMEDIATE');
         try {
@@ -282,14 +289,14 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
           if (result.errors.length)
             await page
               .screenshot({
-                path: 'artifacts/click-audit/' + state.id + '-' + outcomes.length + '.png',
+                path: out + '/' + state.id + '-' + outcomes.length + '.png',
                 timeout: 20000,
               })
               .catch(() => {});
         } catch (error) {
           await page
             ?.screenshot({
-              path: 'artifacts/click-audit/' + state.id + '-' + outcomes.length + '-error.png',
+              path: out + '/' + state.id + '-' + outcomes.length + '-error.png',
               timeout: 20000,
             })
             .catch(() => {});

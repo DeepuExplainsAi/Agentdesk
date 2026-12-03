@@ -3,7 +3,7 @@ import { snapshot, act, command, notify } from '../api';
 import type { Agent } from '../../shared/types';
 import Avatar from './Avatar';
 import Icon from './Icon';
-import { IconButton, Empty, Badge } from './UI';
+import { IconButton, Empty, Badge, Modal, Toggle } from './UI';
 import { SkillsDialog, Memories } from './Knowledge';
 export default function SidePanel(props: {
   agent: Agent;
@@ -153,9 +153,187 @@ export default function SidePanel(props: {
       <Show when={props.tab === 'Memories'}>
         <Memories />
       </Show>
+      <Show when={props.tab === 'Folders'}>
+        <div class="panel-scroll folder-access-preview">
+          <h2>Folders</h2>
+          <div class="notice">
+            <Icon name="shield" />
+            Host-folder access is Coming soon. Conversation attachments do not grant filesystem
+            access.
+          </div>
+          <h3>Always included</h3>
+          <div class="preview-group">
+            <For each={['Workspace folder', 'Shared folder']}>
+              {(label) => (
+                <div class="preview-row">
+                  <Icon name="folder" />
+                  <span>
+                    <strong>{label}</strong>
+                    <small>Coming soon · No access granted</small>
+                  </span>
+                </div>
+              )}
+            </For>
+          </div>
+          <h3>Added</h3>
+          <button class="subtle full-width" disabled>
+            <Icon name="plus" />
+            Add folder… · Coming soon
+          </button>
+          <h3>Excluded</h3>
+          <button class="subtle full-width" disabled>
+            <Icon name="plus" />
+            Exclude folder… · Coming soon
+          </button>
+        </div>
+      </Show>
+      <Show when={props.tab === 'Routines'}>
+        <div class="panel-scroll agent-routines-preview">
+          <header>
+            <h2>Routines</h2>
+            <IconButton icon="plus" label="Create routine in side panel · Coming soon" disabled />
+          </header>
+          <Show
+            when={snapshot()?.routines.some((r) => r.agentId === props.agent.id)}
+            fallback={<p>No routines yet.</p>}
+          >
+            <For each={snapshot()?.routines.filter((r) => r.agentId === props.agent.id)}>
+              {(routine) => (
+                <div class="preview-row">
+                  <Icon name="calendar" />
+                  <span>
+                    <strong>{routine.name}</strong>
+                    <small>
+                      {routine.time} · {routine.timezone}
+                    </small>
+                  </span>
+                  <Badge>{routine.enabled ? 'Enabled' : 'Disabled'}</Badge>
+                </div>
+              )}
+            </For>
+          </Show>
+          <small>Manage routines on the Schedule page. Inline creation is Coming soon.</small>
+        </div>
+      </Show>
+      <Show when={props.tab === 'Advanced'}>
+        <div class="panel-scroll agent-advanced-preview">
+          <h2>Advanced</h2>
+          <div class="preview-group">
+            <div class="preview-row">
+              <span>
+                <strong>While working</strong>
+                <small>Native steering preferences · Coming soon</small>
+              </span>
+              <button class="subtle small" disabled>
+                App default
+              </button>
+            </div>
+            <div class="preview-row">
+              <span>
+                <strong>Browser profile</strong>
+                <small>One isolated ephemeral context per agent.</small>
+              </span>
+              <Badge>Isolated</Badge>
+            </div>
+            <div class="preview-row">
+              <span>
+                <strong>Working directory</strong>
+                <small>Managed on this host. Host-folder access is Coming soon.</small>
+              </span>
+            </div>
+          </div>
+          <div class="preview-group">
+            <div class="preview-row">
+              <span>
+                <strong>New chat</strong>
+                <small>Create a separate thread. This agent’s setup stays.</small>
+              </span>
+              <button
+                class="subtle"
+                onClick={async () => {
+                  const thread = await act('thread.create', {
+                    agentId: props.agent.id,
+                    name: 'New thread',
+                  });
+                  if (thread) props.onThread(thread.id);
+                }}
+              >
+                Start
+              </button>
+            </div>
+          </div>
+          <div class="preview-group">
+            <div class="preview-row">
+              <span>
+                <strong>Delete history</strong>
+                <small>Coming soon · Conversation history is not removed here.</small>
+              </span>
+              <button class="danger-button" disabled>
+                Delete
+              </button>
+            </div>
+          </div>
+          <For
+            each={[
+              [
+                'Agent starts new chats',
+                'Coming soon · Automatic context rotation is unavailable.',
+              ],
+              [
+                'Show the plan before long tasks',
+                'Coming soon · Autonomous planning is unavailable.',
+              ],
+              [
+                'Agent memory',
+                'Managed through Memories. Native automatic memory controls are Coming soon.',
+              ],
+            ]}
+          >
+            {([label, hint]) => (
+              <div class="preview-group">
+                <div class="preview-row">
+                  <span>
+                    <strong>{label}</strong>
+                    <small>{hint}</small>
+                  </span>
+                  <Toggle label={label} value={false} disabled onChange={() => {}} />
+                </div>
+              </div>
+            )}
+          </For>
+          <div class="preview-group">
+            <div class="preview-row">
+              <span>
+                <strong>Browser profiles</strong>
+                <small>Coming soon · Persistent profile management.</small>
+              </span>
+              <button class="subtle" disabled>
+                Manage
+              </button>
+            </div>
+          </div>
+        </div>
+      </Show>
+      <Show when={props.tab === 'Tables'}>
+        <Modal title="Tables" onClose={props.onClose}>
+          <Empty
+            icon="library"
+            title="No tables connected"
+            description="Coming soon · Table storage and permissions are unavailable. No records are inferred."
+          />
+        </Modal>
+      </Show>
       <Show when={props.tab === 'Instructions'}>
         <div class="panel-scroll">
-          <h3>AGENTS.md</h3>
+          <h2>Instructions</h2>
+          <header class="instructions-file-header">
+            <Icon name="file" />
+            <span>
+              <strong>AGENTS.md</strong>
+              <small>Managed agent instructions</small>
+            </span>
+            <Badge>Editable</Badge>
+          </header>
           <p>Rules this agent always follows</p>
           <textarea
             aria-label="Agent instructions"
@@ -177,6 +355,10 @@ export default function SidePanel(props: {
             'Skills',
             'Memories',
             'Instructions',
+            'Folders',
+            'Tables',
+            'Routines',
+            'Advanced',
             'Launcher',
             'Terminal',
           ].includes(props.tab)
