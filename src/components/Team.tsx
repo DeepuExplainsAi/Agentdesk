@@ -1,3 +1,4 @@
+import IntegrationPreviews from './IntegrationPreviews';
 import { createSignal, For, Show } from 'solid-js';
 import { snapshot, act, notify } from '../api';
 import Icon from './Icon';
@@ -331,47 +332,5 @@ function InvitePreview(props: { onClose: () => void }) {
   );
 }
 export function Experimental(props: { kind: 'Email' | 'CRM' }) {
-  return (
-    <div class="page-content">
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">A LITTLE FURTHER DOWN THE ROAD</div>
-          <h1>
-            {props.kind === 'Email'
-              ? 'Your inbox, with a little breathing room.'
-              : 'Keep the people behind the work in view.'}
-          </h1>
-          <p>
-            {props.kind === 'Email'
-              ? 'A thoughtful home for email, alongside your teammates.'
-              : 'A shared picture of your customers and conversations.'}
-          </p>
-        </div>
-        <Badge>EXPERIMENTAL · COMING SOON</Badge>
-      </div>
-      <Empty
-        icon={props.kind === 'Email' ? 'mail' : 'users'}
-        title={
-          props.kind === 'Email'
-            ? 'An inbox is taking shape.'
-            : 'Good relationships, thoughtfully kept.'
-        }
-        description={
-          props.kind === 'Email'
-            ? 'IMAP, SMTP, mailbox folders and encrypted account connections are not yet implemented. No mailbox is connected.'
-            : 'Customer records, plans, payment tracking, and agent-level CRM permissions are not yet implemented. No customer data is stored.'
-        }
-      >
-        <button
-          class="subtle"
-          onClick={() =>
-            notify('Coming soon · ' + props.kind + ' integration. No connection was made.')
-          }
-        >
-          Coming soon
-          <Icon name="arrow" size="var(--size-13px)" />
-        </button>
-      </Empty>
-    </div>
-  );
+  return <IntegrationPreviews kind={props.kind} />;
 }

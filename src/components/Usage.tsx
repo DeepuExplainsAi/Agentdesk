@@ -1,7 +1,7 @@
 import { createSignal, For, Show } from 'solid-js';
 import { snapshot, notify, act } from '../api';
 import Icon from './Icon';
-import { Badge, Empty, Toggle, Modal, Field } from './UI';
+import { Toggle } from './UI';
 export function Usage() {
   const [breakdown, setBreakdown] = createSignal('Agent');
   const deliveries = () => snapshot()?.deliveries || [];
@@ -129,41 +129,61 @@ export function Usage() {
   );
 }
 export function Credits() {
-  const [checkout, setCheckout] = createSignal(false);
-  const [amount, setAmount] = createSignal('10');
+  const [amount, setAmount] = createSignal('50');
   return (
-    <div class="page-content">
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">A LITTLE EXTRA ROOM</div>
-          <h1>Keep the good work going.</h1>
-          <p>A preview of credits. No payment service is connected.</p>
-        </div>
-        <Badge>BILLING PREVIEW</Badge>
-      </div>
-      <div class="credits-card">
-        <div>
-          <span>Available credits</span>
-          <strong>
-            0<span>.00</span>
-          </strong>
-          <p>No purchases, transfers, or real balance in this local build.</p>
-          <button class="primary" onClick={() => setCheckout(true)}>
-            <Icon name="plus" size="var(--size-14px)" />
-            Preview checkout
-          </button>
-        </div>
-        <div class="credits-art">
-          <span>✦</span>
-          <i />
-          <i />
-        </div>
+    <div class="credits-preview">
+      <section class="credit-slider">
+        <header>
+          <span>Credits · Coming soon</span>
+          <span>Balance unavailable</span>
+        </header>
+        <strong>Choose credits for your workspace</strong>
+        <p>Pricing preview only · No payment service is connected</p>
+        <input
+          aria-label="Credit amount preview"
+          type="range"
+          min="10"
+          max="100"
+          value={amount()}
+          onInput={(e) => setAmount(e.currentTarget.value)}
+        />
+        <footer>
+          <span>Fewer credits</span>
+          <span>More credits</span>
+        </footer>
+      </section>
+      <div class="credit-packages">
+        <For
+          each={[
+            'A little extra',
+            'Everyday work',
+            'Room to explore',
+            'Bigger projects',
+            'Shared work',
+            'Custom needs',
+          ]}
+        >
+          {(name, index) => (
+            <section class={'credit-package credit-package-' + index()}>
+              <div class="package-art" aria-hidden="true">
+                ✦<i>✧</i>
+              </div>
+              <h2>{name}</h2>
+              <p>Coming soon · Package details unavailable</p>
+              <ul>
+                <li>Model access requires connected providers</li>
+                <li>No price or credit balance is inferred</li>
+              </ul>
+              <button disabled>Pay · Coming soon</button>
+            </section>
+          )}
+        </For>
       </div>
       <div class="credits-options">
         <div class="setting-row">
           <span>
             <strong>Agents can use credits</strong>
-            <small>Preview preference only. Credit-based execution is coming soon.</small>
+            <small>Preview preference only. No charges can be made.</small>
           </span>
           <Toggle
             label="Agents can use credits"
@@ -174,7 +194,7 @@ export function Credits() {
         <div class="setting-row">
           <span>
             <strong>Ask when credits are needed</strong>
-            <small>Preview preference only. No charges can be made.</small>
+            <small>Credit-based execution is coming soon.</small>
           </span>
           <Toggle
             label="Ask when credits are needed"
@@ -183,44 +203,6 @@ export function Credits() {
           />
         </div>
       </div>
-      <Empty
-        icon="usage"
-        title="A clean slate"
-        description="Credit activity will appear here when a billing service is connected."
-      />
-      <Show when={checkout()}>
-        <Modal
-          title="A checkout, without the checkout."
-          description="This is a billing preview. No payment is collected and no credits are added."
-          onClose={() => setCheckout(false)}
-        >
-          <Field label="Amount to preview">
-            <input
-              type="number"
-              min="1"
-              max="1000"
-              value={amount()}
-              onInput={(e) => setAmount(e.currentTarget.value)}
-            />
-          </Field>
-          <div class="notice">
-            Coming soon · Real pricing, currency, taxes, checkout, invoices, and balance
-            synchronization require a billing service.
-          </div>
-          <footer class="modal-footer">
-            <button
-              class="primary"
-              onClick={() => {
-                setCheckout(false);
-                notify('Preview closed. No payment was processed.');
-              }}
-            >
-              Done
-              <Icon name="check" size="var(--size-14px)" />
-            </button>
-          </footer>
-        </Modal>
-      </Show>
     </div>
   );
 }
