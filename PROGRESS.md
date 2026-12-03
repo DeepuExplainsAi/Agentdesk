@@ -1,6 +1,44 @@
 # AgentDesk build progress
 
-## Current checkpoint — Round 2 visual correction pass, 2026-12-03
+## Current checkpoint — Round 3, 2026-12-03
+
+**Round 3 pass completed; not exact full-product parity.** Work stayed on `arena/cc634776-agentdesk` and the existing PR. No merge or new PR. Refetched the updated reference prompt and reviewed the full-size sources for each targeted supported-web gap. Each visual area has a capture, ledger entry and commit.
+
+- Visual fixes: calendar-first schedule with working creation toolbar; original workflow template chooser/dotted canvas; anchored pins popup with jump/unpin instead of filtering the timeline; split provider/model popover with disabled unconfigured models; actual attachment cards/collapsible delivery details; expanded browser panel with ownership controls and return-to-chat.
+- **Theming finished:** `src/tokens.css` is the single paint/font/radius/spacing/dimension/shadow/formula source, including the local browser playground. Shared identity assets are under `src/assets/`. Guard tests reject stray source colors and literal CSS design values. `docs/THEMING.md` explains palette/font/logo replacement and runtime geometry exceptions.
+- **Behavior verified through Playwright:** create agent, send, queue two while busy, edit queued text, stop running turn, switch mock mode, create/assign/use skill, create/use memory, create/run routine and inspect actual delivery. Bounded mock fixture pacing makes the busy state observable without test-only queue writes. Mock context inspection consumes real assigned records, not invented reasoning. Pass/fail details and corrected failures are in `docs/QA.md`.
+- **Credential failure behavior corrected:** assigned OpenRouter turns with a missing key now error in chat; rejected keys remain errors, no silent demo rerouting. Missing/rejected-key unit fixtures and a rendered HTTP-401 chat E2E pass. Live OpenRouter deliberately not attempted. Exact local commands and the three-step manual check are in `docs/LOCAL-RUN.md`.
+- **Final validation:** `npm run check` passes (formatting, **44 tests / 14 files**, TypeScript and Vite build); **13/13 E2E pass** (2.1 minutes); `npm audit` reports **0 vulnerabilities**. No reference images are imported or bundled. The local `.env` stays ignored; no actual credential is claimed configured.
+- **16 Round 3 screenshots** (including two behavior checks), manifest `artifacts/parity-round3/captures.json`. All targeted visual captures refreshed after token migration. Browser capture uses a genuine local Chromium playground and waits for readiness; no external page is fabricated. Original 90 Round 2 captures are retained as the unchanged-screen baseline.
+
+### Current per-screen updates
+
+Manual visual/interaction estimates, all partial; not measured pixel-diff scores. These supersede the corresponding Round 2 estimates below. Other screens retain their recorded Round 2 estimates/limitations; shell-only tabs remain low and unrated for missing content.
+
+| Screen                                 | Estimate        | Remaining limitation                                                                                                         |
+| -------------------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Schedule calendar                      | 78%             | Actual month/next-run records; no native drawn annotations or invented sample events.                                        |
+| Routine create/edit                    | 80%             | Local server timer/Run now works; host must remain running.                                                                  |
+| Workflow template chooser              | 82%             | Original card diagrams; external-tool templates explicitly Coming soon.                                                      |
+| Workflow blank/populated canvas        | 75%             | Real local DAG editing/runs; node/toolbar styling remains a web adaptation.                                                  |
+| Pins popup (empty/populated)           | 87%             | Persisted pins/jump/unpin; exact native positioning/keyboard menus not claimed.                                              |
+| Model/provider popovers                | 82%             | Real configured models/search/selection; effort/automatic fallback remain Coming soon.                                       |
+| Attachment cards                       | 80%             | Real local download links; native preview/drag workflows differ.                                                             |
+| Delivery/tool timeline                 | 70%             | Real persisted provider/model/status/error; external tool-call events are Coming soon, not a fabricated completed checklist. |
+| Browser expanded surface               | 80%             | Full-viewport web panel; no OS window/PiP.                                                                                   |
+| Browser takeover                       | 80%             | Real isolated snapshot ownership/click/type; not continuous video or autonomous provider browsing.                           |
+| Mock queue/model/context/routine flows | PASS            | Deterministic mock only; no live-model semantic compliance claim.                                                            |
+| Missing/rejected credentials           | PASS (fixtures) | Actionable errors; live OpenRouter not tested.                                                                               |
+
+### Stop / resume
+
+Stopped after the requested checks. If asked to continue, prioritize remaining supported-web details before new features: canvas node/toolbar density, complete attachment preview states, keyboard dismissal/focus behavior for non-modal popovers and more populated routine/calendar states. Autonomous external tool traces, issue/news/image templates, native windows/voice/permissions, cloud authentication, team/relay hosting, payment, folders/custom tabs and automatic agent reply forwarding remain explicit Coming soon boundaries in `GAPS.md`. No exact match or complete native/account product is claimed.
+
+Current isolated preview: port **3008**, `.agentdesk/parity-round3`, env loading disabled, optional generated review fixtures only. The preview is not authenticated multi-user hosting; do not put sensitive production data there.
+
+---
+
+## Historical checkpoint — Round 2 visual correction pass, 2026-12-03
 
 **Correction pass finished; full product/visual parity is not complete.** Stayed on `arena/cc634776-agentdesk`, retained the existing cumulative PR, no merge or new PR. Each of the nine requested sections was captured, logged and committed in order. Actual reference tree: 89 ui-tour + 52 real-run = 141 full-size PNGs; assets remain documentation-only.
 

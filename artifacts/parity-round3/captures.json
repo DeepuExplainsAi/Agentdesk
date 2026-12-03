@@ -1,0 +1,66 @@
+[
+  {
+    "screen": "browser-fullscreen-empty",
+    "file": "artifacts/parity-round3/browser-fullscreen-empty.png"
+  },
+  {
+    "screen": "browser-takeover",
+    "file": "artifacts/parity-round3/browser-takeover.png"
+  },
+  {
+    "screen": "chat-pins-empty",
+    "file": "artifacts/parity-round3/chat-pins-empty.png"
+  },
+  {
+    "screen": "chat-pins-filled",
+    "file": "artifacts/parity-round3/chat-pins-filled.png"
+  },
+  {
+    "screen": "models-model-picker",
+    "file": "artifacts/parity-round3/models-model-picker.png"
+  },
+  {
+    "screen": "models-model-unconfigured",
+    "file": "artifacts/parity-round3/models-model-unconfigured.png"
+  },
+  {
+    "screen": "models-providers",
+    "file": "artifacts/parity-round3/models-providers.png"
+  },
+  {
+    "screen": "qa-mock-context",
+    "file": "artifacts/parity-round3/qa-mock-context.png"
+  },
+  {
+    "screen": "qa-provider-error",
+    "file": "artifacts/parity-round3/qa-provider-error.png"
+  },
+  {
+    "screen": "schedule-calendar",
+    "file": "artifacts/parity-round3/schedule-calendar.png"
+  },
+  {
+    "screen": "schedule-routine-form",
+    "file": "artifacts/parity-round3/schedule-routine-form.png"
+  },
+  {
+    "screen": "timeline-attachment",
+    "file": "artifacts/parity-round3/timeline-attachment.png"
+  },
+  {
+    "screen": "timeline-delivery-details",
+    "file": "artifacts/parity-round3/timeline-delivery-details.png"
+  },
+  {
+    "screen": "workflows-blank",
+    "file": "artifacts/parity-round3/workflows-blank.png"
+  },
+  {
+    "screen": "workflows-canvas",
+    "file": "artifacts/parity-round3/workflows-canvas.png"
+  },
+  {
+    "screen": "workflows-templates",
+    "file": "artifacts/parity-round3/workflows-templates.png"
+  }
+]

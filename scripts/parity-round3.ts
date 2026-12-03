@@ -53,6 +53,8 @@ try {
     await shot('canvas');
   }
   if (mode === 'chat') {
+    for (const m of state.messages.filter((m: any) => m.pinned))
+      await api('message.pin', { id: m.id, pinned: false });
     await page.getByRole('button', { name: 'Pinned messages', exact: true }).click();
     await shot('pins-empty');
     await page.getByRole('button', { name: 'Close pinned messages', exact: true }).click();
@@ -64,6 +66,9 @@ try {
   if (mode === 'models') {
     await page.getByRole('button', { name: 'Choose model', exact: true }).click();
     await shot('model-picker');
+    await page.getByRole('button', { name: 'Browse OpenRouter models', exact: true }).click();
+    await shot('model-unconfigured');
+    await page.getByRole('button', { name: 'Close model picker', exact: true }).click();
     await nav('Providers');
     await shot('providers');
     await page.getByRole('button', { name: 'Configure OpenRouter', exact: true }).count();
@@ -80,17 +85,21 @@ try {
     await shot('delivery-details');
   }
   if (mode === 'browser') {
+    for (const t of state.browserTabs) await api('browser.close', { id: t.id });
     await page.getByRole('button', { name: 'Open side panel', exact: true }).click();
     await page.getByRole('button', { name: 'Open Browser', exact: true }).click();
     await page.getByRole('button', { name: 'Expand browser', exact: true }).click();
     await shot('fullscreen-empty');
     await page
       .getByRole('textbox', { name: 'Browser address', exact: true })
-      .fill(base + '/api/health');
+      .fill('agentdesk://welcome');
     await page.getByRole('button', { name: 'Go to address', exact: true }).click();
     await page
       .getByRole('img', { name: 'Live Chromium page screenshot. Click to interact.', exact: true })
       .waitFor();
+    await page.waitForFunction(() =>
+      document.querySelector('.browser-footer')?.textContent?.includes('Snapshot view'),
+    );
     const takeover = page.getByRole('button', { name: 'Take over', exact: true });
     if (await takeover.count()) await takeover.click();
     await page.getByRole('button', { name: 'Return to agent', exact: true }).waitFor();
