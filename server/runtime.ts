@@ -103,7 +103,17 @@ export class Runtime {
       if (pending.length >= 8192 || Date.now() - lastFlush >= 45) flush();
     };
     try {
-      if (a.provider === 'demo') await demoStream(a, d.text, delta, signal);
+      if (a.provider === 'demo')
+        await demoStream(a, d.text, delta, signal, {
+          memories: c
+            .snapshot()
+            .memories.filter((m) => m.agentId === a.id && m.always)
+            .map((m) => m.text),
+          skills: c
+            .snapshot()
+            .skills.filter((s) => s.enabled && s.agentIds.includes(a.id))
+            .map((s) => ({ name: s.name, content: s.content })),
+        });
       else if (this.external) await this.external(a, d, delta, signal);
       else throw new Error('Provider is not available');
       flush();
@@ -150,6 +160,7 @@ export function demoStream(
   prompt: string,
   delta: (text: string) => void,
   signal: AbortSignal,
+  context?: { memories: string[]; skills: { name: string; content: string }[] },
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     const child = spawn(
@@ -195,6 +206,14 @@ export function demoStream(
       }
     });
     child.stderr.resume();
-    child.stdin.end(JSON.stringify({ name: agent.name, title: agent.title, prompt }) + '\n');
+    child.stdin.end(
+      JSON.stringify({
+        name: agent.name,
+        title: agent.title,
+        model: agent.model,
+        prompt,
+        context,
+      }) + '\n',
+    );
   });
 }

@@ -346,3 +346,192 @@ test('round two boundaries: original avatars, real local activity and no hosted 
   ).toBeDisabled();
   await expect(page.getByRole('dialog')).toContainText('No payment will be requested');
 });
+
+test('round three mock walkthrough: queue, model, reusable context and routine execution', async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(90000);
+  let reviewId = '';
+  const send = async (text: string) => {
+    await page.getByRole('textbox', { name: 'Message Round Three QA', exact: true }).fill(text);
+    await page.getByRole('button', { name: /^(Send|Queue) message$/ }).click();
+  };
+  await test.step('create an agent through the form', async () => {
+    await page.goto('/');
+    if (await page.getByRole('heading', { name: 'Build your AI team.' }).count())
+      await page.getByRole('button', { name: /^Use free models/ }).click();
+    else {
+      await page.getByRole('button', { name: 'New chat', exact: true }).click();
+      await page.getByRole('button', { name: /^New agent/ }).click();
+    }
+    await page.getByLabel('Name', { exact: true }).fill('Round Three QA');
+    await page.getByRole('button', { name: 'Create agent', exact: true }).click();
+    await expect(
+      page.getByRole('textbox', { name: 'Message Round Three QA', exact: true }),
+    ).toBeVisible();
+    reviewId = (await api(request, 'workspace.snapshot')).agents.find(
+      (a: any) => a.name === 'Round Three QA',
+    ).id;
+  });
+  await test.step('send, queue two while busy, edit one, and stop the running turn', async () => {
+    await send(
+      'Create a detailed project plan for reviewing a local workspace, with launch steps and clear priorities.',
+    );
+    await expect(page.locator('.message.assistant.streaming')).toHaveCount(1);
+    await send('First queued review');
+    await send('Second queued review');
+    await expect(page.locator('.queue-item')).toHaveCount(2);
+    const queued = page.locator('.queue-item').filter({ hasText: 'Second queued review' });
+    await queued.getByRole('button', { name: 'Edit queued message', exact: true }).click();
+    await page
+      .getByRole('textbox', { name: 'Edit queued message', exact: true })
+      .fill('Edited queued review');
+    await page.getByRole('button', { name: 'Save', exact: true }).click();
+    await expect(page.locator('.queue-item')).toContainText([
+      'First queued review',
+      'Edited queued review',
+    ]);
+    await page.getByRole('button', { name: 'Stop agent', exact: true }).click();
+    await expect(page.locator('.message.stopped')).toHaveCount(1);
+    await expect
+      .poll(
+        async () => {
+          const s = await api(request, 'workspace.snapshot');
+          return s.deliveries.filter(
+            (d: any) => d.agentId === reviewId && ['queued', 'held', 'running'].includes(d.status),
+          ).length;
+        },
+        { timeout: 20000 },
+      )
+      .toBe(0);
+    const s = await api(request, 'workspace.snapshot');
+    expect(
+      s.deliveries.some(
+        (d: any) =>
+          d.agentId === reviewId && d.text === 'Edited queued review' && d.status === 'complete',
+      ),
+    ).toBe(true);
+  });
+  await test.step('switch the mock model using the provider/model popover', async () => {
+    await page.getByRole('button', { name: 'Choose model', exact: true }).click();
+    await page.getByRole('button', { name: 'demo-concise', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Choose model', exact: true })).toContainText(
+      'demo-concise',
+    );
+    await send('Hello from the new model mode');
+    await expect(page.locator('.message.assistant.complete').last()).toContainText('Concise mode', {
+      timeout: 15000,
+    });
+  });
+  await test.step('create and assign a skill', async () => {
+    await pageNav(page, 'Library');
+    await page.getByRole('button', { name: 'Skills', exact: true }).click();
+    await page.getByRole('button', { name: 'Create skill', exact: true }).click();
+    await page.getByLabel('Skill name', { exact: true }).fill('round-three-review');
+    await page.getByLabel('Description', { exact: true }).fill('Review local QA context');
+    await page
+      .getByLabel('Instructions (Markdown)', { exact: true })
+      .fill('Use checklist marker ORCHID for this local review.');
+    await page.getByRole('checkbox', { name: 'Round Three QA', exact: true }).check();
+    await page.getByRole('button', { name: 'Save skill', exact: true }).click();
+    await expect(page.getByText('round-three-review', { exact: true })).toBeVisible();
+  });
+  await test.step('create and use a memory and assigned skill in actual mock input', async () => {
+    await pageNav(page, 'Memories');
+    await page.getByRole('button', { name: 'Add memory', exact: true }).click();
+    await page.getByLabel('Remember this', { exact: true }).fill('Local review code is MARIGOLD.');
+    await page.getByLabel('For this teammate', { exact: true }).selectOption(reviewId);
+    await page.getByRole('button', { name: 'Save memory', exact: true }).click();
+    await pageNav(page, 'Agents');
+    await page.getByRole('button', { name: 'Open Round Three QA', exact: true }).click();
+    await send('Inspect saved memory and skill context');
+    await expect(page.locator('.message.assistant.complete').last()).toContainText('MARIGOLD', {
+      timeout: 15000,
+    });
+    await expect(page.locator('.message.assistant.complete').last()).toContainText('ORCHID');
+    await expect(page.locator('.message.assistant.complete').last()).toContainText(
+      'Deterministic local context inspection',
+    );
+    await page.screenshot({ path: 'artifacts/parity-round3/qa-mock-context.png' });
+  });
+  await test.step('create and run a routine, verifying its actual delivery', async () => {
+    await pageNav(page, 'Schedule');
+    await page.getByRole('button', { name: 'New routine', exact: true }).click();
+    await page.getByLabel('Name', { exact: true }).fill('Round three context check');
+    await page.getByLabel('Teammate', { exact: true }).selectOption(reviewId);
+    await page
+      .getByLabel('What should they do?', { exact: true })
+      .fill('Inspect memory and skill context for the routine');
+    await page.getByRole('button', { name: 'Create routine', exact: true }).click();
+    await page
+      .getByRole('button', { name: 'Run Round three context check now', exact: true })
+      .click();
+    await expect
+      .poll(
+        async () => {
+          const s = await api(request, 'workspace.snapshot');
+          return s.deliveries.some(
+            (d: any) =>
+              d.agentId === reviewId &&
+              d.text === 'Inspect memory and skill context for the routine' &&
+              d.status === 'complete',
+          );
+        },
+        { timeout: 15000 },
+      )
+      .toBe(true);
+    const s = await api(request, 'workspace.snapshot');
+    expect(
+      s.routines.find((r: any) => r.name === 'Round three context check').lastRun,
+    ).toBeGreaterThan(0);
+  });
+  await test.step('expanded browser returns to chat without losing its page', async () => {
+    await pageNav(page, 'Agents');
+    await page.getByRole('button', { name: 'Open Round Three QA', exact: true }).click();
+    await page.getByRole('button', { name: 'Open side panel', exact: true }).click();
+    await page.getByRole('button', { name: 'Open Browser', exact: true }).click();
+    await page.getByRole('button', { name: 'Expand browser', exact: true }).click();
+    await expect(page.locator('.browser-expanded')).toHaveCSS('position', 'fixed');
+    await page.getByRole('button', { name: 'Back to chat', exact: true }).click();
+    await expect(page.locator('.browser-expanded')).toHaveCount(0);
+  });
+});
+
+test('rejected provider credentials are visible in chat, never replaced by a demo result', async ({
+  page,
+  request,
+}) => {
+  const { createServer } = await import('node:http');
+  const fixture = createServer((_req, res) => {
+    res.writeHead(401, { 'Content-Type': 'application/json' });
+    res.end('{"error":"fixture rejection"}');
+  });
+  await new Promise<void>((resolve) => fixture.listen(0, '127.0.0.1', resolve));
+  try {
+    const port = (fixture.address() as { port: number }).port;
+    const provider = await api(request, 'provider.save', {
+      name: 'Rejected credential fixture',
+      baseUrl: `http://127.0.0.1:${port}/v1`,
+      models: ['fixture-model'],
+      apiKey: 'test-only-not-a-real-key',
+    });
+    const agent = await api(request, 'agent.create', {
+      name: 'Error boundary QA',
+      provider: provider.id,
+      model: 'fixture-model',
+    });
+    await page.goto('/');
+    await page.getByRole('button', { name: `Open ${agent.name}`, exact: true }).click();
+    await page
+      .getByRole('textbox', { name: 'Message Error boundary QA', exact: true })
+      .fill('Check error rendering');
+    await page.getByRole('button', { name: 'Send message', exact: true }).click();
+    await expect(page.locator('.message.assistant.error')).toContainText('HTTP 401');
+    await expect(page.locator('.message.assistant.error .demo-label')).toHaveCount(0);
+    await expect(page.locator('.message.assistant.complete')).toHaveCount(0);
+    await page.screenshot({ path: 'artifacts/parity-round3/qa-provider-error.png' });
+  } finally {
+    await new Promise<void>((resolve, reject) => fixture.close((e) => (e ? reject(e) : resolve())));
+  }
+});

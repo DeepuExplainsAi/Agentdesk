@@ -37,3 +37,46 @@ No vendor credentials, actual payment, invitation relay, native package, remote 
 - Inline agent settings autosave. Full-height settings traps Tab/Shift+Tab, responds to Escape, restores prior focus and yields to nested dialogs.
 - Environment-managed OpenRouter streaming is tested against a local protocol fixture, including authorization header, immutable endpoint, no secret in snapshots/database, and attributed missing-key demo fallback that retains stored assignment. The server credential is also stripped from browser/offline subprocess environments. Live vendor replies remain unverified in the outbound-restricted sandbox.
 - Final QA observed one transient Chromium launch failure; its focused two-test rerun passed. The suite is not configured to hide failures with blanket retries.
+
+## Round 3 — supported-web walkthrough (2026-12-03)
+
+This checkpoint supersedes earlier test counts. Playwright's `round three mock walkthrough` runs the following steps through the real UI against an isolated production server/SQLite workspace. Snapshot reads assert persistence; they do not replace the UI operations. The mock is explicitly labeled Offline demo, not a live model.
+
+| Flow                           | Result                  | Evidence / scope                                                                                                                               |
+| ------------------------------ | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Create agent                   | PASS                    | New agent form → named teammate → usable composer; persisted ID verified.                                                                      |
+| Send message                   | PASS                    | User message creates a real streaming mock subprocess reply.                                                                                   |
+| Queue two messages while busy  | PASS                    | Two composer submissions use Queue message and appear together in FIFO queue.                                                                  |
+| Edit a queued message          | PASS                    | Queue edit holds delivery, saves replacement text, then verifies edited delivery completes.                                                    |
+| Stop a running turn            | PASS                    | Stop agent produces a stopped message; remaining queue drains.                                                                                 |
+| Switch agent model             | PASS                    | Model popover selects `demo-concise`; next completed turn identifies Concise mode. These are deterministic fixture modes, not real LLMs.       |
+| Create and use skill           | PASS                    | Library → Skills → create/assign to agent; actual enabled skill content appears in deterministic context inspection.                           |
+| Create and use memory          | PASS                    | Memories form assigns an always-used memory; next mock context reply includes its exact saved marker.                                          |
+| Create and use routine         | PASS                    | Schedule form → Run now → actual completed delivery plus persisted `lastRun`; prompt consumes assigned skill/memory context.                   |
+| Browser expanded geometry      | PASS                    | Expand browser is fixed full viewport; Back to chat returns to side pane. Real page/takeover coverage remains in existing nested-Chromium E2E. |
+| Invalid provider credential    | PASS                    | Local HTTP-401 fixture creates a visible assistant error, no completed reply and no DEMO badge. This is not a live OpenRouter call.            |
+| Missing OpenRouter credential  | PASS (unit/integration) | Previously assigned agent after env key removal persists an `openrouter-env` error message with setup guidance. No implicit demo rerouting.    |
+| Rejected OpenRouter credential | PASS (unit/integration) | Fetch fixture HTTP 401 produces error with no secret/upstream-body leakage or offline fallback.                                                |
+| Live OpenRouter                | NOT RUN                 | Explicitly out of scope in the restricted sandbox. Follow `LOCAL-RUN.md` locally.                                                              |
+
+The mock receives actual assigned/enabled skill text and always-included memory text. Its context inspection merely echoes that real input, proving plumbing, not semantic reasoning or autonomous tool use. `demo-concise` is a shorter output mode of the same mock. No behavior is presented as a successful external action.
+
+### Failures found and addressed
+
+- Calendar-first layout initially hid the old page-heading New routine action once populated. Added the same functional action to the visible calendar toolbar; existing routine-form E2E passes.
+- New walkthrough selectors initially omitted the shortcut in the New agent accessible name and the helper copy on Use free models. Corrected selectors rather than changing valid UI labels.
+- The original new walkthrough waited for Send message even while busy; corrected it to accept Queue message. A subsequent full-suite run revealed a timing race with the deliberately fast mock. E2E starts the subprocess with bounded `AGENTDESK_DEMO_DELAY_MS=120` pacing so two queued submissions can be inspected/edited reliably; the default remains 45ms. No production queue API is bypassed or held through a test-only command.
+- OpenRouter missing-key behavior was a genuine gap: prior versions silently used the explicitly labeled mock. Round 3 changes that to an actionable chat error for assigned OpenRouter turns. Fresh users can still explicitly choose Offline demo.
+- Workflow template graph TypeScript checks caught missing `text` fields during implementation; corrected before successful captures. Browser capture now waits for an actual Chromium screenshot, not an in-flight loading placeholder.
+
+### Reproduce
+
+```sh
+npm ci
+npm run check
+npm run test:e2e
+# Optional focused walkthrough, also works from a fresh empty workspace:
+npx playwright test --grep 'round three mock|rejected provider credentials'
+```
+
+Screenshots are in `artifacts/parity-round3/`, including `qa-mock-context.png` and `qa-provider-error.png`; these use generated local fixtures only. All visual estimates remain manual/partial, not a pixel-diff acceptance score. Theme and identity guards are in `tests/theming.test.ts` and `tests/avatar.test.ts`.
