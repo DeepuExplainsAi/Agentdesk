@@ -1,4 +1,13 @@
-import { createSignal, createMemo, createEffect, on, For, Show, onCleanup } from 'solid-js';
+import {
+  createSignal,
+  createMemo,
+  createEffect,
+  onMount,
+  on,
+  For,
+  Show,
+  onCleanup,
+} from 'solid-js';
 import type { Agent, Message } from '../../shared/types';
 import { snapshot, act, notify, command } from '../api';
 import Avatar from './Avatar';
@@ -37,6 +46,17 @@ export default function Conversation(props: {
   const [modelMenu, setModelMenu] = createSignal(false);
   const [modelProvider, setModelProvider] = createSignal(props.agent.provider);
   const [modelSearch, setModelSearch] = createSignal('');
+  onMount(() => {
+    const close = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setModelMenu(false);
+        setAddMenu(false);
+        setMessageMenu('');
+      }
+    };
+    document.addEventListener('keydown', close);
+    onCleanup(() => document.removeEventListener('keydown', close));
+  });
   let scroll!: HTMLDivElement;
   let input!: HTMLTextAreaElement;
   let file!: HTMLInputElement;
@@ -157,7 +177,10 @@ export default function Conversation(props: {
           <button
             class="model-picker"
             aria-label="Choose model"
-            onClick={() => setModelMenu(!modelMenu())}
+            onClick={() => {
+              setAddMenu(false);
+              setModelMenu(!modelMenu());
+            }}
           >
             <Icon name="sparkles" size="var(--size-14px)" />
             {props.agent.model}
@@ -811,7 +834,10 @@ export default function Conversation(props: {
                 <IconButton
                   icon="plus"
                   label="Add to prompt"
-                  onClick={() => setAddMenu(!addMenu())}
+                  onClick={() => {
+                    setModelMenu(false);
+                    setAddMenu(!addMenu());
+                  }}
                 />
                 <Show when={addMenu()}>
                   <div class="dropdown">
@@ -828,6 +854,16 @@ export default function Conversation(props: {
                     <button
                       type="button"
                       onClick={() => {
+                        props.onPanel('Skills');
+                        setAddMenu(false);
+                      }}
+                    >
+                      <Icon name="sparkles" size="var(--size-14px)" />
+                      Use a skill
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
                         props.onPanel('Browser');
                         setAddMenu(false);
                         notify('Native teach mode is coming soon.');
@@ -835,16 +871,6 @@ export default function Conversation(props: {
                     >
                       <Icon name="globe" size="var(--size-14px)" />
                       Teach a task
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        props.onPanel('Skills');
-                        setAddMenu(false);
-                      }}
-                    >
-                      <Icon name="sparkles" size="var(--size-14px)" />
-                      Use a skill
                     </button>
                     <button type="button" onClick={() => notify('Coming soon · Side questions.')}>
                       <Icon name="help" size="var(--size-14px)" />
