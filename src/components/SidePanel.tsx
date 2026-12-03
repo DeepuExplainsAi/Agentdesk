@@ -13,8 +13,11 @@ export default function SidePanel(props: {
   onEdit: () => void;
   onThread: (id: string) => void;
 }) {
+  const [expanded, setExpanded] = createSignal(false);
   return (
-    <aside class={`side-panel ${props.tab === 'Browser' ? 'browser-panel' : ''}`}>
+    <aside
+      class={`side-panel ${props.tab === 'Browser' ? 'browser-panel' : ''} ${expanded() && props.tab === 'Browser' ? 'browser-expanded' : ''}`}
+    >
       <header>
         <div class="panel-tabs">
           <For each={['Browser', 'Files', 'Threads', 'Terminal', 'Settings']}>
@@ -25,6 +28,13 @@ export default function SidePanel(props: {
             )}
           </For>
         </div>
+        <Show when={props.tab === 'Browser'}>
+          <IconButton
+            icon={expanded() ? 'back' : 'maximize'}
+            label={expanded() ? 'Back to chat' : 'Expand browser'}
+            onClick={() => setExpanded(!expanded())}
+          />
+        </Show>
         <IconButton icon="close" label="Close side panel" onClick={props.onClose} />
       </header>
       <Show when={props.tab === 'Launcher'}>
