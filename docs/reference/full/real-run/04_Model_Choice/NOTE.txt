@@ -1,0 +1,10 @@
+04 Model Choice
+
+01_Model-picker-kholo.png
+  Model picker kholo: Agent form mein "Model" par click karo. Left side ke icons alag providers hain (OpenCode, Pi, OpenRouter).
+
+02_OpenRouter-ke-models.png
+  OpenRouter ke models: OpenRouter icon dabaya. Models company ke hisaab se group hain, "(free)" wale models ke saath Free tag hai.
+
+03_Nemotron-3-5-Lightning-free-chuna.png
+  Nemotron 3.5 Lightning (free) chuna: Humne NVIDIA: Nemotron 3.5 Lightning (free) liya: free hai aur tools bhi chala leta hai. Effort "Medium" rehne diya.

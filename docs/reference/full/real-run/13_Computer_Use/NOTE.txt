@@ -1,0 +1,10 @@
+13 Computer Use
+
+01_Settings-Computer-Use.png
+  Settings > Computer Use: Gear > "This computer" > Computer Use. Yahan likha hai "Computer Use is ready": agents is computer ki apps dekh aur chala sakte hain. Linux par koi extra permission nahi maangi (Mac/Windows par permission maang sakta hai).
+
+02_Settings-Agent-dock.png
+  Settings > Agent dock: Agent dock wo side wali patti hai jisme agents ke icon hote hain. Yahan position, size, auto-hide set hota hai. Hamare Linux test machine par see-through window support nahi tha, isliye dock app ke andar hi dikha.
+
+03_Computer-Use-test-free-model-busy.png
+  Computer Use test: free model busy: Writer ko kaha "Computer Use se screen dekho aur batao kaunsi window khuli hai". Dono baar free model ne "Too many requests" de diya, aur account mein paid credit nahi bacha tha. Isliye Computer Use ka asli kaam hum is test mein nahi dikha paaye; setting "ready" hai.
