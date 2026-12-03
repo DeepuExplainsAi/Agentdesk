@@ -68,6 +68,57 @@ try {
         await page.getByRole('button', { name: 'Expand sidebar search', exact: true }).click();
         await shot('expanded-sidebar');
         break;
+      case 'settings':
+        await page.getByRole('button', { name: 'Settings', exact: true }).click();
+        for (const name of [
+          'General',
+          'Appearance',
+          'Notifications',
+          'Voice',
+          'Keyboard',
+          'Profile',
+          'Billing',
+          'Invite friends',
+          'Mobile Connect',
+          'App behavior',
+          'Dynamic Island',
+          'Agent dock',
+          'Computer Use',
+          'Updates',
+        ]) {
+          await page
+            .getByRole('navigation', { name: 'Settings sections', exact: true })
+            .getByRole('button', { name, exact: true })
+            .click();
+          await shot(name.toLowerCase().replaceAll(' ', '-'));
+        }
+        await page.getByRole('button', { name: 'Local server settings', exact: true }).click();
+        await shot('local-general');
+        for (const name of [
+          'Providers',
+          'Personality',
+          'Agent defaults',
+          'Memory',
+          'Vault',
+          'Browser profiles',
+          'Routines',
+          'Sites',
+          'Members',
+          'Permissions',
+          'Audit log',
+          'Storage',
+          'Remote desktop',
+          'Import',
+          'Transfer',
+          'Experimental',
+        ]) {
+          await page
+            .getByRole('navigation', { name: 'Settings sections', exact: true })
+            .getByRole('button', { name, exact: true })
+            .click();
+          await shot('local-' + name.toLowerCase().replaceAll(' ', '-'));
+        }
+        break;
       case 'browser':
         await page.getByRole('button', { name: 'Open side panel', exact: true }).click();
         await shot('launcher');

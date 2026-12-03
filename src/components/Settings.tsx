@@ -3,6 +3,7 @@ import { act, snapshot, notify, command } from '../api';
 import Icon, { type IconName } from './Icon';
 import { Toggle, Field, Badge, IconButton, manageDialog } from './UI';
 import Providers from './Providers';
+import ProfileActivity from './ProfileActivity';
 import { Memories, Vault } from './Knowledge';
 import Schedule from './Schedule';
 import Team from './Team';
@@ -35,6 +36,8 @@ const localSections: { name: string; icon: IconName; group: string }[] = [
   { name: 'Routines', icon: 'calendar', group: 'Agents' },
   { name: 'Sites', icon: 'globe', group: 'Agents' },
   { name: 'Members', icon: 'users', group: 'People' },
+  { name: 'Permissions', icon: 'shield', group: 'People' },
+  { name: 'Audit log', icon: 'clock', group: 'People' },
   ...['Storage', 'Remote desktop', 'Import', 'Transfer', 'Experimental'].map((name) => ({
     name,
     icon: 'monitor' as IconName,
@@ -186,211 +189,278 @@ export default function Settings(props: { onClose: () => void; onPage: (page: an
               </Match>
               <Match when={tab() === 'General' && !local()}>
                 <h3 class="settings-section-label">Conversations</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>Send shortcut</strong>
-                    <small>Choose the key that sends a message on this device and browser.</small>
-                  </span>
-                  <select
-                    aria-label="Send shortcut"
-                    value={settings()?.sendShortcut}
-                    onChange={(e) => save({ sendShortcut: e.currentTarget.value })}
-                  >
-                    <option value="enter">Enter to send</option>
-                    <option value="mod-enter">Ctrl / ⌘ Enter to send</option>
-                  </select>
+                <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Send shortcut</strong>
+                      <small>Choose the key that sends a message on this device and browser.</small>
+                    </span>
+                    <select
+                      aria-label="Send shortcut"
+                      value={settings()?.sendShortcut}
+                      onChange={(e) => save({ sendShortcut: e.currentTarget.value })}
+                    >
+                      <option value="enter">Enter to send</option>
+                      <option value="mod-enter">Ctrl / ⌘ Enter to send</option>
+                    </select>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Sort chats</strong>
+                      <small>Choose how the sidebar sorts chats on this device.</small>
+                    </span>
+                    <select
+                      aria-label="Sort chats"
+                      value={String(settings()?.chatOrder || 'Manual')}
+                      onChange={(e) => save({ chatOrder: e.currentTarget.value })}
+                    >
+                      <option>Manual</option>
+                      <option>Recent activity</option>
+                    </select>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Show agent steps</strong>
+                      <small>Coming soon · Requires provider tool-event support.</small>
+                    </span>
+                    <Toggle label="Show agent steps" value={false} disabled onChange={() => {}} />
+                  </div>
+                  {row(
+                    'Compact message actions',
+                    'Show actions only when you hover over a message.',
+                    'compactActions',
+                  )}
+                  <div class="setting-row">
+                    <span>
+                      <strong>Open external links in</strong>
+                      <small>
+                        Links in chats open in your browser. Native link handling is coming soon.
+                      </small>
+                    </span>
+                    <button class="subtle small" onClick={soon}>
+                      Default browser
+                    </button>
+                  </div>{' '}
                 </div>
-                <div class="setting-row">
-                  <span>
-                    <strong>Sort chats</strong>
-                    <small>Choose how the sidebar sorts chats on this device.</small>
-                  </span>
-                  <select
-                    aria-label="Sort chats"
-                    value={String(settings()?.chatOrder || 'Manual')}
-                    onChange={(e) => save({ chatOrder: e.currentTarget.value })}
-                  >
-                    <option>Manual</option>
-                    <option>Recent activity</option>
-                  </select>
-                </div>
-                <div class="setting-row">
-                  <span>
-                    <strong>Show agent steps</strong>
-                    <small>Coming soon · Requires provider tool-event support.</small>
-                  </span>
-                  <Toggle label="Show agent steps" value={false} disabled onChange={() => {}} />
-                </div>
-                {row(
-                  'Compact message actions',
-                  'Show actions only when you hover over a message.',
-                  'compactActions',
-                )}
-                <div class="setting-row">
-                  <span>
-                    <strong>Open external links in</strong>
-                    <small>
-                      Links in chats open in your browser. Native link handling is coming soon.
-                    </small>
-                  </span>
-                  <button class="subtle small" onClick={soon}>
-                    Default browser
-                  </button>
-                </div>{' '}
                 <h3 class="settings-section-label space">Permissions</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>Link analytics to my account</strong>
-                    <small>Not available in this local web build. No telemetry is collected.</small>
-                  </span>
-                  <Toggle label="Analytics" value={false} disabled onChange={() => {}} />
+                <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Link analytics to my account</strong>
+                      <small>
+                        Not available in this local web build. No telemetry is collected.
+                      </small>
+                    </span>
+                    <Toggle label="Analytics" value={false} disabled onChange={() => {}} />
+                  </div>
                 </div>
                 <h3 class="settings-section-label space">Your data</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>Export workspace</strong>
-                    <small>
-                      Conversations, agents, skills, and routines. No vault or provider secrets.
-                    </small>
-                  </span>
-                  <button
-                    class="subtle small"
-                    onClick={async () => {
-                      const data = await act('workspace.export');
-                      if (data) downloadJSON('agentdesk-workspace.json', data);
-                    }}
-                  >
-                    <Icon name="download" size={12} />
-                    Export JSON
-                  </button>
-                </div>
-                <div class="notice">
-                  <Icon name="shield" size={16} />
-                  Your data lives in a private folder on the host running AgentDesk. Back up this
-                  folder to preserve encrypted secrets.
+                <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Export workspace</strong>
+                      <small>
+                        Conversations, agents, skills, and routines. No vault or provider secrets.
+                      </small>
+                    </span>
+                    <button
+                      class="subtle small"
+                      onClick={async () => {
+                        const data = await act('workspace.export');
+                        if (data) downloadJSON('agentdesk-workspace.json', data);
+                      }}
+                    >
+                      <Icon name="download" size={12} />
+                      Export JSON
+                    </button>
+                  </div>
+                  <div class="notice">
+                    <Icon name="shield" size={16} />
+                    Your data lives in a private folder on the host running AgentDesk. Back up this
+                    folder to preserve encrypted secrets.
+                  </div>
                 </div>
               </Match>
               <Match when={tab() === 'General' && local()}>
                 <h3 class="settings-section-label">Identity</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>Server name</strong>
-                    <small>Shown in invitations and shared spaces.</small>
-                  </span>
-                  <input
-                    aria-label="Server name"
-                    value={settings()?.workspaceName}
-                    onChange={(e) => save({ workspaceName: e.currentTarget.value })}
-                  />
+                <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Server name</strong>
+                      <small>Shown in invitations and shared spaces.</small>
+                    </span>
+                    <input
+                      aria-label="Server name"
+                      value={settings()?.workspaceName}
+                      onChange={(e) => save({ workspaceName: e.currentTarget.value })}
+                    />
+                  </div>
                 </div>
                 <h3 class="settings-section-label space">Connection</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>Signal server</strong>
-                    <small>Remote connections · Coming soon</small>
-                  </span>
-                  <button class="subtle small" onClick={soon}>
-                    Automatic
-                  </button>
+                <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Signal server</strong>
+                      <small>Remote connections · Coming soon</small>
+                    </span>
+                    <button class="subtle small" onClick={soon}>
+                      Automatic
+                    </button>
+                  </div>
                 </div>
                 <h3 class="settings-section-label space">Privacy</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>Load remote content in chats</strong>
-                    <small>Coming soon · Remote-content control.</small>
-                  </span>
-                  <Toggle label="Load remote content" value={false} disabled onChange={soon} />
+                <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Load remote content in chats</strong>
+                      <small>Coming soon · Remote-content control.</small>
+                    </span>
+                    <Toggle label="Load remote content" value={false} disabled onChange={soon} />
+                  </div>
                 </div>
                 <h3 class="settings-section-label space">Server key</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>Change the server key</strong>
-                    <small>Coming soon · Device pairing is not enabled.</small>
-                  </span>
-                  <button class="subtle small" onClick={soon}>
-                    Change key
-                  </button>
+                <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Change the server key</strong>
+                      <small>Coming soon · Device pairing is not enabled.</small>
+                    </span>
+                    <button class="subtle small" onClick={soon}>
+                      Change key
+                    </button>
+                  </div>
                 </div>
               </Match>
               <Match when={tab() === 'Appearance'}>
                 <h3 class="settings-section-label">Colors</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>Theme</strong>
-                    <small>Light or dark colors. System follows the setting of your device.</small>
-                  </span>
-                  <Badge>Dark · v1</Badge>
-                </div>
-                <div class="setting-row">
-                  <span>
-                    <strong>Chat color</strong>
-                    <small>Shown in your message bubbles.</small>
-                  </span>
-                  <div class="accent-swatches">
-                    <For each={['#7771f6', '#b28dcf', '#709f96', '#b79868', '#bb8396', '#7293ba']}>
-                      {(c) => (
-                        <button
-                          aria-label={`Use accent ${c}`}
-                          aria-pressed={settings()?.accent === c}
-                          style={{ background: c }}
-                          onClick={() => save({ accent: c })}
-                        />
-                      )}
-                    </For>
+                <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Theme</strong>
+                      <small>
+                        Light or dark colors. System follows the setting of your device.
+                      </small>
+                    </span>
+                    <Badge>Dark</Badge>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Transparent window</strong>
+                      <small>Coming soon · Native window translucency.</small>
+                    </span>
+                    <Toggle label="Transparent window" disabled value={false} onChange={soon} />
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Logo color</strong>
+                      <small>Coming soon · Native dock and taskbar branding.</small>
+                    </span>
+                    <button class="subtle small" onClick={soon}>
+                      Original purple
+                    </button>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Chat color</strong>
+                      <small>Shown in your message bubbles.</small>
+                    </span>
+                    <div class="accent-swatches">
+                      <For
+                        each={['#7771f6', '#b28dcf', '#709f96', '#b79868', '#bb8396', '#7293ba']}
+                      >
+                        {(c) => (
+                          <button
+                            aria-label={`Use accent ${c}`}
+                            aria-pressed={settings()?.accent === c}
+                            style={{ background: c }}
+                            onClick={() => save({ accent: c })}
+                          />
+                        )}
+                      </For>
+                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Your bubbles</strong>
+                      <small>
+                        In a channel, your bubbles take the agent’s color. Only you see it.
+                      </small>
+                    </span>
+                    <select
+                      aria-label="Your bubbles"
+                      value={String(settings()?.bubbleStyle)}
+                      onChange={(e) => save({ bubbleStyle: e.currentTarget.value })}
+                    >
+                      <option>Solid</option>
+                      <option>Tint</option>
+                      <option>Classic</option>
+                    </select>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Chat background</strong>
+                      <small>Coming soon · Background and backdrop controls.</small>
+                    </span>
+                    <button class="subtle small" onClick={soon}>
+                      Default
+                    </button>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Backdrop</strong>
+                      <small>Add a picture, GIF or video behind the chat.</small>
+                    </span>
+                    <button class="subtle small" onClick={soon}>
+                      Upload · Coming soon
+                    </button>
                   </div>
                 </div>
-                <div class="setting-row">
-                  <span>
-                    <strong>Your bubbles</strong>
-                    <small>
-                      In a channel, your bubbles take the agent’s color. Only you see it.
-                    </small>
-                  </span>
-                  <select
-                    aria-label="Your bubbles"
-                    value={String(settings()?.bubbleStyle)}
-                    onChange={(e) => save({ bubbleStyle: e.currentTarget.value })}
-                  >
-                    <option>Solid</option>
-                    <option>Tint</option>
-                    <option>Classic</option>
-                  </select>
-                </div>
-                <div class="setting-row">
-                  <span>
-                    <strong>Chat background</strong>
-                    <small>Coming soon · Background and backdrop controls.</small>
-                  </span>
-                  <button class="subtle small" onClick={soon}>
-                    Default
-                  </button>
-                </div>
-                <div class="setting-row">
-                  <span>
-                    <strong>Backdrop</strong>
-                    <small>Add a picture, GIF or video behind the chat.</small>
-                  </span>
-                  <button class="subtle small" onClick={soon}>
-                    Upload · Coming soon
-                  </button>
-                </div>
                 <h3 class="settings-section-label space">Language and text</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>Language</strong>
-                    <small>More languages are coming soon.</small>
-                  </span>
-                  <Badge>English</Badge>
-                </div>
-                <div class="setting-row">
-                  <span>
-                    <strong>Interface font</strong>
-                    <small>Uses your system’s sans-serif font.</small>
-                  </span>
-                  <Badge>System default</Badge>
+                <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Language</strong>
+                      <small>More languages are coming soon.</small>
+                    </span>
+                    <Badge>English</Badge>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Interface size</strong>
+                      <small>Coming soon · Use your browser zoom for now.</small>
+                    </span>
+                    <button class="subtle small" onClick={soon}>
+                      100%
+                    </button>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Interface font</strong>
+                      <small>Locally bundled Inter. More fonts are coming soon.</small>
+                    </span>
+                    <Badge>Inter</Badge>
+                  </div>
                 </div>
               </Match>
               <Match when={tab() === 'Notifications'}>
+                <h3 class="settings-section-label">What you hear about</h3>
+                <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Local</strong>
+                      <small>Coming soon · Per-agent notification levels and other devices.</small>
+                    </span>
+                    <div class="segment">
+                      <button onClick={soon}>All</button>
+                      <button onClick={soon}>Needs me</button>
+                      <button onClick={soon}>Nothing</button>
+                    </div>
+                  </div>
+                  <button class="subtle small" onClick={soon}>
+                    + Choose for one agent · Coming soon
+                  </button>
+                </div>
+                <h3 class="settings-section-label space">This computer</h3>
                 {row(
                   'Desktop notifications',
                   'Enable browser notifications for this workspace.',
@@ -429,100 +499,107 @@ export default function Settings(props: { onClose: () => void; onPage: (page: an
               </Match>
               <Match when={tab() === 'Voice'}>
                 <h3 class="settings-section-label">Dictation</h3>
-                <div class="setting-row">
-                  <span>
-                    <strong>Model</strong>
-                    <small>Finds the spoken language itself.</small>
-                  </span>
-                  <button class="subtle small" onClick={soon}>
-                    Download · Coming soon
-                  </button>
-                </div>
-                <div class="setting-row">
-                  <span>
-                    <strong>Language</strong>
-                    <small>Set a language in a supported native model.</small>
-                  </span>
-                  <button class="subtle small" onClick={soon}>
-                    Automatic
-                  </button>
-                </div>
-                <div class="setting-row">
-                  <span>
-                    <strong>Pause before sending</strong>
-                    <small>Time after you stop speaking before a voice reply is sent.</small>
-                  </span>
-                  <button class="subtle small" onClick={soon}>
-                    1.5 s
-                  </button>
+                <div class="settings-group">
+                  <div class="setting-row">
+                    <span>
+                      <strong>Model</strong>
+                      <small>Finds the spoken language itself.</small>
+                    </span>
+                    <button class="subtle small" onClick={soon}>
+                      Download · Coming soon
+                    </button>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Language</strong>
+                      <small>Set a language in a supported native model.</small>
+                    </span>
+                    <button class="subtle small" onClick={soon}>
+                      Automatic
+                    </button>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Pause before sending</strong>
+                      <small>Time after you stop speaking before a voice reply is sent.</small>
+                    </span>
+                    <button class="subtle small" onClick={soon}>
+                      1.5 s
+                    </button>
+                  </div>
                 </div>
                 <h3 class="settings-section-label space">
                   Spoken replies <Badge>Browser speech</Badge>
                 </h3>
-                {row(
-                  'Read replies aloud',
-                  'Uses your browser and system voices, not local ONNX.',
-                  'readAloud',
-                )}
-                <div class="setting-row">
-                  <span>
-                    <strong>Speed</strong>
-                    <small>Find a comfortable pace.</small>
-                  </span>
-                  <select
-                    aria-label="Speech speed"
-                    value={String(settings()?.speechSpeed)}
-                    onChange={(e) => save({ speechSpeed: e.currentTarget.value })}
-                  >
-                    <For each={['0.75', '1', '1.25', '1.5', '2']}>
-                      {(v) => <option value={v}>{v}×</option>}
-                    </For>
-                  </select>
-                </div>
-                <div class="setting-row">
-                  <span>
-                    <strong>Listen to a sample</strong>
-                    <small>Your system’s default voice.</small>
-                  </span>
-                  <div class="button-pair">
-                    <button class="subtle small" onClick={listen}>
-                      <Icon name="volume" size={12} />
-                      Listen
-                    </button>
-                    <button class="subtle small" onClick={() => window.speechSynthesis?.cancel()}>
-                      Stop
-                    </button>
+                <div class="settings-group">
+                  {row(
+                    'Read replies aloud',
+                    'Uses your browser and system voices, not local ONNX.',
+                    'readAloud',
+                  )}
+                  <div class="setting-row">
+                    <span>
+                      <strong>Speed</strong>
+                      <small>Find a comfortable pace.</small>
+                    </span>
+                    <select
+                      aria-label="Speech speed"
+                      value={String(settings()?.speechSpeed)}
+                      onChange={(e) => save({ speechSpeed: e.currentTarget.value })}
+                    >
+                      <For each={['0.75', '1', '1.25', '1.5', '2']}>
+                        {(v) => <option value={v}>{v}×</option>}
+                      </For>
+                    </select>
                   </div>
-                </div>
-                <div class="notice">
-                  <Icon name="circle" size={14} />
-                  Some system voices use online services. Browser speech isn’t guaranteed offline.
-                  Live voice and voice profiles are coming soon.
+                  <div class="setting-row">
+                    <span>
+                      <strong>Listen to a sample</strong>
+                      <small>Your system’s default voice.</small>
+                    </span>
+                    <div class="button-pair">
+                      <button class="subtle small" onClick={listen}>
+                        <Icon name="volume" size={12} />
+                        Listen
+                      </button>
+                      <button class="subtle small" onClick={() => window.speechSynthesis?.cancel()}>
+                        Stop
+                      </button>
+                    </div>
+                  </div>
+                  <div class="notice">
+                    <Icon name="circle" size={14} />
+                    Some system voices use online services. Browser speech isn’t guaranteed offline.
+                    Live voice and voice profiles are coming soon.
+                  </div>
                 </div>
               </Match>
               <Match when={tab() === 'Keyboard'}>
-                <For
-                  each={[
-                    ['New agent', 'Ctrl / ⌘ + Shift + A'],
-                    ['Search chats', 'Ctrl / ⌘ + K'],
-                    ['Open settings', 'Ctrl / ⌘ + ,'],
-                    ['Cancel dialog / menu', 'Escape'],
-                    ['Send message', 'Enter (configurable)'],
-                    ['New line in message', 'Shift + Enter'],
-                  ]}
-                >
-                  {([label, key]) => (
-                    <div class="setting-row">
-                      <span>
-                        <strong>{label}</strong>
-                      </span>
-                      <kbd>{key}</kbd>
-                    </div>
-                  )}
-                </For>
-                <div class="notice">
-                  Workflow canvas: Ctrl/⌘ Z to undo, Ctrl/⌘ Shift Z to redo, Delete to remove a
-                  selected node. Shortcut recording is coming soon.
+                <h3 class="settings-section-label">Shortcuts</h3>
+                <div class="settings-group">
+                  <For
+                    each={[
+                      ['New agent', 'Ctrl / ⌘ + Shift + A'],
+                      ['Search chats', 'Ctrl / ⌘ + K'],
+                      ['Open settings', 'Ctrl / ⌘ + ,'],
+                      ['Cancel dialog / menu', 'Escape'],
+                      ['Send message', 'Enter (configurable)'],
+                      ['New line in message', 'Shift + Enter'],
+                    ]}
+                  >
+                    {([label, key]) => (
+                      <div class="setting-row">
+                        <span>
+                          <strong>{label}</strong>
+                        </span>
+                        <kbd>{key}</kbd>
+                      </div>
+                    )}
+                  </For>
+                  <div class="notice">
+                    Workflow canvas: Ctrl/⌘ Z to undo, Ctrl/⌘ Shift Z to redo, Delete to remove a
+                    selected node. Shortcut recording is coming soon.
+                  </div>
                 </div>
               </Match>
               <Match when={tab() === 'Profile'}>
@@ -534,6 +611,8 @@ export default function Settings(props: { onClose: () => void; onPage: (page: an
                   </div>
                   <Badge>OWNER</Badge>
                 </div>
+                <ProfileActivity />
+                <h3 class="settings-section-label space">Edit local profile</h3>
                 <Field label="Your name">
                   <input
                     value={settings()?.profileName}
