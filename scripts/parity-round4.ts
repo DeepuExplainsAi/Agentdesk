@@ -34,6 +34,44 @@ try {
   }
   await page.goto(base);
   await page.getByRole('button', { name: `Open ${state.agents[0].name}`, exact: true }).click();
+  if (mode === 'core') {
+    await shot('main-chat');
+    await page.getByRole('button', { name: 'New chat', exact: true }).click();
+    await shot('sidebar');
+    await page
+      .locator('.sidebar-menu')
+      .getByRole('button', { name: /New agent/ })
+      .click();
+    await shot('new-agent');
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await page.locator('.agent-title').click();
+    await shot('agent-settings');
+    await page
+      .locator('.editing-agent')
+      .getByRole('button', { name: 'Skills', exact: true })
+      .click();
+    await shot('skills-dialog');
+    await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
+    await page.locator('.editing-agent .editor-title button').click();
+    await page.locator('.model-picker').click();
+    await shot('model-picker');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Add to prompt', exact: true }).click();
+    await shot('composer-menu');
+    await page.keyboard.press('Escape');
+    await page.getByRole('button', { name: 'Open side panel', exact: true }).click();
+    await page.getByRole('button', { name: 'Open Browser', exact: true }).click();
+    await shot('browser-pane');
+    await page.getByRole('button', { name: 'Close side panel', exact: true }).click();
+    await navSettings('General');
+    await shot('settings-general');
+    await page.getByRole('button', { name: 'Local server settings', exact: true }).click();
+    await page
+      .getByRole('dialog', { name: 'Settings', exact: true })
+      .getByRole('button', { name: 'Providers', exact: true })
+      .click();
+    await shot('providers');
+  }
   if (mode === 'account') {
     await navSettings('Billing');
     await shot('billing');

@@ -778,7 +778,7 @@ export default function App() {
                 }}
                 onAgent={openAgent}
               />
-              <Show when={panel() === 'Agent settings' && editor()?.id}>
+              <Show when={['Agent settings', 'Skills'].includes(panel()) && editor()?.id}>
                 <AgentEditor
                   agent={editor()!}
                   onClose={() => {
@@ -787,12 +787,19 @@ export default function App() {
                   }}
                   onCreated={openAgent}
                   onPanel={(name) => {
-                    setEditor(undefined);
+                    if (name !== 'Skills') setEditor(undefined);
                     setPanel(name);
                   }}
                 />
               </Show>
-              <Show when={panel() && panel() !== 'Agent settings'}>
+              <Show when={panel() === 'Skills' && editor()?.id}>
+                <SkillsDialog agentId={agent()!.id} onClose={() => setPanel('Agent settings')} />
+              </Show>
+              <Show
+                when={
+                  panel() && panel() !== 'Agent settings' && !(panel() === 'Skills' && editor()?.id)
+                }
+              >
                 <SidePanel
                   agent={agent()!}
                   tab={panel()}

@@ -661,3 +661,123 @@
 .team-page .role-grid {
   margin-top: var(--size-16px);
 }
+/* Full-size core review: align settings canvas and preserve the agent editor behind Skills. */
+.settings-content {
+  padding: var(--r4-68);
+}
+.settings-titlebar {
+  height: var(--size-38px);
+  min-height: var(--size-38px);
+}
+.settings-page {
+  border-radius: var(--size-16px);
+}
+.provider-settings > .setting-row {
+  border: var(--r4-64);
+  border-radius: var(--size-16px);
+  margin: var(--design-363);
+  padding: var(--r4-5);
+}
+.provider-settings > .provider-list-row {
+  border-left: var(--r4-64);
+  border-right: var(--r4-64);
+  padding-left: var(--size-16px);
+  padding-right: var(--size-16px);
+}
+.provider-settings > .provider-list-row:has(+ h3),
+.provider-settings > .provider-list-row:last-child {
+  border-bottom: var(--r4-64);
+  border-radius: var(--r4-69);
+}
+.provider-settings > .provider-list-heading + .provider-list-row,
+.provider-settings > .provider-other-heading + .provider-list-row {
+  border-top: var(--r4-64);
+  border-radius: var(--design-552);
+}
+@media (max-width: 1250px) {
+  .settings-content {
+    padding-left: var(--size-24px);
+    padding-right: var(--size-24px);
+  }
+}
+@media (max-width: 700px) {
+  .settings-content {
+    padding: var(--design-585);
+  }
+}
+.modal:has(.skills-dialog) {
+  width: var(--r4-70);
+  max-width: var(--r4-71);
+  padding: var(--size-zero);
+  border-radius: var(--size-16px);
+}
+.modal:has(.skills-dialog) > header {
+  height: var(--size-50px);
+  min-height: var(--size-50px);
+  padding: var(--size-12px);
+  border-bottom: var(--r4-6);
+  margin: var(--size-zero);
+}
+.modal:has(.skills-dialog) > header h2 {
+  font-size: var(--size-14px);
+}
+.skills-dialog {
+  min-height: var(--r4-72);
+  padding: var(--r4-73);
+}
+.skills-toolbar {
+  margin-bottom: var(--size-14px);
+}
+.skills-toolbar .segment button {
+  font-size: var(--size-14px);
+}
+.skills-toolbar .primary {
+  font-size: var(--size-14px);
+  min-height: var(--size-32px);
+}
+.skill-list-row {
+  min-height: var(--size-60px);
+  padding: var(--design-330);
+  gap: var(--size-12px);
+}
+.skill-list-row strong {
+  font-size: var(--size-14px);
+}
+.skill-list-row small {
+  font-size: var(--size-13px);
+}
+.skill-list-icon {
+  width: var(--size-38px);
+  height: var(--size-38px);
+  border-radius: var(--size-12px);
+}
+.modal-overlay:has(.skills-dialog) {
+  background: var(--r4-74);
+}
+body:has(.side-panel, .editing-agent, .creating-agent) .agent-dock {
+  display: var(--design-2);
+}
+.conversation-header {
+  height: var(--size-38px);
+  min-height: var(--size-38px);
+}
+.editing-agent .avatar-editor {
+  margin-top: var(--size-32px);
+  margin-bottom: var(--size-32px);
+}
+.editing-agent .field > label {
+  font-size: var(--size-14px);
+}
+.editing-agent input,
+.editing-agent textarea {
+  font-size: var(--size-14px);
+}
+.creating-agent .field input,
+.creating-agent .field textarea {
+  font-size: var(--size-16px);
+  border-radius: var(--size-8px);
+}
+.creating-agent .editor-title {
+  height: var(--size-38px);
+  min-height: var(--size-38px);
+}
