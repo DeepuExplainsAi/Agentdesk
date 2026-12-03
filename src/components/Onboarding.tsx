@@ -2,21 +2,39 @@ import { createSignal, For, Show, Switch, Match } from 'solid-js';
 import Avatar from './Avatar';
 import Icon from './Icon';
 import { notify } from '../api';
+function Brand() {
+  return (
+    <div class="auth-brand">
+      <span class="auth-logo">
+        a<span>✳</span>
+      </span>
+      <strong>AgentDesk</strong>
+    </div>
+  );
+}
 export default function Onboarding(props: { onStart: () => void; onProviders: () => void }) {
   const [screen, setScreen] = createSignal('team');
   const [email, setEmail] = createSignal('');
   const [error, setError] = createSignal(false);
+  const unavailable = () =>
+    notify('Coming soon · The account service and additional languages are not connected.');
   return (
     <section class="onboarding" aria-label="Welcome to AgentDesk">
       <button class="onboarding-language" onClick={() => setScreen('language')}>
-        <Icon name="globe" size={12} /> English
+        <Icon name="globe" size={14} /> English
       </button>
       <Switch>
         <Match when={screen() === 'team'}>
           <div class="onboarding-team">
             <div class="welcome-faces">
               <For each={[150, 75, 42, 260, 170, 310, 0]}>
-                {(h, i) => <Avatar hue={h} shape={i() % 6} size={i() === 3 ? 86 : 32 + i() * 2} />}
+                {(h, i) => (
+                  <Avatar
+                    hue={h}
+                    shape={i() + 3}
+                    size={i() === 3 ? 102 : [38, 34, 60, 102, 58, 36, 40][i()]}
+                  />
+                )}
               </For>
             </div>
             <h1>Build your AI team.</h1>
@@ -24,7 +42,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             <div class="onboarding-choices">
               <button onClick={props.onStart}>
                 <strong>Use free models</strong>
-                <small>No AI subscription needed.</small>
+                <small>No AI subscription needed. Offline demo included.</small>
                 <Icon name="right" size={14} />
               </button>
               <button onClick={props.onProviders}>
@@ -35,24 +53,49 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             </div>
             <small class="onboarding-terms">
               Your chats and files stay on the computer that runs AgentDesk.
+              <br />
+              <button
+                onClick={() =>
+                  notify(
+                    'Coming soon · Published Terms of Service and Privacy Policy. No account is created.',
+                  )
+                }
+              >
+                Terms of Service
+              </button>{' '}
+              · <button onClick={unavailable}>Privacy Policy</button>
             </small>
             <button class="onboarding-signin" onClick={() => setScreen('signin')}>
-              Sign in
+              Sign in · Coming soon
             </button>
           </div>
         </Match>
         <Match when={screen() === 'language'}>
-          <div class="onboarding-auth">
-            <div class="auth-brand">
-              <span class="auth-logo">
-                a<span>✳</span>
-              </span>
-              <strong>AgentDesk</strong>
-            </div>
+          <div class="onboarding-auth language-screen">
+            <Brand />
             <p>Choose your language</p>
-            <div class="language-choice">🇺🇸 English</div>
+            <div class="language-wheel" aria-label="Language choices">
+              <For each={['简体中文', '繁體中文']}>
+                {(name) => (
+                  <button class="language-unavailable" onClick={unavailable}>
+                    {name}
+                  </button>
+                )}
+              </For>
+              <div class="language-choice">
+                <span class="language-code">EN</span>English
+                <Icon name="down" size={16} />
+              </div>
+              <For each={['العربية', 'Deutsch']}>
+                {(name) => (
+                  <button class="language-unavailable" onClick={unavailable}>
+                    {name}
+                  </button>
+                )}
+              </For>
+            </div>
             <button class="primary" onClick={() => setScreen('signin')}>
-              Continue <Icon name="arrow" size={14} />
+              Continue <Icon name="arrow" size={16} />
             </button>
             <small>More languages · Coming soon</small>
           </div>
@@ -65,12 +108,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
               setError(true);
             }}
           >
-            <div class="auth-brand">
-              <span class="auth-logo">
-                a<span>✳</span>
-              </span>
-              <strong>AgentDesk</strong>
-            </div>
+            <Brand />
             <h2>Sign in to AgentDesk</h2>
             <p>
               Use your email to sign in or create an account.
@@ -90,24 +128,61 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
                 Coming soon · Email sign-in is not connected. No code was sent.
               </div>
             </Show>
-            <button class="primary">Send sign-in code</button>
+            <button class="primary" disabled={!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email())}>
+              Send sign-in code
+            </button>
+            <Show when={error()}>
+              <button type="button" class="onboarding-signin" onClick={() => setScreen('inbox')}>
+                Preview code screen · Coming soon
+              </button>
+            </Show>
             <button type="button" class="onboarding-signin" onClick={() => setScreen('team')}>
               Continue on this computer
             </button>
           </form>
-          <footer class="auth-footer">
-            <button
-              onClick={() => notify('Coming soon · Invite codes require the account service.')}
-            >
-              Invite code
+        </Match>
+        <Match when={screen() === 'inbox'}>
+          <div class="onboarding-auth inbox-preview">
+            <Brand />
+            <h2>Check your inbox</h2>
+            <p>
+              Coming soon · No code was sent.
+              <br />
+              Email verification is unavailable in this local build.
+            </p>
+            <div class="code-inputs">
+              <For each={Array.from({ length: 8 })}>
+                {(_, i) => (
+                  <input aria-label={`Code character ${i() + 1}`} maxlength={1} disabled />
+                )}
+              </For>
+            </div>
+            <small>Enter all 8 characters to continue.</small>
+            <div class="auth-code-actions">
+              <button onClick={() => setScreen('signin')}>
+                <Icon name="back" size={14} />
+                Change email
+              </button>
+              <button disabled>Resend · Coming soon</button>
+            </div>
+            <button class="onboarding-signin" onClick={() => setScreen('team')}>
+              Continue on this computer
             </button>
-            <span>
-              <Icon name="shield" size={12} /> Your chats and files stay on the computer that runs
-              AgentDesk.
-            </span>
-          </footer>
+          </div>
         </Match>
       </Switch>
+      <Show when={screen() === 'signin' || screen() === 'inbox'}>
+        <footer class="auth-footer">
+          <button onClick={unavailable}>
+            <Icon name="sparkles" size={13} />
+            Invite code
+          </button>
+          <span>
+            <Icon name="lock" size={13} />
+            Your chats and files stay on the computer that runs AgentDesk.
+          </span>
+        </footer>
+      </Show>
     </section>
   );
 }

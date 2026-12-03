@@ -1,3 +1,4 @@
+import { avatarSilhouettes } from '../../shared/avatar-shapes';
 export default function Avatar(props: {
   hue?: number;
   shape?: number;
@@ -11,7 +12,7 @@ export default function Avatar(props: {
       style={{ '--hue': props.hue ?? 245, '--size': `${props.size ?? 38}px` }}
       aria-hidden="true"
     >
-      <span class="blob">
+      <span class="blob" style={{ 'clip-path': avatarSilhouettes[(props.shape ?? 0) % 12] }}>
         <i class="eye left" />
         <i class="eye right" />
         <i class="mouth" />

@@ -1,0 +1,275 @@
+/* Round two: full-size screenshot comparisons, original identity only. */
+/* Avatar outlines are generated in shared/avatar-shapes.ts, never traced. */
+.avatar .blob {
+  width: 94%;
+  height: 94%;
+  border-radius: 0;
+  transform: none;
+}
+.onboarding-language {
+  font-size: 14px;
+  right: 38px;
+  top: 25px;
+}
+.onboarding-team {
+  margin-top: 0;
+}
+.onboarding h1 {
+  font-size: clamp(48px, 7.5vw, 104px);
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 0;
+}
+.welcome-faces {
+  gap: 19px;
+  align-items: center;
+  margin-bottom: 42px;
+}
+.onboarding-team > p {
+  font-size: 14px;
+  color: #ddd;
+  margin: 20px 0 34px;
+}
+.onboarding-choices {
+  width: 440px;
+  max-width: calc(100vw - 40px);
+  border-radius: 17px;
+  border-color: #353535;
+}
+.onboarding-choices > button {
+  padding: 15px 17px;
+  min-height: 65px;
+}
+.onboarding-choices strong {
+  font-size: 14px;
+}
+.onboarding-choices small {
+  font-size: 13px;
+}
+.onboarding-terms {
+  max-width: 550px;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 18px auto 0;
+}
+.onboarding-terms button {
+  text-decoration: underline;
+  color: #ccc;
+}
+.onboarding-signin {
+  font-size: 13px;
+  margin-top: 16px;
+}
+.onboarding-auth {
+  width: 360px;
+  gap: 12px;
+  margin-top: -36px;
+}
+.auth-brand {
+  gap: 24px;
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+.auth-logo {
+  width: 80px;
+  height: 80px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  font-size: 58px;
+  line-height: 1;
+  background: #d2a8ec;
+}
+.auth-logo > span {
+  top: 6px;
+  right: 6px;
+  font-size: 23px;
+}
+.onboarding-auth h2 {
+  font-size: 24px;
+  font-weight: 550;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.onboarding-auth > p {
+  font-size: 15px;
+  color: #ccc;
+  margin: 0 0 12px;
+  line-height: 1.45;
+}
+.onboarding-auth input {
+  height: 44px;
+  padding: 11px 12px;
+  font-size: 14px;
+  border: 1px solid #999;
+  border-radius: 8px;
+}
+.onboarding-auth > .primary {
+  height: 44px;
+  font-size: 14px;
+  border-radius: 8px;
+  justify-content: center;
+}
+.onboarding-auth > .primary:disabled {
+  background: #808080;
+  color: #191919;
+  opacity: 1;
+}
+.auth-error {
+  font-size: 13px;
+  border-radius: 0;
+  padding: 9px;
+  line-height: 1.5;
+}
+.auth-footer {
+  bottom: 22px;
+  font-size: 13px;
+}
+.auth-footer > button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.auth-footer > span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.language-screen {
+  margin-top: -20px;
+}
+.language-screen > .primary {
+  border-radius: 24px;
+  width: 288px;
+  align-self: center;
+  margin-top: 12px;
+}
+.language-wheel {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin: 0 -8px 10px;
+}
+.language-unavailable {
+  height: 43px;
+  font-size: 19px;
+  color: #aaa;
+}
+.language-unavailable:first-child,
+.language-unavailable:last-child {
+  opacity: 0.2;
+}
+.language-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0;
+  height: 44px;
+  padding: 0;
+  border-radius: 14px;
+}
+.language-choice > svg {
+  position: absolute;
+  right: -22px;
+  color: #999;
+}
+.language-code {
+  font-size: 12px;
+  font-weight: 500;
+  color: #aaa;
+}
+.code-inputs {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin: 10px 0 0;
+}
+.code-inputs input {
+  width: 35px;
+  height: 50px;
+  padding: 0;
+  border: 1px solid #333;
+  border-radius: 9px;
+  background: #222;
+}
+.auth-code-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #aaa;
+}
+.auth-code-actions > button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.auth-code-actions > button:disabled {
+  opacity: 0.45;
+}
+.inbox-preview small {
+  font-size: 13px;
+}
+.inbox-preview .auth-brand {
+  margin-bottom: 28px;
+}
+@media (max-width: 700px) {
+  .onboarding h1 {
+    font-size: clamp(40px, 10vw, 64px);
+  }
+  .welcome-faces {
+    gap: 5px;
+    margin-bottom: 30px;
+  }
+  .welcome-faces > .avatar {
+    --size: 30px !important;
+  }
+  .welcome-faces > .avatar:nth-child(4) {
+    --size: 70px !important;
+  }
+  .onboarding-team {
+    padding: 20px;
+  }
+  .onboarding-team > p {
+    font-size: 12px;
+  }
+  .onboarding-terms {
+    font-size: 11px;
+  }
+  .onboarding-language {
+    right: 20px;
+    top: 20px;
+  }
+  .auth-footer {
+    left: 20px;
+    right: 20px;
+    font-size: 10px;
+    gap: 15px;
+  }
+  .auth-footer > span {
+    position: static;
+    transform: none;
+    white-space: normal;
+    max-width: 240px;
+  }
+  .auth-brand {
+    font-size: 28px;
+  }
+  .onboarding-auth {
+    max-width: calc(100% - 40px);
+  }
+}
+:root {
+  font-family:
+    'Inter Variable',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+}
