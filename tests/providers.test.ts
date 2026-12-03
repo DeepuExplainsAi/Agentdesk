@@ -11,6 +11,7 @@ import { Runtime } from '../server/runtime';
 import { createServer, type Server } from 'node:http';
 let c: Core, s: Secrets, r: Runtime, dir: string;
 beforeEach(() => {
+  vi.stubEnv('AGENTDESK_ALLOW_LOCAL_PROVIDERS', '1');
   dir = mkdtempSync(join(tmpdir(), 'agentdesk-provider-'));
   c = new Core(new Store(dir));
   s = new Secrets(c.store);
@@ -19,6 +20,7 @@ beforeEach(() => {
 });
 afterEach(async () => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
   r.close();
   await new Promise((res) => setTimeout(res, 20));
   c.store.close();
@@ -155,7 +157,7 @@ it('does not inherit the server credential into browser or offline subprocesses'
     PATH: '/usr/bin',
     OTHER: 'preserved',
   };
-  expect(childEnvironment(source)).toEqual({ PATH: '/usr/bin', OTHER: 'preserved' });
+  expect(childEnvironment(source)).toEqual({ PATH: '/usr/bin' });
   expect(source.OPENROUTER_API_KEY).toBe('fixture-not-a-real-key');
 });
 

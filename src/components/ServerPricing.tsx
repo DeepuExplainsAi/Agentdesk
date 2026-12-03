@@ -1,11 +1,15 @@
+import { manageDialog } from './UI';
 import { For, createSignal } from 'solid-js';
 import Icon from './Icon';
 export default function ServerPricing(props: { onClose: () => void }) {
+  let dialog!: HTMLElement;
+  manageDialog(() => dialog, props.onClose);
   const [period, setPeriod] = createSignal('Monthly');
   const [plan, setPlan] = createSignal('Your computer');
   const [license, setLicense] = createSignal('Personal use');
   return (
     <section
+      ref={dialog}
       class="server-pricing-page"
       role="dialog"
       aria-label="Server pricing preview"
@@ -96,7 +100,8 @@ export default function ServerPricing(props: { onClose: () => void }) {
         <div>
           <strong>Total unavailable</strong>
           <small>
-            Coming soon · Hosted servers, license checkout and subscriptions are not connected.
+            Coming soon · Hosted servers, license checkout and subscriptions are not connected. No
+            payment will be requested.
           </small>
         </div>
         <button class="primary" disabled>

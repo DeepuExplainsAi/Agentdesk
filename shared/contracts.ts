@@ -234,17 +234,34 @@ export const commandSchemas = {
     sender: z.string().max(120).optional(),
     attachments: z
       .array(
-        z.object({
-          name: z.string().max(200),
-          size: z.number().min(0).max(1000000),
-          content: z
-            .string()
-            .max(1400000)
-            .regex(
-              /^data:[a-zA-Z0-9!#$&^_.+\/-]*;base64,[a-zA-Z0-9+/=]*$/,
-              'Attachment must be a base64 data URL',
-            ),
-        }),
+        z
+          .object({
+            name: z
+              .string()
+              .min(1)
+              .max(200)
+              .refine(
+                (v) => !/[\\/\x00-\x1f]/.test(v) && v !== '.' && v !== '..',
+                'Use a plain attachment filename',
+              ),
+            size: z.number().int().min(0).max(1000000),
+            content: z
+              .string()
+              .max(1400000)
+              .regex(
+                /^data:[a-zA-Z0-9!#$&^_.+\/-]*;base64,[a-zA-Z0-9+/=]*$/,
+                'Attachment must be a base64 data URL',
+              ),
+          })
+          .refine((a) => {
+            const data = a.content.split(',')[1];
+            return (
+              data.length % 4 === 0 &&
+              /^[A-Za-z0-9+/]*={0,2}$/.test(data) &&
+              (data.length / 4) * 3 - (data.endsWith('==') ? 2 : data.endsWith('=') ? 1 : 0) ===
+                a.size
+            );
+          }, 'Attachment byte size must match its base64 content'),
       )
       .max(5)
       .optional(),

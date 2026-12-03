@@ -61,3 +61,11 @@ Every unavailable integration is labeled “Coming soon” in the UI. This file 
 
 - Supersedes earlier missing-key fallback notes: an assigned OpenRouter turn now errors when the key is missing or rejected. It never silently becomes a mock reply. Fresh workspaces can explicitly choose Offline demo; `demo-v1` / `demo-concise` are deterministic fixture modes only.
 - Mock context inspection consumes actual enabled assigned skills and always-included memories, but it is not model reasoning or a general tool executor. Live OpenRouter is not tested here; `docs/LOCAL-RUN.md` provides exact local setup and manual checks.
+
+## Round 4 clarifications
+
+- Billing, referral, pricing, team/roles, CRM, email, credits and terminal now have reference-shaped previews, not working account services. No checkout, subscription, money transfer, referral link, customer/email data or host terminal is invented. Roles are not authorization.
+- Most individual local-server tabs have no dedicated full-size screenshot in the provided set. Grouped layouts are original adaptations of local General; exact parity is not claimed. Browser remains interactive snapshot view, not a native thumbnail/window implementation.
+- Default custom-provider connections require public HTTPS with DNS-pinned public addresses and no redirects. Intentional local HTTP requires host-only `AGENTDESK_ALLOW_LOCAL_PROVIDERS=1`; the preview does not enable it. Browser pages/private subresources, redirects, WebSockets, service workers and oversized resources are blocked; rich/intranet sites may not work.
+- Security controls are reviewed for a trusted local-owner process. No public/multi-user authentication, distributed abuse protection, host disk quotas, crash-atomic external side effects or hostile-OS filesystem/browser sandbox is claimed. Bounded request receipts require callers to reuse requestId; see `docs/SECURITY-REVIEW.md`.
+- OpenRouter live replies were verified externally by the user. No live-model network test was run in the restricted sandbox, and the verified environment-managed execution path was not rerouted to the new custom-provider transport.

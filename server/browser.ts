@@ -1,3 +1,5 @@
+import { publicFetch } from './network-policy';
+import { PublicError } from './public-error';
 import { readFileSync } from 'node:fs';
 import type { Browser, Page, BrowserContext } from 'playwright-core';
 import type { Core } from './core';
@@ -9,10 +11,10 @@ export function validateBrowserUrl(value: string) {
   try {
     url = new URL(value.includes('://') ? value : 'https://' + value);
   } catch {
-    throw new Error('Enter a valid web address');
+    throw new PublicError('Enter a valid web address');
   }
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password)
-    throw new Error('Only HTTP(S) pages without embedded credentials are allowed');
+    throw new PublicError('Only HTTP(S) pages without embedded credentials are allowed');
   return url.toString();
 }
 export class BrowserService {
@@ -43,7 +45,7 @@ export class BrowserService {
       if (
         core.store.all<BrowserTab>('browserTabs').filter((t) => t.agentId === agentId).length >= 10
       )
-        throw new Error('Up to 10 browser tabs per agent');
+        throw new PublicError('Up to 10 browser tabs per agent');
       const tab = {
         id: uid('tab'),
         agentId,
@@ -97,29 +99,29 @@ export class BrowserService {
     });
     core.handlers.set('browser.snapshot', async ({ id }) => {
       const tab = core.require<BrowserTab>('browserTabs', id);
-      if (tab.takeover) throw new Error('You control this page. Agent inspection is paused.');
+      if (tab.takeover) throw new PublicError('You control this page. Agent inspection is paused.');
       const page = await this.page(id);
       if (core.require<BrowserTab>('browserTabs', id).takeover)
-        throw new Error('You control this page. Agent inspection is paused.');
+        throw new PublicError('You control this page. Agent inspection is paused.');
       return this.refs(page);
     });
     for (const command of ['browser.action', 'browser.agentAction'])
       core.handlers.set(command, async (input) => {
         const tab = core.require<BrowserTab>('browserTabs', input.id);
         if (command === 'browser.agentAction' && tab.takeover)
-          throw new Error('You control this page. Agent input is blocked.');
+          throw new PublicError('You control this page. Agent input is blocked.');
         const page = await this.page(input.id);
         if (
           command === 'browser.agentAction' &&
           core.require<BrowserTab>('browserTabs', input.id).takeover
         )
-          throw new Error('You control this page. Agent input is blocked.');
+          throw new PublicError('You control this page. Agent input is blocked.');
         const target = input.ref ? page.locator(`[data-agentdesk-ref="${input.ref}"]`) : undefined;
         if (input.kind === 'click') {
           if (target) await target.click({ timeout: 3000 });
           else if (input.x !== undefined && input.y !== undefined)
             await page.mouse.click(input.x, input.y);
-          else throw new Error('Click needs a ref or coordinates');
+          else throw new PublicError('Click needs a ref or coordinates');
         }
         if (input.kind === 'type') {
           if (target) {
@@ -130,7 +132,7 @@ export class BrowserService {
                   [el.name, el.id, el.autocomplete].join(' '),
                 ),
             );
-            if (!safe) throw new Error('Sensitive fields require a secure native handoff');
+            if (!safe) throw new PublicError('Sensitive fields require a secure native handoff');
             await target.fill(input.text || '', { timeout: 3000 });
           } else {
             const safe = await page.evaluate(() => {
@@ -145,7 +147,9 @@ export class BrowserService {
               );
             });
             if (!safe)
-              throw new Error('Focus an ordinary text field first. Sensitive fields are blocked.');
+              throw new PublicError(
+                'Focus an ordinary text field first. Sensitive fields are blocked.',
+              );
             await page.keyboard.insertText(input.text || '');
           }
         }
@@ -175,10 +179,20 @@ export class BrowserService {
       try {
         const { chromium: playwright } = await import('playwright-core');
         const { chromiumOptions } = await import('./chromium');
-        this.browser = await playwright.launch(await chromiumOptions());
+        const options = await chromiumOptions();
+        // No raw Chromium egress: routed resources use the DNS-pinned Node transport below.
+        this.browser = await playwright.launch({
+          ...options,
+          proxy: { server: 'http://127.0.0.1:9', bypass: '<-loopback>' },
+          args: [
+            ...options.args,
+            '--disable-quic',
+            '--force-webrtc-ip-handling-policy=disable_non_proxied_udp',
+          ],
+        });
         return this.browser;
       } catch {
-        throw new Error(
+        throw new PublicError(
           'Chromium could not start. Install the optional browser runtime; native browser features are coming soon.',
         );
       } finally {
@@ -189,7 +203,7 @@ export class BrowserService {
   }
 
   async page(id: string): Promise<Page> {
-    if (this.closed) throw new Error('Browser is shutting down');
+    if (this.closed) throw new PublicError('Browser is shutting down');
     const pending = this.pending.get(id);
     if (pending) return pending;
     const promise = this.createPage(id).finally(() => this.pending.delete(id));
@@ -208,9 +222,57 @@ export class BrowserService {
         acceptDownloads: false,
         serviceWorkers: 'block',
       });
+      await context.routeWebSocket('**/*', (socket) => socket.close());
+      await context.route('**/*', async (route) => {
+        try {
+          const request = route.request();
+          const body = request.postDataBuffer();
+          if (body && body.length > 1000000) throw new PublicError('Browser upload too large');
+          const headersIn = await request.allHeaders();
+          for (const key of [
+            'host',
+            'connection',
+            'content-length',
+            'transfer-encoding',
+            'accept-encoding',
+          ])
+            delete headersIn[key];
+          const response = await publicFetch(
+            request.url(),
+            {
+              method: request.method(),
+              headers: headersIn,
+              body: body ? new Uint8Array(body) : undefined,
+              signal: AbortSignal.timeout(15000),
+            },
+            true,
+          );
+          const reader = response.body?.getReader();
+          const chunks: Buffer[] = [];
+          let size = 0;
+          try {
+            if (reader)
+              while (true) {
+                const value = await reader.read();
+                if (value.done) break;
+                size += value.value.length;
+                if (size > 8000000) throw new PublicError('Browser resource too large');
+                chunks.push(Buffer.from(value.value));
+              }
+          } finally {
+            await reader?.cancel();
+          }
+          const headers = Object.fromEntries(response.headers);
+          delete headers['content-encoding'];
+          delete headers['content-length'];
+          await route.fulfill({ status: response.status, headers, body: Buffer.concat(chunks) });
+        } catch {
+          await route.abort('blockedbyclient').catch(() => {});
+        }
+      });
       if (this.closed || !this.core.store.get('agents', agentId)) {
         await context.close();
-        throw new Error('Agent is no longer available');
+        throw new PublicError('Agent is no longer available');
       }
       this.contexts.set(agentId, context);
       return context;
@@ -232,7 +294,7 @@ export class BrowserService {
     const latest = this.core.store.get<BrowserTab>('browserTabs', id);
     if (!latest) {
       await page.close();
-      throw new Error('Browser tab was closed');
+      throw new PublicError('Browser tab was closed');
     }
     this.core.store.put('browserTabs', { ...latest, title: await page.title() });
     return page;
@@ -243,7 +305,7 @@ export class BrowserService {
       try {
         await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 15000 });
       } catch {
-        throw new Error(
+        throw new PublicError(
           'This page could not be reached. The host network may restrict this address.',
         );
       }

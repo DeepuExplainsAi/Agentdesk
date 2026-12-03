@@ -1,3 +1,4 @@
+import { PublicError, publicMessage } from './public-error';
 import type { Core } from './core';
 import { uid } from './core';
 import type { Runtime } from './runtime';
@@ -5,21 +6,21 @@ import { demoStream } from './runtime';
 import type { Graph, Workflow, WorkflowRun, WorkflowNode, Agent, Delivery } from '../shared/types';
 export function validateGraph(graph: Graph) {
   const ids = new Set(graph.nodes.map((n) => n.id));
-  if (ids.size !== graph.nodes.length) throw new Error('Node IDs must be unique');
+  if (ids.size !== graph.nodes.length) throw new PublicError('Node IDs must be unique');
   const edges = new Set<string>();
   for (const e of graph.edges) {
     const from = graph.nodes.find((n) => n.id === e.from),
       to = graph.nodes.find((n) => n.id === e.to);
-    if (!from || !to) throw new Error('Connection refers to a missing node');
-    if (from.id === to.id) throw new Error('A node cannot connect to itself');
-    if (e.type !== 'text') throw new Error('These nodes take text, not image or file');
+    if (!from || !to) throw new PublicError('Connection refers to a missing node');
+    if (from.id === to.id) throw new PublicError('A node cannot connect to itself');
+    if (e.type !== 'text') throw new PublicError('These nodes take text, not image or file');
     if (['note', 'output'].includes(from.kind) || ['note', 'trigger', 'prompt'].includes(to.kind))
-      throw new Error('This node has no compatible port');
-    if (from.kind === 'condition' && !e.branch) throw new Error('Choose a Yes or No branch');
+      throw new PublicError('This node has no compatible port');
+    if (from.kind === 'condition' && !e.branch) throw new PublicError('Choose a Yes or No branch');
     if (from.kind !== 'condition' && e.branch)
-      throw new Error('Only condition nodes have branches');
+      throw new PublicError('Only condition nodes have branches');
     const key = [e.from, e.to, e.type, e.branch].join(':');
-    if (edges.has(key)) throw new Error('Already connected');
+    if (edges.has(key)) throw new PublicError('Already connected');
     edges.add(key);
   }
 }
@@ -29,7 +30,7 @@ export function topological(graph: Graph) {
     visiting = new Set<string>();
   const walk = (n: WorkflowNode) => {
     if (visiting.has(n.id))
-      throw new Error('Coming soon · Loop execution. Remove the cycle to run this workflow.');
+      throw new PublicError('Coming soon · Loop execution. Remove the cycle to run this workflow.');
     if (visited.has(n.id)) return;
     visiting.add(n.id);
     for (const e of graph.edges.filter((e) => e.to === n.id)) {
@@ -48,7 +49,9 @@ export function condition(input: string, check: string) {
   if (check === 'empty') return !input.trim();
   const match = /^(contains|equals|not-contains):\s*(.+)$/i.exec(check.trim());
   if (!match)
-    throw new Error('Use contains: text, not-contains: text, equals: text, empty, or not-empty');
+    throw new PublicError(
+      'Use contains: text, not-contains: text, equals: text, empty, or not-empty',
+    );
   const found = input.toLowerCase().includes(match[2].toLowerCase());
   return match[1].toLowerCase() === 'contains'
     ? found
@@ -82,7 +85,7 @@ export class Workflows {
       validateGraph(input.graph);
       const old = core.require<Workflow>('workflows', input.id);
       if (old.revision !== input.revision)
-        throw new Error('Revision conflict. Reload the workflow before saving.');
+        throw new PublicError('Revision conflict. Reload the workflow before saving.');
       const next = { ...old, ...input, revision: old.revision + 1, updatedAt: Date.now() };
       core.store.transaction(() => {
         core.store.put('workflows', next);
@@ -100,8 +103,8 @@ export class Workflows {
     core.handlers.set('workflow.restore', ({ id, versionId, revision }) => {
       const w = core.require<Workflow>('workflows', id),
         v = core.require<any>('versions', versionId);
-      if (w.revision !== revision) throw new Error('Revision conflict');
-      if (v.workflowId !== id) throw new Error('Version belongs to another workflow');
+      if (w.revision !== revision) throw new PublicError('Revision conflict');
+      if (v.workflowId !== id) throw new PublicError('Version belongs to another workflow');
       this.version(w, 'restore');
       return core.store.put('workflows', {
         ...w,
@@ -117,7 +120,7 @@ export class Workflows {
           .all<WorkflowRun>('runs')
           .some((r) => r.workflowId === id && ['running', 'approval'].includes(r.status))
       )
-        throw new Error('Stop this workflow before deleting');
+        throw new PublicError('Stop this workflow before deleting');
       core.store.remove('workflows', id);
       for (const v of core.store.all<any>('versions'))
         if (v.workflowId === id) core.store.remove('versions', v.id);
@@ -134,9 +137,9 @@ export class Workflows {
           .all<WorkflowRun>('runs')
           .some((r) => r.workflowId === id && ['running', 'approval'].includes(r.status))
       )
-        throw new Error('A run is already open');
+        throw new PublicError('A run is already open');
       validateGraph(w.graph);
-      if (!w.graph.nodes.some((n) => n.kind !== 'note')) throw new Error('Add a step first');
+      if (!w.graph.nodes.some((n) => n.kind !== 'note')) throw new PublicError('Add a step first');
       topological(w.graph);
       const run: WorkflowRun = {
         id: uid('run'),
@@ -156,7 +159,8 @@ export class Workflows {
     });
     core.handlers.set('workflow.stop', ({ id }) => {
       const run = core.require<WorkflowRun>('runs', id);
-      if (!['running', 'approval'].includes(run.status)) throw new Error('This run has finished');
+      if (!['running', 'approval'].includes(run.status))
+        throw new PublicError('This run has finished');
       this.controllers.get(id)?.abort();
       for (const step of run.steps) {
         if (step.deliveryId) {
@@ -172,7 +176,7 @@ export class Workflows {
       const run = core.require<WorkflowRun>('runs', id);
       const step = run.steps.find((s) => s.nodeId === nodeId);
       if (run.status !== 'approval' || step?.status !== 'approval')
-        throw new Error('This approval is no longer pending');
+        throw new PublicError('This approval is no longer pending');
       step.status = approved ? 'done' : 'skipped';
       run.status = approved ? 'running' : 'stopped';
       core.store.put('runs', run);
@@ -228,7 +232,7 @@ export class Workflows {
         if (step?.status === 'running' && step.deliveryId) {
           const d = c.getDelivery(step.deliveryId);
           if (['queued', 'held', 'running'].includes(d.status)) return;
-          if (d.status !== 'complete') throw new Error(d.error || 'Agent step stopped');
+          if (d.status !== 'complete') throw new PublicError(d.error || 'Agent step stopped');
           step.status = 'done';
           step.output =
             c.snapshot().messages.find((m) => m.deliveryId === d.id && m.role === 'assistant')
@@ -236,7 +240,7 @@ export class Workflows {
           c.store.put('runs', run);
           mutated = true;
         } else if (step?.status === 'running' && !this.controllers.has(id)) {
-          throw new Error('Model step was interrupted by a restart. Start a new run.');
+          throw new PublicError('Model step was interrupted by a restart. Start a new run.');
         }
         if (step) continue;
         const incoming = run.graph.edges.filter((e) => e.to === node.id);
@@ -276,7 +280,7 @@ export class Workflows {
             step.output = [node.text, input].filter(Boolean).join('\n\n');
             break;
           case 'agent': {
-            if (!node.agentId) throw new Error('Choose an agent for this step');
+            if (!node.agentId) throw new PublicError('Choose an agent for this step');
             const d = c.enqueue({
               agentId: node.agentId,
               text: [node.text, input].filter(Boolean).join('\n\n') || 'Continue the workflow',
@@ -290,7 +294,8 @@ export class Workflows {
             return;
           }
           case 'model': {
-            if (!node.agentId) throw new Error('Choose an agent whose model this step should use');
+            if (!node.agentId)
+              throw new PublicError('Choose an agent whose model this step should use');
             const stored = c.require<Agent>('agents', node.agentId);
             const a = this.runtime.resolveAgent?.(stored) || stored;
             const controller = new AbortController();
@@ -320,7 +325,7 @@ export class Workflows {
                   (t) => (output += t),
                   controller.signal,
                 );
-              else throw new Error('Provider not ready');
+              else throw new PublicError('Provider not ready');
             } finally {
               this.controllers.delete(id);
             }
@@ -342,7 +347,7 @@ export class Workflows {
       if (run.status !== 'stopped') {
         const step = run.steps.at(-1);
         if (step) step.status = 'failed';
-        c.store.put('runs', { ...run, status: 'failed', error: e.message || 'Workflow failed' });
+        c.store.put('runs', { ...run, status: 'failed', error: publicMessage(e) });
         mutated = true;
       }
     } finally {

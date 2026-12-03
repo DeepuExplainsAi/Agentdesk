@@ -1,3 +1,5 @@
+import { PublicError } from './public-error';
+import { safePath } from './safe-path';
 import {
   mkdirSync,
   existsSync,
@@ -20,7 +22,7 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
     core.require('agents', input.agentId);
     if (input.id) {
       const old = core.require<Memory>('memories', input.id);
-      if (old.agentId !== input.agentId) throw new Error('Memory belongs to another agent');
+      if (old.agentId !== input.agentId) throw new PublicError('Memory belongs to another agent');
     }
     return core.store.put('memories', {
       ...input,
@@ -48,13 +50,13 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
         .all<Skill>('skills')
         .filter((s) => s.id !== old?.id && s.agentIds.includes(agentId));
       if (next?.agentIds.includes(agentId) && skills.length >= 32)
-        throw new Error('An agent can have up to 32 skills');
+        throw new PublicError('An agent can have up to 32 skills');
       for (const base of ['.agents/skills', '.claude/skills', '.agentdesk/skills-disabled']) {
         if (old) {
-          const path = join(core.store.dir, 'Agents', agentId, base, old.name, 'SKILL.md');
+          const path = safePath(core.store.dir, 'Agents', agentId, base, old.name, 'SKILL.md');
           if (existsSync(path)) {
             if (hash(readFileSync(path, 'utf8')) !== hash(skillDocument(old)))
-              throw new Error(
+              throw new PublicError(
                 'Skill was modified in the workspace. Preserve your changes before replacing it.',
               );
             operations.push({ path });
@@ -65,15 +67,24 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
           ((next.enabled && base !== '.agentdesk/skills-disabled') ||
             (!next.enabled && base === '.agentdesk/skills-disabled'))
         ) {
-          const path = join(core.store.dir, 'Agents', agentId, base, next.name, 'SKILL.md');
+          const path = safePath(core.store.dir, 'Agents', agentId, base, next.name, 'SKILL.md');
           if (
             existsSync(path) &&
-            path !== join(core.store.dir, 'Agents', agentId, base, old?.name || '', 'SKILL.md')
+            path !== safePath(core.store.dir, 'Agents', agentId, base, old?.name || '', 'SKILL.md')
           )
-            throw new Error('A workspace skill already uses this name');
+            throw new PublicError('A workspace skill already uses this name');
           operations.push({ path, content: skillDocument(next) });
         }
       }
+    }
+    // Validate every destination, temp file and lock before any write or unlink.
+    for (const op of operations) {
+      safePath(core.store.dir, op.path);
+      safePath(core.store.dir, op.path + '.partial');
+    }
+    for (const agentId of ids) {
+      safePath(core.store.dir, 'Agents', agentId, '.agentdesk', 'skills-lock.json');
+      safePath(core.store.dir, 'Agents', agentId, '.agentdesk', 'skills-lock.json.partial');
     }
     for (const op of operations) {
       if (op.content === undefined) {
@@ -90,7 +101,7 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
         .all<Skill>('skills')
         .filter((s) => s.id !== old?.id && s.agentIds.includes(agentId));
       if (next?.agentIds.includes(agentId)) rows.push(next);
-      const folder = join(core.store.dir, 'Agents', agentId, '.agentdesk');
+      const folder = safePath(core.store.dir, 'Agents', agentId, '.agentdesk');
       mkdirSync(folder, { recursive: true, mode: 0o700 });
       const path = join(folder, 'skills-lock.json');
       writeFileSync(
@@ -117,14 +128,15 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
   core.handlers.set('skill.save', (input) => {
     const old = input.id ? core.require<Skill>('skills', input.id) : undefined;
     if (core.store.all<Skill>('skills').some((s) => s.name === input.name && s.id !== old?.id))
-      throw new Error('A library skill already uses this name');
+      throw new PublicError('A library skill already uses this name');
     const next: Skill = {
       ...input,
       id: old?.id || uid('skill'),
       revision: (old?.revision || 0) + 1,
     };
+    const folder = safePath(core.store.dir, 'local-skills', next.id, String(next.revision));
+    safePath(core.store.dir, folder, 'SKILL.md');
     sync(old, next);
-    const folder = join(core.store.dir, 'local-skills', next.id, String(next.revision));
     mkdirSync(folder, { recursive: true, mode: 0o700 });
     writeFileSync(join(folder, 'SKILL.md'), skillDocument(next), { mode: 0o600, flag: 'wx' });
     return core.store.put('skills', next);
@@ -138,7 +150,7 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
   core.handlers.set('vault.save', (input) => {
     const old = input.id ? core.require<VaultItem>('vaultMetadata', input.id) : undefined;
     const id = old?.id || uid('vault');
-    if (!old && !input.secret) throw new Error('Add a value to store securely');
+    if (!old && !input.secret) throw new PublicError('Add a value to store securely');
     const item: VaultItem = {
       id,
       name: input.name,

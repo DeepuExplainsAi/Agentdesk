@@ -1,3 +1,4 @@
+import { PublicError, publicMessage } from './public-error';
 import { childEnvironment } from './child-environment';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -115,7 +116,7 @@ export class Runtime {
             .map((s) => ({ name: s.name, content: s.content })),
         });
       else if (this.external) await this.external(a, d, delta, signal);
-      else throw new Error('Provider is not available');
+      else throw new PublicError('Provider is not available');
       flush();
       message.status = signal.aborted ? 'stopped' : 'complete';
       if (c.store.get('agents', a.id)) {
@@ -128,7 +129,7 @@ export class Runtime {
       flush();
       const stopped = signal.aborted;
       message.status = stopped ? 'stopped' : 'error';
-      if (!message.text && !stopped) message.text = e.message || 'The provider could not respond';
+      if (!message.text && !stopped) message.text = publicMessage(e);
       if (c.store.get('agents', a.id)) {
         c.store.transaction(() => {
           c.message(message);
@@ -180,7 +181,7 @@ export function demoStream(
       child.kill();
       error ? reject(error) : resolve();
     };
-    const abort = () => finish(new Error('Stopped'));
+    const abort = () => finish(new PublicError('Stopped'));
     signal.addEventListener('abort', abort, { once: true });
     if (signal.aborted) {
       abort();
@@ -189,18 +190,21 @@ export function demoStream(
     child.on('error', (e) => finish(e));
     child.on('exit', (code) =>
       finish(
-        completed && code === 0 ? undefined : new Error('Provider process ended before completing'),
+        completed && code === 0
+          ? undefined
+          : new PublicError('Provider process ended before completing'),
       ),
     );
     lines.on('line', (line) => {
       try {
         total += line.length;
-        if (total > 1000000) throw new Error('Provider output limit exceeded');
+        if (total > 1000000) throw new PublicError('Provider output limit exceeded');
         const event = JSON.parse(line);
         if (event.type === 'delta' && typeof event.text === 'string') delta(event.text);
         else if (event.type === 'complete') {
           completed = true;
-        } else if (event.type === 'error') finish(new Error(String(event.message)));
+        } else if (event.type === 'error')
+          finish(new PublicError('Offline provider reported an error'));
       } catch (e: any) {
         finish(e);
       }

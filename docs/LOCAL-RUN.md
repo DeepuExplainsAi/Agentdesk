@@ -52,3 +52,13 @@ npm run test:e2e
 ```
 
 Provider tests use local HTTP/fetch fixtures for streaming, missing-key and HTTP-401 behavior. They never call live OpenRouter or need a real key. The mock can inspect actual assigned enabled skills and always-included local memories when asked about context; this tests plumbing, not model reasoning, tool execution or semantic compliance.
+
+## Round 4 security boundaries
+
+The user confirmed live OpenRouter replies outside this sandbox. No live request was attempted here; the existing environment-managed OpenRouter request path is retained.
+
+Custom providers now require a **public HTTPS endpoint** by default; private/reserved destinations, mixed DNS answers and redirects are refused, with DNS connection pinning. To intentionally use a trusted local HTTP provider on your own machine, explicitly start the host process with `AGENTDESK_ALLOW_LOCAL_PROVIDERS=1`. This is a network trust override, not a UI option; never enable it on an exposed workspace. E2E/local HTTP fixture tests use it; the Round 4 review preview does not. It does not weaken browser-network restrictions.
+
+HTTP cookie commands require JSON and a same-origin Origin header. Browser calls supply it; CLI/MCP use the private bearer token. API callers may send a top-level `requestId` and must reuse it for an explicit retry; successful mutation receipts are retained up to 24 hours/newest 1,000. This is not a payment-grade exactly-once guarantee. Resource limits and other restrictions are detailed in [SECURITY-REVIEW](SECURITY-REVIEW.md).
+
+Browser redirects, private/intranet pages, WebSockets and service workers are intentionally blocked; this can reduce site compatibility. Do not use sensitive accounts in the serverless Chromium runtime. Local-owner mode and an allowed preview hostname are not multi-user authentication. Restrict host access with a firewall.

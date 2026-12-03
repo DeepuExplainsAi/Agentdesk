@@ -1,3 +1,5 @@
+import { PublicError } from './public-error';
+import { safePath } from './safe-path';
 import { randomUUID } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -63,12 +65,12 @@ export class Core {
   }
   getDelivery(id: string): Delivery {
     const r = this.store.db.prepare('SELECT data FROM deliveries WHERE id=?').get(id);
-    if (!r) throw new Error('Delivery not found');
+    if (!r) throw new PublicError('Delivery not found');
     return JSON.parse(r.data as string);
   }
   getMessage(id: string): Message {
     const r = this.store.db.prepare('SELECT data FROM messages WHERE id=?').get(id);
-    if (!r) throw new Error('Message not found');
+    if (!r) throw new PublicError('Message not found');
     return JSON.parse(r.data as string);
   }
   enqueue(input: any): Delivery {
@@ -76,7 +78,7 @@ export class Core {
     const conversationId = input.conversationId || a.id;
     const channel = this.store.get<any>('channels', conversationId);
     if (channel) {
-      if (channel.archived) throw new Error('Restore this channel before sending');
+      if (channel.archived) throw new PublicError('Restore this channel before sending');
       const mentioned = this.snapshot().agents.find(
         (member) =>
           channel.agentIds.includes(member.id) &&
@@ -88,7 +90,7 @@ export class Core {
       const thread = this.store.get<any>('threads', conversationId);
       const channel = this.store.get<any>('channels', conversationId);
       if (thread?.agentId !== a.id && !channel?.agentIds.includes(a.id))
-        throw new Error('Conversation does not belong to this agent');
+        throw new PublicError('Conversation does not belong to this agent');
     }
     const seen = this.store.db
       .prepare('SELECT data FROM deliveries WHERE client_message_id=?')
@@ -98,9 +100,13 @@ export class Core {
       if (
         previous.agentId !== a.id ||
         previous.conversationId !== conversationId ||
-        previous.text !== input.text
+        previous.text !== input.text ||
+        JSON.stringify(this.getMessage(previous.id).attachments || []) !==
+          JSON.stringify(input.attachments || []) ||
+        this.getMessage(previous.id).replyTo !== input.replyTo ||
+        previous.sender !== input.sender
       )
-        throw new Error('Client message id already used for another message');
+        throw new PublicError('Client message id already used for another message');
       return previous;
     }
     const now = Date.now();
@@ -141,13 +147,13 @@ export class Core {
   }
   require<T>(collection: string, id: string): T {
     const value = this.store.get<T>(collection, id);
-    if (!value) throw new Error(`${collection} not found`);
+    if (!value) throw new PublicError(`${collection} not found`);
     return value;
   }
   validateProvider(provider: string, model: string) {
     const p = this.require<any>('providers', provider);
     if (!p.enabled || !p.models.includes(model))
-      throw new Error('Choose an enabled provider and a valid model');
+      throw new PublicError('Choose an enabled provider and a valid model');
   }
   changed() {
     this.events.emit('change');
@@ -180,8 +186,10 @@ export class Core {
     };
   }
   async execute(command: string, raw: unknown = {}): Promise<any> {
-    const schema = commandSchemas[command as CommandName];
-    if (!schema) throw new Error('Unknown command');
+    const schema = Object.hasOwn(commandSchemas, command)
+      ? commandSchemas[command as CommandName]
+      : undefined;
+    if (!schema) throw new PublicError('Unknown command');
     const input: any = schema.parse(raw);
     let result: unknown;
     const handler = this.handlers.get(command);
@@ -342,7 +350,7 @@ export class Core {
           createdAt: now,
           updatedAt: now,
         };
-        mkdirSync(join(this.store.dir, 'Agents', agent.id), { recursive: true, mode: 0o700 });
+        mkdirSync(safePath(this.store.dir, 'Agents', agent.id), { recursive: true, mode: 0o700 });
         result = this.store.put('agents', agent);
         break;
       }
@@ -353,7 +361,7 @@ export class Core {
           ((input.provider && input.provider !== old.provider) ||
             (input.model && input.model !== old.model))
         )
-          throw new Error('Wait for this turn to finish before changing models');
+          throw new PublicError('Wait for this turn to finish before changing models');
         this.validateProvider(input.provider ?? old.provider, input.model ?? old.model);
         result = this.store.put('agents', { ...old, ...input, updatedAt: Date.now() });
         break;
@@ -369,7 +377,7 @@ export class Core {
       }
       case 'channel.save': {
         if (!input.agentIds.includes(input.leadId))
-          throw new Error('The lead must be a channel member');
+          throw new PublicError('The lead must be a channel member');
         for (const id of input.agentIds) this.require('agents', id);
         const old = input.id ? this.require<any>('channels', input.id) : undefined;
         result = this.store.put('channels', {
@@ -392,7 +400,7 @@ export class Core {
           this.snapshot().threads.filter((t) => t.agentId === input.agentId && !t.archived)
             .length >= 50
         )
-          throw new Error('Up to 50 open threads per agent');
+          throw new PublicError('Up to 50 open threads per agent');
         const thread = {
           id: uid('thread'),
           agentId: input.agentId,
@@ -404,8 +412,9 @@ export class Core {
         if (input.sourceMessageId) {
           source = this.getMessage(input.sourceMessageId);
           if (source.agentId !== input.agentId)
-            throw new Error('Cannot branch another agent’s messages');
-          if (source.status === 'streaming') throw new Error('Wait until this response finishes');
+            throw new PublicError('Cannot branch another agent’s messages');
+          if (source.status === 'streaming')
+            throw new PublicError('Wait until this response finishes');
         }
         this.store.transaction(() => {
           this.store.put('threads', thread);
@@ -438,7 +447,7 @@ export class Core {
               d.conversationId === input.id && ['running', 'queued', 'held'].includes(d.status),
           )
         )
-          throw new Error('Stop running turns and clear the queue before deleting');
+          throw new PublicError('Stop running turns and clear the queue before deleting');
         this.store.transaction(() => {
           this.store.remove('threads', input.id);
           this.store.db.prepare('DELETE FROM messages WHERE conversation_id=?').run(input.id);
@@ -448,7 +457,7 @@ export class Core {
       }
       case 'agent.message': {
         const from = this.require<Agent>('agents', input.fromId);
-        if (input.fromId === input.toId) throw new Error('Choose another teammate');
+        if (input.fromId === input.toId) throw new PublicError('Choose another teammate');
         result = this.enqueue({
           agentId: input.toId,
           text: `[From ${from.name}] ${input.text}`,
@@ -502,7 +511,7 @@ export class Core {
       case 'message.delete': {
         const d = this.store.db.prepare('SELECT status FROM deliveries WHERE id=?').get(input.id);
         if (d && ['running', 'queued', 'held'].includes(d.status as string))
-          throw new Error('Stop or remove the delivery first');
+          throw new PublicError('Stop or remove the delivery first');
         this.store.db.prepare('DELETE FROM messages WHERE id=?').run(input.id);
         result = { ok: true };
         break;
@@ -510,7 +519,7 @@ export class Core {
       case 'queue.update': {
         const d = this.getDelivery(input.id);
         if (!['queued', 'held'].includes(d.status))
-          throw new Error('Only queued messages can be edited');
+          throw new PublicError('Only queued messages can be edited');
         const updated = {
           ...d,
           text: input.text ?? d.text,
@@ -528,7 +537,7 @@ export class Core {
       case 'queue.delete': {
         const d = this.getDelivery(input.id);
         if (!['queued', 'held'].includes(d.status))
-          throw new Error('Only queued messages can be removed');
+          throw new PublicError('Only queued messages can be removed');
         this.store.transaction(() => {
           this.store.db.prepare('DELETE FROM deliveries WHERE id=?').run(d.id);
           this.store.db.prepare('DELETE FROM messages WHERE id=?').run(d.id);
@@ -550,7 +559,8 @@ export class Core {
         break;
       }
     }
-    if (result === undefined) throw new Error('This command is not available in this runtime');
+    if (result === undefined)
+      throw new PublicError('This command is not available in this runtime');
     this.changed();
     return result;
   }

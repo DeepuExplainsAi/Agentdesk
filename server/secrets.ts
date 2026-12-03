@@ -1,3 +1,4 @@
+import { safePath } from './safe-path';
 import { randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
 import { join } from 'node:path';
@@ -5,7 +6,7 @@ import type { Store } from './db';
 export class Secrets {
   private key: Buffer;
   constructor(readonly store: Store) {
-    const path = join(store.dir, 'secret-storage.key');
+    const path = safePath(store.dir, 'secret-storage.key');
     if (!existsSync(path))
       writeFileSync(path, Buffer.concat([Buffer.from('adk1'), randomBytes(32)]), {
         mode: 0o600,

@@ -542,7 +542,12 @@ export default function App() {
                   }}
                   class={`agent-row ${selected() === a.id && page() === 'Agents' ? 'selected' : ''}`}
                 >
-                  <button class="agent-hit" title={a.name} onClick={() => openAgent(a.id)}>
+                  <button
+                    class="agent-hit"
+                    aria-label={`Open ${a.name}`}
+                    title={a.name}
+                    onClick={() => openAgent(a.id)}
+                  >
                     <Avatar hue={a.hue} shape={a.shape} size="var(--size-38px)" status={a.status} />
                     <span>
                       <strong>
@@ -826,7 +831,7 @@ export default function App() {
             <button
               classList={{ selected: selected() === a.id }}
               title={a.name}
-              aria-label={`Open ${a.name}`}
+              aria-label={`Switch to ${a.name}`}
               onClick={() => openAgent(a.id)}
             >
               <Avatar hue={a.hue} shape={a.shape} size="var(--size-30px)" />

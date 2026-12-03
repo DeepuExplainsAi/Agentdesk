@@ -1,3 +1,5 @@
+import { PublicError } from './public-error';
+import { customProviderFetch } from './network-policy';
 import type { Core } from './core';
 import { uid } from './core';
 import type { Runtime } from './runtime';
@@ -15,7 +17,7 @@ export function registerProviders(
   const openRouterKey = options.openRouterKey?.trim();
   const configuredModel = options.openRouterModel?.trim() || 'openrouter/auto';
   if (!/^[a-zA-Z0-9_./:-]{1,120}$/.test(configuredModel))
-    throw new Error('Invalid OPENROUTER_MODEL');
+    throw new PublicError('Invalid OPENROUTER_MODEL');
   const assigned = core
     .snapshot()
     .agents.filter((a) => a.provider === 'openrouter-env')
@@ -38,8 +40,10 @@ export function registerProviders(
   core.handlers.set('provider.save', (input) => {
     const existing = input.id ? core.require<Provider>('providers', input.id) : undefined;
     if (existing?.environmentManaged)
-      throw new Error('OpenRouter is managed by the local .env file. Restart after changing it.');
-    if (existing?.kind === 'demo') throw new Error('The demo provider cannot be changed');
+      throw new PublicError(
+        'OpenRouter is managed by the local .env file. Restart after changing it.',
+      );
+    if (existing?.kind === 'demo') throw new PublicError('The demo provider cannot be changed');
     if (
       existing &&
       core
@@ -48,7 +52,7 @@ export function registerProviders(
           (a) => a.provider === existing.id && (!input.enabled || !input.models.includes(a.model)),
         )
     )
-      throw new Error('Move assigned agents to another provider or keep their models first');
+      throw new PublicError('Move assigned agents to another provider or keep their models first');
     const id = existing?.id || uid('provider');
     const { apiKey, ...fields } = input;
     const row: Provider = {
@@ -68,10 +72,11 @@ export function registerProviders(
     return row;
   });
   core.handlers.set('provider.delete', ({ id }) => {
-    if (id === 'openrouter-env') throw new Error('OpenRouter is managed by the local .env file.');
-    if (id === 'demo') throw new Error('The offline demo provider is built in');
+    if (id === 'openrouter-env')
+      throw new PublicError('OpenRouter is managed by the local .env file.');
+    if (id === 'demo') throw new PublicError('The offline demo provider is built in');
     if (core.snapshot().agents.some((a) => a.provider === id))
-      throw new Error('This provider is assigned to an agent');
+      throw new PublicError('This provider is assigned to an agent');
     core.store.transaction(() => {
       core.store.remove('providers', id);
       secrets.remove('provider-' + id);
@@ -82,16 +87,19 @@ export function registerProviders(
     const p = core.require<Provider>('providers', id);
     if (p.kind === 'demo') return { models: p.models };
     if (p.environmentManaged && !openRouterKey)
-      throw new Error(
+      throw new PublicError(
         'OpenRouter key is missing. Add OPENROUTER_API_KEY to the private .env file and restart. Offline demo is available.',
       );
     try {
-      const response = await fetch(p.baseUrl + '/models', {
-        headers: auth(keyFor(p)),
-        signal: AbortSignal.timeout(8000),
-        redirect: 'error',
-      });
-      if (!response.ok) throw new Error('Provider returned HTTP ' + response.status);
+      const response = await (p.environmentManaged ? fetch : customProviderFetch)(
+        p.baseUrl + '/models',
+        {
+          headers: auth(keyFor(p)),
+          signal: AbortSignal.timeout(8000),
+          redirect: 'error',
+        },
+      );
+      if (!response.ok) throw new PublicError('Provider returned HTTP ' + response.status);
       const data = await boundedJson(response);
       const models = (data.data || [])
         .map((m: any) => m.id)
@@ -99,7 +107,9 @@ export function registerProviders(
         .slice(0, 100);
       return { models };
     } catch {
-      throw new Error('Could not reach provider. Check the base URL, key, and network access.');
+      throw new PublicError(
+        'Could not reach provider. Check the base URL, key, and network access.',
+      );
     }
   });
   runtime.external = async (a, d, delta, signal) =>
@@ -123,7 +133,7 @@ async function boundedJson(response: Response) {
 }
 async function boundedText(response: Response, limit: number) {
   const reader = response.body?.getReader();
-  if (!reader) throw new Error('Empty response');
+  if (!reader) throw new PublicError('Empty response');
   let chunks = '',
     size = 0;
   const decoder = new TextDecoder();
@@ -132,7 +142,7 @@ async function boundedText(response: Response, limit: number) {
       const { done, value } = await reader.read();
       if (done) break;
       size += value.length;
-      if (size > limit) throw new Error('Provider response too large');
+      if (size > limit) throw new PublicError('Provider response too large');
       chunks += decoder.decode(value, { stream: true });
     }
     return chunks;
@@ -151,10 +161,10 @@ export async function openAIStream(
 ) {
   const provider = core.require<Provider>('providers', a.provider);
   if (provider.id === 'openrouter-env' && !apiKey)
-    throw new Error(
+    throw new PublicError(
       'OpenRouter key is missing. Add OPENROUTER_API_KEY to your private local .env file and restart. Choose Offline demo explicitly to work without a key.',
     );
-  if (!provider.enabled) throw new Error('Provider is disabled');
+  if (!provider.enabled) throw new PublicError('Provider is disabled');
   const history = core
     .snapshot()
     .messages.filter(
@@ -180,38 +190,41 @@ export async function openAIStream(
     .join('\n\n');
   let response: Response;
   try {
-    response = await fetch(provider.baseUrl + '/chat/completions', {
-      method: 'POST',
-      headers: auth(apiKey ?? secrets.get('provider-' + provider.id)),
-      body: JSON.stringify({
-        model: a.model,
-        messages: [
-          ...(system ? [{ role: 'system', content: system }] : []),
-          ...history.map((m) => ({ role: m.role, content: m.text })),
-          ...(!history.some((m) => m.id === d.id) ? [{ role: 'user', content: d.text }] : []),
-        ],
-        stream: true,
-        max_tokens: 2048,
-      }),
-      signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
-      redirect: 'error',
-    });
+    response = await (provider.environmentManaged ? fetch : customProviderFetch)(
+      provider.baseUrl + '/chat/completions',
+      {
+        method: 'POST',
+        headers: auth(apiKey ?? secrets.get('provider-' + provider.id)),
+        body: JSON.stringify({
+          model: a.model,
+          messages: [
+            ...(system ? [{ role: 'system', content: system }] : []),
+            ...history.map((m) => ({ role: m.role, content: m.text })),
+            ...(!history.some((m) => m.id === d.id) ? [{ role: 'user', content: d.text }] : []),
+          ],
+          stream: true,
+          max_tokens: 2048,
+        }),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
+        redirect: 'error',
+      },
+    );
   } catch {
-    throw new Error('Provider could not be reached. Check endpoint and network access.');
+    throw new PublicError('Provider could not be reached. Check endpoint and network access.');
   }
   if (!response.ok)
-    throw new Error(
+    throw new PublicError(
       `Provider returned HTTP ${response.status}. Check its key and model availability.`,
     );
   if (!response.headers.get('content-type')?.includes('text/event-stream')) {
     const data = await boundedJson(response);
     const text = data.choices?.[0]?.message?.content;
-    if (typeof text !== 'string') throw new Error('Invalid provider response');
+    if (typeof text !== 'string') throw new PublicError('Invalid provider response');
     delta(text);
     return;
   }
   const reader = response.body?.getReader();
-  if (!reader) throw new Error('Empty provider stream');
+  if (!reader) throw new PublicError('Empty provider stream');
   const decoder = new TextDecoder();
   let buffer = '',
     size = 0,
@@ -221,7 +234,7 @@ export async function openAIStream(
       const { done, value } = await reader.read();
       if (done) break;
       size += value.length;
-      if (size > 4000000) throw new Error('Provider output limit exceeded');
+      if (size > 4000000) throw new PublicError('Provider output limit exceeded');
       buffer += decoder.decode(value, { stream: true });
       const lines = buffer.split('\n');
       buffer = lines.pop() || '';
@@ -237,15 +250,15 @@ export async function openAIStream(
         try {
           event = JSON.parse(data);
         } catch {
-          throw new Error('Malformed provider stream');
+          throw new PublicError('Malformed provider stream');
         }
-        if (event.error) throw new Error('Provider reported an error');
+        if (event.error) throw new PublicError('Provider reported an error');
         const chunk = event.choices?.[0];
         if (typeof chunk?.delta?.content === 'string') delta(chunk.delta.content);
         if (chunk?.finish_reason) finished = true;
       }
     }
-    if (!finished) throw new Error('Provider stream ended before completion');
+    if (!finished) throw new PublicError('Provider stream ended before completion');
   } finally {
     await reader.cancel();
   }
