@@ -1,6 +1,20 @@
 # Final QA — 2026-12-03
 
-## Latest Round 3 validation result
+## Latest Round 4 validation result
+
+**66/66 unit/integration tests in 15 files, 15/15 production-browser E2E tests (2.1m), TypeScript/Vite build and full Prettier check pass. `npm audit`: 0 vulnerabilities.** No live provider request was made. The user confirms OpenRouter real replies outside this sandbox; its environment-managed execution branch still uses the existing native fetch path.
+
+- 21 focused security-review tests cover SQL/inherited commands, managed paths/symlinks, attachment size/base64/filename limits (including a full 1 MB valid file), immutable message replay, credential allowlisting, public errors, export exclusions, DNS/address/pinning policy, Origin/JSON/token handling, request quotas and request replay/concurrency.
+- Chromium integration additionally verifies private page/subresource/WebSocket attempts never reach a listening local sentinel. Local playground/ownership tests continue to pass.
+- New E2E: real compatible HTTP fixture returns malicious model HTML/JavaScript link; rendering is inert text with no executable descendants or side effect. New E2E also verifies Skills retains agent-settings context and account/CRM previews do not invent backend data.
+- Full existing mock queue/edit/stop/model/memory/skill/routine and HTTP-401 chat walkthroughs still pass. Missing-key/no-fallback fixtures remain unchanged in purpose.
+- First E2E run: 10 passed, pricing text assertion failed, serial remainder skipped. Restored the explicit “No payment will be requested” notice and modal focus containment; subsequent **full** 15-test runs passed. This is not a partial-run signoff.
+- Final visual capture harness initially depended on hidden dock selectors and left stale model/composer popovers visible; stable accessible sidebar controls and Escape handling corrected those issues, then all 31 layout captures were refreshed. One security E2E image brings the Round 4 manifest to 32 files.
+- Full-size manual review and structural estimates are in [PARITY](PARITY.md); findings, trust overrides and unverified limits are in [SECURITY-REVIEW](SECURITY-REVIEW.md). Neither estimates nor passing fixtures certify exact parity, external-site compatibility or production safety.
+
+Older counts below are historical checkpoints, not the current total.
+
+## Historical Round 3 validation result
 
 **44/44 unit/integration tests in 14 files, 13/13 production-browser E2E tests (2.1m), TypeScript/Vite build and full Prettier check pass. `npm audit`: 0 vulnerabilities.** Round 3 per-flow results appear below; older counts are historical. No live OpenRouter test was attempted.
 

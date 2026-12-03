@@ -5,7 +5,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 const mode = process.argv[2] || 'schedule';
 const base = process.env.AGENTDESK_PARITY_URL || 'http://127.0.0.1:3010';
 const browser = await chromium.launch(await chromiumOptions());
-const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const context = await browser.newContext({
+  extraHTTPHeaders: { Origin: base },
+  viewport: { width: 1440, height: 900 },
+});
 const page = await context.newPage();
 const out = 'artifacts/parity-round4';
 mkdirSync(out, { recursive: true });
@@ -33,7 +36,10 @@ try {
     state = await api('workspace.snapshot');
   }
   await page.goto(base);
-  await page.getByRole('button', { name: `Open ${state.agents[0].name}`, exact: true }).click();
+  await page
+    .locator('.agent-hit')
+    .filter({ has: page.getByText(state.agents[0].name, { exact: true }) })
+    .click();
   if (mode === 'core') {
     await shot('main-chat');
     await page.getByRole('button', { name: 'New chat', exact: true }).click();

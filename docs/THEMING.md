@@ -49,3 +49,5 @@ npm run test:e2e
 The theming test rejects hex literals and functional color expressions in application/server/shared source and the HTML entry point outside `tokens.css`, and checks CSS design declarations use variables. It also verifies the central assets entry points. Review the app at desktop and narrow widths: themeability does not by itself certify color contrast or exact pixel parity.
 
 The standalone browser playground HTML also lives in `src/assets/`. The server injects the same token file into that isolated page; there is no second embedded CSS palette. New workspace accents default to a CSS token reference, while explicit user choices remain validated color data.
+
+Round 4 account/integration/server layouts use `src/round4.css` for structure and consume only `src/tokens.css` design values. The existing source-color and CSS-design-value guards cover this stylesheet too. No reference image is a runtime asset.
