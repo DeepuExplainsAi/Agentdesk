@@ -1,0 +1,19 @@
+05 Agents
+
+01_Agent-1-Writer.png
+  Agent 1: Writer: Naam "Writer", kaam: Hinglish captions likhna. Red colour chuna, model wahi free Nemotron. Phir "Create agent".
+
+02_Agent-ka-pehla-sawaal.png
+  Agent ka pehla sawaal: Bante hi agent khud ek sawaal poochta hai (options A-D). Humne "Skip" kar diya.
+
+03_Writer-ready.png
+  Writer ready: Writer ne apna intro diya. Neeche "steps" aur time dikhta hai; kuch steps fail bhi dikhe, par jawab aa gaya.
+
+04_Doosra-agent-button.png
+  Doosra agent: + button: Sidebar ke + par click karo: New agent, New channel, New folder.
+
+05_Agent-2-Reviewer.png
+  Agent 2: Reviewer: Naam "Reviewer", kaam: captions check karke short feedback dena. Green colour, model phir se OpenRouter wala free Nemotron.
+
+06_Reviewer-ready.png
+  Reviewer ready: Reviewer ka intro sawaal skip kiya, ab dono agents sidebar mein hain.

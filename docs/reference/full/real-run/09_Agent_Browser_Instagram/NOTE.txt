@@ -1,0 +1,16 @@
+09 Agent Browser Instagram
+
+01_Side-panel-mein-agent-ka-Browser.png
+  Side panel mein agent ka Browser: Chat ke upar right corner wala panel button dabao, phir "Browser". Har agent ka apna browser side panel mein khulta hai (shuru mein Google).
+
+02_Writer-ne-khud-Instagram-khola.png
+  Writer ne khud Instagram khola: Humne Hinglish mein bola: "browser kholo, instagram.com par jao, login page kholo, login mat karna". Writer ne lagbhag 12 second mein Instagram ka login page khol diya. Panel mein Instagram ka chhota preview dikhta hai.
+
+03_Agent-ke-steps-Trace.png
+  Agent ke steps (Trace): Jawab ke neeche "7 steps" dabao. Trace mein dikhta hai agent ne kya kiya: socha, browser tool chalaya, page khula, jawab likha. Ek step fail hua tha, agent ne khud dusra tareeka try kiya.
+
+04_Browser-bada-karke-dekha.png
+  Browser bada karke dekha: Panel ke preview par click karo to poora browser khulta hai: upar tabs (Google, Instagram), address bar, aur neeche "Message Writer" box. Yahi Instagram login page hai. Yahan humne kuch type nahi kiya.
+
+05_Writer-ka-jawab.png
+  Writer ka jawab: Writer ne bataya: login form mein username aur password ke khane khaali hain, "Log in" button band hai, Facebook se login aur "Create new account" ka option hai. Usne login nahi kiya. Ab aap khud is window mein apna login daal sakte ho.
