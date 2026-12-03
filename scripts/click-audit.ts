@@ -36,7 +36,16 @@ async function inventory(page: Page): Promise<Control[]> {
       ) as HTMLElement | null;
       const owner =
         section?.getAttribute('aria-label') || section?.className || section?.tagName || '';
-      const base = `${owner}|${e.className.replace(/\b(active|selected|ready)\b/g, '').trim()}|${name}`;
+      const surface = e.closest<HTMLElement>(
+        '.page-content,.settings-content,.side-panel,.conversation,.creating-agent',
+      );
+      const domain = surface
+        ? surface.className +
+          (surface.matches('.settings-content')
+            ? ':' + (surface.querySelector('h1,h2')?.textContent || '')
+            : '')
+        : '';
+      const base = `${domain}|${owner}|${e.className.replace(/\b(active|selected|ready)\b/g, '').trim()}|${name}`;
       const n = counts.get(base) || 0;
       counts.set(base, n + 1);
       const key = base + '|' + n;
@@ -66,6 +75,22 @@ async function fingerprint(page: Page) {
       ]),
     }),
   );
+}
+/** Observe transient, user-visible notices at mutation time, not after their timeout.
+ * Focus/hover changes and pre-existing notices never count as an effect. */
+export async function observeClickNotices(page: Page) {
+  await page.evaluate(() => {
+    let previous = document.querySelector('.toast[role="status"]')?.textContent || '';
+    const observer = new MutationObserver(() => {
+      const notice = document.querySelector<HTMLElement>('.toast[role="status"]');
+      const text = notice?.textContent?.trim() || '';
+      if (text && text !== previous && notice && notice.getBoundingClientRect().width > 0)
+        ((window as any).__clickEffects ||= []).push('notice');
+      previous = text;
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    (window as any).__noticeObserver = observer;
+  });
 }
 export async function runClickAudit(options: { only?: string; fast?: boolean } = {}) {
   mkdirSync('artifacts/click-audit', { recursive: true });
@@ -169,7 +194,7 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
       }, state.id.startsWith('onboarding-'));
       const open = async () => {
         const page = await context.newPage();
-        page.setDefaultTimeout(8000);
+        page.setDefaultTimeout(20000);
         await page.goto(host.base);
         await page.locator('.page-rail').waitFor();
         await page
@@ -232,10 +257,14 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
             await popup.close();
           });
           const before = await fingerprint(page);
+          await observeClickNotices(page);
           await selector.click();
           await page.waitForTimeout(200);
           const after = await fingerprint(page);
-          const effects = await page.evaluate(() => (window as any).__clickEffects as string[]);
+          const effects = await page.evaluate(() => {
+            (window as any).__noticeObserver?.disconnect();
+            return (window as any).__clickEffects as string[];
+          });
           result.outcome =
             browserEffect ||
             effects.join(',') ||

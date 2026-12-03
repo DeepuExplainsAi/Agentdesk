@@ -61,3 +61,9 @@ A real compatible HTTP provider fixture returns malicious HTML, an event handler
 ## Validation record
 
 Latest full-run outcomes are recorded in [QA](QA.md) and the top of [PROGRESS](../PROGRESS.md). Reproduce with `npm run check`, `npm run test:e2e`, `npm audit`. Security regression coverage is in `tests/security-review.test.ts`, `tests/browser.test.ts`, `tests/providers.test.ts`, existing queue/routine tests and the production-browser E2E suite.
+
+## Expanded Round 4 re-review
+
+Re-inspected the command/SQLite boundary (`db.ts`, `core.ts`, `api-security.ts`), managed path checks, fixed subprocess invocation, custom-provider DNS-pinned transport, browser request isolation and public-error boundary after the layout/click changes. No backend/shared-runtime changes have occurred since the security fixes in `6b5aa7c`; new frontend artwork and disabled billing/native scaffolding introduce no new execution, URL-fetch, secret-reveal or payment endpoint. No additional high/medium finding was identified in this scoped follow-up. This is not assurance about unknown vulnerabilities or the external services listed above.
+
+The interaction/layout audits use disposable, ignored databases and do not add a reset/debug API to the application. SQLite rollback belongs to the test process only, waits for queued deliveries to settle and never opens the user's configured data directory. Click observations record actual DOM/native browser effects rather than fabricating handlers. Full dependency and production-only audits on 2026-12-03 each reported **zero vulnerabilities**. Final test outcomes are recorded in QA/PROGRESS after completion; an interrupted or still-running sweep is not a passing result. The OpenRouter environment-managed path and its externally verified status remain unchanged; no real credential was read or used.

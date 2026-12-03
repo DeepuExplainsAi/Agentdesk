@@ -34,3 +34,23 @@ test('layout detector catches clipped, overlapping, covered, undersized and full
     ]),
   );
 });
+
+test('click observer retains transient notices but not focus or pre-existing status', async ({
+  page,
+}) => {
+  const { observeClickNotices } = await import('../../scripts/click-audit');
+  await page.setContent('<button>Action</button><div class="toast" role="status">Existing</div>');
+  await page.evaluate(() => {
+    (window as any).__clickEffects = [];
+  });
+  await observeClickNotices(page);
+  await page.locator('button').focus();
+  expect(await page.evaluate(() => (window as any).__clickEffects)).toEqual([]);
+  await page.evaluate(async () => {
+    const notice = document.querySelector('.toast')!;
+    notice.textContent = 'Coming soon';
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    notice.remove();
+  });
+  expect(await page.evaluate(() => (window as any).__clickEffects)).toEqual(['notice']);
+});
