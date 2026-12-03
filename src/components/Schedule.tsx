@@ -112,6 +112,28 @@ export default function Schedule() {
           </div>
         </div>
       </div>
+      <Show when={!routines().length && view() === 'Calendar'}>
+        <div class="schedule-intro">
+          <h1>
+            <span>Set it once.</span>
+            <br />
+            Wake up to it <em>done.</em>
+          </h1>
+          <p>
+            Your agents keep their own schedule.
+            <br />
+            Each run leaves a note.
+          </p>
+          <button
+            class="primary"
+            onClick={() =>
+              snapshot()?.agents.length ? setEditing(null) : notify('Create an agent first.')
+            }
+          >
+            Create Routine
+          </button>
+        </div>
+      </Show>
       <Show when={view() === 'Calendar'}>
         <div class="calendar">
           <div class="calendar-weekdays">
