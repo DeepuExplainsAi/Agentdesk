@@ -23,6 +23,7 @@
     "express": "^5.1.0",
     "lucide-solid": "^0.468.0",
     "solid-js": "^1.9.9",
+    "undici": "^7.30.3",
     "zod": "^4.1.0"
   },
   "devDependencies": {

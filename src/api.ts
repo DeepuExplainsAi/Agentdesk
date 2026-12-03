@@ -15,7 +15,7 @@ export async function command<T = any>(name: string, input: unknown = {}): Promi
   const response = await fetch('/api/command', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ command: name, input }),
+    body: JSON.stringify({ command: name, input, requestId: crypto.randomUUID() }),
   });
   const body = await response.json();
   if (!response.ok) throw new Error(body.error || 'Something went wrong');

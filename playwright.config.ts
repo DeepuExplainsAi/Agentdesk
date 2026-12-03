@@ -9,13 +9,14 @@ export default defineConfig({
   reporter: 'list',
   use: {
     baseURL: 'http://127.0.0.1:3002',
+    extraHTTPHeaders: { Origin: 'http://127.0.0.1:3002' },
     viewport: { width: 1440, height: 900 },
     launchOptions: await chromiumOptions(),
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: `AGENTDESK_ENV_FILE=none AGENTDESK_DEMO_DELAY_MS=120 PORT=3002 AGENTDESK_DATA_DIR=.agentdesk/e2e-${process.pid} npm run start`,
+    command: `AGENTDESK_ENV_FILE=none AGENTDESK_ALLOW_LOCAL_PROVIDERS=1 AGENTDESK_DEMO_DELAY_MS=120 PORT=3002 AGENTDESK_DATA_DIR=.agentdesk/e2e-${process.pid} npm run start`,
     url: 'http://127.0.0.1:3002/api/session',
     reuseExistingServer: false,
     timeout: 30000,

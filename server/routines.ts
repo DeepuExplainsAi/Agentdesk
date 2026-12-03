@@ -1,3 +1,4 @@
+import { PublicError } from './public-error';
 import { CronExpressionParser } from 'cron-parser';
 import type { Core } from './core';
 import { uid } from './core';
@@ -9,11 +10,11 @@ export function nextOccurrence(
   try {
     new Intl.DateTimeFormat('en', { timeZone: r.timezone });
   } catch {
-    throw new Error('Choose a valid IANA timezone');
+    throw new PublicError('Choose a valid IANA timezone');
   }
   if (r.kind === 'once') {
     if (!r.startAt || r.startAt <= after)
-      throw new Error('Choose a future date for a one-time routine');
+      throw new PublicError('Choose a future date for a one-time routine');
     return r.startAt;
   }
   const [hour, minute] = r.time.split(':').map(Number);
@@ -39,7 +40,7 @@ export function nextOccurrence(
       .next()
       .getTime();
   } catch {
-    throw new Error('This cron schedule is invalid or has no upcoming run');
+    throw new PublicError('This cron schedule is invalid or has no upcoming run');
   }
 }
 export class Routines {

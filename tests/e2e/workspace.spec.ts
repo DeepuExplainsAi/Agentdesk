@@ -535,3 +535,74 @@ test('rejected provider credentials are visible in chat, never replaced by a dem
     await new Promise<void>((resolve, reject) => fixture.close((e) => (e ? reject(e) : resolve())));
   }
 });
+
+test('untrusted provider HTML and markdown are inert text, not executable model output', async ({
+  page,
+  request,
+}) => {
+  const { createServer } = await import('node:http');
+  const malicious =
+    '<img src=x onerror="window.__modelXss=1"><script>window.__modelXss=1</script> [open](javascript:alert(1)) **plain emphasis**';
+  const fixture = createServer((_req, res) => {
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ choices: [{ message: { content: malicious } }] }));
+  });
+  await new Promise<void>((resolve) => fixture.listen(0, '127.0.0.1', resolve));
+  try {
+    const p = await api(request, 'provider.save', {
+      name: 'Inert model output fixture',
+      baseUrl: `http://127.0.0.1:${(fixture.address() as any).port}/v1`,
+      models: ['fixture'],
+      apiKey: 'test-only',
+    });
+    const a = await api(request, 'agent.create', {
+      name: 'XSS boundary QA',
+      provider: p.id,
+      model: 'fixture',
+    });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Open ' + a.name, exact: true }).click();
+    await page
+      .getByRole('textbox', { name: 'Message ' + a.name, exact: true })
+      .fill('Render safely');
+    await page.getByRole('button', { name: 'Send message', exact: true }).click();
+    const message = page.locator('.message.assistant.complete').last();
+    await expect(message).toContainText('<img src=x');
+    await expect(message.locator('img,script,a')).toHaveCount(0);
+    expect(await page.evaluate(() => (window as any).__modelXss)).toBeUndefined();
+    await page.screenshot({ path: 'artifacts/parity-round4/security-inert-model-output.png' });
+  } finally {
+    await new Promise<void>((resolve) => fixture.close(() => resolve()));
+  }
+});
+
+test('Skills preserves the agent settings context; preview integrations do not invent backend data', async ({
+  page,
+  request,
+}) => {
+  const a = await api(request, 'agent.create', {
+    name: 'Round Four Visual QA',
+    provider: 'demo',
+    model: 'demo-v1',
+  });
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open ' + a.name, exact: true }).click();
+  await page.locator('.agent-title').click();
+  await page.locator('.editing-agent').getByRole('button', { name: 'Skills', exact: true }).click();
+  await expect(page.getByRole('dialog', { name: 'Skills', exact: true })).toBeVisible();
+  await expect(page.locator('.editing-agent')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Skills', exact: true })).toHaveCount(0);
+  await expect(page.locator('.editing-agent')).toBeVisible();
+  await page.locator('.editing-agent .editor-title button').click();
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await page.getByRole('button', { name: 'Billing', exact: true }).click();
+  await expect(page.getByText('Balance unavailable', { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Invite friends', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Copy link', exact: true })).toBeDisabled();
+  await page.getByRole('button', { name: 'Back to workspace', exact: true }).click();
+  await page.getByRole('button', { name: 'More pages', exact: true }).click();
+  await pageNav(page, 'CRM');
+  await expect(page.getByText('No customers yet', { exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'New', exact: true })).toBeDisabled();
+});

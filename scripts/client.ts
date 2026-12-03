@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 export async function invoke(command: string, input: unknown = {}) {
@@ -16,7 +17,7 @@ export async function invoke(command: string, input: unknown = {}) {
   const response = await fetch(new URL('/api/command', url), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-    body: JSON.stringify({ command, input }),
+    body: JSON.stringify({ command, input, requestId: randomUUID() }),
     signal: AbortSignal.timeout(130000),
     redirect: 'error',
   });

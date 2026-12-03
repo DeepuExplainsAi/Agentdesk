@@ -1,3 +1,4 @@
+import { PublicError } from './public-error';
 import type { Core } from './core';
 import { defaultSettings } from './core';
 import { agentTemplates, skillTemplates } from '../shared/catalog';
@@ -46,7 +47,7 @@ export function registerSettings(core: Core) {
   });
   core.handlers.set('marketplace.install', async ({ templateId }) => {
     const template = agentTemplates.find((t) => t.id === templateId);
-    if (!template) throw new Error('Template not found');
+    if (!template) throw new PublicError('Template not found');
     const installed = core.store.get<any>('installations', templateId);
     if (installed && core.store.get('agents', installed.agentId))
       return core.require('agents', installed.agentId);
@@ -62,7 +63,7 @@ export function registerSettings(core: Core) {
   });
   core.handlers.set('marketplace.skill', async ({ templateId, agentId }) => {
     const t = skillTemplates.find((t) => t.id === templateId);
-    if (!t) throw new Error('Skill template not found');
+    if (!t) throw new PublicError('Skill template not found');
     const old = core.store.all<Skill>('skills').find((s) => s.name === t.name);
     if (old && old.agentIds.includes(agentId)) return old;
     return core.execute('skill.save', {
