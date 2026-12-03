@@ -36,3 +36,5 @@ Each state has a disposable ignored workspace and explicitly generated optional-
 - Harness repairs wait for pending deliveries before fixture rollback, observe real speech/clipboard effects and retain short-lived notices without counting focus as success.
 
 Full behavioral correctness for native services, hosting, billing, remote access and third-party integrations is not claimed. Those remain explicit Coming-soon boundaries.
+
+The final all-state sweep also caught a header-specific no-op: clicking the agent title with its settings already open simply reopened the same state. The header now truly toggles the settings panel and exposes `aria-expanded`. A focused replay of the entire agent-settings state passed **65 distinct controls / zero failures**; a complete final rerun is required after this correction.

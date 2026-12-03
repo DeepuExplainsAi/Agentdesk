@@ -796,7 +796,13 @@ export default function App() {
                 agent={agent()!}
                 conversationId={conversationId() || undefined}
                 title={channel()?.name}
-                onEdit={() => editAgent(agent())}
+                settingsOpen={panel() === 'Agent settings' && editor()?.id === agent()?.id}
+                onEdit={() => {
+                  if (panel() === 'Agent settings' && editor()?.id === agent()?.id) {
+                    setEditor(undefined);
+                    setPanel('');
+                  } else editAgent(agent());
+                }}
                 onPanel={(name) => {
                   if (name.startsWith('thread:')) setConversationId(name.slice(7));
                   else setPanel(name);

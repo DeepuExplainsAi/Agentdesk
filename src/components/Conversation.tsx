@@ -18,6 +18,7 @@ export default function Conversation(props: {
   conversationId?: string;
   title?: string;
   onEdit: () => void;
+  settingsOpen?: boolean;
   onPanel: (name: string) => void;
   onAgent: (id: string) => void;
 }) {
@@ -160,7 +161,7 @@ export default function Conversation(props: {
   return (
     <div class="conversation">
       <header class="conversation-header">
-        <button class="agent-title" onClick={props.onEdit}>
+        <button class="agent-title" aria-expanded={!!props.settingsOpen} onClick={props.onEdit}>
           <Avatar hue={props.agent.hue} shape={props.agent.shape} size="var(--size-37px)" />
           <span>
             <strong>
