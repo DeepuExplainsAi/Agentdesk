@@ -1,29 +1,26 @@
 # AgentDesk build progress
 
-## Active expanded Round 4 — 2026-12-03
+## Expanded Round 4 — completed validation, 2026-12-03
 
-Expanded reference prompt `0f5c0ee` is in progress; **the new DONE list is not yet satisfied**. No checkpoint stop is intended. Same fixed branch and open PR #1; no merge/new PR.
+Same branch `arena/cc634776-agentdesk` and open PR #1; no merge/new PR. Expanded reference prompt `0f5c0ee` completed for the documented registered web slice. **Final serial validation passed.** This is not exact pixel parity, full native/service functionality or production-security certification.
 
-- Layout runner/catalog implemented: 114 states × 3 sizes = **342 reachable combinations, zero findings** in the latest full run. Full-resolution evidence `artifacts/layout-audit/results.json`, methodology and manual review in `docs/LAYOUT-AUDIT.md`. Fixed settings identity/navigation, calendar/mobile layouts, long names, small targets, side-panel memories, marketplace cards and the offscreen More pages menu. All first-clean captures scanned on labeled overview sheets; suspect views also inspected full-size, then fixes recaptured.
-- `npm run check` now includes a production-build 54-combination layout smoke check; E2E includes the same matrix plus a synthetic detector regression test.
-- Click inventory/crawler implemented, with fixture rollback between independent actions and explicit selected/disabled/browser-effect semantics. First full run exercised **504 distinct enabled controls** and found 22 app/harness failures. Most have been repaired and replayed; final full rerun still pending. Do not treat the old 15-test result below as validation of this work.
-- Fresh `npm run check` reached **66/66 unit/integration tests, build/format and 54/54 smoke layout combinations / zero findings**. The enclosing tool timed out while the subprocess finished, so a clean-exit serial final run is still required. New four settings groups and click observer changes also require the new run.
-- Visual follow-ups committed per area: categorized Marketplace, varied workflow diagrams, Library/Threads/Usage hierarchy, account/credits/server scaffolding, richer local General, missing Notifications/Voice/Keyboard reference groups. Main ten compared again. Native/account actions remain honestly unavailable. Security follow-up found no additional high/medium scoped issue; dependency audits report zero vulnerabilities.
-- Final validation is now running **serially** (full layout, full check, all 19 E2E), avoiding the resource contention that caused an 8-second click-navigation timeout and expired-notice false failures in interrupted concurrent attempts. Notice observation now has a synthetic regression, and click targets keep real visibility/stability checks with a 20-second budget. `docs/CLICK-AUDIT.md` records boundaries and reproduction.
-- OpenRouter's externally verified environment-managed execution path remains unchanged; audits have no actual key and use optional demo fixtures only.
+- **354/354 layout combinations, zero findings**: 118 registered states at 1440×900, 1024×768 and 390×844. Personally reviewed all 354 fresh captures on 30 labeled overview sheets plus targeted full-resolution views. Evidence: `artifacts/layout-audit/results.json`; detector exclusions and manual-review details: `docs/LAYOUT-AUDIT.md`.
+- **`npm run check` passed** in the final serial sequence: 66 unit/integration tests across 15 files, TypeScript/Vite, Prettier and 54/54 smoke layout combinations / zero findings. E2E includes the smoke matrix and synthetic overlap/clip/coverage/target/escape, transient-notice and workflow-fixture lifecycle regressions.
+- Visual fixes committed by area: local General/navigation, calendar/mobile, long labels, minimum targets, Memories, marketplace, Library/Threads/Usage, workflow diagrams, billing/referrals/credits/server pricing, Notifications/Voice/Keyboard, and Instructions/Folders/Tables/Routines/Advanced agent panes. Full-size reference/core comparisons and honest structural estimates are in `docs/PARITY.md`; unsupported services remain unavailable. No fabricated account, money, mailbox, permissions or autonomous tool history.
+- Click crawler inventories all registered foreground states, deduplicates equivalent controls and requires actual DOM/storage/command/native-browser effects or honest notices. First diagnostic run exposed selected-state, visibility and harness issues. Follow-up workflow rollback now waits for **both deliveries and direct running workflows**, not delivery rows alone. Focused final replay: **86 enabled controls / zero failures**, including all 40 populated-workflow controls and current Usage shortcut. The first 118-state final sweep completed **558 enabled controls / 122 disabled / one failure**: the already-open agent header was a real no-op. Fixed it to toggle settings with `aria-expanded`; focused 65-control replay passed. Its enclosing suite passed the other **19 E2E**. The complete passing rerun is recorded below; focused evidence is not substituted for it.
+- `docs/SECURITY-REVIEW.md` covers SQL/traversal/subprocess/SSRF/secrets/CSRF/idempotency/rates/XSS, fixes/tests and explicit trust/unverified boundaries. No new scoped high/medium finding in the expanded re-review. Full and production dependency audits: zero vulnerabilities.
+- OpenRouter's externally verified environment-managed execution path is unchanged. `.env` remains ignored. Audit servers strip real credentials and use disposable optional-demo databases; no live sandbox test was attempted.
 
-### Live validation follow-up
+### Final acceptance record
 
-- The clean serial pass completed **342/0 full layout** and **54/0 smoke + 66 unit tests/build/format**. All 342 resulting captures were scanned again on 29 sheets; suspect pricing/settings/memory views were opened full-size. More source comparisons exposed generic Folders/Tables panes: replaced these with an explicitly ungranted folder-access layout and empty table modal, and registered all four remaining agent-editor branches. The next full matrix is **118 × 3 = 354**, not yet validated.
-- The full click sweep is still running against its original build. It found one genuinely unmarked current Usage shortcut (fixed in source) and a **test fixture** workflow race: direct model steps have no delivery row, so delivery-only rollback removed a still-running workflow. Rollback now waits for both deliveries and running workflows. Focused replay of all **40 populated-workflow controls passes, zero failures**. A synthetic regression was added; final all-state rerun still required.
-- Do not stop: complete the running inventory, repair any other failures, build final source and rerun full layout/check/all E2E. Full suite is now allowed 60 minutes for the click test rather than truncating a large inventory. No blanket retries or force-click suppression.
+- `npm run check`: **PASS**, 66/66 tests in 15 files, format/type/build and 54 smoke combinations with zero findings.
+- `npm run layout:audit`: **PASS**, 354/354 combinations, zero findings. All captures reviewed; after the final header toggle, 278 were pixel-identical to the reviewed set and all 76 changed captures were reviewed again.
+- `npm run test:e2e`: **20/20 PASS (26.2m)**. Full click inventory: **118 states, 558 distinct enabled controls, 122 disabled controls, zero failures**, no captured page/console/request errors. Final report `artifacts/click-audit/results.json`; 22.8-minute click test included in the full suite, not a substitute focused run.
+- `npm audit` and `npm audit --omit=dev`: **zero vulnerabilities**. Security findings/fixes and unverifiable scope remain in `docs/SECURITY-REVIEW.md`.
+- Current visual estimates are at least 75% structure for rated supported screens; unavailable/native/local-content-without-reference surfaces remain explicitly unrated Coming-soon shells. Historical low numbers are not promoted into false measurements. See the current acceptance index and per-area follow-ups in `docs/PARITY.md`.
+- All work remains on the fixed branch and existing PR #1. No merge or new PR. OpenRouter environment-managed execution is unchanged; no credential or live sandbox call was used.
 
-### Resume here (active work, not a stopping point)
-
-1. Finish the expanded interaction inventory and full passing rerun; add any newly exposed UI branches to layout coverage.
-2. Reopen full-size references for every sub-80 visual row, update captures/ledger honestly, commit per area. Do not inflate unsupported/unreferenced tab estimates.
-3. Re-review security controls, add regression tests for any high/medium finding; retain explicit unverified boundaries.
-4. Final full layout sweep, `npm run check`, all E2E, dependency audit and docs/PR update. Continue after each commit.
+The initial diagnostic full click pass had one dead header control (558/1); after the fix, the **complete** serial check/layout/20-E2E sequence was rerun successfully. Earlier interrupted/focused results are historical only.
 
 ---
 
