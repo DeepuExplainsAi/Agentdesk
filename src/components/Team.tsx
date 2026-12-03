@@ -12,8 +12,8 @@ export default function Team() {
   return (
     <div class="page-content team-page">
       <section class="team-intro">
-        <div class="team-original-avatars">
-          <For each={[0, 4, 8]}>
+        <div class="team-original-avatars" aria-hidden="true">
+          <For each={[4, 1, 8, 0, 3, 6, 10]}>
             {(shape, index) => (
               <Avatar shape={shape} hue={210 + index() * 38} size="var(--size-48px)" />
             )}

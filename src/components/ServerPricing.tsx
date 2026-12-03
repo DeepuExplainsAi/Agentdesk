@@ -109,9 +109,31 @@ export default function ServerPricing(props: { onClose: () => void }) {
             payment will be requested.
           </small>
         </div>
-        <button class="primary" disabled>
-          Create a server · Coming soon
-        </button>
+        <div class="pricing-checkout">
+          <div class="pricing-billing-fields">
+            <label>
+              Billing country
+              <select disabled aria-label="Billing country">
+                <option>Coming soon</option>
+              </select>
+            </label>
+            <label>
+              Tax ID (optional)
+              <input disabled aria-label="Tax ID" placeholder="Unavailable" />
+            </label>
+          </div>
+          <label class="pricing-consent">
+            <input type="checkbox" disabled />
+            Purchasing terms and billing services are coming soon.
+          </label>
+          <label class="pricing-consent">
+            <input type="checkbox" disabled />
+            No subscription, hosted server or license will be created.
+          </label>
+          <button class="primary" disabled>
+            Create a server · Coming soon
+          </button>
+        </div>
       </footer>
     </section>
   );

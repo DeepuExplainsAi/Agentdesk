@@ -2237,3 +2237,24 @@ kbd {
 :root {
   --audit-24: minmax(0, 1fr);
 }
+
+:root {
+  --audit-25: 1px solid var(--color-34638e);
+  --audit-26: linear-gradient(135deg, hsl(199 88% 58%), hsl(215 81% 40%));
+  --audit-27: 0 0 18px hsl(210 60% 25%);
+  --audit-28: linear-gradient(135deg, hsl(222 83% 67%), hsl(238 73% 49%));
+  --audit-29: linear-gradient(135deg, hsl(260 83% 70%), hsl(277 72% 45%));
+  --audit-30: linear-gradient(135deg, hsl(278 82% 66%), hsl(296 75% 40%));
+  --audit-31: linear-gradient(135deg, hsl(307 78% 64%), hsl(327 77% 39%));
+  --audit-32: linear-gradient(135deg, hsl(333 79% 63%), hsl(349 77% 42%));
+  --audit-33: 74px;
+  --audit-34: 12px 0 32px;
+  --audit-35: 4px 10px;
+  --audit-36: translateY(-10px);
+  --audit-37: radial-gradient(ellipse at top, var(--surface-control), var(--surface-canvas));
+  --audit-38: end;
+}
+
+:root {
+  --audit-39: 2px 0 0;
+}

@@ -78,9 +78,8 @@ export function InviteFriendsPreview() {
       <div class="referral-art">
         <Avatar shape={6} hue={280} size="var(--size-38px)" />
         <span>
-          Invite friends · Coming soon
-          <br />
-          Referral rewards are not connected
+          <small>Invite friends · Coming soon</small>
+          <small>Rewards · Not connected</small>
         </span>
       </div>
       <h3>Your link</h3>
