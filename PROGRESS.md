@@ -6,7 +6,7 @@ Web-first implementation in the prescribed order. Percentages describe the **web
 |---|---|---|---|
 | 1 | Core / SQLite / agents | Complete (web core) | 100% |
 | 4 | App shell | Complete (initial shell) | 90% |
-| 2 | Chat / queue | Pending | 0% |
+| 2 | Chat / queue | Complete (FIFO web slice) | 85% |
 | 3 | Provider runner | Pending | 0% |
 | 6 | Providers | Pending | 0% |
 | 7 | Channels / threads | Pending | 0% |
@@ -22,4 +22,6 @@ Phase 1 validation: 5 core tests pass; TypeScript passes; npm audit: 0 vulnerabi
 
 Phase 4 validation: production build passes; live preview on 5173. Visual reference unavailable.
 
-Next: phase 2 messaging and queue.
+Phase 2 validation: 9 tests pass; production build passes.
+
+Next: phase 3 process runner and demo seed.

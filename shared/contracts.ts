@@ -9,6 +9,12 @@ export const commandSchemas={
  'agent.update':z.object({id,...Object.fromEntries(Object.entries(agentFields).map(([k,v])=>[k,v.optional()]))}),
  'agent.delete':z.object({id}),
  'agent.duplicate':z.object({id}),
+ 'message.send':z.object({agentId:id,conversationId:id.optional(),clientMessageId:id,text,replyTo:id.optional(),sender:z.string().max(120).optional(),attachments:z.array(z.object({name:z.string().max(200),size:z.number().min(0).max(1000000),content:z.string().max(1400000)})).max(5).optional()}),
+ 'message.pin':z.object({id,pinned:z.boolean()}),
+ 'message.delete':z.object({id}),
+ 'queue.update':z.object({id,text:text.optional(),hold:z.boolean().optional(),queueOrder:z.number().finite().optional()}),
+ 'queue.delete':z.object({id}),
+ 'agent.interrupt':z.object({id,conversationId:id.optional()}),
 } as const;
 export type CommandName=keyof typeof commandSchemas;
 export type CommandInput<K extends CommandName>=z.input<(typeof commandSchemas)[K]>;
