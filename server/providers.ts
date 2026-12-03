@@ -12,7 +12,8 @@ export async function openAIStream(core:Core,secrets:Secrets,a:Agent,d:Delivery,
  const provider=core.require<Provider>('providers',a.provider);if(!provider.enabled)throw new Error('Provider is disabled');
  const history=core.snapshot().messages.filter(m=>m.conversationId===d.conversationId&&m.status==='complete'&&(m.role==='assistant'||m.id===d.id||m.createdAt<d.createdAt)).slice(-40);
  const memories=core.snapshot().memories.filter(m=>m.agentId===a.id&&m.always).map(m=>m.text).join('\n');
- const system=[a.instructions,memories?`Saved workspace context:\n${memories}`:''].filter(Boolean).join('\n\n');
+ const skills=core.snapshot().skills.filter(s=>s.enabled&&s.agentIds.includes(a.id)).map(s=>`Skill: ${s.name}\n${s.content}`).join('\n\n').slice(0,32000);
+ const system=[a.instructions,memories?`Saved workspace context:\n${memories}`:'',skills].filter(Boolean).join('\n\n');
  let response:Response;try{response=await fetch(provider.baseUrl+'/chat/completions',{method:'POST',headers:auth(secrets.get('provider-'+provider.id)),body:JSON.stringify({model:a.model,messages:[...(system?[{role:'system',content:system}]:[]),...history.map(m=>({role:m.role,content:m.text}))],stream:true}),signal:AbortSignal.any([signal,AbortSignal.timeout(120000)]),redirect:'error'});}catch{throw new Error('Provider could not be reached. Check endpoint and network access.');}
  if(!response.ok)throw new Error(`Provider returned HTTP ${response.status}. Check its key and model availability.`);
  if(!response.headers.get('content-type')?.includes('text/event-stream')){const data=await boundedJson(response);const text=data.choices?.[0]?.message?.content;if(typeof text!=='string')throw new Error('Invalid provider response');delta(text);return;}

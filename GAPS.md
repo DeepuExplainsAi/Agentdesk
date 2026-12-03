@@ -8,3 +8,8 @@ Every unavailable integration is labeled “Coming soon” in the UI. This file 
 - Queue | steer-while-busy | FIFO queue is implemented; native provider turn/steer is deferred. No steer success is simulated.
 - Provider manager | verified runtime downloads, OAuth/device sign-in, account pools, backup failover | coming soon; only fixed demo process and configured OpenAI-compatible HTTP endpoints execute.
 - Attachments | model image/file ingestion | attachments persist and download in chat; compatible provider currently sends text history only.
+- Channels | model-based routing, @everyone fan-out, summaries and external messaging | lead/first named-member routing and explicit handoffs work; advanced orchestration is coming soon.
+- Memories | automatic relevance retrieval and learning | only “Always used” memories are sent to compatible models; reference-only memories remain stored, not automatically retrieved.
+- Skills | immutable ZIP bundles/catalog receipts | local text revisions and dual-folder copies/locks work; ZIP bundle import and marketplace remote updates are coming soon.
+- Vault | password-manager connectors, secure browser fill, per-agent secret grants | encrypted CRUD only; no reveal or model-access command is exposed.
+- MCP servers | host-global transport/OAuth and approval execution | Coming soon; no arbitrary command execution is exposed.
