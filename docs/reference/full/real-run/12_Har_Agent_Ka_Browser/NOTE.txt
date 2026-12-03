@@ -1,0 +1,13 @@
+12 Har Agent Ka Browser
+
+01_Reviewer-ka-apna-browser.png
+  Reviewer ka apna browser: Reviewer ki chat mein Browser panel khola. Yahan sirf uska apna Google tab hai, Writer ke Instagram ya news wale tabs nahi.
+
+02_Reviewer-ne-apne-browser-mein-Wikipedia-khola.png
+  Reviewer ne apne browser mein Wikipedia khola: Reviewer ko kaha "en.wikipedia.org kholo, aaj ka featured article batao". Uske panel mein Wikipedia khula, Writer ke browser ko chhua bhi nahi.
+
+03_Reviewer-ka-jawab.png
+  Reviewer ka jawab: Jawab: "Today's featured article: Forever & Always". Pehli do koshish free model ke "Too many requests" (busy) se ruk gayi thi, isliye teesri baar hum ne Reviewer ko sasta paid model diya.
+
+04_Bade-browser-mein-sabke-tabs.png
+  Bade browser mein sabke tabs: Bade browser view mein upar sabhi tabs ek line mein dikhte hain. Har tab par us agent ka chhota icon hota hai: laal = Writer, hara = Reviewer. Is tarah pata chalta hai kaunsa tab kis agent ka hai.
