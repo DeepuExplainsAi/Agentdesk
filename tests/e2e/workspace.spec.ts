@@ -86,7 +86,10 @@ test('queue hold and edit, stop and pin a message', async ({ page, request }) =>
   await page.locator('.message.assistant.complete').first().hover();
   await page.getByRole('button', { name: 'Pin message', exact: true }).first().click();
   await page.getByRole('button', { name: 'Pinned messages', exact: true }).click();
-  await expect(page.locator('.message')).toHaveCount(1);
+  await expect(
+    page.getByRole('region', { name: 'Pinned messages', exact: true }).locator('.pin-entry'),
+  ).toHaveCount(1);
+  await expect(page.locator('.message').first()).toBeVisible();
 });
 test('channel creation and isolated thread navigation', async ({ page, request }) => {
   const other = await api(request, 'agent.create', { name: 'Atlas', title: 'Research' });
