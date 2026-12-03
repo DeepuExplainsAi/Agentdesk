@@ -51,6 +51,7 @@ export default function App() {
   const [editor, setEditor] = createSignal<Agent | null | undefined>();
   const [menu, setMenu] = createSignal('');
   const [settings, setSettings] = createSignal(false);
+  const [folderPreview, setFolderPreview] = createSignal(false);
   const [compactSidebar, setCompactSidebar] = createSignal(false);
   const [sidebar, setSidebar] = createSignal(window.innerWidth > 700);
   const [panel, setPanel] = createSignal('');
@@ -393,7 +394,12 @@ export default function App() {
                   <Icon name="bot" size={16} />
                   New agent<kbd>⇧⌘A</kbd>
                 </button>
-                <button onClick={() => notify('Coming soon · Folder creation and manual sorting.')}>
+                <button
+                  onClick={() => {
+                    setFolderPreview(true);
+                    setMenu('');
+                  }}
+                >
                   <Icon name="folder" size={16} />
                   New folder
                 </button>
@@ -458,6 +464,24 @@ export default function App() {
             <button classList={{ active: tab() === 'Unread' }} onClick={() => setTab('Unread')}>
               Unread <span>{snapshot()?.agents.filter((a) => a.unread).length || 0}</span>
             </button>
+            <IconButton
+              icon="sliders"
+              label="Edit sidebar tabs"
+              onClick={() => setMenu(menu() === 'tabs' ? '' : 'tabs')}
+            />
+            <Show when={menu() === 'tabs'}>
+              <div class="dropdown tabs-menu">
+                <button
+                  onClick={() => {
+                    notify('Coming soon · Custom sidebar tabs. Unread remains available.');
+                    setMenu('');
+                  }}
+                >
+                  <Icon name="check" size={14} />
+                  Unread · Coming soon
+                </button>
+              </div>
+            </Show>
           </div>
           <Show when={compactSidebar()}>
             <button
@@ -629,9 +653,23 @@ export default function App() {
             <Show when={!agents().length}>
               <div class="sidebar-empty">
                 <Icon name="chat" size={24} />
-                <p>{search() ? 'No chats found' : 'Good work starts with a teammate.'}</p>
-                <button onClick={() => setEditor(null)}>
-                  {search() ? 'Create an agent instead' : 'Create your first agent'}
+                <p>
+                  {search() || tab() === 'Unread' || filter() !== 'All chats'
+                    ? 'No chats match these filters'
+                    : 'Good work starts with a teammate.'}
+                </p>
+                <button
+                  onClick={() => {
+                    if (search() || tab() === 'Unread' || filter() !== 'All chats') {
+                      setSearch('');
+                      setFilter('All chats');
+                      setTab('All');
+                    } else setEditor(null);
+                  }}
+                >
+                  {search() || tab() === 'Unread' || filter() !== 'All chats'
+                    ? 'Clear filters'
+                    : 'Create your first agent'}
                   <Icon name="arrow" size={13} />
                 </button>
               </div>
@@ -767,6 +805,26 @@ export default function App() {
           <span class="status-dot" />
         </div>
       </aside>
+      <Show when={folderPreview()}>
+        <Modal title="New folder" onClose={() => setFolderPreview(false)}>
+          <label class="field">
+            Folder name
+            <input aria-label="Folder name" placeholder="Folder name" disabled />
+          </label>
+          <p>
+            Coming soon · Folder creation, moving chats and manual ordering are not implemented.
+            Nothing will be saved.
+          </p>
+          <footer class="modal-footer">
+            <button class="subtle" onClick={() => setFolderPreview(false)}>
+              Close
+            </button>
+            <button class="primary" disabled>
+              Create folder · Coming soon
+            </button>
+          </footer>
+        </Modal>
+      </Show>
       <Show when={channelEditor()}>
         <ChannelEditor onClose={() => setChannelEditor(false)} onCreated={openChannel} />
       </Show>

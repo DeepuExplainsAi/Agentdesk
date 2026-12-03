@@ -5,6 +5,7 @@ import Avatar from './Avatar';
 import Icon from './Icon';
 export function ChannelEditor(props: { onClose: () => void; onCreated: (id: string) => void }) {
   const [name, setName] = createSignal('');
+  const [query, setQuery] = createSignal('');
   const [purpose, setPurpose] = createSignal('');
   const [ids, setIds] = createSignal<string[]>([]);
   const [lead, setLead] = createSignal('');
@@ -49,9 +50,22 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
             onInput={(e) => setPurpose(e.currentTarget.value)}
           />
         </Field>
-        <Field label="Teammates">
+        <Field label="Add agents">
+          <label class="page-search">
+            <Icon name="search" size={16} />
+            <input
+              aria-label="Search channel agents"
+              placeholder="Search agents"
+              value={query()}
+              onInput={(e) => setQuery(e.currentTarget.value)}
+            />
+          </label>
           <div class="member-picker">
-            <For each={snapshot()?.agents}>
+            <For
+              each={snapshot()?.agents.filter((a) =>
+                `${a.name} ${a.title}`.toLowerCase().includes(query().toLowerCase()),
+              )}
+            >
               {(a) => (
                 <label>
                   <input
@@ -65,7 +79,7 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
                       if (!next.includes(lead())) setLead(next[0] || '');
                     }}
                   />
-                  <Avatar hue={a.hue} shape={a.shape} size={30} />
+                  <Avatar hue={a.hue} shape={a.shape} size={22} />
                   <span>
                     {a.name}
                     <small>{a.title}</small>

@@ -68,6 +68,35 @@ try {
         await page.getByRole('button', { name: 'Expand sidebar search', exact: true }).click();
         await shot('expanded-sidebar');
         break;
+      case 'sidebar':
+        await page.getByRole('button', { name: 'New chat', exact: true }).click();
+        await shot('new');
+        await page.getByRole('button', { name: 'New folder', exact: true }).click();
+        await shot('folder-unavailable');
+        await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
+        await page.getByRole('button', { name: 'New chat', exact: true }).click();
+        await page.getByRole('button', { name: 'New channel', exact: true }).click();
+        await shot('channel');
+        await page
+          .getByRole('textbox', { name: 'Search channel agents', exact: true })
+          .fill(agent.name);
+        await shot('channel-search');
+        await page.keyboard.press('Escape');
+        await page.getByRole('button', { name: 'Sidebar filters', exact: true }).click();
+        await shot('filters');
+        await page.getByRole('button', { name: 'Sidebar filters', exact: true }).click();
+        await page.getByRole('button', { name: 'Edit sidebar tabs', exact: true }).click();
+        await shot('edit-tabs');
+        await page.getByRole('button', { name: 'Edit sidebar tabs', exact: true }).click();
+        await page.locator('.agent-hit').filter({ hasText: agent.name }).click({ button: 'right' });
+        await shot('context');
+        await page.locator('.agent-hit').filter({ hasText: agent.name }).click();
+        await page
+          .locator('.sidebar-tabs')
+          .getByRole('button', { name: /Unread/ })
+          .click();
+        await shot('unread');
+        break;
       case 'left-rail':
         await page.getByRole('button', { name: 'More pages', exact: true }).click();
         await shot('more');
