@@ -139,6 +139,9 @@ export function Credits() {
         </header>
         <strong>Choose credits for your workspace</strong>
         <p>Pricing preview only · No payment service is connected</p>
+        <output class="credit-preview-value">
+          Preview level {amount()} <small>Not a price or credit balance</small>
+        </output>
         <input
           aria-label="Credit amount preview"
           type="range"
@@ -165,11 +168,13 @@ export function Credits() {
         >
           {(name, index) => (
             <section class={'credit-package credit-package-' + index()}>
-              <div class="package-art" aria-hidden="true">
-                ✦<i>✧</i>
+              <div class="package-cover">
+                <h2>{name}</h2>
+                <div class="package-art" aria-hidden="true">
+                  ✦<i>✧</i>
+                </div>
+                <p>Coming soon · Details unavailable</p>
               </div>
-              <h2>{name}</h2>
-              <p>Coming soon · Package details unavailable</p>
               <ul>
                 <li>Model access requires connected providers</li>
                 <li>No price or credit balance is inferred</li>

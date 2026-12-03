@@ -321,7 +321,9 @@ export default function Settings(props: {
                   <div class="setting-row">
                     <span>
                       <strong>Signal server</strong>
-                      <small>Remote connections · Coming soon</small>
+                      <small>
+                        Members connect through a Signal server. Remote connections are Coming soon.
+                      </small>
                     </span>
                     <button class="subtle small" onClick={soon}>
                       Automatic
@@ -333,7 +335,10 @@ export default function Settings(props: {
                   <div class="setting-row">
                     <span>
                       <strong>Load remote content in chats</strong>
-                      <small>Coming soon · Remote-content control.</small>
+                      <small>
+                        Pictures and other remote content require native controls. Coming soon ·
+                        Nothing is loaded automatically.
+                      </small>
                     </span>
                     <Toggle label="Load remote content" value={false} disabled onChange={soon} />
                   </div>
@@ -343,7 +348,10 @@ export default function Settings(props: {
                   <div class="setting-row">
                     <span>
                       <strong>Change the server key</strong>
-                      <small>Coming soon · Device pairing is not enabled.</small>
+                      <small>
+                        A new identity key for this server. Coming soon · Device pairing and key
+                        rotation are not enabled.
+                      </small>
                     </span>
                     <button class="subtle small" onClick={soon}>
                       Change key

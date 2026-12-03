@@ -672,3 +672,184 @@ body .workflow-stage .node-port {
   fill: var(--color-19334d);
   stroke: var(--color-34638e);
 }
+/* Account/server reference hierarchy, without fictional balances or checkout. */
+.credit-preview-value {
+  display: var(--r4-7);
+  font-size: var(--size-24px);
+  margin-top: var(--size-20px);
+  color: var(--text-primary);
+}
+.credit-preview-value small {
+  font-size: var(--size-12px);
+  margin-left: var(--size-12px);
+  color: var(--text-muted);
+}
+.credit-package {
+  background: var(--design-2);
+  color: var(--text-primary);
+  padding: var(--size-zero);
+  overflow: var(--audit-16);
+  min-height: var(--size-zero);
+}
+.credit-package .package-cover {
+  position: var(--r4-36);
+  min-height: var(--size-190px);
+  padding: var(--size-16px);
+  border: var(--audit-25);
+  border-radius: var(--size-16px);
+  background: var(--audit-26);
+  box-shadow: var(--audit-27);
+  overflow: var(--r4-3);
+}
+.credit-package-1 .package-cover {
+  background: var(--audit-28);
+}
+.credit-package-2 .package-cover {
+  background: var(--audit-29);
+}
+.credit-package-3 .package-cover {
+  background: var(--audit-30);
+}
+.credit-package-4 .package-cover {
+  background: var(--audit-31);
+}
+.credit-package-5 .package-cover {
+  background: var(--audit-32);
+}
+.credit-package .package-cover h2 {
+  font-size: var(--size-16px);
+  color: var(--color-fff);
+  position: var(--r4-36);
+  z-index: var(--design-523);
+}
+.credit-package .package-cover p {
+  position: var(--r4-43);
+  bottom: var(--size-12px);
+  left: var(--size-12px);
+  right: var(--size-12px);
+  padding: var(--size-10px);
+  border-radius: var(--size-8px);
+  background: var(--color-202020);
+  color: var(--color-fff);
+  margin: var(--size-zero);
+}
+.credit-package .package-art {
+  position: var(--r4-36);
+  top: var(--design-21);
+  right: var(--design-21);
+  text-align: var(--r4-4);
+  font-size: var(--audit-33);
+  color: var(--color-fff);
+  opacity: var(--design-523);
+  line-height: var(--design-523);
+  transform: var(--design-2);
+  margin: var(--audit-34);
+}
+.credit-package .package-art i {
+  font-size: var(--size-30px);
+  position: var(--r4-43);
+  top: var(--size-4px);
+}
+.credit-package ul {
+  margin: var(--design-296);
+  color: var(--text-muted);
+  line-height: var(--design-44);
+}
+.credit-package > button {
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border: var(--audit-11);
+  border-radius: var(--size-24px);
+}
+.referral-art > span {
+  display: var(--playground-7);
+  flex-direction: var(--design-564);
+  gap: var(--size-6px);
+}
+.referral-art small {
+  display: var(--r4-7);
+  border-radius: var(--size-16px);
+  padding: var(--audit-35);
+  background: var(--accent-primary);
+  color: var(--color-fff);
+  font-size: var(--size-11px);
+}
+.team-original-avatars {
+  gap: var(--size-12px);
+}
+.team-original-avatars > .avatar:nth-child(2n) {
+  transform: var(--audit-36);
+}
+.team-plan-card {
+  background: var(--audit-37);
+  min-height: var(--size-200px);
+}
+.server-pricing-page > footer {
+  display: var(--r4-13);
+  grid-template-columns: var(--design-14);
+  align-items: var(--audit-38);
+  gap: var(--size-24px);
+}
+.pricing-checkout {
+  display: var(--playground-7);
+  flex-direction: var(--design-564);
+  gap: var(--size-12px);
+}
+.pricing-billing-fields {
+  display: var(--r4-13);
+  grid-template-columns: var(--design-14);
+  gap: var(--size-12px);
+  font-size: var(--size-12px);
+  color: var(--text-muted);
+}
+.pricing-billing-fields label {
+  display: var(--playground-7);
+  flex-direction: var(--design-564);
+  gap: var(--size-8px);
+  min-width: var(--size-zero);
+}
+.pricing-billing-fields input,
+.pricing-billing-fields select {
+  width: var(--size-100pct);
+  min-width: var(--size-zero);
+}
+.pricing-consent {
+  display: var(--playground-7);
+  align-items: var(--audit-15);
+  gap: var(--size-10px);
+  font-size: var(--size-12px);
+  color: var(--text-muted);
+  line-height: var(--design-455);
+}
+.pricing-consent input {
+  flex-shrink: var(--size-zero);
+}
+@media (max-width: 700px) {
+  .credit-preview-value small {
+    display: var(--r4-7);
+    margin-left: var(--size-zero);
+    margin-top: var(--size-6px);
+  }
+  .team-original-avatars {
+    gap: var(--size-zero);
+  }
+  .team-original-avatars > .avatar {
+    flex-shrink: var(--design-523);
+  }
+  .server-pricing-page > footer {
+    grid-template-columns: var(--design-132);
+  }
+  .pricing-billing-fields {
+    grid-template-columns: var(--design-132);
+  }
+}
+.pricing-consent input {
+  width: var(--size-16px);
+  height: var(--size-16px);
+  min-height: var(--size-16px);
+  padding: var(--size-zero);
+  margin: var(--audit-39);
+}
+.pricing-checkout {
+  min-width: var(--size-zero);
+}
