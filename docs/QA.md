@@ -1,6 +1,10 @@
 # Final QA — 2026-12-03
 
-## Latest Round 4 validation result
+## Expanded Round 4 validation — running
+
+The 114-state layout registry, full click inventory, native/account visual follow-ups and added detector/notice regressions postdate the historical 15-test result below. A final serial sequence is running: full layout → `npm run check` → all E2E. Do not treat an interrupted/focused click report as acceptance. See [layout methodology](LAYOUT-AUDIT.md), [click methodology](CLICK-AUDIT.md) and [security review](SECURITY-REVIEW.md). Final counts will replace this running note after completion.
+
+## Historical initial Round 4 validation result
 
 **66/66 unit/integration tests in 15 files, 15/15 production-browser E2E tests (2.1m), TypeScript/Vite build and full Prettier check pass. `npm audit`: 0 vulnerabilities.** No live provider request was made. The user confirms OpenRouter real replies outside this sandbox; its environment-managed execution branch still uses the existing native fetch path.
 

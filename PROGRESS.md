@@ -7,8 +7,16 @@ Expanded reference prompt `0f5c0ee` is in progress; **the new DONE list is not y
 - Layout runner/catalog implemented: 114 states × 3 sizes = **342 reachable combinations, zero findings** in the latest full run. Full-resolution evidence `artifacts/layout-audit/results.json`, methodology and manual review in `docs/LAYOUT-AUDIT.md`. Fixed settings identity/navigation, calendar/mobile layouts, long names, small targets, side-panel memories, marketplace cards and the offscreen More pages menu. All first-clean captures scanned on labeled overview sheets; suspect views also inspected full-size, then fixes recaptured.
 - `npm run check` now includes a production-build 54-combination layout smoke check; E2E includes the same matrix plus a synthetic detector regression test.
 - Click inventory/crawler implemented, with fixture rollback between independent actions and explicit selected/disabled/browser-effect semantics. First full run exercised **504 distinct enabled controls** and found 22 app/harness failures. Most have been repaired and replayed; final full rerun still pending. Do not treat the old 15-test result below as validation of this work.
-- Existing 66 unit/integration tests pass after the layout and first interaction repairs. Fresh complete check/E2E and updated security/parity review remain required.
+- Fresh `npm run check` reached **66/66 unit/integration tests, build/format and 54/54 smoke layout combinations / zero findings**. The enclosing tool timed out while the subprocess finished, so a clean-exit serial final run is still required. New four settings groups and click observer changes also require the new run.
+- Visual follow-ups committed per area: categorized Marketplace, varied workflow diagrams, Library/Threads/Usage hierarchy, account/credits/server scaffolding, richer local General, missing Notifications/Voice/Keyboard reference groups. Main ten compared again. Native/account actions remain honestly unavailable. Security follow-up found no additional high/medium scoped issue; dependency audits report zero vulnerabilities.
+- Final validation is now running **serially** (full layout, full check, all 19 E2E), avoiding the resource contention that caused an 8-second click-navigation timeout and expired-notice false failures in interrupted concurrent attempts. Notice observation now has a synthetic regression, and click targets keep real visibility/stability checks with a 20-second budget. `docs/CLICK-AUDIT.md` records boundaries and reproduction.
 - OpenRouter's externally verified environment-managed execution path remains unchanged; audits have no actual key and use optional demo fixtures only.
+
+### Live validation follow-up
+
+- The clean serial pass completed **342/0 full layout** and **54/0 smoke + 66 unit tests/build/format**. All 342 resulting captures were scanned again on 29 sheets; suspect pricing/settings/memory views were opened full-size. More source comparisons exposed generic Folders/Tables panes: replaced these with an explicitly ungranted folder-access layout and empty table modal, and registered all four remaining agent-editor branches. The next full matrix is **118 × 3 = 354**, not yet validated.
+- The full click sweep is still running against its original build. It found one genuinely unmarked current Usage shortcut (fixed in source) and a **test fixture** workflow race: direct model steps have no delivery row, so delivery-only rollback removed a still-running workflow. Rollback now waits for both deliveries and running workflows. Focused replay of all **40 populated-workflow controls passes, zero failures**. A synthetic regression was added; final all-state rerun still required.
+- Do not stop: complete the running inventory, repair any other failures, build final source and rerun full layout/check/all E2E. Full suite is now allowed 60 minutes for the click test rather than truncating a large inventory. No blanket retries or force-click suppression.
 
 ### Resume here (active work, not a stopping point)
 
@@ -31,7 +39,7 @@ Expanded reference prompt `0f5c0ee` is in progress; **the new DONE list is not y
 - **32 Round 4 captures**, including rendered malicious-provider-text security evidence; manifest `artifacts/parity-round4/captures.json`. Final sources were recaptured after the initial stale/overlapping popover capture and hidden-dock selector failure; these were capture/UI issues, not silently accepted evidence. Earlier capture sets remain historical evidence.
 - **OpenRouter:** user confirms real replies outside this sandbox. Environment-managed native-fetch behavior is retained; only custom endpoints select the new SSRF transport. Sandbox tests use fixtures, not a real credential. `.env` remains ignored; no actual key was read, printed, copied or used in a live test.
 
-### Current Round 4 per-screen estimates
+### Historical initial Round 4 per-screen estimates
 
 Manual structural estimates, not pixel-diff scores or backend-completeness percentages. These supersede the matching historical rows below. Reference content and actual optional-demo state differ deliberately; original AgentDesk branding/avatars and removal of the prohibited extension promo remain intentional.
 

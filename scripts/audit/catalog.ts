@@ -181,6 +181,10 @@ for (const name of [
   'Files',
   'Tables',
   'Routines',
+  'Usage',
+  'Apps',
+  'Permissions',
+  'Folders',
   'Advanced',
 ])
   add('agent-' + slug(name), async (c) => {
