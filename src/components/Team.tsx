@@ -3,10 +3,11 @@ import { snapshot, act, notify } from '../api';
 import Icon from './Icon';
 import { Badge, Modal, Field, Empty } from './UI';
 export default function Team() {
+  const [pricing, setPricing] = createSignal(false);
   const [tab, setTab] = createSignal('Members');
   const [invite, setInvite] = createSignal(false);
   return (
-    <div class="page-content">
+    <div class="page-content team-page">
       <div class="page-heading">
         <div>
           <div class="eyebrow">GOOD WORK IS A TEAM SPORT</div>
@@ -18,6 +19,60 @@ export default function Team() {
           Invite preview
         </button>
       </div>
+      <button class="subtle server-pricing-link" onClick={() => setPricing(true)}>
+        <Icon name="plus" size={15} />
+        Add a server · Coming soon
+      </button>
+      <Show when={pricing()}>
+        <Modal title="Add a server · Pricing preview" onClose={() => setPricing(false)}>
+          <p>
+            Coming soon · Hosted servers, license checkout and subscriptions are not connected. No
+            payment will be requested.
+          </p>
+          <div class="server-plan-grid">
+            <section>
+              <h3>Hosted server</h3>
+              <p>Run AgentDesk for your team.</p>
+              <For each={['Your computer', 'Starter', 'Standard', 'Pro']}>
+                {(name) => (
+                  <div>
+                    <strong>{name}</strong>
+                    <small>
+                      {name === 'Your computer'
+                        ? 'Available locally'
+                        : 'Coming soon · No plan available'}
+                    </small>
+                  </div>
+                )}
+              </For>
+            </section>
+            <section>
+              <h3>License</h3>
+              <p>Workplace plans</p>
+              <For each={['Personal use', 'Starter license', 'Team license']}>
+                {(name) => (
+                  <div>
+                    <strong>{name}</strong>
+                    <small>
+                      {name === 'Personal use'
+                        ? 'Local web build'
+                        : 'Coming soon · No purchase available'}
+                    </small>
+                  </div>
+                )}
+              </For>
+            </section>
+          </div>
+          <footer class="modal-footer">
+            <button class="subtle" onClick={() => setPricing(false)}>
+              Close preview
+            </button>
+            <button class="primary" disabled>
+              Create a server · Coming soon
+            </button>
+          </footer>
+        </Modal>
+      </Show>
       <div class="team-banner">
         <div class="team-avatar-group">
           <span>D</span>

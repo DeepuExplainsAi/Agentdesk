@@ -45,3 +45,8 @@ Every unavailable integration is labeled “Coming soon” in the UI. This file 
 - Round 2 chat/agents | Real `agent.message` deliveries are visible on both involved agents with delivery status and recipient navigation. Automatic reply-forwarding, provider-native tool orchestration, task checklist events, per-message persisted reactions and distributed approval/takeover are not implemented. Reactions and native voice entries explicitly say Coming soon. No fake task completion or waiting-for-reply records are seeded to resemble the reference.
 
 - Round 2 settings | Profile heatmap/counts/ranking reflect local persisted messages only, including optional demo records; token totals, provider/model insights, cost and account sharing are unavailable. Appearance remains dark-only; logo color, translucency, font/size controls, backdrop and per-agent/cross-device notification levels remain Coming soon. Native settings are preview-only, with disabled toggles and a visible capability label. Local permissions/audit-log tabs are explicit boundaries, not inferred remote administration.
+
+### Round 2 — Server / team
+
+- Server menu follows the reference grouping with local server, unavailable credit balance, settings and layout switch. Server settings now opens the local settings scope directly. Hiding the only server is Coming soon.
+- Add a server opens a labeled plan preview from Team; hosted servers, checkout, relay authentication, subscriptions, sleeping-server retry and protocol negotiation are Coming soon. No sample remote servers, invented version numbers, fake credit balance, copied prices or purchase submission are exposed. This remains a substantial visual/behavior mismatch from the populated hosted-server references.

@@ -1065,3 +1065,105 @@
     padding: 0 10px;
   }
 }
+.server-menu {
+  width: 264px;
+  left: 53px;
+  bottom: 12px;
+  border-radius: 17px;
+  padding: 6px;
+  background: #141414;
+}
+.server-menu > button {
+  font-size: 14px;
+  min-height: 34px;
+  gap: 10px;
+  padding: 7px 10px;
+}
+.server-menu > button > .server-square {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+.server-menu > button > svg:last-child:not(:first-child) {
+  margin-left: auto;
+}
+.server-credit-preview {
+  border-radius: 13px;
+  background: #222;
+  padding: 7px 10px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.server-credit-preview > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.server-credit-preview strong {
+  font-size: 12px;
+  font-weight: 400;
+  color: #aaa;
+}
+.server-credit-preview > button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  font-size: 14px;
+  margin-top: 8px;
+  padding: 8px 0 0;
+  border-top: 1px solid #333;
+}
+.server-credit-preview > button > span {
+  margin-left: auto;
+  color: #aaa;
+  font-size: 12px;
+}
+.team-page .page-heading h1 {
+  font-size: 32px;
+}
+.team-page .record-title strong {
+  font-size: 14px;
+}
+.team-page .record-title small,
+.team-page .notice {
+  font-size: 13px;
+}
+.server-pricing-link {
+  font-size: 14px;
+  gap: 8px;
+  display: flex;
+  margin-bottom: 20px;
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+.server-plan-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 20px;
+}
+.server-plan-grid section {
+  min-width: 0;
+}
+.server-plan-grid h3 {
+  font-size: 19px;
+}
+.server-plan-grid p {
+  font-size: 13px;
+  color: #aaa;
+}
+.server-plan-grid section > div {
+  border: 1px solid #333;
+  background: #242424;
+  padding: 14px;
+  border-radius: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: 8px 0;
+}
+.server-plan-grid small {
+  font-size: 12px;
+  color: #999;
+}

@@ -56,6 +56,7 @@ export default function App() {
   const [sidebar, setSidebar] = createSignal(window.innerWidth > 700);
   const [panel, setPanel] = createSignal('');
   const [more, setMore] = createSignal(false);
+  const [settingsLocal, setSettingsLocal] = createSignal(false);
   const [serverRail, setServerRail] = createSignal(false);
   const [started, setStarted] = createSignal(localStorage.getItem('agentdesk:started') === 'yes');
   const start = () => {
@@ -264,7 +265,10 @@ export default function App() {
             icon="settings"
             label="Settings"
             active={settings()}
-            onClick={() => setSettings(true)}
+            onClick={() => {
+              setSettingsLocal(false);
+              setSettings(true);
+            }}
           />
           <button
             class="profile-square"
@@ -306,9 +310,25 @@ export default function App() {
       </Show>
       <Show when={menu() === 'server'}>
         <div class="dropdown server-menu">
+          <div class="server-credit-preview">
+            <span>
+              Your credits <strong>Unavailable</strong>
+            </span>
+            <button
+              onClick={() => {
+                navigate('Credits');
+                setMenu('');
+              }}
+            >
+              <Icon name="sparkles" size={15} />
+              Buy credits<span>Preview</span>
+            </button>
+          </div>
           <span class="menu-label">Servers</span>
           <button onClick={() => setMenu('')}>
-            Local <Icon name="check" size={12} />
+            <Icon name="check" size={14} />
+            <span class="server-square orange" />
+            Local <Icon name="right" size={12} />
           </button>
           <button
             onClick={() => {
@@ -320,11 +340,19 @@ export default function App() {
           </button>
           <button
             onClick={() => {
+              setSettingsLocal(true);
               setSettings(true);
               setMenu('');
             }}
           >
+            <Icon name="monitor" size={15} />
             Server settings
+          </button>
+          <button
+            onClick={() => notify('Coming soon · Hiding the only local server is unavailable.')}
+          >
+            <Icon name="eye" size={15} />
+            Hide server · Coming soon
           </button>
           <button
             onClick={() => {
@@ -852,7 +880,11 @@ export default function App() {
         </Modal>
       </Show>
       <Show when={settings()}>
-        <Settings onClose={() => setSettings(false)} onPage={navigate} />
+        <Settings
+          initialLocal={settingsLocal()}
+          onClose={() => setSettings(false)}
+          onPage={navigate}
+        />
       </Show>
       <Show when={toast()}>
         <div class="toast" role="status">
