@@ -44,11 +44,15 @@ const localSections: { name: string; icon: IconName; group: string }[] = [
     group: 'Server',
   })),
 ];
-export default function Settings(props: { onClose: () => void; onPage: (page: any) => void }) {
+export default function Settings(props: {
+  onClose: () => void;
+  onPage: (page: any) => void;
+  initialLocal?: boolean;
+}) {
   let dialog!: HTMLElement;
   manageDialog(() => dialog, props.onClose);
   const [tab, setTab] = createSignal('General');
-  const [local, setLocal] = createSignal(false);
+  const [local, setLocal] = createSignal(props.initialLocal || false);
   const [query, setQuery] = createSignal('');
   const settings = () => snapshot()!.settings;
   const save = (value: Record<string, unknown>) => void act('settings.update', value);

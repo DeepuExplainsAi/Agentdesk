@@ -418,5 +418,35 @@
     "section": "settings",
     "screen": "local-experimental",
     "file": "artifacts/parity-round2/settings-local-experimental.png"
+  },
+  {
+    "section": "server",
+    "screen": "menu",
+    "file": "artifacts/parity-round2/server-menu.png"
+  },
+  {
+    "section": "server",
+    "screen": "local-settings",
+    "file": "artifacts/parity-round2/server-local-settings.png"
+  },
+  {
+    "section": "server",
+    "screen": "team",
+    "file": "artifacts/parity-round2/server-team.png"
+  },
+  {
+    "section": "server",
+    "screen": "pricing-unavailable",
+    "file": "artifacts/parity-round2/server-pricing-unavailable.png"
+  },
+  {
+    "section": "server",
+    "screen": "roles-unavailable",
+    "file": "artifacts/parity-round2/server-roles-unavailable.png"
+  },
+  {
+    "section": "server",
+    "screen": "remote-unavailable",
+    "file": "artifacts/parity-round2/server-remote-unavailable.png"
   }
 ]

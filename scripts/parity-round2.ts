@@ -68,6 +68,30 @@ try {
         await page.getByRole('button', { name: 'Expand sidebar search', exact: true }).click();
         await shot('expanded-sidebar');
         break;
+      case 'server':
+        await page.getByRole('button', { name: 'Workspace settings', exact: true }).click();
+        await shot('menu');
+        await page
+          .locator('.server-menu')
+          .getByRole('button', { name: 'Server settings', exact: true })
+          .click();
+        await page.getByRole('button', { name: 'Your settings', exact: true }).waitFor();
+        await shot('local-settings');
+        await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
+        await page.getByRole('button', { name: 'Workspace settings', exact: true }).click();
+        await page
+          .locator('.server-menu')
+          .getByRole('button', { name: 'Add a server', exact: true })
+          .click();
+        await shot('team');
+        await page.getByRole('button', { name: 'Add a server · Coming soon', exact: true }).click();
+        await shot('pricing-unavailable');
+        await page.getByRole('button', { name: 'Close preview', exact: true }).click();
+        await page.getByRole('button', { name: 'Roles & access', exact: true }).click();
+        await shot('roles-unavailable');
+        await page.getByRole('button', { name: 'Remote & mobile', exact: true }).click();
+        await shot('remote-unavailable');
+        break;
       case 'settings':
         await page.getByRole('button', { name: 'Settings', exact: true }).click();
         for (const name of [
