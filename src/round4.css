@@ -155,3 +155,265 @@
   height: var(--size-6px);
   background: var(--color-202020);
 }
+.crm-preview,
+.email-preview {
+  height: var(--size-100pct);
+  min-height: var(--size-zero);
+  background: var(--surface-canvas);
+}
+.crm-preview > header {
+  display: var(--playground-7);
+  align-items: var(--r4-4);
+  justify-content: var(--playground-8);
+  padding: var(--r4-20);
+  border-bottom: var(--r4-2);
+}
+.crm-actions {
+  display: var(--playground-7);
+  gap: var(--size-8px);
+}
+.crm-actions button {
+  display: var(--playground-7);
+  align-items: var(--r4-4);
+  gap: var(--size-8px);
+}
+.crm-toolbar {
+  display: var(--playground-7);
+  align-items: var(--r4-4);
+  gap: var(--size-16px);
+  padding: var(--r4-21);
+  font-size: var(--size-13px);
+  color: var(--text-muted);
+}
+.crm-toolbar button {
+  display: var(--playground-7);
+  align-items: var(--r4-4);
+  gap: var(--size-8px);
+}
+.crm-toolbar .spacer {
+  flex: var(--design-523);
+}
+.crm-empty {
+  text-align: var(--r4-4);
+  margin: var(--r4-22);
+  color: var(--text-muted);
+  font-size: var(--size-13px);
+}
+.crm-empty strong {
+  font-size: var(--size-14px);
+  color: var(--color-ddd);
+  font-weight: var(--design-42);
+}
+.email-preview {
+  display: var(--r4-13);
+  grid-template-columns: var(--r4-23);
+}
+.email-preview > nav {
+  border-right: var(--r4-16);
+  padding: var(--r4-24);
+  display: var(--playground-7);
+  flex-direction: var(--design-564);
+  gap: var(--size-4px);
+}
+.email-preview > nav > button {
+  display: var(--playground-7);
+  align-items: var(--r4-4);
+  gap: var(--size-12px);
+  min-height: var(--size-34px);
+  padding: var(--design-593);
+  text-align: var(--r4-25);
+  font-size: var(--size-14px);
+}
+.email-preview > nav > .primary {
+  margin-bottom: var(--size-8px);
+}
+.email-preview > nav .selected {
+  background: var(--color-252525);
+  border-radius: var(--size-8px);
+}
+.email-preview > nav small {
+  font-size: var(--size-12px);
+  color: var(--color-888);
+  padding: var(--design-310);
+}
+.email-list {
+  border-right: var(--r4-16);
+}
+.email-list > header,
+.email-reader > header {
+  height: var(--size-50px);
+  display: var(--playground-7);
+  align-items: var(--r4-4);
+  gap: var(--size-12px);
+  padding: var(--r4-20);
+  border-bottom: var(--r4-16);
+  font-size: var(--size-13px);
+}
+.email-list > header > strong,
+.email-reader > header > span {
+  flex: var(--design-523);
+}
+.email-list > p,
+.email-list > small {
+  display: var(--r4-7);
+  text-align: var(--r4-4);
+  color: var(--color-888);
+  font-size: var(--size-13px);
+  margin: var(--r4-26);
+}
+.email-list > small {
+  font-size: var(--size-12px);
+  margin: var(--design-415);
+}
+.email-reader {
+  display: var(--playground-7);
+  flex-direction: var(--design-564);
+  min-width: var(--size-zero);
+}
+.email-empty {
+  flex: var(--design-523);
+  display: var(--playground-7);
+  flex-direction: var(--design-564);
+  align-items: var(--r4-4);
+  justify-content: var(--r4-4);
+  gap: var(--size-8px);
+  color: var(--text-muted);
+  font-size: var(--size-14px);
+  text-align: var(--r4-4);
+  padding: var(--size-24px);
+}
+.email-empty small {
+  font-size: var(--size-12px);
+}
+.email-reader > footer {
+  margin: var(--size-16px);
+  border: var(--r4-27);
+  border-radius: var(--size-14px);
+  padding: var(--size-12px);
+  display: var(--playground-7);
+  flex-direction: var(--design-564);
+  align-items: var(--r4-28);
+}
+.email-reader textarea {
+  width: var(--size-100pct);
+  min-height: var(--size-110px);
+  border: var(--size-zero);
+  background: var(--design-489);
+  resize: var(--design-2);
+  font-size: var(--size-14px);
+}
+.email-reader footer button {
+  font-size: var(--size-13px);
+  padding: var(--r4-29);
+}
+.credits-preview {
+  padding: var(--size-24px);
+  max-width: var(--r4-30);
+  margin: var(--design-155);
+  height: var(--size-100pct);
+  overflow: var(--design-21);
+}
+.credit-slider {
+  border: var(--r4-6);
+  border-radius: var(--size-16px);
+  padding: var(--r4-31);
+  background: var(--color-202020);
+}
+.credit-slider > header,
+.credit-slider > footer {
+  display: var(--playground-7);
+  justify-content: var(--playground-8);
+  font-size: var(--size-12px);
+  color: var(--color-aaa);
+}
+.credit-slider > strong {
+  display: var(--r4-7);
+  font-size: var(--size-23px);
+  font-weight: var(--design-42);
+  margin: var(--r4-32);
+}
+.credit-slider > p {
+  font-size: var(--size-13px);
+  color: var(--text-muted);
+}
+.credit-slider > input {
+  width: var(--size-100pct);
+  margin: var(--r4-33);
+}
+.credit-packages {
+  display: var(--r4-13);
+  grid-template-columns: var(--r4-34);
+  gap: var(--size-18px);
+  margin: var(--design-347);
+}
+.credit-package {
+  border-radius: var(--size-16px);
+  padding: var(--size-18px);
+  color: var(--color-202020);
+  background: var(--r4-35);
+  position: var(--r4-36);
+  overflow: var(--r4-3);
+  min-height: var(--size-220px);
+}
+.credit-package-1 {
+  background: var(--r4-37);
+}
+.credit-package-2 {
+  background: var(--r4-38);
+}
+.credit-package-3 {
+  background: var(--r4-39);
+}
+.credit-package-4 {
+  background: var(--r4-40);
+}
+.credit-package-5 {
+  background: var(--r4-41);
+}
+.credit-package h2 {
+  font-size: var(--size-17px);
+  position: var(--r4-36);
+  margin: var(--design-274);
+}
+.credit-package p,
+.credit-package li {
+  font-size: var(--size-12px);
+  position: var(--r4-36);
+}
+.credit-package p {
+  margin: var(--r4-42);
+}
+.credit-package ul {
+  padding-left: var(--size-16px);
+}
+.credit-package > button {
+  background: var(--color-202020);
+  color: var(--color-fff);
+  border-radius: var(--size-9px);
+  min-height: var(--size-32px);
+  width: var(--size-100pct);
+  font-size: var(--size-13px);
+  margin-top: var(--size-8px);
+}
+.package-art {
+  position: var(--r4-43);
+  right: var(--size-12px);
+  top: var(--size-42px);
+  font-size: var(--size-58px);
+  opacity: var(--r4-44);
+  transform: var(--r4-45);
+}
+.package-art i {
+  font-size: var(--size-28px);
+}
+.credits-preview > .credits-options {
+  max-width: var(--design-2);
+}
+@media (max-width: 900px) {
+  .email-preview {
+    grid-template-columns: var(--r4-46);
+  }
+  .credit-packages {
+    grid-template-columns: var(--r4-47);
+  }
+}
