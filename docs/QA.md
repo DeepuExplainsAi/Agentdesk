@@ -1,5 +1,9 @@
 # Final QA — 2026-12-03
 
+## Latest Round 3 validation result
+
+**44/44 unit/integration tests in 14 files, 13/13 production-browser E2E tests (2.1m), TypeScript/Vite build and full Prettier check pass. `npm audit`: 0 vulnerabilities.** Round 3 per-flow results appear below; older counts are historical. No live OpenRouter test was attempted.
+
 ## Repeatable commands
 
 ```sh
