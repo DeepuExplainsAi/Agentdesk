@@ -1,11 +1,46 @@
-import { randomBytes,createCipheriv,createDecipheriv } from 'node:crypto';
-import { existsSync,readFileSync,writeFileSync,chmodSync } from 'node:fs';
+import { randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Store } from './db';
 export class Secrets {
- private key:Buffer;
- constructor(readonly store:Store){const path=join(store.dir,'secret-storage.key');if(!existsSync(path))writeFileSync(path,Buffer.concat([Buffer.from('adk1'),randomBytes(32)]),{mode:0o600,flag:'wx'});chmodSync(path,0o600);const bytes=readFileSync(path);if(bytes.length!==36||bytes.subarray(0,4).toString()!=='adk1')throw new Error('Secret key file is invalid');this.key=bytes.subarray(4);}
- set(id:string,value:string){if(Buffer.byteLength(value)>4*1024*1024)throw new Error('Secret is too large');const iv=randomBytes(12);const cipher=createCipheriv('aes-256-gcm',this.key,iv);cipher.setAAD(Buffer.from(id));const data=Buffer.concat([cipher.update(value,'utf8'),cipher.final()]);this.store.put('secrets',{id,iv:iv.toString('base64'),tag:cipher.getAuthTag().toString('base64'),data:data.toString('base64')});}
- get(id:string):string|undefined{const row=this.store.get<any>('secrets',id);if(!row)return;const cipher=createDecipheriv('aes-256-gcm',this.key,Buffer.from(row.iv,'base64'));cipher.setAAD(Buffer.from(id));cipher.setAuthTag(Buffer.from(row.tag,'base64'));return Buffer.concat([cipher.update(Buffer.from(row.data,'base64')),cipher.final()]).toString('utf8');}
- remove(id:string){this.store.remove('secrets',id);}
+  private key: Buffer;
+  constructor(readonly store: Store) {
+    const path = join(store.dir, 'secret-storage.key');
+    if (!existsSync(path))
+      writeFileSync(path, Buffer.concat([Buffer.from('adk1'), randomBytes(32)]), {
+        mode: 0o600,
+        flag: 'wx',
+      });
+    chmodSync(path, 0o600);
+    const bytes = readFileSync(path);
+    if (bytes.length !== 36 || bytes.subarray(0, 4).toString() !== 'adk1')
+      throw new Error('Secret key file is invalid');
+    this.key = bytes.subarray(4);
+  }
+  set(id: string, value: string) {
+    if (Buffer.byteLength(value) > 4 * 1024 * 1024) throw new Error('Secret is too large');
+    const iv = randomBytes(12);
+    const cipher = createCipheriv('aes-256-gcm', this.key, iv);
+    cipher.setAAD(Buffer.from(id));
+    const data = Buffer.concat([cipher.update(value, 'utf8'), cipher.final()]);
+    this.store.put('secrets', {
+      id,
+      iv: iv.toString('base64'),
+      tag: cipher.getAuthTag().toString('base64'),
+      data: data.toString('base64'),
+    });
+  }
+  get(id: string): string | undefined {
+    const row = this.store.get<any>('secrets', id);
+    if (!row) return;
+    const cipher = createDecipheriv('aes-256-gcm', this.key, Buffer.from(row.iv, 'base64'));
+    cipher.setAAD(Buffer.from(id));
+    cipher.setAuthTag(Buffer.from(row.tag, 'base64'));
+    return Buffer.concat([cipher.update(Buffer.from(row.data, 'base64')), cipher.final()]).toString(
+      'utf8',
+    );
+  }
+  remove(id: string) {
+    this.store.remove('secrets', id);
+  }
 }

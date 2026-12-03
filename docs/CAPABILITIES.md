@@ -1,0 +1,22 @@
+# Capability map
+
+All thirteen requested phases have an implemented web slice or a clearly labeled unavailable boundary. This is not a claim of full parity.
+
+| Area              | Working now                                                                                                                                    | Deferred boundary                                                                     |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Core and shell    | SQLite WAL, migrations, validated commands, agent create/edit/duplicate/delete, procedural avatars, filters/search, responsive navigation      | Native Tauri wrapper, desktop windows/tray, manual folder drag sorting                |
+| Chat and queues   | Streaming, persisted history, FIFO queues, hold/edit/reorder/delete, cancellation, pins, isolated threads, stored attachments                  | Live steer, model file/image ingestion, native provider controls                      |
+| Providers         | Offline subprocess, per-agent provider/model, custom compatible HTTP/SSE, encrypted API keys, model discovery                                  | Vendor OAuth, runtime installers, pools/failover, hosted accounts                     |
+| Channels          | Member/lead assignment, explicit named mention routing, archive/restore and handoff                                                            | Autonomous team loops, external messaging bridges, advanced routing                   |
+| Routines          | Once/daily/weekly/cron with IANA timezone, edit/enable/disable/run-now, deduplication                                                          | Background execution while server is stopped, external triggers                       |
+| Knowledge         | Memory CRUD/Undo, Always-used context, skill revisions, dual-folder copies and modified-file protection, encrypted vault CRUD                  | Automatic memory relevance, ZIP bundles, secure vault fill/model grants               |
+| CLI and MCP API   | Shared schema-driven dispatcher, CLI list/run/call/schema, stdio MCP tools                                                                     | Hosting arbitrary third-party MCP transports/tools or shell execution                 |
+| Browser           | Real Chromium screenshots, tabs, navigation, DOM refs, text/click/key input, takeover guard, per-agent ephemeral contexts                      | Native overlay/screencast, persistent cookies, record/teach, secure account browsing  |
+| Workflows         | Text DAG canvas, autosave/undo, drag/connect/pan/zoom, revisions/history/import/export, prompt/model/agent/condition/approval/output execution | Loops, groups, media ports, external triggers/posts, Computer Use                     |
+| Preferences       | Persisted profile, send shortcut, accent/bubbles, compact UI, sorting, browser notifications and optional system speech                        | Native dictation/local speech models, native startup/keep-awake, theme/language packs |
+| Marketplace       | Six original agent templates and six local skill templates; real idempotent install                                                            | Remote signed catalogs, OAuth apps and plugin installation                            |
+| Usage and billing | Actual delivery activity, turn-start provider attribution, secret-free content export; explicit zero-credit billing preview                    | Tokens/cost accounting, payments, real credits/subscriptions/invoices                 |
+| Team and remote   | Local owner display, read-only role/access reference, validated no-send invite preview, narrow-screen web UI                                   | Real multi-user auth/roles/invites, WebRTC/remote host, native mobile/extension       |
+| Experimental      | Honest Email/CRM empty states                                                                                                                  | Email/CRM integrations and records                                                    |
+
+Detailed per-element exclusions remain in [GAPS.md](../GAPS.md). Labels, cards or capability previews do not imply an integration is operational. No payments, invitation emails, device pairing credentials or external app connections are fabricated.

@@ -1,7 +1,695 @@
-import {createSignal,createMemo,For,Show} from 'solid-js';import type {Memory,Skill,VaultItem} from '../../shared/types';import {snapshot,act,notify} from '../api';import Icon from './Icon';import Avatar from './Avatar';import {Badge,Empty,Field,Modal,IconButton,Toggle} from './UI';
-export function Memories(){const [editor,setEditor]=createSignal<Memory|null|undefined>();const [query,setQuery]=createSignal('');const [agent,setAgent]=createSignal('');const [deleted,setDeleted]=createSignal<Memory>();const [clear,setClear]=createSignal(false);const memories=()=>snapshot()?.memories.filter(m=>(!agent()||m.agentId===agent())&&m.text.toLowerCase().includes(query().toLowerCase()))||[];return <div class="page-content"><div class="page-heading"><div><div class="eyebrow">THE LITTLE THINGS THAT MATTER</div><h1>A team that remembers.</h1><p>Your preferences, your context, your way of doing things. Never start from zero.</p></div><button class="primary" onClick={()=>snapshot()?.agents.length?setEditor(null):notify('Create an agent first.')}><Icon name="plus" size={14}/>Add memory</button></div><div class="knowledge-banner"><div class="knowledge-art">✧<span>✦</span></div><div><h3>A little context goes a long way.</h3><p>Save the things you want your teammates to know. Choose what they always keep in mind.</p></div><Badge>ON THIS COMPUTER</Badge></div><div class="list-toolbar"><label class="page-search"><Icon name="search" size={15}/><input placeholder="Search memories" value={query()} onInput={e=>setQuery(e.currentTarget.value)}/></label><select class="filter-select" aria-label="Filter memories by agent" value={agent()} onChange={e=>setAgent(e.currentTarget.value)}><option value="">All agents</option><For each={snapshot()?.agents}>{a=><option value={a.id}>{a.name}</option>}</For></select></div><Show when={memories().length} fallback={<Empty icon="sparkles" title="Good to know. Easy to remember." description="Add a useful detail about your work, your preferences, or the people you work with."/>}><For each={[true,false]}>{always=><Show when={memories().some(m=>m.always===always)}><div class="section-heading space"><h2>{always?'Always used':'Used when relevant'}</h2><Badge>{memories().filter(m=>m.always===always).length} memories</Badge></div><div class="memory-grid"><For each={memories().filter(m=>m.always===always)}>{m=>{const a=()=>snapshot()?.agents.find(a=>a.id===m.agentId);return <article class="memory-card"><div><Badge>{always?'Always in context':'Saved for reference'}</Badge><div><IconButton icon="edit" label="Edit memory" onClick={()=>setEditor(m)}/><IconButton icon="trash" label="Delete memory" onClick={async()=>{if(await act('memory.delete',{id:m.id}))setDeleted(m);}}/></div></div><p>{m.text}</p><footer><Avatar hue={a()?.hue} shape={a()?.shape} size={21}/><span>{a()?.name}</span><small>Added manually</small></footer></article>;}}</For></div></Show>}</For><Show when={agent()}><button class="danger text-button" style={{'margin-top':'25px'}} onClick={()=>setClear(true)}>Clear all memories for this agent</button></Show></Show><Show when={deleted()}><div class="inline-undo"><span>Memory deleted.</span><button onClick={async()=>{const m=deleted()!;await act('memory.save',{agentId:m.agentId,text:m.text,always:m.always});setDeleted(undefined);}}>Undo</button><IconButton icon="close" label="Dismiss undo" onClick={()=>setDeleted(undefined)}/></div></Show><Show when={editor()!==undefined}><MemoryForm memory={editor()||undefined} onClose={()=>setEditor(undefined)}/></Show><Show when={clear()}><Modal title="Clear these memories?" description="This removes every memory for the selected agent. Other agents are not affected." onClose={()=>setClear(false)}><footer class="modal-footer"><button class="subtle" onClick={()=>setClear(false)}>Keep memories</button><button class="danger-button" onClick={async()=>{await act('memory.clear',{agentId:agent()});setClear(false);}}>Clear memories</button></footer></Modal></Show></div>;}
-function MemoryForm(props:{memory?:Memory;onClose:()=>void}){const m=props.memory;const [text,setText]=createSignal(m?.text||'');const [agent,setAgent]=createSignal(m?.agentId||snapshot()?.agents[0]?.id||'');const [always,setAlways]=createSignal(m?.always??true);return <Modal title={m?'Edit memory':'Something worth remembering'} description="Keep it specific. A useful fact is better than a long story." onClose={props.onClose}><form onSubmit={async e=>{e.preventDefault();if(await act('memory.save',{id:m?.id,agentId:agent(),text:text(),always:always()}))props.onClose();}}><Field label="Remember this"><textarea required maxlength={4000} rows={4} placeholder="e.g. I prefer concise answers with a clear next step." value={text()} onInput={e=>setText(e.currentTarget.value)}/></Field><Field label="For this teammate"><select disabled={!!m} value={agent()} onChange={e=>setAgent(e.currentTarget.value)}><For each={snapshot()?.agents}>{a=><option value={a.id}>{a.name}</option>}</For></select></Field><div class="setting-row"><span><strong>Use in every chat</strong><small>Always included in connected model context.</small></span><Toggle label="Use in every chat" value={always()} onChange={setAlways}/></div><Show when={!always()}><div class="notice">Saved for reference. Automatic relevance retrieval is coming soon; this memory is not sent automatically.</div></Show><footer class="modal-footer"><button class="subtle" type="button" onClick={props.onClose}>Cancel</button><button class="primary">Save memory</button></footer></form></Modal>;}
-export function Library(){const [editor,setEditor]=createSignal<Skill|null|undefined>();const [tab,setTab]=createSignal('Skills');const [query,setQuery]=createSignal('');const skills=()=>snapshot()?.skills.filter(s=>`${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()))||[];return <div class="page-content"><div class="page-heading"><div><div class="eyebrow">A LITTLE KNOW-HOW GOES A LONG WAY</div><h1>Built to be resourceful.</h1><p>A shared home for the skills and files that make your team, your team.</p></div><button class="primary" onClick={()=>setEditor(null)}><Icon name="plus" size={14}/>Create skill</button></div><div class="list-toolbar"><div class="segment"><For each={['Skills','Files','MCP servers']}>{v=><button classList={{active:tab()===v}} onClick={()=>setTab(v)}>{v}</button>}</For></div><label class="page-search"><Icon name="search" size={14}/><input placeholder="Search your library" value={query()} onInput={e=>setQuery(e.currentTarget.value)}/></label></div><Show when={tab()==='Skills'}><Show when={skills().length} fallback={<Empty icon="library" title="A little expertise, on hand." description="Create a reusable skill and share it with your agents. Each revision stays safely in your local library."><button class="subtle" onClick={()=>setEditor(null)}>Create your first skill<Icon name="plus" size={14}/></button></Empty>}><div class="skill-grid"><For each={skills()}>{s=><div class="skill-card"><header><span class="list-icon"><Icon name="file" size={19}/></span><Badge>LOCAL · v{s.revision}</Badge><Toggle label={`Enable ${s.name}`} value={s.enabled} onChange={enabled=>void act('skill.save',{...s,enabled})}/></header><h3>{s.name}</h3><p>{s.description}</p><footer><span>{s.agentIds.length} agent{s.agentIds.length===1?'':'s'}</span><button onClick={()=>setEditor(s)}>Edit skill<Icon name="arrow" size={12}/></button></footer></div>}</For></div></Show></Show><Show when={tab()==='Files'}><div class="record-list"><For each={snapshot()?.messages.flatMap(m=>m.attachments||[]).filter(a=>a.name.toLowerCase().includes(query().toLowerCase()))}>{a=><div><span class="list-icon"><Icon name="file" size={18}/></span><span class="record-title"><strong>{a.name}</strong><small>{Math.ceil(a.size/1024)} KB · Chat attachment</small></span><a class="subtle small" href={a.content} download={a.name}>Download<Icon name="download" size={12}/></a></div>}</For></div><Show when={!snapshot()?.messages.some(m=>m.attachments?.length)}><Empty icon="folder" title="A space for your shared files" description="Files attached to conversations will appear here. Add a file from any agent’s composer."/></Show></Show><Show when={tab()==='MCP servers'}><Empty icon="link" title="More ways to connect" description="Coming soon · Secure MCP transport, OAuth, and owner approval cards require an integration runtime. No servers are connected."><button class="subtle" onClick={()=>notify('Coming soon · MCP configuration and connection testing.')}>Add MCP server<Icon name="plus" size={14}/></button></Empty></Show><Show when={editor()!==undefined}><SkillForm skill={editor()||undefined} onClose={()=>setEditor(undefined)}/></Show></div>;}
-function SkillForm(props:{skill?:Skill;onClose:()=>void}){const s=props.skill;const [name,setName]=createSignal(s?.name||'');const [description,setDescription]=createSignal(s?.description||'');const [content,setContent]=createSignal(s?.content||'');const [ids,setIds]=createSignal<string[]>(s?.agentIds||[]);return <Modal title={s?'Edit skill':'A skill worth sharing'} description="Write a focused, reusable set of instructions. We’ll create the SKILL.md file." onClose={props.onClose}><form onSubmit={async e=>{e.preventDefault();if(await act('skill.save',{id:s?.id,name:name(),description:description(),content:content(),agentIds:ids(),enabled:s?.enabled??true}))props.onClose();}}><Field label="Skill name" hint="Lowercase words joined by hyphens."><input required pattern="[a-z0-9]+(-[a-z0-9]+)*" value={name()} onInput={e=>setName(e.currentTarget.value)} placeholder="e.g. thoughtful-code-review"/></Field><Field label="Description"><input required maxlength={1024} value={description()} onInput={e=>setDescription(e.currentTarget.value)} placeholder="When should this skill be used?"/></Field><Field label="Instructions (Markdown)"><textarea required rows={6} maxlength={32000} value={content()} onInput={e=>setContent(e.currentTarget.value)} placeholder="## When to use\n\n## Steps\n\n## Expected output"/></Field><Field label="Add to teammates"><div class="member-picker"><For each={snapshot()?.agents}>{a=><label><input type="checkbox" checked={ids().includes(a.id)} onChange={e=>setIds(v=>e.currentTarget.checked?[...v,a.id]:v.filter(id=>id!==a.id))}/><Avatar hue={a.hue} size={24}/>{a.name}</label>}</For></div></Field><footer class="modal-footer"><Show when={s}><button class="danger" type="button" style={{'margin-right':'auto'}} onClick={async()=>{if(await act('skill.delete',{id:s!.id}))props.onClose();}}>Delete skill</button></Show><button class="subtle" type="button" onClick={props.onClose}>Cancel</button><button class="primary">Save skill</button></footer></form></Modal>;}
-export function Vault(){const [editor,setEditor]=createSignal<VaultItem|null|undefined>();const [query,setQuery]=createSignal('');const [kind,setKind]=createSignal('All');const items=()=>snapshot()?.vault.filter(v=>(kind()==='All'||v.kind===kind())&&`${v.name} ${v.website}`.toLowerCase().includes(query().toLowerCase()))||[];return <div class="page-content"><div class="page-heading"><div><div class="eyebrow">PRIVATE, BY DESIGN</div><h1>The things you keep safe.</h1><p>A secure place for the details that should stay on this computer.</p></div><button class="primary" onClick={()=>setEditor(null)}><Icon name="plus" size={14}/>Add item</button></div><div class="vault-banner"><span><Icon name="shield" size={27}/></span><div><h3>Your secrets stay secret.</h3><p>AES-256-GCM encrypted. Never added to chat, sent to a model, or included in exports.</p></div><Badge tone="green">ENCRYPTED LOCALLY</Badge></div><div class="list-toolbar"><div class="segment"><For each={[['All','All items'],['login','Logins'],['apiKey','API keys'],['contact','Contacts'],['card','Cards']]}>{([v,label])=><button classList={{active:kind()===v}} onClick={()=>setKind(v)}>{label}</button>}</For></div><label class="page-search"><Icon name="search" size={14}/><input placeholder="Search vault" value={query()} onInput={e=>setQuery(e.currentTarget.value)}/></label></div><Show when={items().length} fallback={<Empty icon="lock" title="Keep it close. Keep it safe." description="Add a login, API key, contact, or card. Secret values are encrypted and are never displayed back in the interface."/>}><div class="record-list"><For each={items()}>{v=><div><span class="list-icon"><Icon name={v.kind==='login'?'lock':v.kind==='apiKey'?'terminal':v.kind==='contact'?'users':'shield'} size={18}/></span><button class="record-title" onClick={()=>setEditor(v)}><strong>{v.name}</strong><small>{v.website||v.username||v.kind}</small></button><span class="secret-dots">••••••••</span><IconButton icon="edit" label={`Edit ${v.name}`} onClick={()=>setEditor(v)}/><IconButton icon="trash" label={`Delete ${v.name}`} onClick={()=>void act('vault.delete',{id:v.id})}/></div>}</For></div></Show><div class="notice"><Icon name="circle" size={14}/>Web vault storage is available. Browser secret handoff and external password managers are coming soon.</div><Show when={editor()!==undefined}><VaultForm item={editor()||undefined} onClose={()=>setEditor(undefined)}/></Show></div>;}
-function VaultForm(props:{item?:VaultItem;onClose:()=>void}){const v=props.item;const [name,setName]=createSignal(v?.name||'');const [kind,setKind]=createSignal(v?.kind||'login');const [username,setUsername]=createSignal(v?.username||'');const [website,setWebsite]=createSignal(v?.website||'');const [secret,setSecret]=createSignal('');const [notes,setNotes]=createSignal('');return <Modal title={v?'Edit secure item':'Keep something safe'} description="Secret values are encrypted and never returned to this interface." onClose={props.onClose}><form onSubmit={async e=>{e.preventDefault();if(await act('vault.save',{id:v?.id,name:name(),kind:kind(),username:username(),website:website(),...(secret()?{secret:secret()}:{}),...(notes()?{notes:notes()}:{})}))props.onClose();}}><div class="form-grid"><Field label="Name"><input required value={name()} onInput={e=>setName(e.currentTarget.value)} placeholder="e.g. Work account"/></Field><Field label="Type"><select value={kind()} onChange={e=>setKind(e.currentTarget.value as VaultItem['kind'])}><option value="login">Login</option><option value="apiKey">API key</option><option value="contact">Contact</option><option value="card">Card</option></select></Field></div><Field label="Website (not secret)"><input value={website()} onInput={e=>setWebsite(e.currentTarget.value)} placeholder="https://example.com"/></Field><Field label="Username or label (not secret)"><input autocomplete="off" value={username()} onInput={e=>setUsername(e.currentTarget.value)}/></Field><Field label={kind()==='login'?'Password':kind()==='apiKey'?'API key':'Private details'} hint={v?'Leave blank to keep the saved value.':'Only encrypted ciphertext is saved.'}><input required={!v} type="password" autocomplete="new-password" value={secret()} onInput={e=>setSecret(e.currentTarget.value)} placeholder={v?'Saved securely':'Enter a secret value'}/></Field><Field label="Private notes (encrypted)"><textarea value={notes()} onInput={e=>setNotes(e.currentTarget.value)} rows={2} placeholder={v?'Leave blank to keep saved notes':''}/></Field><footer class="modal-footer"><button type="button" class="subtle" onClick={props.onClose}>Cancel</button><button class="primary"><Icon name="lock" size={14}/>Save securely</button></footer></form></Modal>;}
+import { createSignal, createMemo, For, Show } from 'solid-js';
+import type { Memory, Skill, VaultItem } from '../../shared/types';
+import { snapshot, act, notify } from '../api';
+import Icon from './Icon';
+import Avatar from './Avatar';
+import { Badge, Empty, Field, Modal, IconButton, Toggle } from './UI';
+export function Memories() {
+  const [editor, setEditor] = createSignal<Memory | null | undefined>();
+  const [query, setQuery] = createSignal('');
+  const [agent, setAgent] = createSignal('');
+  const [deleted, setDeleted] = createSignal<Memory>();
+  const [clear, setClear] = createSignal(false);
+  const memories = () =>
+    snapshot()?.memories.filter(
+      (m) =>
+        (!agent() || m.agentId === agent()) && m.text.toLowerCase().includes(query().toLowerCase()),
+    ) || [];
+  return (
+    <div class="page-content">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">THE LITTLE THINGS THAT MATTER</div>
+          <h1>A team that remembers.</h1>
+          <p>Your preferences, your context, your way of doing things. Never start from zero.</p>
+        </div>
+        <button
+          class="primary"
+          onClick={() =>
+            snapshot()?.agents.length ? setEditor(null) : notify('Create an agent first.')
+          }
+        >
+          <Icon name="plus" size={14} />
+          Add memory
+        </button>
+      </div>
+      <div class="knowledge-banner">
+        <div class="knowledge-art">
+          ✧<span>✦</span>
+        </div>
+        <div>
+          <h3>A little context goes a long way.</h3>
+          <p>
+            Save the things you want your teammates to know. Choose what they always keep in mind.
+          </p>
+        </div>
+        <Badge>ON THIS COMPUTER</Badge>
+      </div>
+      <div class="list-toolbar">
+        <label class="page-search">
+          <Icon name="search" size={15} />
+          <input
+            placeholder="Search memories"
+            value={query()}
+            onInput={(e) => setQuery(e.currentTarget.value)}
+          />
+        </label>
+        <select
+          class="filter-select"
+          aria-label="Filter memories by agent"
+          value={agent()}
+          onChange={(e) => setAgent(e.currentTarget.value)}
+        >
+          <option value="">All agents</option>
+          <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
+        </select>
+      </div>
+      <Show
+        when={memories().length}
+        fallback={
+          <Empty
+            icon="sparkles"
+            title="Good to know. Easy to remember."
+            description="Add a useful detail about your work, your preferences, or the people you work with."
+          />
+        }
+      >
+        <For each={[true, false]}>
+          {(always) => (
+            <Show when={memories().some((m) => m.always === always)}>
+              <div class="section-heading space">
+                <h2>{always ? 'Always used' : 'Used when relevant'}</h2>
+                <Badge>{memories().filter((m) => m.always === always).length} memories</Badge>
+              </div>
+              <div class="memory-grid">
+                <For each={memories().filter((m) => m.always === always)}>
+                  {(m) => {
+                    const a = () => snapshot()?.agents.find((a) => a.id === m.agentId);
+                    return (
+                      <article class="memory-card">
+                        <div>
+                          <Badge>{always ? 'Always in context' : 'Saved for reference'}</Badge>
+                          <div>
+                            <IconButton
+                              icon="edit"
+                              label="Edit memory"
+                              onClick={() => setEditor(m)}
+                            />
+                            <IconButton
+                              icon="trash"
+                              label="Delete memory"
+                              onClick={async () => {
+                                if (await act('memory.delete', { id: m.id })) setDeleted(m);
+                              }}
+                            />
+                          </div>
+                        </div>
+                        <p>{m.text}</p>
+                        <footer>
+                          <Avatar hue={a()?.hue} shape={a()?.shape} size={21} />
+                          <span>{a()?.name}</span>
+                          <small>Added manually</small>
+                        </footer>
+                      </article>
+                    );
+                  }}
+                </For>
+              </div>
+            </Show>
+          )}
+        </For>
+        <Show when={agent()}>
+          <button
+            class="danger text-button"
+            style={{ 'margin-top': '25px' }}
+            onClick={() => setClear(true)}
+          >
+            Clear all memories for this agent
+          </button>
+        </Show>
+      </Show>
+      <Show when={deleted()}>
+        <div class="inline-undo">
+          <span>Memory deleted.</span>
+          <button
+            onClick={async () => {
+              const m = deleted()!;
+              await act('memory.save', { agentId: m.agentId, text: m.text, always: m.always });
+              setDeleted(undefined);
+            }}
+          >
+            Undo
+          </button>
+          <IconButton icon="close" label="Dismiss undo" onClick={() => setDeleted(undefined)} />
+        </div>
+      </Show>
+      <Show when={editor() !== undefined}>
+        <MemoryForm memory={editor() || undefined} onClose={() => setEditor(undefined)} />
+      </Show>
+      <Show when={clear()}>
+        <Modal
+          title="Clear these memories?"
+          description="This removes every memory for the selected agent. Other agents are not affected."
+          onClose={() => setClear(false)}
+        >
+          <footer class="modal-footer">
+            <button class="subtle" onClick={() => setClear(false)}>
+              Keep memories
+            </button>
+            <button
+              class="danger-button"
+              onClick={async () => {
+                await act('memory.clear', { agentId: agent() });
+                setClear(false);
+              }}
+            >
+              Clear memories
+            </button>
+          </footer>
+        </Modal>
+      </Show>
+    </div>
+  );
+}
+function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
+  const m = props.memory;
+  const [text, setText] = createSignal(m?.text || '');
+  const [agent, setAgent] = createSignal(m?.agentId || snapshot()?.agents[0]?.id || '');
+  const [always, setAlways] = createSignal(m?.always ?? true);
+  return (
+    <Modal
+      title={m ? 'Edit memory' : 'Something worth remembering'}
+      description="Keep it specific. A useful fact is better than a long story."
+      onClose={props.onClose}
+    >
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (
+            await act('memory.save', {
+              id: m?.id,
+              agentId: agent(),
+              text: text(),
+              always: always(),
+            })
+          )
+            props.onClose();
+        }}
+      >
+        <Field label="Remember this">
+          <textarea
+            required
+            maxlength={4000}
+            rows={4}
+            placeholder="e.g. I prefer concise answers with a clear next step."
+            value={text()}
+            onInput={(e) => setText(e.currentTarget.value)}
+          />
+        </Field>
+        <Field label="For this teammate">
+          <select disabled={!!m} value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
+            <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
+          </select>
+        </Field>
+        <div class="setting-row">
+          <span>
+            <strong>Use in every chat</strong>
+            <small>Always included in connected model context.</small>
+          </span>
+          <Toggle label="Use in every chat" value={always()} onChange={setAlways} />
+        </div>
+        <Show when={!always()}>
+          <div class="notice">
+            Saved for reference. Automatic relevance retrieval is coming soon; this memory is not
+            sent automatically.
+          </div>
+        </Show>
+        <footer class="modal-footer">
+          <button class="subtle" type="button" onClick={props.onClose}>
+            Cancel
+          </button>
+          <button class="primary">Save memory</button>
+        </footer>
+      </form>
+    </Modal>
+  );
+}
+export function Library() {
+  const [editor, setEditor] = createSignal<Skill | null | undefined>();
+  const [tab, setTab] = createSignal('Skills');
+  const [query, setQuery] = createSignal('');
+  const skills = () =>
+    snapshot()?.skills.filter((s) =>
+      `${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()),
+    ) || [];
+  return (
+    <div class="page-content">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">A LITTLE KNOW-HOW GOES A LONG WAY</div>
+          <h1>Built to be resourceful.</h1>
+          <p>A shared home for the skills and files that make your team, your team.</p>
+        </div>
+        <button class="primary" onClick={() => setEditor(null)}>
+          <Icon name="plus" size={14} />
+          Create skill
+        </button>
+      </div>
+      <div class="list-toolbar">
+        <div class="segment">
+          <For each={['Skills', 'Files', 'MCP servers']}>
+            {(v) => (
+              <button classList={{ active: tab() === v }} onClick={() => setTab(v)}>
+                {v}
+              </button>
+            )}
+          </For>
+        </div>
+        <label class="page-search">
+          <Icon name="search" size={14} />
+          <input
+            placeholder="Search your library"
+            value={query()}
+            onInput={(e) => setQuery(e.currentTarget.value)}
+          />
+        </label>
+      </div>
+      <Show when={tab() === 'Skills'}>
+        <Show
+          when={skills().length}
+          fallback={
+            <Empty
+              icon="library"
+              title="A little expertise, on hand."
+              description="Create a reusable skill and share it with your agents. Each revision stays safely in your local library."
+            >
+              <button class="subtle" onClick={() => setEditor(null)}>
+                Create your first skill
+                <Icon name="plus" size={14} />
+              </button>
+            </Empty>
+          }
+        >
+          <div class="skill-grid">
+            <For each={skills()}>
+              {(s) => (
+                <div class="skill-card">
+                  <header>
+                    <span class="list-icon">
+                      <Icon name="file" size={19} />
+                    </span>
+                    <Badge>LOCAL · v{s.revision}</Badge>
+                    <Toggle
+                      label={`Enable ${s.name}`}
+                      value={s.enabled}
+                      onChange={(enabled) => void act('skill.save', { ...s, enabled })}
+                    />
+                  </header>
+                  <h3>{s.name}</h3>
+                  <p>{s.description}</p>
+                  <footer>
+                    <span>
+                      {s.agentIds.length} agent{s.agentIds.length === 1 ? '' : 's'}
+                    </span>
+                    <button onClick={() => setEditor(s)}>
+                      Edit skill
+                      <Icon name="arrow" size={12} />
+                    </button>
+                  </footer>
+                </div>
+              )}
+            </For>
+          </div>
+        </Show>
+      </Show>
+      <Show when={tab() === 'Files'}>
+        <div class="record-list">
+          <For
+            each={snapshot()
+              ?.messages.flatMap((m) => m.attachments || [])
+              .filter((a) => a.name.toLowerCase().includes(query().toLowerCase()))}
+          >
+            {(a) => (
+              <div>
+                <span class="list-icon">
+                  <Icon name="file" size={18} />
+                </span>
+                <span class="record-title">
+                  <strong>{a.name}</strong>
+                  <small>{Math.ceil(a.size / 1024)} KB · Chat attachment</small>
+                </span>
+                <a class="subtle small" href={a.content} download={a.name}>
+                  Download
+                  <Icon name="download" size={12} />
+                </a>
+              </div>
+            )}
+          </For>
+        </div>
+        <Show when={!snapshot()?.messages.some((m) => m.attachments?.length)}>
+          <Empty
+            icon="folder"
+            title="A space for your shared files"
+            description="Files attached to conversations will appear here. Add a file from any agent’s composer."
+          />
+        </Show>
+      </Show>
+      <Show when={tab() === 'MCP servers'}>
+        <Empty
+          icon="link"
+          title="More ways to connect"
+          description="Coming soon · Secure MCP transport, OAuth, and owner approval cards require an integration runtime. No servers are connected."
+        >
+          <button
+            class="subtle"
+            onClick={() => notify('Coming soon · MCP configuration and connection testing.')}
+          >
+            Add MCP server
+            <Icon name="plus" size={14} />
+          </button>
+        </Empty>
+      </Show>
+      <Show when={editor() !== undefined}>
+        <SkillForm skill={editor() || undefined} onClose={() => setEditor(undefined)} />
+      </Show>
+    </div>
+  );
+}
+function SkillForm(props: { skill?: Skill; onClose: () => void }) {
+  const s = props.skill;
+  const [name, setName] = createSignal(s?.name || '');
+  const [description, setDescription] = createSignal(s?.description || '');
+  const [content, setContent] = createSignal(s?.content || '');
+  const [ids, setIds] = createSignal<string[]>(s?.agentIds || []);
+  return (
+    <Modal
+      title={s ? 'Edit skill' : 'A skill worth sharing'}
+      description="Write a focused, reusable set of instructions. We’ll create the SKILL.md file."
+      onClose={props.onClose}
+    >
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (
+            await act('skill.save', {
+              id: s?.id,
+              name: name(),
+              description: description(),
+              content: content(),
+              agentIds: ids(),
+              enabled: s?.enabled ?? true,
+            })
+          )
+            props.onClose();
+        }}
+      >
+        <Field label="Skill name" hint="Lowercase words joined by hyphens.">
+          <input
+            required
+            pattern="[a-z0-9]+(-[a-z0-9]+)*"
+            value={name()}
+            onInput={(e) => setName(e.currentTarget.value)}
+            placeholder="e.g. thoughtful-code-review"
+          />
+        </Field>
+        <Field label="Description">
+          <input
+            required
+            maxlength={1024}
+            value={description()}
+            onInput={(e) => setDescription(e.currentTarget.value)}
+            placeholder="When should this skill be used?"
+          />
+        </Field>
+        <Field label="Instructions (Markdown)">
+          <textarea
+            required
+            rows={6}
+            maxlength={32000}
+            value={content()}
+            onInput={(e) => setContent(e.currentTarget.value)}
+            placeholder="## When to use\n\n## Steps\n\n## Expected output"
+          />
+        </Field>
+        <Field label="Add to teammates">
+          <div class="member-picker">
+            <For each={snapshot()?.agents}>
+              {(a) => (
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={ids().includes(a.id)}
+                    onChange={(e) =>
+                      setIds((v) =>
+                        e.currentTarget.checked ? [...v, a.id] : v.filter((id) => id !== a.id),
+                      )
+                    }
+                  />
+                  <Avatar hue={a.hue} size={24} />
+                  {a.name}
+                </label>
+              )}
+            </For>
+          </div>
+        </Field>
+        <footer class="modal-footer">
+          <Show when={s}>
+            <button
+              class="danger"
+              type="button"
+              style={{ 'margin-right': 'auto' }}
+              onClick={async () => {
+                if (await act('skill.delete', { id: s!.id })) props.onClose();
+              }}
+            >
+              Delete skill
+            </button>
+          </Show>
+          <button class="subtle" type="button" onClick={props.onClose}>
+            Cancel
+          </button>
+          <button class="primary">Save skill</button>
+        </footer>
+      </form>
+    </Modal>
+  );
+}
+export function Vault() {
+  const [editor, setEditor] = createSignal<VaultItem | null | undefined>();
+  const [query, setQuery] = createSignal('');
+  const [kind, setKind] = createSignal('All');
+  const items = () =>
+    snapshot()?.vault.filter(
+      (v) =>
+        (kind() === 'All' || v.kind === kind()) &&
+        `${v.name} ${v.website}`.toLowerCase().includes(query().toLowerCase()),
+    ) || [];
+  return (
+    <div class="page-content">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">PRIVATE, BY DESIGN</div>
+          <h1>The things you keep safe.</h1>
+          <p>A secure place for the details that should stay on this computer.</p>
+        </div>
+        <button class="primary" onClick={() => setEditor(null)}>
+          <Icon name="plus" size={14} />
+          Add item
+        </button>
+      </div>
+      <div class="vault-banner">
+        <span>
+          <Icon name="shield" size={27} />
+        </span>
+        <div>
+          <h3>Your secrets stay secret.</h3>
+          <p>
+            AES-256-GCM encrypted. Never added to chat, sent to a model, or included in exports.
+          </p>
+        </div>
+        <Badge tone="green">ENCRYPTED LOCALLY</Badge>
+      </div>
+      <div class="list-toolbar">
+        <div class="segment">
+          <For
+            each={[
+              ['All', 'All items'],
+              ['login', 'Logins'],
+              ['apiKey', 'API keys'],
+              ['contact', 'Contacts'],
+              ['card', 'Cards'],
+            ]}
+          >
+            {([v, label]) => (
+              <button classList={{ active: kind() === v }} onClick={() => setKind(v)}>
+                {label}
+              </button>
+            )}
+          </For>
+        </div>
+        <label class="page-search">
+          <Icon name="search" size={14} />
+          <input
+            placeholder="Search vault"
+            value={query()}
+            onInput={(e) => setQuery(e.currentTarget.value)}
+          />
+        </label>
+      </div>
+      <Show
+        when={items().length}
+        fallback={
+          <Empty
+            icon="lock"
+            title="Keep it close. Keep it safe."
+            description="Add a login, API key, contact, or card. Secret values are encrypted and are never displayed back in the interface."
+          />
+        }
+      >
+        <div class="record-list">
+          <For each={items()}>
+            {(v) => (
+              <div>
+                <span class="list-icon">
+                  <Icon
+                    name={
+                      v.kind === 'login'
+                        ? 'lock'
+                        : v.kind === 'apiKey'
+                          ? 'terminal'
+                          : v.kind === 'contact'
+                            ? 'users'
+                            : 'shield'
+                    }
+                    size={18}
+                  />
+                </span>
+                <button class="record-title" onClick={() => setEditor(v)}>
+                  <strong>{v.name}</strong>
+                  <small>{v.website || v.username || v.kind}</small>
+                </button>
+                <span class="secret-dots">••••••••</span>
+                <IconButton icon="edit" label={`Edit ${v.name}`} onClick={() => setEditor(v)} />
+                <IconButton
+                  icon="trash"
+                  label={`Delete ${v.name}`}
+                  onClick={() => void act('vault.delete', { id: v.id })}
+                />
+              </div>
+            )}
+          </For>
+        </div>
+      </Show>
+      <div class="notice">
+        <Icon name="circle" size={14} />
+        Web vault storage is available. Browser secret handoff and external password managers are
+        coming soon.
+      </div>
+      <Show when={editor() !== undefined}>
+        <VaultForm item={editor() || undefined} onClose={() => setEditor(undefined)} />
+      </Show>
+    </div>
+  );
+}
+function VaultForm(props: { item?: VaultItem; onClose: () => void }) {
+  const v = props.item;
+  const [name, setName] = createSignal(v?.name || '');
+  const [kind, setKind] = createSignal(v?.kind || 'login');
+  const [username, setUsername] = createSignal(v?.username || '');
+  const [website, setWebsite] = createSignal(v?.website || '');
+  const [secret, setSecret] = createSignal('');
+  const [notes, setNotes] = createSignal('');
+  return (
+    <Modal
+      title={v ? 'Edit secure item' : 'Keep something safe'}
+      description="Secret values are encrypted and never returned to this interface."
+      onClose={props.onClose}
+    >
+      <form
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (
+            await act('vault.save', {
+              id: v?.id,
+              name: name(),
+              kind: kind(),
+              username: username(),
+              website: website(),
+              ...(secret() ? { secret: secret() } : {}),
+              ...(notes() ? { notes: notes() } : {}),
+            })
+          )
+            props.onClose();
+        }}
+      >
+        <div class="form-grid">
+          <Field label="Name">
+            <input
+              required
+              value={name()}
+              onInput={(e) => setName(e.currentTarget.value)}
+              placeholder="e.g. Work account"
+            />
+          </Field>
+          <Field label="Type">
+            <select
+              value={kind()}
+              onChange={(e) => setKind(e.currentTarget.value as VaultItem['kind'])}
+            >
+              <option value="login">Login</option>
+              <option value="apiKey">API key</option>
+              <option value="contact">Contact</option>
+              <option value="card">Card</option>
+            </select>
+          </Field>
+        </div>
+        <Field label="Website (not secret)">
+          <input
+            value={website()}
+            onInput={(e) => setWebsite(e.currentTarget.value)}
+            placeholder="https://example.com"
+          />
+        </Field>
+        <Field label="Username or label (not secret)">
+          <input
+            autocomplete="off"
+            value={username()}
+            onInput={(e) => setUsername(e.currentTarget.value)}
+          />
+        </Field>
+        <Field
+          label={
+            kind() === 'login' ? 'Password' : kind() === 'apiKey' ? 'API key' : 'Private details'
+          }
+          hint={v ? 'Leave blank to keep the saved value.' : 'Only encrypted ciphertext is saved.'}
+        >
+          <input
+            required={!v}
+            type="password"
+            autocomplete="new-password"
+            value={secret()}
+            onInput={(e) => setSecret(e.currentTarget.value)}
+            placeholder={v ? 'Saved securely' : 'Enter a secret value'}
+          />
+        </Field>
+        <Field label="Private notes (encrypted)">
+          <textarea
+            value={notes()}
+            onInput={(e) => setNotes(e.currentTarget.value)}
+            rows={2}
+            placeholder={v ? 'Leave blank to keep saved notes' : ''}
+          />
+        </Field>
+        <footer class="modal-footer">
+          <button type="button" class="subtle" onClick={props.onClose}>
+            Cancel
+          </button>
+          <button class="primary">
+            <Icon name="lock" size={14} />
+            Save securely
+          </button>
+        </footer>
+      </form>
+    </Modal>
+  );
+}

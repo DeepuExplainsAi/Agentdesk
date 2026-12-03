@@ -1,6 +1,317 @@
-import {createSignal,For,Show} from 'solid-js';import {agentTemplates,skillTemplates} from '../../shared/catalog';import {snapshot,act,notify} from '../api';import Avatar from './Avatar';import Icon from './Icon';import {Badge,Field,Modal,Empty} from './UI';
-const apps=[{name:'GitHub',icon:'branch',description:'Bring issues and pull requests into the conversation.'},{name:'Slack',icon:'hash',description:'A little help, right where your team talks.'},{name:'Notion',icon:'library',description:'Connect the thinking you’ve already written down.'},{name:'Telegram',icon:'send',description:'Keep your team a message away.'},{name:'Google Drive',icon:'folder',description:'Make room for the files your work runs on.'},{name:'Discord',icon:'chat',description:'Meet your community where it lives.'}] as const;
-export default function Marketplace(props:{onAgent:(id:string)=>void}){const [tab,setTab]=createSignal('Agents');const [query,setQuery]=createSignal('');const [category,setCategory]=createSignal('All');const [skill,setSkill]=createSignal('');const [target,setTarget]=createSignal('');const [busy,setBusy]=createSignal('');const [detail,setDetail]=createSignal('');const templates=()=>agentTemplates.filter(t=>(category()==='All'||t.category===category())&&`${t.name} ${t.description}`.toLowerCase().includes(query().toLowerCase()));const installed=(id:string)=>snapshot()?.installations.find(i=>i.id===id&&snapshot()?.agents.some(a=>a.id===i.agentId));return <div class="page-content marketplace-page"><div class="page-heading"><div><div class="eyebrow">A LITTLE HELP GOES A LONG WAY</div><h1>Find your kind of brilliant.</h1><p>Thoughtful teammates. Useful skills. More ways to make it happen.</p></div><Badge>ORIGINAL LOCAL COLLECTION</Badge></div><div class="marketplace-toolbar"><div class="marketplace-tabs"><For each={['Agents','Skills','Apps']}>{t=><button classList={{active:tab()===t}} onClick={()=>{setTab(t);setCategory('All');}}><Icon name={t==='Agents'?'bot':t==='Skills'?'sparkles':'market'} size={14}/>{t}<span>{t==='Agents'?agentTemplates.length:t==='Skills'?skillTemplates.length:apps.length}</span></button>}</For></div><label class="page-search"><Icon name="search" size={14}/><input placeholder="Find a little possibility…" value={query()} onInput={e=>setQuery(e.currentTarget.value)}/></label></div><Show when={tab()==='Agents'}><Show when={!query()&&category()==='All'}><div class="featured-agents"><For each={agentTemplates.slice(0,3)}>{t=><button onClick={()=>setDetail(t.id)} style={{'--card-hue':t.hue}}><div class="featured-art"><span class="art-orbit"/><span class="art-star">✦</span><Avatar hue={t.hue} shape={t.shape} size={95}/><span class="art-dot"/></div><div class="featured-content"><span class="featured-category">{t.category} · FEATURED</span><h2>{t.name}</h2><p>{t.title}</p><span>Meet your teammate<Icon name="arrow" size={13}/></span></div></button>}</For></div></Show><div class="section-heading space"><h2>A good fit for the way you work</h2><div class="segment"><For each={['All','Research','Productivity','Writing','Coding','Creative']}>{v=><button classList={{active:category()===v}} onClick={()=>setCategory(v)}>{v}</button>}</For></div></div><div class="market-agent-list"><For each={templates()}>{t=><div><button class="market-agent-hit" onClick={()=>setDetail(t.id)}><Avatar hue={t.hue} shape={t.shape} size={46}/><span><strong>{t.name}<Badge>LOCAL</Badge></strong><small>{t.description}</small></span></button><button class="subtle small" disabled={busy()===t.id} onClick={async()=>{const existing=installed(t.id);if(existing){props.onAgent(existing.agentId);return;}setBusy(t.id);const a=await act('marketplace.install',{templateId:t.id});setBusy('');if(a)notify(`${a.name} joined your workspace.`);}}>{busy()===t.id?'Adding…':installed(t.id)?'Open chat':'Add agent'}<Icon name={installed(t.id)?'arrow':'plus'} size={12}/></button></div>}</For></div><Show when={!templates().length}><Empty icon="search" title="No teammates match" description="Try a different search or category."/></Show></Show>
- <Show when={tab()==='Skills'}><div class="market-skills-intro"><Icon name="sparkles" size={24}/><h2>A little know-how. A lot more capable.</h2><p>Original, reusable instructions. Add a skill to a teammate and make it their own.</p></div><div class="skill-grid"><For each={skillTemplates.filter(s=>`${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()))}>{s=><div class="skill-card"><header><span class="list-icon"><Icon name="file" size={19}/></span><Badge>ORIGINAL · LOCAL</Badge></header><h3>{s.name}</h3><p>{s.description}</p><footer><span>AgentDesk collection</span><button onClick={()=>{if(!snapshot()?.agents.length){notify('Add a teammate first.');return;}setTarget(snapshot()!.agents[0].id);setSkill(s.id);}}>Add to agents<Icon name="plus" size={12}/></button></footer></div>}</For></div></Show>
- <Show when={tab()==='Apps'}><div class="notice"><Icon name="link" size={16}/>External app connections are coming soon. These are integration previews; no accounts are connected.</div><div class="apps-grid"><For each={apps.filter(a=>a.name.toLowerCase().includes(query().toLowerCase()))}>{a=><button onClick={()=>notify(`Coming soon · ${a.name} requires an integration runtime and account authorization.`)}><span class="app-logo"><Icon name={a.icon} size={24}/></span><div><h3>{a.name}</h3><p>{a.description}</p></div><Badge>Coming soon</Badge></button>}</For></div></Show>
- <Show when={skill()}><Modal title="A little more capable" description="Choose a teammate for this skill. You can edit its instructions in the Library." onClose={()=>setSkill('')}><form onSubmit={async e=>{e.preventDefault();if(await act('marketplace.skill',{templateId:skill(),agentId:target()})){notify('Skill added to your teammate.');setSkill('');}}}><Field label="Teammate"><select value={target()} onChange={e=>setTarget(e.currentTarget.value)}><For each={snapshot()?.agents}>{a=><option value={a.id}>{a.name}</option>}</For></select></Field><footer class="modal-footer"><button class="subtle" type="button" onClick={()=>setSkill('')}>Cancel</button><button class="primary">Add skill<Icon name="plus" size={14}/></button></footer></form></Modal></Show><Show when={detail()}>{(()=>{const t=()=>agentTemplates.find(t=>t.id===detail())!;return <Modal title={t().name} description={t().title} onClose={()=>setDetail('')}><div class="agent-template-detail"><Avatar hue={t().hue} shape={t().shape} size={100}/><p>{t().description}</p><div class="notice"><Icon name="shield" size={15}/>Installs locally with the offline demo provider. No files or memories from other workspaces are included.</div><h3>How this teammate thinks</h3><p class="template-instructions">{t().instructions}</p></div><footer class="modal-footer"><button class="subtle" onClick={()=>setDetail('')}>Back to browsing</button><button class="primary" onClick={async()=>{const a=await act('marketplace.install',{templateId:t().id});if(a){setDetail('');props.onAgent(a.id);}}}>{installed(t().id)?'Open chat':'Add agent'}<Icon name="arrow" size={14}/></button></footer></Modal>;})()}</Show></div>;}
+import { createSignal, For, Show } from 'solid-js';
+import { agentTemplates, skillTemplates } from '../../shared/catalog';
+import { snapshot, act, notify } from '../api';
+import Avatar from './Avatar';
+import Icon from './Icon';
+import { Badge, Field, Modal, Empty } from './UI';
+const apps = [
+  {
+    name: 'GitHub',
+    icon: 'branch',
+    description: 'Bring issues and pull requests into the conversation.',
+  },
+  { name: 'Slack', icon: 'hash', description: 'A little help, right where your team talks.' },
+  {
+    name: 'Notion',
+    icon: 'library',
+    description: 'Connect the thinking you’ve already written down.',
+  },
+  { name: 'Telegram', icon: 'send', description: 'Keep your team a message away.' },
+  {
+    name: 'Google Drive',
+    icon: 'folder',
+    description: 'Make room for the files your work runs on.',
+  },
+  { name: 'Discord', icon: 'chat', description: 'Meet your community where it lives.' },
+] as const;
+export default function Marketplace(props: { onAgent: (id: string) => void }) {
+  const [tab, setTab] = createSignal('Agents');
+  const [query, setQuery] = createSignal('');
+  const [category, setCategory] = createSignal('All');
+  const [skill, setSkill] = createSignal('');
+  const [target, setTarget] = createSignal('');
+  const [busy, setBusy] = createSignal('');
+  const [detail, setDetail] = createSignal('');
+  const templates = () =>
+    agentTemplates.filter(
+      (t) =>
+        (category() === 'All' || t.category === category()) &&
+        `${t.name} ${t.description}`.toLowerCase().includes(query().toLowerCase()),
+    );
+  const installed = (id: string) =>
+    snapshot()?.installations.find(
+      (i) => i.id === id && snapshot()?.agents.some((a) => a.id === i.agentId),
+    );
+  return (
+    <div class="page-content marketplace-page">
+      <div class="page-heading">
+        <div>
+          <div class="eyebrow">A LITTLE HELP GOES A LONG WAY</div>
+          <h1>Find your kind of brilliant.</h1>
+          <p>Thoughtful teammates. Useful skills. More ways to make it happen.</p>
+        </div>
+        <Badge>ORIGINAL LOCAL COLLECTION</Badge>
+      </div>
+      <div class="marketplace-toolbar">
+        <div class="marketplace-tabs">
+          <For each={['Agents', 'Skills', 'Apps']}>
+            {(t) => (
+              <button
+                classList={{ active: tab() === t }}
+                onClick={() => {
+                  setTab(t);
+                  setCategory('All');
+                }}
+              >
+                <Icon
+                  name={t === 'Agents' ? 'bot' : t === 'Skills' ? 'sparkles' : 'market'}
+                  size={14}
+                />
+                {t}
+                <span>
+                  {t === 'Agents'
+                    ? agentTemplates.length
+                    : t === 'Skills'
+                      ? skillTemplates.length
+                      : apps.length}
+                </span>
+              </button>
+            )}
+          </For>
+        </div>
+        <label class="page-search">
+          <Icon name="search" size={14} />
+          <input
+            placeholder="Find a little possibility…"
+            value={query()}
+            onInput={(e) => setQuery(e.currentTarget.value)}
+          />
+        </label>
+      </div>
+      <Show when={tab() === 'Agents'}>
+        <Show when={!query() && category() === 'All'}>
+          <div class="featured-agents">
+            <For each={agentTemplates.slice(0, 3)}>
+              {(t) => (
+                <button onClick={() => setDetail(t.id)} style={{ '--card-hue': t.hue }}>
+                  <div class="featured-art">
+                    <span class="art-orbit" />
+                    <span class="art-star">✦</span>
+                    <Avatar hue={t.hue} shape={t.shape} size={95} />
+                    <span class="art-dot" />
+                  </div>
+                  <div class="featured-content">
+                    <span class="featured-category">{t.category} · FEATURED</span>
+                    <h2>{t.name}</h2>
+                    <p>{t.title}</p>
+                    <span>
+                      Meet your teammate
+                      <Icon name="arrow" size={13} />
+                    </span>
+                  </div>
+                </button>
+              )}
+            </For>
+          </div>
+        </Show>
+        <div class="section-heading space">
+          <h2>A good fit for the way you work</h2>
+          <div class="segment">
+            <For each={['All', 'Research', 'Productivity', 'Writing', 'Coding', 'Creative']}>
+              {(v) => (
+                <button classList={{ active: category() === v }} onClick={() => setCategory(v)}>
+                  {v}
+                </button>
+              )}
+            </For>
+          </div>
+        </div>
+        <div class="market-agent-list">
+          <For each={templates()}>
+            {(t) => (
+              <div>
+                <button class="market-agent-hit" onClick={() => setDetail(t.id)}>
+                  <Avatar hue={t.hue} shape={t.shape} size={46} />
+                  <span>
+                    <strong>
+                      {t.name}
+                      <Badge>LOCAL</Badge>
+                    </strong>
+                    <small>{t.description}</small>
+                  </span>
+                </button>
+                <button
+                  class="subtle small"
+                  disabled={busy() === t.id}
+                  onClick={async () => {
+                    const existing = installed(t.id);
+                    if (existing) {
+                      props.onAgent(existing.agentId);
+                      return;
+                    }
+                    setBusy(t.id);
+                    const a = await act('marketplace.install', { templateId: t.id });
+                    setBusy('');
+                    if (a) notify(`${a.name} joined your workspace.`);
+                  }}
+                >
+                  {busy() === t.id ? 'Adding…' : installed(t.id) ? 'Open chat' : 'Add agent'}
+                  <Icon name={installed(t.id) ? 'arrow' : 'plus'} size={12} />
+                </button>
+              </div>
+            )}
+          </For>
+        </div>
+        <Show when={!templates().length}>
+          <Empty
+            icon="search"
+            title="No teammates match"
+            description="Try a different search or category."
+          />
+        </Show>
+      </Show>
+      <Show when={tab() === 'Skills'}>
+        <div class="market-skills-intro">
+          <Icon name="sparkles" size={24} />
+          <h2>A little know-how. A lot more capable.</h2>
+          <p>Original, reusable instructions. Add a skill to a teammate and make it their own.</p>
+        </div>
+        <div class="skill-grid">
+          <For
+            each={skillTemplates.filter((s) =>
+              `${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()),
+            )}
+          >
+            {(s) => (
+              <div class="skill-card">
+                <header>
+                  <span class="list-icon">
+                    <Icon name="file" size={19} />
+                  </span>
+                  <Badge>ORIGINAL · LOCAL</Badge>
+                </header>
+                <h3>{s.name}</h3>
+                <p>{s.description}</p>
+                <footer>
+                  <span>AgentDesk collection</span>
+                  <button
+                    onClick={() => {
+                      if (!snapshot()?.agents.length) {
+                        notify('Add a teammate first.');
+                        return;
+                      }
+                      setTarget(snapshot()!.agents[0].id);
+                      setSkill(s.id);
+                    }}
+                  >
+                    Add to agents
+                    <Icon name="plus" size={12} />
+                  </button>
+                </footer>
+              </div>
+            )}
+          </For>
+        </div>
+      </Show>
+      <Show when={tab() === 'Apps'}>
+        <div class="notice">
+          <Icon name="link" size={16} />
+          External app connections are coming soon. These are integration previews; no accounts are
+          connected.
+        </div>
+        <div class="apps-grid">
+          <For each={apps.filter((a) => a.name.toLowerCase().includes(query().toLowerCase()))}>
+            {(a) => (
+              <button
+                onClick={() =>
+                  notify(
+                    `Coming soon · ${a.name} requires an integration runtime and account authorization.`,
+                  )
+                }
+              >
+                <span class="app-logo">
+                  <Icon name={a.icon} size={24} />
+                </span>
+                <div>
+                  <h3>{a.name}</h3>
+                  <p>{a.description}</p>
+                </div>
+                <Badge>Coming soon</Badge>
+              </button>
+            )}
+          </For>
+        </div>
+      </Show>
+      <Show when={skill()}>
+        <Modal
+          title="A little more capable"
+          description="Choose a teammate for this skill. You can edit its instructions in the Library."
+          onClose={() => setSkill('')}
+        >
+          <form
+            onSubmit={async (e) => {
+              e.preventDefault();
+              if (await act('marketplace.skill', { templateId: skill(), agentId: target() })) {
+                notify('Skill added to your teammate.');
+                setSkill('');
+              }
+            }}
+          >
+            <Field label="Teammate">
+              <select value={target()} onChange={(e) => setTarget(e.currentTarget.value)}>
+                <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
+              </select>
+            </Field>
+            <footer class="modal-footer">
+              <button class="subtle" type="button" onClick={() => setSkill('')}>
+                Cancel
+              </button>
+              <button class="primary">
+                Add skill
+                <Icon name="plus" size={14} />
+              </button>
+            </footer>
+          </form>
+        </Modal>
+      </Show>
+      <Show when={detail()}>
+        {(() => {
+          const t = () => agentTemplates.find((t) => t.id === detail())!;
+          return (
+            <Modal title={t().name} description={t().title} onClose={() => setDetail('')}>
+              <div class="agent-template-detail">
+                <Avatar hue={t().hue} shape={t().shape} size={100} />
+                <p>{t().description}</p>
+                <div class="notice">
+                  <Icon name="shield" size={15} />
+                  Installs locally with the offline demo provider. No files or memories from other
+                  workspaces are included.
+                </div>
+                <h3>How this teammate thinks</h3>
+                <p class="template-instructions">{t().instructions}</p>
+              </div>
+              <footer class="modal-footer">
+                <button class="subtle" onClick={() => setDetail('')}>
+                  Back to browsing
+                </button>
+                <button
+                  class="primary"
+                  onClick={async () => {
+                    const a = await act('marketplace.install', { templateId: t().id });
+                    if (a) {
+                      setDetail('');
+                      props.onAgent(a.id);
+                    }
+                  }}
+                >
+                  {installed(t().id) ? 'Open chat' : 'Add agent'}
+                  <Icon name="arrow" size={14} />
+                </button>
+              </footer>
+            </Modal>
+          );
+        })()}
+      </Show>
+    </div>
+  );
+}
