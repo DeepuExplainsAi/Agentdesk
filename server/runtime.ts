@@ -16,7 +16,7 @@ export class Runtime {
  schedule(){if(this.scheduled||this.closed)return;this.scheduled=true;queueMicrotask(()=>{this.scheduled=false;void this.drain();});}
  async drain(){if(this.closed)return;for(const d of this.core.snapshot().deliveries){if(this.active.size>=4)break;if(d.status!=='queued'||this.active.has(d.conversationId))continue;const agent=this.core.store.get<Agent>('agents',d.agentId);if(!agent){this.core.delivery({...d,status:'error',error:'Agent was deleted'});continue;}const abort=new AbortController();this.active.set(d.conversationId,{abort,agentId:d.agentId});void this.run(d,agent,abort.signal).finally(()=>{this.active.delete(d.conversationId);const a=this.core.store.get<Agent>('agents',d.agentId);if(a&&a.status!=='error'&&!Array.from(this.active.values()).some(r=>r.agentId===a.id))this.core.store.put('agents',{...a,status:'idle'});this.core.changed();this.schedule();});}}
  async run(d:Delivery,a:Agent,signal:AbortSignal){
-  const c=this.core;const message:Message={id:uid('message'),conversationId:d.conversationId,agentId:a.id,role:'assistant',text:'',status:'streaming',createdAt:Date.now()+1,pinned:false};
+  const c=this.core;const message:Message={id:uid('message'),conversationId:d.conversationId,agentId:a.id,role:'assistant',deliveryId:d.id,text:'',status:'streaming',createdAt:Date.now()+1,pinned:false};
   c.store.transaction(()=>{c.delivery({...d,status:'running'});c.store.put('agents',{...a,status:'working',updatedAt:Date.now()});c.message(message);});c.changed();
   let pending='',lastFlush=0;
   const flush=()=>{if(!pending)return;message.text+=pending;pending='';if(c.store.get('agents',a.id)){c.message(message);c.changed();}lastFlush=Date.now();};

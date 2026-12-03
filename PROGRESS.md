@@ -14,7 +14,7 @@ Web-first implementation in the prescribed order. Percentages describe the **web
 | 10 | Memories / skills / vault | Complete (local CRUD slice) | 75% |
 | 5 | CLI / MCP | Complete (shared API adapters) | 100% |
 | 9 | Browser | Complete (Chromium snapshot slice) | 70% |
-| 11 | Workflows | Pending | 0% |
+| 11 | Workflows | Complete (DAG web slice) | 75% |
 | 12 | Settings / voice / marketplace | Pending | 0% |
 | 13 | Team / remote | Pending | 0% |
 
@@ -38,4 +38,6 @@ Phase 5 validation: 25 tests pass; CLI list and actual stdio MCP initialize succ
 
 Phase 9 validation: 27 tests pass, including real Chromium navigation, refs, input, screenshot and takeover guard.
 
-Next: phase 11 workflow editor and engine.
+Phase 11 validation: 30 tests pass; immutable run snapshots, stale revision refusal and approval state transitions tested.
+
+Next: phase 12 settings, voice, marketplace, usage and billing stubs.

@@ -10,6 +10,7 @@ import { registerProviders } from './providers';
 import { Routines } from './routines';
 import { registerKnowledge } from './knowledge';
 import { BrowserService } from './browser';
+import { Workflows } from './workflows';
 const dir=resolve(process.env.AGENTDESK_DATA_DIR||'.agentdesk');
 export const core=new Core(new Store(dir));
 const runtime=new Runtime(core);
@@ -18,6 +19,7 @@ registerProviders(core,secrets,runtime);
 const routines=new Routines(core);
 registerKnowledge(core,secrets);
 const browser=new BrowserService(core);
+const workflows=new Workflows(core,runtime);
 const app=express();const token=randomBytes(32).toString('hex');
 writeFileSync(join(dir,'api-token'),token,{mode:0o600});
 app.disable('x-powered-by');
@@ -39,4 +41,4 @@ app.get('/api/events',(req,res)=>{res.writeHead(200,{'Content-Type':'text/event-
 if(process.argv.includes('--production')){app.use(express.static(resolve('dist')));app.get('/{*path}',(_req,res)=>res.sendFile(resolve('dist/index.html')));}
 app.use((err:any,_req:any,res:any,_next:any)=>{res.status(err.status||500).json({error:err.status===413?'Request too large':'Request could not be processed'});});
 const server=app.listen(Number(process.env.PORT||3001),'0.0.0.0',()=>console.log('AgentDesk API ready on port '+(process.env.PORT||3001)));
-const shutdown=()=>{void browser.close();routines.close();runtime.close();server.close();setTimeout(()=>{core.store.close();process.exit();},150);};process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);
+const shutdown=()=>{workflows.close();void browser.close();routines.close();runtime.close();server.close();setTimeout(()=>{core.store.close();process.exit();},150);};process.on('SIGTERM',shutdown);process.on('SIGINT',shutdown);
