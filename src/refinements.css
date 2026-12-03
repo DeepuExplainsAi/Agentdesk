@@ -1451,3 +1451,76 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+.conversation-model-menu {
+  position: absolute;
+  right: 66px;
+  top: 38px;
+  width: 365px;
+  max-width: calc(100% - 24px);
+  display: grid;
+  grid-template-columns: 50px minmax(0, 1fr);
+  padding: 0;
+  border-radius: 17px;
+  background: #141414;
+  overflow: hidden;
+}
+.conversation-model-menu > nav {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #303030;
+  padding: 8px 4px;
+  gap: 4px;
+}
+.conversation-model-menu > nav button {
+  justify-content: center;
+  padding: 9px;
+  border-radius: 10px;
+}
+.conversation-model-menu > nav button[aria-pressed='true'] {
+  background: #333;
+  outline: 1px solid #777;
+}
+.model-menu-body {
+  min-width: 0;
+  padding: 12px 9px 4px;
+}
+.model-menu-body > strong,
+.model-menu-body > small {
+  display: block;
+  margin: 0 7px 4px;
+}
+.model-menu-body > strong {
+  font-size: 14px;
+}
+.model-menu-body > small {
+  font-size: 12px;
+  color: #999;
+}
+.model-menu-body > input {
+  height: 33px;
+  font-size: 13px;
+  margin-top: 8px;
+}
+.model-options {
+  padding: 8px 0;
+  min-height: 90px;
+  max-height: 280px;
+  overflow: auto;
+}
+.model-options > button {
+  display: flex;
+  gap: 8px;
+  font-size: 14px;
+  border-radius: 7px;
+  padding: 7px 8px;
+  overflow-wrap: anywhere;
+}
+.model-menu-body > footer {
+  font-size: 11px;
+  color: #888;
+  border-top: 1px solid #2c2c2c;
+  padding: 12px 5px;
+}
+.model-menu-body > .text-button {
+  font-size: 11px;
+}

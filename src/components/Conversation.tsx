@@ -35,6 +35,7 @@ export default function Conversation(props: {
   const [addMenu, setAddMenu] = createSignal(false);
   const [mention, setMention] = createSignal(false);
   const [modelMenu, setModelMenu] = createSignal(false);
+  const [modelProvider, setModelProvider] = createSignal(props.agent.provider);
   const [modelSearch, setModelSearch] = createSignal('');
   let scroll!: HTMLDivElement;
   let input!: HTMLTextAreaElement;
@@ -238,35 +239,80 @@ export default function Conversation(props: {
       </Show>
       <Show when={modelMenu()}>
         <div class="dropdown conversation-model-menu">
-          <input
-            aria-label="Search models"
-            placeholder="Search models"
-            value={modelSearch()}
-            onInput={(e) => setModelSearch(e.currentTarget.value)}
-          />
-          <For each={snapshot()?.providers.filter((p) => p.enabled)}>
-            {(p) => (
-              <>
-                <span class="menu-label">{p.name}</span>
-                <For
-                  each={p.models.filter((m) =>
-                    m.toLowerCase().includes(modelSearch().toLowerCase()),
-                  )}
+          <nav aria-label="Model providers">
+            <For each={snapshot()?.providers}>
+              {(p) => (
+                <button
+                  aria-label={`Browse ${p.name} models`}
+                  aria-pressed={modelProvider() === p.id}
+                  onClick={() => setModelProvider(p.id)}
+                  title={p.enabled ? p.name : p.name + ' · Not configured'}
                 >
-                  {(m) => (
-                    <button
-                      onClick={async () => {
-                        await act('agent.update', { id: props.agent.id, provider: p.id, model: m });
-                        setModelMenu(false);
-                      }}
-                    >
-                      {props.agent.model === m ? '●' : '○'} {m}
-                    </button>
-                  )}
-                </For>
-              </>
-            )}
-          </For>
+                  <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size={19} />
+                </button>
+              )}
+            </For>
+          </nav>
+          <div class="model-menu-body">
+            <strong>
+              {snapshot()?.providers.find((p) => p.id === modelProvider())?.name ||
+                'Choose provider'}
+            </strong>
+            <small>
+              {snapshot()?.providers.find((p) => p.id === modelProvider())?.enabled
+                ? 'Available models'
+                : 'Not configured · Add credentials locally'}
+            </small>
+            <input
+              aria-label="Search models"
+              placeholder="Search models"
+              value={modelSearch()}
+              onInput={(e) => setModelSearch(e.currentTarget.value)}
+            />
+            <div class="model-options">
+              <For each={snapshot()?.providers.filter((p) => p.id === modelProvider())}>
+                {(p) => (
+                  <For
+                    each={p.models.filter((m) =>
+                      m.toLowerCase().includes(modelSearch().toLowerCase()),
+                    )}
+                    fallback={<p>No models match.</p>}
+                  >
+                    {(m) => (
+                      <button
+                        disabled={!p.enabled}
+                        aria-pressed={props.agent.provider === p.id && props.agent.model === m}
+                        onClick={async () => {
+                          if (
+                            await act('agent.update', {
+                              id: props.agent.id,
+                              provider: p.id,
+                              model: m,
+                            })
+                          )
+                            setModelMenu(false);
+                        }}
+                      >
+                        <Icon
+                          name={
+                            props.agent.provider === p.id && props.agent.model === m
+                              ? 'check'
+                              : 'circle'
+                          }
+                          size={15}
+                        />
+                        {m}
+                      </button>
+                    )}
+                  </For>
+                )}
+              </For>
+            </div>
+            <footer>Effort / automatic fallback · Coming soon</footer>
+            <button class="text-button" onClick={() => setModelMenu(false)}>
+              Close model picker
+            </button>
+          </div>
         </div>
       </Show>
       <div class="thread-strip">
