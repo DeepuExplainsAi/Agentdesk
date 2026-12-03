@@ -68,6 +68,45 @@ try {
         await page.getByRole('button', { name: 'Expand sidebar search', exact: true }).click();
         await shot('expanded-sidebar');
         break;
+      case 'editor':
+        await page.getByRole('button', { name: 'New chat', exact: true }).click();
+        await page
+          .locator('.sidebar-menu')
+          .getByRole('button', { name: /New agent/ })
+          .click();
+        await shot('create');
+        await page.getByRole('button', { name: 'Avatar shape 12', exact: true }).click();
+        await page.getByRole('textbox', { name: 'Name', exact: true }).fill('Round two review');
+        await page
+          .getByRole('textbox', { name: 'What should this agent help with?', exact: true })
+          .fill('Review local project notes and suggest a next step.');
+        await shot('filled');
+        await page.getByRole('button', { name: 'Create agent', exact: true }).click();
+        await shot('created');
+        await page.locator('.agent-title').click();
+        await shot('settings');
+        await page.getByRole('button', { name: 'Change avatar', exact: true }).click();
+        await shot('twelve-avatars');
+        await page.getByRole('button', { name: 'Change avatar', exact: true }).click();
+        await page
+          .locator('.editing-agent')
+          .getByRole('button', { name: 'Advanced', exact: true })
+          .scrollIntoViewIfNeeded();
+        await shot('settings-lower');
+        await page
+          .locator('.editing-agent')
+          .getByRole('button', { name: 'Skills', exact: true })
+          .click();
+        await shot('skills');
+        for (const tab of ['Local', 'Enabled']) {
+          await page
+            .getByRole('dialog', { name: 'Skills', exact: true })
+            .getByRole('button', { name: tab, exact: true })
+            .click();
+          await shot('skills-' + tab.toLowerCase());
+        }
+        await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
+        break;
       case 'sidebar':
         await page.getByRole('button', { name: 'New chat', exact: true }).click();
         await shot('new');
