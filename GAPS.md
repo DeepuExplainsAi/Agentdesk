@@ -13,3 +13,4 @@ Every unavailable integration is labeled “Coming soon” in the UI. This file 
 - Skills | immutable ZIP bundles/catalog receipts | local text revisions and dual-folder copies/locks work; ZIP bundle import and marketplace remote updates are coming soon.
 - Vault | password-manager connectors, secure browser fill, per-agent secret grants | encrypted CRUD only; no reveal or model-access command is exposed.
 - MCP servers | host-global transport/OAuth and approval execution | Coming soon; no arbitrary command execution is exposed.
+- Browser | native Chromium overlays, persistent cookie profiles, proxying, teach/record, live screencast, Computer Use | working optional headless Chromium snapshot/input/ref pane is provided; contexts are memory-only and per-agent; no vault fill or remote desktop.
