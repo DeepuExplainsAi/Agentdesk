@@ -2181,3 +2181,42 @@ kbd {
   --r4-73: 20px 22px;
   --r4-74: rgba(0, 0, 0, 0.14);
 }
+
+:root {
+  --audit-1: anywhere;
+  --audit-2: static;
+  --audit-3: ellipsis;
+  --audit-4: repeat(9, 24px);
+  --audit-5: wrap;
+  --audit-6: calc(100% - 32px);
+  --audit-7: 4;
+  --audit-8: inline-flex;
+  --audit-9: 55%;
+  --audit-10: normal;
+  --audit-11: 1px solid var(--surface-control);
+  --audit-12: minmax(0, 1fr);
+  --audit-13: auto 170px minmax(300px, 1fr);
+  --audit-14: row;
+  --audit-15: flex-start;
+  --audit-16: visible;
+}
+
+:root {
+}
+
+:root {
+}
+
+:root {
+}
+
+:root {
+  --audit-17: 0 0 36px;
+}
+
+:root {
+  --audit-18: calc(100dvh - 60px);
+}
+
+:root {
+}

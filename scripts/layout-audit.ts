@@ -1,0 +1,133 @@
+import { chromium } from 'playwright-core';
+import { chromiumOptions } from '../server/chromium';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { auditPage, type Finding } from './audit/geometry';
+import { auditServer } from './audit/server';
+import { states, fixtures, type AuditState } from './audit/catalog';
+export const sizes = [
+  { width: 1440, height: 900 },
+  { width: 1024, height: 768 },
+  { width: 390, height: 844 },
+];
+export async function runLayoutAudit(
+  options: { fast?: boolean; only?: string; capture?: boolean } = {},
+) {
+  const out = options.fast ? 'artifacts/layout-audit-fast' : 'artifacts/layout-audit';
+  mkdirSync(out, { recursive: true });
+  const records: {
+    screen: string;
+    size: string;
+    findings: Finding[];
+    acceptedTruncations: number;
+    screenshot?: string;
+    error?: string;
+  }[] = [];
+  const browser = await chromium.launch(await chromiumOptions());
+  try {
+    for (const size of sizes) {
+      for (const profile of ['empty', 'populated'] as const) {
+        const selected = states.filter(
+          (s) =>
+            s.profile === profile &&
+            (!options.fast || s.fast) &&
+            (!options.only || new RegExp(options.only).test(s.id)),
+        );
+        if (!selected.length) continue;
+        const host = await auditServer(profile);
+        const context = await browser.newContext({
+          viewport: size,
+          extraHTTPHeaders: { Origin: host.base },
+        });
+        try {
+          const data = await fixtures(context.request, host.base, profile === 'populated');
+          const storageState = await context.storageState();
+          const visit = async (state: AuditState) => {
+            const isolated = await browser.newContext({
+              viewport: size,
+              extraHTTPHeaders: { Origin: host.base },
+              storageState,
+            });
+            const page = await isolated.newPage();
+            page.setDefaultTimeout(12000);
+            const record = {
+              screen: state.id,
+              size: `${size.width}x${size.height}`,
+              findings: [] as Finding[],
+              acceptedTruncations: 0,
+              screenshot: undefined as string | undefined,
+              error: undefined as string | undefined,
+            };
+            try {
+              await page.addInitScript((onboarding) => {
+                if (onboarding) localStorage.removeItem('agentdesk:started');
+                else localStorage.setItem('agentdesk:started', 'yes');
+              }, state.id.startsWith('onboarding-'));
+              await page.goto(host.base);
+              await page.locator('.page-rail').waitFor();
+              await page
+                .locator('.onboarding,.creating-agent,.conversation,.page-content')
+                .first()
+                .waitFor({ timeout: 8000 });
+              await state.open({ page, base: host.base, ...data });
+              await page.evaluate(() => document.fonts.ready);
+              if (!state.id.includes('hover')) await page.mouse.move(3, 3);
+              await page.waitForTimeout(60);
+              Object.assign(record, await auditPage(page));
+              if (options.capture !== false) {
+                record.screenshot = `${record.size}-${state.id}.png`;
+                await page.screenshot({
+                  path: `${out}/${record.screenshot}`,
+                  animations: 'disabled',
+                  timeout: 30000,
+                });
+              }
+            } catch (error) {
+              record.error = String(error).split('\n').slice(0, 5).join(' ');
+              record.findings.push({
+                kind: 'unreachable-state',
+                target: state.id,
+                detail: record.error,
+              });
+              await page
+                .screenshot({ path: `${out}/${record.size}-${state.id}-error.png` })
+                .catch(() => {});
+            }
+            records.push(record);
+            console.log(`${record.size} ${state.id}: ${record.findings.length}`);
+            await isolated.close();
+          };
+          for (let i = 0; i < selected.length; i += 4)
+            await Promise.all(selected.slice(i, i + 4).map(visit));
+        } finally {
+          await context.close();
+          host.close();
+        }
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+  const report = {
+    generatedAt: new Date().toISOString(),
+    mode: options.fast ? 'fast' : 'full',
+    screens: records.length,
+    findings: records.reduce((n, r) => n + r.findings.length, 0),
+    registryStates: states.length,
+    records,
+  };
+  writeFileSync(out + '/results.json', JSON.stringify(report, null, 2) + '\n');
+  return report;
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
+  const report = await runLayoutAudit({
+    fast: process.argv.includes('--fast'),
+    only,
+    capture: !process.argv.includes('--no-capture'),
+  });
+  console.log(
+    `${report.screens} states/viewports; ${report.findings} findings. See ${report.mode === 'fast' ? 'artifacts/layout-audit-fast' : 'artifacts/layout-audit'}/results.json`,
+  );
+  if (report.findings) process.exitCode = 1;
+}

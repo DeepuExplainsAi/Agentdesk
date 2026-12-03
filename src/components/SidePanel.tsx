@@ -16,6 +16,9 @@ export default function SidePanel(props: {
   const [expanded, setExpanded] = createSignal(false);
   return (
     <aside
+      role={expanded() ? 'dialog' : undefined}
+      aria-modal={expanded() ? true : undefined}
+      aria-label={expanded() ? 'Expanded browser' : undefined}
       class={`side-panel ${props.tab === 'Browser' ? 'browser-panel' : props.tab === 'Terminal' ? 'terminal-panel' : ''} ${expanded() && props.tab === 'Browser' ? 'browser-expanded' : ''}`}
     >
       <header>
@@ -278,7 +281,10 @@ function BrowserPane(props: { agent: Agent }) {
         <For each={tabs()}>
           {(t) => (
             <div classList={{ active: tab()?.id === t.id }}>
-              <button onClick={() => setActive(t.id)}>
+              <button
+                aria-current={tab()?.id === t.id ? 'page' : undefined}
+                onClick={() => setActive(t.id)}
+              >
                 <Icon name="globe" size="var(--size-10px)" />
                 {t.title || 'New page'}
               </button>
@@ -336,6 +342,7 @@ function BrowserPane(props: { agent: Agent }) {
           <Icon name="lock" size="var(--size-10px)" />
           <input
             aria-label="Browser address"
+            required
             placeholder="Search or enter a URL"
             value={address()}
             onInput={(e) => setAddress(e.currentTarget.value)}

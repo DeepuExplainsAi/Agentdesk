@@ -304,16 +304,16 @@ export default function Settings(props: {
                       value={settings()?.workspaceName}
                       onChange={(e) => save({ workspaceName: e.currentTarget.value })}
                     />
-                    <div class="setting-row">
-                      <span>
-                        <strong>Server logo</strong>
-                        <small>Shown to everyone who connects.</small>
-                      </span>
-                      <span class="server-square orange" />
-                      <button disabled class="subtle small" aria-label="Change server logo">
-                        <Icon name="file" />
-                      </button>
-                    </div>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Server logo</strong>
+                      <small>Shown to everyone who connects.</small>
+                    </span>
+                    <span class="server-square orange" />
+                    <button disabled class="subtle small" aria-label="Change server logo">
+                      <Icon name="file" />
+                    </button>
                   </div>
                 </div>
                 <h3 class="settings-section-label space">Connection</h3>

@@ -1,0 +1,47 @@
+# Layout audit — expanded Round 4
+
+## Method and current result
+
+`npm run layout:audit` serves the **built production app** in disposable `.agentdesk/layout-*` workspaces. It never opens the user's workspace or `.env`; OpenRouter is stripped from the child environment. Build first (`npm run build`). Optional demo fixtures exist only in the populated audit profile, including an 80-character teammate name, an unbroken title/context, and a long thread name.
+
+The current registry in `scripts/audit/catalog.ts` has **114 states**, each visited at **1440×900, 1024×768 and 390×844**. The full run completed with **342/342 reachable combinations and zero geometry findings**. Machine-readable evidence and full-resolution screenshots: [`artifacts/layout-audit/results.json`](../artifacts/layout-audit/results.json). This is coverage of the explicitly registered state branches, not a mathematical proof over arbitrary content or every possible user journey.
+
+Checks include text-line intersections, clipped text, horizontal document scrolling, controls under 24 CSS pixels (including transformed workflow ports), horizontal and vertical viewport escape, and hit-testing of covered controls. Every finding, including an unreachable state or screenshot failure, makes the command exit nonzero. `npm run check` runs the 54-combination smoke subset after building; `tests/e2e/layout.spec.ts` runs that same subset in the E2E suite.
+
+## What was fixed
+
+- Local General's server-logo row was nested inside its name row. They are now siblings; the logo is a square rather than a stretched flex item.
+- Settings navigation scrolls with space for its scope switch; Transfer is no longer hidden behind the footer. Narrow navigation and content have separate scroll regions.
+- Calendar toolbar selects no longer force controls onto overlapping rows. On small widths the toolbar wraps above, not over, the weekdays. The routine list is reachable by scrolling the page.
+- Minimum 24-pixel controls across icon buttons, swatches and close actions. Workflow ports compensate for zoom, instead of becoming sub-24px screen targets.
+- Long agent, channel-member and library labels use bounded ellipsis; full channel-member text is available in its title. Message headers and model names cannot grow into neighboring controls.
+- Mobile CRM toolbar, email folders/list/reader, credits, pricing, referral art/metrics, and workflow controls reflow rather than extending out of the viewport.
+- Foreground mobile drawers make their background conversation invisible/noninteractive rather than leaving two overlapping sets of text and controls accessible.
+- Side-panel memories use a stacked banner instead of squeezing prose into a column of single characters. Featured marketplace cards stack artwork and copy on narrow screens.
+- The More pages menu is viewport-anchored and scrollable. The interaction crawler caught its first item entirely above the desktop viewport, which the first detector version missed; vertical/full-escape detection was strengthened rather than masking that failure.
+
+## Manual image review
+
+All 342 captures from the first clean registry sweep were personally scanned on 29 labeled overview sheets (12 captures per sheet, final sheet 6). Suspect states were also opened at their original resolution: local General, agent Memories, marketplace, channel form, calendar, mobile settings, workflows, browser and chat. The review found the stretched logo and squeezed Memories banner even though geometry passed; those were fixed and the full sweep recaptured. Overview sheets are scratch material under ignored `.agentdesk/review`, not shipped app assets. Full-resolution state images remain in the evidence directory.
+
+The full sweep remains necessary: a smoke result does not replace it, and an automated zero is not an exact visual-parity score. Further state additions must be audited and reviewed before extending the coverage claim.
+
+## Deliberate geometry semantics
+
+- Only the foreground dialog is audited while a modal is open. Covered background content is not an overlap bug. Popovers/tooltips similarly occlude background text intentionally; their own layout and controls remain checked.
+- Text ranges are clipped by **their own** overflow box and ancestor overflow boxes. Otherwise browser ellipsis creates false intersections with neighboring columns. Ellipsis/line-clamp truncations are counted separately in the JSON, not silently treated as full text.
+- Content reachable through an actual scrolling ancestor is not classified as outside the viewport. Hit-testing ignores a control whose center is clipped by that ancestor; ordinary partial scroll rows are not broken controls.
+- Workflow nodes live in a transformed, intentionally pannable canvas; off-canvas graph coordinates are excluded from viewport-escape findings. Their visible controls still receive target-size and overlap checks.
+- Empty-calendar numbers behind the centered introductory invitation are decorative and hidden; real calendar dates/routines remain present in populated states.
+- Pointer is moved away after navigation, except in intentional hover states. This avoids mistaking the rail tooltip left under the mouse for persistent screen content.
+
+## Reproduction
+
+```sh
+npm run build
+npm run layout:audit
+npm run layout:audit:fast
+npx tsx scripts/layout-audit.ts --only='local-|settings-|marketplace'
+```
+
+A filtered run currently writes the standard results location, so run the full command again before publishing final evidence. All browser state is isolated per screen; shared localStorage from a previous screen is not allowed to change which UI the next screen starts in.

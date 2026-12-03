@@ -6,4 +6,5 @@ import './styles.css';
 import './parity.css';
 import './refinements.css';
 import './round4.css';
+import './layout-fixes.css';
 render(() => <App />, document.getElementById('root')!);

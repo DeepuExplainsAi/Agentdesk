@@ -20,8 +20,12 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
   const unavailable = () =>
     notify('Coming soon · The account service and additional languages are not connected.');
   return (
-    <section class="onboarding" aria-label="Welcome to AgentDesk">
-      <button class="onboarding-language" onClick={() => setScreen('language')}>
+    <section class="onboarding" role="dialog" aria-modal="true" aria-label="Welcome to AgentDesk">
+      <button
+        class="onboarding-language"
+        aria-pressed={screen() === 'language'}
+        onClick={() => setScreen('language')}
+      >
         <Icon name="globe" size="var(--size-14px)" /> English
       </button>
       <Switch>
@@ -121,7 +125,10 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
               aria-label="Email"
               placeholder="you@example.com"
               value={email()}
-              onInput={(e) => setEmail(e.currentTarget.value)}
+              onInput={(e) => {
+                setEmail(e.currentTarget.value);
+                setError(false);
+              }}
               required
             />
             <Show when={error()}>
@@ -129,7 +136,10 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
                 Coming soon · Email sign-in is not connected. No code was sent.
               </div>
             </Show>
-            <button class="primary" disabled={!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email())}>
+            <button
+              class="primary"
+              disabled={error() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email())}
+            >
               Send sign-in code
             </button>
             <Show when={error()}>

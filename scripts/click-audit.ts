@@ -1,0 +1,312 @@
+import { chromium, type Page } from 'playwright-core';
+import { chromiumOptions } from '../server/chromium';
+import { auditServer } from './audit/server';
+import { fixtures, states, type AuditState } from './audit/catalog';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+import { DatabaseSync } from 'node:sqlite';
+import { join } from 'node:path';
+
+type Control = { key: string; name: string; index: number; disabled: boolean; selected: boolean };
+type Outcome = { screen: string; name: string; key: string; outcome: string; errors: string[] };
+/** This inventory is evaluated in Chromium, rather than inferred from component source. */
+async function inventory(page: Page): Promise<Control[]> {
+  return page.evaluate(() => {
+    const dialogs = [...document.querySelectorAll('[role=dialog]')].filter(
+      (e) => (e as HTMLElement).offsetWidth > 0,
+    );
+    const scope = dialogs.at(-1) || document.body;
+    const counts = new Map<string, number>();
+    return [
+      ...scope.querySelectorAll<HTMLElement>('button,[role=button],[role=menuitem],a[href]'),
+    ].flatMap((e, index) => {
+      const s = getComputedStyle(e),
+        r = e.getBoundingClientRect();
+      if (!r.width || !r.height || s.display === 'none' || s.visibility !== 'visible') return [];
+      // Ignore underlying controls covered by a modal/drawer/popover. Scroll-only controls remain in the inventory.
+      if (r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth) {
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        if (hit && hit !== e && !e.contains(hit) && !hit.contains(e)) return [];
+      }
+      const name = (e.getAttribute('aria-label') || e.textContent || e.getAttribute('title') || '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const section = e.closest(
+        'nav,aside,header,footer,[role=dialog],.dropdown,.sidebar-menu,.agent-menu,.model-menu,.canvas-tools,.canvas-zoom',
+      ) as HTMLElement | null;
+      const owner =
+        section?.getAttribute('aria-label') || section?.className || section?.tagName || '';
+      const base = `${owner}|${e.className.replace(/\b(active|selected|ready)\b/g, '').trim()}|${name}`;
+      const n = counts.get(base) || 0;
+      counts.set(base, n + 1);
+      const key = base + '|' + n;
+      e.dataset.clickAudit = key;
+      return [
+        {
+          key,
+          name,
+          index,
+          disabled: e.matches(':disabled,[aria-disabled=true]'),
+          selected: e.matches(
+            '[aria-current=page],[aria-pressed=true],button.active,button.selected,.agent-row.selected .agent-hit',
+          ),
+        },
+      ];
+    });
+  });
+}
+async function fingerprint(page: Page) {
+  return page.evaluate(() =>
+    JSON.stringify({
+      html: document.body.innerHTML.replace(/data-click-audit="[^"]*"/g, ''),
+      storage: { ...localStorage },
+      values: [...document.querySelectorAll<HTMLInputElement>('input,textarea,select')].map((e) => [
+        e.value,
+        e.checked,
+      ]),
+    }),
+  );
+}
+export async function runClickAudit(options: { only?: string; fast?: boolean } = {}) {
+  mkdirSync('artifacts/click-audit', { recursive: true });
+  const browser = await chromium.launch(await chromiumOptions());
+  const outcomes: Outcome[] = [],
+    disabled = new Set<string>(),
+    seen = new Set<string>();
+  const chosen = states.filter(
+    (s) => (!options.only || new RegExp(options.only).test(s.id)) && (!options.fast || s.fast),
+  );
+  const save = () =>
+    writeFileSync(
+      'artifacts/click-audit/results.json',
+      JSON.stringify(
+        {
+          generatedAt: new Date().toISOString(),
+          states: chosen.length,
+          distinctControls: seen.size,
+          disabledControls: disabled.size,
+          failures: outcomes.filter((o) => o.errors.length).length,
+          outcomes,
+        },
+        null,
+        2,
+      ) + '\n',
+    );
+  const visit = async (state: AuditState) => {
+    const host = await auditServer('click-' + state.id);
+    const context = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+      extraHTTPHeaders: { Origin: host.base },
+      permissions: ['clipboard-read', 'clipboard-write'],
+    });
+    try {
+      const data = await fixtures(context.request, host.base, state.profile === 'populated');
+      // Test-only database rollback in this disposable workspace: preserves IDs while
+      // replaying destructive buttons. Never opens the user's configured workspace.
+      const db = new DatabaseSync(join(host.dir, 'agentdesk.db'));
+      const baseline = Object.fromEntries(
+        ['documents', 'messages', 'deliveries'].map((table) => [
+          table,
+          db.prepare('SELECT * FROM ' + table).all(),
+        ]),
+      );
+      const restore = async () => {
+        let live = await data.api('workspace.snapshot');
+        for (
+          let attempt = 0;
+          live.deliveries.some((d: any) => ['queued', 'running'].includes(d.status)) &&
+          attempt < 100;
+          attempt++
+        ) {
+          await new Promise((r) => setTimeout(r, 200));
+          live = await data.api('workspace.snapshot');
+        }
+        if (live.deliveries.some((d: any) => ['queued', 'running'].includes(d.status)))
+          throw new Error('Background fixture delivery did not settle before rollback');
+        for (const tab of live.browserTabs) await data.api('browser.close', { id: tab.id });
+        db.exec('BEGIN IMMEDIATE');
+        try {
+          for (const table of ['documents', 'messages', 'deliveries']) {
+            db.exec('DELETE FROM ' + table);
+            for (const row of baseline[table]) {
+              const values = Object.values(row);
+              db.prepare(
+                'INSERT INTO ' + table + ' VALUES(' + values.map(() => '?').join(',') + ')',
+              ).run(...(values as any[]));
+            }
+          }
+          db.exec('COMMIT');
+        } catch (e) {
+          db.exec('ROLLBACK');
+          throw e;
+        }
+      };
+
+      await context.addInitScript((onboarding) => {
+        if (onboarding) localStorage.removeItem('agentdesk:started');
+        else localStorage.setItem('agentdesk:started', 'yes');
+        // Observe actual browser effects, without replacing their implementations.
+        (window as any).__clickEffects = [];
+        document.addEventListener(
+          'invalid',
+          () => (window as any).__clickEffects.push('native-validation'),
+          true,
+        );
+        if (window.speechSynthesis)
+          for (const key of ['speak', 'cancel'] as const) {
+            const original = window.speechSynthesis[key].bind(window.speechSynthesis);
+            (window.speechSynthesis as any)[key] = (...args: any[]) => {
+              (window as any).__clickEffects.push('speech-' + key);
+              return (original as any)(...args);
+            };
+          }
+        const write = navigator.clipboard?.writeText.bind(navigator.clipboard);
+        if (write)
+          navigator.clipboard.writeText = async (text) => {
+            await write(text);
+            (window as any).__clickEffects.push('clipboard');
+          };
+      }, state.id.startsWith('onboarding-'));
+      const open = async () => {
+        const page = await context.newPage();
+        page.setDefaultTimeout(8000);
+        await page.goto(host.base);
+        await page.locator('.page-rail').waitFor();
+        await page
+          .locator('.onboarding,.creating-agent,.conversation,.page-content')
+          .first()
+          .waitFor();
+        await state.open({ page, base: host.base, ...data });
+        await page.mouse.move(3, 3);
+        await page.waitForTimeout(80);
+        return page;
+      };
+      const initial = await open();
+      const controls = await inventory(initial);
+      await initial.close();
+      for (const control of controls) {
+        if (control.disabled) {
+          disabled.add(control.key);
+          continue;
+        }
+        if (seen.has(control.key)) continue;
+        seen.add(control.key);
+        const result: Outcome = {
+          screen: state.id,
+          name: control.name,
+          key: control.key,
+          outcome: 'pending',
+          errors: [],
+        };
+        let page: Page | undefined;
+        try {
+          await restore();
+          page = await open();
+          const current = await inventory(page),
+            target = current.find((c) => c.key === control.key);
+          if (!target) throw new Error('Control disappeared on state replay');
+          const selector = page.locator('[data-click-audit=' + JSON.stringify(control.key) + ']');
+          let requests = 0,
+            browserEffect = '';
+          page.on('pageerror', (e) => result.errors.push('pageerror: ' + e.message));
+          page.on('console', (m) => {
+            if (m.type() === 'error') result.errors.push('console: ' + m.text());
+          });
+          page.on('request', (r) => {
+            if (r.method() !== 'GET') requests++;
+          });
+          page.on('requestfailed', (r) => {
+            if (!r.failure()?.errorText.includes('ERR_ABORTED'))
+              result.errors.push(
+                'request failed: ' + r.url().replace(host.base, '') + ' ' + r.failure()?.errorText,
+              );
+          });
+          page.on('response', (r) => {
+            if (r.status() >= 400)
+              result.errors.push('HTTP ' + r.status() + ' ' + r.url().replace(host.base, ''));
+          });
+          page.on('download', () => (browserEffect = 'download'));
+          page.on('filechooser', () => (browserEffect = 'filechooser'));
+          page.on('popup', async (popup) => {
+            browserEffect = 'window';
+            await popup.close();
+          });
+          const before = await fingerprint(page);
+          await selector.click();
+          await page.waitForTimeout(200);
+          const after = await fingerprint(page);
+          const effects = await page.evaluate(() => (window as any).__clickEffects as string[]);
+          result.outcome =
+            browserEffect ||
+            effects.join(',') ||
+            (requests
+              ? 'command'
+              : before !== after
+                ? 'rendered-change'
+                : control.selected
+                  ? 'already-selected'
+                  : 'dead-click');
+          if (result.outcome === 'dead-click')
+            result.errors.push(
+              'No rendered, state, command, browser, clipboard or native-validation effect',
+            );
+          if (result.errors.length)
+            await page
+              .screenshot({
+                path: 'artifacts/click-audit/' + state.id + '-' + outcomes.length + '.png',
+                timeout: 20000,
+              })
+              .catch(() => {});
+        } catch (error) {
+          await page
+            ?.screenshot({
+              path: 'artifacts/click-audit/' + state.id + '-' + outcomes.length + '-error.png',
+              timeout: 20000,
+            })
+            .catch(() => {});
+          result.outcome = 'failed';
+          result.errors.push(String(error).split('\n').slice(0, 24).join(' '));
+        } finally {
+          await page?.close();
+        }
+        outcomes.push(result);
+        save();
+        console.log(
+          `${state.id} · ${control.name.slice(0, 65)}: ${result.outcome}${result.errors.length ? ' FAIL ' + result.errors.join('; ') : ''}`,
+        );
+      }
+      db.close();
+    } catch (error) {
+      outcomes.push({
+        screen: state.id,
+        key: 'state',
+        name: state.id,
+        outcome: 'unreachable-state',
+        errors: [String(error)],
+      });
+      save();
+    } finally {
+      await context.close();
+      host.close();
+    }
+  };
+  try {
+    for (let i = 0; i < chosen.length; i += 3) await Promise.all(chosen.slice(i, i + 3).map(visit));
+  } finally {
+    await browser.close();
+    save();
+  }
+  return {
+    outcomes,
+    failures: outcomes.filter((o) => o.errors.length).length,
+    distinctControls: seen.size,
+  };
+}
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const result = await runClickAudit({
+    only: process.argv.find((a) => a.startsWith('--only='))?.slice(7),
+    fast: process.argv.includes('--fast'),
+  });
+  console.log(`${result.distinctControls} distinct enabled controls; ${result.failures} failures`);
+  if (result.failures) process.exitCode = 1;
+}

@@ -1,6 +1,25 @@
 # AgentDesk build progress
 
-## Current checkpoint — Round 4, 2026-12-03
+## Active expanded Round 4 — 2026-12-03
+
+Expanded reference prompt `0f5c0ee` is in progress; **the new DONE list is not yet satisfied**. No checkpoint stop is intended. Same fixed branch and open PR #1; no merge/new PR.
+
+- Layout runner/catalog implemented: 114 states × 3 sizes = **342 reachable combinations, zero findings** in the latest full run. Full-resolution evidence `artifacts/layout-audit/results.json`, methodology and manual review in `docs/LAYOUT-AUDIT.md`. Fixed settings identity/navigation, calendar/mobile layouts, long names, small targets, side-panel memories, marketplace cards and the offscreen More pages menu. All first-clean captures scanned on labeled overview sheets; suspect views also inspected full-size, then fixes recaptured.
+- `npm run check` now includes a production-build 54-combination layout smoke check; E2E includes the same matrix plus a synthetic detector regression test.
+- Click inventory/crawler implemented, with fixture rollback between independent actions and explicit selected/disabled/browser-effect semantics. First full run exercised **504 distinct enabled controls** and found 22 app/harness failures. Most have been repaired and replayed; final full rerun still pending. Do not treat the old 15-test result below as validation of this work.
+- Existing 66 unit/integration tests pass after the layout and first interaction repairs. Fresh complete check/E2E and updated security/parity review remain required.
+- OpenRouter's externally verified environment-managed execution path remains unchanged; audits have no actual key and use optional demo fixtures only.
+
+### Resume here (active work, not a stopping point)
+
+1. Finish the expanded interaction inventory and full passing rerun; add any newly exposed UI branches to layout coverage.
+2. Reopen full-size references for every sub-80 visual row, update captures/ledger honestly, commit per area. Do not inflate unsupported/unreferenced tab estimates.
+3. Re-review security controls, add regression tests for any high/medium finding; retain explicit unverified boundaries.
+4. Final full layout sweep, `npm run check`, all E2E, dependency audit and docs/PR update. Continue after each commit.
+
+---
+
+## Previous checkpoint — initial Round 4, 2026-12-03
 
 **Requested Round 4 pass finished; exact full-product parity is not claimed.** Stayed on `arena/cc634776-agentdesk` / open PR #1. No merge or new PR. Fetched the delegated reference branch at `478760b`, reviewed full-size sources (ui-tour and real-run), and committed targeted visual areas before the security pass.
 
