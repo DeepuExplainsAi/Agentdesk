@@ -1,3 +1,5 @@
+import Avatar from './Avatar';
+import ServerPricing from './ServerPricing';
 import IntegrationPreviews from './IntegrationPreviews';
 import { createSignal, For, Show } from 'solid-js';
 import { snapshot, act, notify } from '../api';
@@ -9,83 +11,45 @@ export default function Team() {
   const [invite, setInvite] = createSignal(false);
   return (
     <div class="page-content team-page">
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">GOOD WORK IS A TEAM SPORT</div>
-          <h1>A little better, together.</h1>
-          <p>Your people. Your teammates. One shared sense of what’s next.</p>
+      <section class="team-intro">
+        <div class="team-original-avatars">
+          <For each={[0, 4, 8]}>
+            {(shape, index) => (
+              <Avatar shape={shape} hue={210 + index() * 38} size="var(--size-48px)" />
+            )}
+          </For>
         </div>
-        <button class="primary" onClick={() => setInvite(true)}>
-          <Icon name="plus" size="var(--size-14px)" />
-          Invite preview
-        </button>
-      </div>
-      <button class="subtle server-pricing-link" onClick={() => setPricing(true)}>
-        <Icon name="plus" size="var(--size-15px)" />
-        Add a server · Coming soon
-      </button>
-      <Show when={pricing()}>
-        <Modal title="Add a server · Pricing preview" onClose={() => setPricing(false)}>
-          <p>
-            Coming soon · Hosted servers, license checkout and subscriptions are not connected. No
-            payment will be requested.
-          </p>
-          <div class="server-plan-grid">
-            <section>
-              <h3>Hosted server</h3>
-              <p>Run AgentDesk for your team.</p>
-              <For each={['Your computer', 'Starter', 'Standard', 'Pro']}>
-                {(name) => (
-                  <div>
-                    <strong>{name}</strong>
-                    <small>
-                      {name === 'Your computer'
-                        ? 'Available locally'
-                        : 'Coming soon · No plan available'}
-                    </small>
-                  </div>
-                )}
-              </For>
-            </section>
-            <section>
-              <h3>License</h3>
-              <p>Workplace plans</p>
-              <For each={['Personal use', 'Starter license', 'Team license']}>
-                {(name) => (
-                  <div>
-                    <strong>{name}</strong>
-                    <small>
-                      {name === 'Personal use'
-                        ? 'Local web build'
-                        : 'Coming soon · No purchase available'}
-                    </small>
-                  </div>
-                )}
-              </For>
-            </section>
+        <h1>A server for your team</h1>
+        <p>Bring your agents and people together. Hosted team services are coming soon.</p>
+        <div class="team-plan-card">
+          <div>
+            <small>Your plan</small>
+            <h2>Local owner</h2>
+            <p>
+              Agents run on this host.
+              <br />
+              Multi-user membership and remote access are unavailable.
+            </p>
+            <button class="subtle server-pricing-link" onClick={() => setPricing(true)}>
+              Add a server · Coming soon
+            </button>
           </div>
-          <footer class="modal-footer">
-            <button class="subtle" onClick={() => setPricing(false)}>
-              Close preview
-            </button>
+          <div>
+            <strong>Coming soon</strong>
+            <small>No subscription connected</small>
             <button class="primary" disabled>
-              Create a server · Coming soon
+              Subscribe
             </button>
-          </footer>
-        </Modal>
+          </div>
+        </div>
+        <label class="team-legal">
+          <input type="checkbox" disabled />
+          Team billing and commercial licensing are not connected. No payment is collected.
+        </label>
+      </section>
+      <Show when={pricing()}>
+        <ServerPricing onClose={() => setPricing(false)} />
       </Show>
-      <div class="team-banner">
-        <div class="team-avatar-group">
-          <span>D</span>
-          <span>✳</span>
-          <span>+</span>
-        </div>
-        <div>
-          <h3>One workspace. Room to grow.</h3>
-          <p>For now, this space belongs to you. Secure team connections are coming next.</p>
-        </div>
-        <Badge>LOCAL OWNER MODE</Badge>
-      </div>
       <div class="list-toolbar">
         <div class="segment">
           <For each={['Members', 'Roles & access', 'Remote & mobile']}>

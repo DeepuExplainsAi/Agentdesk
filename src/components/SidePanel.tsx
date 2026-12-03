@@ -16,7 +16,7 @@ export default function SidePanel(props: {
   const [expanded, setExpanded] = createSignal(false);
   return (
     <aside
-      class={`side-panel ${props.tab === 'Browser' ? 'browser-panel' : ''} ${expanded() && props.tab === 'Browser' ? 'browser-expanded' : ''}`}
+      class={`side-panel ${props.tab === 'Browser' ? 'browser-panel' : props.tab === 'Terminal' ? 'terminal-panel' : ''} ${expanded() && props.tab === 'Browser' ? 'browser-expanded' : ''}`}
     >
       <header>
         <div class="panel-tabs">
@@ -62,6 +62,26 @@ export default function SidePanel(props: {
               </button>
             )}
           </For>
+        </div>
+      </Show>
+      <Show when={props.tab === 'Terminal'}>
+        <div class="terminal-preview">
+          <header>
+            <strong>Terminal</strong>
+            <button disabled aria-label="New terminal">
+              <Icon name="plus" />
+            </button>
+            <button disabled aria-label="Expand terminal">
+              <Icon name="maximize" />
+            </button>
+            <button disabled aria-label="Split terminal">
+              <Icon name="panel" />
+            </button>
+          </header>
+          <div>
+            <span>$</span>
+            <small>Coming soon · Host shell execution is disabled.</small>
+          </div>
         </div>
       </Show>
       <Show when={props.tab === 'Browser'}>
@@ -155,6 +175,7 @@ export default function SidePanel(props: {
             'Memories',
             'Instructions',
             'Launcher',
+            'Terminal',
           ].includes(props.tab)
         }
       >

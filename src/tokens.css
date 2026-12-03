@@ -2142,3 +2142,29 @@ kbd {
   --r4-46: 170px 220px minmax(0, 1fr);
   --r4-47: repeat(2, minmax(0, 1fr));
 }
+
+:root {
+  --r4-48: fixed;
+  --r4-49: 38px 4px 4px 52px;
+  --r4-50: 110;
+  --r4-51: 16px max(24px, 7%);
+  --r4-52: 1px solid #303030;
+  --r4-53: 18px 18px 0 0;
+  --r4-54: repeat(2, minmax(0, 1fr));
+  --r4-55: 26px 28px;
+  --r4-56: 0 0 6px;
+  --r4-57: 26px 0 8px;
+  --r4-58: #b5a6eb;
+  --r4-59: #24212c;
+  --r4-60: 1px solid #666;
+  --r4-61: 4px solid #b5a6eb;
+  --r4-62: 0 0 18px 18px;
+  --r4-63: 22px 28px;
+  --r4-64: 1px solid #272727;
+  --r4-65: 13px monospace;
+}
+
+:root {
+  --r4-66: 680px;
+  --r4-67: 70px auto 36px;
+}
