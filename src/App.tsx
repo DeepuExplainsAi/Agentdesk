@@ -51,6 +51,7 @@ export default function App() {
   const [editor, setEditor] = createSignal<Agent | null | undefined>();
   const [menu, setMenu] = createSignal('');
   const [settings, setSettings] = createSignal(false);
+  const [compactSidebar, setCompactSidebar] = createSignal(false);
   const [sidebar, setSidebar] = createSignal(window.innerWidth > 700);
   const [panel, setPanel] = createSignal('');
   const [more, setMore] = createSignal(false);
@@ -301,7 +302,10 @@ export default function App() {
         </aside>
       </Show>
       <Show when={sidebar() && ['Agents', 'Threads'].includes(page())}>
-        <aside class="sidebar" classList={{ 'mobile-open': sidebar() }}>
+        <aside
+          class="sidebar"
+          classList={{ 'mobile-open': sidebar(), 'compact-sidebar': compactSidebar() }}
+        >
           <button
             class="workspace-switch"
             onClick={() =>
@@ -411,6 +415,20 @@ export default function App() {
               Unread <span>{snapshot()?.agents.filter((a) => a.unread).length || 0}</span>
             </button>
           </div>
+          <Show when={compactSidebar()}>
+            <button
+              class="compact-search"
+              aria-label="Expand sidebar search"
+              onClick={() => {
+                setCompactSidebar(false);
+                queueMicrotask(() =>
+                  document.querySelector<HTMLInputElement>('[aria-label="Search chats"]')?.focus(),
+                );
+              }}
+            >
+              <Icon name="search" size={16} />
+            </button>
+          </Show>
           <div class="chat-list">
             <div class="group-label">
               <Icon name="down" size={12} />
@@ -430,7 +448,7 @@ export default function App() {
                   }}
                   class={`agent-row ${selected() === a.id && page() === 'Agents' ? 'selected' : ''}`}
                 >
-                  <button class="agent-hit" onClick={() => openAgent(a.id)}>
+                  <button class="agent-hit" title={a.name} onClick={() => openAgent(a.id)}>
                     <Avatar hue={a.hue} shape={a.shape} size={38} status={a.status} />
                     <span>
                       <strong>
@@ -592,7 +610,13 @@ export default function App() {
             <IconButton
               icon="sidebar"
               label="Toggle sidebar"
-              onClick={() => setSidebar(!sidebar())}
+              onClick={() => {
+                if (window.innerWidth <= 700) setSidebar(!sidebar());
+                else {
+                  setSidebar(true);
+                  setCompactSidebar(!compactSidebar());
+                }
+              }}
             />
             <span>Workspace</span>
             <Icon name="right" size={12} />

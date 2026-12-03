@@ -28,5 +28,25 @@
     "section": "onboarding",
     "screen": "create-empty",
     "file": "artifacts/parity-round2/onboarding-create-empty.png"
+  },
+  {
+    "section": "main",
+    "screen": "chat",
+    "file": "artifacts/parity-round2/main-chat.png"
+  },
+  {
+    "section": "main",
+    "screen": "server-rail",
+    "file": "artifacts/parity-round2/main-server-rail.png"
+  },
+  {
+    "section": "main",
+    "screen": "compact-sidebar",
+    "file": "artifacts/parity-round2/main-compact-sidebar.png"
+  },
+  {
+    "section": "main",
+    "screen": "expanded-sidebar",
+    "file": "artifacts/parity-round2/main-expanded-sidebar.png"
   }
 ]
