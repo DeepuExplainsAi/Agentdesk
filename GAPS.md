@@ -15,3 +15,8 @@ Every unavailable integration is labeled “Coming soon” in the UI. This file 
 - MCP servers | host-global transport/OAuth and approval execution | Coming soon; no arbitrary command execution is exposed.
 - Browser | native Chromium overlays, persistent cookie profiles, proxying, teach/record, live screencast, Computer Use | working optional headless Chromium snapshot/input/ref pane is provided; contexts are memory-only and per-agent; no vault fill or remote desktop.
 - Workflows | loops, drawing, groups, media/asset ports, warm-process reuse, typed answer schemas, remote/schedule/webhook/GitHub/messaging triggers and external output posts | DAG text nodes, agent/model execution, manual trigger, deterministic checks, approvals, local output, revisions and versions work. Cyclic runs are explicitly refused as coming soon.
+- Voice | local ONNX dictation/TTS, live voice, speaker profiles and model downloads | Coming soon; optional browser/system speech synthesis is explicitly labeled and may not be offline.
+- Settings | native startup/tray/keep-awake, theme/language catalogs, editable shortcut recorder, notification matrix and hosted-server management | Coming soon; only controls with real web behavior are enabled.
+- Marketplace | remote catalog, verified/public filtering, OAuth apps and plugin install | original bundled local agent/skill installs work; external app cards are previews only.
+- Usage | historical provider attribution, token counts, quotas and costs | actual delivery activity only; no fabricated billing or usage estimates.
+- Billing | all payments, subscriptions, invoices, transfers and actual credits | explicit preview-only stub; preferences cannot charge or trigger paid execution.
