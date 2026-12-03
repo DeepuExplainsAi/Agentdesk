@@ -1,0 +1,23 @@
+# AgentDesk build progress
+
+Web-first implementation in the prescribed order. Percentages describe the **web slice**, not full product parity; see GAPS.md for omissions.
+
+| Phase | Scope | Status | Web slice |
+|---|---|---|---|
+| 1 | Core / SQLite / agents | Complete (web core) | 100% |
+| 4 | App shell | Pending | 0% |
+| 2 | Chat / queue | Pending | 0% |
+| 3 | Provider runner | Pending | 0% |
+| 6 | Providers | Pending | 0% |
+| 7 | Channels / threads | Pending | 0% |
+| 8 | Routines | Pending | 0% |
+| 10 | Memories / skills / vault | Pending | 0% |
+| 5 | CLI / MCP | Pending | 0% |
+| 9 | Browser | Pending | 0% |
+| 11 | Workflows | Pending | 0% |
+| 12 | Settings / voice / marketplace | Pending | 0% |
+| 13 | Team / remote | Pending | 0% |
+
+Phase 1 validation: 5 core tests pass; TypeScript passes; npm audit: 0 vulnerabilities.
+
+Next: phase 4 app shell.
