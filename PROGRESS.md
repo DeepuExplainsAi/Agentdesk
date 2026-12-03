@@ -1,6 +1,49 @@
 # AgentDesk build progress
 
-## Current checkpoint — Round 3, 2026-12-03
+## Current checkpoint — Round 4, 2026-12-03
+
+**Requested Round 4 pass finished; exact full-product parity is not claimed.** Stayed on `arena/cc634776-agentdesk` / open PR #1. No merge or new PR. Fetched the delegated reference branch at `478760b`, reviewed full-size sources (ui-tour and real-run), and committed targeted visual areas before the security pass.
+
+- Billing/referrals now use the reference's grouped license/credits/server/activity and link/three-metric/friends hierarchy. CRM is an empty table canvas; email has folder/list/reader panes; credits has a slider summary and six original package-preview cards. Unknown data stays unavailable, with disabled account/payment actions.
+- Server/team uses an original avatar group and centered plan card, full-page two-column pricing, and non-editable role reference. Local settings tabs use grouped settings rows; General includes the logo row. Terminal has a compact header and blank prompt surface, explicitly Coming soon with no shell execution.
+- Recompared all ten core views. Fixed the Skills modal's dimensions and retained settings behind it, provider group borders, settings/header geometry, editor typography/dock visibility, composer ordering and Escape dismissal. Screenshots and per-screen estimates are in `docs/PARITY.md`; no measured pixel-diff acceptance is claimed.
+- **Security review complete:** `docs/SECURITY-REVIEW.md` records findings/fixes/tests for SQL, traversal, subprocesses, SSRF, secrets, CSRF, idempotency, rate limits and XSS. Identified high/medium application-control gaps have regression coverage. Trusted-owner deployment, hostile-host/Chromium limitations, bounded replay/crash windows and external checks not performed remain explicit.
+- **Final validation:** `npm run check` passes (Prettier, **66 unit/integration tests / 15 files**, TypeScript, Vite); **15/15 E2E pass (2.1m)**; `npm audit`: **0 vulnerabilities**; `git diff --check` clean. The first E2E pass caught missing pricing disclaimer wording; the explicit notice was restored and the full suite rerun successfully.
+- **32 Round 4 captures**, including rendered malicious-provider-text security evidence; manifest `artifacts/parity-round4/captures.json`. Final sources were recaptured after the initial stale/overlapping popover capture and hidden-dock selector failure; these were capture/UI issues, not silently accepted evidence. Earlier capture sets remain historical evidence.
+- **OpenRouter:** user confirms real replies outside this sandbox. Environment-managed native-fetch behavior is retained; only custom endpoints select the new SSRF transport. Sandbox tests use fixtures, not a real credential. `.env` remains ignored; no actual key was read, printed, copied or used in a live test.
+
+### Current Round 4 per-screen estimates
+
+Manual structural estimates, not pixel-diff scores or backend-completeness percentages. These supersede the matching historical rows below. Reference content and actual optional-demo state differ deliberately; original AgentDesk branding/avatars and removal of the prohibited extension promo remain intentional.
+
+| Screen                    | Estimate        | Remaining limitation                                                                                          |
+| ------------------------- | --------------- | ------------------------------------------------------------------------------------------------------------- |
+| Billing / Invite friends  | 85%             | No account, money, license, referral URL or activity backend.                                                 |
+| Server team / pricing     | 77%             | Disabled hosting/license checkout; no real subscription or copied prices.                                     |
+| Roles & access            | 60%             | Read-only reference, no dedicated supplied roles screenshot and no multi-user authorization.                  |
+| Local General             | 76%             | Native logo picker, relay connection, privacy control and key rotation Coming soon.                           |
+| Other local settings tabs | 60%             | Shared grouped hierarchy; no individual reference for most tabs, native/server actions unavailable.           |
+| Terminal                  | 83%             | Reference-shaped prompt surface only; no host shell.                                                          |
+| CRM                       | 80%             | Empty customer table and disabled controls; customer/payment backend Coming soon.                             |
+| Email                     | 78%             | Folder/list/reader structure; no real messages or IMAP/SMTP connector.                                        |
+| Credits                   | 76%             | Original package preview; no real balance, prices or payment.                                                 |
+| Main chat / sidebar       | 80%             | Actual optional-demo content differs; no native promotion or fake provider usage.                             |
+| New agent                 | 83%             | Working form, original silhouettes; native model-control details differ.                                      |
+| Agent settings            | 81%             | Working inline basics/context links; some provider/native preferences unavailable.                            |
+| Skills dialog             | 85%             | Working local skills; extra search affordance and actual skill count/content differ.                          |
+| Model picker              | 82%             | Configured models work; effort/failover remain Coming soon.                                                   |
+| Settings General          | 84%             | Shared row geometry; extra working local export is intentional.                                               |
+| Providers                 | 83%             | Actual provider list differs; native CLI install/account flows unavailable.                                   |
+| Composer menu             | 80%             | Working attachment/skill routes, explicit unavailable voice/side-question actions.                            |
+| Browser pane              | 76% empty state | Interactive snapshot browser differs from static thumbnail; public-network restrictions can break rich sites. |
+
+### Stop / resume
+
+Stopped after validation and documentation. Current isolated review preview: **port 3010**, `.agentdesk/parity-round4`, env loading disabled, optional original demo data only. It is not authenticated public hosting. If asked to continue, read this checkpoint, `docs/PARITY.md`, `GAPS.md` and the security limits first. Remaining exact visual differences and unsupported services are not a completed native/account product. No new feature pass or live-model test is implied.
+
+---
+
+## Historical checkpoint — Round 3, 2026-12-03
 
 **Round 3 pass completed; not exact full-product parity.** Work stayed on `arena/cc634776-agentdesk` and the existing PR. No merge or new PR. Refetched the updated reference prompt and reviewed the full-size sources for each targeted supported-web gap. Each visual area has a capture, ledger entry and commit.
 
