@@ -27,6 +27,33 @@ export default function SidePanel(props: {
         </div>
         <IconButton icon="close" label="Close side panel" onClick={props.onClose} />
       </header>
+      <Show when={props.tab === 'Launcher'}>
+        <div class="side-panel-launcher">
+          <For each={['Browser', 'Files', 'Threads', 'Terminal', 'Agent settings']}>
+            {(name) => (
+              <button
+                onClick={() => (name === 'Agent settings' ? props.onEdit() : props.onTab(name))}
+              >
+                <Icon
+                  name={
+                    name === 'Browser'
+                      ? 'monitor'
+                      : name === 'Files'
+                        ? 'folder'
+                        : name === 'Threads'
+                          ? 'chat'
+                          : name === 'Terminal'
+                            ? 'terminal'
+                            : 'settings'
+                  }
+                  size={15}
+                />
+                Open {name}
+              </button>
+            )}
+          </For>
+        </div>
+      </Show>
       <Show when={props.tab === 'Browser'}>
         <BrowserPane agent={props.agent} />
       </Show>
@@ -117,6 +144,7 @@ export default function SidePanel(props: {
             'Skills',
             'Memories',
             'Instructions',
+            'Launcher',
           ].includes(props.tab)
         }
       >

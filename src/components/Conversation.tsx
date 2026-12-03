@@ -182,7 +182,7 @@ export default function Conversation(props: {
           <IconButton
             icon="panel"
             label="Open side panel"
-            onClick={() => setPanelMenu(!panelMenu())}
+            onClick={() => props.onPanel('Launcher')}
           />
         </div>
       </header>

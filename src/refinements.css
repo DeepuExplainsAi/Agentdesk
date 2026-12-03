@@ -785,3 +785,43 @@
 .message-text p:last-child {
   margin-bottom: 0;
 }
+.side-panel-launcher {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px;
+  gap: 6px;
+}
+.side-panel-launcher > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #252525;
+  border-radius: 8px;
+  height: 36px;
+  padding: 8px 14px;
+  text-align: left;
+  font-size: 14px;
+}
+.panel-tabs > button {
+  font-size: 12px;
+}
+.panel-scroll {
+  font-size: 13px;
+}
+.browser-empty {
+  font-size: 13px;
+}
+.browser-toolbar {
+  font-size: 13px;
+}
+.browser-screenshot {
+  border-radius: 6px;
+}
+.side-panel .empty-state p {
+  font-size: 13px;
+}
+.side-panel .empty-state h2 {
+  font-size: 16px;
+}
