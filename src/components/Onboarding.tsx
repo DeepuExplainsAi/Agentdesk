@@ -111,9 +111,9 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             <Brand />
             <h2>Sign in to AgentDesk</h2>
             <p>
-              Use your email to sign in or create an account.
+              Email account sign-in is coming soon.
               <br />
-              We’ll send you a one-time code.
+              Continue locally without creating an account.
             </p>
             <input
               type="email"
