@@ -131,10 +131,10 @@ export default function AgentEditor(props: {
                 <button
                   type="button"
                   aria-label={`Avatar shape ${v + 1}`}
-                  aria-pressed={shape() === v % 6}
-                  onClick={() => setShape(v % 6)}
+                  aria-pressed={shape() === v}
+                  onClick={() => setShape(v)}
                 >
-                  <Avatar hue={hue()} shape={v % 6} size={25} />
+                  <Avatar hue={hue()} shape={v} size={25} />
                 </button>
               )}
             </For>

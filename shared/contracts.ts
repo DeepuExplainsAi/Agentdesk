@@ -13,7 +13,7 @@ const agentFields = {
   provider: z.string().max(120).default('demo'),
   model: z.string().max(120).default('demo-v1'),
   hue: z.number().min(0).max(360).default(245),
-  shape: z.number().int().min(0).max(5).default(0),
+  shape: z.number().int().min(0).max(11).default(0),
   pinned: z.boolean().default(false),
   hidden: z.boolean().default(false),
   unread: z.boolean().default(false),

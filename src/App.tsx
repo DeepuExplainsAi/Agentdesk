@@ -576,32 +576,6 @@ export default function App() {
             </Show>
           </div>
           <div class="sidebar-footer">
-            <div class="extension-card">
-              <button
-                aria-label="Dismiss extension preview"
-                class="extension-dismiss"
-                onClick={(e) => e.currentTarget.parentElement?.classList.add('dismissed')}
-              >
-                ×
-              </button>
-              <div class="extension-mini">
-                <div class="mini-bar" />
-                <div class="mini-columns">
-                  <span />
-                  <span />
-                  <Avatar hue={260} size={42} />
-                </div>
-              </div>
-              <strong>Your agents, in Chrome</strong>
-              <button
-                onClick={() =>
-                  notify('Coming soon · The AgentDesk Chrome extension is not available.')
-                }
-              >
-                <Icon name="globe" size={13} />
-                Add to Chrome
-              </button>
-            </div>
             <div class="update-strip">
               <span>Web preview</span>
               <button onClick={() => notify('Coming soon · Native update downloads.')}>

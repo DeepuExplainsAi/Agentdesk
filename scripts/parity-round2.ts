@@ -1,0 +1,75 @@
+/** Section-by-section captures against an isolated local review workspace. */
+import { chromium } from 'playwright-core';
+import { chromiumOptions } from '../server/chromium';
+import { mkdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
+const base = process.env.AGENTDESK_PARITY_URL || 'http://127.0.0.1:3006';
+const section = process.argv[2] || 'main';
+const dir = 'artifacts/parity-round2';
+mkdirSync(dir, { recursive: true });
+const browser = await chromium.launch(await chromiumOptions());
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+const page = await context.newPage();
+const manifestPath = dir + '/captures.json';
+let records: { section: string; screen: string; file: string }[] = existsSync(manifestPath)
+  ? JSON.parse(readFileSync(manifestPath, 'utf8'))
+  : [];
+records = records.filter((r) => r.section !== section);
+async function shot(screen: string) {
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(250);
+  const file = `${dir}/${section}-${screen}.png`;
+  await page.screenshot({ path: file, animations: 'disabled' });
+  records.push({ section, screen, file });
+}
+async function api(command: string, input: unknown = {}) {
+  await context.request.get(base + '/api/session');
+  const r = await context.request.post(base + '/api/command', { data: { command, input } });
+  if (!r.ok()) throw new Error('Review command failed: ' + command);
+  return (await r.json()).result;
+}
+async function nav(name: string) {
+  await page
+    .getByRole('navigation', { name: 'Pages', exact: true })
+    .getByRole('button', { name, exact: true })
+    .click();
+}
+try {
+  await page.goto(base);
+  if (section === 'onboarding') {
+    await page.getByRole('heading', { name: 'Build your AI team.' }).waitFor();
+    await shot('team');
+    await page.getByRole('button', { name: 'English', exact: true }).click();
+    await shot('language');
+    await page.getByRole('button', { name: 'Continue', exact: true }).click();
+    await shot('signin');
+    await page.getByRole('textbox', { name: 'Email', exact: true }).fill('owner@example.test');
+    await page.getByRole('button', { name: 'Send sign-in code', exact: true }).click();
+    await shot('unavailable');
+    await page.getByRole('button', { name: 'Preview code screen', exact: false }).click();
+    await shot('code-unavailable');
+    await page.getByRole('button', { name: 'Continue on this computer', exact: true }).click();
+    await page.getByRole('button', { name: 'Use free models', exact: false }).click();
+    await shot('create-empty');
+    await api('workspace.demo');
+  } else {
+    const state = await api('workspace.snapshot');
+    if (!state.agents.length)
+      throw new Error('Run onboarding captures first in a fresh isolated review workspace.');
+    const agent = state.agents[0];
+    await page.getByRole('button', { name: `Open ${agent.name}`, exact: true }).click();
+    switch (section) {
+      case 'main':
+        await shot('chat');
+        await page.getByRole('button', { name: 'Workspace settings', exact: true }).click();
+        await page.getByRole('button', { name: 'Server layout', exact: false }).click();
+        await shot('server-rail');
+        break;
+      default:
+        throw new Error('Unknown section: ' + section);
+    }
+  }
+  console.log(`Captured ${section}: ${records.filter((r) => r.section === section).length} states`);
+} finally {
+  writeFileSync(manifestPath, JSON.stringify(records, null, 2) + '\n');
+  await browser.close();
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "section": "onboarding",
+    "screen": "team",
+    "file": "artifacts/parity-round2/onboarding-team.png"
+  },
+  {
+    "section": "onboarding",
+    "screen": "language",
+    "file": "artifacts/parity-round2/onboarding-language.png"
+  },
+  {
+    "section": "onboarding",
+    "screen": "signin",
+    "file": "artifacts/parity-round2/onboarding-signin.png"
+  },
+  {
+    "section": "onboarding",
+    "screen": "unavailable",
+    "file": "artifacts/parity-round2/onboarding-unavailable.png"
+  },
+  {
+    "section": "onboarding",
+    "screen": "code-unavailable",
+    "file": "artifacts/parity-round2/onboarding-code-unavailable.png"
+  },
+  {
+    "section": "onboarding",
+    "screen": "create-empty",
+    "file": "artifacts/parity-round2/onboarding-create-empty.png"
+  }
+]

@@ -2,7 +2,17 @@
 
 All 36 JPG contact sheets in `docs/reference/` were opened on 2026-12-03. The sheets include partial rows and duplicate journey states, not 216 unique populated screens. Source images are documentation only, never runtime/build assets. AgentDesk uses original branding and procedural avatars; screenshot identities/emails are not copied.
 
-## Capture and assessment
+## Round 2 — full-size comparisons (active)
+
+`docs/reference/NEXT-PROMPT.md` is the current task. The fetched tree contains **141 full-size PNGs (89 ui-tour + 52 real-run)** plus notes, rather than the counts in the prompt. Reviews use the individual PNGs, not the contact sheets. The older 69-state table below is the Round 1 baseline, not a claim that Round 2 is done.
+
+| screen                                          | reference                                                                                                                     | ours                                                         | status                                                                                                                                                                            |
+| ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Onboarding / sign-in / language / code boundary | [Full-size sign-in](reference/full/real-run/01_Sign-in/) and [first launch](reference/full/ui-tour/01_App-pehli-baar-kholna/) | [Round 2 captures](../artifacts/parity-round2/captures.json) | 70% partial — corrected typography, 360px auth form, 440px choices, 80px original logo, language wheel and explicit unavailable inbox-code preview. No code sent/account created. |
+
+The extension promo has been removed, not disguised as an available extension. Avatar geometry is original mathematical radial geometry, with **12 distinct silhouettes** persisted through validated shape IDs 0–11; it does not trace any reference image. Six duplicate shape choices from Round 1 were corrected. Inter is locally bundled from its licensed font package; no external font request or screenshot asset is used.
+
+## Round 1 capture and assessment
 
 The latest production Playwright run captured **69 states** at 1440×900 (390×844 for the responsive adaptation). See [`captures.json`](../artifacts/parity/captures.json) and [`scripts/parity.ts`](../scripts/parity.ts). Repeated comparison passes corrected the shell, inline agent creation, right editor, skills dialog, Library, Marketplace, provider rows, usage hierarchy and full-height settings. Generated review sheets were used only as ignored scratch material.
 
