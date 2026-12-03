@@ -37,4 +37,8 @@ Each state has a disposable ignored workspace and explicitly generated optional-
 
 Full behavioral correctness for native services, hosting, billing, remote access and third-party integrations is not claimed. Those remain explicit Coming-soon boundaries.
 
-The final all-state sweep also caught a header-specific no-op: clicking the agent title with its settings already open simply reopened the same state. The header now truly toggles the settings panel and exposes `aria-expanded`. A focused replay of the entire agent-settings state passed **65 distinct controls / zero failures**; a complete final rerun is required after this correction.
+The final all-state sweep also caught a header-specific no-op: clicking the agent title with its settings already open simply reopened the same state. The header now truly toggles the settings panel and exposes `aria-expanded`. A focused replay of the entire agent-settings state passed **65 distinct controls / zero failures**; the subsequent complete serial rerun passed: **558 enabled controls / 122 disabled controls / zero failures**, included in the **20/20 passing E2E suite (26.2m)**.
+
+## Final completed run
+
+`artifacts/click-audit/results.json` records the full final run at `2026-12-03T20:35:56.687Z`: **118 registered states, 558 distinct enabled controls, 122 disabled controls, zero failures**. The inventory completed in 22.8 minutes inside the full 20-test E2E suite; the entire suite passed in 26.2 minutes. No focused-run result is used in place of this full acceptance. Disabled controls are documented boundaries, not claimed successful integrations.

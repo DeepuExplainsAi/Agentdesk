@@ -1,8 +1,22 @@
 # Final QA — 2026-12-03
 
-## Expanded Round 4 validation — running
+## Expanded Round 4 — final result
 
-The 114-state layout registry, full click inventory, native/account visual follow-ups and added detector/notice regressions postdate the historical 15-test result below. A final serial sequence is running: full layout → `npm run check` → all E2E. Do not treat an interrupted/focused click report as acceptance. See [layout methodology](LAYOUT-AUDIT.md), [click methodology](CLICK-AUDIT.md) and [security review](SECURITY-REVIEW.md). Final counts will replace this running note after completion.
+**Final serial sequence passed against the corrected production build:**
+
+| Check                  | Result                                                                                                            |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `npm run check`        | PASS: 66/66 unit/integration tests in 15 files, Prettier, TypeScript, Vite and 54 clean layout smoke combinations |
+| `npm run layout:audit` | PASS: 118 states × 3 sizes = 354/354 combinations, zero findings                                                  |
+| `npm run test:e2e`     | PASS: 20/20 tests (26.2m), including the full click inventory and layout/detector/notice/fixture regressions      |
+| Full click inventory   | 558 distinct enabled controls; 122 disabled controls recorded; zero failures across 118 registered states         |
+| Dependency audits      | `npm audit` and production-only audit: zero vulnerabilities                                                       |
+
+All 354 captures were manually reviewed on labeled sheets and targeted originals. After the final header-toggle correction, 278 captures were pixel-identical to that set; all 76 changed captures were inspected again. The final click report contains no observed page exceptions, console errors or failed/error HTTP requests. These are bounded registered-state checks, not proofs over arbitrary data or future UI branches. See [layout methodology](LAYOUT-AUDIT.md), [click methodology](CLICK-AUDIT.md), [current parity ledger](PARITY.md) and [security review](SECURITY-REVIEW.md).
+
+The prior complete diagnostic found one real no-op among 558 enabled controls: clicking the agent title while settings was already open. It now toggles the panel and exposes expanded state. The subsequent complete check/layout/20-E2E sequence passed; earlier partial runs and focused replays are not acceptance substitutes. Stale diagnostic error screenshots were moved to ignored scratch storage, not included as final failing evidence.
+
+OpenRouter's environment-managed execution branch is unchanged; real replies were externally confirmed by the user. This sandbox used only isolated fixtures, no actual credential or live provider request. Unsupported native/account/payment/integration functionality remains explicit and is not promoted by these results.
 
 ## Historical initial Round 4 validation result
 

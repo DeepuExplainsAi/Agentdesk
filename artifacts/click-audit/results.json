@@ -1,0 +1,3915 @@
+{
+  "generatedAt": "2026-12-03T20:35:56.687Z",
+  "states": 118,
+  "distinctControls": 558,
+  "disabledControls": 122,
+  "failures": 0,
+  "outcomes": [
+    {
+      "screen": "empty-usage",
+      "name": "AgentDesk home",
+      "key": "|Pages|brand-mark|AgentDesk home|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Agents",
+      "key": "|Pages|rail-button|Agents|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "Workflows",
+      "key": "|Pages|rail-button|Workflows|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-usage",
+      "name": "Threads",
+      "key": "|Pages|rail-button|Threads|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Usage",
+      "key": "|Pages|rail-button|Usage|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "Schedule",
+      "key": "|Pages|rail-button|Schedule|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-usage",
+      "name": "Library",
+      "key": "|Pages|rail-button|Library|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Providers",
+      "key": "|Pages|rail-button|Providers|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "More pages",
+      "key": "|Pages|icon-button|More pages|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-usage",
+      "name": "Provider usage",
+      "key": "|Pages|usage-ring|Provider usage|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Marketplace",
+      "key": "|Pages|icon-button|Marketplace|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "Help and shortcuts",
+      "key": "|Pages|icon-button|Help and shortcuts|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-usage",
+      "name": "Settings",
+      "key": "|Pages|icon-button|Settings|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "Sidebar filters",
+      "key": "|sidebar mobile-open|icon-button|Sidebar filters|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Workspace settings",
+      "key": "|Pages|profile-square|Workspace settings|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-usage",
+      "name": "Toggle sidebar",
+      "key": "|topbar|icon-button|Toggle sidebar|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "New chat",
+      "key": "|sidebar mobile-open|icon-button|New chat|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "New workflow",
+      "key": "|workflow-header|icon-button|New workflow|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-usage",
+      "name": "View daily data",
+      "key": "page-content usage-page|HEADER|subtle small|View daily data|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Import workflow",
+      "key": "|workflow-header|icon-button|Import workflow|0",
+      "outcome": "filechooser",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "All 0",
+      "key": "|sidebar mobile-open||All 0|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-usage",
+      "name": "Model",
+      "key": "page-content usage-page|||Model|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "Unread 0",
+      "key": "|sidebar mobile-open||Unread 0|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Runs 0",
+      "key": "|workflow-header|subtle small|Runs 0|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-usage",
+      "name": "Agent",
+      "key": "page-content usage-page|||Agent|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "Edit sidebar tabs",
+      "key": "|sidebar mobile-open|icon-button|Edit sidebar tabs|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Morning briefA manual local draft. Add your notes and run when ready.",
+      "key": "||workflow-template-card|Morning briefA manual local draft. Add your notes and run when ready.|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "empty-usage",
+      "name": "Day",
+      "key": "page-content usage-page|||Day|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "Create your first agent",
+      "key": "|sidebar mobile-open||Create your first agent|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Answer new issuesComing soon · External tools are not connected.",
+      "key": "||workflow-template-card|Answer new issuesComing soon · External tools are not connected.|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-usage",
+      "name": "Skill",
+      "key": "page-content usage-page|||Skill|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "Download",
+      "key": "|sidebar mobile-open||Download|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Weekly reportA manual local draft. Add your notes and run when ready.",
+      "key": "||workflow-template-card|Weekly reportA manual local draft. Add your notes and run when ready.|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "empty-usage",
+      "name": "Add agent",
+      "key": "|Agent dock|icon-button|Add agent|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "Active",
+      "key": "page-content threads-page|||Active|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Price watchComing soon · External tools are not connected.",
+      "key": "||workflow-template-card|Price watchComing soon · External tools are not connected.|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "Archived",
+      "key": "page-content threads-page|||Archived|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Post with a pictureComing soon · External tools are not connected.",
+      "key": "||workflow-template-card|Post with a pictureComing soon · External tools are not connected.|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Blank canvasBegin with a blank slate",
+      "key": "||workflow-template-card|Blank canvasBegin with a blank slate|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Create a workflow",
+      "key": "||subtle|Create a workflow|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Import workflow JSON",
+      "key": "||text-button|Import workflow JSON|0",
+      "outcome": "filechooser",
+      "errors": []
+    },
+    {
+      "screen": "empty-schedule",
+      "name": "Previous month",
+      "key": "page-content schedule-page||icon-button|Previous month|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-providers",
+      "name": "Offline demoAvailable on this computer · Simulated replies",
+      "key": "||provider-list-row|Offline demoAvailable on this computer · Simulated replies|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-library",
+      "name": "All files",
+      "key": "|Library sections||All files|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-schedule",
+      "name": "Next month",
+      "key": "page-content schedule-page||icon-button|Next month|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-providers",
+      "name": "OpenRouterLocal .env key not configured",
+      "key": "||provider-list-row|OpenRouterLocal .env key not configured|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-library",
+      "name": "Recent",
+      "key": "|Library sections||Recent|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-schedule",
+      "name": "Today",
+      "key": "page-content schedule-page||subtle small|Today|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-providers",
+      "name": "◉CodexNot installed · Coming soon",
+      "key": "||provider-list-row|◉CodexNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-library",
+      "name": "Not in a folder",
+      "key": "|Library sections||Not in a folder|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-schedule",
+      "name": "New routine",
+      "key": "page-content schedule-page||primary small|New routine|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-providers",
+      "name": "✳Claude CodeNot installed · Coming soon",
+      "key": "||provider-list-row|✳Claude CodeNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-library",
+      "name": "Skills",
+      "key": "|Library sections||Skills|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-providers",
+      "name": "✦GeminiNot installed · Coming soon",
+      "key": "||provider-list-row|✦GeminiNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-schedule",
+      "name": "Calendar",
+      "key": "page-content schedule-page|||Calendar|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-library",
+      "name": "MCP servers",
+      "key": "|Library sections||MCP servers|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-providers",
+      "name": "◧OpenCodeNot installed · Coming soon",
+      "key": "||provider-list-row|◧OpenCodeNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-schedule",
+      "name": "List",
+      "key": "page-content schedule-page|||List|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-providers",
+      "name": "◈CursorNot installed · Coming soon",
+      "key": "||provider-list-row|◈CursorNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-schedule",
+      "name": "Create Routine",
+      "key": "page-content schedule-page||primary|Create Routine|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-providers",
+      "name": "◌OllamaNot installed · Coming soon",
+      "key": "||provider-list-row|◌OllamaNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-providers",
+      "name": "Add custom providerOpenAI-compatible HTTP API",
+      "key": "||provider-list-row|Add custom providerOpenAI-compatible HTTP API|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-vault",
+      "name": "Add item",
+      "key": "page-content||primary|Add item|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Apps8",
+      "key": "page-content marketplace-page|||Apps8|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-memories",
+      "name": "Add memory",
+      "key": "page-content||primary|Add memory|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-vault",
+      "name": "All items",
+      "key": "page-content|||All items|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Agents6",
+      "key": "page-content marketplace-page|||Agents6|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Skills6",
+      "key": "page-content marketplace-page|||Skills6|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-vault",
+      "name": "Logins",
+      "key": "page-content|||Logins|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-vault",
+      "name": "API keys",
+      "key": "page-content|||API keys|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Add custom",
+      "key": "page-content marketplace-page||primary market-add-custom|Add custom|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "See all",
+      "key": "page-content marketplace-page|HEADER||See all|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-vault",
+      "name": "Contacts",
+      "key": "page-content|||Contacts|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-vault",
+      "name": "Cards",
+      "key": "page-content|||Cards|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "SlackTeam conversations in one place.+ Connect",
+      "key": "page-content marketplace-page|||SlackTeam conversations in one place.+ Connect|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "DiscordA workspace for community conversations.+ Connect",
+      "key": "page-content marketplace-page|||DiscordA workspace for community conversations.+ Connect|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "TelegramBring messaging into your workspace.+ Connect",
+      "key": "page-content marketplace-page|||TelegramBring messaging into your workspace.+ Connect|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "GitHubIssues, repositories and pull requests.+ Connect",
+      "key": "page-content marketplace-page|||GitHubIssues, repositories and pull requests.+ Connect|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "See all",
+      "key": "page-content marketplace-page|HEADER||See all|1",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "NotionNotes and shared project knowledge.+ Connect",
+      "key": "page-content marketplace-page|||NotionNotes and shared project knowledge.+ Connect|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Google DriveDocuments and files for your projects.+ Connect",
+      "key": "page-content marketplace-page|||Google DriveDocuments and files for your projects.+ Connect|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "See all",
+      "key": "page-content marketplace-page|HEADER||See all|2",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "CanvaVisual ideas and design documents.+ Connect",
+      "key": "page-content marketplace-page|||CanvaVisual ideas and design documents.+ Connect|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "FigmaDesign files and collaborative feedback.+ Connect",
+      "key": "page-content marketplace-page|||FigmaDesign files and collaborative feedback.+ Connect|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-credits",
+      "name": "Agents can use credits",
+      "key": "||toggle|Agents can use credits|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "empty-team",
+      "name": "Add a server · Coming soon",
+      "key": "page-content team-page||subtle server-pricing-link|Add a server · Coming soon|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Customers",
+      "key": "|HEADER||Customers|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-credits",
+      "name": "Ask when credits are needed",
+      "key": "||toggle|Ask when credits are needed|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "empty-team",
+      "name": "Members",
+      "key": "page-content team-page|||Members|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-team",
+      "name": "Roles & access",
+      "key": "page-content team-page|||Roles & access|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-team",
+      "name": "Remote & mobile",
+      "key": "page-content team-page|||Remote & mobile|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-team",
+      "name": "Preview an invitation",
+      "key": "page-content team-page||subtle|Preview an invitation|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "All 5",
+      "key": "|sidebar mobile-open||All 5|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Export workflow",
+      "key": "|workflow-header|icon-button|Export workflow|0",
+      "outcome": "download",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Version history",
+      "key": "|workflow-header|icon-button|Version history|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Open Nova",
+      "key": "|sidebar mobile-open|agent-hit|Open Nova|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Run workflow",
+      "key": "|workflow-header|primary small|Run workflow|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Open Atlas",
+      "key": "|sidebar mobile-open|agent-hit|Open Atlas|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "A spark of an idea text output",
+      "key": "||node-port output|A spark of an idea text output|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Open Pixel",
+      "key": "|sidebar mobile-open|agent-hit|Open Pixel|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Think it through text input",
+      "key": "||node-port input|Think it through text input|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Open Scout",
+      "key": "|sidebar mobile-open|agent-hit|Open Scout|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Think it through text output",
+      "key": "||node-port output|Think it through text output|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Open A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|sidebar mobile-open|agent-hit|Open A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "the-idea-room3",
+      "key": "|sidebar mobile-open||the-idea-room3|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "A human perspective text input",
+      "key": "||node-port input|A human perspective text input|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Audit thread with a long title that must wrap safely across narrow viewportsNova · 12/3/2026",
+      "key": "page-content threads-page||record-title|Audit thread with a long title that must wrap safely across narrow viewportsNova · 12/3/2026|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "A human perspective text output",
+      "key": "||node-port output|A human perspective text output|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Ready for what’s next text input",
+      "key": "||node-port input|Ready for what’s next text input|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Rename Audit thread with a long title that must wrap safely across narrow viewports",
+      "key": "page-content threads-page||icon-button|Rename Audit thread with a long title that must wrap safely across narrow viewports|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Select tool",
+      "key": "|canvas-tools|icon-button|Select tool|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Archive thread",
+      "key": "page-content threads-page||icon-button|Archive thread|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Pan tool",
+      "key": "|canvas-tools|icon-button|Pan tool|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Delete Audit thread with a long title that must wrap safely across narrow viewports",
+      "key": "page-content threads-page||icon-button|Delete Audit thread with a long title that must wrap safely across narrow viewports|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Add node",
+      "key": "|canvas-tools|add-node-button|Add node|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Switch to Nova",
+      "key": "|Agent dock||Switch to Nova|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Zoom out",
+      "key": "|canvas-zoom|icon-button|Zoom out|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Switch to Atlas",
+      "key": "|Agent dock||Switch to Atlas|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "85%",
+      "key": "|canvas-zoom||85%|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Switch to Pixel",
+      "key": "|Agent dock||Switch to Pixel|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Zoom in",
+      "key": "|canvas-zoom|icon-button|Zoom in|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Switch to Scout",
+      "key": "|Agent dock||Switch to Scout|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Fit workflow",
+      "key": "|canvas-zoom|icon-button|Fit workflow|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-threads",
+      "name": "Switch to A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|Agent dock||Switch to A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-library",
+      "name": "Nova",
+      "key": "|Library sections||Nova|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "populated-schedule",
+      "name": "09:00A little morning clarity",
+      "key": "page-content schedule-page||paused|09:00A little morning clarity|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-library",
+      "name": "Atlas",
+      "key": "|Library sections||Atlas|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "populated-schedule",
+      "name": "A little morning clarityDaily · 09:00 · UTC",
+      "key": "page-content schedule-page||record-title|A little morning clarityDaily · 09:00 · UTC|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-library",
+      "name": "Pixel",
+      "key": "|Library sections||Pixel|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "populated-schedule",
+      "name": "Run A little morning clarity now",
+      "key": "page-content schedule-page||icon-button|Run A little morning clarity now|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "populated-library",
+      "name": "Scout",
+      "key": "|Library sections||Scout|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "populated-schedule",
+      "name": "Enable A little morning clarity",
+      "key": "page-content schedule-page||toggle|Enable A little morning clarity|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-library",
+      "name": "A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|Library sections||A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "populated-schedule",
+      "name": "Edit A little morning clarity",
+      "key": "page-content schedule-page||icon-button|Edit A little morning clarity|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-schedule",
+      "name": "Delete A little morning clarity",
+      "key": "page-content schedule-page||icon-button|Delete A little morning clarity|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-memories",
+      "name": "Edit memory",
+      "key": "page-content||icon-button|Edit memory|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-memories",
+      "name": "Delete memory",
+      "key": "page-content||icon-button|Delete memory|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "populated-memories",
+      "name": "Edit memory",
+      "key": "page-content||icon-button|Edit memory|1",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-memories",
+      "name": "Delete memory",
+      "key": "page-content||icon-button|Delete memory|1",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Back to workspace",
+      "key": "|Settings|icon-button|Back to workspace|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Close dialog",
+      "key": "|Settings|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "General",
+      "key": "|Settings sections||General|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Appearance",
+      "key": "|Settings sections||Appearance|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Notifications",
+      "key": "|Settings sections||Notifications|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Voice",
+      "key": "|Settings sections||Voice|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Keyboard",
+      "key": "|Settings sections||Keyboard|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Profile",
+      "key": "|Settings sections||Profile|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Billing",
+      "key": "|Settings sections||Billing|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Invite friends",
+      "key": "|Settings sections||Invite friends|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Mobile Connect",
+      "key": "|Settings sections||Mobile Connect|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "App behavior",
+      "key": "|Settings sections||App behavior|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Dynamic Island",
+      "key": "|Settings sections||Dynamic Island|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Agent dock",
+      "key": "|Settings sections||Agent dock|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Computer Use",
+      "key": "|Settings sections||Computer Use|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Updates",
+      "key": "|Settings sections||Updates|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Local server settings",
+      "key": "|Settings sections|settings-scope|Local server settings|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Compact message actions",
+      "key": "settings-content:General|Settings|toggle|Compact message actions|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Default browser",
+      "key": "settings-content:General|Settings|subtle small|Default browser|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Export JSON",
+      "key": "settings-content:General|Settings|subtle small|Export JSON|0",
+      "outcome": "download",
+      "errors": []
+    },
+    {
+      "screen": "settings-voice",
+      "name": "Download · Coming soon",
+      "key": "settings-content:Voice|Settings|subtle small|Download · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-notifications",
+      "name": "All",
+      "key": "settings-content:Notifications|Settings||All|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-appearance",
+      "name": "Original purple",
+      "key": "settings-content:Appearance|Settings|subtle small|Original purple|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-voice",
+      "name": "Automatic",
+      "key": "settings-content:Voice|Settings|subtle small|Automatic|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-notifications",
+      "name": "Needs me",
+      "key": "settings-content:Notifications|Settings||Needs me|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-appearance",
+      "name": "Use accent var(--color-7771f6)",
+      "key": "settings-content:Appearance|Settings||Use accent var(--color-7771f6)|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "settings-appearance",
+      "name": "Use accent var(--color-b28dcf)",
+      "key": "settings-content:Appearance|Settings||Use accent var(--color-b28dcf)|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "settings-notifications",
+      "name": "Nothing",
+      "key": "settings-content:Notifications|Settings||Nothing|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-voice",
+      "name": "1.5 s",
+      "key": "settings-content:Voice|Settings|subtle small|1.5 s|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-notifications",
+      "name": "+ Choose for one agent · Coming soon",
+      "key": "settings-content:Notifications|Settings|subtle small|+ Choose for one agent · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-appearance",
+      "name": "Use accent var(--color-709f96)",
+      "key": "settings-content:Appearance|Settings||Use accent var(--color-709f96)|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "settings-voice",
+      "name": "Read replies aloud",
+      "key": "settings-content:Voice|Settings|toggle|Read replies aloud|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "settings-notifications",
+      "name": "Desktop notifications",
+      "key": "settings-content:Notifications|Settings|toggle|Desktop notifications|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "settings-voice",
+      "name": "Listen",
+      "key": "settings-content:Voice|Settings|subtle small|Listen|0",
+      "outcome": "speech-cancel,speech-speak",
+      "errors": []
+    },
+    {
+      "screen": "settings-appearance",
+      "name": "Use accent var(--color-b79868)",
+      "key": "settings-content:Appearance|Settings||Use accent var(--color-b79868)|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "settings-voice",
+      "name": "Stop",
+      "key": "settings-content:Voice|Settings|subtle small|Stop|0",
+      "outcome": "speech-cancel",
+      "errors": []
+    },
+    {
+      "screen": "settings-appearance",
+      "name": "Use accent var(--color-bb8396)",
+      "key": "settings-content:Appearance|Settings||Use accent var(--color-bb8396)|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "settings-notifications",
+      "name": "Show message preview",
+      "key": "settings-content:Notifications|Settings|toggle|Show message preview|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "settings-appearance",
+      "name": "Use accent var(--color-7293ba)",
+      "key": "settings-content:Appearance|Settings||Use accent var(--color-7293ba)|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "settings-notifications",
+      "name": "Send test",
+      "key": "settings-content:Notifications|Settings|subtle small|Send test|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-appearance",
+      "name": "Default",
+      "key": "settings-content:Appearance|Settings|subtle small|Default|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-appearance",
+      "name": "Upload · Coming soon",
+      "key": "settings-content:Appearance|Settings|subtle small|Upload · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-appearance",
+      "name": "100%",
+      "key": "settings-content:Appearance|Settings|subtle small|100%|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-billing",
+      "name": "Buy credits",
+      "key": "settings-content:Billing|Settings|primary|Buy credits|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-profile",
+      "name": "Share profile · Coming soon",
+      "key": "settings-content:Profile|Settings|subtle|Share profile · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-mobile-connect",
+      "name": "Connect",
+      "key": "settings-content:Mobile Connect|Settings|subtle small|Connect|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-app-behavior",
+      "name": "While agents work",
+      "key": "settings-content:App behavior|Settings|subtle small|While agents work|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-agent-dock",
+      "name": "Above other apps",
+      "key": "settings-content:Agent dock|Settings|subtle small|Above other apps|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-computer-use",
+      "name": "Grant",
+      "key": "settings-content:Computer Use|Settings|subtle small blue-action|Grant|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-agent-dock",
+      "name": "With the app",
+      "key": "settings-content:Agent dock|Settings|subtle small|With the app|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-computer-use",
+      "name": "Grant",
+      "key": "settings-content:Computer Use|Settings|subtle small blue-action|Grant|1",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-agent-dock",
+      "name": "Right",
+      "key": "settings-content:Agent dock|Settings|subtle small|Right|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-agent-dock",
+      "name": "100%",
+      "key": "settings-content:Agent dock|Settings|subtle small|100%|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-updates",
+      "name": "Coming soon",
+      "key": "settings-content:Updates|Settings|subtle small|Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
+      "name": "Providers",
+      "key": "|Settings sections||Providers|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "Personality",
+      "key": "|Settings sections||Personality|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-updates",
+      "name": "Stable",
+      "key": "settings-content:Updates|Settings|subtle small|Stable|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
+      "name": "Agent defaults",
+      "key": "|Settings sections||Agent defaults|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "Memory",
+      "key": "|Settings sections||Memory|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "settings-updates",
+      "name": "Download update",
+      "key": "settings-content:Updates|Settings|subtle small|Download update|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-updates",
+      "name": "Restart when idle",
+      "key": "settings-content:Updates|Settings|subtle small|Restart when idle|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
+      "name": "Vault",
+      "key": "|Settings sections||Vault|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "Browser profiles",
+      "key": "|Settings sections||Browser profiles|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
+      "name": "Routines",
+      "key": "|Settings sections||Routines|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "Sites",
+      "key": "|Settings sections||Sites|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
+      "name": "Members",
+      "key": "|Settings sections||Members|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "Permissions",
+      "key": "|Settings sections||Permissions|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "Storage",
+      "key": "|Settings sections||Storage|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
+      "name": "Audit log",
+      "key": "|Settings sections||Audit log|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
+      "name": "Import",
+      "key": "|Settings sections||Import|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "Remote desktop",
+      "key": "|Settings sections||Remote desktop|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
+      "name": "Transfer",
+      "key": "|Settings sections||Transfer|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "Experimental",
+      "key": "|Settings sections||Experimental|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
+      "name": "Your settings",
+      "key": "|Settings sections|settings-scope|Your settings|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "Offline demoAvailable on this computer · Simulated replies",
+      "key": "settings-content:Providers|Settings|provider-list-row|Offline demoAvailable on this computer · Simulated replies|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
+      "name": "Automatic",
+      "key": "settings-content:General|Settings|subtle small|Automatic|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "OpenRouterLocal .env key not configured",
+      "key": "settings-content:Providers|Settings|provider-list-row|OpenRouterLocal .env key not configured|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
+      "name": "Change key",
+      "key": "settings-content:General|Settings|subtle small|Change key|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "◉CodexNot installed · Coming soon",
+      "key": "settings-content:Providers|Settings|provider-list-row|◉CodexNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "✳Claude CodeNot installed · Coming soon",
+      "key": "settings-content:Providers|Settings|provider-list-row|✳Claude CodeNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "✦GeminiNot installed · Coming soon",
+      "key": "settings-content:Providers|Settings|provider-list-row|✦GeminiNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "◧OpenCodeNot installed · Coming soon",
+      "key": "settings-content:Providers|Settings|provider-list-row|◧OpenCodeNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "◈CursorNot installed · Coming soon",
+      "key": "settings-content:Providers|Settings|provider-list-row|◈CursorNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "◌OllamaNot installed · Coming soon",
+      "key": "settings-content:Providers|Settings|provider-list-row|◌OllamaNot installed · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "Add custom providerOpenAI-compatible HTTP API",
+      "key": "settings-content:Providers|Settings|provider-list-row|Add custom providerOpenAI-compatible HTTP API|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-memory",
+      "name": "Add memory",
+      "key": "page-content|Settings|primary|Add memory|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-memory",
+      "name": "Edit memory",
+      "key": "page-content|Settings|icon-button|Edit memory|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-memory",
+      "name": "Delete memory",
+      "key": "page-content|Settings|icon-button|Delete memory|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "local-memory",
+      "name": "Edit memory",
+      "key": "page-content|Settings|icon-button|Edit memory|1",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-memory",
+      "name": "Delete memory",
+      "key": "page-content|Settings|icon-button|Delete memory|1",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "local-vault",
+      "name": "Add item",
+      "key": "page-content|Settings|primary|Add item|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "New routine",
+      "key": "page-content schedule-page|Settings|primary|New routine|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-vault",
+      "name": "All items",
+      "key": "page-content|Settings||All items|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "Previous month",
+      "key": "page-content schedule-page|Settings|icon-button|Previous month|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-vault",
+      "name": "Logins",
+      "key": "page-content|Settings||Logins|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "Next month",
+      "key": "page-content schedule-page|Settings|icon-button|Next month|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-vault",
+      "name": "API keys",
+      "key": "page-content|Settings||API keys|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "Today",
+      "key": "page-content schedule-page|Settings|subtle small|Today|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-vault",
+      "name": "Contacts",
+      "key": "page-content|Settings||Contacts|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "New routine",
+      "key": "page-content schedule-page|Settings|primary small|New routine|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "Calendar",
+      "key": "page-content schedule-page|Settings||Calendar|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "local-vault",
+      "name": "Cards",
+      "key": "page-content|Settings||Cards|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "List",
+      "key": "page-content schedule-page|Settings||List|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "09:00A little morning clarity",
+      "key": "page-content schedule-page|Settings|paused|09:00A little morning clarity|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "A little morning clarityDaily · 09:00 · UTC",
+      "key": "page-content schedule-page|Settings|record-title|A little morning clarityDaily · 09:00 · UTC|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "Run A little morning clarity now",
+      "key": "page-content schedule-page|Settings|icon-button|Run A little morning clarity now|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "Enable A little morning clarity",
+      "key": "page-content schedule-page|Settings|toggle|Enable A little morning clarity|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "Edit A little morning clarity",
+      "key": "page-content schedule-page|Settings|icon-button|Edit A little morning clarity|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-routines",
+      "name": "Delete A little morning clarity",
+      "key": "page-content schedule-page|Settings|icon-button|Delete A little morning clarity|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "local-members",
+      "name": "Add a server · Coming soon",
+      "key": "page-content team-page|Settings|subtle server-pricing-link|Add a server · Coming soon|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-members",
+      "name": "Members",
+      "key": "page-content team-page|Settings||Members|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "local-members",
+      "name": "Roles & access",
+      "key": "page-content team-page|Settings||Roles & access|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-members",
+      "name": "Remote & mobile",
+      "key": "page-content team-page|Settings||Remote & mobile|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-members",
+      "name": "Preview an invitation",
+      "key": "page-content team-page|Settings|subtle|Preview an invitation|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-language",
+      "name": "English",
+      "key": "|Welcome to AgentDesk|onboarding-language|English|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-signin",
+      "name": "Continue on this computer",
+      "key": "|Welcome to AgentDesk|onboarding-signin|Continue on this computer|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-team",
+      "name": "Use free modelsNo AI subscription needed. Offline demo included.",
+      "key": "|Welcome to AgentDesk||Use free modelsNo AI subscription needed. Offline demo included.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-team",
+      "name": "Use my AI subscriptionConnect your model provider.",
+      "key": "|Welcome to AgentDesk||Use my AI subscriptionConnect your model provider.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-signin",
+      "name": "Invite code",
+      "key": "|auth-footer||Invite code|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-language",
+      "name": "简体中文",
+      "key": "|Welcome to AgentDesk|language-unavailable|简体中文|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-team",
+      "name": "Terms of Service",
+      "key": "|Welcome to AgentDesk||Terms of Service|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-language",
+      "name": "繁體中文",
+      "key": "|Welcome to AgentDesk|language-unavailable|繁體中文|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-team",
+      "name": "Privacy Policy",
+      "key": "|Welcome to AgentDesk||Privacy Policy|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-language",
+      "name": "العربية",
+      "key": "|Welcome to AgentDesk|language-unavailable|العربية|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-team",
+      "name": "Sign in · Coming soon",
+      "key": "|Welcome to AgentDesk|onboarding-signin|Sign in · Coming soon|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-language",
+      "name": "Deutsch",
+      "key": "|Welcome to AgentDesk|language-unavailable|Deutsch|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-language",
+      "name": "Continue",
+      "key": "|Welcome to AgentDesk|primary|Continue|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Cancel",
+      "key": "agent-editor creating-agent|editor-title||Cancel|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-unavailable",
+      "name": "Preview code screen · Coming soon",
+      "key": "|Welcome to AgentDesk|onboarding-signin|Preview code screen · Coming soon|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-code",
+      "name": "Change email",
+      "key": "|Welcome to AgentDesk||Change email|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 260 option 0",
+      "key": "agent-editor creating-agent|||Avatar hue 260 option 0|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 0 option 1",
+      "key": "agent-editor creating-agent|||Avatar hue 0 option 1|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 24 option 2",
+      "key": "agent-editor creating-agent|||Avatar hue 24 option 2|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 45 option 3",
+      "key": "agent-editor creating-agent|||Avatar hue 45 option 3|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 85 option 4",
+      "key": "agent-editor creating-agent|||Avatar hue 85 option 4|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 150 option 5",
+      "key": "agent-editor creating-agent|||Avatar hue 150 option 5|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 173 option 6",
+      "key": "agent-editor creating-agent|||Avatar hue 173 option 6|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 195 option 7",
+      "key": "agent-editor creating-agent|||Avatar hue 195 option 7|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 215 option 8",
+      "key": "agent-editor creating-agent|||Avatar hue 215 option 8|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 235 option 9",
+      "key": "agent-editor creating-agent|||Avatar hue 235 option 9|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 275 option 10",
+      "key": "agent-editor creating-agent|||Avatar hue 275 option 10|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 305 option 11",
+      "key": "agent-editor creating-agent|||Avatar hue 305 option 11|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 330 option 12",
+      "key": "agent-editor creating-agent|||Avatar hue 330 option 12|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 350 option 13",
+      "key": "agent-editor creating-agent|||Avatar hue 350 option 13|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 28 option 14",
+      "key": "agent-editor creating-agent|||Avatar hue 28 option 14|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 48 option 15",
+      "key": "agent-editor creating-agent|||Avatar hue 48 option 15|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 210 option 16",
+      "key": "agent-editor creating-agent|||Avatar hue 210 option 16|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 0 option 17",
+      "key": "agent-editor creating-agent|||Avatar hue 0 option 17|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 1",
+      "key": "agent-editor creating-agent|||Avatar shape 1|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 2",
+      "key": "agent-editor creating-agent|||Avatar shape 2|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 3",
+      "key": "agent-editor creating-agent|||Avatar shape 3|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 4",
+      "key": "agent-editor creating-agent|||Avatar shape 4|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 5",
+      "key": "agent-editor creating-agent|||Avatar shape 5|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 6",
+      "key": "agent-editor creating-agent|||Avatar shape 6|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 7",
+      "key": "agent-editor creating-agent|||Avatar shape 7|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 8",
+      "key": "agent-editor creating-agent|||Avatar shape 8|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 9",
+      "key": "agent-editor creating-agent|||Avatar shape 9|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 10",
+      "key": "agent-editor creating-agent|||Avatar shape 10|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 11",
+      "key": "agent-editor creating-agent|||Avatar shape 11|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 12",
+      "key": "agent-editor creating-agent|||Avatar shape 12|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Create agent",
+      "key": "agent-editor creating-agent|FOOTER|primary|Create agent|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Inbox HelperDrafts replies and keeps follow-ups from slipping.",
+      "key": "agent-editor creating-agent|||Inbox HelperDrafts replies and keeps follow-ups from slipping.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Trip PlannerCompares options and builds practical itineraries.",
+      "key": "agent-editor creating-agent|||Trip PlannerCompares options and builds practical itineraries.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Personal OrganizerTurns notes, errands, and tasks into a simple plan.",
+      "key": "agent-editor creating-agent|||Personal OrganizerTurns notes, errands, and tasks into a simple plan.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Shopping ScoutCompares products, prices, and reviews before I buy.",
+      "key": "agent-editor creating-agent|||Shopping ScoutCompares products, prices, and reviews before I buy.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "NovaProjects & planning",
+      "key": "conversation|conversation-header|agent-title|NovaProjects & planning|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Choose model",
+      "key": "conversation|conversation-header|model-picker|Choose model|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Pinned messages",
+      "key": "conversation|conversation-header|icon-button|Pinned messages|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Search messages",
+      "key": "conversation|conversation-header|icon-button|Search messages|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Open side panel",
+      "key": "conversation|conversation-header|icon-button|Open side panel|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Main chat",
+      "key": "conversation|||Main chat|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Audit thread with a long title that must wrap safely across narrow viewports",
+      "key": "conversation|||Audit thread with a long title that must wrap safely across narrow viewports|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "New thread",
+      "key": "conversation||icon-button|New thread|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Copy message",
+      "key": "conversation||icon-button|Copy message|0",
+      "outcome": "clipboard,notice",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "More message actions",
+      "key": "conversation||icon-button|More message actions|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Reply to message",
+      "key": "conversation||icon-button|Reply to message|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Pin message",
+      "key": "conversation||icon-button|Pin message|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "More message actions",
+      "key": "conversation||icon-button|More message actions|1",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Branch from here",
+      "key": "conversation||icon-button|Branch from here|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Copy message",
+      "key": "conversation||icon-button|Copy message|1",
+      "outcome": "clipboard,notice",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Reply to message",
+      "key": "conversation||icon-button|Reply to message|1",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Pin message",
+      "key": "conversation||icon-button|Pin message|1",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Branch from here",
+      "key": "conversation||icon-button|Branch from here|1",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Add to prompt",
+      "key": "conversation||icon-button|Add to prompt|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Create prompt with voice",
+      "key": "conversation||icon-button|Create prompt with voice|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Voice conversation",
+      "key": "conversation||send-button|Voice conversation|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "",
+      "key": "|editor-title|||0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Browser",
+      "key": "side-panel  |HEADER||Browser|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Change avatar",
+      "key": "||avatar-editor|Change avatar|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Files",
+      "key": "side-panel  |HEADER||Files|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 260 option 0",
+      "key": "|||Avatar hue 260 option 0|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Backup modelsAsk first",
+      "key": "||editor-link|Backup modelsAsk first|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Threads",
+      "key": "side-panel  |HEADER||Threads|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 0 option 1",
+      "key": "|||Avatar hue 0 option 1|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Chat colorNone",
+      "key": "||editor-link|Chat colorNone|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Terminal",
+      "key": "side-panel  |HEADER||Terminal|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 24 option 2",
+      "key": "|||Avatar hue 24 option 2|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Compact repliesAsk first",
+      "key": "||editor-link|Compact repliesAsk first|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 45 option 3",
+      "key": "|||Avatar hue 45 option 3|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Settings",
+      "key": "side-panel  |HEADER||Settings|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Reply formatAutomatic",
+      "key": "||editor-link|Reply formatAutomatic|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Close side panel",
+      "key": "side-panel  |HEADER|icon-button|Close side panel|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 85 option 4",
+      "key": "|||Avatar hue 85 option 4|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Instructions",
+      "key": "||editor-link|Instructions|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 150 option 5",
+      "key": "|||Avatar hue 150 option 5|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Memories",
+      "key": "||editor-link|Memories|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Skills",
+      "key": "||editor-link|Skills|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 173 option 6",
+      "key": "|||Avatar hue 173 option 6|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Files",
+      "key": "||editor-link|Files|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 195 option 7",
+      "key": "|||Avatar hue 195 option 7|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Tables",
+      "key": "||editor-link|Tables|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 215 option 8",
+      "key": "|||Avatar hue 215 option 8|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Routines",
+      "key": "||editor-link|Routines|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 235 option 9",
+      "key": "|||Avatar hue 235 option 9|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Usage",
+      "key": "||editor-link|Usage|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 275 option 10",
+      "key": "|||Avatar hue 275 option 10|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Apps",
+      "key": "||editor-link|Apps|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 305 option 11",
+      "key": "|||Avatar hue 305 option 11|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Permissions",
+      "key": "||editor-link|Permissions|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Folders",
+      "key": "||editor-link|Folders|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 330 option 12",
+      "key": "|||Avatar hue 330 option 12|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Advanced",
+      "key": "||editor-link|Advanced|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 350 option 13",
+      "key": "|||Avatar hue 350 option 13|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 28 option 14",
+      "key": "|||Avatar hue 28 option 14|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 48 option 15",
+      "key": "|||Avatar hue 48 option 15|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 210 option 16",
+      "key": "|||Avatar hue 210 option 16|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar hue 0 option 17",
+      "key": "|||Avatar hue 0 option 17|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 1",
+      "key": "|||Avatar shape 1|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 2",
+      "key": "|||Avatar shape 2|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 3",
+      "key": "|||Avatar shape 3|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 4",
+      "key": "|||Avatar shape 4|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 5",
+      "key": "|||Avatar shape 5|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 6",
+      "key": "|||Avatar shape 6|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 7",
+      "key": "|||Avatar shape 7|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 8",
+      "key": "|||Avatar shape 8|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 9",
+      "key": "|||Avatar shape 9|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 10",
+      "key": "|||Avatar shape 10|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 11",
+      "key": "|||Avatar shape 11|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-avatars",
+      "name": "Avatar shape 12",
+      "key": "|||Avatar shape 12|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-memories",
+      "name": "Add memory",
+      "key": "page-content|side-panel  |primary|Add memory|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-skills",
+      "name": "Close dialog",
+      "key": "|HEADER|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-memories",
+      "name": "Edit memory",
+      "key": "page-content|side-panel  |icon-button|Edit memory|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-skills",
+      "name": "All",
+      "key": "|Skills||All|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "agent-skills",
+      "name": "Local",
+      "key": "|Skills||Local|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-memories",
+      "name": "Delete memory",
+      "key": "page-content|side-panel  |icon-button|Delete memory|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-skills",
+      "name": "Enabled",
+      "key": "|Skills||Enabled|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-memories",
+      "name": "Edit memory",
+      "key": "page-content|side-panel  |icon-button|Edit memory|1",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-skills",
+      "name": "Create skill",
+      "key": "|Skills|primary small|Create skill|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-memories",
+      "name": "Delete memory",
+      "key": "page-content|side-panel  |icon-button|Delete memory|1",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-skills",
+      "name": "a-clear-next-stepTurn an idea into one small, useful action.",
+      "key": "|Skills||a-clear-next-stepTurn an idea into one small, useful action.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-skills",
+      "name": "Enable a-clear-next-step",
+      "key": "|Skills|toggle|Enable a-clear-next-step|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-tables",
+      "name": "Close dialog",
+      "key": "side-panel  |HEADER|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "panel-browser",
+      "name": "Browser",
+      "key": "side-panel browser-panel |HEADER||Browser|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "agent-advanced",
+      "name": "Start",
+      "key": "side-panel  |side-panel  |subtle|Start|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "panel-browser",
+      "name": "Files",
+      "key": "side-panel browser-panel |HEADER||Files|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "panel-browser",
+      "name": "Threads",
+      "key": "side-panel browser-panel |HEADER||Threads|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "panel-browser",
+      "name": "Terminal",
+      "key": "side-panel browser-panel |HEADER||Terminal|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "panel-browser",
+      "name": "Settings",
+      "key": "side-panel browser-panel |HEADER||Settings|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "panel-browser",
+      "name": "Expand browser",
+      "key": "side-panel browser-panel |HEADER|icon-button|Expand browser|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "panel-browser",
+      "name": "Close side panel",
+      "key": "side-panel browser-panel |HEADER|icon-button|Close side panel|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "panel-browser",
+      "name": "New browser tab",
+      "key": "side-panel browser-panel |side-panel browser-panel |icon-button|New browser tab|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "panel-browser",
+      "name": "Go to address",
+      "key": "side-panel browser-panel |side-panel browser-panel ||Go to address|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "panel-browser",
+      "name": "Open playground",
+      "key": "side-panel browser-panel |side-panel browser-panel |subtle|Open playground|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "panel-browser",
+      "name": "Teach a task",
+      "key": "side-panel browser-panel |side-panel browser-panel ||Teach a task|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "panel-threads",
+      "name": "New thread",
+      "key": "side-panel  |side-panel  |subtle full-width|New thread|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "panel-threads",
+      "name": "Audit thread with a long title that must wrap safely across narrow viewports",
+      "key": "side-panel  |side-panel  ||Audit thread with a long title that must wrap safely across narrow viewports|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-new-chat",
+      "name": "New agent⇧⌘A",
+      "key": "|dropdown sidebar-menu||New agent⇧⌘A|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "browser-expanded",
+      "name": "Browser",
+      "key": "side-panel browser-panel browser-expanded|HEADER||Browser|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "menu-new-chat",
+      "name": "New folder",
+      "key": "|dropdown sidebar-menu||New folder|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "browser-expanded",
+      "name": "Back to chat",
+      "key": "side-panel browser-panel browser-expanded|HEADER|icon-button|Back to chat|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "browser-populated",
+      "name": "A little room to explore",
+      "key": "side-panel browser-panel |side-panel browser-panel ||A little room to explore|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "menu-new-chat",
+      "name": "New channel",
+      "key": "|dropdown sidebar-menu||New channel|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "browser-expanded",
+      "name": "Close side panel",
+      "key": "side-panel browser-panel browser-expanded|HEADER|icon-button|Close side panel|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "browser-populated",
+      "name": "Close A little room to explore",
+      "key": "side-panel browser-panel |side-panel browser-panel ||Close A little room to explore|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "browser-expanded",
+      "name": "New browser tab",
+      "key": "side-panel browser-panel browser-expanded|Expanded browser|icon-button|New browser tab|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "browser-populated",
+      "name": "Go back",
+      "key": "side-panel browser-panel |side-panel browser-panel |icon-button|Go back|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "browser-expanded",
+      "name": "Go to address",
+      "key": "side-panel browser-panel browser-expanded|Expanded browser||Go to address|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "browser-expanded",
+      "name": "Open playground",
+      "key": "side-panel browser-panel browser-expanded|Expanded browser|subtle|Open playground|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "browser-populated",
+      "name": "Reload page",
+      "key": "side-panel browser-panel |side-panel browser-panel |icon-button|Reload page|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "browser-expanded",
+      "name": "Teach a task",
+      "key": "side-panel browser-panel browser-expanded|Expanded browser||Teach a task|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "browser-populated",
+      "name": "Take over",
+      "key": "side-panel browser-panel |side-panel browser-panel ||Take over|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "name": "All chats",
+      "key": "|dropdown sidebar-menu||All chats|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-edit-sidebar-tabs",
+      "name": "Unread · Coming soon",
+      "key": "|dropdown tabs-menu||Unread · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "menu-agent-actions",
+      "name": "New thread",
+      "key": "|dropdown row-menu||New thread|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "name": "Agents",
+      "key": "|dropdown sidebar-menu||Agents|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-agent-actions",
+      "name": "Open in new window",
+      "key": "|dropdown row-menu||Open in new window|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "name": "Channels",
+      "key": "|dropdown sidebar-menu||Channels|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-agent-actions",
+      "name": "Edit agent",
+      "key": "|dropdown row-menu||Edit agent|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "name": "Unread",
+      "key": "|dropdown sidebar-menu||Unread|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-agent-actions",
+      "name": "Duplicate agent",
+      "key": "|dropdown row-menu||Duplicate agent|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "name": "Working",
+      "key": "|dropdown sidebar-menu||Working|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-agent-actions",
+      "name": "Unpin",
+      "key": "|dropdown row-menu||Unpin|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "name": "Hidden",
+      "key": "|dropdown sidebar-menu||Hidden|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-agent-actions",
+      "name": "Mark unread",
+      "key": "|dropdown row-menu||Mark unread|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "name": "Manual",
+      "key": "|dropdown sidebar-menu||Manual|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "name": "Recent activity",
+      "key": "|dropdown sidebar-menu||Recent activity|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "menu-agent-actions",
+      "name": "Hide agent",
+      "key": "|dropdown row-menu||Hide agent|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "menu-agent-actions",
+      "name": "Delete agent",
+      "key": "|dropdown row-menu|danger|Delete agent|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "dialog-new-folder",
+      "name": "Close",
+      "key": "|modal-footer|subtle|Close|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "dialog-delete-agent",
+      "name": "Keep agent",
+      "key": "|modal-footer|subtle|Keep agent|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "dialog-new-channel",
+      "name": "Cancel",
+      "key": "|modal-footer|subtle|Cancel|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "dialog-delete-agent",
+      "name": "Delete agent",
+      "key": "|modal-footer|danger-button|Delete agent|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "name": "Buy creditsPreview",
+      "key": "|dropdown server-menu||Buy creditsPreview|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "name": "Full changelog",
+      "key": "|dropdown help-menu||Full changelog|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "Workflows",
+      "key": "|dropdown rail-dropdown||Workflows|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "name": "Local",
+      "key": "|dropdown server-menu||Local|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "name": "Guides",
+      "key": "|dropdown help-menu||Guides|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "Threads",
+      "key": "|dropdown rail-dropdown||Threads|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "name": "Add a server",
+      "key": "|dropdown server-menu||Add a server|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "name": "What are credits?",
+      "key": "|dropdown help-menu||What are credits?|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "Schedule",
+      "key": "|dropdown rail-dropdown||Schedule|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "name": "Server settings",
+      "key": "|dropdown server-menu||Server settings|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "name": "Join the community",
+      "key": "|dropdown help-menu||Join the community|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "Usage",
+      "key": "|dropdown rail-dropdown||Usage|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "name": "Hide server · Coming soon",
+      "key": "|dropdown server-menu||Hide server · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "name": "Report a problem",
+      "key": "|dropdown help-menu||Report a problem|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "Library",
+      "key": "|dropdown rail-dropdown||Library|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "name": "Server layout Server rail",
+      "key": "|dropdown server-menu||Server layout Server rail|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "name": "Send feedback",
+      "key": "|dropdown help-menu||Send feedback|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "Providers",
+      "key": "|dropdown rail-dropdown||Providers|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "name": "Keyboard shortcuts",
+      "key": "|dropdown help-menu||Keyboard shortcuts|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "CRM",
+      "key": "|dropdown rail-dropdown||CRM|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "Email",
+      "key": "|dropdown rail-dropdown||Email|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "Memories",
+      "key": "|dropdown rail-dropdown||Memories|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "Vault",
+      "key": "|dropdown rail-dropdown||Vault|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "Team",
+      "key": "|dropdown rail-dropdown||Team|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-more-pages",
+      "name": "Credits",
+      "key": "|dropdown rail-dropdown||Credits|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "chat-add-to-prompt",
+      "name": "Attach files",
+      "key": "conversation|dropdown||Attach files|0",
+      "outcome": "filechooser",
+      "errors": []
+    },
+    {
+      "screen": "chat-choose-model",
+      "name": "Browse Offline demo models",
+      "key": "conversation|Model providers||Browse Offline demo models|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "chat-pinned-messages",
+      "name": "Close pinned messages",
+      "key": "conversation|HEADER|icon-button|Close pinned messages|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "chat-add-to-prompt",
+      "name": "Use a skill",
+      "key": "conversation|dropdown||Use a skill|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "chat-choose-model",
+      "name": "Browse OpenRouter models",
+      "key": "conversation|Model providers||Browse OpenRouter models|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "chat-add-to-prompt",
+      "name": "Teach a task",
+      "key": "conversation|dropdown||Teach a task|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "chat-choose-model",
+      "name": "demo-v1",
+      "key": "conversation|dropdown conversation-model-menu||demo-v1|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "chat-add-to-prompt",
+      "name": "Side question · Coming soon",
+      "key": "conversation|dropdown||Side question · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "chat-choose-model",
+      "name": "demo-concise",
+      "key": "conversation|dropdown conversation-model-menu||demo-concise|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "chat-add-to-prompt",
+      "name": "Voice · Coming soon",
+      "key": "conversation|dropdown||Voice · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "chat-choose-model",
+      "name": "Close model picker",
+      "key": "conversation|dropdown conversation-model-menu|text-button|Close model picker|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "chat-search-messages",
+      "name": "Close message search",
+      "key": "conversation||icon-button|Close message search|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "chat-message-menu",
+      "name": "Reply",
+      "key": "conversation|dropdown message-more-menu||Reply|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "chat-message-menu",
+      "name": "Copy message",
+      "key": "conversation|dropdown message-more-menu||Copy message|0",
+      "outcome": "clipboard,notice",
+      "errors": []
+    },
+    {
+      "screen": "chat-message-menu",
+      "name": "React · Coming soon",
+      "key": "conversation|dropdown message-more-menu||React · Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "chat-message-menu",
+      "name": "Pin",
+      "key": "conversation|dropdown message-more-menu||Pin|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "chat-message-menu",
+      "name": "Mark unread",
+      "key": "conversation|dropdown message-more-menu||Mark unread|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "routine-create",
+      "name": "Close dialog",
+      "key": "page-content schedule-page|HEADER|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "chat-reply",
+      "name": "Cancel reply",
+      "key": "conversation||icon-button|Cancel reply|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "routine-create",
+      "name": "Cancel",
+      "key": "page-content schedule-page|modal-footer|subtle|Cancel|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "routine-create",
+      "name": "Create routine",
+      "key": "page-content schedule-page|modal-footer|primary|Create routine|0",
+      "outcome": "native-validation,native-validation",
+      "errors": []
+    },
+    {
+      "screen": "library-skills",
+      "name": "Create skill",
+      "key": "page-content library-content||primary|Create skill|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "vault-create",
+      "name": "Close dialog",
+      "key": "page-content|HEADER|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "memory-create",
+      "name": "Use in every chat",
+      "key": "page-content|Something worth remembering|toggle|Use in every chat|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "library-skills",
+      "name": "Skills",
+      "key": "page-content library-content|||Skills|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "memory-create",
+      "name": "Save memory",
+      "key": "page-content|modal-footer|primary|Save memory|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "vault-create",
+      "name": "Cancel",
+      "key": "page-content|modal-footer|subtle|Cancel|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "library-skills",
+      "name": "Files",
+      "key": "page-content library-content|||Files|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "vault-create",
+      "name": "Save securely",
+      "key": "page-content|modal-footer|primary|Save securely|0",
+      "outcome": "native-validation,native-validation",
+      "errors": []
+    },
+    {
+      "screen": "library-skills",
+      "name": "MCP servers",
+      "key": "page-content library-content|||MCP servers|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "library-skills",
+      "name": "Enable a-clear-next-step",
+      "key": "page-content library-content|HEADER|toggle|Enable a-clear-next-step|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "library-skills",
+      "name": "Edit skill",
+      "key": "page-content library-content|FOOTER||Edit skill|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "provider-connect",
+      "name": "Save provider",
+      "key": "|modal-footer|primary|Save provider|0",
+      "outcome": "native-validation,native-validation,native-validation",
+      "errors": []
+    },
+    {
+      "screen": "skill-create",
+      "name": "Close dialog",
+      "key": "page-content library-content|HEADER|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "library-mcp-servers",
+      "name": "Add MCP server",
+      "key": "page-content library-content||subtle|Add MCP server|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "skill-create",
+      "name": "Cancel",
+      "key": "page-content library-content|modal-footer|subtle|Cancel|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "skill-create",
+      "name": "Save skill",
+      "key": "page-content library-content|modal-footer|primary|Save skill|0",
+      "outcome": "native-validation,native-validation,native-validation",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "✦Research · FEATUREDResearch partnerFind the signal in the noiseMeet your teammate",
+      "key": "page-content marketplace-page|||✦Research · FEATUREDResearch partnerFind the signal in the noiseMeet your teammate|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "provider-demo",
+      "name": "Providers",
+      "key": "||provider-back|Providers|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER||Add to agents|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "✦Productivity · FEATUREDProject partnerSmall steps. Real momentum.Meet your teammate",
+      "key": "page-content marketplace-page|||✦Productivity · FEATUREDProject partnerSmall steps. Real momentum.Meet your teammate|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "provider-demo",
+      "name": "Check",
+      "key": "||subtle small|Check|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER||Add to agents|1",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "✦Writing · FEATUREDWriting partnerSound a little more like yourselfMeet your teammate",
+      "key": "page-content marketplace-page|||✦Writing · FEATUREDWriting partnerSound a little more like yourselfMeet your teammate|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER||Add to agents|2",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER||Add to agents|3",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "All",
+      "key": "page-content marketplace-page|||All|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER||Add to agents|4",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Research",
+      "key": "page-content marketplace-page|||Research|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER||Add to agents|5",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Productivity",
+      "key": "page-content marketplace-page|||Productivity|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Writing",
+      "key": "page-content marketplace-page|||Writing|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Coding",
+      "key": "page-content marketplace-page|||Coding|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Creative",
+      "key": "page-content marketplace-page|||Creative|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Research partnerLOCALA curious second mind for the questions worth asking. Turn scattered information into a clear picture.",
+      "key": "page-content marketplace-page||market-agent-hit|Research partnerLOCALA curious second mind for the questions worth asking. Turn scattered information into a clear picture.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||subtle small|Add agent|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Project partnerLOCALFrom a half-formed idea to a thoughtful plan. Keep the big picture and the next step in view.",
+      "key": "page-content marketplace-page||market-agent-hit|Project partnerLOCALFrom a half-formed idea to a thoughtful plan. Keep the big picture and the next step in view.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||subtle small|Add agent|1",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Writing partnerLOCALFind the words you were looking for. A careful editor who keeps your voice in the room.",
+      "key": "page-content marketplace-page||market-agent-hit|Writing partnerLOCALFind the words you were looking for. A careful editor who keeps your voice in the room.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||subtle small|Add agent|2",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Review partnerLOCALSpot the overlooked detail. Review ideas and code with a focus on what actually matters.",
+      "key": "page-content marketplace-page||market-agent-hit|Review partnerLOCALSpot the overlooked detail. Review ideas and code with a focus on what actually matters.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||subtle small|Add agent|3",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Launch partnerLOCALRelease notes, loose ends, and a little peace of mind. A steady partner for your next launch.",
+      "key": "page-content marketplace-page||market-agent-hit|Launch partnerLOCALRelease notes, loose ends, and a little peace of mind. A steady partner for your next launch.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||subtle small|Add agent|4",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Idea partnerLOCALA playful perspective when the obvious answer isn’t quite enough. Explore, connect, and try again.",
+      "key": "page-content marketplace-page||market-agent-hit|Idea partnerLOCALA playful perspective when the obvious answer isn’t quite enough. Explore, connect, and try again.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||subtle small|Add agent|5",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "team-remote-mobile",
+      "name": "Coming soon",
+      "key": "page-content team-page||subtle small|Coming soon|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "name": "Close dialog",
+      "key": "page-content marketplace-page|HEADER|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "team-remote-mobile",
+      "name": "Coming soon",
+      "key": "page-content team-page||subtle small|Coming soon|1",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "name": "Back to browsing",
+      "key": "page-content marketplace-page|modal-footer|subtle|Back to browsing|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "team-remote-mobile",
+      "name": "Coming soon",
+      "key": "page-content team-page||subtle small|Coming soon|2",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "name": "Add agent",
+      "key": "page-content marketplace-page|modal-footer|primary|Add agent|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "team-remote-mobile",
+      "name": "Coming soon",
+      "key": "page-content team-page||subtle small|Coming soon|3",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "workflow-create",
+      "name": "Create workflow",
+      "key": "|modal-footer|primary|Create workflow|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "server-pricing",
+      "name": "Monthly",
+      "key": "page-content team-page|HEADER||Monthly|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "server-pricing",
+      "name": "Yearly",
+      "key": "page-content team-page|HEADER||Yearly|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "server-pricing",
+      "name": "Close preview",
+      "key": "page-content team-page|HEADER|subtle|Close preview|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "server-pricing",
+      "name": "Your computerAvailable locallyLocal",
+      "key": "page-content team-page|Server pricing preview||Your computerAvailable locallyLocal|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "server-pricing",
+      "name": "StarterComing soon · Hosting unavailable—",
+      "key": "page-content team-page|Server pricing preview||StarterComing soon · Hosting unavailable—|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "server-pricing",
+      "name": "StandardComing soon · Hosting unavailable—",
+      "key": "page-content team-page|Server pricing preview||StandardComing soon · Hosting unavailable—|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "server-pricing",
+      "name": "ProComing soon · Hosting unavailable—",
+      "key": "page-content team-page|Server pricing preview||ProComing soon · Hosting unavailable—|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "server-pricing",
+      "name": "Personal useLocal web build—",
+      "key": "page-content team-page|Server pricing preview||Personal useLocal web build—|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "server-pricing",
+      "name": "Starter licenseComing soon · Licensing unavailable—",
+      "key": "page-content team-page|Server pricing preview||Starter licenseComing soon · Licensing unavailable—|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "server-pricing",
+      "name": "Team licenseComing soon · Licensing unavailable—",
+      "key": "page-content team-page|Server pricing preview||Team licenseComing soon · Licensing unavailable—|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "TriggerGive your workflow a starting point",
+      "key": "|node-add-menu dropdown||TriggerGive your workflow a starting point|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "PromptSet the scene with a little context",
+      "key": "|node-add-menu dropdown||PromptSet the scene with a little context|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "AgentLet a teammate take the next step",
+      "key": "|node-add-menu dropdown||AgentLet a teammate take the next step|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "ModelGenerate a reply without tools",
+      "key": "|node-add-menu dropdown||ModelGenerate a reply without tools|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "ConditionChoose a path based on the result",
+      "key": "|node-add-menu dropdown||ConditionChoose a path based on the result|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "ApprovalPause for a human perspective",
+      "key": "|node-add-menu dropdown||ApprovalPause for a human perspective|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "OutputBring it all together",
+      "key": "|node-add-menu dropdown||OutputBring it all together|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "NoteLeave a thought on the canvas",
+      "key": "|node-add-menu dropdown||NoteLeave a thought on the canvas|0",
+      "outcome": "rendered-change",
+      "errors": []
+    }
+  ]
+}
