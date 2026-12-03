@@ -68,6 +68,38 @@ try {
         await page.getByRole('button', { name: 'Expand sidebar search', exact: true }).click();
         await shot('expanded-sidebar');
         break;
+      case 'left-rail':
+        await page.getByRole('button', { name: 'More pages', exact: true }).click();
+        await shot('more');
+        await page.getByRole('button', { name: 'More pages', exact: true }).click();
+        for (const name of [
+          'Threads',
+          'Workflows',
+          'Schedule',
+          'Usage',
+          'Library',
+          'Providers',
+          'Marketplace',
+        ]) {
+          await nav(name);
+          await shot(name.toLowerCase());
+        }
+        for (const name of ['CRM', 'Email', 'Credits']) {
+          await page.getByRole('button', { name: 'More pages', exact: true }).click();
+          await page.locator('.rail-dropdown').getByRole('button', { name, exact: true }).click();
+          await shot(name.toLowerCase());
+        }
+        await page.getByRole('button', { name: 'Help and shortcuts', exact: true }).click();
+        await shot('help');
+        await page.getByRole('button', { name: 'Help and shortcuts', exact: true }).click();
+        await nav('Threads');
+        await page
+          .getByRole('textbox', { name: 'Thread task', exact: true })
+          .fill('Offline review thread');
+        await page.getByRole('button', { name: 'Start thread', exact: true }).click();
+        await page.getByPlaceholder('Message ' + agent.name + '…').waitFor();
+        await shot('thread-created');
+        break;
       default:
         throw new Error('Unknown section: ' + section);
     }

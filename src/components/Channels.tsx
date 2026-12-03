@@ -1,5 +1,5 @@
 import { createSignal, For, Show } from 'solid-js';
-import { act, snapshot } from '../api';
+import { act, snapshot, notify } from '../api';
 import { Modal, Field, Empty, IconButton, Badge } from './UI';
 import Avatar from './Avatar';
 import Icon from './Icon';
@@ -100,6 +100,9 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
   );
 }
 export function Threads(props: { onOpen: (agentId: string, threadId: string) => void }) {
+  const [task, setTask] = createSignal('');
+  const [assignee, setAssignee] = createSignal(snapshot()?.agents[0]?.id || '');
+  const [sending, setSending] = createSignal(false);
   const [query, setQuery] = createSignal('');
   const [archived, setArchived] = createSignal(false);
   const [rename, setRename] = createSignal('');
@@ -117,10 +120,59 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
             <br />
             Come back to an <span>answer.</span>
           </h1>
-          <p>Side conversations, without losing the bigger picture.</p>
+          <p>
+            Your agents work in threads side by side.
+            <br />
+            Each answer waits here for you.
+          </p>
         </div>
         <Badge>{threads().length} threads</Badge>
       </div>
+      <form
+        class="thread-task"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (!task().trim() || !assignee() || sending()) return;
+          setSending(true);
+          try {
+            const thread = await act('thread.create', {
+              agentId: assignee(),
+              name: task().trim().slice(0, 80),
+            });
+            if (thread) {
+              await act('message.send', {
+                agentId: assignee(),
+                clientMessageId: crypto.randomUUID(),
+                conversationId: thread.id,
+                text: task().trim(),
+              });
+              props.onOpen(assignee(), thread.id);
+            }
+          } catch {
+            notify('Unable to start this thread.');
+          } finally {
+            setSending(false);
+          }
+        }}
+      >
+        <select
+          aria-label="Thread agent"
+          value={assignee()}
+          onChange={(e) => setAssignee(e.currentTarget.value)}
+        >
+          <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
+        </select>
+        <input
+          aria-label="Thread task"
+          placeholder="What do you want done?"
+          required
+          value={task()}
+          onInput={(e) => setTask(e.currentTarget.value)}
+        />
+        <button disabled={!task().trim() || !assignee() || sending()} aria-label="Start thread">
+          <Icon name="up" size={18} />
+        </button>
+      </form>
       <div class="list-toolbar">
         <label class="page-search">
           <Icon name="search" size={15} />

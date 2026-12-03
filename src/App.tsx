@@ -216,7 +216,24 @@ export default function App() {
             />
             <Show when={more()}>
               <div class="dropdown rail-dropdown">
-                <For each={['Memories', 'Vault', 'Team', 'Credits', 'Email', 'CRM'] as Page[]}>
+                <For
+                  each={
+                    [
+                      'Workflows',
+                      'Threads',
+                      'Schedule',
+                      'Usage',
+                      'Library',
+                      'Providers',
+                      'CRM',
+                      'Email',
+                      'Memories',
+                      'Vault',
+                      'Team',
+                      'Credits',
+                    ] as Page[]
+                  }
+                >
                   {(p) => <button onClick={() => navigate(p)}>{p}</button>}
                 </For>
               </div>
@@ -240,9 +257,7 @@ export default function App() {
           <IconButton
             icon="help"
             label="Help and shortcuts"
-            onClick={() =>
-              notify('⌘/Ctrl + , Settings · ⌘/Ctrl + Shift + A New agent · Enter to send')
-            }
+            onClick={() => setMenu(menu() === 'help' ? '' : 'help')}
           />
           <IconButton
             icon="settings"
@@ -259,6 +274,35 @@ export default function App() {
           </button>
         </div>
       </nav>
+      <Show when={menu() === 'help'}>
+        <div class="dropdown help-menu">
+          <For
+            each={[
+              'Full changelog',
+              'Guides',
+              'What are credits?',
+              'Join the community',
+              'Report a problem',
+              'Send feedback',
+              'Keyboard shortcuts',
+            ]}
+          >
+            {(item) => (
+              <button
+                onClick={() => {
+                  if (item === 'Keyboard shortcuts')
+                    notify('⌘/Ctrl + , Settings · ⌘/Ctrl + Shift + A New agent · Enter to send');
+                  else notify('Coming soon · ' + item);
+                  setMenu('');
+                }}
+              >
+                <Icon name={item === 'Guides' ? 'library' : 'help'} size={15} />
+                {item}
+              </button>
+            )}
+          </For>
+        </div>
+      </Show>
       <Show when={menu() === 'server'}>
         <div class="dropdown server-menu">
           <span class="menu-label">Servers</span>

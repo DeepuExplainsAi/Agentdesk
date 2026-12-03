@@ -344,3 +344,136 @@
     left: 65px;
   }
 }
+.help-menu {
+  position: fixed;
+  left: 53px;
+  bottom: 104px;
+  width: 289px;
+  z-index: 50;
+  padding: 8px;
+  border-radius: 16px;
+  background: #131313;
+}
+.help-menu button {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  padding: 5px 10px;
+}
+.help-menu button:first-child {
+  border-bottom: 1px solid #222;
+  height: 38px;
+  margin-bottom: 7px;
+}
+.rail-dropdown {
+  width: 196px;
+  border-radius: 15px;
+  padding: 6px;
+}
+.rail-dropdown button {
+  height: 32px;
+  font-size: 14px;
+}
+.thread-task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  background: #242424;
+  border: 1px solid #303030;
+  border-radius: 28px;
+  margin: 30px 0 22px;
+  padding: 5px 10px;
+  max-width: 576px;
+}
+.thread-task select {
+  max-width: 140px;
+  background: none;
+  border: 0;
+  font-size: 12px;
+}
+.thread-task input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 14px;
+}
+.thread-task button {
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  background: #aaa;
+  color: #222;
+}
+.threads-page .page-heading h1 {
+  font-size: 32px;
+  line-height: 1.35;
+  letter-spacing: -0.035em;
+}
+.threads-page .page-heading p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+.threads-page .list-toolbar {
+  max-width: 576px;
+}
+.threads-page .record-list {
+  max-width: 576px;
+}
+.apps-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 30px;
+}
+.apps-grid > button {
+  padding: 8px !important;
+  min-height: 58px !important;
+  background: none !important;
+  border: 0 !important;
+}
+.apps-grid h3 {
+  font-size: 14px !important;
+}
+.apps-grid p {
+  font-size: 13px !important;
+}
+.connect-preview {
+  font-size: 13px !important;
+  white-space: nowrap;
+  padding: 7px 12px;
+  background: #242424;
+  border-radius: 8px;
+}
+@media (max-width: 850px) {
+  .apps-grid {
+    grid-template-columns: 1fr;
+  }
+  .thread-task {
+    gap: 5px;
+  }
+  .thread-task select {
+    max-width: 100px;
+  }
+}
+.threads-page .thread-task {
+  margin-left: auto;
+  margin-right: auto;
+}
+.threads-page .list-toolbar,
+.threads-page .record-list {
+  margin-left: auto;
+  margin-right: auto;
+}
+.compact-sidebar .channel-row {
+  display: none;
+}
+.marketplace-page .apps-grid p {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

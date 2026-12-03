@@ -48,5 +48,70 @@
     "section": "main",
     "screen": "expanded-sidebar",
     "file": "artifacts/parity-round2/main-expanded-sidebar.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "more",
+    "file": "artifacts/parity-round2/left-rail-more.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "threads",
+    "file": "artifacts/parity-round2/left-rail-threads.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "workflows",
+    "file": "artifacts/parity-round2/left-rail-workflows.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "schedule",
+    "file": "artifacts/parity-round2/left-rail-schedule.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "usage",
+    "file": "artifacts/parity-round2/left-rail-usage.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "library",
+    "file": "artifacts/parity-round2/left-rail-library.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "providers",
+    "file": "artifacts/parity-round2/left-rail-providers.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "marketplace",
+    "file": "artifacts/parity-round2/left-rail-marketplace.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "crm",
+    "file": "artifacts/parity-round2/left-rail-crm.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "email",
+    "file": "artifacts/parity-round2/left-rail-email.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "credits",
+    "file": "artifacts/parity-round2/left-rail-credits.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "help",
+    "file": "artifacts/parity-round2/left-rail-help.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "thread-created",
+    "file": "artifacts/parity-round2/left-rail-thread-created.png"
   }
 ]
