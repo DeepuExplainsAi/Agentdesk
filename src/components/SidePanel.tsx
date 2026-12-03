@@ -4,6 +4,7 @@ import type { Agent } from '../../shared/types';
 import Avatar from './Avatar';
 import Icon from './Icon';
 import { IconButton, Empty, Badge } from './UI';
+import { SkillsDialog, Memories } from './Knowledge';
 export default function SidePanel(props: {
   agent: Agent;
   tab: string;
@@ -16,7 +17,7 @@ export default function SidePanel(props: {
     <aside class={`side-panel ${props.tab === 'Browser' ? 'browser-panel' : ''}`}>
       <header>
         <div class="panel-tabs">
-          <For each={['Browser', 'Files', 'Threads', 'Settings']}>
+          <For each={['Browser', 'Files', 'Threads', 'Terminal', 'Settings']}>
             {(t) => (
               <button classList={{ active: props.tab === t }} onClick={() => props.onTab(t)}>
                 {t}
@@ -86,7 +87,46 @@ export default function SidePanel(props: {
           </For>
         </div>
       </Show>
-      <Show when={['Settings', 'Skills'].includes(props.tab)}>
+      <Show when={props.tab === 'Skills'}>
+        <SkillsDialog agentId={props.agent.id} onClose={props.onClose} />
+      </Show>
+      <Show when={props.tab === 'Memories'}>
+        <Memories />
+      </Show>
+      <Show when={props.tab === 'Instructions'}>
+        <div class="panel-scroll">
+          <h3>AGENTS.md</h3>
+          <p>Rules this agent always follows</p>
+          <textarea
+            aria-label="Agent instructions"
+            rows={14}
+            value={props.agent.instructions}
+            onChange={(e) =>
+              void act('agent.update', { id: props.agent.id, instructions: e.currentTarget.value })
+            }
+          />
+        </div>
+      </Show>
+      <Show
+        when={
+          ![
+            'Browser',
+            'Files',
+            'Threads',
+            'Settings',
+            'Skills',
+            'Memories',
+            'Instructions',
+          ].includes(props.tab)
+        }
+      >
+        <Empty
+          icon="folder"
+          title={props.tab}
+          description="Coming soon · This capability is not available in the web runtime."
+        />
+      </Show>
+      <Show when={['Settings'].includes(props.tab)}>
         <div class="panel-scroll agent-details">
           <Avatar hue={props.agent.hue} shape={props.agent.shape} size={88} />
           <h2>{props.agent.name}</h2>

@@ -38,130 +38,156 @@ const nativeProviders = [
 ];
 export default function Providers() {
   const [editing, setEditing] = createSignal<Provider | null | undefined>();
-  const [busy, setBusy] = createSignal('');
+  const [selected, setSelected] = createSignal('');
+  const [query, setQuery] = createSignal('');
+  const [busy, setBusy] = createSignal(false);
+  const [models, setModels] = createSignal<string[]>([]);
+  const provider = () => snapshot()?.providers.find((p) => p.id === selected());
+  const soon = () =>
+    notify('Coming soon · Native provider installation and sign-in require the desktop runtime.');
   return (
-    <div class="page-content">
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">THE BRAINS BEHIND YOUR TEAM</div>
-          <h1>A model for every mind.</h1>
-          <p>Connect your providers. Give each teammate the right tools to think.</p>
-        </div>
-        <button class="primary" onClick={() => setEditing(null)}>
-          <Icon name="plus" size={15} />
-          Add provider
-        </button>
-      </div>
-      <div class="section-heading">
-        <h2>Your providers</h2>
-        <Badge>{snapshot()?.providers.length || 1} available</Badge>
-      </div>
-      <div class="provider-grid">
-        <For each={snapshot()?.providers}>
-          {(p) => (
-            <div class="provider-card">
-              <div class="provider-card-top">
-                <div
-                  class="provider-logo"
-                  style={{ color: p.kind === 'demo' ? '#c6a9ef' : '#91bfbd' }}
-                >
-                  <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size={23} />
-                </div>
-                <Badge tone={p.kind === 'demo' ? 'green' : p.enabled ? '' : 'orange'}>
-                  {p.kind === 'demo' ? 'Ready to use' : p.enabled ? 'Configured' : 'Disabled'}
-                </Badge>
-                <Show when={p.kind !== 'demo'}>
-                  <IconButton icon="edit" label={`Edit ${p.name}`} onClick={() => setEditing(p)} />
-                </Show>
-              </div>
-              <h3>{p.name}</h3>
-              <p>
-                {p.kind === 'demo'
-                  ? 'Try AgentDesk without a key or an internet connection. Simulated replies, real possibilities.'
-                  : p.baseUrl}
-              </p>
-              <div class="provider-models">
-                <For each={p.models.slice(0, 3)}>{(m) => <span>{m}</span>}</For>
-              </div>
-              <footer>
-                <span>
-                  <span class="status-dot" />
-                  {p.kind === 'demo'
-                    ? 'No setup needed'
-                    : p.hasKey
-                      ? 'API key saved securely'
-                      : 'No API key'}
-                </span>
+    <div class="provider-settings">
+      <Show
+        when={provider()}
+        fallback={
+          <>
+            <h1>Providers</h1>
+            <div class="setting-row">
+              <span>
+                <strong>Default provider</strong>
+                <small>New agents start with this provider.</small>
+              </span>
+              <span class="provider-default">Offline demo</span>
+            </div>
+            <div class="provider-list-heading">
+              <h3>Connected</h3>
+              <input
+                aria-label="Search providers"
+                placeholder="Search providers"
+                value={query()}
+                onInput={(e) => setQuery(e.currentTarget.value)}
+              />
+            </div>
+            <For
+              each={snapshot()?.providers.filter((p) =>
+                p.name.toLowerCase().includes(query().toLowerCase()),
+              )}
+            >
+              {(p) => (
                 <button
-                  onClick={async () => {
-                    setBusy(p.id);
-                    const r = await act('provider.probe', { id: p.id });
-                    setBusy('');
-                    if (r)
-                      notify(
-                        `${r.models.length} model${r.models.length === 1 ? '' : 's'} available${r.models.length ? ': ' + r.models.slice(0, 5).join(', ') : ''}`,
-                      );
+                  class="provider-list-row"
+                  onClick={() => {
+                    setSelected(p.id);
+                    setModels(p.models);
                   }}
                 >
-                  {busy() === p.id ? 'Checking…' : 'Test connection'}
-                  <Icon name="arrow" size={12} />
+                  <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size={20} />
+                  <span>
+                    <strong>{p.name}</strong>
+                    <small>
+                      {p.kind === 'demo'
+                        ? 'Available on this computer · Simulated replies'
+                        : p.enabled
+                          ? 'Configured on this computer'
+                          : 'Disabled'}
+                    </small>
+                  </span>
+                  <Icon name="right" size={14} />
                 </button>
-              </footer>
-            </div>
-          )}
-        </For>
-        <button class="provider-add" onClick={() => setEditing(null)}>
-          <span>
-            <Icon name="plus" size={22} />
-          </span>
-          <strong>Bring your own model</strong>
-          <p>
-            OpenAI-compatible endpoints,
-            <br />
-            LM Studio, Ollama, and more.
-          </p>
-          <small>
-            Add custom provider <Icon name="arrow" size={12} />
-          </small>
-        </button>
-      </div>
-      <div class="section-heading space">
-        <h2>Built for your favorite agents</h2>
-        <Badge>DESKTOP RUNTIMES</Badge>
-      </div>
-      <div class="native-provider-list">
-        <For each={nativeProviders}>
-          {(p) => (
-            <div>
-              <span class="native-logo" style={{ color: p.color }}>
-                {p.letter}
-              </span>
+              )}
+            </For>
+            <h3 class="provider-other-heading">Other providers</h3>
+            <For
+              each={nativeProviders.filter((p) =>
+                p.name.toLowerCase().includes(query().toLowerCase()),
+              )}
+            >
+              {(p) => (
+                <button class="provider-list-row" onClick={soon}>
+                  <span class="provider-letter" style={{ color: p.color }}>
+                    {p.letter}
+                  </span>
+                  <span>
+                    <strong>{p.name}</strong>
+                    <small>Not installed · Coming soon</small>
+                  </span>
+                  <Icon name="right" size={14} />
+                </button>
+              )}
+            </For>
+            <button class="provider-list-row" onClick={() => setEditing(null)}>
+              <Icon name="plus" size={20} />
               <span>
-                <strong>{p.name}</strong>
-                <small>{p.description}</small>
+                <strong>Add custom provider</strong>
+                <small>OpenAI-compatible HTTP API</small>
               </span>
-              <button
-                class="subtle small"
-                onClick={() =>
-                  notify('Coming soon · Native CLI installation requires the desktop runtime.')
-                }
-              >
-                Coming soon
-                <Icon name="download" size={12} />
-              </button>
+              <Icon name="right" size={14} />
+            </button>
+          </>
+        }
+      >
+        <button class="provider-back" onClick={() => setSelected('')}>
+          <Icon name="back" size={14} />
+          Providers
+        </button>
+        <h1>
+          {provider()?.name}{' '}
+          <Badge tone="green">{provider()?.kind === 'demo' ? 'Available' : 'Configured'}</Badge>
+        </h1>
+        <h3 class="provider-other-heading">Sign-in</h3>
+        <div class="setting-row">
+          <span>
+            <strong>
+              {provider()?.kind === 'demo'
+                ? 'No sign-in needed'
+                : provider()?.hasKey
+                  ? 'API key configured'
+                  : 'No API key'}
+            </strong>
+            <small>
+              {provider()?.kind === 'demo'
+                ? 'Offline simulation. No model or tool execution.'
+                : 'Configuration does not verify network connectivity.'}
+            </small>
+          </span>
+          <Show when={provider()?.kind !== 'demo'}>
+            <button class="subtle small" onClick={() => setEditing(provider())}>
+              Edit
+            </button>
+          </Show>
+        </div>
+        <div class="setting-row">
+          <span>
+            <strong>Test connection</strong>
+            <small>Discover models from the provider.</small>
+          </span>
+          <button
+            class="subtle small"
+            disabled={busy()}
+            onClick={async () => {
+              setBusy(true);
+              const r = await act('provider.probe', { id: provider()!.id });
+              setBusy(false);
+              if (r) {
+                setModels(r.models);
+                notify(`${r.models.length} models available`);
+              }
+            }}
+          >
+            {busy() ? 'Checking…' : 'Check'}
+          </button>
+        </div>
+        <h3 class="provider-other-heading">Models</h3>
+        <p class="provider-model-note">{models().length} models configured for the model picker.</p>
+        <For each={models()}>
+          {(m) => (
+            <div class="provider-model-row">
+              <span>{m}</span>
+              <Badge>Available</Badge>
             </div>
           )}
         </For>
-      </div>
-      <div class="notice">
-        <Icon name="shield" size={17} />
-        <span>
-          Your keys stay encrypted on this computer. AgentDesk never sells model usage.
-          <br />
-          Custom providers make real network requests. Native CLI sign-in and downloads are coming
-          soon.
-        </span>
-      </div>
+      </Show>
       <Show when={editing() !== undefined}>
         <ProviderForm provider={editing() || undefined} onClose={() => setEditing(undefined)} />
       </Show>

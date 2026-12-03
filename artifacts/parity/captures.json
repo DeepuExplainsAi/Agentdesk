@@ -1,0 +1,246 @@
+[
+  {
+    "screen": "onboarding-team",
+    "file": "artifacts/parity/onboarding-team.png"
+  },
+  {
+    "screen": "onboarding-language",
+    "file": "artifacts/parity/onboarding-language.png"
+  },
+  {
+    "screen": "onboarding-sign-in",
+    "file": "artifacts/parity/onboarding-sign-in.png"
+  },
+  {
+    "screen": "onboarding-sign-in-unavailable",
+    "file": "artifacts/parity/onboarding-sign-in-unavailable.png"
+  },
+  {
+    "screen": "agent-create",
+    "file": "artifacts/parity/agent-create.png"
+  },
+  {
+    "screen": "main-chat",
+    "file": "artifacts/parity/main-chat.png"
+  },
+  {
+    "screen": "server-menu",
+    "file": "artifacts/parity/server-menu.png"
+  },
+  {
+    "screen": "server-rail",
+    "file": "artifacts/parity/server-rail.png"
+  },
+  {
+    "screen": "sidebar-filters",
+    "file": "artifacts/parity/sidebar-filters.png"
+  },
+  {
+    "screen": "sidebar-new-menu",
+    "file": "artifacts/parity/sidebar-new-menu.png"
+  },
+  {
+    "screen": "sidebar-context-menu",
+    "file": "artifacts/parity/sidebar-context-menu.png"
+  },
+  {
+    "screen": "model-picker",
+    "file": "artifacts/parity/model-picker.png"
+  },
+  {
+    "screen": "agent-settings",
+    "file": "artifacts/parity/agent-settings.png"
+  },
+  {
+    "screen": "agent-skills",
+    "file": "artifacts/parity/agent-skills.png"
+  },
+  {
+    "screen": "agent-instructions",
+    "file": "artifacts/parity/agent-instructions.png"
+  },
+  {
+    "screen": "side-panel-launcher",
+    "file": "artifacts/parity/side-panel-launcher.png"
+  },
+  {
+    "screen": "side-panel-files",
+    "file": "artifacts/parity/side-panel-files.png"
+  },
+  {
+    "screen": "side-panel-threads",
+    "file": "artifacts/parity/side-panel-threads.png"
+  },
+  {
+    "screen": "side-panel-terminal-unavailable",
+    "file": "artifacts/parity/side-panel-terminal-unavailable.png"
+  },
+  {
+    "screen": "side-panel-browser-empty",
+    "file": "artifacts/parity/side-panel-browser-empty.png"
+  },
+  {
+    "screen": "page-threads",
+    "file": "artifacts/parity/page-threads.png"
+  },
+  {
+    "screen": "page-schedule",
+    "file": "artifacts/parity/page-schedule.png"
+  },
+  {
+    "screen": "page-workflows",
+    "file": "artifacts/parity/page-workflows.png"
+  },
+  {
+    "screen": "page-usage",
+    "file": "artifacts/parity/page-usage.png"
+  },
+  {
+    "screen": "page-library",
+    "file": "artifacts/parity/page-library.png"
+  },
+  {
+    "screen": "page-providers",
+    "file": "artifacts/parity/page-providers.png"
+  },
+  {
+    "screen": "page-marketplace",
+    "file": "artifacts/parity/page-marketplace.png"
+  },
+  {
+    "screen": "settings-general",
+    "file": "artifacts/parity/settings-general.png"
+  },
+  {
+    "screen": "settings-appearance",
+    "file": "artifacts/parity/settings-appearance.png"
+  },
+  {
+    "screen": "settings-notifications",
+    "file": "artifacts/parity/settings-notifications.png"
+  },
+  {
+    "screen": "settings-voice",
+    "file": "artifacts/parity/settings-voice.png"
+  },
+  {
+    "screen": "settings-keyboard",
+    "file": "artifacts/parity/settings-keyboard.png"
+  },
+  {
+    "screen": "settings-profile",
+    "file": "artifacts/parity/settings-profile.png"
+  },
+  {
+    "screen": "settings-billing",
+    "file": "artifacts/parity/settings-billing.png"
+  },
+  {
+    "screen": "settings-invite-friends",
+    "file": "artifacts/parity/settings-invite-friends.png"
+  },
+  {
+    "screen": "settings-mobile-connect",
+    "file": "artifacts/parity/settings-mobile-connect.png"
+  },
+  {
+    "screen": "settings-app-behavior",
+    "file": "artifacts/parity/settings-app-behavior.png"
+  },
+  {
+    "screen": "settings-dynamic-island",
+    "file": "artifacts/parity/settings-dynamic-island.png"
+  },
+  {
+    "screen": "settings-agent-dock",
+    "file": "artifacts/parity/settings-agent-dock.png"
+  },
+  {
+    "screen": "settings-computer-use",
+    "file": "artifacts/parity/settings-computer-use.png"
+  },
+  {
+    "screen": "settings-updates",
+    "file": "artifacts/parity/settings-updates.png"
+  },
+  {
+    "screen": "local-general",
+    "file": "artifacts/parity/local-general.png"
+  },
+  {
+    "screen": "local-providers",
+    "file": "artifacts/parity/local-providers.png"
+  },
+  {
+    "screen": "local-personality",
+    "file": "artifacts/parity/local-personality.png"
+  },
+  {
+    "screen": "local-agent-defaults",
+    "file": "artifacts/parity/local-agent-defaults.png"
+  },
+  {
+    "screen": "local-memory",
+    "file": "artifacts/parity/local-memory.png"
+  },
+  {
+    "screen": "local-vault",
+    "file": "artifacts/parity/local-vault.png"
+  },
+  {
+    "screen": "local-browser-profiles",
+    "file": "artifacts/parity/local-browser-profiles.png"
+  },
+  {
+    "screen": "local-routines",
+    "file": "artifacts/parity/local-routines.png"
+  },
+  {
+    "screen": "local-sites",
+    "file": "artifacts/parity/local-sites.png"
+  },
+  {
+    "screen": "local-members",
+    "file": "artifacts/parity/local-members.png"
+  },
+  {
+    "screen": "local-storage",
+    "file": "artifacts/parity/local-storage.png"
+  },
+  {
+    "screen": "local-remote-desktop",
+    "file": "artifacts/parity/local-remote-desktop.png"
+  },
+  {
+    "screen": "local-import",
+    "file": "artifacts/parity/local-import.png"
+  },
+  {
+    "screen": "local-transfer",
+    "file": "artifacts/parity/local-transfer.png"
+  },
+  {
+    "screen": "local-experimental",
+    "file": "artifacts/parity/local-experimental.png"
+  },
+  {
+    "screen": "page-email",
+    "file": "artifacts/parity/page-email.png"
+  },
+  {
+    "screen": "page-crm",
+    "file": "artifacts/parity/page-crm.png"
+  },
+  {
+    "screen": "page-team",
+    "file": "artifacts/parity/page-team.png"
+  },
+  {
+    "screen": "page-credits",
+    "file": "artifacts/parity/page-credits.png"
+  },
+  {
+    "screen": "mobile-chat",
+    "file": "artifacts/parity/mobile-chat.png"
+  }
+]

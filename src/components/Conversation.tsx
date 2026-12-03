@@ -1,4 +1,4 @@
-import { createSignal, createMemo, createEffect, For, Show, onCleanup } from 'solid-js';
+import { createSignal, createMemo, createEffect, on, For, Show, onCleanup } from 'solid-js';
 import type { Agent, Message } from '../../shared/types';
 import { snapshot, act, notify, command } from '../api';
 import Avatar from './Avatar';
@@ -25,6 +25,9 @@ export default function Conversation(props: {
   const [editText, setEditText] = createSignal('');
   const [addMenu, setAddMenu] = createSignal(false);
   const [mention, setMention] = createSignal(false);
+  const [panelMenu, setPanelMenu] = createSignal(false);
+  const [modelMenu, setModelMenu] = createSignal(false);
+  const [modelSearch, setModelSearch] = createSignal('');
   let scroll!: HTMLDivElement;
   let input!: HTMLTextAreaElement;
   let file!: HTMLInputElement;
@@ -47,15 +50,16 @@ export default function Conversation(props: {
   );
   const working = () =>
     snapshot()?.deliveries.some((d) => d.conversationId === cid() && d.status === 'running');
-  createEffect(() => {
-    cid();
-    setDraft('');
-    setReply(undefined);
-    setAttachments([]);
-    setQuery('');
-    setPinned(false);
-    nearBottom = true;
-  });
+  createEffect(
+    on(cid, () => {
+      setDraft('');
+      setReply(undefined);
+      setAttachments([]);
+      setQuery('');
+      setPinned(false);
+      nearBottom = true;
+    }),
+  );
   createEffect(() => {
     messages();
     working();
@@ -140,7 +144,11 @@ export default function Conversation(props: {
         </button>
         <div class="conversation-tools">
           <Badge tone={working() ? 'orange' : 'green'}>{working() ? 'Working' : 'Ready'}</Badge>
-          <button class="model-picker" onClick={props.onEdit}>
+          <button
+            class="model-picker"
+            aria-label="Choose model"
+            onClick={() => setModelMenu(!modelMenu())}
+          >
             <Icon name="sparkles" size={14} />
             {props.agent.model}
             <Icon name="down" size={12} />
@@ -163,10 +171,74 @@ export default function Conversation(props: {
           <IconButton
             icon="panel"
             label="Open side panel"
-            onClick={() => props.onPanel('Browser')}
+            onClick={() => setPanelMenu(!panelMenu())}
           />
         </div>
       </header>
+      <Show when={modelMenu()}>
+        <div class="dropdown conversation-model-menu">
+          <input
+            aria-label="Search models"
+            placeholder="Search models"
+            value={modelSearch()}
+            onInput={(e) => setModelSearch(e.currentTarget.value)}
+          />
+          <For each={snapshot()?.providers.filter((p) => p.enabled)}>
+            {(p) => (
+              <>
+                <span class="menu-label">{p.name}</span>
+                <For
+                  each={p.models.filter((m) =>
+                    m.toLowerCase().includes(modelSearch().toLowerCase()),
+                  )}
+                >
+                  {(m) => (
+                    <button
+                      onClick={async () => {
+                        await act('agent.update', { id: props.agent.id, provider: p.id, model: m });
+                        setModelMenu(false);
+                      }}
+                    >
+                      {props.agent.model === m ? '●' : '○'} {m}
+                    </button>
+                  )}
+                </For>
+              </>
+            )}
+          </For>
+        </div>
+      </Show>
+      <Show when={panelMenu()}>
+        <div class="dropdown panel-launcher">
+          <For each={['Browser', 'Files', 'Threads', 'Terminal', 'Agent settings']}>
+            {(name) => (
+              <button
+                onClick={() => {
+                  setPanelMenu(false);
+                  if (name === 'Agent settings') props.onEdit();
+                  else props.onPanel(name);
+                }}
+              >
+                <Icon
+                  name={
+                    name === 'Browser'
+                      ? 'globe'
+                      : name === 'Files'
+                        ? 'folder'
+                        : name === 'Threads'
+                          ? 'branch'
+                          : name === 'Terminal'
+                            ? 'terminal'
+                            : 'settings'
+                  }
+                  size={14}
+                />
+                Open {name}
+              </button>
+            )}
+          </For>
+        </div>
+      </Show>
       <div class="thread-strip">
         <button
           classList={{ active: !props.conversationId || props.conversationId === props.agent.id }}
@@ -598,10 +670,16 @@ export default function Conversation(props: {
                   <button
                     class="send-button"
                     type="submit"
-                    aria-label="Send message"
-                    disabled={!draft().trim() || sending()}
+                    aria-label={draft().trim() ? 'Send message' : 'Voice conversation'}
+                    onClick={(e) => {
+                      if (!draft().trim()) {
+                        e.preventDefault();
+                        notify('Coming soon · Live voice conversation.');
+                      }
+                    }}
+                    disabled={sending()}
                   >
-                    <Icon name="up" size={18} />
+                    <Icon name={draft().trim() ? 'up' : 'voice'} size={18} />
                   </button>
                 }
               >

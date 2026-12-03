@@ -5,6 +5,8 @@ import Icon, { type IconName } from './components/Icon';
 import Avatar from './components/Avatar';
 import { IconButton, Badge, Empty, Modal } from './components/UI';
 import AgentEditor from './components/AgentEditor';
+import Onboarding from './components/Onboarding';
+import { SkillsDialog } from './components/Knowledge';
 import Conversation from './components/Conversation';
 import WorkspacePages from './components/WorkspacePages';
 import Settings from './components/Settings';
@@ -28,14 +30,13 @@ export type Page =
   | 'Email'
   | 'CRM';
 export const pages: { name: Page; icon: IconName }[] = [
-  { name: 'Agents', icon: 'chat' },
-  { name: 'Schedule', icon: 'calendar' },
-  { name: 'Threads', icon: 'branch' },
+  { name: 'Agents', icon: 'bot' },
   { name: 'Workflows', icon: 'workflow' },
-  { name: 'Memories', icon: 'sparkles' },
+  { name: 'Threads', icon: 'branch' },
+  { name: 'Usage', icon: 'usage' },
+  { name: 'Schedule', icon: 'calendar' },
   { name: 'Library', icon: 'library' },
   { name: 'Providers', icon: 'market' },
-  { name: 'Usage', icon: 'usage' },
 ];
 export default function App() {
   const [channelEditor, setChannelEditor] = createSignal(false);
@@ -52,6 +53,19 @@ export default function App() {
   const [sidebar, setSidebar] = createSignal(window.innerWidth > 700);
   const [panel, setPanel] = createSignal('');
   const [more, setMore] = createSignal(false);
+  const [serverRail, setServerRail] = createSignal(false);
+  const [started, setStarted] = createSignal(localStorage.getItem('agentdesk:started') === 'yes');
+  const start = () => {
+    localStorage.setItem('agentdesk:started', 'yes');
+    setStarted(true);
+    setEditor(null);
+  };
+  const editAgent = (a: Agent | undefined) => {
+    if (a) {
+      setEditor(a);
+      setPanel('Agent settings');
+    }
+  };
   const agent = createMemo(() => snapshot()?.agents.find((a) => a.id === selected()));
   const agents = createMemo(() => {
     let a = (snapshot()?.agents || []).filter(
@@ -93,6 +107,7 @@ export default function App() {
   const openAgent = (id: string) => {
     if (window.innerWidth <= 700) setSidebar(false);
     setConversationId('');
+    if (editor() === null) setEditor(undefined);
     setSelected(id);
     setPage('Agents');
     void act('agent.update', { id, unread: false });
@@ -164,7 +179,7 @@ export default function App() {
       class="app"
       data-compact={snapshot()?.settings.compactActions !== false}
       data-bubbles={snapshot()?.settings.bubbleStyle || 'Solid'}
-      style={{ '--accent': snapshot()?.settings.accent || '#7771f6' }}
+      style={{ '--accent': snapshot()?.settings.accent || '#5b5ef0' }}
     >
       <nav class="page-rail" aria-label="Pages">
         <button
@@ -202,7 +217,7 @@ export default function App() {
             />
             <Show when={more()}>
               <div class="dropdown rail-dropdown">
-                <For each={['Vault', 'Team', 'Credits', 'Email', 'CRM'] as Page[]}>
+                <For each={['Memories', 'Vault', 'Team', 'Credits', 'Email', 'CRM'] as Page[]}>
                   {(p) => <button onClick={() => navigate(p)}>{p}</button>}
                 </For>
               </div>
@@ -239,13 +254,55 @@ export default function App() {
           <button
             class="profile-square"
             aria-label="Workspace settings"
-            onClick={() => setSettings(true)}
+            onClick={() => setMenu(menu() === 'server' ? '' : 'server')}
           >
-            D
+            <span class="server-square orange" />
           </button>
         </div>
       </nav>
-      <Show when={sidebar()}>
+      <Show when={menu() === 'server'}>
+        <div class="dropdown server-menu">
+          <span class="menu-label">Servers</span>
+          <button onClick={() => setMenu('')}>
+            Local <Icon name="check" size={12} />
+          </button>
+          <button
+            onClick={() => {
+              navigate('Team');
+              setMenu('');
+            }}
+          >
+            Add a server
+          </button>
+          <button
+            onClick={() => {
+              setSettings(true);
+              setMenu('');
+            }}
+          >
+            Server settings
+          </button>
+          <button
+            onClick={() => {
+              setServerRail(!serverRail());
+              setMenu('');
+            }}
+          >
+            Server layout <span>{serverRail() ? 'Server menu' : 'Server rail'}</span>
+          </button>
+        </div>
+      </Show>
+      <Show when={serverRail()}>
+        <aside class="server-rail" aria-label="Servers">
+          <button title="Local" class="active" onClick={() => navigate('Agents')}>
+            <span class="server-square orange" />
+          </button>
+          <button title="Add a server" onClick={() => navigate('Team')}>
+            <Icon name="plus" size={16} />
+          </button>
+        </aside>
+      </Show>
+      <Show when={sidebar() && ['Agents', 'Threads'].includes(page())}>
         <aside class="sidebar" classList={{ 'mobile-open': sidebar() }}>
           <button
             class="workspace-switch"
@@ -283,11 +340,16 @@ export default function App() {
                 <button
                   onClick={() => {
                     setEditor(null);
+                    setPage('Agents');
                     setMenu('');
                   }}
                 >
                   <Icon name="bot" size={16} />
                   New agent<kbd>⇧⌘A</kbd>
+                </button>
+                <button onClick={() => notify('Coming soon · Folder creation and manual sorting.')}>
+                  <Icon name="folder" size={16} />
+                  New folder
                 </button>
                 <button
                   onClick={() => {
@@ -336,7 +398,7 @@ export default function App() {
           <label class="sidebar-search">
             <Icon name="search" size={15} />
             <input
-              placeholder="Search anything"
+              placeholder="Search"
               aria-label="Search chats"
               value={search()}
               onInput={(e) => setSearch(e.currentTarget.value)}
@@ -364,6 +426,10 @@ export default function App() {
             <For each={agents().filter((a) => filter() !== 'Channels')}>
               {(a) => (
                 <div
+                  onContextMenu={(e) => {
+                    e.preventDefault();
+                    setMenu(a.id);
+                  }}
                   class={`agent-row ${selected() === a.id && page() === 'Agents' ? 'selected' : ''}`}
                 >
                   <button class="agent-hit" onClick={() => openAgent(a.id)}>
@@ -376,7 +442,10 @@ export default function App() {
                       <small>
                         {a.status === 'working'
                           ? 'Working on it…'
-                          : a.title || 'Ready when you are'}
+                          : snapshot()
+                              ?.messages.filter((m) => m.agentId === a.id)
+                              .at(-1)
+                              ?.text.slice(0, 70) || 'No messages yet'}
                       </small>
                     </span>
                     {a.unread && <i class="unread-dot" />}
@@ -391,8 +460,25 @@ export default function App() {
                   <Show when={menu() === a.id}>
                     <div class="dropdown row-menu">
                       <button
+                        onClick={async () => {
+                          const t = await act('thread.create', {
+                            agentId: a.id,
+                            name: 'New thread',
+                          });
+                          if (t) openThread(a.id, t.id);
+                          setMenu('');
+                        }}
+                      >
+                        <Icon name="branch" size={14} />
+                        New thread
+                      </button>
+                      <button onClick={() => notify('Coming soon · Open in new window.')}>
+                        <Icon name="external" size={14} />
+                        Open in new window
+                      </button>
+                      <button
                         onClick={() => {
-                          setEditor(a);
+                          editAgent(a);
                           setMenu('');
                         }}
                       >
@@ -406,7 +492,7 @@ export default function App() {
                         }}
                       >
                         <Icon name="copy" size={14} />
-                        Duplicate
+                        Duplicate agent
                       </button>
                       <button
                         onClick={() => {
@@ -433,7 +519,7 @@ export default function App() {
                         }}
                       >
                         <Icon name="eye" size={14} />
-                        {a.hidden ? 'Restore' : 'Hide'}
+                        {a.hidden ? 'Restore agent' : 'Hide agent'}
                       </button>
                       <button
                         class="danger"
@@ -492,20 +578,38 @@ export default function App() {
             </Show>
           </div>
           <div class="sidebar-footer">
-            <button class="invite-card" onClick={() => navigate('Team')}>
-              <span class="invite-icon">
-                <Icon name="users" size={18} />
-              </span>
-              <span>
-                Better, together<small>Bring your team to AgentDesk</small>
-              </span>
-              <Icon name="right" size={14} />
-            </button>
-            <div class="machine-line">
-              <Icon name="monitor" size={14} />
-              <span>This computer</span>
-              <span class={`status-dot ${connection() !== 'connected' ? 'offline' : ''}`} />
-              <small>{connection() === 'connected' ? 'Connected' : connection()}</small>
+            <div class="extension-card">
+              <button
+                aria-label="Dismiss extension preview"
+                class="extension-dismiss"
+                onClick={(e) => e.currentTarget.parentElement?.classList.add('dismissed')}
+              >
+                ×
+              </button>
+              <div class="extension-mini">
+                <div class="mini-bar" />
+                <div class="mini-columns">
+                  <span />
+                  <span />
+                  <Avatar hue={260} size={42} />
+                </div>
+              </div>
+              <strong>Your agents, in Chrome</strong>
+              <button
+                onClick={() =>
+                  notify('Coming soon · The AgentDesk Chrome extension is not available.')
+                }
+              >
+                <Icon name="globe" size={13} />
+                Add to Chrome
+              </button>
+            </div>
+            <div class="update-strip">
+              <span>Web preview</span>
+              <button onClick={() => notify('Coming soon · Native update downloads.')}>
+                <Icon name="download" size={12} />
+                Download
+              </button>
             </div>
           </div>
         </aside>
@@ -540,145 +644,22 @@ export default function App() {
           fallback={<WorkspacePages page={page()} onThread={openThread} onAgent={openAgent} />}
         >
           <Show
-            when={agent()}
+            when={agent() && editor() !== null}
             fallback={
-              <div class="welcome">
-                <div class="welcome-toolbar">
-                  <span>
-                    <span class="status-dot" /> A quiet space for ambitious things
-                  </span>
-                  <button
-                    class="subtle small"
-                    onClick={async () => {
-                      const s = await act('workspace.demo');
-                      if (s) {
-                        const a = s.agents?.[0];
-                        if (a) openAgent(a.id);
-                      }
+              <Show
+                when={started() || !!snapshot()?.agents.length}
+                fallback={
+                  <Onboarding
+                    onStart={start}
+                    onProviders={() => {
+                      start();
+                      navigate('Providers');
                     }}
-                  >
-                    Explore demo workspace <Icon name="arrow" size={13} />
-                  </button>
-                </div>
-                <div class="welcome-inner">
-                  <div class="avatar-constellation">
-                    <span class="orbit orbit-one" />
-                    <span class="orbit orbit-two" />
-                    <Avatar hue={265} size={110} shape={0} class="hero-avatar" />
-                    <Avatar hue={37} size={64} shape={2} class="satellite one" />
-                    <Avatar hue={155} size={52} shape={3} class="satellite two" />
-                    <span class="tiny-star star-one">✦</span>
-                    <span class="tiny-star star-two">✧</span>
-                    <span class="orbital-dot" />
-                  </div>
-                  <div class="eyebrow">A NEW WAY TO WORK</div>
-                  <h1>
-                    Your next big thing.
-                    <br />
-                    <span>Your own little team.</span>
-                  </h1>
-                  <p>
-                    Give every idea a teammate. A dedicated agent for your research,
-                    <br class="desktop-break" /> your projects, and the things you’d rather not do
-                    alone.
-                  </p>
-                  <button class="primary welcome-cta" onClick={() => setEditor(null)}>
-                    <Icon name="plus" size={17} />
-                    Create your first agent
-                  </button>
-                  <div class="welcome-meta">
-                    <Icon name="shield" size={13} />
-                    <span>Local by default.</span>
-                    <i />
-                    <span>Always yours.</span>
-                  </div>
-                  <div class="starter-grid">
-                    <button
-                      onClick={() =>
-                        setEditor({
-                          ...({} as Agent),
-                          name: 'Atlas',
-                          title: 'Research & discovery',
-                          instructions:
-                            'Help investigate questions carefully. Separate evidence from assumptions.',
-                          provider: 'demo',
-                          model: 'demo-v1',
-                          hue: 37,
-                          shape: 2,
-                          id: '',
-                        })
-                      }
-                    >
-                      <span class="starter-icon amber">
-                        <Icon name="globe" size={20} />
-                      </span>
-                      <strong>Go a little deeper</strong>
-                      <p>
-                        A research partner that connects
-                        <br />
-                        the dots, so you don’t have to.
-                      </p>
-                      <span class="starter-link">
-                        Create a researcher
-                        <Icon name="arrow" size={13} />
-                      </span>
-                    </button>
-                    <button
-                      onClick={() =>
-                        setEditor({
-                          ...({} as Agent),
-                          name: 'Nova',
-                          title: 'Projects & planning',
-                          instructions: 'Help break goals into clear, realistic next steps.',
-                          provider: 'demo',
-                          model: 'demo-v1',
-                          hue: 265,
-                          shape: 0,
-                          id: '',
-                        })
-                      }
-                    >
-                      <span class="starter-icon violet">
-                        <Icon name="workflow" size={20} />
-                      </span>
-                      <strong>Make room for big ideas</strong>
-                      <p>
-                        Turn “what if” into a plan.
-                        <br />
-                        One clear next step at a time.
-                      </p>
-                      <span class="starter-link">
-                        Create a project partner
-                        <Icon name="arrow" size={13} />
-                      </span>
-                    </button>
-                    <button onClick={() => navigate('Marketplace')}>
-                      <span class="starter-icon mint">
-                        <Icon name="market" size={20} />
-                      </span>
-                      <strong>Find your kind of help</strong>
-                      <p>
-                        Discover specialized teammates
-                        <br />
-                        and skills for the way you work.
-                      </p>
-                      <span class="starter-link">
-                        Explore the marketplace
-                        <Icon name="arrow" size={13} />
-                      </span>
-                    </button>
-                  </div>
-                </div>
-                <div class="welcome-bottom">
-                  <span class="logo-word">
-                    <span>✳</span> agentdesk
-                  </span>
-                  <span>Less busywork. More possibility.</span>
-                  <span>
-                    Made for your flow <Icon name="sparkles" size={12} />
-                  </span>
-                </div>
-              </div>
+                  />
+                }
+              >
+                <AgentEditor onClose={() => setEditor(undefined)} onCreated={openAgent} />
+              </Show>
             }
           >
             <div class="conversation-body">
@@ -686,20 +667,34 @@ export default function App() {
                 agent={agent()!}
                 conversationId={conversationId() || undefined}
                 title={channel()?.name}
-                onEdit={() => setEditor(agent())}
+                onEdit={() => editAgent(agent())}
                 onPanel={(name) => {
                   if (name.startsWith('thread:')) setConversationId(name.slice(7));
                   else setPanel(name);
                 }}
                 onAgent={openAgent}
               />
-              <Show when={panel()}>
+              <Show when={panel() === 'Agent settings' && editor()?.id}>
+                <AgentEditor
+                  agent={editor()!}
+                  onClose={() => {
+                    setEditor(undefined);
+                    setPanel('');
+                  }}
+                  onCreated={openAgent}
+                  onPanel={(name) => {
+                    setEditor(undefined);
+                    setPanel(name);
+                  }}
+                />
+              </Show>
+              <Show when={panel() && panel() !== 'Agent settings'}>
                 <SidePanel
                   agent={agent()!}
                   tab={panel()}
                   onTab={setPanel}
                   onClose={() => setPanel('')}
-                  onEdit={() => setEditor(agent())}
+                  onEdit={() => editAgent(agent())}
                   onThread={setConversationId}
                 />
               </Show>
@@ -734,13 +729,6 @@ export default function App() {
       </aside>
       <Show when={channelEditor()}>
         <ChannelEditor onClose={() => setChannelEditor(false)} onCreated={openChannel} />
-      </Show>
-      <Show when={editor() !== undefined}>
-        <AgentEditor
-          agent={editor() || undefined}
-          onClose={() => setEditor(undefined)}
-          onCreated={openAgent}
-        />
       </Show>
       <Show when={menu().startsWith('delete-')}>
         <Modal
