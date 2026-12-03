@@ -39,3 +39,5 @@ Every unavailable integration is labeled “Coming soon” in the UI. This file 
 
 - Round 2 onboarding | Inbox-code screen is an explicitly unavailable preview with disabled fields, not simulated email delivery, countdown or verification. Additional-language choices, account restore and OAuth/native provider bootstrap remain Coming soon. No visible reference email or account identity is reproduced.
 - Round 2 extension | Removed the Chrome promotion because no extension is implemented. Native download remains a Coming soon action.
+
+- Round 2 sidebar | New folder and custom sidebar tabs are explicit Coming soon previews (no phantom saved folder). Channel search works locally; current channel editor retains purpose and lead fields required by implemented lead routing. Folder moves, notification muting and native new-window action remain unavailable.

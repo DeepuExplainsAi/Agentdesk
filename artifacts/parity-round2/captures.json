@@ -113,5 +113,45 @@
     "section": "left-rail",
     "screen": "thread-created",
     "file": "artifacts/parity-round2/left-rail-thread-created.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "new",
+    "file": "artifacts/parity-round2/sidebar-new.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "folder-unavailable",
+    "file": "artifacts/parity-round2/sidebar-folder-unavailable.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "channel",
+    "file": "artifacts/parity-round2/sidebar-channel.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "channel-search",
+    "file": "artifacts/parity-round2/sidebar-channel-search.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "filters",
+    "file": "artifacts/parity-round2/sidebar-filters.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "edit-tabs",
+    "file": "artifacts/parity-round2/sidebar-edit-tabs.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "context",
+    "file": "artifacts/parity-round2/sidebar-context.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "unread",
+    "file": "artifacts/parity-round2/sidebar-unread.png"
   }
 ]

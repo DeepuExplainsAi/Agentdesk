@@ -477,3 +477,82 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.sidebar-tabs {
+  position: relative;
+}
+.sidebar-tabs > .icon-button {
+  margin-left: auto;
+  width: 25px;
+  min-width: 25px;
+  height: 27px;
+}
+.tabs-menu {
+  position: absolute;
+  right: 0;
+  top: 32px;
+  z-index: 20;
+  min-width: 194px;
+}
+.sidebar-menu,
+.row-menu {
+  border-radius: 16px;
+  background: #141414;
+  padding: 6px;
+  min-width: 194px;
+}
+.sidebar-menu button,
+.row-menu button {
+  font-size: 14px;
+  min-height: 32px;
+  gap: 9px;
+}
+.row-menu button.danger {
+  color: #ff404f;
+}
+.sidebar-empty {
+  padding: 23px 12px;
+}
+.sidebar-empty p {
+  display: block !important;
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #999;
+}
+.sidebar-empty button {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #242424;
+  color: #eee;
+}
+.agent-hit strong {
+  font-size: 14px;
+}
+.agent-hit small {
+  font-size: 13px;
+}
+.sidebar-search {
+  right: 67px;
+}
+.sidebar-search input {
+  font-size: 13px;
+}
+.member-picker label {
+  padding: 7px 0;
+  min-height: 40px;
+}
+.member-picker label > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.member-picker small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #999;
+}
+.member-picker .avatar {
+  flex-shrink: 0;
+}
