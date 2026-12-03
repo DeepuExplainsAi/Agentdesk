@@ -238,5 +238,30 @@
     "section": "chat",
     "screen": "agent-exchanges",
     "file": "artifacts/parity-round2/chat-agent-exchanges.png"
+  },
+  {
+    "section": "browser",
+    "screen": "launcher",
+    "file": "artifacts/parity-round2/browser-launcher.png"
+  },
+  {
+    "section": "browser",
+    "screen": "browser-empty",
+    "file": "artifacts/parity-round2/browser-browser-empty.png"
+  },
+  {
+    "section": "browser",
+    "screen": "files",
+    "file": "artifacts/parity-round2/browser-files.png"
+  },
+  {
+    "section": "browser",
+    "screen": "threads",
+    "file": "artifacts/parity-round2/browser-threads.png"
+  },
+  {
+    "section": "browser",
+    "screen": "terminal",
+    "file": "artifacts/parity-round2/browser-terminal.png"
   }
 ]

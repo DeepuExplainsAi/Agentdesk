@@ -68,6 +68,16 @@ try {
         await page.getByRole('button', { name: 'Expand sidebar search', exact: true }).click();
         await shot('expanded-sidebar');
         break;
+      case 'browser':
+        await page.getByRole('button', { name: 'Open side panel', exact: true }).click();
+        await shot('launcher');
+        await page.getByRole('button', { name: 'Open Browser', exact: true }).click();
+        await shot('browser-empty');
+        for (const name of ['Files', 'Threads', 'Terminal']) {
+          await page.locator('.panel-tabs').getByRole('button', { name, exact: true }).click();
+          await shot(name.toLowerCase());
+        }
+        break;
       case 'chat':
         await page.getByPlaceholder('Message ' + agent.name + '…').fill('@');
         await shot('mention');
