@@ -25,7 +25,7 @@ const apps = [
   { name: 'Discord', icon: 'chat', description: 'Meet your community where it lives.' },
 ] as const;
 export default function Marketplace(props: { onAgent: (id: string) => void }) {
-  const [tab, setTab] = createSignal('Agents');
+  const [tab, setTab] = createSignal('Apps');
   const [query, setQuery] = createSignal('');
   const [category, setCategory] = createSignal('All');
   const [skill, setSkill] = createSignal('');
@@ -47,14 +47,15 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
       <div class="page-heading">
         <div>
           <div class="eyebrow">A LITTLE HELP GOES A LONG WAY</div>
-          <h1>Find your kind of brilliant.</h1>
+          <h1>{tab()}</h1>
           <p>Thoughtful teammates. Useful skills. More ways to make it happen.</p>
         </div>
         <Badge>ORIGINAL LOCAL COLLECTION</Badge>
       </div>
       <div class="marketplace-toolbar">
         <div class="marketplace-tabs">
-          <For each={['Agents', 'Skills', 'Apps']}>
+          <h2>Marketplace</h2>
+          <For each={['Apps', 'Agents', 'Skills']}>
             {(t) => (
               <button
                 classList={{ active: tab() === t }}
@@ -82,7 +83,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
         <label class="page-search">
           <Icon name="search" size={14} />
           <input
-            placeholder="Find a little possibility…"
+            placeholder="Search"
             value={query()}
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
@@ -236,7 +237,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                   <h3>{a.name}</h3>
                   <p>{a.description}</p>
                 </div>
-                <Badge>Coming soon</Badge>
+                <span class="connect-preview">+ Connect</span>
               </button>
             )}
           </For>

@@ -11,8 +11,8 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
   const [busy, setBusy] = createSignal(false);
   return (
     <Modal
-      title="A place to think together"
-      description="Bring a few teammates into one shared conversation."
+      title="New channel"
+
       onClose={props.onClose}
     >
       <form
@@ -36,7 +36,7 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
           <input
             required
             maxlength={80}
-            placeholder="e.g. launch-room"
+            placeholder="Ex: Project Falcon"
             value={name()}
             onInput={(e) => setName(e.currentTarget.value)}
           />
@@ -108,11 +108,15 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
       (t) => t.archived === archived() && t.name.toLowerCase().includes(query().toLowerCase()),
     ) || [];
   return (
-    <div class="page-content">
+    <div class="page-content threads-page">
       <div class="page-heading">
         <div>
           <div class="eyebrow">FOLLOW A DIFFERENT THREAD</div>
-          <h1>A little space to explore.</h1>
+          <h1>
+            Hand off the work.
+            <br />
+            Come back to an <span>answer.</span>
+          </h1>
           <p>Side conversations, without losing the bigger picture.</p>
         </div>
         <Badge>{threads().length} threads</Badge>

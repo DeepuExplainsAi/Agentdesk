@@ -12,3 +12,6 @@
 - Final QA uses an isolated production server and original demo data. Browser runtime is the bundled Linux headless Chromium via Playwright; it uses container isolation without the Chromium process sandbox. Unsafe web-security/site-isolation flags from the serverless defaults are removed. This is not suitable for sensitive accounts or hostile multi-tenant deployment.
 - Team invitation submissions validate input but neither persist recipient details nor send mail. Role/access tables are read-only references. Billing is preview-only and cannot charge.
 - A single cumulative final PR represents this fixed-branch session. Formatting all original source at final QA is intentional; phase commits retain the implementation history.
+
+- Reference availability changed in the parity correction: all 36 repository contact sheets were fetched and opened. Their pixels override the earlier inferred visual design. Historic unavailable-reference notes describe only the initial build. The source guides/JPGs remain documentation, never app assets.
+- Parity percentages are honest manual visual/interaction estimates, not measured image-diff claims. Native-only visual controls remain labeled Coming soon rather than falsely reporting readiness.

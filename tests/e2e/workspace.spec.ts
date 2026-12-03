@@ -9,6 +9,8 @@ async function api(request: APIRequestContext, command: string, input: unknown =
   return body.result;
 }
 async function pageNav(page: Page, name: string) {
+  if (name === 'Memories')
+    await page.getByRole('button', { name: 'More pages', exact: true }).click();
   await page
     .getByRole('navigation', { name: 'Pages' })
     .getByRole('button', { name, exact: true })
@@ -22,14 +24,13 @@ test('empty workspace, agent creation, streamed replies and persistence', async 
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: /Your next big thing/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Build your AI team.' })).toBeVisible();
   await page.screenshot({ path: 'artifacts/01-workspace.png' });
-  await page
-    .getByRole('main')
-    .getByRole('button', { name: 'Create your first agent', exact: true })
-    .click();
+  await page.getByRole('button', { name: 'Use free models' }).click();
   await page.getByLabel('Name', { exact: true }).fill('Ava');
-  await page.getByLabel('Role', { exact: true }).fill('Projects & planning');
+  await page
+    .getByLabel('What should this agent help with?', { exact: true })
+    .fill('Projects & planning');
   await page.getByRole('button', { name: 'Create agent', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Ava', exact: false }).first()).toBeVisible();
   agentId = (await api(request, 'workspace.snapshot')).agents[0].id;
@@ -64,7 +65,12 @@ test('queue hold and edit, stop and pin a message', async ({ page, request }) =>
     .getByRole('textbox', { name: 'Edit queued message', exact: true })
     .fill('Edited follow-up');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await page.getByRole('button', { name: 'Stop agent', exact: true }).click();
+  await api(request, 'message.send', {
+    agentId,
+    clientMessageId: crypto.randomUUID(),
+    text: 'A new plan to stop explicitly.',
+  });
+  await page.getByRole('button', { name: 'Stop agent', exact: true }).click({ force: true });
   await expect(page.locator('.message.stopped').first()).toBeVisible();
   await expect
     .poll(
@@ -106,7 +112,7 @@ test('channel creation and isolated thread navigation', async ({ page, request }
     page.locator('.message.user').filter({ hasText: 'Hello in a separate thread' }),
   ).toHaveCount(0);
   await pageNav(page, 'Threads');
-  await expect(page.getByRole('heading', { name: 'A little space to explore.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Hand off the work/ })).toBeVisible();
 });
 test('knowledge, routine and encrypted vault forms', async ({ page, request }) => {
   await page.goto('/');
@@ -158,8 +164,12 @@ test('marketplace install, settings persistence and page smoke checks', async ({
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
   await pageNav(page, 'Marketplace');
-  await expect(page.getByRole('heading', { name: 'Find your kind of brilliant.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Apps', exact: true })).toBeVisible();
   await page.screenshot({ path: 'artifacts/05-marketplace.png' });
+  await page
+    .locator('.marketplace-tabs')
+    .getByRole('button', { name: 'Agents', exact: false })
+    .click();
   await page
     .locator('.market-agent-list')
     .getByRole('button', { name: 'Add agent', exact: true })
@@ -172,7 +182,7 @@ test('marketplace install, settings persistence and page smoke checks', async ({
       .first(),
   ).toBeVisible();
   await pageNav(page, 'Providers');
-  await expect(page.getByRole('heading', { name: 'A model for every mind.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Providers', exact: true })).toBeVisible();
   await page.screenshot({ path: 'artifacts/06-providers.png' });
   await pageNav(page, 'Library');
   await pageNav(page, 'Usage');
@@ -194,6 +204,7 @@ test('real Chromium pane and narrow-screen navigation', async ({ page, request }
   await page.goto('/');
   await page.getByRole('button', { name: 'Open Ava', exact: true }).click();
   await page.getByRole('button', { name: 'Open side panel', exact: true }).click();
+  await page.getByRole('button', { name: 'Open Browser', exact: true }).click();
   await page.getByRole('button', { name: 'Open playground', exact: true }).click();
   await expect(
     page.getByRole('img', { name: 'Live Chromium page screenshot. Click to interact.' }),

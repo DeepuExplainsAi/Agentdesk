@@ -18,7 +18,7 @@ export const defaultSettings: Settings = {
   notifications: false,
   preview: true,
   movingFaces: true,
-  accent: '#7771f6',
+  accent: '#5b5ef0',
   bubbleStyle: 'Solid',
 };
 export class Core {

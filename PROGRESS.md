@@ -49,3 +49,13 @@ Final QA (2026-12-03): 36 unit/integration tests across 12 files; 9 production-b
 Final fixes: non-destructive partial-update schemas, serialized/trailing snapshot refresh, accessible explicit field labels, browser context/page launch deduplication and lifecycle cleanup, mobile menu behavior, per-turn provider attribution, CLI delivery-specific responses, and streaming UTF-8 decoder reuse. Prettier formatting is consistent across source and docs.
 
 All 13 phases have a working web slice or an explicit Coming soon boundary. Full specification parity is **not** complete. See `GAPS.md`, `docs/CAPABILITIES.md`, and `docs/RUNBOOK.md`. Next product work: authenticated multi-user/remote design and native wrapper/toolchain, then deferred provider/tool integrations; no payment or invitation service has been enabled.
+
+## Reference parity correction — active
+
+Priority changed: visual parity comes before any new product scope. Successfully fetched `docs-reference` into `refs/remotes/origin/docs-reference` without changing this session branch. Read both reference guides and opened all 36 sheets. Source images are documentation only and are not in the Vite dependency graph or build output.
+
+First correction pass: neutral-dark 52px rail / optional 64px server rail / 280px sidebar / 34px header, compact list and pill composer; reference-aligned onboarding and inline creation; right-side autosaving agent settings; compact Skills dialog; full-height user/local settings with search and real navigation; Library files sidebar and Marketplace navigation; native/account controls retain explicit Coming soon boundaries.
+
+Validation: production build and 36 existing unit/integration tests passed. All nine browser tests passed after adapting selectors to corrected labels. Fixed a pre-existing conversation refresh bug that reset drafts/pinned state when an agent object refreshed. First Playwright comparison run captured 61 states in `artifacts/parity/`; subsequent layout corrections need regenerated captures. Percentages will be recorded per captured screen after that comparison, not inferred from old phase completion figures.
+
+Next: regenerate and review parity captures, finish the per-screen ledger, then env-only OpenRouter integration and safety tests. Exact visual/behavior parity is not yet achieved.

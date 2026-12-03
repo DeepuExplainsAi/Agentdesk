@@ -236,142 +236,200 @@ function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
 }
 export function Library() {
   const [editor, setEditor] = createSignal<Skill | null | undefined>();
-  const [tab, setTab] = createSignal('Skills');
+  const [tab, setTab] = createSignal('Files');
   const [query, setQuery] = createSignal('');
   const skills = () =>
     snapshot()?.skills.filter((s) =>
       `${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()),
     ) || [];
   return (
-    <div class="page-content">
-      <div class="page-heading">
-        <div>
-          <div class="eyebrow">A LITTLE KNOW-HOW GOES A LONG WAY</div>
-          <h1>Built to be resourceful.</h1>
-          <p>A shared home for the skills and files that make your team, your team.</p>
-        </div>
-        <button class="primary" onClick={() => setEditor(null)}>
-          <Icon name="plus" size={14} />
-          Create skill
-        </button>
-      </div>
-      <div class="list-toolbar">
-        <div class="segment">
-          <For each={['Skills', 'Files', 'MCP servers']}>
-            {(v) => (
-              <button classList={{ active: tab() === v }} onClick={() => setTab(v)}>
-                {v}
-              </button>
-            )}
-          </For>
-        </div>
+    <div class="library-workspace">
+      <nav class="library-nav" aria-label="Library sections">
         <label class="page-search">
           <Icon name="search" size={14} />
           <input
-            placeholder="Search your library"
+            aria-label="Search library"
+            placeholder="Search library"
             value={query()}
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
         </label>
-      </div>
-      <Show when={tab() === 'Skills'}>
-        <Show
-          when={skills().length}
-          fallback={
-            <Empty
-              icon="library"
-              title="A little expertise, on hand."
-              description="Create a reusable skill and share it with your agents. Each revision stays safely in your local library."
-            >
-              <button class="subtle" onClick={() => setEditor(null)}>
-                Create your first skill
-                <Icon name="plus" size={14} />
-              </button>
-            </Empty>
-          }
+        <button classList={{ active: tab() === 'Files' }} onClick={() => setTab('Files')}>
+          <Icon name="folder" size={14} />
+          All files
+        </button>
+        <button
+          onClick={() => {
+            setTab('Files');
+            notify('Coming soon · Recent file filtering.');
+          }}
         >
-          <div class="skill-grid">
-            <For each={skills()}>
-              {(s) => (
-                <div class="skill-card">
-                  <header>
-                    <span class="list-icon">
-                      <Icon name="file" size={19} />
-                    </span>
-                    <Badge>LOCAL · v{s.revision}</Badge>
-                    <Toggle
-                      label={`Enable ${s.name}`}
-                      value={s.enabled}
-                      onChange={(enabled) => void act('skill.save', { ...s, enabled })}
-                    />
-                  </header>
-                  <h3>{s.name}</h3>
-                  <p>{s.description}</p>
-                  <footer>
-                    <span>
-                      {s.agentIds.length} agent{s.agentIds.length === 1 ? '' : 's'}
-                    </span>
-                    <button onClick={() => setEditor(s)}>
-                      Edit skill
-                      <Icon name="arrow" size={12} />
-                    </button>
-                  </footer>
+          <Icon name="clock" size={14} />
+          Recent
+        </button>
+        <button
+          onClick={() => {
+            setTab('Files');
+            notify('Coming soon · File-folder filters.');
+          }}
+        >
+          <Icon name="folder" size={14} />
+          Not in a folder
+        </button>
+        <h3>Libraries</h3>
+        <button onClick={() => setTab('Skills')}>
+          <Icon name="sparkles" size={14} />
+          Skills
+        </button>
+        <button onClick={() => setTab('MCP servers')}>
+          <Icon name="link" size={14} />
+          MCP servers
+        </button>
+        <For each={snapshot()?.agents}>
+          {(a) => (
+            <button
+              onClick={() => {
+                setTab('Files');
+                notify('Coming soon · Per-agent library view.');
+              }}
+            >
+              <Avatar hue={a.hue} shape={a.shape} size={18} />
+              {a.name}
+            </button>
+          )}
+        </For>
+      </nav>
+      <div class="page-content library-content" data-tab={tab()}>
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">A LITTLE KNOW-HOW GOES A LONG WAY</div>
+            <h1>{tab() === 'Files' ? 'All files' : tab()}</h1>
+          </div>
+          <Show when={tab() === 'Skills'}>
+            <button class="primary" onClick={() => setEditor(null)}>
+              <Icon name="plus" size={14} />
+              Create skill
+            </button>
+          </Show>
+        </div>
+        <div class="list-toolbar library-toolbar">
+          <div class="segment">
+            <For each={['Skills', 'Files', 'MCP servers']}>
+              {(v) => (
+                <button classList={{ active: tab() === v }} onClick={() => setTab(v)}>
+                  {v}
+                </button>
+              )}
+            </For>
+          </div>
+          <label class="page-search">
+            <Icon name="search" size={14} />
+            <input
+              placeholder="Search your library"
+              value={query()}
+              onInput={(e) => setQuery(e.currentTarget.value)}
+            />
+          </label>
+        </div>
+        <Show when={tab() === 'Skills'}>
+          <Show
+            when={skills().length}
+            fallback={
+              <Empty
+                icon="library"
+                title="A little expertise, on hand."
+                description="Create a reusable skill and share it with your agents. Each revision stays safely in your local library."
+              >
+                <button class="subtle" onClick={() => setEditor(null)}>
+                  Create your first skill
+                  <Icon name="plus" size={14} />
+                </button>
+              </Empty>
+            }
+          >
+            <div class="skill-grid">
+              <For each={skills()}>
+                {(s) => (
+                  <div class="skill-card">
+                    <header>
+                      <span class="list-icon">
+                        <Icon name="file" size={19} />
+                      </span>
+                      <Badge>LOCAL · v{s.revision}</Badge>
+                      <Toggle
+                        label={`Enable ${s.name}`}
+                        value={s.enabled}
+                        onChange={(enabled) => void act('skill.save', { ...s, enabled })}
+                      />
+                    </header>
+                    <h3>{s.name}</h3>
+                    <p>{s.description}</p>
+                    <footer>
+                      <span>
+                        {s.agentIds.length} agent{s.agentIds.length === 1 ? '' : 's'}
+                      </span>
+                      <button onClick={() => setEditor(s)}>
+                        Edit skill
+                        <Icon name="arrow" size={12} />
+                      </button>
+                    </footer>
+                  </div>
+                )}
+              </For>
+            </div>
+          </Show>
+        </Show>
+        <Show when={tab() === 'Files'}>
+          <div class="record-list">
+            <For
+              each={snapshot()
+                ?.messages.flatMap((m) => m.attachments || [])
+                .filter((a) => a.name.toLowerCase().includes(query().toLowerCase()))}
+            >
+              {(a) => (
+                <div>
+                  <span class="list-icon">
+                    <Icon name="file" size={18} />
+                  </span>
+                  <span class="record-title">
+                    <strong>{a.name}</strong>
+                    <small>{Math.ceil(a.size / 1024)} KB · Chat attachment</small>
+                  </span>
+                  <a class="subtle small" href={a.content} download={a.name}>
+                    Download
+                    <Icon name="download" size={12} />
+                  </a>
                 </div>
               )}
             </For>
           </div>
+          <Show when={!snapshot()?.messages.some((m) => m.attachments?.length)}>
+            <Empty
+              icon="folder"
+              title="No files yet"
+              description="Files you attach and files agents make show here."
+            />
+          </Show>
         </Show>
-      </Show>
-      <Show when={tab() === 'Files'}>
-        <div class="record-list">
-          <For
-            each={snapshot()
-              ?.messages.flatMap((m) => m.attachments || [])
-              .filter((a) => a.name.toLowerCase().includes(query().toLowerCase()))}
-          >
-            {(a) => (
-              <div>
-                <span class="list-icon">
-                  <Icon name="file" size={18} />
-                </span>
-                <span class="record-title">
-                  <strong>{a.name}</strong>
-                  <small>{Math.ceil(a.size / 1024)} KB · Chat attachment</small>
-                </span>
-                <a class="subtle small" href={a.content} download={a.name}>
-                  Download
-                  <Icon name="download" size={12} />
-                </a>
-              </div>
-            )}
-          </For>
-        </div>
-        <Show when={!snapshot()?.messages.some((m) => m.attachments?.length)}>
+        <Show when={tab() === 'MCP servers'}>
           <Empty
-            icon="folder"
-            title="A space for your shared files"
-            description="Files attached to conversations will appear here. Add a file from any agent’s composer."
-          />
-        </Show>
-      </Show>
-      <Show when={tab() === 'MCP servers'}>
-        <Empty
-          icon="link"
-          title="More ways to connect"
-          description="Coming soon · Secure MCP transport, OAuth, and owner approval cards require an integration runtime. No servers are connected."
-        >
-          <button
-            class="subtle"
-            onClick={() => notify('Coming soon · MCP configuration and connection testing.')}
+            icon="link"
+            title="More ways to connect"
+            description="Coming soon · Secure MCP transport, OAuth, and owner approval cards require an integration runtime. No servers are connected."
           >
-            Add MCP server
-            <Icon name="plus" size={14} />
-          </button>
-        </Empty>
-      </Show>
-      <Show when={editor() !== undefined}>
-        <SkillForm skill={editor() || undefined} onClose={() => setEditor(undefined)} />
-      </Show>
+            <button
+              class="subtle"
+              onClick={() => notify('Coming soon · MCP configuration and connection testing.')}
+            >
+              Add MCP server
+              <Icon name="plus" size={14} />
+            </button>
+          </Empty>
+        </Show>
+        <Show when={editor() !== undefined}>
+          <SkillForm skill={editor() || undefined} onClose={() => setEditor(undefined)} />
+        </Show>
+      </div>
     </div>
   );
 }
@@ -690,6 +748,72 @@ function VaultForm(props: { item?: VaultItem; onClose: () => void }) {
           </button>
         </footer>
       </form>
+    </Modal>
+  );
+}
+
+export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
+  const [tab, setTab] = createSignal('All');
+  const [query, setQuery] = createSignal('');
+  const [editor, setEditor] = createSignal<Skill | null | undefined>();
+  const skills = () =>
+    snapshot()?.skills.filter(
+      (s) =>
+        (!props.agentId || s.agentIds.includes(props.agentId)) &&
+        (tab() !== 'Enabled' || s.enabled) &&
+        `${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()),
+    ) || [];
+  return (
+    <Modal title="Skills" onClose={props.onClose}>
+      <div class="skills-dialog">
+        <div class="skills-toolbar">
+          <div class="segment">
+            <For each={['All', 'Local', 'Enabled']}>
+              {(t) => (
+                <button classList={{ active: tab() === t }} onClick={() => setTab(t)}>
+                  {t}
+                </button>
+              )}
+            </For>
+          </div>
+          <button class="primary small" onClick={() => setEditor(null)}>
+            Create skill
+          </button>
+        </div>
+        <label class="skills-search">
+          <Icon name="search" size={13} />
+          <input
+            aria-label="Search skills"
+            placeholder="Search skills"
+            value={query()}
+            onInput={(e) => setQuery(e.currentTarget.value)}
+          />
+        </label>
+        <For each={skills()}>
+          {(s) => (
+            <div class="skill-list-row">
+              <span class="skill-list-icon">
+                <Icon name="file" size={18} />
+              </span>
+              <button onClick={() => setEditor(s)}>
+                <strong>{s.name}</strong>
+                <small>{s.description}</small>
+              </button>
+              <Toggle
+                label={`Enable ${s.name}`}
+                value={s.enabled}
+                onChange={(enabled) => void act('skill.save', { ...s, enabled })}
+              />
+            </div>
+          )}
+        </For>
+        <Show when={!skills().length}>
+          <p class="skills-empty">No skills yet</p>
+        </Show>
+      </div>
+      <Show when={editor() !== undefined}>
+        <SkillForm skill={editor() || undefined} onClose={() => setEditor(undefined)} />
+      </Show>
     </Modal>
   );
 }

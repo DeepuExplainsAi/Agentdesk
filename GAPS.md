@@ -2,7 +2,7 @@
 
 Every unavailable integration is labeled “Coming soon” in the UI. This file is the authoritative distinction between the working web slice and desktop/full parity.
 
-- Reference archive | visual comparison | reference host is outside the permitted outbound hosts; final page-fetch attempt returned HTTP 500. The archive was not retrieved, so no screenshot-level parity can be claimed.
+- docs/reference | visual comparison | all 36 repository contact sheets are now available and reviewed. Original build predated them. Correction is in progress; docs/PARITY.md tracks remaining mismatches, not full parity.
 - Desktop | Tauri/Rust, keyring, native views, background tray, Computer Use | native toolchain unavailable; web-first implementation only.
 - Security | remote authentication | local trusted-owner only; do not expose this service publicly. Team role previews are not authorization.
 - Queue | steer-while-busy | FIFO queue is implemented; native provider turn/steer is deferred. No steer success is simulated.
@@ -24,3 +24,11 @@ Every unavailable integration is labeled “Coming soon” in the UI. This file 
 - Experimental Email/CRM | IMAP/SMTP, customer records, payments and Stripe sync | Coming soon; no accounts or records are simulated.
 - Full product parity | hidden welcome turns, native instruction-file watch, folders/manual drag sorting, multi-window panes, and many screenshot-specific menus | not implemented; web slice only.
 - Chromium security | development headless build uses container isolation and no Chromium process sandbox; contexts separate per agent, but this is not production browser isolation. Do not browse sensitive accounts or deploy publicly.
+
+- docs/reference/01_Sign-in__1.jpg | Email sign-in / inbox code | account delivery is Coming soon; no code is sent and no screenshot email is copied.
+- docs/reference/07_Agent-edit-karna__2.jpg | Backup models / Chat color / Reply format / Tables / Folders / Advanced | reference-shaped controls are Coming soon where no supported behavior exists; no native permissions or model tools are granted.
+- docs/reference/11_Settings__1.jpg | Transparent window / backdrop / interface size / native speech model | Coming soon; persisted web accent, bubbles and browser speech are distinct from native capabilities.
+- docs/reference/11_Settings__2.jpg | Dynamic Island / native dock / login / keep awake / commercial license / referral link | reference-shaped unavailable controls are Coming soon, not fake system integration.
+- docs/reference/08_Main_Areas__1.jpg | Library Recent / Not in a folder / agent file filter | Coming soon; attachment listing is real, but native filesystem indexing is not.
+- docs/reference/10_Side-panel-browser-files__1.jpg | Terminal | Coming soon; no arbitrary host terminal is exposed.
+- docs/reference/12_Server-aur-team__1.jpg | Remote server asleep / host version mismatch / pricing | Coming soon; local-only service must not invent real hosts or transactions.
