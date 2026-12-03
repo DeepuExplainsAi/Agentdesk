@@ -1,9 +1,9 @@
-Round 2: close the visual gaps.
+Round 3: finish the supported web gaps, then behaviour. Same rules as before.
 1. Run: git fetch origin docs-reference:refs/remotes/origin/docs-reference && git checkout origin/docs-reference -- docs/reference
-   Full-size screens are in docs/reference/full/ui-tour (90, 12 sections) and docs/reference/full/real-run (65, 13 folders).
-2. First: remove the "Your agents, in Chrome / Add to Chrome" promo card from the UI (we have no extension), or mark it Coming soon. Confirm avatars are original shapes (12 distinct silhouettes, not traced from the screenshots). Then open docs/PARITY.md and its "Resume here" note; raise the lowest rows first (settings tabs at 15-30%, onboarding 45%, profile, server menu).
-   Also open docs/PARITY.md. For every row not marked "match", open the full-size screens of that section (not the contact sheet), compare pixel by pixel in your head: layout, spacing, colors, font sizes, icon placement, labels, hover/active/empty states, dialogs, and what each button does.
-3. Fix one section at a time in this order: onboarding/sign-in, main interface, left rail pages, sidebar and agent list, agent create/edit, chat and composer, side panel (browser/files), settings, server/team. After each section: Playwright screenshot, update docs/PARITY.md, commit.
-4. Skills, settings and agent-to-agent pages must follow the spec behaviour. Missing behaviour = Coming soon stub + GAPS.md line.
-5. Do not copy OpenBot name, logo, avatars or the email in the screenshots. Never bundle docs/reference in the app or build output. Keep OPENROUTER_API_KEY only in the gitignored .env.
-6. When done, update PROGRESS.md honestly (parity % per screen, remaining gaps), run all tests, and stop. Do not merge or open a new PR.
+   Full-size screens: docs/reference/full/ui-tour and docs/reference/full/real-run. Stay on the current branch and the open PR. Do not merge, do not open a new PR.
+2. Visual gaps first (your own list): routine calendar and template chooser, pins popup, model/provider popovers, attachment and tool-call timeline, browser fullscreen and takeover geometry, workflows canvas (50%), schedule (55%). For each: open the full-size screen, compare, fix, recapture, update docs/PARITY.md, commit.
+3. Theming (must finish, not optional): every color, font, radius, spacing, shadow comes from ONE token file (CSS variables). No hard-coded colors in components or CSS outside that file. Logo, icons and avatars live in one assets folder. Add docs/THEMING.md: how to swap the palette and logo in under 10 minutes. Add a test that fails when a hex color appears outside the token file.
+4. Behaviour check with the mock provider, by Playwright, step by step: create agent, send a message, queue two messages while busy, edit a queued message, stop a running turn, switch the agent's model, create and use a skill, a memory, a routine. Fix every failure. Write the results in docs/QA.md (pass or fail per flow).
+5. Live OpenRouter cannot be tested in your sandbox. Do not spend time on it. Instead: write docs/LOCAL-RUN.md (exact commands to install, put OPENROUTER_API_KEY in a local .env, start, and a 3-step manual check), and make sure a missing or wrong key shows a clear error in the chat, never a fake reply.
+6. Keep coming-soon stubs honest. Anything not in the spec or screenshots: Coming soon + line in GAPS.md.
+7. Finish: update PROGRESS.md (honest per-screen %), run all tests and the build, commit, stop.
