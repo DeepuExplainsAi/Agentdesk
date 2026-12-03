@@ -1,0 +1,33 @@
+import { spawn } from 'node:child_process';
+import { createInterface } from 'node:readline';
+import { fileURLToPath } from 'node:url';
+import type { Core } from './core';
+import { uid } from './core';
+import type { Agent,Delivery,Message } from '../shared/types';
+export class Runtime {
+ active=new Map<string,{abort:AbortController;agentId:string}>();closed=false;scheduled=false;
+ constructor(readonly core:Core){
+  core.onEnqueue=()=>this.schedule();core.onInterrupt=(agentId,conversationId)=>{for(const [cid,run]of this.active)if(run.agentId===agentId&&(!conversationId||cid===conversationId))run.abort.abort();};
+  for(const d of core.snapshot().deliveries)if(d.status==='running')core.delivery({...d,status:'stopped',error:'Interrupted by server restart'});
+  for(const m of core.snapshot().messages)if(m.status==='streaming')core.message({...m,status:'stopped'});
+  for(const a of core.snapshot().agents)if(a.status==='working')core.store.put('agents',{...a,status:'idle'});
+  this.schedule();
+ }
+ schedule(){if(this.scheduled||this.closed)return;this.scheduled=true;queueMicrotask(()=>{this.scheduled=false;void this.drain();});}
+ async drain(){if(this.closed)return;for(const d of this.core.snapshot().deliveries){if(this.active.size>=4)break;if(d.status!=='queued'||this.active.has(d.conversationId))continue;const agent=this.core.store.get<Agent>('agents',d.agentId);if(!agent){this.core.delivery({...d,status:'error',error:'Agent was deleted'});continue;}const abort=new AbortController();this.active.set(d.conversationId,{abort,agentId:d.agentId});void this.run(d,agent,abort.signal).finally(()=>{this.active.delete(d.conversationId);const a=this.core.store.get<Agent>('agents',d.agentId);if(a&&a.status!=='error'&&!Array.from(this.active.values()).some(r=>r.agentId===a.id))this.core.store.put('agents',{...a,status:'idle'});this.core.changed();this.schedule();});}}
+ async run(d:Delivery,a:Agent,signal:AbortSignal){
+  const c=this.core;const message:Message={id:uid('message'),conversationId:d.conversationId,agentId:a.id,role:'assistant',text:'',status:'streaming',createdAt:Date.now()+1,pinned:false};
+  c.store.transaction(()=>{c.delivery({...d,status:'running'});c.store.put('agents',{...a,status:'working',updatedAt:Date.now()});c.message(message);});c.changed();
+  let pending='',lastFlush=0;
+  const flush=()=>{if(!pending)return;message.text+=pending;pending='';if(c.store.get('agents',a.id)){c.message(message);c.changed();}lastFlush=Date.now();};
+  const delta=(text:string)=>{pending+=text;if(pending.length>=8192||Date.now()-lastFlush>=45)flush();};
+  try{if(a.provider==='demo')await demoStream(a,d.text,delta,signal);else if(this.external)await this.external(a,d,delta,signal);else throw new Error('Provider is not available');flush();message.status=signal.aborted?'stopped':'complete';if(c.store.get('agents',a.id)){c.store.transaction(()=>{c.message(message);c.delivery({...c.getDelivery(d.id),status:signal.aborted?'stopped':'complete'});});}}
+  catch(e:any){flush();const stopped=signal.aborted;message.status=stopped?'stopped':'error';if(!message.text&&!stopped)message.text=e.message||'The provider could not respond';if(c.store.get('agents',a.id)){c.store.transaction(()=>{c.message(message);c.delivery({...c.getDelivery(d.id),status:stopped?'stopped':'error',error:stopped?undefined:message.text});if(!stopped)c.store.put('agents',{...c.require<Agent>('agents',a.id),status:'error'});});}}
+  c.changed();
+ }
+ external?: (a:Agent,d:Delivery,delta:(text:string)=>void,signal:AbortSignal)=>Promise<void>;
+ close(){this.closed=true;for(const run of this.active.values())run.abort.abort();}
+}
+export function demoStream(agent:Agent,prompt:string,delta:(text:string)=>void,signal:AbortSignal):Promise<void>{
+ return new Promise((resolve,reject)=>{const child=spawn(process.execPath,[fileURLToPath(new URL('./demo-provider.mjs',import.meta.url))],{stdio:['pipe','pipe','pipe'],shell:false});let completed=false,settled=false,total=0;const lines=createInterface({input:child.stdout});const finish=(error?:Error)=>{if(settled)return;settled=true;signal.removeEventListener('abort',abort);lines.close();child.kill();error?reject(error):resolve();};const abort=()=>finish(new Error('Stopped'));signal.addEventListener('abort',abort,{once:true});if(signal.aborted){abort();return;}child.on('error',e=>finish(e));child.on('exit',code=>finish(completed&&code===0?undefined:new Error('Provider process ended before completing')));lines.on('line',line=>{try{total+=line.length;if(total>1000000)throw new Error('Provider output limit exceeded');const event=JSON.parse(line);if(event.type==='delta'&&typeof event.text==='string')delta(event.text);else if(event.type==='complete'){completed=true;}else if(event.type==='error')finish(new Error(String(event.message)));}catch(e:any){finish(e);}});child.stderr.resume();child.stdin.end(JSON.stringify({name:agent.name,title:agent.title,prompt})+'\n');});
+}
