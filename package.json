@@ -23,6 +23,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.56.0",
+    "@sparticuz/chromium": "^158.0.0",
     "@types/express": "^5.0.0",
     "@types/node": "^22.0.0",
     "tsx": "^4.20.0",
