@@ -1275,3 +1275,108 @@
     max-width: 100px;
   }
 }
+.workflow-template-chooser {
+  position: relative;
+  margin: 70px auto 30px;
+  max-width: 1000px;
+  padding: 20px 28px;
+  text-align: center;
+}
+.workflow-template-chooser h1 {
+  font-size: 25px;
+  font-weight: 500;
+  margin: 0 0 28px;
+}
+.workflow-template-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.workflow-template-card {
+  text-align: left;
+  border: 1px solid #2a2a2a;
+  background: #222;
+  border-radius: 16px;
+  padding: 8px 8px 16px;
+  min-width: 0;
+}
+.workflow-template-card:hover {
+  border-color: #555;
+}
+.workflow-template-card strong {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  margin: 14px 8px 6px;
+}
+.workflow-template-card p {
+  font-size: 13px;
+  color: #bbb;
+  line-height: 1.5;
+  margin: 0 8px;
+}
+.template-diagram {
+  height: 125px;
+  border-radius: 10px;
+  background-color: #0e0e0e;
+  background-image: radial-gradient(#333 1px, transparent 1px);
+  background-size: 10px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 16px;
+}
+.template-diagram > span {
+  width: 65px;
+  height: 40px;
+  background: #4d3616;
+  border: 1px solid #a06b20;
+  border-radius: 4px;
+}
+.template-diagram > span:nth-of-type(2) {
+  background: #163f2e;
+  border-color: #298756;
+}
+.template-diagram > span:nth-of-type(3) {
+  background: #19334d;
+  border-color: #34638e;
+}
+.template-diagram > i {
+  height: 1px;
+  width: 22px;
+  background: #555;
+}
+.workflow-page .workflow-viewport {
+  background-color: #0f0f0f;
+  background-image: radial-gradient(#292929 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.workflow-page .canvas-empty {
+  background: #171717;
+  border: 1px solid #303030;
+  border-radius: 18px;
+  padding: 30px;
+}
+.workflow-header {
+  height: 42px;
+  min-height: 42px;
+}
+.workflow-header .save-state {
+  font-size: 11px;
+}
+.workflow-page .workflow-node {
+  border-radius: 12px;
+}
+.workflow-template-chooser > .subtle {
+  margin-right: 16px;
+}
+@media (max-width: 800px) {
+  .workflow-template-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .workflow-template-chooser {
+    margin-top: 20px;
+    padding: 18px;
+  }
+}

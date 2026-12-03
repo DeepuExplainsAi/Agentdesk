@@ -50,3 +50,7 @@ Every unavailable integration is labeled “Coming soon” in the UI. This file 
 
 - Server menu follows the reference grouping with local server, unavailable credit balance, settings and layout switch. Server settings now opens the local settings scope directly. Hiding the only server is Coming soon.
 - Add a server opens a labeled plan preview from Team; hosted servers, checkout, relay authentication, subscriptions, sleeping-server retry and protocol negotiation are Coming soon. No sample remote servers, invented version numbers, fake credit balance, copied prices or purchase submission are exposed. This remains a substantial visual/behavior mismatch from the populated hosted-server references.
+
+### Round 3 supported-web boundaries
+
+- Workflow Morning brief / Weekly report templates produce manual local drafts only. No timed news fetching, issue triggers, price scraping or picture generation is implied. Answer new issues, Price watch and Post with a picture remain Coming soon until external tool integrations exist.

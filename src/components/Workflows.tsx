@@ -509,30 +509,96 @@ export default function Workflows() {
           <Show
             when={workflow()}
             fallback={
-              <div class="workflow-welcome">
-                <div class="workflow-welcome-art">
-                  <span />
-                  <Icon name="workflow" size={55} />
-                  <span />
+              <div class="workflow-template-chooser">
+                <h1>Start from a template</h1>
+                <div class="workflow-template-grid">
+                  <For
+                    each={[
+                      'Morning brief',
+                      'Answer new issues',
+                      'Weekly report',
+                      'Price watch',
+                      'Post with a picture',
+                      'Blank canvas',
+                    ]}
+                  >
+                    {(title, i) => (
+                      <button
+                        class="workflow-template-card"
+                        onClick={() =>
+                          title === 'Blank canvas'
+                            ? void create('Untitled workflow')
+                            : ['Answer new issues', 'Price watch', 'Post with a picture'].includes(
+                                  title,
+                                )
+                              ? notify('Coming soon · This template needs external tools.')
+                              : void create(title, {
+                                  nodes: [
+                                    {
+                                      id: 'prompt',
+                                      kind: 'prompt',
+                                      name: title,
+                                      x: 60,
+                                      y: 160,
+                                      text:
+                                        title === 'Morning brief'
+                                          ? 'Summarize the notes I provide. No live news tools are connected.'
+                                          : 'Draft a weekly report from the notes I provide.',
+                                    },
+                                    {
+                                      id: 'model',
+                                      kind: 'model',
+                                      name: 'Draft summary',
+                                      x: 360,
+                                      y: 160,
+                                      agentId: snapshot()?.agents[0]?.id,
+                                    },
+                                    {
+                                      id: 'output',
+                                      kind: 'output',
+                                      name: 'Review result',
+                                      x: 660,
+                                      y: 160,
+                                    },
+                                  ],
+                                  edges: [
+                                    { id: 'a', from: 'prompt', to: 'model', type: 'text' },
+                                    { id: 'b', from: 'model', to: 'output', type: 'text' },
+                                  ],
+                                })
+                        }
+                      >
+                        <div class={`template-diagram diagram-${i()}`}>
+                          <Show
+                            when={title !== 'Blank canvas'}
+                            fallback={<Icon name="plus" size={20} />}
+                          >
+                            <span />
+                            <i />
+                            <span />
+                            <i />
+                            <span />
+                          </Show>
+                        </div>
+                        <strong>{title}</strong>
+                        <p>
+                          {title === 'Blank canvas'
+                            ? 'Begin with a blank slate'
+                            : ['Answer new issues', 'Price watch', 'Post with a picture'].includes(
+                                  title,
+                                )
+                              ? 'Coming soon · External tools are not connected.'
+                              : 'A manual local draft. Add your notes and run when ready.'}
+                        </p>
+                      </button>
+                    )}
+                  </For>
                 </div>
-                <div class="eyebrow">A LITTLE STRUCTURE. A LOT OF POSSIBILITY.</div>
-                <h1>
-                  Set up the steps once.
-                  <br />
-                  <span>Let good work flow.</span>
-                </h1>
-                <p>
-                  Connect ideas, teammates, and a little automation.
-                  <br />
-                  Each step brings you closer to the thing you imagined.
-                </p>
-                <button class="primary" onClick={() => void create('My first workflow')}>
-                  <Icon name="plus" size={15} />
+                <button class="subtle" onClick={() => void create('My first workflow')}>
                   Create a workflow
                 </button>
                 <button class="text-button" onClick={() => file.click()}>
-                  Or import an existing workflow
-                  <Icon name="arrow" size={12} />
+                  Import workflow JSON
                 </button>
               </div>
             }
