@@ -12,7 +12,7 @@ Web-first implementation in the prescribed order. Percentages describe the **web
 | 7 | Channels / threads | Complete (lead/mention routing) | 75% |
 | 8 | Routines | Complete (server timer) | 90% |
 | 10 | Memories / skills / vault | Complete (local CRUD slice) | 75% |
-| 5 | CLI / MCP | Pending | 0% |
+| 5 | CLI / MCP | Complete (shared API adapters) | 100% |
 | 9 | Browser | Pending | 0% |
 | 11 | Workflows | Pending | 0% |
 | 12 | Settings / voice / marketplace | Pending | 0% |
@@ -34,4 +34,6 @@ Phase 8 validation: 19 tests pass; production build passes; timezone calculation
 
 Phase 10 validation: 22 tests pass; encrypted vault metadata, dual-folder skill copies, modified-file refusal verified.
 
-Next: phase 5 CLI and MCP.
+Phase 5 validation: 25 tests pass; CLI list and actual stdio MCP initialize succeed; production build passes.
+
+Next: phase 9 browser runtime and pane.
