@@ -1,3 +1,4 @@
+import LocalSettingsPreview, { hasLocalPreview } from './LocalSettingsPreview';
 import { BillingPreview, InviteFriendsPreview } from './AccountPreviews';
 import { paletteColor } from '../theme';
 import { createSignal, For, Show, Switch, Match } from 'solid-js';
@@ -190,6 +191,9 @@ export default function Settings(props: {
                 </>
               }
             >
+              <Match when={local() && hasLocalPreview(tab())}>
+                <LocalSettingsPreview name={tab()} />
+              </Match>
               <Match when={!local() && tab() !== 'Invite friends' && hasNativeLayout(tab())}>
                 <NativeSettings name={tab()} />
               </Match>
@@ -300,6 +304,16 @@ export default function Settings(props: {
                       value={settings()?.workspaceName}
                       onChange={(e) => save({ workspaceName: e.currentTarget.value })}
                     />
+                    <div class="setting-row">
+                      <span>
+                        <strong>Server logo</strong>
+                        <small>Shown to everyone who connects.</small>
+                      </span>
+                      <span class="server-square orange" />
+                      <button disabled class="subtle small" aria-label="Change server logo">
+                        <Icon name="file" />
+                      </button>
+                    </div>
                   </div>
                 </div>
                 <h3 class="settings-section-label space">Connection</h3>
