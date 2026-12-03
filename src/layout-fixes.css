@@ -1,0 +1,523 @@
+/* Minimum target size is an accessibility invariant, including icon-only controls. */
+body button,
+body input[type='checkbox'],
+body input[type='radio'] {
+  min-width: var(--size-24px) !important;
+  min-height: var(--size-24px) !important;
+}
+:where(div, span, p, section, article, header, footer, button) {
+  min-width: var(--size-zero);
+}
+p,
+small,
+.record-title,
+.member-picker label,
+.message-text,
+.agent-title {
+  overflow-wrap: var(--audit-1);
+}
+.settings-layout > nav {
+  display: var(--playground-7);
+  flex-direction: var(--design-564);
+  overflow: var(--design-21);
+  padding-bottom: var(--size-12px);
+}
+.settings-layout > nav > button,
+.settings-layout > nav > h2,
+.settings-layout > nav > h3,
+.settings-search {
+  flex-shrink: var(--size-zero);
+}
+.settings-layout > nav > .settings-scope {
+  position: var(--audit-2);
+  margin-top: var(--design-21);
+  width: var(--size-100pct);
+  left: var(--design-21);
+  flex-shrink: var(--size-zero);
+  background: var(--surface-raised);
+}
+.settings-content {
+  overflow: var(--design-21);
+  min-width: var(--size-zero);
+  min-height: var(--size-zero);
+  position: var(--r4-36);
+}
+.setting-row > span:first-child {
+  min-width: var(--size-zero);
+  flex: var(--design-523);
+}
+.setting-row input {
+  min-width: var(--size-zero);
+  flex-shrink: var(--design-523);
+}
+.agent-row .agent-hit > span {
+  overflow: var(--r4-3);
+  min-width: var(--size-zero);
+}
+.agent-hit strong,
+.agent-hit small,
+.record-title strong {
+  overflow: var(--r4-3);
+  text-overflow: var(--audit-3);
+  white-space: var(--r4-9);
+  display: var(--r4-7);
+}
+.agent-hit {
+  min-width: var(--size-zero);
+  overflow: var(--r4-3);
+}
+.member-picker label > span {
+  min-width: var(--size-zero);
+  overflow-wrap: var(--audit-1);
+}
+.creating-agent > form {
+  position: var(--r4-36);
+  z-index: var(--design-523);
+  flex-shrink: var(--size-zero);
+}
+.agent-suggestions {
+  position: var(--r4-36);
+  flex-shrink: var(--size-zero);
+}
+.swatches {
+  grid-template-columns: var(--audit-4);
+  gap: var(--size-4px);
+}
+.browser-panel:not(.browser-expanded) {
+  min-width: var(--size-zero);
+}
+.calendar-toolbar {
+  flex-wrap: var(--audit-5);
+  height: var(--design-21);
+  min-height: var(--size-52px);
+  position: var(--r4-36);
+}
+.calendar-options {
+  flex-wrap: var(--audit-5);
+  justify-content: var(--r4-28);
+  gap: var(--size-8px);
+  min-width: var(--size-zero);
+}
+@media (max-width: 1100px) {
+  .workflow-header {
+    height: var(--design-21);
+    min-height: var(--size-46px);
+    flex-wrap: var(--audit-5);
+    gap: var(--size-8px);
+    padding: var(--size-8px);
+  }
+  .workflow-header > div {
+    flex-wrap: var(--audit-5);
+    min-width: var(--size-zero);
+  }
+  .workflow-header select {
+    max-width: var(--size-180px);
+  }
+  .canvas-title {
+    max-width: var(--audit-6);
+  }
+}
+@media (max-width: 700px) {
+  .main:has(.creating-agent) > .topbar {
+    display: var(--playground-7);
+    position: var(--r4-43);
+    top: var(--size-zero);
+    left: var(--size-zero);
+    z-index: var(--audit-7);
+    width: var(--size-34px);
+    background: var(--surface-rail);
+  }
+  .main:has(.creating-agent) > .topbar .breadcrumbs > strong {
+    display: var(--design-2);
+  }
+  .creating-agent .editor-title {
+    padding-left: var(--size-38px);
+  }
+  .settings-layout > nav {
+    max-height: var(--size-210px);
+    display: var(--r4-7);
+    overflow: var(--design-21);
+    padding-bottom: var(--size-10px);
+  }
+  .settings-layout > nav > .settings-scope {
+    position: var(--audit-2);
+    margin-top: var(--size-8px);
+    width: var(--design-21);
+    display: var(--audit-8);
+  }
+  .setting-row {
+    flex-wrap: var(--audit-5);
+    align-items: var(--r4-4);
+    gap: var(--size-8px);
+  }
+  .setting-row > span:first-child {
+    flex-basis: var(--audit-9);
+  }
+  .setting-row input,
+  .setting-row select,
+  .setting-row > .subtle {
+    max-width: var(--size-100pct);
+    min-width: var(--size-zero);
+    flex: var(--design-523);
+  }
+  .referral-art {
+    float: var(--design-2);
+    margin: var(--design-574);
+    position: var(--audit-2);
+  }
+  .referral-link {
+    flex-wrap: var(--audit-5);
+  }
+  .referral-link input {
+    flex: var(--design-523);
+    min-width: var(--size-160px);
+  }
+  .preview-heading {
+    flex-wrap: var(--audit-5);
+    gap: var(--size-12px);
+  }
+  .preview-row {
+    flex-wrap: var(--audit-5);
+    gap: var(--size-12px);
+  }
+  .preview-row > span:not(.server-square) {
+    flex-basis: var(--r4-19);
+  }
+  .preview-row button {
+    max-width: var(--size-100pct);
+    white-space: var(--audit-10);
+  }
+  .referral-stats {
+    grid-template-columns: var(--design-132);
+    min-height: var(--size-zero);
+  }
+  .referral-stats > section + section {
+    border-left: var(--size-zero);
+    border-top: var(--audit-11);
+  }
+  .email-preview {
+    grid-template-columns: var(--audit-12);
+    grid-template-rows: var(--audit-13);
+    height: var(--design-21);
+    min-height: var(--size-100pct);
+  }
+  .email-preview > nav {
+    flex-direction: var(--audit-14);
+    overflow: var(--design-21);
+    flex-wrap: var(--audit-5);
+    border-right: var(--size-zero);
+    border-bottom: var(--audit-11);
+  }
+  .email-preview > nav > button {
+    padding: var(--size-6px);
+    min-height: var(--size-30px);
+  }
+  .email-preview > nav small {
+    width: var(--size-100pct);
+    padding: var(--size-6px);
+  }
+  .email-list {
+    border-right: var(--size-zero);
+    border-bottom: var(--audit-11);
+  }
+  .crm-preview > header,
+  .crm-toolbar {
+    flex-wrap: var(--audit-5);
+    gap: var(--size-10px);
+  }
+  .crm-actions {
+    flex-wrap: var(--audit-5);
+  }
+  .crm-toolbar {
+    padding: var(--size-12px);
+  }
+  .credit-packages {
+    grid-template-columns: var(--audit-12);
+  }
+  .credits-preview {
+    padding: var(--size-16px);
+  }
+  .credit-slider {
+    padding: var(--size-16px);
+  }
+  .team-intro {
+    margin-top: var(--size-28px);
+  }
+  .team-plan-card {
+    flex-wrap: var(--audit-5);
+    padding: var(--size-16px);
+  }
+  .team-plan-card > div + div {
+    text-align: var(--r4-25);
+  }
+  .team-page .list-toolbar {
+    flex-wrap: var(--audit-5);
+  }
+  .calendar-toolbar {
+    align-items: var(--audit-15);
+    padding: var(--size-12px);
+    gap: var(--size-12px);
+    overflow: var(--audit-16);
+  }
+  .calendar-options {
+    justify-content: var(--audit-15);
+    position: var(--audit-2);
+    width: var(--size-100pct);
+    display: var(--playground-7);
+  }
+  .calendar-month {
+    flex-wrap: var(--audit-5);
+  }
+  .calendar-grid > div {
+    min-width: var(--size-zero);
+  }
+  .calendar-grid button {
+    overflow: var(--r4-3);
+    font-size: var(--size-10px);
+    max-width: var(--size-100pct);
+  }
+  .server-pricing-page {
+    padding: var(--size-12px);
+  }
+  .server-pricing-page > header {
+    flex-wrap: var(--audit-5);
+  }
+  .pricing-body {
+    grid-template-columns: var(--audit-12);
+  }
+  .pricing-body > section + section {
+    border-left: var(--size-zero);
+    border-top: var(--audit-11);
+  }
+  .server-pricing-page > footer {
+    flex-wrap: var(--audit-5);
+    padding: var(--size-16px);
+  }
+  .workflow-header {
+    position: var(--r4-36);
+    overflow: var(--audit-16);
+  }
+  .workflow-header > div {
+    width: var(--size-100pct);
+    gap: var(--size-8px);
+  }
+  .workflow-header .save-state {
+    white-space: var(--audit-10);
+  }
+  .workflow-header select {
+    max-width: var(--size-150px);
+  }
+  .workflow-node {
+    min-width: var(--size-zero);
+  }
+  .workflow-canvas {
+    min-width: var(--size-zero);
+  }
+  .workflow-header .workflow-name {
+    max-width: var(--size-140px);
+  }
+}
+body [role='button'] {
+  min-width: var(--size-24px) !important;
+  min-height: var(--size-24px) !important;
+}
+.schedule-page > .calendar-toolbar {
+  height: var(--design-21);
+  min-height: var(--size-52px);
+}
+.calendar-options select {
+  width: var(--design-21);
+  max-width: var(--size-200px);
+}
+.calendar-month {
+  flex-shrink: var(--size-zero);
+}
+.settings-layout > nav {
+  flex-shrink: var(--size-zero);
+}
+.library-nav > button {
+  overflow: var(--r4-3);
+  text-overflow: var(--audit-3);
+  white-space: var(--r4-9);
+  display: var(--r4-7);
+  text-align: var(--r4-25);
+}
+.library-nav > button .avatar,
+.library-nav > button svg {
+  display: var(--r4-8);
+  vertical-align: var(--layout-formula-10);
+  margin-right: var(--size-6px);
+}
+.conversation-header {
+  min-width: var(--size-zero);
+  gap: var(--size-8px);
+}
+.conversation-header .agent-title {
+  flex: var(--design-523);
+  overflow: var(--r4-3);
+}
+.conversation-header .agent-title > span {
+  overflow: var(--r4-3);
+}
+.conversation-header .agent-title small {
+  flex-shrink: var(--design-523);
+}
+.conversation-tools {
+  flex-shrink: var(--size-zero);
+}
+.model-picker {
+  white-space: var(--r4-9);
+  overflow: var(--r4-3);
+  text-overflow: var(--audit-3);
+  min-width: var(--size-70px);
+}
+.panel-tabs {
+  min-width: var(--size-zero);
+  overflow: var(--design-21);
+  gap: var(--size-12px);
+}
+.panel-tabs > button {
+  flex-shrink: var(--size-zero);
+  white-space: var(--r4-9);
+}
+@media (max-width: 700px) {
+  .calendar-options {
+    align-self: var(--audit-15);
+  }
+  .settings-layout > nav {
+    min-height: var(--size-210px);
+    max-height: var(--size-210px);
+  }
+  .conversation-header .agent-title small {
+    display: var(--design-2);
+  }
+  .model-picker {
+    max-width: var(--size-80px);
+  }
+  .member-picker > label {
+    height: var(--design-21);
+    min-height: var(--size-40px);
+    white-space: var(--audit-10);
+    overflow-wrap: var(--audit-1);
+  }
+}
+body .workflow-stage .node-port {
+  min-width: var(--workflow-hit-size) !important;
+  min-height: var(--workflow-hit-size) !important;
+}
+@media (max-width: 700px) {
+  .conversation-body:has(> .side-panel) > .conversation,
+  .conversation-body:has(> .editing-agent) > .conversation {
+    visibility: var(--r4-3);
+  }
+  .conversation-tools > .model-picker {
+    display: var(--audit-8);
+  }
+}
+.member-picker .channel-member {
+  display: var(--r4-7);
+  white-space: var(--audit-10);
+  flex: var(--design-523);
+  overflow: var(--r4-3);
+}
+.channel-member-name {
+  display: var(--r4-7);
+  white-space: var(--r4-9);
+  text-overflow: var(--audit-3);
+  overflow: var(--r4-3);
+}
+.channel-member small {
+  display: var(--r4-7);
+  white-space: var(--r4-9);
+  text-overflow: var(--audit-3);
+  overflow: var(--r4-3);
+}
+/* Empty-calendar dates are decoration behind the introductory invitation. */
+.schedule-page:has(.schedule-intro) .calendar .day-number {
+  visibility: var(--r4-3);
+}
+@media (max-width: 700px) {
+  .app:has(> .sidebar) .main > .conversation-body > .conversation {
+    visibility: var(--r4-3);
+  }
+  .conversation-tools > .icon-button[aria-label='Search messages'] {
+    display: var(--playground-7);
+  }
+}
+.setting-row > .server-square {
+  flex: var(--audit-17);
+  width: var(--size-36px);
+  height: var(--size-36px);
+}
+.side-panel > .page-content {
+  padding: var(--size-16px);
+  min-width: var(--size-zero);
+}
+.side-panel .knowledge-banner {
+  flex-wrap: var(--audit-5);
+  padding: var(--size-16px);
+  gap: var(--size-10px);
+}
+.side-panel .knowledge-banner > .knowledge-art {
+  display: var(--design-2);
+}
+.side-panel .knowledge-banner > div:nth-child(2) {
+  flex-basis: var(--size-100pct);
+  min-width: var(--size-zero);
+}
+.side-panel .knowledge-banner > .badge {
+  white-space: var(--audit-10);
+}
+.side-panel .list-toolbar {
+  flex-wrap: var(--audit-5);
+  gap: var(--size-10px);
+}
+.side-panel .list-toolbar select {
+  width: var(--design-21);
+  max-width: var(--size-100pct);
+}
+@media (max-width: 700px) {
+  .featured-agents > button {
+    display: var(--playground-7);
+    flex-direction: var(--design-564);
+    align-items: var(--audit-15);
+    height: var(--design-21);
+    min-height: var(--size-260px);
+    padding: var(--size-16px);
+    overflow: var(--audit-16);
+  }
+  .featured-agents > button .featured-art {
+    width: var(--size-100pct);
+    height: var(--size-130px);
+    min-height: var(--size-130px);
+    flex-shrink: var(--size-zero);
+  }
+  .featured-agents > button > div {
+    min-width: var(--size-zero);
+    width: var(--size-100pct);
+  }
+}
+.rail-dropdown {
+  position: var(--r4-48);
+  top: var(--size-40px);
+  bottom: var(--design-21);
+  left: var(--size-52px);
+  max-height: var(--audit-18);
+  overflow: var(--design-21);
+}
+.main > .schedule-page {
+  min-height: var(--size-zero);
+  height: var(--size-100pct);
+  flex: var(--design-523);
+  overflow: var(--design-21);
+}
+.email-preview {
+  overflow: var(--design-21);
+  min-height: var(--size-zero);
+}
+@media (max-width: 700px) {
+  .email-preview {
+    height: var(--size-100pct);
+    min-height: var(--size-zero);
+  }
+}

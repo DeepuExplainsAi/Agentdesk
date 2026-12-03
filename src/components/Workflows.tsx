@@ -257,7 +257,10 @@ export default function Workflows() {
     setPan({ x: 25, y: 100 });
   }
   function connect(target: string) {
-    if (!source()) return;
+    if (!source()) {
+      notify('Choose a node output first, then connect this input.');
+      return;
+    }
     if (source()!.id === target) {
       notify('A node cannot connect to itself');
       return;
@@ -634,7 +637,10 @@ export default function Workflows() {
             </Show>
             <div
               class="workflow-stage"
-              style={{ transform: `translate(${pan().x}px,${pan().y}px) scale(${zoom()})` }}
+              style={{
+                transform: `translate(${pan().x}px,${pan().y}px) scale(${zoom()})`,
+                '--workflow-hit-size': `${24 / zoom()}px`,
+              }}
             >
               <svg class="workflow-edges" width="10000" height="10000">
                 <defs>

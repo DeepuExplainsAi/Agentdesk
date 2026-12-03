@@ -80,8 +80,8 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
                     }}
                   />
                   <Avatar hue={a.hue} shape={a.shape} size="var(--size-22px)" />
-                  <span>
-                    {a.name}
+                  <span class="channel-member" title={`${a.name} · ${a.title}`}>
+                    <span class="channel-member-name">{a.name}</span>
                     <small>{a.title}</small>
                   </span>
                 </label>

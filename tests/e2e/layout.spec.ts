@@ -1,0 +1,36 @@
+import { test, expect } from '@playwright/test';
+import { runLayoutAudit } from '../../scripts/layout-audit';
+test('registered layout smoke states pass at desktop, tablet and narrow widths', async () => {
+  test.setTimeout(240000);
+  const report = await runLayoutAudit({ fast: true, capture: false });
+  expect(report.screens).toBeGreaterThanOrEqual(54);
+  expect(
+    report.records.flatMap((r) =>
+      r.findings.map((f) => ({ screen: r.screen, size: r.size, ...f })),
+    ),
+  ).toEqual([]);
+});
+
+test('layout detector catches clipped, overlapping, covered, undersized and fully escaped content', async ({
+  page,
+}) => {
+  const { auditPage } = await import('../../scripts/audit/geometry');
+  await page.setContent(`<style>
+    body{margin:0;font:16px sans-serif}button{width:10px;height:10px;padding:0;border:0}
+    .overlap{position:absolute;left:100px;top:100px}.clip{position:absolute;top:200px;width:30px;overflow:hidden;white-space:nowrap}
+    .outside{position:fixed;left:10px;top:-80px}.obscured{position:absolute;left:300px;top:300px;width:80px;height:30px}
+    .cover{position:absolute;left:300px;top:300px;width:80px;height:30px;z-index:2;background:white}
+  </style><span class=overlap>First line</span><span class=overlap>Second line</span>
+  <div class=clip>Too much clipped text</div><span class=outside>Completely above screen</span>
+  <button aria-label=Tiny></button><button class=obscured>Covered</button><div class=cover>Cover</div>`);
+  const result = await auditPage(page);
+  expect(new Set(result.findings.map((f: any) => f.kind))).toEqual(
+    new Set([
+      'text-overlap',
+      'clipped-text',
+      'outside-viewport',
+      'small-target',
+      'covered-control',
+    ]),
+  );
+});

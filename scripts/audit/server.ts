@@ -1,0 +1,50 @@
+import { spawn, type ChildProcess } from 'node:child_process';
+import { createServer } from 'node:net';
+import { resolve } from 'node:path';
+/** Always a disposable, ignored workspace. No user workspace or credential is read. */
+export async function auditServer(profile: string) {
+  const reservation = createServer();
+  await new Promise<void>((r) => reservation.listen(0, '127.0.0.1', r));
+  const port = (reservation.address() as { port: number }).port;
+  await new Promise<void>((r) => reservation.close(() => r()));
+  const dir = resolve('.agentdesk', `layout-${profile}-${process.pid}-${Date.now()}`);
+  const env: NodeJS.ProcessEnv = {
+    ...process.env,
+    AGENTDESK_ENV_FILE: 'none',
+    AGENTDESK_DATA_DIR: dir,
+    PORT: String(port),
+  };
+  delete env.OPENROUTER_API_KEY;
+  const child = spawn(
+    process.execPath,
+    ['node_modules/tsx/dist/cli.mjs', 'server/index.ts', '--production'],
+    { env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] },
+  );
+  const close = () => {
+    try {
+      process.kill(-child.pid!, 'SIGTERM');
+    } catch {}
+  };
+  try {
+    await new Promise<void>((yes, no) => {
+      const timer = setTimeout(() => {
+        close();
+        no(new Error('Audit server startup timed out'));
+      }, 15000);
+      child.stdout.on('data', (data) => {
+        if (String(data).includes('API ready')) {
+          clearTimeout(timer);
+          yes();
+        }
+      });
+      child.once('exit', (code) => {
+        clearTimeout(timer);
+        no(new Error('Audit server exited ' + code));
+      });
+    });
+    return { base: `http://127.0.0.1:${port}`, close, dir };
+  } catch (error) {
+    close();
+    throw error;
+  }
+}

@@ -201,7 +201,7 @@ export default function NativeSettings(props: { name: string }) {
             <div class="settings-group">
               <For each={section.rows}>
                 {(r) => (
-                  <div class="setting-row" aria-disabled="true">
+                  <div class="setting-row">
                     <span>
                       <strong>{r.name}</strong>
                       <small>{r.hint}</small>

@@ -87,6 +87,10 @@ export default function Schedule() {
           />
           <button
             class="subtle small"
+            aria-pressed={
+              month().getMonth() === new Date().getMonth() &&
+              month().getFullYear() === new Date().getFullYear()
+            }
             onClick={() => setMonth(new Date(new Date().getFullYear(), new Date().getMonth(), 1))}
           >
             Today

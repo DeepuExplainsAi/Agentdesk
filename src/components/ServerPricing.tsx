@@ -37,7 +37,11 @@ export default function ServerPricing(props: { onClose: () => void }) {
           <div class="pricing-choices">
             <For each={['Your computer', 'Starter', 'Standard', 'Pro']}>
               {(name) => (
-                <button classList={{ selected: plan() === name }} onClick={() => setPlan(name)}>
+                <button
+                  aria-pressed={plan() === name}
+                  classList={{ selected: plan() === name }}
+                  onClick={() => setPlan(name)}
+                >
                   <i />
                   <span>
                     <strong>{name}</strong>
@@ -71,6 +75,7 @@ export default function ServerPricing(props: { onClose: () => void }) {
             <For each={['Personal use', 'Starter license', 'Team license']}>
               {(name) => (
                 <button
+                  aria-pressed={license() === name}
                   classList={{ selected: license() === name }}
                   onClick={() => setLicense(name)}
                 >

@@ -72,6 +72,11 @@ export default function App() {
     }
   };
   const agent = createMemo(() => snapshot()?.agents.find((a) => a.id === selected()));
+  createEffect(() => {
+    const list = snapshot()?.agents;
+    if (list?.length && !list.some((a) => a.id === selected()) && editor() !== null)
+      setSelected(list[0].id);
+  });
   const agents = createMemo(() => {
     let a = (snapshot()?.agents || []).filter(
       (a) =>
@@ -187,7 +192,12 @@ export default function App() {
         <button
           class="brand-mark"
           title="AgentDesk"
-          onClick={() => navigate('Agents')}
+          onClick={() => {
+            navigate('Agents');
+            setEditor(undefined);
+            setPanel('');
+          }}
+          aria-current={page() === 'Agents' && editor() !== null ? 'page' : undefined}
           aria-label="AgentDesk home"
         >
           <Logo />
@@ -695,7 +705,10 @@ export default function App() {
                       setSearch('');
                       setFilter('All chats');
                       setTab('All');
-                    } else setEditor(null);
+                    } else {
+                      setPage('Agents');
+                      setEditor(null);
+                    }
                   }}
                 >
                   {search() || tab() === 'Unread' || filter() !== 'All chats'
@@ -724,6 +737,11 @@ export default function App() {
               icon="sidebar"
               label="Toggle sidebar"
               onClick={() => {
+                if (page() !== 'Agents') {
+                  setPage('Agents');
+                  setSidebar(true);
+                  return;
+                }
                 if (window.innerWidth <= 700) setSidebar(!sidebar());
                 else {
                   setSidebar(true);
@@ -838,7 +856,15 @@ export default function App() {
             </button>
           )}
         </For>
-        <IconButton icon="plus" label="Add agent" onClick={() => setEditor(null)} />
+        <IconButton
+          icon="plus"
+          label="Add agent"
+          onClick={() => {
+            setPage('Agents');
+            setEditor(null);
+            setPanel('');
+          }}
+        />
         <div class="dock-bottom">
           <span class="status-dot" />
         </div>
