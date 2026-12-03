@@ -584,11 +584,74 @@ export default function Workflows() {
                             when={title !== 'Blank canvas'}
                             fallback={<Icon name="plus" size="var(--size-20px)" />}
                           >
-                            <span />
-                            <i />
-                            <span />
-                            <i />
-                            <span />
+                            <svg class="template-flow" viewBox="0 0 280 110" aria-hidden="true">
+                              <Show
+                                when={i() === 1 || i() === 4}
+                                fallback={
+                                  <>
+                                    <path d="M58 55H112M164 55H218" />
+                                    <rect
+                                      class="flow-input"
+                                      x="8"
+                                      y="35"
+                                      width="50"
+                                      height="40"
+                                      rx="4"
+                                    />
+                                    <rect
+                                      class="flow-agent"
+                                      x="112"
+                                      y="30"
+                                      width="52"
+                                      height="50"
+                                      rx="4"
+                                    />
+                                    <rect
+                                      class="flow-output"
+                                      x="218"
+                                      y="35"
+                                      width="50"
+                                      height="40"
+                                      rx="4"
+                                    />
+                                  </>
+                                }
+                              >
+                                <path d="M58 55H110M162 55H182Q190 55 190 28H224M182 55Q190 55 190 82H224" />
+                                <rect
+                                  class="flow-input"
+                                  x="8"
+                                  y="38"
+                                  width="50"
+                                  height="34"
+                                  rx="4"
+                                />
+                                <rect
+                                  class="flow-agent"
+                                  x="110"
+                                  y="32"
+                                  width="52"
+                                  height="46"
+                                  rx="4"
+                                />
+                                <rect
+                                  class="flow-output"
+                                  x="224"
+                                  y="11"
+                                  width="44"
+                                  height="34"
+                                  rx="4"
+                                />
+                                <rect
+                                  class="flow-output"
+                                  x="224"
+                                  y="65"
+                                  width="44"
+                                  height="34"
+                                  rx="4"
+                                />
+                              </Show>
+                            </svg>
                           </Show>
                         </div>
                         <strong>{title}</strong>

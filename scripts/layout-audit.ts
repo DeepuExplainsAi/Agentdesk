@@ -13,7 +13,11 @@ export const sizes = [
 export async function runLayoutAudit(
   options: { fast?: boolean; only?: string; capture?: boolean } = {},
 ) {
-  const out = options.fast ? 'artifacts/layout-audit-fast' : 'artifacts/layout-audit';
+  const out = options.only
+    ? 'artifacts/layout-audit-subset'
+    : options.fast
+      ? 'artifacts/layout-audit-fast'
+      : 'artifacts/layout-audit';
   mkdirSync(out, { recursive: true });
   const records: {
     screen: string;
@@ -127,7 +131,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     capture: !process.argv.includes('--no-capture'),
   });
   console.log(
-    `${report.screens} states/viewports; ${report.findings} findings. See ${report.mode === 'fast' ? 'artifacts/layout-audit-fast' : 'artifacts/layout-audit'}/results.json`,
+    `${report.screens} states/viewports; ${report.findings} findings. See ${only ? 'artifacts/layout-audit-subset' : report.mode === 'fast' ? 'artifacts/layout-audit-fast' : 'artifacts/layout-audit'}/results.json`,
   );
   if (report.findings) process.exitCode = 1;
 }

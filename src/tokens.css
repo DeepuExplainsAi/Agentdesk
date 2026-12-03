@@ -2220,3 +2220,20 @@ kbd {
 
 :root {
 }
+
+:root {
+  --audit-19: 24px 8px;
+  --audit-20: 24px 0 32px;
+  --audit-21: 12px 32px;
+  --audit-22: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 64px,
+    var(--surface-control) 65px
+  );
+  --audit-23: 132px 16px 24px;
+}
+
+:root {
+  --audit-24: minmax(0, 1fr);
+}

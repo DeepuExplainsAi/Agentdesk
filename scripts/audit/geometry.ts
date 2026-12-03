@@ -180,5 +180,7 @@ export function inspectLayout(): {
 }
 export async function auditPage(page: Page) {
   await page.evaluate(() => document.fonts.ready);
-  return page.evaluate(`(()=>{const __name=(fn)=>fn;return (${inspectLayout.toString()})();})()`);
+  return page.evaluate<ReturnType<typeof inspectLayout>>(
+    `(()=>{const __name=(fn)=>fn;return (${inspectLayout.toString()})();})()`,
+  );
 }

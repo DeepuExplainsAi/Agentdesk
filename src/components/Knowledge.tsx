@@ -285,9 +285,11 @@ export function Library() {
           <Icon name="link" size="var(--size-14px)" />
           MCP servers
         </button>
+        <h3>Agents</h3>
         <For each={snapshot()?.agents}>
           {(a) => (
             <button
+              title={a.name}
               onClick={() => {
                 setTab('Files');
                 notify('Coming soon · Per-agent library view.');

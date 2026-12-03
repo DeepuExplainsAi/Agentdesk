@@ -130,7 +130,7 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
         <div>
           <div class="eyebrow">FOLLOW A DIFFERENT THREAD</div>
           <h1>
-            Hand off the work.
+            <span class="thread-muted-heading">Hand off the work.</span>
             <br />
             Come back to an <span>answer.</span>
           </h1>
