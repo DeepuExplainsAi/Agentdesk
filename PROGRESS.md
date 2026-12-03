@@ -7,7 +7,7 @@ Web-first implementation in the prescribed order. Percentages describe the **web
 | 1 | Core / SQLite / agents | Complete (web core) | 100% |
 | 4 | App shell | Complete (initial shell) | 90% |
 | 2 | Chat / queue | Complete (FIFO web slice) | 85% |
-| 3 | Provider runner | Pending | 0% |
+| 3 | Provider runner | Complete (demo subprocess) | 90% |
 | 6 | Providers | Pending | 0% |
 | 7 | Channels / threads | Pending | 0% |
 | 8 | Routines | Pending | 0% |
@@ -24,4 +24,6 @@ Phase 4 validation: production build passes; live preview on 5173. Visual refere
 
 Phase 2 validation: 9 tests pass; production build passes.
 
-Next: phase 3 process runner and demo seed.
+Phase 3 validation: 11 tests pass; actual subprocess streaming/cancel tested; desktop screenshot captured at 1440×900; no browser errors.
+
+Next: phase 6 provider manager.

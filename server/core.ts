@@ -11,7 +11,7 @@ export class Core {
  readonly events=new EventEmitter();
  onEnqueue:((agentId:string,conversationId:string)=>void)|undefined;
  onInterrupt:((agentId:string,conversationId?:string)=>void)|undefined;
- constructor(readonly store:Store){}
+ constructor(readonly store:Store){if(!store.get('providers','demo'))store.put('providers',{id:'demo',name:'Offline demo',kind:'demo',baseUrl:'',models:['demo-v1'],enabled:true,hasKey:false});}
  message(value:Message){this.store.db.prepare('INSERT INTO messages VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data').run(value.id,value.conversationId,value.createdAt,JSON.stringify(value));return value;}
  delivery(value:Delivery){this.store.db.prepare('INSERT INTO deliveries VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET status=excluded.status,queue_order=excluded.queue_order,data=excluded.data').run(value.id,value.agentId,value.clientMessageId,value.queueOrder,value.createdAt,value.status,JSON.stringify(value));return value;}
  getDelivery(id:string):Delivery {const r=this.store.db.prepare('SELECT data FROM deliveries WHERE id=?').get(id);if(!r)throw new Error('Delivery not found');return JSON.parse(r.data as string);}
@@ -33,6 +33,16 @@ export class Core {
   const input:any=schema.parse(raw);let result:unknown;
   switch(command){
    case 'workspace.snapshot':return this.snapshot();
+   case 'workspace.demo':{
+    if(this.store.get('settings','demoSeeded'))return this.snapshot();
+    const definitions=[{name:'Nova',title:'Projects & planning',hue:265,shape:0},{name:'Atlas',title:'Research & discovery',hue:37,shape:2},{name:'Pixel',title:'Design & creative',hue:155,shape:3},{name:'Scout',title:'Everyday operations',hue:205,shape:4}];
+    const agents:Agent[]=[];
+    for(const [i,def]of definitions.entries())agents.push(await this.execute('agent.create',{...def,pinned:i===0,instructions:'You are a thoughtful, focused teammate. This is an optional demo workspace.'}));
+    const a=agents[0],now=Date.now();
+    this.message({id:uid('message'),conversationId:a.id,agentId:a.id,role:'user',text:'I have a few ideas for a new project, but I’m not sure where to start. Can you help me find a little clarity?',status:'complete',createdAt:now-60000,pinned:false});
+    this.message({id:uid('message'),conversationId:a.id,agentId:a.id,role:'assistant',text:'Absolutely. Big ideas don’t need a big first step.\n\nLet’s start with three simple questions:\n\n**What’s the idea?**\nA sentence, a sketch, a messy thought — any of those work.\n\n**Who is it for?**\nThink of one person whose day could get a little easier.\n\n**What would a small win look like?**\nNot the whole vision. Just something real we could make happen this week.\n\nShare what’s on your mind. We’ll figure out the next step together.\n\nOffline demo · Example conversation.',status:'complete',createdAt:now-55000,pinned:false});
+    this.store.put('settings',{id:'demoSeeded',value:true});this.changed();return this.snapshot();
+   }
    case 'agent.create': {const now=Date.now();const agent:Agent={...input,id:uid('agent'),status:'idle',createdAt:now,updatedAt:now};mkdirSync(join(this.store.dir,'Agents',agent.id),{recursive:true,mode:0o700});result=this.store.put('agents',agent);break;}
    case 'agent.update': {const old=this.require<Agent>('agents',input.id);result=this.store.put('agents',{...old,...input,updatedAt:Date.now()});break;}
    case 'agent.duplicate': {const old=this.require<Agent>('agents',input.id);return this.execute('agent.create',{...old,name:`${old.name.slice(0,70)} copy`,pinned:false,hidden:false});}
