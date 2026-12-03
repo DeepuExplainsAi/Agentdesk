@@ -15,7 +15,7 @@ Web-first implementation in the prescribed order. Percentages describe the **web
 | 5 | CLI / MCP | Complete (shared API adapters) | 100% |
 | 9 | Browser | Complete (Chromium snapshot slice) | 70% |
 | 11 | Workflows | Complete (DAG web slice) | 75% |
-| 12 | Settings / voice / marketplace | Pending | 0% |
+| 12 | Settings / voice / marketplace | Complete (web preferences/catalog) | 70% |
 | 13 | Team / remote | Pending | 0% |
 
 Phase 1 validation: 5 core tests pass; TypeScript passes; npm audit: 0 vulnerabilities.
@@ -40,4 +40,6 @@ Phase 9 validation: 27 tests pass, including real Chromium navigation, refs, inp
 
 Phase 11 validation: 30 tests pass; immutable run snapshots, stale revision refusal and approval state transitions tested.
 
-Next: phase 12 settings, voice, marketplace, usage and billing stubs.
+Phase 12 validation: 33 tests pass; marketplace installs, settings validation, secret-free export verified. Production build passes.
+
+Next: phase 13 team/remote capability boundaries and final browser QA.
