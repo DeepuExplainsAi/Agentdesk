@@ -97,6 +97,7 @@ export type Provider = {
   id: string;
   name: string;
   kind: 'demo' | 'openai';
+  environmentManaged?: boolean;
   baseUrl: string;
   models: string[];
   enabled: boolean;

@@ -1,7 +1,7 @@
 import { createSignal, For, Show, Switch, Match } from 'solid-js';
 import { act, snapshot, notify, command } from '../api';
 import Icon, { type IconName } from './Icon';
-import { Toggle, Field, Badge, IconButton } from './UI';
+import { Toggle, Field, Badge, IconButton, manageDialog } from './UI';
 import Providers from './Providers';
 import { Memories, Vault } from './Knowledge';
 import Schedule from './Schedule';
@@ -42,6 +42,8 @@ const localSections: { name: string; icon: IconName; group: string }[] = [
   })),
 ];
 export default function Settings(props: { onClose: () => void; onPage: (page: any) => void }) {
+  let dialog!: HTMLElement;
+  manageDialog(() => dialog, props.onClose);
   const [tab, setTab] = createSignal('General');
   const [local, setLocal] = createSignal(false);
   const [query, setQuery] = createSignal('');
@@ -74,7 +76,13 @@ export default function Settings(props: { onClose: () => void; onPage: (page: an
     speechSynthesis.speak(sample);
   }
   return (
-    <section class="settings-page" role="dialog" aria-label="Settings" aria-modal="true">
+    <section
+      ref={dialog}
+      class="settings-page"
+      role="dialog"
+      aria-label="Settings"
+      aria-modal="true"
+    >
       <div class="settings-titlebar">
         <IconButton icon="back" label="Back to workspace" onClick={props.onClose} />
         <IconButton icon="close" label="Close dialog" onClick={props.onClose} />
@@ -163,27 +171,12 @@ export default function Settings(props: { onClose: () => void; onPage: (page: an
             <Switch
               fallback={
                 <>
-                  <div class="settings-coming">
-                    <Icon
-                      name={sections.find((s) => s.name === tab())?.icon || 'sparkles'}
-                      size={28}
-                    />
-                    <h3>A little more, coming soon.</h3>
+                  <div class="settings-boundary">
+                    <Badge>Coming soon</Badge>
                     <p>
-                      {tab() === 'Computer Use'
-                        ? 'Screen Recording, Accessibility, and full-computer control require the native desktop runtime. No desktop-control process is running.'
-                        : tab() === 'App behavior'
-                          ? 'Launch at login, keep awake, menu bar, and background execution are native-only features. Keep this server running for routines.'
-                          : tab() === 'Hosted servers'
-                            ? 'Hosted machines, plan management, and wake-on-request need the hosting service. No server is provisioned.'
-                            : tab() === 'Updates'
-                              ? 'Web assets update when the server is rebuilt. Native update downloads and automatic restarts are coming soon.'
-                              : 'Referral links and account services are coming soon. No referral link has been generated.'}
+                      {tab()} is not available in this web build. No system, account, or
+                      remote-server action has been performed.
                     </p>
-                    <button class="subtle" onClick={soon}>
-                      Coming soon
-                      <Icon name="arrow" size={13} />
-                    </button>
                   </div>
                 </>
               }

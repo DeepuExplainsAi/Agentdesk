@@ -186,7 +186,7 @@ test('marketplace install, settings persistence and page smoke checks', async ({
   await page.screenshot({ path: 'artifacts/06-providers.png' });
   await pageNav(page, 'Library');
   await pageNav(page, 'Usage');
-  await expect(page.getByRole('heading', { name: 'See your work, at a glance.' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'No cost estimate', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('button', { name: 'Profile', exact: true }).click();
   await page.getByLabel('Your name', { exact: true }).fill('Deepu');
@@ -268,4 +268,41 @@ test('HTTP command boundary rejects unauthenticated, cross-origin and malformed 
   } finally {
     await context.dispose();
   }
+});
+
+test('parity regressions: drafts survive refresh, settings trap focus and inline edits autosave', async ({
+  page,
+  request,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Open Ava', exact: true }).click();
+  const composer = page.getByRole('textbox', { name: 'Message Ava', exact: true });
+  await composer.fill('Preserve this unsent draft');
+  await api(request, 'agent.update', { id: agentId, title: 'Updated externally' });
+  await expect(page.locator('.agent-title')).toContainText('Updated externally');
+  await expect(composer).toHaveValue('Preserve this unsent draft');
+  await page.locator('.agent-title').click();
+  await page
+    .locator('.editing-agent')
+    .getByLabel('Title', { exact: true })
+    .fill('Autosaved parity check');
+  await expect
+    .poll(async () => {
+      const s = await api(request, 'workspace.snapshot');
+      return s.agents.find((a: any) => a.id === agentId)?.title;
+    })
+    .toBe('Autosaved parity check');
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  const settings = page.getByRole('dialog', { name: 'Settings', exact: true });
+  await expect(
+    settings.getByRole('button', { name: 'Back to workspace', exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(settings.getByRole('button', { name: 'Export JSON', exact: true })).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(
+    settings.getByRole('button', { name: 'Back to workspace', exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(settings).toHaveCount(0);
 });

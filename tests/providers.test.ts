@@ -1,4 +1,4 @@
-import { it, expect, beforeEach, afterEach } from 'vitest';
+import { it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { mkdtempSync, rmSync, statSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -14,9 +14,10 @@ beforeEach(() => {
   c = new Core(new Store(dir));
   s = new Secrets(c.store);
   r = new Runtime(c);
-  registerProviders(c, s, r);
+  registerProviders(c, s, r, {});
 });
 afterEach(async () => {
+  vi.unstubAllGlobals();
   r.close();
   await new Promise((res) => setTimeout(res, 20));
   c.store.close();
@@ -89,4 +90,59 @@ it('discovers models and streams a real compatible HTTP response', async () => {
   } finally {
     await new Promise<void>((resolve) => server.close(() => resolve()));
   }
+});
+
+it('uses the environment-only OpenRouter key without storing or returning it', async () => {
+  const fixtureKey = 'fixture-env-only-key';
+  registerProviders(c, s, r, { openRouterKey: fixtureKey, openRouterModel: 'fixture/model' });
+  const p = c.snapshot().providers.find((p) => p.id === 'openrouter-env')!;
+  expect(p.environmentManaged).toBe(true);
+  expect(p.enabled).toBe(true);
+  expect(JSON.stringify(c.snapshot())).not.toContain(fixtureKey);
+  expect(JSON.stringify(c.store.db.prepare('SELECT * FROM documents').all())).not.toContain(
+    fixtureKey,
+  );
+  expect(c.store.all('secrets')).toEqual([]);
+  await expect(
+    c.execute('provider.save', { ...p, baseUrl: 'https://untrusted.example/v1', apiKey: 'x' }),
+  ).rejects.toThrow('local .env');
+  await expect(c.execute('provider.delete', { id: p.id })).rejects.toThrow('local .env');
+  let authenticated = false;
+  vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+    expect(url).toBe('https://openrouter.ai/api/v1/chat/completions');
+    authenticated =
+      (init.headers as Record<string, string>).Authorization === 'Bearer ' + fixtureKey;
+    return new Response(
+      'data: {"choices":[{"delta":{"content":"Real protocol fixture"}}]}\n\ndata: [DONE]\n\n',
+      { headers: { 'Content-Type': 'text/event-stream' } },
+    );
+  });
+  const a = await c.execute('agent.create', { name: 'Connected' });
+  expect(a.provider).toBe(p.id);
+  const d = await c.execute('message.send', {
+    agentId: a.id,
+    clientMessageId: 'env-send',
+    text: 'Hello',
+  });
+  await expect.poll(() => c.getDelivery(d.id).status, { timeout: 5000 }).toBe('complete');
+  expect(authenticated).toBe(true);
+  expect(c.snapshot().messages.at(-1)?.text).toBe('Real protocol fixture');
+  expect(c.snapshot().messages.at(-1)?.provider).toBe('openrouter-env');
+});
+it('falls back honestly to demo when an environment key is absent', async () => {
+  registerProviders(c, s, r, { openRouterKey: 'fixture-key' });
+  const stale = await c.execute('agent.create', { name: 'Previously connected' });
+  registerProviders(c, s, r, {});
+  const fresh = await c.execute('agent.create', { name: 'Offline' });
+  expect(fresh.provider).toBe('demo');
+  expect(c.snapshot().providers.find((p) => p.id === 'openrouter-env')?.hasKey).toBe(false);
+  const d = await c.execute('message.send', {
+    agentId: stale.id,
+    clientMessageId: 'missing-key-send',
+    text: 'hello',
+  });
+  await expect.poll(() => c.getDelivery(d.id).status, { timeout: 10000 }).toBe('complete');
+  expect(c.require<any>('agents', stale.id).provider).toBe('openrouter-env');
+  expect(c.getDelivery(d.id).provider).toBe('demo');
+  expect(c.snapshot().messages.at(-1)?.text).toContain('offline demo');
 });

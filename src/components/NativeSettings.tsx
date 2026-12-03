@@ -1,9 +1,9 @@
 import { For, Show } from 'solid-js';
 import { snapshot, notify } from '../api';
-import { Toggle, Badge } from './UI';
+import { Toggle } from './UI';
 import Icon from './Icon';
 import Avatar from './Avatar';
-type Row = { name: string; hint: string; choice?: string; action?: string };
+type Row = { name: string; hint: string; choice?: string; action?: string; plain?: boolean };
 const layouts: Record<string, { heading: string; rows: Row[] }[]> = {
   'App behavior': [
     {
@@ -171,7 +171,13 @@ const layouts: Record<string, { heading: string; rows: Row[] }[]> = {
     },
     {
       heading: 'Friends',
-      rows: [{ name: 'No invitations yet', hint: 'No invitation or referral data is stored.' }],
+      rows: [
+        {
+          name: 'No invitations yet',
+          plain: true,
+          hint: 'No invitation or referral data is stored.',
+        },
+      ],
     },
   ],
 };
@@ -198,7 +204,11 @@ export default function NativeSettings(props: { name: string }) {
                   </span>
                   <Show
                     when={r.action || r.choice}
-                    fallback={<Toggle label={r.name} disabled value={false} onChange={soon} />}
+                    fallback={
+                      <Show when={!r.plain}>
+                        <Toggle label={r.name} disabled value={false} onChange={soon} />
+                      </Show>
+                    }
                   >
                     <button
                       class={`subtle small ${r.action === 'Grant' ? 'blue-action' : ''}`}

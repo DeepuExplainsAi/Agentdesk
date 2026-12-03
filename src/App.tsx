@@ -45,7 +45,8 @@ export default function App() {
   const [selected, setSelected] = createSignal(localStorage.getItem('agentdesk:selected') || '');
   const [search, setSearch] = createSignal('');
   const [filter, setFilter] = createSignal('All chats');
-  const [sort, setSort] = createSignal('Manual');
+  const sort = () => String(snapshot()?.settings.chatOrder || 'Manual');
+  const setSort = (chatOrder: string) => void act('settings.update', { chatOrder });
   const [tab, setTab] = createSignal('All');
   const [editor, setEditor] = createSignal<Agent | null | undefined>();
   const [menu, setMenu] = createSignal('');
@@ -94,10 +95,6 @@ export default function App() {
     setPage('Agents');
   };
   createEffect(() => {
-    const order = snapshot()?.settings.chatOrder;
-    if (order) setSort(String(order));
-  });
-  createEffect(() => {
     localStorage.setItem('agentdesk:selected', selected());
   });
   const navigate = (p: Page) => {
@@ -120,6 +117,7 @@ export default function App() {
         e.preventDefault();
         setSettings(true);
       }
+      if (document.querySelector('[role="dialog"]') && e.key !== 'Escape') return;
       if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
         setEditor(null);

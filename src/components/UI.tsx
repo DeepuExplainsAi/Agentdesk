@@ -61,6 +61,45 @@ export function Toggle(props: {
     </button>
   );
 }
+/** Only the foremost dialog owns Escape/Tab; nested editors must not close their parent. */
+export function manageDialog(element: () => HTMLElement, onClose: () => void) {
+  let previous: Element | null = null;
+  const listener = (e: KeyboardEvent) => {
+    const dialog = element();
+    if (Array.from(document.querySelectorAll('[role="dialog"]')).at(-1) !== dialog) return;
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      onClose();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    const nodes = Array.from(
+      dialog.querySelectorAll<HTMLElement>(
+        'button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]',
+      ),
+    ).filter((n) => n.getClientRects().length > 0);
+    const first = nodes[0],
+      last = nodes.at(-1);
+    if (
+      !dialog.contains(document.activeElement) ||
+      (e.shiftKey && document.activeElement === first) ||
+      (!e.shiftKey && document.activeElement === last)
+    ) {
+      e.preventDefault();
+      (e.shiftKey ? last : first)?.focus();
+    }
+  };
+  onMount(() => {
+    previous = document.activeElement;
+    document.addEventListener('keydown', listener);
+    queueMicrotask(() => element().querySelector<HTMLElement>('input,button')?.focus());
+  });
+  onCleanup(() => {
+    document.removeEventListener('keydown', listener);
+    if (previous?.isConnected) (previous as HTMLElement).focus?.();
+  });
+}
 export function Modal(props: {
   title: string;
   description?: string;
@@ -69,35 +108,7 @@ export function Modal(props: {
   wide?: boolean;
 }) {
   let dialog!: HTMLDivElement;
-  let previous: Element | null;
-  const listener = (e: KeyboardEvent) => {
-    if (e.key === 'Escape') props.onClose();
-    if (e.key === 'Tab') {
-      const nodes = Array.from(
-        dialog.querySelectorAll<HTMLElement>(
-          'button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]',
-        ),
-      );
-      const first = nodes[0],
-        last = nodes.at(-1);
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last?.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first?.focus();
-      }
-    }
-  };
-  onMount(() => {
-    previous = document.activeElement;
-    document.addEventListener('keydown', listener);
-    queueMicrotask(() => dialog.querySelector<HTMLElement>('input,button')?.focus());
-  });
-  onCleanup(() => {
-    document.removeEventListener('keydown', listener);
-    (previous as HTMLElement)?.focus?.();
-  });
+  manageDialog(() => dialog, props.onClose);
   return (
     <div
       class="modal-overlay"

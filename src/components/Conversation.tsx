@@ -32,7 +32,7 @@ export default function Conversation(props: {
   let input!: HTMLTextAreaElement;
   let file!: HTMLInputElement;
   let nearBottom = true;
-  const cid = () => props.conversationId || props.agent.id;
+  const cid = createMemo(() => props.conversationId || props.agent.id);
   const messages = createMemo(
     () =>
       snapshot()?.messages.filter(

@@ -18,8 +18,10 @@ export default function AgentEditor(props: {
   const [instructions, setInstructions] = createSignal(props.agent?.instructions || '');
   const [hue, setHue] = createSignal(props.agent?.hue ?? 260);
   const [shape, setShape] = createSignal(props.agent?.shape ?? 0);
+  const defaultProvider = () =>
+    snapshot()?.providers.find((p) => p.environmentManaged && p.enabled);
   const [selection, setSelection] = createSignal(
-    `${props.agent?.provider || 'demo'}|${props.agent?.model || 'demo-v1'}`,
+    `${props.agent?.provider || defaultProvider()?.id || 'demo'}|${props.agent?.model || defaultProvider()?.models[0] || 'demo-v1'}`,
   );
   const [busy, setBusy] = createSignal(false);
   const providers = () => snapshot()?.providers.filter((p) => p.enabled) || [];
