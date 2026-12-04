@@ -1,3 +1,4 @@
+export {};
 // The key travels once over private parent/child IPC, never argv or stdout.
 const parent = (process as any).parentPort;
 parent.once('message', async (event: any) => {

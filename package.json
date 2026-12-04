@@ -20,7 +20,7 @@
     "layout:audit:fast": "tsx scripts/layout-audit.ts --fast",
     "click:audit": "tsx scripts/click-audit.ts",
     "desktop:build": "tsc --project desktop/tsconfig.json && tsx desktop/build.ts",
-    "desktop:start": "electron desktop-runtime/main.cjs",
+    "desktop:start": "electron .",
     "desktop:package": "electron-builder --config desktop/electron-builder.yml"
   },
   "dependencies": {
@@ -54,5 +54,6 @@
   "overrides": {
     "tar": "^8.0.2",
     "minimatch": "^11.0.8"
-  }
+  },
+  "main": "desktop-runtime/main.cjs"
 }

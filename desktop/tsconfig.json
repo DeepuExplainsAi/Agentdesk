@@ -1,6 +1,8 @@
 {
   "extends": "../tsconfig.json",
-  "compilerOptions": { "jsx": "preserve", "noEmit": true },
-  "include": ["./*.ts", "../server/**/*.ts", "../shared/**/*.ts", "../src/assets/**/*.ts"],
-  "exclude": ["./worker.ts"]
+  "compilerOptions": {
+    "jsx": "preserve",
+    "noEmit": true
+  },
+  "include": ["./*.ts", "../server/**/*.ts", "../shared/**/*.ts", "../src/assets/**/*.ts"]
 }
