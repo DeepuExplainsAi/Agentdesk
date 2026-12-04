@@ -369,12 +369,10 @@ test('round three mock walkthrough: queue, model, reusable context and routine e
   };
   await test.step('create an agent through the form', async () => {
     await page.goto('/');
-    if (await page.getByRole('heading', { name: 'Build your AI team.' }).count())
-      await page.getByRole('button', { name: /^Use free models/ }).click();
-    else {
-      await page.getByRole('button', { name: 'New chat', exact: true }).click();
-      await page.getByRole('button', { name: /^New agent/ }).click();
-    }
+    // The onboarding DOM can briefly exist while the authenticated snapshot loads.
+    // The sidebar creation action is available in both empty and populated states.
+    await page.getByRole('button', { name: 'New chat', exact: true }).click();
+    await page.getByRole('button', { name: /^New agent/ }).click();
     await page.getByLabel('Name', { exact: true }).fill('Round Three QA');
     await page.getByRole('button', { name: 'Create agent', exact: true }).click();
     await expect(

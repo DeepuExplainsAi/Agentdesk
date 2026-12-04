@@ -29,6 +29,7 @@ test('owner first-run, sign out/in, password rotation and protected routes', asy
         })
       ).status(),
     ).toBe(403);
+    await page.getByRole('button', { name: /^Use free models/ }).click();
     await page.getByRole('button', { name: 'Settings', exact: true }).click();
     await page
       .getByRole('navigation', { name: 'Settings sections' })
@@ -53,7 +54,10 @@ test('owner first-run, sign out/in, password rotation and protected routes', asy
     expect(change.ok()).toBe(true);
     expect(errors).toEqual([]);
   } finally {
-    await context.close();
-    host.close();
+    try {
+      await context.close();
+    } finally {
+      host.close();
+    }
   }
 });

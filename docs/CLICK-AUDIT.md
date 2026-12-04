@@ -12,6 +12,10 @@ npm run test:e2e
 
 The E2E suite calls the same `runClickAudit` implementation over the full registered state catalog. Evidence is [`artifacts/click-audit/results.json`](../artifacts/click-audit/results.json). Final counts and the completed-run result are recorded in QA/PROGRESS; an interrupted or focused report must not be described as a successful full run.
 
+## Final executed result
+
+Full Round 5 E2E passed **23/23 (28.4 minutes)**. Its complete click crawl covered **127 states, 606 enabled controls and 110 disabled controls, zero failures**. Sign-out and import lifecycle defects found by earlier diagnostics were repaired and covered by actual UI/file-input regressions.
+
 ## What is exercised
 
 Chromium inventories rendered buttons, role=button/menuitem and links in each registered foreground state at 1440×900. It excludes controls hidden by an overlay, records disabled controls separately, and reopens the state before each independent action. Browser scrolling reaches ordinary scroll-region controls; there are no force clicks or production test bypass endpoints.
