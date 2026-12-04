@@ -36,6 +36,8 @@ export class PushService {
         throw new PublicError('Unsupported push service endpoint');
       const userId = actors.getStore()?.id;
       if (!userId) throw new PublicError('User required');
+      if (core.store.all<any>('pushDevices').filter((d) => d.userId === userId).length >= 20)
+        throw new PublicError('Device subscription limit');
       const id = uid('push');
       secrets.set(id, JSON.stringify(subscription));
       return core.store.put('pushDevices', { id, userId, name, createdAt: Date.now() });

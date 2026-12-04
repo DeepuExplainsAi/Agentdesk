@@ -1,3 +1,4 @@
+import { remoteAccessAllowed } from './remote-access';
 import { Messaging } from './messaging';
 import { Operations } from './operations';
 import { PushService } from './push';
@@ -82,13 +83,12 @@ const token = randomBytes(32).toString('hex');
 writeFileSync(safePath(dir, 'api-token'), token, { mode: 0o600 });
 app.disable('x-powered-by');
 app.use((req, res, next) => {
-  const remote = !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress || '');
-  const preview = /^\d+-[a-zA-Z0-9-]+\.e2b\.app$/.test(req.get('host') || '');
   if (
-    remote &&
-    !preview &&
-    (!process.env.AGENTDESK_PUBLIC_ORIGIN?.startsWith('https://') ||
-      req.get('x-forwarded-proto') !== 'https')
+    !remoteAccessAllowed({
+      host: req.get('host') || '',
+      address: req.socket.remoteAddress || '',
+      forwardedProto: req.get('x-forwarded-proto') || '',
+    })
   ) {
     res.status(403).json({
       error: 'Remote access requires a fixed HTTPS public origin and a trusted TLS proxy',
@@ -200,6 +200,13 @@ app.post('/api/team/:action', (req, res) => {
   } catch (e) {
     res.status(e instanceof AccessError ? 403 : 400).json({ error: publicMessage(e) });
   }
+});
+app.get('/api/metrics', (_req, res) => {
+  if (res.locals.identity?.role !== 'owner') {
+    res.status(403).json({ error: 'Owner role required' });
+    return;
+  }
+  res.json(operations.status());
 });
 app.get('/api/schema', (_req, res) =>
   res.json(
