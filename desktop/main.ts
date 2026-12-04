@@ -104,7 +104,10 @@ else {
           new Notification({ title: title.slice(0, 100), body: body.slice(0, 200) }).show();
         return true;
       });
+      const icon = nativeImage.createFromPath(join(app.getAppPath(), 'desktop/assets/icon.png'));
+      if (process.platform === 'darwin') app.dock?.setIcon(icon);
       window = new BrowserWindow({
+        icon,
         width: 1280,
         height: 850,
         show: false,

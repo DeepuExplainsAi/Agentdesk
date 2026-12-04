@@ -2,10 +2,12 @@ appId: local.agentdesk.workspace
 productName: AgentDesk
 asar: false
 npmRebuild: false
+icon: desktop/assets/icon.png
 directories:
   output: desktop-installers
 files:
   - desktop-runtime/**
+  - desktop/assets/**
   - dist/**
   - server/**
   - shared/**

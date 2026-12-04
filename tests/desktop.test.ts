@@ -1,3 +1,4 @@
+import { iconPng } from '../desktop/icon';
 import { it, expect } from 'vitest';
 import { mkdtempSync, rmSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -53,6 +54,10 @@ it('falls back only for new workspaces without a system keyring and constrains n
   }
 });
 it('keeps desktop isolated from web compilation and includes safe shell, unsigned three-platform and container health CI contracts', () => {
+  expect(readFileSync('desktop/assets/icon.png')).toEqual(iconPng());
+  expect(readFileSync('desktop/electron-builder.yml', 'utf8')).toContain(
+    'icon: desktop/assets/icon.png',
+  );
   const config = JSON.parse(readFileSync('tsconfig.json', 'utf8'));
   expect(config.include).not.toContain('desktop');
   const main = readFileSync('desktop/main.ts', 'utf8');
