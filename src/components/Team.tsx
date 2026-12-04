@@ -188,13 +188,13 @@ export default function Team() {
                   icon: 'globe',
                   name: 'Your phone, your flow',
                   description:
-                    'This web app adapts to small screens. Native mobile clients, pairing QR and cross-device push need a relay; browser voice is available in chat.',
+                    'Install this web app from a secure phone browser. Owner push subscriptions and the offline reconnect shell are in General settings; real push services are untested. Native clients and pairing QR remain unavailable.',
                 },
                 {
                   icon: 'market',
                   name: 'A little help in your browser',
                   description:
-                    'A browser extension with shared tabs and quick conversations. Coming soon; no extension is installed.',
+                    'Load the original companion from extension/ and pair once from General settings. Managed automatic installation is coming soon; this preview cannot detect whether your browser has it installed.',
                 },
                 {
                   icon: 'pointer',
