@@ -1,3 +1,4 @@
+import { applyAppearance } from './appearance';
 import '@fontsource-variable/inter';
 import { render } from 'solid-js/web';
 import App from './App';
@@ -8,3 +9,9 @@ import './refinements.css';
 import './round4.css';
 import './layout-fixes.css';
 render(() => <App />, document.getElementById('root')!);
+
+if ('serviceWorker' in navigator && import.meta.env.PROD)
+  void navigator.serviceWorker.register('/sw.js');
+
+applyAppearance();
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', applyAppearance);

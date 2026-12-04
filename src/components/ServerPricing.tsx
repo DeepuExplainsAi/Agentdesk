@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { manageDialog } from './UI';
 import { For, createSignal } from 'solid-js';
 import Icon from './Icon';
@@ -12,7 +13,7 @@ export default function ServerPricing(props: { onClose: () => void }) {
       ref={dialog}
       class="server-pricing-page"
       role="dialog"
-      aria-label="Server pricing preview"
+      aria-label={tr('m13a31d79fccc')}
       aria-modal="true"
     >
       <header>
@@ -25,15 +26,16 @@ export default function ServerPricing(props: { onClose: () => void }) {
             )}
           </For>
         </div>
-        <span>Pricing unavailable · Coming soon</span>
+        <span>{tr('m335e09cd289e')}</span>
         <button class="subtle" onClick={props.onClose}>
-          Close preview <Icon name="close" />
+          {tr('m7d8ab368210c')}
+          <Icon name="close" />
         </button>
       </header>
       <div class="pricing-body">
         <section>
-          <h2>Hosted server</h2>
-          <p>Choose where your agents run.</p>
+          <h2>{tr('maa4682c5d8be')}</h2>
+          <p>{tr('m45c06c7bff68')}</p>
           <div class="pricing-choices">
             <For each={['Your computer', 'Starter', 'Standard', 'Pro']}>
               {(name) => (
@@ -63,14 +65,14 @@ export default function ServerPricing(props: { onClose: () => void }) {
               : 'Hosted infrastructure is not connected.'}
           </p>
           <ul>
-            <li>Agents and workspace data</li>
-            <li>No remote service is provisioned</li>
-            <li>No prices or quotas are inferred</li>
+            <li>{tr('m94f700141842')}</li>
+            <li>{tr('m04608d804b4a')}</li>
+            <li>{tr('mf7db8efcf012')}</li>
           </ul>
         </section>
         <section>
-          <h2>License</h2>
-          <p>For personal use or work at a company.</p>
+          <h2>{tr('mc011d6097bfb')}</h2>
+          <p>{tr('m60846afc3ab4')}</p>
           <div class="pricing-choices">
             <For each={['Personal use', 'Starter license', 'Team license']}>
               {(name) => (
@@ -94,44 +96,41 @@ export default function ServerPricing(props: { onClose: () => void }) {
             </For>
           </div>
           <h3>{license()}</h3>
-          <p>This is a layout preview, not a purchase or license grant.</p>
+          <p>{tr('m309d479c6cc9')}</p>
           <ul>
-            <li>No subscriptions are created</li>
-            <li>No payment information is collected</li>
+            <li>{tr('m4d557dcf921b')}</li>
+            <li>{tr('m72a58aea7adf')}</li>
           </ul>
         </section>
       </div>
       <footer>
         <div>
-          <strong>Total unavailable</strong>
-          <small>
-            Coming soon · Hosted servers, license checkout and subscriptions are not connected. No
-            payment will be requested.
-          </small>
+          <strong>{tr('ma7c004fab756')}</strong>
+          <small>{tr('m4e269a9c31bd')}</small>
         </div>
         <div class="pricing-checkout">
           <div class="pricing-billing-fields">
             <label>
-              Billing country
-              <select disabled aria-label="Billing country">
-                <option>Coming soon</option>
+              {tr('m39ea78457092')}
+              <select disabled aria-label={tr('m39ea78457092')}>
+                <option>{tr('m4f7d64017689')}</option>
               </select>
             </label>
             <label>
-              Tax ID (optional)
-              <input disabled aria-label="Tax ID" placeholder="Unavailable" />
+              {tr('m3600affd633c')}
+              <input disabled aria-label={tr('mb39071d6ed2b')} placeholder={tr('mca1844969742')} />
             </label>
           </div>
           <label class="pricing-consent">
             <input type="checkbox" disabled />
-            Purchasing terms and billing services are coming soon.
+            {tr('m74ec76751d20')}
           </label>
           <label class="pricing-consent">
             <input type="checkbox" disabled />
-            No subscription, hosted server or license will be created.
+            {tr('m9bff4ec1139b')}
           </label>
           <button class="primary" disabled>
-            Create a server · Coming soon
+            {tr('md80d014d4bea')}
           </button>
         </div>
       </footer>

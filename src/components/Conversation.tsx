@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { VoiceLoop } from './WebVoice';
 import { AgentDepth, ActivityCards } from './Depth';
 import { identity } from '../api';
@@ -236,7 +237,7 @@ export default function Conversation(props: {
           <Show when={['owner', 'admin'].includes(identity()?.role || '')}>
             <IconButton
               icon="sparkles"
-              label="Workspace tools"
+              label={tr('m98d395c5face')}
               onClick={() => setDepthOpen(true)}
             />
           </Show>
@@ -247,13 +248,13 @@ export default function Conversation(props: {
                 void act('channel.summarize', { id: cid(), clientMessageId: crypto.randomUUID() })
               }
             >
-              Summarize channel
+              {tr('m286b222c35d9')}
             </button>
           </Show>
           <Badge tone={working() ? 'orange' : 'green'}>{working() ? 'Working' : 'Ready'}</Badge>
           <button
             class="model-picker"
-            aria-label="Choose model"
+            aria-label={tr('mf6e05dcfcfa8')}
             onClick={() => {
               setAddMenu(false);
               setModelMenu(!modelMenu());
@@ -265,13 +266,13 @@ export default function Conversation(props: {
           </button>
           <IconButton
             icon="pin"
-            label="Pinned messages"
+            label={tr('m4c0dbc8c95f6')}
             active={pinned()}
             onClick={() => setPinned(!pinned())}
           />
           <IconButton
             icon="search"
-            label="Search messages"
+            label={tr('mddf0602b21a7')}
             active={searching()}
             onClick={() => {
               setSearching(!searching());
@@ -280,31 +281,27 @@ export default function Conversation(props: {
           />
           <IconButton
             icon="panel"
-            label="Open side panel"
+            label={tr('m22ce859a543e')}
             onClick={() => props.onPanel('Launcher')}
           />
         </div>
       </header>
       <Show when={pinned()}>
-        <section class="pinned-popover" role="region" aria-label="Pinned messages">
+        <section class="pinned-popover" role="region" aria-label={tr('m4c0dbc8c95f6')}>
           <header>
-            Pinned messages
-            <IconButton
-              icon="close"
-              label="Close pinned messages"
-              onClick={() => setPinned(false)}
-            />
+            {tr('m4c0dbc8c95f6')}
+            <IconButton icon="close" label={tr('m633d86f4c82e')} onClick={() => setPinned(false)} />
           </header>
           <For
             each={snapshot()?.messages.filter((m) => m.conversationId === cid() && m.pinned)}
             fallback={
               <div class="pins-empty">
                 <Icon name="pin" size="var(--size-20px)" />
-                <strong>No pinned messages</strong>
+                <strong>{tr('mb8bcc721e4b3')}</strong>
                 <p>
-                  Open message actions and
+                  {tr('m3a963ee16379')}
                   <br />
-                  select Pin to keep it here.
+                  {tr('m59645a963238')}
                 </p>
               </div>
             }
@@ -329,7 +326,7 @@ export default function Conversation(props: {
                 </button>
                 <IconButton
                   icon="pin"
-                  label="Unpin saved message"
+                  label={tr('mf264a2a1d9b5')}
                   onClick={() => void act('message.pin', { id: m.id, pinned: false })}
                 />
               </div>
@@ -339,7 +336,7 @@ export default function Conversation(props: {
       </Show>
       <Show when={modelMenu()}>
         <div class="dropdown conversation-model-menu">
-          <nav aria-label="Model providers">
+          <nav aria-label={tr('mfbdc457db218')}>
             <For each={snapshot()?.providers}>
               {(p) => (
                 <button
@@ -364,8 +361,8 @@ export default function Conversation(props: {
                 : 'Not configured · Add credentials locally'}
             </small>
             <input
-              aria-label="Search models"
-              placeholder="Search models"
+              aria-label={tr('m10421935232f')}
+              placeholder={tr('m10421935232f')}
               value={modelSearch()}
               onInput={(e) => setModelSearch(e.currentTarget.value)}
             />
@@ -376,7 +373,7 @@ export default function Conversation(props: {
                     each={p.models.filter((m) =>
                       m.toLowerCase().includes(modelSearch().toLowerCase()),
                     )}
-                    fallback={<p>No models match.</p>}
+                    fallback={<p>{tr('m9fa9b723a907')}</p>}
                   >
                     {(m) => (
                       <button
@@ -408,9 +405,9 @@ export default function Conversation(props: {
                 )}
               </For>
             </div>
-            <footer>Backup models: configure in Command providers & accounts</footer>
+            <footer>{tr('m9a1d3b9ddaaa')}</footer>
             <button class="text-button" onClick={() => setModelMenu(false)}>
-              Close model picker
+              {tr('mecfead68c5db')}
             </button>
           </div>
         </div>
@@ -421,7 +418,7 @@ export default function Conversation(props: {
           onClick={() => props.onAgent(props.agent.id)}
         >
           <Icon name="chat" size="var(--size-12px)" />
-          Main chat
+          {tr('m1a8c511dd27e')}
         </button>
         <For each={snapshot()?.threads.filter((t) => t.agentId === props.agent.id && !t.archived)}>
           {(t) => (
@@ -436,7 +433,7 @@ export default function Conversation(props: {
         </For>
         <IconButton
           icon="plus"
-          label="New thread"
+          label={tr('m73d023a30e4e')}
           onClick={async () => {
             const t = await act('thread.create', { agentId: props.agent.id, name: 'New thread' });
             if (t) props.onPanel('thread:' + t.id);
@@ -448,15 +445,18 @@ export default function Conversation(props: {
           <Icon name="search" size="var(--size-15px)" />
           <input
             autofocus
-            placeholder="Search messages"
-            aria-label="Search messages"
+            placeholder={tr('mddf0602b21a7')}
+            aria-label={tr('mddf0602b21a7')}
             value={query()}
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
-          <small>{messages().length} matches</small>
+          <small>
+            {messages().length}
+            {tr('ma54084383e3c')}
+          </small>
           <IconButton
             icon="close"
-            label="Close message search"
+            label={tr('mb4a727bc9358')}
             onClick={() => {
               setSearching(false);
               setQuery('');
@@ -547,7 +547,7 @@ export default function Conversation(props: {
                     </strong>
                     <time>{time(m.createdAt)}</time>
                     <Show when={m.role === 'assistant' && m.provider === 'demo'}>
-                      <span class="demo-label">DEMO</span>
+                      <span class="demo-label">{tr('m4ff006ca6b88')}</span>
                     </Show>
                     {m.pinned && <Icon name="pin" size="var(--size-10px)" />}
                   </div>
@@ -571,12 +571,10 @@ export default function Conversation(props: {
                       <span class="stream-cursor" />
                     </Show>
                     <Show when={m.status === 'stopped'}>
-                      <small class="stopped-label">Response stopped</small>
+                      <small class="stopped-label">{tr('m349182551dbb')}</small>
                     </Show>
                     <Show when={m.status === 'error'}>
-                      <small class="stopped-label">
-                        Provider error · Retry after checking provider settings
-                      </small>
+                      <small class="stopped-label">{tr('maeeb3d7e9216')}</small>
                       <Show when={m.deliveryId}>
                         <button
                           class="subtle small"
@@ -587,7 +585,7 @@ export default function Conversation(props: {
                             })
                           }
                         >
-                          Retry failed turn
+                          {tr('mdaadf19bf3f5')}
                         </button>
                       </Show>
                     </Show>
@@ -598,16 +596,19 @@ export default function Conversation(props: {
                             <Icon name="file" size="var(--size-20px)" />
                           </span>
                           <span class="attachment-name">{a.name}</span>
-                          <small>{Math.ceil(a.size / 1024)} KB</small>
+                          <small>
+                            {Math.ceil(a.size / 1024)}
+                            {tr('m59281a6b2935')}
+                          </small>
                         </a>
                       )}
                     </For>
                   </div>
                   <Show when={m.deliveryId}>
                     <details class="delivery-trace">
-                      <summary aria-label="Run details" role="button">
+                      <summary aria-label={tr('m7bbc36905270')} role="button">
                         <Icon name="sliders" size="var(--size-12px)" />
-                        Run details ·{' '}
+                        {tr('m95d4bc6a944f')}{' '}
                         {snapshot()?.deliveries.find((d) => d.id === m.deliveryId)?.status ||
                           m.status}
                       </summary>
@@ -617,7 +618,8 @@ export default function Conversation(props: {
                             <>
                               <span>
                                 <Icon name="clock" size="var(--size-12px)" />
-                                Queued {time(d.createdAt)}
+                                {tr('m661ff40a07e0')}
+                                {time(d.createdAt)}
                               </span>
                               <span>
                                 <Icon name="sparkles" size="var(--size-12px)" />
@@ -643,20 +645,20 @@ export default function Conversation(props: {
                             </>
                           )}
                         </For>
-                        <small>
-                          Reported command-provider tool events and live plans appear above the
-                          composer. No implicit tool execution is inferred.
-                        </small>
+                        <small>{tr('m2e73b3d2c284')}</small>
                       </div>
                     </details>
                   </Show>
                   <Show when={m.reaction}>
-                    <span class="badge">Workspace reaction · {m.reaction}</span>
+                    <span class="badge">
+                      {tr('m05fd47a0fc70')}
+                      {m.reaction}
+                    </span>
                   </Show>
                   <div class="message-actions">
                     <IconButton
                       icon="more"
-                      label="More message actions"
+                      label={tr('md1a0bd0f922c')}
                       onClick={() => setMessageMenu(messageMenu() === m.id ? '' : m.id)}
                     />
                     <Show when={messageMenu() === m.id}>
@@ -669,7 +671,7 @@ export default function Conversation(props: {
                           }}
                         >
                           <Icon name="back" size="var(--size-15px)" />
-                          Reply
+                          {tr('mc253f451bdd5')}
                         </button>
                         <button
                           onClick={() => {
@@ -678,7 +680,7 @@ export default function Conversation(props: {
                           }}
                         >
                           <Icon name="copy" size="var(--size-15px)" />
-                          Copy message
+                          {tr('m457efe538b25')}
                         </button>
                         <button
                           onClick={() => {
@@ -687,7 +689,7 @@ export default function Conversation(props: {
                             setMessageMenu('');
                           }}
                         >
-                          Read aloud · Browser speech
+                          {tr('m479c182a4ff4')}
                         </button>
                         <button
                           onClick={() => {
@@ -696,7 +698,7 @@ export default function Conversation(props: {
                             setMessageMenu('');
                           }}
                         >
-                          Stop browser speech
+                          {tr('m021f69c1c7d4')}
                         </button>
                         <For
                           each={
@@ -718,7 +720,8 @@ export default function Conversation(props: {
                               }}
                             >
                               {m.reaction === reaction ? 'Remove ' : ''}
-                              {label} reaction
+                              {label}
+                              {tr('m511639a4a9a2')}
                             </button>
                           )}
                         </For>
@@ -738,14 +741,18 @@ export default function Conversation(props: {
                           }}
                         >
                           <Icon name="read" size="var(--size-15px)" />
-                          Mark unread
+                          {tr('m54b4e3f28dc5')}
                         </button>
                       </div>
                     </Show>
-                    <IconButton icon="copy" label="Copy message" onClick={() => copy(m.text)} />
+                    <IconButton
+                      icon="copy"
+                      label={tr('m457efe538b25')}
+                      onClick={() => copy(m.text)}
+                    />
                     <IconButton
                       icon="back"
-                      label="Reply to message"
+                      label={tr('m11dab6274664')}
                       onClick={() => {
                         setReply(m);
                         input.focus();
@@ -759,7 +766,7 @@ export default function Conversation(props: {
                     />
                     <IconButton
                       icon="branch"
-                      label="Branch from here"
+                      label={tr('m35ed2154bc85')}
                       onClick={async () => {
                         const t = await act('thread.create', {
                           agentId: props.agent.id,
@@ -785,7 +792,8 @@ export default function Conversation(props: {
             <span />
             <span />
             <span />
-            {props.agent.name} is thinking it through…
+            {props.agent.name}
+            {tr('mf23ee9ded252')}
           </div>
         </Show>
       </div>
@@ -806,20 +814,21 @@ export default function Conversation(props: {
       <div class="composer-area">
         <ActivityCards agentId={props.agent.id} conversationId={cid()} />
         <small>
-          Context estimate:{' '}
+          {tr('m4e153bd3614a')}{' '}
           {Math.ceil(
             (snapshot()
               ?.messages.filter((m) => m.conversationId === cid() && !m.deletedAt)
               .reduce((n, m) => n + m.text.length, 0) || 0) / 4,
           )}{' '}
-          / {props.agent.contextWindow || 16000} approximate tokens · history only, extractive
-          compaction at 75%
+          / {props.agent.contextWindow || 16000}
+          {tr('mc31b82337f51')}
         </small>
         <Show when={exchanges().length}>
           <section class="agent-exchanges">
             <button onClick={() => setExchangeOpen(!exchangeOpen())}>
               <Icon name="chat" size="var(--size-15px)" />
-              {exchanges().length} {exchanges().length === 1 ? 'message' : 'messages'} with agents
+              {exchanges().length} {exchanges().length === 1 ? 'message' : 'messages'}
+              {tr('mb30a0e2ee04f')}
               <Icon name="down" size="var(--size-14px)" />
             </button>
             <Show when={exchangeOpen()}>
@@ -846,7 +855,9 @@ export default function Conversation(props: {
           <div class="queue-list">
             <div class="queue-title">
               <Icon name="clock" size="var(--size-12px)" />
-              {queue().length} queued <span>Delivered in order</span>
+              {queue().length}
+              {tr('md36be6494248')}
+              <span>{tr('me43ee1dcf13b')}</span>
             </div>
             <For each={queue()}>
               {(d, i) => (
@@ -859,7 +870,7 @@ export default function Conversation(props: {
                         <p>{d.text}</p>
                         <IconButton
                           icon="up"
-                          label="Move queued message up"
+                          label={tr('m313af4d45746')}
                           disabled={i() === 0}
                           onClick={() =>
                             void act('queue.update', {
@@ -870,19 +881,19 @@ export default function Conversation(props: {
                         />
                         <IconButton
                           icon="edit"
-                          label="Edit queued message"
+                          label={tr('m250ac6f7d30f')}
                           onClick={() => void editQueue(d.id, d.text)}
                         />
                         <IconButton
                           icon="trash"
-                          label="Remove queued message"
+                          label={tr('m1c99e5283577')}
                           onClick={() => void act('queue.delete', { id: d.id })}
                         />
                       </>
                     }
                   >
                     <input
-                      aria-label="Edit queued message"
+                      aria-label={tr('m250ac6f7d30f')}
                       value={editText()}
                       onInput={(e) => setEditText(e.currentTarget.value)}
                     />
@@ -893,11 +904,11 @@ export default function Conversation(props: {
                         setEditing('');
                       }}
                     >
-                      Save
+                      {tr('m1509f561f241')}
                     </button>
                     <IconButton
                       icon="close"
-                      label="Cancel edit"
+                      label={tr('m6fa271453f8a')}
                       onClick={async () => {
                         await act('queue.update', { id: d.id, hold: false });
                         setEditing('');
@@ -913,16 +924,21 @@ export default function Conversation(props: {
           <div class="reply-banner">
             <Icon name="back" size="var(--size-13px)" />
             <span>
-              Replying to {reply()!.role === 'user' ? 'your message' : props.agent.name}
+              {tr('m2e89f01dcbda')}
+              {reply()!.role === 'user' ? 'your message' : props.agent.name}
               <small>{reply()!.text.slice(0, 90)}</small>
             </span>
-            <IconButton icon="close" label="Cancel reply" onClick={() => setReply(undefined)} />
+            <IconButton
+              icon="close"
+              label={tr('m2355f7315019')}
+              onClick={() => setReply(undefined)}
+            />
           </div>
         </Show>
         <Show when={props.agent.status === 'error'}>
           <div class="notice error">
             <Icon name="circle" size="var(--size-14px)" />
-            The last turn could not finish. Check your provider settings and try again.
+            {tr('m57d960736983')}
           </div>
         </Show>
         <form class="composer" onSubmit={send}>
@@ -970,7 +986,7 @@ export default function Conversation(props: {
           />
           <Show when={mention()}>
             <div class="dropdown mention-menu">
-              <span class="menu-label">Mention a teammate</span>
+              <span class="menu-label">{tr('m031895807a17')}</span>
               <For each={snapshot()?.agents.filter((a) => a.id !== props.agent.id)}>
                 {(a) => (
                   <button
@@ -984,7 +1000,7 @@ export default function Conversation(props: {
                     <Avatar hue={a.hue} shape={a.shape} size="var(--size-22px)" />
                     <strong>{a.name}</strong>
                     <span>{a.title}</span>
-                    <Badge>Agent</Badge>
+                    <Badge>{tr('m11b39c93777e')}</Badge>
                   </button>
                 )}
               </For>
@@ -1011,7 +1027,7 @@ export default function Conversation(props: {
                 }
               }}
             >
-              Steer next turn
+              {tr('m1dbe004fd50b')}
             </button>
           </Show>
           <div class="composer-controls">
@@ -1019,7 +1035,7 @@ export default function Conversation(props: {
               <div class="composer-add">
                 <IconButton
                   icon="plus"
-                  label="Add to prompt"
+                  label={tr('mfdf1ca9c96f6')}
                   onClick={() => {
                     setModelMenu(false);
                     setAddMenu(!addMenu());
@@ -1035,7 +1051,7 @@ export default function Conversation(props: {
                       }}
                     >
                       <Icon name="file" size="var(--size-14px)" />
-                      Attach files
+                      {tr('me697cc1e45af')}
                     </button>
                     <button
                       type="button"
@@ -1045,7 +1061,7 @@ export default function Conversation(props: {
                       }}
                     >
                       <Icon name="sparkles" size="var(--size-14px)" />
-                      Use a skill
+                      {tr('mb3f9d2207f23')}
                     </button>
                     <button
                       type="button"
@@ -1056,7 +1072,7 @@ export default function Conversation(props: {
                       }}
                     >
                       <Icon name="globe" size="var(--size-14px)" />
-                      Teach a task
+                      {tr('m2ff0fbbee287')}
                     </button>
                     <button
                       type="button"
@@ -1066,7 +1082,7 @@ export default function Conversation(props: {
                       }}
                     >
                       <Icon name="help" size="var(--size-14px)" />
-                      Side question
+                      {tr('ma3e6d8ef0dc8')}
                     </button>
                     <button
                       type="button"
@@ -1076,14 +1092,14 @@ export default function Conversation(props: {
                       }}
                     >
                       <Icon name="mic" size="var(--size-14px)" />
-                      Browser voice conversation
+                      {tr('m69d796c86eee')}
                     </button>
                   </div>
                 </Show>
               </div>
               <IconButton
                 icon="hash"
-                label="Mention a teammate"
+                label={tr('m031895807a17')}
                 onClick={() => {
                   setDraft((v) => v + '@');
                   setMention(true);
@@ -1094,11 +1110,7 @@ export default function Conversation(props: {
               </span>
             </div>
             <div class="composer-right">
-              <IconButton
-                icon="mic"
-                label="Create prompt with voice (browser-based)"
-                onClick={dictate}
-              />
+              <IconButton icon="mic" label={tr('md9847d29cc12')} onClick={dictate} />
               <Show
                 when={working()}
                 fallback={
@@ -1120,7 +1132,7 @@ export default function Conversation(props: {
               >
                 <IconButton
                   icon="stop"
-                  label="Stop agent"
+                  label={tr('ma8b750b1f323')}
                   class="stop-button"
                   onClick={() =>
                     void act('agent.interrupt', { id: props.agent.id, conversationId: cid() })
@@ -1129,7 +1141,7 @@ export default function Conversation(props: {
                 <button
                   class="send-button"
                   type="submit"
-                  aria-label="Queue message"
+                  aria-label={tr('m891d4ef2928c')}
                   disabled={!draft().trim() || sending()}
                 >
                   <Icon name="up" size="var(--size-18px)" />
@@ -1153,8 +1165,9 @@ export default function Conversation(props: {
               : 'Runs on this computer'}
           </span>
           <span>
-            {snapshot()?.settings.sendShortcut === 'mod-enter' ? '⌘/Ctrl + Enter' : 'Enter'} to send{' '}
-            <span class="caption-dot">·</span> Shift + Enter for a new line
+            {snapshot()?.settings.sendShortcut === 'mod-enter' ? '⌘/Ctrl + Enter' : 'Enter'}
+            {tr('m1044b2d7aa48')} <span class="caption-dot">·</span>
+            {tr('m5e4b35c48f13')}
           </span>
         </div>
       </div>

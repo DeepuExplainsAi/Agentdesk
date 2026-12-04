@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createSignal, For, Show } from 'solid-js';
 import { act, snapshot, notify } from '../api';
 import { Modal, Field, Empty, IconButton, Badge } from './UI';
@@ -12,7 +13,7 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
   const [busy, setBusy] = createSignal(false);
   return (
     <Modal
-      title="New channel"
+      title={tr('mce76c3421007')}
 
       onClose={props.onClose}
     >
@@ -33,29 +34,29 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
           }
         }}
       >
-        <Field label="Channel name">
+        <Field label={tr('m2fe4a2e8225a')}>
           <input
             required
             maxlength={80}
-            placeholder="Ex: Project Falcon"
+            placeholder={tr('m8dd5e9c55675')}
             value={name()}
             onInput={(e) => setName(e.currentTarget.value)}
           />
         </Field>
-        <Field label="Purpose">
+        <Field label={tr('md4e8830a71c7')}>
           <textarea
-            placeholder="What are we working toward?"
+            placeholder={tr('mb7a18bbab88d')}
             rows={2}
             value={purpose()}
             onInput={(e) => setPurpose(e.currentTarget.value)}
           />
         </Field>
-        <Field label="Add agents">
+        <Field label={tr('mb66ec4b22709')}>
           <label class="page-search">
             <Icon name="search" size="var(--size-16px)" />
             <input
-              aria-label="Search channel agents"
-              placeholder="Search agents"
+              aria-label={tr('m0b5cb29a2ecf')}
+              placeholder={tr('m212fd04a1d20')}
               value={query()}
               onInput={(e) => setQuery(e.currentTarget.value)}
             />
@@ -90,11 +91,11 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
           </div>
         </Field>
         <Field
-          label="Lead agent"
+          label={tr('m65a9d04e0448')}
           hint="The lead answers unless you @mention another channel member."
         >
           <select required value={lead()} onChange={(e) => setLead(e.currentTarget.value)}>
-            <option value="">Choose a lead</option>
+            <option value="">{tr('m3f33ced7a712')}</option>
             <For each={snapshot()?.agents.filter((a) => ids().includes(a.id))}>
               {(a) => <option value={a.id}>{a.name}</option>}
             </For>
@@ -102,10 +103,10 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
         </Field>
         <footer class="modal-footer">
           <button type="button" class="subtle" onClick={props.onClose}>
-            Cancel
+            {tr('m19766ed6ccb2')}
           </button>
           <button class="primary" disabled={busy() || !ids().length || !lead()}>
-            Create channel
+            {tr('mf0f88317a422')}
             <Icon name="hash" size="var(--size-14px)" />
           </button>
         </footer>
@@ -128,19 +129,23 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
     <div class="page-content threads-page">
       <div class="page-heading">
         <div>
-          <div class="eyebrow">FOLLOW A DIFFERENT THREAD</div>
+          <div class="eyebrow">{tr('mde9391dcb9b5')}</div>
           <h1>
-            <span class="thread-muted-heading">Hand off the work.</span>
+            <span class="thread-muted-heading">{tr('mcde3f4aa1211')}</span>
             <br />
-            Come back to an <span>answer.</span>
+            {tr('mabee3ed1dca5')}
+            <span>{tr('mb277a40b9964')}</span>
           </h1>
           <p>
-            Your agents work in threads side by side.
+            {tr('m5ceee2f82183')}
             <br />
-            Each answer waits here for you.
+            {tr('mb4f837e6884f')}
           </p>
         </div>
-        <Badge>{threads().length} threads</Badge>
+        <Badge>
+          {threads().length}
+          {tr('m4cc500db62ed')}
+        </Badge>
       </div>
       <form
         class="thread-task"
@@ -170,20 +175,23 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
         }}
       >
         <select
-          aria-label="Thread agent"
+          aria-label={tr('mea2d6eda661e')}
           value={assignee()}
           onChange={(e) => setAssignee(e.currentTarget.value)}
         >
           <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
         </select>
         <input
-          aria-label="Thread task"
-          placeholder="What do you want done?"
+          aria-label={tr('md776c8c048a7')}
+          placeholder={tr('m1fc2c9053861')}
           required
           value={task()}
           onInput={(e) => setTask(e.currentTarget.value)}
         />
-        <button disabled={!task().trim() || !assignee() || sending()} aria-label="Start thread">
+        <button
+          disabled={!task().trim() || !assignee() || sending()}
+          aria-label={tr('m71984a2e5a3a')}
+        >
           <Icon name="up" size="var(--size-18px)" />
         </button>
       </form>
@@ -191,17 +199,17 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
         <label class="page-search">
           <Icon name="search" size="var(--size-15px)" />
           <input
-            placeholder="Search threads"
+            placeholder={tr('m560d3e826c41')}
             value={query()}
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
         </label>
         <div class="segment">
           <button classList={{ active: !archived() }} onClick={() => setArchived(false)}>
-            Active
+            {tr('m92340695899b')}
           </button>
           <button classList={{ active: archived() }} onClick={() => setArchived(true)}>
-            Archived
+            {tr('mbdb86505f806')}
           </button>
         </div>
       </div>
@@ -210,7 +218,7 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
         fallback={
           <Empty
             icon="branch"
-            title="Follow your curiosity"
+            title={tr('m67b293f225e4')}
             description="Start a new thread from any agent’s conversation. It gets its own history and queue."
           />
         }
@@ -260,7 +268,7 @@ function Rename(props: { id: string; onClose: () => void }) {
     snapshot()?.threads.find((t) => t.id === props.id)?.name || '',
   );
   return (
-    <Modal title="Rename thread" onClose={props.onClose}>
+    <Modal title={tr('m6930c8d1fc4f')} onClose={props.onClose}>
       <form
         onSubmit={async (e) => {
           e.preventDefault();
@@ -268,11 +276,11 @@ function Rename(props: { id: string; onClose: () => void }) {
           if (r) props.onClose();
         }}
       >
-        <Field label="Thread name">
+        <Field label={tr('m2c22ec3eab92')}>
           <input required value={value()} onInput={(e) => setValue(e.currentTarget.value)} />
         </Field>
         <footer class="modal-footer">
-          <button class="primary">Save</button>
+          <button class="primary">{tr('m1509f561f241')}</button>
         </footer>
       </form>
     </Modal>

@@ -31,7 +31,8 @@ it('encrypts and authenticates secrets without including them in snapshots', () 
   expect(s.get('test')).toBe('very-secret-value');
   expect(JSON.stringify(c.store.all('secrets'))).not.toContain('very-secret-value');
   expect(JSON.stringify(c.snapshot())).not.toContain('very-secret-value');
-  expect(statSync(join(dir, 'secret-storage.key')).mode & 0o777).toBe(0o600);
+  if (process.platform !== 'win32')
+    expect(statSync(join(dir, 'secret-storage.key')).mode & 0o777).toBe(0o600);
   const row = c.store.get<any>('secrets', 'test');
   c.store.put('secrets', { ...row, id: 'other' });
   expect(() => s.get('other')).toThrow();

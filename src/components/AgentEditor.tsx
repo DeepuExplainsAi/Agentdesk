@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createSignal, createEffect, on, onCleanup, For, Show } from 'solid-js';
 import type { Agent } from '../../shared/types';
 import { act, snapshot, notify } from '../api';
@@ -149,7 +150,7 @@ export default function AgentEditor(props: {
             </For>
           </div>
         </Show>
-        <Field label="Name">
+        <Field label={tr('mdcd1d5223f73')}>
           <input
             required
             maxlength={80}
@@ -158,7 +159,7 @@ export default function AgentEditor(props: {
           />
         </Field>
         <Show when={editing}>
-          <Field label="Title">
+          <Field label={tr('m7e8cd2056da7')}>
             <input
               maxlength={200}
               value={title()}
@@ -170,18 +171,18 @@ export default function AgentEditor(props: {
           <textarea
             rows={2}
             maxlength={32000}
-            placeholder="Plan trips, compare options, or help with everyday work."
+            placeholder={tr('md35cbe64dfd1')}
             value={instructions()}
             onInput={(e) => setInstructions(e.currentTarget.value)}
           />
         </Field>
         <Show when={editing}>
-          <h3 class="editor-group-label">Brain</h3>
+          <h3 class="editor-group-label">{tr('m7e4d5c460c04')}</h3>
         </Show>
         <label class="editor-model">
-          <span>Model</span>
+          <span>{tr('m5e2c614c23f0')}</span>
           <select
-            aria-label="Model"
+            aria-label={tr('m5e2c614c23f0')}
             value={selection()}
             onChange={(e) => setSelection(e.currentTarget.value)}
           >
@@ -257,7 +258,7 @@ export default function AgentEditor(props: {
           </footer>
         </Show>
         <Show when={editing}>
-          <h3 class="editor-group-label">Knows</h3>
+          <h3 class="editor-group-label">{tr('m949711f21744')}</h3>
           <For
             each={[
               'Instructions',
@@ -314,7 +315,7 @@ export default function AgentEditor(props: {
       </form>
       <Show when={!editing}>
         <div class="agent-suggestions">
-          <span>Suggestions</span>
+          <span>{tr('m16c1d601fc66')}</span>
           <div>
             <For
               each={

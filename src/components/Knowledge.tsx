@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { FileLibrary } from './WebFeatures';
 import { McpSettings } from './Integrations';
 import { createSignal, createMemo, For, Show } from 'solid-js';
@@ -21,9 +22,9 @@ export function Memories() {
     <div class="page-content">
       <div class="page-heading">
         <div>
-          <div class="eyebrow">THE LITTLE THINGS THAT MATTER</div>
-          <h1>A team that remembers.</h1>
-          <p>Your preferences, your context, your way of doing things. Never start from zero.</p>
+          <div class="eyebrow">{tr('m190488832ddb')}</div>
+          <h1>{tr('m12c1b7ec800f')}</h1>
+          <p>{tr('mfcd47b18b7a3')}</p>
         </div>
         <button
           class="primary"
@@ -32,7 +33,7 @@ export function Memories() {
           }
         >
           <Icon name="plus" size="var(--size-14px)" />
-          Add memory
+          {tr('ma1d1a4171a64')}
         </button>
       </div>
       <div class="knowledge-banner">
@@ -40,29 +41,27 @@ export function Memories() {
           ✧<span>✦</span>
         </div>
         <div>
-          <h3>A little context goes a long way.</h3>
-          <p>
-            Save the things you want your teammates to know. Choose what they always keep in mind.
-          </p>
+          <h3>{tr('m8dab009957a0')}</h3>
+          <p>{tr('m17ef20aaea6d')}</p>
         </div>
-        <Badge>ON THIS COMPUTER</Badge>
+        <Badge>{tr('mcdef35b51f24')}</Badge>
       </div>
       <div class="list-toolbar">
         <label class="page-search">
           <Icon name="search" size="var(--size-15px)" />
           <input
-            placeholder="Search memories"
+            placeholder={tr('m65b0f802f7f4')}
             value={query()}
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
         </label>
         <select
           class="filter-select"
-          aria-label="Filter memories by agent"
+          aria-label={tr('m577da8c2f1d1')}
           value={agent()}
           onChange={(e) => setAgent(e.currentTarget.value)}
         >
-          <option value="">All agents</option>
+          <option value="">{tr('m54c32d3e2cfa')}</option>
           <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
         </select>
       </div>
@@ -71,7 +70,7 @@ export function Memories() {
         fallback={
           <Empty
             icon="sparkles"
-            title="Good to know. Easy to remember."
+            title={tr('ma03af5c5b5f8')}
             description="Add a useful detail about your work, your preferences, or the people you work with."
           />
         }
@@ -81,7 +80,10 @@ export function Memories() {
             <Show when={memories().some((m) => m.always === always)}>
               <div class="section-heading space">
                 <h2>{always ? 'Always used' : 'Used when relevant'}</h2>
-                <Badge>{memories().filter((m) => m.always === always).length} memories</Badge>
+                <Badge>
+                  {memories().filter((m) => m.always === always).length}
+                  {tr('m75c374cb4cf3')}
+                </Badge>
               </div>
               <div class="memory-grid">
                 <For each={memories().filter((m) => m.always === always)}>
@@ -94,12 +96,12 @@ export function Memories() {
                           <div>
                             <IconButton
                               icon="edit"
-                              label="Edit memory"
+                              label={tr('mb38b78726a70')}
                               onClick={() => setEditor(m)}
                             />
                             <IconButton
                               icon="trash"
-                              label="Delete memory"
+                              label={tr('m3aba54142158')}
                               onClick={async () => {
                                 if (await act('memory.delete', { id: m.id })) setDeleted(m);
                               }}
@@ -110,7 +112,7 @@ export function Memories() {
                         <footer>
                           <Avatar hue={a()?.hue} shape={a()?.shape} size="var(--size-21px)" />
                           <span>{a()?.name}</span>
-                          <small>Added manually</small>
+                          <small>{tr('m9933eac95a40')}</small>
                         </footer>
                       </article>
                     );
@@ -126,13 +128,13 @@ export function Memories() {
             style={{ 'margin-top': 'var(--size-25px)' }}
             onClick={() => setClear(true)}
           >
-            Clear all memories for this agent
+            {tr('m7a337c336743')}
           </button>
         </Show>
       </Show>
       <Show when={deleted()}>
         <div class="inline-undo">
-          <span>Memory deleted.</span>
+          <span>{tr('mf31dc0172d69')}</span>
           <button
             onClick={async () => {
               const m = deleted()!;
@@ -140,9 +142,13 @@ export function Memories() {
               setDeleted(undefined);
             }}
           >
-            Undo
+            {tr('ma8283ade3185')}
           </button>
-          <IconButton icon="close" label="Dismiss undo" onClick={() => setDeleted(undefined)} />
+          <IconButton
+            icon="close"
+            label={tr('ma1ca2ee4cc57')}
+            onClick={() => setDeleted(undefined)}
+          />
         </div>
       </Show>
       <Show when={editor() !== undefined}>
@@ -150,13 +156,13 @@ export function Memories() {
       </Show>
       <Show when={clear()}>
         <Modal
-          title="Clear these memories?"
+          title={tr('m5bc9a1c73afc')}
           description="This removes every memory for the selected agent. Other agents are not affected."
           onClose={() => setClear(false)}
         >
           <footer class="modal-footer">
             <button class="subtle" onClick={() => setClear(false)}>
-              Keep memories
+              {tr('ma5f8f68b3a52')}
             </button>
             <button
               class="danger-button"
@@ -165,7 +171,7 @@ export function Memories() {
                 setClear(false);
               }}
             >
-              Clear memories
+              {tr('m1d10687d75cb')}
             </button>
           </footer>
         </Modal>
@@ -200,12 +206,12 @@ function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
             props.onClose();
         }}
       >
-        <Field label="Remember this">
+        <Field label={tr('m11cbee289fca')}>
           <textarea
             required
             maxlength={4000}
             rows={4}
-            placeholder="e.g. I prefer concise answers with a clear next step."
+            placeholder={tr('m6dacc837ea2a')}
             value={text()}
             onInput={(e) => setText(e.currentTarget.value)}
           />
@@ -216,30 +222,28 @@ function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
             checked={relevant()}
             onChange={(e) => setRelevant(e.currentTarget.checked)}
           />
-          Automatic relevance retrieval
+          {tr('m4a48b075595c')}
         </label>
-        <Field label="For this teammate">
+        <Field label={tr('mc3a2b3815b3b')}>
           <select disabled={!!m} value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
           </select>
         </Field>
         <div class="setting-row">
           <span>
-            <strong>Use in every chat</strong>
-            <small>Always included in connected model context.</small>
+            <strong>{tr('m8109316d38eb')}</strong>
+            <small>{tr('m6b41f41ce2b7')}</small>
           </span>
-          <Toggle label="Use in every chat" value={always()} onChange={setAlways} />
+          <Toggle label={tr('m8109316d38eb')} value={always()} onChange={setAlways} />
         </div>
         <Show when={!always()}>
-          <div class="notice">
-            Saved for reference. Relevant memories are retrieved automatically when enabled.
-          </div>
+          <div class="notice">{tr('mb8ceb9bdef3d')}</div>
         </Show>
         <footer class="modal-footer">
           <button class="subtle" type="button" onClick={props.onClose}>
-            Cancel
+            {tr('m19766ed6ccb2')}
           </button>
-          <button class="primary">Save memory</button>
+          <button class="primary">{tr('m26ddf55db784')}</button>
         </footer>
       </form>
     </Modal>
@@ -258,19 +262,19 @@ export function Library() {
     ) || [];
   return (
     <div class="library-workspace">
-      <nav class="library-nav" aria-label="Library sections">
+      <nav class="library-nav" aria-label={tr('m47f7820e385a')}>
         <label class="page-search">
           <Icon name="search" size="var(--size-14px)" />
           <input
-            aria-label="Search library"
-            placeholder="Search library"
+            aria-label={tr('m21a933ab0f78')}
+            placeholder={tr('m21a933ab0f78')}
             value={query()}
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
         </label>
         <button classList={{ active: tab() === 'Files' }} onClick={() => setTab('Files')}>
           <Icon name="folder" size="var(--size-14px)" />
-          All files
+          {tr('m866956901fd1')}
         </button>
         <button
           aria-pressed={recent()}
@@ -280,7 +284,7 @@ export function Library() {
           }}
         >
           <Icon name="clock" size="var(--size-14px)" />
-          Recent
+          {tr('m690dbe9dc099')}
         </button>
         <button
           aria-pressed={!!folderFilter()}
@@ -290,18 +294,18 @@ export function Library() {
           }}
         >
           <Icon name="folder" size="var(--size-14px)" />
-          Not in a folder
+          {tr('m4c7c48eae8fc')}
         </button>
-        <h3>Libraries</h3>
+        <h3>{tr('m62ef6fd92ee1')}</h3>
         <button aria-pressed={tab() === 'Skills'} onClick={() => setTab('Skills')}>
           <Icon name="sparkles" size="var(--size-14px)" />
-          Skills
+          {tr('m66d0f523a379')}
         </button>
         <button aria-pressed={tab() === 'MCP servers'} onClick={() => setTab('MCP servers')}>
           <Icon name="link" size="var(--size-14px)" />
-          MCP servers
+          {tr('m22a7559f09bf')}
         </button>
-        <h3>Agents</h3>
+        <h3>{tr('m279b44d2ab4b')}</h3>
         <For each={snapshot()?.agents}>
           {(a) => (
             <button
@@ -321,17 +325,17 @@ export function Library() {
       <div class="page-content library-content" data-tab={tab()}>
         <div class="page-heading">
           <div>
-            <div class="eyebrow">A LITTLE KNOW-HOW GOES A LONG WAY</div>
+            <div class="eyebrow">{tr('m98d5ae5f8276')}</div>
             <h1>{tab() === 'Files' ? 'All files' : tab()}</h1>
           </div>
           <Show when={tab() === 'Skills'}>
             <div>
               <label class="subtle">
-                Import skill ZIP
+                {tr('mb17ae6dd4624')}
                 <input
                   type="file"
                   accept=".zip"
-                  aria-label="Import skill ZIP"
+                  aria-label={tr('mb17ae6dd4624')}
                   onChange={async (e) => {
                     const field = e.currentTarget;
                     const file = field.files?.[0];
@@ -358,7 +362,7 @@ export function Library() {
               </label>
               <button class="primary" onClick={() => setEditor(null)}>
                 <Icon name="plus" size="var(--size-14px)" />
-                Create skill
+                {tr('m1a9030082a20')}
               </button>
             </div>
           </Show>
@@ -376,7 +380,7 @@ export function Library() {
           <label class="page-search">
             <Icon name="search" size="var(--size-14px)" />
             <input
-              placeholder="Search your library"
+              placeholder={tr('m9d62624ed457')}
               value={query()}
               onInput={(e) => setQuery(e.currentTarget.value)}
             />
@@ -388,11 +392,11 @@ export function Library() {
             fallback={
               <Empty
                 icon="library"
-                title="A little expertise, on hand."
+                title={tr('mac13057f59bc')}
                 description="Create a reusable skill and share it with your agents. Each revision stays safely in your local library."
               >
                 <button class="subtle" onClick={() => setEditor(null)}>
-                  Create your first skill
+                  {tr('mf2afd82beefb')}
                   <Icon name="plus" size="var(--size-14px)" />
                 </button>
               </Empty>
@@ -406,7 +410,10 @@ export function Library() {
                       <span class="list-icon">
                         <Icon name="file" size="var(--size-19px)" />
                       </span>
-                      <Badge>LOCAL · v{s.revision}</Badge>
+                      <Badge>
+                        {tr('m667e648345e3')}
+                        {s.revision}
+                      </Badge>
                       <Toggle
                         label={`Enable ${s.name}`}
                         value={s.enabled}
@@ -417,7 +424,9 @@ export function Library() {
                     <p>{s.description}</p>
                     <footer>
                       <span>
-                        {s.agentIds.length} agent{s.agentIds.length === 1 ? '' : 's'}
+                        {s.agentIds.length}
+                        {tr('md4f0bc5a29de')}
+                        {s.agentIds.length === 1 ? '' : 's'}
                       </span>
                       <button
                         onClick={async () => {
@@ -432,10 +441,10 @@ export function Library() {
                           }
                         }}
                       >
-                        Export ZIP
+                        {tr('me4fd2629b1f0')}
                       </button>
                       <button onClick={() => setEditor(s)}>
-                        Edit skill
+                        {tr('m20da5974bcee')}
                         <Icon name="arrow" size="var(--size-12px)" />
                       </button>
                     </footer>
@@ -490,35 +499,35 @@ function SkillForm(props: { skill?: Skill; onClose: () => void }) {
             props.onClose();
         }}
       >
-        <Field label="Skill name" hint="Lowercase words joined by hyphens.">
+        <Field label={tr('m0fbb6f49b868')} hint="Lowercase words joined by hyphens.">
           <input
             required
             pattern="[a-z0-9]+(-[a-z0-9]+)*"
             value={name()}
             onInput={(e) => setName(e.currentTarget.value)}
-            placeholder="e.g. thoughtful-code-review"
+            placeholder={tr('md1e7f167e624')}
           />
         </Field>
-        <Field label="Description">
+        <Field label={tr('m526e0087cc3f')}>
           <input
             required
             maxlength={1024}
             value={description()}
             onInput={(e) => setDescription(e.currentTarget.value)}
-            placeholder="When should this skill be used?"
+            placeholder={tr('md7a53c896039')}
           />
         </Field>
-        <Field label="Instructions (Markdown)">
+        <Field label={tr('m021e85a09ff2')}>
           <textarea
             required
             rows={6}
             maxlength={32000}
             value={content()}
             onInput={(e) => setContent(e.currentTarget.value)}
-            placeholder="## When to use\n\n## Steps\n\n## Expected output"
+            placeholder={tr('m292aa3c14272')}
           />
         </Field>
-        <Field label="Add to teammates">
+        <Field label={tr('m3e07c5965120')}>
           <div class="member-picker">
             <For each={snapshot()?.agents}>
               {(a) => (
@@ -549,13 +558,13 @@ function SkillForm(props: { skill?: Skill; onClose: () => void }) {
                 if (await act('skill.delete', { id: s!.id })) props.onClose();
               }}
             >
-              Delete skill
+              {tr('md60d2a2ab6b4')}
             </button>
           </Show>
           <button class="subtle" type="button" onClick={props.onClose}>
-            Cancel
+            {tr('m19766ed6ccb2')}
           </button>
-          <button class="primary">Save skill</button>
+          <button class="primary">{tr('m1d92b781be25')}</button>
         </footer>
       </form>
     </Modal>
@@ -575,13 +584,13 @@ export function Vault() {
     <div class="page-content">
       <div class="page-heading">
         <div>
-          <div class="eyebrow">PRIVATE, BY DESIGN</div>
-          <h1>The things you keep safe.</h1>
-          <p>A secure place for the details that should stay on this computer.</p>
+          <div class="eyebrow">{tr('meacf7fad30a1')}</div>
+          <h1>{tr('m17491ebb9181')}</h1>
+          <p>{tr('m7364bfefed5e')}</p>
         </div>
         <button class="primary" onClick={() => setEditor(null)}>
           <Icon name="plus" size="var(--size-14px)" />
-          Add item
+          {tr('md1a0b329a72b')}
         </button>
       </div>
       <div class="vault-banner">
@@ -589,12 +598,10 @@ export function Vault() {
           <Icon name="shield" size="var(--size-27px)" />
         </span>
         <div>
-          <h3>Your secrets stay secret.</h3>
-          <p>
-            AES-256-GCM encrypted. Never added to chat, sent to a model, or included in exports.
-          </p>
+          <h3>{tr('m65614b9325db')}</h3>
+          <p>{tr('m6940787c1fbe')}</p>
         </div>
-        <Badge tone="green">ENCRYPTED LOCALLY</Badge>
+        <Badge tone="green">{tr('mb2d3a9f25ad1')}</Badge>
       </div>
       <div class="list-toolbar">
         <div class="segment">
@@ -617,7 +624,7 @@ export function Vault() {
         <label class="page-search">
           <Icon name="search" size="var(--size-14px)" />
           <input
-            placeholder="Search vault"
+            placeholder={tr('mf29361dfbac0')}
             value={query()}
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
@@ -628,7 +635,7 @@ export function Vault() {
         fallback={
           <Empty
             icon="lock"
-            title="Keep it close. Keep it safe."
+            title={tr('m0f76466a38c1')}
             description="Add a login, API key, contact, or card. Secret values are encrypted and are never displayed back in the interface."
           />
         }
@@ -669,8 +676,7 @@ export function Vault() {
       </Show>
       <div class="notice">
         <Icon name="circle" size="var(--size-14px)" />
-        Web vault storage is available. Browser secret handoff and external password managers are
-        coming soon.
+        {tr('mf1790d9a217b')}
       </div>
       <Show when={editor() !== undefined}>
         <VaultForm item={editor() || undefined} onClose={() => setEditor(undefined)} />
@@ -710,34 +716,34 @@ function VaultForm(props: { item?: VaultItem; onClose: () => void }) {
         }}
       >
         <div class="form-grid">
-          <Field label="Name">
+          <Field label={tr('mdcd1d5223f73')}>
             <input
               required
               value={name()}
               onInput={(e) => setName(e.currentTarget.value)}
-              placeholder="e.g. Work account"
+              placeholder={tr('md8771adbe909')}
             />
           </Field>
-          <Field label="Type">
+          <Field label={tr('mbaaddf70fb5d')}>
             <select
               value={kind()}
               onChange={(e) => setKind(e.currentTarget.value as VaultItem['kind'])}
             >
-              <option value="login">Login</option>
-              <option value="apiKey">API key</option>
-              <option value="contact">Contact</option>
-              <option value="card">Card</option>
+              <option value="login">{tr('m9d6322c1f4d9')}</option>
+              <option value="apiKey">{tr('m16f0ee47f993')}</option>
+              <option value="contact">{tr('m2b5c3d26721a')}</option>
+              <option value="card">{tr('mbe3702e3f1af')}</option>
             </select>
           </Field>
         </div>
-        <Field label="Website (not secret)">
+        <Field label={tr('m12143faa8b88')}>
           <input
             value={website()}
             onInput={(e) => setWebsite(e.currentTarget.value)}
-            placeholder="https://example.com"
+            placeholder={tr('m100680ad546c')}
           />
         </Field>
-        <Field label="Username or label (not secret)">
+        <Field label={tr('mead98e712930')}>
           <input
             autocomplete="off"
             value={username()}
@@ -759,7 +765,7 @@ function VaultForm(props: { item?: VaultItem; onClose: () => void }) {
             placeholder={v ? 'Saved securely' : 'Enter a secret value'}
           />
         </Field>
-        <Field label="Private notes (encrypted)">
+        <Field label={tr('mcb2c981a9512')}>
           <textarea
             value={notes()}
             onInput={(e) => setNotes(e.currentTarget.value)}
@@ -769,11 +775,11 @@ function VaultForm(props: { item?: VaultItem; onClose: () => void }) {
         </Field>
         <footer class="modal-footer">
           <button type="button" class="subtle" onClick={props.onClose}>
-            Cancel
+            {tr('m19766ed6ccb2')}
           </button>
           <button class="primary">
             <Icon name="lock" size="var(--size-14px)" />
-            Save securely
+            {tr('mad3d9699142e')}
           </button>
         </footer>
       </form>
@@ -793,7 +799,7 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
         `${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()),
     ) || [];
   return (
-    <Modal title="Skills" onClose={props.onClose}>
+    <Modal title={tr('m66d0f523a379')} onClose={props.onClose}>
       <div class="skills-dialog">
         <div class="skills-toolbar">
           <div class="segment">
@@ -806,14 +812,14 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
             </For>
           </div>
           <button class="primary small" onClick={() => setEditor(null)}>
-            Create skill
+            {tr('m1a9030082a20')}
           </button>
         </div>
         <label class="skills-search">
           <Icon name="search" size="var(--size-13px)" />
           <input
-            aria-label="Search skills"
-            placeholder="Search skills"
+            aria-label={tr('m76c02b7eddca')}
+            placeholder={tr('m76c02b7eddca')}
             value={query()}
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
@@ -837,7 +843,7 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
           )}
         </For>
         <Show when={!skills().length}>
-          <p class="skills-empty">No skills yet</p>
+          <p class="skills-empty">{tr('m32ae9b80f832')}</p>
         </Show>
       </div>
       <Show when={editor() !== undefined}>

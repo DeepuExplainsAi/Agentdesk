@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createSignal, For, Show } from 'solid-js';
 import { snapshot, act } from '../api';
 export default function LocalPreferences(props: { name: string }) {
@@ -33,7 +34,7 @@ export default function LocalPreferences(props: { name: string }) {
           fallback={
             <>
               <label>
-                Default provider
+                {tr('mcf5461dc690f')}
                 <select
                   value={provider()}
                   onChange={(e) => {
@@ -44,7 +45,7 @@ export default function LocalPreferences(props: { name: string }) {
                     );
                   }}
                 >
-                  <option value="">Automatic (existing environment default)</option>
+                  <option value="">{tr('m68f7c039418d')}</option>
                   <For each={snapshot()?.providers.filter((p) => p.enabled)}>
                     {(p) => <option value={p.id}>{p.name}</option>}
                   </For>
@@ -52,7 +53,7 @@ export default function LocalPreferences(props: { name: string }) {
               </label>
               <Show when={provider()}>
                 <label>
-                  Default model
+                  {tr('m3840d9d29421')}
                   <select value={model()} onChange={(e) => setModel(e.currentTarget.value)}>
                     <For each={snapshot()?.providers.find((p) => p.id === provider())?.models}>
                       {(m) => <option>{m}</option>}
@@ -61,7 +62,7 @@ export default function LocalPreferences(props: { name: string }) {
                 </label>
               </Show>
               <label>
-                Default instructions
+                {tr('m1284c9129541')}
                 <textarea
                   rows="6"
                   maxlength="16000"
@@ -69,15 +70,12 @@ export default function LocalPreferences(props: { name: string }) {
                   onInput={(e) => setInstructions(e.currentTarget.value)}
                 />
               </label>
-              <p>
-                Applied only to newly created agents with no explicit instructions/provider.
-                Existing agents are unchanged.
-              </p>
+              <p>{tr('m5e0f82ec0146')}</p>
             </>
           }
         >
           <label>
-            Shared server instructions
+            {tr('m5458642e1d3d')}
             <textarea
               rows="8"
               maxlength="16000"
@@ -85,12 +83,13 @@ export default function LocalPreferences(props: { name: string }) {
               onInput={(e) => setShared(e.currentTarget.value)}
             />
           </label>
-          <p>
-            Included in the next compatible/mock call for every agent. Do not put credentials here.
-          </p>
+          <p>{tr('m619f6c1e3c06')}</p>
         </Show>
       </div>
-      <button class="primary">Save {props.name}</button>
+      <button class="primary">
+        {tr('m1509f561f241')}
+        {props.name}
+      </button>
     </form>
   );
 }

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { Customers, MailPage } from './LocalData';
 import { Ownership } from './Account';
 import { Switch, Match } from 'solid-js';
@@ -22,9 +23,9 @@ export default function WorkspacePages(props: {
         <div class="page-content">
           <div class="page-heading">
             <div>
-              <div class="eyebrow">YOUR WORKSPACE, CONNECTED</div>
+              <div class="eyebrow">{tr('m206da8c7fc54')}</div>
               <h1>{props.page}</h1>
-              <p>Everything you need, in one place.</p>
+              <p>{tr('m109e7a0e2cd7')}</p>
             </div>
           </div>
           <Empty

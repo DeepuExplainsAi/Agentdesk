@@ -447,7 +447,10 @@ export class Auth {
   }
   authorize(actor: Identity, command: string, input: any) {
     if (
-      (command.startsWith('runner.') ||
+      (['adapter.', 'messaging.', 'operations.', 'extension.', 'push.'].some((p) =>
+        command.startsWith(p),
+      ) ||
+        command.startsWith('runner.') ||
         [
           'provider.accounts',
           'provider.discover',

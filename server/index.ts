@@ -1,3 +1,8 @@
+import { Messaging } from './messaging';
+import { Operations } from './operations';
+import { PushService } from './push';
+import { ExtensionService } from './extension';
+import { registerAdapters } from './adapters';
 import { registerWebFeatures } from './web-features';
 import { registerUserState } from './user-state';
 import { actors } from './request-context';
@@ -42,13 +47,20 @@ const runtime = new Runtime(core);
 const secrets = new Secrets(core.store);
 registerProviders(core, secrets, runtime);
 registerRunner(core, secrets, runtime);
+registerAdapters(core, secrets);
 const depth = new Depth(core, runtime);
 new MailService(core, secrets, depth);
 registerCustomers(core);
 registerLocalCatalog(core);
+const messaging = new Messaging(core, secrets);
+const operations = new Operations(core);
+const push = new PushService(core, secrets);
+const extension = new ExtensionService(core);
 const routineDepth = new RoutineDepth(core);
 runtime.onComplete = (d, text) => {
   routineDepth.complete(d, text);
+  void push.completed(d);
+  void messaging.complete(d, text);
   if (d.status === 'complete' && core.store.get<any>('agents', d.agentId)?.reviewAfterTurns)
     void core.execute('agent.review', { agentId: d.agentId }).catch(() => {});
 };
@@ -69,6 +81,24 @@ const app = express();
 const token = randomBytes(32).toString('hex');
 writeFileSync(safePath(dir, 'api-token'), token, { mode: 0o600 });
 app.disable('x-powered-by');
+app.use((req, res, next) => {
+  const remote = !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress || '');
+  const preview = /^\d+-[a-zA-Z0-9-]+\.e2b\.app$/.test(req.get('host') || '');
+  if (
+    remote &&
+    !preview &&
+    (!process.env.AGENTDESK_PUBLIC_ORIGIN?.startsWith('https://') ||
+      req.get('x-forwarded-proto') !== 'https')
+  ) {
+    res.status(403).json({
+      error: 'Remote access requires a fixed HTTPS public origin and a trusted TLS proxy',
+    });
+    return;
+  }
+  next();
+});
+extension.routes(app);
+messaging.routes(app);
 app.use((req, res, next) => {
   const start = Date.now();
   res.on('finish', () => {
@@ -293,6 +323,8 @@ const shutdown = async () => {
   routines.close();
   runtime.close();
   depth.close();
+  operations.close();
+  messaging.close();
   stopProcesses();
   server.close();
   server.closeAllConnections();
