@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import type { Graph } from './types';
 const id = z
   .string()
   .min(1)
@@ -21,7 +22,7 @@ const agentFields = {
   busyMode: z.enum(['queue', 'steer']).default('queue'),
   folder: z.string().max(80).default(''),
 };
-const graph = z.object({
+const graph: z.ZodType<Graph> = z.object({
   nodes: z
     .array(
       z.object({
@@ -35,6 +36,8 @@ const graph = z.object({
           'approval',
           'output',
           'note',
+          'loop',
+          'group',
         ]),
         name,
         x: z.number().finite().min(-10000).max(20000),
@@ -43,6 +46,8 @@ const graph = z.object({
         agentId: id.optional(),
         locked: z.boolean().optional(),
         check: z.string().max(2000).optional(),
+        body: z.lazy(() => graph).optional(),
+        iterations: z.number().int().min(1).max(10).optional(),
       }),
     )
     .max(100),
@@ -59,6 +64,44 @@ const graph = z.object({
     .max(300),
 });
 export const commandSchemas = {
+  'mcp.servers': z.object({}),
+  'mcp.save': z.object({
+    id: id.optional(),
+    name,
+    executable: z
+      .string()
+      .min(1)
+      .max(2000)
+      .refine((s) => !s.includes('\0')),
+    args: z
+      .array(
+        z
+          .string()
+          .max(2000)
+          .refine((s) => !s.includes('\0')),
+      )
+      .max(50),
+    enabled: z.boolean(),
+  }),
+  'mcp.delete': z.object({ id }),
+  'mcp.tools': z.object({ id }),
+  'mcp.request': z.object({
+    id,
+    tool: z.string().min(1).max(200),
+    args: z.record(z.string(), z.unknown()),
+  }),
+  'mcp.decide': z.object({ id, approved: z.boolean() }),
+  'folder.save': z.object({ id: id.optional(), name }),
+  'folder.delete': z.object({ id }),
+  'item.move': z.object({ id, kind: z.enum(['agents', 'channels']), folder: z.string().max(120) }),
+  'item.reorder': z.object({ kind: z.enum(['agents', 'channels']), ids: z.array(id).max(1000) }),
+  'message.search': z.object({
+    agentId: id,
+    conversationId: id.optional(),
+    query: z.string().trim().min(1).max(200),
+  }),
+  'delivery.retry': z.object({ id, clientMessageId: id }),
+  'channel.summarize': z.object({ id, clientMessageId: id }),
   'workspace.snapshot': z.object({}),
   'workspace.demo': z.object({}),
   'agent.create': z.object(agentFields),
@@ -130,6 +173,13 @@ export const commandSchemas = {
     agentIds: z.array(id).max(100),
     enabled: z.boolean().default(true),
   }),
+  'skill.export': z.object({ id }),
+  'skill.import': z.object({
+    id: id.optional(),
+    bundle: z.string().max(180000),
+    agentIds: z.array(id).max(100),
+    enabled: z.boolean().default(true),
+  }),
   'skill.delete': z.object({ id }),
   'vault.save': z.object({
     id: id.optional(),
@@ -165,8 +215,18 @@ export const commandSchemas = {
     })
     .strict(),
   'workspace.export': z.object({}),
+  'workspace.backup': z.object({}),
+  'workspace.restore': z.object({ backup: z.unknown() }),
   'marketplace.install': z.object({ templateId: id }),
   'marketplace.skill': z.object({ templateId: id, agentId: id }),
+  'workflow.trigger': z.object({
+    id,
+    kind: z.enum(['webhook', 'schedule']),
+    enabled: z.boolean(),
+    cron: z.string().max(100).default('0 9 * * *'),
+    timezone: z.string().max(100).default('UTC'),
+  }),
+  'workflow.triggers': z.object({}),
   'workflow.create': z.object({ name, graph: graph.optional() }),
   'workflow.save': z.object({
     id,
@@ -225,13 +285,17 @@ export const commandSchemas = {
   }),
   'agent.delete': z.object({ id }),
   'agent.duplicate': z.object({ id }),
+  'message.steer': z.object({
+    agentId: id,
+    conversationId: id.optional(),
+    text: z.string().trim().min(1).max(4000),
+  }),
   'message.send': z.object({
     agentId: id,
     conversationId: id.optional(),
     clientMessageId: id,
     text,
     replyTo: id.optional(),
-    sender: z.string().max(120).optional(),
     attachments: z
       .array(
         z

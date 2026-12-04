@@ -1,3 +1,8 @@
+import { WorkflowTriggers } from './workflow-triggers';
+import { registerMcp } from './mcp-client';
+import { registerOrganization } from './organization';
+import { registerSkillBundles } from './skill-bundle';
+import { registerBackup } from './backup';
 import { CommandGateway } from './api-security';
 import { Auth, AccessError, type Identity } from './auth';
 import { publicMessage } from './public-error';
@@ -27,6 +32,11 @@ registerKnowledge(core, secrets);
 const browser = new BrowserService(core);
 const workflows = new Workflows(core, runtime);
 registerSettings(core);
+registerSkillBundles(core);
+registerBackup(core);
+registerOrganization(core);
+registerMcp(core);
+const workflowTriggers = new WorkflowTriggers(core);
 const app = express();
 const token = randomBytes(32).toString('hex');
 writeFileSync(safePath(dir, 'api-token'), token, { mode: 0o600 });
@@ -42,10 +52,23 @@ app.use((req, res, next) => {
   if (req.path.startsWith('/api')) res.setHeader('Cache-Control', 'no-store');
   next();
 });
+app.post('/hooks/:id', express.json({ limit: '16kb' }), async (req, res) => {
+  try {
+    res.json({
+      result: await workflowTriggers.webhook(
+        String(req.params.id),
+        req.get('x-webhook-token') || '',
+        req.body,
+      ),
+    });
+  } catch (e) {
+    res.status(403).json({ error: publicMessage(e) });
+  }
+});
 const auth = new Auth(core, token);
 app.use('/api', auth.boundary);
 const gateway = new CommandGateway(core, secrets);
-app.use(express.json({ limit: '8mb' }));
+app.use(express.json({ limit: '64mb' }));
 app.post('/api/auth/:action', async (req, res) => {
   try {
     await auth.route(String(req.params.action), req, res);
@@ -135,6 +158,7 @@ let closing = false;
 const shutdown = async () => {
   if (closing) return;
   closing = true;
+  workflowTriggers.close();
   workflows.close();
   routines.close();
   runtime.close();

@@ -934,3 +934,61 @@ body .workflow-stage .node-port {
   font-size: var(--size-12px);
   line-height: var(--design-455);
 }
+/* Round 5 reuses the existing palette and measurements, with no visual retheme. */
+.onboarding-auth form,
+.ownership form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-12px);
+  min-width: var(--size-zero);
+}
+.onboarding-auth label,
+.ownership label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-6px);
+  min-width: var(--size-zero);
+}
+.ownership fieldset {
+  min-width: var(--size-zero);
+  margin: var(--size-zero);
+  padding: var(--size-12px);
+}
+.ownership fieldset label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--size-8px);
+  overflow-wrap: anywhere;
+}
+.ownership input[type='checkbox'] {
+  width: var(--size-24px);
+  height: var(--size-24px);
+  flex-shrink: 0;
+}
+.ownership .settings-group {
+  margin-top: var(--size-16px);
+}
+.ownership p,
+.ownership strong {
+  overflow-wrap: anywhere;
+}
+.ownership select,
+.ownership input {
+  max-width: var(--size-100pct);
+}
+.workflow-header {
+  flex-wrap: wrap;
+}
+.workflow-header > div {
+  flex-wrap: wrap;
+  min-width: var(--size-zero);
+}
+.settings-group pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: var(--size-100pct);
+}
+.rail-tooltip {
+  pointer-events: none;
+}

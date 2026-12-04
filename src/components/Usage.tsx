@@ -3,6 +3,21 @@ import { snapshot, notify, act } from '../api';
 import Icon from './Icon';
 import { Toggle } from './UI';
 export function Usage() {
+  const [daily, setDaily] = createSignal(false);
+  const knownCost = (rows = deliveries()) => rows.filter((d) => d.usage?.cost !== undefined);
+  const cost = (rows = deliveries()) =>
+    knownCost(rows).length
+      ? '$' +
+        knownCost(rows)
+          .reduce((n, d) => n + (d.usage?.cost || 0), 0)
+          .toFixed(6)
+      : 'No cost estimate';
+  const tokens = (key: 'promptTokens' | 'completionTokens') =>
+    deliveries().some((d) => d.usage?.[key] !== undefined)
+      ? deliveries()
+          .reduce((n, d) => n + (d.usage?.[key] || 0), 0)
+          .toLocaleString()
+      : '—';
   const [breakdown, setBreakdown] = createSignal('Agent');
   const deliveries = () => snapshot()?.deliveries || [];
   const complete = () => deliveries().filter((d) => d.status === 'complete');
@@ -26,14 +41,14 @@ export function Usage() {
     <div class="page-content usage-page">
       <div class="usage-summary">
         <section>
-          <h1>No cost estimate</h1>
+          <h1>{cost()}</h1>
           <p>{deliveries().length} sessions · API estimate · USD</p>
           <For each={snapshot()?.providers}>
             {(p) => (
               <div class="usage-provider">
                 <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size="var(--size-14px)" />
                 <span>{p.name}</span>
-                <small>No cost estimate</small>
+                <small>{cost(deliveries().filter((d) => d.provider === p.id))}</small>
               </div>
             )}
           </For>
@@ -41,14 +56,35 @@ export function Usage() {
         <section class="usage-daily">
           <header>
             <h2>Daily cost</h2>
-            <button
-              class="subtle small"
-              onClick={() => notify('Coming soon · Daily provider billing data is not collected.')}
-            >
+            <button class="subtle small" aria-expanded={daily()} onClick={() => setDaily(!daily())}>
               View daily data
             </button>
           </header>
-          <p>No cost estimate</p>
+          <p>
+            {cost(
+              deliveries().filter(
+                (d) => new Date(d.createdAt).toDateString() === new Date().toDateString(),
+              ),
+            )}
+          </p>
+          <Show when={daily()}>
+            <For
+              each={[
+                ...new Set(
+                  deliveries().map((d) => new Date(d.createdAt).toISOString().slice(0, 10)),
+                ),
+              ]}
+            >
+              {(day) => (
+                <p>
+                  {day} ·{' '}
+                  {cost(
+                    deliveries().filter((d) => new Date(d.createdAt).toISOString().startsWith(day)),
+                  )}
+                </p>
+              )}
+            </For>
+          </Show>
         </section>
       </div>
       <h2>Totals</h2>
@@ -66,7 +102,13 @@ export function Usage() {
           {(label) => (
             <div>
               <span>{label}</span>
-              <strong>—</strong>
+              <strong>
+                {label === 'Uncached input'
+                  ? tokens('promptTokens')
+                  : label === 'Output'
+                    ? tokens('completionTokens')
+                    : '—'}
+              </strong>
             </div>
           )}
         </For>
@@ -121,9 +163,9 @@ export function Usage() {
       </div>
       <div class="notice">
         <Icon name="circle" size="var(--size-15px)" />
-        Coming soon · Token counts, daily costs and model/skill billing. Only stored message and
-        delivery counts are shown; no model charges are inferred. “Model” currently groups by
-        provider, not individual model.
+        Only provider-reported prompt/completion tokens and USD costs are totaled. Missing usage,
+        demo turns and cache/skill attribution remain unknown; partial known totals are not a
+        balance or an invoice.
       </div>
     </div>
   );
@@ -139,6 +181,16 @@ export function Credits() {
         </header>
         <strong>Choose credits for your workspace</strong>
         <p>Pricing preview only · No payment service is connected</p>
+        <p>
+          Reported API spend:{' '}
+          {snapshot()?.deliveries.some((d) => d.usage?.cost !== undefined)
+            ? '$' +
+              snapshot()!
+                .deliveries.reduce((n, d) => n + (d.usage?.cost || 0), 0)
+                .toFixed(6)
+            : 'Unavailable'}{' '}
+          · Not a credit balance
+        </p>
         <output class="credit-preview-value">
           Preview level {amount()} <small>Not a price or credit balance</small>
         </output>

@@ -260,19 +260,21 @@ test('HTTP command boundary rejects unauthenticated, cross-origin and malformed 
   const context = await playwright.request.newContext({ baseURL: 'http://127.0.0.1:3002' });
   try {
     let r = await context.post('/api/command', { data: { command: 'workspace.snapshot' } });
-    expect(r.status()).toBe(401);
-    await context.get('/api/session');
+    expect(r.status()).toBe(403);
+    const session = await fixtureLogin(context);
+    const csrf = { 'X-CSRF-Token': session.csrf, Origin: 'http://127.0.0.1:3002' };
     r = await context.post('/api/command', {
-      headers: { Origin: 'https://untrusted.example' },
+      headers: { ...csrf, Origin: 'https://untrusted.example' },
       data: { command: 'workspace.snapshot' },
     });
     expect(r.status()).toBe(403);
     r = await context.post('/api/command', {
-      headers: { Host: 'untrusted.example' },
+      headers: { ...csrf, Host: 'untrusted.example' },
       data: { command: 'workspace.snapshot' },
     });
     expect(r.status()).toBe(403);
     r = await context.post('/api/command', {
+      headers: csrf,
       data: { command: 'agent.create', input: { name: '' } },
     });
     expect(r.status()).toBe(400);

@@ -16,6 +16,7 @@ export type Agent = {
   createdAt: number;
   updatedAt: number;
   folder: string;
+  order?: number;
 };
 export type Message = {
   id: string;
@@ -42,12 +43,16 @@ export type Delivery = {
   queueOrder: number;
   createdAt: number;
   error?: string;
+  usage?: { promptTokens?: number; completionTokens?: number; cost?: number; currency: 'USD' };
+  steering?: string;
   lane: 'main' | 'task' | 'channel' | 'messaging';
   sender?: string;
   provider?: string;
   model?: string;
 };
 export type Channel = {
+  folder?: string;
+  order?: number;
   id: string;
   name: string;
   purpose: string;
@@ -105,7 +110,19 @@ export type Provider = {
 };
 export type WorkflowNode = {
   id: string;
-  kind: 'trigger' | 'prompt' | 'agent' | 'model' | 'condition' | 'approval' | 'output' | 'note';
+  kind:
+    | 'trigger'
+    | 'prompt'
+    | 'agent'
+    | 'model'
+    | 'condition'
+    | 'approval'
+    | 'output'
+    | 'note'
+    | 'loop'
+    | 'group';
+  body?: Graph;
+  iterations?: number;
   name: string;
   x: number;
   y: number;
@@ -178,6 +195,7 @@ export type Settings = {
   [key: string]: unknown;
 };
 export type Snapshot = {
+  folders: { id: string; name: string; order: number }[];
   agents: Agent[];
   messages: Message[];
   deliveries: Delivery[];

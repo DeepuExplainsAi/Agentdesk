@@ -12,17 +12,20 @@ export function AuthGate(props: { children: JSX.Element }) {
       when={identity()}
       fallback={
         <main class="onboarding">
-          <section class="onboarding-card">
-            <div class="onboarding-logo">
-              <Logo /> AgentDesk
+          <section class="onboarding-auth">
+            <div class="auth-brand">
+              <span class="auth-logo">
+                <Logo />
+              </span>
+              <strong>AgentDesk</strong>
             </div>
-            <h1>
+            <h2>
               {authState().setupRequired
                 ? 'Create owner account'
                 : invite()
                   ? 'Accept invitation'
                   : 'Sign in to AgentDesk'}
-            </h1>
+            </h2>
             <p>Private workspace · Email and password</p>
             <form
               onSubmit={async (e) => {
@@ -172,7 +175,7 @@ export function Ownership(props: { auditOnly?: boolean }) {
     }
   };
   return (
-    <section class="ownership settings-content">
+    <section class="ownership">
       <h2>{props.auditOnly ? 'Audit log' : 'Members and access'}</h2>
       <Show
         when={admin()}

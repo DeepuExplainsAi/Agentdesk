@@ -1,10 +1,18 @@
+import { expandGraph } from './workflow-expansion';
 import { PublicError, publicMessage } from './public-error';
 import type { Core } from './core';
 import { uid } from './core';
 import type { Runtime } from './runtime';
 import { demoStream } from './runtime';
 import type { Graph, Workflow, WorkflowRun, WorkflowNode, Agent, Delivery } from '../shared/types';
-export function validateGraph(graph: Graph) {
+export function validateGraph(graph: Graph, depth = 0) {
+  if (depth > 3) throw new PublicError('Workflow nesting exceeds three levels');
+  for (const n of graph.nodes)
+    if (['loop', 'group'].includes(n.kind)) {
+      if (!n.body) throw new PublicError('Group/loop requires a body graph');
+      validateGraph(n.body, depth + 1);
+    }
+  expandGraph(graph);
   const ids = new Set(graph.nodes.map((n) => n.id));
   if (ids.size !== graph.nodes.length) throw new PublicError('Node IDs must be unique');
   const edges = new Set<string>();
@@ -140,11 +148,12 @@ export class Workflows {
         throw new PublicError('A run is already open');
       validateGraph(w.graph);
       if (!w.graph.nodes.some((n) => n.kind !== 'note')) throw new PublicError('Add a step first');
-      topological(w.graph);
+      const expanded = expandGraph(w.graph);
+      topological(expanded);
       const run: WorkflowRun = {
         id: uid('run'),
         workflowId: id,
-        graph: structuredClone(w.graph),
+        graph: structuredClone(expanded),
         status: 'running',
         steps: [],
         createdAt: Date.now(),

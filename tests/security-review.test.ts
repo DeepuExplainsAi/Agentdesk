@@ -397,13 +397,12 @@ it('enforces middleware quotas across different claimed client IPs', () => {
 
 it('accepts a full-size valid attachment without a recursive base64 regex', async () => {
   const a = await core.execute('agent.create', { name: 'A' });
-  const content =
-    'data:application/octet-stream;base64,' + Buffer.alloc(1000000, 1).toString('base64');
+  const content = 'data:text/plain;base64,' + Buffer.alloc(1000000, 65).toString('base64');
   await core.execute('message.send', {
     agentId: a.id,
     text: 'large but bounded',
     clientMessageId: 'max-file',
-    attachments: [{ name: 'file.bin', size: 1000000, content }],
+    attachments: [{ name: 'file.txt', size: 1000000, content }],
   });
   expect(core.getMessage(core.snapshot().deliveries[0].id).attachments?.[0].size).toBe(1000000);
 });

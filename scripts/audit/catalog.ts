@@ -8,7 +8,7 @@ export type AuditContext = {
 };
 export type AuditState = {
   id: string;
-  profile: 'empty' | 'populated';
+  profile: 'empty' | 'populated' | 'anonymous';
   open: (c: AuditContext) => Promise<void>;
   fast?: boolean;
 };
@@ -350,9 +350,17 @@ add('workflow-add-node', async (c) => {
   await nav(c.page, 'Workflows');
   await c.page.locator('.add-node-button').click();
 });
-export async function fixtures(request: APIRequestContext, base: string, seed: boolean) {
-  const session = await fixtureLogin(request, base);
+export async function fixtures(
+  request: APIRequestContext,
+  base: string,
+  seed: boolean,
+  anonymous = false,
+) {
+  if (anonymous)
+    return { api: async () => ({ deliveries: [], runs: [], browserTabs: [] }), state: {} };
+  await fixtureLogin(request, base);
   const api = async (command: string, input: unknown = {}) => {
+    const session = await fixtureLogin(request, base);
     const r = await request.post(base + '/api/command', {
       data: { command, input, requestId: crypto.randomUUID() },
       headers: { 'X-CSRF-Token': session.csrf },
@@ -383,3 +391,41 @@ export async function fixtures(request: APIRequestContext, base: string, seed: b
   }
   return { api, state: await api('workspace.snapshot') };
 }
+
+// Anonymous identity surfaces use real setup/login state in disposable audit servers.
+for (const screen of ['setup', 'login', 'invite'] as const)
+  states.push({
+    id: 'auth-' + screen,
+    profile: 'anonymous',
+    fast: true,
+    open: async ({ page, base }) => {
+      if (screen !== 'setup') {
+        const session = await fixtureLogin(page.request, base);
+        if (screen === 'invite') {
+          const response = await page.request.post(base + '/api/team/invite', {
+            data: { email: 'invitee@example.test', role: 'member', agentIds: [] },
+            headers: { 'X-CSRF-Token': session.csrf },
+          });
+          const data = await response.json();
+          await page.context().clearCookies();
+          await page.goto(base + '/?invite=' + data.result.token);
+          return;
+        }
+      }
+      await page.context().clearCookies();
+      await page.goto(base);
+    },
+  });
+add('workflow-triggers', async (c) => {
+  await nav(c.page, 'Workflows');
+  await button(c.page, 'Triggers');
+});
+add('team-members-loaded', async (c) => {
+  await nav(c.page, 'Team');
+  await button(c.page, 'Refresh members');
+});
+add('team-invite-created', async (c) => {
+  await nav(c.page, 'Team');
+  await c.page.getByLabel('Invitation email', { exact: true }).fill('layout-invite@example.test');
+  await button(c.page, 'Create invitation link');
+});

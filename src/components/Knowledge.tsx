@@ -1,6 +1,7 @@
+import { McpSettings } from './Integrations';
 import { createSignal, createMemo, For, Show } from 'solid-js';
 import type { Memory, Skill, VaultItem } from '../../shared/types';
-import { snapshot, act, notify } from '../api';
+import { snapshot, act, notify, command } from '../api';
 import Icon from './Icon';
 import Avatar from './Avatar';
 import { Badge, Empty, Field, Modal, IconButton, Toggle } from './UI';
@@ -308,10 +309,41 @@ export function Library() {
             <h1>{tab() === 'Files' ? 'All files' : tab()}</h1>
           </div>
           <Show when={tab() === 'Skills'}>
-            <button class="primary" onClick={() => setEditor(null)}>
-              <Icon name="plus" size="var(--size-14px)" />
-              Create skill
-            </button>
+            <div>
+              <label class="subtle">
+                Import skill ZIP
+                <input
+                  type="file"
+                  accept=".zip"
+                  aria-label="Import skill ZIP"
+                  onChange={async (e) => {
+                    const file = e.currentTarget.files?.[0];
+                    if (!file) return;
+                    try {
+                      if (file.size > 130000) throw new Error('ZIP exceeds 130 KB limit');
+                      const bytes = new Uint8Array(await file.arrayBuffer());
+                      let text = '';
+                      for (const byte of bytes) text += String.fromCharCode(byte);
+                      await command('skill.import', {
+                        bundle: btoa(text),
+                        agentIds: [],
+                        enabled: true,
+                      });
+                      await act('workspace.snapshot');
+                      notify('Skill bundle imported');
+                    } catch (e: any) {
+                      notify(e.message);
+                    } finally {
+                      e.currentTarget.value = '';
+                    }
+                  }}
+                />
+              </label>
+              <button class="primary" onClick={() => setEditor(null)}>
+                <Icon name="plus" size="var(--size-14px)" />
+                Create skill
+              </button>
+            </div>
           </Show>
         </div>
         <div class="list-toolbar library-toolbar">
@@ -370,6 +402,21 @@ export function Library() {
                       <span>
                         {s.agentIds.length} agent{s.agentIds.length === 1 ? '' : 's'}
                       </span>
+                      <button
+                        onClick={async () => {
+                          try {
+                            const bundle = await command('skill.export', { id: s.id });
+                            const a = document.createElement('a');
+                            a.href = 'data:application/zip;base64,' + bundle.base64;
+                            a.download = bundle.name;
+                            a.click();
+                          } catch (e: any) {
+                            notify(e.message);
+                          }
+                        }}
+                      >
+                        Export ZIP
+                      </button>
                       <button onClick={() => setEditor(s)}>
                         Edit skill
                         <Icon name="arrow" size="var(--size-12px)" />
@@ -414,19 +461,7 @@ export function Library() {
           </Show>
         </Show>
         <Show when={tab() === 'MCP servers'}>
-          <Empty
-            icon="link"
-            title="More ways to connect"
-            description="Coming soon · Secure MCP transport, OAuth, and owner approval cards require an integration runtime. No servers are connected."
-          >
-            <button
-              class="subtle"
-              onClick={() => notify('Coming soon · MCP configuration and connection testing.')}
-            >
-              Add MCP server
-              <Icon name="plus" size="var(--size-14px)" />
-            </button>
-          </Empty>
+          <McpSettings />
         </Show>
         <Show when={editor() !== undefined}>
           <SkillForm skill={editor() || undefined} onClose={() => setEditor(undefined)} />
