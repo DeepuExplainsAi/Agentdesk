@@ -22,6 +22,15 @@ export class Store {
    CREATE TABLE deliveries(id TEXT PRIMARY KEY,agent_id TEXT NOT NULL,client_message_id TEXT NOT NULL UNIQUE,queue_order INTEGER NOT NULL,created_at INTEGER NOT NULL,status TEXT NOT NULL,data TEXT NOT NULL);
    CREATE INDEX deliveries_queue ON deliveries(agent_id,status,queue_order,created_at,id);`,
     );
+    this.migrate(
+      2,
+      `
+      CREATE TABLE auth_users(id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE,data TEXT NOT NULL);
+      CREATE TABLE auth_sessions(id TEXT PRIMARY KEY,expires_at INTEGER NOT NULL,data TEXT NOT NULL);
+      CREATE TABLE audit_log(id TEXT PRIMARY KEY,created_at INTEGER NOT NULL,actor TEXT NOT NULL,action TEXT NOT NULL,target TEXT NOT NULL,outcome TEXT NOT NULL);
+      CREATE INDEX audit_log_time ON audit_log(created_at);
+    `,
+    );
   }
   migrate(version: number, sql: string) {
     if (this.db.prepare('SELECT version FROM migrations WHERE version=?').get(version)) return;

@@ -1,4 +1,5 @@
-import { apiBoundary, CommandGateway } from './api-security';
+import { CommandGateway } from './api-security';
+import { Auth, AccessError, type Identity } from './auth';
 import { publicMessage } from './public-error';
 import { safePath } from './safe-path';
 import './environment';
@@ -41,20 +42,42 @@ app.use((req, res, next) => {
   if (req.path.startsWith('/api')) res.setHeader('Cache-Control', 'no-store');
   next();
 });
-app.use('/api', apiBoundary(token));
+const auth = new Auth(core, token);
+app.use('/api', auth.boundary);
 const gateway = new CommandGateway(core, secrets);
 app.use(express.json({ limit: '8mb' }));
+app.post('/api/auth/:action', async (req, res) => {
+  try {
+    await auth.route(String(req.params.action), req, res);
+  } catch (e) {
+    res.status(e instanceof AccessError ? 403 : 400).json({ error: publicMessage(e) });
+  }
+});
+app.post('/api/team/:action', (req, res) => {
+  try {
+    res.json({ result: auth.team(res.locals.identity, String(req.params.action), req.body) });
+  } catch (e) {
+    res.status(e instanceof AccessError ? 403 : 400).json({ error: publicMessage(e) });
+  }
+});
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 app.post('/api/command', async (req, res) => {
   try {
+    const actor = res.locals.identity as Identity;
+    auth.authorize(actor, req.body?.command, req.body?.input || {});
+    if (req.body?.command === 'workspace.snapshot') {
+      res.json({ result: auth.snapshot(actor) });
+      return;
+    }
     const out = await gateway.execute(
       req.body?.command,
       req.body?.input ?? {},
-      req.body?.requestId,
+      req.body?.requestId ? actor.id + '-' + req.body.requestId : undefined,
     );
+    auth.audit(res.locals.identity, req.body.command);
     res.json({ result: out ?? null });
   } catch (e: any) {
-    res.status(e.name === 'ZodError' ? 400 : 422).json({
+    res.status(e instanceof AccessError ? 403 : e.name === 'ZodError' ? 400 : 422).json({
       error:
         e.name === 'ZodError'
           ? 'Invalid input. Check the highlighted values and try again.'
@@ -77,14 +100,24 @@ app.get('/api/events', (req, res) => {
     'X-Accel-Buffering': 'no',
   });
   res.write('event: ready\ndata: {}\n\n');
-  const changed = () => res.write('event: change\ndata: {}\n\n');
+  // No protected payloads in SSE. Every event/heartbeat revalidates session and grants.
+  const changed = () => {
+    if (!auth.resolve(req)) {
+      res.end();
+      return;
+    }
+    res.write('event: change\ndata: {}\n\n');
+  };
   core.events.on('change', changed);
-  const timer = setInterval(() => res.write(': heartbeat\n\n'), 20000);
+  const timer = setInterval(changed, 20000);
   req.on('close', () => {
     streams--;
     clearInterval(timer);
     core.events.off('change', changed);
   });
+});
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'API route not found' });
 });
 if (process.argv.includes('--production')) {
   app.use(express.static(resolve('dist')));

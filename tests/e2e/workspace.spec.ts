@@ -1,9 +1,17 @@
+import { fixtureLogin } from '../../scripts/audit/auth';
 import { test, expect, type Page, type APIRequestContext } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 let agentId = '';
+test.beforeEach(async ({ page, request }) => {
+  await fixtureLogin(request);
+  await fixtureLogin(page.context().request);
+});
 async function api(request: APIRequestContext, command: string, input: unknown = {}) {
-  await request.get('/api/session');
-  const r = await request.post('/api/command', { data: { command, input } });
+  const session = await fixtureLogin(request);
+  const r = await request.post('/api/command', {
+    data: { command, input },
+    headers: { 'X-CSRF-Token': session.csrf },
+  });
   const body = await r.json();
   expect(r.ok(), body.error).toBeTruthy();
   return body.result;
