@@ -335,7 +335,8 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
     }
   };
   try {
-    for (let i = 0; i < chosen.length; i += 3) await Promise.all(chosen.slice(i, i + 3).map(visit));
+    // Each state can launch its own real Chromium pane; bound peak memory, not coverage.
+    for (let i = 0; i < chosen.length; i += 2) await Promise.all(chosen.slice(i, i + 2).map(visit));
   } finally {
     await browser.close();
     save();

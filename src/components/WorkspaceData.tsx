@@ -63,7 +63,8 @@ export default function WorkspaceData() {
               accept="application/json,.json"
               aria-label="Import workspace backup"
               onChange={async (e) => {
-                const file = e.currentTarget.files?.[0];
+                const field = e.currentTarget;
+                const file = field.files?.[0];
                 if (!file) return;
                 if (file.size > 48000000) {
                   notify('Backup exceeds 48 MB limit');
@@ -76,7 +77,7 @@ export default function WorkspaceData() {
                 } catch {
                   notify('Invalid backup JSON');
                 } finally {
-                  e.currentTarget.value = '';
+                  field.value = '';
                 }
               }}
             />
