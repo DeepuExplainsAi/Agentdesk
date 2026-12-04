@@ -787,7 +787,8 @@ add(
   'browser-teach',
   async (c) => {
     await panel(c, 'Browser');
-    await button(c.page, 'Open playground');
+    // Set up an actual ready playground, independent of prior page/browser-tab state.
+    await c.api('browser.open', { agentId: c.state.agents[0].id, url: 'agentdesk://welcome' });
     await c.page.getByAltText('Live Chromium page screenshot. Click to interact.').waitFor();
     await button(c.page, 'Teach a task');
   },
