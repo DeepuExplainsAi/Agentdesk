@@ -23,6 +23,19 @@ test('reach screens expose accessible labelled controls and operations preserve 
       await page.goto(host.base);
       await page.locator('.page-rail').waitFor();
       await states.find((s) => s.id === id)!.open({ page, base: host.base, ...data });
+      if (id === 'phone-companion') {
+        const errors: string[] = [];
+        page.on('console', (m) => {
+          if (m.type() === 'error') errors.push(m.text());
+        });
+        await ctx.clearPermissions();
+        await page.getByRole('button', { name: 'Enable device push', exact: true }).click();
+        await expect(
+          page.getByText('Push permission or service unavailable', { exact: true }),
+        ).toBeVisible();
+        expect(await data.api('push.devices')).toEqual([]);
+        expect(errors).toEqual([]);
+      }
       const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
       expect(
         axe.violations.filter((v) => ['critical', 'serious'].includes(v.impact || '')),

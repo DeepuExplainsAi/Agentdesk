@@ -289,6 +289,13 @@ export function CompanionPanel() {
         disabled={!('serviceWorker' in navigator) || !('PushManager' in window)}
         onClick={async () => {
           try {
+            if (
+              !('Notification' in window) ||
+              (await Notification.requestPermission()) !== 'granted'
+            ) {
+              notify('Push permission or service unavailable');
+              return;
+            }
             const key = await command('push.key');
             const sw = await navigator.serviceWorker.ready;
             const raw = atob(key.publicKey.replace(/-/g, '+').replace(/_/g, '/'));
