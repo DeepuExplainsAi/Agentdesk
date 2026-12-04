@@ -104,3 +104,15 @@ export async function connect() {
     setConnection('offline');
   }
 }
+
+// Native EventSource reconnects transient outages; waking a background page also refreshes
+// missed changes and recreates a permanently closed stream after session revalidation.
+if (typeof window !== 'undefined') {
+  const resume = () => {
+    if (document.visibilityState === 'hidden' || !identity()) return;
+    if (eventStream?.readyState === EventSource.CLOSED) void connect();
+    else void refresh();
+  };
+  window.addEventListener('online', resume);
+  document.addEventListener('visibilitychange', resume);
+}

@@ -864,3 +864,38 @@ add(
   'populated',
   true,
 );
+
+for (const [id, label] of [
+  ['operations-status', 'Operations status'],
+  ['phone-companion', 'Phone and browser companion'],
+  ['external-messaging', 'External messaging'],
+] as const) {
+  add(
+    id,
+    async (c) => {
+      await settings(c, 'General');
+      await c.page.getByRole('region', { name: label, exact: true }).scrollIntoViewIfNeeded();
+    },
+    'populated',
+    true,
+  );
+}
+add(
+  'appearance-controls',
+  async (c) => {
+    await settings(c, 'Appearance');
+    await c.page.getByRole('region', { name: 'Language and appearance' }).scrollIntoViewIfNeeded();
+  },
+  'populated',
+  true,
+);
+add(
+  'public-adapters',
+  async (c) => {
+    await nav(c.page, 'Providers');
+    await button(c.page, 'Command providers & accounts');
+    await c.page.getByRole('region', { name: 'Public command adapters' }).scrollIntoViewIfNeeded();
+  },
+  'populated',
+  true,
+);
