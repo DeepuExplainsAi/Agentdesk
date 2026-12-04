@@ -1,3 +1,4 @@
+import { compactHistory } from './compaction';
 import { memoryContext, modelContent } from './model-context';
 import { PublicError } from './public-error';
 import { customProviderFetch } from './network-policy';
@@ -44,6 +45,8 @@ export function registerProviders(
       throw new PublicError(
         'OpenRouter is managed by the local .env file. Restart after changing it.',
       );
+    if (existing?.kind === 'cli')
+      throw new PublicError('Edit command providers through the command manager');
     if (existing?.kind === 'demo') throw new PublicError('The demo provider cannot be changed');
     if (
       existing &&
@@ -81,6 +84,10 @@ export function registerProviders(
     core.store.transaction(() => {
       core.store.remove('providers', id);
       secrets.remove('provider-' + id);
+      secrets.remove('runner-' + id);
+      secrets.remove('pool-' + id);
+      core.store.remove('runners', id);
+      core.store.remove('providerPools', id);
     });
     return { ok: true };
   });
@@ -113,16 +120,102 @@ export function registerProviders(
       );
     }
   });
-  runtime.external = async (a, d, delta, signal) =>
-    openAIStream(
-      core,
-      secrets,
-      a,
-      d,
-      delta,
-      signal,
-      keyFor(core.require<Provider>('providers', a.provider)),
-    );
+  core.handlers.set('provider.accounts', ({ id, keys }) => {
+    const p = core.require<Provider>('providers', id);
+    if (p.environmentManaged || p.kind !== 'openai')
+      throw new PublicError(
+        'Account pool requires a custom endpoint; environment-managed credentials stay unchanged',
+      );
+    secrets.set('pool-' + id, JSON.stringify(keys));
+    core.store.put('providerPools', { id, count: keys.length, next: 0 });
+    return { count: keys.length };
+  });
+  core.handlers.set('provider.backups', ({ agentId, models }) => {
+    core.require('agents', agentId);
+    for (const m of models) {
+      const p = core.require<Provider>('providers', m.provider);
+      if (!p.enabled || !p.models.includes(m.model) || p.kind !== 'openai')
+        throw new PublicError('Choose an enabled compatible backup model');
+    }
+    return core.store.put('backupModels', { id: agentId, models });
+  });
+  core.handlers.set('provider.discover', async () => {
+    if (process.env.AGENTDESK_ALLOW_LOCAL_PROVIDERS !== '1')
+      throw new PublicError('Host must opt in with AGENTDESK_ALLOW_LOCAL_PROVIDERS=1');
+    const found = [];
+    for (const service of [
+      { name: 'Ollama', port: 11434, path: '/api/tags' },
+      { name: 'LM Studio', port: 1234, path: '/v1/models' },
+    ]) {
+      try {
+        const r = await fetch(`http://127.0.0.1:${service.port}${service.path}`, {
+          signal: AbortSignal.timeout(1500),
+          redirect: 'error',
+        });
+        if (!r.ok) continue;
+        const data = await boundedJson(r);
+        found.push({
+          name: service.name,
+          baseUrl: `http://127.0.0.1:${service.port}/v1`,
+          models: (data.models || data.data || [])
+            .map((m: any) => m.name || m.id)
+            .filter((m: any) => typeof m === 'string')
+            .slice(0, 100),
+        });
+      } catch {}
+    }
+    return { found };
+  });
+  runtime.external = async (a, d, delta, signal) => {
+    const candidates = [
+      { provider: a.provider, model: a.model },
+      ...(core.store.get<any>('backupModels', a.id)?.models || []),
+    ];
+    let attempt = 0;
+    for (const candidate of candidates) {
+      const p = core.require<Provider>('providers', candidate.provider);
+      const keys: string[] = p.environmentManaged
+        ? []
+        : JSON.parse(secrets.get('pool-' + p.id) || '[]');
+      const state = core.store.get<any>('providerPools', p.id) || {
+        id: p.id,
+        next: 0,
+        count: keys.length,
+      };
+      for (let i = 0; i < Math.max(1, keys.length); i++) {
+        const key = keys.length ? keys[state.next++ % keys.length] : keyFor(p);
+        if (keys.length) core.store.put('providerPools', state);
+        let emitted = false;
+        if (attempt++)
+          delta(`\n[Failover: retrying ${p.name} / ${candidate.model}, account slot ${i + 1}]\n`);
+        try {
+          await openAIStream(
+            core,
+            secrets,
+            { ...a, ...candidate },
+            d,
+            (t) => {
+              emitted = true;
+              delta(t);
+            },
+            signal,
+            key,
+          );
+          if (core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id))
+            core.delivery({ ...core.getDelivery(d.id), provider: p.id, model: candidate.model });
+          return;
+        } catch (e) {
+          if (
+            signal.aborted ||
+            emitted ||
+            !/HTTP (429|5\d\d|401|403)|could not be reached/.test((e as Error).message)
+          )
+            throw e;
+          if (candidate === candidates.at(-1) && i === Math.max(1, keys.length) - 1) throw e;
+        }
+      }
+    }
+  };
 }
 const auth = (key?: string) => ({
   'Content-Type': 'application/json',
@@ -166,7 +259,7 @@ export async function openAIStream(
       'OpenRouter key is missing. Add OPENROUTER_API_KEY to your private local .env file and restart. Choose Offline demo explicitly to work without a key.',
     );
   if (!provider.enabled) throw new PublicError('Provider is disabled');
-  const history = core
+  const rawHistory = core
     .snapshot()
     .messages.filter(
       (m) =>
@@ -174,7 +267,8 @@ export async function openAIStream(
         m.status === 'complete' &&
         (m.role === 'assistant' || m.id === d.id || m.createdAt < d.createdAt),
     )
-    .slice(-40);
+    .filter((m) => !m.deletedAt);
+
   const memories = memoryContext(core, a.id, d.text);
   const skills = core
     .snapshot()
@@ -191,6 +285,12 @@ export async function openAIStream(
   ]
     .filter(Boolean)
     .join('\n\n');
+  const history = compactHistory(
+    core,
+    d.conversationId,
+    rawHistory,
+    Math.max(512, (a.contextWindow || 16000) - Math.ceil(system.length / 4) - 2048),
+  );
   const recordUsage = (data: any) => {
     const usage = data?.usage;
     if (!usage || !core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)) return;

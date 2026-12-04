@@ -46,7 +46,7 @@ E2E tests use an isolated data directory with environment-key loading disabled. 
 
 Round 5 adds next-call steering, validated model text/image attachments, BM25 reference memories, bounded ZIP skills, mention/@everyone channel deliveries and summaries, structured workflow loops/groups with secret webhooks/cron, owner-approved argv-only stdio MCP, folders/drag/keyboard order and labeled browser dictation/read-aloud. The arbitrary host terminal remains unavailable.
 
-Export/import a version-2 sensitive plaintext, secret-free workspace bundle from Settings → General or Local Import/Transfer. Restore only into a fresh empty workspace after owner setup; auth/vault/provider/MCP credentials are excluded, timers disabled and pending work stopped. Numbered SQLite migrations apply automatically. Keep full stopped-directory backups for complete host recovery. See the runbook for crash/restore limitations.
+Export/import a version-3 sensitive plaintext, secret-free workspace bundle from Settings → General or Local Import/Transfer. Restore only into a fresh empty workspace after owner setup; auth/vault/provider/MCP credentials are excluded, timers disabled and pending work stopped. Numbered SQLite migrations apply automatically. Keep full stopped-directory backups for complete host recovery. See the runbook for crash/restore limitations.
 
 ## CLI and MCP
 
@@ -72,3 +72,9 @@ For an MCP client, launch `node_modules/.bin/tsx scripts/mcp.ts` directly from t
 - `plans/`, [PROGRESS.md](PROGRESS.md), [DECISIONS.md](DECISIONS.md): phase plans, results and architectural choices.
 
 Original procedural avatars, branding and sample content. No existing third-party application repository was copied. Supplied repository references are documentation only, never runtime assets. Exact product/pixel parity is not claimed. See [local setup](docs/LOCAL-RUN.md), [current QA](docs/QA.md), [security limits](docs/SECURITY-REVIEW.md) and [progress](PROGRESS.md).
+
+## Round 6 depth
+
+Owner-trusted JSONL command providers now stream real plan/tool/session events, with bounded execution, stop/resume/recovery and encrypted explicit child environments. Custom compatible endpoints support encrypted account pools and ordered model backups; original environment-managed OpenRouter native fetch remains intact. Workspace tools add helper/side calls, editable agent proposals and transfer, opt-in memory review and server-enforced communication/shared-task controls. Local customer CRUD/CSV, fixture-tested encrypted mail configuration and draft/compose, versioned hash-pinned bundles, routine token feeds/hooks and workflow history are implemented.
+
+See [automation API](docs/API.md), [self-hosting/safe mode](docs/SELF-HOST.md), [Round 6 plan](plans/round-6.md) and [capability boundaries](GAPS.md). The shipped installer lock has no unverified vendor binaries. Mail is protocol-fixture tested, not real-account certified. Docker execution is unverified when no daemon is available. Current Round 6 acceptance results are recorded in QA/PROGRESS, not inferred from earlier rounds.

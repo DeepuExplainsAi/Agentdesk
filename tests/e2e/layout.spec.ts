@@ -64,3 +64,21 @@ test('fixture rollback waits for direct workflow model steps without delivery ro
     fixtureBusy({ deliveries: [{ status: 'complete' }], runs: [{ status: 'approval' }] }),
   ).toBe(false);
 });
+
+test('layout detector ignores only the occluded part of a line behind an opaque popover', async ({
+  page,
+}) => {
+  const { auditPage } = await import('../../scripts/audit/geometry');
+  await page.setContent(`<style>
+    body{margin:0;font:16px sans-serif}
+    .line{position:absolute;left:0;top:100px;width:800px}
+    .dropdown{position:absolute;left:0;top:100px;width:140px;height:40px;background:white;z-index:3}
+    .collision{position:absolute;left:0;top:200px}
+    </style><span class=line>A long background line continues far beyond the visible popover and has an uncovered midpoint</span>
+    <div class=dropdown>Overlay label</div>
+    <span class=collision>First collision</span><span class=collision>Second collision</span>`);
+  const result = await auditPage(page);
+  const overlaps = result.findings.filter((f) => f.kind === 'text-overlap');
+  expect(overlaps).toHaveLength(1);
+  expect(overlaps[0].detail).toContain('First collision / Second collision');
+});

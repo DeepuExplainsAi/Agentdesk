@@ -1,3 +1,4 @@
+import { depthSchemas } from './depth-contracts';
 import { z } from 'zod';
 import type { Graph } from './types';
 const id = z
@@ -19,6 +20,8 @@ const agentFields = {
   hidden: z.boolean().default(false),
   unread: z.boolean().default(false),
   muted: z.boolean().default(false),
+  reviewAfterTurns: z.boolean().default(false),
+  contextWindow: z.number().int().min(1024).max(1000000).default(16000),
   busyMode: z.enum(['queue', 'steer']).default('queue'),
   folder: z.string().max(80).default(''),
 };
@@ -64,6 +67,7 @@ const graph: z.ZodType<Graph> = z.object({
     .max(300),
 });
 export const commandSchemas = {
+  ...depthSchemas,
   'mcp.servers': z.object({}),
   'mcp.save': z.object({
     id: id.optional(),
@@ -87,10 +91,12 @@ export const commandSchemas = {
   'mcp.tools': z.object({ id }),
   'mcp.request': z.object({
     id,
+    agentId: id.optional(),
+    accountId: id.optional(),
     tool: z.string().min(1).max(200),
     args: z.record(z.string(), z.unknown()),
   }),
-  'mcp.decide': z.object({ id, approved: z.boolean() }),
+  'mcp.decide': z.object({ id, approved: z.boolean(), always: z.boolean().default(false) }),
   'folder.save': z.object({ id: id.optional(), name }),
   'folder.delete': z.object({ id }),
   'item.move': z.object({ id, kind: z.enum(['agents', 'channels']), folder: z.string().max(120) }),

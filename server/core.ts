@@ -1,3 +1,4 @@
+import { assertSafeCommand } from './safe-mode';
 import { modelContent } from './model-context';
 import { PublicError } from './public-error';
 import { safePath } from './safe-path';
@@ -80,6 +81,8 @@ export class Core {
     const channel = this.store.get<any>('channels', conversationId);
     if (channel) {
       if (channel.archived) throw new PublicError('Restore this channel before sending');
+      if (this.store.get<any>('channelTasks', channel.id)?.status === 'stopped')
+        throw new PublicError('Resume this shared task before sending');
       const mentioned = this.snapshot().agents.find(
         (member) =>
           channel.agentIds.includes(member.id) &&
@@ -92,6 +95,11 @@ export class Core {
       const channel = this.store.get<any>('channels', conversationId);
       if (thread?.agentId !== a.id && !channel?.agentIds.includes(a.id))
         throw new PublicError('Conversation does not belong to this agent');
+    }
+    if (input.sender && this.store.get('agents', input.sender)) {
+      const policy = this.store.get<any>('communicationPolicies', input.sender);
+      if (policy && !policy.allowed.includes(a.id))
+        throw new PublicError('Agent communication policy denied');
     }
     const seen = this.store.db
       .prepare('SELECT data FROM deliveries WHERE client_message_id=?')
@@ -121,6 +129,7 @@ export class Core {
       status: 'queued',
       queueOrder: now,
       createdAt: now,
+      routineId: input.routineId,
       lane:
         conversationId === a.id
           ? 'main'
@@ -189,6 +198,7 @@ export class Core {
     };
   }
   async execute(command: string, raw: unknown = {}): Promise<any> {
+    assertSafeCommand(command);
     const schema = Object.hasOwn(commandSchemas, command)
       ? commandSchemas[command as CommandName]
       : undefined;
@@ -614,7 +624,13 @@ export class Core {
         const d = this.store.db.prepare('SELECT status FROM deliveries WHERE id=?').get(input.id);
         if (d && ['running', 'queued', 'held'].includes(d.status as string))
           throw new PublicError('Stop or remove the delivery first');
-        this.store.db.prepare('DELETE FROM messages WHERE id=?').run(input.id);
+        const original = this.getMessage(input.id);
+        this.message({
+          ...original,
+          text: '[Deleted message]',
+          attachments: [],
+          deletedAt: Date.now(),
+        } as Message);
         result = { ok: true };
         break;
       }

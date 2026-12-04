@@ -1,3 +1,160 @@
+# Round 6 QA — 2026-12-03
+
+Reference `8b7c207`. **Final serial acceptance PASS**. Round 5 totals below are historical. Same branch and existing PR #1, no merge/new PR.
+
+| Gate                                 | Executed result                                                                                                            |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check`                      | **PASS**: format, **112 unit/integration tests in 22 files**, type/build, **81 smoke-layout combinations / zero findings** |
+| Full E2E                             | **26/26 PASS (34.0m)**; no skipped/flaky tests; `/tmp/round6-e2e-full.log`                                                 |
+| All-state click                      | **150 states / 667 enabled / 97 disabled / zero failures**, 28.8m inside full E2E; `../artifacts/click-audit/results.json` |
+| Full 3-size layout                   | **450/450 combinations, zero findings**; `../artifacts/layout-audit/results.json`                                          |
+| Additional clean feature/browser run | **25/25 PASS (5.4m)**                                                                                                      |
+| npm audit, all + production-only     | **0 vulnerabilities**, both modes                                                                                          |
+| Performance fixture                  | 200 agents / 50 channels / 20k messages: **59ms snapshot / 1ms search**, budgets 1000/200ms                                |
+| Coming-soon occurrences              | **142 → 130** in the same case-insensitive `src/**/*.ts(x)` scope                                                          |
+
+Final aggregate log `/tmp/round6-check-post-final.log`; audit logs `/tmp/round6-audit-{all,production}-final.json`. Production code, tests and captures are tracked; temporary diagnostic logs are not required at runtime. No live external provider/mail call or credential disclosure. Docker execution is **claimed by configuration, not executed** (binary/daemon absent); static contracts pass. Real mail/issuer services and vendor-native CLI releases are not claimed verified.
+
+## A1–A2 · command runner
+
+| Evidence                                               | Executed result / limit                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/round6-depth.test.ts; tests/e2e/round6.spec.ts` | Actual child fixture exercised send/deltas, queue, steer-next-turn, stop, crash, restart/resume, persisted session/plan/tool events and bounded output/timeout. New browser runner/plan journey passed both the clean feature run and full 26-test suite. Minimum context-window, malformed/error-event and shutdown regressions also pass. |
+
+## A3 · detection / installer
+
+| Evidence                     | Executed result / limit                                                                                                                                                                                                          |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/round6-depth.test.ts` | Actual conventional executable version inspection plus JSONL fixture definition detection. Local HTTP download, hash mismatch, atomic overwrite and missing-pin refusal tested. Production lock empty; no real vendor installed. |
+
+## A4 · custom and local providers
+
+| Evidence                                           | Executed result / limit                                                                                                                                                     |
+| -------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `provider/network regressions; round6-depth tests` | Custom endpoint CRUD preserved. Fixed-port discovery model responses tested with a fetch fixture, no arbitrary port scanning. Real local model servers not claimed running. |
+
+## A5 · account/model failover
+
+| Evidence                           | Executed result / limit                                                                                                                                                                                |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/round6-connections.test.ts` | Local HTTP 429 account rotation, 503 primary failure then backup-model success and visible failover note; encrypted storage and unchanged environment-managed credential scope. No paid-provider call. |
+
+## A6 · compaction
+
+| Evidence                     | Executed result / limit                                                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/round6-depth.test.ts` | Threshold-triggered extractive summary marker with fewer model-context turns and all original DB messages preserved. Text/4 estimate, not exact tokenizer or image accounting. |
+
+## B1 · helpers
+
+| Evidence                                | Executed result / limit                                                                                                                              |
+| --------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `depth unit and round6 browser fixture` | Separate bounded helper record/result completes; main history count unchanged. Nested card is real fixture output, not an autonomous host-tool loop. |
+
+## B2 · plans
+
+| Evidence                       | Executed result / limit                                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `runner unit / round6 browser` | Reported plan steps persist and update to done, actual tool descriptors shown; descriptor never triggers host execution. |
+
+## B3 · side questions
+
+| Evidence                      | Executed result / limit                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| `depth unit / round6 browser` | Provider response returned outside main chat; message-count invariant checked. |
+
+## B4 · agent creation
+
+| Evidence                                  | Executed result / limit                                                                                                                                    |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `depth unit; proposal-review audit state` | Model-proposed name/instructions/avatar/skills are pending editable sections; no agent saved until review submission. Demo proposals explicitly simulated. |
+
+## B5 · transfer / tombstone / policy
+
+| Evidence                     | Executed result / limit                                                                                                                                                                                                                          |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/round6-depth.test.ts` | Strict secret-free single-agent validation, memory/skill reconstruction, demo default, unknown secret field refusal; tombstone metadata/text, communication denial/allow and final-recipient checks. Existing hidden-agent persistence retained. |
+
+## B6 · review
+
+| Evidence                                    | Executed result / limit                                                                                                                                                                                                                               |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `depth unit; round6 browser opt-in fixture` | Pending review does not save knowledge; explicit approval saves reference memory; duplicate decision refused. Background mode is explicit per-agent opt-in; browser opt-in/no-autosave assertion passed in both the clean feature run and full suite. |
+
+## B7 · shared channel tasks
+
+| Evidence                     | Executed result / limit                                                                                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/round6-depth.test.ts` | Stop/reassign/resume/archive/restore transitions and membership/policy refusal; shared conversation model history preserved. Not distributed consensus. |
+
+## B8 · API / scripts
+
+| Evidence                                           | Executed result / limit                                                                                                                                                                                |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/mcp.test.ts; registry scan in round6-depth` | Generated schemas/tools cover every shared command; literal UI-command scan verifies membership. Dedicated account/team route adapter is bounded to loopback paths and retains server identity checks. |
+
+## C1 · routines
+
+| Evidence                     | Executed result / limit                                                                                                                                                                         |
+| ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/round6-depth.test.ts` | Rotating token calendar/webhook credential rejection and escaped iCal, quiet identical-result suppression metadata, failure notice and new-delivery retry. Calendar shows next occurrence only. |
+
+## C2 · workflows
+
+| Evidence                           | Executed result / limit                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/round6-connections.test.ts` | Folder persists; approval survives an engine restart and completes after approval; version restore and step input/output assertions. |
+
+## C3 · customers
+
+| Evidence                     | Executed result / limit                                                                                                                                  |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `depth unit; round6 browser` | Actual local CRUD/search/tags/notes, quoted multiline CSV, formula-safe export, transactional malformed-input refusal; browser persistence after reload. |
+
+## C4 · catalog
+
+| Evidence                     | Executed result / limit                                                                                                                                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/round6-depth.test.ts` | Local hash pin, actual agent/skill installation, repeated version update, modified-content refusal and uninstall. Not an external publisher signature. |
+
+## C5 · MCP accounts/grants
+
+| Evidence                           | Executed result / limit                                                                                                                                                                                                                                                                                                                                          |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/round6-connections.test.ts` | Local HTTP token issuer verifies PKCE exchange input; one-use state, two encrypted named accounts, selected-token delivery to the actual child proved by digest (never echoed plaintext), expired-account refusal and credential deletion, denied absent grant, single approval → always allow → clear/revoke, pending-decision refusal after access revocation. |
+
+## D1 · container / safe mode
+
+| Evidence                           | Executed result / limit                                                                                                                                                                                                      |
+| ---------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `depth/connections unit contracts` | Server refuses runner/MCP/browser and direct process execution in safe mode. Static non-root/volume/healthcheck/env-exclusion container assertions pass. Docker executable/daemon unavailable: image build/start unverified. |
+
+## D2 · reliability / logs
+
+| Evidence                                           | Executed result / limit                                                                                                                                                                                                                           |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `depth/connections and existing security fixtures` | Real SQLite close/reopen preserves queued work and stops interrupted active delivery; tracked hanging child exchange stopped without orphaning; allow-list logger excludes extra credential/URL properties. Existing quotas/body limits retained. |
+
+## E · email
+
+| Evidence                                     | Executed result / limit                                                                                                                                                                                                                                                                            |
+| -------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `connections unit; tests/e2e/round6.spec.ts` | Real local IMAP/SMTP fixture folders/literals/read, encrypted connection storage, draft updates, template, selected-model suggestion without send, explicit submission and duplicate-send refusal. Browser reads raw script text inertly and sends only on explicit submit. Real servers untested. |
+
+## F / G · audits and secrets
+
+| Evidence                                          | Executed result / limit                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shared audit registry; npm audit; source checks` | Expanded 54-combination diagnostic found header/closed-detail issues; fixed without dropping states. Header/tools 6-combination rerun passed. Full layout **450/450 zero findings** and clean feature E2E **25/25 PASS**. Expanded new-state click diagnostic **153 enabled / 1 failure** exposed already-selected MCP section state; aria-pressed fixed, focused replay **43 enabled / zero failures**. Complete all-state click: **150 states, 667 enabled / 97 disabled, zero failures** (28.8m); enclosing full E2E **26/26 PASS** and final aggregate **PASS**. All-dependency and production audits zero; no key/live provider use. |
+
+## Additional · backup compatibility
+
+| Evidence                                               | Executed result / limit                                                                                                                                                                                                            |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/round6-depth.test.ts; prior round5 reliability` | v3 new local customer/mail/policy records roundtrip; secret hashes excluded; legacy v2 still imports. Single-agent skills recreate existing generated workspace files. Ordinary compensation is not filesystem/DB crash atomicity. |
+
+---
+
 # Round 5 QA — 2026-12-03
 
 Current scope: `plans/round-5.md`, reference `61eae05`. Provider acceptance uses fixtures, not live sandbox calls. The user reported external OpenRouter success; the environment-managed native transport is retained. No real key was printed or moved into tracked files.

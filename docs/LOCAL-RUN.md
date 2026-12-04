@@ -57,7 +57,7 @@ Create its owner, then explicitly use the offline demo. `AGENTDESK_ENV_FILE=none
 
 ## Backup, restore and migrations
 
-Settings → General → Export JSON exports a version-2 workspace bundle, including agents/channels/threads, messages and embedded attachments, deliveries with reported usage, memories/skills, workflows/versions/runs, folders/order and disabled trigger metadata. Local Import/Storage/Transfer expose the same portable content actions.
+Settings → General → Export JSON exports a version-3 workspace bundle (v2 import retained), including agents/channels/threads, messages and embedded attachments, deliveries with reported usage, memories/skills, workflows/versions/runs, folders/order and disabled trigger metadata. Local Import/Storage/Transfer expose the same portable content actions.
 
 **Sensitive plaintext content; secret-free is not content redaction.** Auth/accounts/sessions/invites/audit, vault, provider credentials/configuration, MCP executable configuration/approvals, browser cookies/profiles and arbitrary host files are excluded. Prompts may contain secrets you typed. Protect the exported file.
 
@@ -75,3 +75,17 @@ npm audit
 ```
 
 Fixtures never need a real provider credential. The 200-agent / 50-channel / 20,000-message test asserts a 1,000 ms snapshot and 200 ms indexed conversation search budget; results are local fixture timings, not an Internet-scale SLA. See [QA](QA.md), [RUNBOOK](RUNBOOK.md) and [GAPS](../GAPS.md).
+
+## Round 6 depth features
+
+See [API](API.md) for all shared commands, CLI/stdio use and the command-runner protocol; [SELF-HOST](SELF-HOST.md) for container/safe-mode instructions. Provider settings → **Command providers & accounts** configures owner-trusted absolute executables/argv/environment, detection, custom endpoint pools and ordered backup models. Explicit local model discovery requires `AGENTDESK_ALLOW_LOCAL_PROVIDERS=1`. The current install lock contains no vendor artifacts; local atomic installer tests do not imply a vendor was installed.
+
+Conversation **Workspace tools** opens side questions/helpers, review-before-save prompt creation, secret-free agent transfer, opt-in memory review and explicit communication/task controls. Hidden agents are persisted; message deletion leaves a tombstone. Plans/tool descriptors are actual runner events, not fabricated traces. Helpers/reviews may use the selected paid provider; only enable background review deliberately. Context window estimates default to 16k and can be changed per agent in the provider manager.
+
+CRM stores real local customer records and supports notes/tags/search plus quoted CSV import/formula-safe export. Marketplace's **Versioned local catalog** verifies bundled bytes against a local SHA-256 file and refuses update/removal of edited content. This is not an external publisher signature.
+
+Email has an encrypted connection form, folder/message plain-text reader, compose, autosaved drafts, templates and explicit selected-model reply suggestions. Only local IMAP/SMTP fixtures were tested. Public connections require direct verified TLS; non-TLS localhost fixtures require `AGENTDESK_ALLOW_LOCAL_MAIL=1`. Do not configure a real account expecting STARTTLS, complex MIME, attachment handling or mail OAuth. No test sends to a real mailbox.
+
+Routine options include quiet-unless-changed, failed-run retry and rotating token URLs for a next-run calendar feed and webhook. Keep token URLs private and rotate after disclosure. Workflow folders, existing version restore, persisted approval pause/resume and per-step input/output history are available. v3 portable backup now includes customers, mail content/drafts/templates, policies and review/helper records; v2 bundles remain importable. Credentials/process definitions and session state remain excluded and must be reconfigured deliberately.
+
+MCP accounts use authorization-code + PKCE with owner-entered issuer endpoints and registered redirect URI. Multiple accounts are encrypted; select one explicitly for a call. The callback can return to `/api/mcp/oauth/callback`, or an owner can exchange the returned code in the UI. No automatic refresh: reconnect expired accounts. Agent/tool grants and always-allow rules are explicit and revocable. Owner-trusted stdio processes receive only the selected account token, not server environment credentials.

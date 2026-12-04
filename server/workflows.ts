@@ -261,7 +261,7 @@ export class Workflows {
         const input = eligible
           .map((e) => run.steps.find((s) => s.nodeId === e.from)!.output)
           .join('\n\n');
-        step = { nodeId: node.id, status: 'done', output: '' };
+        step = { nodeId: node.id, status: 'done', output: '', input };
         run.steps.push(step);
         if (incoming.length && !eligible.length) {
           step.status = 'skipped';

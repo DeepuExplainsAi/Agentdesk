@@ -1,19 +1,19 @@
 {
-  "generatedAt": "2026-12-04T08:03:08.629Z",
-  "states": 127,
-  "distinctControls": 606,
-  "disabledControls": 110,
+  "generatedAt": "2026-12-04T10:09:49.850Z",
+  "states": 150,
+  "distinctControls": 667,
+  "disabledControls": 97,
   "failures": 0,
   "outcomes": [
     {
-      "screen": "empty-threads",
+      "screen": "empty-workflows",
       "name": "Agents",
       "key": "|Pages|rail-button|Agents|0",
       "outcome": "rendered-change",
       "errors": []
     },
     {
-      "screen": "empty-workflows",
+      "screen": "empty-threads",
       "name": "AgentDesk home",
       "key": "|Pages|brand-mark|AgentDesk home|0",
       "outcome": "rendered-change",
@@ -21,15 +21,22 @@
     },
     {
       "screen": "empty-threads",
-      "name": "Workflows",
-      "key": "|Pages|rail-button|Workflows|0",
-      "outcome": "rendered-change",
+      "name": "Threads",
+      "key": "|Pages|rail-button|Threads|0",
+      "outcome": "already-selected",
       "errors": []
     },
     {
       "screen": "empty-workflows",
-      "name": "Threads",
-      "key": "|Pages|rail-button|Threads|0",
+      "name": "Workflows",
+      "key": "|Pages|rail-button|Workflows|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-threads",
+      "name": "Usage",
+      "key": "|Pages|rail-button|Usage|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -42,22 +49,15 @@
     },
     {
       "screen": "empty-threads",
-      "name": "Usage",
-      "key": "|Pages|rail-button|Usage|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "empty-threads",
-      "name": "Providers",
-      "key": "|Pages|rail-button|Providers|0",
+      "name": "Library",
+      "key": "|Pages|rail-button|Library|0",
       "outcome": "rendered-change",
       "errors": []
     },
     {
       "screen": "empty-workflows",
-      "name": "Library",
-      "key": "|Pages|rail-button|Library|0",
+      "name": "Providers",
+      "key": "|Pages|rail-button|Providers|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -118,13 +118,6 @@
       "errors": []
     },
     {
-      "screen": "empty-workflows",
-      "name": "New workflow",
-      "key": "|workflow-header|icon-button|New workflow|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
       "screen": "empty-threads",
       "name": "New chat",
       "key": "|sidebar mobile-open|icon-button|New chat|0",
@@ -133,9 +126,9 @@
     },
     {
       "screen": "empty-workflows",
-      "name": "Import workflow",
-      "key": "|workflow-header|icon-button|Import workflow|0",
-      "outcome": "filechooser",
+      "name": "New workflow",
+      "key": "|workflow-header|icon-button|New workflow|0",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -143,6 +136,13 @@
       "name": "All 0",
       "key": "|sidebar mobile-open||All 0|0",
       "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Import workflow",
+      "key": "|workflow-header|icon-button|Import workflow|0",
+      "outcome": "filechooser",
       "errors": []
     },
     {
@@ -160,6 +160,13 @@
       "errors": []
     },
     {
+      "screen": "empty-threads",
+      "name": "Edit sidebar tabs",
+      "key": "|sidebar mobile-open|icon-button|Edit sidebar tabs|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
       "screen": "empty-workflows",
       "name": "Morning briefA manual local draft. Add your notes and run when ready.",
       "key": "||workflow-template-card|Morning briefA manual local draft. Add your notes and run when ready.|0",
@@ -168,8 +175,8 @@
     },
     {
       "screen": "empty-threads",
-      "name": "Edit sidebar tabs",
-      "key": "|sidebar mobile-open|icon-button|Edit sidebar tabs|0",
+      "name": "Create your first agent",
+      "key": "|sidebar mobile-open||Create your first agent|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -182,9 +189,9 @@
     },
     {
       "screen": "empty-threads",
-      "name": "Create your first agent",
-      "key": "|sidebar mobile-open||Create your first agent|0",
-      "outcome": "rendered-change",
+      "name": "Download",
+      "key": "|sidebar mobile-open||Download|0",
+      "outcome": "notice",
       "errors": []
     },
     {
@@ -196,9 +203,9 @@
     },
     {
       "screen": "empty-threads",
-      "name": "Download",
-      "key": "|sidebar mobile-open||Download|0",
-      "outcome": "notice",
+      "name": "Active",
+      "key": "page-content threads-page|||Active|0",
+      "outcome": "already-selected",
       "errors": []
     },
     {
@@ -206,13 +213,6 @@
       "name": "Price watchComing soon · External tools are not connected.",
       "key": "||workflow-template-card|Price watchComing soon · External tools are not connected.|0",
       "outcome": "notice",
-      "errors": []
-    },
-    {
-      "screen": "empty-threads",
-      "name": "Active",
-      "key": "page-content threads-page|||Active|0",
-      "outcome": "already-selected",
       "errors": []
     },
     {
@@ -350,16 +350,9 @@
     },
     {
       "screen": "empty-providers",
-      "name": "Offline demoAvailable on this computer · Simulated replies",
-      "key": "||provider-list-row|Offline demoAvailable on this computer · Simulated replies|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "empty-providers",
-      "name": "OpenRouterLocal .env key not configured",
-      "key": "||provider-list-row|OpenRouterLocal .env key not configured|0",
-      "outcome": "rendered-change",
+      "name": "Command providers & accounts",
+      "key": "|||Command providers & accounts|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -371,9 +364,9 @@
     },
     {
       "screen": "empty-providers",
-      "name": "◉CodexNot installed · Coming soon",
-      "key": "||provider-list-row|◉CodexNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "Offline demoAvailable on this computer · Simulated replies",
+      "key": "||provider-list-row|Offline demoAvailable on this computer · Simulated replies|0",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -385,9 +378,9 @@
     },
     {
       "screen": "empty-providers",
-      "name": "✳Claude CodeNot installed · Coming soon",
-      "key": "||provider-list-row|✳Claude CodeNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "OpenRouterLocal .env key not configured",
+      "key": "||provider-list-row|OpenRouterLocal .env key not configured|0",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -399,9 +392,9 @@
     },
     {
       "screen": "empty-providers",
-      "name": "✦GeminiNot installed · Coming soon",
-      "key": "||provider-list-row|✦GeminiNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "◉CodexConfigure an installed JSONL adapter",
+      "key": "||provider-list-row|◉CodexConfigure an installed JSONL adapter|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -413,23 +406,37 @@
     },
     {
       "screen": "empty-providers",
-      "name": "◧OpenCodeNot installed · Coming soon",
-      "key": "||provider-list-row|◧OpenCodeNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "✳Claude CodeConfigure an installed JSONL adapter",
+      "key": "||provider-list-row|✳Claude CodeConfigure an installed JSONL adapter|0",
+      "outcome": "command",
       "errors": []
     },
     {
       "screen": "empty-providers",
-      "name": "◈CursorNot installed · Coming soon",
-      "key": "||provider-list-row|◈CursorNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "✦GeminiConfigure an installed JSONL adapter",
+      "key": "||provider-list-row|✦GeminiConfigure an installed JSONL adapter|0",
+      "outcome": "command",
       "errors": []
     },
     {
       "screen": "empty-providers",
-      "name": "◌OllamaNot installed · Coming soon",
-      "key": "||provider-list-row|◌OllamaNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "◧OpenCodeConfigure an installed JSONL adapter",
+      "key": "||provider-list-row|◧OpenCodeConfigure an installed JSONL adapter|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "empty-providers",
+      "name": "◈CursorConfigure an installed JSONL adapter",
+      "key": "||provider-list-row|◈CursorConfigure an installed JSONL adapter|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "empty-providers",
+      "name": "◌OllamaConfigure an installed JSONL adapter",
+      "key": "||provider-list-row|◌OllamaConfigure an installed JSONL adapter|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -441,9 +448,9 @@
     },
     {
       "screen": "empty-marketplace",
-      "name": "Apps8",
-      "key": "page-content marketplace-page|||Apps8|0",
-      "outcome": "already-selected",
+      "name": "Versioned local catalog",
+      "key": "page-content marketplace-page|||Versioned local catalog|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -451,6 +458,13 @@
       "name": "Add memory",
       "key": "page-content||primary|Add memory|0",
       "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Apps8",
+      "key": "page-content marketplace-page|||Apps8|0",
+      "outcome": "already-selected",
       "errors": []
     },
     {
@@ -566,13 +580,6 @@
       "errors": []
     },
     {
-      "screen": "empty-vault",
-      "name": "All items",
-      "key": "page-content|||All items|0",
-      "outcome": "already-selected",
-      "errors": []
-    },
-    {
       "screen": "empty-team",
       "name": "Members",
       "key": "page-content team-page|||Members|0",
@@ -581,9 +588,9 @@
     },
     {
       "screen": "empty-vault",
-      "name": "Logins",
-      "key": "page-content|||Logins|0",
-      "outcome": "rendered-change",
+      "name": "All items",
+      "key": "page-content|||All items|0",
+      "outcome": "already-selected",
       "errors": []
     },
     {
@@ -595,8 +602,8 @@
     },
     {
       "screen": "empty-vault",
-      "name": "API keys",
-      "key": "page-content|||API keys|0",
+      "name": "Logins",
+      "key": "page-content|||Logins|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -604,6 +611,13 @@
       "screen": "empty-team",
       "name": "Remote & mobile",
       "key": "page-content team-page|||Remote & mobile|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "empty-vault",
+      "name": "API keys",
+      "key": "page-content|||API keys|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -636,6 +650,13 @@
       "errors": []
     },
     {
+      "screen": "empty-crm",
+      "name": "New customer",
+      "key": "page-content depth-page|||New customer|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
       "screen": "empty-credits",
       "name": "Agents can use credits",
       "key": "||toggle|Agents can use credits|0",
@@ -644,9 +665,9 @@
     },
     {
       "screen": "empty-crm",
-      "name": "Customers",
-      "key": "|HEADER||Customers|0",
-      "outcome": "already-selected",
+      "name": "Export customers CSV",
+      "key": "page-content depth-page|||Export customers CSV|0",
+      "outcome": "download",
       "errors": []
     },
     {
@@ -657,10 +678,24 @@
       "errors": []
     },
     {
+      "screen": "empty-email",
+      "name": "Mail connection",
+      "key": "page-content depth-page|||Mail connection|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
       "screen": "populated-workflows",
       "name": "Triggers",
       "key": "|workflow-header|subtle small|Triggers|0",
       "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "empty-email",
+      "name": "Compose email",
+      "key": "page-content depth-page|||Compose email|0",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -856,14 +891,14 @@
       "screen": "populated-threads",
       "name": "the-idea-room3",
       "key": "|sidebar mobile-open||the-idea-room3|0",
-      "outcome": "rendered-change",
+      "outcome": "command",
       "errors": []
     },
     {
       "screen": "populated-threads",
       "name": "Audit thread with a long title that must wrap safely across narrow viewportsNova · 12/4/2026",
       "key": "page-content threads-page||record-title|Audit thread with a long title that must wrap safely across narrow viewportsNova · 12/4/2026|0",
-      "outcome": "rendered-change",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -888,17 +923,17 @@
       "errors": []
     },
     {
-      "screen": "populated-library",
-      "name": "Nova",
-      "key": "|Library sections||Nova|0",
-      "outcome": "notice",
-      "errors": []
-    },
-    {
       "screen": "populated-schedule",
       "name": "09:00A little morning clarity",
       "key": "page-content schedule-page||paused|09:00A little morning clarity|0",
       "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "populated-library",
+      "name": "Nova",
+      "key": "|Library sections||Nova|0",
+      "outcome": "notice",
       "errors": []
     },
     {
@@ -994,15 +1029,15 @@
     },
     {
       "screen": "settings-general",
-      "name": "Back to workspace",
-      "key": "|Settings|icon-button|Back to workspace|0",
+      "name": "Close dialog",
+      "key": "|Settings|icon-button|Close dialog|0",
       "outcome": "rendered-change",
       "errors": []
     },
     {
       "screen": "settings-appearance",
-      "name": "Close dialog",
-      "key": "|Settings|icon-button|Close dialog|0",
+      "name": "Back to workspace",
+      "key": "|Settings|icon-button|Back to workspace|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -1063,6 +1098,13 @@
       "errors": []
     },
     {
+      "screen": "settings-appearance",
+      "name": "Mobile Connect",
+      "key": "|Settings sections||Mobile Connect|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
       "screen": "settings-general",
       "name": "App behavior",
       "key": "|Settings sections||App behavior|0",
@@ -1071,22 +1113,15 @@
     },
     {
       "screen": "settings-appearance",
-      "name": "Mobile Connect",
-      "key": "|Settings sections||Mobile Connect|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "settings-appearance",
-      "name": "Agent dock",
-      "key": "|Settings sections||Agent dock|0",
+      "name": "Dynamic Island",
+      "key": "|Settings sections||Dynamic Island|0",
       "outcome": "rendered-change",
       "errors": []
     },
     {
       "screen": "settings-general",
-      "name": "Dynamic Island",
-      "key": "|Settings sections||Dynamic Island|0",
+      "name": "Agent dock",
+      "key": "|Settings sections||Agent dock|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -1210,13 +1245,6 @@
       "errors": []
     },
     {
-      "screen": "settings-notifications",
-      "name": "All",
-      "key": "settings-content:Notifications|Settings||All|0",
-      "outcome": "command",
-      "errors": []
-    },
-    {
       "screen": "settings-voice",
       "name": "Download · Coming soon",
       "key": "settings-content:Voice|Settings|subtle small|Download · Coming soon|0",
@@ -1225,8 +1253,8 @@
     },
     {
       "screen": "settings-notifications",
-      "name": "Needs me",
-      "key": "settings-content:Notifications|Settings||Needs me|0",
+      "name": "All",
+      "key": "settings-content:Notifications|Settings||All|0",
       "outcome": "command",
       "errors": []
     },
@@ -1235,6 +1263,13 @@
       "name": "Automatic",
       "key": "settings-content:Voice|Settings|subtle small|Automatic|0",
       "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "settings-notifications",
+      "name": "Needs me",
+      "key": "settings-content:Notifications|Settings||Needs me|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -1266,13 +1301,6 @@
       "errors": []
     },
     {
-      "screen": "settings-notifications",
-      "name": "Notifications for Atlas",
-      "key": "settings-content:Notifications|Settings|toggle|Notifications for Atlas|0",
-      "outcome": "command",
-      "errors": []
-    },
-    {
       "screen": "settings-voice",
       "name": "Listen",
       "key": "settings-content:Voice|Settings|subtle small|Listen|0",
@@ -1281,8 +1309,8 @@
     },
     {
       "screen": "settings-notifications",
-      "name": "Notifications for Pixel",
-      "key": "settings-content:Notifications|Settings|toggle|Notifications for Pixel|0",
+      "name": "Notifications for Atlas",
+      "key": "settings-content:Notifications|Settings|toggle|Notifications for Atlas|0",
       "outcome": "command",
       "errors": []
     },
@@ -1291,6 +1319,13 @@
       "name": "Stop",
       "key": "settings-content:Voice|Settings|subtle small|Stop|0",
       "outcome": "speech-cancel",
+      "errors": []
+    },
+    {
+      "screen": "settings-notifications",
+      "name": "Notifications for Pixel",
+      "key": "settings-content:Notifications|Settings|toggle|Notifications for Pixel|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -1399,16 +1434,16 @@
       "errors": []
     },
     {
-      "screen": "settings-updates",
-      "name": "Coming soon",
-      "key": "settings-content:Updates|Settings|subtle small|Coming soon|0",
+      "screen": "settings-computer-use",
+      "name": "Grant",
+      "key": "settings-content:Computer Use|Settings|subtle small blue-action|Grant|0",
       "outcome": "notice",
       "errors": []
     },
     {
-      "screen": "settings-computer-use",
-      "name": "Grant",
-      "key": "settings-content:Computer Use|Settings|subtle small blue-action|Grant|0",
+      "screen": "settings-updates",
+      "name": "Coming soon",
+      "key": "settings-content:Updates|Settings|subtle small|Coming soon|0",
       "outcome": "notice",
       "errors": []
     },
@@ -1441,13 +1476,6 @@
       "errors": []
     },
     {
-      "screen": "local-general",
-      "name": "Providers",
-      "key": "|Settings sections||Providers|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
       "screen": "local-providers",
       "name": "Personality",
       "key": "|Settings sections||Personality|0",
@@ -1455,14 +1483,21 @@
       "errors": []
     },
     {
-      "screen": "local-providers",
+      "screen": "local-general",
+      "name": "Providers",
+      "key": "|Settings sections||Providers|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
       "name": "Memory",
       "key": "|Settings sections||Memory|0",
       "outcome": "rendered-change",
       "errors": []
     },
     {
-      "screen": "local-general",
+      "screen": "local-providers",
       "name": "Agent defaults",
       "key": "|Settings sections||Agent defaults|0",
       "outcome": "rendered-change",
@@ -1470,13 +1505,6 @@
     },
     {
       "screen": "local-general",
-      "name": "Browser profiles",
-      "key": "|Settings sections||Browser profiles|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "local-providers",
       "name": "Vault",
       "key": "|Settings sections||Vault|0",
       "outcome": "rendered-change",
@@ -1484,8 +1512,8 @@
     },
     {
       "screen": "local-providers",
-      "name": "Sites",
-      "key": "|Settings sections||Sites|0",
+      "name": "Browser profiles",
+      "key": "|Settings sections||Browser profiles|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -1498,13 +1526,20 @@
     },
     {
       "screen": "local-providers",
+      "name": "Sites",
+      "key": "|Settings sections||Sites|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-general",
       "name": "Members",
       "key": "|Settings sections||Members|0",
       "outcome": "rendered-change",
       "errors": []
     },
     {
-      "screen": "local-general",
+      "screen": "local-providers",
       "name": "Permissions",
       "key": "|Settings sections||Permissions|0",
       "outcome": "rendered-change",
@@ -1512,15 +1547,15 @@
     },
     {
       "screen": "local-general",
-      "name": "Storage",
-      "key": "|Settings sections||Storage|0",
+      "name": "Audit log",
+      "key": "|Settings sections||Audit log|0",
       "outcome": "rendered-change",
       "errors": []
     },
     {
       "screen": "local-providers",
-      "name": "Audit log",
-      "key": "|Settings sections||Audit log|0",
+      "name": "Storage",
+      "key": "|Settings sections||Storage|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -1561,9 +1596,9 @@
     },
     {
       "screen": "local-providers",
-      "name": "Offline demoAvailable on this computer · Simulated replies",
-      "key": "settings-content:Providers|Settings|provider-list-row|Offline demoAvailable on this computer · Simulated replies|0",
-      "outcome": "rendered-change",
+      "name": "Command providers & accounts",
+      "key": "settings-content:Providers|Settings||Command providers & accounts|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -1575,8 +1610,8 @@
     },
     {
       "screen": "local-providers",
-      "name": "OpenRouterLocal .env key not configured",
-      "key": "settings-content:Providers|Settings|provider-list-row|OpenRouterLocal .env key not configured|0",
+      "name": "Offline demoAvailable on this computer · Simulated replies",
+      "key": "settings-content:Providers|Settings|provider-list-row|Offline demoAvailable on this computer · Simulated replies|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -1589,44 +1624,51 @@
     },
     {
       "screen": "local-providers",
-      "name": "◉CodexNot installed · Coming soon",
-      "key": "settings-content:Providers|Settings|provider-list-row|◉CodexNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "OpenRouterLocal .env key not configured",
+      "key": "settings-content:Providers|Settings|provider-list-row|OpenRouterLocal .env key not configured|0",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
       "screen": "local-providers",
-      "name": "✳Claude CodeNot installed · Coming soon",
-      "key": "settings-content:Providers|Settings|provider-list-row|✳Claude CodeNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "◉CodexConfigure an installed JSONL adapter",
+      "key": "settings-content:Providers|Settings|provider-list-row|◉CodexConfigure an installed JSONL adapter|0",
+      "outcome": "command",
       "errors": []
     },
     {
       "screen": "local-providers",
-      "name": "✦GeminiNot installed · Coming soon",
-      "key": "settings-content:Providers|Settings|provider-list-row|✦GeminiNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "✳Claude CodeConfigure an installed JSONL adapter",
+      "key": "settings-content:Providers|Settings|provider-list-row|✳Claude CodeConfigure an installed JSONL adapter|0",
+      "outcome": "command",
       "errors": []
     },
     {
       "screen": "local-providers",
-      "name": "◧OpenCodeNot installed · Coming soon",
-      "key": "settings-content:Providers|Settings|provider-list-row|◧OpenCodeNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "✦GeminiConfigure an installed JSONL adapter",
+      "key": "settings-content:Providers|Settings|provider-list-row|✦GeminiConfigure an installed JSONL adapter|0",
+      "outcome": "command",
       "errors": []
     },
     {
       "screen": "local-providers",
-      "name": "◈CursorNot installed · Coming soon",
-      "key": "settings-content:Providers|Settings|provider-list-row|◈CursorNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "◧OpenCodeConfigure an installed JSONL adapter",
+      "key": "settings-content:Providers|Settings|provider-list-row|◧OpenCodeConfigure an installed JSONL adapter|0",
+      "outcome": "command",
       "errors": []
     },
     {
       "screen": "local-providers",
-      "name": "◌OllamaNot installed · Coming soon",
-      "key": "settings-content:Providers|Settings|provider-list-row|◌OllamaNot installed · Coming soon|0",
-      "outcome": "notice",
+      "name": "◈CursorConfigure an installed JSONL adapter",
+      "key": "settings-content:Providers|Settings|provider-list-row|◈CursorConfigure an installed JSONL adapter|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "local-providers",
+      "name": "◌OllamaConfigure an installed JSONL adapter",
+      "key": "settings-content:Providers|Settings|provider-list-row|◌OllamaConfigure an installed JSONL adapter|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -1665,17 +1707,17 @@
       "errors": []
     },
     {
-      "screen": "local-vault",
-      "name": "All items",
-      "key": "page-content|Settings||All items|0",
-      "outcome": "already-selected",
-      "errors": []
-    },
-    {
       "screen": "local-memory",
       "name": "Edit memory",
       "key": "page-content|Settings|icon-button|Edit memory|0",
       "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "local-vault",
+      "name": "All items",
+      "key": "page-content|Settings||All items|0",
+      "outcome": "already-selected",
       "errors": []
     },
     {
@@ -1794,7 +1836,7 @@
       "screen": "local-routines",
       "name": "Run A little morning clarity now",
       "key": "page-content schedule-page|Settings|icon-button|Run A little morning clarity now|0",
-      "outcome": "command",
+      "outcome": "notice",
       "errors": []
     },
     {
@@ -1833,16 +1875,16 @@
       "errors": []
     },
     {
-      "screen": "local-permissions",
-      "name": "Refresh members",
-      "key": "settings-content:Permissions|Settings|subtle|Refresh members|0",
+      "screen": "local-audit-log",
+      "name": "Refresh audit log",
+      "key": "settings-content:Audit log|Settings|subtle|Refresh audit log|0",
       "outcome": "command",
       "errors": []
     },
     {
-      "screen": "local-audit-log",
-      "name": "Refresh audit log",
-      "key": "settings-content:Audit log|Settings|subtle|Refresh audit log|0",
+      "screen": "local-permissions",
+      "name": "Refresh members",
+      "key": "settings-content:Permissions|Settings|subtle|Refresh members|0",
       "outcome": "command",
       "errors": []
     },
@@ -1882,16 +1924,16 @@
       "errors": []
     },
     {
-      "screen": "local-transfer",
+      "screen": "local-import",
       "name": "Export JSON",
-      "key": "settings-content:Transfer|Settings|subtle small|Export JSON|0",
+      "key": "settings-content:Import|Settings|subtle small|Export JSON|0",
       "outcome": "download",
       "errors": []
     },
     {
-      "screen": "local-import",
+      "screen": "local-transfer",
       "name": "Export JSON",
-      "key": "settings-content:Import|Settings|subtle small|Export JSON|0",
+      "key": "settings-content:Transfer|Settings|subtle small|Export JSON|0",
       "outcome": "download",
       "errors": []
     },
@@ -1938,13 +1980,6 @@
       "errors": []
     },
     {
-      "screen": "onboarding-signin",
-      "name": "Continue on this computer",
-      "key": "|Welcome to AgentDesk|onboarding-signin|Continue on this computer|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
       "screen": "onboarding-language",
       "name": "简体中文",
       "key": "|Welcome to AgentDesk|language-unavailable|简体中文|0",
@@ -1953,15 +1988,22 @@
     },
     {
       "screen": "onboarding-signin",
-      "name": "Invite code",
-      "key": "|auth-footer||Invite code|0",
-      "outcome": "notice",
+      "name": "Continue on this computer",
+      "key": "|Welcome to AgentDesk|onboarding-signin|Continue on this computer|0",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
       "screen": "onboarding-language",
       "name": "繁體中文",
       "key": "|Welcome to AgentDesk|language-unavailable|繁體中文|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "onboarding-signin",
+      "name": "Invite code",
+      "key": "|auth-footer||Invite code|0",
       "outcome": "notice",
       "errors": []
     },
@@ -1987,13 +2029,6 @@
       "errors": []
     },
     {
-      "screen": "onboarding-code",
-      "name": "Change email",
-      "key": "|Welcome to AgentDesk||Change email|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
       "screen": "onboarding-unavailable",
       "name": "Preview code screen · Coming soon",
       "key": "|Welcome to AgentDesk|onboarding-signin|Preview code screen · Coming soon|0",
@@ -2001,23 +2036,23 @@
       "errors": []
     },
     {
+      "screen": "onboarding-code",
+      "name": "Change email",
+      "key": "|Welcome to AgentDesk||Change email|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
       "screen": "new-agent",
       "name": "Cancel",
       "key": "agent-editor creating-agent|editor-title||Cancel|0",
-      "outcome": "rendered-change",
+      "outcome": "command",
       "errors": []
     },
     {
       "screen": "agent-settings",
       "name": "NovaProjects & planning",
       "key": "conversation|conversation-header|agent-title|NovaProjects & planning|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "agent-settings",
-      "name": "Choose model",
-      "key": "conversation|conversation-header|model-picker|Choose model|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2037,9 +2072,9 @@
     },
     {
       "screen": "agent-settings",
-      "name": "Pinned messages",
-      "key": "conversation|conversation-header|icon-button|Pinned messages|0",
-      "outcome": "rendered-change",
+      "name": "Workspace tools",
+      "key": "conversation|conversation-header|icon-button|Workspace tools|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -2051,8 +2086,8 @@
     },
     {
       "screen": "agent-settings",
-      "name": "Search messages",
-      "key": "conversation|conversation-header|icon-button|Search messages|0",
+      "name": "Choose model",
+      "key": "conversation|conversation-header|model-picker|Choose model|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2065,8 +2100,8 @@
     },
     {
       "screen": "agent-settings",
-      "name": "Open side panel",
-      "key": "conversation|conversation-header|icon-button|Open side panel|0",
+      "name": "Pinned messages",
+      "key": "conversation|conversation-header|icon-button|Pinned messages|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2079,9 +2114,9 @@
     },
     {
       "screen": "agent-settings",
-      "name": "Main chat",
-      "key": "conversation|||Main chat|0",
-      "outcome": "command",
+      "name": "Search messages",
+      "key": "conversation|conversation-header|icon-button|Search messages|0",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -2093,8 +2128,8 @@
     },
     {
       "screen": "agent-settings",
-      "name": "Audit thread with a long title that must wrap safely across narrow viewports",
-      "key": "conversation|||Audit thread with a long title that must wrap safely across narrow viewports|0",
+      "name": "Open side panel",
+      "key": "conversation|conversation-header|icon-button|Open side panel|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2107,8 +2142,8 @@
     },
     {
       "screen": "agent-settings",
-      "name": "New thread",
-      "key": "conversation||icon-button|New thread|0",
+      "name": "Main chat",
+      "key": "conversation|||Main chat|0",
       "outcome": "command",
       "errors": []
     },
@@ -2121,8 +2156,8 @@
     },
     {
       "screen": "agent-settings",
-      "name": "More message actions",
-      "key": "conversation||icon-button|More message actions|0",
+      "name": "Audit thread with a long title that must wrap safely across narrow viewports",
+      "key": "conversation|||Audit thread with a long title that must wrap safely across narrow viewports|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2130,6 +2165,41 @@
       "screen": "new-agent",
       "name": "Avatar hue 215 option 8",
       "key": "agent-editor creating-agent|||Avatar hue 215 option 8|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 235 option 9",
+      "key": "agent-editor creating-agent|||Avatar hue 235 option 9|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "New thread",
+      "key": "conversation||icon-button|New thread|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 275 option 10",
+      "key": "agent-editor creating-agent|||Avatar hue 275 option 10|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "More message actions",
+      "key": "conversation||icon-button|More message actions|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 305 option 11",
+      "key": "agent-editor creating-agent|||Avatar hue 305 option 11|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2142,8 +2212,15 @@
     },
     {
       "screen": "new-agent",
-      "name": "Avatar hue 235 option 9",
-      "key": "agent-editor creating-agent|||Avatar hue 235 option 9|0",
+      "name": "Avatar hue 330 option 12",
+      "key": "agent-editor creating-agent|||Avatar hue 330 option 12|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar hue 350 option 13",
+      "key": "agent-editor creating-agent|||Avatar hue 350 option 13|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2156,8 +2233,8 @@
     },
     {
       "screen": "new-agent",
-      "name": "Avatar hue 275 option 10",
-      "key": "agent-editor creating-agent|||Avatar hue 275 option 10|0",
+      "name": "Avatar hue 28 option 14",
+      "key": "agent-editor creating-agent|||Avatar hue 28 option 14|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2170,8 +2247,8 @@
     },
     {
       "screen": "new-agent",
-      "name": "Avatar hue 305 option 11",
-      "key": "agent-editor creating-agent|||Avatar hue 305 option 11|0",
+      "name": "Avatar hue 48 option 15",
+      "key": "agent-editor creating-agent|||Avatar hue 48 option 15|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2184,8 +2261,8 @@
     },
     {
       "screen": "new-agent",
-      "name": "Avatar hue 330 option 12",
-      "key": "agent-editor creating-agent|||Avatar hue 330 option 12|0",
+      "name": "Avatar hue 210 option 16",
+      "key": "agent-editor creating-agent|||Avatar hue 210 option 16|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2198,15 +2275,8 @@
     },
     {
       "screen": "new-agent",
-      "name": "Avatar hue 350 option 13",
-      "key": "agent-editor creating-agent|||Avatar hue 350 option 13|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "new-agent",
-      "name": "Avatar hue 28 option 14",
-      "key": "agent-editor creating-agent|||Avatar hue 28 option 14|0",
+      "name": "Avatar hue 0 option 17",
+      "key": "agent-editor creating-agent|||Avatar hue 0 option 17|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2219,48 +2289,6 @@
     },
     {
       "screen": "new-agent",
-      "name": "Avatar hue 48 option 15",
-      "key": "agent-editor creating-agent|||Avatar hue 48 option 15|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "agent-settings",
-      "name": "Reply to message",
-      "key": "conversation||icon-button|Reply to message|1",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "new-agent",
-      "name": "Avatar hue 210 option 16",
-      "key": "agent-editor creating-agent|||Avatar hue 210 option 16|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "agent-settings",
-      "name": "Pin message",
-      "key": "conversation||icon-button|Pin message|1",
-      "outcome": "command",
-      "errors": []
-    },
-    {
-      "screen": "new-agent",
-      "name": "Avatar hue 0 option 17",
-      "key": "agent-editor creating-agent|||Avatar hue 0 option 17|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "agent-settings",
-      "name": "Branch from here",
-      "key": "conversation||icon-button|Branch from here|1",
-      "outcome": "command",
-      "errors": []
-    },
-    {
-      "screen": "new-agent",
       "name": "Avatar shape 1",
       "key": "agent-editor creating-agent|||Avatar shape 1|0",
       "outcome": "already-selected",
@@ -2268,8 +2296,8 @@
     },
     {
       "screen": "agent-settings",
-      "name": "Add to prompt",
-      "key": "conversation||icon-button|Add to prompt|0",
+      "name": "Reply to message",
+      "key": "conversation||icon-button|Reply to message|1",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2282,9 +2310,9 @@
     },
     {
       "screen": "agent-settings",
-      "name": "Create prompt with voice (browser-based)",
-      "key": "conversation||icon-button|Create prompt with voice (browser-based)|0",
-      "outcome": "notice",
+      "name": "Pin message",
+      "key": "conversation||icon-button|Pin message|1",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -2295,17 +2323,17 @@
       "errors": []
     },
     {
-      "screen": "agent-settings",
-      "name": "Voice conversation",
-      "key": "conversation||send-button|Voice conversation|0",
-      "outcome": "notice",
-      "errors": []
-    },
-    {
       "screen": "new-agent",
       "name": "Avatar shape 4",
       "key": "agent-editor creating-agent|||Avatar shape 4|0",
       "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Branch from here",
+      "key": "conversation||icon-button|Branch from here|1",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -2317,8 +2345,8 @@
     },
     {
       "screen": "agent-settings",
-      "name": "",
-      "key": "|editor-title|||0",
+      "name": "Add to prompt",
+      "key": "conversation||icon-button|Add to prompt|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2326,13 +2354,6 @@
       "screen": "new-agent",
       "name": "Avatar shape 6",
       "key": "agent-editor creating-agent|||Avatar shape 6|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "agent-settings",
-      "name": "Change avatar",
-      "key": "||avatar-editor|Change avatar|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2345,8 +2366,8 @@
     },
     {
       "screen": "agent-settings",
-      "name": "Backup modelsAsk first",
-      "key": "||editor-link|Backup modelsAsk first|0",
+      "name": "Create prompt with voice (browser-based)",
+      "key": "conversation||icon-button|Create prompt with voice (browser-based)|0",
       "outcome": "notice",
       "errors": []
     },
@@ -2359,8 +2380,8 @@
     },
     {
       "screen": "agent-settings",
-      "name": "Chat colorNone",
-      "key": "||editor-link|Chat colorNone|0",
+      "name": "Voice conversation",
+      "key": "conversation||send-button|Voice conversation|0",
       "outcome": "notice",
       "errors": []
     },
@@ -2373,6 +2394,62 @@
     },
     {
       "screen": "agent-settings",
+      "name": "",
+      "key": "|editor-title|||0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 10",
+      "key": "agent-editor creating-agent|||Avatar shape 10|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Change avatar",
+      "key": "||avatar-editor|Change avatar|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 11",
+      "key": "agent-editor creating-agent|||Avatar shape 11|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Backup modelsAsk first",
+      "key": "||editor-link|Backup modelsAsk first|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Avatar shape 12",
+      "key": "agent-editor creating-agent|||Avatar shape 12|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Chat colorNone",
+      "key": "||editor-link|Chat colorNone|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "new-agent",
+      "name": "Create agent",
+      "key": "agent-editor creating-agent|FOOTER|primary|Create agent|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
       "name": "Compact repliesAsk first",
       "key": "||editor-link|Compact repliesAsk first|0",
       "outcome": "notice",
@@ -2380,8 +2457,8 @@
     },
     {
       "screen": "new-agent",
-      "name": "Avatar shape 10",
-      "key": "agent-editor creating-agent|||Avatar shape 10|0",
+      "name": "Inbox HelperDrafts replies and keeps follow-ups from slipping.",
+      "key": "agent-editor creating-agent|||Inbox HelperDrafts replies and keeps follow-ups from slipping.|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2394,64 +2471,8 @@
     },
     {
       "screen": "new-agent",
-      "name": "Avatar shape 11",
-      "key": "agent-editor creating-agent|||Avatar shape 11|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "new-agent",
-      "name": "Avatar shape 12",
-      "key": "agent-editor creating-agent|||Avatar shape 12|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "agent-settings",
-      "name": "Instructions",
-      "key": "||editor-link|Instructions|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "new-agent",
-      "name": "Create agent",
-      "key": "agent-editor creating-agent|FOOTER|primary|Create agent|0",
-      "outcome": "command",
-      "errors": []
-    },
-    {
-      "screen": "agent-settings",
-      "name": "Memories",
-      "key": "||editor-link|Memories|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "new-agent",
-      "name": "Inbox HelperDrafts replies and keeps follow-ups from slipping.",
-      "key": "agent-editor creating-agent|||Inbox HelperDrafts replies and keeps follow-ups from slipping.|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "agent-settings",
-      "name": "Skills",
-      "key": "||editor-link|Skills|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "new-agent",
       "name": "Trip PlannerCompares options and builds practical itineraries.",
       "key": "agent-editor creating-agent|||Trip PlannerCompares options and builds practical itineraries.|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "agent-settings",
-      "name": "Files",
-      "key": "||editor-link|Files|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2464,8 +2485,8 @@
     },
     {
       "screen": "agent-settings",
-      "name": "Tables",
-      "key": "||editor-link|Tables|0",
+      "name": "Instructions",
+      "key": "||editor-link|Instructions|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2473,6 +2494,34 @@
       "screen": "new-agent",
       "name": "Shopping ScoutCompares products, prices, and reviews before I buy.",
       "key": "agent-editor creating-agent|||Shopping ScoutCompares products, prices, and reviews before I buy.|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Memories",
+      "key": "||editor-link|Memories|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Skills",
+      "key": "||editor-link|Skills|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Files",
+      "key": "||editor-link|Files|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-settings",
+      "name": "Tables",
+      "key": "||editor-link|Tables|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2519,23 +2568,16 @@
       "errors": []
     },
     {
-      "screen": "agent-instructions",
-      "name": "Browser",
-      "key": "side-panel  |HEADER||Browser|0",
+      "screen": "agent-avatars",
+      "name": "Avatar hue 260 option 0",
+      "key": "|||Avatar hue 260 option 0|0",
       "outcome": "rendered-change",
       "errors": []
     },
     {
-      "screen": "agent-avatars",
-      "name": "Avatar hue 260 option 0",
-      "key": "|||Avatar hue 260 option 0|0",
-      "outcome": "command",
-      "errors": []
-    },
-    {
       "screen": "agent-instructions",
-      "name": "Files",
-      "key": "side-panel  |HEADER||Files|0",
+      "name": "Browser",
+      "key": "side-panel  |HEADER||Browser|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2548,8 +2590,8 @@
     },
     {
       "screen": "agent-instructions",
-      "name": "Threads",
-      "key": "side-panel  |HEADER||Threads|0",
+      "name": "Files",
+      "key": "side-panel  |HEADER||Files|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2562,8 +2604,8 @@
     },
     {
       "screen": "agent-instructions",
-      "name": "Terminal",
-      "key": "side-panel  |HEADER||Terminal|0",
+      "name": "Threads",
+      "key": "side-panel  |HEADER||Threads|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2571,6 +2613,13 @@
       "screen": "agent-avatars",
       "name": "Avatar hue 45 option 3",
       "key": "|||Avatar hue 45 option 3|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-instructions",
+      "name": "Terminal",
+      "key": "side-panel  |HEADER||Terminal|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2599,7 +2648,7 @@
       "screen": "agent-avatars",
       "name": "Avatar hue 150 option 5",
       "key": "|||Avatar hue 150 option 5|0",
-      "outcome": "command",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -2662,21 +2711,21 @@
       "screen": "agent-avatars",
       "name": "Avatar hue 28 option 14",
       "key": "|||Avatar hue 28 option 14|0",
-      "outcome": "rendered-change",
+      "outcome": "command",
       "errors": []
     },
     {
       "screen": "agent-avatars",
       "name": "Avatar hue 48 option 15",
       "key": "|||Avatar hue 48 option 15|0",
-      "outcome": "rendered-change",
+      "outcome": "command",
       "errors": []
     },
     {
       "screen": "agent-avatars",
       "name": "Avatar hue 210 option 16",
       "key": "|||Avatar hue 210 option 16|0",
-      "outcome": "command",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -2771,16 +2820,16 @@
       "errors": []
     },
     {
-      "screen": "agent-memories",
-      "name": "Add memory",
-      "key": "page-content|side-panel  |primary|Add memory|0",
+      "screen": "agent-skills",
+      "name": "Close dialog",
+      "key": "|HEADER|icon-button|Close dialog|0",
       "outcome": "rendered-change",
       "errors": []
     },
     {
-      "screen": "agent-skills",
-      "name": "Close dialog",
-      "key": "|HEADER|icon-button|Close dialog|0",
+      "screen": "agent-memories",
+      "name": "Add memory",
+      "key": "page-content|side-panel  |primary|Add memory|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -2799,17 +2848,17 @@
       "errors": []
     },
     {
-      "screen": "agent-memories",
-      "name": "Delete memory",
-      "key": "page-content|side-panel  |icon-button|Delete memory|0",
-      "outcome": "command",
-      "errors": []
-    },
-    {
       "screen": "agent-skills",
       "name": "Local",
       "key": "|Skills||Local|0",
       "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-memories",
+      "name": "Delete memory",
+      "key": "page-content|side-panel  |icon-button|Delete memory|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -3065,17 +3114,17 @@
       "errors": []
     },
     {
-      "screen": "menu-sidebar-filters",
-      "name": "All chats",
-      "key": "|dropdown sidebar-menu||All chats|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
       "screen": "menu-edit-sidebar-tabs",
       "name": "Unread · Coming soon",
       "key": "|dropdown tabs-menu||Unread · Coming soon|0",
       "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "name": "All chats",
+      "key": "|dropdown sidebar-menu||All chats|0",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -3142,17 +3191,17 @@
       "errors": []
     },
     {
-      "screen": "menu-agent-actions",
-      "name": "Open in new window",
-      "key": "|dropdown row-menu||Open in new window|0",
-      "outcome": "notice",
-      "errors": []
-    },
-    {
       "screen": "dialog-delete-agent",
       "name": "Delete agent",
       "key": "|modal-footer|danger-button|Delete agent|0",
       "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "menu-agent-actions",
+      "name": "Open in new window",
+      "key": "|dropdown row-menu||Open in new window|0",
+      "outcome": "notice",
       "errors": []
     },
     {
@@ -3268,13 +3317,6 @@
       "errors": []
     },
     {
-      "screen": "menu-workspace-settings",
-      "name": "Buy creditsPreview",
-      "key": "|dropdown server-menu||Buy creditsPreview|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
       "screen": "menu-more-pages",
       "name": "Workflows",
       "key": "|dropdown rail-dropdown||Workflows|0",
@@ -3283,8 +3325,8 @@
     },
     {
       "screen": "menu-workspace-settings",
-      "name": "Local",
-      "key": "|dropdown server-menu||Local|0",
+      "name": "Buy creditsPreview",
+      "key": "|dropdown server-menu||Buy creditsPreview|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -3292,6 +3334,13 @@
       "screen": "menu-more-pages",
       "name": "Threads",
       "key": "|dropdown rail-dropdown||Threads|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "name": "Local",
+      "key": "|dropdown server-menu||Local|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -3355,14 +3404,14 @@
       "screen": "menu-more-pages",
       "name": "CRM",
       "key": "|dropdown rail-dropdown||CRM|0",
-      "outcome": "rendered-change",
+      "outcome": "command",
       "errors": []
     },
     {
       "screen": "menu-more-pages",
       "name": "Email",
       "key": "|dropdown rail-dropdown||Email|0",
-      "outcome": "rendered-change",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -3394,17 +3443,17 @@
       "errors": []
     },
     {
-      "screen": "menu-help-and-shortcuts",
-      "name": "Full changelog",
-      "key": "|dropdown help-menu||Full changelog|0",
-      "outcome": "notice",
-      "errors": []
-    },
-    {
       "screen": "chat-choose-model",
       "name": "Browse Offline demo models",
       "key": "conversation|Model providers||Browse Offline demo models|0",
       "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "name": "Full changelog",
+      "key": "|dropdown help-menu||Full changelog|0",
+      "outcome": "notice",
       "errors": []
     },
     {
@@ -3443,13 +3492,6 @@
       "errors": []
     },
     {
-      "screen": "menu-help-and-shortcuts",
-      "name": "Report a problem",
-      "key": "|dropdown help-menu||Report a problem|0",
-      "outcome": "notice",
-      "errors": []
-    },
-    {
       "screen": "chat-choose-model",
       "name": "demo-concise",
       "key": "conversation|dropdown conversation-model-menu||demo-concise|0",
@@ -3458,8 +3500,8 @@
     },
     {
       "screen": "menu-help-and-shortcuts",
-      "name": "Send feedback",
-      "key": "|dropdown help-menu||Send feedback|0",
+      "name": "Report a problem",
+      "key": "|dropdown help-menu||Report a problem|0",
       "outcome": "notice",
       "errors": []
     },
@@ -3472,16 +3514,16 @@
     },
     {
       "screen": "menu-help-and-shortcuts",
-      "name": "Keyboard shortcuts",
-      "key": "|dropdown help-menu||Keyboard shortcuts|0",
+      "name": "Send feedback",
+      "key": "|dropdown help-menu||Send feedback|0",
       "outcome": "notice",
       "errors": []
     },
     {
-      "screen": "chat-pinned-messages",
-      "name": "Close pinned messages",
-      "key": "conversation|HEADER|icon-button|Close pinned messages|0",
-      "outcome": "rendered-change",
+      "screen": "menu-help-and-shortcuts",
+      "name": "Keyboard shortcuts",
+      "key": "|dropdown help-menu||Keyboard shortcuts|0",
+      "outcome": "notice",
       "errors": []
     },
     {
@@ -3489,6 +3531,13 @@
       "name": "Attach files",
       "key": "conversation|dropdown||Attach files|0",
       "outcome": "filechooser",
+      "errors": []
+    },
+    {
+      "screen": "chat-pinned-messages",
+      "name": "Close pinned messages",
+      "key": "conversation|HEADER|icon-button|Close pinned messages|0",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -3507,9 +3556,9 @@
     },
     {
       "screen": "chat-add-to-prompt",
-      "name": "Side question · Coming soon",
-      "key": "conversation|dropdown||Side question · Coming soon|0",
-      "outcome": "notice",
+      "name": "Side question",
+      "key": "conversation|dropdown||Side question|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -3527,16 +3576,16 @@
       "errors": []
     },
     {
-      "screen": "chat-message-menu",
-      "name": "Reply",
-      "key": "conversation|dropdown message-more-menu||Reply|0",
+      "screen": "chat-reply",
+      "name": "Cancel reply",
+      "key": "conversation||icon-button|Cancel reply|0",
       "outcome": "rendered-change",
       "errors": []
     },
     {
-      "screen": "chat-reply",
-      "name": "Cancel reply",
-      "key": "conversation||icon-button|Cancel reply|0",
+      "screen": "chat-message-menu",
+      "name": "Reply",
+      "key": "conversation|dropdown message-more-menu||Reply|0",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -3619,13 +3668,6 @@
     },
     {
       "screen": "vault-create",
-      "name": "Cancel",
-      "key": "page-content|modal-footer|subtle|Cancel|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
-      "screen": "memory-create",
       "name": "Close dialog",
       "key": "page-content|HEADER|icon-button|Close dialog|0",
       "outcome": "rendered-change",
@@ -3640,9 +3682,9 @@
     },
     {
       "screen": "vault-create",
-      "name": "Save securely",
-      "key": "page-content|modal-footer|primary|Save securely|0",
-      "outcome": "native-validation,native-validation",
+      "name": "Cancel",
+      "key": "page-content|modal-footer|subtle|Cancel|0",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -3653,10 +3695,10 @@
       "errors": []
     },
     {
-      "screen": "library-skills",
-      "name": "Create skill",
-      "key": "page-content library-content||primary|Create skill|0",
-      "outcome": "rendered-change",
+      "screen": "vault-create",
+      "name": "Save securely",
+      "key": "page-content|modal-footer|primary|Save securely|0",
+      "outcome": "native-validation,native-validation",
       "errors": []
     },
     {
@@ -3668,16 +3710,30 @@
     },
     {
       "screen": "library-skills",
+      "name": "Create skill",
+      "key": "page-content library-content||primary|Create skill|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "library-mcp-servers",
       "name": "Files",
       "key": "page-content library-content|||Files|0",
       "outcome": "rendered-change",
       "errors": []
     },
     {
-      "screen": "library-mcp-servers",
+      "screen": "library-skills",
       "name": "MCP servers",
       "key": "page-content library-content|||MCP servers|0",
-      "outcome": "already-selected",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "library-mcp-servers",
+      "name": "MCP accounts & grants",
+      "key": "page-content library-content|||MCP accounts & grants|0",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -3744,13 +3800,6 @@
       "errors": []
     },
     {
-      "screen": "provider-demo",
-      "name": "Providers",
-      "key": "||provider-back|Providers|0",
-      "outcome": "rendered-change",
-      "errors": []
-    },
-    {
       "screen": "marketplace-agents",
       "name": "✦Research · FEATUREDResearch partnerFind the signal in the noiseMeet your teammate",
       "key": "page-content marketplace-page|||✦Research · FEATUREDResearch partnerFind the signal in the noiseMeet your teammate|0",
@@ -3759,9 +3808,9 @@
     },
     {
       "screen": "provider-demo",
-      "name": "Check",
-      "key": "||subtle small|Check|0",
-      "outcome": "notice",
+      "name": "Providers",
+      "key": "||provider-back|Providers|0",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -3769,6 +3818,13 @@
       "name": "✦Productivity · FEATUREDProject partnerSmall steps. Real momentum.Meet your teammate",
       "key": "page-content marketplace-page|||✦Productivity · FEATUREDProject partnerSmall steps. Real momentum.Meet your teammate|0",
       "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "provider-demo",
+      "name": "Check",
+      "key": "||subtle small|Check|0",
+      "outcome": "notice",
       "errors": []
     },
     {
@@ -3905,6 +3961,13 @@
       "errors": []
     },
     {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER||Add to agents|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
       "screen": "marketplace-agent-detail",
       "name": "Close dialog",
       "key": "page-content marketplace-page|HEADER|icon-button|Close dialog|0",
@@ -3914,7 +3977,7 @@
     {
       "screen": "marketplace-skills",
       "name": "Add to agents",
-      "key": "page-content marketplace-page|FOOTER||Add to agents|0",
+      "key": "page-content marketplace-page|FOOTER||Add to agents|1",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -3928,7 +3991,7 @@
     {
       "screen": "marketplace-skills",
       "name": "Add to agents",
-      "key": "page-content marketplace-page|FOOTER||Add to agents|1",
+      "key": "page-content marketplace-page|FOOTER||Add to agents|2",
       "outcome": "rendered-change",
       "errors": []
     },
@@ -3937,13 +4000,6 @@
       "name": "Add agent",
       "key": "page-content marketplace-page|modal-footer|primary|Add agent|0",
       "outcome": "command",
-      "errors": []
-    },
-    {
-      "screen": "marketplace-skills",
-      "name": "Add to agents",
-      "key": "page-content marketplace-page|FOOTER||Add to agents|2",
-      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -4003,17 +4059,17 @@
       "errors": []
     },
     {
-      "screen": "server-pricing",
-      "name": "Monthly",
-      "key": "page-content team-page|HEADER||Monthly|0",
-      "outcome": "already-selected",
-      "errors": []
-    },
-    {
       "screen": "workflow-create",
       "name": "Create workflow",
       "key": "|modal-footer|primary|Create workflow|0",
       "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "server-pricing",
+      "name": "Monthly",
+      "key": "page-content team-page|HEADER||Monthly|0",
+      "outcome": "already-selected",
       "errors": []
     },
     {
@@ -4090,7 +4146,7 @@
       "screen": "workflow-add-node",
       "name": "PromptSet the scene with a little context",
       "key": "|node-add-menu dropdown||PromptSet the scene with a little context|0",
-      "outcome": "command",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -4111,7 +4167,7 @@
       "screen": "workflow-add-node",
       "name": "ConditionChoose a path based on the result",
       "key": "|node-add-menu dropdown||ConditionChoose a path based on the result|0",
-      "outcome": "command",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -4132,7 +4188,7 @@
       "screen": "workflow-add-node",
       "name": "LoopRepeat a bounded body graph up to 10 times.",
       "key": "|node-add-menu dropdown||LoopRepeat a bounded body graph up to 10 times.|0",
-      "outcome": "rendered-change",
+      "outcome": "command",
       "errors": []
     },
     {
@@ -4146,7 +4202,7 @@
       "screen": "workflow-add-node",
       "name": "NoteLeave a thought on the canvas",
       "key": "|node-add-menu dropdown||NoteLeave a thought on the canvas|0",
-      "outcome": "command",
+      "outcome": "rendered-change",
       "errors": []
     },
     {
@@ -4245,6 +4301,377 @@
       "name": "Refuse echo",
       "key": "page-content library-content||subtle|Refuse echo|0",
       "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "command-provider-manager",
+      "name": "Refresh command status",
+      "key": "|Command provider manager||Refresh command status|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "command-provider-manager",
+      "name": "Save command provider",
+      "key": "|Command provider manager||Save command provider|0",
+      "outcome": "native-validation,native-validation,native-validation",
+      "errors": []
+    },
+    {
+      "screen": "command-provider-manager",
+      "name": "Detect local model servers",
+      "key": "|Command provider manager||Detect local model servers|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "command-provider-manager",
+      "name": "Save encrypted account pool",
+      "key": "|Command provider manager||Save encrypted account pool|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "command-provider-manager",
+      "name": "Save backup models",
+      "key": "|Command provider manager||Save backup models|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "name": "Ask & helpers",
+      "key": "conversation|library-nav||Ask & helpers|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "name": "Close dialog",
+      "key": "conversation|HEADER|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "name": "Memory review",
+      "key": "conversation|library-nav||Memory review|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "name": "Create & transfer",
+      "key": "conversation|library-nav||Create & transfer|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "name": "Policies & tasks",
+      "key": "conversation|library-nav||Policies & tasks|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "name": "Routines & workflows",
+      "key": "conversation|library-nav||Routines & workflows|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "name": "Ask side question",
+      "key": "conversation|Agent workspace tools||Ask side question|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "name": "Propose agent",
+      "key": "conversation|Agent workspace tools||Propose agent|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "name": "Resume provider session",
+      "key": "conversation|Agent workspace tools||Resume provider session|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "name": "Export this agent",
+      "key": "conversation|Agent workspace tools||Export this agent|0",
+      "outcome": "download",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "name": "Toggle hidden agent",
+      "key": "conversation|Agent workspace tools||Toggle hidden agent|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "name": "Propose memory review",
+      "key": "conversation|Agent workspace tools||Propose memory review|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "name": "Save communication policy",
+      "key": "conversation|Agent workspace tools||Save communication policy|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "crm-create",
+      "name": "Close dialog",
+      "key": "page-content depth-page|HEADER|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Rotate calendar/webhook token",
+      "key": "conversation|Agent workspace tools||Rotate calendar/webhook token|0",
+      "outcome": "download",
+      "errors": []
+    },
+    {
+      "screen": "crm-create",
+      "name": "Save customer",
+      "key": "page-content depth-page|New customer||Save customer|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Save workflow folder",
+      "key": "conversation|Agent workspace tools||Save workflow folder|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "crm-records",
+      "name": "Edit Explicit audit customer",
+      "key": "page-content depth-page|||Edit Explicit audit customer|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "mail-connection",
+      "name": "Save encrypted mail connection",
+      "key": "page-content depth-page|Mail connection||Save encrypted mail connection|0",
+      "outcome": "native-validation,native-validation,native-validation",
+      "errors": []
+    },
+    {
+      "screen": "crm-records",
+      "name": "Delete Explicit audit customer",
+      "key": "page-content depth-page|||Delete Explicit audit customer|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "mail-compose",
+      "name": "Save draft",
+      "key": "page-content depth-page|Compose email||Save draft|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "mail-draft-template",
+      "name": "Use Fixture greeting",
+      "key": "page-content depth-page|Compose email||Use Fixture greeting|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "mcp-accounts-grants",
+      "name": "Save agent tool grant",
+      "key": "page-content library-content|MCP accounts & grants||Save agent tool grant|0",
+      "outcome": "native-validation",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "name": "Install Research companion",
+      "key": "page-content marketplace-page|Versioned local catalog||Install Research companion|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "name": "Install evidence-review",
+      "key": "page-content marketplace-page|Versioned local catalog||Install evidence-review|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "mcp-accounts-grants",
+      "name": "Start MCP sign-in",
+      "key": "page-content library-content|MCP accounts & grants||Start MCP sign-in|0",
+      "outcome": "native-validation,native-validation,native-validation,native-validation,native-validation",
+      "errors": []
+    },
+    {
+      "screen": "mcp-accounts-grants",
+      "name": "Refresh MCP accounts",
+      "key": "page-content library-content|MCP accounts & grants||Refresh MCP accounts|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "mail-reader",
+      "name": "Sync mailbox",
+      "key": "page-content depth-page|||Sync mailbox|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "mail-reader",
+      "name": "INBOX",
+      "key": "page-content depth-page|library-nav||INBOX|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "name": "Create reviewed agent",
+      "key": "conversation|Agent workspace tools||Create reviewed agent|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "mail-reader",
+      "name": "Archive",
+      "key": "page-content depth-page|library-nav||Archive|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "mail-reader",
+      "name": "Fixture messageFixture <sender@example.test>",
+      "key": "page-content depth-page||provider-list-row|Fixture messageFixture <sender@example.test>|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "name": "Approve review",
+      "key": "conversation|Agent workspace tools||Approve review|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "name": "Reject review",
+      "key": "conversation|Agent workspace tools||Reject review|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "command-provider-configured",
+      "name": "Detect Configured audit command",
+      "key": "|Command provider manager||Detect Configured audit command|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-live-plan",
+      "name": "All 6",
+      "key": "|sidebar mobile-open||All 6|0",
+      "outcome": "already-selected",
+      "errors": []
+    },
+    {
+      "screen": "command-provider-configured",
+      "name": "Sign in to Configured audit command",
+      "key": "|Command provider manager||Sign in to Configured audit command|0",
+      "outcome": "notice",
+      "errors": []
+    },
+    {
+      "screen": "agent-live-plan",
+      "name": "Open Audit command agent",
+      "key": "|sidebar mobile-open|agent-hit|Open Audit command agent|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "agent-live-plan",
+      "name": "Audit command agentYour AI teammate",
+      "key": "conversation|conversation-header|agent-title|Audit command agentYour AI teammate|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-live-plan",
+      "name": "Run details",
+      "key": "conversation|||Run details|0",
+      "outcome": "rendered-change",
+      "errors": []
+    },
+    {
+      "screen": "agent-live-plan",
+      "name": "Switch to Audit command agent",
+      "key": "|Agent dock||Switch to Audit command agent|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "crm-edit",
+      "name": "Save customer",
+      "key": "page-content depth-page|Edit customer||Save customer|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "name": "List tools for Agent approval fixture",
+      "key": "page-content library-content||subtle|List tools for Agent approval fixture|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "name": "Disable Agent approval fixture",
+      "key": "page-content library-content||subtle|Disable Agent approval fixture|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "name": "Remove Agent approval fixture",
+      "key": "page-content library-content||subtle|Remove Agent approval fixture|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "name": "Always allow echo for this agent",
+      "key": "page-content library-content|||Always allow echo for this agent|0",
+      "outcome": "command",
+      "errors": []
+    },
+    {
+      "screen": "mcp-signin-flow",
+      "name": "Open authorization",
+      "key": "page-content library-content|MCP accounts & grants||Open authorization|0",
+      "outcome": "window",
+      "errors": []
+    },
+    {
+      "screen": "mcp-signin-flow",
+      "name": "Exchange authorization code",
+      "key": "page-content library-content|MCP accounts & grants||Exchange authorization code|0",
+      "outcome": "native-validation",
       "errors": []
     }
   ]

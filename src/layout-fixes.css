@@ -992,3 +992,19 @@ body .workflow-stage .node-port {
 .rail-tooltip {
   pointer-events: none;
 }
+
+/* A single-thread shortcut must not float over an agent title or model picker. */
+.thread-strip:not(:has(button:nth-child(3))) {
+  height: var(--size-26px);
+  min-height: var(--size-26px);
+  pointer-events: auto;
+}
+.thread-strip:not(:has(button:nth-child(3))) > button:first-child {
+  display: flex;
+}
+.thread-strip:not(:has(button:nth-child(3))) > .icon-button {
+  position: static;
+}
+.conversation-tools > .icon-button[aria-label='Workspace tools'] {
+  display: inline-flex;
+}

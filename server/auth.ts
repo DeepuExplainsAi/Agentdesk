@@ -403,6 +403,20 @@ export class Auth {
     return s;
   }
   authorize(actor: Identity, command: string, input: any) {
+    if (
+      (command.startsWith('runner.') ||
+        [
+          'provider.accounts',
+          'provider.discover',
+          'provider.backups',
+          'review.decide',
+          'mail.configure',
+          'mail.send',
+          'mcp.grant',
+        ].includes(command)) &&
+      actor.role !== 'owner'
+    )
+      throw new AccessError('Owner role required');
     if (command.startsWith('mcp.') && actor.role !== 'owner')
       throw new AccessError('Only the owner can configure or approve host MCP processes');
     if (['owner', 'admin'].includes(actor.role)) return;

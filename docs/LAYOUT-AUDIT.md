@@ -1,3 +1,15 @@
+# Round 6 layout and interaction coverage
+
+The shared catalog now contains **150 states**. Round 5 totals below are historical. The Round 6 aggregate smoke gate has executed **81 combinations with zero findings**; the complete **450-combination** run has now passed with **zero findings**. The all-state click crawl has also passed: **150 states, 667 distinct enabled controls, 97 disabled controls, zero failures** (28.8 minutes inside the full suite). Current executed totals live in `QA.md` and `../PROGRESS.md`.
+
+Fifteen representative new-state desktop captures and fifteen phone captures were reviewed on fresh labeled overview sheets, including configured command forms, editable proposal/review/policy modals, live plan/helper, customer create/edit, raw mail reader/compose, MCP sign-in/approval and workflow folder. This is a sampled visual review, not a claim that all 450 images were manually inspected this round. Full-resolution captures remain in `artifacts/layout-audit/`.
+
+New registered branches cover command definitions/configured inspection, agent tools and editable proposals, memory review, live plans/error/helper, customer create/edit/data, mailbox config/reader/compose/draft/template, versioned local catalog, MCP accounts/grants/approval/PKCE sign-in, and workflow folders. Mail and authorization issuer use disposable local fixtures, not fabricated integrations.
+
+The inherited absolute single-thread shortcut was repaired to stay in thread-strip flow and leave long titles/tools reachable. Closed details explicitly hide non-summary children to match their visual semantics. The geometry detector additionally checks the actual overlap intersection for foreground-popover occlusion: a long background line's visible midpoint cannot prove that its edge is visible. A synthetic regression requires genuine independent overlapping text to keep failing alongside the existing clip/escape/coverage/target tests. The click audit prefers a unique accessible locator when snapshots replace DOM nodes; it still inventories and replays every distinct enabled control and requires actual effects. No product assertions or catalog branches were removed.
+
+---
+
 # Layout audit — Round 5
 
 ## Method and current result

@@ -12,6 +12,8 @@ export type Agent = {
   hidden: boolean;
   unread: boolean;
   muted: boolean;
+  contextWindow?: number;
+  reviewAfterTurns?: boolean;
   busyMode: 'queue' | 'steer';
   createdAt: number;
   updatedAt: number;
@@ -27,6 +29,7 @@ export type Message = {
   status: 'complete' | 'streaming' | 'stopped' | 'error';
   createdAt: number;
   pinned: boolean;
+  deletedAt?: number;
   reaction?: '' | 'like' | 'heart' | 'idea';
   replyTo?: string;
   deliveryId?: string;
@@ -35,6 +38,8 @@ export type Message = {
   attachments?: { name: string; size: number; content: string }[];
 };
 export type Delivery = {
+  routineId?: string;
+  suppressNotification?: boolean;
   id: string;
   agentId: string;
   conversationId: string;
@@ -102,12 +107,13 @@ export type Skill = {
 export type Provider = {
   id: string;
   name: string;
-  kind: 'demo' | 'openai';
+  kind: 'demo' | 'openai' | 'cli';
   environmentManaged?: boolean;
   baseUrl: string;
   models: string[];
   enabled: boolean;
   hasKey: boolean;
+  hasSignIn?: boolean;
 };
 export type WorkflowNode = {
   id: string;
@@ -141,6 +147,7 @@ export type WorkflowEdge = {
 };
 export type Graph = { nodes: WorkflowNode[]; edges: WorkflowEdge[] };
 export type Workflow = {
+  folder?: string;
   id: string;
   name: string;
   revision: number;
@@ -157,6 +164,7 @@ export type WorkflowRun = {
     nodeId: string;
     status: 'running' | 'done' | 'approval' | 'failed' | 'skipped';
     output: string;
+    input?: string;
     deliveryId?: string;
     branch?: 'yes' | 'no';
   }[];

@@ -1,3 +1,37 @@
+# Round 6 — depth acceptance complete (2026-12-03)
+
+Reference `8b7c207`; fixed branch `arena/cc634776-agentdesk`, existing PR #1. Plan and per-item evidence: `plans/round-6.md`; detailed results: `docs/QA.md`. No merge or new PR. Original application code/artwork and existing tokenized visual style retained.
+
+## Implemented scope
+
+- Bounded owner-approved argv-only JSONL process runner, streamed text/plan/tool/error/finish events, persisted sessions, stop/queue/steer/crash/restart/resume; provider definitions/version/model/sign-in inspection, hash-pinned atomic installer fixture, fixed-port local model discovery, encrypted account pools/model fallback, extractive compaction and composer estimate.
+- Helpers/live plan cards/non-history side calls; editable proposed agents, secret-free single-agent memory/skill file import/export, hidden agents, tombstones, server communication policies; explicit opt-in background review with owner approval; shared-task owner/delegation/stop/resume/reassign/archive/restore rules. Common authenticated HTTP/CLI/stdio registry plus bounded dedicated account/team routes.
+- Quiet/change-aware/token calendar/webhook routines and retry notices; workflow folders/versions/per-step IO/restart approvals; real local customer CRUD/search/CSV; versioned hash-pinned local catalog; PKCE-style encrypted multi-account MCP sign-in, per-agent grants and revocable always-allow approvals.
+- Non-root container definitions/volume/healthcheck/env-only secret wiring, server safe mode, bounded requests/allow-listed logs/graceful process shutdown/persisted queues. Real local IMAP/SMTP fixture with encrypted settings, folders/reader/compose/autosave/model suggestions/templates and explicit send. v3 backup preserves new local records, still imports v2 and excludes process/account secrets.
+
+## Final executed evidence
+
+| Gate                           | Result                                                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check`                | **PASS**: Prettier, **112 tests / 22 files**, TypeScript/Vite, **81 smoke-layout combinations / zero findings**; final log `/tmp/round6-check-post-final.log` |
+| Complete E2E                   | **26/26 PASS (34.0 minutes)**, no skipped/flaky tests; `/tmp/round6-e2e-full.log`                                                                             |
+| Full click crawl               | **150 states / 667 distinct enabled controls / 97 disabled / zero failures**; `artifacts/click-audit/results.json` (28.8 minutes within E2E)                  |
+| Full layout                    | **150 states × 3 sizes = 450 combinations / zero findings**; `artifacts/layout-audit/results.json`; `/tmp/round6-layout-full.log`                             |
+| Additional feature browser run | **25/25 PASS (5.4 minutes)**; `/tmp/round6-e2e-features-final.log`                                                                                            |
+| Dependency audits              | All dependencies and production-only: **zero vulnerabilities**, `/tmp/round6-audit-{all,production}-final.json`                                               |
+| Performance fixture            | 200 agents / 50 channels / 20k messages: **59 ms snapshot / 1 ms search**, below 1000/200 ms budgets                                                          |
+| Coming-soon source occurrences | **142 → 130** case-insensitive occurrences in `src/**/*.ts(x)` (12 fewer; same scope)                                                                         |
+
+Fifteen representative new-state desktop and fifteen phone captures were reviewed, not a claim that all 450 screenshots were manually inspected. Actual browser journeys include opt-in pending knowledge review without autosave, live command plan, side/history invariant, helper completion, customer persistence, mail draft autosave and inert raw message reading plus explicit SMTP submission. Account unit tests prove selected credentials reach the actual child by digest, expire correctly and are removed on account deletion. Runner tests cover the minimum 1024-token window, malformed/error events and bounded failure paths.
+
+Diagnostics exposed and fixed inherited absolute thread-strip overlap, closed-details geometry, foreground-popover detector occlusion, stale historical disabled-CRM expectations, selected-state accessibility and replaced-DOM audit locators. Final clean runs above supersede failed/interrupted diagnostics; no states, controls or product assertions were dropped. Browser work was serialized with bounded launch/fresh-worker retries; final E2E needed no retry.
+
+## Honest delivery boundaries
+
+Docker binary/daemon is absent: image build/start is **claimed by configuration, not executed**, while static contracts pass. Production CLI artifact lock is intentionally empty without reviewed publisher pins; no native vendor adapter/install/sign-in is claimed. Local issuer PKCE/manual code exchange is fixture-tested; external callback interoperability, refresh lifecycle and remote MCP transport are not. Real mail servers remain **untested**, with direct TLS/plain-text protocol limits documented. These and native/external-service gaps are concrete in `GAPS.md`, API/SELF-HOST/SECURITY-REVIEW/LOCAL-RUN.
+
+No live provider/mail call, key copy or credential output. `.env` remains ignored/untracked; environment-managed native-fetch transport preserved. This change set is delivered only on the current branch and existing PR #1, without merging.
+
 # Round 5 — acceptance complete (2026-12-03)
 
 Fixed branch `arena/cc634776-agentdesk`, existing PR #1; no merge/new PR. Reference `61eae05`; plan `plans/round-5.md`. Earlier rounds below are historical, not current acceptance.

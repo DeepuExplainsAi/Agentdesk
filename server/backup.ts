@@ -1,3 +1,4 @@
+import { depthBackupSchemas } from './backup-depth';
 import { z } from 'zod';
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
@@ -35,6 +36,7 @@ const collections = [
   'steering',
   'installations',
   'workflowTriggers',
+  ...Object.keys(depthBackupSchemas),
 ] as const;
 const checksum = (data: unknown) => createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const messageSchema = z.object({
@@ -46,6 +48,7 @@ const messageSchema = z.object({
   status: z.enum(['complete', 'stopped', 'error', 'streaming']),
   createdAt: time,
   pinned: z.boolean(),
+  deletedAt: time.optional(),
   reaction: z.enum(['', 'like', 'heart', 'idea']).optional(),
   replyTo: id.optional(),
   deliveryId: id.optional(),
@@ -64,6 +67,8 @@ const deliverySchema = z.object({
   createdAt: time,
   lane: z.enum(['main', 'task', 'channel', 'messaging']),
   sender: id.optional(),
+  routineId: id.optional(),
+  suppressNotification: z.boolean().optional(),
   provider: z.string().max(120).optional(),
   model: z.string().max(120).optional(),
   error: z.string().max(1000000).optional(),
@@ -89,11 +94,12 @@ export function workspaceBackup(core: Core) {
       'workflowTriggers',
     ].includes(key)
       ? core.store.all(key)
-      : (s as any)[key];
+      : (s as any)[key] || core.store.all(key);
   data.workflowTriggers = data.workflowTriggers.map(({ secretHash, ...row }: any) => ({
     ...row,
     enabled: false,
   }));
+  data.routineOptions = data.routineOptions.map(({ secretHash, ...row }: any) => row);
   data.messages = s.messages;
   data.deliveries = s.deliveries;
   data.settings = s.settings;
@@ -101,18 +107,18 @@ export function workspaceBackup(core: Core) {
   // reconnect providers deliberately on the destination. No secrets/auth/cookies/invitations.
   return {
     format: 'agentdesk-backup',
-    version: 2,
+    version: 3,
     data,
     sha256: checksum(data),
     notice:
-      'Contains prompts, messages and embedded attachments. Treat as sensitive. Excludes provider credentials/configuration, vault, authentication, sessions, invitations, browser profiles, MCP commands and arbitrary host files. Queued work restores stopped; timers restore disabled.',
+      'Contains prompts, messages and embedded attachments. Treat as sensitive. Excludes provider credentials/configuration, vault, authentication, sessions, invitations, browser profiles, MCP commands/accounts, child-runner definitions/sessions, mail connection credentials and arbitrary host files. Includes local customer records and mail content. Queued work restores stopped; timers restore disabled.',
   };
 }
 export function restoreWorkspace(core: Core, raw: unknown) {
   const bundle = z
     .object({
       format: z.literal('agentdesk-backup'),
-      version: z.literal(2),
+      version: z.union([z.literal(2), z.literal(3)]),
       data: z.record(z.string(), z.unknown()),
       sha256: z.string().regex(/^[a-f0-9]{64}$/),
       notice: z.string().optional(),
@@ -121,6 +127,8 @@ export function restoreWorkspace(core: Core, raw: unknown) {
     .parse(raw);
   if (JSON.stringify(bundle).length > 48000000 || checksum(bundle.data) !== bundle.sha256)
     throw new PublicError('Backup checksum mismatch or size limit exceeded');
+  if (bundle.version === 2)
+    for (const key of Object.keys(depthBackupSchemas)) bundle.data[key] ??= [];
   const expected = new Set<string>([...collections, 'messages', 'deliveries', 'settings']);
   if (
     Object.keys(bundle.data).some((k) => !expected.has(k)) ||
@@ -137,6 +145,8 @@ export function restoreWorkspace(core: Core, raw: unknown) {
   for (const key of collections) {
     const rows = z.array(z.unknown()).max(30000).parse(bundle.data[key]);
     clean[key] = rows.map((raw: any) => {
+      const extraSchema = depthBackupSchemas[key as keyof typeof depthBackupSchemas];
+      if (extraSchema) return extraSchema.parse(raw);
       const meta = metadata.parse(raw);
       if (key === 'folders')
         return z
@@ -197,6 +207,7 @@ export function restoreWorkspace(core: Core, raw: unknown) {
                   nodeId: id,
                   status: z.enum(['running', 'done', 'approval', 'failed', 'skipped']),
                   output: text,
+                  input: text.optional(),
                   deliveryId: id.optional(),
                   branch: z.enum(['yes', 'no']).optional(),
                 }),
@@ -252,6 +263,7 @@ export function restoreWorkspace(core: Core, raw: unknown) {
           ...meta,
           revision: z.number().int().min(0).parse(raw.revision),
           paused: true,
+          folder: z.string().max(80).optional().parse(raw.folder),
         };
       }
       return { ...parsed, ...meta };

@@ -1,13 +1,23 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { commandSchemas } from '../shared/contracts';
-import { invoke } from './client';
+import { invoke, httpCall } from './client';
 import type { Snapshot } from '../shared/types';
 const [action, ...args] = process.argv.slice(2);
 async function main() {
   if (!action || ['help', '--help', '-h'].includes(action)) {
     console.log(
-      `AgentDesk — local workspace CLI\n\n  list                          List agents\n  run "Agent name" "Prompt"      Send a message\n  run "Agent name" "Prompt" --wait\n  call <command> '<JSON input>'  Call any shared command\n  schema                        Print command input schemas\n\nStart the web server first. Uses its private local token.\nAGENTDESK_DATA_DIR and AGENTDESK_API_URL override local defaults.`,
+      `AgentDesk — local workspace CLI\n\n  list                          List agents\n  run "Agent name" "Prompt"      Send a message\n  run "Agent name" "Prompt" --wait\n  call <command> '<JSON input>'  Call any shared command\n  http <path> '<JSON>' [GET]     Dedicated account/team API route\n  schema                        Print command input schemas\n\nStart the web server first. Uses its private local token.\nAGENTDESK_DATA_DIR and AGENTDESK_API_URL override local defaults.`,
+    );
+    return;
+  }
+  if (action === 'http') {
+    console.log(
+      JSON.stringify(
+        await httpCall(args[0], JSON.parse(args[1] || '{}'), args[2] === 'GET' ? 'GET' : 'POST'),
+        null,
+        2,
+      ),
     );
     return;
   }

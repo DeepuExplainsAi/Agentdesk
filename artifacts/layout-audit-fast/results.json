@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-04T08:08:50.583Z",
+  "generatedAt": "2026-12-04T10:17:31.193Z",
   "mode": "fast",
-  "screens": 63,
+  "screens": 81,
   "findings": 0,
-  "registryStates": 127,
+  "registryStates": 150,
   "records": [
     {
       "screen": "auth-setup",
@@ -11,14 +11,6 @@
       "findings": [],
       "acceptedTruncations": 0,
       "screenshot": "1440x900-auth-setup.png",
-      "controls": 1
-    },
-    {
-      "screen": "auth-invite",
-      "size": "1440x900",
-      "findings": [],
-      "acceptedTruncations": 0,
-      "screenshot": "1440x900-auth-invite.png",
       "controls": 1
     },
     {
@@ -30,12 +22,28 @@
       "controls": 1
     },
     {
+      "screen": "auth-invite",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-auth-invite.png",
+      "controls": 1
+    },
+    {
       "screen": "onboarding-team",
       "size": "1440x900",
       "findings": [],
       "acceptedTruncations": 0,
       "screenshot": "1440x900-onboarding-team.png",
       "controls": 6
+    },
+    {
+      "screen": "populated-workflows",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-workflows.png",
+      "controls": 43
     },
     {
       "screen": "populated-library",
@@ -54,14 +62,6 @@
       "controls": 33
     },
     {
-      "screen": "populated-workflows",
-      "size": "1440x900",
-      "findings": [],
-      "acceptedTruncations": 0,
-      "screenshot": "1440x900-populated-workflows.png",
-      "controls": 43
-    },
-    {
       "screen": "populated-threads",
       "size": "1440x900",
       "findings": [],
@@ -75,7 +75,7 @@
       "findings": [],
       "acceptedTruncations": 0,
       "screenshot": "1440x900-populated-email.png",
-      "controls": 34
+      "controls": 24
     },
     {
       "screen": "populated-crm",
@@ -83,7 +83,7 @@
       "findings": [],
       "acceptedTruncations": 0,
       "screenshot": "1440x900-populated-crm.png",
-      "controls": 29
+      "controls": 23
     },
     {
       "screen": "settings-general",
@@ -110,22 +110,6 @@
       "controls": 62
     },
     {
-      "screen": "settings-billing",
-      "size": "1440x900",
-      "findings": [],
-      "acceptedTruncations": 0,
-      "screenshot": "1440x900-settings-billing.png",
-      "controls": 25
-    },
-    {
-      "screen": "agent-settings",
-      "size": "1440x900",
-      "findings": [],
-      "acceptedTruncations": 2,
-      "screenshot": "1440x900-agent-settings.png",
-      "controls": 59
-    },
-    {
       "screen": "local-general",
       "size": "1440x900",
       "findings": [],
@@ -134,20 +118,20 @@
       "controls": 24
     },
     {
-      "screen": "panel-browser",
+      "screen": "agent-settings",
       "size": "1440x900",
       "findings": [],
       "acceptedTruncations": 2,
-      "screenshot": "1440x900-panel-browser.png",
-      "controls": 61
+      "screenshot": "1440x900-agent-settings.png",
+      "controls": 60
     },
     {
-      "screen": "chat-choose-model",
+      "screen": "settings-billing",
       "size": "1440x900",
       "findings": [],
-      "acceptedTruncations": 2,
-      "screenshot": "1440x900-chat-choose-model.png",
-      "controls": 59
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-billing.png",
+      "controls": 25
     },
     {
       "screen": "chat-add-to-prompt",
@@ -155,7 +139,15 @@
       "findings": [],
       "acceptedTruncations": 2,
       "screenshot": "1440x900-chat-add-to-prompt.png",
-      "controls": 59
+      "controls": 60
+    },
+    {
+      "screen": "chat-choose-model",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-chat-choose-model.png",
+      "controls": 60
     },
     {
       "screen": "panel-terminal",
@@ -163,7 +155,39 @@
       "findings": [],
       "acceptedTruncations": 2,
       "screenshot": "1440x900-panel-terminal.png",
-      "controls": 51
+      "controls": 52
+    },
+    {
+      "screen": "panel-browser",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-browser.png",
+      "controls": 62
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-ask-helpers.png",
+      "controls": 9
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-command-provider-manager.png",
+      "controls": 3
+    },
+    {
+      "screen": "crm-create",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-crm-create.png",
+      "controls": 2
     },
     {
       "screen": "server-pricing",
@@ -172,6 +196,30 @@
       "acceptedTruncations": 0,
       "screenshot": "1440x900-server-pricing.png",
       "controls": 13
+    },
+    {
+      "screen": "mail-connection",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-connection.png",
+      "controls": 3
+    },
+    {
+      "screen": "mcp-accounts-grants",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mcp-accounts-grants.png",
+      "controls": 4
+    },
+    {
+      "screen": "mail-compose",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-compose.png",
+      "controls": 4
     },
     {
       "screen": "auth-setup",
@@ -214,6 +262,14 @@
       "controls": 40
     },
     {
+      "screen": "populated-schedule",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-schedule.png",
+      "controls": 28
+    },
+    {
       "screen": "populated-workflows",
       "size": "1024x768",
       "findings": [],
@@ -230,11 +286,11 @@
       "controls": 31
     },
     {
-      "screen": "populated-schedule",
+      "screen": "populated-team",
       "size": "1024x768",
       "findings": [],
       "acceptedTruncations": 0,
-      "screenshot": "1024x768-populated-schedule.png",
+      "screenshot": "1024x768-populated-team.png",
       "controls": 28
     },
     {
@@ -251,7 +307,7 @@
       "findings": [],
       "acceptedTruncations": 0,
       "screenshot": "1024x768-populated-crm.png",
-      "controls": 29
+      "controls": 23
     },
     {
       "screen": "populated-email",
@@ -259,15 +315,7 @@
       "findings": [],
       "acceptedTruncations": 0,
       "screenshot": "1024x768-populated-email.png",
-      "controls": 34
-    },
-    {
-      "screen": "populated-team",
-      "size": "1024x768",
-      "findings": [],
-      "acceptedTruncations": 0,
-      "screenshot": "1024x768-populated-team.png",
-      "controls": 28
+      "controls": 24
     },
     {
       "screen": "new-agent",
@@ -289,9 +337,9 @@
       "screen": "agent-settings",
       "size": "1024x768",
       "findings": [],
-      "acceptedTruncations": 3,
+      "acceptedTruncations": 2,
       "screenshot": "1024x768-agent-settings.png",
-      "controls": 51
+      "controls": 52
     },
     {
       "screen": "settings-billing",
@@ -302,20 +350,20 @@
       "controls": 22
     },
     {
-      "screen": "panel-browser",
+      "screen": "chat-add-to-prompt",
       "size": "1024x768",
       "findings": [],
       "acceptedTruncations": 2,
-      "screenshot": "1024x768-panel-browser.png",
-      "controls": 59
+      "screenshot": "1024x768-chat-add-to-prompt.png",
+      "controls": 60
     },
     {
       "screen": "panel-terminal",
       "size": "1024x768",
       "findings": [],
-      "acceptedTruncations": 2,
+      "acceptedTruncations": 3,
       "screenshot": "1024x768-panel-terminal.png",
-      "controls": 50
+      "controls": 46
     },
     {
       "screen": "chat-choose-model",
@@ -323,15 +371,39 @@
       "findings": [],
       "acceptedTruncations": 2,
       "screenshot": "1024x768-chat-choose-model.png",
-      "controls": 59
+      "controls": 60
     },
     {
-      "screen": "chat-add-to-prompt",
+      "screen": "panel-browser",
       "size": "1024x768",
       "findings": [],
       "acceptedTruncations": 2,
-      "screenshot": "1024x768-chat-add-to-prompt.png",
-      "controls": 59
+      "screenshot": "1024x768-panel-browser.png",
+      "controls": 60
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-command-provider-manager.png",
+      "controls": 2
+    },
+    {
+      "screen": "crm-create",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-crm-create.png",
+      "controls": 2
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-ask-helpers.png",
+      "controls": 6
     },
     {
       "screen": "server-pricing",
@@ -342,19 +414,35 @@
       "controls": 10
     },
     {
+      "screen": "mcp-accounts-grants",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mcp-accounts-grants.png",
+      "controls": 1
+    },
+    {
+      "screen": "mail-compose",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-compose.png",
+      "controls": 4
+    },
+    {
+      "screen": "mail-connection",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-connection.png",
+      "controls": 3
+    },
+    {
       "screen": "auth-setup",
       "size": "390x844",
       "findings": [],
       "acceptedTruncations": 0,
       "screenshot": "390x844-auth-setup.png",
-      "controls": 1
-    },
-    {
-      "screen": "auth-login",
-      "size": "390x844",
-      "findings": [],
-      "acceptedTruncations": 0,
-      "screenshot": "390x844-auth-login.png",
       "controls": 1
     },
     {
@@ -366,28 +454,20 @@
       "controls": 1
     },
     {
+      "screen": "auth-login",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-auth-login.png",
+      "controls": 1
+    },
+    {
       "screen": "onboarding-team",
       "size": "390x844",
       "findings": [],
       "acceptedTruncations": 0,
       "screenshot": "390x844-onboarding-team.png",
       "controls": 6
-    },
-    {
-      "screen": "populated-threads",
-      "size": "390x844",
-      "findings": [],
-      "acceptedTruncations": 1,
-      "screenshot": "390x844-populated-threads.png",
-      "controls": 22
-    },
-    {
-      "screen": "populated-library",
-      "size": "390x844",
-      "findings": [],
-      "acceptedTruncations": 1,
-      "screenshot": "390x844-populated-library.png",
-      "controls": 25
     },
     {
       "screen": "populated-workflows",
@@ -398,6 +478,14 @@
       "controls": 33
     },
     {
+      "screen": "populated-library",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-populated-library.png",
+      "controls": 25
+    },
+    {
       "screen": "populated-schedule",
       "size": "390x844",
       "findings": [],
@@ -406,20 +494,12 @@
       "controls": 22
     },
     {
-      "screen": "populated-crm",
+      "screen": "populated-threads",
       "size": "390x844",
       "findings": [],
-      "acceptedTruncations": 0,
-      "screenshot": "390x844-populated-crm.png",
-      "controls": 23
-    },
-    {
-      "screen": "populated-email",
-      "size": "390x844",
-      "findings": [],
-      "acceptedTruncations": 0,
-      "screenshot": "390x844-populated-email.png",
-      "controls": 28
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-populated-threads.png",
+      "controls": 22
     },
     {
       "screen": "populated-team",
@@ -428,6 +508,22 @@
       "acceptedTruncations": 0,
       "screenshot": "390x844-populated-team.png",
       "controls": 22
+    },
+    {
+      "screen": "populated-email",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-email.png",
+      "controls": 18
+    },
+    {
+      "screen": "populated-crm",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-crm.png",
+      "controls": 17
     },
     {
       "screen": "settings-general",
@@ -446,12 +542,12 @@
       "controls": 51
     },
     {
-      "screen": "settings-billing",
+      "screen": "agent-settings",
       "size": "390x844",
       "findings": [],
       "acceptedTruncations": 0,
-      "screenshot": "390x844-settings-billing.png",
-      "controls": 17
+      "screenshot": "390x844-agent-settings.png",
+      "controls": 24
     },
     {
       "screen": "local-general",
@@ -462,12 +558,12 @@
       "controls": 20
     },
     {
-      "screen": "agent-settings",
+      "screen": "settings-billing",
       "size": "390x844",
       "findings": [],
       "acceptedTruncations": 0,
-      "screenshot": "390x844-agent-settings.png",
-      "controls": 24
+      "screenshot": "390x844-settings-billing.png",
+      "controls": 17
     },
     {
       "screen": "chat-add-to-prompt",
@@ -475,15 +571,7 @@
       "findings": [],
       "acceptedTruncations": 0,
       "screenshot": "390x844-chat-add-to-prompt.png",
-      "controls": 41
-    },
-    {
-      "screen": "chat-choose-model",
-      "size": "390x844",
-      "findings": [],
-      "acceptedTruncations": 0,
-      "screenshot": "390x844-chat-choose-model.png",
-      "controls": 41
+      "controls": 42
     },
     {
       "screen": "panel-browser",
@@ -502,12 +590,68 @@
       "controls": 18
     },
     {
+      "screen": "chat-choose-model",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-chat-choose-model.png",
+      "controls": 42
+    },
+    {
       "screen": "server-pricing",
       "size": "390x844",
       "findings": [],
       "acceptedTruncations": 0,
       "screenshot": "390x844-server-pricing.png",
       "controls": 7
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-ask-helpers.png",
+      "controls": 9
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-command-provider-manager.png",
+      "controls": 2
+    },
+    {
+      "screen": "crm-create",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-crm-create.png",
+      "controls": 2
+    },
+    {
+      "screen": "mail-connection",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-connection.png",
+      "controls": 3
+    },
+    {
+      "screen": "mail-compose",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-compose.png",
+      "controls": 4
+    },
+    {
+      "screen": "mcp-accounts-grants",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mcp-accounts-grants.png",
+      "controls": 1
     }
   ]
 }

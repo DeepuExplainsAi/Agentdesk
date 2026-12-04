@@ -1,3 +1,5 @@
+import { AgentDepth, ActivityCards } from './Depth';
+import { identity } from '../api';
 import { startBrowserDictation, speakBrowserText } from '../browser-voice';
 import {
   createSignal,
@@ -23,6 +25,7 @@ export default function Conversation(props: {
   onPanel: (name: string) => void;
   onAgent: (id: string) => void;
 }) {
+  const [depthOpen, setDepthOpen] = createSignal(false);
   let stopDictation: (() => void) | undefined;
   let stopSpeech: (() => void) | undefined;
   onCleanup(() => {
@@ -228,6 +231,13 @@ export default function Conversation(props: {
           </span>
         </button>
         <div class="conversation-tools">
+          <Show when={['owner', 'admin'].includes(identity()?.role || '')}>
+            <IconButton
+              icon="sparkles"
+              label="Workspace tools"
+              onClick={() => setDepthOpen(true)}
+            />
+          </Show>
           <Show when={snapshot()?.channels.some((c) => c.id === cid())}>
             <button
               class="subtle small"
@@ -396,7 +406,7 @@ export default function Conversation(props: {
                 )}
               </For>
             </div>
-            <footer>Effort / automatic fallback · Coming soon</footer>
+            <footer>Backup models: configure in Command providers & accounts</footer>
             <button class="text-button" onClick={() => setModelMenu(false)}>
               Close model picker
             </button>
@@ -632,8 +642,8 @@ export default function Conversation(props: {
                           )}
                         </For>
                         <small>
-                          Tool-call events · Coming soon. This turn does not expose an external tool
-                          trace.
+                          Reported command-provider tool events and live plans appear above the
+                          composer. No implicit tool execution is inferred.
                         </small>
                       </div>
                     </details>
@@ -777,7 +787,25 @@ export default function Conversation(props: {
           </div>
         </Show>
       </div>
+      <Show when={depthOpen()}>
+        <AgentDepth
+          agentId={props.agent.id}
+          conversationId={cid()}
+          onClose={() => setDepthOpen(false)}
+        />
+      </Show>
       <div class="composer-area">
+        <ActivityCards agentId={props.agent.id} conversationId={cid()} />
+        <small>
+          Context estimate:{' '}
+          {Math.ceil(
+            (snapshot()
+              ?.messages.filter((m) => m.conversationId === cid() && !m.deletedAt)
+              .reduce((n, m) => n + m.text.length, 0) || 0) / 4,
+          )}{' '}
+          / {props.agent.contextWindow || 16000} approximate tokens · history only, extractive
+          compaction at 75%
+        </small>
         <Show when={exchanges().length}>
           <section class="agent-exchanges">
             <button onClick={() => setExchangeOpen(!exchangeOpen())}>
@@ -1021,9 +1049,15 @@ export default function Conversation(props: {
                       <Icon name="globe" size="var(--size-14px)" />
                       Teach a task
                     </button>
-                    <button type="button" onClick={() => notify('Coming soon · Side questions.')}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDepthOpen(true);
+                        setAddMenu(false);
+                      }}
+                    >
                       <Icon name="help" size="var(--size-14px)" />
-                      Side question · Coming soon
+                      Side question
                     </button>
                     <button
                       type="button"

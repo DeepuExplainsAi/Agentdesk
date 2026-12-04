@@ -1,3 +1,5 @@
+import type { Secrets } from './secrets';
+import { assertSpawnAllowed, trackProcess } from './safe-mode';
 import { spawn } from 'node:child_process';
 import { isAbsolute } from 'node:path';
 import { mkdirSync } from 'node:fs';
@@ -21,14 +23,16 @@ export async function mcpExchange(
   cwd: string,
   timeout = 10000,
   cap = 262144,
+  credentials: Record<string, string> = {},
 ): Promise<any> {
+  assertSpawnAllowed();
   if (!isAbsolute(server.executable) || server.executable.includes('\0'))
     throw new PublicError('MCP executable must be an absolute host path');
   return new Promise((resolve, reject) => {
     const child = spawn(server.executable, server.args, {
       cwd,
       shell: false,
-      env: childEnvironment(),
+      env: { ...childEnvironment(), ...credentials },
       stdio: ['pipe', 'pipe', 'pipe'],
       detached: process.platform !== 'win32',
     });
@@ -45,10 +49,12 @@ export async function mcpExchange(
     const finish = (error?: Error, result?: unknown) => {
       if (ended) return;
       ended = true;
+      untrack();
       clearTimeout(timer);
       stop();
       error ? reject(error) : resolve(result);
     };
+    const untrack = trackProcess(() => finish(new PublicError('Server shutting down')));
     const timer = setTimeout(() => finish(new PublicError('MCP request timed out')), timeout);
     const send = (data: unknown) => {
       if (!ended) child.stdin.write(JSON.stringify(data) + '\n');
@@ -124,13 +130,24 @@ export async function mcpExchange(
     });
   });
 }
-export function registerMcp(core: Core) {
+export function registerMcp(core: Core, secrets?: Secrets) {
   const cwd = (id: string) => {
     const path = safePath(core.store.dir, 'mcp-working', id);
     mkdirSync(path, { recursive: true, mode: 0o700 });
     return path;
   };
+  core.handlers.set('mcp.revoke', ({ serverId, agentId }) => {
+    core.store.remove('mcpGrants', serverId + '-' + agentId);
+    return { ok: true };
+  });
+  core.handlers.set('mcp.grant', ({ serverId, agentId, tools }) => {
+    core.require('mcpServers', serverId);
+    core.require('agents', agentId);
+    return core.store.put('mcpGrants', { id: serverId + '-' + agentId, serverId, agentId, tools });
+  });
   core.handlers.set('mcp.servers', () => ({
+    grants: core.store.all('mcpGrants'),
+    accounts: core.store.all('mcpAccounts'),
     servers: core.store.all('mcpServers'),
     approvals: core.store.all('mcpApprovals'),
   }));
@@ -163,11 +180,24 @@ export function registerMcp(core: Core) {
       })
       .parse(data);
   });
-  core.handlers.set('mcp.request', ({ id, tool, args }) => {
+  core.handlers.set('mcp.request', async ({ id, tool, args, agentId, accountId }) => {
+    if (agentId) {
+      core.require('agents', agentId);
+      const grant = core.store.get<any>('mcpGrants', id + '-' + agentId);
+      if (!grant) throw new PublicError('Agent has no access grant for this MCP server');
+    }
+    if (accountId) {
+      const account = core.require<any>('mcpAccounts', accountId);
+      if (account.serverId !== id) throw new PublicError('Account belongs to another server');
+      if (account.expiresAt && account.expiresAt <= Date.now())
+        throw new PublicError('Account expired; sign in again');
+    }
     const config = core.require<ServerConfig>('mcpServers', id);
     if (!config.enabled) throw new PublicError('MCP server disabled');
     if (JSON.stringify(args).length > 64000) throw new PublicError('MCP arguments too large');
-    return core.store.put('mcpApprovals', {
+    const request = core.store.put('mcpApprovals', {
+      agentId,
+      accountId,
       id: uid('approval'),
       serverId: id,
       tool,
@@ -175,13 +205,36 @@ export function registerMcp(core: Core) {
       status: 'pending',
       createdAt: Date.now(),
     });
+    if (agentId && core.store.get<any>('mcpGrants', id + '-' + agentId)?.tools.includes(tool))
+      return core.execute('mcp.decide', { id: request.id, approved: true });
+    return request;
   });
-  core.handlers.set('mcp.decide', async ({ id, approved }) => {
+  core.handlers.set('mcp.decide', async ({ id, approved, always }) => {
     const request = core.require<any>('mcpApprovals', id);
     if (request.status !== 'pending') throw new PublicError('MCP approval already decided');
+    if (request.agentId && !core.store.get('mcpGrants', request.serverId + '-' + request.agentId))
+      throw new PublicError('Agent grant revoked');
+    if (always && !request.agentId)
+      throw new PublicError('Always allow requires an explicit agent');
+    if (always && approved) {
+      const key = request.serverId + '-' + request.agentId;
+      const grant = core.require<any>('mcpGrants', key);
+      core.store.put('mcpGrants', {
+        ...grant,
+        tools: [...new Set([...grant.tools, request.tool])],
+      });
+    }
     core.store.put('mcpApprovals', { ...request, status: approved ? 'running' : 'refused' });
     if (!approved) return { ok: true, status: 'refused' };
     try {
+      if (request.accountId) {
+        const account = core.require<any>('mcpAccounts', request.accountId);
+        if (
+          account.serverId !== request.serverId ||
+          (account.expiresAt && account.expiresAt <= Date.now())
+        )
+          throw new PublicError('Account expired or unavailable');
+      }
       const config = core.require<ServerConfig>('mcpServers', request.serverId);
       if (!config.enabled) throw new PublicError('MCP server disabled');
       const result = await mcpExchange(
@@ -189,6 +242,11 @@ export function registerMcp(core: Core) {
         'tools/call',
         { name: request.tool, arguments: request.args },
         cwd(config.id),
+        10000,
+        262144,
+        request.accountId
+          ? { MCP_ACCESS_TOKEN: secrets?.get('mcp-account-' + request.accountId) || '' }
+          : {},
       );
       core.store.put('mcpApprovals', { ...request, status: 'done', result });
       return result;

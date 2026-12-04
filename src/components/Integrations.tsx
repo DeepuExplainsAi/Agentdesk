@@ -1,7 +1,10 @@
 import { createSignal, For, Show, onMount } from 'solid-js';
-import { command, identity, notify } from '../api';
-import { Modal } from './UI';
+import { command, identity, notify, snapshot } from '../api';
+import { Modal, Field } from './UI';
 export function McpSettings() {
+  const [accountsOpen, setAccountsOpen] = createSignal(false),
+    [agentId, setAgentId] = createSignal(''),
+    [accountId, setAccountId] = createSignal('');
   const [data, setData] = createSignal<any>({ servers: [], approvals: [] });
   const [name, setName] = createSignal(''),
     [executable, setExecutable] = createSignal(''),
@@ -23,6 +26,12 @@ export function McpSettings() {
   return (
     <section>
       <h2>MCP servers · Host stdio</h2>
+      <button onClick={() => setAccountsOpen(true)}>MCP accounts & grants</button>
+      <Show when={accountsOpen()}>
+        <Modal title="MCP accounts & grants" onClose={() => setAccountsOpen(false)} wide>
+          <McpAccounts />
+        </Modal>
+      </Show>
       <Show
         when={identity()?.role === 'owner'}
         fallback={<p>Only the owner can configure or approve host processes.</p>}
@@ -30,7 +39,7 @@ export function McpSettings() {
         <div class="notice">
           Only add executables you trust. MCP servers are host processes, not sandboxed plugins. No
           shell command strings. Browser/provider keys are not inherited. Every tool invocation
-          requires your approval.
+          requires your approval unless you explicitly persist a revocable agent/tool grant.
         </div>
         <form
           onSubmit={async (e) => {
@@ -106,6 +115,20 @@ export function McpSettings() {
           )}
         </For>
         <Show when={tools()}>
+          <Field label="MCP calling agent">
+            <select value={agentId()} onChange={(e) => setAgentId(e.currentTarget.value)}>
+              <option value="">Human single-use approval</option>
+              <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
+            </select>
+          </Field>
+          <Field label="MCP account">
+            <select value={accountId()} onChange={(e) => setAccountId(e.currentTarget.value)}>
+              <option value="">No account</option>
+              <For each={data().accounts?.filter((a: any) => a.serverId === tools()?.serverId)}>
+                {(a: any) => <option value={a.id}>{a.name}</option>}
+              </For>
+            </select>
+          </Field>
           <label>
             Tool arguments JSON
             <textarea
@@ -125,6 +148,8 @@ export function McpSettings() {
                     try {
                       await run('mcp.request', {
                         id: tools().serverId,
+                        agentId: agentId() || undefined,
+                        accountId: accountId() || undefined,
                         tool: tool.name,
                         args: JSON.parse(argumentsJson()),
                       });
@@ -151,6 +176,15 @@ export function McpSettings() {
               </strong>
               <pre>{JSON.stringify(request.args, null, 2)}</pre>
               <Show when={request.status === 'pending'}>
+                <Show when={request.agentId}>
+                  <button
+                    onClick={() =>
+                      void run('mcp.decide', { id: request.id, approved: true, always: true })
+                    }
+                  >
+                    Always allow {request.tool} for this agent
+                  </button>
+                </Show>
                 <button
                   class="primary"
                   onClick={() => void run('mcp.decide', { id: request.id, approved: true })}
@@ -251,5 +285,174 @@ export function WorkflowTriggerSettings(props: { id: string; onClose: () => void
         )}
       </For>
     </Modal>
+  );
+}
+
+function McpAccounts() {
+  const [data, setData] = createSignal<any>({ servers: [], accounts: [], grants: [] }),
+    [server, setServer] = createSignal(''),
+    [agent, setAgent] = createSignal(''),
+    [tools, setTools] = createSignal(''),
+    [name, setName] = createSignal(''),
+    [authorize, setAuthorize] = createSignal(''),
+    [token, setToken] = createSignal(''),
+    [client, setClient] = createSignal(''),
+    [redirect, setRedirect] = createSignal(''),
+    [flow, setFlow] = createSignal<any>(),
+    [code, setCode] = createSignal('');
+  const run = async (c: string, v: unknown = {}) => {
+    try {
+      const r = await command(c, v);
+      setData(await command('mcp.servers'));
+      return r;
+    } catch (e: any) {
+      notify(e.message);
+    }
+  };
+  onMount(() => {
+    void run('mcp.servers');
+  });
+  return (
+    <section>
+      <p>
+        Owner-only authorization-code + PKCE. Register the redirect URI with your issuer. Tokens are
+        encrypted and released only to the selected trusted stdio process. No automatic refresh;
+        reconnect expired accounts.
+      </p>
+      <Field label="Account/grant MCP server">
+        <select required value={server()} onChange={(e) => setServer(e.currentTarget.value)}>
+          <option value="">Choose server</option>
+          <For each={data().servers}>{(s: any) => <option value={s.id}>{s.name}</option>}</For>
+        </select>
+      </Field>
+      <form
+        class="form-stack"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!server()) return notify('Choose a server');
+          void run('mcp.grant', {
+            serverId: server(),
+            agentId: agent(),
+            tools: tools()
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean),
+          });
+        }}
+      >
+        <Field label="Grant agent">
+          <select required value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
+            <option value="">Choose agent</option>
+            <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
+          </select>
+        </Field>
+        <Field label="Always-allowed tools (comma separated)">
+          <input value={tools()} onInput={(e) => setTools(e.currentTarget.value)} />
+        </Field>
+        <button>Save agent tool grant</button>
+      </form>
+      <For each={data().grants}>
+        {(g: any) => (
+          <div class="setting-row">
+            <span>
+              {snapshot()?.agents.find((a) => a.id === g.agentId)?.name} ·{' '}
+              {g.tools.join(', ') || 'Approval required'}
+            </span>
+            <button
+              onClick={() =>
+                void run('mcp.grant', { serverId: g.serverId, agentId: g.agentId, tools: [] })
+              }
+            >
+              Revoke always-allow grant
+            </button>
+            <button
+              onClick={() => void run('mcp.revoke', { serverId: g.serverId, agentId: g.agentId })}
+            >
+              Revoke server access
+            </button>
+          </div>
+        )}
+      </For>
+      <form
+        class="form-stack"
+        onSubmit={async (e) => {
+          e.preventDefault();
+          if (!server()) return notify('Choose a server');
+          const r = await run('mcp.oauthstart', {
+            serverId: server(),
+            name: name(),
+            authorizeUrl: authorize(),
+            tokenUrl: token(),
+            clientId: client(),
+            redirectUri: redirect(),
+          });
+          if (r) setFlow(r);
+        }}
+      >
+        <Field label="MCP account name">
+          <input required value={name()} onInput={(e) => setName(e.currentTarget.value)} />
+        </Field>
+        <Field label="Authorization endpoint">
+          <input
+            required
+            type="url"
+            value={authorize()}
+            onInput={(e) => setAuthorize(e.currentTarget.value)}
+          />
+        </Field>
+        <Field label="Token endpoint">
+          <input
+            required
+            type="url"
+            value={token()}
+            onInput={(e) => setToken(e.currentTarget.value)}
+          />
+        </Field>
+        <Field label="OAuth client ID">
+          <input required value={client()} onInput={(e) => setClient(e.currentTarget.value)} />
+        </Field>
+        <Field label="Registered redirect URI">
+          <input
+            required
+            type="url"
+            value={redirect()}
+            onInput={(e) => setRedirect(e.currentTarget.value)}
+          />
+        </Field>
+        <button>Start MCP sign-in</button>
+      </form>
+      <Show when={flow()}>
+        <a href={flow().authorizeUrl} target="_blank" rel="noopener noreferrer">
+          Open authorization
+        </a>
+        <form
+          class="form-stack"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const r = await run('mcp.oauthfinish', { state: flow().state, code: code() });
+            if (r) {
+              setFlow(undefined);
+              setCode('');
+            }
+          }}
+        >
+          <Field label="Returned authorization code">
+            <input required value={code()} onInput={(e) => setCode(e.currentTarget.value)} />
+          </Field>
+          <button>Exchange authorization code</button>
+        </form>
+      </Show>
+      <button onClick={() => void run('mcp.servers')}>Refresh MCP accounts</button>
+      <For each={data().accounts}>
+        {(a: any) => (
+          <div class="setting-row">
+            <span>{a.name}</span>
+            <button onClick={() => void run('mcp.accountdelete', { id: a.id })}>
+              Remove account {a.name}
+            </button>
+          </div>
+        )}
+      </For>
+    </section>
   );
 }

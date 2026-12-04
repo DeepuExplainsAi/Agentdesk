@@ -1,5 +1,7 @@
+import { oauthFixture } from '../tests/fixtures/oauth-server';
+import { mailFixture } from '../tests/fixtures/mail-server';
 import { chromium } from 'playwright-core';
-import { chromiumOptions } from '../server/chromium';
+import { launchAuditBrowser } from '../server/chromium';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { auditPage, type Finding } from './audit/geometry';
@@ -27,7 +29,7 @@ export async function runLayoutAudit(
     screenshot?: string;
     error?: string;
   }[] = [];
-  const browser = await chromium.launch(await chromiumOptions());
+  const browser = await launchAuditBrowser();
   try {
     for (const size of sizes) {
       for (const profile of ['anonymous', 'empty', 'populated'] as const) {
@@ -38,7 +40,10 @@ export async function runLayoutAudit(
             (!options.only || new RegExp(options.only).test(s.id)),
         );
         if (!selected.length) continue;
-        const host = await auditServer(profile);
+        const host = await auditServer(profile, {
+          AGENTDESK_ALLOW_LOCAL_MAIL: '1',
+          AGENTDESK_ALLOW_LOCAL_PROVIDERS: '1',
+        });
         const context = await browser.newContext({
           viewport: size,
           extraHTTPHeaders: { Origin: host.base },
@@ -67,6 +72,8 @@ export async function runLayoutAudit(
               screenshot: undefined as string | undefined,
               error: undefined as string | undefined,
             };
+            const mail = state.id === 'mail-reader' ? await mailFixture() : undefined;
+            const oauth = state.id === 'mcp-signin-flow' ? await oauthFixture() : undefined;
             try {
               await page.addInitScript((onboarding) => {
                 if (onboarding) localStorage.removeItem('agentdesk:started');
@@ -78,7 +85,7 @@ export async function runLayoutAudit(
                 .locator('.onboarding,.creating-agent,.conversation,.page-content')
                 .first()
                 .waitFor({ timeout: 8000 });
-              await state.open({ page, base: host.base, ...data });
+              await state.open({ page, base: host.base, ...data, mail, oauth });
               await page.evaluate(() => document.fonts.ready);
               if (!state.id.includes('hover')) await page.mouse.move(3, 3);
               await page.waitForTimeout(60);
@@ -105,6 +112,8 @@ export async function runLayoutAudit(
             records.push(record);
             console.log(`${record.size} ${state.id}: ${record.findings.length}`);
             await isolated.close();
+            await mail?.close();
+            await oauth?.close();
           };
           for (let i = 0; i < selected.length; i += 4)
             await Promise.all(selected.slice(i, i + 4).map(visit));

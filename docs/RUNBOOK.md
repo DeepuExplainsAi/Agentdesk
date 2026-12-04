@@ -50,7 +50,7 @@ The browser routes network through bounded public DNS-pinned transport; private 
 
 1. Export in Settings → General (also Local Import/Storage/Transfer). Treat the JSON as sensitive plaintext.
 2. Start a **fresh empty** destination directory and create its owner; do not create demo data/agents yet.
-3. Import the version-2 bundle. Validation checks checksum, schema, duplicates, references, file paths and empty destination. Managed skill files are created exclusively, never overwrite existing ones.
+3. Import the version-3 bundle. Validation checks checksum, schema, duplicates, references, file paths and empty destination. Managed skill files are created exclusively, never overwrite existing ones.
 4. Verify agents/messages/attachments/skills/workflows/order/usage. Queued/running work restores stopped; timers restore disabled. Reconnect providers, rotate webhook tokens and re-enable schedules only after review.
 
 Portable contents: workspace records, messages/attachments/deliveries, skills/memories, workflows/versions/runs, organization, preferences and disabled trigger metadata. Excludes auth/users/sessions/invites/audit, vault/provider configurations/credentials, browser profiles/cookies, MCP commands/approvals, receipts and arbitrary files. User-entered secrets in prompts are not redacted. Maximum import is 48 MB (JSON parser max 64 MB). SHA-256 detects corruption, not attacker-authenticated provenance.
@@ -80,3 +80,11 @@ Stop the service; copy the **entire private directory** including SQLite DB/WAL/
 ## Validation / captures
 
 `npm run check`, `npm run test:e2e`, `npm run layout:audit`, `npm audit`, `npm audit --omit=dev`. All providers/MCP/webhooks are tested with explicit local fixtures; no real credentials are required. Layout/click catalog creates disposable authenticated workspaces and separately covers anonymous setup/login/invite states. Do not run seeding/rollback scripts against personal data. Performance fixture is 200 agents, 50 channels, 20k messages with local 1,000 ms snapshot / 200 ms indexed conversation search budgets, not a distributed SLA. Current actual totals live in QA/PROGRESS; older captures and percentages are historical.
+
+## Round 6 recovery notes
+
+- Read SELF-HOST and API for safe mode, non-root volumes and exact process protocol. Compose defaults safe mode on; demo child/MCP/browser/runner execution is intentionally refused, not simulated successful.
+- Stopped/crashed command sessions keep identifiers for explicit resume; queued main deliveries persist across restart. Side/helper calls do not silently resume or write main history. SIGTERM kills tracked detached groups and aborts side/main calls before bounded bookkeeping drain.
+- Mail is tested only on local wire fixtures. After ambiguous SMTP failure, inspect the server/sent state before retry; never infer the message was not accepted. Credentials are encrypted in the local secret store; a stopped-volume backup needs the matching private key. Portable v3 includes local mail/customer content but not account credentials and still accepts v2 imports.
+- Reconnect expired MCP accounts; remove accounts or clear/revoke agent/tool grants to stop automatic approvals. Host stdio binaries are trusted code execution even for inspection/listing. No token refresh daemon or remote MCP transport is supplied.
+- Do not edit the catalog or provider lock and call it a verified vendor update. Pins are operator-reviewed local integrity data, not publisher signatures. No vendor downloads are pinned by default.

@@ -5388,3 +5388,54 @@ kbd {
     font-size: var(--size-9px);
   }
 }
+
+/* Functional depth surfaces inherit the existing palette and type scale. */
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-12px);
+  min-width: var(--size-zero);
+  margin-block: var(--size-16px);
+}
+.form-stack input:not([type='checkbox']),
+.form-stack textarea,
+.form-stack select {
+  width: var(--size-100pct);
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+.form-stack .field {
+  min-width: var(--size-zero);
+}
+.form-stack button {
+  align-self: flex-start;
+}
+.depth-page {
+  overflow: auto;
+  min-width: var(--size-zero);
+}
+.depth-page article,
+.depth-page pre,
+.mail-plain {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  min-width: var(--size-zero);
+}
+.depth-page .crm-actions {
+  flex-wrap: wrap;
+}
+.depth-page .setting-row {
+  flex-wrap: wrap;
+}
+.depth-activity {
+  max-height: var(--size-120px);
+  overflow: auto;
+  font-size: var(--size-12px);
+}
+.depth-activity p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+details:not([open]) > :not(summary) {
+  display: none;
+}
