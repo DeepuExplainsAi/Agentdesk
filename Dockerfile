@@ -14,6 +14,8 @@ COPY --from=build --chown=node:node /app/dist ./dist
 COPY --from=build --chown=node:node /app/server ./server
 COPY --from=build --chown=node:node /app/shared ./shared
 COPY --from=build --chown=node:node /app/config ./config
+COPY --from=build --chown=node:node /app/src/assets/browser-playground.html ./src/assets/browser-playground.html
+COPY --from=build --chown=node:node /app/src/tokens.css ./src/tokens.css
 COPY --from=build --chown=node:node /app/package.json ./package.json
 COPY --from=build --chown=node:node /app/docs/LOCAL-RUN.md ./docs/LOCAL-RUN.md
 COPY --from=build --chown=node:node /app/PROGRESS.md ./PROGRESS.md

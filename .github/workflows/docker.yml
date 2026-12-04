@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: docker build -t agentdesk-health .
       - run: docker run -d --name agentdesk-health -p 127.0.0.1:3001:3001 -e AGENTDESK_SAFE_MODE=1 -e AGENTDESK_ENV_FILE=none agentdesk-health
-      - run: curl --retry 20 --retry-delay 2 --retry-connrefused --fail http://127.0.0.1:3001/healthz
+      - run: curl --retry-all-errors --retry 20 --retry-delay 2 --retry-connrefused --fail http://127.0.0.1:3001/healthz
+      - if: failure()
+        run: docker logs agentdesk-health
       - if: always()
         run: docker rm -f agentdesk-health
