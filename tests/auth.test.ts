@@ -268,3 +268,28 @@ it('lists only own device sessions, revokes one device and signs out every remai
   expect((await call('auth/logout-everywhere', {}, s.cookie, s.csrf)).status).toBe(200);
   expect((await (await call('session', undefined, s.cookie)).json()).user).toBe(null);
 });
+
+it('keeps reach adapters, messaging, operations, extension management and push owner-only', () => {
+  const restricted = [
+    'adapter.list',
+    'adapter.inspect',
+    'adapter.test',
+    'messaging.list',
+    'messaging.save',
+    'operations.status',
+    'operations.backup',
+    'extension.code',
+    'extension.grant',
+    'push.subscribe',
+    'push.test',
+  ];
+  for (const role of ['admin', 'member', 'read-only'] as const)
+    for (const command of restricted)
+      expect(() =>
+        auth.authorize(
+          { id: 'fixture', email: 'fixture@example.test', role, agentIds: [] },
+          command,
+          {},
+        ),
+      ).toThrow('Owner role required');
+});

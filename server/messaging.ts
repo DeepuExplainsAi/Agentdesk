@@ -108,9 +108,17 @@ export class Messaging {
       signal: AbortSignal.timeout(10000),
     });
     if (!r.ok) throw new PublicError('Messaging request failed');
-    const bytes = await r.text();
-    if (bytes.length > 256000) throw new PublicError('Messaging response limit');
-    const data = JSON.parse(bytes);
+    const chunks: Buffer[] = [];
+    let size = 0;
+    for await (const chunk of r.body as any) {
+      size += chunk.length;
+      if (size > 256000) {
+        await r.body?.cancel().catch(() => {});
+        throw new PublicError('Messaging response limit');
+      }
+      chunks.push(Buffer.from(chunk));
+    }
+    const data = JSON.parse(Buffer.concat(chunks).toString('utf8'));
     if (data.ok === false) throw new PublicError('Messaging service refused request');
     return data;
   }
@@ -137,7 +145,8 @@ export class Messaging {
         allowed_mentions: { parse: [] },
       });
     const endpoint = process.env.AGENTDESK_MESSAGING_WEBHOOK_HTTPS;
-    if (!endpoint) throw new PublicError('Host outbound webhook endpoint not configured');
+    if (!endpoint || new URL(endpoint).protocol !== 'https:')
+      throw new PublicError('Host outbound webhook requires HTTPS');
     const { publicFetch } = await import('./network-policy');
     const r = await publicFetch(endpoint, {
       method: 'POST',

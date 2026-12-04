@@ -13,6 +13,7 @@ export async function auditServer(profile: string, fixtureEnv: NodeJS.ProcessEnv
     ...process.env,
     ...fixtureEnv,
     AGENTDESK_ENV_FILE: 'none',
+    AGENTDESK_ADAPTERS_DISABLE_DETECTION: '1',
     AGENTDESK_DATA_DIR: dir,
     PORT: String(port),
   };

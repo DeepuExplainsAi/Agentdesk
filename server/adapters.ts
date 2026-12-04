@@ -6,6 +6,7 @@ import type { Core } from './core';
 import type { Secrets } from './secrets';
 import { PublicError } from './public-error';
 export function findBinary(binary: string) {
+  if (process.env.AGENTDESK_ADAPTERS_DISABLE_DETECTION === '1') return '';
   if (!/^[a-zA-Z0-9_-]+$/.test(binary)) return '';
   for (const dir of (process.env.PATH || '').split(delimiter)) {
     if (!isAbsolute(dir)) continue;
@@ -90,6 +91,16 @@ export function registerAdapters(core: Core, secrets: Secrets) {
       64000,
     );
     core.store.put('runners', d);
+    core.store.put('providers', {
+      id: d.id,
+      name: d.name,
+      kind: 'cli',
+      baseUrl: '',
+      models: d.models,
+      enabled: true,
+      hasKey: false,
+      hasSignIn: !!d.signInArgs,
+    });
     return {
       events,
       realService:

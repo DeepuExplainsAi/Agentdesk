@@ -1,3 +1,4 @@
+import { remoteAccessAllowed } from '../server/remote-access';
 import { it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { mkdtempSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -14,7 +15,13 @@ import { registerBackup } from '../server/backup';
 import { ExtensionService } from '../server/extension';
 import { PushService } from '../server/push';
 import { Messaging } from '../server/messaging';
-import { verifyManifest, unsignedManifest, stageUpdate, rollbackUpdate } from '../desktop/updates';
+import {
+  checkUpdate,
+  verifyManifest,
+  unsignedManifest,
+  stageUpdate,
+  rollbackUpdate,
+} from '../desktop/updates';
 let dir: string, core: Core, secrets: Secrets;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'ad-reach-'));
@@ -231,7 +238,7 @@ it('routes allowlisted external threads idempotently, encrypts tokens and sends 
     m.close();
   }
 });
-it('verifies signed channel manifests, refuses tampering/downgrade and rolls back a previously staged installer', () => {
+it('verifies signed channel manifests, refuses tampering/downgrade and rolls back a previously staged installer', async () => {
   const keys = generateKeyPairSync('ed25519'),
     publicKey = keys.publicKey.export({ type: 'spki', format: 'pem' }).toString();
   const bytes = Buffer.from('fixture installer');
@@ -249,6 +256,17 @@ it('verifies signed channel manifests, refuses tampering/downgrade and rolls bac
     ),
   };
   expect(verifyManifest(m, publicKey, 1, process.platform)).toBe(m);
+  expect(
+    (
+      await checkUpdate(
+        'https://updates.example.org/manifest',
+        publicKey,
+        1,
+        process.platform,
+        async () => new Response(JSON.stringify(m)) as any,
+      )
+    ).available,
+  ).toBe(true);
   expect(() => verifyManifest({ ...m, version: 3 }, publicKey, 1, process.platform)).toThrow();
   expect(() => verifyManifest(m, publicKey, 2, process.platform)).toThrow();
   stageUpdate(dir, m, bytes);
@@ -260,4 +278,22 @@ it('verifies signed channel manifests, refuses tampering/downgrade and rolls bac
   );
   expect(rollbackUpdate(dir)).toEqual(bytes);
   expect(readFileSync(join(dir, 'pending-installer'))).toEqual(bytes);
+});
+
+it('refuses remote HTTP, spoofed forwarding headers and mismatched origins unless a fixed trusted HTTPS proxy is configured', () => {
+  const input = { host: 'workspace.example.org', address: '192.0.2.10', forwardedProto: 'https' };
+  expect(remoteAccessAllowed(input, {})).toBe(false);
+  expect(
+    remoteAccessAllowed(input, { AGENTDESK_PUBLIC_ORIGIN: 'https://workspace.example.org' }),
+  ).toBe(false);
+  const env = {
+    AGENTDESK_PUBLIC_ORIGIN: 'https://workspace.example.org',
+    AGENTDESK_TRUSTED_PROXIES: '192.0.2.10',
+  };
+  expect(remoteAccessAllowed(input, env)).toBe(true);
+  expect(remoteAccessAllowed({ ...input, forwardedProto: 'http' }, env)).toBe(false);
+  expect(remoteAccessAllowed({ ...input, host: 'other.example.org' }, env)).toBe(false);
+  expect(
+    remoteAccessAllowed({ host: '127.0.0.1:3001', address: '127.0.0.1', forwardedProto: '' }, {}),
+  ).toBe(true);
 });

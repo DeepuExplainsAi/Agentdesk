@@ -7,3 +7,5 @@ $('pair').onsubmit=e=>{e.preventDefault();show(async()=>{const u=new URL($('serv
 $('send').onclick=()=>show(()=>request('send',{agentId:$('agent').value,text:$('text').value}));
 async function page(read){const [tab]=await chrome.tabs.query({active:true,currentWindow:true});if(!/^https?:/.test(tab.url||''))throw Error('Only HTTP pages supported');const [r]=await chrome.scripting.executeScript({target:{tabId:tab.id},func:full=>(full?document.body.innerText:getSelection()?.toString()||'').slice(0,30000),args:[read]});if(!r.result)throw Error('Select text first');return request('send',{agentId:$('agent').value,text:r.result,url:tab.url,read});}
 $('selection').onclick=()=>show(()=>page(false));$('read').onclick=()=>show(()=>page(true));$('revoke').onclick=()=>show(async()=>{await chrome.storage.local.remove('pair');state={};return 'Local pairing forgotten. Revoke the device on the server to invalidate its token.';});
+
+setInterval(()=>{if(state.token&&$('agent').value)show(()=>request('messages',{agentId:$('agent').value}));},5000);

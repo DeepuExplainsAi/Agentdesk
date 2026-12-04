@@ -64,3 +64,33 @@ export function rollbackUpdate(dir: string) {
   renameSync(path + '.previous', path);
   return readFileSync(path);
 }
+
+export async function checkUpdate(
+  url: string,
+  publicKey: string,
+  current: number,
+  platform: string,
+  request: typeof fetch = fetch,
+) {
+  const parsed = new URL(url);
+  if (parsed.protocol !== 'https:' || parsed.username || parsed.password)
+    throw Error('Update check requires a configured HTTPS manifest');
+  const r = await request(parsed, { redirect: 'error', signal: AbortSignal.timeout(10000) });
+  if (!r.ok) throw Error('Update manifest unavailable');
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const b of r.body as any) {
+    size += b.length;
+    if (size > 32000) throw Error('Update manifest size limit');
+    chunks.push(Buffer.from(b));
+  }
+  const m = JSON.parse(Buffer.concat(chunks).toString('utf8')) as UpdateManifest;
+  verifyManifest(m, publicKey, current, platform);
+  return {
+    available: true,
+    version: m.version,
+    url: m.url,
+    notice:
+      'Verified metadata only. Installer launch and installed-app rollback require a reviewed release integration.',
+  };
+}
