@@ -78,6 +78,8 @@ it('keeps desktop isolated from web compilation and includes safe shell, unsigne
     'npm test',
   ])
     expect(desktop).toContain(text);
-  expect(readFileSync('.github/workflows/docker.yml', 'utf8')).toContain('curl --retry');
+  expect(readFileSync('.github/workflows/docker.yml', 'utf8')).toContain('curl --retry-all-errors');
+  for (const asset of ['src/assets/browser-playground.html', 'src/tokens.css', 'docs/LOCAL-RUN.md'])
+    expect(readFileSync('Dockerfile', 'utf8')).toContain('/app/' + asset);
   expect(readFileSync('desktop/electron-builder.yml', 'utf8')).toContain('!**/.env*');
 });
