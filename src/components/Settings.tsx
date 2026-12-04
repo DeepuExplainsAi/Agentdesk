@@ -221,7 +221,7 @@ export default function Settings(props: {
                     <Badge>{tr('m4f7d64017689')}</Badge>
                     <p>
                       {tab()}
-                      {tr('mb62eefdba9d1')}
+                      {tr('m71c8c13a635e')}
                     </p>
                   </div>
                 </>
@@ -642,7 +642,7 @@ export default function Settings(props: {
                   </div>
                 </div>
                 <h3 class="settings-section-label space">
-                  {tr('m9195d3376eae')}
+                  {tr('m217aadfaf244')}
                   <Badge>{tr('me056cad25890')}</Badge>
                 </h3>
                 <div class="settings-group">

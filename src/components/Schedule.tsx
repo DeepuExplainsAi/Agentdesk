@@ -130,7 +130,7 @@ export default function Schedule() {
           <h1>
             <span>{tr('m688209a7f6bd')}</span>
             <br />
-            {tr('m01ca7e34d5d0')}
+            {tr('m8259937119af')}
             <em>{tr('mc45d306afebe')}</em>
           </h1>
           <p>
@@ -188,7 +188,7 @@ export default function Schedule() {
         <h2>{tr('ma880bf1b87de')}</h2>
         <Badge>
           {routines().length}
-          {tr('m11239872d178')}
+          {tr('m88c4fa961179')}
         </Badge>
       </div>
       <Show

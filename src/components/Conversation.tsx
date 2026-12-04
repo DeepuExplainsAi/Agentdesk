@@ -452,7 +452,7 @@ export default function Conversation(props: {
           />
           <small>
             {messages().length}
-            {tr('ma54084383e3c')}
+            {tr('m7b3b7f9afeef')}
           </small>
           <IconButton
             icon="close"
@@ -598,7 +598,7 @@ export default function Conversation(props: {
                           <span class="attachment-name">{a.name}</span>
                           <small>
                             {Math.ceil(a.size / 1024)}
-                            {tr('m59281a6b2935')}
+                            {tr('m550fde8751ff')}
                           </small>
                         </a>
                       )}
@@ -618,7 +618,7 @@ export default function Conversation(props: {
                             <>
                               <span>
                                 <Icon name="clock" size="var(--size-12px)" />
-                                {tr('m661ff40a07e0')}
+                                {tr('m5fb4fc8a090e')}
                                 {time(d.createdAt)}
                               </span>
                               <span>
@@ -651,7 +651,7 @@ export default function Conversation(props: {
                   </Show>
                   <Show when={m.reaction}>
                     <span class="badge">
-                      {tr('m05fd47a0fc70')}
+                      {tr('mda697197bd11')}
                       {m.reaction}
                     </span>
                   </Show>
@@ -721,7 +721,7 @@ export default function Conversation(props: {
                             >
                               {m.reaction === reaction ? 'Remove ' : ''}
                               {label}
-                              {tr('m511639a4a9a2')}
+                              {tr('me52cc9022f36')}
                             </button>
                           )}
                         </For>
@@ -793,7 +793,7 @@ export default function Conversation(props: {
             <span />
             <span />
             {props.agent.name}
-            {tr('mf23ee9ded252')}
+            {tr('m81f8846b98e3')}
           </div>
         </Show>
       </div>
@@ -821,14 +821,14 @@ export default function Conversation(props: {
               .reduce((n, m) => n + m.text.length, 0) || 0) / 4,
           )}{' '}
           / {props.agent.contextWindow || 16000}
-          {tr('mc31b82337f51')}
+          {tr('m3b6df9eb9123')}
         </small>
         <Show when={exchanges().length}>
           <section class="agent-exchanges">
             <button onClick={() => setExchangeOpen(!exchangeOpen())}>
               <Icon name="chat" size="var(--size-15px)" />
               {exchanges().length} {exchanges().length === 1 ? 'message' : 'messages'}
-              {tr('mb30a0e2ee04f')}
+              {tr('mf8bed9a5bddb')}
               <Icon name="down" size="var(--size-14px)" />
             </button>
             <Show when={exchangeOpen()}>
@@ -856,7 +856,7 @@ export default function Conversation(props: {
             <div class="queue-title">
               <Icon name="clock" size="var(--size-12px)" />
               {queue().length}
-              {tr('md36be6494248')}
+              {tr('m7f7d741131ce')}
               <span>{tr('me43ee1dcf13b')}</span>
             </div>
             <For each={queue()}>
@@ -924,7 +924,7 @@ export default function Conversation(props: {
           <div class="reply-banner">
             <Icon name="back" size="var(--size-13px)" />
             <span>
-              {tr('m2e89f01dcbda')}
+              {tr('m3d393bf19a86')}
               {reply()!.role === 'user' ? 'your message' : props.agent.name}
               <small>{reply()!.text.slice(0, 90)}</small>
             </span>
@@ -1166,8 +1166,8 @@ export default function Conversation(props: {
           </span>
           <span>
             {snapshot()?.settings.sendShortcut === 'mod-enter' ? '⌘/Ctrl + Enter' : 'Enter'}
-            {tr('m1044b2d7aa48')} <span class="caption-dot">·</span>
-            {tr('m5e4b35c48f13')}
+            {tr('ma8cc52c9b83a')} <span class="caption-dot">·</span>
+            {tr('m1d78e6d21a81')}
           </span>
         </div>
       </div>

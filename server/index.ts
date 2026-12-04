@@ -82,6 +82,8 @@ const app = express();
 const token = randomBytes(32).toString('hex');
 writeFileSync(safePath(dir, 'api-token'), token, { mode: 0o600 });
 app.disable('x-powered-by');
+// Public liveness only, no protected state; usable by container bridge health probes.
+app.get('/healthz', (_req, res) => res.json({ ok: true }));
 app.use((req, res, next) => {
   if (
     !remoteAccessAllowed({
@@ -154,7 +156,6 @@ app.get('/published/:token/*path', (req, res) => {
     res.status(404).type('text/plain').send('Site unavailable');
   }
 });
-app.get('/healthz', (_req, res) => res.json({ ok: true }));
 app.get('/feeds/routines/:id/:token', (req, res) => {
   try {
     res

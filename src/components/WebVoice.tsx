@@ -213,7 +213,7 @@ export function TeachControls(props: { tabId?: string; agentId: string; onRun: (
                     setSteps(JSON.stringify(l.steps, null, 2));
                   }}
                 >
-                  {tr('m5595dfb265e0')}
+                  {tr('m53c424052482')}
                   {l.name}
                 </button>
                 <button
@@ -224,7 +224,7 @@ export function TeachControls(props: { tabId?: string; agentId: string; onRun: (
                     }
                   }}
                 >
-                  {tr('mc8dae6371b33')}
+                  {tr('m1a22aec7fdec')}
                   {l.name}
                 </button>
               </article>

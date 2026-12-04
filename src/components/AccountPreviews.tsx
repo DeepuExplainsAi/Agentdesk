@@ -14,7 +14,7 @@ export function BillingPreview(props: { onCredits: () => void }) {
           <Icon name="shield" />
           <span>
             <strong>
-              {tr('m0534b2f200ff')}
+              {tr('m3bc345db5de1')}
               <small class="badge">{tr('m124cb16a3b2b')}</small>
             </strong>
             <small>{tr('mefdbb423e045')}</small>

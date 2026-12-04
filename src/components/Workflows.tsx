@@ -503,7 +503,7 @@ export default function Workflows() {
           />
           <button class="subtle small" onClick={() => setShowRuns(!showRuns())}>
             <Icon name="usage" size="var(--size-12px)" />
-            {tr('m848f54e89660')}
+            {tr('m7dee6c3293e6')}
             {runs().length}
           </button>
           <Show
@@ -745,7 +745,7 @@ export default function Workflows() {
               <span>{tr('m5079c1637426')}</span>
               <Badge>
                 {graph().nodes.length}
-                {tr('mb7595e2a8639')}
+                {tr('m947f2e4e4489')}
               </Badge>
             </div>
             <Show when={!graph().nodes.length}>
@@ -1190,7 +1190,7 @@ export default function Workflows() {
                           : 'Before a restore'}
                     </strong>
                     <small>
-                      {tr('m2e516d68f42f')}
+                      {tr('me330d85ff901')}
                       {v.revision} · {new Date(v.createdAt).toLocaleString()}
                     </small>
                   </span>

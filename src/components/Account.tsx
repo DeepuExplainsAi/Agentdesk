@@ -182,14 +182,14 @@ export function Ownership(props: { auditOnly?: boolean }) {
         when={admin()}
         fallback={
           <p>
-            {tr('m561370df5d12')}
+            {tr('mcf9c60d614e6')}
             {identity()?.role}
             {tr('m907c0b112c01')}
           </p>
         }
       >
         <button class="subtle" onClick={load}>
-          {tr('m0e9161011702')}
+          {tr('m6230f7a0536b')}
           {props.auditOnly ? 'audit log' : 'members'}
         </button>
         <Show when={!props.auditOnly}>
@@ -278,7 +278,7 @@ export function Ownership(props: { auditOnly?: boolean }) {
                 <strong>{u.email}</strong>
                 <p>
                   {u.role} · {u.agentIds.length}
-                  {tr('ma8b05d73b915')}
+                  {tr('mecea81cecc37')}
                 </p>
                 <Show
                   when={
@@ -288,7 +288,7 @@ export function Ownership(props: { auditOnly?: boolean }) {
                   }
                 >
                   <label>
-                    {tr('m9861dc59a7d3')}
+                    {tr('m4aea0649cf37')}
                     {u.email}
                     <select
                       value={u.role}
@@ -314,7 +314,7 @@ export function Ownership(props: { auditOnly?: boolean }) {
                   </label>
                   <fieldset>
                     <legend>
-                      {tr('m143b3c52f6da')}
+                      {tr('m352c20cc6695')}
                       {u.email}
                     </legend>
                     <For each={snapshot()?.agents}>
@@ -355,7 +355,7 @@ export function Ownership(props: { auditOnly?: boolean }) {
                       }
                     }}
                   >
-                    {tr('mb7e3e4aa4257')}
+                    {tr('m91c787a1204d')}
                     {u.email}
                   </button>
                 </Show>

@@ -264,7 +264,7 @@ export class Messaging {
       if (c.kind === 'telegram') {
         const data = await this.call(c, `/bot${this.secrets.get('chat-' + id)}/getUpdates`, {
           offset: c.offset || 0,
-          timeout: 0,
+          timeout: 8,
           allowed_updates: ['message'],
         });
         for (const u of (data.result || []).slice(0, 100)) {

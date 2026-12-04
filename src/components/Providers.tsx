@@ -208,7 +208,7 @@ export default function Providers() {
         <h3 class="provider-other-heading">{tr('md17d2d78d76e')}</h3>
         <p class="provider-model-note">
           {models().length}
-          {tr('mf340012863dd')}
+          {tr('m94c6223deb2f')}
         </p>
         <For each={models()}>
           {(m) => (

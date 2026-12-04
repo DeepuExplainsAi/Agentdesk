@@ -61,7 +61,7 @@ export function Customers() {
       </Field>
       <p>
         {rows()?.length || 0}
-        {tr('m21eb2153dd14')}
+        {tr('m72be68e517ac')}
       </p>
       <For each={rows()}>
         {(r) => (
@@ -74,7 +74,7 @@ export function Customers() {
               <small>{r.notes}</small>
             </span>
             <button onClick={() => edit(r)}>
-              {tr('m464c4ffd019e')}
+              {tr('m4a683d9ac9f3')}
               {r.name}
             </button>
             <button
@@ -83,7 +83,7 @@ export function Customers() {
                 await refetch();
               }}
             >
-              {tr('me2d0a54968ea')}
+              {tr('m85941fb9c992')}
               {r.name}
             </button>
           </article>
@@ -416,7 +416,7 @@ export function MailPage() {
                     changed();
                   }}
                 >
-                  {tr('mc36d819e7bc6')}
+                  {tr('mbb33dbdb2f21')}
                   {t.name}
                 </button>
               )}
@@ -439,7 +439,7 @@ export function LocalCatalog() {
             <span>
               <strong>
                 {r.name}
-                {tr('m0bb917d86bec')}
+                {tr('m63e470a09666')}
                 {r.version}
               </strong>
               <small>{r.installed ? 'Installed v' + r.installed.version : 'Not installed'}</small>
@@ -459,7 +459,7 @@ export function LocalCatalog() {
                   await refetch();
                 }}
               >
-                {tr('mfe199528850a')}
+                {tr('mf4f60a8d0722')}
                 {r.name}
               </button>
             </Show>

@@ -57,6 +57,7 @@ it('maps original public-output samples, preserves unknown data and generates re
     },
   };
   expect(adapters).toHaveLength(11);
+  expect(parseAdapterEvent('codex', 'null')[0].type).toBe('raw');
   for (const a of adapters) {
     const events = parseAdapterEvent(
       a.format,

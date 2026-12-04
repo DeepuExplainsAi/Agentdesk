@@ -53,7 +53,7 @@ export function Usage(props: { agentId?: string } = {}) {
           <h1>{cost()}</h1>
           <p>
             {deliveries().length}
-            {tr('m785045427cf1')}
+            {tr('mfbd40c6f98c0')}
           </p>
           <For each={snapshot()?.providers}>
             {(p) => (
@@ -217,7 +217,7 @@ export function Credits() {
           {tr('m0d3894611899')}
         </p>
         <output class="credit-preview-value">
-          {tr('mb084f9457419')}
+          {tr('me82debed22b7')}
           {amount()} <small>{tr('m406e7c377e4c')}</small>
         </output>
         <input

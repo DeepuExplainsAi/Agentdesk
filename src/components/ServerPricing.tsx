@@ -28,7 +28,7 @@ export default function ServerPricing(props: { onClose: () => void }) {
         </div>
         <span>{tr('m335e09cd289e')}</span>
         <button class="subtle" onClick={props.onClose}>
-          {tr('m7d8ab368210c')}
+          {tr('m76ecf90364df')}
           <Icon name="close" />
         </button>
       </header>

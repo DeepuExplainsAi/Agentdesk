@@ -16,10 +16,10 @@ export default function WorkspaceData() {
           <Show when={storage()}>
             <small>
               {storage().databaseBytes.toLocaleString()}
-              {tr('m9ec239356ce9')}
+              {tr('mee7e3972cf6d')}
               {storage().agents}
-              {tr('m6f04ba2db083')} {storage().messages}
-              {tr('mf5cccfb73751')}
+              {tr('ma5280b1b88ca')} {storage().messages}
+              {tr('m6e2fd28d0ba1')}
             </small>
           </Show>
         </span>

@@ -64,7 +64,7 @@ export default function ProfileActivity() {
       <h3>{tr('md06aef238a5b')}</h3>
       <p>
         {active()}
-        {tr('m6d386ddd12a9')}
+        {tr('m33e31a8cc47b')}
       </p>
       <div class="profile-heatmap" role="img" aria-label={tr('m9e47e729331c')}>
         <For each={days()}>
@@ -127,7 +127,7 @@ export default function ProfileActivity() {
                   <span>{a.name}</span>
                   <small>
                     {a.count}
-                    {tr('mf5cccfb73751')}
+                    {tr('m6e2fd28d0ba1')}
                   </small>
                 </div>
               )}
