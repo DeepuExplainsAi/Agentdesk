@@ -1,6 +1,6 @@
 # Self-hosting
 
-A non-root `Dockerfile` and `docker-compose.yml` are supplied. Container execution is **claimed by configuration, not executed in this sandbox (Docker/daemon absent)**; static contract tests check non-root user, volume, healthcheck, secret exclusion and demo-safe defaults. This is not a hardened multi-tenant appliance.
+A non-root `Dockerfile` and `docker-compose.yml` are supplied. Container execution is **verified remotely by CI build/start/health** (run 47340759367 on pushed commit `c9f20ea`); local Docker execution is unrun because the binary/daemon is absent. Static contract tests check non-root user, volume, healthcheck, secret exclusion and demo-safe defaults. This is not a hardened multi-tenant appliance.
 
 ```sh
 # Protect initial setup before opening access.

@@ -1,3 +1,11 @@
+# Round 7 — web completion and desktop start delivered (2026-12-03)
+
+Reference `eec0fc9`; fixed branch `arena/cc634776-agentdesk`, existing PR #1. A1–A11 implemented with tests and concrete residual boundaries; B1–B3 source/build/static security tests plus unsigned workflow delivered, native runtime/installers explicitly unverified in GAPS/DESKTOP. Original code/artwork and existing style tokens preserved. No key copied, live provider call, merge or new PR.
+
+**Final:** `npm run check` PASS (127 tests / 25 files, build/type/format, 123 smoke combinations); E2E **30/30 PASS**; full layout **501/501 / zero findings**; click **167 states / 686 enabled / 130 disabled / zero failures**; both dependency audits **zero**; Coming-soon **130 → 53**. Desktop compile/security/bundle-under-Node checks PASS. Container remote build/start/health PASS. Detailed actual evidence and unexecuted native limits: `docs/QA.md`, `plans/round-7.md`, end-of-file Round 7 log. Older Round 6 and earlier sections below are historical.
+
+---
+
 # Round 6 — depth acceptance complete (2026-12-03)
 
 Reference `8b7c207`; fixed branch `arena/cc634776-agentdesk`, existing PR #1. Plan and per-item evidence: `plans/round-6.md`; detailed results: `docs/QA.md`. No merge or new PR. Original application code/artwork and existing tokenized visual style retained.
@@ -362,9 +370,12 @@ Source Coming-soon baseline **130 → 53** matching lines; each remaining line i
 
 Verified before final gates: new backend/security/usage/session tests pass, real local browser recording/replay/profile test passes, four browser feature journeys pass (stub speech cycle, persistent tables/token site, actual agent/tab drag/saved-query filtering, and recorded shortcut conflict/global/persistence behavior), desktop TypeScript/esbuild passes, both bundle health/session/web checks under Node pass, all-dependency audit zero. Earlier fast layout run: 123 combinations, zero findings. Targeted click caught an HTTP fixture pointing at a non-POST web root; fixture was corrected to an actual trusted argv response (not a production bypass).
 
-### Resume here — final acceptance running, not yet a completed round
+### Round 7 final verification — complete
 
-1. Process `complete-regression-verification-d1a84047` runs `npm run check` → full E2E/click → full 3-size layout, serially. Logs `/tmp/round7-check-final.log`, `/tmp/round7-e2e-final.log`, `/tmp/round7-layout-final.log`. Observe actual exit and repair failures; do not reuse Round 6 evidence. Current registry includes 167 states including storage confirmation, inline routine, history confirmation, saved lesson and terminal output. Tests may produce a different deduplicated control count.
-2. Update QA/PARITY/PROGRESS/plan with final actual numbers; regenerate/check placeholder line inventory if source formatting moved lines. Run production audit and format/diff checks.
-3. Desktop GUI/utility-process/installer and Docker local launch remain **claimed/unverified**: binary download failed and Xvfb/Docker absent. Desktop workflow is unrun. Container CI initially found missing runtime browser assets; those are fixed, statically tested and remotely verified by successful build/start/health run 47330045959. Compile/security and ordinary-Node bundle tests must not be described as native launch.
-4. Commit without hooks/attribution using `git -c core.hooksPath=/dev/null commit`, push only current branch to existing PR #1; do not merge or create a PR. Verify remote head. Continue immediately, no checkpoint stop.
+- Repeated final `npm run check` **PASS**: 127 tests / 25 files, format/type/web build, 123 smoke combinations / zero findings. Desktop TypeScript/esbuild PASS; all four new feature browser journeys PASS (44.7s). Logs `/tmp/round7-{check,desktop,features}-delivery.log`.
+- Full E2E **30/30 PASS (38.8m)**, including all-state click **167 states / 686 enabled / 130 disabled / zero failures**. Full corrected layout **501/501 PASS, zero findings**, all 167 states at 1440×900, 1024×768 and 390×844. Durable reports/captures are tracked in `artifacts/`; final full layout log `/tmp/round7-layout-isolated-full.log`.
+- Five initial unreachable fixture states repaired without dropping assertions or weakening production limits: fresh backend/auth per layout state, UUID data directories and deterministic ready playground setup. Targeted 9/9 layouts and three teach enabled controls also pass. No geometry finding remains.
+- All/production dependency audits zero; performance fixture 66ms snapshot / 1ms search vs 1000/200ms budgets. Coming-soon **130 → 53**, every remainder concretely dispositioned. Ignored `.env` and environment-managed provider path untouched, no live secret calls.
+- Container actual remote build/start/health **PASS** at `c9f20ea`, run [47340759367](https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47340759367), 1m20s. No local Docker claim.
+- Native GUI/utility-process/keyring/installers **claimed/unverified**: runtime fetch failed, Xvfb absent, PR-only manual workflow dispatch 404. Builds/static tests and ordinary-Node bundle health are not native launch proof. No merge/tag used to bypass the branch restriction. Concrete B1–B3 and host-terminal isolation limits remain in GAPS/DESKTOP.
+- Final documentation/evidence delivery is on `arena/cc634776-agentdesk`, existing PR #1 only; no merge/new PR. No remaining web implementation/checkpoint task. Native platform/release verification is the explicit external-toolchain boundary, not a claimed completed release.

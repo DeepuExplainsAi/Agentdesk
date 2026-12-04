@@ -107,3 +107,7 @@ Profile → sessions lists your real devices/sessions and supports revoke/sign o
 ### Optional trusted owner terminal
 
 OFF by default. For a deliberately restricted host, set `AGENTDESK_TERMINAL=1` and `AGENTDESK_TERMINAL_ALLOWLIST` to a JSON array of exact `{ "command": "/absolute/path/to/executable", "args": ["--version"] }` entries before starting the server. The terminal runs literal argv in a dedicated workspace with a limited environment. `AGENTDESK_TERMINAL_MODE=free` deliberately permits arbitrary owner-trusted executables; it is **not sandboxed OS execution**. Output 64 KB, runtime 30 seconds, concurrency two, explicit kill/audit. `AGENTDESK_SAFE_MODE=1` wins over either mode. Do not expose owner credentials to untrusted users. See SECURITY-REVIEW and DESKTOP for boundaries.
+
+## Round 7 executed verification
+
+Fixture-only acceptance: 127 unit/integration tests, full 30-test browser suite, 167-state click crawl (686 enabled/130 disabled, zero failures), and zero-vulnerability all/production dependency audits. Desktop TypeScript/build and ordinary-Node bundle health checks pass; native GUI/keyring/installers are not executed here. See QA for final matrix/recheck evidence, DESKTOP for build prerequisites and GAPS for actual unsupported controls. Browser voice tests stub speech APIs, not a real microphone test.
