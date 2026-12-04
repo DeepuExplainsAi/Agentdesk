@@ -51,9 +51,9 @@ const sections: Record<string, { title: string; rows: [string, string, string?][
     {
       title: 'Server access',
       rows: [
-        ['Local owner', 'This build does not provide multi-user authorization.', 'Owner only'],
-        ['Member permissions', 'Coming soon · No remote members have access controls.', 'Manage'],
-        ['Agent permissions', 'Coming soon · Delegated permissions are unavailable.', 'Manage'],
+        ['Local owner', 'Authenticated accounts use server-enforced roles.', 'Owner only'],
+        ['Member permissions', 'Manage roles and explicit agent grants in Members.', 'Manage'],
+        ['Agent permissions', 'Agent grants apply to members and read-only accounts.', 'Manage'],
       ],
     },
   ],
@@ -61,11 +61,7 @@ const sections: Record<string, { title: string; rows: [string, string, string?][
     {
       title: 'Server events',
       rows: [
-        [
-          'No audit service connected',
-          'Coming soon · A persistent security audit trail is unavailable.',
-          'Export',
-        ],
+        ['Persistent audit log', 'Security audit records are available in Audit log.', 'Export'],
       ],
     },
   ],

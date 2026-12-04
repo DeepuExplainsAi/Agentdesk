@@ -141,6 +141,10 @@ export default function App() {
         e.preventDefault();
         document.querySelector<HTMLInputElement>('[aria-label="Search chats"]')?.focus();
       }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') {
+        e.preventDefault();
+        setSidebar((v) => !v);
+      }
       if (e.key === 'Escape') {
         setMenu('');
         setMore(false);
@@ -157,7 +161,7 @@ export default function App() {
   createEffect(() => {
     const state = snapshot();
     if (!state) return;
-    const complete = state.deliveries.filter((d) => d.status === 'complete');
+    const complete = state.deliveries.filter((d) => ['complete', 'error'].includes(d.status));
     if (!initialized) {
       seenDeliveries = new Set(complete.map((d) => d.id));
       initialized = true;
@@ -167,23 +171,34 @@ export default function App() {
       if (seenDeliveries.has(d.id)) continue;
       seenDeliveries.add(d.id);
       const reply = state.messages.find((m) => m.deliveryId === d.id && m.role === 'assistant');
-      if (reply && state.settings.readAloud && 'speechSynthesis' in window) {
+      if (
+        d.status === 'complete' &&
+        reply &&
+        state.settings.readAloud &&
+        'speechSynthesis' in window
+      ) {
         const speech = new SpeechSynthesisUtterance(reply.text.replace(/[*#`]/g, ''));
         speech.rate = Number(state.settings.speechSpeed || 1);
         speechSynthesis.speak(speech);
       }
       if (
         state.settings.notifications &&
+        state.settings.notificationLevel !== 'none' &&
+        (state.settings.notificationLevel !== 'needs-me' || d.status === 'error') &&
+        !state.agents.find((a) => a.id === d.agentId)?.muted &&
         document.hidden &&
         'Notification' in window &&
         Notification.permission === 'granted'
       ) {
         const name = state.agents.find((a) => a.id === d.agentId)?.name || 'Your teammate';
-        new Notification(name + ' finished working.', {
-          body: state.settings.preview
-            ? reply?.text.slice(0, 180)
-            : 'Open AgentDesk to see the reply.',
-        });
+        new Notification(
+          name + (d.status === 'error' ? ' needs attention.' : ' finished working.'),
+          {
+            body: state.settings.preview
+              ? reply?.text.slice(0, 180)
+              : 'Open AgentDesk to see the reply.',
+          },
+        );
       }
     }
   });
@@ -262,7 +277,7 @@ export default function App() {
               class="usage-ring"
               aria-label="Provider usage"
               aria-current={page() === 'Usage' ? 'page' : undefined}
-              title="Local usage · Provider cost accounting is unavailable"
+              title="Actual provider-reported usage; missing costs remain unknown"
               onClick={() => navigate('Usage')}
             >
               ∞

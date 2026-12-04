@@ -183,6 +183,7 @@ export async function openAIStream(
     .join('\n\n')
     .slice(0, 32000);
   const system = [
+    core.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
     a.instructions,
     d.steering ? `Steering for this turn:\n${d.steering}` : '',
     memories ? `Saved workspace context:\n${memories}` : '',

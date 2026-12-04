@@ -1,3 +1,20 @@
+# Round 5 — current status (2026-12-03)
+
+Current branch/PR: `arena/cc634776-agentdesk`, PR #1; no merge or new PR. Reference prompt `61eae05`, acceptance plan `plans/round-5.md`. This section supersedes older current-status claims; older round numbers below are historical.
+
+Implemented A1–A4 and B1–B10 web behavior, plus C1–C4 fixtures: authenticated owner/bootstrap/sessions/roles/grants/invites/audit; reported usage; next-call steer; validated model attachments; BM25; safe ZIP; channel mentions/fan-out/summary; bounded structured workflow expansion + secret webhook/cron; owner-approved argv stdio MCP; folders/order; browser dictation/synthesis; portable backup/restore with ordinary-failure rollback; prior-schema upgrade; visible provider retry; 200/50/20k budgets. Terminal remains unavailable. Additional feasible gaps: persisted workspace reactions, shared/default agent instructions, browser notification filtering/per-agent mute, fixed keyboard navigation, local import/transfer and actual SQLite storage calculation.
+
+Executed evidence so far: **89 unit/integration tests in 20 files pass**; latest focused backup/context assertions **11 pass**; seeded performance **91 ms snapshot / 1 ms search** against 1000/200 ms budgets in that run. Browser feature journey **1 passed** in isolation. Dependency audits (all and production-only) **zero vulnerabilities**. A full earlier 372-layout diagnostic had one unreachable state during an overlapping rebuild; a 33-combination new-feature rerun had zero findings. Neither substitutes for final complete validation.
+
+Final full layout rerun is in progress. Initial concurrent full E2E diagnostic lost its Chromium process during overlapping extra browser work; also exposed a genuine search refresh loop (read search emitted change events, and the search effect tracked whole-agent replacement). Fixed both causes and added a single-request/no-change-event regression. Final serial browser/check reruns still required; do not claim final acceptance yet.
+
+## Resume here / remaining acceptance
+
+1. Let active full layout and non-crawl browser diagnostic finish; inspect every finding/error. Do not run additional browsers in parallel with the full click crawl.
+2. Build the search fix, run aggregate `npm run check`, then final full E2E including the all-state crawl serially. Investigate failures, do not suppress controls/findings.
+3. Review final full-size changed captures and current artifact totals; update QA/PARITY/plan with actually executed final results.
+4. Final commit and push only current branch to existing PR #1; no real-key/live-provider calls, no merge.
+
 # AgentDesk build progress
 
 ## Expanded Round 4 — completed validation, 2026-12-03

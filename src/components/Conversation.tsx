@@ -1,4 +1,4 @@
-import { startBrowserDictation } from '../browser-voice';
+import { startBrowserDictation, speakBrowserText } from '../browser-voice';
 import {
   createSignal,
   createMemo,
@@ -24,7 +24,11 @@ export default function Conversation(props: {
   onAgent: (id: string) => void;
 }) {
   let stopDictation: (() => void) | undefined;
-  onCleanup(() => stopDictation?.());
+  let stopSpeech: (() => void) | undefined;
+  onCleanup(() => {
+    stopDictation?.();
+    stopSpeech?.();
+  });
   const dictate = () => {
     stopDictation?.();
     stopDictation = startBrowserDictation(
@@ -34,6 +38,7 @@ export default function Conversation(props: {
   };
   const [draft, setDraft] = createSignal('');
   const [query, setQuery] = createSignal('');
+  const [searchResults, setSearchResults] = createSignal<Message[] | undefined>();
   const [searching, setSearching] = createSignal(false);
   const [pinned, setPinned] = createSignal(false);
   const [reply, setReply] = createSignal<Message>();
@@ -59,6 +64,23 @@ export default function Conversation(props: {
   const [modelSearch, setModelSearch] = createSignal('');
   onMount(() => {
     const close = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f') {
+        e.preventDefault();
+        setSearching(true);
+        queueMicrotask(() =>
+          document.querySelector<HTMLInputElement>('.message-search input')?.focus(),
+        );
+      }
+      if (e.shiftKey && e.key === 'Escape') {
+        e.preventDefault();
+        input?.focus();
+      }
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'o') {
+        e.preventDefault();
+        void act('thread.create', { agentId: props.agent.id, name: 'New thread' }).then((t) => {
+          if (t) props.onPanel('thread:' + t.id);
+        });
+      }
       if (e.key === 'Escape') {
         setModelMenu(false);
         setAddMenu(false);
@@ -72,15 +94,37 @@ export default function Conversation(props: {
   let input!: HTMLTextAreaElement;
   let file!: HTMLInputElement;
   let nearBottom = true;
+  const searchAgentId = createMemo(() => props.agent.id);
   const cid = createMemo(() => props.conversationId || props.agent.id);
   const messages = createMemo(
     () =>
-      snapshot()?.messages.filter(
+      (query() ? searchResults() || [] : snapshot()?.messages)?.filter(
         (m) =>
           m.conversationId === cid() &&
           (!query() || m.text.toLowerCase().includes(query().toLowerCase())),
       ) || [],
   );
+  createEffect(() => {
+    const q = query().trim(),
+      conversationId = cid(),
+      agentId = searchAgentId();
+    let active = true;
+    setSearchResults(undefined);
+    if (!q) return;
+    const timer = setTimeout(() => {
+      void command('message.search', { agentId, conversationId, query: q })
+        .then((rows) => {
+          if (active) setSearchResults(rows);
+        })
+        .catch(() => {
+          if (active) notify('Search failed. Try again.');
+        });
+    }, 180);
+    onCleanup(() => {
+      active = false;
+      clearTimeout(timer);
+    });
+  });
   const queue = createMemo(
     () =>
       snapshot()?.deliveries.filter(
@@ -246,7 +290,7 @@ export default function Conversation(props: {
                 <Icon name="pin" size="var(--size-20px)" />
                 <strong>No pinned messages</strong>
                 <p>
-                  Right-click a message and
+                  Open message actions and
                   <br />
                   select Pin to keep it here.
                 </p>
@@ -503,7 +547,13 @@ export default function Conversation(props: {
                         ?.text.slice(0, 100) || 'Original message'}
                     </div>
                   </Show>
-                  <div class="message-bubble">
+                  <div
+                    class="message-bubble"
+                    onContextMenu={(e) => {
+                      e.preventDefault();
+                      setMessageMenu(m.id);
+                    }}
+                  >
                     <MessageText text={m.text} />
                     <Show when={m.status === 'streaming'}>
                       <span class="stream-cursor" />
@@ -588,6 +638,9 @@ export default function Conversation(props: {
                       </div>
                     </details>
                   </Show>
+                  <Show when={m.reaction}>
+                    <span class="badge">Workspace reaction · {m.reaction}</span>
+                  </Show>
                   <div class="message-actions">
                     <IconButton
                       icon="more"
@@ -616,11 +669,47 @@ export default function Conversation(props: {
                           Copy message
                         </button>
                         <button
-                          onClick={() => notify('Coming soon · Message reactions are not stored.')}
+                          onClick={() => {
+                            stopSpeech?.();
+                            stopSpeech = speakBrowserText(m.text, notify);
+                            setMessageMenu('');
+                          }}
                         >
-                          <Icon name="sparkles" size="var(--size-15px)" />
-                          React · Coming soon
+                          Read aloud · Browser speech
                         </button>
+                        <button
+                          onClick={() => {
+                            stopSpeech?.();
+                            notify('Browser speech stopped');
+                            setMessageMenu('');
+                          }}
+                        >
+                          Stop browser speech
+                        </button>
+                        <For
+                          each={
+                            [
+                              ['like', 'Like'],
+                              ['heart', 'Heart'],
+                              ['idea', 'Idea'],
+                            ] as const
+                          }
+                        >
+                          {([reaction, label]) => (
+                            <button
+                              onClick={() => {
+                                void act('message.react', {
+                                  id: m.id,
+                                  reaction: m.reaction === reaction ? '' : reaction,
+                                });
+                                setMessageMenu('');
+                              }}
+                            >
+                              {m.reaction === reaction ? 'Remove ' : ''}
+                              {label} reaction
+                            </button>
+                          )}
+                        </For>
                         <button
                           onClick={() => {
                             void act('message.pin', { id: m.id, pinned: !m.pinned });

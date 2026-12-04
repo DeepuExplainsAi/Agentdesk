@@ -1,5 +1,5 @@
 import { it, expect, beforeEach, afterEach, vi } from 'vitest';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Core } from '../server/core';
@@ -82,6 +82,32 @@ it('exports a credential-free workspace and restores validated data into an empt
     pinned: true,
     attachments: [{ name: 'note.txt', size: 2, content: 'data:text/plain;base64,aGk=' }],
   });
+  core.store.put('workflows', {
+    id: 'backup-workflow',
+    name: 'Saved workflow',
+    graph: {
+      nodes: [
+        { id: 'start', kind: 'trigger', name: 'Start', x: 0, y: 0, text: '' },
+        { id: 'out', kind: 'output', name: 'Output', x: 1, y: 0, text: '' },
+      ],
+      edges: [{ id: 'edge', from: 'start', to: 'out', type: 'text' }],
+    },
+    revision: 1,
+    paused: false,
+    createdAt: Date.now(),
+    updatedAt: Date.now(),
+  });
+  core.store.put('workflowTriggers', {
+    id: 'backup-workflow-webhook',
+    workflowId: 'backup-workflow',
+    kind: 'webhook',
+    enabled: true,
+    cron: '0 9 * * *',
+    timezone: 'UTC',
+    secretHash: 'never-in-a-backup-hash',
+  });
+  core.store.put('folders', { id: 'backup-folder', name: 'Saved folder', order: 0 });
+  core.store.put('agents', { ...a, folder: 'backup-folder', order: 3 });
   new Secrets(core.store).set('test-key', 'never-in-a-backup');
   const backup = await core.execute('workspace.backup');
   expect(JSON.stringify(backup)).not.toContain('never-in-a-backup');
@@ -93,10 +119,29 @@ it('exports a credential-free workspace and restores validated data into an empt
       other.execute('workspace.restore', { backup: { ...backup, sha256: '0'.repeat(64) } }),
     ).rejects.toThrow('checksum');
     expect(other.snapshot().agents).toEqual([]);
+    const put = other.store.put.bind(other.store);
+    const fault = vi.spyOn(other.store, 'put').mockImplementation((collection, value) => {
+      if (collection === 'skills') throw new Error('fixture database fault');
+      return put(collection, value);
+    });
+    await expect(other.execute('workspace.restore', { backup })).rejects.toThrow(
+      'fixture database fault',
+    );
+    fault.mockRestore();
+    expect(other.snapshot().agents).toEqual([]);
+    expect(existsSync(join(otherDir, 'Agents', a.id, '.agents/skills/backup-skill/SKILL.md'))).toBe(
+      false,
+    );
     const result = await other.execute('workspace.restore', { backup });
     expect(result).toMatchObject({ agents: 1, messages: 1 });
     expect(other.snapshot().messages[0].attachments?.[0].name).toBe('note.txt');
     expect(other.snapshot().skills[0].content).toBe('Skill content');
+    expect(other.snapshot().agents[0]).toMatchObject({ folder: 'backup-folder', order: 3 });
+    expect(other.store.get('workflowTriggers', 'backup-workflow-webhook')).toMatchObject({
+      enabled: false,
+      kind: 'webhook',
+    });
+    expect(other.snapshot().workflows[0].paused).toBe(true);
     await expect(other.execute('workspace.restore', { backup })).rejects.toThrow('empty');
   } finally {
     other.store.close();
@@ -215,4 +260,47 @@ it('measures 200 agents, 50 channels and 20,000 persisted messages with a 1000ms
       searchBudgetMs: 200,
     }),
   );
+});
+it('persists workspace reactions, reports actual SQLite bytes and applies shared/new-agent preferences without changing explicit choices', async () => {
+  await core.execute('settings.update', {
+    sharedInstructions: 'Shared fixture context',
+    defaultInstructions: 'Default fixture instructions',
+    defaultProvider: 'demo',
+    defaultModel: 'demo-concise',
+    notificationLevel: 'needs-me',
+  });
+  const a = await core.execute('agent.create', { name: 'Defaulted' });
+  expect(a).toMatchObject({ instructions: 'Default fixture instructions', model: 'demo-concise' });
+  const b = await core.execute('agent.create', {
+    name: 'Explicit',
+    instructions: 'Explicit instructions',
+    provider: 'demo',
+    model: 'demo-v1',
+  });
+  expect(b).toMatchObject({ instructions: 'Explicit instructions', model: 'demo-v1' });
+  core.message({
+    id: 'reaction-fixture',
+    conversationId: a.id,
+    agentId: a.id,
+    role: 'user',
+    text: 'A real saved message',
+    status: 'complete',
+    createdAt: Date.now(),
+    pinned: false,
+  });
+  await core.execute('message.react', { id: 'reaction-fixture', reaction: 'like' });
+  expect(core.getMessage('reaction-fixture').reaction).toBe('like');
+  const changed = vi.fn();
+  core.events.on('change', changed);
+  expect(await core.execute('message.search', { agentId: a.id, query: 'real saved' })).toHaveLength(
+    1,
+  );
+  expect(changed).not.toHaveBeenCalled();
+  core.events.off('change', changed);
+  const storage = await core.execute('workspace.storage');
+  expect(storage).toMatchObject({ agents: 2, messages: 1 });
+  expect(storage.databaseBytes).toBeGreaterThan(0);
+  expect((await core.execute('workspace.backup')).data.messages[0].reaction).toBe('like');
+  await core.execute('message.react', { id: 'reaction-fixture', reaction: '' });
+  expect(core.getMessage('reaction-fixture').reaction).toBe('');
 });

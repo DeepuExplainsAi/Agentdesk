@@ -95,6 +95,7 @@ export const commandSchemas = {
   'folder.delete': z.object({ id }),
   'item.move': z.object({ id, kind: z.enum(['agents', 'channels']), folder: z.string().max(120) }),
   'item.reorder': z.object({ kind: z.enum(['agents', 'channels']), ids: z.array(id).max(1000) }),
+  'message.react': z.object({ id, reaction: z.enum(['', 'like', 'heart', 'idea']) }),
   'message.search': z.object({
     agentId: id,
     conversationId: id.optional(),
@@ -195,6 +196,11 @@ export const commandSchemas = {
   'team.invite': z.object({ email: z.email().max(254), role: z.enum(['admin', 'member']) }),
   'settings.update': z
     .object({
+      sharedInstructions: z.string().max(16000).optional(),
+      defaultInstructions: z.string().max(16000).optional(),
+      defaultProvider: z.string().max(120).optional(),
+      defaultModel: z.string().max(120).optional(),
+      notificationLevel: z.enum(['all', 'needs-me', 'none']).optional(),
       workspaceName: name.optional(),
       profileName: name.optional(),
       sendShortcut: z.enum(['enter', 'mod-enter']).optional(),
@@ -215,6 +221,7 @@ export const commandSchemas = {
     })
     .strict(),
   'workspace.export': z.object({}),
+  'workspace.storage': z.object({}),
   'workspace.backup': z.object({}),
   'workspace.restore': z.object({ backup: z.unknown() }),
   'marketplace.install': z.object({ templateId: id }),
