@@ -170,6 +170,7 @@ export default function App() {
     for (const d of complete) {
       if (seenDeliveries.has(d.id)) continue;
       seenDeliveries.add(d.id);
+      if (d.suppressNotification) continue;
       const reply = state.messages.find((m) => m.deliveryId === d.id && m.role === 'assistant');
       if (
         d.status === 'complete' &&

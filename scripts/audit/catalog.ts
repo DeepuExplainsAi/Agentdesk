@@ -6,6 +6,8 @@ export type AuditContext = {
   base: string;
   api: (command: string, input?: unknown) => Promise<any>;
   state: any;
+  mail?: { imapPort: number; smtpPort: number };
+  oauth?: { base: string };
 };
 export type AuditState = {
   id: string;
@@ -458,4 +460,214 @@ add('workflow-private-webhook', async (c) => {
   await nav(c.page, 'Workflows');
   await button(c.page, 'Triggers');
   await button(c.page, 'Create or rotate webhook token');
+});
+
+add(
+  'command-provider-manager',
+  async (c) => {
+    await nav(c.page, 'Providers');
+    await button(c.page, 'Command providers & accounts');
+  },
+  'populated',
+  true,
+);
+for (const tab of [
+  'Ask & helpers',
+  'Create & transfer',
+  'Memory review',
+  'Policies & tasks',
+  'Routines & workflows',
+])
+  add(
+    'agent-tools-' + slug(tab),
+    async (c) => {
+      await chat(c);
+      await button(c.page, 'Workspace tools');
+      await button(c.page, tab);
+    },
+    'populated',
+    tab === 'Ask & helpers',
+  );
+add(
+  'crm-create',
+  async (c) => {
+    await nav(c.page, 'CRM');
+    await button(c.page, 'New customer');
+  },
+  'populated',
+  true,
+);
+add('crm-records', async (c) => {
+  await c.api('customer.save', {
+    name: 'Explicit audit customer',
+    email: 'fixture@example.test',
+    notes: 'Local UI fixture only',
+    tags: ['audit'],
+  });
+  await nav(c.page, 'CRM');
+});
+add(
+  'mail-connection',
+  async (c) => {
+    await nav(c.page, 'Email');
+    await button(c.page, 'Mail connection');
+  },
+  'populated',
+  true,
+);
+add(
+  'mail-compose',
+  async (c) => {
+    await nav(c.page, 'Email');
+    await button(c.page, 'Compose email');
+  },
+  'populated',
+  true,
+);
+add('mail-draft-template', async (c) => {
+  await c.api('mail.draft', {
+    to: 'fixture@example.test',
+    subject: 'Explicit fixture draft',
+    text: 'Unsent fixture',
+  });
+  await c.api('mail.template', { name: 'Fixture greeting', text: 'Fixture greeting body' });
+  await nav(c.page, 'Email');
+  await button(c.page, 'Explicit fixture draft');
+});
+add('marketplace-local-catalog', async (c) => {
+  await nav(c.page, 'Marketplace');
+  await button(c.page, 'Versioned local catalog');
+});
+add(
+  'mcp-accounts-grants',
+  async (c) => {
+    await nav(c.page, 'Library');
+    await button(c.page, 'MCP servers');
+    await button(c.page, 'MCP accounts & grants');
+  },
+  'populated',
+  true,
+);
+
+add('mail-reader', async (c) => {
+  await c.api('mail.configure', {
+    host: '127.0.0.1',
+    imapPort: c.mail!.imapPort,
+    smtpPort: c.mail!.smtpPort,
+    user: 'owner@example.test',
+    password: 'fixture-only-mail',
+    tls: false,
+  });
+  await c.api('mail.sync');
+  await nav(c.page, 'Email');
+  await c.page.getByRole('button', { name: /^Fixture message/ }).click();
+});
+add('agent-tools-proposal-review', async (c) => {
+  await chat(c);
+  await button(c.page, 'Workspace tools');
+  await button(c.page, 'Create & transfer');
+  await c.page
+    .getByLabel('Describe an agent', { exact: true })
+    .fill('An explicit audit review assistant');
+  await button(c.page, 'Propose agent');
+  await c.page.getByLabel('Proposed name', { exact: true }).waitFor();
+});
+add('agent-tools-memory-proposal', async (c) => {
+  await c.api('agent.review', { agentId: c.state.agents[0].id });
+  await chat(c);
+  await button(c.page, 'Workspace tools');
+  await button(c.page, 'Memory review');
+  await c.page.getByRole('button', { name: 'Approve review', exact: true }).first().waitFor();
+});
+add('agent-nested-helper', async (c) => {
+  await c.api('agent.helper', { agentId: c.state.agents[0].id, text: 'Explicit audit sub-task' });
+  await chat(c);
+});
+add('agent-live-plan', async (c) => {
+  const provider = await c.api('runner.save', {
+    name: 'Audit command fixture',
+    command: process.execPath,
+    args: [resolve('tests/fixtures/command-agent.mjs')],
+    models: ['fixture-model'],
+  });
+  const a = await c.api('agent.create', {
+    name: 'Audit command agent',
+    provider: provider.id,
+    model: 'fixture-model',
+  });
+  await c.api('message.send', {
+    agentId: a.id,
+    text: 'Audit plan fixture',
+    clientMessageId: 'audit-plan',
+  });
+  await c.page.reload();
+  await sidebar(c.page);
+  await c.page.locator('.agent-hit').filter({ hasText: 'Audit command agent' }).click();
+  await c.page.getByText('Live plan', { exact: true }).waitFor();
+});
+add('command-provider-configured', async (c) => {
+  const p = await c.api('runner.save', {
+    name: 'Configured audit command',
+    command: process.execPath,
+    args: [resolve('tests/fixtures/command-agent.mjs')],
+    models: ['fixture-model'],
+    signInArgs: ['--signin'],
+  });
+  await c.api('runner.detect', { id: p.id });
+  await nav(c.page, 'Providers');
+  await button(c.page, 'Command providers & accounts');
+});
+add('crm-edit', async (c) => {
+  await c.api('customer.save', {
+    name: 'Edit fixture customer',
+    notes: 'Explicit customer fixture',
+  });
+  await nav(c.page, 'CRM');
+  await button(c.page, 'Edit Edit fixture customer');
+});
+add('mcp-agent-approval', async (c) => {
+  const server = await c.api('mcp.save', {
+    name: 'Agent approval fixture',
+    executable: process.execPath,
+    args: [resolve('tests/fixtures/mcp-server.mjs')],
+    enabled: true,
+  });
+  await c.api('mcp.grant', { serverId: server.id, agentId: c.state.agents[0].id, tools: [] });
+  await c.api('mcp.request', {
+    id: server.id,
+    agentId: c.state.agents[0].id,
+    tool: 'echo',
+    args: { text: 'Agent approval fixture' },
+  });
+  await nav(c.page, 'Library');
+  await button(c.page, 'MCP servers');
+});
+add('workflow-folder', async (c) => {
+  await c.api('workflow.folder', { id: c.state.workflows[0].id, folder: 'Audit folder' });
+  await nav(c.page, 'Workflows');
+});
+
+add('mcp-signin-flow', async (c) => {
+  await c.api('mcp.save', {
+    name: 'OAuth audit fixture',
+    executable: process.execPath,
+    args: [resolve('tests/fixtures/mcp-server.mjs')],
+    enabled: true,
+  });
+  await nav(c.page, 'Library');
+  await button(c.page, 'MCP servers');
+  await button(c.page, 'MCP accounts & grants');
+  await c.page
+    .getByLabel('Account/grant MCP server', { exact: true })
+    .selectOption({ label: 'OAuth audit fixture' });
+  for (const [label, value] of [
+    ['MCP account name', 'Fixture account'],
+    ['Authorization endpoint', c.oauth!.base + '/authorize'],
+    ['Token endpoint', c.oauth!.base + '/token'],
+    ['OAuth client ID', 'fixture-client'],
+    ['Registered redirect URI', c.base + '/api/mcp/oauth/callback'],
+  ])
+    await c.page.getByLabel(label, { exact: true }).fill(value);
+  await button(c.page, 'Start MCP sign-in');
+  await c.page.getByLabel('Returned authorization code', { exact: true }).waitFor();
 });

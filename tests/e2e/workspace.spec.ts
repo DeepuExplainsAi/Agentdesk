@@ -584,7 +584,7 @@ test('untrusted provider HTML and markdown are inert text, not executable model 
   }
 });
 
-test('Skills preserves the agent settings context; preview integrations do not invent backend data', async ({
+test('Skills preserves agent settings; billing stays unavailable and CRM uses real local data', async ({
   page,
   request,
 }) => {
@@ -611,6 +611,13 @@ test('Skills preserves the agent settings context; preview integrations do not i
   await page.getByRole('button', { name: 'Back to workspace', exact: true }).click();
   await page.getByRole('button', { name: 'More pages', exact: true }).click();
   await pageNav(page, 'CRM');
-  await expect(page.getByText('No customers yet', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'New', exact: true })).toBeDisabled();
+  const customers = await api(request, 'customer.list');
+  await expect(page.getByText(`${customers.length} customers`, { exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'New customer', exact: true }).click();
+  await page.getByLabel('Customer name', { exact: true }).fill('Explicit browser-created customer');
+  await page.getByRole('button', { name: 'Save customer', exact: true }).click();
+  await expect(
+    page.getByRole('button', { name: 'Edit Explicit browser-created customer', exact: true }),
+  ).toBeVisible();
+  expect((await api(request, 'customer.list')).length).toBe(customers.length + 1);
 });

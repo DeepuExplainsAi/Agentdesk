@@ -2,7 +2,7 @@ import { spawn, type ChildProcess } from 'node:child_process';
 import { createServer } from 'node:net';
 import { resolve } from 'node:path';
 /** Always a disposable, ignored workspace. No user workspace or credential is read. */
-export async function auditServer(profile: string) {
+export async function auditServer(profile: string, fixtureEnv: NodeJS.ProcessEnv = {}) {
   const reservation = createServer();
   await new Promise<void>((r) => reservation.listen(0, '127.0.0.1', r));
   const port = (reservation.address() as { port: number }).port;
@@ -10,6 +10,7 @@ export async function auditServer(profile: string) {
   const dir = resolve('.agentdesk', `layout-${profile}-${process.pid}-${Date.now()}`);
   const env: NodeJS.ProcessEnv = {
     ...process.env,
+    ...fixtureEnv,
     AGENTDESK_ENV_FILE: 'none',
     AGENTDESK_DATA_DIR: dir,
     PORT: String(port),
@@ -32,7 +33,7 @@ export async function auditServer(profile: string) {
         no(new Error('Audit server startup timed out'));
       }, 15000);
       child.stdout.on('data', (data) => {
-        if (String(data).includes('API ready')) {
+        if (String(data).includes('API ready') || String(data).includes('"event":"ready"')) {
           clearTimeout(timer);
           yes();
         }

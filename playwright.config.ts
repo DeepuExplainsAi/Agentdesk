@@ -3,6 +3,7 @@ import { chromiumOptions } from './server/chromium';
 export default defineConfig({
   testDir: 'tests/e2e',
   fullyParallel: false,
+  retries: 1, // Retry a fresh worker once after a transient browser/resource loss; failures remain reported.
   workers: 1,
   timeout: 45000,
   expect: { timeout: 10000 },

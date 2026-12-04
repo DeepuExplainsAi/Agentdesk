@@ -1,3 +1,4 @@
+import { assertSpawnAllowed } from './safe-mode';
 import { publicFetch } from './network-policy';
 import { PublicError } from './public-error';
 import { readFileSync } from 'node:fs';
@@ -173,6 +174,7 @@ export class BrowserService {
       });
   }
   async launch() {
+    assertSpawnAllowed();
     if (this.browser?.isConnected()) return this.browser;
     if (this.launching) return this.launching;
     this.launching = (async () => {

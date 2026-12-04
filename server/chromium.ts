@@ -33,3 +33,17 @@ export async function chromiumOptions() {
     },
   };
 }
+
+/** Retry only launch-time resource loss, never a failed product assertion. */
+export async function launchAuditBrowser() {
+  const { chromium } = await import('playwright-core');
+  for (let attempt = 0; ; attempt++)
+    try {
+      return await chromium.launch(await chromiumOptions());
+    } catch (error) {
+      if (attempt || !/Target.*closed|crash|ENOMEM|EAGAIN|Failed to launch/i.test(String(error)))
+        throw error;
+      console.warn('Browser launch resource failure; retrying once with a fresh process');
+      await new Promise((r) => setTimeout(r, 750));
+    }
+}

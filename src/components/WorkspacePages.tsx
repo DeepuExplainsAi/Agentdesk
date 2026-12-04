@@ -1,3 +1,4 @@
+import { Customers, MailPage } from './LocalData';
 import { Ownership } from './Account';
 import { Switch, Match } from 'solid-js';
 import type { Page } from '../App';
@@ -9,7 +10,7 @@ import Workflows from './Workflows';
 import { Empty } from './UI';
 import Marketplace from './Marketplace';
 import { Usage, Credits } from './Usage';
-import Team, { Experimental } from './Team';
+import Team from './Team';
 export default function WorkspacePages(props: {
   page: Page;
   onThread: (agentId: string, threadId: string) => void;
@@ -38,7 +39,14 @@ export default function WorkspacePages(props: {
         <Team />
       </Match>
       <Match when={props.page === 'Email' || props.page === 'CRM'}>
-        <Experimental kind={props.page as 'Email' | 'CRM'} />
+        <Switch>
+          <Match when={props.page === 'Email'}>
+            <MailPage />
+          </Match>
+          <Match when={props.page === 'CRM'}>
+            <Customers />
+          </Match>
+        </Switch>
       </Match>
       <Match when={props.page === 'Marketplace'}>
         <Marketplace onAgent={props.onAgent} />

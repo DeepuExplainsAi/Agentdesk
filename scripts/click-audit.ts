@@ -1,6 +1,8 @@
+import { oauthFixture } from '../tests/fixtures/oauth-server';
+import { mailFixture } from '../tests/fixtures/mail-server';
 import { fixtureLogin } from './audit/auth';
 import { chromium, type Page } from 'playwright-core';
-import { chromiumOptions } from '../server/chromium';
+import { launchAuditBrowser } from '../server/chromium';
 import { auditServer } from './audit/server';
 import { fixtures, states, type AuditState } from './audit/catalog';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -8,7 +10,15 @@ import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { join } from 'node:path';
 
-type Control = { key: string; name: string; index: number; disabled: boolean; selected: boolean };
+type Control = {
+  key: string;
+  name: string;
+  index: number;
+  disabled: boolean;
+  selected: boolean;
+  ariaLabel?: string;
+  role?: 'button' | 'link' | 'menuitem';
+};
 type Outcome = { screen: string; name: string; key: string; outcome: string; errors: string[] };
 /** This inventory is evaluated in Chromium, rather than inferred from component source. */
 async function inventory(page: Page): Promise<Control[]> {
@@ -55,6 +65,12 @@ async function inventory(page: Page): Promise<Control[]> {
         {
           key,
           name,
+          ariaLabel: e.getAttribute('aria-label') || undefined,
+          role: (e.tagName === 'A'
+            ? 'link'
+            : e.getAttribute('role') === 'menuitem'
+              ? 'menuitem'
+              : 'button') as 'button' | 'link' | 'menuitem',
           index,
           disabled: e.matches(':disabled,[aria-disabled=true]'),
           selected: e.matches(
@@ -106,7 +122,7 @@ export function fixtureBusy(state: {
 export async function runClickAudit(options: { only?: string; fast?: boolean } = {}) {
   const out = options.only ? 'artifacts/click-audit-subset' : 'artifacts/click-audit';
   mkdirSync(out, { recursive: true });
-  const browser = await chromium.launch(await chromiumOptions());
+  const browser = await launchAuditBrowser();
   const outcomes: Outcome[] = [],
     disabled = new Set<string>(),
     seen = new Set<string>();
@@ -130,7 +146,12 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
       ) + '\n',
     );
   const visit = async (state: AuditState) => {
-    const host = await auditServer('click-' + state.id);
+    const mail = state.id === 'mail-reader' ? await mailFixture() : undefined;
+    const oauth = state.id === 'mcp-signin-flow' ? await oauthFixture() : undefined;
+    const host = await auditServer('click-' + state.id, {
+      AGENTDESK_ALLOW_LOCAL_MAIL: '1',
+      AGENTDESK_ALLOW_LOCAL_PROVIDERS: '1',
+    });
     const context = await browser.newContext({
       viewport: { width: 1440, height: 900 },
       extraHTTPHeaders: { Origin: host.base },
@@ -216,7 +237,7 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
           .locator('.onboarding,.creating-agent,.conversation,.page-content')
           .first()
           .waitFor();
-        await state.open({ page, base: host.base, ...data });
+        await state.open({ page, base: host.base, ...data, mail, oauth });
         await page.mouse.move(3, 3);
         await page.waitForTimeout(80);
         return page;
@@ -245,7 +266,15 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
           const current = await inventory(page),
             target = current.find((c) => c.key === control.key);
           if (!target) throw new Error('Control disappeared on state replay');
-          const selector = page.locator('[data-click-audit=' + JSON.stringify(control.key) + ']');
+          const labelled = target.ariaLabel
+            ? page.getByRole(target.role || 'button', { name: target.ariaLabel, exact: true })
+            : undefined;
+          // Reactive snapshots can replace a node after inventory. Prefer its unique accessible
+          // locator so a detached test-only data attribute cannot turn a real control into a timeout.
+          const selector =
+            labelled && (await labelled.count()) === 1
+              ? labelled
+              : page.locator('[data-click-audit=' + JSON.stringify(control.key) + ']');
           let requests = 0,
             browserEffect = '';
           page.on('pageerror', (e) => result.errors.push('pageerror: ' + e.message));
@@ -332,6 +361,8 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
     } finally {
       await context.close();
       host.close();
+      await mail?.close();
+      await oauth?.close();
     }
   };
   try {

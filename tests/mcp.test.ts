@@ -42,3 +42,24 @@ it('routes tools through the same command and reports command errors', async () 
   );
   expect((bad as any).result.isError).toBe(true);
 });
+it('exposes bounded dedicated local account/team routes without turning them into arbitrary network tools', async () => {
+  let called = '';
+  const list: any = await handleRequest(
+    { jsonrpc: '2.0', id: 1, method: 'tools/list' },
+    async () => ({}),
+  );
+  expect(list.result.tools.some((t: any) => t.name === 'local_http')).toBe(true);
+  await handleRequest(
+    {
+      jsonrpc: '2.0',
+      id: 2,
+      method: 'tools/call',
+      params: { name: 'local_http', arguments: { path: '/api/team/list' } },
+    },
+    async (name) => {
+      called = name;
+      return {};
+    },
+  );
+  expect(called).toBe('local.http');
+});

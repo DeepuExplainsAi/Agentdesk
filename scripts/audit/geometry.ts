@@ -105,7 +105,14 @@ export function inspectLayout(): {
       if (a.el === b.el || a.el.contains(b.el) || b.el.contains(a.el)) continue;
       const x = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left),
         y = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
-      if (x > 2 && y > 3) add('text-overlap', a.el, `${a.text} / ${b.text}`);
+      if (x > 2 && y > 3) {
+        // A long line can have an uncovered midpoint yet intersect an opaque popover at
+        // its edge. Test the actual intersection; unrelated overlapping content still fails.
+        const cx = (Math.max(a.r.left, b.r.left) + Math.min(a.r.right, b.r.right)) / 2,
+          cy = (Math.max(a.r.top, b.r.top) + Math.min(a.r.bottom, b.r.bottom)) / 2;
+        if (covered(a.el, cx, cy) || covered(b.el, cx, cy)) continue;
+        add('text-overlap', a.el, `${a.text} / ${b.text}`);
+      }
     }
   for (const el of document.querySelectorAll<HTMLElement>('body *')) {
     if (!visible(el) || !inScope(el) || el.closest('svg,[aria-hidden=true]')) continue;

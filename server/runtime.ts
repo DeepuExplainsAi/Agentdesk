@@ -1,3 +1,4 @@
+import { assertSpawnAllowed } from './safe-mode';
 import { memoryContext, consumeSteering } from './model-context';
 import { PublicError, publicMessage } from './public-error';
 import { childEnvironment } from './child-environment';
@@ -61,6 +62,7 @@ export class Runtime {
       });
     }
   }
+  onComplete?: (d: Delivery, text: string) => void;
   resolveAgent?: (agent: Agent) => Agent;
   async run(d: Delivery, a: Agent, signal: AbortSignal) {
     a = this.resolveAgent?.(a) || a;
@@ -127,6 +129,11 @@ export class Runtime {
       else if (this.external) await this.external(a, d, delta, signal);
       else throw new PublicError('Provider is not available');
       flush();
+      if (c.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)) {
+        const actual = c.getDelivery(d.id);
+        message.provider = actual.provider || a.provider;
+        message.model = actual.model || a.model;
+      }
       message.status = signal.aborted ? 'stopped' : 'complete';
       if (c.store.get('agents', a.id)) {
         c.store.transaction(() => {
@@ -152,6 +159,8 @@ export class Runtime {
         });
       }
     }
+    if (c.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id))
+      this.onComplete?.(c.getDelivery(d.id), message.text);
     c.changed();
   }
   external?: (
@@ -160,6 +169,10 @@ export class Runtime {
     delta: (text: string) => void,
     signal: AbortSignal,
   ) => Promise<void>;
+  async settle(timeout = 3000) {
+    const until = Date.now() + timeout;
+    while (this.active.size && Date.now() < until) await new Promise((r) => setTimeout(r, 10));
+  }
   close() {
     this.closed = true;
     for (const run of this.active.values()) run.abort.abort();
@@ -172,6 +185,7 @@ export function demoStream(
   signal: AbortSignal,
   context?: { memories: string[]; skills: { name: string; content: string }[] },
 ): Promise<void> {
+  assertSpawnAllowed();
   return new Promise((resolve, reject) => {
     const child = spawn(
       process.execPath,

@@ -1,3 +1,14 @@
+import { stopProcesses } from './safe-mode';
+import { z } from 'zod';
+import { commandSchemas } from '../shared/contracts';
+import { logRecord } from './structured-log';
+import { registerMcpOAuth } from './mcp-oauth';
+import { MailService } from './mail';
+import { registerCustomers } from './customers';
+import { registerLocalCatalog } from './local-catalog';
+import { RoutineDepth } from './routine-depth';
+import { Depth } from './depth';
+import { registerRunner } from './runner';
 import { WorkflowTriggers } from './workflow-triggers';
 import { registerMcp } from './mcp-client';
 import { registerOrganization } from './organization';
@@ -27,6 +38,17 @@ export const core = new Core(new Store(dir));
 const runtime = new Runtime(core);
 const secrets = new Secrets(core.store);
 registerProviders(core, secrets, runtime);
+registerRunner(core, secrets, runtime);
+const depth = new Depth(core, runtime);
+new MailService(core, secrets, depth);
+registerCustomers(core);
+registerLocalCatalog(core);
+const routineDepth = new RoutineDepth(core);
+runtime.onComplete = (d, text) => {
+  routineDepth.complete(d, text);
+  if (d.status === 'complete' && core.store.get<any>('agents', d.agentId)?.reviewAfterTurns)
+    void core.execute('agent.review', { agentId: d.agentId }).catch(() => {});
+};
 const routines = new Routines(core);
 registerKnowledge(core, secrets);
 const browser = new BrowserService(core);
@@ -35,12 +57,27 @@ registerSettings(core);
 registerSkillBundles(core);
 registerBackup(core);
 registerOrganization(core);
-registerMcp(core);
+registerMcp(core, secrets);
+registerMcpOAuth(core, secrets);
 const workflowTriggers = new WorkflowTriggers(core);
 const app = express();
 const token = randomBytes(32).toString('hex');
 writeFileSync(safePath(dir, 'api-token'), token, { mode: 0o600 });
 app.disable('x-powered-by');
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    if (process.env.AGENTDESK_LOG_REQUESTS === '1')
+      console.log(
+        logRecord('request', {
+          status: res.statusCode,
+          method: req.method,
+          durationMs: Date.now() - start,
+        }),
+      );
+  });
+  next();
+});
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'same-origin');
@@ -65,6 +102,35 @@ app.post('/hooks/:id', express.json({ limit: '16kb' }), async (req, res) => {
     res.status(403).json({ error: publicMessage(e) });
   }
 });
+app.get('/healthz', (_req, res) => res.json({ ok: true }));
+app.get('/feeds/routines/:id/:token', (req, res) => {
+  try {
+    res
+      .type('text/calendar')
+      .attachment('routines.ics')
+      .send(
+        routineDepth.calendar(
+          String(req.params.id),
+          String(req.params.token).replace(/\.ics$/, ''),
+        ),
+      );
+  } catch {
+    res.status(403).json({ error: 'Invalid routine feed credential' });
+  }
+});
+app.post('/routine-hooks/:id', express.json({ limit: '4kb' }), async (req, res) => {
+  try {
+    res.json({
+      result: await routineDepth.webhook(
+        String(req.params.id),
+        req.get('x-webhook-token') || '',
+        req.body?.requestId || '',
+      ),
+    });
+  } catch {
+    res.status(403).json({ error: 'Invalid routine webhook request' });
+  }
+});
 const auth = new Auth(core, token);
 app.use('/api', auth.boundary);
 const gateway = new CommandGateway(core, secrets);
@@ -83,7 +149,31 @@ app.post('/api/team/:action', (req, res) => {
     res.status(e instanceof AccessError ? 403 : 400).json({ error: publicMessage(e) });
   }
 });
+app.get('/api/schema', (_req, res) =>
+  res.json(
+    Object.fromEntries(
+      Object.entries(commandSchemas).map(([name, schema]) => [
+        name,
+        z.toJSONSchema(schema, { io: 'input' }),
+      ]),
+    ),
+  ),
+);
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
+app.get('/api/mcp/oauth/callback', async (req, res) => {
+  try {
+    if (res.locals.identity?.role !== 'owner') throw new AccessError('Owner role required');
+    await core.execute('mcp.oauthfinish', { state: req.query.state, code: req.query.code });
+    res
+      .type('text/plain')
+      .send('MCP account connected. Return to the workspace and refresh accounts.');
+  } catch {
+    res
+      .status(400)
+      .type('text/plain')
+      .send('MCP sign-in failed or expired. Start again from the owner workspace.');
+  }
+});
 app.post('/api/command', async (req, res) => {
   try {
     const actor = res.locals.identity as Identity;
@@ -152,20 +242,23 @@ app.use((err: any, _req: any, res: any, _next: any) => {
     .json({ error: err.status === 413 ? 'Request too large' : 'Request could not be processed' });
 });
 const server = app.listen(Number(process.env.PORT || 3001), '0.0.0.0', () =>
-  console.log('AgentDesk API ready on port ' + (process.env.PORT || 3001)),
+  console.log(logRecord('ready')),
 );
 let closing = false;
 const shutdown = async () => {
   if (closing) return;
   closing = true;
+  console.log(logRecord('shutdown'));
   workflowTriggers.close();
   workflows.close();
   routines.close();
   runtime.close();
+  depth.close();
+  stopProcesses();
   server.close();
   server.closeAllConnections();
   await browser.close();
-  await new Promise((r) => setTimeout(r, 100));
+  await Promise.all([runtime.settle(), depth.settle()]);
   core.store.close();
   process.exit();
 };

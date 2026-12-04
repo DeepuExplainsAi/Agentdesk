@@ -78,6 +78,7 @@ export class Routines {
         text: r.prompt,
         clientMessageId: requestId,
         sender: 'routine',
+        routineId: r.id,
       });
       core.store.put('routines', { ...r, lastRun: Date.now() });
       return d;
@@ -103,11 +104,18 @@ export class Routines {
             text: r.prompt,
             clientMessageId: `${r.id}-${r.nextRun}`,
             sender: 'routine',
+            routineId: r.id,
           });
         });
         this.core.changed();
       } catch {
         this.core.store.put('routines', { ...r, enabled: false });
+        this.core.store.put('routineResults', {
+          id: r.id,
+          status: 'error',
+          notice: 'Routine scheduling failed; check schedule and retry',
+          createdAt: Date.now(),
+        });
         this.core.changed();
       }
     }

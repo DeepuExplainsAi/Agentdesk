@@ -1,3 +1,4 @@
+import { LocalCatalog } from './LocalData';
 import { createSignal, For, Show } from 'solid-js';
 import { agentTemplates, skillTemplates } from '../../shared/catalog';
 import { snapshot, act, notify } from '../api';
@@ -55,6 +56,7 @@ const apps = [
   },
 ] as const;
 export default function Marketplace(props: { onAgent: (id: string) => void }) {
+  const [catalogOpen, setCatalogOpen] = createSignal(false);
   const [tab, setTab] = createSignal('Apps');
   const [query, setQuery] = createSignal('');
   const [category, setCategory] = createSignal('All');
@@ -74,6 +76,12 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
     );
   return (
     <div class="page-content marketplace-page">
+      <button onClick={() => setCatalogOpen(true)}>Versioned local catalog</button>
+      <Show when={catalogOpen()}>
+        <Modal title="Versioned local catalog" onClose={() => setCatalogOpen(false)} wide>
+          <LocalCatalog />
+        </Modal>
+      </Show>
       <div class="page-heading">
         <div>
           <div class="eyebrow">A LITTLE HELP GOES A LONG WAY</div>

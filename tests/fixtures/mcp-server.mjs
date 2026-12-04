@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { createInterface } from 'node:readline';
 for await (const line of createInterface({ input: process.stdin })) {
   const message = JSON.parse(line);
@@ -24,6 +25,9 @@ for await (const line of createInterface({ input: process.stdin })) {
                   args: message.params.arguments,
                   argv: process.argv.slice(2),
                   inheritedKey: !!process.env.OPENROUTER_API_KEY,
+                  accountFingerprint: process.env.MCP_ACCESS_TOKEN
+                    ? createHash('sha256').update(process.env.MCP_ACCESS_TOKEN).digest('hex')
+                    : null,
                 }),
               },
             ],

@@ -448,7 +448,15 @@ export default function Workflows() {
             <Show when={!workflow()}>
               <option value="">Your workflows</option>
             </Show>
-            <For each={snapshot()?.workflows}>{(w) => <option value={w.id}>{w.name}</option>}</For>
+            <For each={[...new Set(snapshot()?.workflows.map((w) => w.folder || '') || [])]}>
+              {(folder) => (
+                <optgroup label={folder || 'Unfiled'}>
+                  <For each={snapshot()?.workflows.filter((w) => (w.folder || '') === folder)}>
+                    {(w) => <option value={w.id}>{w.name}</option>}
+                  </For>
+                </optgroup>
+              )}
+            </For>
           </select>
           <Show when={workflow()}>
             <button class="subtle small" onClick={() => setTriggersOpen(true)}>
@@ -1226,6 +1234,11 @@ function RunCard(props: { run: WorkflowRun }) {
             <span>
               {props.run.graph.nodes.find((n) => n.id === step.nodeId)?.name}
               <small>{step.status}</small>
+              <details>
+                <summary>Step input/output</summary>
+                <p>{step.input || '(No input)'}</p>
+                <p>{step.output || '(No output yet)'}</p>
+              </details>
             </span>
             <Show when={step.status === 'approval' && props.run.status === 'approval'}>
               <div class="approval-buttons">

@@ -278,11 +278,11 @@ export function Library() {
           Not in a folder
         </button>
         <h3>Libraries</h3>
-        <button onClick={() => setTab('Skills')}>
+        <button aria-pressed={tab() === 'Skills'} onClick={() => setTab('Skills')}>
           <Icon name="sparkles" size="var(--size-14px)" />
           Skills
         </button>
-        <button onClick={() => setTab('MCP servers')}>
+        <button aria-pressed={tab() === 'MCP servers'} onClick={() => setTab('MCP servers')}>
           <Icon name="link" size="var(--size-14px)" />
           MCP servers
         </button>

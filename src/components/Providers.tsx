@@ -1,3 +1,4 @@
+import { RunnerManager } from './Depth';
 import { createSignal, For, Show } from 'solid-js';
 import type { Provider } from '../../shared/types';
 import { act, snapshot, notify } from '../api';
@@ -42,16 +43,22 @@ const nativeProviders = [
   },
 ];
 export default function Providers() {
+  const [manager, setManager] = createSignal(false);
   const [editing, setEditing] = createSignal<Provider | null | undefined>();
   const [selected, setSelected] = createSignal('');
   const [query, setQuery] = createSignal('');
   const [busy, setBusy] = createSignal(false);
   const [models, setModels] = createSignal<string[]>([]);
   const provider = () => snapshot()?.providers.find((p) => p.id === selected());
-  const soon = () =>
-    notify('Coming soon · Native provider installation and sign-in require the desktop runtime.');
+  const soon = () => setManager(true);
   return (
     <div class="provider-settings">
+      <button onClick={() => setManager(true)}>Command providers & accounts</button>
+      <Show when={manager()}>
+        <Modal title="Command provider manager" onClose={() => setManager(false)} wide>
+          <RunnerManager />
+        </Modal>
+      </Show>
       <Show
         when={provider()}
         fallback={
@@ -120,7 +127,7 @@ export default function Providers() {
                   </span>
                   <span>
                     <strong>{p.name}</strong>
-                    <small>Not installed · Coming soon</small>
+                    <small>Configure an installed JSONL adapter</small>
                   </span>
                   <Icon name="right" size="var(--size-14px)" />
                 </button>
