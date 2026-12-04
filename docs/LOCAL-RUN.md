@@ -111,3 +111,9 @@ OFF by default. For a deliberately restricted host, set `AGENTDESK_TERMINAL=1` a
 ## Round 7 executed verification
 
 Fixture-only acceptance: 127 unit/integration tests, full 30-test browser suite, 167-state click crawl (686 enabled/130 disabled, zero failures), and zero-vulnerability all/production dependency audits. Desktop TypeScript/build and ordinary-Node bundle health checks pass; native GUI/keyring/installers are not executed here. See QA for final matrix/recheck evidence, DESKTOP for build prerequisites and GAPS for actual unsupported controls. Browser voice tests stub speech APIs, not a real microphone test.
+
+## Round 8 command adapters and reach
+
+See ADAPTERS for public adapter IDs/argv and every unverified flag. Runner definitions may set `adapterId`; use an absolute executable and optional prefix argv (for example a host-reviewed Node script), never a shell string. Real-service tests can incur provider usage. Audits explicitly disable real PATH discovery so a click crawl cannot accidentally call a paid installed tool.
+
+General settings exposes operations, phone/extension/push and external messaging; Appearance exposes token controls and explicitly partial language choices. Local connector secrets are encrypted; fixtures do not contact real accounts. Owner-only `/api/metrics` and `operations.integrity`/`operations.dryrun` use the common authenticated boundary. `AGENTDESK_MAX_ACTIVE_DELIVERIES` is a host-only concurrency limit (default 4, bounded 1–64); 50-stream numbers use a fake provider, not 50 live model calls. PHONE documents exact HTTPS/proxy requirements and safe install instructions.

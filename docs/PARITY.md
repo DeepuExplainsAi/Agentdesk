@@ -1,3 +1,13 @@
+# Round 8 reach/parity update
+
+Reference `8aafe50`. Original assets and single-file design tokens retained; light/dark/system and accents swap tokens rather than introduce a second visual design. New settings surfaces cover public command adapters, operations/backups, phone/extension/push, messaging and explicitly partial languages. No new pixel-similarity percentage is asserted.
+
+Full exact-source layout **172 states ×3sizes =516/516 combinations /zero findings**. Full crawl **704enabled /142disabled /zero failures**, full E2E **33/33PASS52.2minutes**. All seven retained/new feature journeys pass, with five new-surface accessibility reviews. Source `d29633c`; tracked report/captures and verification index record actual results. Earlier diagnostics found real JSX whitespace regressions:110original sites recovered and a new catalog-boundary regression added. Assertions/states retained. Final desktop/new narrow captures were sampled at full resolution; this is not manual review of all516images. Packaging genuinely passes all three OS in run47371695505, distinct from installed-user/native-keyring acceptance.
+
+Partial translations, plain-text adapters, media/reconnect gaps and update-staging design are not complete product parity; see GAPS. Historical Round7 metrics follow below.
+
+---
+
 # Round 7 implementation/parity update
 
 Reference `eec0fc9`. The Round 7 ledger in `../GAPS.md` supersedes older unavailable-feature statements below. Original branding/artwork and existing styling tokens are preserved; new feature forms use existing settings/panel/modal components. No new pixel-similarity percentage is asserted. Geometry and click findings are separate from visual parity.
