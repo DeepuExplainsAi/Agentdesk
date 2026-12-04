@@ -54,3 +54,26 @@ it('ships distinct readable foreground/background pairs for each base theme', ()
     expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toBeGreaterThanOrEqual(4.5);
   }
 });
+it('preserves readable boundaries before appended adapter, device, backup and connector names', () => {
+  const appended = [
+    'm07905be18482',
+    'm5bcf311b19d8',
+    'm8690597fde16',
+    'me163e981a3b6',
+    'm6b6c7b43972a',
+    'mae4c706e1472',
+    'mc1bea76e7c93',
+    'mdbb99a7035f5',
+    'm98684a405f8a',
+    'm1a2303ede074',
+    'm0538f609d959',
+  ];
+  for (const locale of ['en', 'hi', 'es', 'de']) {
+    const catalog = JSON.parse(readFileSync(`src/locales/${locale}.json`, 'utf8'));
+    for (const key of appended) expect(catalog[key], `${locale}:${key}`).toMatch(/\s$/);
+    expect(catalog.m3b2fe03e3689).toMatch(/\s$/);
+    expect(catalog.m277089d91c0b).toMatch(/^\s/);
+    for (const key of ['mbdecc2178e6d', 'ma9a14d96a338', 'm0f29ef3011d1'])
+      expect(catalog[key]).toMatch(/^\s.*\s$/);
+  }
+});
