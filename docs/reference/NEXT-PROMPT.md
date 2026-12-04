@@ -1,43 +1,50 @@
-Round 5 (LONG RUN, FUNCTIONALITY): work autonomously for as long as you can. Same rules as before (original code only, no OpenBot names/assets, no reference images in the app, no key in repo, `.env` ignored). Stay on the current branch and the open PR; do not merge, no new PR. Do not change the visual style: the final look change is a separate later round. All colors/fonts/spacing stay in the token file.
+Round 6 (LONG RUN, DEPTH): work autonomously for as long as you can. Same rules as before (original code only, no OpenBot names/assets, no reference images in the app, no key in repo, `.env` ignored, no style change, tokens only). Stay on the current branch and the open PR; do not merge, no new PR. Do not add "Co-authored-by" trailers and do not mention any tool or vendor name in commit messages.
 
-NEVER STOP AT A CHECKPOINT. After each commit, immediately start the next item. Do not write "stop at this checkpoint". Do not ask me anything. Stop only when every item in the DONE list is true, or you are truly blocked (then say exactly what blocks you). If context runs low, update PROGRESS.md with a "Resume here" list and keep going.
+NEVER STOP AT A CHECKPOINT. After each commit, start the next item. Do not ask me anything. Stop only when the DONE list is true or you are truly blocked (say exactly what blocks you). If context runs low, write a "Resume here" list in PROGRESS.md and keep going.
 
 SETUP: git fetch origin docs-reference:refs/remotes/origin/docs-reference && git checkout origin/docs-reference -- docs/reference
 
-GOAL: the look is at ~75-85%. Now turn "Coming soon" into real working features wherever the web sandbox allows. Plan first: write plans/round-5.md listing every item below with an acceptance test, then build all of it. Read GAPS.md; every row there that can be built in a web app must be built. Rows that truly need native/desktop stay Coming soon and stay listed.
+Plan first: plans/round-6.md with every item below and its acceptance test. Then build all of it. Every item needs real behaviour plus a test; if it truly cannot work in a web sandbox, keep it in GAPS.md with a concrete reason. Goal: replace as many of the ~140 "Coming soon" labels as possible with real working features.
 
-A. SIGN-IN AND OWNERSHIP (required before this can be sold)
-1. Real authentication: email + password (argon2 or scrypt), secure session cookie (HttpOnly, SameSite, CSRF token), login/logout/change password, rate limit and lockout on failed logins. First run creates the owner account. No default password.
-2. Roles: owner / admin / member / read-only, enforced on the server for every command and every SSE event. Per-agent access. Invitation by link with expiry (no email sending needed; show the link). Audit log table and a screen that reads it.
-3. Tests: unauthenticated access to every API route is refused; member cannot do admin commands; read-only cannot write; session fixation and CSRF tests.
-4. Update docs/SECURITY-REVIEW.md. Remove the "do not expose to the Internet" limitation only for what is now actually covered, keep the rest honest.
+A. REAL PROVIDER RUNNER (biggest item)
+1. A provider runner that starts an external command-line agent as a child process (argv only, no shell string), talks to it over stdin/stdout with JSON lines, streams its events into the chat (text deltas, tool calls, plan steps, errors, finish), supports stop, resume of a session, and crash recovery. Provider definitions are data (command, args, env, how to detect it is installed, how to sign in, model list command).
+2. Ship a fake command-line agent fixture (a small Node script) and test the whole path with it: send, stream, queue, steer, stop, crash, restart, resume.
+3. Provider manager UI: detect installed agents on the machine, show version/status, "install/update" shown honestly (download only from a pinned lock file with sha256 check, atomic install; if the sandbox has no network, test with a local fixture server).
+4. Custom OpenAI-compatible endpoints and custom command-line agents added by the owner. Detect local model servers on default local ports (Ollama, LM Studio) and list their models.
+5. Backup models and failover: if the primary model errors or is rate limited, retry on the next backup model with a visible note in the chat. Per-provider account pool: several keys/accounts, pick the next when one is limited. Test both.
+6. Automatic context compaction: when history nears the model window, summarize older turns, keep a visible marker, keep the original history readable. Context usage meter in the composer.
 
-B. REAL AGENT BEHAVIOUR
-1. Real OpenRouter usage: store prompt/completion tokens and cost from the API response per delivery. Usage screen and Credits-style summary show these real numbers (no invented ones).
-2. Steer-while-busy: a message sent while a turn runs can be queued (works already) or "steer" (inserted into the next provider call). Implement for compatible providers, with a test on the mock provider.
-3. Attachments go to the model: images as image parts for vision models, text files as text. Size limits and type checks.
-4. Memories: automatic relevance retrieval (simple keyword/BM25 or embeddings via OpenRouter if a key exists, else BM25) for reference-only memories. Test it.
-5. Skills: ZIP bundle import/export with path-traversal and size protection, content hash, modified-file refusal. Test with a malicious zip.
-6. Channels: @everyone fan-out and routing by mention; summaries of long channels. Test on the mock provider.
-7. Workflows: loops and groups; webhook and schedule triggers (webhook with secret token). Tests.
-8. MCP servers: real stdio MCP client for servers the owner explicitly adds, with approval prompt per tool call, timeout, output size cap, no shell string execution (argv only). Test with a tiny local MCP server fixture.
-9. Folders and manual drag sorting of agents/channels, with keyboard alternative.
-10. Voice: browser speech recognition and speech synthesis, clearly labeled as browser-based.
-11. Terminal: stays Coming soon unless you can make it safe; do NOT run arbitrary host shell.
+B. AGENT FEATURES
+1. Subagents: an agent can start a short-lived helper agent for a sub-task and get its result back; shown as a nested card in the chat.
+2. Plan steps: the model can post a step list that updates live in the chat.
+3. Side questions: ask a quick question about the current conversation without adding to its history.
+4. Agent templates and prompt-driven creation: describe the agent in one sentence, get proposed name, instructions, avatar, skills; review sections before saving.
+5. Agent import/export between workspaces (single agent file with instructions, memories, skills; no secrets). Hidden agents. Deleted-message handling (tombstone, not silent removal). Agent communication policy (who may message whom) enforced on the server.
+6. Background memory review: after a conversation the agent proposes memories and skill suggestions; the owner approves or rejects. Never auto-saves without approval.
+7. Shared channel chats: one task owner, explicit delegation, shared history, and Stop, Resume, Reassign, Archive, Restore controls with server-side rules and tests.
+8. Local scripts API: authenticated HTTP endpoints plus a CLI and MCP surface for everything the UI can do (create agent, send, read, routines). Document in docs/API.md. Contract test that every UI command is reachable from the API.
 
-C. RELIABILITY
-1. Backup/restore: export and import the whole workspace (secret-free), with a test that restores into an empty database.
-2. Migrations: versioned schema migrations with a test that upgrades from the previous schema.
-3. Error handling: every failed provider call shows a clear message and is retryable; no silent failures; server logs without secrets.
-4. Performance: a seeded database with 200 agents, 50 channels, 20k messages; chat list and search stay fast (set a budget, test it).
+C. ROUTINES, WORKFLOWS, DATA
+1. Routines: quiet runs (no notification unless something changed), failed-run handling with retry and notice, calendar feed as a downloadable iCal URL with a token, webhook trigger with secret.
+2. Workflows: folders, versions with restore, run history with per-step input/output, approval nodes that pause and resume after restart.
+3. CRM: real customer table (create, edit, import/export CSV, notes, tags, search) stored locally; no payments.
+4. Marketplace: install/uninstall of bundled agents and skills with version and update flow; catalog is a local signed-by-hash JSON file.
+5. MCP: OAuth-style sign-in flow for a server with several accounts per server, per-agent access grants, tool approval cards (already exist) with an "always allow for this agent" option that the owner can revoke.
 
-D. REMAINING VISUAL ROWS (smaller batch, after A-C)
-Raise rows still below 80% that are not pure Coming-soon shells: settings tabs (73%), pins popup (60%), roles screen (60%), other local settings tabs (60%), terminal prompt surface. Compare against docs/reference/full/ui-tour and real-run. Keep the layout audit at zero findings (3 sizes) and the click-everything E2E green; new screens must be added to both.
+D. SELF-HOSTING
+1. Dockerfile and docker-compose.yml: non-root user, data volume, healthcheck, env-only secrets. Server "safe mode" flag that disables process spawning, MCP and browser for demos. docs/SELF-HOST.md.
+2. Rate limits, request size limits, structured logs without secrets, graceful shutdown with queue persistence. Tests.
 
-E. DOCS
-docs/LOCAL-RUN.md and docs/RUNBOOK.md updated for auth, backup, migrations. docs/QA.md: one table per feature with how it was tested. PROGRESS.md honest, with real numbers, "claimed" only where not run.
+E. EMAIL (only the part that works without a real mail account)
+Mail page backed by a local test mail server fixture: IMAP/SMTP connection form, folder list, message list/reader, compose, draft autosave, reply suggestions via the selected model, templates. No real credentials stored in plain text (encrypted at rest). Real servers stay "untested" in docs.
 
-F. KEYS
-OPENROUTER_API_KEY only in ignored .env. Sandbox network is restricted; test with the mock provider and fixtures. Never print or copy a key.
+F. QUALITY
+1. Keep zero layout findings at 3 sizes for every new screen; add them to the layout audit and the click-everything crawl.
+2. Fix the Chromium "Target crashed" risk in tests: make browser tests robust (retries, launch flags, skip with a clear reason if the sandbox lacks resources).
+3. Update docs/SECURITY-REVIEW.md for child processes, custom endpoints, import, API, email, Docker.
+4. Update QA.md, PARITY.md, GAPS.md, LOCAL-RUN.md, PROGRESS.md with real numbers; write "claimed" where not run.
 
-DONE LIST (stop only when all true): A1-A4 done with tests; B1-B10 done or listed in GAPS.md with a concrete reason; C1-C4 done; D rows raised; `npm run check` passes (unit tests, build, Prettier, layout audit); E2E passes including auth and the click-everything crawl; npm audit zero; SECURITY-REVIEW.md, QA.md, LOCAL-RUN.md, PROGRESS.md updated; final commit pushed.
+G. KEYS
+OPENROUTER_API_KEY only in ignored .env. Use fixtures. Never print or copy a key.
+
+DONE LIST: A1-A6, B1-B8, C1-C5, D1-D2, E, F1-F4 done with tests or listed in GAPS.md with a concrete reason; `npm run check` passes; full E2E passes; npm audit zero; Coming-soon count lower than now (report before/after); final commit pushed.
