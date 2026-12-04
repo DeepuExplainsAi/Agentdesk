@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createSignal, For, Show } from 'solid-js';
 import type { Routine } from '../../shared/types';
 import { snapshot, act, notify } from '../api';
@@ -27,9 +28,9 @@ export default function Schedule() {
     <div class="page-content schedule-page">
       <div class="page-heading">
         <div>
-          <div class="eyebrow">GOOD HABITS, ON AUTOPILOT</div>
-          <h1>A rhythm for your work.</h1>
-          <p>Set it up once. Let your teammates take it from here.</p>
+          <div class="eyebrow">{tr('mfb6e4bc47f59')}</div>
+          <h1>{tr('mabd7e652880f')}</h1>
+          <p>{tr('meac07f1493e4')}</p>
         </div>
         <button
           class="primary"
@@ -40,7 +41,7 @@ export default function Schedule() {
           }
         >
           <Icon name="plus" size="var(--size-15px)" />
-          New routine
+          {tr('md5e520f554b1')}
         </button>
       </div>
       <div class="schedule-stats">
@@ -50,7 +51,7 @@ export default function Schedule() {
           </span>
           <span>
             <strong>{routines().length}</strong>
-            <small>Routines in your workspace</small>
+            <small>{tr('me77eda4d6913')}</small>
           </span>
         </div>
         <div>
@@ -59,7 +60,7 @@ export default function Schedule() {
           </span>
           <span>
             <strong>{routines().filter((r) => r.enabled).length}</strong>
-            <small>Running on a schedule</small>
+            <small>{tr('m178c53984935')}</small>
           </span>
         </div>
         <div>
@@ -68,7 +69,7 @@ export default function Schedule() {
           </span>
           <span>
             <strong>{routines().filter((r) => r.lastRun).length}</strong>
-            <small>Have run at least once</small>
+            <small>{tr('m480ac32c81fb')}</small>
           </span>
         </div>
       </div>
@@ -77,12 +78,12 @@ export default function Schedule() {
           <h2>{month().toLocaleDateString([], { month: 'long', year: 'numeric' })}</h2>
           <IconButton
             icon="back"
-            label="Previous month"
+            label={tr('m6a2769502a5d')}
             onClick={() => setMonth((d) => new Date(d.getFullYear(), d.getMonth() - 1, 1))}
           />
           <IconButton
             icon="arrow"
-            label="Next month"
+            label={tr('m74e53211fef4')}
             onClick={() => setMonth((d) => new Date(d.getFullYear(), d.getMonth() + 1, 1))}
           />
           <button
@@ -93,7 +94,7 @@ export default function Schedule() {
             }
             onClick={() => setMonth(new Date(new Date().getFullYear(), new Date().getMonth(), 1))}
           >
-            Today
+            {tr('m2b065c7c9ce4')}
           </button>
         </div>
         <div class="calendar-options">
@@ -103,14 +104,14 @@ export default function Schedule() {
               snapshot()?.agents.length ? setEditing(null) : notify('Create an agent first.')
             }
           >
-            New routine
+            {tr('md5e520f554b1')}
           </button>
           <select
-            aria-label="Filter routines by agent"
+            aria-label={tr('md6b17f7473f5')}
             value={agent()}
             onChange={(e) => setAgent(e.currentTarget.value)}
           >
-            <option value="">All agents</option>
+            <option value="">{tr('m54c32d3e2cfa')}</option>
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
           </select>
           <div class="segment">
@@ -127,14 +128,15 @@ export default function Schedule() {
       <Show when={!routines().length && view() === 'Calendar'}>
         <div class="schedule-intro">
           <h1>
-            <span>Set it once.</span>
+            <span>{tr('m688209a7f6bd')}</span>
             <br />
-            Wake up to it <em>done.</em>
+            {tr('m01ca7e34d5d0')}
+            <em>{tr('mc45d306afebe')}</em>
           </h1>
           <p>
-            Your agents keep their own schedule.
+            {tr('m9cde50085d8d')}
             <br />
-            Each run leaves a note.
+            {tr('mc9561352e852')}
           </p>
           <button
             class="primary"
@@ -142,7 +144,7 @@ export default function Schedule() {
               snapshot()?.agents.length ? setEditing(null) : notify('Create an agent first.')
             }
           >
-            Create Routine
+            {tr('ma53c154c1e16')}
           </button>
         </div>
       </Show>
@@ -183,15 +185,18 @@ export default function Schedule() {
         </div>
       </Show>
       <div class="section-heading space">
-        <h2>Your routines</h2>
-        <Badge>{routines().length} total</Badge>
+        <h2>{tr('ma880bf1b87de')}</h2>
+        <Badge>
+          {routines().length}
+          {tr('m11239872d178')}
+        </Badge>
       </div>
       <Show
         when={routines().length}
         fallback={
           <Empty
             icon="calendar"
-            title="Make a little routine"
+            title={tr('m7a10c6f92006')}
             description="Morning research, weekly planning, a thoughtful check-in. Give recurring work a home."
           >
             <button
@@ -200,7 +205,7 @@ export default function Schedule() {
                 snapshot()?.agents.length ? setEditing(null) : notify('Create an agent first.')
               }
             >
-              Create your first routine
+              {tr('m2a57eb687471')}
               <Icon name="plus" size="var(--size-14px)" />
             </button>
           </Empty>
@@ -296,30 +301,30 @@ export function RoutineForm(props: { routine?: Routine; agentId?: string; onClos
           if (out) props.onClose();
         }}
       >
-        <Field label="Name">
+        <Field label={tr('mdcd1d5223f73')}>
           <input
             required
             value={name()}
             onInput={(e) => setName(e.currentTarget.value)}
-            placeholder="e.g. My morning brief"
+            placeholder={tr('mcc5af8c5da09')}
           />
         </Field>
-        <Field label="Teammate">
+        <Field label={tr('mab52c2138881')}>
           <select value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
           </select>
         </Field>
-        <Field label="What should they do?">
+        <Field label={tr('m199f041e49f9')}>
           <textarea
             required
             rows={3}
             value={prompt()}
             onInput={(e) => setPrompt(e.currentTarget.value)}
-            placeholder="Review my priorities and suggest the three most useful things to focus on today…"
+            placeholder={tr('m4a88d6e0358b')}
           />
         </Field>
         <div class="form-grid">
-          <Field label="When to run">
+          <Field label={tr('m650e508b0eb1')}>
             <select
               value={kind()}
               onChange={(e) => setKind(e.currentTarget.value as Routine['kind'])}
@@ -333,7 +338,7 @@ export function RoutineForm(props: { routine?: Routine; agentId?: string; onClos
               </For>
             </select>
           </Field>
-          <Field label="Time">
+          <Field label={tr('m33b93476cf59')}>
             <input
               type="time"
               required
@@ -359,26 +364,25 @@ export function RoutineForm(props: { routine?: Routine; agentId?: string; onClos
           </Field>
         </Show>
         <Show when={kind() === 'cron'}>
-          <Field label="Cron expression">
+          <Field label={tr('m9e6e7de6b9d6')}>
             <input required value={cron()} onInput={(e) => setCron(e.currentTarget.value)} />
           </Field>
         </Show>
-        <Field label="Timezone">
+        <Field label={tr('m4ceca1d52ced')}>
           <input
             required
             value={timezone()}
             onInput={(e) => setTimezone(e.currentTarget.value)}
-            placeholder="Asia/Kolkata"
+            placeholder={tr('m7091596ffa3d')}
           />
         </Field>
         <div class="notice">
           <Icon name="monitor" size="var(--size-15px)" />
-          This computer and the AgentDesk server must be running. Missed recurring runs are
-          collapsed into one.
+          {tr('mcfe45fed6e71')}
         </div>
         <footer class="modal-footer">
           <button class="subtle" type="button" onClick={props.onClose}>
-            Cancel
+            {tr('m19766ed6ccb2')}
           </button>
           <button class="primary" disabled={busy()}>
             {busy() ? 'Saving…' : r ? 'Save changes' : 'Create routine'}

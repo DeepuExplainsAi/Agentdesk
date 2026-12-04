@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { filterUsage, usageGroups, usageCsv } from '../../shared/usage';
 import { downloadText } from './Depth';
 import type { Delivery } from '../../shared/types';
@@ -32,11 +33,11 @@ export function Usage(props: { agentId?: string } = {}) {
     <div class="page-content usage-page">
       <div class="form-grid">
         <label>
-          Usage from
+          {tr('mf17f692a4c1b')}
           <input type="date" value={from()} onInput={(e) => setFrom(e.currentTarget.value)} />
         </label>
         <label>
-          Usage to
+          {tr('m4c91bf437e83')}
           <input type="date" value={to()} onInput={(e) => setTo(e.currentTarget.value)} />
         </label>
         <button
@@ -44,13 +45,16 @@ export function Usage(props: { agentId?: string } = {}) {
             downloadText('reported-usage.csv', usageCsv(deliveries()), 'text/csv');
           }}
         >
-          Export recorded usage CSV
+          {tr('md827e0822f86')}
         </button>
       </div>
       <div class="usage-summary">
         <section>
           <h1>{cost()}</h1>
-          <p>{deliveries().length} sessions · API estimate · USD</p>
+          <p>
+            {deliveries().length}
+            {tr('m785045427cf1')}
+          </p>
           <For each={snapshot()?.providers}>
             {(p) => (
               <div class="usage-provider">
@@ -63,9 +67,9 @@ export function Usage(props: { agentId?: string } = {}) {
         </section>
         <section class="usage-daily">
           <header>
-            <h2>Daily cost</h2>
+            <h2>{tr('m77086c018197')}</h2>
             <button class="subtle small" aria-expanded={daily()} onClick={() => setDaily(!daily())}>
-              View daily data
+              {tr('mfb73e097441a')}
             </button>
           </header>
           <p>
@@ -95,7 +99,7 @@ export function Usage(props: { agentId?: string } = {}) {
           </Show>
         </section>
       </div>
-      <h2>Totals</h2>
+      <h2>{tr('m6bd6df68b5e9')}</h2>
       <div class="usage-totals">
         <For
           each={[
@@ -121,20 +125,20 @@ export function Usage(props: { agentId?: string } = {}) {
           )}
         </For>
         <div>
-          <span>User messages</span>
+          <span>{tr('m341331bec3e1')}</span>
           <strong>{snapshot()?.messages.filter((m) => m.role === 'user').length || 0}</strong>
         </div>
         <div>
-          <span>Completed deliveries</span>
+          <span>{tr('m440ad653fd2a')}</span>
           <strong>{complete().length}</strong>
         </div>
         <div>
-          <span>Conversations</span>
+          <span>{tr('m1d432f58690c')}</span>
           <strong>{new Set(snapshot()?.messages.map((m) => m.conversationId)).size}</strong>
         </div>
       </div>
       <div class="section-heading">
-        <h2>Breakdown</h2>
+        <h2>{tr('m3ffe201a2034')}</h2>
         <div class="segment">
           <For each={['Model', 'Agent', 'Provider', 'Day', 'Skill']}>
             {(label) => (
@@ -159,9 +163,9 @@ export function Usage(props: { agentId?: string } = {}) {
       <div class="usage-breakdown">
         <div>
           <span>{breakdown() === 'Agent' ? 'Agent' : 'Provider / model'}</span>
-          <span>Cost</span>
-          <span>Completed</span>
-          <span>Tokens</span>
+          <span>{tr('m204a5eb2cd28')}</span>
+          <span>{tr('m22a970d2e5b1')}</span>
+          <span>{tr('ma039dfb9628b')}</span>
         </div>
         <For each={groups()}>
           {(g) => (
@@ -186,9 +190,7 @@ export function Usage(props: { agentId?: string } = {}) {
       </div>
       <div class="notice">
         <Icon name="circle" size="var(--size-15px)" />
-        Only provider-reported prompt/completion tokens and USD costs are totaled. Missing usage,
-        demo turns and cache/skill attribution remain unknown; partial known totals are not a
-        balance or an invoice.
+        {tr('m55a86106f65e')}
       </div>
     </div>
   );
@@ -199,26 +201,27 @@ export function Credits() {
     <div class="credits-preview">
       <section class="credit-slider">
         <header>
-          <span>Credits · Coming soon</span>
-          <span>Balance unavailable</span>
+          <span>{tr('m995d3a11a2ee')}</span>
+          <span>{tr('m23fe9ec0df0e')}</span>
         </header>
-        <strong>Choose credits for your workspace</strong>
-        <p>Pricing preview only · No payment service is connected</p>
+        <strong>{tr('m3949cf486ebd')}</strong>
+        <p>{tr('mc838206a8e6d')}</p>
         <p>
-          Reported API spend:{' '}
+          {tr('m18c582629853')}{' '}
           {snapshot()?.deliveries.some((d) => d.usage?.cost !== undefined)
             ? '$' +
               snapshot()!
                 .deliveries.reduce((n, d) => n + (d.usage?.cost || 0), 0)
                 .toFixed(6)
             : 'Unavailable'}{' '}
-          · Not a credit balance
+          {tr('m0d3894611899')}
         </p>
         <output class="credit-preview-value">
-          Preview level {amount()} <small>Not a price or credit balance</small>
+          {tr('mb084f9457419')}
+          {amount()} <small>{tr('m406e7c377e4c')}</small>
         </output>
         <input
-          aria-label="Credit amount preview"
+          aria-label={tr('m8e928174ecb4')}
           type="range"
           min="10"
           max="100"
@@ -226,8 +229,8 @@ export function Credits() {
           onInput={(e) => setAmount(e.currentTarget.value)}
         />
         <footer>
-          <span>Fewer credits</span>
-          <span>More credits</span>
+          <span>{tr('m314d978cc2b5')}</span>
+          <span>{tr('mca7cafae91ee')}</span>
         </footer>
       </section>
       <div class="credit-packages">
@@ -248,13 +251,13 @@ export function Credits() {
                 <div class="package-art" aria-hidden="true">
                   ✦<i>✧</i>
                 </div>
-                <p>Coming soon · Details unavailable</p>
+                <p>{tr('me867c0205680')}</p>
               </div>
               <ul>
-                <li>Model access requires connected providers</li>
-                <li>No price or credit balance is inferred</li>
+                <li>{tr('ma99524c38e89')}</li>
+                <li>{tr('me03d999baad4')}</li>
               </ul>
-              <button disabled>Pay · Coming soon</button>
+              <button disabled>{tr('ma943af8a2af6')}</button>
             </section>
           )}
         </For>
@@ -262,22 +265,22 @@ export function Credits() {
       <div class="credits-options">
         <div class="setting-row">
           <span>
-            <strong>Agents can use credits</strong>
-            <small>Preview preference only. No charges can be made.</small>
+            <strong>{tr('m208e4a4f9865')}</strong>
+            <small>{tr('m8f519c20fdec')}</small>
           </span>
           <Toggle
-            label="Agents can use credits"
+            label={tr('m208e4a4f9865')}
             value={!!snapshot()?.settings.agentsUseCredits}
             onChange={(agentsUseCredits) => void act('settings.update', { agentsUseCredits })}
           />
         </div>
         <div class="setting-row">
           <span>
-            <strong>Ask when credits are needed</strong>
-            <small>Credit-based execution is coming soon.</small>
+            <strong>{tr('m5760ed4d4f50')}</strong>
+            <small>{tr('m566d3659a906')}</small>
           </span>
           <Toggle
-            label="Ask when credits are needed"
+            label={tr('m5760ed4d4f50')}
             value={snapshot()?.settings.askForCredits !== false}
             onChange={(askForCredits) => void act('settings.update', { askForCredits })}
           />

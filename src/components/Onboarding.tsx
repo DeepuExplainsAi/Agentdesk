@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import Logo from '../assets/Logo';
 import { createSignal, For, Show, Switch, Match } from 'solid-js';
 import Avatar from './Avatar';
@@ -9,7 +10,7 @@ function Brand() {
       <span class="auth-logo">
         <Logo />
       </span>
-      <strong>AgentDesk</strong>
+      <strong>{tr('m5b6a58f5aedb')}</strong>
     </div>
   );
 }
@@ -18,13 +19,14 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
   const [email, setEmail] = createSignal('');
   const [error, setError] = createSignal(false);
   return (
-    <section class="onboarding" role="dialog" aria-modal="true" aria-label="Welcome to AgentDesk">
+    <section class="onboarding" role="dialog" aria-modal="true" aria-label={tr('m5aba98574f2f')}>
       <button
         class="onboarding-language"
         aria-pressed={screen() === 'language'}
         onClick={() => setScreen('language')}
       >
-        <Icon name="globe" size="var(--size-14px)" /> English
+        <Icon name="globe" size="var(--size-14px)" />
+        {tr('mba118bf7fc9c')}
       </button>
       <Switch>
         <Match when={screen() === 'team'}>
@@ -40,75 +42,66 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
                 )}
               </For>
             </div>
-            <h1>Build your AI team.</h1>
-            <p>AgentDesk is free for personal use. Choose the AI for your agents.</p>
+            <h1>{tr('mfddd8e25cae7')}</h1>
+            <p>{tr('mb31c5e29cc0a')}</p>
             <div class="onboarding-choices">
               <button onClick={props.onStart}>
-                <strong>Use free models</strong>
-                <small>No AI subscription needed. Offline demo included.</small>
+                <strong>{tr('ma134ae5cbf11')}</strong>
+                <small>{tr('mc722aa28afed')}</small>
                 <Icon name="right" size="var(--size-14px)" />
               </button>
               <button onClick={props.onProviders}>
-                <strong>Use my AI subscription</strong>
-                <small>Connect your model provider.</small>
+                <strong>{tr('m62771d20740b')}</strong>
+                <small>{tr('m3edc953e5c8d')}</small>
                 <Icon name="right" size="var(--size-14px)" />
               </button>
             </div>
             <small class="onboarding-terms">
-              Your chats and files stay on the computer that runs AgentDesk.
+              {tr('ma2ca471fc620')}
               <br />
-              <button disabled title="Unavailable: the operator has not published legal terms">
-                Terms of Service
+              <button disabled title={tr('m4947904fea53')}>
+                {tr('m4afa55bf7aec')}
               </button>{' '}
               ·{' '}
-              <button
-                disabled
-                title="Unavailable: no reviewed language, billing or policy catalog is configured"
-              >
-                Privacy Policy
+              <button disabled title={tr('m46a7a786f5c5')}>
+                {tr('m506ff3946215')}
               </button>
             </small>
             <button class="onboarding-signin" onClick={() => setScreen('signin')}>
-              Preview emailed-code sign-in
+              {tr('md8ce459c979a')}
             </button>
           </div>
         </Match>
         <Match when={screen() === 'language'}>
           <div class="onboarding-auth language-screen">
             <Brand />
-            <p>Choose your language</p>
-            <div class="language-wheel" aria-label="Language choices">
+            <p>{tr('m8e2d0664dbbb')}</p>
+            <div class="language-wheel" aria-label={tr('m9c961800c0dd')}>
               <For each={['简体中文', '繁體中文']}>
                 {(name) => (
-                  <button
-                    class="language-unavailable"
-                    disabled
-                    title="Unavailable: no reviewed language, billing or policy catalog is configured"
-                  >
+                  <button class="language-unavailable" disabled title={tr('m46a7a786f5c5')}>
                     {name}
                   </button>
                 )}
               </For>
               <div class="language-choice">
-                <span class="language-code">EN</span>English
+                <span class="language-code">{tr('m69374b09b168')}</span>
+                {tr('mba118bf7fc9c')}
                 <Icon name="down" size="var(--size-16px)" />
               </div>
               <For each={['العربية', 'Deutsch']}>
                 {(name) => (
-                  <button
-                    class="language-unavailable"
-                    disabled
-                    title="Unavailable: no reviewed language, billing or policy catalog is configured"
-                  >
+                  <button class="language-unavailable" disabled title={tr('m46a7a786f5c5')}>
                     {name}
                   </button>
                 )}
               </For>
             </div>
             <button class="primary" onClick={() => setScreen('signin')}>
-              Continue <Icon name="arrow" size="var(--size-16px)" />
+              {tr('m31fbef162594')}
+              <Icon name="arrow" size="var(--size-16px)" />
             </button>
-            <small>More languages · Coming soon</small>
+            <small>{tr('ma8446bd848e3')}</small>
           </div>
         </Match>
         <Match when={screen() === 'signin'}>
@@ -120,17 +113,16 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             }}
           >
             <Brand />
-            <h2>Sign in to AgentDesk</h2>
+            <h2>{tr('macbd0fe4beff')}</h2>
             <p>
-              Hosted emailed-code sign-in is unavailable: no email delivery service is configured.
+              {tr('m5dcb779fa8f5')}
               <br />
-              Local password accounts and invitation links work independently; you are already
-              signed in here.
+              {tr('ma695e6db8e7a')}
             </p>
             <input
               type="email"
-              aria-label="Email"
-              placeholder="you@example.com"
+              aria-label={tr('m969ccbd3cf63')}
+              placeholder={tr('m53e6cdc30765')}
               value={email()}
               onInput={(e) => {
                 setEmail(e.currentTarget.value);
@@ -139,34 +131,32 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
               required
             />
             <Show when={error()}>
-              <div class="auth-error">
-                Coming soon · Email sign-in is not connected. No code was sent.
-              </div>
+              <div class="auth-error">{tr('mb91d4b92c9ba')}</div>
             </Show>
-            <button class="primary" disabled title="No email delivery service is configured">
-              Send sign-in code
+            <button class="primary" disabled title={tr('me25ced7a334d')}>
+              {tr('m56b689a4ad7d')}
             </button>
             <button type="button" disabled={error()} onClick={() => setError(true)}>
-              Explain unavailable email codes
+              {tr('mb4e1a398dc17')}
             </button>
             <Show when={error()}>
               <button type="button" class="onboarding-signin" onClick={() => setScreen('inbox')}>
-                Preview code screen · Unavailable
+                {tr('ma08ea2a28d32')}
               </button>
             </Show>
             <button type="button" class="onboarding-signin" onClick={() => setScreen('team')}>
-              Continue on this computer
+              {tr('m4d782b17d295')}
             </button>
           </form>
         </Match>
         <Match when={screen() === 'inbox'}>
           <div class="onboarding-auth inbox-preview">
             <Brand />
-            <h2>Email codes unavailable</h2>
+            <h2>{tr('m6219a04a9758')}</h2>
             <p>
-              Coming soon · No code was sent.
+              {tr('mcd7d7b91f7db')}
               <br />
-              Email verification is unavailable in this local build.
+              {tr('m199c544fcc33')}
             </p>
             <div class="code-inputs">
               <For each={Array.from({ length: 8 })}>
@@ -175,32 +165,29 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
                 )}
               </For>
             </div>
-            <small>Code entry is disabled because no email service is configured.</small>
+            <small>{tr('m63a958aa7761')}</small>
             <div class="auth-code-actions">
               <button onClick={() => setScreen('signin')}>
                 <Icon name="back" size="var(--size-14px)" />
-                Change email
+                {tr('mff2ec2618b91')}
               </button>
-              <button disabled>Resend · Coming soon</button>
+              <button disabled>{tr('mce2688c7e287')}</button>
             </div>
             <button class="onboarding-signin" onClick={() => setScreen('team')}>
-              Continue on this computer
+              {tr('m4d782b17d295')}
             </button>
           </div>
         </Match>
       </Switch>
       <Show when={screen() === 'signin' || screen() === 'inbox'}>
         <footer class="auth-footer">
-          <button
-            disabled
-            title="Unavailable: no reviewed language, billing or policy catalog is configured"
-          >
+          <button disabled title={tr('m46a7a786f5c5')}>
             <Icon name="sparkles" size="var(--size-13px)" />
-            Invite code
+            {tr('mc6a8991eaa52')}
           </button>
           <span>
             <Icon name="lock" size="var(--size-13px)" />
-            Your chats and files stay on the computer that runs AgentDesk.
+            {tr('ma2ca471fc620')}
           </span>
         </footer>
       </Show>

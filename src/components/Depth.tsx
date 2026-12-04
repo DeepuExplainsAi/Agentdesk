@@ -1,3 +1,5 @@
+import { AdapterManager } from './Reach';
+import { t as tr } from '../i18n';
 import { createSignal, createResource, createEffect, For, Show } from 'solid-js';
 import { act, command, snapshot, identity, notify } from '../api';
 import { Modal, Field } from './UI';
@@ -37,16 +39,11 @@ export function RunnerManager() {
   };
   return (
     <section>
-      <h2>Command providers & accounts</h2>
-      <p>
-        Owner-trusted executables only. JSON lines protocol; no shell strings. Child accounts are
-        encrypted; no server credentials inherited. Native vendor protocol adapters are not implied.
-      </p>
-      <button onClick={() => void refetch()}>Refresh command status</button>
-      <Show
-        when={owner()}
-        fallback={<p>Owner access required to configure processes and accounts.</p>}
-      >
+      <AdapterManager />
+      <h2>{tr('mfff342ae5834')}</h2>
+      <p>{tr('m86dd27d89747')}</p>
+      <button onClick={() => void refetch()}>{tr('mf4123fbad150')}</button>
+      <Show when={owner()} fallback={<p>{tr('m9ca047ba9278')}</p>}>
         <form
           class="form-stack"
           onSubmit={async (e) => {
@@ -76,39 +73,39 @@ export function RunnerManager() {
             }
           }}
         >
-          <Field label="Command provider name">
+          <Field label={tr('md599465c9333')}>
             <input required value={name()} onInput={(e) => setName(e.currentTarget.value)} />
           </Field>
-          <Field label="Absolute executable path">
+          <Field label={tr('mb3c4fef13d5e')}>
             <input required value={path()} onInput={(e) => setPath(e.currentTarget.value)} />
           </Field>
-          <Field label="Arguments JSON">
+          <Field label={tr('m72840f4afa89')}>
             <input required value={args()} onInput={(e) => setArgs(e.currentTarget.value)} />
           </Field>
-          <Field label="Command models (comma separated)">
+          <Field label={tr('m53f1c3b4c089')}>
             <input required value={models()} onInput={(e) => setModels(e.currentTarget.value)} />
           </Field>
-          <Field label="Version arguments JSON">
+          <Field label={tr('mb77684fb2244')}>
             <input
               required
               value={versionArgs()}
               onInput={(e) => setVersionArgs(e.currentTarget.value)}
             />
           </Field>
-          <Field label="Model list arguments JSON">
+          <Field label={tr('mafafc8f703b2')}>
             <input
               required
               value={modelsArgs()}
               onInput={(e) => setModelsArgs(e.currentTarget.value)}
             />
           </Field>
-          <Field label="Optional sign-in arguments JSON">
+          <Field label={tr('m7d69c367dadb')}>
             <input value={signInArgs()} onInput={(e) => setSignInArgs(e.currentTarget.value)} />
           </Field>
-          <Field label="Encrypted child environment JSON">
+          <Field label={tr('m049eaafa4ea9')}>
             <input type="password" value={env()} onInput={(e) => setEnv(e.currentTarget.value)} />
           </Field>
-          <button type="submit">Save command provider</button>
+          <button type="submit">{tr('m48a569911d98')}</button>
         </form>
         <For each={snapshot()?.providers.filter((p) => p.kind === 'cli')}>
           {(p) => (
@@ -120,7 +117,8 @@ export function RunnerManager() {
                 </small>
               </span>
               <button onClick={() => void run('runner.detect', { id: p.id })}>
-                Detect {p.name}
+                {tr('m7f083fe98c9b')}
+                {p.name}
               </button>
               <Show when={p.hasSignIn}>
                 <button
@@ -129,18 +127,19 @@ export function RunnerManager() {
                     if (r) notify(r.instructions);
                   }}
                 >
-                  Sign in to {p.name}
+                  {tr('mde4b507685ae')}
+                  {p.name}
                 </button>
               </Show>
-              <button disabled title="No verified installer in the host lock file">
-                Install/update unavailable
+              <button disabled title={tr('ma9866c7fb5ff')}>
+                {tr('mbf747e10dd8b')}
               </button>
             </div>
           )}
         </For>
         <button
           disabled={!rows()?.capabilities?.localProviders}
-          title="Local discovery requires AGENTDESK_ALLOW_LOCAL_PROVIDERS=1 on the host"
+          title={tr('m735ae532e582')}
           onClick={async () => {
             const r = await run('provider.discover');
             if (r) {
@@ -151,7 +150,7 @@ export function RunnerManager() {
             }
           }}
         >
-          Detect local model servers
+          {tr('m3c74271b214c')}
         </button>
         <For each={found()}>
           {(p) => (
@@ -160,7 +159,8 @@ export function RunnerManager() {
                 {p.name}: {p.models.join(', ')}
               </span>
               <button onClick={() => void run('provider.save', { ...p, enabled: true })}>
-                Connect {p.name}
+                {tr('m1a2303ede074')}
+                {p.name}
               </button>
             </div>
           )}
@@ -179,13 +179,13 @@ export function RunnerManager() {
             }
           }}
         >
-          <Field label="Account pool provider">
+          <Field label={tr('maf4aa77c2988')}>
             <select
               required
               value={provider()}
               onChange={(e) => setProvider(e.currentTarget.value)}
             >
-              <option value="">Choose custom endpoint</option>
+              <option value="">{tr('m645a5520565e')}</option>
               <For
                 each={snapshot()?.providers.filter(
                   (p) => p.kind === 'openai' && !p.environmentManaged,
@@ -195,10 +195,10 @@ export function RunnerManager() {
               </For>
             </select>
           </Field>
-          <Field label="Account keys (one per line)">
+          <Field label={tr('m05ba996903ec')}>
             <textarea value={keys()} onInput={(e) => setKeys(e.currentTarget.value)} />
           </Field>
-          <button>Save encrypted account pool</button>
+          <button>{tr('maf9ec3c645e3')}</button>
         </form>
         <form
           class="form-stack"
@@ -211,18 +211,18 @@ export function RunnerManager() {
             }
           }}
         >
-          <Field label="Failover agent">
+          <Field label={tr('mf80a0c39de5d')}>
             <select required value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
-              <option value="">Choose agent</option>
+              <option value="">{tr('mf7c0bf69c3cf')}</option>
               <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
             </select>
           </Field>
-          <Field label="Backup models JSON">
+          <Field label={tr('m294aee12edb2')}>
             <textarea value={backups()} onInput={(e) => setBackups(e.currentTarget.value)} />
           </Field>
-          <button>Save backup models</button>
+          <button>{tr('mc9491976e19b')}</button>
         </form>
-        <Field label="Agent context window tokens">
+        <Field label={tr('m818aab536221')}>
           <input
             type="number"
             min="1024"
@@ -235,7 +235,7 @@ export function RunnerManager() {
           disabled={!agent()}
           onClick={() => void run('agent.update', { id: agent(), contextWindow: windowTokens() })}
         >
-          Save context window
+          {tr('m3a1d0472e458')}
         </button>
       </Show>
     </section>
@@ -270,7 +270,7 @@ export function AgentDepth(props: {
     return r;
   };
   return (
-    <Modal title="Agent workspace tools" onClose={props.onClose} wide>
+    <Modal title={tr('m9e7d9555ce80')} onClose={props.onClose} wide>
       <nav class="library-nav">
         <For
           each={[
@@ -289,9 +289,7 @@ export function AgentDepth(props: {
         </For>
       </nav>
       <Show when={tab() === 'Ask & helpers'}>
-        <p>
-          Side questions never enter conversation history. Helpers return a separate bounded result.
-        </p>
+        <p>{tr('mf2b3a6c1df44')}</p>
         <form
           class="form-stack"
           onSubmit={async (e) => {
@@ -300,10 +298,10 @@ export function AgentDepth(props: {
             if (r) setAnswer(r.text);
           }}
         >
-          <Field label="Side question or helper task">
+          <Field label={tr('m577741808437')}>
             <textarea required value={text()} onInput={(e) => setText(e.currentTarget.value)} />
           </Field>
-          <button>Ask side question</button>
+          <button>{tr('m78cae1ca0727')}</button>
           <button
             type="button"
             disabled={!text().trim()}
@@ -312,7 +310,7 @@ export function AgentDepth(props: {
               if (r) setAnswer(r.result);
             }}
           >
-            Run helper
+            {tr('m71e12a9b6cf8')}
           </button>
           <button
             type="button"
@@ -323,7 +321,7 @@ export function AgentDepth(props: {
               })
             }
           >
-            Resume provider session
+            {tr('m8ab18299fc15')}
           </button>
         </form>
         <Show when={answer()}>
@@ -333,7 +331,8 @@ export function AgentDepth(props: {
           {(h) => (
             <details>
               <summary>
-                Helper · {h.status} · {h.text}
+                {tr('m2b3e40c10cc1')}
+                {h.status} · {h.text}
               </summary>
               <p>{h.result}</p>
             </details>
@@ -355,10 +354,10 @@ export function AgentDepth(props: {
             }
           }}
         >
-          <Field label="Describe an agent">
+          <Field label={tr('m9f2319df408c')}>
             <textarea required value={text()} onInput={(e) => setText(e.currentTarget.value)} />
           </Field>
-          <button>Propose agent</button>
+          <button>{tr('maeb2dcacf475')}</button>
         </form>
         <Show when={proposal()}>
           <form
@@ -377,18 +376,18 @@ export function AgentDepth(props: {
               }
             }}
           >
-            <h3>Review before saving</h3>
-            <Field label="Proposed name">
+            <h3>{tr('m461811edcf3b')}</h3>
+            <Field label={tr('mc4b47d952ba5')}>
               <input required value={name()} onInput={(e) => setName(e.currentTarget.value)} />
             </Field>
-            <Field label="Proposed instructions">
+            <Field label={tr('m61d40e0c2e07')}>
               <textarea
                 required
                 value={instructions()}
                 onInput={(e) => setInstructions(e.currentTarget.value)}
               />
             </Field>
-            <Field label="Avatar hue">
+            <Field label={tr('mc497f12ec453')}>
               <input
                 type="number"
                 min="0"
@@ -397,7 +396,7 @@ export function AgentDepth(props: {
                 onInput={(e) => setHue(+e.currentTarget.value)}
               />
             </Field>
-            <Field label="Avatar shape">
+            <Field label={tr('m6be0195fe786')}>
               <input
                 type="number"
                 min="0"
@@ -406,8 +405,11 @@ export function AgentDepth(props: {
                 onInput={(e) => setShape(+e.currentTarget.value)}
               />
             </Field>
-            <p>Suggested skills (not installed): {proposal().skills.join(', ') || 'None'}</p>
-            <button>Create reviewed agent</button>
+            <p>
+              {tr('m65e7e906668a')}
+              {proposal().skills.join(', ') || 'None'}
+            </p>
+            <button>{tr('m202646900e4f')}</button>
           </form>
         </Show>
         <button
@@ -416,9 +418,9 @@ export function AgentDepth(props: {
             if (r) downloadJson('agent.json', r);
           }}
         >
-          Export this agent
+          {tr('m6f7f2dfe8141')}
         </button>
-        <Field label="Import single agent">
+        <Field label={tr('ma4ca9c2919cf')}>
           <input
             type="file"
             accept=".json"
@@ -446,14 +448,12 @@ export function AgentDepth(props: {
             })
           }
         >
-          Toggle hidden agent
+          {tr('m7e6572b91154')}
         </button>
       </Show>
       <Show when={tab() === 'Memory review'}>
         <label class="setting-row">
-          <span>
-            Propose a background review after completed turns (uses the selected provider)
-          </span>
+          <span>{tr('m0adbc82a96ee')}</span>
           <input
             type="checkbox"
             checked={snapshot()?.agents.find((a) => a.id === props.agentId)?.reviewAfterTurns}
@@ -465,12 +465,9 @@ export function AgentDepth(props: {
             }
           />
         </label>
-        <p>
-          Review proposals are never saved to memory or skills automatically. Approving saves the
-          visible proposal as a reference-only memory.
-        </p>
+        <p>{tr('m49846e3f5211')}</p>
         <button onClick={() => void run('agent.review', { agentId: props.agentId })}>
-          Propose memory review
+          {tr('m83e9b251a428')}
         </button>
         <For each={rows()?.reviews?.filter((r: any) => r.agentId === props.agentId)}>
           {(r) => (
@@ -479,10 +476,10 @@ export function AgentDepth(props: {
               <small>{r.status}</small>
               <Show when={r.status === 'pending'}>
                 <button onClick={() => void run('review.decide', { id: r.id, approved: true })}>
-                  Approve review
+                  {tr('m1cf6fb9b5fd3')}
                 </button>
                 <button onClick={() => void run('review.decide', { id: r.id, approved: false })}>
-                  Reject review
+                  {tr('mae2e6472ce51')}
                 </button>
               </Show>
             </article>
@@ -490,11 +487,8 @@ export function AgentDepth(props: {
         </For>
       </Show>
       <Show when={tab() === 'Policies & tasks'}>
-        <h3>Who this agent may message</h3>
-        <p>
-          Saving an empty list denies all agent-to-agent messages. No saved policy allows existing
-          workspace routing.
-        </p>
+        <h3>{tr('m38a9c58eff3a')}</h3>
+        <p>{tr('m54448c292b00')}</p>
         <For each={snapshot()?.agents.filter((a) => a.id !== props.agentId)}>
           {(a) => (
             <label class="setting-row">
@@ -516,16 +510,16 @@ export function AgentDepth(props: {
         <button
           onClick={() => void run('agent.policy', { agentId: props.agentId, allowed: policy() })}
         >
-          Save communication policy
+          {tr('m48d39aba9c86')}
         </button>
         <Show when={snapshot()?.channels.some((c) => c.id === props.conversationId)}>
-          <h3>Shared task controls</h3>
-          <Field label="Delegation or resume prompt">
+          <h3>{tr('m797fa684187c')}</h3>
+          <Field label={tr('m7a1910af7ff9')}>
             <textarea value={text()} onInput={(e) => setText(e.currentTarget.value)} />
           </Field>
-          <Field label="Task member">
+          <Field label={tr('m5f02c44a83d3')}>
             <select value={target()} onChange={(e) => setTarget(e.currentTarget.value)}>
-              <option value="">Choose member</option>
+              <option value="">{tr('m94a9d06c15db')}</option>
               <For
                 each={snapshot()?.agents.filter((a) =>
                   snapshot()
@@ -550,7 +544,8 @@ export function AgentDepth(props: {
                   })
                 }
               >
-                {action} shared task
+                {action}
+                {tr('m90c4aeb57e11')}
               </button>
             )}
           </For>
@@ -569,7 +564,7 @@ export function AgentDepth(props: {
                     void run('routine.options', { id: r.id, quiet: e.currentTarget.checked })
                   }
                 />{' '}
-                Quiet unless changed or failed
+                {tr('m773e406e3b51')}
               </label>
               <button
                 onClick={async () => {
@@ -577,13 +572,13 @@ export function AgentDepth(props: {
                   if (v) downloadJson('routine-access.json', v);
                 }}
               >
-                Rotate calendar/webhook token
+                {tr('mb27208234e89')}
               </button>
               <Show
                 when={rows()?.routineResults?.find((v: any) => v.id === r.id)?.status === 'error'}
               >
                 <button onClick={() => void run('routine.retry', { id: r.id })}>
-                  Retry failed routine
+                  {tr('mc0606a9d0f0b')}
                 </button>
               </Show>
             </div>
@@ -596,18 +591,18 @@ export function AgentDepth(props: {
             void run('workflow.folder', { id: work(), folder: folder() });
           }}
         >
-          <Field label="Workflow to organize">
+          <Field label={tr('mf7194a7ebbea')}>
             <select required value={work()} onChange={(e) => setWork(e.currentTarget.value)}>
-              <option value="">Choose workflow</option>
+              <option value="">{tr('m6d053cddca2b')}</option>
               <For each={snapshot()?.workflows}>
                 {(w) => <option value={w.id}>{w.name}</option>}
               </For>
             </select>
           </Field>
-          <Field label="Workflow folder">
+          <Field label={tr('ma9de3ff9a36a')}>
             <input value={folder()} onInput={(e) => setFolder(e.currentTarget.value)} />
           </Field>
-          <button>Save workflow folder</button>
+          <button>{tr('m2200fce8b16a')}</button>
         </form>
       </Show>
     </Modal>
@@ -635,7 +630,9 @@ export function ActivityCards(props: { agentId: string; conversationId: string }
         {(r) => (
           <details>
             <summary>
-              Context compacted · {r.turns} earlier turns · original history retained
+              {tr('m84957871b935')}
+              {r.turns}
+              {tr('m020598dc35e6')}
             </summary>
             <p>{r.text}</p>
           </details>
@@ -644,7 +641,8 @@ export function ActivityCards(props: { agentId: string; conversationId: string }
       <For
         each={rows()?.runnerEvents?.filter(
           (r: any) =>
-            r.conversationId === props.conversationId && ['plan', 'tool'].includes(r.event.type),
+            r.conversationId === props.conversationId &&
+            ['plan', 'tool', 'raw', 'usage'].includes(r.event.type),
         )}
       >
         {(r) => (
@@ -652,9 +650,16 @@ export function ActivityCards(props: { agentId: string; conversationId: string }
             <summary>
               {r.event.type === 'plan'
                 ? 'Live plan'
-                : 'Tool event · ' + r.event.name + ' · ' + r.event.status}
+                : r.event.type === 'raw'
+                  ? 'Unrecognized adapter event'
+                  : r.event.type === 'usage'
+                    ? 'Reported adapter usage'
+                    : 'Tool event · ' + r.event.name + ' · ' + r.event.status}
             </summary>
-            <Show when={r.event.steps} fallback={<p>{r.event.text}</p>}>
+            <Show
+              when={r.event.steps}
+              fallback={<pre>{r.event.text || JSON.stringify(r.event.usage)}</pre>}
+            >
               <For each={r.event.steps}>
                 {(step: any) => (
                   <p>
@@ -669,7 +674,10 @@ export function ActivityCards(props: { agentId: string; conversationId: string }
       <For each={rows()?.helpers?.filter((r: any) => r.agentId === props.agentId)}>
         {(r) => (
           <details>
-            <summary>Nested helper · {r.status}</summary>
+            <summary>
+              {tr('m1a310a785104')}
+              {r.status}
+            </summary>
             <p>{r.text}</p>
             <p>{r.result}</p>
           </details>

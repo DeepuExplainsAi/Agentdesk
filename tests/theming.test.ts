@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import postcss from 'postcss';
 const files = (dir: string): string[] =>
   readdirSync(dir).flatMap((n) => {
-    const p = join(dir, n);
+    const p = join(dir, n).replaceAll('\\', '/');
     return statSync(p).isDirectory() ? files(p) : [p];
   });
 it('keeps all application color literals in the single token file', () => {

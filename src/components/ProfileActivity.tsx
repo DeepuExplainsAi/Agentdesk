@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { Ownership } from './Account';
 import { Modal } from './UI';
 import { For, Show, createSignal } from 'solid-js';
@@ -60,13 +61,12 @@ export default function ProfileActivity() {
           )}
         </For>
       </div>
-      <h3>Activity on this computer</h3>
-      <p>{active()} active days in the past 364 days · Local message records only</p>
-      <div
-        class="profile-heatmap"
-        role="img"
-        aria-label="Local message activity over the past 364 days"
-      >
+      <h3>{tr('md06aef238a5b')}</h3>
+      <p>
+        {active()}
+        {tr('m6d386ddd12a9')}
+      </p>
+      <div class="profile-heatmap" role="img" aria-label={tr('m9e47e729331c')}>
         <For each={days()}>
           {(d) => (
             <span
@@ -81,7 +81,7 @@ export default function ProfileActivity() {
       </div>
       <div class="profile-insights">
         <section>
-          <h3>Insights</h3>
+          <h3>{tr('m2a932f90172e')}</h3>
           <div class="profile-stat-list">
             <For each={['Most used provider', 'Top model', 'Estimated cost']}>
               {(name) => (
@@ -118,14 +118,17 @@ export default function ProfileActivity() {
           </div>
         </section>
         <section>
-          <h3>Most active teammates</h3>
+          <h3>{tr('m9aae25abc9f7')}</h3>
           <div class="profile-stat-list">
-            <For each={ranked()} fallback={<p>No agents yet.</p>}>
+            <For each={ranked()} fallback={<p>{tr('m8a33b2e7d85a')}</p>}>
               {(a) => (
                 <div>
                   <Avatar hue={a.hue} shape={a.shape} size="var(--size-22px)" />
                   <span>{a.name}</span>
-                  <small>{a.count} messages</small>
+                  <small>
+                    {a.count}
+                    {tr('mf5cccfb73751')}
+                  </small>
                 </div>
               )}
             </For>
@@ -133,10 +136,10 @@ export default function ProfileActivity() {
         </section>
       </div>
       <button class="subtle" onClick={() => setInvites(true)}>
-        Manage local invitations
+        {tr('m48d1dc05e736')}
       </button>
       <Show when={invites()}>
-        <Modal title="Local invitations" onClose={() => setInvites(false)}>
+        <Modal title={tr('m7a143fde8bff')} onClose={() => setInvites(false)}>
           <Ownership />
         </Modal>
       </Show>

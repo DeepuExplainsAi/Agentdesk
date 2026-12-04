@@ -1,0 +1,43 @@
+import { z } from 'zod';
+const id = z.string().min(1).max(120),
+  empty = z.object({});
+export const reachSchemas = {
+  'adapter.list': empty,
+  'adapter.inspect': z.object({ id }),
+  'adapter.test': z.object({ id }),
+  'operations.status': empty,
+  'operations.integrity': empty,
+  'operations.schedule': z.object({
+    interval: z.enum(['off', 'daily', 'weekly']),
+    retention: z.number().int().min(1).max(30),
+    encrypted: z.boolean(),
+  }),
+  'operations.backup': empty,
+  'operations.dryrun': z.object({ name: z.string().regex(/^backup-[0-9]+\.json$/) }),
+  'extension.code': empty,
+  'extension.devices': empty,
+  'extension.revoke': z.object({ id }),
+  'extension.grant': z.object({ id, origin: z.string().url().max(500), allowed: z.boolean() }),
+  'push.key': empty,
+  'push.devices': empty,
+  'push.revoke': z.object({ id }),
+  'push.subscribe': z.object({
+    endpoint: z.string().url().max(2000),
+    keys: z.object({ p256dh: z.string().max(200), auth: z.string().max(100) }),
+    name: z.string().max(80).default('This device'),
+  }),
+  'push.test': z.object({ id }),
+  'messaging.list': empty,
+  'messaging.save': z.object({
+    id: id.optional(),
+    kind: z.enum(['telegram', 'slack', 'discord', 'webhook']),
+    agentId: id,
+    token: z.string().min(1).max(4000),
+    allowed: z.array(z.string().min(1).max(200)).min(1).max(100),
+    destination: z.string().max(200),
+    enabled: z.boolean().default(false),
+  }),
+  'messaging.poll': z.object({ id }),
+  'messaging.test': z.object({ id }),
+  'messaging.delete': z.object({ id }),
+};

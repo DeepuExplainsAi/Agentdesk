@@ -11,6 +11,7 @@ const args = z
   .max(40);
 export const depthSchemas = {
   'runner.save': z.object({
+    adapterId: z.string().max(60).optional(),
     id: id.optional(),
     name: z.string().min(1).max(80),
     command: z.string().max(1000),

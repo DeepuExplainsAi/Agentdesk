@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { Ownership } from './Account';
 import Avatar from './Avatar';
 import ServerPricing from './ServerPricing';
@@ -20,32 +21,32 @@ export default function Team() {
             )}
           </For>
         </div>
-        <h1>A server for your team</h1>
-        <p>Bring your agents and people together. Hosted team services are coming soon.</p>
+        <h1>{tr('m5c272a541be2')}</h1>
+        <p>{tr('m1d027327b729')}</p>
         <div class="team-plan-card">
           <div>
-            <small>Your plan</small>
-            <h2>Local owner</h2>
+            <small>{tr('md9ab76c650a6')}</small>
+            <h2>{tr('m140cb839f2c1')}</h2>
             <p>
-              Agents run on this host.
+              {tr('m606713b84c3d')}
               <br />
-              Authenticated membership and per-agent grants are managed below.
+              {tr('m33e52940914b')}
             </p>
             <button class="subtle server-pricing-link" onClick={() => setPricing(true)}>
-              Add a server · Coming soon
+              {tr('m81925dff90ac')}
             </button>
           </div>
           <div>
-            <strong>Coming soon</strong>
-            <small>No subscription connected</small>
+            <strong>{tr('m4f7d64017689')}</strong>
+            <small>{tr('m13cc9ee81c07')}</small>
             <button class="primary" disabled>
-              Subscribe
+              {tr('mcc0e38da9c41')}
             </button>
           </div>
         </div>
         <label class="team-legal">
           <input type="checkbox" disabled />
-          Team billing and commercial licensing are not connected. No payment is collected.
+          {tr('m74eee6bf2c7a')}
         </label>
       </section>
       <Show when={pricing()}>
@@ -61,7 +62,10 @@ export default function Team() {
             )}
           </For>
         </div>
-        <Badge>{snapshot()?.agents.length || 0} AI teammates · authenticated workspace</Badge>
+        <Badge>
+          {snapshot()?.agents.length || 0}
+          {tr('m22962d9f1f56')}
+        </Badge>
       </div>
       <Show when={tab() === 'Members'}>
         <Ownership />
@@ -69,7 +73,7 @@ export default function Team() {
       <Show when={tab() === 'Roles & access'}>
         <div class="notice">
           <Icon name="lock" size="var(--size-16px)" />
-          Roles are enforced by the server. Manage member roles and agent grants in Members.
+          {tr('me628fe10809e')}
         </div>
         <div class="role-grid">
           <For
@@ -140,15 +144,15 @@ export default function Team() {
                     </span>
                   )}
                 </For>
-                <Badge>Server enforced</Badge>
+                <Badge>{tr('ma3317a3f1cdc')}</Badge>
               </div>
             )}
           </For>
         </div>
         <div class="section-heading space">
-          <h2>Per-agent access levels</h2>
+          <h2>{tr('m96d8e0d5e663')}</h2>
           <button class="subtle small" onClick={() => setTab('Members')}>
-            Manage agent grants
+            {tr('m950bd15c7370')}
           </button>
         </div>
         <div class="access-reference">
@@ -209,7 +213,7 @@ export default function Team() {
                 <h3>{c.name}</h3>
                 <p>{c.description}</p>
                 <button class="subtle small" disabled title={c.description}>
-                  Coming soon
+                  {tr('m4f7d64017689')}
                   <Icon name="arrow" size="var(--size-12px)" />
                 </button>
               </div>
@@ -225,7 +229,7 @@ export default function Team() {
 }
 function InvitePreview(props: { onClose: () => void }) {
   return (
-    <Modal title="Local invitations" onClose={props.onClose}>
+    <Modal title={tr('m7a143fde8bff')} onClose={props.onClose}>
       <Ownership />
     </Modal>
   );

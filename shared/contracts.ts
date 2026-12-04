@@ -1,3 +1,4 @@
+import { reachSchemas } from './reach-contracts';
 import { webSchemas } from './web-contracts';
 import { depthSchemas } from './depth-contracts';
 import { z } from 'zod';
@@ -72,6 +73,7 @@ const graph: z.ZodType<Graph> = z.object({
 export const commandSchemas = {
   ...depthSchemas,
   ...webSchemas,
+  ...reachSchemas,
   'mcp.servers': z.object({}),
   'mcp.save': z.object({
     id: id.optional(),

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { RunnerManager } from './Depth';
 import { createSignal, For, Show } from 'solid-js';
 import type { Provider } from '../../shared/types';
@@ -53,9 +54,9 @@ export default function Providers() {
   const soon = () => setManager(true);
   return (
     <div class="provider-settings">
-      <button onClick={() => setManager(true)}>Command providers & accounts</button>
+      <button onClick={() => setManager(true)}>{tr('mfff342ae5834')}</button>
       <Show when={manager()}>
-        <Modal title="Command provider manager" onClose={() => setManager(false)} wide>
+        <Modal title={tr('md724b5914c82')} onClose={() => setManager(false)} wide>
           <RunnerManager />
         </Modal>
       </Show>
@@ -63,11 +64,11 @@ export default function Providers() {
         when={provider()}
         fallback={
           <>
-            <h1>Providers</h1>
+            <h1>{tr('m996c32b35f21')}</h1>
             <div class="setting-row">
               <span>
-                <strong>Default provider</strong>
-                <small>New agents start with this provider.</small>
+                <strong>{tr('mcf5461dc690f')}</strong>
+                <small>{tr('m3f97a80cd23e')}</small>
               </span>
               <span class="provider-default">
                 {snapshot()?.providers.some((p) => p.environmentManaged && p.enabled)
@@ -76,10 +77,10 @@ export default function Providers() {
               </span>
             </div>
             <div class="provider-list-heading">
-              <h3>Connected</h3>
+              <h3>{tr('m22965568d22a')}</h3>
               <input
-                aria-label="Search providers"
-                placeholder="Search providers"
+                aria-label={tr('mc63a3f5870fa')}
+                placeholder={tr('mc63a3f5870fa')}
                 value={query()}
                 onInput={(e) => setQuery(e.currentTarget.value)}
               />
@@ -114,7 +115,7 @@ export default function Providers() {
                 </button>
               )}
             </For>
-            <h3 class="provider-other-heading">Other providers</h3>
+            <h3 class="provider-other-heading">{tr('mad284ed0a527')}</h3>
             <For
               each={nativeProviders.filter((p) =>
                 p.name.toLowerCase().includes(query().toLowerCase()),
@@ -127,7 +128,7 @@ export default function Providers() {
                   </span>
                   <span>
                     <strong>{p.name}</strong>
-                    <small>Configure an installed JSONL adapter</small>
+                    <small>{tr('m00922fd0efc2')}</small>
                   </span>
                   <Icon name="right" size="var(--size-14px)" />
                 </button>
@@ -136,8 +137,8 @@ export default function Providers() {
             <button class="provider-list-row" onClick={() => setEditing(null)}>
               <Icon name="plus" size="var(--size-20px)" />
               <span>
-                <strong>Add custom provider</strong>
-                <small>OpenAI-compatible HTTP API</small>
+                <strong>{tr('mfd7fe95ed4c5')}</strong>
+                <small>{tr('mb519a2cc970f')}</small>
               </span>
               <Icon name="right" size="var(--size-14px)" />
             </button>
@@ -146,7 +147,7 @@ export default function Providers() {
       >
         <button class="provider-back" onClick={() => setSelected('')}>
           <Icon name="back" size="var(--size-14px)" />
-          Providers
+          {tr('m996c32b35f21')}
         </button>
         <h1>
           {provider()?.name}{' '}
@@ -158,7 +159,7 @@ export default function Providers() {
                 : 'Not configured'}
           </Badge>
         </h1>
-        <h3 class="provider-other-heading">Sign-in</h3>
+        <h3 class="provider-other-heading">{tr('m5bbbe53187ad')}</h3>
         <div class="setting-row">
           <span>
             <strong>
@@ -176,14 +177,14 @@ export default function Providers() {
           </span>
           <Show when={provider()?.kind !== 'demo' && !provider()?.environmentManaged}>
             <button class="subtle small" onClick={() => setEditing(provider())}>
-              Edit
+              {tr('m464c4ffd019e')}
             </button>
           </Show>
         </div>
         <div class="setting-row">
           <span>
-            <strong>Test connection</strong>
-            <small>Discover models from the provider.</small>
+            <strong>{tr('m5bcf311b19d8')}</strong>
+            <small>{tr('m5b1746c445ba')}</small>
           </span>
           <button
             class="subtle small"
@@ -202,14 +203,13 @@ export default function Providers() {
           </button>
         </div>
         <Show when={provider()?.environmentManaged}>
-          <div class="notice">
-            The key is managed only in the private local .env file, never in the browser or
-            database. Restart after changing OPENROUTER_API_KEY or OPENROUTER_MODEL. Provider model
-            replies may incur charges; application credits are a separate preview.
-          </div>
+          <div class="notice">{tr('m0a71ec1f6c2e')}</div>
         </Show>
-        <h3 class="provider-other-heading">Models</h3>
-        <p class="provider-model-note">{models().length} models configured for the model picker.</p>
+        <h3 class="provider-other-heading">{tr('md17d2d78d76e')}</h3>
+        <p class="provider-model-note">
+          {models().length}
+          {tr('mf340012863dd')}
+        </p>
         <For each={models()}>
           {(m) => (
             <div class="provider-model-row">
@@ -262,28 +262,28 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
           if (p) props.onClose();
         }}
       >
-        <Field label="Display name">
+        <Field label={tr('m2b7f6a84de91')}>
           <input
             required
-            placeholder="e.g. Local studio"
+            placeholder={tr('m3be87498294f')}
             value={name()}
             onInput={(e) => setName(e.currentTarget.value)}
           />
         </Field>
         <Field
-          label="Base URL"
+          label={tr('m70589413a3c9')}
           hint="Include /v1 if your server requires it. No credentials in the URL."
         >
           <input
             required
             type="url"
-            placeholder="http://127.0.0.1:1234/v1"
+            placeholder={tr('m152b744e2b16')}
             value={baseUrl()}
             onInput={(e) => setBaseUrl(e.currentTarget.value)}
           />
         </Field>
         <Field
-          label="API key (optional)"
+          label={tr('mc52dc612ce3a')}
           hint={
             props.provider?.hasKey
               ? 'A key is saved. Leave blank to keep it.'
@@ -299,12 +299,12 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
           />
         </Field>
         <Field
-          label="Model IDs"
+          label={tr('mce297ebe7f8a')}
           hint="Separate model IDs with commas. You can test model discovery after saving."
         >
           <input
             required
-            placeholder="e.g. gpt-4.1, my-local-model"
+            placeholder={tr('m0e581d7fbdae')}
             value={models()}
             onInput={(e) => setModels(e.currentTarget.value)}
           />
@@ -320,7 +320,7 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
                 if (r) props.onClose();
               }}
             >
-              Remove
+              {tr('mc3812fc4acb8')}
             </button>
             <Show when={props.provider?.hasKey}>
               <button
@@ -332,12 +332,12 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
                   if (r) props.onClose();
                 }}
               >
-                Remove key
+                {tr('m81c45fd9b904')}
               </button>
             </Show>
           </Show>
           <button type="button" class="subtle" onClick={props.onClose}>
-            Cancel
+            {tr('m19766ed6ccb2')}
           </button>
           <button class="primary" disabled={saving()}>
             {saving() ? 'Saving…' : 'Save provider'}

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { For, Show } from 'solid-js';
 import { snapshot, notify } from '../api';
 import { Toggle } from './UI';
@@ -169,9 +170,7 @@ export default function NativeSettings(props: { name: string }) {
     );
   return (
     <div class="native-settings">
-      <p class="native-capability-label">
-        Coming soon · Native/account preview. Controls do not change system settings.
-      </p>
+      <p class="native-capability-label">{tr('m49b7fe06e3c5')}</p>
       <For each={layouts[props.name] || []}>
         {(section) => (
           <>
@@ -195,7 +194,7 @@ export default function NativeSettings(props: { name: string }) {
                       <button
                         class={`subtle small ${r.action === 'Grant' ? 'blue-action' : ''}`}
                         disabled
-                        title="Unavailable: no reviewed native OS service implements this action"
+                        title={tr('m9664a356c36c')}
                       >
                         {r.action || r.choice}
                       </button>
@@ -222,7 +221,7 @@ export default function NativeSettings(props: { name: string }) {
       </Show>
       <div class="native-boundary">
         <Icon name="circle" size="var(--size-13px)" />
-        <span>Coming soon · Native and account controls are not available in this web build.</span>
+        <span>{tr('mea3d059e207e')}</span>
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import { t as tr } from './i18n';
 import { browserTone } from './browser-sound';
 import { UserControls } from './components/WebFeatures';
 import { defaultShortcuts, keyChord, notificationAllowed } from '../shared/user-behavior';
@@ -259,17 +260,17 @@ export default function App() {
         data-bubbles={snapshot()?.settings.bubbleStyle || 'Solid'}
         style={{ '--accent': snapshot()?.settings.accent || 'var(--accent-primary)' }}
       >
-        <nav class="page-rail" aria-label="Pages">
+        <nav class="page-rail" aria-label={tr('m9046da16aea9')}>
           <button
             class="brand-mark"
-            title="AgentDesk"
+            title={tr('m5b6a58f5aedb')}
             onClick={() => {
               navigate('Agents');
               setEditor(undefined);
               setPanel('');
             }}
             aria-current={page() === 'Agents' && editor() !== null ? 'page' : undefined}
-            aria-label="AgentDesk home"
+            aria-label={tr('m3c62082f429d')}
           >
             <Logo />
           </button>
@@ -291,7 +292,7 @@ export default function App() {
             <div class="rail-more">
               <IconButton
                 icon="more"
-                label="More pages"
+                label={tr('m0418cd51e53f')}
                 active={more()}
                 onClick={() => setMore(!more())}
               />
@@ -324,27 +325,27 @@ export default function App() {
           <div class="rail-bottom">
             <button
               class="usage-ring"
-              aria-label="Provider usage"
+              aria-label={tr('ma5f5c2f55182')}
               aria-current={page() === 'Usage' ? 'page' : undefined}
-              title="Actual provider-reported usage; missing costs remain unknown"
+              title={tr('m0cabe02810d5')}
               onClick={() => navigate('Usage')}
             >
               ∞
             </button>
             <IconButton
               icon="market"
-              label="Marketplace"
+              label={tr('mc608981d8d68')}
               active={page() === 'Marketplace'}
               onClick={() => navigate('Marketplace')}
             />
             <IconButton
               icon="help"
-              label="Help and shortcuts"
+              label={tr('m7b145a5d2b6e')}
               onClick={() => setMenu(menu() === 'help' ? '' : 'help')}
             />
             <IconButton
               icon="settings"
-              label="Settings"
+              label={tr('m74a883a037bc')}
               active={settings()}
               onClick={() => {
                 setSettingsLocal(false);
@@ -353,7 +354,7 @@ export default function App() {
             />
             <button
               class="profile-square"
-              aria-label="Workspace settings"
+              aria-label={tr('m5ebc59145b59')}
               onClick={() => setMenu(menu() === 'server' ? '' : 'server')}
             >
               <span class="server-square orange" />
@@ -411,7 +412,8 @@ export default function App() {
           <div class="dropdown server-menu">
             <div class="server-credit-preview">
               <span>
-                Your credits <strong>Unavailable</strong>
+                {tr('m0422797bd9ca')}
+                <strong>{tr('mca1844969742')}</strong>
               </span>
               <button
                 onClick={() => {
@@ -420,14 +422,16 @@ export default function App() {
                 }}
               >
                 <Icon name="sparkles" size="var(--size-15px)" />
-                Buy credits<span>Preview</span>
+                {tr('mfd70f8c19e46')}
+                <span>{tr('m324b134f57c7')}</span>
               </button>
             </div>
-            <span class="menu-label">Servers</span>
+            <span class="menu-label">{tr('m68d7beb6df59')}</span>
             <button onClick={() => setMenu('')}>
               <Icon name="check" size="var(--size-14px)" />
               <span class="server-square orange" />
-              Local <Icon name="right" size="var(--size-12px)" />
+              {tr('m8c31e6e72230')}
+              <Icon name="right" size="var(--size-12px)" />
             </button>
             <button
               onClick={() => {
@@ -435,7 +439,7 @@ export default function App() {
                 setMenu('');
               }}
             >
-              Add a server
+              {tr('m8667e211a747')}
             </button>
             <button
               onClick={() => {
@@ -445,11 +449,11 @@ export default function App() {
               }}
             >
               <Icon name="monitor" size="var(--size-15px)" />
-              Server settings
+              {tr('m3e8fb11efc9e')}
             </button>
-            <button disabled title="The only server cannot be hidden; it is the navigation root">
+            <button disabled title={tr('mc934bff27f93')}>
               <Icon name="eye" size="var(--size-15px)" />
-              Hide server · Unavailable
+              {tr('mde506801e835')}
             </button>
             <button
               onClick={() => {
@@ -457,16 +461,17 @@ export default function App() {
                 setMenu('');
               }}
             >
-              Server layout <span>{serverRail() ? 'Server menu' : 'Server rail'}</span>
+              {tr('m2e3926c17ca9')}
+              <span>{serverRail() ? 'Server menu' : 'Server rail'}</span>
             </button>
           </div>
         </Show>
         <Show when={serverRail()}>
-          <aside class="server-rail" aria-label="Servers">
-            <button title="Local" class="active" onClick={() => navigate('Agents')}>
+          <aside class="server-rail" aria-label={tr('m68d7beb6df59')}>
+            <button title={tr('m8c31e6e72230')} class="active" onClick={() => navigate('Agents')}>
               <span class="server-square orange" />
             </button>
-            <button title="Add a server" onClick={() => navigate('Team')}>
+            <button title={tr('m8667e211a747')} onClick={() => navigate('Team')}>
               <Icon name="plus" size="var(--size-16px)" />
             </button>
           </aside>
@@ -483,27 +488,29 @@ export default function App() {
               }
             >
               <span class="workspace-logo">
-                a<span>✳</span>
+                {tr('mca978112ca1b')}
+                <span>✳</span>
               </span>
               <span>
                 {snapshot()?.settings.workspaceName || 'My workspace'}
                 <small>
-                  <span class="status-dot" /> Local workspace
+                  <span class="status-dot" />
+                  {tr('mdfbbec38fc54')}
                 </small>
               </span>
               <Icon name="down" size="var(--size-14px)" />
             </button>
             <div class="sidebar-heading">
-              <h1>Workspace</h1>
+              <h1>{tr('m87bb59ba2f92')}</h1>
               <div>
                 <IconButton
                   icon="sliders"
-                  label="Sidebar filters"
+                  label={tr('mf1feb399369e')}
                   onClick={() => setMenu(menu() === 'filter' ? '' : 'filter')}
                 />
                 <IconButton
                   icon="plus"
-                  label="New chat"
+                  label={tr('mdb18382a249e')}
                   onClick={() => setMenu(menu() === 'new' ? '' : 'new')}
                 />
               </div>
@@ -517,7 +524,8 @@ export default function App() {
                     }}
                   >
                     <Icon name="bot" size="var(--size-16px)" />
-                    New agent<kbd>⇧⌘A</kbd>
+                    {tr('m98a23e6db343')}
+                    <kbd>{tr('m28587fe37507')}</kbd>
                   </button>
                   <button
                     onClick={() => {
@@ -526,7 +534,7 @@ export default function App() {
                     }}
                   >
                     <Icon name="folder" size="var(--size-16px)" />
-                    New folder
+                    {tr('mcf28f49ec597')}
                   </button>
                   <button
                     onClick={() => {
@@ -535,13 +543,13 @@ export default function App() {
                     }}
                   >
                     <Icon name="hash" size="var(--size-16px)" />
-                    New channel
+                    {tr('mce76c3421007')}
                   </button>
                 </div>
               </Show>
               <Show when={menu() === 'filter'}>
                 <div class="dropdown sidebar-menu">
-                  <span class="menu-label">Filter chats</span>
+                  <span class="menu-label">{tr('ma7edc4b6840f')}</span>
                   <For each={['All chats', 'Agents', 'Channels', 'Unread', 'Working', 'Hidden']}>
                     {(f) => (
                       <button
@@ -555,7 +563,7 @@ export default function App() {
                       </button>
                     )}
                   </For>
-                  <span class="menu-label">Sort</span>
+                  <span class="menu-label">{tr('mbec69036aa27')}</span>
                   <For each={['Manual', 'Recent activity']}>
                     {(s) => (
                       <button
@@ -575,23 +583,25 @@ export default function App() {
             <label class="sidebar-search">
               <Icon name="search" size="var(--size-15px)" />
               <input
-                placeholder="Search"
-                aria-label="Search chats"
+                placeholder={tr('m49c266baaaa7')}
+                aria-label={tr('m02a39c4adce0')}
                 value={search()}
                 onInput={(e) => setSearch(e.currentTarget.value)}
               />
-              <kbd>⌘ K</kbd>
+              <kbd>{tr('m8296d6201abf')}</kbd>
             </label>
             <div class="sidebar-tabs">
               <button classList={{ active: tab() === 'All' }} onClick={() => setTab('All')}>
-                All <span>{snapshot()?.agents.filter((a) => !a.hidden).length || 0}</span>
+                {tr('ma52ace420f21')}
+                <span>{snapshot()?.agents.filter((a) => !a.hidden).length || 0}</span>
               </button>
               <button classList={{ active: tab() === 'Unread' }} onClick={() => setTab('Unread')}>
-                Unread <span>{snapshot()?.agents.filter((a) => a.unread).length || 0}</span>
+                {tr('m1b9f384c1436')}
+                <span>{snapshot()?.agents.filter((a) => a.unread).length || 0}</span>
               </button>
               <IconButton
                 icon="sliders"
-                label="Edit sidebar tabs"
+                label={tr('md9d9d70aa387')}
                 onClick={() => setMenu(menu() === 'tabs' ? '' : 'tabs')}
               />
               <Show when={menu() === 'tabs'}>
@@ -603,7 +613,7 @@ export default function App() {
                     }}
                   >
                     <Icon name="check" size="var(--size-14px)" />
-                    Manage saved tabs
+                    {tr('ma2176eef95dd')}
                   </button>
                 </div>
               </Show>
@@ -648,7 +658,7 @@ export default function App() {
             <Show when={compactSidebar()}>
               <button
                 class="compact-search"
-                aria-label="Expand sidebar search"
+                aria-label={tr('mf9f7420ad71e')}
                 onClick={() => {
                   setCompactSidebar(false);
                   queueMicrotask(() =>
@@ -664,12 +674,12 @@ export default function App() {
             <div class="chat-list">
               <Show when={snapshot()?.folders.length}>
                 <label class="field">
-                  Folder filter
+                  {tr('md0de3968ef8e')}
                   <select
                     value={folderFilter()}
                     onChange={(e) => setFolderFilter(e.currentTarget.value)}
                   >
-                    <option value="">All folders</option>
+                    <option value="">{tr('m226fd0e51f77')}</option>
                     <For each={snapshot()?.folders}>
                       {(f) => <option value={f.id}>{f.name}</option>}
                     </For>
@@ -765,7 +775,7 @@ export default function App() {
                           }}
                         >
                           <Icon name="branch" size="var(--size-14px)" />
-                          New thread
+                          {tr('m73d023a30e4e')}
                         </button>
                         <button
                           onClick={() =>
@@ -773,7 +783,7 @@ export default function App() {
                           }
                         >
                           <Icon name="external" size="var(--size-14px)" />
-                          Open in new window
+                          {tr('m2f0cf49dfa88')}
                         </button>
                         <button
                           onClick={() => {
@@ -782,7 +792,7 @@ export default function App() {
                           }}
                         >
                           <Icon name="edit" size="var(--size-14px)" />
-                          Edit agent
+                          {tr('m6ff5e7a9477a')}
                         </button>
                         <button
                           onClick={() => {
@@ -791,7 +801,7 @@ export default function App() {
                           }}
                         >
                           <Icon name="copy" size="var(--size-14px)" />
-                          Duplicate agent
+                          {tr('m3a91c2aff197')}
                         </button>
                         <button
                           onClick={() => {
@@ -809,7 +819,8 @@ export default function App() {
                           }}
                         >
                           <Icon name="read" size="var(--size-14px)" />
-                          Mark {a.unread ? 'read' : 'unread'}
+                          {tr('md7cda0ca2c85')}
+                          {a.unread ? 'read' : 'unread'}
                         </button>
                         <button
                           onClick={() => {
@@ -827,7 +838,7 @@ export default function App() {
                           }}
                         >
                           <Icon name="trash" size="var(--size-14px)" />
-                          Delete agent
+                          {tr('m602cc4da981d')}
                         </button>
                       </div>
                     </Show>
@@ -837,10 +848,10 @@ export default function App() {
               <Show when={!['Agents', 'Working', 'Unread', 'Hidden'].includes(filter())}>
                 <div class="group-label channel-group">
                   <Icon name="down" size="var(--size-12px)" />
-                  Channels
+                  {tr('m4c8906cf76f5')}
                   <IconButton
                     icon="plus"
-                    label="New channel"
+                    label={tr('mce76c3421007')}
                     onClick={() => setChannelEditor(true)}
                   />
                 </div>
@@ -900,13 +911,10 @@ export default function App() {
             </div>
             <div class="sidebar-footer">
               <div class="update-strip">
-                <span>Web preview</span>
-                <button
-                  disabled
-                  title="Unsigned builds require manual download; no signed update feed is configured"
-                >
+                <span>{tr('ma8781d9de573')}</span>
+                <button disabled title={tr('me606b00f81e7')}>
                   <Icon name="download" size="var(--size-12px)" />
-                  Download
+                  {tr('md6eafe823591')}
                 </button>
               </div>
             </div>
@@ -917,7 +925,7 @@ export default function App() {
             <div class="breadcrumbs">
               <IconButton
                 icon="sidebar"
-                label="Toggle sidebar"
+                label={tr('m041aefc44394')}
                 onClick={() => {
                   if (page() !== 'Agents') {
                     setPage('Agents');
@@ -931,22 +939,21 @@ export default function App() {
                   }
                 }}
               />
-              <span>Workspace</span>
+              <span>{tr('m87bb59ba2f92')}</span>
               <Icon name="right" size="var(--size-12px)" />
               <strong>{page()}</strong>
             </div>
             <div class="topbar-right">
-              <Badge>LOCAL FIRST</Badge>
+              <Badge>{tr('mc285042f32e5')}</Badge>
               <span class="top-divider" />
               <button class="text-button" onClick={() => navigate('Team')}>
-                <Icon name="users" size="var(--size-14px)" /> Invite members
+                <Icon name="users" size="var(--size-14px)" />
+                {tr('me85663498c96')}
               </button>
             </div>
           </header>
           <Show when={connection() === 'offline'}>
-            <div class="connection-banner">
-              Connection lost. Your data is saved locally. Reconnecting…
-            </div>
+            <div class="connection-banner">{tr('mfe8d9401fe03')}</div>
           </Show>
           <Show
             when={page() === 'Agents'}
@@ -1032,7 +1039,7 @@ export default function App() {
             </Show>
           </Show>
         </main>
-        <aside class="agent-dock" aria-label="Agent dock">
+        <aside class="agent-dock" aria-label={tr('m143ef7a6989f')}>
           <div class="dock-top">
             <Icon name="panel" size="var(--size-17px)" />
           </div>
@@ -1054,7 +1061,7 @@ export default function App() {
           </For>
           <IconButton
             icon="plus"
-            label="Add agent"
+            label={tr('md3e039d4537a')}
             onClick={() => {
               setPage('Agents');
               setEditor(null);
@@ -1073,13 +1080,13 @@ export default function App() {
         </Show>
         <Show when={menu().startsWith('delete-')}>
           <Modal
-            title="Delete this agent?"
+            title={tr('mf494a72d175d')}
             description="This removes the agent and its conversations. This cannot be undone."
             onClose={() => setMenu('')}
           >
             <footer class="modal-footer">
               <button class="subtle" onClick={() => setMenu('')}>
-                Keep agent
+                {tr('m68ce9989f989')}
               </button>
               <button
                 class="danger-button"
@@ -1089,18 +1096,18 @@ export default function App() {
                   setSelected('');
                 }}
               >
-                Delete agent
+                {tr('m602cc4da981d')}
               </button>
             </footer>
           </Modal>
         </Show>
         <Show when={helpText()}>
-          <Modal title="Local help" onClose={() => setHelpText('')}>
+          <Modal title={tr('me574ec5fe199')} onClose={() => setHelpText('')}>
             <pre class="mail-plain">{helpText()}</pre>
           </Modal>
         </Show>
         <Show when={savedTabsOpen()}>
-          <Modal title="Saved sidebar tabs" onClose={() => setSavedTabsOpen(false)}>
+          <Modal title={tr('m19c4dd633e84')} onClose={() => setSavedTabsOpen(false)}>
             <UserControls section="tabs" />
           </Modal>
         </Show>
@@ -1115,7 +1122,7 @@ export default function App() {
           <div class="toast" role="status">
             <Icon name="sparkles" size="var(--size-17px)" />
             <span>{toast()}</span>
-            <IconButton icon="close" label="Dismiss notification" onClick={() => setToast('')} />
+            <IconButton icon="close" label={tr('mb7bb3f342402')} onClick={() => setToast('')} />
           </div>
         </Show>
       </div>

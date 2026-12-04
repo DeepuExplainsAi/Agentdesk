@@ -1,3 +1,4 @@
+import { adapters, adapterArgs, parseAdapterEvent } from '../shared/adapters';
 import { safePath } from './safe-path';
 import { compactHistory } from './compaction';
 import { memoryContext, modelContent } from './model-context';
@@ -15,6 +16,7 @@ import { childEnvironment } from './child-environment';
 import { assertSpawnAllowed, trackProcess } from './safe-mode';
 import { PublicError } from './public-error';
 export type Definition = {
+  adapterId?: string;
   id: string;
   name: string;
   command: string;
@@ -62,12 +64,21 @@ export async function runJsonLines(
   if (!isAbsolute(def.command) || def.command.includes('\0'))
     throw new PublicError('Runner executable must be an absolute path');
   await new Promise<void>((resolve, reject) => {
-    const child = spawn(def.command, def.args, {
-      shell: false,
-      env: { ...childEnvironment(), ...env },
-      stdio: ['pipe', 'pipe', 'pipe'],
-      detached: process.platform !== 'win32',
-    });
+    const adapter = adapters.find((a) => a.id === def.adapterId);
+    if (def.adapterId && !adapter) throw new PublicError('Unknown adapter');
+    const request = input as any;
+    const child = spawn(
+      def.command,
+      adapter
+        ? [...def.args, ...adapterArgs(adapter, request.prompt, request.sessionId)]
+        : def.args,
+      {
+        shell: false,
+        env: { ...childEnvironment(), ...env },
+        stdio: ['pipe', 'pipe', 'pipe'],
+        detached: process.platform !== 'win32',
+      },
+    );
     let settled = false,
       buffer = '',
       bytes = 0,
@@ -95,7 +106,7 @@ export async function runJsonLines(
     child.on('error', () => done(new PublicError('Runner could not start')));
     child.on('close', (code) =>
       done(
-        finished && code === 0
+        (finished || !!adapter) && code === 0
           ? undefined
           : new PublicError('Runner crashed before finish; resume or retry available'),
       ),
@@ -118,20 +129,80 @@ export async function runJsonLines(
         buffer = buffer.slice(n + 1);
         if (!line.trim()) continue;
         try {
-          const e = eventSchema.parse(JSON.parse(line));
-          if (e.type === 'error') {
-            done(new PublicError('Runner reported an error'));
-            return;
+          if (adapter?.format === 'acp') {
+            const rpc = JSON.parse(line);
+            const send = (data: any) =>
+              child.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...data }) + '\n');
+            if (rpc.error) throw new PublicError('ACP request refused');
+            if (rpc.id === 1) {
+              send({
+                id: 2,
+                method: request.sessionId ? 'session/load' : 'session/new',
+                params: {
+                  cwd: process.cwd(),
+                  mcpServers: [],
+                  ...(request.sessionId ? { sessionId: request.sessionId } : {}),
+                },
+              });
+              continue;
+            }
+            if (rpc.id === 2) {
+              const sessionId = rpc.result?.sessionId || request.sessionId;
+              if (!sessionId) throw new PublicError('ACP session missing');
+              onEvent({ type: 'session', id: sessionId });
+              send({
+                id: 3,
+                method: 'session/prompt',
+                params: { sessionId, prompt: [{ type: 'text', text: request.prompt }] },
+              });
+              continue;
+            }
+            if (rpc.id === 3) {
+              onEvent({ type: 'finish' });
+              finished = true;
+              done();
+              continue;
+            }
+            if (rpc.id !== undefined && rpc.method) {
+              send({
+                id: rpc.id,
+                ...(rpc.method === 'session/request_permission'
+                  ? { result: { outcome: { outcome: 'cancelled' } } }
+                  : { error: { code: -32601, message: 'Client capability not supported' } }),
+              });
+            }
           }
-          if (e.type === 'finish') finished = true;
-          onEvent(e);
+          const events = adapter
+            ? parseAdapterEvent(adapter.format, line)
+            : [eventSchema.parse(JSON.parse(line))];
+          for (const e of events) {
+            if (e.type === 'error') {
+              done(new PublicError('Runner reported an error'));
+              return;
+            }
+            if (e.type === 'finish') finished = true;
+            onEvent(e);
+          }
         } catch {
           done(new PublicError('Invalid runner event'));
         }
       }
     });
     if (signal.aborted) abort();
-    else child.stdin.end(JSON.stringify(input) + '\n');
+    else if (adapter?.format === 'acp')
+      child.stdin.write(
+        JSON.stringify({
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'initialize',
+          params: {
+            protocolVersion: 1,
+            clientCapabilities: {},
+            clientInfo: { name: 'AgentDesk', version: '0.1.0' },
+          },
+        }) + '\n',
+      );
+    else child.stdin.end(adapter ? '' : JSON.stringify(input) + '\n');
   });
 }
 /** Bounded inspection also supports conventional plain-text --version/model commands. */

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { type JSX, Show, onCleanup, onMount, createUniqueId } from 'solid-js';
 import Icon, { type IconName } from './Icon';
 export function IconButton(props: {
@@ -130,7 +131,7 @@ export function Modal(props: {
               <p>{props.description}</p>
             </Show>
           </div>
-          <IconButton icon="close" label="Close dialog" onClick={props.onClose} />
+          <IconButton icon="close" label={tr('mc8df66c5fe3f')} onClick={props.onClose} />
         </header>
         {props.children}
       </div>

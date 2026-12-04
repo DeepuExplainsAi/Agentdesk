@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createSignal, For, Show, onMount } from 'solid-js';
 import { command, identity, notify, snapshot } from '../api';
 import { Modal, Field } from './UI';
@@ -25,22 +26,15 @@ export function McpSettings() {
   });
   return (
     <section>
-      <h2>MCP servers · Host stdio</h2>
-      <button onClick={() => setAccountsOpen(true)}>MCP accounts & grants</button>
+      <h2>{tr('mc1fb2c70bbd8')}</h2>
+      <button onClick={() => setAccountsOpen(true)}>{tr('m6a8a39ed96ef')}</button>
       <Show when={accountsOpen()}>
-        <Modal title="MCP accounts & grants" onClose={() => setAccountsOpen(false)} wide>
+        <Modal title={tr('m6a8a39ed96ef')} onClose={() => setAccountsOpen(false)} wide>
           <McpAccounts />
         </Modal>
       </Show>
-      <Show
-        when={identity()?.role === 'owner'}
-        fallback={<p>Only the owner can configure or approve host processes.</p>}
-      >
-        <div class="notice">
-          Only add executables you trust. MCP servers are host processes, not sandboxed plugins. No
-          shell command strings. Browser/provider keys are not inherited. Every tool invocation
-          requires your approval unless you explicitly persist a revocable agent/tool grant.
-        </div>
+      <Show when={identity()?.role === 'owner'} fallback={<p>{tr('mf7f62e2e0579')}</p>}>
+        <div class="notice">{tr('m1b3f26ddc8b6')}</div>
         <form
           onSubmit={async (e) => {
             e.preventDefault();
@@ -64,7 +58,7 @@ export function McpSettings() {
           }}
         >
           <label>
-            MCP server name
+            {tr('m6db85c187496')}
             <input
               required
               maxlength="80"
@@ -73,7 +67,7 @@ export function McpSettings() {
             />
           </label>
           <label>
-            Absolute executable path
+            {tr('mb3c4fef13d5e')}
             <input
               required
               value={executable()}
@@ -81,10 +75,10 @@ export function McpSettings() {
             />
           </label>
           <label>
-            Arguments JSON array
+            {tr('m9ae6402c53e1')}
             <textarea value={args()} onInput={(e) => setArgs(e.currentTarget.value)} />
           </label>
-          <button class="primary">Add MCP server</button>
+          <button class="primary">{tr('m0e3e58f90d67')}</button>
         </form>
         <For each={data().servers}>
           {(server: any) => (
@@ -100,7 +94,8 @@ export function McpSettings() {
                   if (result) setTools({ ...result, serverId: server.id });
                 }}
               >
-                List tools for {server.name}
+                {tr('mb354deaa0431')}
+                {server.name}
               </button>
               <button
                 class="subtle"
@@ -109,28 +104,29 @@ export function McpSettings() {
                 {server.enabled ? 'Disable' : 'Enable'} {server.name}
               </button>
               <button class="subtle" onClick={() => void run('mcp.delete', { id: server.id })}>
-                Remove {server.name}
+                {tr('mc3812fc4acb8')}
+                {server.name}
               </button>
             </div>
           )}
         </For>
         <Show when={tools()}>
-          <Field label="MCP calling agent">
+          <Field label={tr('m19b56d514ed2')}>
             <select value={agentId()} onChange={(e) => setAgentId(e.currentTarget.value)}>
-              <option value="">Human single-use approval</option>
+              <option value="">{tr('md7b66f6f66eb')}</option>
               <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
             </select>
           </Field>
-          <Field label="MCP account">
+          <Field label={tr('m87066278a449')}>
             <select value={accountId()} onChange={(e) => setAccountId(e.currentTarget.value)}>
-              <option value="">No account</option>
+              <option value="">{tr('m79eb5c21a49f')}</option>
               <For each={data().accounts?.filter((a: any) => a.serverId === tools()?.serverId)}>
                 {(a: any) => <option value={a.id}>{a.name}</option>}
               </For>
             </select>
           </Field>
           <label>
-            Tool arguments JSON
+            {tr('mc30b653a8722')}
             <textarea
               value={argumentsJson()}
               onInput={(e) => setArgumentsJson(e.currentTarget.value)}
@@ -158,15 +154,16 @@ export function McpSettings() {
                     }
                   }}
                 >
-                  Request approval for {tool.name}
+                  {tr('m6cc98ae0e8ef')}
+                  {tool.name}
                 </button>
               </div>
             )}
           </For>
         </Show>
-        <h3>Tool approvals</h3>
+        <h3>{tr('m6b6b1a3c31c0')}</h3>
         <button class="subtle" onClick={() => void run('mcp.servers')}>
-          Refresh MCP approvals
+          {tr('md66482e26660')}
         </button>
         <For each={data().approvals}>
           {(request: any) => (
@@ -182,20 +179,24 @@ export function McpSettings() {
                       void run('mcp.decide', { id: request.id, approved: true, always: true })
                     }
                   >
-                    Always allow {request.tool} for this agent
+                    {tr('m977618bd8bc7')}
+                    {request.tool}
+                    {tr('m25cd75fc7a87')}
                   </button>
                 </Show>
                 <button
                   class="primary"
                   onClick={() => void run('mcp.decide', { id: request.id, approved: true })}
                 >
-                  Approve {request.tool}
+                  {tr('m6007acbe30b2')}
+                  {request.tool}
                 </button>
                 <button
                   class="subtle"
                   onClick={() => void run('mcp.decide', { id: request.id, approved: false })}
                 >
-                  Refuse {request.tool}
+                  {tr('m2631349bff4d')}
+                  {request.tool}
                 </button>
               </Show>
               <Show when={request.result || request.error}>
@@ -241,38 +242,35 @@ export function WorkflowTriggerSettings(props: { id: string; onClose: () => void
     }
   };
   return (
-    <Modal title="Workflow triggers" onClose={props.onClose}>
-      <p>
-        Server must be running. Scheduled work can call paid providers. Webhooks require a private
-        token and unique requestId.
-      </p>
+    <Modal title={tr('me629a7620cef')} onClose={props.onClose}>
+      <p>{tr('m1c82ea395078')}</p>
       <label>
-        Cron expression
+        {tr('m9e6e7de6b9d6')}
         <input value={cron()} onInput={(e) => setCron(e.currentTarget.value)} required />
       </label>
       <label>
-        IANA timezone
+        {tr('m37cf56eb09b5')}
         <input value={timezone()} onInput={(e) => setTimezone(e.currentTarget.value)} required />
       </label>
       <div class="modal-actions">
         <button class="primary" onClick={() => void save('schedule', true)}>
-          Enable schedule
+          {tr('mb2d9e82298cf')}
         </button>
         <button class="subtle" onClick={() => void save('schedule', false)}>
-          Disable schedule
+          {tr('m514c1707c58b')}
         </button>
       </div>
       <div class="modal-actions">
         <button class="primary" onClick={() => void save('webhook', true)}>
-          Create or rotate webhook token
+          {tr('m9de2e40dbfa9')}
         </button>
         <button class="subtle" onClick={() => void save('webhook', false)}>
-          Disable webhook
+          {tr('m394419a46250')}
         </button>
       </div>
       <Show when={credential()}>
         <label>
-          Private webhook credential (shown once)
+          {tr('me93d11d49d1e')}
           <textarea readonly value={credential()} />
         </label>
       </Show>
@@ -314,14 +312,10 @@ function McpAccounts() {
   });
   return (
     <section>
-      <p>
-        Owner-only authorization-code + PKCE. Register the redirect URI with your issuer. Tokens are
-        encrypted and released only to the selected trusted stdio process. No automatic refresh;
-        reconnect expired accounts.
-      </p>
-      <Field label="Account/grant MCP server">
+      <p>{tr('m6d38d834be4a')}</p>
+      <Field label={tr('mc348debb4684')}>
         <select required value={server()} onChange={(e) => setServer(e.currentTarget.value)}>
-          <option value="">Choose server</option>
+          <option value="">{tr('m389e87e83148')}</option>
           <For each={data().servers}>{(s: any) => <option value={s.id}>{s.name}</option>}</For>
         </select>
       </Field>
@@ -340,16 +334,16 @@ function McpAccounts() {
           });
         }}
       >
-        <Field label="Grant agent">
+        <Field label={tr('m53fabd84d0a4')}>
           <select required value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
-            <option value="">Choose agent</option>
+            <option value="">{tr('mf7c0bf69c3cf')}</option>
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
           </select>
         </Field>
-        <Field label="Always-allowed tools (comma separated)">
+        <Field label={tr('m08f79606b092')}>
           <input value={tools()} onInput={(e) => setTools(e.currentTarget.value)} />
         </Field>
-        <button>Save agent tool grant</button>
+        <button>{tr('m79100a3e4237')}</button>
       </form>
       <For each={data().grants}>
         {(g: any) => (
@@ -363,12 +357,12 @@ function McpAccounts() {
                 void run('mcp.grant', { serverId: g.serverId, agentId: g.agentId, tools: [] })
               }
             >
-              Revoke always-allow grant
+              {tr('mfde10f347bb6')}
             </button>
             <button
               onClick={() => void run('mcp.revoke', { serverId: g.serverId, agentId: g.agentId })}
             >
-              Revoke server access
+              {tr('m3aa2ffbe58de')}
             </button>
           </div>
         )}
@@ -389,10 +383,10 @@ function McpAccounts() {
           if (r) setFlow(r);
         }}
       >
-        <Field label="MCP account name">
+        <Field label={tr('m99490207118b')}>
           <input required value={name()} onInput={(e) => setName(e.currentTarget.value)} />
         </Field>
-        <Field label="Authorization endpoint">
+        <Field label={tr('m91ef8dd96110')}>
           <input
             required
             type="url"
@@ -400,7 +394,7 @@ function McpAccounts() {
             onInput={(e) => setAuthorize(e.currentTarget.value)}
           />
         </Field>
-        <Field label="Token endpoint">
+        <Field label={tr('mf60f44154acb')}>
           <input
             required
             type="url"
@@ -408,10 +402,10 @@ function McpAccounts() {
             onInput={(e) => setToken(e.currentTarget.value)}
           />
         </Field>
-        <Field label="OAuth client ID">
+        <Field label={tr('m9a55909bf7c6')}>
           <input required value={client()} onInput={(e) => setClient(e.currentTarget.value)} />
         </Field>
-        <Field label="Registered redirect URI">
+        <Field label={tr('mab50211c1fe4')}>
           <input
             required
             type="url"
@@ -419,11 +413,11 @@ function McpAccounts() {
             onInput={(e) => setRedirect(e.currentTarget.value)}
           />
         </Field>
-        <button>Start MCP sign-in</button>
+        <button>{tr('m693b54aac9b2')}</button>
       </form>
       <Show when={flow()}>
         <a href={flow().authorizeUrl} target="_blank" rel="noopener noreferrer">
-          Open authorization
+          {tr('m4a6afa1385e3')}
         </a>
         <form
           class="form-stack"
@@ -436,19 +430,20 @@ function McpAccounts() {
             }
           }}
         >
-          <Field label="Returned authorization code">
+          <Field label={tr('m1fbed2bb6423')}>
             <input required value={code()} onInput={(e) => setCode(e.currentTarget.value)} />
           </Field>
-          <button>Exchange authorization code</button>
+          <button>{tr('m566624b19976')}</button>
         </form>
       </Show>
-      <button onClick={() => void run('mcp.servers')}>Refresh MCP accounts</button>
+      <button onClick={() => void run('mcp.servers')}>{tr('mb7cd0b7648d0')}</button>
       <For each={data().accounts}>
         {(a: any) => (
           <div class="setting-row">
             <span>{a.name}</span>
             <button onClick={() => void run('mcp.accountdelete', { id: a.id })}>
-              Remove account {a.name}
+              {tr('mfd35618c1920')}
+              {a.name}
             </button>
           </div>
         )}

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createEffect, createSignal, createResource, onCleanup, For, Show } from 'solid-js';
 import {
   act,
@@ -38,22 +39,25 @@ export function FileLibrary(props: { agentId?: string; recent?: boolean; folder?
   );
   return (
     <section class="depth-page">
-      <h2>Workspace files</h2>
+      <h2>{tr('mbb2e2d0fd34f')}</h2>
       <div class="form-stack">
-        <Field label="Library agent">
+        <Field label={tr('m74fdefe3605f')}>
           <select value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
-            <option value="">All agents</option>
+            <option value="">{tr('m54c32d3e2cfa')}</option>
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
           </select>
         </Field>
-        <Field label="Library folder filter">
+        <Field label={tr('mb3da4370a0d9')}>
           <input value={folder()} onInput={(e) => setFolder(e.currentTarget.value)} />
         </Field>
         <button aria-pressed={recent()} onClick={() => setRecent(!recent())}>
-          Recent files (7 days)
+          {tr('mb3171d164f7b')}
         </button>
       </div>
-      <p>{files()?.length || 0} files</p>
+      <p>
+        {files()?.length || 0}
+        {tr('m3d7db37d08f9')}
+      </p>
       <For each={files()}>
         {(f) => (
           <article class="setting-row">
@@ -62,7 +66,9 @@ export function FileLibrary(props: { agentId?: string; recent?: boolean; folder?
                 {f.name}
               </a>
               <small>
-                {f.size} bytes · {f.folder || 'No folder'}
+                {f.size}
+                {tr('m9ec239356ce9')}
+                {f.folder || 'No folder'}
               </small>
             </span>
             <Field label={'Folder for ' + f.name}>
@@ -89,27 +95,31 @@ export function StorageManager() {
   const [confirm, setConfirm] = createSignal(false);
   return (
     <section>
-      <h2>Storage maintenance</h2>
+      <h2>{tr('ma91750f1b5ee')}</h2>
       <p>
-        {data()?.bytes || 0} bytes in {data()?.files || 0} files. Only managed trash and stale
-        partial files are eligible; active database, history and secrets are never deleted.
+        {data()?.bytes || 0}
+        {tr('mdc5cad1988e2')}
+        {data()?.files || 0}
+        {tr('me7dcf6aaec29')}
       </p>
-      <button onClick={() => void refetch()}>Inspect storage</button>
+      <button onClick={() => void refetch()}>{tr('md5a01cb20faf')}</button>
       <For each={data()?.candidates}>
         {(f) => (
           <p>
-            {f.path} · {f.bytes} bytes
+            {f.path} · {f.bytes}
+            {tr('m277089d91c0b')}
           </p>
         )}
       </For>
       <button disabled={!data()?.candidates.length} onClick={() => setConfirm(true)}>
-        Review cleanup
+        {tr('m76d18127c343')}
       </button>
       <Show when={confirm()}>
-        <Modal title="Confirm storage cleanup" onClose={() => setConfirm(false)}>
+        <Modal title={tr('m94e13c62f2ca')} onClose={() => setConfirm(false)}>
           <p>
-            Delete only the listed {data()?.candidates.length} managed files? Changed or expired
-            plans are refused.
+            {tr('m94a34027903b')}
+            {data()?.candidates.length}
+            {tr('ma4d53ce74a9e')}
           </p>
           <For each={data()?.candidates}>{(f) => <p>{f.path}</p>}</For>
           <button
@@ -120,7 +130,7 @@ export function StorageManager() {
               }
             }}
           >
-            Delete listed files
+            {tr('m190494bc03c5')}
           </button>
         </Modal>
       </Show>
@@ -151,29 +161,32 @@ export function Tables(props: { agentId?: string }) {
   };
   return (
     <section class="depth-page">
-      <h2>Shared tables</h2>
-      <p>
-        Explicit per-agent read/write grants. Rows are local data, never automatically interpreted
-        as commands.
-      </p>
-      <button onClick={() => edit()}>New table</button>
+      <h2>{tr('m0cdd55b4a419')}</h2>
+      <p>{tr('ma3aab1979fe2')}</p>
+      <button onClick={() => edit()}>{tr('m55159b3215f0')}</button>
       <For each={data()}>
         {(t) => (
           <article class="setting-row">
             <span>
               <strong>{t.name}</strong>
               <small>
-                {t.rows.length} rows · {t.columns.join(', ')}
+                {t.rows.length}
+                {tr('m8324d25b11a0')}
+                {t.columns.join(', ')}
               </small>
             </span>
-            <button onClick={() => edit(t)}>Edit table {t.name}</button>
+            <button onClick={() => edit(t)}>
+              {tr('md0766b793de4')}
+              {t.name}
+            </button>
             <button
               onClick={async () => {
                 const r = await act('table.csv', { id: t.id, agentId: props.agentId });
                 if (r) downloadText(t.name + '.csv', r.csv, 'text/csv');
               }}
             >
-              Export table {t.name}
+              {tr('me6249e8219c3')}
+              {t.name}
             </button>
             <Field label={'Import CSV into ' + t.name}>
               <input
@@ -200,13 +213,14 @@ export function Tables(props: { agentId?: string }) {
                 await refetch();
               }}
             >
-              Delete table {t.name}
+              {tr('mc34051351939')}
+              {t.name}
             </button>
           </article>
         )}
       </For>
       <Show when={editing()}>
-        <Modal title="Table editor" onClose={() => setEditing(undefined)}>
+        <Modal title={tr('me8106f9aa33a')} onClose={() => setEditing(undefined)}>
           <form
             class="form-stack"
             onSubmit={async (e) => {
@@ -228,25 +242,25 @@ export function Tables(props: { agentId?: string }) {
               }
             }}
           >
-            <Field label="Table name">
+            <Field label={tr('m529667eb9a21')}>
               <input required value={name()} onInput={(e) => setName(e.currentTarget.value)} />
             </Field>
-            <Field label="Table columns (comma separated)">
+            <Field label={tr('mc2c6d808075a')}>
               <input required value={cols()} onInput={(e) => setCols(e.currentTarget.value)} />
             </Field>
-            <Field label="Table rows JSON">
+            <Field label={tr('ma7ec9e033eef')}>
               <textarea value={rows()} onInput={(e) => setRows(e.currentTarget.value)} />
             </Field>
-            <Field label="Table grants JSON">
+            <Field label={tr('mb6d042911ea3')}>
               <textarea value={grants()} onInput={(e) => setGrants(e.currentTarget.value)} />
             </Field>
             <small>
-              Grants: agentId and write true/false. Agent IDs:{' '}
+              {tr('m050168035cf8')}{' '}
               {snapshot()
                 ?.agents.map((a) => a.name + ': ' + a.id)
                 .join('; ')}
             </small>
-            <button>Save table</button>
+            <button>{tr('m4c1d72d2971a')}</button>
           </form>
         </Modal>
       </Show>
@@ -260,11 +274,8 @@ export function Sites() {
     [files, setFiles] = createSignal<any[]>([]);
   return (
     <section class="depth-page">
-      <h2>Published local sites</h2>
-      <p>
-        Static files served by this instance under an unguessable link. No public Internet hosting
-        claim. Scripts/forms are blocked by an isolated content policy. Limit: 2 MB, 100 files.
-      </p>
+      <h2>{tr('m4cacb15e9b27')}</h2>
+      <p>{tr('m615d127973cf')}</p>
       <form
         class="form-stack"
         onSubmit={async (e) => {
@@ -276,16 +287,16 @@ export function Sites() {
           }
         }}
       >
-        <Field label="Site name">
+        <Field label={tr('me98af105bc0e')}>
           <input required value={name()} onInput={(e) => setName(e.currentTarget.value)} />
         </Field>
-        <Field label="Publishing agent">
+        <Field label={tr('m28fe8e17cd1e')}>
           <select required value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
-            <option value="">Choose agent</option>
+            <option value="">{tr('mf7c0bf69c3cf')}</option>
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
           </select>
         </Field>
-        <Field label="Static folder files">
+        <Field label={tr('mc592a7449348')}>
           <input
             type="file"
             multiple
@@ -315,8 +326,11 @@ export function Sites() {
             }}
           />
         </Field>
-        <p>{files().length} files selected</p>
-        <button disabled={!files().length}>Publish static folder</button>
+        <p>
+          {files().length}
+          {tr('m8485d3858fab')}
+        </p>
+        <button disabled={!files().length}>{tr('m5e2edc8c9314')}</button>
       </form>
       <For each={data()?.sites}>
         {(site) => (
@@ -324,7 +338,8 @@ export function Sites() {
             <span>
               <strong>{site.name}</strong>
               <a href={'/published/' + site.token + '/index.html'} target="_blank" rel="noreferrer">
-                Open {site.name}
+                {tr('med077f3d8125')}
+                {site.name}
               </a>
               <small>{site.enabled ? 'Enabled' : 'Disabled'}</small>
             </span>
@@ -334,7 +349,9 @@ export function Sites() {
                 await refetch();
               }}
             >
-              {site.enabled ? 'Disable' : 'Enable'} site {site.name}
+              {site.enabled ? 'Disable' : 'Enable'}
+              {tr('mfbae041b02c4')}
+              {site.name}
             </button>
             <button
               onClick={async () => {
@@ -342,13 +359,14 @@ export function Sites() {
                 await refetch();
               }}
             >
-              Delete site {site.name}
+              {tr('me6b0273b8609')}
+              {site.name}
             </button>
           </article>
         )}
       </For>
       <details>
-        <summary>Site audit</summary>
+        <summary>{tr('mf913aae7461e')}</summary>
         <For each={data()?.audit}>
           {(e) => (
             <p>
@@ -372,7 +390,7 @@ export function Connections() {
     [result, setResult] = createSignal('');
   return (
     <section class="depth-page">
-      <h2>Local connection catalog</h2>
+      <h2>{tr('m59de68ea4fcd')}</h2>
       <For each={data()?.catalog}>
         {(c) => (
           <article class="setting-row">
@@ -388,7 +406,8 @@ export function Connections() {
                 setName(c.name);
               }}
             >
-              Configure {c.name}
+              {tr('m6defafa2caa6')}
+              {c.name}
             </button>
           </article>
         )}
@@ -416,37 +435,37 @@ export function Connections() {
           }
         }}
       >
-        <Field label="Connection name">
+        <Field label={tr('m686d4d5d8ecd')}>
           <input required value={name()} onInput={(e) => setName(e.currentTarget.value)} />
         </Field>
-        <Field label="Connection kind">
+        <Field label={tr('m678c1ee00b0a')}>
           <select value={kind()} onChange={(e) => setKind(e.currentTarget.value)}>
-            <option value="http">HTTP JSON endpoint</option>
-            <option value="command">Trusted command</option>
+            <option value="http">{tr('mfbce99acc7b1')}</option>
+            <option value="command">{tr('m7a569ff1cf95')}</option>
           </select>
         </Field>
-        <Field label="Connection endpoint or absolute executable">
+        <Field label={tr('m44f9434381cd')}>
           <input required value={endpoint()} onInput={(e) => setEndpoint(e.currentTarget.value)} />
         </Field>
-        <Field label="Connection arguments JSON">
+        <Field label={tr('m9dd7c262b15e')}>
           <textarea value={args()} onInput={(e) => setArgs(e.currentTarget.value)} />
         </Field>
-        <Field label="Connection credential">
+        <Field label={tr('m0b241fd0aada')}>
           <input
             type="password"
             value={credential()}
             onInput={(e) => setCredential(e.currentTarget.value)}
           />
         </Field>
-        <Field label="Connection agent grant">
+        <Field label={tr('m32ffaff5930e')}>
           <select required value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
-            <option value="">Choose agent</option>
+            <option value="">{tr('mf7c0bf69c3cf')}</option>
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
           </select>
         </Field>
-        <button>Save custom connection</button>
+        <button>{tr('mb03728551949')}</button>
       </form>
-      <Field label="Connection test input">
+      <Field label={tr('mf44e72899927')}>
         <textarea value={input()} onInput={(e) => setInput(e.currentTarget.value)} />
       </Field>
       <For each={data()?.connections}>
@@ -473,7 +492,8 @@ export function Connections() {
                 }
               }}
             >
-              Invoke {c.name}
+              {tr('m90092e5fb861')}
+              {c.name}
             </button>
             <button
               onClick={async () => {
@@ -481,7 +501,9 @@ export function Connections() {
                 await refetch();
               }}
             >
-              {c.enabled ? 'Disable' : 'Enable'} connection {c.name}
+              {c.enabled ? 'Disable' : 'Enable'}
+              {tr('mb38d9d168c3a')}
+              {c.name}
             </button>
             <button
               onClick={async () => {
@@ -489,7 +511,8 @@ export function Connections() {
                 await refetch();
               }}
             >
-              Delete connection {c.name}
+              {tr('me960651babb1')}
+              {c.name}
             </button>
           </article>
         )}
@@ -508,10 +531,10 @@ export function Terminal() {
   onCleanup(() => clearInterval(timer));
   return (
     <section class="panel-scroll">
-      <h2>Owner terminal</h2>
+      <h2>{tr('m2f30ea7e95b7')}</h2>
       <p>{data()?.notice}</p>
       <details>
-        <summary>Terminal audit log</summary>
+        <summary>{tr('me62db693833b')}</summary>
         <For each={data()?.audit}>
           {(e) => (
             <p>
@@ -525,7 +548,7 @@ export function Terminal() {
           ? 'Enabled · ' + data()?.mode
           : 'OFF by default. Host must set AGENTDESK_TERMINAL=1; safe mode always blocks execution.'}
       </p>
-      <button onClick={() => void refetch()}>Refresh terminal status</button>
+      <button onClick={() => void refetch()}>{tr('me42a7c3277e0')}</button>
       <form
         class="form-stack"
         onSubmit={async (e) => {
@@ -534,7 +557,7 @@ export function Terminal() {
           if (argv && (await act('terminal.run', { command: exe(), args: argv }))) await refetch();
         }}
       >
-        <Field label="Terminal executable">
+        <Field label={tr('m185eccded2df')}>
           <input
             disabled={!data()?.enabled}
             required
@@ -542,17 +565,17 @@ export function Terminal() {
             onInput={(e) => setExe(e.currentTarget.value)}
           />
         </Field>
-        <Field label="Terminal arguments JSON">
+        <Field label={tr('m8792a9c2595a')}>
           <textarea
             disabled={!data()?.enabled}
             value={args()}
             onInput={(e) => setArgs(e.currentTarget.value)}
           />
         </Field>
-        <button disabled={!data()?.enabled}>Run terminal command</button>
+        <button disabled={!data()?.enabled}>{tr('mdd6f794e02b0')}</button>
       </form>
       <details>
-        <summary>Host command allow-list</summary>
+        <summary>{tr('ma54fb87df6ca')}</summary>
         <pre class="mail-plain">{JSON.stringify(data()?.allowlist || [], null, 2)}</pre>
       </details>
       <For each={data()?.jobs}>
@@ -568,7 +591,8 @@ export function Terminal() {
                 await refetch();
               }}
             >
-              Kill {j.id}
+              {tr('mee72959b9b18')}
+              {j.id}
             </button>
             <pre class="mail-plain">{j.output}</pre>
           </article>
@@ -604,10 +628,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
             : 'Notification rules'}
       </h2>
       <Show when={props.section === 'shortcuts'}>
-        <p>
-          Click a field and press a modifier/key combination. Conflicts and reserved browser/editor
-          keys are refused. Applies in this open application, not other OS apps.
-        </p>
+        <p>{tr('md88963bed605')}</p>
         <For each={[...shortcutActions]}>
           {(action) => (
             <Field label={'Shortcut ' + action}>
@@ -628,17 +649,17 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
           )}
         </For>
         <button onClick={() => void save({ shortcuts: draft().shortcuts || defaultShortcuts })}>
-          Save shortcuts
+          {tr('m7b2f1c8551ae')}
         </button>
       </Show>
       <Show when={props.section === 'tabs'}>
-        <Field label="Saved tab name">
+        <Field label={tr('m48efbb01dda5')}>
           <input value={tabName()} onInput={(e) => setTabName(e.currentTarget.value)} />
         </Field>
-        <Field label="Saved tab query">
+        <Field label={tr('mec14e1c7c606')}>
           <input value={tabQuery()} onInput={(e) => setTabQuery(e.currentTarget.value)} />
         </Field>
-        <Field label="Saved tab filter">
+        <Field label={tr('md90479f4942e')}>
           <select value={filter()} onChange={(e) => setFilter(e.currentTarget.value)}>
             <For each={['All chats', 'Unread', 'Working', 'Hidden', 'Agents', 'Channels']}>
               {(f) => <option>{f}</option>}
@@ -656,7 +677,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
             })
           }
         >
-          Save sidebar tab
+          {tr('m9d0e8a0fe33d')}
         </button>
         <For each={draft().tabs}>
           {(t, i) => (
@@ -667,14 +688,15 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
                   void save({ tabs: draft().tabs.filter((_: any, n: number) => n !== i()) })
                 }
               >
-                Remove tab {t.name}
+                {tr('ma279883b8071')}
+                {t.name}
               </button>
             </div>
           )}
         </For>
       </Show>
       <Show when={props.section === 'notifications'}>
-        <Field label="Quiet hours start (local hour)">
+        <Field label={tr('m44469d896e05')}>
           <input
             type="number"
             min="0"
@@ -688,7 +710,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
             }
           />
         </Field>
-        <Field label="Quiet hours end (local hour)">
+        <Field label={tr('m437f79cdc653')}>
           <input
             type="number"
             min="0"
@@ -702,22 +724,22 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
             }
           />
         </Field>
-        <Field label="Notification agent">
+        <Field label={tr('m9990471562b7')}>
           <select value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
-            <option value="">All agents</option>
+            <option value="">{tr('m54c32d3e2cfa')}</option>
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
           </select>
         </Field>
-        <Field label="Notification channel">
+        <Field label={tr('mddc6ce29f43f')}>
           <select value={channel()} onChange={(e) => setChannel(e.currentTarget.value)}>
-            <option value="">All conversations</option>
+            <option value="">{tr('mecf200f4c2e5')}</option>
             <For each={snapshot()?.channels}>{(c) => <option value={c.id}>{c.name}</option>}</For>
           </select>
         </Field>
-        <Field label="Notification event">
+        <Field label={tr('m2cc06f80f5ee')}>
           <select value={event()} onChange={(e) => setEvent(e.currentTarget.value)}>
-            <option value="complete">Complete</option>
-            <option value="error">Error</option>
+            <option value="complete">{tr('m143b270a3260')}</option>
+            <option value="error">{tr('m54a0e8c17ebb')}</option>
           </select>
         </Field>
         <label>
@@ -726,7 +748,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
             checked={enabled()}
             onChange={(e) => setEnabled(e.currentTarget.checked)}
           />
-          Allow selected event
+          {tr('m7a03f3f66458')}
         </label>
         <button
           onClick={() =>
@@ -747,7 +769,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
             })
           }
         >
-          Add notification rule
+          {tr('md011b2410f39')}
         </button>
         <For each={draft().notifications?.rules}>
           {(r, i) => (
@@ -765,7 +787,8 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
                   })
                 }
               >
-                Remove notification rule {i() + 1}
+                {tr('m789015c2d8ce')}
+                {i() + 1}
               </button>
             </p>
           )}
@@ -782,7 +805,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
             })
           }
         >
-          Save notification rules
+          {tr('m7d426c952309')}
         </button>
       </Show>
     </section>
@@ -792,16 +815,16 @@ export function Sessions() {
   const [data, { refetch }] = createResource(() => authRequest('sessions'));
   return (
     <section>
-      <h2>Your devices and sessions</h2>
-      <button onClick={() => void refetch()}>Refresh sessions</button>
+      <h2>{tr('m4a33a1792d82')}</h2>
+      <button onClick={() => void refetch()}>{tr('m8bbcdf8b054d')}</button>
       <For each={data()?.sessions}>
         {(s) => (
           <article class="setting-row">
             <span>
               {s.device}
               <small>
-                {s.current ? 'Current session' : 'Other session'} · expires{' '}
-                {new Date(s.expiresAt).toLocaleString()}
+                {s.current ? 'Current session' : 'Other session'}
+                {tr('m1de5fe01e955')} {new Date(s.expiresAt).toLocaleString()}
               </small>
             </span>
             <button
@@ -811,7 +834,8 @@ export function Sessions() {
                 else await refetch();
               }}
             >
-              Revoke session {s.current ? 'current' : s.id.slice(0, 8)}
+              {tr('m8130308bb5fd')}
+              {s.current ? 'current' : s.id.slice(0, 8)}
             </button>
           </article>
         )}
@@ -823,7 +847,7 @@ export function Sessions() {
           location.reload();
         }}
       >
-        Sign out everywhere
+        {tr('maf180fca9025')}
       </button>
     </section>
   );
@@ -845,14 +869,11 @@ export function BrowserProfiles(props: { agentId?: string }) {
   };
   return (
     <section class="form-stack">
-      <h2>Encrypted browser profiles</h2>
-      <p>
-        Explicit snapshots of cookies and origin storage, encrypted on this host. No imported host
-        browser profiles. Save only trusted session data; a saved profile is a credential.
-      </p>
-      <Field label="Browser profile agent">
+      <h2>{tr('m445afa31bffb')}</h2>
+      <p>{tr('m096fb412ccae')}</p>
+      <Field label={tr('m62319ddc566f')}>
         <select value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
-          <option value="">Choose agent</option>
+          <option value="">{tr('mf7c0bf69c3cf')}</option>
           <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
         </select>
       </Field>
@@ -860,7 +881,8 @@ export function BrowserProfiles(props: { agentId?: string }) {
       <For each={['status', 'save', 'restore', 'delete']}>
         {(action) => (
           <button disabled={!agent()} onClick={() => void run(action)}>
-            {action} browser profile
+            {action}
+            {tr('m346ff7f08aca')}
           </button>
         )}
       </For>
@@ -871,20 +893,17 @@ export function ClearHistory(props: { agentId: string }) {
   const [open, setOpen] = createSignal(false);
   return (
     <>
-      <button onClick={() => setOpen(true)}>Delete history</button>
+      <button onClick={() => setOpen(true)}>{tr('m576ab1b2e621')}</button>
       <Show when={open()}>
-        <Modal title="Tombstone agent history" onClose={() => setOpen(false)}>
-          <p>
-            This replaces messages in this agent's main chat and threads with deletion tombstones.
-            Shared channel history is not cleared. Stop queued/running work first.
-          </p>
+        <Modal title={tr('mb379c290fa54')} onClose={() => setOpen(false)}>
+          <p>{tr('m81db0e92ce5c')}</p>
           <button
             onClick={async () => {
               if (await act('agent.clearHistory', { id: props.agentId, confirm: true }))
                 setOpen(false);
             }}
           >
-            Confirm history tombstones
+            {tr('mb4a865bb21b4')}
           </button>
         </Modal>
       </Show>
@@ -900,7 +919,7 @@ export function DesktopControls() {
   return (
     <Show when={api()}>
       <section>
-        <h3>Desktop shell</h3>
+        <h3>{tr('m5bdac861e3b3')}</h3>
         <label>
           <input
             type="checkbox"
@@ -913,10 +932,10 @@ export function DesktopControls() {
               }
             }}
           />
-          Open workspace at system login
+          {tr('ma9ed2695f9a2')}
         </label>
         <button onClick={() => void api().notify('AgentDesk', 'Native desktop notification test')}>
-          Test native notification
+          {tr('mbc01a795c31b')}
         </button>
       </section>
     </Show>

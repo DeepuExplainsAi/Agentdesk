@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createSignal, For } from 'solid-js';
 import { snapshot, act } from '../api';
 import { Modal } from './UI';
@@ -13,7 +14,7 @@ export function Organization(props: { onClose: () => void }) {
     await act('item.reorder', { kind, ids: rows.map((r) => r.id) });
   };
   return (
-    <Modal title="Folders and order" onClose={props.onClose}>
+    <Modal title={tr('m7d62949b9316')} onClose={props.onClose}>
       <form
         onSubmit={async (e) => {
           e.preventDefault();
@@ -21,7 +22,7 @@ export function Organization(props: { onClose: () => void }) {
         }}
       >
         <label>
-          Folder name
+          {tr('m14d34edf50ef')}
           <input
             required
             maxlength="80"
@@ -29,14 +30,15 @@ export function Organization(props: { onClose: () => void }) {
             onInput={(e) => setName(e.currentTarget.value)}
           />
         </label>
-        <button class="primary">Create folder</button>
+        <button class="primary">{tr('m82b9e1ef0b40')}</button>
       </form>
       <For each={snapshot()?.folders}>
         {(folder) => (
           <div class="setting-row">
             <strong>{folder.name}</strong>
             <button class="subtle" onClick={() => void act('folder.delete', { id: folder.id })}>
-              Delete {folder.name}
+              {tr('me2d0a54968ea')}
+              {folder.name}
             </button>
           </div>
         )}
@@ -45,7 +47,7 @@ export function Organization(props: { onClose: () => void }) {
         {(kind) => (
           <section>
             <h3>{kind}</h3>
-            <p>Drag to reorder, or use Move up/down. Folder changes save immediately.</p>
+            <p>{tr('m95a54f6a580a')}</p>
             <For
               each={[...(snapshot()?.[kind] || [])].sort(
                 (a, b) => (a.order ?? a.createdAt) - (b.order ?? b.createdAt),
@@ -78,14 +80,15 @@ export function Organization(props: { onClose: () => void }) {
                 >
                   <strong>{row.name}</strong>
                   <label>
-                    Folder for {row.name}
+                    {tr('m59f079cca1d6')}
+                    {row.name}
                     <select
                       value={row.folder || ''}
                       onChange={(e) =>
                         void act('item.move', { kind, id: row.id, folder: e.currentTarget.value })
                       }
                     >
-                      <option value="">Not in a folder</option>
+                      <option value="">{tr('m4c7c48eae8fc')}</option>
                       <For each={snapshot()?.folders}>
                         {(f) => <option value={f.id}>{f.name}</option>}
                       </For>
@@ -97,14 +100,18 @@ export function Organization(props: { onClose: () => void }) {
                       disabled={index() === 0}
                       onClick={() => void reorder(kind, index(), -1)}
                     >
-                      Move {row.name} up
+                      {tr('m6ecc3df6bffd')}
+                      {row.name}
+                      {tr('m75a288c0d689')}
                     </button>
                     <button
                       class="subtle"
                       disabled={index() === (snapshot()?.[kind].length || 0) - 1}
                       onClick={() => void reorder(kind, index(), 1)}
                     >
-                      Move {row.name} down
+                      {tr('m6ecc3df6bffd')}
+                      {row.name}
+                      {tr('m908aec4512d8')}
                     </button>
                   </div>
                 </div>

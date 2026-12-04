@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { Connections } from './WebFeatures';
 import { LocalCatalog } from './LocalData';
 import { createSignal, For, Show } from 'solid-js';
@@ -27,15 +28,15 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
     );
   return (
     <div class="page-content marketplace-page">
-      <button onClick={() => setCatalogOpen(true)}>Versioned local catalog</button>
+      <button onClick={() => setCatalogOpen(true)}>{tr('m9c9ea20db4b0')}</button>
       <Show when={catalogOpen()}>
-        <Modal title="Versioned local catalog" onClose={() => setCatalogOpen(false)} wide>
+        <Modal title={tr('m9c9ea20db4b0')} onClose={() => setCatalogOpen(false)} wide>
           <LocalCatalog />
         </Modal>
       </Show>
       <div class="page-heading">
         <div>
-          <div class="eyebrow">A LITTLE HELP GOES A LONG WAY</div>
+          <div class="eyebrow">{tr('m52e605838159')}</div>
           <h1>{tab()}</h1>
           <p>
             {tab() === 'Apps'
@@ -43,11 +44,11 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
               : 'Thoughtful teammates. Useful skills. More ways to make it happen.'}
           </p>
         </div>
-        <Badge>ORIGINAL LOCAL COLLECTION</Badge>
+        <Badge>{tr('mb23e05d1dc6a')}</Badge>
       </div>
       <div class="marketplace-toolbar">
         <div class="marketplace-tabs">
-          <h2>Marketplace</h2>
+          <h2>{tr('mc608981d8d68')}</h2>
           <For each={['Apps', 'Agents', 'Skills']}>
             {(t) => (
               <button
@@ -73,14 +74,14 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
             )}
           </For>
           <div class="marketplace-your-apps">
-            <h3>Your apps</h3>
-            <small>Local configurations · explicit agent grants</small>
+            <h3>{tr('m13b17cc7974b')}</h3>
+            <small>{tr('m1f0a37194627')}</small>
           </div>
         </div>
         <label class="page-search">
           <Icon name="search" size="var(--size-14px)" />
           <input
-            placeholder="Search"
+            placeholder={tr('m49c266baaaa7')}
             value={query()}
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
@@ -94,7 +95,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
             }}
           >
             <Icon name="plus" size="var(--size-14px)" />
-            Add custom
+            {tr('m376b7b536bdd')}
           </button>
         </Show>
       </div>
@@ -111,11 +112,14 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                     <span class="art-dot" />
                   </div>
                   <div class="featured-content">
-                    <span class="featured-category">{t.category} · FEATURED</span>
+                    <span class="featured-category">
+                      {t.category}
+                      {tr('m823b601cce6a')}
+                    </span>
                     <h2>{t.name}</h2>
                     <p>{t.title}</p>
                     <span>
-                      Meet your teammate
+                      {tr('mc3f37fb6e9b5')}
                       <Icon name="arrow" size="var(--size-13px)" />
                     </span>
                   </div>
@@ -125,7 +129,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
           </div>
         </Show>
         <div class="section-heading space">
-          <h2>A good fit for the way you work</h2>
+          <h2>{tr('ma43854426b36')}</h2>
           <div class="segment">
             <For each={['All', 'Research', 'Productivity', 'Writing', 'Coding', 'Creative']}>
               {(v) => (
@@ -145,7 +149,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                   <span>
                     <strong>
                       {t.name}
-                      <Badge>LOCAL</Badge>
+                      <Badge>{tr('m646c19373ac9')}</Badge>
                     </strong>
                     <small>{t.description}</small>
                   </span>
@@ -175,7 +179,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
         <Show when={!templates().length}>
           <Empty
             icon="search"
-            title="No teammates match"
+            title={tr('m6cd304355391')}
             description="Try a different search or category."
           />
         </Show>
@@ -183,8 +187,8 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
       <Show when={tab() === 'Skills'}>
         <div class="market-skills-intro">
           <Icon name="sparkles" size="var(--size-24px)" />
-          <h2>A little know-how. A lot more capable.</h2>
-          <p>Original, reusable instructions. Add a skill to a teammate and make it their own.</p>
+          <h2>{tr('mf36e09d0defc')}</h2>
+          <p>{tr('m0c013f0e5387')}</p>
         </div>
         <div class="skill-grid">
           <For
@@ -198,12 +202,12 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                   <span class="list-icon">
                     <Icon name="file" size="var(--size-19px)" />
                   </span>
-                  <Badge>ORIGINAL · LOCAL</Badge>
+                  <Badge>{tr('m3ce780d2e681')}</Badge>
                 </header>
                 <h3>{s.name}</h3>
                 <p>{s.description}</p>
                 <footer>
-                  <span>AgentDesk collection</span>
+                  <span>{tr('m70efd50878e9')}</span>
                   <button
                     onClick={() => {
                       if (!snapshot()?.agents.length) {
@@ -214,7 +218,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                       setSkill(s.id);
                     }}
                   >
-                    Add to agents
+                    {tr('m04f15f0fd1ff')}
                     <Icon name="plus" size="var(--size-12px)" />
                   </button>
                 </footer>
@@ -228,7 +232,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
       </Show>
       <Show when={skill()}>
         <Modal
-          title="A little more capable"
+          title={tr('m95c39c8b3a1f')}
           description="Choose a teammate for this skill. You can edit its instructions in the Library."
           onClose={() => setSkill('')}
         >
@@ -241,17 +245,17 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
               }
             }}
           >
-            <Field label="Teammate">
+            <Field label={tr('mab52c2138881')}>
               <select value={target()} onChange={(e) => setTarget(e.currentTarget.value)}>
                 <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
               </select>
             </Field>
             <footer class="modal-footer">
               <button class="subtle" type="button" onClick={() => setSkill('')}>
-                Cancel
+                {tr('m19766ed6ccb2')}
               </button>
               <button class="primary">
-                Add skill
+                {tr('mbc4db5d33761')}
                 <Icon name="plus" size="var(--size-14px)" />
               </button>
             </footer>
@@ -268,15 +272,14 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                 <p>{t().description}</p>
                 <div class="notice">
                   <Icon name="shield" size="var(--size-15px)" />
-                  Installs locally with the offline demo provider. No files or memories from other
-                  workspaces are included.
+                  {tr('mec252ec0f541')}
                 </div>
-                <h3>How this teammate thinks</h3>
+                <h3>{tr('m5eaedca5afe8')}</h3>
                 <p class="template-instructions">{t().instructions}</p>
               </div>
               <footer class="modal-footer">
                 <button class="subtle" onClick={() => setDetail('')}>
-                  Back to browsing
+                  {tr('m9edf76d8ee03')}
                 </button>
                 <button
                   class="primary"

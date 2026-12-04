@@ -10,6 +10,10 @@ import { uid } from './core';
 import type { Agent, Delivery, Message } from '../shared/types';
 export class Runtime {
   active = new Map<string, { abort: AbortController; agentId: string }>();
+  readonly maxActive = Math.max(
+    1,
+    Math.min(64, Number(process.env.AGENTDESK_MAX_ACTIVE_DELIVERIES) || 4),
+  );
   closed = false;
   scheduled = false;
   constructor(readonly core: Core) {
@@ -39,7 +43,7 @@ export class Runtime {
   async drain() {
     if (this.closed) return;
     for (const d of this.core.snapshot().deliveries) {
-      if (this.active.size >= 4) break;
+      if (this.active.size >= this.maxActive) break;
       if (d.status !== 'queued' || this.active.has(d.conversationId)) continue;
       const agent = this.core.store.get<Agent>('agents', d.agentId);
       if (!agent) {

@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createSignal, Show } from 'solid-js';
 import { act, notify } from '../api';
 import Icon from './Icon';
@@ -7,15 +8,18 @@ export default function WorkspaceData() {
   return (
     <>
       {' '}
-      <h3 class="settings-section-label space">Your data</h3>
+      <h3 class="settings-section-label space">{tr('mee5ef73aae18')}</h3>
       <div class="setting-row">
         <span>
-          <strong>Database storage</strong>
-          <small>SQLite including its WAL/SHM. Not total host disk usage.</small>
+          <strong>{tr('m7a33337a4674')}</strong>
+          <small>{tr('m00bd06e31fe2')}</small>
           <Show when={storage()}>
             <small>
-              {storage().databaseBytes.toLocaleString()} bytes · {storage().agents} agents ·{' '}
-              {storage().messages} messages
+              {storage().databaseBytes.toLocaleString()}
+              {tr('m9ec239356ce9')}
+              {storage().agents}
+              {tr('m6f04ba2db083')} {storage().messages}
+              {tr('mf5cccfb73751')}
             </small>
           </Show>
         </span>
@@ -26,16 +30,14 @@ export default function WorkspaceData() {
             if (result) setStorage(result);
           }}
         >
-          Calculate database storage
+          {tr('mab03fe533749')}
         </button>
       </div>
       <div class="settings-group">
         <div class="setting-row">
           <span>
-            <strong>Export workspace</strong>
-            <small>
-              Conversations, agents, skills, and routines. No vault or provider secrets.
-            </small>
+            <strong>{tr('mae296513e073')}</strong>
+            <small>{tr('m1a4441eafb63')}</small>
           </span>
           <button
             class="subtle small"
@@ -45,23 +47,20 @@ export default function WorkspaceData() {
             }}
           >
             <Icon name="download" size="var(--size-12px)" />
-            Export JSON
+            {tr('mff25653ee9e4')}
           </button>
         </div>
         <div class="setting-row">
           <span>
-            <strong>Restore backup</strong>
-            <small>
-              Empty workspace only. Auth and secrets are not imported. Running work restores
-              stopped.
-            </small>
+            <strong>{tr('m6da1c554212c')}</strong>
+            <small>{tr('m99f4b84d8e76')}</small>
           </span>
           <label class="subtle small">
-            Import backup
+            {tr('ma4c8f47c4d57')}
             <input
               type="file"
               accept="application/json,.json"
-              aria-label="Import workspace backup"
+              aria-label={tr('m2f1fd18583cb')}
               onChange={async (e) => {
                 const field = e.currentTarget;
                 const file = field.files?.[0];
@@ -85,8 +84,7 @@ export default function WorkspaceData() {
         </div>
         <div class="notice">
           <Icon name="shield" size="var(--size-16px)" />
-          Your data lives in a private folder on the host running AgentDesk. Back up this folder to
-          preserve encrypted secrets.
+          {tr('mdb72e8f69a8d')}
         </div>
       </div>
     </>

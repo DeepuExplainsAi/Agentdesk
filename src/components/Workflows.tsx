@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { WorkflowTriggerSettings } from './Integrations';
 import { createSignal, createEffect, on, onCleanup, For, Show } from 'solid-js';
 import type { Graph, Workflow, WorkflowNode, WorkflowRun } from '../../shared/types';
@@ -435,7 +436,7 @@ export default function Workflows() {
             <Icon name="workflow" size="var(--size-18px)" />
           </span>
           <select
-            aria-label="Open workflow"
+            aria-label={tr('m8d5f02899560')}
             value={workflow()?.id || ''}
             onChange={async (e) => {
               const next = e.currentTarget.value;
@@ -446,7 +447,7 @@ export default function Workflows() {
             }}
           >
             <Show when={!workflow()}>
-              <option value="">Your workflows</option>
+              <option value="">{tr('m1d7e20185b75')}</option>
             </Show>
             <For each={[...new Set(snapshot()?.workflows.map((w) => w.folder || '') || [])]}>
               {(folder) => (
@@ -460,7 +461,7 @@ export default function Workflows() {
           </select>
           <Show when={workflow()}>
             <button class="subtle small" onClick={() => setTriggersOpen(true)}>
-              Triggers
+              {tr('me62f2148a64d')}
             </button>
           </Show>
           <Show when={triggersOpen() && workflow()}>
@@ -469,7 +470,7 @@ export default function Workflows() {
           <Show when={workflow()}>
             <input
               class="workflow-name"
-              aria-label="Workflow name"
+              aria-label={tr('m43d40c5c912a')}
               value={name()}
               onInput={(e) => {
                 setName(e.currentTarget.value);
@@ -482,19 +483,19 @@ export default function Workflows() {
           </Show>
         </div>
         <div>
-          <IconButton icon="plus" label="New workflow" onClick={() => setNewDialog(true)} />
+          <IconButton icon="plus" label={tr('m750c4da495f2')} onClick={() => setNewDialog(true)} />
           <IconButton
             icon="download"
-            label="Export workflow"
+            label={tr('m5342fe86a5c4')}
             disabled={!workflow()}
             onClick={() =>
               downloadJSON(name() + '.json', { version: 1, name: name(), graph: graph() })
             }
           />
-          <IconButton icon="folder" label="Import workflow" onClick={() => file.click()} />
+          <IconButton icon="folder" label={tr('m185772fdfdfd')} onClick={() => file.click()} />
           <IconButton
             icon="clock"
-            label="Version history"
+            label={tr('ma6df11e706c5')}
             disabled={!workflow()}
             onClick={async () =>
               setVersions(await act('workflow.versions', { id: workflow()!.id }))
@@ -502,7 +503,8 @@ export default function Workflows() {
           />
           <button class="subtle small" onClick={() => setShowRuns(!showRuns())}>
             <Icon name="usage" size="var(--size-12px)" />
-            Runs {runs().length}
+            {tr('m848f54e89660')}
+            {runs().length}
           </button>
           <Show
             when={isRunning()}
@@ -522,13 +524,13 @@ export default function Workflows() {
                 }}
               >
                 <Icon name="play" size="var(--size-13px)" />
-                Run workflow
+                {tr('m89bbf828d17d')}
               </button>
             }
           >
             <button class="subtle" onClick={() => void act('workflow.stop', { id: run()!.id })}>
               <Icon name="stop" size="var(--size-12px)" />
-              Stop run
+              {tr('mb7ec68a21ea3')}
             </button>
           </Show>
         </div>
@@ -548,7 +550,7 @@ export default function Workflows() {
               }
             }}
           >
-            Reload saved version
+            {tr('m3c845b491776')}
           </button>
         </div>
       </Show>
@@ -569,7 +571,7 @@ export default function Workflows() {
             when={workflow()}
             fallback={
               <div class="workflow-template-chooser">
-                <h1>Start from a template</h1>
+                <h1>{tr('m8e9184c3b766')}</h1>
                 <div class="workflow-template-grid">
                   <For
                     each={[
@@ -731,30 +733,33 @@ export default function Workflows() {
                   </For>
                 </div>
                 <button class="subtle" onClick={() => void create('My first workflow')}>
-                  Create a workflow
+                  {tr('mc6f1f74e0528')}
                 </button>
                 <button class="text-button" onClick={() => file.click()}>
-                  Import workflow JSON
+                  {tr('mb16dc796bc1a')}
                 </button>
               </div>
             }
           >
             <div class="canvas-title">
-              <span>WORKFLOW CANVAS</span>
-              <Badge>{graph().nodes.length} steps</Badge>
+              <span>{tr('m5079c1637426')}</span>
+              <Badge>
+                {graph().nodes.length}
+                {tr('mb7595e2a8639')}
+              </Badge>
             </div>
             <Show when={!graph().nodes.length}>
               <div class="canvas-empty">
                 <Icon name="workflow" size="var(--size-33px)" />
-                <h2>Every good flow starts somewhere.</h2>
-                <p>Add a node, connect a few steps, and make it yours.</p>
+                <h2>{tr('me625ece6741c')}</h2>
+                <p>{tr('m731748671c83')}</p>
                 <div>
                   <button class="primary" onClick={() => setAdd(true)}>
                     <Icon name="plus" size="var(--size-14px)" />
-                    Add your first node
+                    {tr('mc39cfd63dab6')}
                   </button>
                   <button class="subtle" onClick={template}>
-                    Use a starter flow
+                    {tr('mdfb19de5bd8e')}
                     <Icon name="sparkles" size="var(--size-14px)" />
                   </button>
                 </div>
@@ -802,7 +807,7 @@ export default function Workflows() {
                         marker-end="url(#arrowhead)"
                         role="button"
                         tabindex="0"
-                        aria-label="Remove connection"
+                        aria-label={tr('me9e9e26c6c2f')}
                         onClick={() =>
                           mutate((g) => (g.edges = g.edges.filter((e) => e.id !== edge.id)))
                         }
@@ -872,7 +877,7 @@ export default function Workflows() {
                           <Icon name={kind.icon} size="var(--size-15px)" />
                         </span>
                         <input
-                          aria-label="Step name"
+                          aria-label={tr('m0ab40b88399b')}
                           disabled={node.locked}
                           value={node.name}
                           maxlength={80}
@@ -914,14 +919,14 @@ export default function Workflows() {
                         />
                         <Show when={['agent', 'model'].includes(node.kind)}>
                           <select
-                            aria-label="Step agent"
+                            aria-label={tr('m8c02a4be8977')}
                             disabled={node.locked}
                             value={node.agentId || ''}
                             onChange={(e) =>
                               updateNode(node.id, { agentId: e.currentTarget.value })
                             }
                           >
-                            <option value="">Choose a teammate</option>
+                            <option value="">{tr('m7c42b83a993e')}</option>
                             <For each={snapshot()?.agents}>
                               {(a) => (
                                 <option value={a.id}>
@@ -934,7 +939,7 @@ export default function Workflows() {
                         </Show>
                         <Show when={['loop', 'group'].includes(node.kind)}>
                           <label>
-                            Body graph JSON
+                            {tr('mb700d4bdf751')}
                             <textarea
                               aria-label={`${node.name} body graph`}
                               value={JSON.stringify(node.body, null, 2)}
@@ -949,7 +954,7 @@ export default function Workflows() {
                           </label>
                           <Show when={node.kind === 'loop'}>
                             <label>
-                              Iterations
+                              {tr('m4740b5737153')}
                               <input
                                 type="number"
                                 min="1"
@@ -964,19 +969,19 @@ export default function Workflows() {
                         </Show>
                         <Show when={node.kind === 'condition'}>
                           <input
-                            aria-label="Condition check"
+                            aria-label={tr('mc1ab4306c347')}
                             value={node.check || ''}
                             disabled={node.locked}
-                            placeholder="contains: approved"
+                            placeholder={tr('mb55889925aa4')}
                             onInput={(e) => updateNode(node.id, { check: e.currentTarget.value })}
                           />
                           <div class="condition-branches">
                             <span>
-                              Yes
+                              {tr('m85a39ab345d6')}
                               <Icon name="check" size="var(--size-11px)" />
                             </span>
                             <span>
-                              No
+                              {tr('m1ea442a134b2')}
                               <Icon name="close" size="var(--size-11px)" />
                             </span>
                           </div>
@@ -986,7 +991,7 @@ export default function Workflows() {
                         <button
                           class="node-port input"
                           aria-label={`${node.name} text input`}
-                          title="Connect a text input"
+                          title={tr('m56c35d96c22c')}
                           onClick={(e) => {
                             e.stopPropagation();
                             connect(node.id);
@@ -997,7 +1002,7 @@ export default function Workflows() {
                         <button
                           class={`node-port output ${source()?.id === node.id ? 'armed' : ''}`}
                           aria-label={`${node.name} text output`}
-                          title="Connect to a text input"
+                          title={tr('m2c7f5a743107')}
                           onClick={(e) => {
                             e.stopPropagation();
                             setSource({ id: node.id });
@@ -1024,7 +1029,7 @@ export default function Workflows() {
                           {status()!.status === 'approval' ? 'Waiting for you' : status()!.status}
                           <Show when={status()!.output}>
                             <details>
-                              <summary>Result</summary>
+                              <summary>{tr('m6e7d50e84f47')}</summary>
                               <p>{status()!.output}</p>
                             </details>
                           </Show>
@@ -1038,28 +1043,38 @@ export default function Workflows() {
             <div class="canvas-tools">
               <IconButton
                 icon="pointer"
-                label="Select tool"
+                label={tr('m885911b98fa7')}
                 active={tool() === 'select'}
                 onClick={() => setTool('select')}
               />
               <IconButton
                 icon="hand"
-                label="Pan tool"
+                label={tr('m50e782ce419e')}
                 active={tool() === 'pan'}
                 onClick={() => setTool('pan')}
               />
               <span />
-              <IconButton icon="undo" label="Undo" disabled={!undo().length} onClick={undoGraph} />
-              <IconButton icon="redo" label="Redo" disabled={!redo().length} onClick={redoGraph} />
+              <IconButton
+                icon="undo"
+                label={tr('ma8283ade3185')}
+                disabled={!undo().length}
+                onClick={undoGraph}
+              />
+              <IconButton
+                icon="redo"
+                label={tr('m74273989b096')}
+                disabled={!redo().length}
+                onClick={redoGraph}
+              />
               <span />
               <button class="add-node-button" onClick={() => setAdd(!add())}>
                 <Icon name="plus" size="var(--size-15px)" />
-                Add node
+                {tr('m1ba44456db5e')}
               </button>
             </div>
             <Show when={add()}>
               <div class="node-add-menu dropdown">
-                <span class="menu-label">A LITTLE SOMETHING FOR YOUR FLOW</span>
+                <span class="menu-label">{tr('m57b9811f97f2')}</span>
                 <For each={kinds}>
                   {(k) => (
                     <button onClick={() => addNode(k.kind)}>
@@ -1079,21 +1094,21 @@ export default function Workflows() {
             <div class="canvas-zoom">
               <IconButton
                 icon="zoomout"
-                label="Zoom out"
+                label={tr('mbc7b631a689b')}
                 onClick={() => setZoom((v) => Math.max(0.25, v - 0.1))}
               />
-              <button title="Reset zoom" onClick={() => setZoom(1)}>
+              <button title={tr('m91a661b24f1b')} onClick={() => setZoom(1)}>
                 {Math.round(zoom() * 100)}%
               </button>
               <IconButton
                 icon="zoomin"
-                label="Zoom in"
+                label={tr('m0e47f09a748f')}
                 onClick={() => setZoom((v) => Math.min(2, v + 0.1))}
               />
               <span />
               <IconButton
                 icon="maximize"
-                label="Fit workflow"
+                label={tr('m807bdc94121e')}
                 onClick={() => {
                   if (!graph().nodes.length) return;
                   const maxX = Math.max(...graph().nodes.map((n) => n.x + 260)),
@@ -1111,8 +1126,8 @@ export default function Workflows() {
             </div>
             <Show when={source()}>
               <div class="connection-hint">
-                <span>Choose a text input to connect.</span>
-                <button onClick={() => setSource(undefined)}>Cancel</button>
+                <span>{tr('m1d64da6ef7e3')}</span>
+                <button onClick={() => setSource(undefined)}>{tr('m19766ed6ccb2')}</button>
               </div>
             </Show>
           </Show>
@@ -1120,15 +1135,15 @@ export default function Workflows() {
         <Show when={showRuns()}>
           <aside class="workflow-runs">
             <header>
-              <h2>Run history</h2>
+              <h2>{tr('maddf321bfa5b')}</h2>
               <IconButton
                 icon="close"
-                label="Close run history"
+                label={tr('mc2b029a211ee')}
                 onClick={() => setShowRuns(false)}
               />
             </header>
             <Show when={!runs().length}>
-              <p class="runs-empty">Run your workflow to see the steps unfold.</p>
+              <p class="runs-empty">{tr('m6b69f6e6e2ed')}</p>
             </Show>
             <For each={runs()}>{(r) => <RunCard run={r} />}</For>
           </aside>
@@ -1139,7 +1154,7 @@ export default function Workflows() {
         type="file"
         accept=".json,application/json"
         hidden
-        aria-label="Import workflow JSON"
+        aria-label={tr('mb16dc796bc1a')}
         onChange={async (e) => {
           const f = e.currentTarget.files?.[0];
           if (!f) return;
@@ -1158,7 +1173,7 @@ export default function Workflows() {
       </Show>
       <Show when={versions()}>
         <Modal
-          title="A little history"
+          title={tr('mce5b9ae0e387')}
           description="Restore a saved canvas. The current graph is saved before it is replaced."
           onClose={() => setVersions(undefined)}
         >
@@ -1175,7 +1190,8 @@ export default function Workflows() {
                           : 'Before a restore'}
                     </strong>
                     <small>
-                      Revision {v.revision} · {new Date(v.createdAt).toLocaleString()}
+                      {tr('m2e516d68f42f')}
+                      {v.revision} · {new Date(v.createdAt).toLocaleString()}
                     </small>
                   </span>
                   <button
@@ -1196,13 +1212,13 @@ export default function Workflows() {
                       } catch {}
                     }}
                   >
-                    Restore
+                    {tr('ma76e13b98392')}
                   </button>
                 </div>
               )}
             </For>
             <Show when={!versions()?.length}>
-              <p class="runs-empty">No versions yet. Edit or run this workflow to create one.</p>
+              <p class="runs-empty">{tr('m00f8788e7ab2')}</p>
             </Show>
           </div>
         </Modal>
@@ -1247,7 +1263,7 @@ function RunCard(props: { run: WorkflowRun }) {
               {props.run.graph.nodes.find((n) => n.id === step.nodeId)?.name}
               <small>{step.status}</small>
               <details>
-                <summary>Step input/output</summary>
+                <summary>{tr('m2cdb89fc5b95')}</summary>
                 <p>{step.input || '(No input)'}</p>
                 <p>{step.output || '(No output yet)'}</p>
               </details>
@@ -1262,7 +1278,7 @@ function RunCard(props: { run: WorkflowRun }) {
                       approved: true,
                     })
                   }
-                  aria-label="Approve workflow step"
+                  aria-label={tr('m112a9b4d9787')}
                 >
                   <Icon name="check" size="var(--size-13px)" />
                 </button>
@@ -1274,7 +1290,7 @@ function RunCard(props: { run: WorkflowRun }) {
                       approved: false,
                     })
                   }
-                  aria-label="Reject workflow step"
+                  aria-label={tr('m9dba1d4e5a59')}
                 >
                   <Icon name="close" size="var(--size-13px)" />
                 </button>
@@ -1288,7 +1304,7 @@ function RunCard(props: { run: WorkflowRun }) {
       </Show>
       <Show when={props.run.steps.at(-1)?.output && props.run.status === 'done'}>
         <details>
-          <summary>Final result</summary>
+          <summary>{tr('maead3fa0b5dc')}</summary>
           <p>{props.run.steps.at(-1)?.output}</p>
         </details>
       </Show>
@@ -1299,7 +1315,7 @@ function NewWorkflow(props: { onClose: () => void; onCreate: (name: string) => v
   const [name, setName] = createSignal('');
   return (
     <Modal
-      title="Make a little flow"
+      title={tr('m91f5e78555f4')}
       description="Give this workflow a name. You can change it any time."
       onClose={props.onClose}
     >
@@ -1309,20 +1325,20 @@ function NewWorkflow(props: { onClose: () => void; onCreate: (name: string) => v
           props.onCreate(name());
         }}
       >
-        <Field label="Workflow name">
+        <Field label={tr('m43d40c5c912a')}>
           <input
             required
             maxlength={80}
-            placeholder="e.g. From idea to action"
+            placeholder={tr('m8a6a108218c2')}
             value={name()}
             onInput={(e) => setName(e.currentTarget.value)}
           />
         </Field>
         <footer class="modal-footer">
           <button class="subtle" type="button" onClick={props.onClose}>
-            Cancel
+            {tr('m19766ed6ccb2')}
           </button>
-          <button class="primary">Create workflow</button>
+          <button class="primary">{tr('m3a5350ee003d')}</button>
         </footer>
       </form>
     </Modal>

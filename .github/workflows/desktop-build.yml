@@ -1,5 +1,7 @@
 name: Unsigned desktop installers
 on:
+  pull_request:
+    paths: ['desktop/**', 'server/**', 'shared/**', 'tests/**', 'scripts/**', 'package*.json', '.github/workflows/desktop-build.yml', '.gitattributes']
   workflow_dispatch:
   push:
     tags: ['desktop-v*']
@@ -25,7 +27,7 @@ jobs:
         run: npx playwright install --with-deps chromium
       - if: runner.os != 'Linux'
         run: npx playwright install chromium
-      - run: npm test
+      - run: node --import tsx scripts/desktop-ci.ts test
       - run: npm run build
       - run: npm run desktop:build
       - if: runner.os == 'Linux'
@@ -33,7 +35,7 @@ jobs:
         env:
           AGENTDESK_SAFE_MODE: '1'
           AGENTDESK_ENV_FILE: none
-      - run: npm run desktop:package
+      - run: node --import tsx scripts/desktop-ci.ts desktop:package
       - uses: actions/upload-artifact@v4
         with:
           name: AgentDesk-${{ matrix.os }}-unsigned

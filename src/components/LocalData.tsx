@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createSignal, createResource, For, Show, onCleanup } from 'solid-js';
 import { command, act, snapshot, notify, identity } from '../api';
 import { Field, Modal } from './UI';
@@ -19,25 +20,25 @@ export function Customers() {
   };
   return (
     <div class="page-content depth-page">
-      <h1>Customers</h1>
-      <p>Local customer records only. No payment or external customer synchronization.</p>
+      <h1>{tr('maabe76f1f4ec')}</h1>
+      <p>{tr('m1cc94b3c5f75')}</p>
       <div class="crm-actions">
         <input
-          aria-label="Search customers"
+          aria-label={tr('mc3d89ed9176e')}
           value={query()}
           onInput={(e) => setQuery(e.currentTarget.value)}
         />
-        <button onClick={() => edit()}>New customer</button>
+        <button onClick={() => edit()}>{tr('m403db2b935d8')}</button>
         <button
           onClick={async () => {
             const r = await act('customer.csv');
             if (r) downloadText('customers.csv', r.csv, 'text/csv');
           }}
         >
-          Export customers CSV
+          {tr('m22c272637658')}
         </button>
       </div>
-      <Field label="Import customers CSV">
+      <Field label={tr('ma4d1d9c18ea9')}>
         <input
           type="file"
           accept=".csv"
@@ -58,7 +59,10 @@ export function Customers() {
           }}
         />
       </Field>
-      <p>{rows()?.length || 0} customers</p>
+      <p>
+        {rows()?.length || 0}
+        {tr('m21eb2153dd14')}
+      </p>
       <For each={rows()}>
         {(r) => (
           <article class="setting-row">
@@ -69,14 +73,18 @@ export function Customers() {
               </small>
               <small>{r.notes}</small>
             </span>
-            <button onClick={() => edit(r)}>Edit {r.name}</button>
+            <button onClick={() => edit(r)}>
+              {tr('m464c4ffd019e')}
+              {r.name}
+            </button>
             <button
               onClick={async () => {
                 await act('customer.delete', { id: r.id });
                 await refetch();
               }}
             >
-              Delete {r.name}
+              {tr('me2d0a54968ea')}
+              {r.name}
             </button>
           </article>
         )}
@@ -106,23 +114,23 @@ export function Customers() {
               }
             }}
           >
-            <Field label="Customer name">
+            <Field label={tr('m560fe7530e9c')}>
               <input required value={name()} onInput={(e) => setName(e.currentTarget.value)} />
             </Field>
-            <Field label="Customer email">
+            <Field label={tr('mfb326abd8a99')}>
               <input
                 type="email"
                 value={email()}
                 onInput={(e) => setEmail(e.currentTarget.value)}
               />
             </Field>
-            <Field label="Customer notes">
+            <Field label={tr('m0d40589dc78c')}>
               <textarea value={notes()} onInput={(e) => setNotes(e.currentTarget.value)} />
             </Field>
-            <Field label="Customer tags">
+            <Field label={tr('m27f28182d716')}>
               <input value={tags()} onInput={(e) => setTags(e.currentTarget.value)} />
             </Field>
-            <button>Save customer</button>
+            <button>{tr('md993fbd08571')}</button>
           </form>
         </Modal>
       </Show>
@@ -184,14 +192,11 @@ export function MailPage() {
   };
   return (
     <div class="page-content depth-page">
-      <h1>Email</h1>
-      <p>
-        IMAP / SMTP · local protocol-fixture tested; real servers untested. Plain-text reader only.
-        Secrets encrypted at rest.
-      </p>
-      <button onClick={() => setConfigure(true)}>Mail connection</button>
+      <h1>{tr('m969ccbd3cf63')}</h1>
+      <p>{tr('m01573b1b5aae')}</p>
+      <button onClick={() => setConfigure(true)}>{tr('m77963278016b')}</button>
       <button disabled={!data()?.mailStatus?.[0]?.configured} onClick={() => void run('mail.sync')}>
-        Sync mailbox
+        {tr('m93a8c8e26f2a')}
       </button>
       <button
         onClick={() => {
@@ -202,7 +207,7 @@ export function MailPage() {
           setCompose(true);
         }}
       >
-        Compose email
+        {tr('m6589a9896f9c')}
       </button>
       <nav class="library-nav">
         <For each={data()?.mailFolders}>
@@ -227,7 +232,7 @@ export function MailPage() {
           </button>
         )}
       </For>
-      <h3>Drafts</h3>
+      <h3>{tr('mf592e6a4db3c')}</h3>
       <For each={data()?.mailDrafts?.filter((d: any) => !d.sentAt)}>
         {(d) => (
           <button
@@ -247,9 +252,9 @@ export function MailPage() {
         <article>
           <h2>{selected().subject}</h2>
           <pre class="mail-plain">{selected().raw}</pre>
-          <Field label="Reply suggestion model">
+          <Field label={tr('m5a8718be2e5e')}>
             <select value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
-              <option value="">Choose agent</option>
+              <option value="">{tr('mf7c0bf69c3cf')}</option>
               <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
             </select>
           </Field>
@@ -266,12 +271,12 @@ export function MailPage() {
               }
             }}
           >
-            Suggest reply (never sends)
+            {tr('me62e95baf7f6')}
           </button>
         </article>
       </Show>
       <Show when={configure()}>
-        <Modal title="Mail connection" onClose={() => setConfigure(false)}>
+        <Modal title={tr('m77963278016b')} onClose={() => setConfigure(false)}>
           <form
             class="form-stack"
             onSubmit={async (e) => {
@@ -290,10 +295,10 @@ export function MailPage() {
               }
             }}
           >
-            <Field label="Mail host">
+            <Field label={tr('m07206c7e5424')}>
               <input required value={host()} onInput={(e) => setHost(e.currentTarget.value)} />
             </Field>
-            <Field label="IMAP port">
+            <Field label={tr('m7df335223c7e')}>
               <input
                 type="number"
                 required
@@ -303,7 +308,7 @@ export function MailPage() {
                 onInput={(e) => setImap(+e.currentTarget.value)}
               />
             </Field>
-            <Field label="SMTP port">
+            <Field label={tr('m525308ed2bc4')}>
               <input
                 type="number"
                 required
@@ -313,7 +318,7 @@ export function MailPage() {
                 onInput={(e) => setSmtp(+e.currentTarget.value)}
               />
             </Field>
-            <Field label="Mail username">
+            <Field label={tr('m2f5d5a6481b7')}>
               <input
                 required
                 type="email"
@@ -321,7 +326,7 @@ export function MailPage() {
                 onInput={(e) => setUser(e.currentTarget.value)}
               />
             </Field>
-            <Field label="Mail password">
+            <Field label={tr('m0d3af13e71b1')}>
               <input
                 required
                 type="password"
@@ -335,14 +340,14 @@ export function MailPage() {
                 checked={tls()}
                 onChange={(e) => setTls(e.currentTarget.checked)}
               />{' '}
-              Verified TLS (required except opted-in local fixtures)
+              {tr('mc62d7e905d78')}
             </label>
-            <button>Save encrypted mail connection</button>
+            <button>{tr('m559ec4d2aca3')}</button>
           </form>
         </Modal>
       </Show>
       <Show when={compose()}>
-        <Modal title="Compose email" onClose={() => void closeCompose()}>
+        <Modal title={tr('m6589a9896f9c')} onClose={() => void closeCompose()}>
           <form
             class="form-stack"
             onSubmit={async (e) => {
@@ -357,7 +362,7 @@ export function MailPage() {
               }
             }}
           >
-            <Field label="Email recipient">
+            <Field label={tr('m327b1a37421e')}>
               <input
                 required
                 type="email"
@@ -368,7 +373,7 @@ export function MailPage() {
                 }}
               />
             </Field>
-            <Field label="Email subject">
+            <Field label={tr('m848f0ca2c125')}>
               <input
                 required
                 value={subject()}
@@ -378,7 +383,7 @@ export function MailPage() {
                 }}
               />
             </Field>
-            <Field label="Email body">
+            <Field label={tr('mf69ea3f5d424')}>
               <textarea
                 required
                 value={body()}
@@ -389,10 +394,10 @@ export function MailPage() {
               />
             </Field>
             <button type="button" onClick={() => void closeCompose()}>
-              Save draft
+              {tr('m3de100106dd4')}
             </button>
-            <button disabled={!data()?.mailStatus?.[0]?.configured}>Send email</button>
-            <Field label="Mail template name">
+            <button disabled={!data()?.mailStatus?.[0]?.configured}>{tr('me0622cb6890a')}</button>
+            <Field label={tr('m04a8dafb30ab')}>
               <input value={template()} onInput={(e) => setTemplate(e.currentTarget.value)} />
             </Field>
             <button
@@ -400,7 +405,7 @@ export function MailPage() {
               disabled={!template().trim() || !body().trim()}
               onClick={() => void run('mail.template', { name: template(), text: body() })}
             >
-              Save mail template
+              {tr('m3d9dbd100cdb')}
             </button>
             <For each={data()?.mailTemplates}>
               {(t) => (
@@ -411,7 +416,8 @@ export function MailPage() {
                     changed();
                   }}
                 >
-                  Use {t.name}
+                  {tr('mc36d819e7bc6')}
+                  {t.name}
                 </button>
               )}
             </For>
@@ -425,17 +431,16 @@ export function LocalCatalog() {
   const [rows, { refetch }] = createResource(() => command('catalog.list'));
   return (
     <section>
-      <h2>Versioned local catalog</h2>
-      <p>
-        Catalog integrity is pinned by a bundled SHA-256 file, not an external publisher signature.
-        Updates refuse modified local content.
-      </p>
+      <h2>{tr('m9c9ea20db4b0')}</h2>
+      <p>{tr('m370b6cef8a65')}</p>
       <For each={rows()}>
         {(r: any) => (
           <div class="setting-row">
             <span>
               <strong>
-                {r.name} · v{r.version}
+                {r.name}
+                {tr('m0bb917d86bec')}
+                {r.version}
               </strong>
               <small>{r.installed ? 'Installed v' + r.installed.version : 'Not installed'}</small>
             </span>
@@ -454,7 +459,8 @@ export function LocalCatalog() {
                   await refetch();
                 }}
               >
-                Uninstall {r.name}
+                {tr('mfe199528850a')}
+                {r.name}
               </button>
             </Show>
           </div>

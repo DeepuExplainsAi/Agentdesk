@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createSignal, Show, For, type JSX } from 'solid-js';
 import { identity, authState, authRequest, connect, notify, snapshot, setSnapshot } from '../api';
 import Logo from '../assets/Logo';
@@ -17,7 +18,7 @@ export function AuthGate(props: { children: JSX.Element }) {
               <span class="auth-logo">
                 <Logo />
               </span>
-              <strong>AgentDesk</strong>
+              <strong>{tr('m5b6a58f5aedb')}</strong>
             </div>
             <h2>
               {authState().setupRequired
@@ -26,7 +27,7 @@ export function AuthGate(props: { children: JSX.Element }) {
                   ? 'Accept invitation'
                   : 'Sign in to AgentDesk'}
             </h2>
-            <p>Private workspace · Email and password</p>
+            <p>{tr('m8c58ef470309')}</p>
             <form
               onSubmit={async (e) => {
                 e.preventDefault();
@@ -47,7 +48,7 @@ export function AuthGate(props: { children: JSX.Element }) {
               }}
             >
               <label>
-                Email
+                {tr('m969ccbd3cf63')}
                 <input
                   type="email"
                   autocomplete="username"
@@ -58,7 +59,7 @@ export function AuthGate(props: { children: JSX.Element }) {
                 />
               </label>
               <label>
-                Password
+                {tr('me7cf3ef4f17c')}
                 <input
                   type="password"
                   autocomplete={authState().setupRequired ? 'new-password' : 'current-password'}
@@ -69,7 +70,7 @@ export function AuthGate(props: { children: JSX.Element }) {
                   onInput={(e) => setPassword(e.currentTarget.value)}
                 />
               </label>
-              <p>At least 12 characters. No default password.</p>
+              <p>{tr('mff9b673fca13')}</p>
               <Show when={error()}>
                 <p role="alert">{error()}</p>
               </Show>
@@ -96,7 +97,7 @@ export function AccountSettings() {
     [password, setPassword] = createSignal('');
   return (
     <section class="settings-group">
-      <h3>Account</h3>
+      <h3>{tr('m7e1b0d5641f2')}</h3>
       <p>
         {identity()?.email} · {identity()?.role}
       </p>
@@ -114,7 +115,7 @@ export function AccountSettings() {
         }}
       >
         <label>
-          Current password
+          {tr('m72ed2bd767ce')}
           <input
             type="password"
             autocomplete="current-password"
@@ -124,7 +125,7 @@ export function AccountSettings() {
           />
         </label>
         <label>
-          New password
+          {tr('m3dd9df4441fb')}
           <input
             type="password"
             autocomplete="new-password"
@@ -135,7 +136,7 @@ export function AccountSettings() {
             onInput={(e) => setPassword(e.currentTarget.value)}
           />
         </label>
-        <button class="subtle">Change password</button>
+        <button class="subtle">{tr('m3f9c991f63a9')}</button>
       </form>
       <button
         class="subtle"
@@ -145,7 +146,7 @@ export function AccountSettings() {
           await connect();
         }}
       >
-        Sign out
+        {tr('m48f0d3d397d4')}
       </button>
     </section>
   );
@@ -181,12 +182,15 @@ export function Ownership(props: { auditOnly?: boolean }) {
         when={admin()}
         fallback={
           <p>
-            Your role is {identity()?.role}. An administrator manages membership and audit records.
+            {tr('m561370df5d12')}
+            {identity()?.role}
+            {tr('m907c0b112c01')}
           </p>
         }
       >
         <button class="subtle" onClick={load}>
-          Refresh {props.auditOnly ? 'audit log' : 'members'}
+          {tr('m0e9161011702')}
+          {props.auditOnly ? 'audit log' : 'members'}
         </button>
         <Show when={!props.auditOnly}>
           <form
@@ -205,10 +209,10 @@ export function Ownership(props: { auditOnly?: boolean }) {
               }
             }}
           >
-            <h3>Invite by link</h3>
-            <p>Single use · expires in 24 hours. No email is sent. Share privately.</p>
+            <h3>{tr('mfd0c1f55fb90')}</h3>
+            <p>{tr('mbe2d1f3d0425')}</p>
             <label>
-              Invitation email
+              {tr('m6dd1f32b413f')}
               <input
                 type="email"
                 required
@@ -217,17 +221,17 @@ export function Ownership(props: { auditOnly?: boolean }) {
               />
             </label>
             <label>
-              Invitation role
+              {tr('m6e2f67157a27')}
               <select value={role()} onChange={(e) => setRole(e.currentTarget.value)}>
                 <Show when={identity()?.role === 'owner'}>
-                  <option value="admin">admin</option>
+                  <option value="admin">{tr('m8c6976e5b541')}</option>
                 </Show>
-                <option>member</option>
-                <option>read-only</option>
+                <option>{tr('me31ab643c44f')}</option>
+                <option>{tr('m4fed3970dcc0')}</option>
               </select>
             </label>
             <fieldset>
-              <legend>Allowed agents</legend>
+              <legend>{tr('mab33e0e83e79')}</legend>
               <For each={snapshot()?.agents}>
                 {(a) => (
                   <label>
@@ -247,11 +251,11 @@ export function Ownership(props: { auditOnly?: boolean }) {
                 )}
               </For>
             </fieldset>
-            <button class="primary">Create invitation link</button>
+            <button class="primary">{tr('m7ca8e79a8334')}</button>
           </form>
           <Show when={link()}>
             <label>
-              Private invitation link
+              {tr('m589119aeae8a')}
               <input readonly value={link()} />
             </label>
             <button
@@ -265,7 +269,7 @@ export function Ownership(props: { auditOnly?: boolean }) {
                 }
               }}
             >
-              Copy invitation
+              {tr('m74554e40cdde')}
             </button>
           </Show>
           <For each={data()?.users}>
@@ -273,7 +277,8 @@ export function Ownership(props: { auditOnly?: boolean }) {
               <article class="settings-group">
                 <strong>{u.email}</strong>
                 <p>
-                  {u.role} · {u.agentIds.length} explicit agent grants
+                  {u.role} · {u.agentIds.length}
+                  {tr('ma8b05d73b915')}
                 </p>
                 <Show
                   when={
@@ -283,7 +288,8 @@ export function Ownership(props: { auditOnly?: boolean }) {
                   }
                 >
                   <label>
-                    Role for {u.email}
+                    {tr('m9861dc59a7d3')}
+                    {u.email}
                     <select
                       value={u.role}
                       onChange={async (e) => {
@@ -300,14 +306,17 @@ export function Ownership(props: { auditOnly?: boolean }) {
                       }}
                     >
                       <Show when={identity()?.role === 'owner'}>
-                        <option>admin</option>
+                        <option>{tr('m8c6976e5b541')}</option>
                       </Show>
-                      <option>member</option>
-                      <option>read-only</option>
+                      <option>{tr('me31ab643c44f')}</option>
+                      <option>{tr('m4fed3970dcc0')}</option>
                     </select>
                   </label>
                   <fieldset>
-                    <legend>Agent access for {u.email}</legend>
+                    <legend>
+                      {tr('m143b3c52f6da')}
+                      {u.email}
+                    </legend>
                     <For each={snapshot()?.agents}>
                       {(a) => (
                         <label>
@@ -346,14 +355,15 @@ export function Ownership(props: { auditOnly?: boolean }) {
                       }
                     }}
                   >
-                    Disable {u.email}
+                    {tr('mb7e3e4aa4257')}
+                    {u.email}
                   </button>
                 </Show>
               </article>
             )}
           </For>
         </Show>
-        <h3>Recent audit records</h3>
+        <h3>{tr('m694d0d902369')}</h3>
         <For each={data()?.audit}>
           {(r: any) => (
             <div class="settings-group">

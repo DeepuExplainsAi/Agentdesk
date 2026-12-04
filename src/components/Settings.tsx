@@ -1,3 +1,5 @@
+import { AppearanceControls, OperationsPanel, CompanionPanel, MessagingPanel } from './Reach';
+import { t as tr } from '../i18n';
 import { browserTone } from '../browser-sound';
 import {
   StorageManager,
@@ -13,7 +15,7 @@ import LocalSettingsPreview, { hasLocalPreview } from './LocalSettingsPreview';
 import { BillingPreview, InviteFriendsPreview } from './AccountPreviews';
 import { paletteColor } from '../theme';
 import { createSignal, For, Show, Switch, Match } from 'solid-js';
-import { act, snapshot, notify, command } from '../api';
+import { act, snapshot, notify, command, identity } from '../api';
 import Icon, { type IconName } from './Icon';
 import { Toggle, Field, Badge, IconButton, manageDialog } from './UI';
 import Providers from './Providers';
@@ -106,21 +108,21 @@ export default function Settings(props: {
       ref={dialog}
       class="settings-page"
       role="dialog"
-      aria-label="Settings"
+      aria-label={tr('m74a883a037bc')}
       aria-modal="true"
     >
       <div class="settings-titlebar">
-        <IconButton icon="back" label="Back to workspace" onClick={props.onClose} />
-        <IconButton icon="close" label="Close dialog" onClick={props.onClose} />
+        <IconButton icon="back" label={tr('m0f0c0c6e215e')} onClick={props.onClose} />
+        <IconButton icon="close" label={tr('mc8df66c5fe3f')} onClick={props.onClose} />
       </div>
       <div class="settings-layout">
-        <nav aria-label="Settings sections">
+        <nav aria-label={tr('me26d51d36781')}>
           <h2 class="settings-nav-title">{local() ? '🟠 Local' : 'Your settings'}</h2>
           <label class="settings-search">
             <Icon name="search" size="var(--size-13px)" />
             <input
-              placeholder="Search settings…"
-              aria-label="Search settings"
+              placeholder={tr('m57054c5a04be')}
+              aria-label={tr('m255b076dd828')}
               value={query()}
               onInput={(e) => setQuery(e.currentTarget.value)}
             />
@@ -215,10 +217,10 @@ export default function Settings(props: {
               fallback={
                 <>
                   <div class="settings-boundary">
-                    <Badge>Coming soon</Badge>
+                    <Badge>{tr('m4f7d64017689')}</Badge>
                     <p>
-                      {tab()} is not available in this web build. No system, account, or
-                      remote-server action has been performed.
+                      {tab()}
+                      {tr('mb62eefdba9d1')}
                     </p>
                   </div>
                 </>
@@ -237,11 +239,7 @@ export default function Settings(props: {
                 <UserControls section="shortcuts" />
               </Match>
               <Match when={local() && ['Import', 'Transfer', 'Storage'].includes(tab())}>
-                <div class="notice">
-                  Use a fresh data directory on the destination and create its owner first. Export
-                  excludes credentials and accounts. Reconnect providers after restore. Storage
-                  remains on this host; no cloud transfer is performed.
-                </div>
+                <div class="notice">{tr('mc75243c39fd7')}</div>
                 <WorkspaceData />
                 <Show when={tab() === 'Storage'}>
                   <StorageManager />
@@ -255,42 +253,47 @@ export default function Settings(props: {
               </Match>
               <Match when={tab() === 'General' && !local()}>
                 <DesktopControls />
-                <h3 class="settings-section-label">Conversations</h3>
+                <h3 class="settings-section-label">{tr('m1d432f58690c')}</h3>
                 <div class="settings-group">
                   <div class="setting-row">
                     <span>
-                      <strong>Send shortcut</strong>
-                      <small>Choose the key that sends a message on this device and browser.</small>
+                      <strong>{tr('m3b35a429cb6e')}</strong>
+                      <small>{tr('m3f5334575932')}</small>
                     </span>
                     <select
-                      aria-label="Send shortcut"
+                      aria-label={tr('m3b35a429cb6e')}
                       value={settings()?.sendShortcut}
                       onChange={(e) => save({ sendShortcut: e.currentTarget.value })}
                     >
-                      <option value="enter">Enter to send</option>
-                      <option value="mod-enter">Ctrl / ⌘ Enter to send</option>
+                      <option value="enter">{tr('m03c539e810e0')}</option>
+                      <option value="mod-enter">{tr('m9cc8ff2b3864')}</option>
                     </select>
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Sort chats</strong>
-                      <small>Choose how the sidebar sorts chats on this device.</small>
+                      <strong>{tr('md9bec97bd97c')}</strong>
+                      <small>{tr('m106bd4e9f487')}</small>
                     </span>
                     <select
-                      aria-label="Sort chats"
+                      aria-label={tr('md9bec97bd97c')}
                       value={String(settings()?.chatOrder || 'Manual')}
                       onChange={(e) => save({ chatOrder: e.currentTarget.value })}
                     >
-                      <option>Manual</option>
-                      <option>Recent activity</option>
+                      <option>{tr('mb0b9fe24ffa9')}</option>
+                      <option>{tr('m6cb44b56336a')}</option>
                     </select>
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Show agent steps</strong>
-                      <small>Coming soon · Requires provider tool-event support.</small>
+                      <strong>{tr('mf8f0664855cf')}</strong>
+                      <small>{tr('mbd05746d0151')}</small>
                     </span>
-                    <Toggle label="Show agent steps" value={false} disabled onChange={() => {}} />
+                    <Toggle
+                      label={tr('mf8f0664855cf')}
+                      value={false}
+                      disabled
+                      onChange={() => {}}
+                    />
                   </div>
                   {row(
                     'Compact message actions',
@@ -299,147 +302,122 @@ export default function Settings(props: {
                   )}
                   <div class="setting-row">
                     <span>
-                      <strong>Open external links in</strong>
-                      <small>
-                        Links in chats open in your browser. Native link handling is coming soon.
-                      </small>
+                      <strong>{tr('m323774b41116')}</strong>
+                      <small>{tr('m26a04ed90fdd')}</small>
                     </span>
-                    <button
-                      class="subtle small"
-                      disabled
-                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
-                    >
-                      Default browser
+                    <button class="subtle small" disabled title={tr('m197575b99d3a')}>
+                      {tr('m2b61c9019b37')}
                     </button>
                   </div>{' '}
                 </div>
-                <h3 class="settings-section-label space">Permissions</h3>
+                <h3 class="settings-section-label space">{tr('mabccc78cc93c')}</h3>
                 <div class="settings-group">
                   <div class="setting-row">
                     <span>
-                      <strong>Link analytics to my account</strong>
-                      <small>
-                        Not available in this local web build. No telemetry is collected.
-                      </small>
+                      <strong>{tr('mde15bf40b7cf')}</strong>
+                      <small>{tr('ma954e9d43473')}</small>
                     </span>
-                    <Toggle label="Analytics" value={false} disabled onChange={() => {}} />
+                    <Toggle
+                      label={tr('m94c116ee118a')}
+                      value={false}
+                      disabled
+                      onChange={() => {}}
+                    />
                   </div>
                 </div>
                 <WorkspaceData />
               </Match>
               <Match when={tab() === 'General' && local()}>
-                <h3 class="settings-section-label">Identity</h3>
+                <h3 class="settings-section-label">{tr('m999f23fcd7be')}</h3>
                 <div class="settings-group">
                   <div class="setting-row">
                     <span>
-                      <strong>Server name</strong>
-                      <small>Shown in invitations and shared spaces.</small>
+                      <strong>{tr('m21babfed6c38')}</strong>
+                      <small>{tr('m858482c6d759')}</small>
                     </span>
                     <input
-                      aria-label="Server name"
+                      aria-label={tr('m21babfed6c38')}
                       value={settings()?.workspaceName}
                       onChange={(e) => save({ workspaceName: e.currentTarget.value })}
                     />
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Server logo</strong>
-                      <small>Shown to everyone who connects.</small>
+                      <strong>{tr('mc1a83fb0805f')}</strong>
+                      <small>{tr('m755c60b33ce8')}</small>
                     </span>
                     <span class="server-square orange" />
-                    <button disabled class="subtle small" aria-label="Change server logo">
+                    <button disabled class="subtle small" aria-label={tr('m262571edc77a')}>
                       <Icon name="file" />
                     </button>
                   </div>
                 </div>
-                <h3 class="settings-section-label space">Connection</h3>
+                <h3 class="settings-section-label space">{tr('m639a40e82b9a')}</h3>
                 <div class="settings-group">
                   <div class="setting-row">
                     <span>
-                      <strong>Signal server</strong>
-                      <small>
-                        Remote members need a separately deployed authenticated relay. No relay or
-                        secure pairing protocol is configured.
-                      </small>
+                      <strong>{tr('m2bc6f202e79f')}</strong>
+                      <small>{tr('mc7741987fc57')}</small>
                     </span>
-                    <button
-                      class="subtle small"
-                      disabled
-                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
-                    >
-                      Automatic
+                    <button class="subtle small" disabled title={tr('m197575b99d3a')}>
+                      {tr('md461a493a375')}
                     </button>
                   </div>
                 </div>
-                <h3 class="settings-section-label space">Privacy</h3>
+                <h3 class="settings-section-label space">{tr('m54a57c3147c4')}</h3>
                 <div class="settings-group">
                   <div class="setting-row">
                     <span>
-                      <strong>Load remote content in chats</strong>
-                      <small>
-                        Pictures and other remote content require native controls. Coming soon ·
-                        Nothing is loaded automatically.
-                      </small>
+                      <strong>{tr('m52e307d4f7ff')}</strong>
+                      <small>{tr('m9a4eba86af20')}</small>
                     </span>
-                    <Toggle label="Load remote content" value={false} disabled onChange={soon} />
+                    <Toggle label={tr('md43ffca501d7')} value={false} disabled onChange={soon} />
                   </div>
                 </div>
-                <h3 class="settings-section-label space">Server key</h3>
+                <h3 class="settings-section-label space">{tr('mc653cd477710')}</h3>
                 <div class="settings-group">
                   <div class="setting-row">
                     <span>
-                      <strong>Change the server key</strong>
-                      <small>
-                        A new identity key for this server. Coming soon · Device pairing and key
-                        rotation are not enabled.
-                      </small>
+                      <strong>{tr('m6881aadb9167')}</strong>
+                      <small>{tr('mb1f6c18dc491')}</small>
                     </span>
-                    <button
-                      class="subtle small"
-                      disabled
-                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
-                    >
-                      Change key
+                    <button class="subtle small" disabled title={tr('m197575b99d3a')}>
+                      {tr('m1bc0f4da5f82')}
                     </button>
                   </div>
                 </div>
               </Match>
               <Match when={tab() === 'Appearance'}>
-                <h3 class="settings-section-label">Colors</h3>
+                <AppearanceControls />
+                <h3 class="settings-section-label">{tr('m88c45d9e526c')}</h3>
                 <div class="settings-group">
                   <div class="setting-row">
                     <span>
-                      <strong>Theme</strong>
-                      <small>
-                        Light or dark colors. System follows the setting of your device.
-                      </small>
+                      <strong>{tr('mefb52e7172b7')}</strong>
+                      <small>{tr('m7247a1e929d9')}</small>
                     </span>
-                    <Badge>Dark</Badge>
+                    <Badge>{tr('m60acc53f13a5')}</Badge>
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Transparent window</strong>
-                      <small>Coming soon · Native window translucency.</small>
+                      <strong>{tr('md5ca3b5f1115')}</strong>
+                      <small>{tr('m995edc735ed2')}</small>
                     </span>
-                    <Toggle label="Transparent window" disabled value={false} onChange={soon} />
+                    <Toggle label={tr('md5ca3b5f1115')} disabled value={false} onChange={soon} />
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Logo color</strong>
-                      <small>Coming soon · Native dock and taskbar branding.</small>
+                      <strong>{tr('mcecae35b7903')}</strong>
+                      <small>{tr('m6e9ed6ed1edf')}</small>
                     </span>
-                    <button
-                      class="subtle small"
-                      disabled
-                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
-                    >
-                      Original purple
+                    <button class="subtle small" disabled title={tr('m197575b99d3a')}>
+                      {tr('m58d192c8e88e')}
                     </button>
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Chat color</strong>
-                      <small>Shown in your message bubbles.</small>
+                      <strong>{tr('m3091522d9840')}</strong>
+                      <small>{tr('m64dba061238b')}</small>
                     </span>
                     <div class="accent-swatches">
                       <For
@@ -465,89 +443,73 @@ export default function Settings(props: {
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Your bubbles</strong>
-                      <small>
-                        In a channel, your bubbles take the agent’s color. Only you see it.
-                      </small>
+                      <strong>{tr('m713289555db2')}</strong>
+                      <small>{tr('md0ef84556f14')}</small>
                     </span>
                     <select
-                      aria-label="Your bubbles"
+                      aria-label={tr('m713289555db2')}
                       value={String(settings()?.bubbleStyle)}
                       onChange={(e) => save({ bubbleStyle: e.currentTarget.value })}
                     >
-                      <option>Solid</option>
-                      <option>Tint</option>
-                      <option>Classic</option>
+                      <option>{tr('mb8b311b0f273')}</option>
+                      <option>{tr('m6a822da0d9db')}</option>
+                      <option>{tr('mae25d6481fc1')}</option>
                     </select>
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Chat background</strong>
-                      <small>Coming soon · Background and backdrop controls.</small>
+                      <strong>{tr('m7ca06395651e')}</strong>
+                      <small>{tr('mac8a0bdd04c4')}</small>
                     </span>
-                    <button
-                      class="subtle small"
-                      disabled
-                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
-                    >
-                      Default
+                    <button class="subtle small" disabled title={tr('m197575b99d3a')}>
+                      {tr('m21b111cbfe6e')}
                     </button>
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Backdrop</strong>
-                      <small>Add a picture, GIF or video behind the chat.</small>
+                      <strong>{tr('m79ecdd79912a')}</strong>
+                      <small>{tr('mf62d45192f66')}</small>
                     </span>
-                    <button
-                      class="subtle small"
-                      disabled
-                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
-                    >
-                      Upload · Coming soon
+                    <button class="subtle small" disabled title={tr('m197575b99d3a')}>
+                      {tr('ma7ab858dc2c7')}
                     </button>
                   </div>
                 </div>
-                <h3 class="settings-section-label space">Language and text</h3>
+                <h3 class="settings-section-label space">{tr('md07d5544bcfd')}</h3>
                 <div class="settings-group">
                   <div class="setting-row">
                     <span>
-                      <strong>Language</strong>
-                      <small>More languages are coming soon.</small>
+                      <strong>{tr('ma4fe65264ef7')}</strong>
+                      <small>{tr('m600703ac45c0')}</small>
                     </span>
-                    <Badge>English</Badge>
+                    <Badge>{tr('mba118bf7fc9c')}</Badge>
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Interface size</strong>
-                      <small>Coming soon · Use your browser zoom for now.</small>
+                      <strong>{tr('me0a25caeb6dc')}</strong>
+                      <small>{tr('m974c3925f515')}</small>
                     </span>
-                    <button
-                      class="subtle small"
-                      disabled
-                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
-                    >
+                    <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       100%
                     </button>
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Interface font</strong>
-                      <small>Locally bundled Inter. More fonts are coming soon.</small>
+                      <strong>{tr('mad55b73eb9e0')}</strong>
+                      <small>{tr('m5232d5815dc7')}</small>
                     </span>
-                    <Badge>Inter</Badge>
+                    <Badge>{tr('m30a4a5bca8f4')}</Badge>
                   </div>
                 </div>
               </Match>
               <Match when={tab() === 'Notifications'}>
                 <UserControls section="notifications" />
-                <h3 class="settings-section-label">What you hear about</h3>
+                <h3 class="settings-section-label">{tr('m2aa74ef7372c')}</h3>
                 <div class="settings-group">
                   <div class="setting-row">
                     <span>
-                      <strong>Local</strong>
-                      <small>
-                        Browser alerts on this device. Needs me means failed deliveries.
-                      </small>
+                      <strong>{tr('m8c31e6e72230')}</strong>
+                      <small>{tr('m1be5bbb08059')}</small>
                     </span>
                     <div class="segment">
                       <For
@@ -575,7 +537,7 @@ export default function Settings(props: {
                       <div class="setting-row">
                         <span>
                           <strong>{a.name}</strong>
-                          <small>Browser notifications for this agent</small>
+                          <small>{tr('mfa76697038c1')}</small>
                         </span>
                         <Toggle
                           label={'Notifications for ' + a.name}
@@ -588,7 +550,7 @@ export default function Settings(props: {
                     )}
                   </For>
                 </div>
-                <h3 class="settings-section-label space">This computer</h3>
+                <h3 class="settings-section-label space">{tr('m26f9f95a152f')}</h3>
                 <div class="settings-group">
                   {row(
                     'Desktop notifications',
@@ -602,8 +564,8 @@ export default function Settings(props: {
                   )}
                   <div class="setting-row">
                     <span>
-                      <strong>Test notification</strong>
-                      <small>Your browser may ask for permission first.</small>
+                      <strong>{tr('m16e136a5f46c')}</strong>
+                      <small>{tr('mc8d7d8cc76cd')}</small>
                     </span>
                     <button
                       class="subtle small"
@@ -618,7 +580,7 @@ export default function Settings(props: {
                         else notify('Browser notification permission was not granted.');
                       }}
                     >
-                      Send test
+                      {tr('m22d7b11d40c9')}
                     </button>
                   </div>
                   {row(
@@ -637,69 +599,54 @@ export default function Settings(props: {
                       notify('Requested local browser tone; autoplay policy may keep it silent.');
                     }}
                   >
-                    Test browser sound
+                    {tr('m52f21d064e22')}
                   </button>
-                  <div class="notice">
-                    Browser notifications require permission and an open tab. The desktop shell
-                    supports local native notifications; cross-device push needs an unconfigured
-                    relay.
-                  </div>
+                  <div class="notice">{tr('m66ecfd943fcb')}</div>
                 </div>
               </Match>
               <Match when={tab() === 'Voice'}>
-                <h3 class="settings-section-label">Dictation</h3>
+                <h3 class="settings-section-label">{tr('m25ce1a09ddc1')}</h3>
                 <div class="settings-group">
                   <div class="setting-row">
                     <span>
-                      <strong>Model</strong>
-                      <small>Finds the spoken language itself.</small>
+                      <strong>{tr('m5e2c614c23f0')}</strong>
+                      <small>{tr('m41b8838f7f98')}</small>
                     </span>
-                    <button
-                      class="subtle small"
-                      disabled
-                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
-                    >
-                      Download · Coming soon
+                    <button class="subtle small" disabled title={tr('m197575b99d3a')}>
+                      {tr('m500034103f6a')}
                     </button>
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Language</strong>
-                      <small>Set a language in a supported native model.</small>
+                      <strong>{tr('ma4fe65264ef7')}</strong>
+                      <small>{tr('m80f113eac257')}</small>
                     </span>
-                    <button
-                      class="subtle small"
-                      disabled
-                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
-                    >
-                      Automatic
+                    <button class="subtle small" disabled title={tr('m197575b99d3a')}>
+                      {tr('md461a493a375')}
                     </button>
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Pause before sending</strong>
-                      <small>Time after you stop speaking before a voice reply is sent.</small>
+                      <strong>{tr('m58e742025cdb')}</strong>
+                      <small>{tr('mc0f61bcd432e')}</small>
                     </span>
-                    <button
-                      class="subtle small"
-                      disabled
-                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
-                    >
-                      1.5 s
+                    <button class="subtle small" disabled title={tr('m197575b99d3a')}>
+                      {tr('mb5ddb2fda74d')}
                     </button>
                   </div>
                 </div>
                 <h3 class="settings-section-label space">
-                  Spoken replies <Badge>Browser speech</Badge>
+                  {tr('m9195d3376eae')}
+                  <Badge>{tr('me056cad25890')}</Badge>
                 </h3>
                 <div class="settings-group">
                   <div class="setting-row">
                     <span>
-                      <strong>Model</strong>
-                      <small>Native offline speech models are coming soon.</small>
+                      <strong>{tr('m5e2c614c23f0')}</strong>
+                      <small>{tr('m43575fd2381e')}</small>
                     </span>
-                    <select disabled aria-label="Spoken replies model">
-                      <option>Browser system voice</option>
+                    <select disabled aria-label={tr('m5b6c09233aae')}>
+                      <option>{tr('m19f9636a595c')}</option>
                     </select>
                   </div>
                   {row(
@@ -709,15 +656,15 @@ export default function Settings(props: {
                   )}
                   <div class="setting-row">
                     <span>
-                      <strong>Voice</strong>
-                      <small>Choose an available browser/system voice.</small>
+                      <strong>{tr('m87bf2bc08589')}</strong>
+                      <small>{tr('me546a6904963')}</small>
                     </span>
                     <select
-                      aria-label="Spoken replies voice"
+                      aria-label={tr('m01475e7d2930')}
                       value={String(settings()?.speechVoice || '')}
                       onChange={(e) => save({ speechVoice: e.currentTarget.value })}
                     >
-                      <option value="">System default</option>
+                      <option value="">{tr('mb0459211f9f7')}</option>
                       <For each={window.speechSynthesis?.getVoices() || []}>
                         {(v) => <option value={v.voiceURI}>{v.name}</option>}
                       </For>
@@ -725,11 +672,11 @@ export default function Settings(props: {
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Speed</strong>
-                      <small>Find a comfortable pace.</small>
+                      <strong>{tr('mc372fee9b456')}</strong>
+                      <small>{tr('m0f45a31eaba8')}</small>
                     </span>
                     <select
-                      aria-label="Speech speed"
+                      aria-label={tr('mc6d7d8543688')}
                       value={String(settings()?.speechSpeed)}
                       onChange={(e) => save({ speechSpeed: e.currentTarget.value })}
                     >
@@ -740,48 +687,41 @@ export default function Settings(props: {
                   </div>
                   <div class="setting-row">
                     <span>
-                      <strong>Listen to a sample</strong>
-                      <small>Your system’s default voice.</small>
+                      <strong>{tr('m01facb069117')}</strong>
+                      <small>{tr('m69e51bb7c4c4')}</small>
                     </span>
                     <div class="button-pair">
                       <button class="subtle small" onClick={listen}>
                         <Icon name="volume" size="var(--size-12px)" />
-                        Listen
+                        {tr('m225d29f6201e')}
                       </button>
                       <button class="subtle small" onClick={() => window.speechSynthesis?.cancel()}>
-                        Stop
+                        {tr('mcae7d57bc067')}
                       </button>
                     </div>
                   </div>
                   <div class="notice">
                     <Icon name="circle" size="var(--size-14px)" />
-                    Some system voices use online services. Browser speech isn’t guaranteed offline.
-                    Browser conversation mode is available from the chat composer. Provider-native
-                    audio streaming has no reviewed transport.
+                    {tr('mcb6ac8020e2a')}
                   </div>
                 </div>
-                <h3 class="settings-section-label space">Voice conversation</h3>
+                <h3 class="settings-section-label space">{tr('m399d0f64b210')}</h3>
                 <div class="setting-row">
                   <span>
-                    <strong>Push to talk key</strong>
-                    <small>
-                      Push to talk is available inside the browser voice dialog; no global
-                      microphone capture.
-                    </small>
+                    <strong>{tr('m5c54f6de0497')}</strong>
+                    <small>{tr('m0a87f5aa17c7')}</small>
                   </span>
                   <button class="subtle small" disabled>
-                    Not assigned
+                    {tr('m13075c233611')}
                   </button>
                 </div>
-                <h3 class="settings-section-label space">Live voice</h3>
+                <h3 class="settings-section-label space">{tr('m001931fe8bdd')}</h3>
                 <div class="setting-row">
                   <span>
-                    <strong>Provider live voice</strong>
-                    <small>
-                      Unavailable: provider-native realtime audio transport is not configured.
-                    </small>
+                    <strong>{tr('me11f6e5531a4')}</strong>
+                    <small>{tr('mf1e0e274daa5')}</small>
                   </span>
-                  <Toggle label="Provider live voice" value={false} disabled onChange={() => {}} />
+                  <Toggle label={tr('me11f6e5531a4')} value={false} disabled onChange={() => {}} />
                 </div>
               </Match>
               <Match when={tab() === 'Profile'}>
@@ -791,13 +731,13 @@ export default function Settings(props: {
                   <span class="profile-bubble">{settings()?.profileName.slice(0, 1)}</span>
                   <div>
                     <strong>{settings()?.profileName}</strong>
-                    <small>Local workspace owner</small>
+                    <small>{tr('mb877fa3a93a2')}</small>
                   </div>
-                  <Badge>OWNER</Badge>
+                  <Badge>{tr('m0559aadba9e2')}</Badge>
                 </div>
                 <ProfileActivity />
-                <h3 class="settings-section-label space">Edit local profile</h3>
-                <Field label="Your name">
+                <h3 class="settings-section-label space">{tr('md7e6090a3675')}</h3>
+                <Field label={tr('m2c6b2e253c01')}>
                   <input
                     value={settings()?.profileName}
                     maxlength={80}
@@ -806,7 +746,7 @@ export default function Settings(props: {
                     }
                   />
                 </Field>
-                <Field label="Workspace name">
+                <Field label={tr('m9619649d8dc1')}>
                   <input
                     value={settings()?.workspaceName}
                     maxlength={80}
@@ -817,8 +757,7 @@ export default function Settings(props: {
                 </Field>
                 <div class="notice">
                   <Icon name="shield" size="var(--size-16px)" />
-                  This is a local profile, not a cloud account. Local password sign-in and session
-                  revocation are available above. Cross-device sync has no relay service.
+                  {tr('m5eb68fa291cc')}
                 </div>
               </Match>
               <Match when={tab() === 'Invitations' && !local()}>

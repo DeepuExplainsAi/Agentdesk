@@ -83,7 +83,7 @@ it('keeps desktop isolated from web compilation and includes safe shell, unsigne
     'xvfb-run',
     '--smoke',
     'upload-artifact',
-    'npm test',
+    'desktop-ci.ts test',
   ])
     expect(desktop).toContain(text);
   expect(readFileSync('.github/workflows/docker.yml', 'utf8')).toContain('curl --retry-all-errors');

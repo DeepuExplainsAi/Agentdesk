@@ -204,7 +204,7 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
         if (st.isSymbolicLink()) continue;
         if (st.isDirectory()) walk(path);
         else if (st.isFile()) {
-          const rel = relative(s.dir, path);
+          const rel = relative(s.dir, path).split('\\').join('/');
           files.push({
             path: rel,
             bytes: st.size,

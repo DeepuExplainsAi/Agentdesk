@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { RunnerManager, AgentDepth } from './Depth';
 import { RoutineForm } from './Schedule';
 import { Usage } from './Usage';
@@ -51,7 +52,7 @@ export default function SidePanel(props: {
             onClick={() => setExpanded(!expanded())}
           />
         </Show>
-        <IconButton icon="close" label="Close side panel" onClick={props.onClose} />
+        <IconButton icon="close" label={tr('m952218264350')} onClick={props.onClose} />
       </header>
       <Show when={props.tab === 'Launcher'}>
         <div class="side-panel-launcher">
@@ -74,7 +75,8 @@ export default function SidePanel(props: {
                   }
                   size="var(--size-15px)"
                 />
-                Open {name}
+                {tr('med077f3d8125')}
+                {name}
               </button>
             )}
           </For>
@@ -88,9 +90,7 @@ export default function SidePanel(props: {
       </Show>
       <Show when={props.tab === 'Files'}>
         <div class="panel-scroll">
-          <div class="notice">
-            Workspace files stay on the host. Conversation attachments are available below.
-          </div>
+          <div class="notice">{tr('m256630c11c59')}</div>
           <For
             each={snapshot()
               ?.messages.filter((m) => m.agentId === props.agent.id)
@@ -112,7 +112,7 @@ export default function SidePanel(props: {
           >
             <Empty
               icon="folder"
-              title="Nothing here yet"
+              title={tr('m49abaf804ab3')}
               description="Attach a file in this agent’s chat to keep it close."
             />
           </Show>
@@ -128,7 +128,7 @@ export default function SidePanel(props: {
             }}
           >
             <Icon name="plus" size="var(--size-14px)" />
-            New thread
+            {tr('m73d023a30e4e')}
           </button>
           <For each={snapshot()?.threads.filter((t) => t.agentId === props.agent.id)}>
             {(t) => (
@@ -152,11 +152,8 @@ export default function SidePanel(props: {
       <Show when={props.tab === 'Folders'}>
         <div class="panel-scroll">
           <FileLibrary agentId={props.agent.id} />
-          <button
-            disabled
-            title="Arbitrary host directories may contain credentials. No reviewed filesystem grant boundary exists."
-          >
-            Grant host folder · Unavailable
+          <button disabled title={tr('m8239599765c9')}>
+            {tr('mc066345054e0')}
           </button>
         </div>
       </Show>
@@ -185,16 +182,16 @@ export default function SidePanel(props: {
       <Show when={props.tab === 'Routines'}>
         <div class="panel-scroll agent-routines-preview">
           <header>
-            <h2>Routines</h2>
+            <h2>{tr('m61b7bb44e2b4')}</h2>
             <IconButton
               icon="plus"
-              label="Create routine in side panel"
+              label={tr('md5c418c74811')}
               onClick={() => setNewRoutine(true)}
             />
           </header>
           <Show
             when={snapshot()?.routines.some((r) => r.agentId === props.agent.id)}
-            fallback={<p>No routines yet.</p>}
+            fallback={<p>{tr('mb290a8717059')}</p>}
           >
             <For each={snapshot()?.routines.filter((r) => r.agentId === props.agent.id)}>
               {(routine) => (
@@ -214,41 +211,41 @@ export default function SidePanel(props: {
           <Show when={newRoutine()}>
             <RoutineForm agentId={props.agent.id} onClose={() => setNewRoutine(false)} />
           </Show>
-          <small>Enable and schedule reviewed routines on the Schedule page.</small>
+          <small>{tr('m3b20232f9599')}</small>
         </div>
       </Show>
       <Show when={props.tab === 'Advanced'}>
         <div class="panel-scroll agent-advanced-preview">
-          <h2>Advanced</h2>
+          <h2>{tr('m9f088dbebd6c')}</h2>
           <div class="preview-group">
             <div class="preview-row">
               <span>
-                <strong>While working</strong>
-                <small>Use Queue or Steer next turn in the active composer.</small>
+                <strong>{tr('m8b9a63c79852')}</strong>
+                <small>{tr('me0896683508e')}</small>
               </span>
               <button class="subtle small" onClick={props.onClose}>
-                Return to composer
+                {tr('m0114a7f6adff')}
               </button>
             </div>
             <div class="preview-row">
               <span>
-                <strong>Browser profile</strong>
-                <small>One isolated ephemeral context per agent.</small>
+                <strong>{tr('mfb8d08a269c2')}</strong>
+                <small>{tr('m4f246ff0c4e7')}</small>
               </span>
-              <Badge>Isolated</Badge>
+              <Badge>{tr('m1d183f3f10e9')}</Badge>
             </div>
             <div class="preview-row">
               <span>
-                <strong>Working directory</strong>
-                <small>Managed on this host. Host-folder access is Coming soon.</small>
+                <strong>{tr('m865e85c6fbf9')}</strong>
+                <small>{tr('m47d000537fca')}</small>
               </span>
             </div>
           </div>
           <div class="preview-group">
             <div class="preview-row">
               <span>
-                <strong>New chat</strong>
-                <small>Create a separate thread. This agent’s setup stays.</small>
+                <strong>{tr('mdb18382a249e')}</strong>
+                <small>{tr('mbcd1a904e290')}</small>
               </span>
               <button
                 class="subtle"
@@ -260,15 +257,15 @@ export default function SidePanel(props: {
                   if (thread) props.onThread(thread.id);
                 }}
               >
-                Start
+                {tr('me4bb9f1ece9a')}
               </button>
             </div>
           </div>
           <div class="preview-group">
             <div class="preview-row">
               <span>
-                <strong>Delete history</strong>
-                <small>Owner-confirmed tombstones preserve deletion history.</small>
+                <strong>{tr('m576ab1b2e621')}</strong>
+                <small>{tr('m595f7c2c5c88')}</small>
               </span>
               <ClearHistory agentId={props.agent.id} />
             </div>
@@ -297,7 +294,7 @@ export default function SidePanel(props: {
               </div>
             )}
           </For>
-          <button onClick={() => props.onTab('Memories')}>Manage automatic memory relevance</button>
+          <button onClick={() => props.onTab('Memories')}>{tr('m016b71096fb6')}</button>
           <BrowserProfiles agentId={props.agent.id} />
         </div>
       </Show>
@@ -308,18 +305,18 @@ export default function SidePanel(props: {
       </Show>
       <Show when={props.tab === 'Instructions'}>
         <div class="panel-scroll">
-          <h2>Instructions</h2>
+          <h2>{tr('m934652dce41d')}</h2>
           <header class="instructions-file-header">
             <Icon name="file" />
             <span>
-              <strong>AGENTS.md</strong>
-              <small>Managed agent instructions</small>
+              <strong>{tr('ma54ff182c7e8')}</strong>
+              <small>{tr('m8cc050956da7')}</small>
             </span>
-            <Badge>Editable</Badge>
+            <Badge>{tr('m14934434d409')}</Badge>
           </header>
-          <p>Rules this agent always follows</p>
+          <p>{tr('mb28b5884b992')}</p>
           <textarea
-            aria-label="Agent instructions"
+            aria-label={tr('mdc390e1824d4')}
             rows={14}
             value={props.agent.instructions}
             onChange={(e) =>
@@ -363,25 +360,25 @@ export default function SidePanel(props: {
           <h2>{props.agent.name}</h2>
           <p>{props.agent.title}</p>
           <button class="subtle full-width" onClick={props.onEdit}>
-            Edit agent
+            {tr('m6ff5e7a9477a')}
             <Icon name="edit" size="var(--size-13px)" />
           </button>
           <div class="detail-row">
-            <span>Provider</span>
+            <span>{tr('m472590ae974d')}</span>
             <Badge>{props.agent.provider}</Badge>
           </div>
           <div class="detail-row">
-            <span>Model</span>
+            <span>{tr('m5e2c614c23f0')}</span>
             <span>{props.agent.model}</span>
           </div>
           <div class="section-heading space">
-            <h2>Instructions</h2>
+            <h2>{tr('m934652dce41d')}</h2>
           </div>
           <p class="instruction-preview">
             {props.agent.instructions || 'No custom instructions. A fresh perspective.'}
           </p>
           <div class="section-heading space">
-            <h2>Skills</h2>
+            <h2>{tr('m66d0f523a379')}</h2>
           </div>
           <For each={snapshot()?.skills.filter((s) => s.agentIds.includes(props.agent.id))}>
             {(s) => (
@@ -471,7 +468,7 @@ function BrowserPane(props: { agent: Agent }) {
         </For>
         <IconButton
           icon="plus"
-          label="New browser tab"
+          label={tr('mf34bc7d8808d')}
           onClick={async () => {
             setBusy(true);
             const t = await act('browser.open', { agentId: props.agent.id });
@@ -497,27 +494,27 @@ function BrowserPane(props: { agent: Agent }) {
       >
         <IconButton
           icon="back"
-          label="Go back"
+          label={tr('m6aadac2f2b7a')}
           disabled={!tab() || busy()}
           onClick={() => void run('back')}
         />
         <IconButton
           icon="refresh"
-          label="Reload page"
+          label={tr('m437d0d63bfbd')}
           disabled={!tab() || busy()}
           onClick={() => void view()}
         />
         <label>
           <Icon name="lock" size="var(--size-10px)" />
           <input
-            aria-label="Browser address"
+            aria-label={tr('md2a2b07c40e3')}
             required
-            placeholder="Search or enter a URL"
+            placeholder={tr('m1ac146856310')}
             value={address()}
             onInput={(e) => setAddress(e.currentTarget.value)}
           />
         </label>
-        <button type="submit" aria-label="Go to address">
+        <button type="submit" aria-label={tr('m340c83f50f78')}>
           <Icon name="arrow" size="var(--size-13px)" />
         </button>
       </form>
@@ -539,7 +536,7 @@ function BrowserPane(props: { agent: Agent }) {
       <Show when={error()}>
         <div class="notice error">
           {error()}
-          <button onClick={() => void view()}>Retry</button>
+          <button onClick={() => void view()}>{tr('m942087cc2d41')}</button>
         </div>
       </Show>
       <div class="browser-viewport">
@@ -561,14 +558,14 @@ function BrowserPane(props: { agent: Agent }) {
                   if (t) setActive(t.id);
                 }}
               >
-                Open playground
+                {tr('mc5f80ff7cca7')}
                 <Icon name="arrow" size="var(--size-13px)" />
               </button>
             </Empty>
           }
         >
           <img
-            alt="Live Chromium page screenshot. Click to interact."
+            alt={tr('m005774922b93')}
             src={image()}
             classList={{ loading: busy() }}
             onClick={(e) => {
@@ -588,8 +585,8 @@ function BrowserPane(props: { agent: Agent }) {
       <Show when={tab()}>
         <div class="browser-owner-input">
           <input
-            aria-label="Type on browser page"
-            placeholder="Type into the focused field…"
+            aria-label={tr('m6e333a71d42b')}
+            placeholder={tr('m300c5be51cbf')}
             value={text()}
             disabled={!tab()?.takeover || busy()}
             onInput={(e) => setText(e.currentTarget.value)}
@@ -602,7 +599,7 @@ function BrowserPane(props: { agent: Agent }) {
           />
           <IconButton
             icon="send"
-            label="Type on page"
+            label={tr('m922b4f8b15a5')}
             disabled={!tab()?.takeover || busy()}
             onClick={() => {
               void run('type', { text: text() });
@@ -611,7 +608,7 @@ function BrowserPane(props: { agent: Agent }) {
           />
           <IconButton
             icon="arrow"
-            label="Press Enter on page"
+            label={tr('m046a553e480e')}
             disabled={!tab()?.takeover || busy()}
             onClick={() => void run('press', { key: 'Enter' })}
           />
@@ -619,7 +616,10 @@ function BrowserPane(props: { agent: Agent }) {
       </Show>
       <div class="browser-footer">
         <Icon name="shield" size="var(--size-11px)" />
-        <span>Isolated Chromium · {busy() ? 'Updating…' : 'Snapshot view'}</span>
+        <span>
+          {tr('m7257d1c43bb2')}
+          {busy() ? 'Updating…' : 'Snapshot view'}
+        </span>
         <TeachControls tabId={tab()?.id} agentId={props.agent.id} onRun={view} />
       </div>
     </div>

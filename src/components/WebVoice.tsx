@@ -1,3 +1,4 @@
+import { t as tr } from '../i18n';
 import { createSignal, createEffect, onCleanup, For, Show } from 'solid-js';
 import { act, command, snapshot, notify } from '../api';
 import { Field, Modal } from './UI';
@@ -91,12 +92,8 @@ export function VoiceLoop(props: { agentId: string; conversationId: string; onCl
     stop();
   });
   return (
-    <Modal title="Browser voice conversation" onClose={props.onClose}>
-      <p>
-        Speech services are browser-based and may contact browser-vendor networks. Not an
-        offline/native voice model. Recognition text is sent to the selected agent only while this
-        session is active.
-      </p>
+    <Modal title={tr('m69d796c86eee')} onClose={props.onClose}>
+      <p>{tr('m5c34dbeb4190')}</p>
       <p role="status">{status()}</p>
       <label>
         <input
@@ -104,7 +101,7 @@ export function VoiceLoop(props: { agentId: string; conversationId: string; onCl
           checked={continuous()}
           onChange={(e) => setContinuous(e.currentTarget.checked)}
         />
-        Continuous browser voice loop
+        {tr('mbfd219c4e516')}
       </label>
       <button
         disabled={!supported() || active()}
@@ -113,7 +110,7 @@ export function VoiceLoop(props: { agentId: string; conversationId: string; onCl
           listen();
         }}
       >
-        Start browser voice
+        {tr('m48e35f4f2a4e')}
       </button>
       <button
         disabled={!supported()}
@@ -124,13 +121,13 @@ export function VoiceLoop(props: { agentId: string; conversationId: string; onCl
         onPointerUp={() => recognition?.stop()}
         onClick={() => notify('Hold to talk, release to submit speech')}
       >
-        Push to talk
+        {tr('m03fc694c6129')}
       </button>
       <button disabled={!active()} onClick={stop}>
-        Interrupt voice and model
+        {tr('ma2eb50840936')}
       </button>
       <Show when={!supported()}>
-        <p>Disabled: this browser does not expose recognition and synthesis APIs.</p>
+        <p>{tr('m41f048729555')}</p>
       </Show>
     </Modal>
   );
@@ -152,15 +149,11 @@ export function TeachControls(props: { tabId?: string; agentId: string; onRun: (
           void load();
         }}
       >
-        Teach a task
+        {tr('m2ff0fbbee287')}
       </button>
       <Show when={open()}>
-        <Modal title="Browser teach mode" onClose={() => setOpen(false)}>
-          <p>
-            Record clicks/ordinary typing performed through this browser pane, then review
-            selectors/text. Password/payment/secret fields are blocked. Replays may submit forms;
-            review before running. Saved routine is disabled until enabled on Schedule.
-          </p>
+        <Modal title={tr('m8e90b91a890d')} onClose={() => setOpen(false)}>
+          <p>{tr('mb97955ade2ac')}</p>
           <button
             disabled={!props.tabId}
             onClick={async () => {
@@ -195,13 +188,13 @@ export function TeachControls(props: { tabId?: string; agentId: string; onRun: (
               }
             }}
           >
-            <Field label="Browser lesson name">
+            <Field label={tr('mb266c864bd8c')}>
               <input required value={name()} onInput={(e) => setName(e.currentTarget.value)} />
             </Field>
-            <Field label="Reviewed browser steps JSON">
+            <Field label={tr('m6139110c1ed2')}>
               <textarea value={steps()} onInput={(e) => setSteps(e.currentTarget.value)} />
             </Field>
-            <button>Save browser routine</button>
+            <button>{tr('m864464bebe7a')}</button>
           </form>
           <For each={lessons()}>
             {(l) => (
@@ -214,7 +207,8 @@ export function TeachControls(props: { tabId?: string; agentId: string; onRun: (
                     setSteps(JSON.stringify(l.steps, null, 2));
                   }}
                 >
-                  Edit steps {l.name}
+                  {tr('m5595dfb265e0')}
+                  {l.name}
                 </button>
                 <button
                   onClick={async () => {
@@ -224,7 +218,8 @@ export function TeachControls(props: { tabId?: string; agentId: string; onRun: (
                     }
                   }}
                 >
-                  Replay {l.name}
+                  {tr('mc8dae6371b33')}
+                  {l.name}
                 </button>
               </article>
             )}

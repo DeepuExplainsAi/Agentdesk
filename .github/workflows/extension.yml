@@ -1,0 +1,18 @@
+name: Browser companion package
+on:
+  pull_request:
+    paths: ['extension/**', '.github/workflows/extension.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node -e "const m=require('./extension/manifest.json');if(m.manifest_version!==3)process.exit(1)"
+      - run: cd extension && zip -r ../agentdesk-companion.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgentDesk-companion
+          path: agentdesk-companion.zip
