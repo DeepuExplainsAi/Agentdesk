@@ -1,4 +1,5 @@
 import Logo from './assets/Logo';
+import { AuthGate } from './components/Account';
 import { createSignal, createMemo, createEffect, For, Show, onMount, onCleanup } from 'solid-js';
 import { snapshot, connect, act, notify, toast, setToast, connection } from './api';
 import type { Agent } from '../shared/types';
@@ -182,767 +183,778 @@ export default function App() {
     }
   });
   return (
-    <div
-      class="app"
-      data-compact={snapshot()?.settings.compactActions !== false}
-      data-bubbles={snapshot()?.settings.bubbleStyle || 'Solid'}
-      style={{ '--accent': snapshot()?.settings.accent || 'var(--accent-primary)' }}
-    >
-      <nav class="page-rail" aria-label="Pages">
-        <button
-          class="brand-mark"
-          title="AgentDesk"
-          onClick={() => {
-            navigate('Agents');
-            setEditor(undefined);
-            setPanel('');
-          }}
-          aria-current={page() === 'Agents' && editor() !== null ? 'page' : undefined}
-          aria-label="AgentDesk home"
-        >
-          <Logo />
-        </button>
-        <div class="rail-group">
-          <For each={pages}>
-            {(p) => (
-              <button
-                class={`rail-button ${page() === p.name ? 'selected' : ''}`}
-                aria-label={p.name}
-                aria-current={page() === p.name ? 'page' : undefined}
-                title={p.name}
-                onClick={() => navigate(p.name)}
-              >
-                <Icon name={p.icon} size="var(--size-20px)" />
-                <span class="rail-tooltip">{p.name}</span>
-              </button>
-            )}
-          </For>
-          <div class="rail-more">
-            <IconButton
-              icon="more"
-              label="More pages"
-              active={more()}
-              onClick={() => setMore(!more())}
-            />
-            <Show when={more()}>
-              <div class="dropdown rail-dropdown">
-                <For
-                  each={
-                    [
-                      'Workflows',
-                      'Threads',
-                      'Schedule',
-                      'Usage',
-                      'Library',
-                      'Providers',
-                      'CRM',
-                      'Email',
-                      'Memories',
-                      'Vault',
-                      'Team',
-                      'Credits',
-                    ] as Page[]
-                  }
-                >
-                  {(p) => <button onClick={() => navigate(p)}>{p}</button>}
-                </For>
-              </div>
-            </Show>
-          </div>
-        </div>
-        <div class="rail-bottom">
+    <AuthGate>
+      <div
+        class="app"
+        data-compact={snapshot()?.settings.compactActions !== false}
+        data-bubbles={snapshot()?.settings.bubbleStyle || 'Solid'}
+        style={{ '--accent': snapshot()?.settings.accent || 'var(--accent-primary)' }}
+      >
+        <nav class="page-rail" aria-label="Pages">
           <button
-            class="usage-ring"
-            aria-label="Provider usage"
-            aria-current={page() === 'Usage' ? 'page' : undefined}
-            title="Local usage · Provider cost accounting is unavailable"
-            onClick={() => navigate('Usage')}
-          >
-            ∞
-          </button>
-          <IconButton
-            icon="market"
-            label="Marketplace"
-            active={page() === 'Marketplace'}
-            onClick={() => navigate('Marketplace')}
-          />
-          <IconButton
-            icon="help"
-            label="Help and shortcuts"
-            onClick={() => setMenu(menu() === 'help' ? '' : 'help')}
-          />
-          <IconButton
-            icon="settings"
-            label="Settings"
-            active={settings()}
+            class="brand-mark"
+            title="AgentDesk"
             onClick={() => {
-              setSettingsLocal(false);
-              setSettings(true);
+              navigate('Agents');
+              setEditor(undefined);
+              setPanel('');
             }}
-          />
-          <button
-            class="profile-square"
-            aria-label="Workspace settings"
-            onClick={() => setMenu(menu() === 'server' ? '' : 'server')}
+            aria-current={page() === 'Agents' && editor() !== null ? 'page' : undefined}
+            aria-label="AgentDesk home"
           >
-            <span class="server-square orange" />
+            <Logo />
           </button>
-        </div>
-      </nav>
-      <Show when={menu() === 'help'}>
-        <div class="dropdown help-menu">
-          <For
-            each={[
-              'Full changelog',
-              'Guides',
-              'What are credits?',
-              'Join the community',
-              'Report a problem',
-              'Send feedback',
-              'Keyboard shortcuts',
-            ]}
-          >
-            {(item) => (
+          <div class="rail-group">
+            <For each={pages}>
+              {(p) => (
+                <button
+                  class={`rail-button ${page() === p.name ? 'selected' : ''}`}
+                  aria-label={p.name}
+                  aria-current={page() === p.name ? 'page' : undefined}
+                  title={p.name}
+                  onClick={() => navigate(p.name)}
+                >
+                  <Icon name={p.icon} size="var(--size-20px)" />
+                  <span class="rail-tooltip">{p.name}</span>
+                </button>
+              )}
+            </For>
+            <div class="rail-more">
+              <IconButton
+                icon="more"
+                label="More pages"
+                active={more()}
+                onClick={() => setMore(!more())}
+              />
+              <Show when={more()}>
+                <div class="dropdown rail-dropdown">
+                  <For
+                    each={
+                      [
+                        'Workflows',
+                        'Threads',
+                        'Schedule',
+                        'Usage',
+                        'Library',
+                        'Providers',
+                        'CRM',
+                        'Email',
+                        'Memories',
+                        'Vault',
+                        'Team',
+                        'Credits',
+                      ] as Page[]
+                    }
+                  >
+                    {(p) => <button onClick={() => navigate(p)}>{p}</button>}
+                  </For>
+                </div>
+              </Show>
+            </div>
+          </div>
+          <div class="rail-bottom">
+            <button
+              class="usage-ring"
+              aria-label="Provider usage"
+              aria-current={page() === 'Usage' ? 'page' : undefined}
+              title="Local usage · Provider cost accounting is unavailable"
+              onClick={() => navigate('Usage')}
+            >
+              ∞
+            </button>
+            <IconButton
+              icon="market"
+              label="Marketplace"
+              active={page() === 'Marketplace'}
+              onClick={() => navigate('Marketplace')}
+            />
+            <IconButton
+              icon="help"
+              label="Help and shortcuts"
+              onClick={() => setMenu(menu() === 'help' ? '' : 'help')}
+            />
+            <IconButton
+              icon="settings"
+              label="Settings"
+              active={settings()}
+              onClick={() => {
+                setSettingsLocal(false);
+                setSettings(true);
+              }}
+            />
+            <button
+              class="profile-square"
+              aria-label="Workspace settings"
+              onClick={() => setMenu(menu() === 'server' ? '' : 'server')}
+            >
+              <span class="server-square orange" />
+            </button>
+          </div>
+        </nav>
+        <Show when={menu() === 'help'}>
+          <div class="dropdown help-menu">
+            <For
+              each={[
+                'Full changelog',
+                'Guides',
+                'What are credits?',
+                'Join the community',
+                'Report a problem',
+                'Send feedback',
+                'Keyboard shortcuts',
+              ]}
+            >
+              {(item) => (
+                <button
+                  onClick={() => {
+                    if (item === 'Keyboard shortcuts')
+                      notify('⌘/Ctrl + , Settings · ⌘/Ctrl + Shift + A New agent · Enter to send');
+                    else notify('Coming soon · ' + item);
+                    setMenu('');
+                  }}
+                >
+                  <Icon name={item === 'Guides' ? 'library' : 'help'} size="var(--size-15px)" />
+                  {item}
+                </button>
+              )}
+            </For>
+          </div>
+        </Show>
+        <Show when={menu() === 'server'}>
+          <div class="dropdown server-menu">
+            <div class="server-credit-preview">
+              <span>
+                Your credits <strong>Unavailable</strong>
+              </span>
               <button
                 onClick={() => {
-                  if (item === 'Keyboard shortcuts')
-                    notify('⌘/Ctrl + , Settings · ⌘/Ctrl + Shift + A New agent · Enter to send');
-                  else notify('Coming soon · ' + item);
+                  navigate('Credits');
                   setMenu('');
                 }}
               >
-                <Icon name={item === 'Guides' ? 'library' : 'help'} size="var(--size-15px)" />
-                {item}
+                <Icon name="sparkles" size="var(--size-15px)" />
+                Buy credits<span>Preview</span>
               </button>
-            )}
-          </For>
-        </div>
-      </Show>
-      <Show when={menu() === 'server'}>
-        <div class="dropdown server-menu">
-          <div class="server-credit-preview">
-            <span>
-              Your credits <strong>Unavailable</strong>
-            </span>
+            </div>
+            <span class="menu-label">Servers</span>
+            <button onClick={() => setMenu('')}>
+              <Icon name="check" size="var(--size-14px)" />
+              <span class="server-square orange" />
+              Local <Icon name="right" size="var(--size-12px)" />
+            </button>
             <button
               onClick={() => {
-                navigate('Credits');
+                navigate('Team');
                 setMenu('');
               }}
             >
-              <Icon name="sparkles" size="var(--size-15px)" />
-              Buy credits<span>Preview</span>
+              Add a server
             </button>
-          </div>
-          <span class="menu-label">Servers</span>
-          <button onClick={() => setMenu('')}>
-            <Icon name="check" size="var(--size-14px)" />
-            <span class="server-square orange" />
-            Local <Icon name="right" size="var(--size-12px)" />
-          </button>
-          <button
-            onClick={() => {
-              navigate('Team');
-              setMenu('');
-            }}
-          >
-            Add a server
-          </button>
-          <button
-            onClick={() => {
-              setSettingsLocal(true);
-              setSettings(true);
-              setMenu('');
-            }}
-          >
-            <Icon name="monitor" size="var(--size-15px)" />
-            Server settings
-          </button>
-          <button
-            onClick={() => notify('Coming soon · Hiding the only local server is unavailable.')}
-          >
-            <Icon name="eye" size="var(--size-15px)" />
-            Hide server · Coming soon
-          </button>
-          <button
-            onClick={() => {
-              setServerRail(!serverRail());
-              setMenu('');
-            }}
-          >
-            Server layout <span>{serverRail() ? 'Server menu' : 'Server rail'}</span>
-          </button>
-        </div>
-      </Show>
-      <Show when={serverRail()}>
-        <aside class="server-rail" aria-label="Servers">
-          <button title="Local" class="active" onClick={() => navigate('Agents')}>
-            <span class="server-square orange" />
-          </button>
-          <button title="Add a server" onClick={() => navigate('Team')}>
-            <Icon name="plus" size="var(--size-16px)" />
-          </button>
-        </aside>
-      </Show>
-      <Show when={sidebar() && ['Agents', 'Threads'].includes(page())}>
-        <aside
-          class="sidebar"
-          classList={{ 'mobile-open': sidebar(), 'compact-sidebar': compactSidebar() }}
-        >
-          <button
-            class="workspace-switch"
-            onClick={() =>
-              notify('This computer · Local workspace. Remote servers are coming soon.')
-            }
-          >
-            <span class="workspace-logo">
-              a<span>✳</span>
-            </span>
-            <span>
-              {snapshot()?.settings.workspaceName || 'My workspace'}
-              <small>
-                <span class="status-dot" /> Local workspace
-              </small>
-            </span>
-            <Icon name="down" size="var(--size-14px)" />
-          </button>
-          <div class="sidebar-heading">
-            <h1>Workspace</h1>
-            <div>
-              <IconButton
-                icon="sliders"
-                label="Sidebar filters"
-                onClick={() => setMenu(menu() === 'filter' ? '' : 'filter')}
-              />
-              <IconButton
-                icon="plus"
-                label="New chat"
-                onClick={() => setMenu(menu() === 'new' ? '' : 'new')}
-              />
-            </div>
-            <Show when={menu() === 'new'}>
-              <div class="dropdown sidebar-menu">
-                <button
-                  onClick={() => {
-                    setEditor(null);
-                    setPage('Agents');
-                    setMenu('');
-                  }}
-                >
-                  <Icon name="bot" size="var(--size-16px)" />
-                  New agent<kbd>⇧⌘A</kbd>
-                </button>
-                <button
-                  onClick={() => {
-                    setFolderPreview(true);
-                    setMenu('');
-                  }}
-                >
-                  <Icon name="folder" size="var(--size-16px)" />
-                  New folder
-                </button>
-                <button
-                  onClick={() => {
-                    setChannelEditor(true);
-                    setMenu('');
-                  }}
-                >
-                  <Icon name="hash" size="var(--size-16px)" />
-                  New channel
-                </button>
-              </div>
-            </Show>
-            <Show when={menu() === 'filter'}>
-              <div class="dropdown sidebar-menu">
-                <span class="menu-label">Filter chats</span>
-                <For each={['All chats', 'Agents', 'Channels', 'Unread', 'Working', 'Hidden']}>
-                  {(f) => (
-                    <button
-                      onClick={() => {
-                        setFilter(f);
-                        setMenu('');
-                      }}
-                    >
-                      {f}
-                      {filter() === f && <Icon name="check" size="var(--size-14px)" />}
-                    </button>
-                  )}
-                </For>
-                <span class="menu-label">Sort</span>
-                <For each={['Manual', 'Recent activity']}>
-                  {(s) => (
-                    <button
-                      onClick={() => {
-                        setSort(s);
-                        setMenu('');
-                      }}
-                    >
-                      {s}
-                      {sort() === s && <Icon name="check" size="var(--size-14px)" />}
-                    </button>
-                  )}
-                </For>
-              </div>
-            </Show>
-          </div>
-          <label class="sidebar-search">
-            <Icon name="search" size="var(--size-15px)" />
-            <input
-              placeholder="Search"
-              aria-label="Search chats"
-              value={search()}
-              onInput={(e) => setSearch(e.currentTarget.value)}
-            />
-            <kbd>⌘ K</kbd>
-          </label>
-          <div class="sidebar-tabs">
-            <button classList={{ active: tab() === 'All' }} onClick={() => setTab('All')}>
-              All <span>{snapshot()?.agents.filter((a) => !a.hidden).length || 0}</span>
-            </button>
-            <button classList={{ active: tab() === 'Unread' }} onClick={() => setTab('Unread')}>
-              Unread <span>{snapshot()?.agents.filter((a) => a.unread).length || 0}</span>
-            </button>
-            <IconButton
-              icon="sliders"
-              label="Edit sidebar tabs"
-              onClick={() => setMenu(menu() === 'tabs' ? '' : 'tabs')}
-            />
-            <Show when={menu() === 'tabs'}>
-              <div class="dropdown tabs-menu">
-                <button
-                  onClick={() => {
-                    notify('Coming soon · Custom sidebar tabs. Unread remains available.');
-                    setMenu('');
-                  }}
-                >
-                  <Icon name="check" size="var(--size-14px)" />
-                  Unread · Coming soon
-                </button>
-              </div>
-            </Show>
-          </div>
-          <Show when={compactSidebar()}>
             <button
-              class="compact-search"
-              aria-label="Expand sidebar search"
               onClick={() => {
-                setCompactSidebar(false);
-                queueMicrotask(() =>
-                  document.querySelector<HTMLInputElement>('[aria-label="Search chats"]')?.focus(),
-                );
+                setSettingsLocal(true);
+                setSettings(true);
+                setMenu('');
               }}
             >
-              <Icon name="search" size="var(--size-16px)" />
+              <Icon name="monitor" size="var(--size-15px)" />
+              Server settings
             </button>
-          </Show>
-          <div class="chat-list">
-            <div class="group-label">
-              <Icon name="down" size="var(--size-12px)" />
-              {filter() === 'Hidden'
-                ? 'Hidden'
-                : filter() === 'Working'
-                  ? 'Working'
-                  : 'Your agents'}
-              <span>{agents().length}</span>
-            </div>
-            <For each={agents().filter((a) => filter() !== 'Channels')}>
-              {(a) => (
-                <div
-                  onContextMenu={(e) => {
-                    e.preventDefault();
-                    setMenu(a.id);
-                  }}
-                  class={`agent-row ${selected() === a.id && page() === 'Agents' ? 'selected' : ''}`}
-                >
-                  <button
-                    class="agent-hit"
-                    aria-label={`Open ${a.name}`}
-                    title={a.name}
-                    onClick={() => openAgent(a.id)}
-                  >
-                    <Avatar hue={a.hue} shape={a.shape} size="var(--size-38px)" status={a.status} />
-                    <span>
-                      <strong>
-                        {a.name}
-                        {a.pinned && <Icon name="pin" size="var(--size-10px)" />}
-                      </strong>
-                      <small>
-                        {a.status === 'working'
-                          ? 'Working on it…'
-                          : snapshot()
-                              ?.messages.filter((m) => m.agentId === a.id)
-                              .at(-1)
-                              ?.text.slice(0, 70) || 'No messages yet'}
-                      </small>
-                    </span>
-                    {a.unread && <i class="unread-dot" />}
-                  </button>
-                  <button
-                    class="row-more"
-                    aria-label={`Actions for ${a.name}`}
-                    onClick={() => setMenu(menu() === a.id ? '' : a.id)}
-                  >
-                    <Icon name="more" size="var(--size-16px)" />
-                  </button>
-                  <Show when={menu() === a.id}>
-                    <div class="dropdown row-menu">
-                      <button
-                        onClick={async () => {
-                          const t = await act('thread.create', {
-                            agentId: a.id,
-                            name: 'New thread',
-                          });
-                          if (t) openThread(a.id, t.id);
-                          setMenu('');
-                        }}
-                      >
-                        <Icon name="branch" size="var(--size-14px)" />
-                        New thread
-                      </button>
-                      <button onClick={() => notify('Coming soon · Open in new window.')}>
-                        <Icon name="external" size="var(--size-14px)" />
-                        Open in new window
-                      </button>
-                      <button
-                        onClick={() => {
-                          editAgent(a);
-                          setMenu('');
-                        }}
-                      >
-                        <Icon name="edit" size="var(--size-14px)" />
-                        Edit agent
-                      </button>
-                      <button
-                        onClick={() => {
-                          void act('agent.duplicate', { id: a.id });
-                          setMenu('');
-                        }}
-                      >
-                        <Icon name="copy" size="var(--size-14px)" />
-                        Duplicate agent
-                      </button>
-                      <button
-                        onClick={() => {
-                          void act('agent.update', { id: a.id, pinned: !a.pinned });
-                          setMenu('');
-                        }}
-                      >
-                        <Icon name="pin" size="var(--size-14px)" />
-                        {a.pinned ? 'Unpin' : 'Pin'}
-                      </button>
-                      <button
-                        onClick={() => {
-                          void act('agent.update', { id: a.id, unread: !a.unread });
-                          setMenu('');
-                        }}
-                      >
-                        <Icon name="read" size="var(--size-14px)" />
-                        Mark {a.unread ? 'read' : 'unread'}
-                      </button>
-                      <button
-                        onClick={() => {
-                          void act('agent.update', { id: a.id, hidden: !a.hidden });
-                          setMenu('');
-                        }}
-                      >
-                        <Icon name="eye" size="var(--size-14px)" />
-                        {a.hidden ? 'Restore agent' : 'Hide agent'}
-                      </button>
-                      <button
-                        class="danger"
-                        onClick={() => {
-                          setMenu('delete-' + a.id);
-                        }}
-                      >
-                        <Icon name="trash" size="var(--size-14px)" />
-                        Delete agent
-                      </button>
-                    </div>
-                  </Show>
-                </div>
-              )}
-            </For>
-            <Show when={!['Agents', 'Working', 'Unread', 'Hidden'].includes(filter())}>
-              <div class="group-label channel-group">
-                <Icon name="down" size="var(--size-12px)" />
-                Channels
+            <button
+              onClick={() => notify('Coming soon · Hiding the only local server is unavailable.')}
+            >
+              <Icon name="eye" size="var(--size-15px)" />
+              Hide server · Coming soon
+            </button>
+            <button
+              onClick={() => {
+                setServerRail(!serverRail());
+                setMenu('');
+              }}
+            >
+              Server layout <span>{serverRail() ? 'Server menu' : 'Server rail'}</span>
+            </button>
+          </div>
+        </Show>
+        <Show when={serverRail()}>
+          <aside class="server-rail" aria-label="Servers">
+            <button title="Local" class="active" onClick={() => navigate('Agents')}>
+              <span class="server-square orange" />
+            </button>
+            <button title="Add a server" onClick={() => navigate('Team')}>
+              <Icon name="plus" size="var(--size-16px)" />
+            </button>
+          </aside>
+        </Show>
+        <Show when={sidebar() && ['Agents', 'Threads'].includes(page())}>
+          <aside
+            class="sidebar"
+            classList={{ 'mobile-open': sidebar(), 'compact-sidebar': compactSidebar() }}
+          >
+            <button
+              class="workspace-switch"
+              onClick={() =>
+                notify('This computer · Local workspace. Remote servers are coming soon.')
+              }
+            >
+              <span class="workspace-logo">
+                a<span>✳</span>
+              </span>
+              <span>
+                {snapshot()?.settings.workspaceName || 'My workspace'}
+                <small>
+                  <span class="status-dot" /> Local workspace
+                </small>
+              </span>
+              <Icon name="down" size="var(--size-14px)" />
+            </button>
+            <div class="sidebar-heading">
+              <h1>Workspace</h1>
+              <div>
+                <IconButton
+                  icon="sliders"
+                  label="Sidebar filters"
+                  onClick={() => setMenu(menu() === 'filter' ? '' : 'filter')}
+                />
                 <IconButton
                   icon="plus"
-                  label="New channel"
-                  onClick={() => setChannelEditor(true)}
+                  label="New chat"
+                  onClick={() => setMenu(menu() === 'new' ? '' : 'new')}
                 />
               </div>
-              <For
-                each={snapshot()?.channels.filter(
-                  (c) => !c.archived && c.name.toLowerCase().includes(search().toLowerCase()),
-                )}
+              <Show when={menu() === 'new'}>
+                <div class="dropdown sidebar-menu">
+                  <button
+                    onClick={() => {
+                      setEditor(null);
+                      setPage('Agents');
+                      setMenu('');
+                    }}
+                  >
+                    <Icon name="bot" size="var(--size-16px)" />
+                    New agent<kbd>⇧⌘A</kbd>
+                  </button>
+                  <button
+                    onClick={() => {
+                      setFolderPreview(true);
+                      setMenu('');
+                    }}
+                  >
+                    <Icon name="folder" size="var(--size-16px)" />
+                    New folder
+                  </button>
+                  <button
+                    onClick={() => {
+                      setChannelEditor(true);
+                      setMenu('');
+                    }}
+                  >
+                    <Icon name="hash" size="var(--size-16px)" />
+                    New channel
+                  </button>
+                </div>
+              </Show>
+              <Show when={menu() === 'filter'}>
+                <div class="dropdown sidebar-menu">
+                  <span class="menu-label">Filter chats</span>
+                  <For each={['All chats', 'Agents', 'Channels', 'Unread', 'Working', 'Hidden']}>
+                    {(f) => (
+                      <button
+                        onClick={() => {
+                          setFilter(f);
+                          setMenu('');
+                        }}
+                      >
+                        {f}
+                        {filter() === f && <Icon name="check" size="var(--size-14px)" />}
+                      </button>
+                    )}
+                  </For>
+                  <span class="menu-label">Sort</span>
+                  <For each={['Manual', 'Recent activity']}>
+                    {(s) => (
+                      <button
+                        onClick={() => {
+                          setSort(s);
+                          setMenu('');
+                        }}
+                      >
+                        {s}
+                        {sort() === s && <Icon name="check" size="var(--size-14px)" />}
+                      </button>
+                    )}
+                  </For>
+                </div>
+              </Show>
+            </div>
+            <label class="sidebar-search">
+              <Icon name="search" size="var(--size-15px)" />
+              <input
+                placeholder="Search"
+                aria-label="Search chats"
+                value={search()}
+                onInput={(e) => setSearch(e.currentTarget.value)}
+              />
+              <kbd>⌘ K</kbd>
+            </label>
+            <div class="sidebar-tabs">
+              <button classList={{ active: tab() === 'All' }} onClick={() => setTab('All')}>
+                All <span>{snapshot()?.agents.filter((a) => !a.hidden).length || 0}</span>
+              </button>
+              <button classList={{ active: tab() === 'Unread' }} onClick={() => setTab('Unread')}>
+                Unread <span>{snapshot()?.agents.filter((a) => a.unread).length || 0}</span>
+              </button>
+              <IconButton
+                icon="sliders"
+                label="Edit sidebar tabs"
+                onClick={() => setMenu(menu() === 'tabs' ? '' : 'tabs')}
+              />
+              <Show when={menu() === 'tabs'}>
+                <div class="dropdown tabs-menu">
+                  <button
+                    onClick={() => {
+                      notify('Coming soon · Custom sidebar tabs. Unread remains available.');
+                      setMenu('');
+                    }}
+                  >
+                    <Icon name="check" size="var(--size-14px)" />
+                    Unread · Coming soon
+                  </button>
+                </div>
+              </Show>
+            </div>
+            <Show when={compactSidebar()}>
+              <button
+                class="compact-search"
+                aria-label="Expand sidebar search"
+                onClick={() => {
+                  setCompactSidebar(false);
+                  queueMicrotask(() =>
+                    document
+                      .querySelector<HTMLInputElement>('[aria-label="Search chats"]')
+                      ?.focus(),
+                  );
+                }}
               >
-                {(c) => (
-                  <div class={`channel-row ${conversationId() === c.id ? 'selected' : ''}`}>
-                    <button onClick={() => openChannel(c.id)}>
-                      <Icon name="hash" size="var(--size-17px)" />
-                      <span>{c.name}</span>
-                      <small>{c.agentIds.length}</small>
+                <Icon name="search" size="var(--size-16px)" />
+              </button>
+            </Show>
+            <div class="chat-list">
+              <div class="group-label">
+                <Icon name="down" size="var(--size-12px)" />
+                {filter() === 'Hidden'
+                  ? 'Hidden'
+                  : filter() === 'Working'
+                    ? 'Working'
+                    : 'Your agents'}
+                <span>{agents().length}</span>
+              </div>
+              <For each={agents().filter((a) => filter() !== 'Channels')}>
+                {(a) => (
+                  <div
+                    onContextMenu={(e) => {
+                      e.preventDefault();
+                      setMenu(a.id);
+                    }}
+                    class={`agent-row ${selected() === a.id && page() === 'Agents' ? 'selected' : ''}`}
+                  >
+                    <button
+                      class="agent-hit"
+                      aria-label={`Open ${a.name}`}
+                      title={a.name}
+                      onClick={() => openAgent(a.id)}
+                    >
+                      <Avatar
+                        hue={a.hue}
+                        shape={a.shape}
+                        size="var(--size-38px)"
+                        status={a.status}
+                      />
+                      <span>
+                        <strong>
+                          {a.name}
+                          {a.pinned && <Icon name="pin" size="var(--size-10px)" />}
+                        </strong>
+                        <small>
+                          {a.status === 'working'
+                            ? 'Working on it…'
+                            : snapshot()
+                                ?.messages.filter((m) => m.agentId === a.id)
+                                .at(-1)
+                                ?.text.slice(0, 70) || 'No messages yet'}
+                        </small>
+                      </span>
+                      {a.unread && <i class="unread-dot" />}
                     </button>
-                    <IconButton
-                      icon="folder"
-                      label={`Archive ${c.name}`}
-                      onClick={() => void act('channel.archive', { id: c.id, archived: true })}
-                    />
+                    <button
+                      class="row-more"
+                      aria-label={`Actions for ${a.name}`}
+                      onClick={() => setMenu(menu() === a.id ? '' : a.id)}
+                    >
+                      <Icon name="more" size="var(--size-16px)" />
+                    </button>
+                    <Show when={menu() === a.id}>
+                      <div class="dropdown row-menu">
+                        <button
+                          onClick={async () => {
+                            const t = await act('thread.create', {
+                              agentId: a.id,
+                              name: 'New thread',
+                            });
+                            if (t) openThread(a.id, t.id);
+                            setMenu('');
+                          }}
+                        >
+                          <Icon name="branch" size="var(--size-14px)" />
+                          New thread
+                        </button>
+                        <button onClick={() => notify('Coming soon · Open in new window.')}>
+                          <Icon name="external" size="var(--size-14px)" />
+                          Open in new window
+                        </button>
+                        <button
+                          onClick={() => {
+                            editAgent(a);
+                            setMenu('');
+                          }}
+                        >
+                          <Icon name="edit" size="var(--size-14px)" />
+                          Edit agent
+                        </button>
+                        <button
+                          onClick={() => {
+                            void act('agent.duplicate', { id: a.id });
+                            setMenu('');
+                          }}
+                        >
+                          <Icon name="copy" size="var(--size-14px)" />
+                          Duplicate agent
+                        </button>
+                        <button
+                          onClick={() => {
+                            void act('agent.update', { id: a.id, pinned: !a.pinned });
+                            setMenu('');
+                          }}
+                        >
+                          <Icon name="pin" size="var(--size-14px)" />
+                          {a.pinned ? 'Unpin' : 'Pin'}
+                        </button>
+                        <button
+                          onClick={() => {
+                            void act('agent.update', { id: a.id, unread: !a.unread });
+                            setMenu('');
+                          }}
+                        >
+                          <Icon name="read" size="var(--size-14px)" />
+                          Mark {a.unread ? 'read' : 'unread'}
+                        </button>
+                        <button
+                          onClick={() => {
+                            void act('agent.update', { id: a.id, hidden: !a.hidden });
+                            setMenu('');
+                          }}
+                        >
+                          <Icon name="eye" size="var(--size-14px)" />
+                          {a.hidden ? 'Restore agent' : 'Hide agent'}
+                        </button>
+                        <button
+                          class="danger"
+                          onClick={() => {
+                            setMenu('delete-' + a.id);
+                          }}
+                        >
+                          <Icon name="trash" size="var(--size-14px)" />
+                          Delete agent
+                        </button>
+                      </div>
+                    </Show>
                   </div>
                 )}
               </For>
-            </Show>
-            <Show when={!agents().length}>
-              <div class="sidebar-empty">
-                <Icon name="chat" size="var(--size-24px)" />
-                <p>
-                  {search() || tab() === 'Unread' || filter() !== 'All chats'
-                    ? 'No chats match these filters'
-                    : 'Good work starts with a teammate.'}
-                </p>
-                <button
-                  onClick={() => {
-                    if (search() || tab() === 'Unread' || filter() !== 'All chats') {
-                      setSearch('');
-                      setFilter('All chats');
-                      setTab('All');
-                    } else {
-                      setPage('Agents');
-                      setEditor(null);
-                    }
-                  }}
+              <Show when={!['Agents', 'Working', 'Unread', 'Hidden'].includes(filter())}>
+                <div class="group-label channel-group">
+                  <Icon name="down" size="var(--size-12px)" />
+                  Channels
+                  <IconButton
+                    icon="plus"
+                    label="New channel"
+                    onClick={() => setChannelEditor(true)}
+                  />
+                </div>
+                <For
+                  each={snapshot()?.channels.filter(
+                    (c) => !c.archived && c.name.toLowerCase().includes(search().toLowerCase()),
+                  )}
                 >
-                  {search() || tab() === 'Unread' || filter() !== 'All chats'
-                    ? 'Clear filters'
-                    : 'Create your first agent'}
-                  <Icon name="arrow" size="var(--size-13px)" />
+                  {(c) => (
+                    <div class={`channel-row ${conversationId() === c.id ? 'selected' : ''}`}>
+                      <button onClick={() => openChannel(c.id)}>
+                        <Icon name="hash" size="var(--size-17px)" />
+                        <span>{c.name}</span>
+                        <small>{c.agentIds.length}</small>
+                      </button>
+                      <IconButton
+                        icon="folder"
+                        label={`Archive ${c.name}`}
+                        onClick={() => void act('channel.archive', { id: c.id, archived: true })}
+                      />
+                    </div>
+                  )}
+                </For>
+              </Show>
+              <Show when={!agents().length}>
+                <div class="sidebar-empty">
+                  <Icon name="chat" size="var(--size-24px)" />
+                  <p>
+                    {search() || tab() === 'Unread' || filter() !== 'All chats'
+                      ? 'No chats match these filters'
+                      : 'Good work starts with a teammate.'}
+                  </p>
+                  <button
+                    onClick={() => {
+                      if (search() || tab() === 'Unread' || filter() !== 'All chats') {
+                        setSearch('');
+                        setFilter('All chats');
+                        setTab('All');
+                      } else {
+                        setPage('Agents');
+                        setEditor(null);
+                      }
+                    }}
+                  >
+                    {search() || tab() === 'Unread' || filter() !== 'All chats'
+                      ? 'Clear filters'
+                      : 'Create your first agent'}
+                    <Icon name="arrow" size="var(--size-13px)" />
+                  </button>
+                </div>
+              </Show>
+            </div>
+            <div class="sidebar-footer">
+              <div class="update-strip">
+                <span>Web preview</span>
+                <button onClick={() => notify('Coming soon · Native update downloads.')}>
+                  <Icon name="download" size="var(--size-12px)" />
+                  Download
                 </button>
               </div>
-            </Show>
-          </div>
-          <div class="sidebar-footer">
-            <div class="update-strip">
-              <span>Web preview</span>
-              <button onClick={() => notify('Coming soon · Native update downloads.')}>
-                <Icon name="download" size="var(--size-12px)" />
-                Download
+            </div>
+          </aside>
+        </Show>
+        <main class="main">
+          <header class="topbar">
+            <div class="breadcrumbs">
+              <IconButton
+                icon="sidebar"
+                label="Toggle sidebar"
+                onClick={() => {
+                  if (page() !== 'Agents') {
+                    setPage('Agents');
+                    setSidebar(true);
+                    return;
+                  }
+                  if (window.innerWidth <= 700) setSidebar(!sidebar());
+                  else {
+                    setSidebar(true);
+                    setCompactSidebar(!compactSidebar());
+                  }
+                }}
+              />
+              <span>Workspace</span>
+              <Icon name="right" size="var(--size-12px)" />
+              <strong>{page()}</strong>
+            </div>
+            <div class="topbar-right">
+              <Badge>LOCAL FIRST</Badge>
+              <span class="top-divider" />
+              <button class="text-button" onClick={() => navigate('Team')}>
+                <Icon name="users" size="var(--size-14px)" /> Invite members
               </button>
             </div>
-          </div>
-        </aside>
-      </Show>
-      <main class="main">
-        <header class="topbar">
-          <div class="breadcrumbs">
-            <IconButton
-              icon="sidebar"
-              label="Toggle sidebar"
-              onClick={() => {
-                if (page() !== 'Agents') {
-                  setPage('Agents');
-                  setSidebar(true);
-                  return;
-                }
-                if (window.innerWidth <= 700) setSidebar(!sidebar());
-                else {
-                  setSidebar(true);
-                  setCompactSidebar(!compactSidebar());
-                }
-              }}
-            />
-            <span>Workspace</span>
-            <Icon name="right" size="var(--size-12px)" />
-            <strong>{page()}</strong>
-          </div>
-          <div class="topbar-right">
-            <Badge>LOCAL FIRST</Badge>
-            <span class="top-divider" />
-            <button class="text-button" onClick={() => navigate('Team')}>
-              <Icon name="users" size="var(--size-14px)" /> Invite members
-            </button>
-          </div>
-        </header>
-        <Show when={connection() === 'offline'}>
-          <div class="connection-banner">
-            Connection lost. Your data is saved locally. Reconnecting…
-          </div>
-        </Show>
-        <Show
-          when={page() === 'Agents'}
-          fallback={<WorkspacePages page={page()} onThread={openThread} onAgent={openAgent} />}
-        >
-          <Show
-            when={agent() && editor() !== null}
-            fallback={
-              <Show
-                when={started() || !!snapshot()?.agents.length}
-                fallback={
-                  <Onboarding
-                    onStart={start}
-                    onProviders={() => {
-                      start();
-                      navigate('Providers');
-                    }}
-                  />
-                }
-              >
-                <AgentEditor onClose={() => setEditor(undefined)} onCreated={openAgent} />
-              </Show>
-            }
-          >
-            <div class="conversation-body">
-              <Conversation
-                agent={agent()!}
-                conversationId={conversationId() || undefined}
-                title={channel()?.name}
-                settingsOpen={panel() === 'Agent settings' && editor()?.id === agent()?.id}
-                onEdit={() => {
-                  if (panel() === 'Agent settings' && editor()?.id === agent()?.id) {
-                    setEditor(undefined);
-                    setPanel('');
-                  } else editAgent(agent());
-                }}
-                onPanel={(name) => {
-                  if (name.startsWith('thread:')) setConversationId(name.slice(7));
-                  else setPanel(name);
-                }}
-                onAgent={openAgent}
-              />
-              <Show when={['Agent settings', 'Skills'].includes(panel()) && editor()?.id}>
-                <AgentEditor
-                  agent={editor()!}
-                  onClose={() => {
-                    setEditor(undefined);
-                    setPanel('');
-                  }}
-                  onCreated={openAgent}
-                  onPanel={(name) => {
-                    if (name === 'Usage') {
-                      setEditor(undefined);
-                      setPanel('');
-                      navigate('Usage');
-                      return;
-                    }
-                    if (name !== 'Skills') setEditor(undefined);
-                    setPanel(name);
-                  }}
-                />
-              </Show>
-              <Show when={panel() === 'Skills' && editor()?.id}>
-                <SkillsDialog agentId={agent()!.id} onClose={() => setPanel('Agent settings')} />
-              </Show>
-              <Show
-                when={
-                  panel() && panel() !== 'Agent settings' && !(panel() === 'Skills' && editor()?.id)
-                }
-              >
-                <SidePanel
-                  agent={agent()!}
-                  tab={panel()}
-                  onTab={setPanel}
-                  onClose={() => setPanel('')}
-                  onEdit={() => editAgent(agent())}
-                  onThread={setConversationId}
-                />
-              </Show>
+          </header>
+          <Show when={connection() === 'offline'}>
+            <div class="connection-banner">
+              Connection lost. Your data is saved locally. Reconnecting…
             </div>
           </Show>
+          <Show
+            when={page() === 'Agents'}
+            fallback={<WorkspacePages page={page()} onThread={openThread} onAgent={openAgent} />}
+          >
+            <Show
+              when={agent() && editor() !== null}
+              fallback={
+                <Show
+                  when={started() || !!snapshot()?.agents.length}
+                  fallback={
+                    <Onboarding
+                      onStart={start}
+                      onProviders={() => {
+                        start();
+                        navigate('Providers');
+                      }}
+                    />
+                  }
+                >
+                  <AgentEditor onClose={() => setEditor(undefined)} onCreated={openAgent} />
+                </Show>
+              }
+            >
+              <div class="conversation-body">
+                <Conversation
+                  agent={agent()!}
+                  conversationId={conversationId() || undefined}
+                  title={channel()?.name}
+                  settingsOpen={panel() === 'Agent settings' && editor()?.id === agent()?.id}
+                  onEdit={() => {
+                    if (panel() === 'Agent settings' && editor()?.id === agent()?.id) {
+                      setEditor(undefined);
+                      setPanel('');
+                    } else editAgent(agent());
+                  }}
+                  onPanel={(name) => {
+                    if (name.startsWith('thread:')) setConversationId(name.slice(7));
+                    else setPanel(name);
+                  }}
+                  onAgent={openAgent}
+                />
+                <Show when={['Agent settings', 'Skills'].includes(panel()) && editor()?.id}>
+                  <AgentEditor
+                    agent={editor()!}
+                    onClose={() => {
+                      setEditor(undefined);
+                      setPanel('');
+                    }}
+                    onCreated={openAgent}
+                    onPanel={(name) => {
+                      if (name === 'Usage') {
+                        setEditor(undefined);
+                        setPanel('');
+                        navigate('Usage');
+                        return;
+                      }
+                      if (name !== 'Skills') setEditor(undefined);
+                      setPanel(name);
+                    }}
+                  />
+                </Show>
+                <Show when={panel() === 'Skills' && editor()?.id}>
+                  <SkillsDialog agentId={agent()!.id} onClose={() => setPanel('Agent settings')} />
+                </Show>
+                <Show
+                  when={
+                    panel() &&
+                    panel() !== 'Agent settings' &&
+                    !(panel() === 'Skills' && editor()?.id)
+                  }
+                >
+                  <SidePanel
+                    agent={agent()!}
+                    tab={panel()}
+                    onTab={setPanel}
+                    onClose={() => setPanel('')}
+                    onEdit={() => editAgent(agent())}
+                    onThread={setConversationId}
+                  />
+                </Show>
+              </div>
+            </Show>
+          </Show>
+        </main>
+        <aside class="agent-dock" aria-label="Agent dock">
+          <div class="dock-top">
+            <Icon name="panel" size="var(--size-17px)" />
+          </div>
+          <For
+            each={snapshot()
+              ?.agents.filter((a) => !a.hidden)
+              .slice(0, 8)}
+          >
+            {(a) => (
+              <button
+                classList={{ selected: selected() === a.id }}
+                title={a.name}
+                aria-label={`Switch to ${a.name}`}
+                onClick={() => openAgent(a.id)}
+              >
+                <Avatar hue={a.hue} shape={a.shape} size="var(--size-30px)" />
+              </button>
+            )}
+          </For>
+          <IconButton
+            icon="plus"
+            label="Add agent"
+            onClick={() => {
+              setPage('Agents');
+              setEditor(null);
+              setPanel('');
+            }}
+          />
+          <div class="dock-bottom">
+            <span class="status-dot" />
+          </div>
+        </aside>
+        <Show when={folderPreview()}>
+          <Modal title="New folder" onClose={() => setFolderPreview(false)}>
+            <label class="field">
+              Folder name
+              <input aria-label="Folder name" placeholder="Folder name" disabled />
+            </label>
+            <p>
+              Coming soon · Folder creation, moving chats and manual ordering are not implemented.
+              Nothing will be saved.
+            </p>
+            <footer class="modal-footer">
+              <button class="subtle" onClick={() => setFolderPreview(false)}>
+                Close
+              </button>
+              <button class="primary" disabled>
+                Create folder · Coming soon
+              </button>
+            </footer>
+          </Modal>
         </Show>
-      </main>
-      <aside class="agent-dock" aria-label="Agent dock">
-        <div class="dock-top">
-          <Icon name="panel" size="var(--size-17px)" />
-        </div>
-        <For
-          each={snapshot()
-            ?.agents.filter((a) => !a.hidden)
-            .slice(0, 8)}
-        >
-          {(a) => (
-            <button
-              classList={{ selected: selected() === a.id }}
-              title={a.name}
-              aria-label={`Switch to ${a.name}`}
-              onClick={() => openAgent(a.id)}
-            >
-              <Avatar hue={a.hue} shape={a.shape} size="var(--size-30px)" />
-            </button>
-          )}
-        </For>
-        <IconButton
-          icon="plus"
-          label="Add agent"
-          onClick={() => {
-            setPage('Agents');
-            setEditor(null);
-            setPanel('');
-          }}
-        />
-        <div class="dock-bottom">
-          <span class="status-dot" />
-        </div>
-      </aside>
-      <Show when={folderPreview()}>
-        <Modal title="New folder" onClose={() => setFolderPreview(false)}>
-          <label class="field">
-            Folder name
-            <input aria-label="Folder name" placeholder="Folder name" disabled />
-          </label>
-          <p>
-            Coming soon · Folder creation, moving chats and manual ordering are not implemented.
-            Nothing will be saved.
-          </p>
-          <footer class="modal-footer">
-            <button class="subtle" onClick={() => setFolderPreview(false)}>
-              Close
-            </button>
-            <button class="primary" disabled>
-              Create folder · Coming soon
-            </button>
-          </footer>
-        </Modal>
-      </Show>
-      <Show when={channelEditor()}>
-        <ChannelEditor onClose={() => setChannelEditor(false)} onCreated={openChannel} />
-      </Show>
-      <Show when={menu().startsWith('delete-')}>
-        <Modal
-          title="Delete this agent?"
-          description="This removes the agent and its conversations. This cannot be undone."
-          onClose={() => setMenu('')}
-        >
-          <footer class="modal-footer">
-            <button class="subtle" onClick={() => setMenu('')}>
-              Keep agent
-            </button>
-            <button
-              class="danger-button"
-              onClick={async () => {
-                await act('agent.delete', { id: menu().slice(7) });
-                setMenu('');
-                setSelected('');
-              }}
-            >
-              Delete agent
-            </button>
-          </footer>
-        </Modal>
-      </Show>
-      <Show when={settings()}>
-        <Settings
-          initialLocal={settingsLocal()}
-          onClose={() => setSettings(false)}
-          onPage={navigate}
-        />
-      </Show>
-      <Show when={toast()}>
-        <div class="toast" role="status">
-          <Icon name="sparkles" size="var(--size-17px)" />
-          <span>{toast()}</span>
-          <IconButton icon="close" label="Dismiss notification" onClick={() => setToast('')} />
-        </div>
-      </Show>
-    </div>
+        <Show when={channelEditor()}>
+          <ChannelEditor onClose={() => setChannelEditor(false)} onCreated={openChannel} />
+        </Show>
+        <Show when={menu().startsWith('delete-')}>
+          <Modal
+            title="Delete this agent?"
+            description="This removes the agent and its conversations. This cannot be undone."
+            onClose={() => setMenu('')}
+          >
+            <footer class="modal-footer">
+              <button class="subtle" onClick={() => setMenu('')}>
+                Keep agent
+              </button>
+              <button
+                class="danger-button"
+                onClick={async () => {
+                  await act('agent.delete', { id: menu().slice(7) });
+                  setMenu('');
+                  setSelected('');
+                }}
+              >
+                Delete agent
+              </button>
+            </footer>
+          </Modal>
+        </Show>
+        <Show when={settings()}>
+          <Settings
+            initialLocal={settingsLocal()}
+            onClose={() => setSettings(false)}
+            onPage={navigate}
+          />
+        </Show>
+        <Show when={toast()}>
+          <div class="toast" role="status">
+            <Icon name="sparkles" size="var(--size-17px)" />
+            <span>{toast()}</span>
+            <IconButton icon="close" label="Dismiss notification" onClick={() => setToast('')} />
+          </div>
+        </Show>
+      </div>
+    </AuthGate>
   );
 }

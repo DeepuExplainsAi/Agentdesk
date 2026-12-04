@@ -1,3 +1,4 @@
+import { Ownership } from './Account';
 import Avatar from './Avatar';
 import ServerPricing from './ServerPricing';
 import IntegrationPreviews from './IntegrationPreviews';
@@ -28,7 +29,7 @@ export default function Team() {
             <p>
               Agents run on this host.
               <br />
-              Multi-user membership and remote access are unavailable.
+              Authenticated membership and per-agent grants are managed below.
             </p>
             <button class="subtle server-pricing-link" onClick={() => setPricing(true)}>
               Add a server · Coming soon
@@ -63,42 +64,12 @@ export default function Team() {
         <Badge>{snapshot()?.agents.length || 0} AI teammates · 1 local owner</Badge>
       </div>
       <Show when={tab() === 'Members'}>
-        <div class="record-list">
-          <div>
-            <span class="profile-bubble small-profile">
-              {(snapshot()?.settings.profileName || 'You').slice(0, 1)}
-            </span>
-            <span class="record-title">
-              <strong>
-                {snapshot()?.settings.profileName || 'You'} <span class="you-label">(you)</span>
-              </strong>
-              <small>Local workspace owner · This computer</small>
-            </span>
-            <Badge tone="green">Owner</Badge>
-          </div>
-        </div>
-        <div class="notice">
-          <Icon name="shield" size="var(--size-16px)" />
-          This server is a trusted local-owner build, not a public multi-user service. Anyone with
-          access to the preview can access this workspace. Do not put sensitive production data
-          here.
-        </div>
-        <Empty
-          icon="users"
-          title="A good place to come together."
-          description="Team invitations, authenticated member sessions, and agent-level access need an account and relay service. No members have been invited."
-        >
-          <button class="subtle" onClick={() => setInvite(true)}>
-            Preview an invitation
-            <Icon name="arrow" size="var(--size-13px)" />
-          </button>
-        </Empty>
+        <Ownership />
       </Show>
       <Show when={tab() === 'Roles & access'}>
         <div class="notice">
           <Icon name="lock" size="var(--size-16px)" />
-          Role reference only. Multi-user authorization is not enabled. These are not editable
-          access controls.
+          Roles are enforced by the server. Manage member roles and agent grants in Members.
         </div>
         <div class="role-grid">
           <For

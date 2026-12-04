@@ -290,3 +290,7 @@ The notes above describe the first correction pass; the checkpoint below superse
 - OpenRouter is server-side and environment-managed, with fixture-tested streaming, key non-disclosure, read-only endpoint protection and correctly attributed missing-key demo fallback. Existing assignments survive that fallback. Live model replies remain **blocked/unverified** by restricted sandbox egress; no valid key is currently claimed configured. Do not reconstruct or fabricate the earlier key. Only a private ignored local `.env` is authorized for it.
 
 The Round 1 per-screen estimates have been superseded by the Round 2 checkpoint at the top of this file and the historical baseline remains in `docs/PARITY.md`.
+
+## Round 5 — active functionality work
+
+Reference updated to `61eae05`; acceptance plan `plans/round-5.md`. Round 4 results above are historical, not validation of changed auth/features. A1–A3 first slice implemented: scrypt owner setup/login/logout/password change; expiring hashed sessions and CSRF, origin/host checks, persistent lockouts/rates; owner/admin/member/read-only deny-by-default authorization and per-agent snapshot/conversation checks; single-use expiring invite links, roles/grants/revocation and audit screen. Focused validation: **6 auth/migration tests passed**, TypeScript/build passed, **1 auth browser E2E passed**. Full audit suite still pending; no public-deployment certification claimed. Continuing B features immediately; no checkpoint stop.

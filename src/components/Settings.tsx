@@ -1,3 +1,4 @@
+import { AccountSettings, Ownership } from './Account';
 import LocalSettingsPreview, { hasLocalPreview } from './LocalSettingsPreview';
 import { BillingPreview, InviteFriendsPreview } from './AccountPreviews';
 import { paletteColor } from '../theme';
@@ -168,14 +169,31 @@ export default function Settings(props: {
               <Match when={tab() === 'Routines'}>
                 <Schedule />
               </Match>
+              <Match when={tab() === 'Audit log'}>
+                <Ownership auditOnly />
+              </Match>
+              <Match when={tab() === 'Permissions'}>
+                <Ownership />
+              </Match>
               <Match when={tab() === 'Members'}>
-                <Team />
+                <Ownership />
               </Match>
             </Switch>
           </Show>
           <Show
             when={
-              !(local() && ['Providers', 'Memory', 'Vault', 'Routines', 'Members'].includes(tab()))
+              !(
+                local() &&
+                [
+                  'Providers',
+                  'Memory',
+                  'Vault',
+                  'Routines',
+                  'Members',
+                  'Audit log',
+                  'Permissions',
+                ].includes(tab())
+              )
             }
           >
             <Switch
@@ -710,6 +728,7 @@ export default function Settings(props: {
                 </div>
               </Match>
               <Match when={tab() === 'Profile'}>
+                <AccountSettings />
                 <div class="profile-settings">
                   <span class="profile-bubble">{settings()?.profileName.slice(0, 1)}</span>
                   <div>

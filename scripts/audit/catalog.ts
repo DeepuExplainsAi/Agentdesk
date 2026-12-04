@@ -1,3 +1,4 @@
+import { fixtureLogin } from './auth';
 import type { Page, APIRequestContext } from 'playwright-core';
 export type AuditContext = {
   page: Page;
@@ -350,9 +351,11 @@ add('workflow-add-node', async (c) => {
   await c.page.locator('.add-node-button').click();
 });
 export async function fixtures(request: APIRequestContext, base: string, seed: boolean) {
+  const session = await fixtureLogin(request, base);
   const api = async (command: string, input: unknown = {}) => {
     const r = await request.post(base + '/api/command', {
       data: { command, input, requestId: crypto.randomUUID() },
+      headers: { 'X-CSRF-Token': session.csrf },
     });
     if (!r.ok()) throw new Error(`Fixture ${command}: ${r.status()} ${await r.text()}`);
     return (await r.json()).result;

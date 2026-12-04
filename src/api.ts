@@ -1,5 +1,31 @@
 import { createSignal } from 'solid-js';
 import type { Snapshot } from '../shared/types';
+export const [identity, setIdentity] = createSignal<{
+  id: string;
+  email: string;
+  role: string;
+  agentIds: string[];
+} | null>(null);
+export const [authState, setAuthState] = createSignal<{
+  setupRequired: boolean;
+  loading: boolean;
+  csrf?: string;
+}>({ setupRequired: false, loading: true });
+let eventStream: EventSource | undefined;
+export async function authRequest(action: string, input: unknown = {}) {
+  const r = await fetch('/api/auth/' + action, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': authState().csrf || '' },
+    body: JSON.stringify(input),
+  });
+  const body = await r.json();
+  if (!r.ok) throw new Error(body.error || 'Account request failed');
+  if (body.user) {
+    setIdentity(body.user);
+    setAuthState({ ...body, loading: false });
+  }
+  return body;
+}
 export const [snapshot, setSnapshot] = createSignal<Snapshot>();
 export const [connection, setConnection] = createSignal<'connecting' | 'connected' | 'offline'>(
   'connecting',
@@ -14,10 +40,15 @@ export function notify(message: string) {
 export async function command<T = any>(name: string, input: unknown = {}): Promise<T> {
   const response = await fetch('/api/command', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': authState().csrf || '' },
     body: JSON.stringify({ command: name, input, requestId: crypto.randomUUID() }),
   });
   const body = await response.json();
+  if (response.status === 401) {
+    setIdentity(null);
+    setSnapshot(undefined);
+    eventStream?.close();
+  }
   if (!response.ok) throw new Error(body.error || 'Something went wrong');
   return body.result;
 }
@@ -54,9 +85,14 @@ export async function act<T = any>(name: string, input: unknown = {}): Promise<T
 }
 export async function connect() {
   try {
-    await fetch('/api/session');
+    eventStream?.close();
+    const session = await (await fetch('/api/session')).json();
+    setIdentity(session.user);
+    setAuthState({ ...session, loading: false });
+    if (!session.user) return;
     await refresh();
     const events = new EventSource('/api/events');
+    eventStream = events;
     events.addEventListener('ready', () => setConnection('connected'));
     events.addEventListener('change', refresh);
     events.onopen = () => setConnection('connected');

@@ -1,3 +1,4 @@
+import { Ownership } from './Account';
 import { Switch, Match } from 'solid-js';
 import type { Page } from '../App';
 import Providers from './Providers';
