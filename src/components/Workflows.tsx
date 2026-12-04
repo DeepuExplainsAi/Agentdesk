@@ -1,3 +1,4 @@
+import { WorkflowTriggerSettings } from './Integrations';
 import { createSignal, createEffect, on, onCleanup, For, Show } from 'solid-js';
 import type { Graph, Workflow, WorkflowNode, WorkflowRun } from '../../shared/types';
 import { snapshot, act, command, notify } from '../api';
@@ -60,6 +61,20 @@ const kinds: {
     color: 'var(--color-8cb49c)',
   },
   {
+    kind: 'loop',
+    name: 'Loop',
+    icon: 'refresh',
+    color: 'var(--accent)',
+    hint: 'Repeat a bounded body graph up to 10 times.',
+  },
+  {
+    kind: 'group',
+    name: 'Group',
+    icon: 'folder',
+    color: 'var(--accent)',
+    hint: 'Run a nested body graph.',
+  },
+  {
     kind: 'note',
     icon: 'edit',
     name: 'Note',
@@ -80,6 +95,7 @@ export function downloadJSON(name: string, value: unknown) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 export default function Workflows() {
+  const [triggersOpen, setTriggersOpen] = createSignal(false);
   const [id, setId] = createSignal('');
   const [graph, setGraph] = createSignal<Graph>(clone(blank));
   const [name, setName] = createSignal('Untitled workflow');
@@ -199,6 +215,24 @@ export default function Workflows() {
       x: Math.round((90 + (pos % 3) * 290) / 8) * 8,
       y: Math.round((90 + Math.floor(pos / 3) * 280) / 8) * 8,
       text: kind === 'trigger' ? 'Start when I run this workflow' : '',
+      ...(['loop', 'group'].includes(kind)
+        ? {
+            iterations: 2,
+            body: {
+              nodes: [
+                {
+                  id: crypto.randomUUID(),
+                  kind: 'output' as const,
+                  name: 'Body output',
+                  x: 0,
+                  y: 0,
+                  text: 'Group body',
+                },
+              ],
+              edges: [],
+            },
+          }
+        : {}),
       ...(['agent', 'model'].includes(kind) && snapshot()?.agents[0]
         ? { agentId: snapshot()!.agents[0].id }
         : {}),
@@ -416,6 +450,14 @@ export default function Workflows() {
             </Show>
             <For each={snapshot()?.workflows}>{(w) => <option value={w.id}>{w.name}</option>}</For>
           </select>
+          <Show when={workflow()}>
+            <button class="subtle small" onClick={() => setTriggersOpen(true)}>
+              Triggers
+            </button>
+          </Show>
+          <Show when={triggersOpen() && workflow()}>
+            <WorkflowTriggerSettings id={workflow()!.id} onClose={() => setTriggersOpen(false)} />
+          </Show>
           <Show when={workflow()}>
             <input
               class="workflow-name"
@@ -869,6 +911,36 @@ export default function Workflows() {
                               )}
                             </For>
                           </select>
+                        </Show>
+                        <Show when={['loop', 'group'].includes(node.kind)}>
+                          <label>
+                            Body graph JSON
+                            <textarea
+                              aria-label={`${node.name} body graph`}
+                              value={JSON.stringify(node.body, null, 2)}
+                              onChange={(e) => {
+                                try {
+                                  updateNode(node.id, { body: JSON.parse(e.currentTarget.value) });
+                                } catch {
+                                  notify('Invalid graph JSON');
+                                }
+                              }}
+                            />
+                          </label>
+                          <Show when={node.kind === 'loop'}>
+                            <label>
+                              Iterations
+                              <input
+                                type="number"
+                                min="1"
+                                max="10"
+                                value={node.iterations || 1}
+                                onChange={(e) =>
+                                  updateNode(node.id, { iterations: Number(e.currentTarget.value) })
+                                }
+                              />
+                            </label>
+                          </Show>
                         </Show>
                         <Show when={node.kind === 'condition'}>
                           <input

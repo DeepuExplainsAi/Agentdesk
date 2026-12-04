@@ -30,7 +30,7 @@ export async function runLayoutAudit(
   const browser = await chromium.launch(await chromiumOptions());
   try {
     for (const size of sizes) {
-      for (const profile of ['empty', 'populated'] as const) {
+      for (const profile of ['anonymous', 'empty', 'populated'] as const) {
         const selected = states.filter(
           (s) =>
             s.profile === profile &&
@@ -44,7 +44,12 @@ export async function runLayoutAudit(
           extraHTTPHeaders: { Origin: host.base },
         });
         try {
-          const data = await fixtures(context.request, host.base, profile === 'populated');
+          const data = await fixtures(
+            context.request,
+            host.base,
+            profile === 'populated',
+            profile === 'anonymous',
+          );
           const storageState = await context.storageState();
           const visit = async (state: AuditState) => {
             const isolated = await browser.newContext({
@@ -68,7 +73,7 @@ export async function runLayoutAudit(
                 else localStorage.setItem('agentdesk:started', 'yes');
               }, state.id.startsWith('onboarding-'));
               await page.goto(host.base);
-              await page.locator('.page-rail').waitFor();
+              if (profile !== 'anonymous') await page.locator('.page-rail').waitFor();
               await page
                 .locator('.onboarding,.creating-agent,.conversation,.page-content')
                 .first()

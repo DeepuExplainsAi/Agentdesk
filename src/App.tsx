@@ -1,3 +1,4 @@
+import { Organization } from './components/Organization';
 import Logo from './assets/Logo';
 import { AuthGate } from './components/Account';
 import { createSignal, createMemo, createEffect, For, Show, onMount, onCleanup } from 'solid-js';
@@ -53,6 +54,7 @@ export default function App() {
   const [editor, setEditor] = createSignal<Agent | null | undefined>();
   const [menu, setMenu] = createSignal('');
   const [settings, setSettings] = createSignal(false);
+  const [folderFilter, setFolderFilter] = createSignal('');
   const [folderPreview, setFolderPreview] = createSignal(false);
   const [compactSidebar, setCompactSidebar] = createSignal(false);
   const [sidebar, setSidebar] = createSignal(window.innerWidth > 700);
@@ -81,12 +83,15 @@ export default function App() {
   const agents = createMemo(() => {
     let a = (snapshot()?.agents || []).filter(
       (a) =>
+        (!folderFilter() || a.folder === folderFilter()) &&
         (filter() === 'Hidden' ? a.hidden : !a.hidden) &&
         (!search() || `${a.name} ${a.title}`.toLowerCase().includes(search().toLowerCase())) &&
         (tab() === 'Unread' || filter() === 'Unread' ? a.unread : true),
     );
     if (filter() === 'Working') a = a.filter((a) => a.status === 'working');
     if (sort() === 'Recent activity') a = [...a].sort((a, b) => b.updatedAt - a.updatedAt);
+    if (sort() !== 'Recent activity')
+      a = [...a].sort((a, b) => (a.order ?? a.createdAt) - (b.order ?? b.createdAt));
     return a;
   });
   const channel = () => snapshot()?.channels.find((c) => c.id === conversationId());
@@ -540,6 +545,20 @@ export default function App() {
               </button>
             </Show>
             <div class="chat-list">
+              <Show when={snapshot()?.folders.length}>
+                <label class="field">
+                  Folder filter
+                  <select
+                    value={folderFilter()}
+                    onChange={(e) => setFolderFilter(e.currentTarget.value)}
+                  >
+                    <option value="">All folders</option>
+                    <For each={snapshot()?.folders}>
+                      {(f) => <option value={f.id}>{f.name}</option>}
+                    </For>
+                  </select>
+                </label>
+              </Show>
               <div class="group-label">
                 <Icon name="down" size="var(--size-12px)" />
                 {filter() === 'Hidden'
@@ -682,9 +701,14 @@ export default function App() {
                   />
                 </div>
                 <For
-                  each={snapshot()?.channels.filter(
-                    (c) => !c.archived && c.name.toLowerCase().includes(search().toLowerCase()),
-                  )}
+                  each={snapshot()
+                    ?.channels.filter(
+                      (c) =>
+                        (!folderFilter() || c.folder === folderFilter()) &&
+                        !c.archived &&
+                        c.name.toLowerCase().includes(search().toLowerCase()),
+                    )
+                    .sort((a, b) => (a.order ?? a.createdAt) - (b.order ?? b.createdAt))}
                 >
                   {(c) => (
                     <div class={`channel-row ${conversationId() === c.id ? 'selected' : ''}`}>
@@ -895,24 +919,7 @@ export default function App() {
           </div>
         </aside>
         <Show when={folderPreview()}>
-          <Modal title="New folder" onClose={() => setFolderPreview(false)}>
-            <label class="field">
-              Folder name
-              <input aria-label="Folder name" placeholder="Folder name" disabled />
-            </label>
-            <p>
-              Coming soon · Folder creation, moving chats and manual ordering are not implemented.
-              Nothing will be saved.
-            </p>
-            <footer class="modal-footer">
-              <button class="subtle" onClick={() => setFolderPreview(false)}>
-                Close
-              </button>
-              <button class="primary" disabled>
-                Create folder · Coming soon
-              </button>
-            </footer>
-          </Modal>
+          <Organization onClose={() => setFolderPreview(false)} />
         </Show>
         <Show when={channelEditor()}>
           <ChannelEditor onClose={() => setChannelEditor(false)} onCreated={openChannel} />

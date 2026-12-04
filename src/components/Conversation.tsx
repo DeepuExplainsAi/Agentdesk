@@ -1,3 +1,4 @@
+import { startBrowserDictation } from '../browser-voice';
 import {
   createSignal,
   createMemo,
@@ -22,6 +23,15 @@ export default function Conversation(props: {
   onPanel: (name: string) => void;
   onAgent: (id: string) => void;
 }) {
+  let stopDictation: (() => void) | undefined;
+  onCleanup(() => stopDictation?.());
+  const dictate = () => {
+    stopDictation?.();
+    stopDictation = startBrowserDictation(
+      (text) => setDraft((d) => d + (d ? ' ' : '') + text),
+      notify,
+    );
+  };
   const [draft, setDraft] = createSignal('');
   const [query, setQuery] = createSignal('');
   const [searching, setSearching] = createSignal(false);
@@ -174,6 +184,16 @@ export default function Conversation(props: {
           </span>
         </button>
         <div class="conversation-tools">
+          <Show when={snapshot()?.channels.some((c) => c.id === cid())}>
+            <button
+              class="subtle small"
+              onClick={() =>
+                void act('channel.summarize', { id: cid(), clientMessageId: crypto.randomUUID() })
+              }
+            >
+              Summarize channel
+            </button>
+          </Show>
           <Badge tone={working() ? 'orange' : 'green'}>{working() ? 'Working' : 'Ready'}</Badge>
           <button
             class="model-picker"
@@ -492,7 +512,22 @@ export default function Conversation(props: {
                       <small class="stopped-label">Response stopped</small>
                     </Show>
                     <Show when={m.status === 'error'}>
-                      <small class="stopped-label">Provider error</small>
+                      <small class="stopped-label">
+                        Provider error · Retry after checking provider settings
+                      </small>
+                      <Show when={m.deliveryId}>
+                        <button
+                          class="subtle small"
+                          onClick={() =>
+                            void act('delivery.retry', {
+                              id: m.deliveryId,
+                              clientMessageId: crypto.randomUUID(),
+                            })
+                          }
+                        >
+                          Retry failed turn
+                        </button>
+                      </Show>
                     </Show>
                     <For each={m.attachments}>
                       {(a) => (
@@ -829,6 +864,30 @@ export default function Conversation(props: {
               </For>
             </div>
           </Show>
+          <Show when={working()}>
+            <button
+              type="button"
+              class="subtle small"
+              disabled={!draft().trim() || !!attachments().length}
+              onClick={async () => {
+                try {
+                  await command('message.steer', {
+                    agentId: props.agent.id,
+                    conversationId: cid(),
+                    text: draft(),
+                  });
+                  setDraft('');
+                  notify(
+                    'Steering saved for the next provider call. Queue or send a turn to apply it.',
+                  );
+                } catch (e: any) {
+                  notify(e.message);
+                }
+              }}
+            >
+              Steer next turn
+            </button>
+          </Show>
           <div class="composer-controls">
             <div class="composer-left">
               <div class="composer-add">
@@ -904,10 +963,8 @@ export default function Conversation(props: {
             <div class="composer-right">
               <IconButton
                 icon="mic"
-                label="Create prompt with voice"
-                onClick={() =>
-                  notify('Coming soon · Local voice dictation needs the native runtime.')
-                }
+                label="Create prompt with voice (browser-based)"
+                onClick={dictate}
               />
               <Show
                 when={working()}
@@ -919,7 +976,7 @@ export default function Conversation(props: {
                     onClick={(e) => {
                       if (!draft().trim()) {
                         e.preventDefault();
-                        notify('Coming soon · Live voice conversation.');
+                        dictate();
                       }
                     }}
                     disabled={sending()}

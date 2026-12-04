@@ -1,3 +1,4 @@
+import { memoryContext, modelContent } from './model-context';
 import { PublicError } from './public-error';
 import { customProviderFetch } from './network-policy';
 import type { Core } from './core';
@@ -174,20 +175,37 @@ export async function openAIStream(
         (m.role === 'assistant' || m.id === d.id || m.createdAt < d.createdAt),
     )
     .slice(-40);
-  const memories = core
-    .snapshot()
-    .memories.filter((m) => m.agentId === a.id && m.always)
-    .map((m) => m.text)
-    .join('\n');
+  const memories = memoryContext(core, a.id, d.text);
   const skills = core
     .snapshot()
     .skills.filter((s) => s.enabled && s.agentIds.includes(a.id))
     .map((s) => `Skill: ${s.name}\n${s.content}`)
     .join('\n\n')
     .slice(0, 32000);
-  const system = [a.instructions, memories ? `Saved workspace context:\n${memories}` : '', skills]
+  const system = [
+    a.instructions,
+    d.steering ? `Steering for this turn:\n${d.steering}` : '',
+    memories ? `Saved workspace context:\n${memories}` : '',
+    skills,
+  ]
     .filter(Boolean)
     .join('\n\n');
+  const recordUsage = (data: any) => {
+    const usage = data?.usage;
+    if (!usage || !core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)) return;
+    const finite = (n: unknown) =>
+      typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : undefined;
+    const previous = core.getDelivery(d.id);
+    core.delivery({
+      ...previous,
+      usage: {
+        currency: 'USD',
+        promptTokens: finite(usage.prompt_tokens) ?? previous.usage?.promptTokens,
+        completionTokens: finite(usage.completion_tokens) ?? previous.usage?.completionTokens,
+        cost: finite(usage.cost) ?? previous.usage?.cost,
+      },
+    });
+  };
   let response: Response;
   try {
     response = await (provider.environmentManaged ? fetch : customProviderFetch)(
@@ -199,10 +217,25 @@ export async function openAIStream(
           model: a.model,
           messages: [
             ...(system ? [{ role: 'system', content: system }] : []),
-            ...history.map((m) => ({ role: m.role, content: m.text })),
-            ...(!history.some((m) => m.id === d.id) ? [{ role: 'user', content: d.text }] : []),
+            ...history.map((m) => ({ role: m.role, content: modelContent(m) })),
+            ...(!history.some((m) => m.id === d.id)
+              ? [
+                  {
+                    role: 'user',
+                    content: modelContent({
+                      text: d.text,
+                      attachments: core.store.db
+                        .prepare('SELECT data FROM messages WHERE id=?')
+                        .get(d.id)
+                        ? core.getMessage(d.id).attachments
+                        : [],
+                    }),
+                  },
+                ]
+              : []),
           ],
           stream: true,
+          stream_options: { include_usage: true },
           max_tokens: 2048,
         }),
         signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
@@ -218,6 +251,7 @@ export async function openAIStream(
     );
   if (!response.headers.get('content-type')?.includes('text/event-stream')) {
     const data = await boundedJson(response);
+    recordUsage(data);
     const text = data.choices?.[0]?.message?.content;
     if (typeof text !== 'string') throw new PublicError('Invalid provider response');
     delta(text);
@@ -252,6 +286,7 @@ export async function openAIStream(
         } catch {
           throw new PublicError('Malformed provider stream');
         }
+        recordUsage(event);
         if (event.error) throw new PublicError('Provider reported an error');
         const chunk = event.choices?.[0];
         if (typeof chunk?.delta?.content === 'string') delta(chunk.delta.content);

@@ -1,3 +1,4 @@
+import { fixtureLogin } from './audit/auth';
 import { chromium, type Page } from 'playwright-core';
 import { chromiumOptions } from '../server/chromium';
 import { auditServer } from './audit/server';
@@ -136,7 +137,12 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
       permissions: ['clipboard-read', 'clipboard-write'],
     });
     try {
-      const data = await fixtures(context.request, host.base, state.profile === 'populated');
+      const data = await fixtures(
+        context.request,
+        host.base,
+        state.profile === 'populated',
+        state.profile === 'anonymous',
+      );
       // Test-only database rollback in this disposable workspace: preserves IDs while
       // replaying destructive buttons. Never opens the user's configured workspace.
       const db = new DatabaseSync(join(host.dir, 'agentdesk.db'));
@@ -147,6 +153,8 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
         ]),
       );
       const restore = async () => {
+        if (state.profile === 'anonymous') return;
+        await fixtureLogin(context.request, host.base);
         let live = await data.api('workspace.snapshot');
         const busy = () => fixtureBusy(live);
         for (let attempt = 0; busy() && attempt < 100; attempt++) {
@@ -203,7 +211,7 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
         const page = await context.newPage();
         page.setDefaultTimeout(20000);
         await page.goto(host.base);
-        await page.locator('.page-rail').waitFor();
+        if (state.profile !== 'anonymous') await page.locator('.page-rail').waitFor();
         await page
           .locator('.onboarding,.creating-agent,.conversation,.page-content')
           .first()

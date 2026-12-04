@@ -97,6 +97,8 @@ export function apiBoundary(token: string): RequestHandler {
 const reads = new Set([
   'workspace.snapshot',
   'workspace.export',
+  'workspace.backup',
+  'skill.export',
   'browser.view',
   'browser.snapshot',
   'provider.probe',
@@ -123,7 +125,7 @@ export class CommandGateway {
       (typeof requestId !== 'string' || !/^[a-zA-Z0-9-]{1,120}$/.test(requestId))
     )
       throw new PublicError('Invalid request id');
-    const persistent = !!requestId && !reads.has(command);
+    const persistent = !!requestId && !reads.has(command) && command !== 'workflow.trigger';
     const fingerprint = createHmac('sha256', this.key)
       .update(canonical({ command, input }))
       .digest('hex');

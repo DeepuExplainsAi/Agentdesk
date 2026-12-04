@@ -294,13 +294,47 @@ export default function Settings(props: {
                     <button
                       class="subtle small"
                       onClick={async () => {
-                        const data = await act('workspace.export');
+                        const data = await act('workspace.backup');
                         if (data) downloadJSON('agentdesk-workspace.json', data);
                       }}
                     >
                       <Icon name="download" size="var(--size-12px)" />
                       Export JSON
                     </button>
+                  </div>
+                  <div class="setting-row">
+                    <span>
+                      <strong>Restore backup</strong>
+                      <small>
+                        Empty workspace only. Auth and secrets are not imported. Running work
+                        restores stopped.
+                      </small>
+                    </span>
+                    <label class="subtle small">
+                      Import backup
+                      <input
+                        type="file"
+                        accept="application/json,.json"
+                        aria-label="Import workspace backup"
+                        onChange={async (e) => {
+                          const file = e.currentTarget.files?.[0];
+                          if (!file) return;
+                          if (file.size > 48000000) {
+                            notify('Backup exceeds 48 MB limit');
+                            return;
+                          }
+                          try {
+                            const backup = JSON.parse(await file.text());
+                            const restored = await act('workspace.restore', { backup });
+                            if (restored) notify('Workspace restored');
+                          } catch {
+                            notify('Invalid backup JSON');
+                          } finally {
+                            e.currentTarget.value = '';
+                          }
+                        }}
+                      />
+                    </label>
                   </div>
                   <div class="notice">
                     <Icon name="shield" size="var(--size-16px)" />

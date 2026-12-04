@@ -394,6 +394,7 @@ export class Auth {
     s.routines = s.routines.filter((r) => allowed(r.agentId));
     s.memories = s.memories.filter((m) => allowed(m.agentId));
     s.skills = s.skills.filter((k) => k.agentIds.length > 0 && k.agentIds.every(allowed));
+    s.folders = [];
     s.workflows = [];
     s.runs = [];
     s.vault = [];
@@ -402,13 +403,19 @@ export class Auth {
     return s;
   }
   authorize(actor: Identity, command: string, input: any) {
+    if (command.startsWith('mcp.') && actor.role !== 'owner')
+      throw new AccessError('Only the owner can configure or approve host MCP processes');
     if (['owner', 'admin'].includes(actor.role)) return;
     if (command === 'workspace.snapshot' || command === 'team.capabilities') return;
-    const read = new Set(['browser.view', 'browser.snapshot']);
+    const read = new Set(['browser.view', 'browser.snapshot', 'message.search']);
     if (actor.role === 'read-only' && !read.has(command))
       throw new AccessError('Read-only account');
     const allowed = new Set([
       'message.send',
+      'message.search',
+      'delivery.retry',
+      'channel.summarize',
+      'message.steer',
       'message.pin',
       'message.delete',
       'queue.update',
@@ -438,7 +445,7 @@ export class Auth {
         const m = this.core.getMessage(input.id);
         if (m.agentId) agentIds.push(m.agentId);
         this.conversation(actor, m.conversationId);
-      } else if (command.startsWith('queue.')) {
+      } else if (command.startsWith('queue.') || command === 'delivery.retry') {
         const d = this.core.getDelivery(input.id);
         agentIds.push(d.agentId);
         this.conversation(actor, d.conversationId);
@@ -448,7 +455,10 @@ export class Auth {
         agentIds.push(this.core.require<any>('browserTabs', input.id).agentId);
       else if (command.startsWith('memory.'))
         agentIds.push(this.core.require<any>('memories', input.id).agentId);
-      else if (command === 'agent.interrupt') agentIds.push(input.id);
+      else if (command === 'channel.summarize') {
+        this.conversation(actor, input.id);
+        agentIds.push(this.core.require<any>('channels', input.id).leadId);
+      } else if (command === 'agent.interrupt') agentIds.push(input.id);
     }
     if (input.conversationId) this.conversation(actor, input.conversationId);
     if (!agentIds.length || agentIds.some((id) => !this.visible(actor, id)))

@@ -1,3 +1,4 @@
+import { memoryContext, consumeSteering } from './model-context';
 import { PublicError, publicMessage } from './public-error';
 import { childEnvironment } from './child-environment';
 import { spawn } from 'node:child_process';
@@ -64,6 +65,7 @@ export class Runtime {
   async run(d: Delivery, a: Agent, signal: AbortSignal) {
     a = this.resolveAgent?.(a) || a;
     const c = this.core;
+    d.steering = consumeSteering(c, a.id, d.conversationId);
     const message: Message = {
       id: uid('message'),
       conversationId: d.conversationId,
@@ -105,16 +107,19 @@ export class Runtime {
     };
     try {
       if (a.provider === 'demo')
-        await demoStream(a, d.text, delta, signal, {
-          memories: c
-            .snapshot()
-            .memories.filter((m) => m.agentId === a.id && m.always)
-            .map((m) => m.text),
-          skills: c
-            .snapshot()
-            .skills.filter((s) => s.enabled && s.agentIds.includes(a.id))
-            .map((s) => ({ name: s.name, content: s.content })),
-        });
+        await demoStream(
+          a,
+          d.text + (d.steering ? `\nSteering for this turn: ${d.steering}` : ''),
+          delta,
+          signal,
+          {
+            memories: [memoryContext(c, a.id, d.text)].filter(Boolean),
+            skills: c
+              .snapshot()
+              .skills.filter((s) => s.enabled && s.agentIds.includes(a.id))
+              .map((s) => ({ name: s.name, content: s.content })),
+          },
+        );
       else if (this.external) await this.external(a, d, delta, signal);
       else throw new PublicError('Provider is not available');
       flush();
