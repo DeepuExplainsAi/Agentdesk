@@ -94,7 +94,7 @@ export function McpSettings() {
                   if (result) setTools({ ...result, serverId: server.id });
                 }}
               >
-                {tr('mb354deaa0431')}
+                {tr('maa9687601599')}
                 {server.name}
               </button>
               <button
@@ -104,7 +104,7 @@ export function McpSettings() {
                 {server.enabled ? 'Disable' : 'Enable'} {server.name}
               </button>
               <button class="subtle" onClick={() => void run('mcp.delete', { id: server.id })}>
-                {tr('mc3812fc4acb8')}
+                {tr('m5948954e3b49')}
                 {server.name}
               </button>
             </div>
@@ -154,7 +154,7 @@ export function McpSettings() {
                     }
                   }}
                 >
-                  {tr('m6cc98ae0e8ef')}
+                  {tr('m714cd6e94251')}
                   {tool.name}
                 </button>
               </div>
@@ -179,23 +179,23 @@ export function McpSettings() {
                       void run('mcp.decide', { id: request.id, approved: true, always: true })
                     }
                   >
-                    {tr('m977618bd8bc7')}
+                    {tr('m0e4dc252c0c7')}
                     {request.tool}
-                    {tr('m25cd75fc7a87')}
+                    {tr('m97067b99d3ba')}
                   </button>
                 </Show>
                 <button
                   class="primary"
                   onClick={() => void run('mcp.decide', { id: request.id, approved: true })}
                 >
-                  {tr('m6007acbe30b2')}
+                  {tr('mcb4b2563545a')}
                   {request.tool}
                 </button>
                 <button
                   class="subtle"
                   onClick={() => void run('mcp.decide', { id: request.id, approved: false })}
                 >
-                  {tr('m2631349bff4d')}
+                  {tr('mb5e942cd53a3')}
                   {request.tool}
                 </button>
               </Show>
@@ -442,7 +442,7 @@ function McpAccounts() {
           <div class="setting-row">
             <span>{a.name}</span>
             <button onClick={() => void run('mcp.accountdelete', { id: a.id })}>
-              {tr('mfd35618c1920')}
+              {tr('m8da3daee4aee')}
               {a.name}
             </button>
           </div>

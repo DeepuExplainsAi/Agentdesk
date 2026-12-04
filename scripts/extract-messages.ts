@@ -23,11 +23,19 @@ for (const file of files('src')) {
   };
   const visit = (node: ts.Node) => {
     if (ts.isJsxText(node)) {
-      const value = node.text
-        .split(/\r?\n/)
-        .map((s) => s.trim())
-        .filter(Boolean)
-        .join(' ');
+      const lines = node.text.split(/\r\n|\n|\r/);
+      let last = 0;
+      for (let i = 0; i < lines.length; i++) if (/[^ \t]/.test(lines[i])) last = i;
+      let value = '';
+      for (let i = 0; i < lines.length; i++) {
+        let line = lines[i].replace(/\t/g, ' ');
+        if (i !== 0) line = line.replace(/^ +/, '');
+        if (i !== lines.length - 1) line = line.replace(/ +$/, '');
+        if (line) {
+          value += line;
+          if (i !== last) value += ' ';
+        }
+      }
       if (value && /[a-zA-Z]/.test(value))
         edits.push({ start: node.pos, end: node.end, text: `{tr('${key(value)}')}` });
     }

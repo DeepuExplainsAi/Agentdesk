@@ -412,7 +412,7 @@ export default function App() {
           <div class="dropdown server-menu">
             <div class="server-credit-preview">
               <span>
-                {tr('m0422797bd9ca')}
+                {tr('madab5b45f906')}
                 <strong>{tr('mca1844969742')}</strong>
               </span>
               <button
@@ -430,7 +430,7 @@ export default function App() {
             <button onClick={() => setMenu('')}>
               <Icon name="check" size="var(--size-14px)" />
               <span class="server-square orange" />
-              {tr('m8c31e6e72230')}
+              {tr('ma15ca5cd809e')}
               <Icon name="right" size="var(--size-12px)" />
             </button>
             <button
@@ -461,7 +461,7 @@ export default function App() {
                 setMenu('');
               }}
             >
-              {tr('m2e3926c17ca9')}
+              {tr('m45af589decfe')}
               <span>{serverRail() ? 'Server menu' : 'Server rail'}</span>
             </button>
           </div>
@@ -495,7 +495,7 @@ export default function App() {
                 {snapshot()?.settings.workspaceName || 'My workspace'}
                 <small>
                   <span class="status-dot" />
-                  {tr('mdfbbec38fc54')}
+                  {tr('m136977e68de3')}
                 </small>
               </span>
               <Icon name="down" size="var(--size-14px)" />
@@ -592,11 +592,11 @@ export default function App() {
             </label>
             <div class="sidebar-tabs">
               <button classList={{ active: tab() === 'All' }} onClick={() => setTab('All')}>
-                {tr('ma52ace420f21')}
+                {tr('m6b2fd69ca13a')}
                 <span>{snapshot()?.agents.filter((a) => !a.hidden).length || 0}</span>
               </button>
               <button classList={{ active: tab() === 'Unread' }} onClick={() => setTab('Unread')}>
-                {tr('m1b9f384c1436')}
+                {tr('mb4e02989ab26')}
                 <span>{snapshot()?.agents.filter((a) => a.unread).length || 0}</span>
               </button>
               <IconButton
@@ -819,7 +819,7 @@ export default function App() {
                           }}
                         >
                           <Icon name="read" size="var(--size-14px)" />
-                          {tr('md7cda0ca2c85')}
+                          {tr('mbbeea75aee99')}
                           {a.unread ? 'read' : 'unread'}
                         </button>
                         <button
@@ -948,7 +948,7 @@ export default function App() {
               <span class="top-divider" />
               <button class="text-button" onClick={() => navigate('Team')}>
                 <Icon name="users" size="var(--size-14px)" />
-                {tr('me85663498c96')}
+                {tr('m0e6d043033bc')}
               </button>
             </div>
           </header>

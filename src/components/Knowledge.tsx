@@ -82,7 +82,7 @@ export function Memories() {
                 <h2>{always ? 'Always used' : 'Used when relevant'}</h2>
                 <Badge>
                   {memories().filter((m) => m.always === always).length}
-                  {tr('m75c374cb4cf3')}
+                  {tr('m89ad77ff4eb4')}
                 </Badge>
               </div>
               <div class="memory-grid">
@@ -425,7 +425,7 @@ export function Library() {
                     <footer>
                       <span>
                         {s.agentIds.length}
-                        {tr('md4f0bc5a29de')}
+                        {tr('m02a0754fddbf')}
                         {s.agentIds.length === 1 ? '' : 's'}
                       </span>
                       <button

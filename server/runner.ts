@@ -130,7 +130,14 @@ export async function runJsonLines(
         if (!line.trim()) continue;
         try {
           if (adapter?.format === 'acp') {
-            const rpc = JSON.parse(line);
+            let rpc: any;
+            try {
+              rpc = JSON.parse(line);
+            } catch {}
+            if (!rpc || typeof rpc !== 'object') {
+              onEvent({ type: 'raw', text: line.slice(0, 8000) });
+              continue;
+            }
             const send = (data: any) =>
               child.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...data }) + '\n');
             if (rpc.error) throw new PublicError('ACP request refused');

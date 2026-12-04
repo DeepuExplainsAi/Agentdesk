@@ -26,7 +26,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
         onClick={() => setScreen('language')}
       >
         <Icon name="globe" size="var(--size-14px)" />
-        {tr('mba118bf7fc9c')}
+        {tr('mb9f4b3b68fd2')}
       </button>
       <Switch>
         <Match when={screen() === 'team'}>
@@ -98,7 +98,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
               </For>
             </div>
             <button class="primary" onClick={() => setScreen('signin')}>
-              {tr('m31fbef162594')}
+              {tr('m9560cc3b00c2')}
               <Icon name="arrow" size="var(--size-16px)" />
             </button>
             <small>{tr('ma8446bd848e3')}</small>

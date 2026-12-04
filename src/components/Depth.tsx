@@ -117,7 +117,7 @@ export function RunnerManager() {
                 </small>
               </span>
               <button onClick={() => void run('runner.detect', { id: p.id })}>
-                {tr('m7f083fe98c9b')}
+                {tr('m237ec9138ca8')}
                 {p.name}
               </button>
               <Show when={p.hasSignIn}>
@@ -127,7 +127,7 @@ export function RunnerManager() {
                     if (r) notify(r.instructions);
                   }}
                 >
-                  {tr('mde4b507685ae')}
+                  {tr('mf5e5226a59e9')}
                   {p.name}
                 </button>
               </Show>
@@ -159,7 +159,7 @@ export function RunnerManager() {
                 {p.name}: {p.models.join(', ')}
               </span>
               <button onClick={() => void run('provider.save', { ...p, enabled: true })}>
-                {tr('m1a2303ede074')}
+                {tr('m3b887c9884f2')}
                 {p.name}
               </button>
             </div>
@@ -331,7 +331,7 @@ export function AgentDepth(props: {
           {(h) => (
             <details>
               <summary>
-                {tr('m2b3e40c10cc1')}
+                {tr('meaeee1e133b8')}
                 {h.status} · {h.text}
               </summary>
               <p>{h.result}</p>
@@ -406,7 +406,7 @@ export function AgentDepth(props: {
               />
             </Field>
             <p>
-              {tr('m65e7e906668a')}
+              {tr('m499b4f59f8b6')}
               {proposal().skills.join(', ') || 'None'}
             </p>
             <button>{tr('m202646900e4f')}</button>
@@ -545,7 +545,7 @@ export function AgentDepth(props: {
                 }
               >
                 {action}
-                {tr('m90c4aeb57e11')}
+                {tr('maaf5fac7422a')}
               </button>
             )}
           </For>
@@ -630,9 +630,9 @@ export function ActivityCards(props: { agentId: string; conversationId: string }
         {(r) => (
           <details>
             <summary>
-              {tr('m84957871b935')}
+              {tr('m8a1cd4ebc5b6')}
               {r.turns}
-              {tr('m020598dc35e6')}
+              {tr('m89df9eff4239')}
             </summary>
             <p>{r.text}</p>
           </details>
@@ -675,7 +675,7 @@ export function ActivityCards(props: { agentId: string; conversationId: string }
         {(r) => (
           <details>
             <summary>
-              {tr('m1a310a785104')}
+              {tr('m02bb16cd3242')}
               {r.status}
             </summary>
             <p>{r.text}</p>

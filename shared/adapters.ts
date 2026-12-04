@@ -95,6 +95,7 @@ export function parseAdapterEvent(format: Adapter['format'], line: string): Adap
   } catch {
     return [{ type: 'raw', text: line.slice(0, 8000) }];
   }
+  if (!e || typeof e !== 'object') return [{ type: 'raw', text: line.slice(0, 8000) }];
   const out: AdapterEvent[] = [];
   const kind = e.type || e.method;
   const session = e.session_id || e.thread_id || (kind === 'session' ? e.sessionId : undefined);

@@ -37,7 +37,7 @@ export function Organization(props: { onClose: () => void }) {
           <div class="setting-row">
             <strong>{folder.name}</strong>
             <button class="subtle" onClick={() => void act('folder.delete', { id: folder.id })}>
-              {tr('me2d0a54968ea')}
+              {tr('m85941fb9c992')}
               {folder.name}
             </button>
           </div>
@@ -80,7 +80,7 @@ export function Organization(props: { onClose: () => void }) {
                 >
                   <strong>{row.name}</strong>
                   <label>
-                    {tr('m59f079cca1d6')}
+                    {tr('m826297b62bff')}
                     {row.name}
                     <select
                       value={row.folder || ''}
@@ -100,18 +100,18 @@ export function Organization(props: { onClose: () => void }) {
                       disabled={index() === 0}
                       onClick={() => void reorder(kind, index(), -1)}
                     >
-                      {tr('m6ecc3df6bffd')}
+                      {tr('mc848bff204f4')}
                       {row.name}
-                      {tr('m75a288c0d689')}
+                      {tr('me1912f6b585d')}
                     </button>
                     <button
                       class="subtle"
                       disabled={index() === (snapshot()?.[kind].length || 0) - 1}
                       onClick={() => void reorder(kind, index(), 1)}
                     >
-                      {tr('m6ecc3df6bffd')}
+                      {tr('mc848bff204f4')}
                       {row.name}
-                      {tr('m908aec4512d8')}
+                      {tr('m46b52c7eaaf4')}
                     </button>
                   </div>
                 </div>

@@ -75,7 +75,7 @@ export default function SidePanel(props: {
                   }
                   size="var(--size-15px)"
                 />
-                {tr('med077f3d8125')}
+                {tr('mb8039d1d54bf')}
                 {name}
               </button>
             )}
@@ -617,7 +617,7 @@ function BrowserPane(props: { agent: Agent }) {
       <div class="browser-footer">
         <Icon name="shield" size="var(--size-11px)" />
         <span>
-          {tr('m7257d1c43bb2')}
+          {tr('m8ca3e7e3ab6c')}
           {busy() ? 'Updating…' : 'Snapshot view'}
         </span>
         <TeachControls tabId={tab()?.id} agentId={props.agent.id} onRun={view} />

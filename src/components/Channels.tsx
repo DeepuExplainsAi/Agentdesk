@@ -133,7 +133,7 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
           <h1>
             <span class="thread-muted-heading">{tr('mcde3f4aa1211')}</span>
             <br />
-            {tr('mabee3ed1dca5')}
+            {tr('m1d3252f015a3')}
             <span>{tr('mb277a40b9964')}</span>
           </h1>
           <p>
@@ -144,7 +144,7 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
         </div>
         <Badge>
           {threads().length}
-          {tr('m4cc500db62ed')}
+          {tr('m161140ad4b03')}
         </Badge>
       </div>
       <form

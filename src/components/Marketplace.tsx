@@ -114,7 +114,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                   <div class="featured-content">
                     <span class="featured-category">
                       {t.category}
-                      {tr('m823b601cce6a')}
+                      {tr('m05eb1313f61a')}
                     </span>
                     <h2>{t.name}</h2>
                     <p>{t.title}</p>

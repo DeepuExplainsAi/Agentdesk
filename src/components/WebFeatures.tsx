@@ -56,7 +56,7 @@ export function FileLibrary(props: { agentId?: string; recent?: boolean; folder?
       </div>
       <p>
         {files()?.length || 0}
-        {tr('m3d7db37d08f9')}
+        {tr('mb7a283ad3fd6')}
       </p>
       <For each={files()}>
         {(f) => (
@@ -67,7 +67,7 @@ export function FileLibrary(props: { agentId?: string; recent?: boolean; folder?
               </a>
               <small>
                 {f.size}
-                {tr('m9ec239356ce9')}
+                {tr('mee7e3972cf6d')}
                 {f.folder || 'No folder'}
               </small>
             </span>
@@ -98,16 +98,16 @@ export function StorageManager() {
       <h2>{tr('ma91750f1b5ee')}</h2>
       <p>
         {data()?.bytes || 0}
-        {tr('mdc5cad1988e2')}
+        {tr('m9ca8382ec17e')}
         {data()?.files || 0}
-        {tr('me7dcf6aaec29')}
+        {tr('mc410ee80cdee')}
       </p>
       <button onClick={() => void refetch()}>{tr('md5a01cb20faf')}</button>
       <For each={data()?.candidates}>
         {(f) => (
           <p>
             {f.path} · {f.bytes}
-            {tr('m277089d91c0b')}
+            {tr('mec46749a1af4')}
           </p>
         )}
       </For>
@@ -117,9 +117,9 @@ export function StorageManager() {
       <Show when={confirm()}>
         <Modal title={tr('m94e13c62f2ca')} onClose={() => setConfirm(false)}>
           <p>
-            {tr('m94a34027903b')}
+            {tr('m00575fe2c8dc')}
             {data()?.candidates.length}
-            {tr('ma4d53ce74a9e')}
+            {tr('mdb932a4817f8')}
           </p>
           <For each={data()?.candidates}>{(f) => <p>{f.path}</p>}</For>
           <button
@@ -171,12 +171,12 @@ export function Tables(props: { agentId?: string }) {
               <strong>{t.name}</strong>
               <small>
                 {t.rows.length}
-                {tr('m8324d25b11a0')}
+                {tr('mc0e6d546faee')}
                 {t.columns.join(', ')}
               </small>
             </span>
             <button onClick={() => edit(t)}>
-              {tr('md0766b793de4')}
+              {tr('mb6d900ca06b7')}
               {t.name}
             </button>
             <button
@@ -185,7 +185,7 @@ export function Tables(props: { agentId?: string }) {
                 if (r) downloadText(t.name + '.csv', r.csv, 'text/csv');
               }}
             >
-              {tr('me6249e8219c3')}
+              {tr('m66d18c3fc166')}
               {t.name}
             </button>
             <Field label={'Import CSV into ' + t.name}>
@@ -213,7 +213,7 @@ export function Tables(props: { agentId?: string }) {
                 await refetch();
               }}
             >
-              {tr('mc34051351939')}
+              {tr('me62643338cff')}
               {t.name}
             </button>
           </article>
@@ -328,7 +328,7 @@ export function Sites() {
         </Field>
         <p>
           {files().length}
-          {tr('m8485d3858fab')}
+          {tr('mc85e4f48082d')}
         </p>
         <button disabled={!files().length}>{tr('m5e2edc8c9314')}</button>
       </form>
@@ -338,7 +338,7 @@ export function Sites() {
             <span>
               <strong>{site.name}</strong>
               <a href={'/published/' + site.token + '/index.html'} target="_blank" rel="noreferrer">
-                {tr('med077f3d8125')}
+                {tr('mb8039d1d54bf')}
                 {site.name}
               </a>
               <small>{site.enabled ? 'Enabled' : 'Disabled'}</small>
@@ -350,7 +350,7 @@ export function Sites() {
               }}
             >
               {site.enabled ? 'Disable' : 'Enable'}
-              {tr('mfbae041b02c4')}
+              {tr('mb2e0c897caa1')}
               {site.name}
             </button>
             <button
@@ -359,7 +359,7 @@ export function Sites() {
                 await refetch();
               }}
             >
-              {tr('me6b0273b8609')}
+              {tr('m19e8b901f984')}
               {site.name}
             </button>
           </article>
@@ -406,7 +406,7 @@ export function Connections() {
                 setName(c.name);
               }}
             >
-              {tr('m6defafa2caa6')}
+              {tr('m23c778bec476')}
               {c.name}
             </button>
           </article>
@@ -492,7 +492,7 @@ export function Connections() {
                 }
               }}
             >
-              {tr('m90092e5fb861')}
+              {tr('ma50148555521')}
               {c.name}
             </button>
             <button
@@ -502,7 +502,7 @@ export function Connections() {
               }}
             >
               {c.enabled ? 'Disable' : 'Enable'}
-              {tr('mb38d9d168c3a')}
+              {tr('m8d65db6e0082')}
               {c.name}
             </button>
             <button
@@ -511,7 +511,7 @@ export function Connections() {
                 await refetch();
               }}
             >
-              {tr('me960651babb1')}
+              {tr('m66e74c3cc052')}
               {c.name}
             </button>
           </article>
@@ -591,7 +591,7 @@ export function Terminal() {
                 await refetch();
               }}
             >
-              {tr('mee72959b9b18')}
+              {tr('m06da8d08730e')}
               {j.id}
             </button>
             <pre class="mail-plain">{j.output}</pre>
@@ -688,7 +688,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
                   void save({ tabs: draft().tabs.filter((_: any, n: number) => n !== i()) })
                 }
               >
-                {tr('ma279883b8071')}
+                {tr('m4dfc24d3ea30')}
                 {t.name}
               </button>
             </div>
@@ -787,7 +787,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
                   })
                 }
               >
-                {tr('m789015c2d8ce')}
+                {tr('me59c3cac7b8a')}
                 {i() + 1}
               </button>
             </p>
@@ -824,7 +824,7 @@ export function Sessions() {
               {s.device}
               <small>
                 {s.current ? 'Current session' : 'Other session'}
-                {tr('m1de5fe01e955')} {new Date(s.expiresAt).toLocaleString()}
+                {tr('mb147b3f68731')} {new Date(s.expiresAt).toLocaleString()}
               </small>
             </span>
             <button
@@ -834,7 +834,7 @@ export function Sessions() {
                 else await refetch();
               }}
             >
-              {tr('m8130308bb5fd')}
+              {tr('mb7c46dbc5097')}
               {s.current ? 'current' : s.id.slice(0, 8)}
             </button>
           </article>
@@ -882,7 +882,7 @@ export function BrowserProfiles(props: { agentId?: string }) {
         {(action) => (
           <button disabled={!agent()} onClick={() => void run(action)}>
             {action}
-            {tr('m346ff7f08aca')}
+            {tr('m3da520da6a15')}
           </button>
         )}
       </For>

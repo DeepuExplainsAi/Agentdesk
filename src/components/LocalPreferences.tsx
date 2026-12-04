@@ -87,7 +87,7 @@ export default function LocalPreferences(props: { name: string }) {
         </Show>
       </div>
       <button class="primary">
-        {tr('m1509f561f241')}
+        {tr('mf5f25c5769e6')}
         {props.name}
       </button>
     </form>

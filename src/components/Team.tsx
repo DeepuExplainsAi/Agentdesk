@@ -64,7 +64,7 @@ export default function Team() {
         </div>
         <Badge>
           {snapshot()?.agents.length || 0}
-          {tr('m22962d9f1f56')}
+          {tr('me9d30a490102')}
         </Badge>
       </div>
       <Show when={tab() === 'Members'}>
