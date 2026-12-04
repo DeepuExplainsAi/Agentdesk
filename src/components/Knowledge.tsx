@@ -317,7 +317,8 @@ export function Library() {
                   accept=".zip"
                   aria-label="Import skill ZIP"
                   onChange={async (e) => {
-                    const file = e.currentTarget.files?.[0];
+                    const field = e.currentTarget;
+                    const file = field.files?.[0];
                     if (!file) return;
                     try {
                       if (file.size > 130000) throw new Error('ZIP exceeds 130 KB limit');
@@ -334,7 +335,7 @@ export function Library() {
                     } catch (e: any) {
                       notify(e.message);
                     } finally {
-                      e.currentTarget.value = '';
+                      field.value = '';
                     }
                   }}
                 />

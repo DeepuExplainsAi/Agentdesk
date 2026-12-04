@@ -1,4 +1,4 @@
-# Click inventory — expanded Round 4
+# Click inventory — Round 5
 
 ## Reproduce
 
@@ -24,9 +24,11 @@ Page exceptions, console errors, failed requests (except intentional browser-abo
 
 ## Fixture isolation
 
-Each state has a disposable ignored workspace and explicitly generated optional-demo records. No `.env`, real provider credential or user database is read. Between actions, the test waits for queued/running deliveries **and direct workflow model steps** to settle, closes fixture browser tabs and restores the three SQLite tables directly from a baseline in its own disposable database. This preserves fixture IDs across delete/run actions without introducing a reset endpoint in the app. Skills/files are confined to that disposable root. The regular app still uses its actual HTTP command boundary, SQLite storage, subprocess and browser implementations.
+Each state has a disposable ignored workspace, an explicitly bootstrapped fixture owner and explicitly generated optional-demo records. Anonymous setup/login/invite states use a separate profile; fixture recovery authenticates again after logout. New team/folder/MCP/trigger surfaces share the same catalog as the full layout audit. No `.env`, real provider credential or user database is read. Between actions, the test waits for queued/running deliveries **and direct workflow model steps** to settle, closes fixture browser tabs and restores the three SQLite tables directly from a baseline in its own disposable database. This preserves fixture IDs across delete/run actions without introducing a reset endpoint in the app. Skills/files are confined to that disposable root. The regular app still uses its actual HTTP command boundary, SQLite storage, subprocess and browser implementations.
 
-## Failures repaired during this pass
+Run the full crawl without overlapping separate browser diagnostics on this constrained host. A terminated browser is a failed/interrupted run, never a successful control check.
+
+## Failures repaired during earlier passes
 
 - Sidebar/dock agent navigation now returns from non-Agent rail pages to the actual conversation; empty Threads creation links return to the real creation form.
 - More pages popover positioning no longer leaves its Workflows item above the viewport.

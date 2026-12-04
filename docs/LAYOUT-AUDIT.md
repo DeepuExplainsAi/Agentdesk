@@ -1,14 +1,18 @@
-# Layout audit — expanded Round 4
+# Layout audit — Round 5
 
 ## Method and current result
 
 `npm run layout:audit` serves the **built production app** in disposable `.agentdesk/layout-*` workspaces. It never opens the user's workspace or `.env`; OpenRouter is stripped from the child environment. Build first (`npm run build`). Optional demo fixtures exist only in the populated audit profile, including an 80-character teammate name, an unbroken title/context, and a long thread name.
 
-The registry in `scripts/audit/catalog.ts` has **118 states**, each visited at **1440×900, 1024×768 and 390×844**. The final full run covered **354/354 reachable combinations with zero geometry findings**. Machine-readable evidence and full-resolution screenshots: [`artifacts/layout-audit/results.json`](../artifacts/layout-audit/results.json). This is coverage of the explicitly registered state branches, not a mathematical proof over arbitrary content or every possible user journey.
+The registry in `scripts/audit/catalog.ts` has **127 states**, each visited at **1440×900, 1024×768 and 390×844**. The final full run covered **381/381 reachable combinations with zero geometry findings**. Machine-readable evidence and full-resolution screenshots: [`artifacts/layout-audit/results.json`](../artifacts/layout-audit/results.json). This is coverage of the explicitly registered state branches, not a mathematical proof over arbitrary content or every possible user journey.
 
-Checks include text-line intersections, clipped text, horizontal document scrolling, controls under 24 CSS pixels (including transformed workflow ports), horizontal and vertical viewport escape, and hit-testing of covered controls. Every finding, including an unreachable state or screenshot failure, makes the command exit nonzero. `npm run check` runs the 54-combination smoke subset after building; `tests/e2e/layout.spec.ts` runs that same subset in the E2E suite.
+Checks include text-line intersections, clipped text, horizontal document scrolling, controls under 24 CSS pixels (including transformed workflow ports), horizontal and vertical viewport escape, and hit-testing of covered controls. Every finding, including an unreachable state or screenshot failure, makes the command exit nonzero. `npm run check` runs the 63-combination smoke subset after building; `tests/e2e/layout.spec.ts` runs that same subset in the E2E suite.
 
-## What was fixed
+## Round 5 identity and feature coverage
+
+Disposable fixture owners authenticate through the real setup/login routes; there is no production bypass. Separate anonymous profiles cover setup/login/invite. Team grant/invite/audit, populated folders, MCP pending approval and workflow trigger/private-credential surfaces are in the shared layout/click registry. Temporary webhook/invite tokens in fixture captures are disposable credentials for terminated isolated servers, not live user integrations. Final browser jobs run serially rather than overlapping extra Chromium diagnostics in the constrained sandbox.
+
+## What was fixed (historical fixes retained)
 
 - Local General's server-logo row was nested inside its name row. They are now siblings; the logo is a square rather than a stretched flex item.
 - Settings navigation scrolls with space for its scope switch; Transfer is no longer hidden behind the footer. Narrow navigation and content have separate scroll regions.

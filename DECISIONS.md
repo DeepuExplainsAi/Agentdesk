@@ -42,3 +42,12 @@
 
 - Filtered audit runs write separate ignored subset directories, never the published full report. Real transient status notices are observed at mutation time; focus and pre-existing notices cannot satisfy click effects. Settings actions are scoped by content heading so identical labels in different surfaces are not silently skipped.
 - The final registered matrix includes 118 states (354 three-size combinations), including all remaining agent-editor branches. Tables/folder access and native Advanced controls keep reference-specific hierarchy without fabricated host paths, access grants or table records. Agent Usage navigates to the real usage page; Advanced Start creates a persisted thread.
+
+## Round 5 — superseding identity and execution decisions
+
+- The old anonymous trusted-owner browser mode and reference-only team roles are replaced by real owner bootstrap, scrypt passwords, hashed expiring sessions/CSRF, server grants, expiring link invitations and persistent audit. This supersedes earlier single-owner/no-invite descriptions, not residual host/Chromium/production hardening limits.
+- Report only API-supplied usage/cost. Native OpenRouter remains environment-managed; no live key is read/printed by fixtures. Attachments/memories/steering improve its context without replacing its verified native-fetch transport.
+- MCP is explicit owner-trusted argv stdio execution with per-tool approval and caps, not a sandbox or terminal. The arbitrary terminal remains unavailable. Browser speech is vendor/system functionality, not native ONNX.
+- Portable restore is empty-target-only and excludes credentials/accounts; ordinary failures roll back DB and remove newly created files. OS/process crash atomicity across filesystem and SQLite is not claimed. Schema migration v2 is transactional and fixture-tested from v1.
+- Read-only message search must not emit workspace-change events. The UI search effect tracks stable primitive agent identity, preventing refresh/result-clear loops after a snapshot replacement. The browser regression asserts one search request and stable rendered results.
+- Current capability/QA/GAPS documents supersede historical deferred lists. Structural percentages remain subjective; no geometry/click pass is a claim of exact product parity. Final full browser jobs run serially after constrained-host concurrent diagnostics lost a Chromium process.

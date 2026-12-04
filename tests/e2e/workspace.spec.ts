@@ -311,7 +311,7 @@ test('parity regressions: drafts survive refresh, settings trap focus and inline
     settings.getByRole('button', { name: 'Back to workspace', exact: true }),
   ).toBeFocused();
   await page.keyboard.press('Shift+Tab');
-  await expect(settings.getByRole('button', { name: 'Export JSON', exact: true })).toBeFocused();
+  await expect(settings.getByLabel('Import workspace backup', { exact: true })).toBeFocused();
   await page.keyboard.press('Tab');
   await expect(
     settings.getByRole('button', { name: 'Back to workspace', exact: true }),

@@ -59,7 +59,7 @@ export default function Settings(props: {
   const [tab, setTab] = createSignal('General');
   const [local, setLocal] = createSignal(props.initialLocal || false);
   const [query, setQuery] = createSignal('');
-  const settings = () => snapshot()!.settings;
+  const settings = () => snapshot()?.settings;
   const save = (value: Record<string, unknown>) => void act('settings.update', value);
   const soon = () => notify('Coming soon · This feature requires the native or account service.');
   const row = (label: string, description: string, key: string) => (
