@@ -146,7 +146,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             <button class="primary" disabled title="No email delivery service is configured">
               Send sign-in code
             </button>
-            <button type="button" onClick={() => setError(true)}>
+            <button type="button" disabled={error()} onClick={() => setError(true)}>
               Explain unavailable email codes
             </button>
             <Show when={error()}>

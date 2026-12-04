@@ -140,7 +140,7 @@ for (const tab of personalTabs)
 for (const tab of localTabs)
   add('local-' + slug(tab), (c) => settings(c, tab, true), 'populated', tab === 'General');
 add('onboarding-team', async () => {}, 'empty', true);
-// No locale bundles are configured; language control is disabled rather than a fake panel.
+add('onboarding-language', (c) => button(c.page, 'English'), 'empty'); // Menu is real; unshipped locales remain disabled.
 add(
   'onboarding-signin',
   async (c) => {
