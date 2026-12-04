@@ -1,13 +1,14 @@
 import { spawn, type ChildProcess } from 'node:child_process';
 import { createServer } from 'node:net';
 import { resolve } from 'node:path';
+import { randomUUID } from 'node:crypto';
 /** Always a disposable, ignored workspace. No user workspace or credential is read. */
 export async function auditServer(profile: string, fixtureEnv: NodeJS.ProcessEnv = {}) {
   const reservation = createServer();
   await new Promise<void>((r) => reservation.listen(0, '127.0.0.1', r));
   const port = (reservation.address() as { port: number }).port;
   await new Promise<void>((r) => reservation.close(() => r()));
-  const dir = resolve('.agentdesk', `layout-${profile}-${process.pid}-${Date.now()}`);
+  const dir = resolve('.agentdesk', `layout-${profile}-${process.pid}-${randomUUID()}`);
   const env: NodeJS.ProcessEnv = {
     ...process.env,
     ...fixtureEnv,
