@@ -91,3 +91,22 @@ it('keeps desktop isolated from web compilation and includes safe shell, unsigne
     expect(readFileSync('Dockerfile', 'utf8')).toContain('/app/' + asset);
   expect(readFileSync('desktop/electron-builder.yml', 'utf8')).toContain('!**/.env*');
 });
+
+it('recovers only disk images inside the owned packaging output, never unrelated mounted disks', async () => {
+  const { ownedDmgDevices } = await import('../desktop/build-recovery');
+  const { resolve } = await import('node:path');
+  const info = {
+    images: [
+      {
+        'image-path': resolve('desktop-installers', 'AgentDesk.dmg'),
+        'system-entities': [{ 'dev-entry': '/dev/disk2' }, { 'dev-entry': '/dev/disk2s1' }],
+      },
+      {
+        'image-path': resolve('other', 'private.dmg'),
+        'system-entities': [{ 'dev-entry': '/dev/disk3' }],
+      },
+    ],
+  };
+  expect(ownedDmgDevices(info, 'desktop-installers')).toEqual(['/dev/disk2']);
+  expect(ownedDmgDevices({}, 'desktop-installers')).toEqual([]);
+});
