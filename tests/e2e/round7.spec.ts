@@ -156,3 +156,44 @@ test('sidebar drag order persists and saved named queries filter real agent reco
     server.close();
   }
 });
+
+test('recorded shortcuts reject conflicts and work globally after persistence', async ({
+  browser,
+}) => {
+  test.setTimeout(60000);
+  const server = await auditServer('round7-shortcuts');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: server.base } });
+  try {
+    const { api } = await fixtures(context.request, server.base, false);
+    await api('agent.create', { name: 'Shortcut fixture' });
+    await api('user.preferences', { value: { shortcuts: { settings: 'Mod+Alt+G' } } });
+    const page = await context.newPage();
+    await page.goto(server.base);
+    await page.keyboard.press('Control+Alt+G');
+    await expect(page.getByRole('dialog', { name: 'Settings', exact: true })).toBeVisible();
+    await page
+      .getByRole('navigation', { name: 'Settings sections' })
+      .getByRole('button', { name: 'Keyboard', exact: true })
+      .click();
+    const recorder = page.getByLabel('Shortcut library', { exact: true });
+    await recorder.focus();
+    await page.keyboard.press('Control+Alt+G');
+    await page.getByRole('button', { name: 'Save shortcuts', exact: true }).click();
+    await expect(page.getByRole('status')).toContainText('Shortcut conflict');
+    await recorder.focus();
+    await page.keyboard.press('Control+Alt+Y');
+    await page.getByRole('button', { name: 'Save shortcuts', exact: true }).click();
+    await expect
+      .poll(async () => (await api('user.preferences')).shortcuts.library)
+      .toBe('Mod+Alt+Y');
+    await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
+    await page.keyboard.press('Control+Alt+Y');
+    await expect(page.getByRole('heading', { name: 'All files', exact: true })).toBeVisible();
+    await page.reload();
+    await page.keyboard.press('Control+Alt+G');
+    await expect(page.getByRole('dialog', { name: 'Settings', exact: true })).toBeVisible();
+  } finally {
+    await context.close();
+    server.close();
+  }
+});

@@ -138,6 +138,7 @@ export default function App() {
     let disconnect: (() => void) | undefined;
     void connect().then((fn) => (disconnect = fn));
     const key = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return;
       const bindings = { ...defaultShortcuts, ...userPreferences()?.shortcuts };
       const action = Object.keys(bindings).find((a) => bindings[a] === keyChord(e));
       if (action && !e.repeat) {
