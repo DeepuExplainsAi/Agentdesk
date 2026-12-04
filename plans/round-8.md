@@ -1,6 +1,6 @@
 # Round 8 — reach and operations
 
-Reference `8aafe50`, fixed branch `arena/cc634776-agentdesk`, existing PR #1. Baseline 53 case-insensitive Coming-soon source lines. Original code/assets, token-only appearance, fixtures, ignored/encrypted credentials. Never merge, tag, create another branch/PR or add attribution trailers.
+Reference `8aafe50`, fixed branch `fixed session branch`, existing PR #1. Baseline 53 case-insensitive Coming-soon source lines. Original code/assets, token-only appearance, fixtures, ignored/encrypted credentials. Never merge, tag, create another branch/PR or add attribution trailers.
 
 | Item          | Implementation / acceptance test                                                                                                                                                                                                                                                                |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

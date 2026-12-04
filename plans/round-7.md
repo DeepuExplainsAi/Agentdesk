@@ -1,6 +1,6 @@
 # Round 7 — web completion and desktop start
 
-Reference `eec0fc9`; fixed branch `arena/cc634776-agentdesk`, existing PR #1. Baseline: 130 case-insensitive Coming-soon source occurrences. Original code/assets, current tokens/style, fixtures only and no key output. No merge/new PR or attribution trailers.
+Reference `eec0fc9`; fixed branch `fixed session branch`, existing PR #1. Baseline: 130 case-insensitive Coming-soon source occurrences. Original code/assets, current tokens/style, fixtures only and no key output. No merge/new PR or attribution trailers.
 
 | Item | Implementation and acceptance                                                                                                                                                                      |
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

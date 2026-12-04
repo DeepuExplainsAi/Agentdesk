@@ -12,7 +12,7 @@ Owner/admin/member/read-only authorization is checked before every command. Memb
 
 Invitation links are random, hash-stored, email-bound, expiring and single-use. They are credentials: share privately. The audit table records identity/team/command events with actor, action, target, outcome and time, not command bodies or credentials. Administrators can read the audit screen. This is an application log, not immutable external evidence against a compromised owner/host.
 
-The missing-authentication prohibition on any shared use is resolved. **This does not make the deployment Internet-hardened or certified.** For public deployment provide TLS, a fixed `AGENTDESK_PUBLIC_ORIGIN`, a correctly configured trusted reverse proxy, firewall/resource limits, first-owner setup protection, monitoring, host/process isolation, protected backups and independent review. Only a trusted proxy should supply forwarded scheme headers. Default allowed hosts are loopback and Arena preview hosts. An allowed hostname is not proof of user identity.
+The missing-authentication prohibition on any shared use is resolved. **This does not make the deployment Internet-hardened or certified.** For public deployment provide TLS, a fixed `AGENTDESK_PUBLIC_ORIGIN`, a correctly configured trusted reverse proxy, firewall/resource limits, first-owner setup protection, monitoring, host/process isolation, protected backups and independent review. Only a trusted proxy should supply forwarded scheme headers. Default allowed hosts are loopback and builder preview hosts. An allowed hostname is not proof of user identity.
 
 ## Controls and executed regression fixtures
 
