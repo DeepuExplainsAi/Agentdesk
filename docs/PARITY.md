@@ -4,7 +4,7 @@ Reference `eec0fc9`. The Round 7 ledger in `../GAPS.md` supersedes older unavail
 
 Current behavior now includes real filtered attachment library/storage confirmation, shared tables, account-scoped saved tabs/shortcuts/notification rules, recorded usage/date/CSV, static token sites, local invitation/session flows, browser voice/teaching, hash-pinned generic connections and opt-in trusted-owner terminal. Public profiles/referrals are local invites, not fake hosted pages. External-service and unsupported native controls are disabled with concrete ledger reasons. Desktop source/build and unsigned workflow are not evidence of a shipped/started installer.
 
-Round 7 captures and executed totals are recorded in QA.md after the full serial run; Round 6 figures below remain historical. The fast Round 7 audit already exercised 123 states/viewports with zero findings before the final added confirmation/lesson/output states. Do not treat that smoke count as the full matrix.
+Round 7 full layout **167 states × 3 sizes = 501 combinations / zero findings**, with fresh full-resolution captures in `artifacts/layout-audit/`; all-state click **167 states / 686 enabled / 130 disabled / zero failures**. Full E2E **30/30 pass**, aggregate check **127 tests / 25 files + build/format/type + 123 smoke combinations / zero findings**. Geometry/click automation is not a pixel-similarity metric. Teach/storage/sign-in screenshots were spot-reviewed after correcting fixture backend isolation and readiness; no failed state was removed. See QA for exact evidence/limits. Round 6 figures below remain historical.
 
 ---
 

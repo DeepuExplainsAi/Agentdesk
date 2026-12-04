@@ -1,0 +1,70 @@
+{
+  "reference": "eec0fc9",
+  "sourceRevision": "c9f20eaf1c9b6483a222758b3ed80e8f40e06c34",
+  "check": {
+    "passed": true,
+    "tests": 127,
+    "testFiles": 25,
+    "smokeCombinations": 123,
+    "smokeFindings": 0
+  },
+  "e2e": {
+    "passed": 30,
+    "minutes": 38.8,
+    "skipped": 0
+  },
+  "click": {
+    "states": 167,
+    "distinctControls": 686,
+    "disabledControls": 130,
+    "failures": 0
+  },
+  "layout": {
+    "screens": 501,
+    "findings": 0,
+    "registryStates": 167
+  },
+  "featureBrowserRecheck": {
+    "passed": 4,
+    "seconds": 44.7
+  },
+  "desktop": {
+    "build": "pass",
+    "staticTests": 3,
+    "nodeBundleHealth": "pass",
+    "nativeGuiUtilityProcessKeyringInstallers": "unverified: runtime fetch failed, Xvfb absent, PR-only workflow dispatch HTTP 404"
+  },
+  "container": {
+    "run": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47340759367",
+    "result": "pass: actual remote image build/start/health",
+    "local": "unrun: Docker absent"
+  },
+  "performanceMs": {
+    "snapshot": 66,
+    "search": 1,
+    "snapshotBudget": 1000,
+    "searchBudget": 200
+  },
+  "comingSoonSourceLines": {
+    "before": 130,
+    "after": 53
+  },
+  "dependencyAudits": {
+    "all": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "production": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  }
+}

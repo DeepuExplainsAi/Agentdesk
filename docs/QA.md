@@ -1,3 +1,33 @@
+# Round 7 QA — 2026-12-03
+
+Reference `eec0fc9`; same branch `arena/cc634776-agentdesk`, existing PR #1. Round 6 and older results below are historical, not evidence for changed code.
+
+| Gate                         | Executed result                                                                                                                                                                                                                                                                         |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run check`              | **PASS**: format, **127 tests in 25 files**, TypeScript/web build and **123 smoke-layout combinations / zero findings**. Repeated after fixture isolation with the same passing totals.                                                                                                 |
+| Full E2E                     | **30/30 PASS (38.8m)**, no skipped tests; `/tmp/round7-e2e-final.log`.                                                                                                                                                                                                                  |
+| All-state click              | **167 states / 686 distinct enabled / 130 disabled / zero failures**, 32.0m inside full E2E; [report](../artifacts/click-audit/results.json).                                                                                                                                           |
+| Full 3-size layout           | **501/501 combinations PASS, zero findings** (167 states × 1440×900, 1024×768, 390×844); [report](../artifacts/layout-audit/results.json). Initial shared-backend fixture/readiness failures repaired; all nine targeted combinations and three enabled teach click controls also pass. |
+| New browser feature journeys | **4/4 PASS (44.7s)** after final fixture isolation (earlier clean feature run: 18.7s): stub speech loop, persistent shared table/token site, actual agent/tab dragging plus saved-query filtering, global shortcut recording/conflict/reload persistence.                               |
+| Desktop                      | TypeScript/esbuild **PASS**, static/security **3/3 PASS**; ordinary-Node bundled-server loopback health/session/web **PASS**. Native GUI, utility-process launch, OS keyring and installers **claimed/unverified**.                                                                     |
+| Docker CI                    | Actual remote image build/start/health **PASS** on pushed commit `c9f20ea`: [run 47340759367](https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47340759367), health job 1m20s. Local binary/daemon absent.                                                                     |
+| Dependency audit             | **0 vulnerabilities**, all dependencies and production-only.                                                                                                                                                                                                                            |
+| Performance fixture          | 200 agents / 50 channels / 20k messages: **66ms snapshot / 1ms search**, budgets 1000/200ms.                                                                                                                                                                                            |
+| Coming-soon source lines     | **130 → 53** (77 fewer); every remainder dispositioned in [ROUND-7-PLACEHOLDERS.md](ROUND-7-PLACEHOLDERS.md).                                                                                                                                                                           |
+
+## Round 7 acceptance evidence and boundaries
+
+- A1–A6: `tests/round7-web.test.ts`, `tests/usage.test.ts`, auth tests and browser journeys cover bounded cleanup/confirmation/path refusal, table grants/CSV/API, memory retrieval policy, stored user preferences, usage/date/provider grouping, publication token/content/disable and local invitations. File and connection fixtures contain no real private workspace data.
+- A7–A8: browser speech APIs are stubbed for deterministic continuous input/reply/output/PTT/interrupt coverage; no real microphone or offline speech claim. Actual local Chromium actions/lesson editing/replay/profile persistence are tested by `tests/browser.test.ts` and audit states. Saved routine starts disabled for explicit owner review.
+- A9–A11: HTTP/argv fixture invocation is real, not saving-config-as-success. Server tests cover grants, safe-mode refusal, terminal default-OFF switch/allowlist/free modes, limits/kill/audit and account/session revoke/sign-out everywhere. Terminal and custom command tools are trusted owner host execution, **not OS isolation**.
+- B1–B3: desktop static tests enforce separate entry/build/no web import, restricted navigation/IPC, key migration/fallback and original artwork. Electron runtime download failed; Xvfb absent. Manual workflow dispatch returned HTTP 404 because the workflow exists only on this open PR branch, not the default branch. No merge/tag was used to bypass the fixed-branch restriction. Three-OS unsigned packaging and Linux Xvfb smoke are **configured but unexecuted**; see [DESKTOP.md](DESKTOP.md).
+- Layout audit now uses a fresh authenticated disposable backend per state. Four concurrent pages against a shared mutable backend leaked tabs/cleanup state and amplified snapshot refreshes into request limits. Isolation fixes the test harness without raising production limits or skipping failed states. The teach fixture deliberately opens a ready local playground rather than clicking a disabled duplicate-open button.
+- No live external provider/mail/issuer call. Environment-managed native fetch and ignored `.env` remain unchanged. Source-generated original artwork only; no reference image is a runtime asset. No exact pixel parity, public Internet publication, signed release, paid account or production security certification is asserted.
+
+Final diagnostic logs are temporary; durable JSON/captures and source tests are tracked. See [GAPS](../GAPS.md) for concrete unresolved platform/service limits and [SECURITY-REVIEW](SECURITY-REVIEW.md) for trust boundaries.
+
+---
+
 # Round 6 QA — 2026-12-03
 
 Reference `8b7c207`. **Final serial acceptance PASS**. Round 5 totals below are historical. Same branch and existing PR #1, no merge/new PR.
