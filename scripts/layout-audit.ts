@@ -1,6 +1,5 @@
 import { oauthFixture } from '../tests/fixtures/oauth-server';
 import { mailFixture } from '../tests/fixtures/mail-server';
-import { chromium } from 'playwright-core';
 import { launchAuditBrowser } from '../server/chromium';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -40,91 +39,87 @@ export async function runLayoutAudit(
             (!options.only || new RegExp(options.only).test(s.id)),
         );
         if (!selected.length) continue;
-        const host = await auditServer(profile, {
-          AGENTDESK_ALLOW_LOCAL_MAIL: '1',
-          AGENTDESK_TERMINAL: '1',
-          AGENTDESK_TERMINAL_ALLOWLIST: JSON.stringify([
-            { command: process.execPath, args: ['--version'] },
-          ]),
-          AGENTDESK_ALLOW_LOCAL_PROVIDERS: '1',
-        });
-        const context = await browser.newContext({
-          viewport: size,
-          extraHTTPHeaders: { Origin: host.base },
-        });
-        try {
-          const data = await fixtures(
-            context.request,
-            host.base,
-            profile === 'populated',
-            profile === 'anonymous',
-          );
-          const storageState = await context.storageState();
-          const visit = async (state: AuditState) => {
-            const isolated = await browser.newContext({
-              viewport: size,
-              extraHTTPHeaders: { Origin: host.base },
-              storageState,
-            });
-            const page = await isolated.newPage();
-            page.setDefaultTimeout(12000);
-            const record = {
-              screen: state.id,
-              size: `${size.width}x${size.height}`,
-              findings: [] as Finding[],
-              acceptedTruncations: 0,
-              screenshot: undefined as string | undefined,
-              error: undefined as string | undefined,
-            };
-            const mail = state.id === 'mail-reader' ? await mailFixture() : undefined;
-            const oauth = state.id === 'mcp-signin-flow' ? await oauthFixture() : undefined;
-            try {
-              await page.addInitScript((onboarding) => {
-                if (onboarding) localStorage.removeItem('agentdesk:started');
-                else localStorage.setItem('agentdesk:started', 'yes');
-              }, state.id.startsWith('onboarding-'));
-              await page.goto(host.base);
-              if (profile !== 'anonymous') await page.locator('.page-rail').waitFor();
-              await page
-                .locator('.onboarding,.creating-agent,.conversation,.page-content')
-                .first()
-                .waitFor({ timeout: 8000 });
-              await state.open({ page, base: host.base, dataDir: host.dir, ...data, mail, oauth });
-              await page.evaluate(() => document.fonts.ready);
-              if (!state.id.includes('hover')) await page.mouse.move(3, 3);
-              await page.waitForTimeout(60);
-              Object.assign(record, await auditPage(page));
-              if (options.capture !== false) {
-                record.screenshot = `${record.size}-${state.id}.png`;
-                await page.screenshot({
-                  path: `${out}/${record.screenshot}`,
-                  animations: 'disabled',
-                  timeout: 30000,
-                });
-              }
-            } catch (error) {
-              record.error = String(error).split('\n').slice(0, 5).join(' ');
-              record.findings.push({
-                kind: 'unreachable-state',
-                target: state.id,
-                detail: record.error,
+        // Each state gets real auth and its own disposable backend, matching the click crawl.
+        // Sharing a mutating server across four pages amplified SSE refreshes into rate limits
+        // and leaked open tabs/cleanup plans between unrelated layout fixtures.
+        const visit = async (state: AuditState) => {
+          const host = await auditServer(profile, {
+            AGENTDESK_ALLOW_LOCAL_MAIL: '1',
+            AGENTDESK_ALLOW_LOCAL_PROVIDERS: '1',
+            AGENTDESK_TERMINAL: '1',
+            AGENTDESK_TERMINAL_ALLOWLIST: JSON.stringify([
+              { command: process.execPath, args: ['--version'] },
+            ]),
+          });
+          const isolated = await browser.newContext({
+            viewport: size,
+            extraHTTPHeaders: { Origin: host.base },
+          });
+          const page = await isolated.newPage();
+          page.setDefaultTimeout(12000);
+          const record = {
+            screen: state.id,
+            size: `${size.width}x${size.height}`,
+            findings: [] as Finding[],
+            acceptedTruncations: 0,
+            screenshot: undefined as string | undefined,
+            error: undefined as string | undefined,
+          };
+          let mail: Awaited<ReturnType<typeof mailFixture>> | undefined,
+            oauth: Awaited<ReturnType<typeof oauthFixture>> | undefined;
+          try {
+            const data = await fixtures(
+              isolated.request,
+              host.base,
+              profile === 'populated',
+              profile === 'anonymous',
+            );
+            mail = state.id === 'mail-reader' ? await mailFixture() : undefined;
+            oauth = state.id === 'mcp-signin-flow' ? await oauthFixture() : undefined;
+            await page.addInitScript((onboarding) => {
+              if (onboarding) localStorage.removeItem('agentdesk:started');
+              else localStorage.setItem('agentdesk:started', 'yes');
+            }, state.id.startsWith('onboarding-'));
+            await page.goto(host.base);
+            if (profile !== 'anonymous') await page.locator('.page-rail').waitFor();
+            await page
+              .locator('.onboarding,.creating-agent,.conversation,.page-content')
+              .first()
+              .waitFor({ timeout: 8000 });
+            await state.open({ page, base: host.base, dataDir: host.dir, ...data, mail, oauth });
+            await page.evaluate(() => document.fonts.ready);
+            if (!state.id.includes('hover')) await page.mouse.move(3, 3);
+            await page.waitForTimeout(60);
+            Object.assign(record, await auditPage(page));
+            if (options.capture !== false) {
+              record.screenshot = `${record.size}-${state.id}.png`;
+              await page.screenshot({
+                path: `${out}/${record.screenshot}`,
+                animations: 'disabled',
+                timeout: 30000,
               });
-              await page
-                .screenshot({ path: `${out}/${record.size}-${state.id}-error.png` })
-                .catch(() => {});
             }
-            records.push(record);
-            console.log(`${record.size} ${state.id}: ${record.findings.length}`);
+          } catch (error) {
+            record.error = String(error).split('\n').slice(0, 5).join(' ');
+            record.findings.push({
+              kind: 'unreachable-state',
+              target: state.id,
+              detail: record.error,
+            });
+            await page
+              .screenshot({ path: `${out}/${record.size}-${state.id}-error.png` })
+              .catch(() => {});
+          } finally {
             await isolated.close();
             await mail?.close();
             await oauth?.close();
-          };
-          for (let i = 0; i < selected.length; i += 4)
-            await Promise.all(selected.slice(i, i + 4).map(visit));
-        } finally {
-          await context.close();
-          host.close();
-        }
+            host.close();
+          }
+          records.push(record);
+          console.log(`${record.size} ${state.id}: ${record.findings.length}`);
+        };
+        for (let i = 0; i < selected.length; i += 2)
+          await Promise.all(selected.slice(i, i + 2).map(visit));
       }
     }
   } finally {
