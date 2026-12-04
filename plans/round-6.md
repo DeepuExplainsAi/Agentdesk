@@ -70,4 +70,4 @@ All feature code and regression tests are implemented; acceptance is limited to 
 - All/production dependency audits: **zero vulnerabilities**.
 - Coming-soon source occurrence count: **142 before → 130 after**, same case-insensitive TS/TSX scope.
 - Docker build/start: **claimed by configuration, not run** because Docker/daemon is absent; static tests pass. Real mail remains **untested**. No live keys used/disclosed.
-- Final change set stays on `arena/cc634776-agentdesk` and existing PR #1; no merge/new PR, no attribution trailers or vendor/tool names in commit messages.
+- Final change set stays on `fixed session branch` and existing PR #1; no merge/new PR, no attribution trailers or vendor/tool names in commit messages.

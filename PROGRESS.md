@@ -1,6 +1,6 @@
 # Round 8 — final verified delivery
 
-This entry supersedes the older running/resume notes below. Source **d29633c**, reference8aafe50, branch `arena/cc634776-agentdesk`, existing PR1. Exact-source serial pipeline exited0: **143tests/29files +format/type/webbuild/desktopbuild;138smoke0findings;33/33E2E52.2min no skips/retries;172states/704enabled/142disabled/0clickfailures41.8min;516/516layout0findings**. All516unique captures present. Seven feature journeys/five new-surface axe reviews pass.
+This entry supersedes the older running/resume notes below. Source **d29633c**, reference8aafe50, branch `fixed session branch`, existing PR1. Exact-source serial pipeline exited0: **143tests/29files +format/type/webbuild/desktopbuild;138smoke0findings;33/33E2E52.2min no skips/retries;172states/704enabled/142disabled/0clickfailures41.8min;516/516layout0findings**. All516unique captures present. Seven feature journeys/five new-surface axe reviews pass.
 
 Actual CI source d29633c: desktop [47371695505](https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47371695505) **all3OS unsigned installers +LinuxXvfbPASS**; extension [47371696158](https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47371696158) **real unpacked worker/panel +ZIP PASS**; container [47371695478](https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47371695478) **build/start/healthPASS**. Local Docker/native clean-user acceptance unrun. No merge/tag/newPR.
 
@@ -14,7 +14,7 @@ Fresh desktop new settings/appearance/adapters/messaging and five new narrow cap
 
 # Round 7 — web completion and desktop start delivered (2026-12-03)
 
-Reference `eec0fc9`; fixed branch `arena/cc634776-agentdesk`, existing PR #1. A1–A11 implemented with tests and concrete residual boundaries; B1–B3 source/build/static security tests plus unsigned workflow delivered, native runtime/installers explicitly unverified in GAPS/DESKTOP. Original code/artwork and existing style tokens preserved. No key copied, live provider call, merge or new PR.
+Reference `eec0fc9`; fixed branch `fixed session branch`, existing PR #1. A1–A11 implemented with tests and concrete residual boundaries; B1–B3 source/build/static security tests plus unsigned workflow delivered, native runtime/installers explicitly unverified in GAPS/DESKTOP. Original code/artwork and existing style tokens preserved. No key copied, live provider call, merge or new PR.
 
 **Final:** `npm run check` PASS (127 tests / 25 files, build/type/format, 123 smoke combinations); E2E **30/30 PASS**; full layout **501/501 / zero findings**; click **167 states / 686 enabled / 130 disabled / zero failures**; both dependency audits **zero**; Coming-soon **130 → 53**. Desktop compile/security/bundle-under-Node checks PASS. Container remote build/start/health PASS. Detailed actual evidence and unexecuted native limits: `docs/QA.md`, `plans/round-7.md`, end-of-file Round 7 log. Older Round 6 and earlier sections below are historical.
 
@@ -22,7 +22,7 @@ Reference `eec0fc9`; fixed branch `arena/cc634776-agentdesk`, existing PR #1. A1
 
 # Round 6 — depth acceptance complete (2026-12-03)
 
-Reference `8b7c207`; fixed branch `arena/cc634776-agentdesk`, existing PR #1. Plan and per-item evidence: `plans/round-6.md`; detailed results: `docs/QA.md`. No merge or new PR. Original application code/artwork and existing tokenized visual style retained.
+Reference `8b7c207`; fixed branch `fixed session branch`, existing PR #1. Plan and per-item evidence: `plans/round-6.md`; detailed results: `docs/QA.md`. No merge or new PR. Original application code/artwork and existing tokenized visual style retained.
 
 ## Implemented scope
 
@@ -56,7 +56,7 @@ No live provider/mail call, key copy or credential output. `.env` remains ignore
 
 # Round 5 — acceptance complete (2026-12-03)
 
-Fixed branch `arena/cc634776-agentdesk`, existing PR #1; no merge/new PR. Reference `61eae05`; plan `plans/round-5.md`. Earlier rounds below are historical, not current acceptance.
+Fixed branch `fixed session branch`, existing PR #1; no merge/new PR. Reference `61eae05`; plan `plans/round-5.md`. Earlier rounds below are historical, not current acceptance.
 
 A1–A4, B1–B10 and C1–C4 implemented with fixtures: real owner/scrypt/session/CSRF/roles/grants/invites/audit; reported usage, steering, model attachments, BM25, ZIP skills, channel fan-out/summary, bounded groups/loops + token webhook/cron, owner-approved argv MCP, folders/order and browser speech; portable backup/restore/rollback, versioned migration upgrade, provider retry and performance fixture. Additional web gaps filled: workspace reactions, shared/default instructions, notification filtering/mute, fixed keyboard navigation, local data/transfer/import and actual SQLite byte calculation. Arbitrary terminal remains unavailable; native/external service limits stay documented in GAPS.
 
@@ -79,7 +79,7 @@ Final documentation/evidence is committed and pushed to the same branch/PR #1. N
 
 ## Expanded Round 4 — completed validation, 2026-12-03
 
-Same branch `arena/cc634776-agentdesk` and open PR #1; no merge/new PR. Expanded reference prompt `0f5c0ee` completed for the documented registered web slice. **Final serial validation passed.** This is not exact pixel parity, full native/service functionality or production-security certification.
+Same branch `fixed session branch` and open PR #1; no merge/new PR. Expanded reference prompt `0f5c0ee` completed for the documented registered web slice. **Final serial validation passed.** This is not exact pixel parity, full native/service functionality or production-security certification.
 
 - **354/354 layout combinations, zero findings**: 118 registered states at 1440×900, 1024×768 and 390×844. Personally reviewed all 354 fresh captures on 30 labeled overview sheets plus targeted full-resolution views. Evidence: `artifacts/layout-audit/results.json`; detector exclusions and manual-review details: `docs/LAYOUT-AUDIT.md`.
 - **`npm run check` passed** in the final serial sequence: 66 unit/integration tests across 15 files, TypeScript/Vite, Prettier and 54/54 smoke layout combinations / zero findings. E2E includes the smoke matrix and synthetic overlap/clip/coverage/target/escape, transient-notice and workflow-fixture lifecycle regressions.
@@ -103,7 +103,7 @@ The initial diagnostic full click pass had one dead header control (558/1); afte
 
 ## Previous checkpoint — initial Round 4, 2026-12-03
 
-**Requested Round 4 pass finished; exact full-product parity is not claimed.** Stayed on `arena/cc634776-agentdesk` / open PR #1. No merge or new PR. Fetched the delegated reference branch at `478760b`, reviewed full-size sources (ui-tour and real-run), and committed targeted visual areas before the security pass.
+**Requested Round 4 pass finished; exact full-product parity is not claimed.** Stayed on `fixed session branch` / open PR #1. No merge or new PR. Fetched the delegated reference branch at `478760b`, reviewed full-size sources (ui-tour and real-run), and committed targeted visual areas before the security pass.
 
 - Billing/referrals now use the reference's grouped license/credits/server/activity and link/three-metric/friends hierarchy. CRM is an empty table canvas; email has folder/list/reader panes; credits has a slider summary and six original package-preview cards. Unknown data stays unavailable, with disabled account/payment actions.
 - Server/team uses an original avatar group and centered plan card, full-page two-column pricing, and non-editable role reference. Local settings tabs use grouped settings rows; General includes the logo row. Terminal has a compact header and blank prompt surface, explicitly Coming soon with no shell execution.
@@ -146,7 +146,7 @@ Stopped after validation and documentation. Current isolated review preview: **p
 
 ## Historical checkpoint — Round 3, 2026-12-03
 
-**Round 3 pass completed; not exact full-product parity.** Work stayed on `arena/cc634776-agentdesk` and the existing PR. No merge or new PR. Refetched the updated reference prompt and reviewed the full-size sources for each targeted supported-web gap. Each visual area has a capture, ledger entry and commit.
+**Round 3 pass completed; not exact full-product parity.** Work stayed on `fixed session branch` and the existing PR. No merge or new PR. Refetched the updated reference prompt and reviewed the full-size sources for each targeted supported-web gap. Each visual area has a capture, ledger entry and commit.
 
 - Visual fixes: calendar-first schedule with working creation toolbar; original workflow template chooser/dotted canvas; anchored pins popup with jump/unpin instead of filtering the timeline; split provider/model popover with disabled unconfigured models; actual attachment cards/collapsible delivery details; expanded browser panel with ownership controls and return-to-chat.
 - **Theming finished:** `src/tokens.css` is the single paint/font/radius/spacing/dimension/shadow/formula source, including the local browser playground. Shared identity assets are under `src/assets/`. Guard tests reject stray source colors and literal CSS design values. `docs/THEMING.md` explains palette/font/logo replacement and runtime geometry exceptions.
@@ -184,7 +184,7 @@ Current isolated preview: port **3008**, `.agentdesk/parity-round3`, env loading
 
 ## Historical checkpoint — Round 2 visual correction pass, 2026-12-03
 
-**Correction pass finished; full product/visual parity is not complete.** Stayed on `arena/cc634776-agentdesk`, retained the existing cumulative PR, no merge or new PR. Each of the nine requested sections was captured, logged and committed in order. Actual reference tree: 89 ui-tour + 52 real-run = 141 full-size PNGs; assets remain documentation-only.
+**Correction pass finished; full product/visual parity is not complete.** Stayed on `fixed session branch`, retained the existing cumulative PR, no merge or new PR. Each of the nine requested sections was captured, logged and committed in order. Actual reference tree: 89 ui-tour + 52 real-run = 141 full-size PNGs; assets remain documentation-only.
 
 - Removed the Chrome extension promo. Added 12 independent original procedural avatar silhouettes with validated IDs and unit/browser coverage. No reference logo, avatar or screenshot email is used in the UI.
 - Refined onboarding, compact shell/list, More/Help, channel/member entry, create/edit/skills, chat actions/actual delivery status, browser launcher, all settings tabs and server menu. Local settings now opens directly from Server settings. Profile activity uses real stored local records, not invented token/cost/account metrics.
@@ -378,7 +378,7 @@ Latest acceptance diagnostics: full layout **127 states × 3 sizes = 381 combina
 
 ## Round 7 — web completion and desktop start (2026-12-03)
 
-Reference `eec0fc9`, branch `arena/cc634776-agentdesk`, PR #1. Implemented real library/storage, shared tables/relevance, saved tabs and recorded usage/CSV, per-user shortcuts/notification matrix/browser tones, token static sites, local invite/session flows, browser voice loop and teach replay, hash-pinned generic HTTP/argv connections, and opt-in bounded owner terminal. Added isolated TypeScript desktop shell/keyring/autostart/notify and unsigned desktop/container CI. No environment-managed provider path was replaced and no live key call made.
+Reference `eec0fc9`, branch `fixed session branch`, PR #1. Implemented real library/storage, shared tables/relevance, saved tabs and recorded usage/CSV, per-user shortcuts/notification matrix/browser tones, token static sites, local invite/session flows, browser voice loop and teach replay, hash-pinned generic HTTP/argv connections, and opt-in bounded owner terminal. Added isolated TypeScript desktop shell/keyring/autostart/notify and unsigned desktop/container CI. No environment-managed provider path was replaced and no live key call made.
 
 Source Coming-soon baseline **130 → 53** matching lines; each remaining line is dispositioned in `docs/ROUND-7-PLACEHOLDERS.md`, with concrete platform/service/style/security boundaries in GAPS. Unsupported controls are disabled. No OS-sandbox, hosted profile/referral, payment, real microphone, signed release or public-hosting success is invented.
 
@@ -392,7 +392,7 @@ Verified before final gates: new backend/security/usage/session tests pass, real
 - All/production dependency audits zero; performance fixture 66ms snapshot / 1ms search vs 1000/200ms budgets. Coming-soon **130 → 53**, every remainder concretely dispositioned. Ignored `.env` and environment-managed provider path untouched, no live secret calls.
 - Container actual remote build/start/health **PASS** at `c9f20ea`, run [47340759367](https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47340759367), 1m20s. No local Docker claim.
 - Native GUI/utility-process/keyring/installers **claimed/unverified**: runtime fetch failed, Xvfb absent, PR-only manual workflow dispatch 404. Builds/static tests and ordinary-Node bundle health are not native launch proof. No merge/tag used to bypass the branch restriction. Concrete B1–B3 and host-terminal isolation limits remain in GAPS/DESKTOP.
-- Final documentation/evidence delivery is on `arena/cc634776-agentdesk`, existing PR #1 only; no merge/new PR. No remaining web implementation/checkpoint task. Native platform/release verification is the explicit external-toolchain boundary, not a claimed completed release.
+- Final documentation/evidence delivery is on `fixed session branch`, existing PR #1 only; no merge/new PR. No remaining web implementation/checkpoint task. Native platform/release verification is the explicit external-toolchain boundary, not a claimed completed release.
 
 # Round 8 — active, continue through final gates
 

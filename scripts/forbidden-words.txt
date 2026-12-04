@@ -1,0 +1,5 @@
+arena
+openbot
+nightly-labs
+(?:copied|borrowed|ported)\s+(?:source\s+)?code\s+from\s+(?:openai|anthropic|google|mistral|xai|cursor)\b
+\b(?:openai|anthropic|google|mistral|xai|cursor)\s+(?:source\s+)?code\s+(?:copied|borrowed|ported)\b

@@ -1,6 +1,6 @@
 # Round 8 QA — 2026-12-03
 
-Reference `8aafe50`; branch `arena/cc634776-agentdesk`, existing PR #1. Older round totals below are historical. Current scope includes concrete unfinished implementation boundaries in GAPS, not a claim of complete A–F interoperability. Exact-source verification uses d29633c; earlier interrupted diagnostics are not acceptance passes.
+Reference `8aafe50`; branch `fixed session branch`, existing PR #1. Older round totals below are historical. Current scope includes concrete unfinished implementation boundaries in GAPS, not a claim of complete A–F interoperability. Exact-source verification uses d29633c; earlier interrupted diagnostics are not acceptance passes.
 
 | Gate                              | Executed result                                                                                                                                                                                                                                                                     |
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -35,7 +35,7 @@ Durable audit JSON/captures and [verification index](../artifacts/round8-verific
 
 # Round 7 QA — 2026-12-03
 
-Reference `eec0fc9`; same branch `arena/cc634776-agentdesk`, existing PR #1. Round 6 and older results below are historical, not evidence for changed code.
+Reference `eec0fc9`; same branch `fixed session branch`, existing PR #1. Round 6 and older results below are historical, not evidence for changed code.
 
 | Gate                         | Executed result                                                                                                                                                                                                                                                                         |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

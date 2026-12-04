@@ -4,15 +4,15 @@
 
 Use Node 22.13+ with built-in `node:sqlite` (tested on Node 22.22.3/Linux x64). SQLite may print an experimental warning. `npm ci` installs locked dependencies including Linux headless Chromium. Keep dev dependencies: `tsx` runs the service and Chromium is currently a development dependency.
 
-| Variable                          | Default                             | Meaning                                                                                                      |
-| --------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `AGENTDESK_DATA_DIR`              | `.agentdesk`                        | Private writable data directory                                                                              |
-| `PORT`                            | `3001`                              | Production API/UI port                                                                                       |
-| `AGENTDESK_API_URL`               | `http://127.0.0.1:3001`             | Loopback CLI/MCP bridge API                                                                                  |
-| `AGENTDESK_PUBLIC_ORIGIN`         | loopback / Arena preview host rules | Fixed exact external origin when using a trusted TLS reverse proxy                                           |
-| `AGENTDESK_ENV_FILE`              | `.env`                              | Private environment file; `none` disables loading                                                            |
-| `OPENROUTER_MODEL`                | `openrouter/auto`                   | Default environment-managed model                                                                            |
-| `AGENTDESK_ALLOW_LOCAL_PROVIDERS` | disabled                            | Explicit host-only trust override for local compatible HTTP providers; never enable on an exposed deployment |
+| Variable                          | Default                               | Meaning                                                                                                      |
+| --------------------------------- | ------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `AGENTDESK_DATA_DIR`              | `.agentdesk`                          | Private writable data directory                                                                              |
+| `PORT`                            | `3001`                                | Production API/UI port                                                                                       |
+| `AGENTDESK_API_URL`               | `http://127.0.0.1:3001`               | Loopback CLI/MCP bridge API                                                                                  |
+| `AGENTDESK_PUBLIC_ORIGIN`         | loopback / builder preview host rules | Fixed exact external origin when using a trusted TLS reverse proxy                                           |
+| `AGENTDESK_ENV_FILE`              | `.env`                                | Private environment file; `none` disables loading                                                            |
+| `OPENROUTER_MODEL`                | `openrouter/auto`                     | Default environment-managed model                                                                            |
+| `AGENTDESK_ALLOW_LOCAL_PROVIDERS` | disabled                              | Explicit host-only trust override for local compatible HTTP providers; never enable on an exposed deployment |
 
 `OPENROUTER_API_KEY` belongs only in the ignored private `.env` or protected host environment. Never print/copy it to reports, screenshots, git or chat. File loading does not clear inherited variables. The key is not stored in SQLite or returned to clients. The environment-managed native OpenRouter transport is preserved; mocks/local fixtures do not verify live connectivity.
 
