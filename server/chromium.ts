@@ -6,6 +6,15 @@ import { brotliDecompressSync } from 'node:zlib';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 export async function chromiumOptions() {
+  if (process.platform !== 'linux' || process.env.AGENTDESK_PLAYWRIGHT_BROWSER === '1') {
+    const { chromium } = await import('playwright-core');
+    return {
+      executablePath: chromium.executablePath(),
+      args: process.platform === 'linux' ? ['--no-sandbox'] : [],
+      headless: true,
+      env: childEnvironment(),
+    };
+  }
   const { default: chromium } = await import('@sparticuz/chromium');
   const require = createRequire(import.meta.url);
   const dir = join(tmpdir(), 'agentdesk-chromium');

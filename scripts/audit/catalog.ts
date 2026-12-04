@@ -1,9 +1,11 @@
-import { resolve } from 'node:path';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
 import { fixtureLogin } from './auth';
 import type { Page, APIRequestContext } from 'playwright-core';
 export type AuditContext = {
   page: Page;
   base: string;
+  dataDir?: string;
   api: (command: string, input?: unknown) => Promise<any>;
   state: any;
   mail?: { imapPort: number; smtpPort: number };
@@ -23,7 +25,7 @@ export const personalTabs = [
   'Keyboard',
   'Profile',
   'Billing',
-  'Invite friends',
+  'Invitations',
   'Mobile Connect',
   'App behavior',
   'Dynamic Island',
@@ -138,30 +140,30 @@ for (const tab of personalTabs)
 for (const tab of localTabs)
   add('local-' + slug(tab), (c) => settings(c, tab, true), 'populated', tab === 'General');
 add('onboarding-team', async () => {}, 'empty', true);
-add('onboarding-language', (c) => button(c.page, 'English'), 'empty');
+// No locale bundles are configured; language control is disabled rather than a fake panel.
 add(
   'onboarding-signin',
   async (c) => {
-    await button(c.page, 'Sign in · Coming soon');
+    await button(c.page, 'Preview emailed-code sign-in');
   },
   'empty',
 );
 add(
   'onboarding-unavailable',
   async (c) => {
-    await button(c.page, 'Sign in · Coming soon');
+    await button(c.page, 'Preview emailed-code sign-in');
     await c.page.getByRole('textbox', { name: 'Email', exact: true }).fill('owner@example.test');
-    await button(c.page, 'Send sign-in code');
+    await button(c.page, 'Explain unavailable email codes');
   },
   'empty',
 );
 add(
   'onboarding-code',
   async (c) => {
-    await button(c.page, 'Sign in · Coming soon');
+    await button(c.page, 'Preview emailed-code sign-in');
     await c.page.getByRole('textbox', { name: 'Email', exact: true }).fill('owner@example.test');
-    await button(c.page, 'Send sign-in code');
-    await button(c.page, 'Preview code screen · Coming soon');
+    await button(c.page, 'Explain unavailable email codes');
+    await button(c.page, 'Preview code screen · Unavailable');
   },
   'empty',
 );
@@ -671,3 +673,193 @@ add('mcp-signin-flow', async (c) => {
   await button(c.page, 'Start MCP sign-in');
   await c.page.getByLabel('Returned authorization code', { exact: true }).waitFor();
 });
+
+// Round 7: exercise live empty, populated, edit and confirmation states in both crawls.
+add(
+  'library-real-files',
+  async (c) => {
+    await c.api('message.send', {
+      agentId: c.state.agents[0].id,
+      conversationId: c.state.agents[0].id,
+      text: 'Fixture attachment',
+      clientMessageId: 'audit-file-message',
+      attachments: [{ name: 'fixture.txt', size: 3, content: 'data:text/plain;base64,YWJj' }],
+    });
+    await nav(c.page, 'Library');
+  },
+  'populated',
+  true,
+);
+add(
+  'storage-confirmation',
+  async (c) => {
+    if (!c.dataDir) throw Error('Disposable audit directory required');
+    mkdirSync(join(c.dataDir, 'trash'), { recursive: true });
+    writeFileSync(join(c.dataDir, 'trash', 'fixture-old.txt'), 'fixture cleanup candidate');
+    await settings(c, 'Storage', true);
+    await button(c.page, 'Inspect storage');
+    await button(c.page, 'Review cleanup');
+  },
+  'populated',
+  true,
+);
+
+add(
+  'table-editor',
+  async (c) => {
+    await edit(c);
+    await c.page
+      .locator('.editing-agent')
+      .getByRole('button', { name: 'Tables', exact: true })
+      .click();
+    await button(c.page, 'New table');
+  },
+  'populated',
+  true,
+);
+add(
+  'table-populated',
+  async (c) => {
+    const t = await c.api('table.save', {
+      name: 'Fixture table',
+      columns: ['Name', 'Notes'],
+      grants: [{ agentId: c.state.agents[0].id, write: true }],
+    });
+    await c.api('table.rows', { id: t.id, rows: [['Fixture', 'Actual stored row']] });
+    await edit(c);
+    await c.page
+      .locator('.editing-agent')
+      .getByRole('button', { name: 'Tables', exact: true })
+      .click();
+  },
+  'populated',
+  true,
+);
+add(
+  'site-published',
+  async (c) => {
+    await c.api('site.publish', {
+      name: 'Fixture site',
+      agentId: c.state.agents[0].id,
+      files: [{ path: 'index.html', content: '<h1>Local fixture site</h1>' }],
+    });
+    await settings(c, 'Sites', true);
+  },
+  'populated',
+  true,
+);
+add('browser-profile', (c) => settings(c, 'Browser profiles', true), 'populated', true);
+add('sessions-live', (c) => settings(c, 'Profile'), 'populated', true);
+add(
+  'shortcut-recorder',
+  async (c) => {
+    await settings(c, 'Keyboard');
+  },
+  'populated',
+  true,
+);
+add(
+  'notification-rule',
+  async (c) => {
+    await settings(c, 'Notifications');
+    await button(c.page, 'Add notification rule');
+  },
+  'populated',
+  true,
+);
+add(
+  'connection-configured',
+  async (c) => {
+    await c.api('connection.save', {
+      name: 'Fixture argv',
+      kind: 'command',
+      command: process.execPath,
+      args: ['-e', 'process.stdout.write("Fixture connection response")'],
+      agentIds: [c.state.agents[0].id],
+    });
+    await nav(c.page, 'Marketplace');
+    await button(c.page, 'Apps');
+  },
+  'populated',
+  true,
+);
+add(
+  'browser-teach',
+  async (c) => {
+    await panel(c, 'Browser');
+    await button(c.page, 'Open playground');
+    await c.page.getByAltText('Live Chromium page screenshot. Click to interact.').waitFor();
+    await button(c.page, 'Teach a task');
+  },
+  'populated',
+  true,
+);
+add(
+  'browser-voice',
+  async (c) => {
+    await chat(c);
+    await c.page.getByRole('button', { name: 'Voice conversation', exact: true }).click();
+  },
+  'populated',
+  true,
+);
+
+add(
+  'saved-tabs-editor',
+  async (c) => {
+    await sidebar(c.page);
+    await button(c.page, 'Edit sidebar tabs');
+    await button(c.page, 'Manage saved tabs');
+  },
+  'populated',
+  true,
+);
+
+add(
+  'agent-history-confirmation',
+  async (c) => {
+    await edit(c);
+    await c.page
+      .locator('.editing-agent')
+      .getByRole('button', { name: 'Advanced', exact: true })
+      .click();
+    await button(c.page, 'Delete history');
+  },
+  'populated',
+);
+add(
+  'inline-routine-editor',
+  async (c) => {
+    await edit(c);
+    await c.page
+      .locator('.editing-agent')
+      .getByRole('button', { name: 'Routines', exact: true })
+      .click();
+    await button(c.page, 'Create routine in side panel');
+  },
+  'populated',
+);
+add(
+  'browser-lesson-saved',
+  async (c) => {
+    const tab = await c.api('browser.open', { agentId: c.state.agents[0].id });
+    await c.api('browser.lesson', {
+      agentId: c.state.agents[0].id,
+      tabId: tab.id,
+      name: 'Fixture lesson',
+      steps: [{ kind: 'type', selector: '#idea', text: 'A fixture idea' }],
+    });
+    await panel(c, 'Browser');
+    await button(c.page, 'Teach a task');
+  },
+  'populated',
+);
+add(
+  'terminal-output',
+  async (c) => {
+    await c.api('terminal.run', { command: process.execPath, args: ['--version'] });
+    await panel(c, 'Terminal');
+  },
+  'populated',
+  true,
+);

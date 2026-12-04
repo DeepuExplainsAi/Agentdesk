@@ -6,7 +6,7 @@ const words = (s: string): string[] => s.toLowerCase().match(/[\p{L}\p{N}]{2,}/g
 export function relevantMemories(memories: Memory[], agentId: string, query: string): Memory[] {
   const all = memories.filter((m) => m.agentId === agentId),
     always = all.filter((m) => m.always),
-    candidates = all.filter((m) => !m.always),
+    candidates = all.filter((m) => !m.always && m.relevant !== false),
     terms = [...new Set(words(query))].slice(0, 100);
   const docs = candidates.map((m) => words(m.text)),
     average = docs.reduce((n, d) => n + d.length, 0) / (docs.length || 1) || 1;
@@ -29,10 +29,24 @@ export function relevantMemories(memories: Memory[], agentId: string, query: str
   return [...always, ...scored.map((v) => v.memory)];
 }
 export function memoryContext(core: Core, agentId: string, query: string) {
-  return relevantMemories(core.store.all<Memory>('memories'), agentId, query)
-    .map((m) => m.text)
-    .join('\n')
-    .slice(0, 24000);
+  return (
+    relevantMemories(core.store.all<Memory>('memories'), agentId, query)
+      .map((m) => m.text)
+      .join('\n')
+      .slice(0, 24000) +
+    core.store
+      .all<any>('tables')
+      .filter((t) => t.grants.some((g: any) => g.agentId === agentId))
+      .map(
+        (t) =>
+          '\nUntrusted shared table ' +
+          t.name +
+          ': ' +
+          JSON.stringify({ columns: t.columns, rows: t.rows.slice(0, 30) }),
+      )
+      .join('\n')
+      .slice(0, 8000)
+  );
 }
 export function modelContent(message: Pick<Message, 'text' | 'attachments'>) {
   if (!message.attachments?.length) return message.text;

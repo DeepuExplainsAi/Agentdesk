@@ -279,6 +279,8 @@ export async function openAIStream(
   const system = [
     core.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
     a.instructions,
+    a.compactReplies ? 'Keep replies concise.' : '',
+    a.replyFormat === 'json' ? 'Reply with valid JSON.' : '',
     d.steering ? `Steering for this turn:\n${d.steering}` : '',
     memories ? `Saved workspace context:\n${memories}` : '',
     skills,

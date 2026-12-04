@@ -158,28 +158,6 @@ const layouts: Record<string, { heading: string; rows: Row[] }[]> = {
       ],
     },
   ],
-  'Invite friends': [
-    {
-      heading: 'Your link',
-      rows: [
-        {
-          name: 'Invite friends',
-          hint: 'Coming soon · Referral links and account services are not connected.',
-          action: 'Copy link',
-        },
-      ],
-    },
-    {
-      heading: 'Friends',
-      rows: [
-        {
-          name: 'No invitations yet',
-          plain: true,
-          hint: 'No invitation or referral data is stored.',
-        },
-      ],
-    },
-  ],
 };
 export function hasNativeLayout(name: string) {
   return !!layouts[name];
@@ -216,7 +194,8 @@ export default function NativeSettings(props: { name: string }) {
                     >
                       <button
                         class={`subtle small ${r.action === 'Grant' ? 'blue-action' : ''}`}
-                        onClick={soon}
+                        disabled
+                        title="Unavailable: no reviewed native OS service implements this action"
                       >
                         {r.action || r.choice}
                       </button>

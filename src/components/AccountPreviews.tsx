@@ -1,3 +1,4 @@
+import { Ownership } from './Account';
 import { For } from 'solid-js';
 import Icon from './Icon';
 import Avatar from './Avatar';
@@ -74,56 +75,10 @@ export function BillingPreview(props: { onCredits: () => void }) {
 }
 export function InviteFriendsPreview() {
   return (
-    <div class="referral-preview">
-      <div class="referral-art">
-        <Avatar shape={6} hue={280} size="var(--size-38px)" />
-        <span>
-          <small>Invite friends · Coming soon</small>
-          <small>Rewards · Not connected</small>
-        </span>
-      </div>
-      <h3>Your link</h3>
-      <div class="referral-link">
-        <input
-          aria-label="Referral link"
-          placeholder="Coming soon · No referral link has been created"
-          disabled
-        />
-        <button class="subtle" disabled>
-          <Icon name="copy" />
-          Copy link
-        </button>
-      </div>
-      <div class="referral-stats preview-group filled">
-        <For each={['Your credit', 'Waiting', 'Earned in total']}>
-          {(label) => (
-            <section>
-              <small>{label}</small>
-              <strong>—</strong>
-              <p>Coming soon · No account data.</p>
-            </section>
-          )}
-        </For>
-      </div>
-      <header class="preview-heading">
-        <h3>Friends</h3>
-        <div class="segment">
-          <For each={['All', 'Paying', 'No plan', 'Stopped']}>
-            {(label) => <button disabled>{label}</button>}
-          </For>
-        </div>
-      </header>
-      <section class="preview-group">
-        <p class="preview-empty">Coming soon · No invitations sent or friends stored.</p>
-        <For each={[0, 1, 2, 3, 4]}>
-          {() => (
-            <div class="preview-skeleton" aria-hidden="true">
-              <i />
-              <i />
-            </div>
-          )}
-        </For>
-      </section>
-    </div>
+    <section>
+      <h2>Local invitations</h2>
+      <p>Invite a person to this instance. No referrals, rewards or hosted account service.</p>
+      <Ownership />
+    </section>
   );
 }

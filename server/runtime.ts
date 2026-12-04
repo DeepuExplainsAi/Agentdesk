@@ -190,7 +190,14 @@ export function demoStream(
     const child = spawn(
       process.execPath,
       [fileURLToPath(new URL('./demo-provider.mjs', import.meta.url))],
-      { stdio: ['pipe', 'pipe', 'pipe'], shell: false, env: childEnvironment() },
+      {
+        stdio: ['pipe', 'pipe', 'pipe'],
+        shell: false,
+        env: {
+          ...childEnvironment(),
+          ...(process.versions.electron ? { ELECTRON_RUN_AS_NODE: '1' } : {}),
+        },
+      },
     );
     let completed = false,
       settled = false,

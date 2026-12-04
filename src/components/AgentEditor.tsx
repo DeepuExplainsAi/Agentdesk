@@ -206,15 +206,43 @@ export default function AgentEditor(props: {
               <button
                 type="button"
                 class="editor-link"
-                onClick={() => notify(`Coming soon · ${label}`)}
+                disabled={label === 'Chat color'}
+                title={
+                  label === 'Chat color'
+                    ? 'Visual-style changes are deferred; avatar color remains editable'
+                    : undefined
+                }
+                onClick={() => {
+                  if (label === 'Backup models') props.onPanel?.('Backup models');
+                  else if (label === 'Compact replies')
+                    void act('agent.update', {
+                      id: props.agent!.id,
+                      compactReplies: !snapshot()?.agents.find((a) => a.id === props.agent!.id)
+                        ?.compactReplies,
+                    });
+                  else if (label === 'Reply format')
+                    void act('agent.update', {
+                      id: props.agent!.id,
+                      replyFormat:
+                        snapshot()?.agents.find((a) => a.id === props.agent!.id)?.replyFormat ===
+                        'json'
+                          ? 'text'
+                          : 'json',
+                    });
+                }}
               >
                 {label}
                 <span>
                   {label === 'Chat color'
                     ? 'None'
                     : label === 'Reply format'
-                      ? 'Automatic'
-                      : 'Ask first'}{' '}
+                      ? snapshot()?.agents.find((a) => a.id === props.agent!.id)?.replyFormat ||
+                        'text'
+                      : label === 'Compact replies'
+                        ? snapshot()?.agents.find((a) => a.id === props.agent!.id)?.compactReplies
+                          ? 'On'
+                          : 'Off'
+                        : 'Configure'}{' '}
                   <Icon name="right" size="var(--size-12px)" />
                 </span>
               </button>
@@ -253,9 +281,8 @@ export default function AgentEditor(props: {
                 <button
                   type="button"
                   class="editor-link"
-                  onClick={() =>
-                    props.onPanel ? props.onPanel(label) : notify(`Coming soon · ${label}`)
-                  }
+                  disabled={!props.onPanel}
+                  onClick={() => props.onPanel?.(label)}
                 >
                   <span class="editor-link-name">
                     <Icon

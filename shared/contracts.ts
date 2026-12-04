@@ -1,3 +1,4 @@
+import { webSchemas } from './web-contracts';
 import { depthSchemas } from './depth-contracts';
 import { z } from 'zod';
 import type { Graph } from './types';
@@ -10,6 +11,8 @@ const name = z.string().trim().min(1).max(80);
 const text = z.string().trim().min(1).max(100000);
 const agentFields = {
   name,
+  compactReplies: z.boolean().default(false),
+  replyFormat: z.enum(['text', 'json']).default('text'),
   title: z.string().max(200).default(''),
   instructions: z.string().max(32000).default(''),
   provider: z.string().max(120).default('demo'),
@@ -68,6 +71,7 @@ const graph: z.ZodType<Graph> = z.object({
 });
 export const commandSchemas = {
   ...depthSchemas,
+  ...webSchemas,
   'mcp.servers': z.object({}),
   'mcp.save': z.object({
     id: id.optional(),
@@ -96,7 +100,12 @@ export const commandSchemas = {
     tool: z.string().min(1).max(200),
     args: z.record(z.string(), z.unknown()),
   }),
-  'mcp.decide': z.object({ id, approved: z.boolean(), always: z.boolean().default(false) }),
+  'mcp.decide': z.object({
+    id,
+    approved: z.boolean(),
+    relevant: z.boolean().default(true),
+    always: z.boolean().default(false),
+  }),
   'folder.save': z.object({ id: id.optional(), name }),
   'folder.delete': z.object({ id }),
   'item.move': z.object({ id, kind: z.enum(['agents', 'channels']), folder: z.string().max(120) }),
@@ -165,6 +174,7 @@ export const commandSchemas = {
     id: id.optional(),
     agentId: id,
     text: z.string().trim().min(1).max(4000),
+    relevant: z.boolean().default(true),
     always: z.boolean().default(false),
   }),
   'memory.delete': z.object({ id }),
@@ -213,6 +223,9 @@ export const commandSchemas = {
       showSteps: z.boolean().optional(),
       compactActions: z.boolean().optional(),
       readAloud: z.boolean().optional(),
+      speechVoice: z.string().max(300).optional(),
+      browserSound: z.boolean().optional(),
+      actionSound: z.boolean().optional(),
       speechSpeed: z.enum(['0.75', '1', '1.25', '1.5', '2']).optional(),
       notifications: z.boolean().optional(),
       preview: z.boolean().optional(),

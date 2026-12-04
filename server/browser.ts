@@ -1,3 +1,5 @@
+import type { Secrets } from './secrets';
+import { currentActor } from './request-context';
 import { assertSpawnAllowed } from './safe-mode';
 import { publicFetch } from './network-policy';
 import { PublicError } from './public-error';
@@ -27,7 +29,10 @@ export class BrowserService {
   pending = new Map<string, Promise<Page>>();
   pendingContexts = new Map<string, Promise<BrowserContext>>();
   closed = false;
-  constructor(readonly core: Core) {
+  constructor(
+    readonly core: Core,
+    readonly secrets?: Secrets,
+  ) {
     this.cleanup = () => {
       for (const [id, page] of this.pages)
         if (!core.store.get('browserTabs', id)) {
@@ -41,6 +46,94 @@ export class BrowserService {
         }
     };
     core.events.on('change', this.cleanup);
+    core.handlers.set('browser.profile', async ({ agentId, action }) => {
+      if (currentActor() && currentActor()!.role !== 'owner')
+        throw new PublicError('Owner role required');
+      core.require('agents', agentId);
+      const key = 'browser-profile-' + agentId;
+      if (action === 'save') {
+        if (!this.secrets) throw new PublicError('Secret storage unavailable');
+        this.secrets.set(key, JSON.stringify(await (await this.context(agentId)).storageState()));
+      }
+      if (action === 'delete') this.secrets?.remove(key);
+      if (action === 'restore') {
+        await this.contexts.get(agentId)?.close();
+        this.contexts.delete(agentId);
+        for (const [id, page] of this.pages) {
+          if (core.store.get<BrowserTab>('browserTabs', id)?.agentId === agentId) {
+            await page.close().catch(() => {});
+            this.pages.delete(id);
+          }
+        }
+      }
+      return { saved: !!this.secrets?.get(key) };
+    });
+    core.handlers.set('browser.teach', ({ id, recording }) => {
+      const tab = core.require<BrowserTab>('browserTabs', id);
+      const old = core.store.get<any>('browserRecordings', id);
+      return core.store.put('browserRecordings', {
+        id,
+        agentId: tab.agentId,
+        url: tab.url,
+        recording,
+        steps: recording ? [] : old?.steps || [],
+      });
+    });
+    core.handlers.set('browser.lessons', ({ agentId }) =>
+      core.store.all<any>('browserLessons').filter((l) => l.agentId === agentId),
+    );
+    core.handlers.set('browser.lesson', async (input) => {
+      const tab = core.require<BrowserTab>('browserTabs', input.tabId);
+      if (tab.agentId !== input.agentId) throw new PublicError('Lesson agent mismatch');
+      const recording = core.store.get<any>('browserRecordings', input.tabId);
+      const id = input.id || uid('lesson');
+      const old = input.id ? core.require<any>('browserLessons', id) : undefined;
+      if (old && old.agentId !== input.agentId)
+        throw new PublicError('Lesson belongs to another agent');
+      const row = core.store.put('browserLessons', {
+        ...input,
+        id,
+        url: recording?.url || tab.url,
+      });
+      if (!old) {
+        const r = await core.execute('routine.save', {
+          name: input.name,
+          agentId: input.agentId,
+          prompt: 'Replay reviewed browser lesson',
+          kind: 'daily',
+          time: '09:00',
+          timezone: 'UTC',
+          startAt: Date.now(),
+          enabled: false,
+        });
+        core.store.put('routines', { ...r, browserLessonId: id });
+      }
+      return row;
+    });
+    core.handlers.set('browser.replay', async ({ id, tabId }) => {
+      const lesson = core.require<any>('browserLessons', id),
+        tab = core.require<BrowserTab>('browserTabs', tabId);
+      if (tab.agentId !== lesson.agentId) throw new PublicError('Lesson agent mismatch');
+      await core.execute('browser.navigate', { id: tabId, url: lesson.url });
+      await core.execute('browser.teach', { id: tabId, recording: false });
+      for (const step of lesson.steps) {
+        let ref: string | undefined;
+        if (step.selector) {
+          const page = await this.page(tabId);
+          const target = page.locator(step.selector);
+          if ((await target.count()) !== 1)
+            throw new PublicError('Lesson target changed; review steps');
+          await page
+            .locator('[data-agentdesk-ref="e999999"]')
+            .evaluateAll((els) => els.forEach((el) => el.removeAttribute('data-agentdesk-ref')));
+          await target.evaluate((el) => el.setAttribute('data-agentdesk-ref', 'e999999'));
+          ref = 'e999999';
+        }
+        const { selector, ...action } = step;
+        await core.execute('browser.action', { ...action, id: tabId, ...(ref ? { ref } : {}) });
+      }
+      return { steps: lesson.steps.length };
+    });
     core.handlers.set('browser.open', async ({ agentId, url }) => {
       core.require('agents', agentId);
       if (
@@ -118,6 +211,36 @@ export class BrowserService {
         )
           throw new PublicError('You control this page. Agent input is blocked.');
         const target = input.ref ? page.locator(`[data-agentdesk-ref="${input.ref}"]`) : undefined;
+        const recording =
+          command === 'browser.action' && core.store.get<any>('browserRecordings', input.id);
+        let recorded: any;
+        if (recording?.recording) {
+          if (recording.steps.length >= 100) throw new PublicError('Recording limit reached');
+          let selector: string | undefined;
+          if (target)
+            selector = await target.evaluate((el) => {
+              if (el.id) return '#' + CSS.escape(el.id);
+              const parts: string[] = [];
+              let p: Element | null = el;
+              while (p && p.tagName !== 'HTML') {
+                const sibs = [...p.parentElement!.children].filter((e) => e.tagName === p!.tagName);
+                parts.unshift(
+                  p.tagName.toLowerCase() + ':nth-of-type(' + (sibs.indexOf(p) + 1) + ')',
+                );
+                p = p.parentElement;
+              }
+              return parts.join(' > ');
+            });
+          recorded = {
+            kind: input.kind,
+            ...(selector ? { selector } : {}),
+            ...(input.text !== undefined ? { text: input.text } : {}),
+            ...(input.key ? { key: input.key } : {}),
+            ...(input.x !== undefined ? { x: input.x } : {}),
+            ...(input.y !== undefined ? { y: input.y } : {}),
+          };
+        }
+
         if (input.kind === 'click') {
           if (target) await target.click({ timeout: 3000 });
           else if (input.x !== undefined && input.y !== undefined)
@@ -170,6 +293,11 @@ export class BrowserService {
             url: page.url() === 'about:blank' ? old.url : page.url(),
             title: await page.title(),
           });
+        if (recorded)
+          core.store.put('browserRecordings', {
+            ...recording,
+            steps: [...recording.steps, recorded],
+          });
         return { ok: true };
       });
   }
@@ -220,6 +348,9 @@ export class BrowserService {
     const promise = (async () => {
       const browser = await this.launch();
       const context = await browser.newContext({
+        ...(this.secrets?.get('browser-profile-' + agentId)
+          ? { storageState: JSON.parse(this.secrets.get('browser-profile-' + agentId)!) }
+          : {}),
         viewport: { width: 1200, height: 800 },
         acceptDownloads: false,
         serviceWorkers: 'block',

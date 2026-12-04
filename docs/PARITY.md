@@ -1,3 +1,13 @@
+# Round 7 implementation/parity update
+
+Reference `eec0fc9`. The Round 7 ledger in `../GAPS.md` supersedes older unavailable-feature statements below. Original branding/artwork and existing styling tokens are preserved; new feature forms use existing settings/panel/modal components. No new pixel-similarity percentage is asserted. Geometry and click findings are separate from visual parity.
+
+Current behavior now includes real filtered attachment library/storage confirmation, shared tables, account-scoped saved tabs/shortcuts/notification rules, recorded usage/date/CSV, static token sites, local invitation/session flows, browser voice/teaching, hash-pinned generic connections and opt-in trusted-owner terminal. Public profiles/referrals are local invites, not fake hosted pages. External-service and unsupported native controls are disabled with concrete ledger reasons. Desktop source/build and unsigned workflow are not evidence of a shipped/started installer.
+
+Round 7 captures and executed totals are recorded in QA.md after the full serial run; Round 6 figures below remain historical. The fast Round 7 audit already exercised 123 states/viewports with zero findings before the final added confirmation/lesson/output states. Do not treat that smoke count as the full matrix.
+
+---
+
 # Reference parity audit
 
 All 36 JPG contact sheets in `docs/reference/` were opened on 2026-12-03. The sheets include partial rows and duplicate journey states, not 216 unique populated screens. Source images are documentation only, never runtime/build assets. AgentDesk uses original branding and procedural avatars; screenshot identities/emails are not copied.

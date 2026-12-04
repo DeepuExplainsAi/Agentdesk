@@ -325,7 +325,13 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
         prompt: d.text,
         steering: d.steering || '',
         model: a.model,
-        instructions: a.instructions,
+        instructions: [
+          a.instructions,
+          a.compactReplies ? 'Keep replies concise.' : '',
+          a.replyFormat === 'json' ? 'Reply with valid JSON.' : '',
+        ]
+          .filter(Boolean)
+          .join('\n'),
       },
       (e) => {
         if (e.type === 'delta') delta(e.text);

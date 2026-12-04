@@ -17,8 +17,6 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
   const [screen, setScreen] = createSignal('team');
   const [email, setEmail] = createSignal('');
   const [error, setError] = createSignal(false);
-  const unavailable = () =>
-    notify('Coming soon · The account service and additional languages are not connected.');
   return (
     <section class="onboarding" role="dialog" aria-modal="true" aria-label="Welcome to AgentDesk">
       <button
@@ -59,19 +57,19 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             <small class="onboarding-terms">
               Your chats and files stay on the computer that runs AgentDesk.
               <br />
-              <button
-                onClick={() =>
-                  notify(
-                    'Coming soon · Published Terms of Service and Privacy Policy. No account is created.',
-                  )
-                }
-              >
+              <button disabled title="Unavailable: the operator has not published legal terms">
                 Terms of Service
               </button>{' '}
-              · <button onClick={unavailable}>Privacy Policy</button>
+              ·{' '}
+              <button
+                disabled
+                title="Unavailable: no reviewed language, billing or policy catalog is configured"
+              >
+                Privacy Policy
+              </button>
             </small>
             <button class="onboarding-signin" onClick={() => setScreen('signin')}>
-              Sign in · Coming soon
+              Preview emailed-code sign-in
             </button>
           </div>
         </Match>
@@ -82,7 +80,11 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             <div class="language-wheel" aria-label="Language choices">
               <For each={['简体中文', '繁體中文']}>
                 {(name) => (
-                  <button class="language-unavailable" onClick={unavailable}>
+                  <button
+                    class="language-unavailable"
+                    disabled
+                    title="Unavailable: no reviewed language, billing or policy catalog is configured"
+                  >
                     {name}
                   </button>
                 )}
@@ -93,7 +95,11 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
               </div>
               <For each={['العربية', 'Deutsch']}>
                 {(name) => (
-                  <button class="language-unavailable" onClick={unavailable}>
+                  <button
+                    class="language-unavailable"
+                    disabled
+                    title="Unavailable: no reviewed language, billing or policy catalog is configured"
+                  >
                     {name}
                   </button>
                 )}
@@ -116,9 +122,10 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             <Brand />
             <h2>Sign in to AgentDesk</h2>
             <p>
-              Email account sign-in is coming soon.
+              Hosted emailed-code sign-in is unavailable: no email delivery service is configured.
               <br />
-              Continue locally without creating an account.
+              Local password accounts and invitation links work independently; you are already
+              signed in here.
             </p>
             <input
               type="email"
@@ -136,15 +143,15 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
                 Coming soon · Email sign-in is not connected. No code was sent.
               </div>
             </Show>
-            <button
-              class="primary"
-              disabled={error() || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email())}
-            >
+            <button class="primary" disabled title="No email delivery service is configured">
               Send sign-in code
+            </button>
+            <button type="button" onClick={() => setError(true)}>
+              Explain unavailable email codes
             </button>
             <Show when={error()}>
               <button type="button" class="onboarding-signin" onClick={() => setScreen('inbox')}>
-                Preview code screen · Coming soon
+                Preview code screen · Unavailable
               </button>
             </Show>
             <button type="button" class="onboarding-signin" onClick={() => setScreen('team')}>
@@ -155,7 +162,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
         <Match when={screen() === 'inbox'}>
           <div class="onboarding-auth inbox-preview">
             <Brand />
-            <h2>Check your inbox</h2>
+            <h2>Email codes unavailable</h2>
             <p>
               Coming soon · No code was sent.
               <br />
@@ -168,7 +175,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
                 )}
               </For>
             </div>
-            <small>Enter all 8 characters to continue.</small>
+            <small>Code entry is disabled because no email service is configured.</small>
             <div class="auth-code-actions">
               <button onClick={() => setScreen('signin')}>
                 <Icon name="back" size="var(--size-14px)" />
@@ -184,7 +191,10 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
       </Switch>
       <Show when={screen() === 'signin' || screen() === 'inbox'}>
         <footer class="auth-footer">
-          <button onClick={unavailable}>
+          <button
+            disabled
+            title="Unavailable: no reviewed language, billing or policy catalog is configured"
+          >
             <Icon name="sparkles" size="var(--size-13px)" />
             Invite code
           </button>

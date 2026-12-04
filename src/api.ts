@@ -1,5 +1,6 @@
 import { createSignal } from 'solid-js';
 import type { Snapshot } from '../shared/types';
+export const [userPreferences, setUserPreferences] = createSignal<any>();
 export const [identity, setIdentity] = createSignal<{
   id: string;
   email: string;
@@ -90,6 +91,7 @@ export async function connect() {
     setIdentity(session.user);
     setAuthState({ ...session, loading: false });
     if (!session.user) return;
+    setUserPreferences(await command('user.preferences'));
     await refresh();
     const events = new EventSource('/api/events');
     eventStream = events;

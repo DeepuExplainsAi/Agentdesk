@@ -1,0 +1,30 @@
+appId: local.agentdesk.workspace
+productName: AgentDesk
+asar: false
+npmRebuild: false
+directories:
+  output: desktop-installers
+files:
+  - desktop-runtime/**
+  - dist/**
+  - server/**
+  - shared/**
+  - src/assets/browser-playground.html
+  - src/tokens.css
+  - config/**
+  - docs/LOCAL-RUN.md
+  - PROGRESS.md
+  - package.json
+  - '!**/.env*'
+  - '!**/.agentdesk/**'
+  - '!artifacts/**'
+extraMetadata:
+  main: desktop-runtime/main.cjs
+mac:
+  target: dmg
+  category: public.app-category.productivity
+win:
+  target: nsis
+linux:
+  target: AppImage
+  category: Utility

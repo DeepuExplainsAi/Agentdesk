@@ -1,8 +1,11 @@
-import { For } from 'solid-js';
+import { Ownership } from './Account';
+import { Modal } from './UI';
+import { For, Show, createSignal } from 'solid-js';
 import { snapshot, notify } from '../api';
 import Avatar from './Avatar';
 /** Local records only: unknown usage is never presented as a measured zero. */
 export default function ProfileActivity() {
+  const [invites, setInvites] = createSignal(false);
   const days = () =>
     Array.from({ length: 364 }, (_, i) => {
       const d = new Date();
@@ -32,11 +35,20 @@ export default function ProfileActivity() {
       <div class="profile-stats">
         <For
           each={[
-            ['Tokens', 'Unavailable', 'Token metering coming soon'],
+            [
+              'Tokens',
+              String(
+                snapshot()?.deliveries.reduce(
+                  (n, d) => n + (d.usage?.promptTokens || 0) + (d.usage?.completionTokens || 0),
+                  0,
+                ) || 0,
+              ),
+              'Reported tokens only; unreported usage excluded',
+            ],
             ['Peak day', String(Math.max(0, ...days().map((d) => d.count))), 'Messages in a day'],
             ['Messages', String(snapshot()?.messages.length || 0), 'Stored locally'],
             ['Active days', String(active()), 'Past 364 days'],
-            ['Account activity', 'Coming soon', 'No cloud account connected'],
+            ['Account activity', 'Local', 'Authenticated local account'],
           ]}
         >
           {([label, value, hint]) => (
@@ -75,7 +87,31 @@ export default function ProfileActivity() {
               {(name) => (
                 <div>
                   <span>{name}</span>
-                  <small>Unavailable · Coming soon</small>
+                  <small>
+                    {name === 'Estimated cost'
+                      ? snapshot()?.deliveries.some((d) => d.usage?.cost !== undefined)
+                        ? '$' +
+                          snapshot()!
+                            .deliveries.reduce((n, d) => n + (d.usage?.cost || 0), 0)
+                            .toFixed(6)
+                        : 'Not reported'
+                      : name === 'Most used provider'
+                        ? snapshot()
+                            ?.providers.map((p) => ({
+                              name: p.name,
+                              n: snapshot()!.deliveries.filter((d) => d.provider === p.id).length,
+                            }))
+                            .sort((a, b) => b.n - a.n)[0]?.name || 'No deliveries'
+                        : [
+                            ...(snapshot()
+                              ?.deliveries.filter((d) => d.model)
+                              .reduce((m, d) => {
+                                m.set(d.model!, 1 + (m.get(d.model!) || 0));
+                                return m;
+                              }, new Map<string, number>())
+                              ?.entries() || []),
+                          ].sort((a, b) => b[1] - a[1])[0]?.[0] || 'No deliveries'}
+                  </small>
                 </div>
               )}
             </For>
@@ -96,12 +132,14 @@ export default function ProfileActivity() {
           </div>
         </section>
       </div>
-      <button
-        class="subtle"
-        onClick={() => notify('Coming soon · Public profile sharing. No link was created.')}
-      >
-        Share profile · Coming soon
+      <button class="subtle" onClick={() => setInvites(true)}>
+        Manage local invitations
       </button>
+      <Show when={invites()}>
+        <Modal title="Local invitations" onClose={() => setInvites(false)}>
+          <Ownership />
+        </Modal>
+      </Show>
     </div>
   );
 }

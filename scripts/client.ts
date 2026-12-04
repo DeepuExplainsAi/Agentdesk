@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 export async function httpCall(path: string, input: unknown = {}, method: 'GET' | 'POST' = 'POST') {
   if (
-    !/^\/api\/(?:team\/(?:list|invite|update)|auth\/(?:setup|login|accept|logout|password)|session|schema|command)$/.test(
+    !/^\/api\/(?:team\/(?:list|invite|update)|auth\/(?:setup|login|accept|logout|password|sessions|revoke-session|logout-everywhere)|session|schema|command)$/.test(
       path,
     )
   )

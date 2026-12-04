@@ -1,8 +1,13 @@
+import { filterUsage, usageGroups, usageCsv } from '../../shared/usage';
+import { downloadText } from './Depth';
+import type { Delivery } from '../../shared/types';
 import { createSignal, For, Show } from 'solid-js';
 import { snapshot, notify, act } from '../api';
 import Icon from './Icon';
 import { Toggle } from './UI';
-export function Usage() {
+export function Usage(props: { agentId?: string } = {}) {
+  const [from, setFrom] = createSignal(''),
+    [to, setTo] = createSignal('');
   const [daily, setDaily] = createSignal(false);
   const knownCost = (rows = deliveries()) => rows.filter((d) => d.usage?.cost !== undefined);
   const cost = (rows = deliveries()) =>
@@ -19,26 +24,29 @@ export function Usage() {
           .toLocaleString()
       : '—';
   const [breakdown, setBreakdown] = createSignal('Agent');
-  const deliveries = () => snapshot()?.deliveries || [];
+  const deliveries = () => filterUsage(snapshot()?.deliveries || [], props.agentId, from(), to());
   const complete = () => deliveries().filter((d) => d.status === 'complete');
   const groups = () =>
-    breakdown() === 'Agent'
-      ? (snapshot()?.agents || []).map((a) => ({
-          id: a.id,
-          name: a.name,
-          count: complete().filter((d) => d.agentId === a.id).length,
-        }))
-      : [
-          ...complete()
-            .reduce((groups, d) => {
-              const name = `${d.provider || 'Unknown provider'} / ${d.model || 'Unknown model'}`;
-              groups.set(name, { id: name, name, count: (groups.get(name)?.count || 0) + 1 });
-              return groups;
-            }, new Map<string, { id: string; name: string; count: number }>())
-            .values(),
-        ];
+    usageGroups(deliveries(), snapshot()?.agents || [], snapshot()?.providers || [], breakdown());
   return (
     <div class="page-content usage-page">
+      <div class="form-grid">
+        <label>
+          Usage from
+          <input type="date" value={from()} onInput={(e) => setFrom(e.currentTarget.value)} />
+        </label>
+        <label>
+          Usage to
+          <input type="date" value={to()} onInput={(e) => setTo(e.currentTarget.value)} />
+        </label>
+        <button
+          onClick={() => {
+            downloadText('reported-usage.csv', usageCsv(deliveries()), 'text/csv');
+          }}
+        >
+          Export recorded usage CSV
+        </button>
+      </div>
       <div class="usage-summary">
         <section>
           <h1>{cost()}</h1>
@@ -128,13 +136,18 @@ export function Usage() {
       <div class="section-heading">
         <h2>Breakdown</h2>
         <div class="segment">
-          <For each={['Model', 'Agent', 'Day', 'Skill']}>
+          <For each={['Model', 'Agent', 'Provider', 'Day', 'Skill']}>
             {(label) => (
               <button
+                disabled={label === 'Skill'}
+                title={
+                  label === 'Skill'
+                    ? 'Provider delivery records contain no skill-level attribution'
+                    : undefined
+                }
                 classList={{ active: breakdown() === label }}
                 onClick={() => {
-                  if (label === 'Agent' || label === 'Model') setBreakdown(label);
-                  else notify('Coming soon · ' + label + ' usage breakdown.');
+                  setBreakdown(label);
                 }}
               >
                 {label}
@@ -154,9 +167,19 @@ export function Usage() {
           {(g) => (
             <div>
               <span>{g.name}</span>
-              <span>No cost estimate</span>
+              <span>{cost(g.rows)}</span>
               <span>{g.count}</span>
-              <span>Unavailable</span>
+              <span>
+                {g.rows.some(
+                  (d) =>
+                    d.usage?.promptTokens !== undefined || d.usage?.completionTokens !== undefined,
+                )
+                  ? g.rows.reduce(
+                      (n, d) => n + (d.usage?.promptTokens || 0) + (d.usage?.completionTokens || 0),
+                      0,
+                    )
+                  : 'Not reported'}
+              </span>
             </div>
           )}
         </For>

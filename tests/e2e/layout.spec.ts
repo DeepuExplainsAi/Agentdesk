@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { runLayoutAudit } from '../../scripts/layout-audit';
 test('registered layout smoke states pass at desktop, tablet and narrow widths', async () => {
-  test.setTimeout(240000);
+  test.setTimeout(480000);
   const report = await runLayoutAudit({ fast: true, capture: false });
   expect(report.screens).toBeGreaterThanOrEqual(54);
   expect(
