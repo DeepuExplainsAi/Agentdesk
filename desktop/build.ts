@@ -1,6 +1,9 @@
 import { build } from 'esbuild';
-import { mkdirSync, copyFileSync } from 'node:fs';
+import { iconPng } from './icon';
+import { mkdirSync, copyFileSync, writeFileSync } from 'node:fs';
 mkdirSync('desktop-runtime', { recursive: true });
+mkdirSync('desktop/assets', { recursive: true });
+writeFileSync('desktop/assets/icon.png', iconPng());
 await build({
   entryPoints: ['desktop/main.ts', 'desktop/preload.ts'],
   outdir: 'desktop-runtime',
