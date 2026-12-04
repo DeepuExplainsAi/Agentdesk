@@ -45,4 +45,20 @@ Reference: docs-reference `61eae05`. Same fixed branch/PR; no merge. Preserve vi
 
 ## Status
 
-Plan written before implementation. Round 4 evidence is historical and does not validate the new identity boundary or Round 5 features. Work starts with A1–A3.
+Implementation is complete for the documented web slice; native/external-service boundaries are explicitly listed in GAPS rather than simulated.
+
+| Item   | Implementation / evidence                                                                                                                                                         |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A1–A4  | scrypt owner/session/CSRF/lockout, roles/grants/invites/audit; six auth unit fixtures and actual UI auth journey; security review rewritten                                       |
+| B1–B4  | native-fetch reported usage fixture, mock one-shot steer, validated multimodal parts and BM25/shared context fixtures                                                             |
+| B5–B6  | malicious ZIP/hash/modified-file roundtrip and real browser ZIP input; mention/@everyone/replay/summary mock fixtures                                                             |
+| B7–B8  | bounded structured graph + token/cron fixtures; owner-only argv stdio MCP fixture with approval/refusal/caps                                                                      |
+| B9–B11 | folder/order unit + keyboard browser journey; recognition/synthesis fixture + browser; arbitrary terminal remains unavailable                                                     |
+| C1     | validated empty-DB roundtrip including attachments/skills/order/workflows/disabled triggers; injected ordinary-failure rollback; actual JSON input browser restore                |
+| C2     | populated schema-v1 SQL fixture → v2, preserved record, invalid migration rollback and idempotent reopen                                                                          |
+| C3     | persisted/sanitized partial-stream failure, new-delivery retry, HTTP-401/missing-key fixtures and browser errors; search read-loop regression                                     |
+| C4     | 200 agents/50 channels/20k messages; final aggregate run 74 ms snapshot and 2 ms search vs 1000/200 ms budgets                                                                    |
+| D      | unchanged visual style/tokens; reviewed full-size D references, grouped functional settings/four roles/pins/local data; 127 registered states × three sizes = 381 / zero findings |
+| E/F    | LOCAL-RUN/RUNBOOK/SECURITY/GAPS/QA/CAPABILITIES/README updated; key remains ignored, native transport retained; all + production audits zero                                      |
+
+Latest aggregate check passed **89 tests / 20 files, Prettier/type/build and 63 smoke combinations / zero findings**. Actual UI auth/voice/folder/search/ZIP/restore focused suite **3/3 passed**. Complete **23/23 E2E PASS (28.4 minutes)**, including **127 click states / 606 enabled controls / 110 disabled / zero failures**. All DONE acceptance checks passed; final documentation/evidence is delivered on the same branch and PR #1, without merging. Earlier failed/interrupted diagnostics are documented in PROGRESS, not accepted as a passing final suite.

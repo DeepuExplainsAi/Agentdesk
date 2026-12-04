@@ -5,9 +5,9 @@ Current scope: `plans/round-5.md`, reference `61eae05`. Provider acceptance uses
 ## Current acceptance summary
 
 - Unit/integration: **89 tests / 20 files passed** in the latest complete unit run; added context/backup assertions subsequently passed in an 11-test focused rerun.
-- Round 5 browser feature fixture: **1/1 passed** (folders by keyboard, browser recognition/synthesis and indexed conversation search).
+- Round 5 focused browser guards: **3/3 passed (19.4 s)** — actual UI sign-out/in/password, folders by keyboard/browser recognition/synthesis/stable search, and actual ZIP + workspace restore file inputs.
 - Dependency audits: **zero vulnerabilities**, all dependencies and production-only.
-- Full layout/click/E2E and aggregate `npm run check`: final reruns in progress; do not read historical Round 4 results below as current acceptance.
+- Full layout: **381 combinations / 127 states / zero findings**. Latest aggregate `npm run check`: **89 tests / 20 files, format/type/build and 63 smoke combinations / zero findings, PASS**. **Complete E2E: 23/23 PASS (28.4 minutes)**, including **127 click states / 606 enabled / 110 disabled / zero failures**. Historical results below are superseded where matching.
 - A concurrent diagnostic run lost its Chromium process during overlapping browser jobs. That run is not accepted; final browser jobs must run without overlapping the extra diagnostic browser.
 
 ## A1 — authentication
@@ -256,3 +256,5 @@ npx playwright test --grep 'round three mock|rejected provider credentials'
 ```
 
 Screenshots are in `artifacts/parity-round3/`, including `qa-mock-context.png` and `qa-provider-error.png`; these use generated local fixtures only. All visual estimates remain manual/partial, not a pixel-diff acceptance score. Theme and identity guards are in `tests/theming.test.ts` and `tests/avatar.test.ts`.
+
+Final post-evidence aggregate rerun: **89 tests / 20 files PASS**, Prettier/type/Vite PASS, **63 smoke combinations / zero findings**. Seeded performance in that run: **74 ms snapshot / 2 ms search**, within 1000/200 ms budgets. Final all-dependency and production-only audits both report **zero vulnerabilities**.

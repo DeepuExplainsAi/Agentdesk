@@ -1,19 +1,23 @@
-# Round 5 — current status (2026-12-03)
+# Round 5 — acceptance complete (2026-12-03)
 
-Current branch/PR: `arena/cc634776-agentdesk`, PR #1; no merge or new PR. Reference prompt `61eae05`, acceptance plan `plans/round-5.md`. This section supersedes older current-status claims; older round numbers below are historical.
+Fixed branch `arena/cc634776-agentdesk`, existing PR #1; no merge/new PR. Reference `61eae05`; plan `plans/round-5.md`. Earlier rounds below are historical, not current acceptance.
 
-Implemented A1–A4 and B1–B10 web behavior, plus C1–C4 fixtures: authenticated owner/bootstrap/sessions/roles/grants/invites/audit; reported usage; next-call steer; validated model attachments; BM25; safe ZIP; channel mentions/fan-out/summary; bounded structured workflow expansion + secret webhook/cron; owner-approved argv stdio MCP; folders/order; browser dictation/synthesis; portable backup/restore with ordinary-failure rollback; prior-schema upgrade; visible provider retry; 200/50/20k budgets. Terminal remains unavailable. Additional feasible gaps: persisted workspace reactions, shared/default agent instructions, browser notification filtering/per-agent mute, fixed keyboard navigation, local import/transfer and actual SQLite storage calculation.
+A1–A4, B1–B10 and C1–C4 implemented with fixtures: real owner/scrypt/session/CSRF/roles/grants/invites/audit; reported usage, steering, model attachments, BM25, ZIP skills, channel fan-out/summary, bounded groups/loops + token webhook/cron, owner-approved argv MCP, folders/order and browser speech; portable backup/restore/rollback, versioned migration upgrade, provider retry and performance fixture. Additional web gaps filled: workspace reactions, shared/default instructions, notification filtering/mute, fixed keyboard navigation, local data/transfer/import and actual SQLite byte calculation. Arbitrary terminal remains unavailable; native/external service limits stay documented in GAPS.
 
-Executed evidence so far: **89 unit/integration tests in 20 files pass**; latest focused backup/context assertions **11 pass**; seeded performance **91 ms snapshot / 1 ms search** against 1000/200 ms budgets in that run. Browser feature journey **1 passed** in isolation. Dependency audits (all and production-only) **zero vulnerabilities**. A full earlier 372-layout diagnostic had one unreachable state during an overlapping rebuild; a 33-combination new-feature rerun had zero findings. Neither substitutes for final complete validation.
+## Final executed evidence
 
-Final full layout rerun is in progress. Initial concurrent full E2E diagnostic lost its Chromium process during overlapping extra browser work; also exposed a genuine search refresh loop (read search emitted change events, and the search effect tracked whole-agent replacement). Fixed both causes and added a single-request/no-change-event regression. Final serial browser/check reruns still required; do not claim final acceptance yet.
+- **Full E2E: 23/23 PASS (28.4 minutes)**, including real UI owner setup/sign-out/in/password, security boundaries, queue/steer/workflows/browser, errors/XSS and actual ZIP + JSON restore file inputs (`/tmp/round5-e2e-complete.log`).
+- **Complete click crawl: 127 states, 606 enabled controls, 110 disabled controls, zero failures** (`artifacts/click-audit/results.json`). State concurrency is bounded at two; coverage and acceptance assertions were not reduced.
+- **Full layout: 127 states × 3 viewports = 381 combinations, zero findings** (`artifacts/layout-audit/results.json`); final lifecycle guards changed no geometry/style.
+- **Aggregate `npm run check`: PASS — 89 tests / 20 files, format/type/Vite and 63 layout smoke combinations / zero findings** (`/tmp/round5-check-final-guard.log`; final post-evidence rerun `/tmp/round5-check-complete.log`). Seeded 200 agents / 50 channels / 20k messages: 74 ms snapshot / 2 ms search in the final aggregate, under 1000/200 ms budgets.
+- Focused actual-browser guards: **3/3 PASS (19.4 seconds)** (`/tmp/round5-auth-import-final.log`). This adds fixture-stub browser speech coverage, not a real microphone/vendor-recognition claim.
+- **Dependency audits: zero vulnerabilities**, both all-dependency and production-only final reruns (`/tmp/round5-audit-{all,production}-final.json`).
 
-## Resume here / remaining acceptance
+Earlier diagnostics found and repaired a Settings cleared-snapshot sign-out error, asynchronous file-input event lifetime, a read-event/search effect loop and brittle onboarding/focus test assumptions. Failed/interrupted diagnostics are not acceptance. Final checks use actual UI controls, no auth bypass or suppressed catalog states.
 
-1. Let active full layout and non-crawl browser diagnostic finish; inspect every finding/error. Do not run additional browsers in parallel with the full click crawl.
-2. Build the search fix, run aggregate `npm run check`, then final full E2E including the all-state crawl serially. Investigate failures, do not suppress controls/findings.
-3. Review final full-size changed captures and current artifact totals; update QA/PARITY/plan with actually executed final results.
-4. Final commit and push only current branch to existing PR #1; no real-key/live-provider calls, no merge.
+## Delivery
+
+Final documentation/evidence is committed and pushed to the same branch/PR #1. No live sandbox provider call or key disclosure; environment-managed native-fetch OpenRouter path retained. Backup compensates ordinary failures, not cross-resource crash atomicity; ZIP hashes are not signatures; owner-added stdio MCP executes owner-trusted binaries, not a sandbox. Browser voice may use vendor networks. Native desktop, billing/hosted-account services and arbitrary terminal are not claimed complete. Visual estimates remain subjective; Round 5 introduces no new style.
 
 # AgentDesk build progress
 

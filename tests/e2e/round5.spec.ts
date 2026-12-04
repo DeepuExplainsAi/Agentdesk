@@ -105,13 +105,12 @@ test('Round 5 real file inputs import ZIP skills and restore a secret-free bundl
       .getByRole('navigation', { name: 'Pages' })
       .getByRole('button', { name: 'Library', exact: true })
       .click();
-    await page
-      .getByLabel('Import skill ZIP', { exact: true })
-      .setInputFiles({
-        name: 'fixture.zip',
-        mimeType: 'application/zip',
-        buffer: Buffer.from(zip.base64, 'base64'),
-      });
+    await page.getByRole('button', { name: 'Skills', exact: true }).click();
+    await page.getByLabel('Import skill ZIP', { exact: true }).setInputFiles({
+      name: 'fixture.zip',
+      mimeType: 'application/zip',
+      buffer: Buffer.from(zip.base64, 'base64'),
+    });
     await expect
       .poll(async () =>
         (await data.api('workspace.snapshot')).skills.some(
@@ -125,6 +124,7 @@ test('Round 5 real file inputs import ZIP skills and restore a secret-free bundl
     const restore = await to.newPage();
     restore.on('pageerror', (e) => errors.push(e.message));
     await restore.goto(target.base);
+    await restore.getByRole('button', { name: /^Use free models/ }).click();
     await restore.getByRole('button', { name: 'Settings', exact: true }).click();
     const input = restore.getByLabel('Import workspace backup', { exact: true });
     await input.setInputFiles({
@@ -145,9 +145,11 @@ test('Round 5 real file inputs import ZIP skills and restore a secret-free bundl
     await expect(input).toHaveValue('');
     expect(errors).toEqual([]);
   } finally {
-    await from.close();
-    await to.close();
-    source.close();
-    target.close();
+    try {
+      await Promise.allSettled([from.close(), to.close()]);
+    } finally {
+      source.close();
+      target.close();
+    }
   }
 });
