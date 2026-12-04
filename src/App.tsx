@@ -1,8 +1,12 @@
+import { browserTone } from './browser-sound';
+import { UserControls } from './components/WebFeatures';
+import { defaultShortcuts, keyChord, notificationAllowed } from '../shared/user-behavior';
+import { userPreferences, setUserPreferences, identity } from './api';
 import { Organization } from './components/Organization';
 import Logo from './assets/Logo';
 import { AuthGate } from './components/Account';
 import { createSignal, createMemo, createEffect, For, Show, onMount, onCleanup } from 'solid-js';
-import { snapshot, connect, act, notify, toast, setToast, connection } from './api';
+import { snapshot, connect, act, notify, toast, setToast, connection, command } from './api';
 import type { Agent } from '../shared/types';
 import Icon, { type IconName } from './components/Icon';
 import Avatar from './components/Avatar';
@@ -45,8 +49,14 @@ export default function App() {
   const [channelEditor, setChannelEditor] = createSignal(false);
   const [conversationId, setConversationId] = createSignal('');
   const [page, setPage] = createSignal<Page>('Agents');
-  const [selected, setSelected] = createSignal(localStorage.getItem('agentdesk:selected') || '');
+  const [selected, setSelected] = createSignal(
+    new URLSearchParams(location.search).get('agent') ||
+      localStorage.getItem('agentdesk:selected') ||
+      '',
+  );
   const [search, setSearch] = createSignal('');
+  const [helpText, setHelpText] = createSignal('');
+  const [savedTabsOpen, setSavedTabsOpen] = createSignal(false);
   const [filter, setFilter] = createSignal('All chats');
   const sort = () => String(snapshot()?.settings.chatOrder || 'Manual');
   const setSort = (chatOrder: string) => void act('settings.update', { chatOrder });
@@ -128,6 +138,22 @@ export default function App() {
     let disconnect: (() => void) | undefined;
     void connect().then((fn) => (disconnect = fn));
     const key = (e: KeyboardEvent) => {
+      const bindings = { ...defaultShortcuts, ...userPreferences()?.shortcuts };
+      const action = Object.keys(bindings).find((a) => bindings[a] === keyChord(e));
+      if (action && !e.repeat) {
+        e.preventDefault();
+        if (action === 'settings') setSettings(true);
+        else if (action === 'search')
+          document.querySelector<HTMLInputElement>('[aria-label="Search chats"]')?.focus();
+        else if (action === 'stop') {
+          if (selected()) void act('agent.interrupt', { id: selected() });
+        } else {
+          const target = pages.find((p) => p.name.toLowerCase() === action);
+          if (target) navigate(target.name);
+        }
+        return;
+      }
+
       if ((e.metaKey || e.ctrlKey) && e.key === ',') {
         e.preventDefault();
         setSettings(true);
@@ -157,6 +183,12 @@ export default function App() {
     });
   });
   let seenDeliveries = new Set<string>();
+  const actionTone = (e: MouseEvent) => {
+    if (snapshot()?.settings.actionSound && (e.target as HTMLElement).closest('button'))
+      browserTone();
+  };
+  document.addEventListener('click', actionTone);
+  onCleanup(() => document.removeEventListener('click', actionTone));
   let initialized = false;
   createEffect(() => {
     const state = snapshot();
@@ -171,6 +203,8 @@ export default function App() {
       if (seenDeliveries.has(d.id)) continue;
       seenDeliveries.add(d.id);
       if (d.suppressNotification) continue;
+      if (state.settings.browserSound && notificationAllowed(userPreferences()?.notifications, d))
+        browserTone();
       const reply = state.messages.find((m) => m.deliveryId === d.id && m.role === 'assistant');
       if (
         d.status === 'complete' &&
@@ -179,27 +213,40 @@ export default function App() {
         'speechSynthesis' in window
       ) {
         const speech = new SpeechSynthesisUtterance(reply.text.replace(/[*#`]/g, ''));
+        speech.voice =
+          speechSynthesis.getVoices().find((v) => v.voiceURI === state.settings.speechVoice) ||
+          null;
         speech.rate = Number(state.settings.speechSpeed || 1);
         speechSynthesis.speak(speech);
       }
       if (
+        notificationAllowed(userPreferences()?.notifications, d) &&
         state.settings.notifications &&
         state.settings.notificationLevel !== 'none' &&
         (state.settings.notificationLevel !== 'needs-me' || d.status === 'error') &&
         !state.agents.find((a) => a.id === d.agentId)?.muted &&
         document.hidden &&
-        'Notification' in window &&
-        Notification.permission === 'granted'
+        (!!(window as any).agentdeskDesktop ||
+          ('Notification' in window && Notification.permission === 'granted'))
       ) {
         const name = state.agents.find((a) => a.id === d.agentId)?.name || 'Your teammate';
-        new Notification(
-          name + (d.status === 'error' ? ' needs attention.' : ' finished working.'),
-          {
-            body: state.settings.preview
-              ? reply?.text.slice(0, 180)
-              : 'Open AgentDesk to see the reply.',
-          },
-        );
+        const desktop = (window as any).agentdeskDesktop;
+        if (desktop)
+          void desktop.notify(
+            name + (d.status === 'error' ? ' needs attention.' : ' finished working.'),
+            state.settings.preview
+              ? reply?.text.slice(0, 180) || 'Open workspace'
+              : 'Open workspace',
+          );
+        else
+          new Notification(
+            name + (d.status === 'error' ? ' needs attention.' : ' finished working.'),
+            {
+              body: state.settings.preview
+                ? reply?.text.slice(0, 180)
+                : 'Open AgentDesk to see the reply.',
+            },
+          );
       }
     }
   });
@@ -327,10 +374,28 @@ export default function App() {
             >
               {(item) => (
                 <button
+                  disabled={item === 'Join the community'}
+                  title={
+                    item === 'Join the community'
+                      ? 'No community destination is configured'
+                      : undefined
+                  }
                   onClick={() => {
                     if (item === 'Keyboard shortcuts')
                       notify('⌘/Ctrl + , Settings · ⌘/Ctrl + Shift + A New agent · Enter to send');
-                    else notify('Coming soon · ' + item);
+                    else {
+                      const topic =
+                        item === 'Full changelog'
+                          ? 'changelog'
+                          : item === 'Guides'
+                            ? 'guide'
+                            : item === 'What are credits?'
+                              ? 'credits'
+                              : 'diagnostics';
+                      void command('help.read', { topic })
+                        .then((r) => setHelpText(r.text))
+                        .catch((e) => notify(e.message));
+                    }
                     setMenu('');
                   }}
                 >
@@ -381,11 +446,9 @@ export default function App() {
               <Icon name="monitor" size="var(--size-15px)" />
               Server settings
             </button>
-            <button
-              onClick={() => notify('Coming soon · Hiding the only local server is unavailable.')}
-            >
+            <button disabled title="The only server cannot be hidden; it is the navigation root">
               <Icon name="eye" size="var(--size-15px)" />
-              Hide server · Coming soon
+              Hide server · Unavailable
             </button>
             <button
               onClick={() => {
@@ -534,16 +597,53 @@ export default function App() {
                 <div class="dropdown tabs-menu">
                   <button
                     onClick={() => {
-                      notify('Coming soon · Custom sidebar tabs. Unread remains available.');
+                      setSavedTabsOpen(true);
                       setMenu('');
                     }}
                   >
                     <Icon name="check" size="var(--size-14px)" />
-                    Unread · Coming soon
+                    Manage saved tabs
                   </button>
                 </div>
               </Show>
             </div>
+            <For each={userPreferences()?.tabs}>
+              {(t, index) => (
+                <button
+                  draggable="true"
+                  onDragStart={(e) =>
+                    e.dataTransfer?.setData('application/x-agentdesk-tab', String(index()))
+                  }
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={async (e) => {
+                    e.preventDefault();
+                    const raw = e.dataTransfer?.getData('application/x-agentdesk-tab');
+                    if (!raw) return;
+                    const from = Number(raw),
+                      tabs = [...(userPreferences()?.tabs || [])];
+                    if (
+                      !Number.isInteger(from) ||
+                      from < 0 ||
+                      from >= tabs.length ||
+                      from === index()
+                    )
+                      return;
+                    const [item] = tabs.splice(from, 1);
+                    tabs.splice(index(), 0, item);
+                    const r = await act('user.preferences', { value: { tabs } });
+                    if (r) setUserPreferences(r);
+                  }}
+
+                  class="subtle small"
+                  onClick={() => {
+                    setFilter(t.filter);
+                    setSearch(t.query || '');
+                  }}
+                >
+                  {t.name}
+                </button>
+              )}
+            </For>
             <Show when={compactSidebar()}>
               <button
                 class="compact-search"
@@ -587,6 +687,29 @@ export default function App() {
               <For each={agents().filter((a) => filter() !== 'Channels')}>
                 {(a) => (
                   <div
+                    draggable={
+                      sort() === 'Manual' && ['owner', 'admin'].includes(identity()?.role || '')
+                    }
+                    onDragStart={(e) =>
+                      e.dataTransfer?.setData('application/x-agentdesk-agent', a.id)
+                    }
+                    onDragOver={(e) => {
+                      if (sort() === 'Manual') e.preventDefault();
+                    }}
+                    onDrop={async (e) => {
+                      e.preventDefault();
+                      if (sort() !== 'Manual') return;
+                      const source = e.dataTransfer?.getData('application/x-agentdesk-agent');
+                      const rows = [...(snapshot()?.agents || [])].sort(
+                        (a, b) => (a.order ?? a.createdAt) - (b.order ?? b.createdAt),
+                      );
+                      const from = rows.findIndex((r) => r.id === source),
+                        to = rows.findIndex((r) => r.id === a.id);
+                      if (from < 0 || to < 0 || from === to) return;
+                      const [item] = rows.splice(from, 1);
+                      rows.splice(to, 0, item);
+                      await act('item.reorder', { kind: 'agents', ids: rows.map((r) => r.id) });
+                    }}
                     onContextMenu={(e) => {
                       e.preventDefault();
                       setMenu(a.id);
@@ -643,7 +766,11 @@ export default function App() {
                           <Icon name="branch" size="var(--size-14px)" />
                           New thread
                         </button>
-                        <button onClick={() => notify('Coming soon · Open in new window.')}>
+                        <button
+                          onClick={() =>
+                            window.open('/?agent=' + a.id, '_blank', 'noopener,noreferrer')
+                          }
+                        >
                           <Icon name="external" size="var(--size-14px)" />
                           Open in new window
                         </button>
@@ -773,7 +900,10 @@ export default function App() {
             <div class="sidebar-footer">
               <div class="update-strip">
                 <span>Web preview</span>
-                <button onClick={() => notify('Coming soon · Native update downloads.')}>
+                <button
+                  disabled
+                  title="Unsigned builds require manual download; no signed update feed is configured"
+                >
                   <Icon name="download" size="var(--size-12px)" />
                   Download
                 </button>
@@ -961,6 +1091,16 @@ export default function App() {
                 Delete agent
               </button>
             </footer>
+          </Modal>
+        </Show>
+        <Show when={helpText()}>
+          <Modal title="Local help" onClose={() => setHelpText('')}>
+            <pre class="mail-plain">{helpText()}</pre>
+          </Modal>
+        </Show>
+        <Show when={savedTabsOpen()}>
+          <Modal title="Saved sidebar tabs" onClose={() => setSavedTabsOpen(false)}>
+            <UserControls section="tabs" />
           </Modal>
         </Show>
         <Show when={settings()}>

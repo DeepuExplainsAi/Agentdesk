@@ -346,7 +346,8 @@ test('round two boundaries: original avatars, real local activity and no hosted 
   await expect(page.locator('.settings-nav-title')).toHaveText('Your settings');
   await page.getByRole('button', { name: 'Profile', exact: true }).click();
   await expect(page.getByText('Local message records only', { exact: false })).toBeVisible();
-  await expect(page.locator('.profile-stats')).toContainText('Token metering coming soon');
+  await expect(page.locator('.profile-stats')).toContainText('Tokens');
+  await expect(page.locator('.profile-stats')).not.toContainText('coming soon');
   await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
   await page.getByRole('button', { name: 'Workspace settings', exact: true }).click();
   await menu.getByRole('button', { name: 'Add a server', exact: true }).click();
@@ -606,8 +607,11 @@ test('Skills preserves agent settings; billing stays unavailable and CRM uses re
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await page.getByRole('button', { name: 'Billing', exact: true }).click();
   await expect(page.getByText('Balance unavailable', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Invite friends', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Copy link', exact: true })).toBeDisabled();
+  await page.getByRole('button', { name: 'Invitations', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Invite by link', exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: 'Create invitation link', exact: true }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'Back to workspace', exact: true }).click();
   await page.getByRole('button', { name: 'More pages', exact: true }).click();
   await pageNav(page, 'CRM');

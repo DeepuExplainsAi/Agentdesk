@@ -1,3 +1,4 @@
+import { VoiceLoop } from './WebVoice';
 import { AgentDepth, ActivityCards } from './Depth';
 import { identity } from '../api';
 import { startBrowserDictation, speakBrowserText } from '../browser-voice';
@@ -25,6 +26,7 @@ export default function Conversation(props: {
   onPanel: (name: string) => void;
   onAgent: (id: string) => void;
 }) {
+  const [voiceOpen, setVoiceOpen] = createSignal(false);
   const [depthOpen, setDepthOpen] = createSignal(false);
   let stopDictation: (() => void) | undefined;
   let stopSpeech: (() => void) | undefined;
@@ -794,6 +796,13 @@ export default function Conversation(props: {
           onClose={() => setDepthOpen(false)}
         />
       </Show>
+      <Show when={voiceOpen()}>
+        <VoiceLoop
+          agentId={props.agent.id}
+          conversationId={cid()}
+          onClose={() => setVoiceOpen(false)}
+        />
+      </Show>
       <div class="composer-area">
         <ActivityCards agentId={props.agent.id} conversationId={cid()} />
         <small>
@@ -1043,7 +1052,7 @@ export default function Conversation(props: {
                       onClick={() => {
                         props.onPanel('Browser');
                         setAddMenu(false);
-                        notify('Native teach mode is coming soon.');
+                        notify('Use Teach a task in the browser pane to record and review steps.');
                       }}
                     >
                       <Icon name="globe" size="var(--size-14px)" />
@@ -1061,12 +1070,13 @@ export default function Conversation(props: {
                     </button>
                     <button
                       type="button"
-                      onClick={() =>
-                        notify('Coming soon · Voice conversation requires the native runtime.')
-                      }
+                      onClick={() => {
+                        setVoiceOpen(true);
+                        setAddMenu(false);
+                      }}
                     >
                       <Icon name="mic" size="var(--size-14px)" />
-                      Voice · Coming soon
+                      Browser voice conversation
                     </button>
                   </div>
                 </Show>
@@ -1099,7 +1109,7 @@ export default function Conversation(props: {
                     onClick={(e) => {
                       if (!draft().trim()) {
                         e.preventDefault();
-                        dictate();
+                        setVoiceOpen(true);
                       }
                     }}
                     disabled={sending()}

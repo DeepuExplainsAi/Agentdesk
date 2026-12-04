@@ -6,6 +6,13 @@ import type { Store } from './db';
 export class Secrets {
   private key: Buffer;
   constructor(readonly store: Store) {
+    const desktopKey = process.env.AGENTDESK_DESKTOP_KEY;
+    delete process.env.AGENTDESK_DESKTOP_KEY;
+    if (desktopKey) {
+      if (!/^[a-f0-9]{64}$/.test(desktopKey)) throw new Error('Invalid desktop key');
+      this.key = Buffer.from(desktopKey, 'hex');
+      return;
+    }
     const path = safePath(store.dir, 'secret-storage.key');
     if (!existsSync(path))
       writeFileSync(path, Buffer.concat([Buffer.from('adk1'), randomBytes(32)]), {

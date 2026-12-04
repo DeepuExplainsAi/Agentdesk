@@ -150,6 +150,10 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
     const oauth = state.id === 'mcp-signin-flow' ? await oauthFixture() : undefined;
     const host = await auditServer('click-' + state.id, {
       AGENTDESK_ALLOW_LOCAL_MAIL: '1',
+      AGENTDESK_TERMINAL: '1',
+      AGENTDESK_TERMINAL_ALLOWLIST: JSON.stringify([
+        { command: process.execPath, args: ['--version'] },
+      ]),
       AGENTDESK_ALLOW_LOCAL_PROVIDERS: '1',
     });
     const context = await browser.newContext({
@@ -237,7 +241,7 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
           .locator('.onboarding,.creating-agent,.conversation,.page-content')
           .first()
           .waitFor();
-        await state.open({ page, base: host.base, ...data, mail, oauth });
+        await state.open({ page, base: host.base, dataDir: host.dir, ...data, mail, oauth });
         await page.mouse.move(3, 3);
         await page.waitForTimeout(80);
         return page;

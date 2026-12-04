@@ -1,4 +1,6 @@
 export type Agent = {
+  compactReplies?: boolean;
+  replyFormat?: 'text' | 'json';
   id: string;
   name: string;
   title: string;
@@ -89,6 +91,7 @@ export type Routine = {
   createdAt: number;
 };
 export type Memory = {
+  relevant?: boolean;
   id: string;
   agentId: string;
   text: string;

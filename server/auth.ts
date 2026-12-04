@@ -24,7 +24,14 @@ export type Identity = Pick<User, 'id' | 'email' | 'role' | 'agentIds'> & {
   csrf?: string;
   local?: boolean;
 };
-type Session = { id: string; userId: string; csrf: string; expiresAt: number };
+type Session = {
+  device?: string;
+  createdAt?: number;
+  id: string;
+  userId: string;
+  csrf: string;
+  expiresAt: number;
+};
 const credentials = z.object({
   email: z
     .email()
@@ -118,6 +125,8 @@ export class Auth {
       session: Session = {
         id: hash(token),
         userId: user.id,
+        device: (req.get('user-agent') || 'Host client').slice(0, 160),
+        createdAt: Date.now(),
         csrf: random(),
         expiresAt: Date.now() + 43200000,
       };
@@ -280,6 +289,40 @@ export class Auth {
       return;
     }
     if (!actor) throw new AccessError('Sign in required');
+    if (action === 'sessions') {
+      res.json({
+        sessions: this.store.db
+          .prepare('SELECT data FROM auth_sessions')
+          .all()
+          .map((r) => JSON.parse(r.data as string))
+          .filter((r) => r.userId === actor.id)
+          .map((r) => ({
+            id: r.id,
+            expiresAt: r.expiresAt,
+            current: r.id === actor.sessionId,
+            device: r.device || 'Browser session',
+            createdAt: r.createdAt,
+          })),
+      });
+      return;
+    }
+    if (action === 'revoke-session') {
+      const input = z.object({ id: z.string().max(200) }).parse(req.body);
+      const row = this.store.db.prepare('SELECT data FROM auth_sessions WHERE id=?').get(input.id);
+      if (!row || JSON.parse(row.data as string).userId !== actor.id)
+        throw new AccessError('Session not found');
+      this.store.db.prepare('DELETE FROM auth_sessions WHERE id=?').run(input.id);
+      this.audit(actor, 'auth.revoke-session');
+      res.json({ ok: true });
+      return;
+    }
+    if (action === 'logout-everywhere') {
+      this.revoke(actor.id);
+      this.audit(actor, 'auth.logout-everywhere');
+      res.clearCookie('agentdesk_session', { path: '/api', sameSite: 'strict' });
+      res.json({ ok: true });
+      return;
+    }
     if (action === 'logout') {
       if (actor.sessionId)
         this.store.db.prepare('DELETE FROM auth_sessions WHERE id=?').run(actor.sessionId);
@@ -417,6 +460,43 @@ export class Auth {
       actor.role !== 'owner'
     )
       throw new AccessError('Owner role required');
+    if (
+      (['agent.clearHistory', 'browser.profile'].includes(command) ||
+        command.startsWith('terminal.') ||
+        command.startsWith('site.') ||
+        command.startsWith('storage.') ||
+        ['connection.save', 'connection.delete', 'connection.list'].includes(command)) &&
+      actor.role !== 'owner'
+    )
+      throw new AccessError('Owner role required');
+    if (command === 'user.preferences' || command === 'help.read') return;
+    if (command === 'library.list') {
+      if (
+        input.agentId &&
+        !['owner', 'admin'].includes(actor.role) &&
+        !actor.agentIds.includes(input.agentId)
+      )
+        throw new AccessError('Agent access denied');
+      return;
+    }
+    if (command === 'library.folder' && actor.role !== 'read-only') {
+      this.conversation(actor, this.core.getMessage(input.messageId).conversationId);
+      return;
+    }
+    if (
+      ['table.list', 'table.rows', 'table.csv', 'connection.invoke'].includes(command) &&
+      (actor.role !== 'read-only' ||
+        command === 'table.list' ||
+        (command === 'table.csv' && input.csv === undefined))
+    ) {
+      if (
+        input.agentId &&
+        !['owner', 'admin'].includes(actor.role) &&
+        !actor.agentIds.includes(input.agentId)
+      )
+        throw new AccessError('Agent access denied');
+      return;
+    }
     if (command.startsWith('mcp.') && actor.role !== 'owner')
       throw new AccessError('Only the owner can configure or approve host MCP processes');
     if (['owner', 'admin'].includes(actor.role)) return;

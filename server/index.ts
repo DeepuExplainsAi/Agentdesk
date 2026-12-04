@@ -1,3 +1,6 @@
+import { registerWebFeatures } from './web-features';
+import { registerUserState } from './user-state';
+import { actors } from './request-context';
 import { stopProcesses } from './safe-mode';
 import { z } from 'zod';
 import { commandSchemas } from '../shared/contracts';
@@ -51,7 +54,7 @@ runtime.onComplete = (d, text) => {
 };
 const routines = new Routines(core);
 registerKnowledge(core, secrets);
-const browser = new BrowserService(core);
+const browser = new BrowserService(core, secrets);
 const workflows = new Workflows(core, runtime);
 registerSettings(core);
 registerSkillBundles(core);
@@ -59,6 +62,8 @@ registerBackup(core);
 registerOrganization(core);
 registerMcp(core, secrets);
 registerMcpOAuth(core, secrets);
+const webFeatures = registerWebFeatures(core, secrets);
+registerUserState(core);
 const workflowTriggers = new WorkflowTriggers(core);
 const app = express();
 const token = randomBytes(32).toString('hex');
@@ -100,6 +105,23 @@ app.post('/hooks/:id', express.json({ limit: '16kb' }), async (req, res) => {
     });
   } catch (e) {
     res.status(403).json({ error: publicMessage(e) });
+  }
+});
+app.get('/published/:token/*path', (req, res) => {
+  try {
+    const path = Array.isArray(req.params.path)
+      ? req.params.path.join('/')
+      : String(req.params.path || 'index.html');
+    const file = webFeatures.site(String(req.params.token), path);
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; sandbox; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    );
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    res.type(file.type).send(file.content);
+  } catch {
+    res.status(404).type('text/plain').send('Site unavailable');
   }
 });
 app.get('/healthz', (_req, res) => res.json({ ok: true }));
@@ -159,6 +181,19 @@ app.get('/api/schema', (_req, res) =>
     ),
   ),
 );
+app.get('/api/files/:messageId/:index', (req, res) => {
+  try {
+    const actor = res.locals.identity as Identity;
+    const m = auth.snapshot(actor).messages.find((m) => m.id === req.params.messageId);
+    const f = m?.attachments?.[Number(req.params.index)];
+    if (!f || m?.deletedAt) throw new Error();
+    const match = /^data:[^;]*;base64,(.*)$/.exec(f.content);
+    if (!match) throw new Error();
+    res.type('application/octet-stream').attachment(f.name).send(Buffer.from(match[1], 'base64'));
+  } catch {
+    res.status(404).json({ error: 'File unavailable' });
+  }
+});
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
 app.get('/api/mcp/oauth/callback', async (req, res) => {
   try {
@@ -182,10 +217,12 @@ app.post('/api/command', async (req, res) => {
       res.json({ result: auth.snapshot(actor) });
       return;
     }
-    const out = await gateway.execute(
-      req.body?.command,
-      req.body?.input ?? {},
-      req.body?.requestId ? actor.id + '-' + req.body.requestId : undefined,
+    const out = await actors.run(actor, () =>
+      gateway.execute(
+        req.body?.command,
+        req.body?.input ?? {},
+        req.body?.requestId ? actor.id + '-' + req.body.requestId : undefined,
+      ),
     );
     auth.audit(res.locals.identity, req.body.command);
     res.json({ result: out ?? null });
@@ -241,8 +278,10 @@ app.use((err: any, _req: any, res: any, _next: any) => {
     .status(err.status || 500)
     .json({ error: err.status === 413 ? 'Request too large' : 'Request could not be processed' });
 });
-const server = app.listen(Number(process.env.PORT || 3001), '0.0.0.0', () =>
-  console.log(logRecord('ready')),
+const server = app.listen(
+  Number(process.env.PORT ?? 3001),
+  process.env.AGENTDESK_BIND_HOST || '0.0.0.0',
+  () => console.log(JSON.stringify({ event: 'ready', port: (server.address() as any)?.port })),
 );
 let closing = false;
 const shutdown = async () => {

@@ -184,11 +184,11 @@ export default function Team() {
                   icon: 'globe',
                   name: 'Your phone, your flow',
                   description:
-                    'This web app adapts to small screens. Native mobile clients, pairing QR, voice, and push are coming soon.',
+                    'This web app adapts to small screens. Native mobile clients, pairing QR and cross-device push need a relay; browser voice is available in chat.',
                 },
                 {
                   icon: 'market',
-                  name: 'A little help in Chrome',
+                  name: 'A little help in your browser',
                   description:
                     'A browser extension with shared tabs and quick conversations. Coming soon; no extension is installed.',
                 },
@@ -208,12 +208,7 @@ export default function Team() {
                 </span>
                 <h3>{c.name}</h3>
                 <p>{c.description}</p>
-                <button
-                  class="subtle small"
-                  onClick={() =>
-                    notify('Coming soon · ' + c.name + ' requires additional secure services.')
-                  }
-                >
+                <button class="subtle small" disabled title={c.description}>
                   Coming soon
                   <Icon name="arrow" size="var(--size-12px)" />
                 </button>
@@ -229,55 +224,9 @@ export default function Team() {
   );
 }
 function InvitePreview(props: { onClose: () => void }) {
-  const [email, setEmail] = createSignal('');
-  const [role, setRole] = createSignal('member');
-  const [message, setMessage] = createSignal('');
   return (
-    <Modal
-      title="Make a little room for someone."
-      description="Invitation preview · No email or invite link will be sent."
-      onClose={props.onClose}
-    >
-      <form
-        onSubmit={async (e) => {
-          e.preventDefault();
-          const r = await act('team.invite', { email: email(), role: role() });
-          if (r) setMessage(r.message);
-        }}
-      >
-        <Field label="Email address">
-          <input
-            required
-            type="email"
-            placeholder="teammate@example.com"
-            value={email()}
-            onInput={(e) => setEmail(e.currentTarget.value)}
-          />
-        </Field>
-        <Field label="Role">
-          <select value={role()} onChange={(e) => setRole(e.currentTarget.value)}>
-            <option value="member">Member</option>
-            <option value="admin">Admin</option>
-          </select>
-        </Field>
-        <div class="notice">
-          <Icon name="shield" size="var(--size-15px)" />
-          {message() ||
-            'Secure account sign-in, invitation delivery, and remote access are coming soon. The email is validated locally by the server but is not stored or sent.'}
-        </div>
-        <footer class="modal-footer">
-          <button type="button" class="subtle" onClick={props.onClose}>
-            Close
-          </button>
-          <button class="primary">
-            Preview invitation
-            <Icon name="arrow" size="var(--size-14px)" />
-          </button>
-        </footer>
-      </form>
+    <Modal title="Local invitations" onClose={props.onClose}>
+      <Ownership />
     </Modal>
   );
-}
-export function Experimental(props: { kind: 'Email' | 'CRM' }) {
-  return <IntegrationPreviews kind={props.kind} />;
 }

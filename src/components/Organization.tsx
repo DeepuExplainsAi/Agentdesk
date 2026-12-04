@@ -54,7 +54,7 @@ export function Organization(props: { onClose: () => void }) {
               {(row, index) => (
                 <div
                   class="settings-group"
-                  draggable
+                  draggable="true"
                   onDragStart={(e) =>
                     e.dataTransfer?.setData('text/plain', JSON.stringify({ kind, id: row.id }))
                   }

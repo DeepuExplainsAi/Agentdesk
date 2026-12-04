@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { Core } from '../server/core';
 import { Store } from '../server/db';
+import { Routines } from '../server/routines';
 import { BrowserService, validateBrowserUrl } from '../server/browser';
 it('refuses unsafe browser URL schemes and embedded credentials', () => {
   expect(validateBrowserUrl('example.com')).toBe('https://example.com/');
@@ -96,5 +97,74 @@ it('blocks page, subresource and WebSocket requests to private hosts before they
     c.store.close();
     rmSync(dir, { recursive: true, force: true });
     await new Promise<void>((resolve) => fixture.close(() => resolve()));
+  }
+}, 30000);
+
+it('records real typing/clicks, replays an edited local lesson and encrypts browser-state snapshots', async () => {
+  const { Secrets } = await import('../server/secrets');
+  const dir = mkdtempSync(join(tmpdir(), 'ad-teach-'));
+  const c = new Core(new Store(dir));
+  const secrets = new Secrets(c.store);
+  const routines = new Routines(c);
+  const browser = new BrowserService(c, secrets);
+  try {
+    const a = await c.execute('agent.create', { name: 'Teacher' });
+    const tab = await c.execute('browser.open', { agentId: a.id });
+    const page = await browser.page(tab.id);
+    await c.execute('browser.teach', { id: tab.id, recording: true });
+    const refs = await c.execute('browser.snapshot', { id: tab.id });
+    await c.execute('browser.action', {
+      id: tab.id,
+      kind: 'type',
+      ref: refs.find((r: any) => r.tag === 'input').ref,
+      text: 'round seven lesson',
+    });
+    await c.execute('browser.action', {
+      id: tab.id,
+      kind: 'click',
+      ref: refs.find((r: any) => r.tag === 'button').ref,
+    });
+    const recorded = await c.execute('browser.teach', { id: tab.id, recording: false });
+    expect(recorded.steps.map((s: any) => s.kind)).toEqual(['type', 'click']);
+    const lesson = await c.execute('browser.lesson', {
+      name: 'Fixture lesson',
+      agentId: a.id,
+      tabId: tab.id,
+      steps: recorded.steps,
+    });
+    expect((await c.execute('browser.replay', { id: lesson.id, tabId: tab.id })).steps).toBe(2);
+    expect(await page.locator('input').inputValue()).toBe('round seven lesson');
+    expect(
+      c.snapshot().routines.find((r) => (r as any).browserLessonId === lesson.id)?.enabled,
+    ).toBe(false);
+    await c.execute('browser.lesson', {
+      id: lesson.id,
+      name: 'Edited lesson',
+      agentId: a.id,
+      tabId: tab.id,
+      steps: [{ kind: 'click', selector: '#missing' }],
+    });
+    await expect(c.execute('browser.replay', { id: lesson.id, tabId: tab.id })).rejects.toThrow(
+      'target changed',
+    );
+    await page
+      .context()
+      .addCookies([
+        { name: 'fixture', value: 'not-plaintext-state', domain: 'example.test', path: '/' },
+      ]);
+    await c.execute('browser.profile', { agentId: a.id, action: 'save' });
+    expect(JSON.stringify(c.store.all('secrets'))).not.toContain('not-plaintext-state');
+    await c.execute('browser.profile', { agentId: a.id, action: 'restore' });
+    await expect((await browser.context(a.id)).cookies()).resolves.toContainEqual(
+      expect.objectContaining({ name: 'fixture', value: 'not-plaintext-state' }),
+    );
+    await c.execute('browser.profile', { agentId: a.id, action: 'delete' });
+    expect(await c.execute('browser.profile', { agentId: a.id, action: 'status' })).toEqual({
+      saved: false,
+    });
+  } finally {
+    await browser.close();
+    c.store.close();
+    rmSync(dir, { recursive: true, force: true });
   }
 }, 30000);

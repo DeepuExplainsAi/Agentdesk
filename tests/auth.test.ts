@@ -252,3 +252,19 @@ it('upgrades a previous version-one database transactionally and idempotently', 
   upgraded.close();
   core = new Core(new Store(dir));
 });
+
+it('lists only own device sessions, revokes one device and signs out every remaining device', async () => {
+  const s = await setup();
+  const login = await call('auth/login', { email: 'owner@example.test', password });
+  const deviceCookie = login.headers.get('set-cookie')!.split(';')[0];
+  const device = await login.json();
+  const list = await (await call('auth/sessions', {}, s.cookie, s.csrf)).json();
+  expect(list.sessions).toHaveLength(2);
+  expect(list.sessions.filter((r: any) => r.current)).toHaveLength(1);
+  expect(JSON.stringify(list)).not.toContain(s.csrf);
+  const other = list.sessions.find((r: any) => !r.current);
+  expect((await call('auth/revoke-session', { id: other.id }, s.cookie, s.csrf)).status).toBe(200);
+  expect((await (await call('session', undefined, deviceCookie)).json()).user).toBe(null);
+  expect((await call('auth/logout-everywhere', {}, s.cookie, s.csrf)).status).toBe(200);
+  expect((await (await call('session', undefined, s.cookie)).json()).user).toBe(null);
+});

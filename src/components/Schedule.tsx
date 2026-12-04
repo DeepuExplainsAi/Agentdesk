@@ -251,10 +251,12 @@ export default function Schedule() {
     </div>
   );
 }
-function RoutineForm(props: { routine?: Routine; onClose: () => void }) {
+export function RoutineForm(props: { routine?: Routine; agentId?: string; onClose: () => void }) {
   const r = props.routine;
   const [name, setName] = createSignal(r?.name || '');
-  const [agent, setAgent] = createSignal(r?.agentId || snapshot()?.agents[0]?.id || '');
+  const [agent, setAgent] = createSignal(
+    r?.agentId || props.agentId || snapshot()?.agents[0]?.id || '',
+  );
   const [prompt, setPrompt] = createSignal(r?.prompt || '');
   const [kind, setKind] = createSignal<Routine['kind']>(r?.kind || 'daily');
   const [time, setTime] = createSignal(r?.time || '09:00');

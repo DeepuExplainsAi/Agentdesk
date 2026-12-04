@@ -1,3 +1,4 @@
+import { FileLibrary } from './WebFeatures';
 import { McpSettings } from './Integrations';
 import { createSignal, createMemo, For, Show } from 'solid-js';
 import type { Memory, Skill, VaultItem } from '../../shared/types';
@@ -177,6 +178,7 @@ function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
   const [text, setText] = createSignal(m?.text || '');
   const [agent, setAgent] = createSignal(m?.agentId || snapshot()?.agents[0]?.id || '');
   const [always, setAlways] = createSignal(m?.always ?? true);
+  const [relevant, setRelevant] = createSignal(m?.relevant !== false);
   return (
     <Modal
       title={m ? 'Edit memory' : 'Something worth remembering'}
@@ -192,6 +194,7 @@ function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
               agentId: agent(),
               text: text(),
               always: always(),
+              relevant: relevant(),
             })
           )
             props.onClose();
@@ -207,6 +210,14 @@ function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
             onInput={(e) => setText(e.currentTarget.value)}
           />
         </Field>
+        <label>
+          <input
+            type="checkbox"
+            checked={relevant()}
+            onChange={(e) => setRelevant(e.currentTarget.checked)}
+          />
+          Automatic relevance retrieval
+        </label>
         <Field label="For this teammate">
           <select disabled={!!m} value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
@@ -221,8 +232,7 @@ function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
         </div>
         <Show when={!always()}>
           <div class="notice">
-            Saved for reference. Automatic relevance retrieval is coming soon; this memory is not
-            sent automatically.
+            Saved for reference. Relevant memories are retrieved automatically when enabled.
           </div>
         </Show>
         <footer class="modal-footer">
@@ -239,6 +249,9 @@ export function Library() {
   const [editor, setEditor] = createSignal<Skill | null | undefined>();
   const [tab, setTab] = createSignal('Files');
   const [query, setQuery] = createSignal('');
+  const [libraryAgent, setLibraryAgent] = createSignal('');
+  const [recent, setRecent] = createSignal(false);
+  const [folderFilter, setFolderFilter] = createSignal('');
   const skills = () =>
     snapshot()?.skills.filter((s) =>
       `${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()),
@@ -260,18 +273,20 @@ export function Library() {
           All files
         </button>
         <button
+          aria-pressed={recent()}
           onClick={() => {
             setTab('Files');
-            notify('Coming soon · Recent file filtering.');
+            setRecent(!recent());
           }}
         >
           <Icon name="clock" size="var(--size-14px)" />
           Recent
         </button>
         <button
+          aria-pressed={!!folderFilter()}
           onClick={() => {
             setTab('Files');
-            notify('Coming soon · File-folder filters.');
+            setFolderFilter(folderFilter() ? '' : '__unfiled__');
           }}
         >
           <Icon name="folder" size="var(--size-14px)" />
@@ -291,9 +306,10 @@ export function Library() {
           {(a) => (
             <button
               title={a.name}
+              aria-pressed={libraryAgent() === a.id}
               onClick={() => {
                 setTab('Files');
-                notify('Coming soon · Per-agent library view.');
+                setLibraryAgent(a.id);
               }}
             >
               <Avatar hue={a.hue} shape={a.shape} size="var(--size-18px)" />
@@ -430,36 +446,11 @@ export function Library() {
           </Show>
         </Show>
         <Show when={tab() === 'Files'}>
-          <div class="record-list">
-            <For
-              each={snapshot()
-                ?.messages.flatMap((m) => m.attachments || [])
-                .filter((a) => a.name.toLowerCase().includes(query().toLowerCase()))}
-            >
-              {(a) => (
-                <div>
-                  <span class="list-icon">
-                    <Icon name="file" size="var(--size-18px)" />
-                  </span>
-                  <span class="record-title">
-                    <strong>{a.name}</strong>
-                    <small>{Math.ceil(a.size / 1024)} KB · Chat attachment</small>
-                  </span>
-                  <a class="subtle small" href={a.content} download={a.name}>
-                    Download
-                    <Icon name="download" size="var(--size-12px)" />
-                  </a>
-                </div>
-              )}
-            </For>
-          </div>
-          <Show when={!snapshot()?.messages.some((m) => m.attachments?.length)}>
-            <Empty
-              icon="folder"
-              title="No files yet"
-              description="Files you attach and files agents make show here."
-            />
-          </Show>
+          <FileLibrary
+            agentId={libraryAgent() || undefined}
+            recent={recent()}
+            folder={folderFilter()}
+          />
         </Show>
         <Show when={tab() === 'MCP servers'}>
           <McpSettings />

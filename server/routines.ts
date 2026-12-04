@@ -46,6 +46,8 @@ export function nextOccurrence(
 export class Routines {
   timer: ReturnType<typeof setInterval>;
   constructor(readonly core: Core) {
+    for (const row of core.store.all<any>('lessonRuns'))
+      if (row.status === 'running') core.store.put('lessonRuns', { ...row, status: 'interrupted' });
     core.handlers.set('routine.save', (input) => {
       core.require('agents', input.agentId);
       const old = input.id ? core.require<Routine>('routines', input.id) : undefined;
@@ -73,6 +75,7 @@ export class Routines {
     });
     core.handlers.set('routine.run', ({ id, requestId }) => {
       const r = core.require<Routine>('routines', id);
+      if ((r as any).browserLessonId) return this.replay(r);
       const d = core.enqueue({
         agentId: r.agentId,
         text: r.prompt,
@@ -86,11 +89,45 @@ export class Routines {
     this.timer = setInterval(() => this.tick(), 10000);
     this.timer.unref();
   }
+  async replay(r: Routine) {
+    const key = 'lesson-' + r.id;
+    if (this.core.store.get<any>('lessonRuns', key)?.status === 'running')
+      throw new PublicError('Lesson already running');
+    this.core.store.put('lessonRuns', { id: key, status: 'running', at: Date.now() });
+    let tab: any;
+    try {
+      const lesson = this.core.require<any>('browserLessons', (r as any).browserLessonId);
+      tab = await this.core.execute('browser.open', { agentId: r.agentId, url: lesson.url });
+      const result = await this.core.execute('browser.replay', { id: lesson.id, tabId: tab.id });
+      return this.core.store.put('lessonRuns', {
+        id: key,
+        status: 'complete',
+        result,
+        at: Date.now(),
+      });
+    } catch (e) {
+      this.core.store.put('lessonRuns', { id: key, status: 'error', at: Date.now() });
+      throw e;
+    } finally {
+      if (tab) await this.core.execute('browser.close', { id: tab.id });
+      this.core.changed();
+    }
+  }
   tick(now = Date.now()) {
     for (const candidate of this.core.store.all<Routine>('routines')) {
       if (!candidate.enabled || candidate.nextRun > now) continue;
       const r = this.core.store.get<Routine>('routines', candidate.id);
       if (!r?.enabled) continue;
+      if ((r as any).browserLessonId) {
+        this.core.store.put('routines', {
+          ...r,
+          enabled: r.kind !== 'once',
+          nextRun: r.kind === 'once' ? r.nextRun : nextOccurrence(r, now),
+          lastRun: now,
+        });
+        void this.replay(r).catch(() => {});
+        continue;
+      }
       try {
         this.core.store.transaction(() => {
           this.core.store.put('routines', {

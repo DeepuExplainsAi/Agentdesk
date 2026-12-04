@@ -1,3 +1,12 @@
+import { browserTone } from '../browser-sound';
+import {
+  StorageManager,
+  Sites,
+  UserControls,
+  Sessions,
+  BrowserProfiles,
+  DesktopControls,
+} from './WebFeatures';
 import LocalPreferences from './LocalPreferences';
 import { AccountSettings, Ownership } from './Account';
 import LocalSettingsPreview, { hasLocalPreview } from './LocalSettingsPreview';
@@ -22,7 +31,7 @@ const sections: { name: string; icon: IconName; group: string }[] = [
   { name: 'Keyboard', icon: 'command', group: 'Preferences' },
   { name: 'Profile', icon: 'users', group: 'Account' },
   { name: 'Billing', icon: 'shield', group: 'Account' },
-  { name: 'Invite friends', icon: 'link', group: 'Account' },
+  { name: 'Invitations', icon: 'link', group: 'Account' },
   { name: 'Mobile Connect', icon: 'monitor', group: 'Account' },
   { name: 'App behavior', icon: 'monitor', group: 'This computer' },
   { name: 'Dynamic Island', icon: 'circle', group: 'This computer' },
@@ -61,7 +70,10 @@ export default function Settings(props: {
   const [query, setQuery] = createSignal('');
   const settings = () => snapshot()?.settings;
   const save = (value: Record<string, unknown>) => void act('settings.update', value);
-  const soon = () => notify('Coming soon · This feature requires the native or account service.');
+  const soon = () =>
+    notify(
+      'Unavailable: this installation has no reviewed native/account service for this action.',
+    );
   const row = (label: string, description: string, key: string) => (
     <div class="setting-row">
       <span>
@@ -84,6 +96,8 @@ export default function Settings(props: {
     const sample = new SpeechSynthesisUtterance(
       'Hello. This is how your replies will sound. A little clarity, and a little more possibility.',
     );
+    sample.voice =
+      speechSynthesis.getVoices().find((v) => v.voiceURI === settings()?.speechVoice) || null;
     sample.rate = Number(settings()?.speechSpeed || 1);
     speechSynthesis.speak(sample);
   }
@@ -213,6 +227,15 @@ export default function Settings(props: {
               <Match when={local() && ['Personality', 'Agent defaults'].includes(tab())}>
                 <LocalPreferences name={tab()} />
               </Match>
+              <Match when={local() && tab() === 'Browser profiles'}>
+                <BrowserProfiles />
+              </Match>
+              <Match when={local() && tab() === 'Sites'}>
+                <Sites />
+              </Match>
+              <Match when={tab() === 'Keyboard'}>
+                <UserControls section="shortcuts" />
+              </Match>
               <Match when={local() && ['Import', 'Transfer', 'Storage'].includes(tab())}>
                 <div class="notice">
                   Use a fresh data directory on the destination and create its owner first. Export
@@ -220,14 +243,18 @@ export default function Settings(props: {
                   remains on this host; no cloud transfer is performed.
                 </div>
                 <WorkspaceData />
+                <Show when={tab() === 'Storage'}>
+                  <StorageManager />
+                </Show>
               </Match>
               <Match when={local() && hasLocalPreview(tab())}>
                 <LocalSettingsPreview name={tab()} />
               </Match>
-              <Match when={!local() && tab() !== 'Invite friends' && hasNativeLayout(tab())}>
+              <Match when={!local() && tab() !== 'Invitations' && hasNativeLayout(tab())}>
                 <NativeSettings name={tab()} />
               </Match>
               <Match when={tab() === 'General' && !local()}>
+                <DesktopControls />
                 <h3 class="settings-section-label">Conversations</h3>
                 <div class="settings-group">
                   <div class="setting-row">
@@ -277,7 +304,11 @@ export default function Settings(props: {
                         Links in chats open in your browser. Native link handling is coming soon.
                       </small>
                     </span>
-                    <button class="subtle small" onClick={soon}>
+                    <button
+                      class="subtle small"
+                      disabled
+                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
+                    >
                       Default browser
                     </button>
                   </div>{' '}
@@ -327,10 +358,15 @@ export default function Settings(props: {
                     <span>
                       <strong>Signal server</strong>
                       <small>
-                        Members connect through a Signal server. Remote connections are Coming soon.
+                        Remote members need a separately deployed authenticated relay. No relay or
+                        secure pairing protocol is configured.
                       </small>
                     </span>
-                    <button class="subtle small" onClick={soon}>
+                    <button
+                      class="subtle small"
+                      disabled
+                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
+                    >
                       Automatic
                     </button>
                   </div>
@@ -358,7 +394,11 @@ export default function Settings(props: {
                         rotation are not enabled.
                       </small>
                     </span>
-                    <button class="subtle small" onClick={soon}>
+                    <button
+                      class="subtle small"
+                      disabled
+                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
+                    >
                       Change key
                     </button>
                   </div>
@@ -388,7 +428,11 @@ export default function Settings(props: {
                       <strong>Logo color</strong>
                       <small>Coming soon · Native dock and taskbar branding.</small>
                     </span>
-                    <button class="subtle small" onClick={soon}>
+                    <button
+                      class="subtle small"
+                      disabled
+                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
+                    >
                       Original purple
                     </button>
                   </div>
@@ -441,7 +485,11 @@ export default function Settings(props: {
                       <strong>Chat background</strong>
                       <small>Coming soon · Background and backdrop controls.</small>
                     </span>
-                    <button class="subtle small" onClick={soon}>
+                    <button
+                      class="subtle small"
+                      disabled
+                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
+                    >
                       Default
                     </button>
                   </div>
@@ -450,7 +498,11 @@ export default function Settings(props: {
                       <strong>Backdrop</strong>
                       <small>Add a picture, GIF or video behind the chat.</small>
                     </span>
-                    <button class="subtle small" onClick={soon}>
+                    <button
+                      class="subtle small"
+                      disabled
+                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
+                    >
                       Upload · Coming soon
                     </button>
                   </div>
@@ -469,7 +521,11 @@ export default function Settings(props: {
                       <strong>Interface size</strong>
                       <small>Coming soon · Use your browser zoom for now.</small>
                     </span>
-                    <button class="subtle small" onClick={soon}>
+                    <button
+                      class="subtle small"
+                      disabled
+                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
+                    >
                       100%
                     </button>
                   </div>
@@ -483,6 +539,7 @@ export default function Settings(props: {
                 </div>
               </Match>
               <Match when={tab() === 'Notifications'}>
+                <UserControls section="notifications" />
                 <h3 class="settings-section-label">What you hear about</h3>
                 <div class="settings-group">
                   <div class="setting-row">
@@ -564,22 +621,28 @@ export default function Settings(props: {
                       Send test
                     </button>
                   </div>
-                  <For each={['Play a sound when a task finishes', 'Action sounds']}>
-                    {(label) => (
-                      <div class="setting-row">
-                        <span>
-                          <strong>{label}</strong>
-                          <small>Coming soon · Native notification sounds.</small>
-                        </span>
-                        <select disabled aria-label={label}>
-                          <option>Unavailable</option>
-                        </select>
-                      </div>
-                    )}
-                  </For>
+                  {row(
+                    'Browser task sound',
+                    'Short local tone when a task finishes; tab must be open and audio unlocked by a gesture.',
+                    'browserSound',
+                  )}
+                  {row(
+                    'Browser action sound',
+                    'Short local tone for clicked buttons; may be muted by browser autoplay policy.',
+                    'actionSound',
+                  )}
+                  <button
+                    onClick={() => {
+                      browserTone();
+                      notify('Requested local browser tone; autoplay policy may keep it silent.');
+                    }}
+                  >
+                    Test browser sound
+                  </button>
                   <div class="notice">
-                    Browser notifications require permission and an open AgentDesk tab. Native push
-                    and cross-device delivery are coming soon.
+                    Browser notifications require permission and an open tab. The desktop shell
+                    supports local native notifications; cross-device push needs an unconfigured
+                    relay.
                   </div>
                 </div>
               </Match>
@@ -591,7 +654,11 @@ export default function Settings(props: {
                       <strong>Model</strong>
                       <small>Finds the spoken language itself.</small>
                     </span>
-                    <button class="subtle small" onClick={soon}>
+                    <button
+                      class="subtle small"
+                      disabled
+                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
+                    >
                       Download · Coming soon
                     </button>
                   </div>
@@ -600,7 +667,11 @@ export default function Settings(props: {
                       <strong>Language</strong>
                       <small>Set a language in a supported native model.</small>
                     </span>
-                    <button class="subtle small" onClick={soon}>
+                    <button
+                      class="subtle small"
+                      disabled
+                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
+                    >
                       Automatic
                     </button>
                   </div>
@@ -609,7 +680,11 @@ export default function Settings(props: {
                       <strong>Pause before sending</strong>
                       <small>Time after you stop speaking before a voice reply is sent.</small>
                     </span>
-                    <button class="subtle small" onClick={soon}>
+                    <button
+                      class="subtle small"
+                      disabled
+                      title="Unavailable: no reviewed native service, artifact or style catalog is configured"
+                    >
                       1.5 s
                     </button>
                   </div>
@@ -635,10 +710,17 @@ export default function Settings(props: {
                   <div class="setting-row">
                     <span>
                       <strong>Voice</strong>
-                      <small>Voice selection is coming soon; the system default is used.</small>
+                      <small>Choose an available browser/system voice.</small>
                     </span>
-                    <select disabled aria-label="Spoken replies voice">
-                      <option>System default</option>
+                    <select
+                      aria-label="Spoken replies voice"
+                      value={String(settings()?.speechVoice || '')}
+                      onChange={(e) => save({ speechVoice: e.currentTarget.value })}
+                    >
+                      <option value="">System default</option>
+                      <For each={window.speechSynthesis?.getVoices() || []}>
+                        {(v) => <option value={v.voiceURI}>{v.name}</option>}
+                      </For>
                     </select>
                   </div>
                   <div class="setting-row">
@@ -674,14 +756,18 @@ export default function Settings(props: {
                   <div class="notice">
                     <Icon name="circle" size="var(--size-14px)" />
                     Some system voices use online services. Browser speech isn’t guaranteed offline.
-                    Live voice and voice profiles are coming soon.
+                    Browser conversation mode is available from the chat composer. Provider-native
+                    audio streaming has no reviewed transport.
                   </div>
                 </div>
                 <h3 class="settings-section-label space">Voice conversation</h3>
                 <div class="setting-row">
                   <span>
                     <strong>Push to talk key</strong>
-                    <small>Coming soon · Continuous voice conversations are unavailable.</small>
+                    <small>
+                      Push to talk is available inside the browser voice dialog; no global
+                      microphone capture.
+                    </small>
                   </span>
                   <button class="subtle small" disabled>
                     Not assigned
@@ -691,64 +777,16 @@ export default function Settings(props: {
                 <div class="setting-row">
                   <span>
                     <strong>Provider live voice</strong>
-                    <small>Coming soon · No live voice session is connected.</small>
+                    <small>
+                      Unavailable: provider-native realtime audio transport is not configured.
+                    </small>
                   </span>
                   <Toggle label="Provider live voice" value={false} disabled onChange={() => {}} />
                 </div>
               </Match>
-              <Match when={tab() === 'Keyboard'}>
-                <h3 class="settings-section-label">Shortcuts</h3>
-                <div class="settings-group">
-                  <For
-                    each={[
-                      ['New thread', 'Ctrl / ⌘ + Shift + O'],
-                      ['Search in chat', 'Ctrl / ⌘ + F'],
-                      ['Focus the message box', 'Shift + Escape'],
-                      ['Show or hide the sidebar', 'Ctrl / ⌘ + B'],
-                      ['New agent', 'Ctrl / ⌘ + Shift + A'],
-                      ['Search chats', 'Ctrl / ⌘ + K'],
-                      ['Open settings', 'Ctrl / ⌘ + ,'],
-                      ['Cancel dialog / menu', 'Escape'],
-                      ['Send message', 'Enter (configurable)'],
-                      ['New line in message', 'Shift + Enter'],
-                    ]}
-                  >
-                    {([label, key]) => (
-                      <div class="setting-row">
-                        <span>
-                          <strong>{label}</strong>
-                        </span>
-                        <kbd>{key}</kbd>
-                      </div>
-                    )}
-                  </For>
-                  <div class="notice">
-                    Workflow canvas: Ctrl/⌘ Z to undo, Ctrl/⌘ Shift Z to redo, Delete to remove a
-                    selected node. Shortcut recording is coming soon.
-                  </div>
-                  <h3 class="settings-section-label space">Navigation · Coming soon</h3>
-                  <For
-                    each={[
-                      'Previous thread',
-                      'Next thread',
-                      'Go back',
-                      'Go forward',
-                      'Show keyboard shortcuts',
-                    ]}
-                  >
-                    {(label) => (
-                      <div class="setting-row">
-                        <span>
-                          <strong>{label}</strong>
-                        </span>
-                        <kbd>Not assigned</kbd>
-                      </div>
-                    )}
-                  </For>
-                </div>
-              </Match>
               <Match when={tab() === 'Profile'}>
                 <AccountSettings />
+                <Sessions />
                 <div class="profile-settings">
                   <span class="profile-bubble">{settings()?.profileName.slice(0, 1)}</span>
                   <div>
@@ -779,11 +817,11 @@ export default function Settings(props: {
                 </Field>
                 <div class="notice">
                   <Icon name="shield" size="var(--size-16px)" />
-                  This is a local profile, not a cloud account. Sign-in, account sessions, and
-                  cross-device sync are coming soon.
+                  This is a local profile, not a cloud account. Local password sign-in and session
+                  revocation are available above. Cross-device sync has no relay service.
                 </div>
               </Match>
-              <Match when={tab() === 'Invite friends' && !local()}>
+              <Match when={tab() === 'Invitations' && !local()}>
                 <InviteFriendsPreview />
               </Match>
               <Match when={tab() === 'Billing'}>

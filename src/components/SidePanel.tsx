@@ -1,3 +1,15 @@
+import { RunnerManager, AgentDepth } from './Depth';
+import { RoutineForm } from './Schedule';
+import { Usage } from './Usage';
+import {
+  Terminal,
+  Tables,
+  BrowserProfiles,
+  ClearHistory,
+  Connections,
+  FileLibrary,
+} from './WebFeatures';
+import { TeachControls } from './WebVoice';
 import { createSignal, createEffect, on, onCleanup, For, Show } from 'solid-js';
 import { snapshot, act, command, notify } from '../api';
 import type { Agent } from '../../shared/types';
@@ -13,6 +25,7 @@ export default function SidePanel(props: {
   onEdit: () => void;
   onThread: (id: string) => void;
 }) {
+  const [newRoutine, setNewRoutine] = createSignal(false);
   const [expanded, setExpanded] = createSignal(false);
   return (
     <aside
@@ -68,24 +81,7 @@ export default function SidePanel(props: {
         </div>
       </Show>
       <Show when={props.tab === 'Terminal'}>
-        <div class="terminal-preview">
-          <header>
-            <strong>Terminal</strong>
-            <button disabled aria-label="New terminal">
-              <Icon name="plus" />
-            </button>
-            <button disabled aria-label="Expand terminal">
-              <Icon name="maximize" />
-            </button>
-            <button disabled aria-label="Split terminal">
-              <Icon name="panel" />
-            </button>
-          </header>
-          <div>
-            <span>$</span>
-            <small>Coming soon · Host shell execution is disabled.</small>
-          </div>
-        </div>
+        <Terminal />
       </Show>
       <Show when={props.tab === 'Browser'}>
         <BrowserPane agent={props.agent} />
@@ -154,44 +150,47 @@ export default function SidePanel(props: {
         <Memories />
       </Show>
       <Show when={props.tab === 'Folders'}>
-        <div class="panel-scroll folder-access-preview">
-          <h2>Folders</h2>
-          <div class="notice">
-            <Icon name="shield" />
-            Host-folder access is Coming soon. Conversation attachments do not grant filesystem
-            access.
-          </div>
-          <h3>Always included</h3>
-          <div class="preview-group">
-            <For each={['Workspace folder', 'Shared folder']}>
-              {(label) => (
-                <div class="preview-row">
-                  <Icon name="folder" />
-                  <span>
-                    <strong>{label}</strong>
-                    <small>Coming soon · No access granted</small>
-                  </span>
-                </div>
-              )}
-            </For>
-          </div>
-          <h3>Added</h3>
-          <button class="subtle full-width" disabled>
-            <Icon name="plus" />
-            Add folder… · Coming soon
-          </button>
-          <h3>Excluded</h3>
-          <button class="subtle full-width" disabled>
-            <Icon name="plus" />
-            Exclude folder… · Coming soon
+        <div class="panel-scroll">
+          <FileLibrary agentId={props.agent.id} />
+          <button
+            disabled
+            title="Arbitrary host directories may contain credentials. No reviewed filesystem grant boundary exists."
+          >
+            Grant host folder · Unavailable
           </button>
         </div>
+      </Show>
+      <Show when={props.tab === 'Backup models'}>
+        <div class="panel-scroll">
+          <RunnerManager />
+        </div>
+      </Show>
+      <Show when={props.tab === 'Apps'}>
+        <div class="panel-scroll">
+          <Connections />
+        </div>
+      </Show>
+      <Show when={props.tab === 'Usage'}>
+        <div class="panel-scroll">
+          <Usage agentId={props.agent.id} />
+        </div>
+      </Show>
+      <Show when={props.tab === 'Permissions'}>
+        <AgentDepth
+          agentId={props.agent.id}
+          conversationId={props.agent.id}
+          onClose={props.onClose}
+        />
       </Show>
       <Show when={props.tab === 'Routines'}>
         <div class="panel-scroll agent-routines-preview">
           <header>
             <h2>Routines</h2>
-            <IconButton icon="plus" label="Create routine in side panel · Coming soon" disabled />
+            <IconButton
+              icon="plus"
+              label="Create routine in side panel"
+              onClick={() => setNewRoutine(true)}
+            />
           </header>
           <Show
             when={snapshot()?.routines.some((r) => r.agentId === props.agent.id)}
@@ -212,7 +211,10 @@ export default function SidePanel(props: {
               )}
             </For>
           </Show>
-          <small>Manage routines on the Schedule page. Inline creation is Coming soon.</small>
+          <Show when={newRoutine()}>
+            <RoutineForm agentId={props.agent.id} onClose={() => setNewRoutine(false)} />
+          </Show>
+          <small>Enable and schedule reviewed routines on the Schedule page.</small>
         </div>
       </Show>
       <Show when={props.tab === 'Advanced'}>
@@ -222,10 +224,10 @@ export default function SidePanel(props: {
             <div class="preview-row">
               <span>
                 <strong>While working</strong>
-                <small>Native steering preferences · Coming soon</small>
+                <small>Use Queue or Steer next turn in the active composer.</small>
               </span>
-              <button class="subtle small" disabled>
-                App default
+              <button class="subtle small" onClick={props.onClose}>
+                Return to composer
               </button>
             </div>
             <div class="preview-row">
@@ -266,11 +268,9 @@ export default function SidePanel(props: {
             <div class="preview-row">
               <span>
                 <strong>Delete history</strong>
-                <small>Coming soon · Conversation history is not removed here.</small>
+                <small>Owner-confirmed tombstones preserve deletion history.</small>
               </span>
-              <button class="danger-button" disabled>
-                Delete
-              </button>
+              <ClearHistory agentId={props.agent.id} />
             </div>
           </div>
           <For
@@ -282,10 +282,6 @@ export default function SidePanel(props: {
               [
                 'Show the plan before long tasks',
                 'Coming soon · Autonomous planning is unavailable.',
-              ],
-              [
-                'Agent memory',
-                'Managed through Memories. Native automatic memory controls are Coming soon.',
               ],
             ]}
           >
@@ -301,27 +297,14 @@ export default function SidePanel(props: {
               </div>
             )}
           </For>
-          <div class="preview-group">
-            <div class="preview-row">
-              <span>
-                <strong>Browser profiles</strong>
-                <small>Coming soon · Persistent profile management.</small>
-              </span>
-              <button class="subtle" disabled>
-                Manage
-              </button>
-            </div>
-          </div>
+          <button onClick={() => props.onTab('Memories')}>Manage automatic memory relevance</button>
+          <BrowserProfiles agentId={props.agent.id} />
         </div>
       </Show>
       <Show when={props.tab === 'Tables'}>
-        <Modal title="Tables" onClose={props.onClose}>
-          <Empty
-            icon="library"
-            title="No tables connected"
-            description="Coming soon · Table storage and permissions are unavailable. No records are inferred."
-          />
-        </Modal>
+        <div class="panel-scroll">
+          <Tables agentId={props.agent.id} />
+        </div>
       </Show>
       <Show when={props.tab === 'Instructions'}>
         <div class="panel-scroll">
@@ -361,6 +344,10 @@ export default function SidePanel(props: {
             'Advanced',
             'Launcher',
             'Terminal',
+            'Apps',
+            'Permissions',
+            'Usage',
+            'Backup models',
           ].includes(props.tab)
         }
       >
@@ -633,14 +620,7 @@ function BrowserPane(props: { agent: Agent }) {
       <div class="browser-footer">
         <Icon name="shield" size="var(--size-11px)" />
         <span>Isolated Chromium · {busy() ? 'Updating…' : 'Snapshot view'}</span>
-        <button
-          onClick={() =>
-            notify('Coming soon · Recording and teach mode require the native runtime.')
-          }
-        >
-          Teach a task
-          <Icon name="circle" size="var(--size-10px)" />
-        </button>
+        <TeachControls tabId={tab()?.id} agentId={props.agent.id} onRun={view} />
       </div>
     </div>
   );

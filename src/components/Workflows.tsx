@@ -584,6 +584,18 @@ export default function Workflows() {
                     {(title, i) => (
                       <button
                         class="workflow-template-card"
+                        disabled={[
+                          'Answer new issues',
+                          'Price watch',
+                          'Post with a picture',
+                        ].includes(title)}
+                        title={
+                          ['Answer new issues', 'Price watch', 'Post with a picture'].includes(
+                            title,
+                          )
+                            ? 'Unavailable: template has no configured external tool and permission mapping'
+                            : undefined
+                        }
                         onClick={() =>
                           title === 'Blank canvas'
                             ? void create('Untitled workflow')

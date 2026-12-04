@@ -14,3 +14,6 @@ artifacts/click-audit/*.png
 artifacts/layout-audit-subset/
 
 artifacts/click-audit-subset/
+
+desktop-runtime/
+desktop-installers/
