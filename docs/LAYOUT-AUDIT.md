@@ -1,3 +1,11 @@
+# Round 8 — current layout and interaction evidence
+
+Source `d29633c`, reference `8aafe50`: **172states ×3sizes =516/516combinations, zero findings**. All unique captures exist; full report `artifacts/layout-audit/results.json`. Aggregate and E2E smoke each **138combinations/zero findings**. Full crawl **704distinct enabled/142disabled/zero failures**,41.8minutes, inside full **33/33E2E52.2minutes**. New registered surfaces: operations/backups, phone/extension/push, messaging, public adapters and language/appearance. Five new-surface axe reviews pass in final browser suite.
+
+Parallel diagnostic runs were stopped after memory-pressure setup/navigation timeouts; no failed state/assertion was removed. Real JSX whitespace regressions were restored at110sites; explicit notification permission avoids unsupported private-context push subscriptions; new catalog-boundary test prevents adapter/device label concatenation. Browser gates reran serially on final code. Fresh desktop settings/appearance/adapters/messaging and all five new narrow captures were sampled manually; geometry zero is not all-image manual review, full localization, pixel parity or accessibility certification. Older round numbers below are historical.
+
+---
+
 # Round 6 layout and interaction coverage
 
 The shared catalog now contains **150 states**. Round 5 totals below are historical. The Round 6 aggregate smoke gate has executed **81 combinations with zero findings**; the complete **450-combination** run has now passed with **zero findings**. The all-state click crawl has also passed: **150 states, 667 distinct enabled controls, 97 disabled controls, zero failures** (28.8 minutes inside the full suite). Current executed totals live in `QA.md` and `../PROGRESS.md`.

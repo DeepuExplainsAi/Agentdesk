@@ -1,0 +1,129 @@
+{
+  "reference": "8aafe50",
+  "sourceRevision": "d29633c87815cd7033eb0df5e9a3f3f70990dd99",
+  "check": {
+    "passed": true,
+    "tests": 143,
+    "testFiles": 29,
+    "smokeCombinations": 138,
+    "smokeFindings": 0
+  },
+  "e2e": {
+    "passed": 33,
+    "minutes": 52.2,
+    "skipped": 0,
+    "retried": 0
+  },
+  "click": {
+    "states": 172,
+    "distinctControls": 704,
+    "disabledControls": 142,
+    "failures": 0,
+    "minutes": 41.8
+  },
+  "layout": {
+    "screens": 516,
+    "findings": 0,
+    "registryStates": 172,
+    "viewports": ["1440x900", "1024x768", "390x844"],
+    "uniqueCombinations": 516,
+    "allCapturesPresent": true
+  },
+  "featureBrowserRecheck": {
+    "passed": 7,
+    "details": "all seven retained Round7/new Round8 feature journeys pass in final full E2E, including five new surface axe reviews and notification-denial regression"
+  },
+  "desktop": {
+    "build": "pass",
+    "staticTests": 4,
+    "run": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47371695505",
+    "result": "all three OS installers pass, unsigned artifacts, Linux Xvfb smoke",
+    "installedUserAcceptance": "unverified; GAPS"
+  },
+  "container": {
+    "run": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47371695478",
+    "result": "pass; actual build/start/health",
+    "local": "unrun; Docker absent"
+  },
+  "extension": {
+    "run": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47371696158",
+    "result": "pass; real headless unpacked service worker/side panel and ZIP"
+  },
+  "load": {
+    "conversations": 50,
+    "peak": 50,
+    "completed": 50,
+    "orderedChunksPerConversation": 30,
+    "milliseconds": 491,
+    "rssGrowthBytes": 13795328,
+    "rssBudgetBytes": 268435456
+  },
+  "performanceMs": {
+    "snapshot": 85,
+    "search": 1,
+    "snapshotBudget": 1000,
+    "searchBudget": 200
+  },
+  "comingSoonSourceLines": {
+    "beforeTsTsx": 53,
+    "afterTsTsx": 14,
+    "retainedCatalogMessages": 36,
+    "locales": 4,
+    "recursiveAfter": 158,
+    "note": "catalog relocation is not implementation of gaps"
+  },
+  "localization": {
+    "catalogKeysEach": 1177,
+    "differentFromEnglishIncludingWhitespaceVariants": {
+      "hi": 33,
+      "es": 33,
+      "de": 32
+    },
+    "status": "partial; static JSX lint does not certify all visible expressions"
+  },
+  "dependencyAudits": {
+    "all": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "production": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    }
+  },
+  "previousSourceVerification": {
+    "sourceRevision": "941f2576f49f7cf47086d0b360f85b6b92e8063e",
+    "e2e": {
+      "passed": 33,
+      "minutes": 47.5,
+      "skipped": 0,
+      "retried": 0
+    },
+    "click": {
+      "states": 172,
+      "distinctControls": 704,
+      "disabledControls": 142,
+      "failures": 0,
+      "minutes": 37.3
+    },
+    "note": "Full E2E pass before copy-only label-boundary and preview-description correction. Exact-source repeat pending."
+  },
+  "visualReview": {
+    "sampled": true,
+    "details": "fresh desktop phone/operations, appearance, public-adapters and messaging; all five new narrow surfaces; action boundaries checked. No pixel-parity/all-516-manual-inspection claim."
+  },
+  "gaps": "See GAPS.md: partial languages, native command/model/history limitations, credentialed messaging media/replay, active-tab agent tooling, signed installer/update integration and whole-host backup limits remain concrete unfinished work.",
+  "keys": {
+    "envIgnoredAndUntracked": true,
+    "liveAccountCalls": "none; fixtures only",
+    "credentialContentsPrintedOrCopied": false
+  }
+}
