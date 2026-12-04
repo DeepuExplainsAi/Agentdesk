@@ -1,8 +1,10 @@
 import { z } from 'zod';
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
+import { statSync } from 'node:fs';
 import type { Core } from './core';
 import { PublicError } from './public-error';
+import { validateGraph } from './workflows';
 import { commandSchemas as commands } from '../shared/contracts';
 import { safePath } from './safe-path';
 import { skillDocument } from './knowledge';
@@ -28,6 +30,11 @@ const collections = [
   'skills',
   'workflows',
   'folders',
+  'versions',
+  'runs',
+  'steering',
+  'installations',
+  'workflowTriggers',
 ] as const;
 const checksum = (data: unknown) => createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const messageSchema = z.object({
@@ -39,6 +46,7 @@ const messageSchema = z.object({
   status: z.enum(['complete', 'stopped', 'error', 'streaming']),
   createdAt: time,
   pinned: z.boolean(),
+  reaction: z.enum(['', 'like', 'heart', 'idea']).optional(),
   replyTo: id.optional(),
   deliveryId: id.optional(),
   provider: z.string().max(120).optional(),
@@ -71,7 +79,21 @@ const deliverySchema = z.object({
 export function workspaceBackup(core: Core) {
   const s = core.snapshot();
   const data: any = {};
-  for (const key of collections) data[key] = key === 'folders' ? core.store.all('folders') : s[key];
+  for (const key of collections)
+    data[key] = [
+      'folders',
+      'versions',
+      'runs',
+      'steering',
+      'installations',
+      'workflowTriggers',
+    ].includes(key)
+      ? core.store.all(key)
+      : (s as any)[key];
+  data.workflowTriggers = data.workflowTriggers.map(({ secretHash, ...row }: any) => ({
+    ...row,
+    enabled: false,
+  }));
   data.messages = s.messages;
   data.deliveries = s.deliveries;
   data.settings = s.settings;
@@ -121,22 +143,117 @@ export function restoreWorkspace(core: Core, raw: unknown) {
           .object({ id, name: z.string().min(1).max(80), order: z.number().finite() })
           .strict()
           .parse(raw);
+      const graphSchema = commands['workflow.create'].shape.graph.unwrap();
+      if (key === 'workflowTriggers')
+        return z
+          .object({
+            id,
+            workflowId: id,
+            kind: z.enum(['schedule', 'webhook']),
+            enabled: z.literal(false),
+            cron: z.string().max(200),
+            timezone: z.string().max(120),
+            nextRun: time.optional(),
+          })
+          .parse({ ...raw, enabled: false });
+      if (key === 'versions')
+        return z
+          .object({
+            id,
+            workflowId: id,
+            revision: z.number().int().min(0),
+            kind: z.string().max(80),
+            graph: graphSchema,
+            createdAt: time,
+          })
+          .parse(raw);
+      if (key === 'runs') {
+        const run = z
+          .object({
+            id,
+            workflowId: id,
+            graph: z.unknown().transform((value) => {
+              const parts = z
+                .object({
+                  nodes: z.array(z.unknown()).max(300),
+                  edges: z.array(z.unknown()).max(1000),
+                })
+                .parse(value);
+              const result: { nodes: any[]; edges: any[] } = { nodes: [], edges: [] };
+              for (let i = 0; i < Math.max(parts.nodes.length, parts.edges.length, 1); i += 100) {
+                const chunk = graphSchema.parse({
+                  nodes: parts.nodes.slice(i, i + 100),
+                  edges: parts.edges.slice(i, i + 100),
+                });
+                result.nodes.push(...chunk.nodes);
+                result.edges.push(...chunk.edges);
+              }
+              return result;
+            }),
+            status: z.enum(['running', 'approval', 'done', 'failed', 'stopped']),
+            steps: z
+              .array(
+                z.object({
+                  nodeId: id,
+                  status: z.enum(['running', 'done', 'approval', 'failed', 'skipped']),
+                  output: text,
+                  deliveryId: id.optional(),
+                  branch: z.enum(['yes', 'no']).optional(),
+                }),
+              )
+              .max(300),
+            createdAt: time,
+            error: text.optional(),
+            requestId: id.optional(),
+          })
+          .parse(raw);
+        return {
+          ...run,
+          status: ['running', 'approval'].includes(run.status) ? 'stopped' : run.status,
+        };
+      }
+      if (key === 'steering')
+        return z
+          .object({
+            id,
+            agentId: id,
+            conversationId: id,
+            text: z.string().max(4000),
+            createdAt: time,
+          })
+          .parse(raw);
+      if (key === 'installations')
+        return z.object({ id, agentId: id.optional(), skillId: id.optional() }).parse(raw);
       const schema = commands[collectionCommands[key]];
       const parsed: any = schema.parse(key === 'routines' ? { ...raw, startAt: raw.nextRun } : raw);
-      if (key === 'agents') return { ...parsed, ...meta, status: 'idle' };
+      if (key === 'agents')
+        return {
+          ...parsed,
+          ...meta,
+          status: 'idle',
+          order: z.number().finite().optional().parse(raw.order),
+        };
       if (key === 'channels' || key === 'threads')
-        return { ...parsed, ...meta, archived: !!raw.archived };
+        return {
+          ...parsed,
+          ...meta,
+          archived: !!raw.archived,
+          folder: z.string().max(120).optional().parse(raw.folder),
+          order: z.number().finite().optional().parse(raw.order),
+        };
       if (key === 'routines')
         return { ...parsed, ...meta, enabled: false, nextRun: time.parse(raw.nextRun) };
       if (key === 'skills')
         return { ...parsed, ...meta, revision: z.number().int().min(1).parse(raw.revision) };
-      if (key === 'workflows')
+      if (key === 'workflows') {
+        validateGraph(parsed.graph || { nodes: [], edges: [] });
         return {
           ...parsed,
           ...meta,
           revision: z.number().int().min(0).parse(raw.revision),
           paused: true,
         };
+      }
       return { ...parsed, ...meta };
     });
   }
@@ -154,6 +271,11 @@ export function restoreWorkspace(core: Core, raw: unknown) {
       status: ['running', 'queued', 'held'].includes(d.status) ? 'stopped' : d.status,
     }));
   clean.settings = commands['settings.update'].strip().parse(bundle.data.settings);
+  const clientIds = new Set<string>();
+  for (const d of clean.deliveries) {
+    if (clientIds.has(d.clientMessageId)) throw new PublicError('Duplicate delivery client id');
+    clientIds.add(d.clientMessageId);
+  }
   const agents = new Set(clean.agents.map((a: any) => a.id));
   const conversations = new Set(
     [...clean.agents, ...clean.channels, ...clean.threads].map((v: any) => v.id),
@@ -163,10 +285,19 @@ export function restoreWorkspace(core: Core, raw: unknown) {
     for (const row of clean[key]) {
       if (ids.has(row.id)) throw new PublicError('Duplicate backup record');
       ids.add(row.id);
+      if (row.workflowId && !clean.workflows.some((w: any) => w.id === row.workflowId))
+        throw new PublicError('Backup references missing workflow');
       if (row.agentId && !agents.has(row.agentId))
         throw new PublicError('Backup references missing agent');
       if (row.agentIds?.some((id: string) => !agents.has(id)))
         throw new PublicError('Backup references missing agent');
+    }
+  }
+  for (const rows of [clean.messages, clean.deliveries]) {
+    const ids = new Set();
+    for (const row of rows) {
+      if (ids.has(row.id)) throw new PublicError('Duplicate backup record');
+      ids.add(row.id);
     }
   }
   for (const m of [...clean.messages, ...clean.deliveries])
@@ -188,21 +319,47 @@ export function restoreWorkspace(core: Core, raw: unknown) {
     if (existsSync(file.path))
       throw new PublicError('Restore destination already has managed skill files');
   }
-  core.store.transaction(() => {
-    for (const key of collections) for (const row of clean[key]) core.store.put(key, row);
-    for (const m of clean.messages) core.message(m);
-    for (const d of clean.deliveries) core.delivery(d);
-    core.store.put('settings', { ...clean.settings, id: 'preferences' });
-  });
-  // Database restoration is atomic; filesystem materialization is recoverable, not crash atomic.
-  for (const file of files) {
-    mkdirSync(file.path.slice(0, file.path.lastIndexOf('/')), { recursive: true, mode: 0o700 });
-    writeFileSync(file.path, file.content, { mode: 0o600, flag: 'wx' });
+  // Files are created exclusively inside the SQLite transaction. Ordinary I/O/DB failure
+  // rolls back the database and removes only files created by this restore. A process/OS
+  // crash can leave orphan files: restore into a fresh directory after investigating.
+  const created: string[] = [];
+  try {
+    core.store.transaction(() => {
+      for (const file of files) {
+        mkdirSync(file.path.slice(0, file.path.lastIndexOf('/')), { recursive: true, mode: 0o700 });
+        writeFileSync(file.path, file.content, { mode: 0o600, flag: 'wx' });
+        created.push(file.path);
+      }
+      for (const key of collections) for (const row of clean[key]) core.store.put(key, row);
+      for (const m of clean.messages) core.message(m);
+      for (const d of clean.deliveries) core.delivery(d);
+      core.store.put('settings', { ...clean.settings, id: 'preferences' });
+    });
+  } catch (error) {
+    for (const path of created.reverse()) {
+      try {
+        unlinkSync(path);
+      } catch {
+        /* report restore failure; never delete pre-existing files */
+      }
+    }
+    throw error;
   }
   core.changed();
   return { ok: true, agents: clean.agents.length, messages: clean.messages.length };
 }
 export function registerBackup(core: Core) {
+  core.handlers.set('workspace.storage', () => ({
+    databaseBytes: ['agentdesk.db', 'agentdesk.db-wal', 'agentdesk.db-shm'].reduce(
+      (total, name) => {
+        const path = safePath(core.store.dir, name);
+        return total + (existsSync(path) ? statSync(path).size : 0);
+      },
+      0,
+    ),
+    agents: core.store.all('agents').length,
+    messages: Number(core.store.db.prepare('SELECT COUNT(*) AS n FROM messages').get()?.n || 0),
+  }));
   core.handlers.set('workspace.backup', () => workspaceBackup(core));
   core.handlers.set('workspace.restore', ({ backup }) => restoreWorkspace(core, backup));
 }

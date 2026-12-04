@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { fixtureLogin } from './auth';
 import type { Page, APIRequestContext } from 'playwright-core';
 export type AuditContext = {
@@ -428,4 +429,33 @@ add('team-invite-created', async (c) => {
   await nav(c.page, 'Team');
   await c.page.getByLabel('Invitation email', { exact: true }).fill('layout-invite@example.test');
   await button(c.page, 'Create invitation link');
+});
+
+add('folders-populated', async (c) => {
+  const folder = await c.api('folder.save', { name: 'Audit work' });
+  await c.api('item.move', { kind: 'agents', id: c.state.agents[0].id, folder: folder.id });
+  await c.page.reload();
+  await sidebar(c.page);
+  await button(c.page, 'New chat');
+  await button(c.page, 'New folder');
+});
+add('mcp-pending-approval', async (c) => {
+  const server = await c.api('mcp.save', {
+    name: 'Local audit fixture',
+    executable: process.execPath,
+    args: [resolve('tests/fixtures/mcp-server.mjs')],
+    enabled: true,
+  });
+  await c.api('mcp.request', {
+    id: server.id,
+    tool: 'echo',
+    args: { text: 'Explicit audit fixture' },
+  });
+  await nav(c.page, 'Library');
+  await button(c.page, 'MCP servers');
+});
+add('workflow-private-webhook', async (c) => {
+  await nav(c.page, 'Workflows');
+  await button(c.page, 'Triggers');
+  await button(c.page, 'Create or rotate webhook token');
 });

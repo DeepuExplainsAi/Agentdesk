@@ -1,3 +1,143 @@
+# Round 5 QA — 2026-12-03
+
+Current scope: `plans/round-5.md`, reference `61eae05`. Provider acceptance uses fixtures, not live sandbox calls. The user reported external OpenRouter success; the environment-managed native transport is retained. No real key was printed or moved into tracked files.
+
+## Current acceptance summary
+
+- Unit/integration: **89 tests / 20 files passed** in the latest complete unit run; added context/backup assertions subsequently passed in an 11-test focused rerun.
+- Round 5 browser feature fixture: **1/1 passed** (folders by keyboard, browser recognition/synthesis and indexed conversation search).
+- Dependency audits: **zero vulnerabilities**, all dependencies and production-only.
+- Full layout/click/E2E and aggregate `npm run check`: final reruns in progress; do not read historical Round 4 results below as current acceptance.
+- A concurrent diagnostic run lost its Chromium process during overlapping browser jobs. That run is not accepted; final browser jobs must run without overlapping the extra diagnostic browser.
+
+## A1 — authentication
+
+| Test                                           | Executed result / limitation                                                                                                                                                        |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/auth.test.ts`; `tests/e2e/auth.spec.ts` | Executed unit fixtures: setup once/no defaults, scrypt/hash-only storage, login/logout/password rotation, fixation/CSRF, persistent lockout. Executed owner browser journey passed. |
+
+## A2 — roles, grants, invitations and audit
+
+| Test                                                                        | Executed result / limitation                                                                                                                                                                                                                                                       |
+| --------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/auth.test.ts`; MCP integration fixture; registered team/local states | Executed deny-by-default owner/admin/member/read-only matrix, explicit grants/whole channels, filtered snapshots, invite expiry/single-use, revocation and audit persistence. MCP admin refusal is fixture-tested. SSE carries change-only notifications and re-resolves identity. |
+
+## A3 — HTTP boundaries
+
+| Test                                         | Executed result / limitation                                                                                                                                                                                                                                             |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| auth unit routes; HTTP-boundary browser test | Executed auth unit tests refuse protected command/events/health/team/logout/unknown routes. Session discovery and setup/login/accept are intentionally public. Browser unauthenticated expectation corrected to 401; final complete suite result recorded at completion. |
+
+## B1 — usage and cost
+
+| Test                          | Executed result / limitation                                                                                                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/model-context.test.ts` | Executed native-fetch SSE fixture reports 42 prompt / 7 completion tokens and USD 0.00123; saved on delivery. Missing usage remains unknown. No simulated paid credit balance or live call. |
+
+## B2 — steering
+
+| Test                          | Executed result / limitation                                                                                                                               |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/model-context.test.ts` | Executed mock turn then next-call steering: queued work remains separate, persisted steering consumed once; no claim of editing an in-flight HTTP request. |
+
+## B3 — attachments
+
+| Test                                       | Executed result / limitation                                                                                                                                                                                           |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| model-context and security-review fixtures | Executed real request-part checks for UTF-8 text and signature-checked images; malformed/type/byte mismatch/oversize/path rejection. Existing binary fixture updated to supported UTF-8 text, not weakened validation. |
+
+## B4 — memories
+
+| Test                          | Executed result / limitation                                                                                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/model-context.test.ts` | Executed relevant orchid/sunlight reference selection, unrelated DB-memory exclusion, Always-used preservation and shared server context in actual fixture request. |
+
+## B5 — skill ZIP
+
+| Test                               | Executed result / limitation                                                                                                               |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/round5-reliability.test.ts` | Executed ZIP export/import/hash/revision roundtrip, malicious traversal/size rejection and refusal after a real managed-file modification. |
+
+## B6 — channels
+
+| Test                               | Executed result / limitation                                                                                                                                                                 |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/round5-reliability.test.ts` | Executed @everyone creates two intended mock deliveries, idempotent replay, @Beta routing and actual provider-generated summary. No seeded successful model reply substitutes for execution. |
+
+## B7 — workflow expansion/triggers
+
+| Test                                                           | Executed result / limitation                                                                                                                                                                                                     |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/round5-integrations.test.ts`; `tests/workflows.test.ts` | Executed bounded nested groups/three-iteration output, cap/cycle checks, bad token refusal, replay/rotation, cron validation and scheduled-occurrence dedup. New trigger/private-token states registered in both browser audits. |
+
+## B8 — MCP
+
+| Test                                                                       | Executed result / limitation                                                                                                                                                                                                         |
+| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/round5-integrations.test.ts`; local `tests/fixtures/mcp-server.mjs` | Executed argv literal/no shell expansion, inherited-key exclusion, owner-only authorization, tools list, pending/approved/refused/one-use calls, timeout and output cap. Explicit owner fixture, not an arbitrary network MCP claim. |
+
+## B9 — folders/order
+
+| Test                                         | Executed result / limitation                                                                                                                                                                          |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| reliability unit; `tests/e2e/round5.spec.ts` | Executed CRUD/move/total-order invalid-set checks and persistence. Browser created a real folder and focused Move down then pressed Enter; confirmed stored order. Populated folder state registered. |
+
+## B10 — browser voice
+
+| Test                                                          | Executed result / limitation                                                                                                                                                                                                                               |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/round5-upgrade-voice.test.ts`; Round 5 browser fixture | Executed feature detection/unavailable status, recognition transcript/error/abort and synthesis speak/cancel. Browser fixture inserts dictation and records actual read-aloud invocation. This does not test a vendor microphone service or offline model. |
+
+## B11 — terminal boundary
+
+| Test                                                      | Executed result / limitation                                                                                                                   |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| registered terminal state; command schema/security review | Terminal remains unavailable; no arbitrary shell route. MCP uses a separate explicit owner-trust argv boundary, not a terminal implementation. |
+
+## C1 — backup/restore
+
+| Test                               | Executed result / limitation                                                                                                                                                                                                                                                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/round5-reliability.test.ts` | Executed secret/hash exclusion, corrupt-bundle refusal with empty target, injected DB failure after file materialization and cleanup/rollback, successful empty-DB restore, attachments/skills/order/workflows/disabled triggers and refusal of nonempty destination. Process-crash atomicity is not claimed. |
+
+## C2 — migrations
+
+| Test                                 | Executed result / limitation                                                                                                                                                  |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `tests/round5-upgrade-voice.test.ts` | Executed actual version-1 SQL fixture with legacy record → version 2 auth/audit tables; preserved record, idempotent reopen, invalid version-3 SQL rollback/no partial table. |
+
+## C3 — errors/retry
+
+| Test                                                    | Executed result / limitation                                                                                                                                                                                 |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| providers/security/model-context fixtures; HTTP-401 E2E | Executed missing key/HTTP rejection/no demo fallback. Partial answer plus unexpected private error becomes sanitized visible error; retry creates a new delivery and succeeds without exposing raw body/key. |
+
+## C4 — performance
+
+| Test                               | Executed result / limitation                                                                                                                                                                                                         |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `tests/round5-reliability.test.ts` | Executed 200 agents / 50 channels / 20k persisted messages. Latest focused measurement: 91 ms snapshot / 1 ms indexed conversation search, budgets <1,000 ms / <200 ms. Local fixture timing, not distributed load/Internet latency. |
+
+## D — UI/visual review
+
+| Test                                                     | Executed result / limitation                                                                                                                                                                                                                                                                                                                                                              |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| full-size source/current review; layout/click registries | Reopened Notifications/Voice/Keyboard/Pins and local General references. Preserved style/tokens; grouped settings, four enforced roles, working grant management, truthful pin instructions/context menu, local defaults/data actions, notification filters and fixed shortcuts. Manual structural estimates are in PARITY, not pixel measurements. Full final metrics follow completion. |
+
+## Additional web gaps
+
+| Test                                                       | Executed result / limitation                                                                                                                                                                                                                                                      |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| reliability/context tests and registered local/chat states | Executed persisted workspace reaction set/remove/export, default-vs-explicit new-agent choices, shared request context and actual SQLite byte/count calculation. Browser notification permission/vendor delivery remains environment-dependent; no fake alert receipt is claimed. |
+
+## E/F — operations and secrets
+
+| Test                                                              | Executed result / limitation                                                                                                                                                                                   |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SECURITY-REVIEW / LOCAL-RUN / RUNBOOK / GAPS; ignored environment | Docs describe bootstrap, roles/invites, restore scopes, numbered migrations and residual risks. `.env` stays ignored and no credential was needed for fixtures. Dependency audits executed with zero findings. |
+
+## Historical evidence below — not current Round 5 acceptance
+
 # Final QA — 2026-12-03
 
 ## Expanded Round 4 — final result

@@ -370,6 +370,12 @@ export class Core {
           input.provider = defaultProvider.id;
           input.model = defaultProvider.models[0];
         }
+        const preferences = this.store.get<any>('settings', 'preferences');
+        if (!input.instructions) input.instructions = preferences?.defaultInstructions || '';
+        if (!(raw as any)?.provider && preferences?.defaultProvider) {
+          input.provider = preferences.defaultProvider;
+          input.model = preferences.defaultModel;
+        }
         this.validateProvider(input.provider, input.model);
         const now = Date.now();
         const agent: Agent = {
@@ -596,8 +602,11 @@ export class Core {
           )
           .all(conversationId, '%' + escaped + '%')
           .map((r) => JSON.parse(r.data as string));
-        break;
+        return result; // A read must not publish a workspace-change event.
       }
+      case 'message.react':
+        result = this.message({ ...this.getMessage(input.id), reaction: input.reaction });
+        break;
       case 'message.pin':
         result = this.message({ ...this.getMessage(input.id), pinned: input.pinned });
         break;

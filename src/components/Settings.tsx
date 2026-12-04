@@ -1,3 +1,4 @@
+import LocalPreferences from './LocalPreferences';
 import { AccountSettings, Ownership } from './Account';
 import LocalSettingsPreview, { hasLocalPreview } from './LocalSettingsPreview';
 import { BillingPreview, InviteFriendsPreview } from './AccountPreviews';
@@ -12,7 +13,7 @@ import { Memories, Vault } from './Knowledge';
 import Schedule from './Schedule';
 import Team from './Team';
 import NativeSettings, { hasNativeLayout } from './NativeSettings';
-import { downloadJSON } from './Workflows';
+import WorkspaceData from './WorkspaceData';
 const sections: { name: string; icon: IconName; group: string }[] = [
   { name: 'General', icon: 'sliders', group: 'Preferences' },
   { name: 'Appearance', icon: 'sun', group: 'Preferences' },
@@ -209,6 +210,17 @@ export default function Settings(props: {
                 </>
               }
             >
+              <Match when={local() && ['Personality', 'Agent defaults'].includes(tab())}>
+                <LocalPreferences name={tab()} />
+              </Match>
+              <Match when={local() && ['Import', 'Transfer', 'Storage'].includes(tab())}>
+                <div class="notice">
+                  Use a fresh data directory on the destination and create its owner first. Export
+                  excludes credentials and accounts. Reconnect providers after restore. Storage
+                  remains on this host; no cloud transfer is performed.
+                </div>
+                <WorkspaceData />
+              </Match>
               <Match when={local() && hasLocalPreview(tab())}>
                 <LocalSettingsPreview name={tab()} />
               </Match>
@@ -282,66 +294,7 @@ export default function Settings(props: {
                     <Toggle label="Analytics" value={false} disabled onChange={() => {}} />
                   </div>
                 </div>
-                <h3 class="settings-section-label space">Your data</h3>
-                <div class="settings-group">
-                  <div class="setting-row">
-                    <span>
-                      <strong>Export workspace</strong>
-                      <small>
-                        Conversations, agents, skills, and routines. No vault or provider secrets.
-                      </small>
-                    </span>
-                    <button
-                      class="subtle small"
-                      onClick={async () => {
-                        const data = await act('workspace.backup');
-                        if (data) downloadJSON('agentdesk-workspace.json', data);
-                      }}
-                    >
-                      <Icon name="download" size="var(--size-12px)" />
-                      Export JSON
-                    </button>
-                  </div>
-                  <div class="setting-row">
-                    <span>
-                      <strong>Restore backup</strong>
-                      <small>
-                        Empty workspace only. Auth and secrets are not imported. Running work
-                        restores stopped.
-                      </small>
-                    </span>
-                    <label class="subtle small">
-                      Import backup
-                      <input
-                        type="file"
-                        accept="application/json,.json"
-                        aria-label="Import workspace backup"
-                        onChange={async (e) => {
-                          const file = e.currentTarget.files?.[0];
-                          if (!file) return;
-                          if (file.size > 48000000) {
-                            notify('Backup exceeds 48 MB limit');
-                            return;
-                          }
-                          try {
-                            const backup = JSON.parse(await file.text());
-                            const restored = await act('workspace.restore', { backup });
-                            if (restored) notify('Workspace restored');
-                          } catch {
-                            notify('Invalid backup JSON');
-                          } finally {
-                            e.currentTarget.value = '';
-                          }
-                        }}
-                      />
-                    </label>
-                  </div>
-                  <div class="notice">
-                    <Icon name="shield" size="var(--size-16px)" />
-                    Your data lives in a private folder on the host running AgentDesk. Back up this
-                    folder to preserve encrypted secrets.
-                  </div>
-                </div>
+                <WorkspaceData />
               </Match>
               <Match when={tab() === 'General' && local()}>
                 <h3 class="settings-section-label">Identity</h3>
@@ -535,66 +488,99 @@ export default function Settings(props: {
                   <div class="setting-row">
                     <span>
                       <strong>Local</strong>
-                      <small>Coming soon · Per-agent notification levels and other devices.</small>
+                      <small>
+                        Browser alerts on this device. Needs me means failed deliveries.
+                      </small>
                     </span>
                     <div class="segment">
-                      <button onClick={soon}>All</button>
-                      <button onClick={soon}>Needs me</button>
-                      <button onClick={soon}>Nothing</button>
+                      <For
+                        each={[
+                          ['all', 'All'],
+                          ['needs-me', 'Needs me'],
+                          ['none', 'Nothing'],
+                        ]}
+                      >
+                        {([value, label]) => (
+                          <button
+                            classList={{
+                              active: (settings()?.notificationLevel || 'all') === value,
+                            }}
+                            onClick={() => save({ notificationLevel: value })}
+                          >
+                            {label}
+                          </button>
+                        )}
+                      </For>
                     </div>
                   </div>
-                  <button class="subtle small" onClick={soon}>
-                    + Choose for one agent · Coming soon
-                  </button>
+                  <For each={snapshot()?.agents}>
+                    {(a) => (
+                      <div class="setting-row">
+                        <span>
+                          <strong>{a.name}</strong>
+                          <small>Browser notifications for this agent</small>
+                        </span>
+                        <Toggle
+                          label={'Notifications for ' + a.name}
+                          value={!a.muted}
+                          onChange={(value) =>
+                            void act('agent.update', { id: a.id, muted: !value })
+                          }
+                        />
+                      </div>
+                    )}
+                  </For>
                 </div>
                 <h3 class="settings-section-label space">This computer</h3>
-                {row(
-                  'Desktop notifications',
-                  'Enable browser notifications for this workspace.',
-                  'notifications',
-                )}
-                {row(
-                  'Show message preview',
-                  'Include the reply text in browser alerts.',
-                  'preview',
-                )}
-                <div class="setting-row">
-                  <span>
-                    <strong>Test notification</strong>
-                    <small>Your browser may ask for permission first.</small>
-                  </span>
-                  <button
-                    class="subtle small"
-                    onClick={async () => {
-                      if (!('Notification' in window)) {
-                        notify('Notifications are not supported by this browser.');
-                        return;
-                      }
-                      const permission = await Notification.requestPermission();
-                      if (permission === 'granted')
-                        new Notification('AgentDesk', { body: 'Notifications are working.' });
-                      else notify('Browser notification permission was not granted.');
-                    }}
-                  >
-                    Send test
-                  </button>
-                </div>
-                <For each={['Play a sound when a task finishes', 'Action sounds']}>
-                  {(label) => (
-                    <div class="setting-row">
-                      <span>
-                        <strong>{label}</strong>
-                        <small>Coming soon · Native notification sounds.</small>
-                      </span>
-                      <select disabled aria-label={label}>
-                        <option>Unavailable</option>
-                      </select>
-                    </div>
+                <div class="settings-group">
+                  {row(
+                    'Desktop notifications',
+                    'Enable browser notifications for this workspace.',
+                    'notifications',
                   )}
-                </For>
-                <div class="notice">
-                  Browser notifications require permission and an open AgentDesk tab. Native push
-                  and per-agent notification levels are coming soon.
+                  {row(
+                    'Show message preview',
+                    'Include the reply text in browser alerts.',
+                    'preview',
+                  )}
+                  <div class="setting-row">
+                    <span>
+                      <strong>Test notification</strong>
+                      <small>Your browser may ask for permission first.</small>
+                    </span>
+                    <button
+                      class="subtle small"
+                      onClick={async () => {
+                        if (!('Notification' in window)) {
+                          notify('Notifications are not supported by this browser.');
+                          return;
+                        }
+                        const permission = await Notification.requestPermission();
+                        if (permission === 'granted')
+                          new Notification('AgentDesk', { body: 'Notifications are working.' });
+                        else notify('Browser notification permission was not granted.');
+                      }}
+                    >
+                      Send test
+                    </button>
+                  </div>
+                  <For each={['Play a sound when a task finishes', 'Action sounds']}>
+                    {(label) => (
+                      <div class="setting-row">
+                        <span>
+                          <strong>{label}</strong>
+                          <small>Coming soon · Native notification sounds.</small>
+                        </span>
+                        <select disabled aria-label={label}>
+                          <option>Unavailable</option>
+                        </select>
+                      </div>
+                    )}
+                  </For>
+                  <div class="notice">
+                    Browser notifications require permission and an open AgentDesk tab. Native push
+                    and cross-device delivery are coming soon.
+                  </div>
                 </div>
               </Match>
               <Match when={tab() === 'Voice'}>
@@ -715,6 +701,10 @@ export default function Settings(props: {
                 <div class="settings-group">
                   <For
                     each={[
+                      ['New thread', 'Ctrl / ⌘ + Shift + O'],
+                      ['Search in chat', 'Ctrl / ⌘ + F'],
+                      ['Focus the message box', 'Shift + Escape'],
+                      ['Show or hide the sidebar', 'Ctrl / ⌘ + B'],
                       ['New agent', 'Ctrl / ⌘ + Shift + A'],
                       ['Search chats', 'Ctrl / ⌘ + K'],
                       ['Open settings', 'Ctrl / ⌘ + ,'],
@@ -739,14 +729,10 @@ export default function Settings(props: {
                   <h3 class="settings-section-label space">Navigation · Coming soon</h3>
                   <For
                     each={[
-                      'New thread',
                       'Previous thread',
                       'Next thread',
-                      'Search in chat',
-                      'Focus the message box',
                       'Go back',
                       'Go forward',
-                      'Show or hide the sidebar',
                       'Show keyboard shortcuts',
                     ]}
                   >

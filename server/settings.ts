@@ -5,9 +5,9 @@ import { agentTemplates, skillTemplates } from '../shared/catalog';
 import type { Skill } from '../shared/types';
 export function registerSettings(core: Core) {
   core.handlers.set('team.capabilities', () => ({
-    mode: 'local-owner',
-    invites: false,
-    roles: false,
+    mode: 'authenticated-workspace',
+    invites: true,
+    roles: true,
     webrtc: false,
     mobileNative: false,
     extension: false,
@@ -15,7 +15,7 @@ export function registerSettings(core: Core) {
   core.handlers.set('team.invite', () => ({
     available: false,
     message:
-      'Coming soon · Team invitations need an authenticated account and relay service. No invite was sent.',
+      'Use Team → Members to create an authenticated invitation link. This legacy command sends no email. No invite was sent.',
   }));
   core.handlers.set('settings.update', (input) =>
     core.store.put('settings', {

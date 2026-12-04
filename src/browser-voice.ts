@@ -29,3 +29,25 @@ export function startBrowserDictation(
   }
   return () => recognition.abort();
 }
+
+/** Browser/system TTS may contact a vendor; never described as a local model. */
+export function speakBrowserText(text: string, onStatus: (text: string) => void): () => void {
+  if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
+    onStatus('Browser speech synthesis is unavailable in this browser.');
+    return () => {};
+  }
+  const service = window.speechSynthesis;
+  service.cancel();
+  const utterance = new SpeechSynthesisUtterance(text.slice(0, 12000));
+  utterance.lang = navigator.language || 'en';
+  utterance.onerror = () =>
+    onStatus('Browser speech playback failed. Check your system voice settings.');
+  utterance.onend = () => onStatus('Browser speech playback ended');
+  try {
+    service.speak(utterance);
+    onStatus('Reading with browser/system speech. Your browser may use an online service.');
+  } catch {
+    onStatus('Browser speech playback could not start.');
+  }
+  return () => service.cancel();
+}

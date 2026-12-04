@@ -93,6 +93,10 @@ it('persists actual SSE token/cost data and text file parts without changing env
     );
   });
   registerProviders(core, secrets, runtime, { openRouterKey: 'fixture-not-a-real-key' });
+  core.store.put('settings', {
+    id: 'preferences',
+    sharedInstructions: 'Shared fixture provider context',
+  });
   const a = await core.execute('agent.create', {
     name: 'A',
     provider: 'openrouter-env',
@@ -113,6 +117,7 @@ it('persists actual SSE token/cost data and text file parts without changing env
     currency: 'USD',
   });
   expect(body.messages.at(-1).content[1].text).toContain('hello');
+  expect(body.messages[0].content).toContain('Shared fixture provider context');
   expect(body.stream_options.include_usage).toBe(true);
 });
 it('retains unknown usage as unknown rather than fabricating a demo price, and consumes steering once on the next mock call', async () => {
@@ -135,4 +140,32 @@ it('retains unknown usage as unknown rather than fabricating a demo price, and c
   const message = core.snapshot().messages.find((m) => m.deliveryId === next.id)!;
   expect(message.text).toContain('Use oranges, not apples');
   expect(core.store.all('steering')).toEqual([]);
+});
+it('persists a sanitized partial-output provider error and retries as a new delivery without losing context', async () => {
+  registerProviders(core, secrets, runtime, { openRouterKey: 'fixture-private-key' });
+  const a = await core.execute('agent.create', {
+    name: 'Retry fixture',
+    provider: 'openrouter-env',
+    model: 'openrouter/auto',
+  });
+  runtime.external = async (_a, _d, delta) => {
+    delta('Partial answer');
+    throw new Error('private-upstream-body fixture-private-key');
+  };
+  const d = await core.execute('message.send', {
+    agentId: a.id,
+    text: 'Try a real fixture',
+    clientMessageId: 'failed-turn',
+  });
+  expect((await settled(d.id)).status).toBe('error');
+  expect(core.snapshot().messages.at(-1)?.text).toContain('Provider error: Operation failed');
+  expect(JSON.stringify(core.snapshot())).not.toContain('private-upstream-body');
+  expect(JSON.stringify(core.snapshot())).not.toContain('fixture-private-key');
+  runtime.external = async (_a, _d, delta) => {
+    delta('Successful retry fixture');
+  };
+  const retry = await core.execute('delivery.retry', { id: d.id, clientMessageId: 'retry-turn' });
+  expect(retry.id).not.toBe(d.id);
+  expect((await settled(retry.id)).status).toBe('complete');
+  expect(core.snapshot().messages.at(-1)?.text).toBe('Successful retry fixture');
 });

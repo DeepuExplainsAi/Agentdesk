@@ -416,6 +416,7 @@ export class Auth {
       'delivery.retry',
       'channel.summarize',
       'message.steer',
+      'message.react',
       'message.pin',
       'message.delete',
       'queue.update',

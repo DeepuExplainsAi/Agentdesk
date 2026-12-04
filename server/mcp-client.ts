@@ -181,9 +181,9 @@ export function registerMcp(core: Core) {
     if (request.status !== 'pending') throw new PublicError('MCP approval already decided');
     core.store.put('mcpApprovals', { ...request, status: approved ? 'running' : 'refused' });
     if (!approved) return { ok: true, status: 'refused' };
-    const config = core.require<ServerConfig>('mcpServers', request.serverId);
-    if (!config.enabled) throw new PublicError('MCP server disabled');
     try {
+      const config = core.require<ServerConfig>('mcpServers', request.serverId);
+      if (!config.enabled) throw new PublicError('MCP server disabled');
       const result = await mcpExchange(
         config,
         'tools/call',

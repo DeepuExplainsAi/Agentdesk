@@ -113,7 +113,11 @@ export class Runtime {
           delta,
           signal,
           {
-            memories: [memoryContext(c, a.id, d.text)].filter(Boolean),
+            memories: [
+              c.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
+              a.instructions,
+              memoryContext(c, a.id, d.text),
+            ].filter(Boolean),
             skills: c
               .snapshot()
               .skills.filter((s) => s.enabled && s.agentIds.includes(a.id))
@@ -134,7 +138,7 @@ export class Runtime {
       flush();
       const stopped = signal.aborted;
       message.status = stopped ? 'stopped' : 'error';
-      if (!message.text && !stopped) message.text = publicMessage(e);
+      if (!stopped) message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);
       if (c.store.get('agents', a.id)) {
         c.store.transaction(() => {
           c.message(message);

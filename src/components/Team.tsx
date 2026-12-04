@@ -61,7 +61,7 @@ export default function Team() {
             )}
           </For>
         </div>
-        <Badge>{snapshot()?.agents.length || 0} AI teammates · 1 local owner</Badge>
+        <Badge>{snapshot()?.agents.length || 0} AI teammates · authenticated workspace</Badge>
       </div>
       <Show when={tab() === 'Members'}>
         <Ownership />
@@ -80,7 +80,7 @@ export default function Team() {
                 rights: [
                   'Workspace administration',
                   'Manage agents and their data',
-                  'Billing and secure storage',
+                  'Manage secure storage and backups',
                   'Grant or revoke member access',
                 ],
               },
@@ -90,8 +90,18 @@ export default function Team() {
                 rights: [
                   'Manage teammates and channels',
                   'Invite and manage members',
-                  'Configure server integrations',
+                  'Manage shared workflows (MCP owner-only)',
                   'Manage shared resources',
+                ],
+              },
+              {
+                name: 'Read-only',
+                description: 'Read permitted conversations without changes.',
+                rights: [
+                  'See explicitly granted agents',
+                  'Read permitted channels and threads',
+                  'Search permitted conversations',
+                  'No writes or browser actions',
                 ],
               },
               {
@@ -130,22 +140,24 @@ export default function Team() {
                     </span>
                   )}
                 </For>
-                <Badge>Coming soon</Badge>
+                <Badge>Server enforced</Badge>
               </div>
             )}
           </For>
         </div>
         <div class="section-heading space">
           <h2>Per-agent access levels</h2>
-          <Badge>REFERENCE</Badge>
+          <button class="subtle small" onClick={() => setTab('Members')}>
+            Manage agent grants
+          </button>
         </div>
         <div class="access-reference">
           <For
             each={[
               ['None', 'Agent is not visible.'],
-              ['View', 'Read conversations.'],
-              ['Chat', 'Message, queue, and interrupt.'],
-              ['Manage', 'Edit settings, skills, memories, and routines.'],
+              ['Read-only', 'Granted accounts may read conversations, not write.'],
+              ['Member', 'Granted accounts may chat, queue, and interrupt.'],
+              ['Owner / Admin', 'Workspace management; host MCP is owner-only.'],
             ]}
           >
             {([level, description]) => (

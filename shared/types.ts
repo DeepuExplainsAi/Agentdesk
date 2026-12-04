@@ -27,6 +27,7 @@ export type Message = {
   status: 'complete' | 'streaming' | 'stopped' | 'error';
   createdAt: number;
   pinned: boolean;
+  reaction?: '' | 'like' | 'heart' | 'idea';
   replyTo?: string;
   deliveryId?: string;
   provider?: string;
