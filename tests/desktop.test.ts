@@ -58,6 +58,9 @@ it('keeps desktop isolated from web compilation and includes safe shell, unsigne
   expect(readFileSync('desktop/electron-builder.yml', 'utf8')).toContain(
     'icon: desktop/assets/icon.png',
   );
+  const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
+  expect(pkg.main).toBe('desktop-runtime/main.cjs');
+  expect(pkg.scripts['desktop:start']).toBe('electron .');
   const config = JSON.parse(readFileSync('tsconfig.json', 'utf8'));
   expect(config.include).not.toContain('desktop');
   const main = readFileSync('desktop/main.ts', 'utf8');

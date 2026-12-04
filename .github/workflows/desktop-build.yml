@@ -29,7 +29,7 @@ jobs:
       - run: npm run build
       - run: npm run desktop:build
       - if: runner.os == 'Linux'
-        run: xvfb-run -a node_modules/.bin/electron --no-sandbox desktop-runtime/main.cjs --smoke
+        run: xvfb-run -a node_modules/.bin/electron --no-sandbox . --smoke
         env:
           AGENTDESK_SAFE_MODE: '1'
           AGENTDESK_ENV_FILE: none
