@@ -1,35 +1,39 @@
-Round 7 (LONG RUN, FINISH THE WEB APP + DESKTOP START): work autonomously for as long as you can. Same rules as before (original code only, no third-party product names/assets, no reference images in the app, no key in repo, `.env` ignored, no style change, tokens only). Stay on the current branch and the open PR; do not merge, no new PR. No "Co-authored-by" trailers and no tool/vendor names in commit messages.
+Round 8 (LONG RUN, REACH: real agent CLIs, messaging, PWA, extension, languages): work autonomously for as long as you can. Same rules as before (original code only, no third-party product code/assets copied, no reference images in the app, no key in repo, `.env` ignored, tokens only). Stay on the current branch and the open PR; do not merge, no new PR. No "Co-authored-by" trailers and no tool/vendor names in commit messages (public command-line tool names are fine inside adapter definitions and docs).
 
 NEVER STOP AT A CHECKPOINT. After each commit, start the next item. Do not ask me anything. Stop only when the DONE list is true or you are truly blocked (say exactly what blocks you). If context runs low, write a "Resume here" list in PROGRESS.md and keep going.
 
 SETUP: git fetch origin docs-reference:refs/remotes/origin/docs-reference && git checkout origin/docs-reference -- docs/reference
 
-Plan first: plans/round-7.md, every item with an acceptance test. There are 130 "Coming soon" strings left in src. GOAL: every one that can work in a web/self-hosted app becomes a real feature; the rest get a concrete reason in GAPS.md and a clearly disabled control.
+Plan first: plans/round-8.md, every item with an acceptance test. Remaining "Coming soon" are 53; billing, hosted-server purchase and credits stay disabled on purpose. Everything else below must become real, tested with fixtures, and honestly labelled "untested against the real service" where a real account is needed.
 
-A. TURN THE REMAINING WEB-POSSIBLE "COMING SOON" INTO REAL FEATURES (go through `grep -ri "coming soon" src` one by one)
-1. Library: recent-file filter, file-folder filters, per-agent library view, storage usage and a real "clean up storage" action (lists what would be deleted, owner confirms, nothing outside the data directory is touched).
-2. Shared tables: real table storage with columns, rows, per-agent read/write permission, CSV import/export, API access. Memories: automatic relevance retrieval toggle per memory (already built in a previous round; wire the UI).
-3. Sidebar: custom tabs/saved filters, unread handling, drag order. Usage page: per-agent and per-provider breakdown from real recorded usage, date range, CSV export.
-4. Keyboard: editable shortcut recorder with conflict detection, stored per user, working globally. Notification matrix: per agent, per channel, per event type, with quiet hours.
-5. Published sites: an agent can publish a static folder as a site served by the server under a token/path with an on/off switch, size limit, and audit log. No public internet claims.
-6. Public profile / referral link pages: only as local invite-link flows that already exist; remove fake referral wording, replace with the real invitation system, update labels.
-7. Voice conversation: browser-based continuous voice loop (speech in, model reply, speech out) with push-to-talk and interrupt. Label it as browser-based.
-8. Browser teach mode: record the user's clicks/typing in the agent browser pane as a replayable step list that can be saved as a routine, edited and run again, with a test on a local fixture page.
-9. Integrations catalog: the apps/connectors list becomes a real catalog from the local hash-pinned file; each connector has an honest state (connected, needs credentials, unavailable) and a working generic "custom connection" (an owner-supplied HTTP endpoint or command-line tool) with grants per agent.
-10. Account service screens (sign-in by emailed code, relay, pairing): keep honest and disabled; but implement the SERVER side that a self-hosted instance can run itself: owner-run account directory, invitation links, device/session list with revoke, and "sign out everywhere". 
-11. Terminal: a sandboxed terminal pane for the owner only, behind an explicit per-server switch that is OFF by default, command allow-list mode and free mode, output size limit, kill button, audit log, disabled in safe mode. Tests for the switch and limits.
+A. REAL AGENT COMMAND-LINE ADAPTERS (using the runner you already built)
+Write adapter definitions as data + small parsers for the public non-interactive/streaming modes of these tools, each with a recorded-sample fixture test (sample JSON-lines output you write yourself in the documented shape): Claude Code (`claude -p --output-format stream-json`, resume by session id), Codex (`codex exec --json`, resume), OpenCode (`opencode run`, server/ACP mode if documented), Gemini CLI (`gemini -p`), Grok CLI, Cursor CLI, Cline, Kimi, GitHub Copilot CLI, Mistral Vibe, and a generic ACP (agent client protocol over stdio) adapter. For each: detect installed binary and version, sign-in state check, model list, start/stream/stop/resume, map events to text, tool-call, plan, usage, error, finish; unknown events are kept as raw collapsible entries, never crash. Use only public documentation knowledge; if you are unsure of a flag, make it configurable in the adapter file and document it in docs/ADAPTERS.md with "unverified flag" markers. Provider manager UI shows each adapter with detected/missing/needs sign-in and a "test connection" button that runs a harmless prompt.
 
-B. DESKTOP START (Electron wrapper around this same web app; TypeScript only)
-1. Add `desktop/` with an Electron main process that starts the existing server on a random local port bound to 127.0.0.1, opens a window, stores data in the OS user-data folder, tray icon with quit/open, single-instance lock, auto-start toggle, system keyring for the owner secrets (fallback to the existing encrypted file), native notifications, and safe defaults (contextIsolation, no remote content, CSP).
-2. `.github/workflows/desktop-build.yml`: manual "Run workflow" and tag trigger, matrix Windows/macOS/Linux, builds installers with electron-builder, uploads artifacts, runs the unit tests and a headless smoke test (start the app, check the health endpoint) on Linux via a virtual display. Unsigned builds; document the signing steps in docs/DESKTOP.md.
-3. The web app must keep working as before without Electron. Add tests so desktop code cannot break the web build.
+B. MESSAGING CONNECTORS (agent replies in external chats)
+1. Telegram (Bot API, long polling), Slack (Socket Mode), Discord (gateway bot), generic inbound/outbound webhook, each as a connector with: token stored encrypted, which agent answers, allowed senders list, thread mapping to conversations, attachments in/out with size limits, rate limiting, typing indicator, "stop" command, audit log. Test all against local fixture servers that imitate the documented API shapes. Mark real-service status "untested".
+2. Connection screen with honest states and a safe "send test message".
 
-C. QUALITY
-1. Every new screen/state is added to the layout audit (3 sizes) and the click-everything crawl; zero findings.
-2. Docker image: if no docker binary is available, add a static check and a CI workflow `.github/workflows/docker.yml` that builds and starts the image and hits the health endpoint, so it is verified in CI.
-3. Update SECURITY-REVIEW.md (terminal, published sites, custom connections, desktop shell, keyring), QA.md, PARITY.md, GAPS.md, LOCAL-RUN.md, SELF-HOST.md, DESKTOP.md, PROGRESS.md with real numbers; "claimed" where not run. Report Coming-soon count before/after.
+C. PHONE: INSTALLABLE WEB APP (PWA)
+Manifest, original icons, service worker with offline shell, install prompt, mobile-first navigation already audited, web push notifications (VAPID keys generated on the server, subscription per device, revocable list of devices, quiet hours respected), background-safe reconnect for the event stream. Tests with the service worker and a push fixture. docs/PHONE.md: how to reach the server securely from a phone (reverse proxy + TLS, Tailscale-style private network, or a tunnel), with the server refusing remote access unless a fixed public origin and HTTPS are configured.
 
-D. KEYS
-OPENROUTER_API_KEY only in ignored `.env`. Use fixtures. Never print or copy a key.
+D. BROWSER EXTENSION (original code)
+Manifest V3 extension in `extension/`: pairs with the server using a one-time code, shows a quick side panel chat with an agent, "send this page/selection to an agent", and lets an agent read the active tab only after a per-site grant by the owner. Server routes for pairing, grants and revocation; tests with a fixture and a headless Chromium loading the unpacked extension. CI job builds a zip artifact.
 
-DONE LIST: A1-A11 and B1-B3 done with tests or listed in GAPS.md with a concrete reason; `npm run check` passes; full E2E passes; npm audit zero; Coming-soon count much lower (report numbers); CI workflows committed; final commit pushed.
+E. LANGUAGES AND THEME CONTROLS
+1. Real i18n framework (message catalogs, plurals, number/date formats, RTL-ready), all strings moved out of components, English + Hindi + Spanish + German catalogs, language picker, test that every key exists in every catalog and no hard-coded user-visible strings remain (a lint-style test).
+2. Appearance: light/dark/system theme and accent choices implemented as token sets (no new visual design), interface zoom, font size, reduced motion, high contrast. These must flow through the single token file so a later restyle only swaps tokens. Test contrast ratios for every token set.
+
+F. RESILIENCE AND OPERATIONS
+1. Read the result of the "Unsigned desktop installers" workflow on this repo (a tag build was started); fix anything that failed on Windows/macOS/Linux (read the logs via the CI artifacts in your own run, or reproduce locally). The workflow must produce installable artifacts on all three systems and a headless smoke test.
+2. Auto-update channel design for the desktop app: signed update manifest file generated in CI, update check with a rollback, documented in docs/DESKTOP.md (signing keys are not stored in the repo).
+3. Backup scheduler (daily/weekly, retention, encrypted option), restore dry-run, integrity check command. Server metrics endpoint (owner only) and a status page screen (queue depth, provider errors, disk use).
+4. Load test: 50 concurrent streaming conversations on the fake provider; no event loss, bounded memory, ordered delivery. Report numbers.
+
+G. QUALITY
+1. All new screens/states added to the layout audit (3 sizes) and click-everything crawl; zero findings. Accessibility audit on every new screen.
+2. Update SECURITY-REVIEW.md (connectors, push, extension, remote access, adapters, updates), QA.md, PARITY.md, GAPS.md, ADAPTERS.md, PHONE.md, DESKTOP.md, LOCAL-RUN.md, SELF-HOST.md, PROGRESS.md with real numbers; "claimed" where not run. Report Coming-soon count before/after.
+
+H. KEYS
+OPENROUTER_API_KEY and any connector tokens only in ignored `.env` or encrypted storage. Use fixtures. Never print or copy a key.
+
+DONE LIST: A-F done with tests or listed in GAPS.md with a concrete reason; `npm run check` passes; full E2E passes; npm audit zero; CI workflows green (report run links); Coming-soon count reported; final commit pushed.
