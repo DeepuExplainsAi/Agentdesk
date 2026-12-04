@@ -216,12 +216,17 @@ it('routes allowlisted external threads idempotently, encrypts tokens and sends 
     expect(await m.incoming(saved.id, event)).toEqual({ duplicate: true });
     expect(core.snapshot().deliveries).toHaveLength(1);
     await m.complete({ ...delivery, status: 'complete' }, 'reply');
-    expect(calls[0].body).toEqual({ chat_id: '42', text: 'reply' });
+    expect(calls.find((c) => c.url.endsWith('/sendMessage')).body).toEqual({
+      chat_id: '42',
+      text: 'reply',
+    });
     expect(await m.incoming(saved.id, { ...event, eventId: '2', text: 'stop' })).toEqual({
       stopped: true,
     });
     await core.execute('messaging.test', { id: saved.id });
-    expect(calls[1].body.text).toContain('connection test');
+    expect(calls.filter((c) => c.url.endsWith('/sendMessage')).at(-1).body.text).toContain(
+      'connection test',
+    );
   } finally {
     m.close();
   }

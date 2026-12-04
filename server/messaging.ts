@@ -29,10 +29,11 @@ export class Messaging {
         .all<any>('messaging')
         .map(({ hookHash, ...c }) => ({ ...c, realService: 'untested against the real service' })),
     );
-    core.handlers.set('messaging.save', ({ token, ...input }) => {
+    core.handlers.set('messaging.save', ({ token, socketToken, ...input }) => {
       core.require('agents', input.agentId);
       const id = input.id || uid('chat');
       secrets.set('chat-' + id, token);
+      if (socketToken) secrets.set('chat-socket-' + id, socketToken);
       core.store.put('messaging', {
         ...input,
         id,
@@ -46,6 +47,7 @@ export class Messaging {
       this.sockets.delete(id);
       core.store.remove('messaging', id);
       secrets.remove('chat-' + id);
+      secrets.remove('chat-socket-' + id);
       return { deleted: true };
     });
     core.handlers.set('messaging.poll', ({ id }) => this.poll(id));
@@ -84,7 +86,7 @@ export class Messaging {
       webhook: '',
     }[kind as 'telegram'];
   }
-  async call(c: any, path: string, body: any) {
+  async call(c: any, path: string, body: any, method = 'POST') {
     assertSpawnAllowed();
     const base = this.base(c.kind);
     if (!base)
@@ -92,13 +94,16 @@ export class Messaging {
         'Outbound webhook requires an explicit host AGENTDESK_MESSAGING_WEBHOOK_HTTPS endpoint',
       );
     const r = await this.transport(base + path, {
-      method: 'POST',
+      method,
       headers: {
         'Content-Type': 'application/json',
         Authorization:
-          (c.kind === 'discord' ? 'Bot ' : 'Bearer ') + this.secrets.get('chat-' + c.id),
+          (c.kind === 'discord' ? 'Bot ' : 'Bearer ') +
+          (path === '/apps.connections.open'
+            ? this.secrets.get('chat-socket-' + c.id) || this.secrets.get('chat-' + c.id)
+            : this.secrets.get('chat-' + c.id)),
       },
-      body: JSON.stringify(body),
+      body: method === 'GET' ? undefined : JSON.stringify(body),
       redirect: 'error',
       signal: AbortSignal.timeout(10000),
     });
@@ -157,9 +162,9 @@ export class Messaging {
       this.rates.set(key, rate);
     }
     if (++rate.count > 20) throw new PublicError('Sender rate limit');
-    const seen = digest(id + event.eventId);
+    const seen = digest(id + ':' + event.eventId);
     if (this.core.store.get('chatReceipts', seen)) return { duplicate: true };
-    const mapId = digest(id + event.thread);
+    const mapId = digest(id + ':' + event.thread);
     let map = this.core.store.get<any>('chatThreads', mapId);
     if (!map) {
       const t = await this.core.execute('thread.create', {
@@ -185,6 +190,15 @@ export class Messaging {
       )
     )
       throw new PublicError('Only bounded plain text attachments supported');
+    if (c.kind === 'telegram')
+      await this.call(c, `/bot${this.secrets.get('chat-' + c.id)}/sendChatAction`, {
+        chat_id: event.thread.split(':')[0],
+        action: 'typing',
+      }).catch(() => {});
+    if (c.kind === 'discord')
+      await this.call(c, `/channels/${encodeURIComponent(event.thread)}/typing`, {}).catch(
+        () => {},
+      );
     const delivery = this.core.enqueue({
       agentId: c.agentId,
       conversationId: map.conversationId,
@@ -270,7 +284,7 @@ export class Messaging {
       const r = await this.call(c, '/apps.connections.open', {});
       url = r.url;
     } else {
-      const r = await this.call(c, '/gateway/bot', {});
+      const r = await this.call(c, '/gateway/bot', {}, 'GET');
       url = r.url + '?v=10&encoding=json';
     }
     const u = new URL(url);

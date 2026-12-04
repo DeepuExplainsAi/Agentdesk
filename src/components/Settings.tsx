@@ -1,3 +1,4 @@
+import { appearance } from '../appearance';
 import { AppearanceControls, OperationsPanel, CompanionPanel, MessagingPanel } from './Reach';
 import { t as tr } from '../i18n';
 import { browserTone } from '../browser-sound';
@@ -252,6 +253,11 @@ export default function Settings(props: {
                 <NativeSettings name={tab()} />
               </Match>
               <Match when={tab() === 'General' && !local()}>
+                <Show when={identity()?.role === 'owner'}>
+                  <OperationsPanel />
+                  <CompanionPanel />
+                  <MessagingPanel />
+                </Show>
                 <DesktopControls />
                 <h3 class="settings-section-label">{tr('m1d432f58690c')}</h3>
                 <div class="settings-group">
@@ -396,7 +402,7 @@ export default function Settings(props: {
                       <strong>{tr('mefb52e7172b7')}</strong>
                       <small>{tr('m7247a1e929d9')}</small>
                     </span>
-                    <Badge>{tr('m60acc53f13a5')}</Badge>
+                    <Badge>{appearance().theme}</Badge>
                   </div>
                   <div class="setting-row">
                     <span>

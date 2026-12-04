@@ -32,11 +32,15 @@ export function VoiceLoop(props: { agentId: string; conversationId: string; onCl
         clientMessageId: crypto.randomUUID(),
       });
       if (d) {
+        if (closed || !active()) {
+          void act('agent.interrupt', { id: props.agentId });
+          return;
+        }
         setDeliveryId(d.id);
-        if (closed || !active()) void act('agent.interrupt', { id: props.agentId });
       } else setDeliveryId('');
     };
     recognition.onerror = () => {
+      if (closed || !active()) return;
       setActive(false);
       setStatus(
         'Microphone/service unavailable; browser may require permission or a network service',
@@ -75,11 +79,13 @@ export function VoiceLoop(props: { agentId: string; conversationId: string; onCl
     if (reply && active()) {
       utterance = new SpeechSynthesisUtterance(reply.text.slice(0, 12000));
       utterance.onend = () => {
+        if (closed || !active()) return;
         setStatus('Playback finished');
         if (continuous() && active()) listen();
         else setActive(false);
       };
       utterance.onerror = () => {
+        if (closed || !active()) return;
         setActive(false);
         setStatus('Playback unavailable');
       };

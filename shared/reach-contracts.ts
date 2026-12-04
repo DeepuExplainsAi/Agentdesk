@@ -33,6 +33,7 @@ export const reachSchemas = {
     kind: z.enum(['telegram', 'slack', 'discord', 'webhook']),
     agentId: id,
     token: z.string().min(1).max(4000),
+    socketToken: z.string().max(4000).optional(),
     allowed: z.array(z.string().min(1).max(200)).min(1).max(100),
     destination: z.string().max(200),
     enabled: z.boolean().default(false),

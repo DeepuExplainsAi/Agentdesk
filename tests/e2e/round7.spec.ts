@@ -169,6 +169,7 @@ test('recorded shortcuts reject conflicts and work globally after persistence', 
     await api('user.preferences', { value: { shortcuts: { settings: 'Mod+Alt+G' } } });
     const page = await context.newPage();
     await page.goto(server.base);
+    await page.locator('.page-rail').waitFor();
     await page.keyboard.press('Control+Alt+G');
     await expect(page.getByRole('dialog', { name: 'Settings', exact: true })).toBeVisible();
     await page
@@ -190,6 +191,7 @@ test('recorded shortcuts reject conflicts and work globally after persistence', 
     await page.keyboard.press('Control+Alt+Y');
     await expect(page.getByRole('heading', { name: 'All files', exact: true })).toBeVisible();
     await page.reload();
+    await page.locator('.page-rail').waitFor();
     await page.keyboard.press('Control+Alt+G');
     await expect(page.getByRole('dialog', { name: 'Settings', exact: true })).toBeVisible();
   } finally {

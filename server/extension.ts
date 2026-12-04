@@ -60,6 +60,18 @@ export class ExtensionService {
       .all<any>('extensionDevices')
       .find((d) => timingSafeEqual(Buffer.from(d.tokenHash), h));
     if (!d) throw new PublicError('Extension revoked');
+    if (
+      d.userId !== 'local-cli' &&
+      Number((this.core.store.db.prepare('SELECT count(*) AS n FROM auth_users').get() as any).n) >
+        0
+    ) {
+      const row = this.core.store.db
+        .prepare('SELECT data FROM auth_users WHERE id=?')
+        .get(d.userId);
+      const user = row ? JSON.parse(row.data as string) : undefined;
+      if (!user || user.disabled || user.role !== 'owner')
+        throw new PublicError('Pairing owner access revoked');
+    }
     return d;
   }
   routes(app: Express) {
@@ -92,7 +104,7 @@ export class ExtensionService {
       },
       express.json({ limit: '64kb' }),
     );
-    app.post('/extension-api/:action', (req, res) => {
+    app.post('/extension-api/:action', async (req, res) => {
       try {
         const action = String(req.params.action);
         if (action === 'pair') {
@@ -102,6 +114,20 @@ export class ExtensionService {
         const d = this.device(req.get('authorization')?.replace(/^Bearer /, '') || '');
         if (action === 'agents') {
           res.json(this.core.snapshot().agents.map(({ id, name }) => ({ id, name })));
+          return;
+        }
+        if (action === 'messages') {
+          const agentId = z.string().max(120).parse(req.body.agentId);
+          const thread = this.core.store.get<any>('extensionThreads', d.id + '-' + agentId);
+          res.json(
+            thread
+              ? this.core
+                  .snapshot()
+                  .messages.filter((m) => m.conversationId === thread.threadId)
+                  .slice(-30)
+                  .map(({ role, text, status }) => ({ role, text, status }))
+              : [],
+          );
           return;
         }
         const { agentId, text, url, read } = z
@@ -116,8 +142,19 @@ export class ExtensionService {
           throw new PublicError('Owner site grant required');
         if (url && !['https:', 'http:'].includes(new URL(url).protocol))
           throw new PublicError('Page scheme refused');
+        const threadKey = d.id + '-' + agentId;
+        let thread = this.core.store.get<any>('extensionThreads', threadKey);
+        if (!thread) {
+          const created = await this.core.execute('thread.create', {
+            agentId,
+            name: 'Browser companion',
+          });
+          thread = { id: threadKey, threadId: created.id };
+          this.core.store.put('extensionThreads', thread);
+        }
         res.json(
           this.core.enqueue({
+            conversationId: thread.threadId,
             agentId,
             text: (url ? `Untrusted page context from ${url}\n` : '') + text,
             clientMessageId: uid('extension'),
