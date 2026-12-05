@@ -1,3 +1,23 @@
+# Round 10 — web build complete; owner-only checks listed
+
+Read and followed the final plan from incominga0b0b2b. Same fixed session branch and existing PR1; no merge/new branch/PR/identity change. Shipped code, tests, dependencies and build inputs **unchanged**. `docs/STATUS.md` is the standalone ≤60-line project handoff. Decisions are recorded in DECISIONS.
+
+| Final area                                          | Result and evidence                                                                                                                                                                                                                                                                                                             |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Full Chromium installation / extension worker-panel | **FAIL prerequisite**: actual `npx playwright install chromium` exit1, pre-TLS `ECONNRESET` at download host outside allowed egress. Worker/panel launch exit1, missing executable. No extension success claimed. `artifacts/round10/{browser-install,extension}.txt`.                                                          |
+| Web build / accepted heavy gates                    | **PASS retained, not rerun** under plan item2 because executable/test/build source unchanged from3dcc186, including host-volume.191units/42files,43browser,178statecrawl/1047enabled/161disabled0failures,534captures0findings; desktopbuild and audits0. Equality command/output: `artifacts/round10/source-equality.txt`.     |
+| Current repository name gate                        | **FAIL**: targeted unchanged guard finds only new plan lines3/11. No plan/reference/history deletion and no weakened assertion. Do **not** call current aggregate check green. `artifacts/round10/name-guard.txt`.                                                                                                              |
+| Hosted CI                                           | Incoming-head3workflows all blocked before steps by payment/spending-limit annotation. Recorded once in `artifacts/round10/hosted-ci.json`; pushed delivery-head result is reported in existing PR1 without a recursive evidence-commit cycle. No billing change or hosted green claim.                                         |
+| Whole repository/history grep                       | Completed read-only snapshot before generated reports:1279tracked files; all4968locally stored blobs/123commits, including unreachable objects; ignored dependency/data files also covered. Counts/paths only, never email/key values. See `docs/reference/round10-hygiene.md` and JSON. No files/history deleted or rewritten. |
+
+The ignored environment file currently has no assignments, so no actual private values were available for exact comparison. Zero tracked/history credential-shaped regex candidates is **not** a guarantee against unknown secrets. Review retained fixture/author/license emails and reference image pixels privately before public use. Reference image locations/counts are in the hygiene report. Earlier zero-name delivery scans below are historical, not current-head clearance.
+
+**Owner-only items:** clean-user native installers; actual OS keyring/recovery and stopped-volume backup; production signing/notarization/update feed; real provider/messaging/mail/site/phone/device/installed-extension accounts; independent security/publication review; hosted account billing. Product billing/hosted purchase/credits remain deliberately disabled. Exact commands/expected results: RELEASE-CHECK and MANUAL-CHECKS. No publication, merge or security certification authorized.
+
+Evidence index updated: `artifacts/round9-verification.json` → `round10`. This final round is a truthful verification/handoff report, not an assertion that blocked prerequisites or owner-only services passed. Earlier continuation follows as historical accepted executable-source evidence.
+
+---
+
 # Round 9 continuation — implemented and locally accepted
 
 User direction completed locally without waiting for hosted CI. Same fixed session branch and existing PR1 remain open; no merge/new branch/PR/trailers or identity change. Runtime/test/build source **3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0**, including host-volume portability, was frozen before the complete run. Durable index: `artifacts/round9-verification.json`; command logs: `artifacts/round9-continuation/`.

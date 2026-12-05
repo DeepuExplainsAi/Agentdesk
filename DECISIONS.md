@@ -1,5 +1,14 @@
 # Decisions
 
+## Round 10 — final verification decisions
+
+- No shipped behavior, runtime/test/build input or dependency changed. Retain accepted3dcc186 executable-source results (191units,43browser,178statecrawl,534layouts0) rather than repeat expensive accepted gates, exactly as plan item2 directs. Do not claim a fresh current-head aggregate check.
+- Full browser installation was actually attempted and failed with pre-TLS `ECONNRESET` at the download host, outside allowed egress. Missing OS dependencies are not this failure. Do not substitute the audit headless browser or an untrusted binary for a real extension worker/panel test. Record install/launch exit1 honestly.
+- Hosted checks at incominga0b0b2b have no executed steps and the explicit payment/spending-limit annotation. Record once and move on; do not alter billing. Check pushed delivery head separately and report its exact result in existing PR1, not an endless new-commit/check loop.
+- Read-only hygiene covers the whole working tree, including ignored dependencies/data, and every locally stored blob/commit/tag including unreachable objects; only sanitized counts/paths are published. No matched emails, key values, history rewrites or file deletion. Regex results cannot certify unknown/encrypted credentials or screenshot pixels. The current ignored environment file has no assignments: zero exact private-value matches is vacuous, not secret clearance.
+- The new owner-authored plan conflicts with the standing name guard at lines3/11. Preserve the plan, reference inputs, history and assertions under the explicit report-only instruction; mark repository name hygiene FAIL. This is not a runtime regression or an excuse to invent a green aggregate. Detailed requested name counts/screenshots live only in the reference audit report, not application code.
+- `docs/STATUS.md` is the standalone ≤60-line handoff. State web build complete, separate retained local fixtures from blocked extension/hosted checks and enumerate owner-only native installers, keyring, signing, real accounts, security/publication review and billing. No merge/new branch/PR or identity change.
+
 - The autonomous brief's web-first direction takes precedence over the later desktop stack descriptions: SolidJS + TypeScript, Node 22 `node:sqlite` in WAL mode. Native Tauri/Rust is deferred until the web implementation is verified. Solid 1.9 is the stable release used, not an unreleased 2.x contract.
 - Everything is original implementation in this repository. No third-party application source was consulted. Dependencies provide generic libraries only.
 - Reference host `show.todofor.ai` is outside the sandbox's permitted network hosts. A final fetch attempt returned HTTP 500; no screenshots/spec archive was retrieved locally. Use the attached prose and dark design tokens; visual parity is unverified.
