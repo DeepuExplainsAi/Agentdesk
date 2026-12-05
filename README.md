@@ -1,7 +1,6 @@
 # AgentDesk
 
-Original local-first agent workspace with persisted chats, workflows, routines and tools.
-Built with TypeScript, SolidJS, Node22.12+ and SQLite; includes a desktop wrapper and companion.
+Original local-first agent workspace: TypeScript/SolidJS, Node22.12+, SQLite, desktop and companion.
 The active work is on the current checkout branch (`git branch --show-current`); PR1 remains open.
 Run: `npm ci && npm run build && npm start` after protecting first-owner setup.
 Current handoff and verification: [docs/STATUS.md](docs/STATUS.md).
