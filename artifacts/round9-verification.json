@@ -1,0 +1,117 @@
+{
+  "reference": "63112a9",
+  "status": "NOT DONE: hosted CI account prerequisite; remaining disabled preview boundaries recorded in GAPS",
+  "sourceRevision": "4a01906732b6eafb35318cf2b0420c636657507b",
+  "browserAndCaptureRevision": "d1e4cf70686036566084ccd16c2668170cd8705c",
+  "sourceDeltaAfterBrowserAcceptance": ["server/host-volume.ts", "tests/host-volume.test.ts"],
+  "sourceDeltaNote": "Host-only offline archive portability refusal regression; no HTTP/UI/crawler change. Full browser and capture gates were not rerun after this isolated utility change. Complete check and desktop build were rerun successfully.",
+  "check": {
+    "passed": true,
+    "tests": 184,
+    "testFiles": 40,
+    "formatTypeWebBuild": true,
+    "desktopBuild": true,
+    "smokeCombinations": 147,
+    "smokeFindings": 0,
+    "exitCode": 0
+  },
+  "focusedBrowser": {
+    "passed": 21,
+    "minutes": 5.1,
+    "retries": 0
+  },
+  "e2e": {
+    "passed": 40,
+    "minutes": 66,
+    "reportedDuration": "1.1h",
+    "skipped": 0,
+    "retried": 0,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "click": {
+    "states": 175,
+    "distinctControls": 1021,
+    "disabledControls": 166,
+    "failures": 0,
+    "unreachable": 0,
+    "minutes": 51.6,
+    "report": "artifacts/click-audit/results.json",
+    "generatedMechanism": "docs/MECHANISM.md"
+  },
+  "layout": {
+    "screens": 525,
+    "findings": 0,
+    "registryStates": 175,
+    "uniqueCombinations": 525,
+    "allCapturesPresent": true,
+    "viewports": ["1440x900", "1024x768", "390x844"],
+    "report": "artifacts/layout-audit/results.json",
+    "sampledCaptures": [
+      "1440x900-appearance-controls.png",
+      "1024x768-team-agent-permissions.png",
+      "390x844-browser-secure-input.png"
+    ],
+    "allImagesManuallyReviewed": false
+  },
+  "localization": {
+    "locales": ["en", "hi", "es", "de"],
+    "keysEach": 1925,
+    "authoredDisplayLabels": 435,
+    "mappedEntriesEachTranslatedLocale": 1885,
+    "expandedJourneyWidths": [390, 1280],
+    "expandedJourneyPassed": true
+  },
+  "performance": {
+    "snapshotMs": 59,
+    "snapshotBudgetMs": 1000,
+    "searchMs": 1,
+    "searchBudgetMs": 200,
+    "agents": 200,
+    "channels": 50,
+    "persistedMessages": 20000,
+    "streams": 50,
+    "chunksEach": 30,
+    "peak": 50,
+    "completed": 50,
+    "milliseconds": 498,
+    "rssGrowthBytes": 14147584,
+    "rssBudgetBytes": 268435456
+  },
+  "audit": {
+    "allVulnerabilities": 0,
+    "productionVulnerabilities": 0,
+    "allReport": "artifacts/round9-audit-all.json",
+    "productionReport": "artifacts/round9-audit-production.json"
+  },
+  "hygiene": {
+    "filesScanned": 1250,
+    "textFilesScanned": 326,
+    "actualPrivateEnvironmentValuesMatched": 0,
+    "privateKeyMarkers": 0,
+    "forbiddenNameFiles": 0,
+    "envIgnored": true,
+    "envTracked": false,
+    "newCommitAttributionTrailers": 0,
+    "prNameRuleMatches": 0,
+    "note": "Pre-delivery scan of tracked/unignored deliverable files; no secret values or private env names recorded. Rechecked after staging; owner configured identity preserved."
+  },
+  "hostedCI": {
+    "sourceRevision": "4a01906732b6eafb35318cf2b0420c636657507b",
+    "passed": false,
+    "jobsStarted": false,
+    "reason": "The job was not started because recent account payments have failed or your spending limit needs to be increased.",
+    "desktop": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390222",
+    "container": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390209",
+    "extension": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390193",
+    "ownerAction": "Resolve hosted account condition and rerun all three workflows on final pushed SHA; no billing changes made here."
+  },
+  "diagnostics": "artifacts/round9-placeholder-counts.json",
+  "notRun": [
+    "Real third-party accounts and service interoperability",
+    "Clean-user native OS installation/device/keyring recovery",
+    "Production signing/notarization and signed update distribution",
+    "Independent penetration review",
+    "Final-head hosted CI job execution"
+  ]
+}
