@@ -29,4 +29,18 @@ it('reports interrupted coverage as partial and exposes observed failures rather
   );
   expect(full).toContain('Full registered crawl.');
   expect(full).toContain('1 enabled, 0 disabled, 0 failures');
+  const unreachable = await renderMechanismReport(
+    [
+      ...outcomes,
+      {
+        screen: 'missing',
+        name: 'missing',
+        key: 'state',
+        outcome: 'unreachable-state',
+        errors: ['not ready'],
+      },
+    ],
+    { complete: false, states: 1 },
+  );
+  expect(unreachable).toContain('1 enabled, 1 disabled, 2 failures; 1 unreachable states');
 });
