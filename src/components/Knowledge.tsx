@@ -108,6 +108,8 @@ export function Memories() {
                         <p>{m.text}</p>
                         <footer>
                           <Avatar
+                            finish={a()?.avatarStyle}
+                            eyes={a()?.avatarEyes}
                             id={a()?.id}
                             hue={a()?.hue}
                             shape={a()?.shape}

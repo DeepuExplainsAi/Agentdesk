@@ -12,6 +12,8 @@ test('new permission and named-profile surfaces have no accessibility or geometr
   const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
   try {
     const data = await fixtures(context.request, host.base, true, false, true);
+    const agent = data.state.agents[0];
+    await data.api('agent.update', { id: agent.id, avatarStyle: 'outline', avatarEyes: 2 });
     const page = await context.newPage();
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
@@ -25,6 +27,12 @@ test('new permission and named-profile surfaces have no accessibility or geometr
       for (const id of ['team-agent-permissions', 'browser-profile-named']) {
         await page.goto(host.base);
         await page.locator('.page-rail').waitFor();
+        const avatar = page.locator('.agent-hit[title=' + JSON.stringify(agent.name) + '] .avatar');
+        await expect(avatar).toHaveAttribute('data-finish', 'outline');
+        await expect(avatar.locator('svg path').nth(2)).toHaveAttribute(
+          'd',
+          'M19 30L23 24L27 30ZM37 30L41 24L45 30Z',
+        );
         await states.find((state) => state.id === id)!.open({ page, base: host.base, ...data });
         await page.mouse.move(3, 3);
         expect((await auditPage(page)).findings, `${id}:${size.width}`).toEqual([]);

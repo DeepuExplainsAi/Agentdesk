@@ -359,6 +359,8 @@ export default function SidePanel(props: {
       <Show when={['Settings'].includes(props.tab)}>
         <div class="panel-scroll agent-details">
           <Avatar
+            finish={props.agent.avatarStyle}
+            eyes={props.agent.avatarEyes}
             id={props.agent.id}
             hue={props.agent.hue}
             shape={props.agent.shape}
