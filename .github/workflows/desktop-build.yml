@@ -1,7 +1,6 @@
 name: Unsigned desktop installers
 on:
   pull_request:
-    paths: ['desktop/**', 'server/**', 'shared/**', 'tests/**', 'scripts/**', 'package*.json', '.github/workflows/desktop-build.yml', '.gitattributes']
   workflow_dispatch:
   push:
     tags: ['desktop-v*']
