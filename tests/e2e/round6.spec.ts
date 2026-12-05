@@ -41,7 +41,9 @@ test('Round 6 command runner streams live plans, side questions stay out of hist
     await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
     await page.getByPlaceholder('Message Depth agent…').fill('fixture UI task');
     await page.getByRole('button', { name: 'Send message', exact: true }).click();
-    await expect(page.getByText('Started: fixture UI task', { exact: true })).toBeVisible();
+    await expect(
+      page.locator('.conversation .message-text').filter({ hasText: /^Started: fixture UI task$/ }),
+    ).toBeVisible();
     await expect(page.getByText('Live plan', { exact: true })).toBeVisible();
     await expect
       .poll(async () =>
