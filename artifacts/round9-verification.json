@@ -1,6 +1,6 @@
 {
   "reference": "63112a9",
-  "status": "Local continuation implemented and accepted without waiting for hosted CI; native, real-service, independent and hosted-final-head acceptance are not established.",
+  "status": "Web build complete; retained accepted executable-source results. Round10 extension prerequisite and hosted CI blocked; new owner plan fails repository name guard. Owner-only acceptance remains unexecuted.",
   "sourceRevision": "3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0",
   "browserAndCaptureRevision": "3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0",
   "implementationRevision": "7b25734e0954c8cfdcfc4b181574c05205a166c5",
@@ -193,7 +193,8 @@
     "envTracked": false,
     "newCommitTrailers": 0,
     "ownerIdentityConfigured": true,
-    "note": "All tracked/unignored deliverable files including binary captures scanned for actual private environment values; no values/names recorded. Name exclusions limited to reference inputs and regression dictionary. Rechecked after staging."
+    "note": "All tracked/unignored deliverable files including binary captures scanned for actual private environment values; no values/names recorded. Name exclusions limited to reference inputs and regression dictionary. Rechecked after staging.",
+    "scopeRevision": "a664cdf delivery scan; historical only, superseded for current repository/documentation findings by round10 report"
   },
   "finalFormat": {
     "passed": true,
@@ -297,5 +298,81 @@
       "sha256": "136d29dfb9fcb1f43f4ffcd5cfbad36b62ecde6d620e50e1797e34f23de604d9"
     }
   ],
-  "logFormatNote": "Completed command stdout/stderr retained as text with ANSI escapes and trailing whitespace removed only; failed optional extension prerequisite is separate and explicitly retained."
+  "logFormatNote": "Completed command stdout/stderr retained as text with ANSI escapes and trailing whitespace removed only; failed optional extension prerequisite is separate and explicitly retained.",
+  "round10": {
+    "incomingHead": "a0b0b2ba96292bfe8c977cb243d7b847e63d276a",
+    "shippedBehaviorChanged": false,
+    "runtimeTestBuildSourceChanged": false,
+    "acceptedRuntimeRevision": "3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0",
+    "fullCheckE2ECrawlLayoutRerun": false,
+    "reason": "Plan item2: do not repeat already accepted gates if code unchanged. Current documentation name-guard failure separately reported, not hidden by retained 191/43/178/534 results.",
+    "sourceEquality": "artifacts/round10/source-equality.txt",
+    "extension": {
+      "installCommand": "npx playwright install chromium",
+      "installExit": 1,
+      "installError": "ECONNRESET before TLS at cdn.playwright.dev; host outside sandbox permitted egress; browser download not possible in this environment. OS deps cannot repair network rejection. No alternate untrusted binary downloaded.",
+      "installLog": "artifacts/round10/browser-install.txt",
+      "command": "node --import tsx scripts/extension-smoke.ts",
+      "exit": 1,
+      "status": "FAIL prerequisite; worker/panel not executed",
+      "log": "artifacts/round10/extension.txt"
+    },
+    "currentNameGuard": {
+      "exit": 1,
+      "status": "FAIL",
+      "locations": ["plans/round-10.md:3", "plans/round-10.md:11"],
+      "log": "artifacts/round10/name-guard.txt",
+      "action": "Report only per instruction; plan/reference/history retained, no test exclusions/assertion weakening."
+    },
+    "hostedCI": "artifacts/round10/hosted-ci.json",
+    "hygieneReport": "docs/reference/round10-hygiene.md",
+    "hygieneRaw": "docs/reference/round10-hygiene.json",
+    "statusDocument": "docs/STATUS.md",
+    "ownerOnly": [
+      "Native installers",
+      "OS keyring and recovery",
+      "Signing/notarization/update distribution",
+      "Real accounts and installed devices/extension",
+      "Independent security and publication review",
+      "Hosted account billing; product payments remain disabled"
+    ],
+    "statusDocumentLines": 54,
+    "formatCheck": {
+      "exit": 0,
+      "log": "artifacts/round10/format-check.txt"
+    },
+    "reportScopeNote": "Whole-tree/history hygiene is a sanitized incoming-head snapshot before generated reports; the existing source-only privacy/name scan is historical. Current tracked name guard FAILS the new plan; no fresh aggregate pass claimed. No actual private values available for comparison.",
+    "artifactIntegrity": [
+      {
+        "path": "artifacts/round10/browser-install.txt",
+        "bytes": 3395,
+        "sha256": "4b09c67249bf009330d30934e0558778767d0fad1bdbb429d82cc01e3e8a292e"
+      },
+      {
+        "path": "artifacts/round10/extension.txt",
+        "bytes": 1104,
+        "sha256": "bef516d70e883289121cba8ac3d927424c2a757056cfe99fe29efb5ceaa10ed4"
+      },
+      {
+        "path": "artifacts/round10/format-check.txt",
+        "bytes": 185,
+        "sha256": "7af90d543748c5991cf333407cb7ef7d3efde04c8ffed1159f8c96d30e1471c6"
+      },
+      {
+        "path": "artifacts/round10/hosted-ci.json",
+        "bytes": 2872,
+        "sha256": "071d7f420f78e0442f2b5b003282e695611ec717e070b5f3ee4c37da29674efe"
+      },
+      {
+        "path": "artifacts/round10/name-guard.txt",
+        "bytes": 993,
+        "sha256": "bcfc78299ba113ebaefa5ee5137cc4804e458bd49eac569511690a7ea2cb920e"
+      },
+      {
+        "path": "artifacts/round10/source-equality.txt",
+        "bytes": 651,
+        "sha256": "8ee18a9e69839bac8a4e503e2ea5a2a33ca98193f664a53d9a70ad9795ce0875"
+      }
+    ]
+  }
 }

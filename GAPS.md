@@ -1,3 +1,20 @@
+# Round 10 — web build complete; owner-only acceptance remains
+
+No shipped behavior or executable/test/build input changed. The accepted3dcc186 web implementation includes rotation, revision-approved host task previews and persistent four-language onboarding; they are **not** remaining implementation gaps.191units/43browser/178statecrawl/534layouts0 remain accepted source evidence; plan item2 explicitly avoids repeating them unchanged. `docs/STATUS.md` is the standalone project handoff.
+
+| Remaining boundary                    | Actual final disposition / owner action                                                                                                                                                                                                                                                                                         |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Installed extension worker/panel      | Install attempted: pre-TLS `ECONNRESET` at a browser-download host outside permitted egress; launch exit1/missing full executable. **FAIL prerequisite**, not real extension acceptance. Install full Chromium on an unrestricted owner machine and run RELEASE-CHECK.                                                          |
+| Current repository naming/publication | **FAIL** unchanged name guard: new owner plan lines3/11. Report-only instruction means plan/reference/history retained; no assertion weakened. Snapshot whole-tree/history counts, emails/key-pattern caveats and reference image locations: `docs/reference/round10-hygiene.md`. Current aggregate check is not claimed green. |
+| Hosted CI                             | Payment/spending-limit annotation blocks job steps; no hosted pass. Incoming exact-head output retained in `artifacts/round10/hosted-ci.json`; final delivery-head check reported in existing PR1. Owner billing only, no billing change made.                                                                                  |
+| Native installers / keyring / signing | Owner-only clean-user multi-OS install/device/keyring recovery, production certificates/notarization/update-feed verification; not inferred from compilation or child fixtures.                                                                                                                                                 |
+| Real accounts / independent security  | Real provider/messaging/mail/sites/phone/installed-extension interoperability and independent penetration/publication review untested. Regex scan does not inspect image pixels or establish secret-free history.                                                                                                               |
+| Billing / hosted purchase / credits   | Intentionally disabled. No fake money, users, purchase or account success.                                                                                                                                                                                                                                                      |
+
+No deletion, reference relocation or history rewrite; no merge/new branch/PR/identity change. Exact owner commands are in RELEASE-CHECK/MANUAL-CHECKS. Earlier gaps/evidence below are historical and do not override this current handoff or turn unchanged accepted local results into a new final-head green claim.
+
+---
+
 # Round 9 continuation — enabled controls and local final-source rerun
 
 The three account-free gaps are implemented, not deferred to an account or native device:
