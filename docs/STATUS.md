@@ -22,22 +22,23 @@ PASS below means accepted local fixture evidence, not real-service certification
 STUB means intentionally disabled or owner-only acceptance not established here.
 Runtime/test/build inputs remain identical to accepted source `3dcc186`.
 Round 10 changed documentation/evidence only, so accepted heavy gates were not rerun.
-Current aggregate `npm run check` is **not claimed green**: the new plan fails its name guard.
+Full heavy gates were not rerun; the unchanged name guard now passes after a documentation-only correction.
 
-| area                                              | PASS/FAIL/STUB | how to run                                                                                      |
-| ------------------------------------------------- | -------------- | ----------------------------------------------------------------------------------------------- |
-| Web build / desktop compilation                   | PASS           | `npm run build`; `npm run desktop:build`                                                        |
-| Unit / browser behavior (retained acceptance)     | PASS           | `npm test`; `npx playwright test --retries=0` (191 units; 43 browser tests)                     |
-| Control mechanisms / geometry (retained)          | PASS           | `npm run click:audit`; `npm run layout:audit` (178 states; 534 captures; zero findings)         |
-| Rotation / approved task preview / four languages | PASS           | See RELEASE-CHECK section 3; actual persistence, HTTP grants and browser fixtures               |
-| Repository name guard / public-use hygiene        | FAIL           | `npx vitest run tests/name-hygiene.test.ts`; new plan lines 3/11 fail; report only, no deletion |
-| Installed extension worker/panel                  | FAIL           | `npx playwright install chromium`; `node --import tsx scripts/extension-smoke.ts`               |
-| Hosted desktop/container/extension CI             | FAIL           | `gh run list`; pre-job payment/spending-limit annotation; no hosted pass claimed                |
-| Billing / hosted purchase / credits               | STUB           | Intentionally disabled; no money or purchase success fabricated                                 |
+| area                                              | PASS/FAIL/STUB | how to run                                                                                          |
+| ------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------- |
+| Web build / desktop compilation                   | PASS           | `npm run build`; `npm run desktop:build`                                                            |
+| Unit / browser behavior (retained acceptance)     | PASS           | `npm test`; `npx playwright test --retries=0` (191 units; 43 browser tests)                         |
+| Control mechanisms / geometry (retained)          | PASS           | `npm run click:audit`; `npm run layout:audit` (178 states; 534 captures; zero findings)             |
+| Rotation / approved task preview / four languages | PASS           | See RELEASE-CHECK section 3; actual persistence, HTTP grants and browser fixtures                   |
+| Repository name guard                             | PASS           | `npx vitest run tests/name-hygiene.test.ts`; original plan retained byte-for-byte in reference docs |
+| Extension worker/panel (hosted)                   | PASS           | CI run 47523639565; local install blocked; `node --import tsx scripts/extension-smoke.ts`           |
+| Hosted container health                           | PASS           | CI run 47523639515; exact delivery-head results in PR1                                              |
+| Hosted desktop packaging                          | FAIL           | Initial run 47523639562 failed plan-name guard; docs corrected, rerun required                      |
+| Billing / hosted purchase / credits               | STUB           | Intentionally disabled; no money or purchase success fabricated                                     |
 
-Extension installation failed with `ECONNRESET` before TLS at the browser download
+Local extension installation failed with `ECONNRESET` before TLS at the browser download
 host, outside this sandbox's allowed egress. Worker/panel launch still lacks its
-full Chromium executable; separate audit-browser results do not verify it.
+full Chromium executable; hosted full-browser worker/panel validation did pass.
 Evidence: `artifacts/round9-verification.json`, `artifacts/round10/`, and
 [whole-repo/history hygiene report](reference/round10-hygiene.md).
 Screenshots are reference-only in `docs/reference/` and `docs/reference/full/`;

@@ -1,3 +1,4 @@
+
 > agentdesk@0.1.0 format:check
 > prettier --check src shared server scripts tests plans docs desktop *.ts *.json *.md
 
