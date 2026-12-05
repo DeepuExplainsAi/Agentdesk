@@ -2,6 +2,8 @@
 
 New real-HTTP permission matrix covers none404/view/chat/manage, indirect table/file reads, host-only operations, denied audit and session revocation. Host-input fixtures verify origin binding, one-use concurrent approval, protected-field typing refusal, residual-copy capture denial and secret non-disclosure in returned snapshots/database bytes. New tests are not a security certification. The production browser public-network transport is unchanged; only the disposable test entrypoint intercepts the local fixture origin. Updater child2→3→2 is not signed-OS installation acceptance. Final full gates and external-account/device review are pending.
 
+Offline stopped-data-volume recovery is separately implemented in `server/host-volume.ts`, not an HTTP command. Three fixture tests cover credential/owner-password/managed-file roundtrip, tamper/traversal/link/environment/live-journal refusals and the actual CLI. Archives always use independent-password scrypt/AES-GCM; existing targets and archives are refused. Size/entry limits and a private staging directory bound extraction. Operators must genuinely stop all writers and trust source/destination parents; metadata/journal checks are not a freeze, lock or hostile-filesystem boundary. Ordinary cleanup is not secure erasure or crash-atomic durability. External environment/OS keyrings/other volumes need separate protected recovery. See `HOST-VOLUME.md`; no real native recovery certification.
+
 ---
 
 # Security self-review — current through Round 8
