@@ -92,6 +92,14 @@ it('refuses tampering, traversal, live markers, environment files and source sym
     writeFileSync(join(source, '.env'), 'fixture-only-not-a-real-key');
     expect(() => createStoppedVolume(source, archive, password, true)).toThrow('environment-file');
     rmSync(join(source, '.env'));
+    mkdirSync(join(source, '.GIT'));
+    expect(() => createStoppedVolume(source, archive, password, true)).toThrow('Unsafe');
+    rmSync(join(source, '.GIT'), { recursive: true });
+    if (process.platform !== 'win32') {
+      writeFileSync(join(source, 'literal\\separator'), 'fixture-portable-name');
+      expect(() => createStoppedVolume(source, archive, password, true)).toThrow('Unsafe');
+      rmSync(join(source, 'literal\\separator'));
+    }
     writeFileSync(join(source, 'agentdesk.db-wal'), 'fixture-journal');
     expect(() => createStoppedVolume(source, archive, password, true)).toThrow(
       'Stop the application',
