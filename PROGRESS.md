@@ -22,6 +22,10 @@ Hosted container build/start/health also PASS47530491810 on603b564. Sanitized ex
 
 Fresh sourcea0173cc:198units/43files PASS, web build PASS, desktop compilation PASS; **complete182statecrawl/1061enabled/160disabled/0failures/0unreachable PASS**. Both Import/Transfer exports observed actual downloads. `docs/MECHANISM.md` and `artifacts/click-audit/results.json` are now regenerated from this completed run. The48-test browser suite continues after its crawl; full546layout follows. No runtime/test/build edits sincea0173cc. `artifacts/round11/source-manifest.json` hashes241inputs. Current runtime hosted3OS desktop47539077562, installed companion47539077458 and container47539077410 allSUCCESS; `hosted-runtime.json` is exact-source, not a retained prior-source substitute. Updated read-only hygiene snapshot also coversa0173cc, with no tracked/history credential-shaped match and no claim that pattern scans or zero available private values certify publication.
 
+### Matrix harness budget correction, no product-code change
+
+The frozen-source full48-test attempt completed **47PASS;1FAIL**: expanded165-case smoke hit its old480000ms test deadline near the end, with no findings in its completed console records. Its report file was not replaced, so the prior165/0 JSON is not claimed as this attempt's result. Details: `artifacts/round11/smoke-budget-failure.json`. The runtime, detectors, assertions, full182-state crawl, state registry and performance limits remain unchanged. Only the smoke harness budget becomes900000ms to fit the grown matrix. Re-run every non-crawl browser test and full546layout; retain the completed exact-runtime182-state crawl rather than repeat an unrelated hour-long unchanged mechanism sweep. Final results will explicitly distinguish this failed attempt from the subsequent accepted runs.
+
 ## Historical progress (superseded by current section above)
 
 # Round 10 — web build complete; owner-only checks listed
