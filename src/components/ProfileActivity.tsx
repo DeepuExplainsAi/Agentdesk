@@ -50,14 +50,14 @@ export default function ProfileActivity() {
             ['Peak day', String(Math.max(0, ...days().map((d) => d.count))), 'Messages in a day'],
             ['Messages', String(snapshot()?.messages.length || 0), 'Stored locally'],
             ['Active days', String(active()), 'Past 364 days'],
-            ['Account activity', 'Local', 'Authenticated local account'],
+            ['Account activity', displayLabel('Local'), 'Authenticated local account'],
           ]}
         >
           {([label, value, hint]) => (
             <section>
-              <small>{label}</small>
+              <small>{displayLabel(label)}</small>
               <strong>{value}</strong>
-              <small>{hint}</small>
+              <small>{displayLabel(hint)}</small>
             </section>
           )}
         </For>

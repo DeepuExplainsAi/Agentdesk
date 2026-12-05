@@ -404,9 +404,9 @@ export function Connections() {
         {(c) => (
           <article class="setting-row">
             <span>
-              <strong>{c.name}</strong>
-              <small>{c.description}</small>
-              <small>{c.state}</small>
+              <strong>{displayLabel(c.name)}</strong>
+              <small>{displayLabel(c.description)}</small>
+              <small>{displayLabel(c.state)}</small>
             </span>
             <button
               disabled={c.state === 'unavailable'}
@@ -416,7 +416,7 @@ export function Connections() {
               }}
             >
               {tr('m23c778bec476')}
-              {c.name}
+              {displayLabel(c.name)}
             </button>
           </article>
         )}

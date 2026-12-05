@@ -1914,5 +1914,14 @@
   "m20cd938a2ea6": "rejected",
   "m1cf125998d7c": "Hello. This is how your replies will sound. A little clarity, and a little more possibility.",
   "display-numeric-percent-full": "100%",
-  "me7a2f2d9cef9": "Avatar already uses the default appearance"
+  "me7a2f2d9cef9": "Avatar already uses the default appearance",
+  "m94488f98548e": "Custom HTTP connection",
+  "m34743a6c576f": "Owner endpoint, bounded JSON POST, explicit per-agent grant.",
+  "m5fa65904a450": "Custom command connection",
+  "m1c0b44e60175": "Owner-trusted absolute executable and literal argv. No shell.",
+  "mf44fc28f49c9": "Hosted messaging bridge",
+  "m4f417dd1f0d6": "No bridge service or external account authorization is supplied.",
+  "mba691ba042bc": "unavailable",
+  "m12a7bd86e0a4": "connected",
+  "m96b39afaa89c": "needs credentials"
 }

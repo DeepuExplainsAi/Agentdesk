@@ -629,7 +629,7 @@ export function Vault() {
           >
             {([v, label]) => (
               <button classList={{ active: kind() === v }} onClick={() => setKind(v)}>
-                {label}
+                {displayLabel(label)}
               </button>
             )}
           </For>

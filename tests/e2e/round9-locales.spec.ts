@@ -21,19 +21,20 @@ const key = (text: string) => {
 test('translated navigation and authored catalogs preserve machine settings in all four languages', async ({
   browser,
 }) => {
-  test.setTimeout(300000);
+  test.setTimeout(480000);
   const host = await auditServer('locale-journey');
   try {
     for (const locale of ['en', 'hi', 'es', 'de'] as const) {
       const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
       const errors: string[] = [];
       try {
-        await fixtures(context.request, host.base, true);
+        const { api } = await fixtures(context.request, host.base, true);
         await context.addInitScript((locale) => {
           localStorage.setItem('agentdesk:started', 'yes');
           localStorage.setItem('agentdesk:language', locale);
         }, locale);
         const page = await context.newPage();
+        page.setDefaultTimeout(15000);
         page.on('pageerror', (error) => errors.push(error.message));
         const text = (message: string) => catalogs[locale][key(message)].trim();
         for (const size of [
@@ -44,6 +45,23 @@ test('translated navigation and authored catalogs preserve machine settings in a
           await page.goto(host.base);
           await page.locator('.page-rail').waitFor();
           await expect(page.locator('html')).toHaveAttribute('lang', locale);
+          await page.keyboard.press('Control+Shift+A');
+          for (const message of [
+            'Inbox Helper',
+            'Trip Planner',
+            'Personal Organizer',
+            'Shopping Scout',
+            'Drafts replies and keeps follow-ups from slipping.',
+          ])
+            await expect(
+              page.locator('.creating-agent').getByText(text(message), { exact: true }),
+            ).toBeVisible();
+          expect(
+            (await auditPage(page)).findings,
+            `${locale}:${size.width}:agent suggestions`,
+          ).toEqual([]);
+          await page.locator('.creating-agent header button').click();
+
           await page.getByRole('button', { name: text('Settings'), exact: true }).click();
           const nav = page.getByRole('navigation', { name: text('Settings sections') });
           await nav.getByRole('button', { name: text('Appearance'), exact: true }).click();
@@ -62,8 +80,32 @@ test('translated navigation and authored catalogs preserve machine settings in a
             (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations,
             `${locale}:${size.width}`,
           ).toEqual([]);
+          await nav.getByRole('button', { name: text('Notifications'), exact: true }).click();
+          await page.getByRole('button', { name: text('Needs me'), exact: true }).click();
+          await expect
+            .poll(async () => (await api('workspace.snapshot')).settings.notificationLevel)
+            .toBe('needs-me');
+          expect(
+            (await auditPage(page)).findings,
+            `${locale}:${size.width}:notification choices`,
+          ).toEqual([]);
+          await nav.getByRole('button', { name: text('Profile'), exact: true }).click();
+          for (const message of [
+            'Tokens',
+            'Reported tokens only; unreported usage excluded',
+            'Active days',
+            'Stored locally',
+            'Authenticated local account',
+          ])
+            await expect(
+              page.locator('.profile-stats').getByText(text(message), { exact: true }),
+            ).toBeVisible();
+          expect(
+            (await auditPage(page)).findings,
+            `${locale}:${size.width}:profile activity`,
+          ).toEqual([]);
           await page.getByRole('button', { name: text('Close dialog'), exact: true }).click();
-          for (const name of ['Workflows', 'Library', 'Team', 'Marketplace']) {
+          for (const name of ['Workflows', 'Library', 'Team', 'Marketplace', 'Vault']) {
             const rail = page.getByRole('navigation', { name: text('Pages'), exact: true });
             const target = rail.getByRole('button', { name: text(name), exact: true });
             if (await target.isVisible()) await target.click();
@@ -74,6 +116,11 @@ test('translated navigation and authored catalogs preserve machine settings in a
                 .getByRole('button', { name: text(name), exact: true })
                 .click();
             }
+            if (name === 'Vault')
+              for (const message of ['All items', 'Logins', 'API keys', 'Contacts', 'Cards'])
+                await expect(
+                  page.getByRole('button', { name: text(message), exact: true }),
+                ).toBeVisible();
             await page.mouse.move(3, 3);
             await page.waitForTimeout(80);
             expect((await auditPage(page)).findings, `${locale}:${size.width}:${name}`).toEqual([]);
@@ -83,6 +130,17 @@ test('translated navigation and authored catalogs preserve machine settings in a
           if (!(await page.locator('.agent-hit').first().isVisible()))
             await page.getByRole('button', { name: text('Toggle sidebar'), exact: true }).click();
           await page.locator('.agent-hit').first().click();
+          await page.locator('.message').first().hover();
+          await page
+            .getByRole('button', { name: text('More message actions'), exact: true })
+            .first()
+            .click();
+          for (const message of ['Like', 'Heart', 'Idea'])
+            await expect(page.locator('.message-more-menu')).toContainText(text(message));
+          await page
+            .getByRole('button', { name: text('More message actions'), exact: true })
+            .first()
+            .click();
           await page.locator('.agent-title').click();
           await page
             .locator('.editing-agent')
@@ -109,6 +167,26 @@ test('translated navigation and authored catalogs preserve machine settings in a
           expect(
             (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations,
             `${locale}:${size.width}:advanced panel`,
+          ).toEqual([]);
+          await page.getByRole('button', { name: text('Close side panel'), exact: true }).click();
+          await page.locator('.agent-title').click();
+          await page
+            .locator('.editing-agent')
+            .getByRole('button', { name: text('Apps'), exact: true })
+            .click();
+          for (const message of [
+            'Custom HTTP connection',
+            'Owner endpoint, bounded JSON POST, explicit per-agent grant.',
+            'Custom command connection',
+            'Hosted messaging bridge',
+            'No bridge service or external account authorization is supplied.',
+          ])
+            await expect(
+              page.locator('.side-panel').getByText(text(message), { exact: true }),
+            ).toBeVisible();
+          expect(
+            (await auditPage(page)).findings,
+            `${locale}:${size.width}:connection catalog`,
           ).toEqual([]);
         }
         expect(errors, locale).toEqual([]);

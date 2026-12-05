@@ -446,8 +446,8 @@ export default function AgentEditor(props: {
                 >
                   <Avatar hue={h} shape={s} size="var(--size-34px)" />
                   <span>
-                    <strong>{n}</strong>
-                    <small>{d}</small>
+                    <strong>{displayLabel(n)}</strong>
+                    <small>{displayLabel(d)}</small>
                   </span>
                 </button>
               )}

@@ -782,7 +782,7 @@ export default function Conversation(props: {
                               }}
                             >
                               {m.reaction === reaction ? tr('m5948954e3b49') : ''}
-                              {label}
+                              {displayLabel(label)}
                               {tr('me52cc9022f36')}
                             </button>
                           )}
