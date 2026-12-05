@@ -1788,3 +1788,58 @@ Run only after approval; edit the queued task to revise, or cancel it without a 
 Approve and run	मंज़ूरी देकर चलाएँ	Aprobar y ejecutar	Freigeben und ausführen
 Cancel task	कार्य रद्द करें	Cancelar tarea	Aufgabe abbrechen
 Context archive {number}	संदर्भ संग्रह {number}	Archivo de contexto {number}	Kontextarchiv {number}
+Palette files	पैलेट फ़ाइलें	Archivos de paleta	Palettendateien
+Import a small JSON palette with readable background, text and accent colors. Applies on this device only.	पढ़ने योग्य पृष्ठभूमि, पाठ और हाइलाइट रंगों वाली छोटी JSON पैलेट आयात करें। केवल इस डिवाइस पर लागू।	Importa una pequeña paleta JSON con fondo, texto y acento legibles. Solo se aplica en este dispositivo.	Eine kleine JSON-Palette mit lesbarem Hintergrund, Text und Akzent importieren. Gilt nur auf diesem Gerät.
+Import palette file	पैलेट फ़ाइल आयात करें	Importar paleta	Palettendatei importieren
+Export palette file	पैलेट फ़ाइल निर्यात करें	Exportar paleta	Palettendatei exportieren
+Reset custom palette	कस्टम पैलेट रीसेट करें	Restablecer paleta	Eigene Palette zurücksetzen
+Palette refused: use a version 1 data-only palette under 4096 bytes with sufficient contrast.	पैलेट अस्वीकृत: पर्याप्त कंट्रास्ट वाली 4096 बाइट से छोटी संस्करण 1 डेटा पैलेट का उपयोग करें।	Paleta rechazada: usa datos de versión 1 de menos de 4096 bytes con contraste suficiente.	Palette abgelehnt: Version-1-Daten unter 4096 Byte mit ausreichendem Kontrast verwenden.
+Use server policy	सर्वर नीति का उपयोग करें	Usar política del servidor	Serverrichtlinie verwenden
+Clear tone	स्पष्ट ध्वनि	Tono claro	Klarer Ton
+Soft tone	हल्की ध्वनि	Tono suave	Sanfter Ton
+Open system settings	सिस्टम सेटिंग्स खोलें	Abrir ajustes del sistema	Systemeinstellungen öffnen
+Unavailable: this client has no reviewed cross-platform OS notification-settings launcher. Use your operating system notification settings manually.	अनुपलब्ध: इस क्लाइंट में समीक्षित बहु-प्लेटफ़ॉर्म सूचना सेटिंग्स लॉन्चर नहीं है। सिस्टम की सूचना सेटिंग्स स्वयं खोलें।	No disponible: no hay un lanzador revisado para los ajustes de notificaciones del sistema. Ábrelos manualmente.	Nicht verfügbar: Kein geprüfter plattformübergreifender Starter für Benachrichtigungseinstellungen. Diese manuell im Betriebssystem öffnen.
+Local mail tags and rules	स्थानीय ईमेल टैग और नियम	Etiquetas y reglas locales	Lokale Mail-Tags und Regeln
+Rules add local tags by sender or subject text. They never forward, send, delete or move remote mail.	नियम प्रेषक या विषय के पाठ से स्थानीय टैग जोड़ते हैं। वे दूरस्थ मेल भेजते, हटाते या स्थानांतरित नहीं करते।	Las reglas añaden etiquetas locales por remitente o asunto. Nunca envían, borran ni mueven correo remoto.	Regeln ergänzen lokale Tags nach Absender oder Betreff. Sie versenden, löschen oder verschieben keine entfernten E-Mails.
+Match field	मिलान फ़ील्ड	Campo de coincidencia	Vergleichsfeld
+Subject	विषय	Asunto	Betreff
+Sender	प्रेषक	Remitente	Absender
+Contains text	पाठ शामिल है	Contiene texto	Enthält Text
+Tag name	टैग नाम	Nombre de etiqueta	Tag-Name
+Save local rule	स्थानीय नियम सहेजें	Guardar regla local	Lokale Regel speichern
+Delete local rule	स्थानीय नियम हटाएँ	Eliminar regla local	Lokale Regel löschen
+Filter by exact tag	सटीक टैग से छाँटें	Filtrar por etiqueta exacta	Nach genauem Tag filtern
+Manual tags, comma separated	मैनुअल टैग, अल्पविराम से अलग	Etiquetas manuales separadas por comas	Manuelle Tags, durch Kommas getrennt
+Save manual tags	मैनुअल टैग सहेजें	Guardar etiquetas manuales	Manuelle Tags speichern
+Language	भाषा	Idioma	Sprache
+Pair with your own server. Credentials stay in browser-session memory; pair again after browser restart. Revoke old devices in server settings.	अपने सर्वर से जोड़ें। प्रमाण-पत्र ब्राउज़र सत्र की मेमोरी में रहते हैं; ब्राउज़र पुनः शुरू होने पर फिर जोड़ें। पुराने डिवाइस सर्वर सेटिंग्स में निरस्त करें।	Vincula tu servidor. Las credenciales quedan en memoria de sesión; vuelve a vincular tras reiniciar. Revoca dispositivos antiguos en el servidor.	Mit eigenem Server koppeln. Zugangsdaten bleiben im Sitzungsspeicher; nach Browserneustart erneut koppeln. Alte Geräte am Server widerrufen.
+Server URL	सर्वर URL	URL del servidor	Server-URL
+One-time owner pairing code	एक बार उपयोग वाला स्वामी पेयरिंग कोड	Código de vinculación del propietario	Einmaliger Kopplungscode des Eigentümers
+Pair device	डिवाइस जोड़ें	Vincular dispositivo	Gerät koppeln
+Conversation	बातचीत	Conversación	Unterhaltung
+Message	संदेश	Mensaje	Nachricht
+Refresh conversation	बातचीत रीफ़्रेश करें	Actualizar conversación	Unterhaltung aktualisieren
+Task updates	कार्य अपडेट	Actualizaciones de tareas	Aufgabenstatus
+Send selected page text	चयनित पृष्ठ का पाठ भेजें	Enviar texto seleccionado	Ausgewählten Seitentext senden
+Read page with owner site grant	स्वामी की साइट अनुमति से पृष्ठ पढ़ें	Leer página con permiso del propietario	Seite mit Websitefreigabe lesen
+Revoke this device	इस डिवाइस को निरस्त करें	Revocar este dispositivo	Dieses Gerät widerrufen
+Not connected	कनेक्ट नहीं है	Sin conexión	Nicht verbunden
+Connected; last update	कनेक्ट है; अंतिम अपडेट	Conectado; última actualización	Verbunden; letzte Aktualisierung
+Update failed or pairing revoked. Displayed messages may be stale; reconnect or retry.	अपडेट विफल या पेयरिंग निरस्त। दिख रहे संदेश पुराने हो सकते हैं; फिर जोड़ें या प्रयास करें।	Actualización fallida o vínculo revocado. Los mensajes pueden estar desactualizados; reconecta o reintenta.	Aktualisierung fehlgeschlagen oder Kopplung widerrufen. Nachrichten können veraltet sein; erneut verbinden oder versuchen.
+Pair with a server first.	पहले सर्वर से जोड़ें।	Vincula primero un servidor.	Zuerst mit einem Server koppeln.
+Request failed, timed out or pairing was revoked. No success is assumed.	अनुरोध विफल, समय समाप्त या पेयरिंग निरस्त। सफलता नहीं मानी गई।	Solicitud fallida, agotada o vínculo revocado. No se presupone éxito.	Anfrage fehlgeschlagen, Zeit abgelaufen oder Kopplung widerrufen. Kein Erfolg wird angenommen.
+Agent reply	एजेंट का उत्तर	Respuesta del agente	Agentenantwort
+Select an agent and enter a message.	एजेंट चुनें और संदेश लिखें।	Selecciona un agente y escribe un mensaje.	Agent auswählen und Nachricht eingeben.
+Message accepted into the real task queue.	संदेश वास्तविक कार्य कतार में स्वीकार किया गया।	Mensaje aceptado en la cola real.	Nachricht in die echte Aufgabenwarteschlange aufgenommen.
+Use HTTPS, or HTTP on localhost, without URL credentials.	HTTPS या लोकलहोस्ट पर HTTP का उपयोग करें; URL में प्रमाण-पत्र न रखें।	Usa HTTPS o HTTP en localhost, sin credenciales en la URL.	HTTPS oder HTTP auf localhost verwenden, ohne Zugangsdaten in der URL.
+Browser host permission denied.	ब्राउज़र होस्ट की अनुमति अस्वीकृत।	Permiso del navegador denegado.	Hostberechtigung im Browser verweigert.
+Paired for this browser session. Site reading still needs explicit grants.	इस ब्राउज़र सत्र के लिए जोड़ा गया। साइट पढ़ने के लिए स्पष्ट अनुमति अभी भी आवश्यक है।	Vinculado durante esta sesión. Leer sitios requiere permisos explícitos.	Für diese Browsersitzung gekoppelt. Seitenzugriff benötigt weiterhin ausdrückliche Freigaben.
+Select text on an active HTTP page; navigation must remain on the same site.	सक्रिय HTTP पृष्ठ पर पाठ चुनें; उसी साइट पर बने रहें।	Selecciona texto en una página HTTP activa; la navegación debe permanecer en el mismo sitio.	Text auf einer aktiven HTTP-Seite auswählen; Navigation muss auf derselben Website bleiben.
+Running	चल रहा है	En curso	Läuft
+Awaiting approval or release	अनुमोदन या रिलीज़ की प्रतीक्षा	Pendiente de aprobación o liberación	Wartet auf Freigabe
+Failed	विफल	Fallida	Fehlgeschlagen
+Stopped	रोका गया	Detenida	Gestoppt
+Unknown status	अज्ञात स्थिति	Estado desconocido	Unbekannter Status
+No cost estimate	लागत रिपोर्ट नहीं हुई	Sin coste informado	Keine Kosten gemeldet
+{known} of {total} tasks report cost. Totals and shares use only these reports.	{total} में से {known} कार्यों ने लागत रिपोर्ट की है। कुल और हिस्से केवल इन रिपोर्ट पर आधारित हैं।	{known} de {total} tareas informan del coste. Totales y porcentajes usan solo esos informes.	{known} von {total} Aufgaben melden Kosten. Summen und Anteile verwenden nur diese Angaben.
+Notifications are working.	सूचनाएँ काम कर रही हैं।	Las notificaciones funcionan.	Benachrichtigungen funktionieren.

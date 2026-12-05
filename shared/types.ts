@@ -20,6 +20,7 @@ export type Agent = {
   hidden: boolean;
   unread: boolean;
   muted: boolean;
+  notificationLevel?: 'inherit' | 'all' | 'needs-me' | 'none';
   contextWindow?: number;
   reviewAfterTurns?: boolean;
   autoRotateContext?: boolean;

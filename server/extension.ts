@@ -7,6 +7,42 @@ import { PublicError } from './public-error';
 import { z } from 'zod';
 const hash = (s: string) => createHash('sha256').update(s).digest('hex');
 export class ExtensionService {
+  private sends = new Map<string, Promise<unknown>>();
+  async send(
+    deviceId: string,
+    input: { agentId: string; text: string; url?: string; clientMessageId?: string },
+  ) {
+    const key = deviceId + '-' + input.agentId;
+    const operation = (this.sends.get(key) || Promise.resolve())
+      .catch(() => {})
+      .then(async () => {
+        if (!this.core.store.get('extensionDevices', deviceId))
+          throw new PublicError('Extension revoked');
+        let thread = this.core.store.get<any>('extensionThreads', key);
+        if (!thread) {
+          const created = await this.core.execute('thread.create', {
+            agentId: input.agentId,
+            name: 'Browser companion',
+          });
+          thread = { id: key, threadId: created.id };
+          this.core.store.put('extensionThreads', thread);
+        }
+        if (!this.core.store.get('extensionDevices', deviceId))
+          throw new PublicError('Extension revoked');
+        return this.core.enqueue({
+          conversationId: thread.threadId,
+          agentId: input.agentId,
+          text: (input.url ? `Untrusted page context from ${input.url}\n` : '') + input.text,
+          clientMessageId: input.clientMessageId || uid('extension'),
+        });
+      });
+    this.sends.set(key, operation);
+    try {
+      return await operation;
+    } finally {
+      if (this.sends.get(key) === operation) this.sends.delete(key);
+    }
+  }
   constructor(readonly core: Core) {
     core.handlers.set('extension.read', async ({ id, agentId, origin }) => {
       core.require('agents', agentId);
@@ -142,7 +178,18 @@ export class ExtensionService {
           res.json(this.pair(z.string().max(100).parse(req.body.code)));
           return;
         }
+        if (
+          !['read-tasks', 'read-result', 'agents', 'messages', 'state', 'send', 'revoke'].includes(
+            action,
+          )
+        )
+          throw new PublicError('Unknown extension action');
         const d = this.device(req.get('authorization')?.replace(/^Bearer /, '') || '');
+        if (action === 'revoke') {
+          this.core.store.remove('extensionDevices', d.id);
+          res.json({ revoked: true });
+          return;
+        }
         if (action === 'read-tasks') {
           res.json(
             this.core.store
@@ -193,22 +240,46 @@ export class ExtensionService {
           res.json(this.core.snapshot().agents.map(({ id, name }) => ({ id, name })));
           return;
         }
-        if (action === 'messages') {
+        if (action === 'messages' || action === 'state') {
           const agentId = z.string().max(120).parse(req.body.agentId);
           const thread = this.core.store.get<any>('extensionThreads', d.id + '-' + agentId);
+          this.core.require('agents', agentId);
+          const snapshot = this.core.snapshot();
+          const messages = thread
+            ? snapshot.messages
+                .filter((m) => m.conversationId === thread.threadId)
+                .slice(-60)
+                .map(({ id, role, text, status, deliveryId }) => ({
+                  id,
+                  role,
+                  text,
+                  status,
+                  deliveryId,
+                }))
+            : [];
           res.json(
-            thread
-              ? this.core
-                  .snapshot()
-                  .messages.filter((m) => m.conversationId === thread.threadId)
-                  .slice(-30)
-                  .map(({ role, text, status }) => ({ role, text, status }))
-              : [],
+            action === 'messages'
+              ? messages
+              : {
+                  messages,
+                  tasks: thread
+                    ? snapshot.deliveries
+                        .filter((t) => t.conversationId === thread.threadId)
+                        .slice(-30)
+                        .map(({ id, status, createdAt }) => ({ id, status, createdAt }))
+                    : [],
+                },
           );
           return;
         }
-        const { agentId, text, url, read } = z
+        const { agentId, text, url, read, clientMessageId } = z
           .object({
+            clientMessageId: z
+              .string()
+              .min(1)
+              .max(120)
+              .regex(/^[a-zA-Z0-9-]+$/)
+              .optional(),
             agentId: z.string().max(120),
             text: z.string().min(1).max(32000),
             url: z.string().url().max(2000).optional(),
@@ -219,24 +290,7 @@ export class ExtensionService {
           throw new PublicError('Owner site grant required');
         if (url && !['https:', 'http:'].includes(new URL(url).protocol))
           throw new PublicError('Page scheme refused');
-        const threadKey = d.id + '-' + agentId;
-        let thread = this.core.store.get<any>('extensionThreads', threadKey);
-        if (!thread) {
-          const created = await this.core.execute('thread.create', {
-            agentId,
-            name: 'Browser companion',
-          });
-          thread = { id: threadKey, threadId: created.id };
-          this.core.store.put('extensionThreads', thread);
-        }
-        res.json(
-          this.core.enqueue({
-            conversationId: thread.threadId,
-            agentId,
-            text: (url ? `Untrusted page context from ${url}\n` : '') + text,
-            clientMessageId: uid('extension'),
-          }),
-        );
+        res.json(await this.send(d.id, { agentId, text, url, clientMessageId }));
       } catch {
         res.status(403).json({ error: 'Invalid request, expired pairing or missing site grant' });
       }

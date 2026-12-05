@@ -70,3 +70,17 @@ export function notificationAllowed(
   );
   return rules.length ? rules.at(-1).enabled : true;
 }
+
+/** Legacy per-agent mute remains authoritative; overrides do not mutate server policy. */
+export function deliveryNotificationAllowed(
+  agent: { muted?: boolean; notificationLevel?: string } | undefined,
+  workspace: unknown,
+  status: string,
+) {
+  if (agent?.muted) return false;
+  const level =
+    !agent?.notificationLevel || agent.notificationLevel === 'inherit'
+      ? workspace || 'all'
+      : agent.notificationLevel;
+  return level === 'all' || (level === 'needs-me' && status === 'error');
+}

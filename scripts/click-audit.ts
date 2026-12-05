@@ -268,7 +268,9 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
     );
   const visit = async (state: AuditState) => {
     const login = state.id === 'browser-secure-input' ? await browserLoginFixture() : undefined;
-    const mail = state.id === 'mail-reader' ? await mailFixture() : undefined;
+    const mail = ['mail-reader', 'mail-tagged'].includes(state.id)
+      ? await mailFixture()
+      : undefined;
     const oauth = state.id === 'mcp-signin-flow' ? await oauthFixture() : undefined;
     const host = await auditServer('click-' + state.id, {
       ...(login ? { AGENTDESK_AUDIT_LOGIN_ORIGIN: login.base } : {}),

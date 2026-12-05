@@ -1,8 +1,14 @@
+import { appearance } from './appearance';
 import { label as displayLabel } from './i18n';
 import { t as tr, label } from './i18n';
 import { browserTone } from './browser-sound';
 import { UserControls } from './components/WebFeatures';
-import { defaultShortcuts, keyChord, notificationAllowed } from '../shared/user-behavior';
+import {
+  defaultShortcuts,
+  keyChord,
+  notificationAllowed,
+  deliveryNotificationAllowed,
+} from '../shared/user-behavior';
 import { userPreferences, setUserPreferences, identity } from './api';
 import { Organization } from './components/Organization';
 import Logo from './assets/Logo';
@@ -188,7 +194,7 @@ export default function App() {
   let seenDeliveries = new Set<string>();
   const actionTone = (e: MouseEvent) => {
     if (snapshot()?.settings.actionSound && (e.target as HTMLElement).closest('button'))
-      browserTone();
+      browserTone((snapshot()?.settings.actionTone || 'classic') as 'classic' | 'soft' | 'off');
   };
   document.addEventListener('click', actionTone);
   onCleanup(() => document.removeEventListener('click', actionTone));
@@ -206,8 +212,17 @@ export default function App() {
       if (seenDeliveries.has(d.id)) continue;
       seenDeliveries.add(d.id);
       if (d.suppressNotification) continue;
-      if (state.settings.browserSound && notificationAllowed(userPreferences()?.notifications, d))
-        browserTone();
+      const allowed = deliveryNotificationAllowed(
+        state.agents.find((a) => a.id === d.agentId),
+        state.settings.notificationLevel,
+        d.status,
+      );
+      if (
+        allowed &&
+        state.settings.browserSound &&
+        notificationAllowed(userPreferences()?.notifications, d)
+      )
+        browserTone((state.settings.taskSound || 'classic') as 'classic' | 'soft' | 'off');
       const reply = state.messages.find((m) => m.deliveryId === d.id && m.role === 'assistant');
       if (
         d.status === 'complete' &&
@@ -225,9 +240,7 @@ export default function App() {
       if (
         notificationAllowed(userPreferences()?.notifications, d) &&
         state.settings.notifications &&
-        state.settings.notificationLevel !== 'none' &&
-        (state.settings.notificationLevel !== 'needs-me' || d.status === 'error') &&
-        !state.agents.find((a) => a.id === d.agentId)?.muted &&
+        allowed &&
         document.hidden &&
         (!!(window as any).agentdeskDesktop ||
           ('Notification' in window && Notification.permission === 'granted'))
@@ -259,7 +272,10 @@ export default function App() {
         class="app"
         data-compact={snapshot()?.settings.compactActions !== false}
         data-bubbles={snapshot()?.settings.bubbleStyle || 'Solid'}
-        style={{ '--accent': snapshot()?.settings.accent || 'var(--accent-primary)' }}
+        style={{
+          '--accent':
+            appearance().palette?.accent || snapshot()?.settings.accent || 'var(--accent-primary)',
+        }}
       >
         <nav class="page-rail" aria-label={tr('m9046da16aea9')}>
           <button

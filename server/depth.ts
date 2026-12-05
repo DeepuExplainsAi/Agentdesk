@@ -67,6 +67,8 @@ export class Depth {
           'routineOptions',
           'routineResults',
           'customers',
+          'mailRules',
+          'mailLabels',
           'mailDrafts',
           'mailMessages',
           'mailFolders',

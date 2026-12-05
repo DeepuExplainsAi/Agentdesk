@@ -79,7 +79,9 @@ export async function runLayoutAudit(
               profile === 'anonymous',
               state.id === 'team-agent-permissions',
             );
-            mail = state.id === 'mail-reader' ? await mailFixture() : undefined;
+            mail = ['mail-reader', 'mail-tagged'].includes(state.id)
+              ? await mailFixture()
+              : undefined;
             oauth = state.id === 'mcp-signin-flow' ? await oauthFixture() : undefined;
             await page.addInitScript((onboarding) => {
               if (onboarding) localStorage.removeItem('agentdesk:started');

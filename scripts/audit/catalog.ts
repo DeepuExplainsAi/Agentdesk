@@ -1,3 +1,4 @@
+import { createServer as createHttpServer } from 'node:http';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fixtureLogin } from './auth';
@@ -1055,4 +1056,118 @@ add(
       .click();
   },
   'populated',
+);
+
+add(
+  'palette-file-loaded',
+  async (c) => {
+    await settings(c, 'Appearance');
+    await c.page.getByLabel('Import palette file', { exact: true }).setInputFiles({
+      name: 'original-palette.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({
+          format: 'agentdesk-palette',
+          version: 1,
+          name: 'Original audit palette',
+          background: '#101010',
+          foreground: '#eeeeee',
+          accent: '#aaaaaa',
+        }),
+      ),
+    });
+    await c.page
+      .getByRole('region', { name: 'Palette files', exact: true })
+      .scrollIntoViewIfNeeded();
+  },
+  'populated',
+  true,
+);
+add(
+  'notification-overrides',
+  async (c) => {
+    await c.api('agent.update', { id: c.state.agents[0].id, notificationLevel: 'needs-me' });
+    await c.api('settings.update', { taskSound: 'soft', browserSound: true });
+    await settings(c, 'Notifications');
+  },
+  'populated',
+  true,
+);
+add(
+  'mail-tagged',
+  async (c) => {
+    await c.api('mail.rule', { field: 'subject', contains: 'Fixture', tag: 'Review' });
+    await states.find((s) => s.id === 'mail-reader')!.open(c);
+    const rows = (await c.api('depth.list')).mailMessages;
+    await c.api('mail.tags', { id: rows[0].id, tags: ['Keep'] });
+    await c.page.reload();
+    await nav(c.page, 'Email');
+    await c.page
+      .getByRole('button', { name: /^Fixture message/ })
+      .first()
+      .click();
+  },
+  'populated',
+  true,
+);
+
+add(
+  'usage-reported-shares',
+  async (c) => {
+    let calls = 0;
+    const fixture = createHttpServer((_req, res) => {
+      calls++;
+      res.setHeader('Content-Type', 'text/event-stream');
+      res.end(
+        'data: ' +
+          JSON.stringify({
+            choices: [{ delta: { content: 'Local usage fixture result' } }],
+            usage: { prompt_tokens: 10, completion_tokens: 5, cost: calls === 1 ? 1 : 3 },
+          }) +
+          '\n\ndata: [DONE]\n\n',
+      );
+    });
+    await new Promise<void>((r) => fixture.listen(0, '127.0.0.1', r));
+    try {
+      const port = (fixture.address() as { port: number }).port;
+      const provider = await c.api('provider.save', {
+        name: 'Local reported-usage fixture',
+        baseUrl: `http://127.0.0.1:${port}/v1`,
+        models: ['fixture'],
+        apiKey: 'fixture-only',
+      });
+      for (const name of ['Reported quarter', 'Reported remainder']) {
+        const agent = await c.api('agent.create', {
+          name,
+          provider: provider.id,
+          model: 'fixture',
+        });
+        const delivery = await c.api('message.send', {
+          agentId: agent.id,
+          text: 'Local accounting fixture, not a live service.',
+          clientMessageId: 'usage-' + name.replaceAll(' ', '-'),
+        });
+        const end = Date.now() + 6000;
+        let complete = false;
+        while (Date.now() < end) {
+          const state = await c.api('workspace.snapshot');
+          const row = state.deliveries.find((d: any) => d.id === delivery.id);
+          if (row?.status === 'error') throw Error('Local reported usage fixture failed');
+          if (row?.status === 'complete') {
+            if (row.usage?.cost === undefined) throw Error('Fixture did not persist reported cost');
+            complete = true;
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 20));
+        }
+        if (!complete) throw Error('Reported usage fixture did not complete');
+      }
+      await nav(c.page, 'Usage');
+    } finally {
+      fixture.closeAllConnections();
+      await new Promise<void>((r) => fixture.close(() => r()));
+    }
+  },
+  'populated',
+  true,
 );
