@@ -46,7 +46,11 @@ function pathCheck(path: string) {
       .split('/')
       .some(
         (part) =>
-          !part || part === '.' || part === '..' || part === '.git' || /^\.env(?:\.|$)/i.test(part),
+          !part ||
+          part === '.' ||
+          part === '..' ||
+          part.toLowerCase() === '.git' ||
+          /^\.env(?:\.|$)/i.test(part),
       )
   )
     throw Error('Unsafe or environment-file archive path');
@@ -104,6 +108,9 @@ export function createStoppedVolume(
   const walk = (directory: string, depth = 0) => {
     if (depth > 16) throw Error('Volume nesting limit exceeded');
     for (const name of readdirSync(directory).sort()) {
+      // Validate the literal entry before normalizing Windows separators. On
+      // other hosts a backslash may be a filename character, not a directory.
+      pathCheck(name);
       const absolute = join(directory, name),
         path = relative(root, absolute).split('\\').join('/');
       pathCheck(path);
