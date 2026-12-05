@@ -712,3 +712,41 @@ it('e: in-flight screenshots and element snapshots are discarded if secure fill 
   await Promise.all([image, snapshot]);
   vi.restoreAllMocks();
 });
+
+it('e: owner takeover after host fill refuses submission and still clears the field without retry', async () => {
+  const browser = new BrowserService(core, secrets);
+  closers.push(() => browser.close());
+  const agent = await core.execute('agent.create', { name: 'Takeover fill race' });
+  const tab = await core.execute('browser.open', { agentId: agent.id });
+  const page = await browser.page(tab.id);
+  await page.route('https://takeover-fill.invalid/**', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: '<input type=password><button onclick="window.submits=(window.submits||0)+1">Submit</button>',
+    }),
+  );
+  await page.goto('https://takeover-fill.invalid/form');
+  core.store.put('browserTabs', { ...tab, url: page.url() });
+  const refs = await core.execute('browser.snapshot', { id: tab.id });
+  const request = await core.execute('browser.login', {
+    id: tab.id,
+    passwordRef: refs.find((r: any) => r.tag === 'input').ref,
+    submitRef: refs.find((r: any) => r.tag === 'button').ref,
+  });
+  core.events.on('mechanism', (step) => {
+    if (step.stage === 'secret.host-filled')
+      core.store.put('browserTabs', {
+        ...core.require<any>('browserTabs', tab.id),
+        takeover: true,
+      });
+  });
+  await expect(
+    core.execute('browser.secureInput', { id: request.requestId, secret: 'fixture-sensitive' }),
+  ).rejects.toThrow('before submit');
+  expect(await page.evaluate(() => (window as any).submits || 0)).toBe(0);
+  expect(await page.locator('input').inputValue()).toBe('');
+  expect(JSON.stringify(core.snapshot())).not.toContain('fixture-sensitive');
+  await expect(
+    core.execute('browser.secureInput', { id: request.requestId, secret: 'fixture-sensitive' }),
+  ).rejects.toThrow('already used');
+}, 30000);
