@@ -178,6 +178,41 @@ async function fingerprint(page: Page) {
     }),
   );
 }
+/** Read the destination atomically: revocation can commit a navigation between two
+ * independent evaluate calls. Retry only a destroyed read context, never the action.
+ */
+export async function observeSettledPage(
+  page: Pick<Page, 'evaluate' | 'waitForLoadState'>,
+  timeout = 20000,
+) {
+  const deadline = Date.now() + timeout;
+  while (true) {
+    const remaining = deadline - Date.now();
+    if (remaining <= 0) throw new Error('Observed document did not settle');
+    await page.waitForLoadState('domcontentloaded', { timeout: remaining });
+    try {
+      return await page.evaluate(() => {
+        const fingerprint = JSON.stringify({
+          html: document.body.innerHTML.replace(/data-click-audit="[^"]*"/g, ''),
+          storage: { ...localStorage },
+          values: [...document.querySelectorAll<HTMLInputElement>('input,textarea,select')].map(
+            (e) => [e.value, e.checked],
+          ),
+        });
+        (window as any).__noticeObserver?.disconnect();
+        return { fingerprint, effects: ((window as any).__clickEffects || []) as string[] };
+      });
+    } catch (error) {
+      if (
+        !(error instanceof Error) ||
+        !/Execution context was destroyed|Cannot find context with specified id/.test(error.message)
+      )
+        throw error;
+      if (Date.now() >= deadline)
+        throw new Error('Observed document did not settle', { cause: error });
+    }
+  }
+}
 /** Observe transient, user-visible notices at mutation time, not after their timeout.
  * Focus/hover changes and pre-existing notices never count as an effect. */
 export async function observeClickNotices(page: Page) {
@@ -491,12 +526,9 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
           await page.waitForTimeout(80);
           // Session revocation/sign-out can navigate after the command has resolved.
           // Observe the settled destination document, not a destroyed execution context.
-          await page.waitForLoadState('domcontentloaded');
-          const after = await fingerprint(page);
-          const effects = await page.evaluate(() => {
-            (window as any).__noticeObserver?.disconnect();
-            return (window as any).__clickEffects as string[];
-          });
+          const observed = await observeSettledPage(page);
+          const after = observed.fingerprint,
+            effects = observed.effects;
           result.evidence = mechanismDiff(innerBefore, mechanismSnapshot(db, host.dir));
           result.steps = mechanismSteps(host.dir).filter(
             (step) => step.seq > sequence && step.subject !== 'browser.loginRequests',
