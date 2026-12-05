@@ -55,6 +55,32 @@ test('click observer retains transient notices but not focus or pre-existing sta
   expect(await page.evaluate(() => (window as any).__clickEffects)).toEqual(['notice']);
 });
 
+test('post-action observation reads a navigated destination without replaying the control', async ({
+  page,
+}) => {
+  const { observeSettledPage } = await import('../../scripts/click-audit');
+  let clicks = 0;
+  await page.route('**/observer-start', (route) =>
+    route.fulfill({
+      contentType: 'text/html',
+      body: `<button onclick="location.href='/observer-destination'">Revoke current fixture</button>`,
+    }),
+  );
+  await page.route('**/observer-destination', (route) => {
+    clicks++;
+    return route.fulfill({ contentType: 'text/html', body: '<h1>Signed out destination</h1>' });
+  });
+  await page.goto('/observer-start');
+  await Promise.all([
+    page.waitForURL('**/observer-destination', { waitUntil: 'domcontentloaded' }),
+    page.getByRole('button', { name: 'Revoke current fixture', exact: true }).click(),
+  ]);
+  const observed = await observeSettledPage(page);
+  expect(observed.fingerprint).toContain('Signed out destination');
+  expect(observed.effects).toEqual([]);
+  expect(clicks).toBe(1);
+});
+
 test('fixture rollback waits for direct workflow model steps without delivery rows', async () => {
   const { fixtureBusy } = await import('../../scripts/click-audit');
   expect(fixtureBusy({ deliveries: [], runs: [{ status: 'running' }] })).toBe(true);
