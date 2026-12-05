@@ -104,7 +104,11 @@
     "desktop": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390222",
     "container": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390209",
     "extension": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390193",
-    "ownerAction": "Resolve hosted account condition and rerun all three workflows on final pushed SHA; no billing changes made here."
+    "ownerAction": "Resolve hosted account condition and rerun all three workflows on final pushed SHA; no billing changes made here.",
+    "latestObservedEvidenceRevision": "c49b082e3f483912524fa50ffaef06b778878423",
+    "evidenceDesktop": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509163956",
+    "evidenceContainer": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509163983",
+    "evidenceExtension": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509164039"
   },
   "diagnostics": "artifacts/round9-placeholder-counts.json",
   "notRun": [
@@ -113,5 +117,16 @@
     "Production signing/notarization and signed update distribution",
     "Independent penetration review",
     "Final-head hosted CI job execution"
-  ]
+  ],
+  "placeholderCounts": {
+    "baselineRevision": "a8c62c2",
+    "measuredEvidenceRevision": "c49b082",
+    "sourceBeforeLines": 158,
+    "sourceAfterLines": 53,
+    "allTrackedBeforeLines": 396,
+    "allTrackedAfterLines": 418,
+    "allTrackedBeforeOccurrences": 397,
+    "allTrackedAfterOccurrences": 446,
+    "note": "Case-insensitive literal English diagnostic includes all catalogs and generated/historical tracked text; excludes immutable reference inputs and binary content. Complete generated mechanisms/reports increased full-scope totals. Translation or report churn is not feature completion."
+  }
 }
