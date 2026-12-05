@@ -616,6 +616,7 @@ add('agent-nested-helper', async (c) => {
   await chat(c);
 });
 add('agent-live-plan', async (c) => {
+  await c.api('settings.update', { showSteps: true });
   const provider = await c.api('runner.save', {
     name: 'Audit command fixture',
     command: process.execPath,
