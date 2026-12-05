@@ -2,7 +2,7 @@
 
 New continuation unit fixtures pass5/5; explicit commercial-placeholder policy2/2, catalog6/6 and token/identity3/3 pass. Extended real HTTP permissions verify that none/view identities cannot approve or cancel another agent’s pending preview. Focused actual browser5/5PASS2.5min/retries0 covers the enabled controls and expanded4locale journey;12state/viewport focused layouts PASS0findings. The focused run found a mobile sidebar masking the conversation and a duplicate German label-key expectation; the fixture now explicitly opens the narrow conversation and uses the existing translated label keys. No geometry/axe/behavior assertion was removed.
 
-The source is being frozen for a complete serial check/desktop build/full42E2E (including178statecrawl)/534capture layout/all-production-audit run. **No final-source full-suite pass is claimed until that run completes.** This supersedes earlier local coverage on d1e4cf7. The final source includes the host-volume portability fix as requested; no runtime change may follow acceptance without revalidation.
+The source is being frozen for a complete serial check/desktop build/full43E2E (including178statecrawl)/534capture layout/all-production-audit run. **No final-source full-suite pass is claimed until that run completes.** This supersedes earlier local coverage on d1e4cf7. The final source includes the host-volume portability fix as requested; no runtime change may follow acceptance without revalidation.
 
 PC acceptance commands and exact expected results: [RELEASE-CHECK.md](RELEASE-CHECK.md). Hosted CI is not awaited for this local continuation. The previous account condition is not used to defer these controls. Native OS installation/signing/accounts/devices remain not run here.
 
