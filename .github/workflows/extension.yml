@@ -1,7 +1,6 @@
 name: Browser companion package
 on:
   pull_request:
-    paths: ['extension/**', '.github/workflows/extension.yml']
   workflow_dispatch:
 permissions:
   contents: read
