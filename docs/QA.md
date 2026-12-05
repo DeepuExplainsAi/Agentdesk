@@ -1,3 +1,9 @@
+# Round 11 final acceptance
+
+Source dec1442:198units/43files, web/desktop builds, full48browser/0retries including182-state mechanism crawl, full546layouts/0findings and165smoke/0findings. Every final gate rerun after the screenshot-driven semantic/structural correction; prior attempts are retained, not substituted. Evidence index `../artifacts/round11/verification.json`. Real accounts, clean-device installs, signing and independent review remain exact owner GAPS. No pixel/private-product parity certification.
+
+## Earlier scope/evidence (superseded above)
+
 # Round 11 current scope
 
 Current runtime contracts, new palette/notification/mail/usage/companion/window-state work and external owner boundaries are in [FEATURE-MATRIX.md](FEATURE-MATRIX.md), root [PROGRESS.md](../PROGRESS.md) and [GAPS.md](../GAPS.md). Fresh Round11 gates supersede historical counts below; see [STATUS.md](STATUS.md) for the standalone handoff. Historical unavailable native/terminal/profile/voice/localization descriptions below are not current capability dispositions. Fixture behavior is not real-account or production certification.
