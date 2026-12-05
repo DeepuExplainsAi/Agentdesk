@@ -78,6 +78,38 @@ test('translated navigation and authored catalogs preserve machine settings in a
             await page.waitForTimeout(80);
             expect((await auditPage(page)).findings, `${locale}:${size.width}:${name}`).toEqual([]);
           }
+          await page.goto(host.base);
+          await page.locator('.page-rail').waitFor();
+          if (!(await page.locator('.agent-hit').first().isVisible()))
+            await page.getByRole('button', { name: text('Toggle sidebar'), exact: true }).click();
+          await page.locator('.agent-hit').first().click();
+          await page.locator('.agent-title').click();
+          await page
+            .locator('.editing-agent')
+            .getByRole('button', { name: text('Advanced'), exact: true })
+            .click();
+          for (const message of [
+            'Agent starts new chats',
+            'Coming soon · Automatic context rotation is unavailable.',
+            'Show the plan before long tasks',
+            'Coming soon · Autonomous planning is unavailable.',
+          ])
+            await expect(
+              page.locator('.side-panel').getByText(text(message), { exact: true }),
+            ).toBeVisible();
+          await expect(
+            page
+              .locator('.side-panel')
+              .getByRole('switch', { name: text('Agent starts new chats'), exact: true }),
+          ).toBeDisabled();
+          expect(
+            (await auditPage(page)).findings,
+            `${locale}:${size.width}:advanced panel`,
+          ).toEqual([]);
+          expect(
+            (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations,
+            `${locale}:${size.width}:advanced panel`,
+          ).toEqual([]);
         }
         expect(errors, locale).toEqual([]);
       } finally {
