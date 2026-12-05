@@ -1914,5 +1914,14 @@
   "m20cd938a2ea6": "zurückgewiesen",
   "m1cf125998d7c": "Hallo. So werden deine Antworten klingen. Etwas Klarheit und ein wenig mehr Möglichkeiten.",
   "display-numeric-percent-full": "100%",
-  "me7a2f2d9cef9": "Der Avatar verwendet bereits das Standardaussehen"
+  "me7a2f2d9cef9": "Der Avatar verwendet bereits das Standardaussehen",
+  "m94488f98548e": "Benutzerdefinierte HTTP-Verbindung",
+  "m34743a6c576f": "Endpunkt des Eigentümers, begrenztes JSON-POST und ausdrückliche Freigabe je Agent.",
+  "m5fa65904a450": "Benutzerdefinierte Befehlsverbindung",
+  "m1c0b44e60175": "Vom Eigentümer vertrautes Programm mit absolutem Pfad und wörtlichen argv-Argumenten. Keine Shell.",
+  "mf44fc28f49c9": "Gehostete Nachrichtenbrücke",
+  "m4f417dd1f0d6": "Kein Brückendienst und keine Freigabe eines externen Kontos vorhanden.",
+  "mba691ba042bc": "nicht verfügbar",
+  "m12a7bd86e0a4": "verbunden",
+  "m96b39afaa89c": "Zugangsdaten erforderlich"
 }

@@ -525,14 +525,14 @@ export default function Settings(props: {
                           ['none', 'Nothing'],
                         ]}
                       >
-                        {([value, label]) => (
+                        {([value, optionLabel]) => (
                           <button
                             classList={{
                               active: (settings()?.notificationLevel || 'all') === value,
                             }}
                             onClick={() => save({ notificationLevel: value })}
                           >
-                            {label}
+                            {label(optionLabel)}
                           </button>
                         )}
                       </For>

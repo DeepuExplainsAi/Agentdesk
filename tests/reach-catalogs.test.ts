@@ -172,3 +172,39 @@ it('requires an authored translation or a reviewed invariant, registers dynamic 
   expect(source).not.toContain('row[key] ||');
   expect(source).toContain('Missing localized message:');
 });
+
+it('localizes authored destructured labels and the bundled connection registry without translating protocol values', () => {
+  const paths = readdirSync('src/components')
+    .filter((p) => p.endsWith('.tsx'))
+    .map((p) => 'src/components/' + p);
+  const violations: string[] = [];
+  for (const path of paths) {
+    const source = ts.createSourceFile(
+      path,
+      readFileSync(path, 'utf8'),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    );
+    const visit = (node: ts.Node) => {
+      if (
+        ts.isJsxExpression(node) &&
+        node.expression &&
+        ts.isIdentifier(node.expression) &&
+        ['label', 'hint', 'n', 'd'].includes(node.expression.text) &&
+        (ts.isJsxElement(node.parent) || ts.isJsxFragment(node.parent))
+      )
+        violations.push(path + ':' + node.pos);
+      ts.forEachChild(node, visit);
+    };
+    visit(source);
+  }
+  expect(violations).toEqual([]);
+  const registry = JSON.parse(readFileSync('config/connections.json', 'utf8'));
+  const values = new Set(Object.values(en));
+  for (const entry of registry)
+    for (const property of ['name', 'description', 'state'])
+      expect(values.has(entry[property]), entry[property]).toBe(true);
+  for (const state of ['unavailable', 'connected', 'needs credentials'])
+    expect(values.has(state)).toBe(true);
+});

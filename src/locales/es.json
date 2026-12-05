@@ -1914,5 +1914,14 @@
   "m20cd938a2ea6": "rechazado",
   "m1cf125998d7c": "Hola. Así sonarán tus respuestas. Un poco de claridad y un poco más de posibilidades.",
   "display-numeric-percent-full": "100%",
-  "me7a2f2d9cef9": "El avatar ya usa la apariencia predeterminada"
+  "me7a2f2d9cef9": "El avatar ya usa la apariencia predeterminada",
+  "m94488f98548e": "Conexión HTTP personalizada",
+  "m34743a6c576f": "Destino del propietario, POST JSON limitado y permiso explícito por agente.",
+  "m5fa65904a450": "Conexión de comando personalizada",
+  "m1c0b44e60175": "Ejecutable de ruta absoluta autorizado por el propietario y argumentos argv literales. Sin intérprete de comandos.",
+  "mf44fc28f49c9": "Puente de mensajería alojado",
+  "m4f417dd1f0d6": "No se proporciona servicio puente ni autorización de una cuenta externa.",
+  "mba691ba042bc": "no disponible",
+  "m12a7bd86e0a4": "conectado",
+  "m96b39afaa89c": "requiere credenciales"
 }

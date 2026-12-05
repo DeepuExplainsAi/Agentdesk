@@ -3727,3 +3727,8 @@ html {
 .thread-strip > button {
   flex-shrink: 0;
 }
+
+/* Authored translated filters keep their intrinsic labels; toolbar strips scroll. */
+.list-toolbar .segment > button {
+  flex-shrink: 0;
+}

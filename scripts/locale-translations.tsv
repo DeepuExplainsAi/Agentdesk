@@ -1771,3 +1771,12 @@ rejected	अस्वीकृत	rechazado	zurückgewiesen
 Hello. This is how your replies will sound. A little clarity, and a little more possibility.	नमस्ते। आपके जवाब ऐसे सुनाई देंगे। थोड़ी स्पष्टता और थोड़ी अधिक संभावना।	Hola. Así sonarán tus respuestas. Un poco de claridad y un poco más de posibilidades.	Hallo. So werden deine Antworten klingen. Etwas Klarheit und ein wenig mehr Möglichkeiten.
 Show reported plan and tool events. Providers without these events do not invent steps.	रिपोर्ट की गई योजना और टूल घटनाएँ दिखाएँ। इन घटनाओं के बिना प्रदाता काल्पनिक चरण नहीं दिखाते।	Muestra los eventos de plan y herramientas recibidos. No se inventan pasos si el proveedor no los envía.	Gemeldete Plan- und Werkzeugereignisse anzeigen. Ohne diese Ereignisse werden keine Schritte erfunden.
 Avatar already uses the default appearance	अवतार पहले से डिफ़ॉल्ट रूप में है	El avatar ya usa la apariencia predeterminada	Der Avatar verwendet bereits das Standardaussehen
+Custom HTTP connection	कस्टम HTTP कनेक्शन	Conexión HTTP personalizada	Benutzerdefinierte HTTP-Verbindung
+Owner endpoint, bounded JSON POST, explicit per-agent grant.	मालिक का एंडपॉइंट, सीमित JSON POST और हर एजेंट के लिए स्पष्ट अनुमति।	Destino del propietario, POST JSON limitado y permiso explícito por agente.	Endpunkt des Eigentümers, begrenztes JSON-POST und ausdrückliche Freigabe je Agent.
+Custom command connection	कस्टम कमांड कनेक्शन	Conexión de comando personalizada	Benutzerdefinierte Befehlsverbindung
+Owner-trusted absolute executable and literal argv. No shell.	मालिक द्वारा विश्वसनीय माना गया पूर्ण निष्पादन-पथ और सीधे argv तर्क। शेल नहीं।	Ejecutable de ruta absoluta autorizado por el propietario y argumentos argv literales. Sin intérprete de comandos.	Vom Eigentümer vertrautes Programm mit absolutem Pfad und wörtlichen argv-Argumenten. Keine Shell.
+Hosted messaging bridge	होस्ट किया गया संदेश ब्रिज	Puente de mensajería alojado	Gehostete Nachrichtenbrücke
+No bridge service or external account authorization is supplied.	कोई ब्रिज सेवा या बाहरी खाते की अनुमति उपलब्ध नहीं है।	No se proporciona servicio puente ni autorización de una cuenta externa.	Kein Brückendienst und keine Freigabe eines externen Kontos vorhanden.
+unavailable	अनुपलब्ध	no disponible	nicht verfügbar
+connected	कनेक्ट किया गया	conectado	verbunden
+needs credentials	प्रमाण-पत्र आवश्यक हैं	requiere credenciales	Zugangsdaten erforderlich
