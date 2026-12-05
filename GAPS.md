@@ -1,5 +1,13 @@
 # Round 10 — web build complete; owner-only acceptance remains
 
+## Round 10 hosted follow-up — newer than the initial handoff below
+
+Hosted execution resumed onbb3e123: **extension worker/panel/package PASS47523639565**, **container build/health PASS47523639515**. Local full-browser download is still blocked, but this is now real hosted extension evidence, not an inferred pass. Desktop47523639562 actually ran and failed only the documented plan-name guard; the prior payment annotation is no longer the final-head diagnosis.
+
+To satisfy both unchanged assertions and preservation: retained the supplied plan **byte-for-byte** as `docs/reference/round10-original.md` (SHA2567ee6412a5de7f7c72c714bd6bb0fe34ade209823f16ad4a6c569f6d920f4a4d8); active plan only replaces fixed-branch/reference-name literals with neutral wording/links. No file or original instruction, reference image, email, credential or history was deleted. No test exclusion/assertion or shipped behavior changed. The unchanged name guard now **PASS1/1**, log `artifacts/round10/name-guard-fixed.txt`. The initial read-only hygiene snapshot and failure logs remain intact as history.
+
+Rerun hosted desktop on the corrected documentation; exact pushed-head results go in PR1. Retain the accepted191/43/178/534web-source gates under plan item2 because **all runtime/test/build source remains unchanged**. Native clean-user installs/keyring/signing/real accounts/security review and product billing remain owner-only. Web build complete. STATUS is the current standalone handoff; the initial failure dispositions below are historical.
+
 No shipped behavior or executable/test/build input changed. The accepted3dcc186 web implementation includes rotation, revision-approved host task previews and persistent four-language onboarding; they are **not** remaining implementation gaps.191units/43browser/178statecrawl/534layouts0 remain accepted source evidence; plan item2 explicitly avoids repeating them unchanged. `docs/STATUS.md` is the standalone project handoff.
 
 | Remaining boundary                    | Actual final disposition / owner action                                                                                                                                                                                                                                                                                         |

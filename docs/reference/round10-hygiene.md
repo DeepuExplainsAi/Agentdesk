@@ -2,6 +2,10 @@
 
 Snapshot: incoming `a0b0b2ba96292bfe8c977cb243d7b847e63d276a`, before generating this report. **Nothing deleted or rewritten. No matched emails/credential values printed.** Full counts, regexes, paths and object IDs: [round10-hygiene.json](round10-hygiene.json). Reproducible read-only scan: [round10-hygiene-scan.py](round10-hygiene-scan.py), run from this checkout with `python docs/reference/round10-hygiene-scan.py` (writes sanitized output under `/tmp`, not source/history). Generated audit reports increase later literal grep totals; these are snapshot counts, not a claim about a later self-inclusive count.
 
+## Follow-up: preserve originals and repair the live documentation guard
+
+The original snapshot/failure below is historical. Hosted CI subsequently executed: extension/container passed, desktop failed the exact two plan lines. The original plan is now preserved byte-for-byte in `round10-original.md`; only the active plan’s literals were normalized to neutral prose/links. No file, original instruction, screenshot, email, credential or historical object was deleted. The unchanged guard passes; no test exclusions were introduced. This repair is separate from the read-only audit, whose original snapshot counts remain unchanged. Later grep includes these new reference reports and will naturally produce different counts.
+
 ## Counts
 
 Columns are **occurrences**, not distinct people/secrets. Historical blobs count each distinct locally stored version once; commit objects include author/committer metadata and messages. All local objects, including unreachable blobs/commits, were inspected. Local ref names had zero requested matches. Remote-only objects, `.git` internal configuration/reflogs, symlinks and image OCR are not covered. Text regex grep excludes binary/non-UTF8 data. No history rewrite, cleanup, account validation or secret rotation was performed.
