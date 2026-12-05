@@ -431,7 +431,9 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
                             ? 'fixture-only-password-12'
                             : 'fixture';
             await selector.fill(value);
-            await selector.press('Tab');
+            // Solid may replace the edited node synchronously. Blur via the actual
+            // keyboard rather than requiring an obsolete inventory attribute to survive.
+            await page.keyboard.press('Tab');
           } else if (target.action === 'select') {
             const alternative = await selector.evaluate(
               (e: HTMLSelectElement) =>
