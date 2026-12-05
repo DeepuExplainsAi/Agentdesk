@@ -34,6 +34,10 @@ The47-test non-crawl rerun passed with0retries and165smoke/0findings, but visual
 
 Source dec1442 (all runtime/test/build inputs frozen):198units/43files, web build and desktop build PASS. Fresh complete182-state crawl nowPASS with1061enabled/161disabled/0failures/0unreachable. The161disabled count is the actual final-source inventory, not the earlier160 snapshot. MECHANISM/report regenerated from this exact corrected source. Full48browser invocation continues through smoke and remaining regressions, then full546layout follows; do not label the in-progress latter stages green. Exact dec1442 hosted3OS desktop47550211952, installed companion47550211891 and container47550211866 allSUCCESS; fresh hygiene snapshot and241input hashes also coverdec1442. All earlier sources/combined/partial results are historical rather than final-source substitutes.
 
+### Final frozen-source full browser invocation PASS
+
+Exact source dec1442 now **48/48PASS in one full browser invocation,0retries/0skips** (1.3hours), including fresh complete182-state1061enabled/161disabled/0failure crawl and165smoke/0findings. All5new feature journeys pass on the final mail/header source.198units/43files and web/desktop builds alsoPASS. Actual passing test lines/unit totals: `artifacts/round11/browser-accepted.txt` and `unit-accepted.txt`; stage metadata `browser-acceptance.json`. The full546layout remains in progress (completed console entries all0 so far); it is not accepted until its final report and process exit. No runtime/test/build changes since dec1442.
+
 ## Historical progress (superseded by current section above)
 
 # Round 10 — web build complete; owner-only checks listed

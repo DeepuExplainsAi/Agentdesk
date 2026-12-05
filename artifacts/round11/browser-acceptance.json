@@ -1,0 +1,24 @@
+{
+  "scope": "Accepted browser/unit/build stage; full layout acceptance is separately indexed in verification.json after completion",
+  "runtimeTestBuildSourceCommit": "dec14428b8940d8ef07b417853573554399b87b1",
+  "browserTestsPassed": 48,
+  "retries": 0,
+  "skips": 0,
+  "unitTestsPassed": 198,
+  "unitFilesPassed": 43,
+  "webBuildExitCode": 0,
+  "desktopBuildExitCode": 0,
+  "crawl": {
+    "states": 182,
+    "enabled": 1061,
+    "disabled": 161,
+    "failures": 0,
+    "unreachable": 0
+  },
+  "smoke": {
+    "combinations": 165,
+    "findings": 0
+  },
+  "browserTestLines": "artifacts/round11/browser-accepted.txt",
+  "unitTotals": "artifacts/round11/unit-accepted.txt"
+}

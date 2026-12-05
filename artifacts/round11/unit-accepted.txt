@@ -1,0 +1,6 @@
+Source dec14428b8940d8ef07b417853573554399b87b1
+Command: npm test
+Actual totals:
+ Test Files  43 passed (43)
+      Tests  198 passed (198)
+   Duration  34.73s (tests 78%, import 20%, transform 1%, worker 1%)
