@@ -725,6 +725,9 @@ export default function App() {
                       onClick={() => openAgent(a.id)}
                     >
                       <Avatar
+                        finish={a.avatarStyle}
+                        eyes={a.avatarEyes}
+                        id={a.id}
                         hue={a.hue}
                         shape={a.shape}
                         size="var(--size-38px)"
@@ -1046,7 +1049,14 @@ export default function App() {
                 aria-label={tr('m80e36294c8a0', { v0: a.name })}
                 onClick={() => openAgent(a.id)}
               >
-                <Avatar hue={a.hue} shape={a.shape} size="var(--size-30px)" />
+                <Avatar
+                  finish={a.avatarStyle}
+                  eyes={a.avatarEyes}
+                  id={a.id}
+                  hue={a.hue}
+                  shape={a.shape}
+                  size="var(--size-30px)"
+                />
               </button>
             )}
           </For>

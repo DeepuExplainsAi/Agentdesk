@@ -258,6 +258,8 @@ export default function Conversation(props: {
         </Show>
         <button class="agent-title" aria-expanded={!!props.settingsOpen} onClick={props.onEdit}>
           <Avatar
+            finish={props.agent.avatarStyle}
+            eyes={props.agent.avatarEyes}
             id={props.agent.id}
             hue={props.agent.hue}
             shape={props.agent.shape}
@@ -891,6 +893,8 @@ export default function Conversation(props: {
                   return (
                     <button onClick={() => other() && props.onAgent(other()!.id)}>
                       <Avatar
+                        finish={other()?.avatarStyle}
+                        eyes={other()?.avatarEyes}
                         id={other()?.id}
                         hue={other()?.hue}
                         shape={other()?.shape}
