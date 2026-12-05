@@ -1,0 +1,34 @@
+{
+  "source": "dec14428b8940d8ef07b417853573554399b87b1",
+  "openedFinalFullCaptures": [
+    "390x844-palette-file-loaded",
+    "390x844-notification-overrides",
+    "390x844-mail-tagged",
+    "390x844-usage-reported-shares",
+    "1024x768-palette-file-loaded",
+    "1024x768-notification-overrides",
+    "1024x768-usage-reported-shares"
+  ],
+  "openedSameSourceTargetedCaptures": [
+    "1440x900-mail-tagged",
+    "1024x768-mail-tagged",
+    "390x844-mail-tagged",
+    "1440x900-usage-reported-shares"
+  ],
+  "openedCompanionCaptures": [1440, 1024, 390],
+  "earlierOpenedSettingsCaptures": [
+    "1440x900-palette-file-loaded",
+    "1440x900-notification-overrides"
+  ],
+  "findingsAndDisposition": [
+    "Desktop mail now has real folder/list/reader columns; phone stacks and scrolls.",
+    "Usage cost share heading corrected to Share; percentages and unknown coverage tested.",
+    "Settings sidebar/content and companion are independent scrollable regions; viewport captures intentionally do not show all content at once.",
+    "Notification system-settings launch remains visibly disabled with exact owner procedure, not a fake completion."
+  ],
+  "notClaimed": [
+    "Pixel-identical reference product",
+    "Real account or clean-device acceptance",
+    "All image pixels cleared for public disclosure by a text scan"
+  ]
+}

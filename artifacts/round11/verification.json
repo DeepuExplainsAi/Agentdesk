@@ -1,0 +1,79 @@
+{
+  "status": "PASS_LOCAL_WITH_EXPLICIT_EXTERNAL_BOUNDARIES",
+  "runtimeTestBuildSourceCommit": "dec14428b8940d8ef07b417853573554399b87b1",
+  "sourceManifest": "artifacts/round11/source-manifest.json",
+  "build": {
+    "web": "PASS",
+    "desktop": "PASS",
+    "logs": ["/tmp/round11-release-build.log", "/tmp/round11-release-desktop.log"]
+  },
+  "unit": {
+    "status": "PASS",
+    "tests": 198,
+    "files": 43,
+    "log": "/tmp/round11-release-unit.log",
+    "actualTotals": "artifacts/round11/unit-accepted.txt"
+  },
+  "browser": {
+    "status": "PASS_SINGLE_FULL_INVOCATION",
+    "tests": 48,
+    "retries": 0,
+    "command": "npx playwright test --retries=0",
+    "log": "/tmp/round11-release-browser.log",
+    "passingTestLines": "artifacts/round11/browser-accepted.txt"
+  },
+  "crawl": {
+    "status": "PASS",
+    "states": 182,
+    "enabledControls": 1061,
+    "disabledControls": 161,
+    "failures": 0,
+    "unreachableStates": 0,
+    "report": "artifacts/click-audit/results.json",
+    "mechanisms": "docs/MECHANISM.md",
+    "note": "Fresh complete registered crawl inside the final 48-test invocation on this exact source, not a retained earlier-source substitute."
+  },
+  "layout": {
+    "status": "PASS",
+    "states": 182,
+    "captures": 546,
+    "findings": 0,
+    "widths": [1440, 1024, 390],
+    "report": "artifacts/layout-audit/results.json",
+    "log": "/tmp/round11-release-layout.log"
+  },
+  "smoke": {
+    "status": "PASS",
+    "combinations": 165,
+    "findings": 0,
+    "harnessBudgetMs": 900000
+  },
+  "hostedRuntimeReceipt": "artifacts/round11/hosted-runtime.json",
+  "hostedDeliveryHeadReceipt": "PR1 final comment/checks, avoiding recursive receipt commits",
+  "resolvedCandidates": [
+    "artifacts/round11/export-observation-failure.json",
+    "artifacts/round11/smoke-budget-failure.json",
+    "artifacts/round11/visual-review-corrections.json"
+  ],
+  "featureMatrix": {
+    "rows": 93,
+    "REAL": 87,
+    "PARTIAL": 5,
+    "STUB": 1,
+    "MISSING": 0,
+    "note": "Native OS-settings launcher is also explicitly disabled in the matrix reconciliation; each external PARTIAL row has exact GAPS owner steps."
+  },
+  "referenceComparison": "docs/FEATURE-MATRIX.md",
+  "hygiene": "docs/reference/round11-hygiene.md",
+  "locales": {
+    "languages": ["en", "hi", "es", "de"],
+    "newAuthoredKeysPerLanguage": 62
+  },
+  "realAccountAcceptance": false,
+  "cleanDeviceInstallAcceptance": false,
+  "productionSigningAcceptance": false,
+  "independentSecurityCertification": false,
+  "ownerProcedures": "GAPS.md; docs/ADAPTERS.md; docs/RELEASE-CHECK.md",
+  "referenceOriginalSha256": "7ee6412a5de7f7c72c714bd6bb0fe34ade209823f16ad4a6c569f6d920f4a4d8",
+  "screenshotReview": "artifacts/round11/screenshot-review.json"
+}
