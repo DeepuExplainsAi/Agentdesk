@@ -1,4 +1,4 @@
-import { t as tr } from '../i18n';
+import { t as tr, label } from '../i18n';
 import { For, Show } from 'solid-js';
 import { snapshot, notify } from '../api';
 import { Toggle } from './UI';
@@ -164,30 +164,27 @@ export function hasNativeLayout(name: string) {
   return !!layouts[name];
 }
 export default function NativeSettings(props: { name: string }) {
-  const soon = () =>
-    notify(
-      'Coming soon · This control requires the native or account service. No action was performed.',
-    );
+  const soon = () => notify(tr('m3c536e99cb03'));
   return (
     <div class="native-settings">
       <p class="native-capability-label">{tr('m49b7fe06e3c5')}</p>
       <For each={layouts[props.name] || []}>
         {(section) => (
           <>
-            <h3 class="settings-section-label">{section.heading}</h3>
+            <h3 class="settings-section-label">{label(section.heading)}</h3>
             <div class="settings-group">
               <For each={section.rows}>
                 {(r) => (
                   <div class="setting-row">
                     <span>
-                      <strong>{r.name}</strong>
-                      <small>{r.hint}</small>
+                      <strong>{label(r.name)}</strong>
+                      <small>{label(r.hint)}</small>
                     </span>
                     <Show
                       when={r.action || r.choice}
                       fallback={
                         <Show when={!r.plain}>
-                          <Toggle label={r.name} disabled value={false} onChange={soon} />
+                          <Toggle label={label(r.name)} disabled value={false} onChange={soon} />
                         </Show>
                       }
                     >
@@ -196,7 +193,7 @@ export default function NativeSettings(props: { name: string }) {
                         disabled
                         title={tr('m9664a356c36c')}
                       >
-                        {r.action || r.choice}
+                        {label((r.action || r.choice)!)}
                       </button>
                     </Show>
                   </div>
@@ -211,10 +208,22 @@ export default function NativeSettings(props: { name: string }) {
           {(a) => (
             <div class="setting-row">
               <span class="native-agent-row">
-                <Avatar hue={a.hue} shape={a.shape} size="var(--size-21px)" />
+                <Avatar
+                  id={a.id}
+                  eyes={a.avatarEyes}
+                  finish={a.avatarStyle}
+                  hue={a.hue}
+                  shape={a.shape}
+                  size="var(--size-21px)"
+                />
                 {a.name}
               </span>
-              <Toggle label={`Native dock ${a.name}`} disabled value={false} onChange={soon} />
+              <Toggle
+                label={tr('m4f1b58c67587', { v0: a.name })}
+                disabled
+                value={false}
+                onChange={soon}
+              />
             </div>
           )}
         </For>

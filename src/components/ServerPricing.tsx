@@ -1,3 +1,4 @@
+import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import { manageDialog } from './UI';
 import { For, createSignal } from 'solid-js';
@@ -21,7 +22,7 @@ export default function ServerPricing(props: { onClose: () => void }) {
           <For each={['Monthly', 'Yearly']}>
             {(name) => (
               <button classList={{ active: period() === name }} onClick={() => setPeriod(name)}>
-                {name}
+                {displayLabel(name)}
               </button>
             )}
           </For>
@@ -46,24 +47,18 @@ export default function ServerPricing(props: { onClose: () => void }) {
                 >
                   <i />
                   <span>
-                    <strong>{name}</strong>
+                    <strong>{displayLabel(name)}</strong>
                     <small>
-                      {name === 'Your computer'
-                        ? 'Available locally'
-                        : 'Coming soon · Hosting unavailable'}
+                      {name === 'Your computer' ? tr('mf95670a4f084') : tr('m7c8eedf0a1b8')}
                     </small>
                   </span>
-                  <span>{name === 'Your computer' ? 'Local' : '—'}</span>
+                  <span>{name === 'Your computer' ? tr('m8c31e6e72230') : '—'}</span>
                 </button>
               )}
             </For>
           </div>
           <h3>{plan()}</h3>
-          <p>
-            {plan() === 'Your computer'
-              ? 'Runs in this local-owner workspace.'
-              : 'Hosted infrastructure is not connected.'}
-          </p>
+          <p>{plan() === 'Your computer' ? tr('mbfa0d2e61005') : tr('m7065dda17953')}</p>
           <ul>
             <li>{tr('m94f700141842')}</li>
             <li>{tr('m04608d804b4a')}</li>
@@ -83,11 +78,9 @@ export default function ServerPricing(props: { onClose: () => void }) {
                 >
                   <i />
                   <span>
-                    <strong>{name}</strong>
+                    <strong>{displayLabel(name)}</strong>
                     <small>
-                      {name === 'Personal use'
-                        ? 'Local web build'
-                        : 'Coming soon · Licensing unavailable'}
+                      {name === 'Personal use' ? tr('m85dc8f9f7c13') : tr('m46b3d54741d1')}
                     </small>
                   </span>
                   <span>—</span>
@@ -113,7 +106,7 @@ export default function ServerPricing(props: { onClose: () => void }) {
             <label>
               {tr('m39ea78457092')}
               <select disabled aria-label={tr('m39ea78457092')}>
-                <option>{tr('m4f7d64017689')}</option>
+                <option value={'Coming soon'}>{tr('m4f7d64017689')}</option>
               </select>
             </label>
             <label>

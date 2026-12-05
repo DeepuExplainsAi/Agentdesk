@@ -1,3 +1,4 @@
+import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import { filterUsage, usageGroups, usageCsv } from '../../shared/usage';
 import { downloadText } from './Depth';
@@ -113,7 +114,7 @@ export function Usage(props: { agentId?: string } = {}) {
         >
           {(label) => (
             <div>
-              <span>{label}</span>
+              <span>{displayLabel(label)}</span>
               <strong>
                 {label === 'Uncached input'
                   ? tokens('promptTokens')
@@ -144,17 +145,13 @@ export function Usage(props: { agentId?: string } = {}) {
             {(label) => (
               <button
                 disabled={label === 'Skill'}
-                title={
-                  label === 'Skill'
-                    ? 'Provider delivery records contain no skill-level attribution'
-                    : undefined
-                }
+                title={label === 'Skill' ? tr('m8b7968605f69') : undefined}
                 classList={{ active: breakdown() === label }}
                 onClick={() => {
                   setBreakdown(label);
                 }}
               >
-                {label}
+                {displayLabel(label)}
               </button>
             )}
           </For>
@@ -162,7 +159,7 @@ export function Usage(props: { agentId?: string } = {}) {
       </div>
       <div class="usage-breakdown">
         <div>
-          <span>{breakdown() === 'Agent' ? 'Agent' : 'Provider / model'}</span>
+          <span>{breakdown() === 'Agent' ? tr('m11b39c93777e') : tr('m51686a90ea97')}</span>
           <span>{tr('m204a5eb2cd28')}</span>
           <span>{tr('m22a970d2e5b1')}</span>
           <span>{tr('ma039dfb9628b')}</span>
@@ -182,7 +179,7 @@ export function Usage(props: { agentId?: string } = {}) {
                       (n, d) => n + (d.usage?.promptTokens || 0) + (d.usage?.completionTokens || 0),
                       0,
                     )
-                  : 'Not reported'}
+                  : tr('madadface0166')}
               </span>
             </div>
           )}
@@ -213,7 +210,7 @@ export function Credits() {
               snapshot()!
                 .deliveries.reduce((n, d) => n + (d.usage?.cost || 0), 0)
                 .toFixed(6)
-            : 'Unavailable'}{' '}
+            : tr('mca1844969742')}{' '}
           {tr('m0d3894611899')}
         </p>
         <output class="credit-preview-value">
@@ -247,7 +244,7 @@ export function Credits() {
           {(name, index) => (
             <section class={'credit-package credit-package-' + index()}>
               <div class="package-cover">
-                <h2>{name}</h2>
+                <h2>{displayLabel(name)}</h2>
                 <div class="package-art" aria-hidden="true">
                   ✦<i>✧</i>
                 </div>

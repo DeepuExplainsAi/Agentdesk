@@ -1,3 +1,4 @@
+import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import { createSignal, For, Show, onMount } from 'solid-js';
 import { command, identity, notify, snapshot } from '../api';
@@ -53,7 +54,7 @@ export function McpSettings() {
                 setArgs('[]');
               }
             } catch {
-              notify('Arguments must be a JSON array of strings');
+              notify(tr('ma333d1b98d7c'));
             }
           }}
         >
@@ -85,7 +86,7 @@ export function McpSettings() {
             <div class="settings-group">
               <h3>{server.name}</h3>
               <p>
-                {server.executable} · {server.enabled ? 'Enabled' : 'Disabled'}
+                {server.executable} · {server.enabled ? tr('m92c1cdfdf4cb') : tr('m75081b593d15')}
               </p>
               <button
                 class="subtle"
@@ -101,7 +102,7 @@ export function McpSettings() {
                 class="subtle"
                 onClick={() => void run('mcp.save', { ...server, enabled: !server.enabled })}
               >
-                {server.enabled ? 'Disable' : 'Enable'} {server.name}
+                {server.enabled ? tr('mb7e3e4aa4257') : tr('m5342e09f2729')} {server.name}
               </button>
               <button class="subtle" onClick={() => void run('mcp.delete', { id: server.id })}>
                 {tr('m5948954e3b49')}
@@ -150,7 +151,7 @@ export function McpSettings() {
                         args: JSON.parse(argumentsJson()),
                       });
                     } catch {
-                      notify('Arguments must be valid JSON');
+                      notify(tr('m3c595aa80b3a'));
                     }
                   }}
                 >
@@ -169,7 +170,7 @@ export function McpSettings() {
           {(request: any) => (
             <div class="settings-group">
               <strong>
-                {request.tool} · {request.status}
+                {request.tool} · {displayLabel(request.status)}
               </strong>
               <pre>{JSON.stringify(request.args, null, 2)}</pre>
               <Show when={request.status === 'pending'}>
@@ -236,7 +237,7 @@ export function WorkflowTriggerSettings(props: { id: string; onClose: () => void
           `${location.origin}${result.path}\nX-Webhook-Token: ${result.secret}\nJSON: {"requestId":"unique-event-id"}`,
         );
       await load();
-      notify(enabled ? 'Trigger enabled' : 'Trigger disabled');
+      notify(enabled ? tr('m28586f2e8d61') : tr('m9bbdeab0e913'));
     } catch (e: any) {
       notify(e.message);
     }
@@ -277,7 +278,7 @@ export function WorkflowTriggerSettings(props: { id: string; onClose: () => void
       <For each={rows()}>
         {(r) => (
           <p>
-            {r.kind} · {r.enabled ? 'Enabled' : 'Disabled'}{' '}
+            {r.kind} · {r.enabled ? tr('m92c1cdfdf4cb') : tr('m75081b593d15')}{' '}
             {r.nextRun ? new Date(r.nextRun).toLocaleString() : ''} {r.lastError || ''}
           </p>
         )}
@@ -323,7 +324,7 @@ function McpAccounts() {
         class="form-stack"
         onSubmit={(e) => {
           e.preventDefault();
-          if (!server()) return notify('Choose a server');
+          if (!server()) return notify(tr('m89d099e88aef'));
           void run('mcp.grant', {
             serverId: server(),
             agentId: agent(),
@@ -350,7 +351,7 @@ function McpAccounts() {
           <div class="setting-row">
             <span>
               {snapshot()?.agents.find((a) => a.id === g.agentId)?.name} ·{' '}
-              {g.tools.join(', ') || 'Approval required'}
+              {g.tools.join(', ') || tr('mef677f59f01b')}
             </span>
             <button
               onClick={() =>
@@ -371,7 +372,7 @@ function McpAccounts() {
         class="form-stack"
         onSubmit={async (e) => {
           e.preventDefault();
-          if (!server()) return notify('Choose a server');
+          if (!server()) return notify(tr('m89d099e88aef'));
           const r = await run('mcp.oauthstart', {
             serverId: server(),
             name: name(),

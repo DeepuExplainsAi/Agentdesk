@@ -1,3 +1,4 @@
+import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import { Ownership } from './Account';
 import { Modal } from './UI';
@@ -70,7 +71,7 @@ export default function ProfileActivity() {
         <For each={days()}>
           {(d) => (
             <span
-              title={`${d.date.toLocaleDateString()}: ${d.count} messages`}
+              title={tr('m3192e012308a', { v0: d.date.toLocaleDateString(), v1: d.count })}
               style={{
                 '--activity-strength': d.count ? Math.min(1, 0.3 + d.count / 12) : 0,
                 background: 'var(--activity-background)',
@@ -86,7 +87,7 @@ export default function ProfileActivity() {
             <For each={['Most used provider', 'Top model', 'Estimated cost']}>
               {(name) => (
                 <div>
-                  <span>{name}</span>
+                  <span>{displayLabel(name)}</span>
                   <small>
                     {name === 'Estimated cost'
                       ? snapshot()?.deliveries.some((d) => d.usage?.cost !== undefined)
@@ -94,14 +95,14 @@ export default function ProfileActivity() {
                           snapshot()!
                             .deliveries.reduce((n, d) => n + (d.usage?.cost || 0), 0)
                             .toFixed(6)
-                        : 'Not reported'
+                        : tr('madadface0166')
                       : name === 'Most used provider'
                         ? snapshot()
                             ?.providers.map((p) => ({
                               name: p.name,
                               n: snapshot()!.deliveries.filter((d) => d.provider === p.id).length,
                             }))
-                            .sort((a, b) => b.n - a.n)[0]?.name || 'No deliveries'
+                            .sort((a, b) => b.n - a.n)[0]?.name || tr('mf60b0b160857')
                         : [
                             ...(snapshot()
                               ?.deliveries.filter((d) => d.model)
@@ -110,7 +111,7 @@ export default function ProfileActivity() {
                                 return m;
                               }, new Map<string, number>())
                               ?.entries() || []),
-                          ].sort((a, b) => b[1] - a[1])[0]?.[0] || 'No deliveries'}
+                          ].sort((a, b) => b[1] - a[1])[0]?.[0] || tr('mf60b0b160857')}
                   </small>
                 </div>
               )}
@@ -123,7 +124,14 @@ export default function ProfileActivity() {
             <For each={ranked()} fallback={<p>{tr('m8a33b2e7d85a')}</p>}>
               {(a) => (
                 <div>
-                  <Avatar hue={a.hue} shape={a.shape} size="var(--size-22px)" />
+                  <Avatar
+                    id={a.id}
+                    eyes={a.avatarEyes}
+                    finish={a.avatarStyle}
+                    hue={a.hue}
+                    shape={a.shape}
+                    size="var(--size-22px)"
+                  />
                   <span>{a.name}</span>
                   <small>
                     {a.count}

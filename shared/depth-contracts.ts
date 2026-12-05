@@ -12,6 +12,8 @@ const args = z
 export const depthSchemas = {
   'runner.save': z.object({
     adapterId: z.string().max(60).optional(),
+    modelArgs: args.optional(),
+    liveSteer: z.boolean().default(false),
     id: id.optional(),
     name: z.string().min(1).max(80),
     command: z.string().max(1000),

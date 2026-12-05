@@ -1,3 +1,4 @@
+import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import { createSignal, For } from 'solid-js';
 import { snapshot, act } from '../api';
@@ -46,7 +47,7 @@ export function Organization(props: { onClose: () => void }) {
       <For each={['agents', 'channels'] as const}>
         {(kind) => (
           <section>
-            <h3>{kind}</h3>
+            <h3>{displayLabel(kind)}</h3>
             <p>{tr('m95a54f6a580a')}</p>
             <For
               each={[...(snapshot()?.[kind] || [])].sort(

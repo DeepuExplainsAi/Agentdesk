@@ -9,14 +9,34 @@ import type { Core } from './core';
 import { uid } from './core';
 import type { Agent, Delivery, Message } from '../shared/types';
 export class Runtime {
-  active = new Map<string, { abort: AbortController; agentId: string }>();
+  active = new Map<string, { abort: AbortController; agentId: string; deliveryId: string }>();
   readonly maxActive = Math.max(
     1,
     Math.min(64, Number(process.env.AGENTDESK_MAX_ACTIVE_DELIVERIES) || 4),
   );
   closed = false;
   scheduled = false;
+  steerRunning?: (deliveryId: string, text: string) => Promise<boolean>;
   constructor(readonly core: Core) {
+    core.onSteer = async (delivery) => {
+      const running = this.active.get(delivery.conversationId);
+      if (!running || running.agentId !== delivery.agentId) return false;
+      core.delivery({ ...delivery, status: 'held' });
+      core.trace('steer.attempt', delivery.id);
+      let accepted = false;
+      try {
+        accepted = (await this.steerRunning?.(running.deliveryId, delivery.text)) === true;
+      } catch {}
+      if (core.store.get('agents', delivery.agentId))
+        core.delivery({
+          ...delivery,
+          status: accepted ? 'complete' : 'queued',
+          ...(accepted ? { steeredInto: running.deliveryId } : {}),
+        });
+      core.trace(accepted ? 'steer.accepted' : 'steer.queue-fallback', delivery.id);
+      this.schedule();
+      return accepted;
+    };
     core.onEnqueue = () => this.schedule();
     core.onInterrupt = (agentId, conversationId) => {
       for (const [cid, run] of this.active)
@@ -51,16 +71,21 @@ export class Runtime {
         continue;
       }
       const abort = new AbortController();
-      this.active.set(d.conversationId, { abort, agentId: d.agentId });
+      this.active.set(d.conversationId, { abort, agentId: d.agentId, deliveryId: d.id });
       void this.run(d, agent, abort.signal).finally(() => {
         this.active.delete(d.conversationId);
         const a = this.core.store.get<Agent>('agents', d.agentId);
-        if (
-          a &&
-          a.status !== 'error' &&
-          !Array.from(this.active.values()).some((r) => r.agentId === a.id)
-        )
-          this.core.store.put('agents', { ...a, status: 'idle' });
+        if (a && !Array.from(this.active.values()).some((r) => r.agentId === a.id))
+          this.core.store.put('agents', {
+            ...a,
+            provider: a.pendingProvider || a.provider,
+            model: a.pendingModel || a.model,
+            effort: a.pendingEffort || a.effort,
+            pendingEffort: undefined,
+            pendingProvider: undefined,
+            pendingModel: undefined,
+            status: a.status === 'error' ? 'error' : 'idle',
+          });
         this.core.changed();
         this.schedule();
       });
@@ -161,6 +186,26 @@ export class Runtime {
           if (!stopped)
             c.store.put('agents', { ...c.require<Agent>('agents', a.id), status: 'error' });
         });
+      }
+    }
+    if (d.sender && c.store.get<Agent>('agents', d.sender) && message.status === 'complete') {
+      const policy = c.store.get<any>('communicationPolicies', d.sender);
+      const updateId = 'update-' + d.id;
+      if (
+        (!policy || policy.allowed.includes(a.id)) &&
+        !c.store.db.prepare('SELECT id FROM messages WHERE id=?').get(updateId)
+      ) {
+        c.message({
+          id: updateId,
+          agentId: d.sender,
+          conversationId: d.sender,
+          role: 'system',
+          text: 'Update from ' + a.name + '\n' + message.text,
+          status: 'complete',
+          createdAt: Date.now(),
+          pinned: false,
+        });
+        c.trace('teammate.update-returned', updateId);
       }
     }
     if (c.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id))

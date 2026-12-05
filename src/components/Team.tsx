@@ -1,4 +1,5 @@
-import { t as tr } from '../i18n';
+import { label as displayLabel } from '../i18n';
+import { t as tr, label } from '../i18n';
 import { Ownership } from './Account';
 import Avatar from './Avatar';
 import ServerPricing from './ServerPricing';
@@ -57,7 +58,7 @@ export default function Team() {
           <For each={['Members', 'Roles & access', 'Remote & mobile']}>
             {(v) => (
               <button classList={{ active: tab() === v }} onClick={() => setTab(v)}>
-                {v}
+                {displayLabel(v)}
               </button>
             )}
           </For>
@@ -134,13 +135,13 @@ export default function Team() {
                     size="var(--size-19px)"
                   />
                 </span>
-                <h3>{role.name}</h3>
-                <p>{role.description}</p>
+                <h3>{label(role.name)}</h3>
+                <p>{label(role.description)}</p>
                 <For each={role.rights}>
                   {(right) => (
                     <span>
                       <Icon name="check" size="var(--size-11px)" />
-                      {right}
+                      {label(right)}
                     </span>
                   )}
                 </For>
@@ -166,8 +167,8 @@ export default function Team() {
           >
             {([level, description]) => (
               <div>
-                <strong>{level}</strong>
-                <span>{description}</span>
+                <strong>{label(level)}</strong>
+                <span>{label(description)}</span>
               </div>
             )}
           </For>
@@ -210,9 +211,9 @@ export default function Team() {
                 <span class="list-icon">
                   <Icon name={c.icon} size="var(--size-22px)" />
                 </span>
-                <h3>{c.name}</h3>
-                <p>{c.description}</p>
-                <button class="subtle small" disabled title={c.description}>
+                <h3>{label(c.name)}</h3>
+                <p>{label(c.description)}</p>
+                <button class="subtle small" disabled title={label(c.description)}>
                   {tr('m4f7d64017689')}
                   <Icon name="arrow" size="var(--size-12px)" />
                 </button>

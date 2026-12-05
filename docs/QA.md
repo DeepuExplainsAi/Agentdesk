@@ -1,3 +1,9 @@
+# Round 9 verification in progress
+
+Latest full unit run:170passed/36files. Focused layout:15state/viewport combinations,zero findings. Expanded classic/new flip:36combinations,1test passed2.2min. Catalog regression:5passed. A new crawl found three native-label errors repaired after its build; its result is not acceptance. New locale/secure-focus/serialized-autosave journeys await execution. Full check/E2E/crawl/layout/audits and final-head CI remain pending. Historical Round8 evidence below is not current-source acceptance.
+
+---
+
 # Round 8 QA — 2026-12-03
 
 Reference `8aafe50`; branch `fixed session branch`, existing PR #1. Older round totals below are historical. Current scope includes concrete unfinished implementation boundaries in GAPS, not a claim of complete A–F interoperability. Exact-source verification uses d29633c; earlier interrupted diagnostics are not acceptance passes.

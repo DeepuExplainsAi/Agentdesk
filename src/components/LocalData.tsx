@@ -91,7 +91,7 @@ export function Customers() {
       </For>
       <Show when={editing()}>
         <Modal
-          title={editing()?.id ? 'Edit customer' : 'New customer'}
+          title={editing()?.id ? tr('m0a8f082edb6f') : tr('m403db2b935d8')}
           onClose={() => setEditing(undefined)}
         >
           <form
@@ -244,7 +244,7 @@ export function MailPage() {
               setCompose(true);
             }}
           >
-            {d.subject || 'Untitled draft'}
+            {d.subject || tr('mde75377521da')}
           </button>
         )}
       </For>
@@ -442,7 +442,9 @@ export function LocalCatalog() {
                 {tr('m63e470a09666')}
                 {r.version}
               </strong>
-              <small>{r.installed ? 'Installed v' + r.installed.version : 'Not installed'}</small>
+              <small>
+                {r.installed ? tr('mea486559e124') + r.installed.version : tr('md177cdc09a4e')}
+              </small>
             </span>
             <button
               onClick={async () => {
@@ -450,7 +452,7 @@ export function LocalCatalog() {
                 await refetch();
               }}
             >
-              {r.installed ? 'Update' : 'Install'} {r.name}
+              {r.installed ? tr('mc1c1009d3f37') : tr('m569ca49f4aaf')} {r.name}
             </button>
             <Show when={r.installed}>
               <button

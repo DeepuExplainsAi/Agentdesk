@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { expandGraph } from './workflow-expansion';
 import { PublicError, publicMessage } from './public-error';
 import type { Core } from './core';
@@ -166,6 +167,20 @@ export class Workflows {
       this.schedule();
       return run;
     });
+    core.handlers.set('workflow.retry', ({ id }) => {
+      const run = core.require<any>('runs', id);
+      if (run.status !== 'failed') throw new PublicError('Only failed runs can retry failed steps');
+      const next = {
+        ...run,
+        status: 'running',
+        error: undefined,
+        attempt: (run.attempt || 0) + 1,
+        steps: run.steps.filter((s: any) => s.status === 'done' || s.status === 'skipped'),
+      };
+      core.store.put('runs', next);
+      this.schedule();
+      return next;
+    });
     core.handlers.set('workflow.stop', ({ id }) => {
       const run = core.require<WorkflowRun>('runs', id);
       if (!['running', 'approval'].includes(run.status))
@@ -269,6 +284,40 @@ export class Workflows {
           mutated = true;
           continue;
         }
+        if (node.sourceKey && ['agent', 'model'].includes(node.kind)) {
+          const agent = node.agentId ? c.store.get<Agent>('agents', node.agentId) : undefined;
+          const context = agent && {
+            provider: agent.provider,
+            model: agent.model,
+            effort: agent.effort,
+            instructions: agent.instructions,
+            compactReplies: agent.compactReplies,
+            replyFormat: agent.replyFormat,
+            memories: c.store.all<any>('memories').filter((m) => m.agentId === agent.id),
+            skills: c.store
+              .all<any>('skills')
+              .filter((s) => s.enabled && s.agentIds.includes(agent.id)),
+            shared: c.store.get<any>('settings', 'preferences')?.sharedInstructions,
+            providerState: c.store.get('providers', agent.provider),
+            credentialRevision: c.store.get('secrets', 'provider-' + agent.provider),
+          };
+          step.inputSignature = createHash('sha256')
+            .update(JSON.stringify({ source: node.sourceKey, text: node.text, input, context }))
+            .digest('hex');
+          const cached = run.steps.find(
+            (old) =>
+              old !== step && old.status === 'done' && old.inputSignature === step!.inputSignature,
+          );
+          if (cached) {
+            step.output = cached.output;
+            step.cachedFrom = cached.nodeId;
+            c.trace('workflow.reused-valid-answer', node.id);
+            c.store.put('runs', run);
+            mutated = true;
+            continue;
+          }
+          c.trace('workflow.fresh-input-execution', node.id);
+        }
         switch (node.kind) {
           case 'trigger':
           case 'prompt':
@@ -293,7 +342,7 @@ export class Workflows {
             const d = c.enqueue({
               agentId: node.agentId,
               text: [node.text, input].filter(Boolean).join('\n\n') || 'Continue the workflow',
-              clientMessageId: `${run.id}-${node.id}`.slice(0, 120),
+              clientMessageId: `${run.id}-${node.id}-${(run as any).attempt || 0}`.slice(0, 120),
               sender: 'workflow',
             });
             step.status = 'running';

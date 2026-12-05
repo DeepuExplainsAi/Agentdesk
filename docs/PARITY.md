@@ -1,3 +1,9 @@
+# Round 9 observable contracts and original identity
+
+Implemented contracts are asserted with original local fixtures and content-free ordered observations; private internals of another application are not known or claimed. The partial MECHANISM report will be replaced only by the final full registered crawl. Original token/identity modules support classic/new flipping, with36geometry/axe combinations passed and15new-state layout combinations passed. All-locale rendered journey passed; full registered acceptance is running; no measured pixel or percentage-parity claim is made.
+
+---
+
 # Round 8 reach/parity update
 
 Reference `8aafe50`. Original assets and single-file design tokens retained; light/dark/system and accents swap tokens rather than introduce a second visual design. New settings surfaces cover public command adapters, operations/backups, phone/extension/push, messaging and explicitly partial languages. No new pixel-similarity percentage is asserted.

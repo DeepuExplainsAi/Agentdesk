@@ -1,3 +1,4 @@
+import { mechanismRecorder } from './mechanism';
 import { assertSafeCommand } from './safe-mode';
 import { modelContent } from './model-context';
 import { PublicError } from './public-error';
@@ -28,9 +29,13 @@ export const defaultSettings: Settings = {
 export class Core {
   readonly events = new EventEmitter();
   readonly handlers = new Map<string, (input: any) => unknown | Promise<unknown>>();
+  routeChannel?: (channel: any, text: string) => Promise<string[]>;
+  onSteer?: (delivery: Delivery) => Promise<boolean>;
   onEnqueue: ((agentId: string, conversationId: string) => void) | undefined;
   onInterrupt: ((agentId: string, conversationId?: string) => void) | undefined;
+  readonly trace: ReturnType<typeof mechanismRecorder>;
   constructor(readonly store: Store) {
+    this.trace = mechanismRecorder(store.dir, (step) => this.events.emit('mechanism', step));
     store.put('providers', {
       id: 'demo',
       name: 'Offline demo',
@@ -47,6 +52,7 @@ export class Core {
         'INSERT INTO messages VALUES(?,?,?,?) ON CONFLICT(id) DO UPDATE SET data=excluded.data',
       )
       .run(value.id, value.conversationId, value.createdAt, JSON.stringify(value));
+    this.trace('message.persisted', value.id, value.status);
     return value;
   }
   delivery(value: Delivery) {
@@ -63,6 +69,7 @@ export class Core {
         value.status,
         JSON.stringify(value),
       );
+    this.trace('delivery.persisted', value.id, value.status);
     return value;
   }
   getDelivery(id: string): Delivery {
@@ -167,6 +174,7 @@ export class Core {
       throw new PublicError('Choose an enabled provider and a valid model');
   }
   changed() {
+    this.trace('screen.event');
     this.events.emit('change');
   }
   snapshot(): Snapshot {
@@ -204,6 +212,7 @@ export class Core {
       : undefined;
     if (!schema) throw new PublicError('Unknown command');
     const input: any = schema.parse(raw);
+    this.trace('command.accepted', command);
     let result: unknown;
     const handler = this.handlers.get(command);
     if (handler) {
@@ -212,6 +221,7 @@ export class Core {
         ![
           'browser.view',
           'browser.snapshot',
+          'browser.loginRequests',
           'provider.probe',
           'workflow.versions',
           'workspace.export',
@@ -403,12 +413,28 @@ export class Core {
         const old = this.require<Agent>('agents', input.id);
         if (
           old.status === 'working' &&
-          ((input.provider && input.provider !== old.provider) ||
-            (input.model && input.model !== old.model))
-        )
-          throw new PublicError('Wait for this turn to finish before changing models');
-        this.validateProvider(input.provider ?? old.provider, input.model ?? old.model);
-        result = this.store.put('agents', { ...old, ...input, updatedAt: Date.now() });
+          ['provider', 'model', 'effort'].some((key) => input[key] !== undefined)
+        ) {
+          const provider = input.provider ?? old.pendingProvider ?? old.provider;
+          const model = input.model ?? old.pendingModel ?? old.model;
+          const effort = input.effort ?? old.pendingEffort ?? old.effort;
+          this.validateProvider(provider, model);
+          const pending = provider !== old.provider || model !== old.model || effort !== old.effort;
+          result = this.store.put('agents', {
+            ...old,
+            ...input,
+            provider: old.provider,
+            model: old.model,
+            effort: old.effort,
+            pendingProvider: pending ? provider : undefined,
+            pendingModel: pending ? model : undefined,
+            pendingEffort: pending ? effort : undefined,
+            updatedAt: Date.now(),
+          });
+        } else {
+          this.validateProvider(input.provider ?? old.provider, input.model ?? old.model);
+          result = this.store.put('agents', { ...old, ...input, updatedAt: Date.now() });
+        }
         break;
       }
       case 'agent.duplicate': {
@@ -549,20 +575,59 @@ export class Core {
       }
       case 'message.send': {
         const channel = this.store.get<any>('channels', input.conversationId || '');
-        if (channel && /@everyone\b/i.test(input.text)) {
-          const deliveries = channel.agentIds.map((agentId: string) =>
+        if (channel) {
+          let targets: string[];
+          if (input.recipientId) targets = [input.recipientId];
+          else if (/@everyone\b/i.test(input.text)) targets = channel.agentIds;
+          else {
+            targets = channel.agentIds.filter((id: string) =>
+              input.text
+                .toLowerCase()
+                .includes('@' + this.require<Agent>('agents', id).name.toLowerCase()),
+            );
+            if (!targets.length && input.replyTo) {
+              const reply = this.getMessage(input.replyTo);
+              if (reply.agentId && channel.agentIds.includes(reply.agentId))
+                targets = [reply.agentId];
+            }
+            if (!targets.length && channel.agentIds.length === 1) targets = [...channel.agentIds];
+            if (!targets.length) {
+              this.trace('channel.lead-routing-call', channel.id);
+              targets = (await this.routeChannel?.(channel, input.text)) || [channel.leadId];
+            } else this.trace('channel.deterministic-route', channel.id);
+          }
+          targets = [...new Set(targets)];
+          if (targets.length > 4 || targets.some((id) => !channel.agentIds.includes(id)))
+            throw new PublicError('Choose up to four channel members per request');
+          const pending = this.snapshot().deliveries.filter(
+            (d) =>
+              d.conversationId === channel.id && ['queued', 'held', 'running'].includes(d.status),
+          ).length;
+          if (pending + targets.length > 20)
+            throw new PublicError('Channel assignment cap reached; wait or stop current tasks');
+          const deliveries = targets.map((agentId: string) =>
             this.enqueue({
               ...input,
               routedAgentId: agentId,
               clientMessageId:
-                'fanout-' +
-                createHash('sha256')
-                  .update(input.clientMessageId + ':' + agentId)
-                  .digest('hex'),
+                targets.length === 1
+                  ? input.clientMessageId
+                  : 'fanout-' +
+                    createHash('sha256')
+                      .update(input.clientMessageId + ':' + agentId)
+                      .digest('hex'),
             }),
           );
-          result = { ...deliveries[0], fanout: deliveries.map((d: Delivery) => d.id) };
-        } else result = this.enqueue(input);
+          result = { ...deliveries[0], fanout: deliveries.map((d) => d.id) };
+        } else {
+          const duplicate = this.store.db
+            .prepare('SELECT id FROM deliveries WHERE client_message_id=?')
+            .get(input.clientMessageId);
+          const delivery = this.enqueue(input);
+          if (!duplicate && this.require<Agent>('agents', delivery.agentId).busyMode === 'steer')
+            await this.onSteer?.(delivery);
+          result = this.getDelivery(delivery.id);
+        }
         break;
       }
       case 'channel.summarize': {

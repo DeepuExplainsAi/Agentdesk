@@ -1,4 +1,4 @@
-import { t as tr } from '../i18n';
+import { t as tr, label } from '../i18n';
 import { RunnerManager } from './Depth';
 import { createSignal, For, Show } from 'solid-js';
 import type { Provider } from '../../shared/types';
@@ -72,8 +72,8 @@ export default function Providers() {
               </span>
               <span class="provider-default">
                 {snapshot()?.providers.some((p) => p.environmentManaged && p.enabled)
-                  ? 'OpenRouter'
-                  : 'Offline demo'}
+                  ? tr('meb70c3bc14fa')
+                  : tr('mba46a37abfeb')}
               </span>
             </div>
             <div class="provider-list-heading">
@@ -103,12 +103,12 @@ export default function Providers() {
                     <strong>{p.name}</strong>
                     <small>
                       {p.kind === 'demo'
-                        ? 'Available on this computer · Simulated replies'
+                        ? tr('mcdfb3af95dd2')
                         : p.enabled
-                          ? 'Configured on this computer'
+                          ? tr('mf84046607ce8')
                           : p.environmentManaged
-                            ? 'Local .env key not configured'
-                            : 'Disabled'}
+                            ? tr('mdadee4722ed3')
+                            : tr('m75081b593d15')}
                     </small>
                   </span>
                   <Icon name="right" size="var(--size-14px)" />
@@ -153,10 +153,10 @@ export default function Providers() {
           {provider()?.name}{' '}
           <Badge tone={provider()?.enabled ? 'green' : undefined}>
             {provider()?.kind === 'demo'
-              ? 'Available'
+              ? tr('me674447337e8')
               : provider()?.enabled
-                ? 'Configured'
-                : 'Not configured'}
+                ? tr('m84aebc69a1bf')
+                : tr('mdd1841d29502')}
           </Badge>
         </h1>
         <h3 class="provider-other-heading">{tr('m5bbbe53187ad')}</h3>
@@ -164,16 +164,12 @@ export default function Providers() {
           <span>
             <strong>
               {provider()?.kind === 'demo'
-                ? 'No sign-in needed'
+                ? tr('m572ca3ee73f4')
                 : provider()?.hasKey
-                  ? 'API key configured'
-                  : 'No API key'}
+                  ? tr('m73449404d845')
+                  : tr('mda5da742ba6a')}
             </strong>
-            <small>
-              {provider()?.kind === 'demo'
-                ? 'Offline simulation. No model or tool execution.'
-                : 'Configuration does not verify network connectivity.'}
-            </small>
+            <small>{provider()?.kind === 'demo' ? tr('m1bc457d5791d') : tr('me1844c7594d1')}</small>
           </span>
           <Show when={provider()?.kind !== 'demo' && !provider()?.environmentManaged}>
             <button class="subtle small" onClick={() => setEditing(provider())}>
@@ -195,11 +191,11 @@ export default function Providers() {
               setBusy(false);
               if (r) {
                 setModels(r.models);
-                notify(`${r.models.length} models available`);
+                notify(tr('mf2aa5334e584', { v0: r.models.length }));
               }
             }}
           >
-            {busy() ? 'Checking…' : 'Check'}
+            {busy() ? tr('mec963ffc911b') : tr('m9d60841e0a78')}
           </button>
         </div>
         <Show when={provider()?.environmentManaged}>
@@ -216,10 +212,10 @@ export default function Providers() {
               <span>{m}</span>
               <Badge>
                 {provider()?.kind === 'demo'
-                  ? 'Available'
+                  ? tr('me674447337e8')
                   : provider()?.enabled
-                    ? 'Configured'
-                    : 'Not configured'}
+                    ? tr('m84aebc69a1bf')
+                    : tr('mdd1841d29502')}
               </Badge>
             </div>
           )}
@@ -239,8 +235,8 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
   const [saving, setSaving] = createSignal(false);
   return (
     <Modal
-      title={props.provider ? 'Edit provider' : 'Connect a provider'}
-      description="Use any OpenAI-compatible API. Your key stays on this computer."
+      title={props.provider ? tr('m5d09c4b4f821') : tr('ma002b3f35f99')}
+      description={tr('m3efc8a186758')}
       onClose={props.onClose}
     >
       <form
@@ -293,7 +289,7 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
           <input
             type="password"
             autocomplete="new-password"
-            placeholder={props.provider?.hasKey ? 'Saved securely' : 'Paste your key'}
+            placeholder={props.provider?.hasKey ? tr('m6becb7727529') : tr('me3c28a4d426d')}
             value={key()}
             onInput={(e) => setKey(e.currentTarget.value)}
           />
@@ -340,7 +336,7 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
             {tr('m19766ed6ccb2')}
           </button>
           <button class="primary" disabled={saving()}>
-            {saving() ? 'Saving…' : 'Save provider'}
+            {saving() ? tr('m23e39291d613') : tr('m4986554fbf65')}
           </button>
         </footer>
       </form>

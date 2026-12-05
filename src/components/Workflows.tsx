@@ -1,8 +1,9 @@
-import { t as tr } from '../i18n';
+import { label as displayLabel } from '../i18n';
+import { t as tr, label } from '../i18n';
 import { WorkflowTriggerSettings } from './Integrations';
-import { createSignal, createEffect, on, onCleanup, For, Show } from 'solid-js';
+import { createSignal, createMemo, createEffect, on, onCleanup, For, Show } from 'solid-js';
 import type { Graph, Workflow, WorkflowNode, WorkflowRun } from '../../shared/types';
-import { snapshot, act, command, notify } from '../api';
+import { snapshot, refresh, act, command, notify } from '../api';
 import Icon, { type IconName } from './Icon';
 import { IconButton, Badge, Modal, Field } from './UI';
 const kinds: {
@@ -126,27 +127,25 @@ export default function Workflows() {
       ?.runs.filter((r) => r.workflowId === workflow()?.id)
       .sort((a, b) => b.createdAt - a.createdAt) || [];
   const run = () => runs()[0];
+  const currentWorkflowId = createMemo(() => workflow()?.id);
   const isRunning = () => !!run() && ['running', 'approval'].includes(run()!.status);
   createEffect(
-    on(
-      () => workflow()?.id,
-      (_id) => {
-        const w = workflow();
-        if (w) {
-          setId(w.id);
-          setGraph(clone(w.graph));
-          setRevision(w.revision);
-          setName(w.name);
-          setDirty(false);
-          setError('');
-          setSelected('');
-          setUndo([]);
-          setRedo([]);
-        } else {
-          setGraph(clone(blank));
-        }
-      },
-    ),
+    on(currentWorkflowId, (_id) => {
+      const w = workflow();
+      if (w) {
+        setId(w.id);
+        setGraph(clone(w.graph));
+        setRevision(w.revision);
+        setName(w.name);
+        setDirty(false);
+        setError('');
+        setSelected('');
+        setUndo([]);
+        setRedo([]);
+      } else {
+        setGraph(clone(blank));
+      }
+    }),
   );
   async function flush(): Promise<void> {
     clearTimeout(timer);
@@ -174,7 +173,16 @@ export default function Workflows() {
         setRevision(saved.revision);
       } catch (e: any) {
         setError(e.message);
-        setDirty(true);
+        if (/revision|conflict|changed/i.test(e.message)) {
+          await refresh();
+          const latest = snapshot()?.workflows.find((v) => v.id === w.id);
+          if (latest) {
+            setGraph(clone(latest.graph));
+            setRevision(latest.revision);
+            setName(latest.name);
+          }
+          setDirty(false);
+        } else setDirty(true);
         throw e;
       } finally {
         setSaving(false);
@@ -293,11 +301,11 @@ export default function Workflows() {
   }
   function connect(target: string) {
     if (!source()) {
-      notify('Choose a node output first, then connect this input.');
+      notify(tr('m66b978f7173c'));
       return;
     }
     if (source()!.id === target) {
-      notify('A node cannot connect to itself');
+      notify(tr('m64c9ae912031'));
       return;
     }
     if (
@@ -305,7 +313,7 @@ export default function Workflows() {
         (e) => e.from === source()!.id && e.to === target && e.branch === source()!.branch,
       )
     ) {
-      notify('Already connected');
+      notify(tr('mbe03b81f11cb'));
       return;
     }
     mutate((g) =>
@@ -451,7 +459,7 @@ export default function Workflows() {
             </Show>
             <For each={[...new Set(snapshot()?.workflows.map((w) => w.folder || '') || [])]}>
               {(folder) => (
-                <optgroup label={folder || 'Unfiled'}>
+                <optgroup label={folder || tr('md64dc9ae400c')}>
                   <For each={snapshot()?.workflows.filter((w) => (w.folder || '') === folder)}>
                     {(w) => <option value={w.id}>{w.name}</option>}
                   </For>
@@ -478,7 +486,7 @@ export default function Workflows() {
               }}
             />
             <span class="save-state">
-              {saving() ? 'Saving…' : dirty() ? 'Unsaved' : 'All changes saved'}
+              {saving() ? tr('m23e39291d613') : dirty() ? tr('m6250d5725dda') : tr('mfc2f5a475297')}
             </span>
           </Show>
         </div>
@@ -595,7 +603,7 @@ export default function Workflows() {
                           ['Answer new issues', 'Price watch', 'Post with a picture'].includes(
                             title,
                           )
-                            ? 'Unavailable: template has no configured external tool and permission mapping'
+                            ? tr('me040eb3ce9b5')
                             : undefined
                         }
                         onClick={() =>
@@ -604,7 +612,7 @@ export default function Workflows() {
                             : ['Answer new issues', 'Price watch', 'Post with a picture'].includes(
                                   title,
                                 )
-                              ? notify('Coming soon · This template needs external tools.')
+                              ? notify(tr('m5f16e1a3c2bd'))
                               : void create(title, {
                                   nodes: [
                                     {
@@ -718,15 +726,15 @@ export default function Workflows() {
                             </svg>
                           </Show>
                         </div>
-                        <strong>{title}</strong>
+                        <strong>{displayLabel(title)}</strong>
                         <p>
                           {title === 'Blank canvas'
-                            ? 'Begin with a blank slate'
+                            ? tr('ma54b0f83d058')
                             : ['Answer new issues', 'Price watch', 'Post with a picture'].includes(
                                   title,
                                 )
-                              ? 'Coming soon · External tools are not connected.'
-                              : 'A manual local draft. Add your notes and run when ready.'}
+                              ? tr('m40314e571e89')
+                              : tr('m6880908d896b')}
                         </p>
                       </button>
                     )}
@@ -839,7 +847,7 @@ export default function Workflows() {
                         <div class="node-toolbar">
                           <IconButton
                             icon="copy"
-                            label={`Duplicate ${node.name}`}
+                            label={tr('mfcd727838802', { v0: node.name })}
                             onClick={() =>
                               mutate((g) =>
                                 g.nodes.push({
@@ -853,13 +861,13 @@ export default function Workflows() {
                           />
                           <IconButton
                             icon="lock"
-                            label={node.locked ? 'Unlock node' : 'Lock node'}
+                            label={node.locked ? tr('mc8c98b2dbae0') : tr('m9f38e2843c00')}
                             active={node.locked}
                             onClick={() => updateNode(node.id, { locked: !node.locked })}
                           />
                           <IconButton
                             icon="trash"
-                            label={`Delete ${node.name}`}
+                            label={tr('m3468c78743f0', { v0: node.name })}
                             disabled={node.locked}
                             onClick={() =>
                               mutate((g) => {
@@ -891,27 +899,27 @@ export default function Workflows() {
                         </Show>
                       </header>
                       <div class="node-kind">
-                        {kind.name.toUpperCase()}
+                        {label(kind.name).toLocaleUpperCase()}
                         <Badge>
                           {node.kind === 'model'
-                            ? 'No tools'
+                            ? tr('ma77bd5462a4f')
                             : node.kind === 'trigger'
-                              ? 'Manual'
-                              : 'Text'}
+                              ? tr('mb0b9fe24ffa9')
+                              : tr('m71988c4d8e08')}
                         </Badge>
                       </div>
                       <div class="node-fields">
                         <textarea
-                          aria-label={`${kind.name} instructions`}
+                          aria-label={tr('me429f8620e27', { v0: label(kind.name) })}
                           disabled={node.locked}
                           placeholder={
                             node.kind === 'condition'
-                              ? 'Use the Check field below to choose a path'
+                              ? tr('m1c1d15324def')
                               : node.kind === 'approval'
-                                ? 'What should the person review?'
+                                ? tr('m9b50ba46bc39')
                                 : node.kind === 'note'
-                                  ? 'Leave a thought…'
-                                  : 'What should happen here?'
+                                  ? tr('m7cfe1763cecc')
+                                  : tr('m7659eb15fd59')
                           }
                           value={node.text}
                           rows={3}
@@ -941,13 +949,13 @@ export default function Workflows() {
                           <label>
                             {tr('mb700d4bdf751')}
                             <textarea
-                              aria-label={`${node.name} body graph`}
+                              aria-label={tr('m2ab409843947', { v0: node.name })}
                               value={JSON.stringify(node.body, null, 2)}
                               onChange={(e) => {
                                 try {
                                   updateNode(node.id, { body: JSON.parse(e.currentTarget.value) });
                                 } catch {
-                                  notify('Invalid graph JSON');
+                                  notify(tr('mbce752290cea'));
                                 }
                               }}
                             />
@@ -990,7 +998,7 @@ export default function Workflows() {
                       <Show when={!['trigger', 'prompt', 'note'].includes(node.kind)}>
                         <button
                           class="node-port input"
-                          aria-label={`${node.name} text input`}
+                          aria-label={tr('ma764cf62843b', { v0: node.name })}
                           title={tr('m56c35d96c22c')}
                           onClick={(e) => {
                             e.stopPropagation();
@@ -1001,7 +1009,7 @@ export default function Workflows() {
                       <Show when={!['output', 'note', 'condition'].includes(node.kind)}>
                         <button
                           class={`node-port output ${source()?.id === node.id ? 'armed' : ''}`}
-                          aria-label={`${node.name} text output`}
+                          aria-label={tr('m823053d872b8', { v0: node.name })}
                           title={tr('m2c7f5a743107')}
                           onClick={(e) => {
                             e.stopPropagation();
@@ -1014,7 +1022,7 @@ export default function Workflows() {
                           {(branch) => (
                             <button
                               class={`node-port output ${branch}`}
-                              aria-label={`${node.name} ${branch} output`}
+                              aria-label={tr('m03afc0dc0856', { v0: node.name, v1: branch })}
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setSource({ id: node.id, branch });
@@ -1026,7 +1034,9 @@ export default function Workflows() {
                       <Show when={status()}>
                         <footer class="node-result">
                           <span class={`status-indicator ${status()!.status}`} />
-                          {status()!.status === 'approval' ? 'Waiting for you' : status()!.status}
+                          {status()!.status === 'approval'
+                            ? tr('m9f760ab20739')
+                            : displayLabel(status()!.status)}
                           <Show when={status()!.output}>
                             <details>
                               <summary>{tr('m6e7d50e84f47')}</summary>
@@ -1082,8 +1092,8 @@ export default function Workflows() {
                         <Icon name={k.icon} size="var(--size-17px)" />
                       </span>
                       <span>
-                        <strong>{k.name}</strong>
-                        <small>{k.hint}</small>
+                        <strong>{label(k.name)}</strong>
+                        <small>{label(k.hint)}</small>
                       </span>
                       <Icon name="plus" size="var(--size-12px)" />
                     </button>
@@ -1163,7 +1173,7 @@ export default function Workflows() {
             const data = JSON.parse(await f.text());
             await create(data.name || 'Imported workflow', data.graph || data);
           } catch (err: any) {
-            notify(err.message || 'This workflow file could not be imported.');
+            notify(err.message || tr('m478e6deb6748'));
           }
           file.value = '';
         }}
@@ -1174,7 +1184,7 @@ export default function Workflows() {
       <Show when={versions()}>
         <Modal
           title={tr('mce5b9ae0e387')}
-          description="Restore a saved canvas. The current graph is saved before it is replaced."
+          description={tr('m01f24a6abf43')}
           onClose={() => setVersions(undefined)}
         >
           <div class="version-list">
@@ -1184,10 +1194,10 @@ export default function Workflows() {
                   <span>
                     <strong>
                       {v.kind === 'auto'
-                        ? 'Auto-saved'
+                        ? tr('m0711df244ec7')
                         : v.kind === 'run'
-                          ? 'Before a run'
-                          : 'Before a restore'}
+                          ? tr('mfa56b043d632')
+                          : tr('me4f0afd958b4')}
                     </strong>
                     <small>
                       {tr('me330d85ff901')}
@@ -1235,7 +1245,7 @@ function RunCard(props: { run: WorkflowRun }) {
             props.run.status === 'done' ? 'green' : props.run.status === 'approval' ? 'orange' : ''
           }
         >
-          {props.run.status}
+          {displayLabel(props.run.status)}
         </Badge>
         <time>
           {new Date(props.run.createdAt).toLocaleTimeString([], {
@@ -1261,11 +1271,11 @@ function RunCard(props: { run: WorkflowRun }) {
             />
             <span>
               {props.run.graph.nodes.find((n) => n.id === step.nodeId)?.name}
-              <small>{step.status}</small>
+              <small>{displayLabel(step.status)}</small>
               <details>
                 <summary>{tr('m2cdb89fc5b95')}</summary>
-                <p>{step.input || '(No input)'}</p>
-                <p>{step.output || '(No output yet)'}</p>
+                <p>{step.input || tr('m008d5a8b25a6')}</p>
+                <p>{step.output || tr('mfaf2f6667eb8')}</p>
               </details>
             </span>
             <Show when={step.status === 'approval' && props.run.status === 'approval'}>
@@ -1314,11 +1324,7 @@ function RunCard(props: { run: WorkflowRun }) {
 function NewWorkflow(props: { onClose: () => void; onCreate: (name: string) => void }) {
   const [name, setName] = createSignal('');
   return (
-    <Modal
-      title={tr('m91f5e78555f4')}
-      description="Give this workflow a name. You can change it any time."
-      onClose={props.onClose}
-    >
+    <Modal title={tr('m91f5e78555f4')} description={tr('mb89ba470bb80')} onClose={props.onClose}>
       <form
         onSubmit={(e) => {
           e.preventDefault();

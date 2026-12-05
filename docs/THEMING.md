@@ -51,3 +51,15 @@ The theming test rejects hex literals and functional color expressions in applic
 The standalone browser playground HTML also lives in `src/assets/`. The server injects the same token file into that isolated page; there is no second embedded CSS palette. New workspace accents default to a CSS token reference, while explicit user choices remain validated color data.
 
 Round 4 account/integration/server layouts use `src/round4.css` for structure and consume only `src/tokens.css` design values. The existing source-color and CSS-design-value guards cover this stylesheet too. No reference image is a runtime asset.
+
+## Original token set (Round 9)
+
+The final `ORIGINAL HARBOR TOKEN SWAP` section is the default visual layer. It maps the compatibility shades to tidal slate and parchment, with copper, sea and moss accents. Persisted accent IDs remain stable for compatibility; their labels are not a claim about the actual new hue. Layout, density, borders, elevation, typography and bubble paint live in this one stylesheet. New headings consume the bundled Newsreader Variable face and body text consumes Manrope Variable; licenses are in `docs/font-licenses/`. The older bundled font remains only for the reversible comparison layer. No remote font request is made.
+
+For an in-browser comparison, set `document.documentElement.dataset.design = 'classic'`; remove that attribute to restore the default. This changes CSS token selection only, not workspace records, event handlers, providers, queueing or permissions. `tests/e2e/round9.spec.ts` exercises this flip and theme/size accessibility and geometry. Its executed coverage/results are recorded in QA, not inferred from the existence of the test.
+
+The folded beacon, etched-enamel avatar geometry and shared filled-active icon treatment are original artwork. Mark and wordmark SVGs are in `public/`; favicon and PWA icons derive from the same identity. `desktop/icon.ts` reads the three identity palette tokens when generating raster icons; `scripts/reach-assets.ts` regenerates both PWA and desktop assets. The tray resizes the generated icon instead of retaining an older independent mark. Avatar faces and textures use a stable hash of the supplied agent ID; saved hue and shape overrides remain intact. Artwork does not duplicate the old generator.
+
+## Script coverage and later audit fixes
+
+The locally bundled Devanagari variable font provides Hindi glyph coverage after Manrope/Newsreader in the font stacks. Its license is stored in `docs/font-licenses/Devanagari-OFL.txt`. No font is fetched by the browser. Thread-strip labels retain intrinsic width and scroll instead of overlapping at tablet width. The latest focused15-state/viewport audit passed; final full-registry acceptance remains pending. The earlier36-case classic/new flip passed both themes, all three sizes and three surfaces; later changes require the final repeat.

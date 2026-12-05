@@ -1,3 +1,4 @@
+import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import { createSignal, For, Show } from 'solid-js';
 import type { Routine } from '../../shared/types';
@@ -35,9 +36,7 @@ export default function Schedule() {
         <button
           class="primary"
           onClick={() =>
-            snapshot()?.agents.length
-              ? setEditing(null)
-              : notify('Create an agent before adding a routine.')
+            snapshot()?.agents.length ? setEditing(null) : notify(tr('m0025217c725a'))
           }
         >
           <Icon name="plus" size="var(--size-15px)" />
@@ -101,7 +100,7 @@ export default function Schedule() {
           <button
             class="primary small"
             onClick={() =>
-              snapshot()?.agents.length ? setEditing(null) : notify('Create an agent first.')
+              snapshot()?.agents.length ? setEditing(null) : notify(tr('mbcdc1892bdd9'))
             }
           >
             {tr('md5e520f554b1')}
@@ -118,7 +117,7 @@ export default function Schedule() {
             <For each={['Calendar', 'List']}>
               {(v) => (
                 <button classList={{ active: view() === v }} onClick={() => setView(v)}>
-                  {v}
+                  {displayLabel(v)}
                 </button>
               )}
             </For>
@@ -141,7 +140,7 @@ export default function Schedule() {
           <button
             class="primary"
             onClick={() =>
-              snapshot()?.agents.length ? setEditing(null) : notify('Create an agent first.')
+              snapshot()?.agents.length ? setEditing(null) : notify(tr('mbcdc1892bdd9'))
             }
           >
             {tr('ma53c154c1e16')}
@@ -152,7 +151,7 @@ export default function Schedule() {
         <div class="calendar">
           <div class="calendar-weekdays">
             <For each={['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']}>
-              {(day) => <span>{day}</span>}
+              {(day) => <span>{displayLabel(day)}</span>}
             </For>
           </div>
           <div class="calendar-grid">
@@ -194,15 +193,11 @@ export default function Schedule() {
       <Show
         when={routines().length}
         fallback={
-          <Empty
-            icon="calendar"
-            title={tr('m7a10c6f92006')}
-            description="Morning research, weekly planning, a thoughtful check-in. Give recurring work a home."
-          >
+          <Empty icon="calendar" title={tr('m7a10c6f92006')} description={tr('m27130fe359ba')}>
             <button
               class="subtle"
               onClick={() =>
-                snapshot()?.agents.length ? setEditing(null) : notify('Create an agent first.')
+                snapshot()?.agents.length ? setEditing(null) : notify(tr('mbcdc1892bdd9'))
               }
             >
               {tr('m2a57eb687471')}
@@ -217,31 +212,42 @@ export default function Schedule() {
               const a = () => snapshot()?.agents.find((a) => a.id === r.agentId);
               return (
                 <div>
-                  <Avatar hue={a()?.hue} shape={a()?.shape} size="var(--size-35px)" />
+                  <Avatar
+                    id={a()?.id}
+                    eyes={a()?.avatarEyes}
+                    finish={a()?.avatarStyle}
+                    hue={a()?.hue}
+                    shape={a()?.shape}
+                    size="var(--size-35px)"
+                  />
                   <button class="record-title" onClick={() => setEditing(r)}>
                     <strong>{r.name}</strong>
                     <small>{format(r)}</small>
                   </button>
                   <Badge tone={r.enabled ? 'green' : ''}>
-                    {r.enabled ? 'Scheduled' : 'Paused'}
+                    {r.enabled ? tr('m4724f344c1c0') : tr('me159b06187d3')}
                   </Badge>
                   <IconButton
                     icon="play"
-                    label={`Run ${r.name} now`}
+                    label={tr('m1920a18461a6', { v0: r.name })}
                     onClick={async () => {
                       if (await act('routine.run', { id: r.id, requestId: crypto.randomUUID() }))
-                        notify('Routine added to the agent’s queue.');
+                        notify(tr('mc597a8a6950a'));
                     }}
                   />
                   <Toggle
-                    label={`Enable ${r.name}`}
+                    label={tr('mc92843ec192c', { v0: r.name })}
                     value={r.enabled}
                     onChange={(enabled) => void act('routine.toggle', { id: r.id, enabled })}
                   />
-                  <IconButton icon="edit" label={`Edit ${r.name}`} onClick={() => setEditing(r)} />
+                  <IconButton
+                    icon="edit"
+                    label={tr('meab6cca5fe7d', { v0: r.name })}
+                    onClick={() => setEditing(r)}
+                  />
                   <IconButton
                     icon="trash"
-                    label={`Delete ${r.name}`}
+                    label={tr('m3468c78743f0', { v0: r.name })}
                     onClick={() => void act('routine.delete', { id: r.id })}
                   />
                 </div>
@@ -277,8 +283,8 @@ export function RoutineForm(props: { routine?: Routine; agentId?: string; onClos
   const [busy, setBusy] = createSignal(false);
   return (
     <Modal
-      title={r ? 'Edit routine' : 'A good thing, on repeat.'}
-      description="A prompt, a teammate, and the right moment."
+      title={r ? tr('m801e2738261a') : tr('m40a13d598861')}
+      description={tr('m7749b55ca0dc')}
       onClose={props.onClose}
     >
       <form
@@ -332,7 +338,7 @@ export function RoutineForm(props: { routine?: Routine; agentId?: string; onClos
               <For each={['once', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'cron']}>
                 {(k) => (
                   <option value={k}>
-                    {k === 'cron' ? 'Custom (cron)' : k[0].toUpperCase() + k.slice(1)}
+                    {k === 'cron' ? tr('m6dc53fd85ce2') : k[0].toUpperCase() + k.slice(1)}
                   </option>
                 )}
               </For>
@@ -348,13 +354,7 @@ export function RoutineForm(props: { routine?: Routine; agentId?: string; onClos
           </Field>
         </div>
         <Show when={['once', 'weekly', 'monthly', 'yearly'].includes(kind())}>
-          <Field
-            label={
-              kind() === 'once'
-                ? 'Run at (your local time)'
-                : 'Reference date (sets weekday / day of month)'
-            }
-          >
+          <Field label={kind() === 'once' ? tr('m135783c8fd8c') : tr('m889eea27e5aa')}>
             <input
               type="datetime-local"
               required
@@ -385,7 +385,7 @@ export function RoutineForm(props: { routine?: Routine; agentId?: string; onClos
             {tr('m19766ed6ccb2')}
           </button>
           <button class="primary" disabled={busy()}>
-            {busy() ? 'Saving…' : r ? 'Save changes' : 'Create routine'}
+            {busy() ? tr('m23e39291d613') : r ? tr('mdd0ae7a5cbcf') : tr('mf0fe07086169')}
           </button>
         </footer>
       </form>

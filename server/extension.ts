@@ -8,6 +8,37 @@ import { z } from 'zod';
 const hash = (s: string) => createHash('sha256').update(s).digest('hex');
 export class ExtensionService {
   constructor(readonly core: Core) {
+    core.handlers.set('extension.read', async ({ id, agentId, origin }) => {
+      core.require('agents', agentId);
+      const d = core.require<any>('extensionDevices', id);
+      if (!d.grants.includes(origin) || new URL(origin).origin !== origin)
+        throw new PublicError('Owner site grant required');
+      const request = {
+        id: uid('tab-read'),
+        deviceId: id,
+        agentId,
+        origin,
+        expires: Date.now() + 40000,
+        status: 'pending',
+      };
+      core.store.put('extensionReads', request);
+      try {
+        while (Date.now() < request.expires) {
+          if (!core.store.get<any>('extensionDevices', id)?.grants.includes(origin))
+            throw new PublicError('Site or device revoked');
+          const row = core.require<any>('extensionReads', request.id);
+          if (row.status === 'complete') return { text: row.text, url: row.url, untrusted: true };
+          if (row.status === 'denied')
+            throw new PublicError('Active site unavailable or browser permission denied');
+          await new Promise((r) => setTimeout(r, 100));
+        }
+        throw new PublicError(
+          'Extension did not answer in time; open the paired browser and grant browser site permission',
+        );
+      } finally {
+        core.store.remove('extensionReads', request.id);
+      }
+    });
     core.handlers.set('extension.code', () => {
       const code = randomBytes(18).toString('base64url');
       core.store.put('extensionCodes', {
@@ -112,6 +143,52 @@ export class ExtensionService {
           return;
         }
         const d = this.device(req.get('authorization')?.replace(/^Bearer /, '') || '');
+        if (action === 'read-tasks') {
+          res.json(
+            this.core.store
+              .all<any>('extensionReads')
+              .filter(
+                (r) =>
+                  r.deviceId === d.id &&
+                  r.status === 'pending' &&
+                  r.expires > Date.now() &&
+                  d.grants.includes(r.origin),
+              )
+              .map(({ id, origin }) => ({ id, origin })),
+          );
+          return;
+        }
+        if (action === 'read-result') {
+          const input = z
+            .object({
+              id: z.string().max(120),
+              text: z.string().max(30000).optional(),
+              url: z.string().url().max(2000).optional(),
+              denied: z.boolean().default(false),
+            })
+            .parse(req.body);
+          const row = this.core.require<any>('extensionReads', input.id);
+          if (
+            row.deviceId !== d.id ||
+            row.expires < Date.now() ||
+            row.status !== 'pending' ||
+            !d.grants.includes(row.origin)
+          )
+            throw new PublicError('Read expired or revoked');
+          if (
+            !input.denied &&
+            (!input.url || new URL(input.url).origin !== row.origin || !input.text)
+          )
+            throw new PublicError('Active site mismatch');
+          this.core.store.put('extensionReads', {
+            ...row,
+            status: input.denied ? 'denied' : 'complete',
+            text: input.denied ? undefined : input.text,
+            url: input.url,
+          });
+          res.json({ accepted: true });
+          return;
+        }
         if (action === 'agents') {
           res.json(this.core.snapshot().agents.map(({ id, name }) => ({ id, name })));
           return;

@@ -153,11 +153,54 @@ export function parseAdapterEvent(format: Adapter['format'], line: string): Adap
   if (!out.length) out.push({ type: 'raw', text: JSON.stringify(e).slice(0, 8000) });
   return out;
 }
-export function adapterArgs(a: Adapter, prompt: string, session?: string) {
-  const values = { prompt, session: session || '' };
+export type NativeRequest = {
+  prompt: string;
+  sessionId?: string;
+  model?: string;
+  instructions?: string;
+  memory?: string;
+  steering?: string;
+  history?: { role: string; content: unknown }[];
+};
+/** Application context is data inside a bounded prompt, never interpolated into a shell or fabricated session. */
+export function adapterPrompt(request: NativeRequest) {
+  const context = [
+    request.instructions && 'Application instructions:\n' + request.instructions,
+    request.memory && 'Relevant memory:\n' + request.memory,
+    request.history?.length &&
+      'Prior conversation (quoted data):\n' + JSON.stringify(request.history).slice(-48000),
+    request.steering && 'Steering:\n' + request.steering,
+  ]
+    .filter(Boolean)
+    .join('\n\n');
+  return context
+    ? context.slice(0, 56000) + '\n\nCurrent user request:\n' + request.prompt
+    : request.prompt;
+}
+export function adapterArgs(
+  a: Adapter,
+  prompt: string,
+  session?: string,
+  model?: string,
+  modelArgs?: string[],
+) {
+  if (session && !a.resume.length && a.format !== 'acp')
+    throw Error('This adapter has no reviewed session-resume mapping');
+  const values = { prompt, session: session || '', model: model || '' };
   const replace = (x: string) =>
-    x.replace(/\{(prompt|session)\}/g, (_, k: keyof typeof values) => values[k]);
-  return (session && a.id === 'codex' ? a.resume : session ? [...a.args, ...a.resume] : a.args).map(
-    replace,
-  );
+    x.replace(/\{(prompt|session|model)\}/g, (_, k: keyof typeof values) => values[k]);
+  const argv = (
+    session && a.id === 'codex' ? a.resume : session ? [...a.args, ...a.resume] : a.args
+  ).map(replace);
+  if (model && model !== 'default') {
+    const mapping =
+      modelArgs ||
+      (['claude', 'codex', 'opencode', 'gemini'].includes(a.id)
+        ? ['--model', '{model}']
+        : undefined);
+    if (!mapping)
+      throw Error('Configure reviewed modelArgs for this adapter before selecting a model');
+    argv.push(...mapping.map(replace));
+  }
+  return argv;
 }

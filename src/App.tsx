@@ -1,4 +1,5 @@
-import { t as tr } from './i18n';
+import { label as displayLabel } from './i18n';
+import { t as tr, label } from './i18n';
 import { browserTone } from './browser-sound';
 import { UserControls } from './components/WebFeatures';
 import { defaultShortcuts, keyChord, notificationAllowed } from '../shared/user-behavior';
@@ -279,13 +280,13 @@ export default function App() {
               {(p) => (
                 <button
                   class={`rail-button ${page() === p.name ? 'selected' : ''}`}
-                  aria-label={p.name}
+                  aria-label={label(p.name)}
                   aria-current={page() === p.name ? 'page' : undefined}
-                  title={p.name}
+                  title={label(p.name)}
                   onClick={() => navigate(p.name)}
                 >
                   <Icon name={p.icon} size="var(--size-20px)" />
-                  <span class="rail-tooltip">{p.name}</span>
+                  <span class="rail-tooltip">{label(p.name)}</span>
                 </button>
               )}
             </For>
@@ -316,7 +317,7 @@ export default function App() {
                       ] as Page[]
                     }
                   >
-                    {(p) => <button onClick={() => navigate(p)}>{p}</button>}
+                    {(p) => <button onClick={() => navigate(p)}>{displayLabel(p)}</button>}
                   </For>
                 </div>
               </Show>
@@ -377,14 +378,9 @@ export default function App() {
               {(item) => (
                 <button
                   disabled={item === 'Join the community'}
-                  title={
-                    item === 'Join the community'
-                      ? 'No community destination is configured'
-                      : undefined
-                  }
+                  title={item === 'Join the community' ? tr('m129471912741') : undefined}
                   onClick={() => {
-                    if (item === 'Keyboard shortcuts')
-                      notify('⌘/Ctrl + , Settings · ⌘/Ctrl + Shift + A New agent · Enter to send');
+                    if (item === 'Keyboard shortcuts') notify(tr('m2c7a17a4ca5a'));
                     else {
                       const topic =
                         item === 'Full changelog'
@@ -402,7 +398,7 @@ export default function App() {
                   }}
                 >
                   <Icon name={item === 'Guides' ? 'library' : 'help'} size="var(--size-15px)" />
-                  {item}
+                  {displayLabel(item)}
                 </button>
               )}
             </For>
@@ -462,7 +458,7 @@ export default function App() {
               }}
             >
               {tr('m45af589decfe')}
-              <span>{serverRail() ? 'Server menu' : 'Server rail'}</span>
+              <span>{serverRail() ? tr('m5ca619d4b608') : tr('m3e79843428e3')}</span>
             </button>
           </div>
         </Show>
@@ -481,18 +477,13 @@ export default function App() {
             class="sidebar"
             classList={{ 'mobile-open': sidebar(), 'compact-sidebar': compactSidebar() }}
           >
-            <button
-              class="workspace-switch"
-              onClick={() =>
-                notify('This computer · Local workspace. Remote servers are coming soon.')
-              }
-            >
+            <button class="workspace-switch" onClick={() => notify(tr('ma96a5d43f783'))}>
               <span class="workspace-logo">
                 {tr('mca978112ca1b')}
                 <span>✳</span>
               </span>
               <span>
-                {snapshot()?.settings.workspaceName || 'My workspace'}
+                {snapshot()?.settings.workspaceName || tr('me8fdcda0f7d4')}
                 <small>
                   <span class="status-dot" />
                   {tr('m136977e68de3')}
@@ -558,7 +549,7 @@ export default function App() {
                           setMenu('');
                         }}
                       >
-                        {f}
+                        {displayLabel(f)}
                         {filter() === f && <Icon name="check" size="var(--size-14px)" />}
                       </button>
                     )}
@@ -572,7 +563,7 @@ export default function App() {
                           setMenu('');
                         }}
                       >
-                        {s}
+                        {displayLabel(s)}
                         {sort() === s && <Icon name="check" size="var(--size-14px)" />}
                       </button>
                     )}
@@ -689,10 +680,10 @@ export default function App() {
               <div class="group-label">
                 <Icon name="down" size="var(--size-12px)" />
                 {filter() === 'Hidden'
-                  ? 'Hidden'
+                  ? tr('m7e6fefff0f0a')
                   : filter() === 'Working'
-                    ? 'Working'
-                    : 'Your agents'}
+                    ? tr('ma92f0449a9f7')
+                    : tr('mdbb848d64324')}
                 <span>{agents().length}</span>
               </div>
               <For each={agents().filter((a) => filter() !== 'Channels')}>
@@ -729,7 +720,7 @@ export default function App() {
                   >
                     <button
                       class="agent-hit"
-                      aria-label={`Open ${a.name}`}
+                      aria-label={tr('m863533cb89d4', { v0: a.name })}
                       title={a.name}
                       onClick={() => openAgent(a.id)}
                     >
@@ -746,18 +737,18 @@ export default function App() {
                         </strong>
                         <small>
                           {a.status === 'working'
-                            ? 'Working on it…'
+                            ? tr('m6a7c277bdc6e')
                             : snapshot()
                                 ?.messages.filter((m) => m.agentId === a.id)
                                 .at(-1)
-                                ?.text.slice(0, 70) || 'No messages yet'}
+                                ?.text.slice(0, 70) || tr('mf42e0f66017d')}
                         </small>
                       </span>
                       {a.unread && <i class="unread-dot" />}
                     </button>
                     <button
                       class="row-more"
-                      aria-label={`Actions for ${a.name}`}
+                      aria-label={tr('m3e30ba405229', { v0: a.name })}
                       onClick={() => setMenu(menu() === a.id ? '' : a.id)}
                     >
                       <Icon name="more" size="var(--size-16px)" />
@@ -810,7 +801,7 @@ export default function App() {
                           }}
                         >
                           <Icon name="pin" size="var(--size-14px)" />
-                          {a.pinned ? 'Unpin' : 'Pin'}
+                          {a.pinned ? tr('mee3c71613054') : tr('mff1cee744146')}
                         </button>
                         <button
                           onClick={() => {
@@ -820,7 +811,7 @@ export default function App() {
                         >
                           <Icon name="read" size="var(--size-14px)" />
                           {tr('mbbeea75aee99')}
-                          {a.unread ? 'read' : 'unread'}
+                          {a.unread ? tr('m3316348dbadf') : tr('m2cc1c371db10')}
                         </button>
                         <button
                           onClick={() => {
@@ -829,7 +820,7 @@ export default function App() {
                           }}
                         >
                           <Icon name="eye" size="var(--size-14px)" />
-                          {a.hidden ? 'Restore agent' : 'Hide agent'}
+                          {a.hidden ? tr('mb9b1dba0ee45') : tr('m2add71fc2245')}
                         </button>
                         <button
                           class="danger"
@@ -874,7 +865,7 @@ export default function App() {
                       </button>
                       <IconButton
                         icon="folder"
-                        label={`Archive ${c.name}`}
+                        label={tr('mc6d3b4e7c861', { v0: c.name })}
                         onClick={() => void act('channel.archive', { id: c.id, archived: true })}
                       />
                     </div>
@@ -886,8 +877,8 @@ export default function App() {
                   <Icon name="chat" size="var(--size-24px)" />
                   <p>
                     {search() || tab() === 'Unread' || filter() !== 'All chats'
-                      ? 'No chats match these filters'
-                      : 'Good work starts with a teammate.'}
+                      ? tr('m884e655a3eca')
+                      : tr('md449e9d89832')}
                   </p>
                   <button
                     onClick={() => {
@@ -902,8 +893,8 @@ export default function App() {
                     }}
                   >
                     {search() || tab() === 'Unread' || filter() !== 'All chats'
-                      ? 'Clear filters'
-                      : 'Create your first agent'}
+                      ? tr('m7179ea0035fc')
+                      : tr('m88dcddea044f')}
                     <Icon name="arrow" size="var(--size-13px)" />
                   </button>
                 </div>
@@ -941,7 +932,7 @@ export default function App() {
               />
               <span>{tr('m87bb59ba2f92')}</span>
               <Icon name="right" size="var(--size-12px)" />
-              <strong>{page()}</strong>
+              <strong>{label(page())}</strong>
             </div>
             <div class="topbar-right">
               <Badge>{tr('mc285042f32e5')}</Badge>
@@ -1052,7 +1043,7 @@ export default function App() {
               <button
                 classList={{ selected: selected() === a.id }}
                 title={a.name}
-                aria-label={`Switch to ${a.name}`}
+                aria-label={tr('m80e36294c8a0', { v0: a.name })}
                 onClick={() => openAgent(a.id)}
               >
                 <Avatar hue={a.hue} shape={a.shape} size="var(--size-30px)" />
@@ -1081,7 +1072,7 @@ export default function App() {
         <Show when={menu().startsWith('delete-')}>
           <Modal
             title={tr('mf494a72d175d')}
-            description="This removes the agent and its conversations. This cannot be undone."
+            description={tr('m64d19d830846')}
             onClose={() => setMenu('')}
           >
             <footer class="modal-footer">

@@ -20,7 +20,13 @@ export async function auditServer(profile: string, fixtureEnv: NodeJS.ProcessEnv
   delete env.OPENROUTER_API_KEY;
   const child = spawn(
     process.execPath,
-    ['node_modules/tsx/dist/cli.mjs', 'server/index.ts', '--production'],
+    [
+      'node_modules/tsx/dist/cli.mjs',
+      fixtureEnv.AGENTDESK_AUDIT_LOGIN_ORIGIN
+        ? 'tests/fixtures/browser-audit-entry.ts'
+        : 'server/index.ts',
+      '--production',
+    ],
     { env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] },
   );
   const close = () => {

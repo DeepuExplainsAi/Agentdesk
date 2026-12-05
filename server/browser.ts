@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import type { Browser, Page, BrowserContext } from 'playwright-core';
 import type { Core } from './core';
 import { uid } from './core';
+import { registerBrowserLogin } from './browser-login';
 import type { BrowserTab } from '../shared/types';
 export function validateBrowserUrl(value: string) {
   if (value === 'agentdesk://welcome') return value;
@@ -29,10 +30,18 @@ export class BrowserService {
   pending = new Map<string, Promise<Page>>();
   pendingContexts = new Map<string, Promise<BrowserContext>>();
   closed = false;
+  referenceGeneration = 0;
+  captureProtected = new Set<string>();
+  captureEpoch = new Map<string, number>();
+  lastUsed = new Map<string, number>();
+  idleTimer: ReturnType<typeof setInterval>;
   constructor(
     readonly core: Core,
     readonly secrets?: Secrets,
   ) {
+    registerBrowserLogin(this);
+    this.idleTimer = setInterval(() => void this.unloadIdle(), 60000);
+    this.idleTimer.unref();
     this.cleanup = () => {
       for (const [id, page] of this.pages)
         if (!core.store.get('browserTabs', id)) {
@@ -40,17 +49,41 @@ export class BrowserService {
           this.pages.delete(id);
         }
       for (const [id, context] of this.contexts)
-        if (!core.store.get('agents', id)) {
+        if (!core.store.all<any>('agents').some((a) => this.contextKey(a.id) === id)) {
           void context.close().catch(() => {});
           this.contexts.delete(id);
+          if (!id.startsWith('profile:') && id !== 'shared')
+            this.secrets?.remove('browser-profile-' + id);
         }
     };
     core.events.on('change', this.cleanup);
+    core.handlers.set('browser.session', async ({ agentId, mode, name }) => {
+      if (currentActor() && currentActor()!.role !== 'owner')
+        throw new PublicError('Owner role required');
+      core.require('agents', agentId);
+      if (mode === 'named' && !name) throw new PublicError('Name the shared profile');
+      for (const tab of core.store
+        .all<BrowserTab>('browserTabs')
+        .filter((t) => t.agentId === agentId)) {
+        await this.pages.get(tab.id)?.close();
+        this.pages.delete(tab.id);
+      }
+      return core.store.put('browserSessionModes', { id: agentId, mode, name });
+    });
+    core.handlers.set('browser.focus', ({ id }) => {
+      const tab = core.require<BrowserTab>('browserTabs', id);
+      return core.store.put('browserFocus', { id: tab.agentId, tabId: id });
+    });
+    core.handlers.set('browser.agentClose', async ({ id, agentId }) => {
+      const tab = core.require<BrowserTab>('browserTabs', id);
+      this.assertAgentTab(tab, agentId);
+      return core.execute('browser.close', { id });
+    });
     core.handlers.set('browser.profile', async ({ agentId, action }) => {
       if (currentActor() && currentActor()!.role !== 'owner')
         throw new PublicError('Owner role required');
       core.require('agents', agentId);
-      const key = 'browser-profile-' + agentId;
+      const key = 'browser-profile-' + this.contextKey(agentId);
       if (action === 'save') {
         if (!this.secrets) throw new PublicError('Secret storage unavailable');
         this.secrets.set(key, JSON.stringify(await (await this.context(agentId)).storageState()));
@@ -148,6 +181,7 @@ export class BrowserService {
         takeover: false,
       };
       core.store.put('browserTabs', tab);
+      core.store.put('browserFocus', { id: agentId, tabId: tab.id });
       try {
         await this.page(tab.id);
         return core.require('browserTabs', tab.id);
@@ -180,37 +214,80 @@ export class BrowserService {
       return core.store.put('browserTabs', { ...tab, takeover });
     });
     core.handlers.set('browser.view', async ({ id }) => {
+      if (this.captureProtected.has(id))
+        throw new PublicError('Capture paused during secure input');
+      const epoch = this.captureEpoch.get(id) || 0;
       const page = await this.page(id);
+      if (this.captureProtected.has(id))
+        throw new PublicError('Capture paused during secure input');
+      const image = await page.screenshot({ type: 'jpeg', quality: 70, timeout: 10000 });
+      const title = await page.title();
+      if (this.captureProtected.has(id) || epoch !== (this.captureEpoch.get(id) || 0))
+        throw new PublicError('Capture invalidated by secure input');
       return {
-        image: (await page.screenshot({ type: 'jpeg', quality: 70, timeout: 10000 })).toString(
-          'base64',
-        ),
+        image: image.toString('base64'),
         width: 1200,
         height: 800,
-        title: await page.title(),
+        title,
         url: core.require<BrowserTab>('browserTabs', id).url,
       };
     });
     core.handlers.set('browser.snapshot', async ({ id }) => {
       const tab = core.require<BrowserTab>('browserTabs', id);
+      if (this.captureProtected.has(id))
+        throw new PublicError('Capture paused during secure input');
       if (tab.takeover) throw new PublicError('You control this page. Agent inspection is paused.');
+      const epoch = this.captureEpoch.get(id) || 0;
       const page = await this.page(id);
       if (core.require<BrowserTab>('browserTabs', id).takeover)
         throw new PublicError('You control this page. Agent inspection is paused.');
-      return this.refs(page);
+      const refs = await this.refs(page);
+      if (core.require<BrowserTab>('browserTabs', id).takeover)
+        throw new PublicError('You control this page. Agent inspection is paused.');
+      if (this.captureProtected.has(id) || epoch !== (this.captureEpoch.get(id) || 0))
+        throw new PublicError('Capture invalidated by secure input');
+      return refs;
     });
     for (const command of ['browser.action', 'browser.agentAction'])
       core.handlers.set(command, async (input) => {
         const tab = core.require<BrowserTab>('browserTabs', input.id);
         if (command === 'browser.agentAction' && tab.takeover)
           throw new PublicError('You control this page. Agent input is blocked.');
+        if (command === 'browser.agentAction')
+          this.assertAgentTab(tab, input.agentId || tab.agentId);
         const page = await this.page(input.id);
+        if (command === 'browser.agentAction')
+          this.assertAgentTab(
+            core.require<BrowserTab>('browserTabs', input.id),
+            input.agentId || tab.agentId,
+          );
         if (
           command === 'browser.agentAction' &&
           core.require<BrowserTab>('browserTabs', input.id).takeover
         )
           throw new PublicError('You control this page. Agent input is blocked.');
         const target = input.ref ? page.locator(`[data-agentdesk-ref="${input.ref}"]`) : undefined;
+        if (input.ref && (await target!.count()) !== 1)
+          throw new PublicError('Stale element ref; take a new snapshot');
+        if (
+          command === 'browser.agentAction' &&
+          ['click', 'type'].includes(input.kind) &&
+          !input.ref
+        )
+          throw new PublicError('Agent action requires a current element ref');
+        if (
+          command === 'browser.agentAction' &&
+          input.kind === 'type' &&
+          target &&
+          (await target.evaluate(
+            (el: HTMLInputElement) =>
+              el.type === 'password' ||
+              /(otp|one-time|credit|card|cvv|secret)/i.test(
+                [el.name, el.id, el.autocomplete].join(' '),
+              ),
+          ))
+        )
+          throw new PublicError('Protected field requires one-use host secure input');
         const recording =
           command === 'browser.action' && core.store.get<any>('browserRecordings', input.id);
         let recorded: any;
@@ -241,6 +318,14 @@ export class BrowserService {
           };
         }
 
+        const recheck = () => {
+          if (command === 'browser.agentAction')
+            this.assertAgentTab(
+              core.require<BrowserTab>('browserTabs', input.id),
+              input.agentId || tab.agentId,
+            );
+        };
+        recheck();
         if (input.kind === 'click') {
           if (target) await target.click({ timeout: 3000 });
           else if (input.x !== undefined && input.y !== undefined)
@@ -257,6 +342,7 @@ export class BrowserService {
                 ),
             );
             if (!safe) throw new PublicError('Sensitive fields require a secure native handoff');
+            recheck();
             await target.fill(input.text || '', { timeout: 3000 });
           } else {
             const safe = await page.evaluate(() => {
@@ -274,6 +360,7 @@ export class BrowserService {
               throw new PublicError(
                 'Focus an ordinary text field first. Sensitive fields are blocked.',
               );
+            recheck();
             await page.keyboard.insertText(input.text || '');
           }
         }
@@ -300,6 +387,38 @@ export class BrowserService {
           });
         return { ok: true };
       });
+  }
+  contextKey(agentId: string) {
+    const mode = this.core.store.get<any>('browserSessionModes', agentId);
+    return mode?.mode === 'shared'
+      ? 'shared'
+      : mode?.mode === 'named'
+        ? 'profile:' + mode.name
+        : agentId;
+  }
+  assertAgentTab(tab: BrowserTab, agentId: string) {
+    if (tab.agentId !== agentId) throw new PublicError('Tab owner mismatch');
+    if (tab.takeover || this.captureProtected.has(tab.id))
+      throw new PublicError('You control this page. Agent input is blocked.');
+    const focus = this.core.store.get<any>('browserFocus', agentId);
+    if (focus && focus.tabId !== tab.id)
+      throw new PublicError('Focus changed; choose the active tab');
+  }
+  async unloadIdle(now = Date.now(), idle = 300000) {
+    for (const [id, page] of this.pages) {
+      const tab = this.core.store.get<BrowserTab>('browserTabs', id);
+      if (
+        tab &&
+        !tab.takeover &&
+        !this.captureProtected.has(id) &&
+        now - (this.lastUsed.get(id) || now) >= idle
+      ) {
+        await page.close();
+        this.pages.delete(id);
+        this.lastUsed.delete(id);
+        this.core.trace('browser.idle-unloaded', id);
+      }
+    }
   }
   async launch() {
     assertSpawnAllowed();
@@ -334,6 +453,7 @@ export class BrowserService {
 
   async page(id: string): Promise<Page> {
     if (this.closed) throw new PublicError('Browser is shutting down');
+    this.lastUsed.set(id, Date.now());
     const pending = this.pending.get(id);
     if (pending) return pending;
     const promise = this.createPage(id).finally(() => this.pending.delete(id));
@@ -341,6 +461,7 @@ export class BrowserService {
     return promise;
   }
   async context(agentId: string): Promise<BrowserContext> {
+    agentId = this.contextKey(agentId);
     const existing = this.contexts.get(agentId);
     if (existing) return existing;
     const pending = this.pendingContexts.get(agentId);
@@ -445,35 +566,44 @@ export class BrowserService {
     }
   }
   async refs(page: Page) {
-    return page.locator('a,button,input,textarea,select,h1,h2,p').evaluateAll((elements) =>
-      elements.slice(0, 200).map((el, index) => {
-        const ref = `e${index}`;
-        el.setAttribute('data-agentdesk-ref', ref);
-        const input = el as HTMLInputElement;
-        const sensitive =
-          ['password', 'hidden'].includes(input.type) ||
-          /(otp|one-time|credit|card|cvv|secret)/i.test(
-            [input.name, input.id, input.autocomplete].join(' '),
-          );
-        return {
-          ref,
-          tag: el.tagName.toLowerCase(),
-          text: sensitive
-            ? '[protected field]'
-            : (
-                el.textContent ||
-                el.getAttribute('placeholder') ||
-                el.getAttribute('aria-label') ||
-                ''
-              )
-                .trim()
-                .slice(0, 300),
-        };
-      }),
+    const generation = ++this.referenceGeneration * 1000;
+    await page
+      .locator('[data-agentdesk-ref]')
+      .evaluateAll((elements) =>
+        elements.forEach((el) => el.removeAttribute('data-agentdesk-ref')),
+      );
+    return page.locator('a,button,input,textarea,select,h1,h2,p').evaluateAll(
+      (elements, generation) =>
+        elements.slice(0, 200).map((el, index) => {
+          const ref = `e${generation + index}`;
+          el.setAttribute('data-agentdesk-ref', ref);
+          const input = el as HTMLInputElement;
+          const sensitive =
+            ['password', 'hidden'].includes(input.type) ||
+            /(otp|one-time|credit|card|cvv|secret)/i.test(
+              [input.name, input.id, input.autocomplete].join(' '),
+            );
+          return {
+            ref,
+            tag: el.tagName.toLowerCase(),
+            text: sensitive
+              ? '[protected field]'
+              : (
+                  el.textContent ||
+                  el.getAttribute('placeholder') ||
+                  el.getAttribute('aria-label') ||
+                  ''
+                )
+                  .trim()
+                  .slice(0, 300),
+          };
+        }),
+      generation,
     );
   }
   async close() {
     this.closed = true;
+    clearInterval(this.idleTimer);
     this.core.events.off('change', this.cleanup);
     if (this.launching) await this.launching.catch(() => {});
     await this.browser?.close();

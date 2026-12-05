@@ -18,9 +18,10 @@ export function setLanguage(value: Language) {
 }
 export function t(key: string, values: Record<string, string | number> = {}) {
   const row = catalogs[language()] as Record<string, string>;
-  return (row[key] || (en as Record<string, string>)[key] || key).replace(/\{(\w+)\}/g, (_, id) =>
-    String(values[id] ?? ''),
-  );
+  const message = row[key];
+  if (message === undefined)
+    throw new Error('Missing localized message: ' + language() + ':' + key);
+  return message.replace(/\{(\w+)\}/g, (_, id) => String(values[id] ?? ''));
 }
 export function plural(count: number, forms: Partial<Record<Intl.LDMLPluralRule, string>>) {
   return forms[new Intl.PluralRules(language()).select(count)] || forms.other || '';
@@ -28,3 +29,11 @@ export function plural(count: number, forms: Partial<Record<Intl.LDMLPluralRule,
 export const formatNumber = (n: number) => new Intl.NumberFormat(language()).format(n);
 export const formatDate = (n: number) =>
   new Intl.DateTimeFormat(language(), { dateStyle: 'medium' }).format(n);
+
+const displayKeys = new Map(Object.entries(en).map(([key, value]) => [value.trim(), key]));
+/** Only for authored UI registries, never user names, model IDs or submitted option values. */
+export function label(english: string) {
+  const key = displayKeys.get(english);
+  if (!key) throw new Error('Unregistered display label: ' + english);
+  return t(key);
+}

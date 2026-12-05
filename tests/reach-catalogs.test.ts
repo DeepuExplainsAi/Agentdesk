@@ -38,7 +38,7 @@ it('ships distinct readable foreground/background pairs for each base theme', ()
   const matches = [
     ...css.matchAll(/--readable-background:\s*([^;]+);\s*--readable-foreground:\s*([^;]+);/g),
   ];
-  expect(matches).toHaveLength(2);
+  expect(matches).toHaveLength(4);
   const luminance = (hex: string) => {
     const v = hex
       .trim()
@@ -76,4 +76,99 @@ it('preserves readable boundaries before appended adapter, device, backup and co
     for (const key of ['mbdecc2178e6d', 'ma9a14d96a338', 'm0f29ef3011d1'])
       expect(catalog[key]).toMatch(/^\s.*\s$/);
   }
+});
+
+it('keeps interpolation fields and protocol option values stable across translated labels', () => {
+  for (const locale of ['hi', 'es', 'de']) {
+    const catalog = JSON.parse(readFileSync(`src/locales/${locale}.json`, 'utf8'));
+    for (const [key, value] of Object.entries(en) as [string, string][]) {
+      expect((catalog[key].match(/\{\w+\}/g) || []).sort(), `${locale}:${key}`).toEqual(
+        (value.match(/\{\w+\}/g) || []).sort(),
+      );
+    }
+  }
+  const walk = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory()
+        ? walk(dir + '/' + e.name)
+        : e.name.endsWith('.tsx')
+          ? [dir + '/' + e.name]
+          : [],
+    );
+  const violations: string[] = [];
+  for (const path of walk('src')) {
+    const ast = ts.createSourceFile(
+      path,
+      readFileSync(path, 'utf8'),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    );
+    const visit = (node: ts.Node) => {
+      if (
+        ts.isJsxElement(node) &&
+        node.openingElement.tagName.getText(ast) === 'option' &&
+        !node.openingElement.attributes.properties.some(
+          (p) => ts.isJsxAttribute(p) && p.name.getText(ast) === 'value',
+        )
+      ) {
+        const expression = node.children.find(ts.isJsxExpression)?.expression;
+        if (
+          expression &&
+          ts.isCallExpression(expression) &&
+          expression.expression.getText(ast) === 'tr'
+        )
+          violations.push(path + ':' + node.pos);
+      }
+      ts.forEachChild(node, visit);
+    };
+    visit(ast);
+  }
+  expect(violations).toEqual([]);
+});
+
+it('requires an authored translation or a reviewed invariant, registers dynamic labels, and never translates protocol props', () => {
+  const reviewed = JSON.parse(readFileSync('scripts/locale-invariants.json', 'utf8'));
+  for (const locale of ['hi', 'es', 'de']) {
+    const catalog = JSON.parse(readFileSync(`src/locales/${locale}.json`, 'utf8'));
+    const unreviewed = Object.entries(en).filter(
+      ([key, value]) =>
+        catalog[key] === value && !reviewed[locale].includes((value as string).trim()),
+    );
+    expect(unreviewed, locale).toEqual([]);
+  }
+  const english = new Set(Object.values(en).map((v: any) => v.trim()));
+  const displayLabels = JSON.parse(readFileSync('scripts/display-labels.json', 'utf8')) as string[];
+  expect(displayLabels.filter((value) => !english.has(value))).toEqual([]);
+  const paths = [
+    'src/App.tsx',
+    ...readdirSync('src/components')
+      .filter((p) => p.endsWith('.tsx'))
+      .map((p) => 'src/components/' + p),
+  ];
+  const invalid: string[] = [];
+  for (const path of paths) {
+    const ast = ts.createSourceFile(
+      path,
+      readFileSync(path, 'utf8'),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    );
+    const visit = (node: ts.Node) => {
+      if (
+        ts.isJsxAttribute(node) &&
+        ['name', 'value', 'when', 'checked'].includes(node.name.getText(ast)) &&
+        node.initializer &&
+        /\b(label|displayLabel)\(/.test(node.initializer.getText(ast))
+      )
+        invalid.push(path + ':' + node.pos);
+      ts.forEachChild(node, visit);
+    };
+    visit(ast);
+  }
+  expect(invalid).toEqual([]);
+  const source = readFileSync('src/i18n.ts', 'utf8');
+  expect(source).not.toContain('row[key] ||');
+  expect(source).toContain('Missing localized message:');
 });

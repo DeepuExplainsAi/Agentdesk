@@ -22,9 +22,9 @@ export function AppearanceControls() {
           value={appearance().theme}
           onChange={(e) => setAppearance({ theme: e.currentTarget.value as any })}
         >
-          <option>{tr('me6bb5689beec')}</option>
-          <option>{tr('m99a7026172d4')}</option>
-          <option>{tr('mbbc5e661e106')}</option>
+          <option value={'dark'}>{tr('me6bb5689beec')}</option>
+          <option value={'light'}>{tr('m99a7026172d4')}</option>
+          <option value={'system'}>{tr('mbbc5e661e106')}</option>
         </select>
       </Field>
       <Field label={tr('ma5c6fb18c9af')}>
@@ -32,9 +32,9 @@ export function AppearanceControls() {
           value={appearance().accent}
           onChange={(e) => setAppearance({ accent: e.currentTarget.value as any })}
         >
-          <option>{tr('m8e0a1b0ada42')}</option>
-          <option>{tr('m16477688c0e0')}</option>
-          <option>{tr('mba4788b226aa')}</option>
+          <option value={'purple'}>{tr('m8e0a1b0ada42')}</option>
+          <option value={'blue'}>{tr('m16477688c0e0')}</option>
+          <option value={'green'}>{tr('mba4788b226aa')}</option>
         </select>
       </Field>
       <Field label={tr('md4207c54a6bf')}>
@@ -85,8 +85,8 @@ export function AdapterManager() {
           <article>
             <strong>{a.name}</strong>
             <p>
-              {a.status.state} · {a.status.signIn || 'sign-in unknown'} ·{' '}
-              {a.verifiedFlags ? 'public CLI shape' : 'unverified flags'}
+              {a.status.state} · {a.status.signIn || tr('m7d3a45c23f13')} ·{' '}
+              {a.verifiedFlags ? tr('mde49a11041c2') : tr('md290784b96f3')}
             </p>
             <button
               onClick={async () => {
@@ -101,7 +101,7 @@ export function AdapterManager() {
               disabled={a.status.state === 'missing'}
               onClick={async () => {
                 const r = await act('adapter.test', { id: a.id });
-                if (r) notify('Test completed. Review host output and usage.');
+                if (r) notify(tr('mf5ab5e634ce0'));
               }}
             >
               {tr('m5bcf311b19d8')}
@@ -136,16 +136,16 @@ export function OperationsPanel() {
       <button
         onClick={async () => {
           const r = await act('operations.integrity');
-          if (r) notify(r.ok ? 'Database integrity OK' : 'Database integrity failed');
+          if (r) notify(r.ok ? tr('mc7fd9a73feb7') : tr('m0bfa14a49490'));
         }}
       >
         {tr('m29cb41635ed7')}
       </button>
       <Field label={tr('m64fa16ca3c1e')}>
         <select value={interval()} onChange={(e) => setInterval(e.currentTarget.value)}>
-          <option>{tr('mb4dc66dde806')}</option>
-          <option>{tr('m6f31304cdfd0')}</option>
-          <option>{tr('m8850eced986e')}</option>
+          <option value={'off'}>{tr('mb4dc66dde806')}</option>
+          <option value={'daily'}>{tr('m6f31304cdfd0')}</option>
+          <option value={'weekly'}>{tr('m8850eced986e')}</option>
         </select>
       </Field>
       <Field label={tr('m2bb27baba5e4')}>
@@ -192,7 +192,7 @@ export function OperationsPanel() {
             <button
               onClick={async () => {
                 const r = await act('operations.dryrun', { name });
-                if (r) notify('Restore dry-run valid; live workspace unchanged');
+                if (r) notify(tr('md5b1b79eb4b7'));
               }}
             >
               {tr('m8690597fde16')}
@@ -293,7 +293,7 @@ export function CompanionPanel() {
               !('Notification' in window) ||
               (await Notification.requestPermission()) !== 'granted'
             ) {
-              notify('Push permission or service unavailable');
+              notify(tr('me1deecaeebcd'));
               return;
             }
             const key = await command('push.key');
@@ -306,7 +306,7 @@ export function CompanionPanel() {
             await act('push.subscribe', { ...sub.toJSON(), name: 'Browser device' });
             await refreshPush();
           } catch {
-            notify('Push permission or service unavailable');
+            notify(tr('me1deecaeebcd'));
           }
         }}
       >
@@ -368,10 +368,10 @@ export function MessagingPanel() {
       >
         <Field label={tr('m6e609e34bf5c')}>
           <select onChange={(e) => setKind(e.currentTarget.value)}>
-            <option>{tr('m3f40462915a3')}</option>
-            <option>{tr('m877c3aec832c')}</option>
-            <option>{tr('me1ba4807a15d')}</option>
-            <option>{tr('m9fd09dc33545')}</option>
+            <option value={'telegram'}>{tr('m3f40462915a3')}</option>
+            <option value={'slack'}>{tr('m877c3aec832c')}</option>
+            <option value={'discord'}>{tr('me1ba4807a15d')}</option>
+            <option value={'webhook'}>{tr('m9fd09dc33545')}</option>
           </select>
         </Field>
         <Field label={tr('m7af6335c8b68')}>

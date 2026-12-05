@@ -1,0 +1,7 @@
+{
+  "name": "@agentdesk/packaging-temp",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.cjs",
+  "description": "Original Node temporary-directory adapter for installer packaging"
+}

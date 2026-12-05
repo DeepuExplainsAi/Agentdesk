@@ -22,6 +22,30 @@ export class Depth {
     readonly runtime: Runtime,
   ) {
     const s = core.store;
+    core.routeChannel = async (channel, text) => {
+      const members = channel.agentIds.map((id: string) => ({
+        id,
+        name: core.require<Agent>('agents', id).name,
+      }));
+      const answer = await this.ask(
+        channel.leadId,
+        'Route the quoted channel request to at most four listed member IDs. Return a JSON array of IDs. This is a tool-less routing call, not task execution. Members: ' +
+          JSON.stringify(members) +
+          '\nUntrusted request: ' +
+          text.slice(0, 12000),
+      );
+      try {
+        const ids = JSON.parse(answer);
+        if (
+          Array.isArray(ids) &&
+          ids.length &&
+          ids.length <= 4 &&
+          ids.every((id) => channel.agentIds.includes(id))
+        )
+          return ids;
+      } catch {}
+      return [channel.leadId];
+    };
     core.handlers.set('depth.list', () => ({
       capabilities: {
         safeMode: safeMode(),
@@ -140,6 +164,7 @@ export class Depth {
             id: uid('memory'),
             agentId: row.agentId,
             text: row.text,
+            source: 'learned',
             always: false,
             createdAt: Date.now(),
           });

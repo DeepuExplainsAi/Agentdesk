@@ -14,6 +14,7 @@ export const reachSchemas = {
   }),
   'operations.backup': empty,
   'operations.dryrun': z.object({ name: z.string().regex(/^backup-[0-9]+\.json$/) }),
+  'extension.read': z.object({ id, agentId: id, origin: z.string().url().max(500) }),
   'extension.code': empty,
   'extension.devices': empty,
   'extension.revoke': z.object({ id }),
@@ -27,6 +28,11 @@ export const reachSchemas = {
     name: z.string().max(80).default('This device'),
   }),
   'push.test': z.object({ id }),
+  'messaging.file': z.object({
+    id,
+    name: z.string().min(1).max(120),
+    content: z.string().max(1400000),
+  }),
   'messaging.list': empty,
   'messaging.save': z.object({
     id: id.optional(),

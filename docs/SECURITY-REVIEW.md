@@ -1,3 +1,9 @@
+# Round 9 security changes under verification
+
+New real-HTTP permission matrix covers none404/view/chat/manage, indirect table/file reads, host-only operations, denied audit and session revocation. Host-input fixtures verify origin binding, one-use concurrent approval, protected-field typing refusal, residual-copy capture denial and secret non-disclosure in returned snapshots/database bytes. New tests are not a security certification. The production browser public-network transport is unchanged; only the disposable test entrypoint intercepts the local fixture origin. Updater child2→3→2 is not signed-OS installation acceptance. Final full gates and external-account/device review are pending.
+
+---
+
 # Security self-review — current through Round 8
 
 Date: 2026-12-03. Scope: original Node/Solid web application, authentication and grants, HTTP/SSE, SQLite, managed skill files, configured provider transport, browser snapshots, workflow triggers and owner-added stdio MCP. This is a self-review, not an independent penetration test or production certification.

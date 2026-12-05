@@ -12,6 +12,9 @@ const name = z.string().trim().min(1).max(80);
 const text = z.string().trim().min(1).max(100000);
 const agentFields = {
   name,
+  avatarStyle: z.enum(['enamel', 'outline', 'soft']).optional(),
+  avatarEyes: z.number().int().min(0).max(2).nullable().optional(),
+  effort: z.enum(['default', 'low', 'medium', 'high']).default('default'),
   compactReplies: z.boolean().default(false),
   replyFormat: z.enum(['text', 'json']).default('text'),
   title: z.string().max(200).default(''),
@@ -174,12 +177,14 @@ export const commandSchemas = {
   'routine.delete': z.object({ id }),
   'memory.save': z.object({
     id: id.optional(),
+    source: z.enum(['added', 'learned']).optional(),
     agentId: id,
     text: z.string().trim().min(1).max(4000),
     relevant: z.boolean().default(true),
     always: z.boolean().default(false),
   }),
   'memory.delete': z.object({ id }),
+  'memory.restore': z.object({ id }),
   'memory.clear': z.object({ agentId: id }),
   'skill.save': z.object({
     id: id.optional(),
@@ -266,6 +271,7 @@ export const commandSchemas = {
   'workflow.delete': z.object({ id }),
   'workflow.versions': z.object({ id }),
   'workflow.restore': z.object({ id, versionId: id, revision: z.number().int().min(0) }),
+  'workflow.retry': z.object({ id }),
   'workflow.run': z.object({ id, requestId: id }),
   'workflow.stop': z.object({ id }),
   'workflow.decide': z.object({ id, nodeId: id, approved: z.boolean() }),
@@ -274,6 +280,33 @@ export const commandSchemas = {
     url: z.string().max(2000).default('agentdesk://welcome'),
   }),
   'browser.close': z.object({ id }),
+  'browser.agentClose': z.object({ id, agentId: id }),
+  'browser.focus': z.object({ id }),
+  'browser.session': z.object({
+    agentId: id,
+    mode: z.enum(['agent', 'shared', 'named']),
+    name: z
+      .string()
+      .regex(/^[a-zA-Z0-9_-]{1,60}$/)
+      .optional(),
+  }),
+  'browser.loginRequests': z.object({}),
+  'browser.login': z.object({
+    id,
+    vaultId: id.optional(),
+    passwordRef: z.string().regex(/^e[0-9]+$/),
+    usernameRef: z
+      .string()
+      .regex(/^e[0-9]+$/)
+      .optional(),
+    submitRef: z.string().regex(/^e[0-9]+$/),
+  }),
+  'browser.secureInput': z
+    .object({ id, secret: z.string().min(1).max(4000).optional(), vaultId: id.optional() })
+    .refine(
+      (v) => Boolean(v.secret) !== Boolean(v.vaultId),
+      'Choose either secure input or a saved login',
+    ),
   'browser.navigate': z.object({ id, url: z.string().max(2000) }),
   'browser.takeover': z.object({ id, takeover: z.boolean() }),
   'browser.view': z.object({ id }),
@@ -292,6 +325,7 @@ export const commandSchemas = {
   }),
   'browser.agentAction': z.object({
     id,
+    agentId: id.optional(),
     kind: z.enum(['click', 'type', 'press', 'scroll']),
     x: z.number().min(0).max(1200).optional(),
     y: z.number().min(0).max(2000).optional(),
@@ -324,6 +358,7 @@ export const commandSchemas = {
     clientMessageId: id,
     text,
     replyTo: id.optional(),
+    recipientId: id.optional(),
     attachments: z
       .array(
         z

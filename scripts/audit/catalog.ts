@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fixtureLogin } from './auth';
+import { request as httpRequest } from 'playwright-core';
 import type { Page, APIRequestContext } from 'playwright-core';
 export type AuditContext = {
   page: Page;
@@ -10,6 +11,7 @@ export type AuditContext = {
   state: any;
   mail?: { imapPort: number; smtpPort: number };
   oauth?: { base: string };
+  login?: { base: string };
 };
 export type AuditState = {
   id: string;
@@ -360,6 +362,7 @@ export async function fixtures(
   base: string,
   seed: boolean,
   anonymous = false,
+  members = false,
 ) {
   if (anonymous)
     return { api: async () => ({ deliveries: [], runs: [], browserTabs: [] }), state: {} };
@@ -393,6 +396,33 @@ export async function fixtures(
       agentId: s.agents[0].id,
       name: 'Audit thread with a long title that must wrap safely across narrow viewports',
     });
+  }
+  if (members) {
+    const session = await fixtureLogin(request, base),
+      snapshot = await api('workspace.snapshot');
+    const response = await request.post(base + '/api/team/invite', {
+      data: {
+        email: 'audit-member@example.test',
+        role: 'member',
+        agentIds: [snapshot.agents[0].id],
+      },
+      headers: { 'X-CSRF-Token': session.csrf },
+    });
+    if (!response.ok()) throw Error('Fixture invitation failed');
+    const token = (await response.json()).result.token;
+    const member = await httpRequest.newContext({ extraHTTPHeaders: { Origin: base } });
+    try {
+      const accepted = await member.post(base + '/api/auth/accept', {
+        data: {
+          token,
+          email: 'audit-member@example.test',
+          password: 'Disposable-member-fixture-password-932!',
+        },
+      });
+      if (!accepted.ok()) throw Error('Fixture invitation acceptance failed');
+    } finally {
+      await member.dispose();
+    }
   }
   return { api, state: await api('workspace.snapshot') };
 }
@@ -895,6 +925,58 @@ add(
     await nav(c.page, 'Providers');
     await button(c.page, 'Command providers & accounts');
     await c.page.getByRole('region', { name: 'Public command adapters' }).scrollIntoViewIfNeeded();
+  },
+  'populated',
+  true,
+);
+
+add(
+  'team-agent-permissions',
+  async (c) => {
+    await nav(c.page, 'Team');
+    await button(c.page, 'Refresh members');
+    await c.page
+      .getByRole('combobox', { name: 'Role for audit-member@example.test', exact: true })
+      .waitFor();
+  },
+  'populated',
+  true,
+);
+
+add(
+  'browser-profile-named',
+  async (c) => {
+    await settings(c, 'Browser profiles', true);
+    await c.page.getByLabel('Session sharing', { exact: true }).selectOption('named');
+    await c.page.getByLabel('Profile name', { exact: true }).fill('audit-profile');
+  },
+  'populated',
+  true,
+);
+
+add(
+  'browser-secure-input',
+  async (c) => {
+    if (!c.login) throw Error('Disposable login fixture required');
+    const tab = await c.api('browser.open', { agentId: c.state.agents[0].id, url: c.login.base });
+    const refs = await c.api('browser.snapshot', { id: tab.id });
+    await c.api('vault.save', {
+      name: 'Local audit login',
+      kind: 'login',
+      website: c.login.base,
+      username: 'fixture',
+      secret: 'fixture-not-a-real-secret',
+    });
+    await c.api('browser.login', {
+      id: tab.id,
+      usernameRef: refs.filter((r: any) => r.tag === 'input')[0].ref,
+      passwordRef:
+        refs.find((r: any) => r.tag === 'input' && r.type === 'password')?.ref ||
+        refs.filter((r: any) => r.tag === 'input')[1].ref,
+      submitRef: refs.find((r: any) => r.tag === 'button').ref,
+    });
+    await panel(c, 'Browser');
+    await c.page.getByLabel('Secure login value', { exact: true }).waitFor();
   },
   'populated',
   true,

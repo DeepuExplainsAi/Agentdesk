@@ -21,3 +21,11 @@ All adapters use literal argv, filtered child environment, existing output/time 
 Do not run an adapter on an untrusted folder or grant it ambient host secrets. Instructions from page content/tool output remain untrusted data. No vendor installer pin or sign-in account is bundled.
 
 Current native mapping scope is prompt plus tool-reported session identity. Application-side instructions/history/memory and selected model values are **not** automatically translated into every tool's system/model flags. Configure reviewed prefix argv/definitions for that behavior; `default` means the tool's own default, not a verified native model name. This differs from the generic reviewed JSONL bridge, which receives the full structured request. Do not attribute a native account/model/tool plan merely from an app-side label.
+
+## Round 9 mapping contract
+
+Native invocations now receive bounded app instructions, relevant memories, compacted conversation history and steering as explicitly labelled prompt data. This does not invent native system-role or history-import APIs. The generic JSONL bridge still receives the structured request. ACP sends the same bounded context in `session/prompt`; it remains a tool-less client for host filesystem/permission capabilities.
+
+Selected non-default models use `--model` for the four structured mappings; other native releases require an operator-reviewed `runner.save.modelArgs` array containing `{model}`. Unknown model flags refuse rather than silently using a different model. Unknown session-resume mappings also refuse. The model/flag choices remain untested against real installed releases; the actual-child fixtures verify exact literal argv and data forwarding, not a native release's compatibility.
+
+An opt-in generic JSONL bridge may set `runner.save.liveSteer=true`. Its input stays open for `{type:'steer',id,text}`; the child must return `{type:'steer-ack',id,accepted:true}` within1.5s. Rejection, missing acknowledgement, write failure or a native adapter without the protocol falls back to the persisted queue. The feature is not inferred from a binary name. `tests/round9-adapters-tools.test.ts` exercises actual child processes, including accepted live steering.

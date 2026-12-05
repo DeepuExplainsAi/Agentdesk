@@ -1,3 +1,4 @@
+import { agentAccessLevel } from './request-context';
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { z } from 'zod';
@@ -15,11 +16,12 @@ export type User = {
   email: string;
   role: Role;
   agentIds: string[];
+  agentAccess?: Record<string, 'none' | 'view' | 'chat' | 'manage'>;
   password: string;
   disabled: boolean;
   createdAt: number;
 };
-export type Identity = Pick<User, 'id' | 'email' | 'role' | 'agentIds'> & {
+export type Identity = Pick<User, 'id' | 'email' | 'role' | 'agentIds' | 'agentAccess'> & {
   sessionId?: string;
   csrf?: string;
   local?: boolean;
@@ -39,13 +41,21 @@ const credentials = z.object({
     .transform((s) => s.toLowerCase()),
   password: z.string().min(12).max(256),
 });
-const publicUser = ({ id, email, role, agentIds }: User | Identity): Identity => ({
+const publicUser = ({ id, email, role, agentIds, agentAccess }: User | Identity): Identity => ({
   id,
   email,
   role,
   agentIds,
+  agentAccess,
 });
-export class AccessError extends PublicError {}
+export class AccessError extends PublicError {
+  constructor(
+    message: string,
+    readonly status = 403,
+  ) {
+    super(message);
+  }
+}
 export async function passwordHash(password: string) {
   const salt = randomBytes(16).toString('hex');
   const key = (await scrypt(password, salt, 64)) as Buffer;
@@ -251,6 +261,7 @@ export class Auth {
           password,
           role: invite.role,
           agentIds: invite.agentIds,
+          agentAccess: invite.agentAccess,
           disabled: false,
           createdAt: Date.now(),
         };
@@ -376,12 +387,19 @@ export class Auth {
             .transform((s) => s.toLowerCase()),
           role: z.enum(['admin', 'member', 'read-only']),
           agentIds: z.array(z.string().max(120)).max(500),
+          agentAccess: z
+            .record(z.string().max(120), z.enum(['none', 'view', 'chat', 'manage']))
+            .refine((v) => Object.keys(v).length <= 500)
+            .optional(),
           hours: z.number().min(1).max(168).default(24),
         })
         .parse(input);
       if (value.role === 'admin' && actor.role !== 'owner')
         throw new AccessError('Only owner can invite administrators');
-      for (const id of value.agentIds) this.core.require('agents', id);
+      for (const id of new Set([...value.agentIds, ...Object.keys(value.agentAccess || {})])) {
+        this.core.require('agents', id);
+        if (this.access(actor, id) === 'none') throw new AccessError('Not found', 404);
+      }
       const token = random(),
         expiresAt = Date.now() + value.hours * 3600000;
       this.store.put('authInvites', { ...value, id: hash(token), expiresAt, used: false });
@@ -394,6 +412,10 @@ export class Auth {
           id: z.string(),
           role: z.enum(['admin', 'member', 'read-only']),
           agentIds: z.array(z.string()).max(500),
+          agentAccess: z
+            .record(z.string().max(120), z.enum(['none', 'view', 'chat', 'manage']))
+            .refine((v) => Object.keys(v).length <= 500)
+            .optional(),
           disabled: z.boolean(),
         })
         .parse(input);
@@ -405,7 +427,10 @@ export class Auth {
         (actor.role !== 'owner' && (user.role === 'admin' || value.role === 'admin'))
       )
         throw new AccessError('Cannot change this account');
-      for (const id of value.agentIds) this.core.require('agents', id);
+      for (const id of new Set([...value.agentIds, ...Object.keys(value.agentAccess || {})])) {
+        this.core.require('agents', id);
+        if (this.access(actor, id) === 'none') throw new AccessError('Not found', 404);
+      }
       this.save({ ...user, ...value });
       this.revoke(user.id);
       this.audit(actor, 'team.update', user.id);
@@ -414,12 +439,15 @@ export class Auth {
     }
     throw new AccessError('Unknown team action');
   }
+  access(actor: Identity, agentId: string): 'none' | 'view' | 'chat' | 'manage' {
+    return agentAccessLevel(actor, agentId);
+  }
   visible(actor: Identity, agentId: string) {
-    return ['owner', 'admin'].includes(actor.role) || actor.agentIds.includes(agentId);
+    return this.access(actor, agentId) !== 'none';
   }
   snapshot(actor: Identity) {
     const s = this.core.snapshot();
-    if (['owner', 'admin'].includes(actor.role)) return s;
+    if (actor.role === 'owner' || (actor.role === 'admin' && !actor.agentAccess)) return s;
     const allowed = (id: string) => this.visible(actor, id);
     s.agents = s.agents.filter((a) => allowed(a.id));
     s.channels = s.channels.filter((c) => c.agentIds.every(allowed));
@@ -446,12 +474,97 @@ export class Auth {
     return s;
   }
   authorize(actor: Identity, command: string, input: any) {
+    if (actor.role !== 'owner') {
+      const ids = new Set<string>([input.agentId, input.fromId, input.toId].filter(Boolean));
+      for (const id of input.agentIds || []) ids.add(id);
+      for (const grant of input.grants || []) if (grant.agentId) ids.add(grant.agentId);
+      if (input.messageId) {
+        const row = this.core.getMessage(input.messageId);
+        if (row.agentId) ids.add(row.agentId);
+        this.conversation(actor, row.conversationId);
+      }
+      for (const ref of [input.replyTo, input.sourceMessageId].filter(Boolean)) {
+        const row = this.core.getMessage(ref);
+        if (row.agentId) ids.add(row.agentId);
+        this.conversation(actor, row.conversationId);
+      }
+      if (input.tabId) ids.add(this.core.require<any>('browserTabs', input.tabId).agentId);
+      const collections: Record<string, string> = {
+        agent: 'agents',
+        browser: 'browserTabs',
+        thread: 'threads',
+        memory: 'memories',
+        routine: 'routines',
+        skill: 'skills',
+        table: 'tables',
+      };
+      const collection = collections[command.split('.')[0]];
+      if (input.id && collection) {
+        const row =
+          this.core.store.get<any>(collection, input.id) ||
+          (command === 'memory.restore'
+            ? this.core.store.get<any>('deletedMemories', input.id)
+            : undefined);
+        if (collection === 'agents') ids.add(input.id);
+        else if (row?.agentId) ids.add(row.agentId);
+        for (const id of row?.agentIds || []) ids.add(id);
+        for (const grant of row?.grants || []) ids.add(grant.agentId);
+      }
+      if (input.id && (command.startsWith('queue.') || command === 'delivery.retry'))
+        ids.add(this.core.getDelivery(input.id).agentId);
+      if (
+        input.id &&
+        command.startsWith('message.') &&
+        command !== 'message.send' &&
+        command !== 'message.steer'
+      ) {
+        const row = this.core.getMessage(input.id);
+        if (row.agentId) ids.add(row.agentId);
+      }
+      for (const cid of [
+        input.conversationId,
+        command.startsWith('channel.') ? input.id : undefined,
+      ].filter(Boolean)) {
+        const row =
+          this.core.store.get<any>('channels', cid) || this.core.store.get<any>('threads', cid);
+        for (const id of row?.agentIds || (row?.agentId ? [row.agentId] : [cid])) ids.add(id);
+      }
+      const read =
+        /(?:\.list|\.snapshot|\.view|\.search|\.history|\.versions|\.export|\.focus)$/.test(
+          command,
+        ) ||
+        (command === 'table.csv' && input.csv === undefined) ||
+        command === 'browser.lessons';
+      const manage =
+        /^(?:agent\.(?:update|delete|duplicate)|memory\.|routine\.|skill\.|channel\.(?:save|archive)|browser\.(?:profile|session)|table\.(?:save|delete))/.test(
+          command,
+        );
+      for (const id of ids) {
+        const level = this.access(actor, id);
+        if (level === 'none') throw new AccessError('Not found', 404);
+        if ((!read && level === 'view') || (manage && level !== 'manage'))
+          throw new AccessError(
+            actor.role === 'read-only' ? 'Read-only account' : 'Agent permission required',
+          );
+      }
+      if (
+        ids.size &&
+        manage &&
+        [...ids].every((id) => this.access(actor, id) === 'manage') &&
+        !command.startsWith('browser.profile')
+      )
+        return;
+    }
     if (
       (['adapter.', 'messaging.', 'operations.', 'extension.', 'push.'].some((p) =>
         command.startsWith(p),
       ) ||
         command.startsWith('runner.') ||
         [
+          'depth.list',
+          'browser.login',
+          'browser.secureInput',
+          'browser.loginRequests',
           'provider.accounts',
           'provider.discover',
           'provider.backups',
@@ -504,7 +617,13 @@ export class Auth {
       throw new AccessError('Only the owner can configure or approve host MCP processes');
     if (['owner', 'admin'].includes(actor.role)) return;
     if (command === 'workspace.snapshot' || command === 'team.capabilities') return;
-    const read = new Set(['browser.view', 'browser.snapshot', 'message.search']);
+    const read = new Set([
+      'browser.view',
+      'browser.snapshot',
+      'browser.focus',
+      'browser.lessons',
+      'message.search',
+    ]);
     if (actor.role === 'read-only' && !read.has(command))
       throw new AccessError('Read-only account');
     const allowed = new Set([
@@ -527,7 +646,11 @@ export class Auth {
       'memory.delete',
       'browser.open',
       'browser.view',
+      'browser.lessons',
       'browser.snapshot',
+      'browser.focus',
+      'browser.agentAction',
+      'browser.agentClose',
       'browser.navigate',
       'browser.close',
       'browser.action',
@@ -574,7 +697,6 @@ export class Auth {
     const channel = this.store.get<any>('channels', id),
       thread = this.store.get<any>('threads', id);
     const ids = channel?.agentIds || [thread?.agentId || id];
-    if (ids.some((a: string) => !this.visible(actor, a)))
-      throw new AccessError('Conversation access denied');
+    if (ids.some((a: string) => !this.visible(actor, a))) throw new AccessError('Not found', 404);
   }
 }

@@ -80,7 +80,14 @@ export function ChannelEditor(props: { onClose: () => void; onCreated: (id: stri
                       if (!next.includes(lead())) setLead(next[0] || '');
                     }}
                   />
-                  <Avatar hue={a.hue} shape={a.shape} size="var(--size-22px)" />
+                  <Avatar
+                    id={a.id}
+                    eyes={a.avatarEyes}
+                    finish={a.avatarStyle}
+                    hue={a.hue}
+                    shape={a.shape}
+                    size="var(--size-22px)"
+                  />
                   <span class="channel-member" title={`${a.name} · ${a.title}`}>
                     <span class="channel-member-name">{a.name}</span>
                     <small>{a.title}</small>
@@ -168,7 +175,7 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
               props.onOpen(assignee(), thread.id);
             }
           } catch {
-            notify('Unable to start this thread.');
+            notify(tr('me7cc2020d584'));
           } finally {
             setSending(false);
           }
@@ -216,11 +223,7 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
       <Show
         when={threads().length}
         fallback={
-          <Empty
-            icon="branch"
-            title={tr('m67b293f225e4')}
-            description="Start a new thread from any agent’s conversation. It gets its own history and queue."
-          />
+          <Empty icon="branch" title={tr('m67b293f225e4')} description={tr('m5d8a3490a3ee')} />
         }
       >
         <div class="record-list">
@@ -239,17 +242,17 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
                 </button>
                 <IconButton
                   icon="edit"
-                  label={`Rename ${t.name}`}
+                  label={tr('m9ce44b301f71', { v0: t.name })}
                   onClick={() => setRename(t.id)}
                 />
                 <IconButton
                   icon={archived() ? 'undo' : 'folder'}
-                  label={archived() ? 'Restore thread' : 'Archive thread'}
+                  label={archived() ? tr('m59af039e5c71') : tr('mf3d74c1a1b86')}
                   onClick={() => void act('thread.update', { id: t.id, archived: !archived() })}
                 />
                 <IconButton
                   icon="trash"
-                  label={`Delete ${t.name}`}
+                  label={tr('m3468c78743f0', { v0: t.name })}
                   onClick={() => void act('thread.delete', { id: t.id })}
                 />
               </div>

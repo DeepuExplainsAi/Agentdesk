@@ -1,4 +1,5 @@
-import { createHash, randomBytes } from 'node:crypto';
+import { createHash, randomBytes, createHmac, timingSafeEqual } from 'node:crypto';
+import { Secrets } from './secrets';
 import { CronExpressionParser } from 'cron-parser';
 import { z } from 'zod';
 import type { Core } from './core';
@@ -18,9 +19,15 @@ type Trigger = {
 };
 export class WorkflowTriggers {
   private busy = false;
+  private pendingHooks = new Map<string, { bodyHash: string; promise: Promise<any> }>();
   private timer: ReturnType<typeof setInterval>;
   private quota = new WindowLimit(60);
-  constructor(readonly core: Core) {
+  readonly secrets: Secrets;
+  constructor(
+    readonly core: Core,
+    secrets?: Secrets,
+  ) {
+    this.secrets = secrets || new Secrets(core.store);
     core.handlers.set('workflow.triggers', () =>
       core.store.all<Trigger>('workflowTriggers').map(({ secretHash, ...r }) => r),
     );
@@ -46,6 +53,8 @@ export class WorkflowTriggers {
         nextRun,
         secretHash: secret ? digest(secret) : old?.secretHash,
       };
+      if (secret) this.secrets.set('workflow-hook-' + key, secret);
+      if (!enabled && kind === 'webhook') this.secrets.remove('workflow-hook-' + key);
       core.store.put('workflowTriggers', row);
       return {
         id: key,
@@ -57,6 +66,64 @@ export class WorkflowTriggers {
     });
     this.timer = setInterval(() => void this.tick(), 1000);
     this.timer.unref();
+  }
+  async signedWebhook(
+    id: string,
+    timestamp: string,
+    deliveryId: string,
+    signature: string,
+    body: Buffer,
+    now = Date.now(),
+  ) {
+    if (
+      body.length > 16384 ||
+      !/^[0-9]{10,13}$/.test(timestamp) ||
+      !/^[a-zA-Z0-9-]{1,80}$/.test(deliveryId)
+    )
+      throw new PublicError('Webhook envelope refused');
+    const at = Number(timestamp) * (timestamp.length === 10 ? 1000 : 1);
+    if (Math.abs(now - at) > 300000) throw new PublicError('Webhook timestamp expired');
+    const secret = this.secrets.get('workflow-hook-' + id);
+    if (!secret) throw new PublicError('Webhook disabled');
+    const expected = createHmac('sha256', secret)
+      .update(timestamp + '.' + deliveryId + '.')
+      .update(body)
+      .digest();
+    const supplied = Buffer.from(signature.replace(/^sha256=/, ''), 'hex');
+    if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected))
+      throw new PublicError('Webhook signature invalid');
+    let value: unknown;
+    try {
+      value = JSON.parse(body.toString('utf8'));
+    } catch {
+      throw new PublicError('Webhook JSON required');
+    }
+    if (!value || typeof value !== 'object' || Array.isArray(value))
+      throw new PublicError('Webhook JSON object required');
+    const key = digest(id + ':' + deliveryId),
+      previous = this.core.store.get<any>('workflowHookReceipts', key);
+    if (previous) {
+      if (previous.bodyHash !== digest(body.toString('base64')))
+        throw new PublicError('Webhook delivery id already used with different body');
+      return this.core.require('runs', previous.runId);
+    }
+    const bodyHash = digest(body.toString('base64')),
+      pending = this.pendingHooks.get(key);
+    if (pending) {
+      if (pending.bodyHash !== bodyHash)
+        throw new PublicError('Webhook delivery id already used with different body');
+      return pending.promise;
+    }
+    const promise = this.webhook(id, secret, { requestId: deliveryId }).then((run) => {
+      this.core.store.put('workflowHookReceipts', { id: key, runId: run.id, at: now, bodyHash });
+      return run;
+    });
+    this.pendingHooks.set(key, { bodyHash, promise });
+    try {
+      return await promise;
+    } finally {
+      this.pendingHooks.delete(key);
+    }
   }
   async webhook(id: string, token: string, input: unknown) {
     if (!this.quota.take()) throw new PublicError('Webhook rate limit reached');
@@ -82,8 +149,10 @@ export class WorkflowTriggers {
     if (this.busy) return;
     this.busy = true;
     try {
-      for (const row of this.core.store.all<Trigger>('workflowTriggers')) {
-        if (!row.enabled || row.kind !== 'schedule' || !row.nextRun || row.nextRun > now) continue;
+      for (const candidate of this.core.store.all<Trigger>('workflowTriggers')) {
+        const row = this.core.store.get<Trigger>('workflowTriggers', candidate.id);
+        if (!row || !row.enabled || row.kind !== 'schedule' || !row.nextRun || row.nextRun > now)
+          continue;
         const occurrence = row.nextRun;
         try {
           const nextRun = CronExpressionParser.parse(row.cron, {
@@ -98,8 +167,10 @@ export class WorkflowTriggers {
             requestId: 'schedule-' + occurrence,
           });
         } catch (e) {
+          const current = this.core.store.get<Trigger>('workflowTriggers', row.id);
+          if (!current) continue;
           this.core.store.put('workflowTriggers', {
-            ...this.core.store.get<Trigger>('workflowTriggers', row.id)!,
+            ...current,
             lastError: publicMessage(e),
           });
         }
