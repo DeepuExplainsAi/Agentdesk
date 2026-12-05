@@ -347,7 +347,7 @@ test('round two boundaries: original avatars, real local activity and no hosted 
   await page.getByRole('button', { name: 'Profile', exact: true }).click();
   await expect(page.getByText('Local message records only', { exact: false })).toBeVisible();
   await expect(page.locator('.profile-stats')).toContainText('Tokens');
-  await expect(page.locator('.profile-stats')).not.toContainText('coming soon');
+  await expect(page.locator('.profile-stats')).not.toContainText(/coming[ -]soon/i);
   await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
   await page.getByRole('button', { name: 'Workspace settings', exact: true }).click();
   await menu.getByRole('button', { name: 'Add a server', exact: true }).click();

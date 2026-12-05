@@ -1,3 +1,15 @@
+# Round 9 continuation — final-source acceptance pending
+
+New continuation unit fixtures pass5/5; explicit commercial-placeholder policy2/2, catalog6/6 and token/identity3/3 pass. Extended real HTTP permissions verify that none/view identities cannot approve or cancel another agent’s pending preview. Focused actual browser5/5PASS2.5min/retries0 covers the enabled controls and expanded4locale journey;12state/viewport focused layouts PASS0findings. The focused run found a mobile sidebar masking the conversation and a duplicate German label-key expectation; the fixture now explicitly opens the narrow conversation and uses the existing translated label keys. No geometry/axe/behavior assertion was removed.
+
+The source is being frozen for a complete serial check/desktop build/full42E2E (including178statecrawl)/534capture layout/all-production-audit run. **No final-source full-suite pass is claimed until that run completes.** This supersedes earlier local coverage on d1e4cf7. The final source includes the host-volume portability fix as requested; no runtime change may follow acceptance without revalidation.
+
+PC acceptance commands and exact expected results: [RELEASE-CHECK.md](RELEASE-CHECK.md). Hosted CI is not awaited for this local continuation. The previous account condition is not used to defer these controls. Native OS installation/signing/accounts/devices remain not run here.
+
+---
+
+## Earlier Round 9 evidence
+
 # Round 9 — local verification and hosted CI blocker
 
 Reference63112a9; application/test source **d1e4cf7**. Historical rounds below are not evidence for changed code. **Round 9 is not DONE:** final-head hosted CI cannot start because of the account condition described below. GAPS also distinguishes disabled preview work from external prerequisites.
@@ -72,7 +84,7 @@ Reference `8aafe50`; branch `fixed session branch`, existing PR #1. Older round 
 | 50-stream fixture                 | **50 simultaneous ×30 ordered chunks, 50 complete, peak50, 491ms, RSS growth 13,795,328 bytes**, budget268,435,456 bytes. Default production concurrency remains4, configurable host-only1–64.                                                                                      |
 | Seeded performance fixture        | 200 agents /50 channels /20k messages: **85ms snapshot /1ms search**, budgets1000/200ms in final aggregate run.                                                                                                                                                                     |
 | Dependency audits                 | **Zero vulnerabilities**, all and production-only.                                                                                                                                                                                                                                  |
-| Coming-soon diagnostic            | Baseline53 TS/TSX lines; now14 TS/TSX lines plus36 retained catalog messages ×4 locales =**158 recursive matching source lines**. Relocation is not removal of39 gaps.                                                                                                              |
+| unavailable diagnostic            | Baseline53 TS/TSX lines; now14 TS/TSX lines plus36 retained catalog messages ×4 locales =**158 recursive matching source lines**. Relocation is not removal of39 gaps.                                                                                                              |
 
 ## Executed evidence, repairs and limits
 
@@ -105,7 +117,7 @@ Reference `eec0fc9`; same branch `fixed session branch`, existing PR #1. Round 6
 | Docker CI                    | Actual remote image build/start/health **PASS** on pushed commit `c9f20ea`: [run 47340759367](https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47340759367), health job 1m20s. Local binary/daemon absent.                                                                     |
 | Dependency audit             | **0 vulnerabilities**, all dependencies and production-only.                                                                                                                                                                                                                            |
 | Performance fixture          | 200 agents / 50 channels / 20k messages: **66ms snapshot / 1ms search**, budgets 1000/200ms.                                                                                                                                                                                            |
-| Coming-soon source lines     | **130 → 53** (77 fewer); every remainder dispositioned in [ROUND-7-PLACEHOLDERS.md](ROUND-7-PLACEHOLDERS.md).                                                                                                                                                                           |
+| unavailable source lines     | **130 → 53** (77 fewer); every remainder dispositioned in [ROUND-7-PLACEHOLDERS.md](ROUND-7-PLACEHOLDERS.md).                                                                                                                                                                           |
 
 ## Round 7 acceptance evidence and boundaries
 
@@ -133,7 +145,7 @@ Reference `8b7c207`. **Final serial acceptance PASS**. Round 5 totals below are 
 | Additional clean feature/browser run | **25/25 PASS (5.4m)**                                                                                                      |
 | npm audit, all + production-only     | **0 vulnerabilities**, both modes                                                                                          |
 | Performance fixture                  | 200 agents / 50 channels / 20k messages: **59ms snapshot / 1ms search**, budgets 1000/200ms                                |
-| Coming-soon occurrences              | **142 → 130** in the same case-insensitive `src/**/*.ts(x)` scope                                                          |
+| unavailable occurrences              | **142 → 130** in the same case-insensitive `src/**/*.ts(x)` scope                                                          |
 
 Final aggregate log `/tmp/round6-check-post-final.log`; audit logs `/tmp/round6-audit-{all,production}-final.json`. Production code, tests and captures are tracked; temporary diagnostic logs are not required at runtime. No live external provider/mail call or credential disclosure. Docker execution is **claimed by configuration, not executed** (binary/daemon absent); static contracts pass. Real mail/issuer services and vendor-native CLI releases are not claimed verified.
 

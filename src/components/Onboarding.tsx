@@ -1,4 +1,4 @@
-import { t as tr } from '../i18n';
+import { t as tr, language, setLanguage, type Language } from '../i18n';
 import Logo from '../assets/Logo';
 import { createSignal, For, Show, Switch, Match } from 'solid-js';
 import Avatar from './Avatar';
@@ -16,6 +16,12 @@ function Brand() {
 }
 export default function Onboarding(props: { onStart: () => void; onProviders: () => void }) {
   const [screen, setScreen] = createSignal('team');
+  const languages: [Language, string][] = [
+    ['en', 'mba118bf7fc9c'],
+    ['hi', 'mcfab7ea3a4a3'],
+    ['es', 'm4f938b9846a3'],
+    ['de', 'mde0814fb7362'],
+  ];
   const [email, setEmail] = createSignal('');
   const [error, setError] = createSignal(false);
   return (
@@ -26,7 +32,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
         onClick={() => setScreen('language')}
       >
         <Icon name="globe" size="var(--size-14px)" />
-        {tr('mb9f4b3b68fd2')}
+        {tr(languages.find(([code]) => code === language())![1])}
       </button>
       <Switch>
         <Match when={screen() === 'team'}>
@@ -77,22 +83,20 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             <Brand />
             <p>{tr('m8e2d0664dbbb')}</p>
             <div class="language-wheel" aria-label={tr('m9c961800c0dd')}>
-              <For each={['简体中文', '繁體中文']}>
-                {(name) => (
-                  <button class="language-unavailable" disabled title={tr('m46a7a786f5c5')}>
-                    {name}
-                  </button>
-                )}
-              </For>
-              <div class="language-choice">
-                <span class="language-code">{tr('m69374b09b168')}</span>
-                {tr('mba118bf7fc9c')}
-                <Icon name="down" size="var(--size-16px)" />
-              </div>
-              <For each={['العربية', 'Deutsch']}>
-                {(name) => (
-                  <button class="language-unavailable" disabled title={tr('m46a7a786f5c5')}>
-                    {name}
+              <For each={languages}>
+                {([code, nameKey]) => (
+                  <button
+                    type="button"
+                    class="language-choice"
+                    aria-pressed={language() === code}
+                    lang={code}
+                    onClick={() => setLanguage(code)}
+                  >
+                    <span class="language-code">{code.toUpperCase()}</span>
+                    {tr(nameKey)}
+                    <Show when={language() === code}>
+                      <Icon name="check" size="var(--size-16px)" />
+                    </Show>
                   </button>
                 )}
               </For>
@@ -101,7 +105,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
               {tr('m9560cc3b00c2')}
               <Icon name="arrow" size="var(--size-16px)" />
             </button>
-            <small>{tr('ma8446bd848e3')}</small>
+            <small>{tr('r9LanguageHint')}</small>
           </div>
         </Match>
         <Match when={screen() === 'signin'}>

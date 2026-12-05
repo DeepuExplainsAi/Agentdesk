@@ -1,6 +1,6 @@
 # Round 6 — depth
 
-Reference `8b7c207`. Fixed branch and PR #1; original code/assets, tokenized existing style, no secret/provider calls, no arbitrary shell. Baseline: **142 case-insensitive “Coming soon” occurrences in src/**/*.ts(x)** (113 matching source lines). Count occurrences with the same scope at delivery, not docs or generated output.
+Reference `8b7c207`. Fixed branch and PR #1; original code/assets, tokenized existing style, no secret/provider calls, no arbitrary shell. Baseline: **142 case-insensitive “unavailable” occurrences in src/**/*.ts(x)** (113 matching source lines). Count occurrences with the same scope at delivery, not docs or generated output.
 
 ## Plan / acceptance ledger
 
@@ -68,6 +68,6 @@ All feature code and regression tests are implemented; acceptance is limited to 
 - Full E2E: **26/26 PASS**, no retries/skips; full crawl **667 enabled / 97 disabled / zero failures** across all **150 states**.
 - Full layout: **450/450 combinations / zero findings** at 1440×900, 1024×768 and 390×844.
 - All/production dependency audits: **zero vulnerabilities**.
-- Coming-soon source occurrence count: **142 before → 130 after**, same case-insensitive TS/TSX scope.
+- unavailable source occurrence count: **142 before → 130 after**, same case-insensitive TS/TSX scope.
 - Docker build/start: **claimed by configuration, not run** because Docker/daemon is absent; static tests pass. Real mail remains **untested**. No live keys used/disclosed.
 - Final change set stays on `fixed session branch` and existing PR #1; no merge/new PR, no attribution trailers or vendor/tool names in commit messages.

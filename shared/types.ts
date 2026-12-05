@@ -22,6 +22,8 @@ export type Agent = {
   muted: boolean;
   contextWindow?: number;
   reviewAfterTurns?: boolean;
+  autoRotateContext?: boolean;
+  previewTasks?: boolean;
   busyMode: 'queue' | 'steer';
   createdAt: number;
   updatedAt: number;
@@ -46,6 +48,7 @@ export type Message = {
   attachments?: { name: string; size: number; content: string }[];
 };
 export type Delivery = {
+  preview?: { revision: string; fingerprint: string; status: 'pending' | 'approved'; task: string };
   routineId?: string;
   suppressNotification?: boolean;
   id: string;
@@ -77,6 +80,7 @@ export type Channel = {
   createdAt: number;
 };
 export type Thread = {
+  rotationSource?: string;
   id: string;
   agentId: string;
   name: string;

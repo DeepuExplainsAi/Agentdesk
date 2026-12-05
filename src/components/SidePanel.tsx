@@ -1,5 +1,5 @@
 import { label as displayLabel } from '../i18n';
-import { t as tr } from '../i18n';
+import { t as tr, threadLabel } from '../i18n';
 import { RunnerManager, AgentDepth } from './Depth';
 import { RoutineForm } from './Schedule';
 import { Usage } from './Usage';
@@ -141,7 +141,7 @@ export default function SidePanel(props: {
               <div class="panel-thread">
                 <button onClick={() => props.onThread(t.id)}>
                   <Icon name="branch" size="var(--size-14px)" />
-                  {t.name}
+                  {threadLabel(t)}
                 </button>
                 <Badge>{t.archived ? tr('mbdb86505f806') : tr('m92340695899b')}</Badge>
               </div>
@@ -276,30 +276,36 @@ export default function SidePanel(props: {
               <ClearHistory agentId={props.agent.id} />
             </div>
           </div>
-          <For
-            each={[
-              [
-                'Agent starts new chats',
-                'Coming soon · Automatic context rotation is unavailable.',
-              ],
-              [
-                'Show the plan before long tasks',
-                'Coming soon · Autonomous planning is unavailable.',
-              ],
-            ]}
-          >
-            {([label, hint]) => (
-              <div class="preview-group">
-                <div class="preview-row">
-                  <span>
-                    <strong>{displayLabel(label)}</strong>
-                    <small>{displayLabel(hint)}</small>
-                  </span>
-                  <Toggle label={displayLabel(label)} value={false} disabled onChange={() => {}} />
-                </div>
-              </div>
-            )}
-          </For>
+          <div class="preview-group">
+            <div class="preview-row">
+              <span>
+                <strong>{tr('mbb1521eb8ab8')}</strong>
+                <small>{tr('r9RotateHint')}</small>
+              </span>
+              <Toggle
+                label={tr('mbb1521eb8ab8')}
+                value={!!props.agent.autoRotateContext}
+                onChange={(value) =>
+                  void act('agent.update', { id: props.agent.id, autoRotateContext: value })
+                }
+              />
+            </div>
+          </div>
+          <div class="preview-group">
+            <div class="preview-row">
+              <span>
+                <strong>{tr('m6db3fa0d5d78')}</strong>
+                <small>{tr('r9PreviewHint')}</small>
+              </span>
+              <Toggle
+                label={tr('m6db3fa0d5d78')}
+                value={!!props.agent.previewTasks}
+                onChange={(value) =>
+                  void act('agent.update', { id: props.agent.id, previewTasks: value })
+                }
+              />
+            </div>
+          </div>
           <button onClick={() => props.onTab('Memories')}>{tr('m016b71096fb6')}</button>
           <BrowserProfiles agentId={props.agent.id} />
         </div>

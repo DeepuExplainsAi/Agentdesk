@@ -483,9 +483,9 @@ Add skill	कौशल जोड़ें	Añadir habilidad	Fähigkeit hinzufüg
 Installs locally with the offline demo provider. No files or memories from other workspaces are included.	ऑफ़लाइन डेमो प्रदाता के साथ स्थानीय रूप से स्थापित होता है। दूसरे कार्यस्थानों की फ़ाइलें या स्मृतियाँ शामिल नहीं हैं।	Se instala localmente con el proveedor de demostración sin conexión. No incluye archivos ni recuerdos de otros espacios.	Wird lokal mit dem Offline-Demoanbieter installiert. Dateien oder Erinnerungen anderer Arbeitsbereiche sind nicht enthalten.
 How this teammate thinks	यह साथी कैसे सोचता है	Cómo piensa este compañero	So denkt dieses Teammitglied
 Back to browsing	ब्राउज़िंग पर वापस जाएँ	Volver a explorar	Zurück zur Übersicht
-Coming soon · Native/account preview. Controls do not change system settings.	जल्द उपलब्ध · मूल ऐप/खाते का पूर्वावलोकन। नियंत्रण सिस्टम सेटिंग नहीं बदलते।	Próximamente · Vista previa nativa/de cuenta. Los controles no cambian ajustes del sistema.	Demnächst · Vorschau für native Funktionen/Konten. Die Steuerung ändert keine Systemeinstellungen.
+Native/account preview. These controls do not change system settings.	मूल ऐप/खाता पूर्वावलोकन। ये नियंत्रण सिस्टम सेटिंग नहीं बदलते।	Vista previa nativa y de cuenta. Estos controles no cambian los ajustes del sistema.	Native Konto- und App-Vorschau. Diese Steuerelemente ändern keine Systemeinstellungen.
 Unavailable: no reviewed native OS service implements this action	अनुपलब्ध: इस कार्रवाई के लिए समीक्षित मूल OS सेवा नहीं है	No disponible: ningún servicio nativo revisado del sistema implementa esta acción	Nicht verfügbar: Kein geprüfter nativer Betriebssystemdienst setzt diese Aktion um
-Coming soon · Native and account controls are not available in this web build.	जल्द उपलब्ध · इस वेब संस्करण में मूल ऐप और खाते के नियंत्रण उपलब्ध नहीं हैं।	Próximamente · Los controles nativos y de cuenta no están disponibles en esta versión web.	Demnächst · Native und Kontosteuerung sind in dieser Webversion nicht verfügbar.
+Unavailable in this web build: native OS and external account controls.	इस वेब संस्करण में मूल सिस्टम और बाहरी खाते के नियंत्रण अनुपलब्ध हैं।	No disponibles en esta versión web: controles del sistema nativo y de cuentas externas.	In dieser Webversion nicht verfügbar: native System- und externe Kontosteuerung.
 Welcome to AgentDesk	AgentDesk में स्वागत है	Bienvenido a AgentDesk	Willkommen bei AgentDesk
 English	अंग्रेज़ी	Inglés	Englisch
 Build your AI team.	अपनी AI टीम बनाएँ।	Crea tu equipo de IA.	Stelle dein KI-Team zusammen.
@@ -502,22 +502,22 @@ Privacy Policy	गोपनीयता नीति	Política de privacidad	Dat
 Preview emailed-code sign-in	ईमेल-कोड साइन-इन का पूर्वावलोकन	Vista previa del acceso por código de correo	Vorschau der Anmeldung per E-Mail-Code
 Choose your language	अपनी भाषा चुनें	Elige tu idioma	Wähle deine Sprache
 Language choices	भाषा विकल्प	Opciones de idioma	Sprachauswahl
-More languages · Coming soon	और भाषाएँ · जल्द उपलब्ध	Más idiomas · Próximamente	Weitere Sprachen · Demnächst
+Four interface languages are available.	इंटरफ़ेस की चार भाषाएँ उपलब्ध हैं।	Hay cuatro idiomas de interfaz disponibles.	Vier Oberflächensprachen sind verfügbar.
 Sign in to AgentDesk	AgentDesk में साइन इन करें	Iniciar sesión en AgentDesk	Bei AgentDesk anmelden
 Hosted emailed-code sign-in is unavailable: no email delivery service is configured.	होस्टेड ईमेल-कोड साइन-इन अनुपलब्ध है: कोई ईमेल वितरण सेवा कॉन्फ़िगर नहीं है।	El acceso alojado por código de correo no está disponible: no hay servicio de envío configurado.	Die gehostete Anmeldung per E-Mail-Code ist nicht verfügbar: Kein E-Mail-Versanddienst konfiguriert.
 Local password accounts and invitation links work independently; you are already signed in here.	स्थानीय पासवर्ड खाते और निमंत्रण लिंक स्वतंत्र रूप से काम करते हैं; आप यहाँ पहले से साइन इन हैं।	Las cuentas locales con contraseña y los enlaces de invitación funcionan por separado; ya has iniciado sesión aquí.	Lokale Passwortkonten und Einladungslinks funktionieren unabhängig; du bist hier bereits angemeldet.
-Coming soon · Email sign-in is not connected. No code was sent.	जल्द उपलब्ध · ईमेल साइन-इन जुड़ा नहीं है। कोई कोड नहीं भेजा गया।	Próximamente · El acceso por correo no está conectado. No se ha enviado ningún código.	Demnächst · E-Mail-Anmeldung ist nicht verbunden. Es wurde kein Code gesendet.
+Email sign-in is not connected. No code was sent. Use local owner sign-in.	ईमेल साइन-इन जुड़ा नहीं है। कोई कोड नहीं भेजा गया। स्थानीय मालिक साइन-इन का उपयोग करें।	El acceso por correo no está conectado. No se envió ningún código. Usa el acceso local del propietario.	E-Mail-Anmeldung ist nicht verbunden. Es wurde kein Code gesendet. Lokale Besitzeranmeldung verwenden.
 No email delivery service is configured	कोई ईमेल वितरण सेवा कॉन्फ़िगर नहीं है	No hay servicio de envío de correo configurado	Kein E-Mail-Versanddienst konfiguriert
 Send sign-in code	साइन-इन कोड भेजें	Enviar código de acceso	Anmeldecode senden
 Explain unavailable email codes	ईमेल कोड अनुपलब्ध होने का कारण बताएँ	Explicar por qué no hay códigos de correo	Nicht verfügbare E-Mail-Codes erklären
 Preview code screen · Unavailable	कोड स्क्रीन पूर्वावलोकन · अनुपलब्ध	Vista previa de códigos · No disponible	Codeansicht-Vorschau · Nicht verfügbar
 Continue on this computer	इस कंप्यूटर पर जारी रखें	Continuar en este equipo	Auf diesem Computer fortfahren
 Email codes unavailable	ईमेल कोड अनुपलब्ध हैं	Códigos de correo no disponibles	E-Mail-Codes nicht verfügbar
-Coming soon · No code was sent.	जल्द उपलब्ध · कोई कोड नहीं भेजा गया।	Próximamente · No se ha enviado ningún código.	Demnächst · Es wurde kein Code gesendet.
+No code was sent. Email delivery is not configured.	कोई कोड नहीं भेजा गया। ईमेल वितरण कॉन्फ़िगर नहीं है।	No se envió ningún código. El envío de correo no está configurado.	Es wurde kein Code gesendet. E-Mail-Versand ist nicht konfiguriert.
 Email verification is unavailable in this local build.	इस स्थानीय संस्करण में ईमेल सत्यापन उपलब्ध नहीं है।	La verificación por correo no está disponible en esta versión local.	E-Mail-Verifizierung ist in dieser lokalen Version nicht verfügbar.
 Code entry is disabled because no email service is configured.	ईमेल सेवा कॉन्फ़िगर न होने के कारण कोड प्रविष्टि अक्षम है।	La introducción de códigos está desactivada porque no hay servicio de correo configurado.	Die Codeeingabe ist deaktiviert, da kein E-Mail-Dienst konfiguriert ist.
 Change email	ईमेल बदलें	Cambiar correo	E-Mail ändern
-Resend · Coming soon	फिर भेजें · जल्द उपलब्ध	Reenviar · Próximamente	Erneut senden · Demnächst
+Resend unavailable	दोबारा भेजना अनुपलब्ध	Reenvío no disponible	Erneutes Senden nicht verfügbar
 Invite code	निमंत्रण कोड	Código de invitación	Einladungscode
 Folders and order	फ़ोल्डर और क्रम	Carpetas y orden	Ordner und Reihenfolge
 Folder name	फ़ोल्डर का नाम	Nombre de carpeta	Ordnername
@@ -625,7 +625,7 @@ Recent activity	हाल की गतिविधि	Actividad reciente	Letzte
 Show agent steps	एजेंट के चरण दिखाएँ	Mostrar pasos del agente	Agentenschritte anzeigen
 Coming soon · Requires provider tool-event support.	जल्द उपलब्ध · प्रदाता के टूल-इवेंट समर्थन की आवश्यकता है।	Próximamente · Requiere eventos de herramientas del proveedor.	Demnächst · Benötigt Werkzeugereignisse des Anbieters.
 Open external links in	बाहरी लिंक यहाँ खोलें	Abrir enlaces externos en	Externe Links öffnen in
-Links in chats open in your browser. Native link handling is coming soon.	चैट के लिंक आपके ब्राउज़र में खुलते हैं। मूल ऐप में लिंक प्रबंधन जल्द उपलब्ध होगा।	Los enlaces del chat se abren en tu navegador. La gestión nativa llegará próximamente.	Links in Chats öffnen sich in deinem Browser. Native Linkverarbeitung folgt demnächst.
+Chat links use your browser. OS default-link routing is not configured.	चैट लिंक आपके ब्राउज़र में खुलते हैं। सिस्टम का डिफ़ॉल्ट लिंक रूटिंग कॉन्फ़िगर नहीं है।	Los enlaces del chat usan tu navegador. No se ha configurado el enrutamiento de enlaces del sistema.	Chatlinks verwenden den Browser. Die systemweite Standard-Linkzuordnung ist nicht konfiguriert.
 Unavailable: no reviewed native service, artifact or style catalog is configured	अनुपलब्ध: कोई समीक्षित मूल सेवा, आर्टिफ़ैक्ट या शैली कैटलॉग कॉन्फ़िगर नहीं है	No disponible: no hay servicio nativo, artefacto ni catálogo de estilos revisado configurado	Nicht verfügbar: Kein geprüfter nativer Dienst, Artefakt- oder Stilkatalog konfiguriert
 Default browser	डिफ़ॉल्ट ब्राउज़र	Navegador predeterminado	Standardbrowser
 Permissions	अनुमतियाँ	Permisos	Berechtigungen
@@ -644,17 +644,17 @@ Remote members need a separately deployed authenticated relay. No relay or secur
 Automatic	स्वचालित	Automático	Automatisch
 Privacy	गोपनीयता	Privacidad	Datenschutz
 Load remote content in chats	चैट में दूरस्थ सामग्री लोड करें	Cargar contenido remoto en chats	Remoteinhalte in Chats laden
-Pictures and other remote content require native controls. Coming soon · Nothing is loaded automatically.	चित्र और अन्य दूरस्थ सामग्री के लिए मूल ऐप नियंत्रण चाहिए। जल्द उपलब्ध · कुछ भी अपने आप लोड नहीं होता।	Las imágenes y otro contenido remoto requieren controles nativos. Próximamente · Nada se carga automáticamente.	Bilder und andere Remoteinhalte benötigen native Steuerung. Demnächst · Nichts wird automatisch geladen.
+Remote content stays blocked: no tracking-safe image proxy is configured.	दूरस्थ सामग्री अवरुद्ध रहती है: ट्रैकिंग-सुरक्षित छवि प्रॉक्सी कॉन्फ़िगर नहीं है।	El contenido remoto sigue bloqueado: no hay un proxy de imágenes seguro frente al rastreo.	Externe Inhalte bleiben blockiert: kein vor Tracking schützender Bildproxy ist konfiguriert.
 Load remote content	दूरस्थ सामग्री लोड करें	Cargar contenido remoto	Remoteinhalte laden
 Server key	सर्वर कुंजी	Clave del servidor	Serverschlüssel
 Change the server key	सर्वर कुंजी बदलें	Cambiar la clave del servidor	Serverschlüssel ändern
-A new identity key for this server. Coming soon · Device pairing and key rotation are not enabled.	इस सर्वर की नई पहचान कुंजी। जल्द उपलब्ध · डिवाइस पेयरिंग और कुंजी बदलना सक्षम नहीं हैं।	Una nueva clave de identidad para este servidor. Próximamente · El emparejamiento y la rotación de claves no están activados.	Ein neuer Identitätsschlüssel für diesen Server. Demnächst · Gerätekopplung und Schlüsselwechsel sind nicht aktiviert.
+Device identity-key rotation is not configured on this host.	इस होस्ट पर डिवाइस पहचान कुंजी बदलना कॉन्फ़िगर नहीं है।	La rotación de claves de identidad del dispositivo no está configurada en este servidor.	Geräte-Identitätsschlüsselrotation ist auf diesem Host nicht konfiguriert.
 Change key	कुंजी बदलें	Cambiar clave	Schlüssel ändern
 Light or dark colors. System follows the setting of your device.	हल्के या गहरे रंग। सिस्टम आपके डिवाइस की सेटिंग का पालन करता है।	Colores claros u oscuros. Sistema sigue el ajuste de tu dispositivo.	Helle oder dunkle Farben. System folgt der Einstellung deines Geräts.
 Transparent window	पारदर्शी विंडो	Ventana transparente	Transparentes Fenster
-Coming soon · Native window translucency.	जल्द उपलब्ध · मूल ऐप विंडो की पारभासिता।	Próximamente · Transparencia de ventana nativa.	Demnächst · Native Fenstertransparenz.
+Native window translucency is not supported by this build.	यह संस्करण मूल विंडो पारदर्शिता का समर्थन नहीं करता।	Esta versión no admite translucidez de ventanas nativas.	Diese Version unterstützt keine native Fenstertransparenz.
 Logo color	लोगो का रंग	Color del logotipo	Logofarbe
-Coming soon · Native dock and taskbar branding.	जल्द उपलब्ध · मूल डॉक और टास्कबार की ब्रांडिंग।	Próximamente · Identidad nativa de dock y barra de tareas.	Demnächst · Native Dock- und Taskleistengestaltung.
+Custom native dock and taskbar branding is not supported.	मूल डॉक और टास्कबार की कस्टम ब्रांडिंग समर्थित नहीं है।	No se admite personalizar la marca del dock y la barra de tareas nativos.	Eigenes Branding für natives Dock und Taskleiste wird nicht unterstützt.
 Original purple	मूल बैंगनी	Morado original	Ursprüngliches Violett
 Chat color	चैट का रंग	Color del chat	Chatfarbe
 Shown in your message bubbles.	आपके संदेश बबल में दिखता है।	Se muestra en tus burbujas de mensajes.	Wird in deinen Nachrichtenblasen angezeigt.
@@ -665,15 +665,15 @@ Solid	ठोस	Sólido	Deckend
 Tint	हल्की रंगत	Tinte	Getönt
 Classic	क्लासिक	Clásico	Klassisch
 Chat background	चैट पृष्ठभूमि	Fondo del chat	Chathintergrund
-Coming soon · Background and backdrop controls.	जल्द उपलब्ध · पृष्ठभूमि के नियंत्रण।	Próximamente · Controles de fondo.	Demnächst · Hintergrundsteuerung.
+Custom backgrounds and backdrops are not supported.	कस्टम पृष्ठभूमि और बैकड्रॉप समर्थित नहीं हैं।	No se admiten fondos personalizados.	Eigene Hintergründe werden nicht unterstützt.
 Default	डिफ़ॉल्ट	Predeterminado	Standard
 Backdrop	पृष्ठभूमि चित्र	Fondo	Hintergrundbild
 Add a picture, GIF or video behind the chat.	चैट के पीछे चित्र, GIF या वीडियो जोड़ें।	Añade una imagen, GIF o vídeo detrás del chat.	Füge hinter dem Chat ein Bild, GIF oder Video hinzu.
-Upload · Coming soon	अपलोड करें · जल्द उपलब्ध	Subir · Próximamente	Hochladen · Demnächst
+Upload unavailable	अपलोड अनुपलब्ध	Carga no disponible	Hochladen nicht verfügbar
 Language and text	भाषा और पाठ	Idioma y texto	Sprache und Text
-More languages are coming soon.	और भाषाएँ जल्द उपलब्ध होंगी।	Habrá más idiomas próximamente.	Weitere Sprachen folgen demnächst.
+Choose one of the four bundled languages above.	ऊपर दी गई चार शामिल भाषाओं में से चुनें।	Elige uno de los cuatro idiomas incluidos arriba.	Eine der vier mitgelieferten Sprachen oben auswählen.
 Interface size	इंटरफ़ेस का आकार	Tamaño de interfaz	Oberflächengröße
-Coming soon · Use your browser zoom for now.	जल्द उपलब्ध · अभी ब्राउज़र ज़ूम उपयोग करें।	Próximamente · Por ahora usa el zoom del navegador.	Demnächst · Verwende vorerst den Browserzoom.
+Use Interface zoom above or your browser zoom.	ऊपर इंटरफ़ेस ज़ूम या ब्राउज़र ज़ूम का उपयोग करें।	Usa el zoom de interfaz de arriba o el zoom del navegador.	Den Oberflächenzoom oben oder den Browserzoom verwenden.
 Interface font	इंटरफ़ेस फ़ॉन्ट	Fuente de interfaz	Oberflächenschrift
 What you hear about	आपको किन बातों की सूचना मिले	De qué recibes avisos	Worüber du informiert wirst
 Browser alerts on this device. Needs me means failed deliveries.	इस डिवाइस पर ब्राउज़र सूचनाएँ। मेरी ज़रूरत का अर्थ विफल डिलीवरी है।	Avisos del navegador en este dispositivo. Me necesita indica entregas fallidas.	Browserhinweise auf diesem Gerät. Braucht mich bedeutet fehlgeschlagene Zustellungen.
@@ -686,13 +686,13 @@ Test browser sound	ब्राउज़र ध्वनि जाँचें	P
 Browser notifications require permission and an open tab. The desktop shell supports local native notifications; cross-device push needs an unconfigured relay.	ब्राउज़र सूचनाओं के लिए अनुमति और खुला टैब चाहिए। डेस्कटॉप ऐप स्थानीय मूल सूचनाएँ देता है; दूसरे डिवाइस की पुश सूचनाओं के लिए अभी अनुपलब्ध रिले चाहिए।	Las notificaciones del navegador requieren permiso y una pestaña abierta. La aplicación de escritorio admite avisos nativos locales; el envío entre dispositivos necesita un retransmisor no configurado.	Browserbenachrichtigungen benötigen Erlaubnis und einen offenen Tab. Die Desktop-Hülle unterstützt lokale native Benachrichtigungen; geräteübergreifende Pushnachrichten benötigen einen nicht konfigurierten Vermittler.
 Dictation	श्रुतलेखन	Dictado	Diktat
 Finds the spoken language itself.	बोली गई भाषा अपने आप पहचानता है।	Detecta automáticamente el idioma hablado.	Erkennt die gesprochene Sprache automatisch.
-Download · Coming soon	डाउनलोड करें · जल्द उपलब्ध	Descargar · Próximamente	Herunterladen · Demnächst
+Download unavailable	डाउनलोड अनुपलब्ध	Descarga no disponible	Herunterladen nicht verfügbar
 Set a language in a supported native model.	समर्थित मूल मॉडल में भाषा चुनें।	Configura un idioma en un modelo nativo compatible.	Wähle eine Sprache in einem unterstützten nativen Modell.
 Pause before sending	भेजने से पहले विराम	Pausa antes de enviar	Pause vor dem Senden
 Time after you stop speaking before a voice reply is sent.	बोलना बंद करने और आवाज़ वाला जवाब भेजने के बीच का समय।	Tiempo entre dejar de hablar y enviar una respuesta de voz.	Zeit zwischen dem Sprechende und dem Senden einer Sprachantwort.
 Spoken replies	बोले गए जवाब	Respuestas habladas	Gesprochene Antworten
 Browser speech	ब्राउज़र वाक्	Voz del navegador	Browsersprache
-Native offline speech models are coming soon.	मूल ऑफ़लाइन वाक् मॉडल जल्द उपलब्ध होंगे।	Los modelos de voz nativos sin conexión llegarán próximamente.	Native Offline-Sprachmodelle folgen demnächst.
+Offline speech-model downloads are not supported. Browser speech remains available where supported.	ऑफ़लाइन वाक् मॉडल डाउनलोड समर्थित नहीं हैं। समर्थित ब्राउज़र में वाक् सुविधा उपलब्ध है।	No se admiten descargas de modelos de voz sin conexión. La voz del navegador está disponible donde sea compatible.	Offline-Sprachmodelle können nicht heruntergeladen werden. Browser-Sprachausgabe bleibt bei Unterstützung verfügbar.
 Spoken replies model	बोले गए जवाबों का मॉडल	Modelo de respuestas habladas	Modell für gesprochene Antworten
 Browser system voice	ब्राउज़र की सिस्टम आवाज़	Voz del sistema del navegador	Systemstimme des Browsers
 Choose an available browser/system voice.	उपलब्ध ब्राउज़र/सिस्टम आवाज़ चुनें।	Elige una voz disponible del navegador/sistema.	Wähle eine verfügbare Browser-/Systemstimme.
@@ -736,7 +736,7 @@ Browser profile	ब्राउज़र प्रोफ़ाइल	Perfil del 
 One isolated ephemeral context per agent.	हर एजेंट का अलग अस्थायी संदर्भ।	Un contexto temporal aislado por agente.	Ein isolierter temporärer Kontext pro Agent.
 Isolated	अलग रखा गया	Aislado	Isoliert
 Working directory	कार्य डायरेक्टरी	Directorio de trabajo	Arbeitsverzeichnis
-Managed on this host. Host-folder access is Coming soon.	इसी होस्ट पर प्रबंधित। होस्ट फ़ोल्डर की पहुँच जल्द उपलब्ध होगी।	Gestionado en este anfitrión. El acceso a carpetas del anfitrión llegará próximamente.	Auf diesem Host verwaltet. Hostordnerzugriff folgt demnächst.
+Managed on this host. Use the Files panel for managed workspace files.	इस होस्ट पर प्रबंधित। प्रबंधित कार्यक्षेत्र फ़ाइलों के लिए फ़ाइल पैनल खोलें।	Gestionado en este servidor. Usa el panel Archivos para los archivos gestionados del espacio de trabajo.	Auf diesem Host verwaltet. Verwaltete Arbeitsbereichsdateien sind im Dateienbereich verfügbar.
 Create a separate thread. This agent’s setup stays.	अलग थ्रेड बनाएँ। इस एजेंट की सेटिंग बनी रहती है।	Crea un hilo aparte. La configuración del agente se mantiene.	Erstelle einen separaten Thread. Die Einrichtung dieses Agenten bleibt bestehen.
 Start	शुरू करें	Iniciar	Starten
 Delete history	इतिहास हटाएँ	Eliminar historial	Verlauf löschen
@@ -1050,7 +1050,7 @@ No community destination is configured	कोई समुदाय गंतव
 ⌘/Ctrl + , Settings · ⌘/Ctrl + Shift + A New agent · Enter to send	⌘/Ctrl + , सेटिंग · ⌘/Ctrl + Shift + A नया एजेंट · भेजने के लिए Enter	⌘/Ctrl + , Ajustes · ⌘/Ctrl + Mayús + A Nuevo agente · Intro para enviar	⌘/Strg + , Einstellungen · ⌘/Strg + Umschalt + A Neuer Agent · Eingabe zum Senden
 Server menu	सर्वर मेनू	Menú del servidor	Servermenü
 Server rail	सर्वर पट्टी	Barra de servidores	Serverleiste
-This computer · Local workspace. Remote servers are coming soon.	यह कंप्यूटर · स्थानीय कार्यस्थान। दूरस्थ सर्वर जल्द उपलब्ध होंगे।	Este equipo · Espacio local. Los servidores remotos llegarán próximamente.	Dieser Computer · Lokaler Arbeitsbereich. Remoteserver folgen demnächst.
+This computer · Local workspace. Remote server pairing is not configured.	यह कंप्यूटर · स्थानीय कार्यक्षेत्र। दूरस्थ सर्वर पेयरिंग कॉन्फ़िगर नहीं है।	Este equipo · Espacio de trabajo local. El emparejamiento con servidores remotos no está configurado.	Dieser Computer · Lokaler Arbeitsbereich. Remote-Serverkopplung ist nicht konfiguriert.
 Hidden	छिपा हुआ	Oculto	Ausgeblendet
 Working	काम कर रहा है	Trabajando	Arbeitet
 Your agents	आपके एजेंट	Tus agentes	Deine Agenten
@@ -1197,7 +1197,7 @@ Try a different search or category.	दूसरी खोज या श्र�
 Add a teammate first.	पहले साथी जोड़ें।	Añade primero un compañero.	Füge zuerst ein Teammitglied hinzu.
 Choose a teammate for this skill. You can edit its instructions in the Library.	इस कौशल के लिए साथी चुनें। लाइब्रेरी में इसके निर्देश संपादित कर सकते हैं।	Elige un compañero para esta habilidad. Puedes editar sus instrucciones en la biblioteca.	Wähle ein Teammitglied für diese Fähigkeit. Du kannst die Anweisungen in der Bibliothek bearbeiten.
 Skill added to your teammate.	साथी में कौशल जोड़ा गया।	Habilidad añadida a tu compañero.	Fähigkeit zum Teammitglied hinzugefügt.
-Coming soon · This control requires the native or account service. No action was performed.	जल्द उपलब्ध · इस नियंत्रण के लिए मूल ऐप या खाता सेवा चाहिए। कोई कार्रवाई नहीं हुई।	Próximamente · Este control requiere el servicio nativo o de cuenta. No se realizó ninguna acción.	Demnächst · Diese Steuerung benötigt den nativen oder Kontodienst. Es wurde keine Aktion ausgeführt.
+Unavailable: this action needs a configured native or account service. No action was performed.	अनुपलब्ध: इस क्रिया के लिए कॉन्फ़िगर की गई मूल या खाता सेवा चाहिए। कोई क्रिया नहीं की गई।	No disponible: esta acción requiere un servicio nativo o de cuenta configurado. No se realizó ninguna acción.	Nicht verfügbar: Diese Aktion benötigt einen konfigurierten nativen oder Kontodienst. Es wurde nichts ausgeführt.
 Native dock {v0}	मूल डॉक {v0}	Dock nativo {v0}	Natives Dock {v0}
 Code character {v0}	कोड वर्ण {v0}	Carácter de código {v0}	Codezeichen {v0}
 {v0}: {v1} messages	{v0}: {v1} संदेश	{v0}: {v1} mensajes	{v0}: {v1} Nachrichten
@@ -1262,7 +1262,7 @@ Expanded browser	विस्तृत ब्राउज़र	Navegador amplia
 Back to chat	चैट पर वापस जाएँ	Volver al chat	Zurück zum Chat
 Expand browser	ब्राउज़र फैलाएँ	Ampliar navegador	Browser erweitern
 Attach a file in this agent’s chat to keep it close.	फ़ाइल पास रखने के लिए इस एजेंट की चैट में अटैच करें।	Adjunta un archivo al chat de este agente para tenerlo a mano.	Hänge eine Datei im Chat dieses Agenten an, um sie griffbereit zu haben.
-Coming soon · This capability is not available in the web runtime.	जल्द उपलब्ध · यह क्षमता वेब रनटाइम में उपलब्ध नहीं है।	Próximamente · Esta función no está disponible en el entorno web.	Demnächst · Diese Funktion ist in der Weblaufzeit nicht verfügbar.
+This capability is not supported in the web runtime.	यह क्षमता वेब रनटाइम में समर्थित नहीं है।	Esta capacidad no es compatible con el entorno web.	Diese Funktion wird in der Weblaufzeit nicht unterstützt.
 Close {v0}	{v0} बंद करें	Cerrar {v0}	{v0} schließen
 You control this page	इस पृष्ठ का नियंत्रण आपके पास है	Tú controlas esta página	Du steuerst diese Seite
 Browser for {v0}	{v0} का ब्राउज़र	Navegador de {v0}	Browser für {v0}
@@ -1326,9 +1326,9 @@ Already connected	पहले से जुड़ा है	Ya conectado	Bereit
 Unsaved	सहेजा नहीं गया	Sin guardar	Nicht gespeichert
 All changes saved	सभी बदलाव सहेजे गए	Todos los cambios guardados	Alle Änderungen gespeichert
 Unavailable: template has no configured external tool and permission mapping	अनुपलब्ध: टेम्प्लेट में बाहरी टूल और अनुमति मैपिंग कॉन्फ़िगर नहीं है	No disponible: la plantilla no tiene herramienta externa ni permisos configurados	Nicht verfügbar: Vorlage hat kein konfiguriertes externes Werkzeug und keine Berechtigungszuordnung
-Coming soon · This template needs external tools.	जल्द उपलब्ध · इस टेम्प्लेट को बाहरी टूल चाहिए।	Próximamente · Esta plantilla necesita herramientas externas.	Demnächst · Diese Vorlage benötigt externe Werkzeuge.
+Template unavailable: configure the required external tool and grant first.	टेम्पलेट अनुपलब्ध: पहले आवश्यक बाहरी टूल और अनुमति कॉन्फ़िगर करें।	Plantilla no disponible: configura primero la herramienta externa y su permiso.	Vorlage nicht verfügbar: Zuerst das externe Werkzeug und seine Berechtigung konfigurieren.
 Begin with a blank slate	खाली पृष्ठ से शुरू करें	Empieza desde cero	Beginne mit einer leeren Fläche
-Coming soon · External tools are not connected.	जल्द उपलब्ध · बाहरी टूल जुड़े नहीं हैं।	Próximamente · Las herramientas externas no están conectadas.	Demnächst · Externe Werkzeuge sind nicht verbunden.
+External tools for this template are not connected.	इस टेम्पलेट के बाहरी टूल जुड़े नहीं हैं।	Las herramientas externas de esta plantilla no están conectadas.	Externe Werkzeuge für diese Vorlage sind nicht verbunden.
 A manual local draft. Add your notes and run when ready.	मैनुअल स्थानीय ड्राफ़्ट। नोट्स जोड़ें और तैयार होने पर चलाएँ।	Un borrador local manual. Añade notas y ejecútalo cuando esté listo.	Ein manueller lokaler Entwurf. Notizen hinzufügen und bei Bereitschaft ausführen.
 Duplicate {v0}	{v0} की प्रतिलिपि बनाएँ	Duplicar {v0}	{v0} duplizieren
 Unlock node	नोड अनलॉक करें	Desbloquear nodo	Knoten entsperren
@@ -1355,7 +1355,7 @@ Backup exceeds 48 MB limit	बैकअप 48 MB सीमा से बड़�
 Workspace restored	कार्यस्थान बहाल हुआ	Espacio restaurado	Arbeitsbereich wiederhergestellt
 Invalid backup JSON	अमान्य बैकअप JSON	JSON de copia no válido	Ungültiges Sicherungs-JSON
 {v0} is taking shape	{v0} आकार ले रहा है	{v0} está tomando forma	{v0} nimmt Gestalt an
-Coming soon in this web build.	इस वेब संस्करण में जल्द उपलब्ध।	Próximamente en esta versión web.	Demnächst in dieser Webversion.
+This surface is not available in the web build.	यह पृष्ठ वेब संस्करण में उपलब्ध नहीं है।	Esta pantalla no está disponible en la versión web.	Diese Ansicht ist in der Webversion nicht verfügbar.
 Agent permission for {v0}	{v0} के लिए एजेंट अनुमति	Permiso de agente para {v0}	Agentenberechtigung für {v0}
 No access	कोई पहुँच नहीं	Sin acceso	Kein Zugriff
 View only	केवल देखें	Solo lectura	Nur ansehen
@@ -1497,7 +1497,7 @@ Allow updates from server members	सर्वर सदस्यों के �
 Server owners can manage native app updates.	सर्वर मालिक मूल ऐप अपडेट प्रबंधित कर सकते हैं।	Los propietarios del servidor pueden gestionar actualizaciones nativas.	Servereigentümer können native App-Aktualisierungen verwalten.
 Connect your phone	अपना फ़ोन जोड़ें	Conecta tu teléfono	Verbinde dein Telefon
 Mobile Connect	मोबाइल कनेक्शन	Conexión móvil	Mobilverbindung
-Coming soon · Secure device pairing and native mobile clients are unavailable.	जल्द उपलब्ध · सुरक्षित डिवाइस पेयरिंग और मूल मोबाइल क्लाइंट अनुपलब्ध हैं।	Próximamente · El emparejamiento seguro y los clientes móviles nativos no están disponibles.	Demnächst · Sichere Gerätekopplung und native Mobilclients sind nicht verfügbar.
+Native mobile pairing is not configured. Use the browser companion and its explicit device grants.	मूल मोबाइल पेयरिंग कॉन्फ़िगर नहीं है। ब्राउज़र सहयोगी और उसकी स्पष्ट डिवाइस अनुमतियों का उपयोग करें।	El emparejamiento móvil nativo no está configurado. Usa el complemento de navegador y sus permisos explícitos de dispositivo.	Native Mobilkopplung ist nicht konfiguriert. Die Browser-Erweiterung mit ausdrücklichen Geräterechten verwenden.
 Deutsch	जर्मन	Alemán	Deutsch
 agents	एजेंट	agentes	Agenten
 channels	चैनल	canales	Kanäle
@@ -1583,9 +1583,9 @@ Browser	ब्राउज़र	Navegador	Browser
 Threads	थ्रेड	Hilos	Threads
 Terminal	टर्मिनल	Terminal	Terminal
 Agent starts new chats	एजेंट नई चैट शुरू करता है	El agente inicia chats nuevos	Agent startet neue Chats
-Coming soon · Automatic context rotation is unavailable.	जल्द उपलब्ध · स्वचालित संदर्भ बदलाव अनुपलब्ध है।	Próximamente · La rotación automática de contexto no está disponible.	Demnächst · Automatischer Kontextwechsel ist nicht verfügbar.
+At 75% of the history budget, keep the previous chat in a thread and start fresh. Active or queued work finishes first.	इतिहास बजट के 75% पर पिछली चैट थ्रेड में रखें और नई शुरुआत करें। सक्रिय या कतारबद्ध काम पहले पूरा होगा।	Al llegar al 75% del presupuesto de historial, conserva el chat anterior en un hilo y empieza de nuevo. El trabajo activo o en cola termina primero.	Bei 75 % des Verlaufsbudgets bleibt der bisherige Chat in einem Thread erhalten. Aktive oder wartende Aufgaben werden zuerst beendet.
 Show the plan before long tasks	लंबे कार्यों से पहले योजना दिखाएँ	Mostrar el plan antes de tareas largas	Plan vor langen Aufgaben anzeigen
-Coming soon · Autonomous planning is unavailable.	जल्द उपलब्ध · स्वायत्त योजना अनुपलब्ध है।	Próximamente · La planificación autónoma no está disponible.	Demnächst · Autonome Planung ist nicht verfügbar.
+For direct tasks of 240 characters or more, review a host-generated checklist and approve before execution. Editing requires fresh approval.	240 या अधिक अक्षरों वाले सीधे कार्यों के लिए होस्ट की जाँच-सूची देखकर निष्पादन से पहले मंज़ूरी दें। संपादन के बाद नई मंज़ूरी चाहिए।	Para tareas directas de 240 caracteres o más, revisa la lista generada por el servidor y aprueba antes de ejecutar. Editar exige otra aprobación.	Direkte Aufgaben ab 240 Zeichen benötigen vor dem Start die Freigabe einer vom Host erstellten Prüfliste. Änderungen erfordern eine neue Freigabe.
 Roles & access	भूमिकाएँ और पहुँच	Roles y acceso	Rollen und Zugriff
 Remote & mobile	दूरस्थ और मोबाइल	Remoto y móvil	Remote und Mobil
 Owner	मालिक	Propietario	Eigentümer
@@ -1602,11 +1602,11 @@ Granted accounts may chat, queue, and interrupt.	अनुमत खाते �
 Owner / Admin	मालिक / व्यवस्थापक	Propietario / Administrador	Eigentümer / Administrator
 Workspace management; host MCP is owner-only.	कार्यस्थान प्रबंधन; होस्ट MCP केवल मालिक के लिए है।	Gestión del espacio; MCP del anfitrión solo para propietarios.	Arbeitsbereichsverwaltung; Host-MCP nur für Eigentümer.
 Another computer	दूसरा कंप्यूटर	Otro equipo	Ein anderer Computer
-A secure connection to the machine where your agents run. WebRTC relay and host pairing are coming soon.	एजेंट चलाने वाली मशीन का सुरक्षित कनेक्शन। WebRTC रिले और होस्ट पेयरिंग जल्द उपलब्ध होंगे।	Una conexión segura al equipo donde se ejecutan tus agentes. La retransmisión WebRTC y el emparejamiento llegarán próximamente.	Eine sichere Verbindung zum Rechner deiner Agenten. WebRTC-Vermittlung und Hostkopplung folgen demnächst.
+Remote machine control requires an independently configured relay and host pairing. This preview does not create either.	दूरस्थ मशीन नियंत्रण के लिए अलग से कॉन्फ़िगर रिले और होस्ट पेयरिंग चाहिए। यह पूर्वावलोकन इनमें से कोई नहीं बनाता।	El control de equipos remotos requiere un relé y emparejamiento configurados por separado. Esta vista previa no los crea.	Fernsteuerung benötigt ein unabhängig konfiguriertes Relay und eine Hostkopplung. Diese Vorschau richtet beides nicht ein.
 Your phone, your flow	आपका फ़ोन, आपका प्रवाह	Tu teléfono, tu ritmo	Dein Telefon, dein Ablauf
 Install this web app from a secure phone browser. Owner push subscriptions and the offline reconnect shell are in General settings; real push services are untested. Native clients and pairing QR remain unavailable.	सुरक्षित फ़ोन ब्राउज़र से यह वेब ऐप स्थापित करें। सामान्य सेटिंग में मालिक की पुश सदस्यताएँ और ऑफ़लाइन पुनः कनेक्शन पृष्ठ हैं; वास्तविक पुश सेवाएँ अजाँची हैं। मूल क्लाइंट और पेयरिंग QR अनुपलब्ध हैं।	Instala esta aplicación desde un navegador móvil seguro. Las suscripciones push del propietario y la reconexión sin conexión están en General; servicios push reales sin probar. Los clientes nativos y QR de emparejamiento siguen sin estar disponibles.	Installiere diese Web-App über einen sicheren Telefonbrowser. Eigentümer-Pushabonnements und Offline-Wiederverbindung sind unter Allgemein; echte Pushdienste sind ungeprüft. Native Clients und Kopplungs-QR bleiben nicht verfügbar.
 A little help in your browser	ब्राउज़र में थोड़ी मदद	Una ayuda en tu navegador	Ein wenig Hilfe im Browser
-Load the original companion from extension/ and pair once from General settings. Managed automatic installation is coming soon; this preview cannot detect whether your browser has it installed.	extension/ से मौलिक साथी लोड करें और सामान्य सेटिंग से एक बार जोड़ें। प्रबंधित स्वचालित स्थापना जल्द उपलब्ध होगी; यह पूर्वावलोकन नहीं पहचान सकता कि आपके ब्राउज़र में वह स्थापित है या नहीं।	Carga el complemento original desde extension/ y emparéjalo en General. La instalación automática gestionada llegará próximamente; esta vista previa no puede detectar si está instalado.	Lade den eigenen Begleiter aus extension/ und kopple ihn einmal unter Allgemein. Verwaltete automatische Installation folgt demnächst; diese Vorschau erkennt keine bestehende Browserinstallation.
+Load the companion from extension/ and pair from General settings. Installation is manual; this preview cannot detect installed extensions.	extension/ से सहयोगी लोड करें और सामान्य सेटिंग में पेयर करें। स्थापना मैन्युअल है; यह पूर्वावलोकन स्थापित एक्सटेंशन नहीं पहचान सकता।	Carga el complemento desde extension/ y empareja desde los ajustes generales. La instalación es manual; esta vista previa no detecta extensiones instaladas.	Die Erweiterung aus extension/ laden und in den allgemeinen Einstellungen koppeln. Installation erfolgt manuell; diese Vorschau erkennt keine installierten Erweiterungen.
 Native display streaming and desktop control need the desktop runtime and explicit OS permissions.	मूल स्क्रीन स्ट्रीमिंग और डेस्कटॉप नियंत्रण के लिए डेस्कटॉप रनटाइम और स्पष्ट OS अनुमतियाँ चाहिए।	La transmisión nativa de pantalla y el control del escritorio necesitan el entorno de escritorio y permisos explícitos del sistema.	Native Bildschirmübertragung und Desktopsteuerung benötigen die Desktoplaufzeit und ausdrückliche Betriebssystemberechtigungen.
 Tokens without cache reads	कैश पढ़े बिना टोकन	Tokens sin lecturas de caché	Tokens ohne Cache-Lesezugriffe
 Processed tokens with cache reads	कैश पढ़ने सहित संसाधित टोकन	Tokens procesados con lecturas de caché	Verarbeitete Tokens mit Cache-Lesezugriffen
@@ -1780,3 +1780,12 @@ No bridge service or external account authorization is supplied.	कोई ब�
 unavailable	अनुपलब्ध	no disponible	nicht verfügbar
 connected	कनेक्ट किया गया	conectado	verbunden
 needs credentials	प्रमाण-पत्र आवश्यक हैं	requiere credenciales	Zugangsdaten erforderlich
+All four interface languages are available here and in General settings.	चारों इंटरफ़ेस भाषाएँ यहाँ और सामान्य सेटिंग में उपलब्ध हैं।	Los cuatro idiomas de interfaz están disponibles aquí y en los ajustes generales.	Alle vier Oberflächensprachen sind hier und in den allgemeinen Einstellungen verfügbar.
+Task preview	कार्य पूर्वावलोकन	Vista previa de la tarea	Aufgabenvorschau
+Host-generated checklist, not a model-authored plan. No provider call has started for this task.	यह होस्ट की जाँच-सूची है, मॉडल की बनाई योजना नहीं। इस कार्य के लिए कोई प्रदाता कॉल शुरू नहीं हुई है।	Lista generada por el servidor, no un plan del modelo. No se ha iniciado ninguna llamada al proveedor para esta tarea.	Vom Host erstellte Prüfliste, kein Modellplan. Für diese Aufgabe wurde noch kein Anbieteraufruf gestartet.
+Use this task, the current chat context and the agent’s configured instructions.	इस कार्य, वर्तमान चैट संदर्भ और एजेंट के निर्धारित निर्देशों का उपयोग करें।	Usar esta tarea, el contexto del chat actual y las instrucciones configuradas del agente.	Diese Aufgabe, den aktuellen Chatkontext und die konfigurierten Agentenanweisungen verwenden.
+Existing tool grants and approval rules still apply. This approval grants no new permissions.	मौजूदा टूल अनुमतियाँ और मंज़ूरी नियम लागू रहेंगे। इस मंज़ूरी से कोई नई अनुमति नहीं मिलती।	Siguen vigentes los permisos y las reglas de aprobación de herramientas. Esta aprobación no concede permisos nuevos.	Bestehende Werkzeugrechte und Freigaberegeln gelten weiterhin. Diese Freigabe erteilt keine neuen Rechte.
+Run only after approval; edit the queued task to revise, or cancel it without a provider call.	मंज़ूरी के बाद ही चलाएँ; बदलने के लिए कतार वाला कार्य संपादित करें, या प्रदाता कॉल के बिना रद्द करें।	Ejecutar solo tras aprobar; editar la tarea en cola para revisarla o cancelarla sin llamar al proveedor.	Erst nach Freigabe ausführen; die wartende Aufgabe bearbeiten oder ohne Anbieteraufruf abbrechen.
+Approve and run	मंज़ूरी देकर चलाएँ	Aprobar y ejecutar	Freigeben und ausführen
+Cancel task	कार्य रद्द करें	Cancelar tarea	Aufgabe abbrechen
+Context archive {number}	संदर्भ संग्रह {number}	Archivo de contexto {number}	Kontextarchiv {number}

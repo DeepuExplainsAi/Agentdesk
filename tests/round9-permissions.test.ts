@@ -54,6 +54,31 @@ it('real HTTP routes enforce none/view/chat/manage, indirect references, encrypt
     expect((await send(hidden.id, 'none')).status()).toBe(404);
     expect((await send(view.id, 'view')).status()).toBe(403);
     expect((await send(chat.id, 'chat')).status()).toBe(200);
+    for (const [target, denied] of [
+      [hidden, 404],
+      [view, 403],
+    ] as const) {
+      await command(owner, session.csrf, 'agent.update', { id: target.id, previewTasks: true });
+      const response = await command(owner, session.csrf, 'message.send', {
+        agentId: target.id,
+        text: 'A bounded task requiring explicit preview approval. '.repeat(8),
+        clientMessageId: 'matrix-preview-' + target.id,
+      });
+      const pending = (await response.json()).result;
+      expect(pending.status).toBe('held');
+      expect(
+        (
+          await command(member, identity.csrf, 'queue.update', {
+            id: pending.id,
+            approvePreview: pending.preview.revision,
+          })
+        ).status(),
+      ).toBe(denied);
+      expect(
+        (await command(member, identity.csrf, 'queue.delete', { id: pending.id })).status(),
+      ).toBe(denied);
+    }
+
     expect(
       (
         await command(member, identity.csrf, 'agent.update', { id: chat.id, title: 'forbidden' })

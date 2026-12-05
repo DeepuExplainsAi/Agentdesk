@@ -142,7 +142,7 @@ for (const tab of personalTabs)
 for (const tab of localTabs)
   add('local-' + slug(tab), (c) => settings(c, tab, true), 'populated', tab === 'General');
 add('onboarding-team', async () => {}, 'empty', true);
-add('onboarding-language', (c) => button(c.page, 'English'), 'empty'); // Menu is real; unshipped locales remain disabled.
+add('onboarding-language', (c) => button(c.page, 'English'), 'empty'); // All four catalog choices persist through the shared language setter.
 add(
   'onboarding-signin',
   async (c) => {
@@ -981,4 +981,78 @@ add(
   },
   'populated',
   true,
+);
+
+add(
+  'task-preview-pending',
+  async (c) => {
+    const agent = c.state.agents[0];
+    await c.api('agent.update', { id: agent.id, previewTasks: true });
+    await c.api('message.send', {
+      agentId: agent.id,
+      text: 'Review this task and its execution boundary before any work. '.repeat(6),
+      clientMessageId: 'audit-preview-pending',
+    });
+    await c.api('message.send', {
+      agentId: agent.id,
+      text: 'Independently review the second queued task and its permitted actions. '.repeat(6),
+      clientMessageId: 'audit-preview-second',
+    });
+    await c.page.reload();
+    await chat(c);
+    await c.page.getByRole('region', { name: 'Task preview', exact: true }).first().waitFor();
+  },
+  'populated',
+  true,
+);
+
+async function rotatedChat(c: AuditContext) {
+  const agent = c.state.agents[0];
+  await c.api('message.send', {
+    agentId: agent.id,
+    text: 'Retain the original context in its own readable thread. '.repeat(90),
+    clientMessageId: 'audit-context-original',
+  });
+  const settle = async () => {
+    const until = Date.now() + 15000;
+    while (Date.now() < until) {
+      const state = await c.api('workspace.snapshot');
+      if (!state.deliveries.some((d: any) => ['running', 'queued'].includes(d.status)))
+        return state;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    throw Error('Rotation fixture did not settle');
+  };
+  await settle();
+  await c.api('agent.update', { id: agent.id, contextWindow: 1024, autoRotateContext: true });
+  await c.api('message.send', {
+    agentId: agent.id,
+    text: 'Use fresh context for this new chat.',
+    clientMessageId: 'audit-context-fresh',
+  });
+  const state = await settle();
+  const archive = state.threads.find((t: any) => t.rotationSource === agent.id);
+  if (!archive) throw Error('Context rotation did not retain an archive');
+  await c.page.reload();
+  await chat(c);
+  return archive;
+}
+add(
+  'context-rotated',
+  async (c) => {
+    await rotatedChat(c);
+  },
+  'populated',
+  true,
+);
+add(
+  'context-archive',
+  async (c) => {
+    const archive = await rotatedChat(c);
+    await c.page
+      .locator('.thread-strip')
+      .getByRole('button', { name: archive.name, exact: true })
+      .click();
+  },
+  'populated',
 );

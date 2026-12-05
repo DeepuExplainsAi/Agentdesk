@@ -1,4 +1,4 @@
-import { spawn, type ChildProcess } from 'node:child_process';
+import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { createServer } from 'node:net';
 import { resolve } from 'node:path';
 import { randomUUID } from 'node:crypto';
@@ -30,8 +30,17 @@ export async function auditServer(profile: string, fixtureEnv: NodeJS.ProcessEnv
     { env, detached: true, stdio: ['ignore', 'pipe', 'pipe'] },
   );
   const close = () => {
+    if (!child.pid || child.exitCode !== null || child.signalCode !== null) return;
     try {
-      process.kill(-child.pid!, 'SIGTERM');
+      if (process.platform === 'win32') {
+        spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], {
+          stdio: 'ignore',
+          windowsHide: true,
+          timeout: 10000,
+        });
+        return;
+      }
+      process.kill(-child.pid, 'SIGTERM');
     } catch {}
   };
   try {

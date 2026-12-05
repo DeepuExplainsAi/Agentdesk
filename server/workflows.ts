@@ -39,7 +39,7 @@ export function topological(graph: Graph) {
     visiting = new Set<string>();
   const walk = (n: WorkflowNode) => {
     if (visiting.has(n.id))
-      throw new PublicError('Coming soon · Loop execution. Remove the cycle to run this workflow.');
+      throw new PublicError('Workflow graph cycles are invalid. Use a bounded Loop node instead.');
     if (visited.has(n.id)) return;
     visiting.add(n.id);
     for (const e of graph.edges.filter((e) => e.to === n.id)) {

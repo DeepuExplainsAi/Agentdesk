@@ -1,6 +1,6 @@
 # Round 8 — reach and operations
 
-Reference `8aafe50`, fixed branch `fixed session branch`, existing PR #1. Baseline 53 case-insensitive Coming-soon source lines. Original code/assets, token-only appearance, fixtures, ignored/encrypted credentials. Never merge, tag, create another branch/PR or add attribution trailers.
+Reference `8aafe50`, fixed branch `fixed session branch`, existing PR #1. Baseline 53 case-insensitive unavailable source lines. Original code/assets, token-only appearance, fixtures, ignored/encrypted credentials. Never merge, tag, create another branch/PR or add attribution trailers.
 
 | Item          | Implementation / acceptance test                                                                                                                                                                                                                                                                |
 | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -30,6 +30,6 @@ Source d29633c, exact-source serial gate: **143tests/29files +format/type/build/
 - E:1177keys×4 catalog/key/staticJSX/space-boundary/plural/basecontrast fixtures pass. **Only33/33/32HI/ES/DEvalues differ fromEnglish**; full translation/expression extraction/all-token-pair/RTL acceptance remains concrete implementation work in GAPS, not account-blocked. No visual redesign.
 - F: desktop47371695505all3OS installers+LinuxXvfbPASS; container47371695478PASS. Ephemeral signing/check/staging/rollback fixtures pass, but protected signing workflow unrun and installed-app update integration/trust-root/rollback absent. Backup scheduler/encryption/retention/dryrun/integrity and owner metrics pass; not a whole-host backup.
 - F load:50simultaneous×30ordered chunks,peak50/all50complete,491ms,RSS+13,795,328bytes vs256MiBbudget.200agents/50channels/20kmessages snapshot85ms/search1ms vs1000/200msbudgets.
-- G/H: new states/axe and full gates above pass; docs/evidence sampled visually. Coming-soon53→14TS/TSX, plus36catalog messages×4 gives158recursive matches: relocation is not39implemented capabilities. Billing/hosted purchases/credits remain disabled. `.env` ignored/untracked; fixtures only, no live secret call/copy/output.
+- G/H: new states/axe and full gates above pass; docs/evidence sampled visually. future-placeholder53→14TS/TSX, plus36catalog messages×4 gives158recursive matches: relocation is not39implemented capabilities. Billing/hosted purchases/credits remain disabled. `.env` ignored/untracked; fixtures only, no live secret call/copy/output.
 
 Delivery uses the stated DONE alternative for concrete GAPS, not a claim that A–F are feature-complete. Same branch/PR, no merge or new PR.

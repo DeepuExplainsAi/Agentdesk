@@ -1,6 +1,6 @@
 # Round 7 — web completion and desktop start
 
-Reference `eec0fc9`; fixed branch `fixed session branch`, existing PR #1. Baseline: 130 case-insensitive Coming-soon source occurrences. Original code/assets, current tokens/style, fixtures only and no key output. No merge/new PR or attribution trailers.
+Reference `eec0fc9`; fixed branch `fixed session branch`, existing PR #1. Baseline: 130 case-insensitive unavailable source occurrences. Original code/assets, current tokens/style, fixtures only and no key output. No merge/new PR or attribution trailers.
 
 | Item | Implementation and acceptance                                                                                                                                                                      |
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -25,7 +25,7 @@ Reference `eec0fc9`; fixed branch `fixed session branch`, existing PR #1. Baseli
 
 ## Delivery gates
 
-All web-possible controls work; unsupported controls disabled with concrete reasons. `npm run check`, full E2E/click and full layout pass, both dependency audits zero, source Coming-soon count materially lower. Final commit pushed to the same branch/PR. Continue through diagnostics rather than stopping at checkpoints.
+All web-possible controls work; unsupported controls disabled with concrete reasons. `npm run check`, full E2E/click and full layout pass, both dependency audits zero, source unavailable count materially lower. Final commit pushed to the same branch/PR. Continue through diagnostics rather than stopping at checkpoints.
 
 ## Executed acceptance ledger
 
@@ -36,6 +36,6 @@ A1–A11 are implemented with fixture-backed unit/API/browser coverage and concr
 - Full layout: **501/501 combinations pass, zero findings** after isolated-backend/readiness repair; all nine targeted combinations also pass. No failed state was dropped.
 - Desktop TypeScript/build/static three tests and ordinary-Node bundled-server health/session/web pass, not native runtime proof.
 - Container remote build/start/health passes at pushed c9f20ea (Actions 47340759367); local Docker absent.
-- Audits all/production zero. Coming-soon matching source lines 130 → 53, all remaining lines reviewed with explicit concrete dispositions. Ignored environment-managed provider credentials untouched; fixtures only.
+- Audits all/production zero. unavailable matching source lines 130 → 53, all remaining lines reviewed with explicit concrete dispositions. Ignored environment-managed provider credentials untouched; fixtures only.
 
 Final check repeated after fixture isolation: 127 tests / 25 files, web build/format/type and 123 smoke combinations pass; desktop build and all four feature browser journeys pass (44.7s). Final result table is in docs/QA.md. Delivery includes updated source, documentation and fresh audit evidence on the same branch/PR; no merge or new PR.

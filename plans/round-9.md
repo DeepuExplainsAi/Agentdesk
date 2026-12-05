@@ -2,7 +2,7 @@
 
 Reference `63112a9`; keep the fixed session branch and existing PR #1 open. Original implementation/assets, private ignored environment, token-only design values and owner-configured commit identity. No merge, new branch/PR or attribution trailers.
 
-Baseline: **158 recursive case-insensitive Coming-soon source matches**, including catalogs (14 TS/TSX lines plus36 catalog messages in four locales). Recount the identical source scope at delivery; relocation is not completion.
+Baseline: **158 recursive case-insensitive unavailable source matches**, including catalogs (14 TS/TSX lines plus36 catalog messages in four locales). Recount the identical source scope at delivery; relocation is not completion.
 
 | Work                         | Acceptance                                                                                                                                                                                                                                                                                                    |
 | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -23,3 +23,12 @@ Baseline: **158 recursive case-insensitive Coming-soon source matches**, includi
 | E final                      | Check/build/desktop; full E2E/crawl and three-size matrix0; new-surface axe; audits0; forbidden scan; docs/MECHANISM/MANUAL-CHECKS/THEMING/security/parity/progress and exact recursive counts; source/final-head desktop/container/extension CI green links; final same-branch push and PR update.           |
 
 Proceed through repairs and verification without checkpoint stops. Do not claim the private internals of another implementation are known: implement the requested observable contract, and label protocol/runtime/account uncertainty precisely. Fresh fixtures must exercise real state transitions and boundaries, not invented integration success.
+
+## Continuation — local completion without hosted CI
+
+- Implement opt-in context rotation at the configured history threshold: transactionally retain prior messages/deliveries in an owned thread, reset native context, preserve retry identity, never migrate an active/held/queued turn. Fixtures assert ownership, original IDs/content, reload, idempotent retry, threshold and in-flight refusal/defer behavior.
+- Implement opt-in long-task preview as an explicitly host-generated task/context checklist, not an invented model plan. Persist before execution; require revision-bound approval, invalidate after edits, retain on restart, allow cancellation, and never steer an unapproved task. Fixtures assert zero provider calls before approval and no stale/bypass approval.
+- Wire onboarding to all four existing catalogs and the same persistent language setter as settings. Browser fixture switches each language, checks translated content/document language, reload persistence and keyboard access at narrow/desktop widths.
+- Replace noncommercial future promises with precise present-tense capability/refusal messages; prune obsolete rotation/planning promises, retain commercial exceptions. Catalog-inclusive and recursive tracked-text audit must guard against reintroducing noncommercial future promises. Wording changes alone are not implemented device/account services.
+- Add exact PC commands and expected results in RELEASE-CHECK, separating fixture execution from actual native device/signing/account acceptance.
+- Freeze all runtime/test changes, commit/push on the fixed session branch, then serial complete check, desktop build, full browser suite including control crawl, all-state three-size layout/captures and both dependency audits. Fix real failures and repeat affected/full gates; no parallel heavy browser runs. Record exact source and evidence boundaries; update the existing PR without waiting for hosted CI.

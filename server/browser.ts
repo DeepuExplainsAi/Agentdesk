@@ -442,7 +442,7 @@ export class BrowserService {
         return this.browser;
       } catch {
         throw new PublicError(
-          'Chromium could not start. Install the optional browser runtime; native browser features are coming soon.',
+          'Chromium could not start. Install the optional browser runtime and retry.',
         );
       } finally {
         this.launching = undefined;

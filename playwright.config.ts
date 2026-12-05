@@ -17,7 +17,7 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   webServer: {
-    command: `AGENTDESK_ENV_FILE=none AGENTDESK_ALLOW_LOCAL_PROVIDERS=1 AGENTDESK_DEMO_DELAY_MS=120 PORT=3002 AGENTDESK_DATA_DIR=.agentdesk/e2e-${process.pid} npm run start`,
+    command: 'node --import tsx scripts/e2e-server.ts --production',
     url: 'http://127.0.0.1:3002/api/session',
     reuseExistingServer: false,
     timeout: 30000,

@@ -1,3 +1,11 @@
+# Continuation: local PC commands without hosted CI
+
+Run [RELEASE-CHECK.md](RELEASE-CHECK.md) for exact Windows PowerShell and macOS/Linux setup, strict serial tests, report completeness checks, enabled rotation/preview/language journeys, unsigned per-OS packaging, container health and installed extension steps. These steps do not require hosted CI to be available. Local fixture results do not certify real OS/device/account/signing acceptance; record each command actually run against the exact SHA.
+
+The three account-free controls are implemented and covered by fixture tests; their old disabled/manual-only status is superseded. Existing real account/native/device checklists below still apply to those distinct services, not to these controls.
+
+---
+
 # External and native acceptance checklist
 
 These are owner-executed checks, **untested against the real service** unless a dated result is recorded separately. Fixtures prove local boundaries, not account interoperability. Missing translations, missing workflow semantics or an unimplemented adapter mapping are implementation debt, not an account blocker. Round 9 aggregate acceptance is still pending; see PROGRESS.

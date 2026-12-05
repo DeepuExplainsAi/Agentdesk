@@ -48,7 +48,7 @@ test('click observer retains transient notices but not focus or pre-existing sta
   expect(await page.evaluate(() => (window as any).__clickEffects)).toEqual([]);
   await page.evaluate(async () => {
     const notice = document.querySelector('.toast')!;
-    notice.textContent = 'Coming soon';
+    notice.textContent = 'Action unavailable';
     await new Promise((resolve) => setTimeout(resolve, 20));
     notice.remove();
   });
