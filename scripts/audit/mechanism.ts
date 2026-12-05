@@ -75,7 +75,7 @@ export async function renderMechanismReport(
         ? 'Full registered crawl. '
         : 'PARTIAL targeted or interrupted crawl; final full registered coverage remains pending. ') +
       (coverage.states ? String(coverage.states) + ' registered states observed.\n\n' : '\n\n') +
-      `Observed outcomes: ${outcomes.filter((o) => !String(o.outcome).startsWith('disabled:')).length} enabled, ${outcomes.filter((o) => String(o.outcome).startsWith('disabled:')).length} disabled, ${outcomes.filter((o) => o.errors?.length).length} failures.\n\n` +
+      `Observed outcomes: ${outcomes.filter((o) => o.key !== 'state' && !String(o.outcome).startsWith('disabled:')).length} enabled, ${outcomes.filter((o) => String(o.outcome).startsWith('disabled:')).length} disabled, ${outcomes.filter((o) => o.errors?.length).length} failures; ${outcomes.filter((o) => o.key === 'state').length} unreachable states.\n\n` +
       'Generated from the real browser crawl against disposable authenticated servers. Rows/files are actual hash differences; values/credentials are never included. Ordered backend steps are content-free observations, not invented private implementation knowledge. UI diff includes accessible rendered state; native validation, chooser, download, notice and already-selected state are explicit outcomes. Read-only/selected controls need no database write. Any unexplained dead click fails the crawl.\n\n| Control | What it did inside | Test id |\n| --- | --- | --- |\n' +
       lines.join('\n') +
       '\n',
