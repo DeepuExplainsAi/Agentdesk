@@ -28,6 +28,17 @@ test('Round 6 command runner streams live plans, side questions stay out of hist
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(server.base);
     await page.locator('.agent-hit').first().click();
+    await page.getByRole('button', { name: 'Settings', exact: true }).click();
+    await page
+      .getByRole('navigation', { name: 'Settings sections' })
+      .getByRole('button', { name: 'General', exact: true })
+      .click();
+    const reportedSteps = page.getByRole('switch', { name: 'Show agent steps', exact: true });
+    await expect(reportedSteps).toHaveAttribute('aria-checked', 'false');
+    await reportedSteps.click();
+    await expect(reportedSteps).toHaveAttribute('aria-checked', 'true');
+    expect((await api('workspace.snapshot')).settings.showSteps).toBe(true);
+    await page.getByRole('button', { name: 'Close dialog', exact: true }).click();
     await page.getByPlaceholder('Message Depth agent…').fill('fixture UI task');
     await page.getByRole('button', { name: 'Send message', exact: true }).click();
     await expect(page.getByText('Started: fixture UI task', { exact: true })).toBeVisible();
