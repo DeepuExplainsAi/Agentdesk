@@ -1,0 +1,32 @@
+{
+  "checkedHead": "61e754fe725a62f5f2f97cf98844de1005c7cce5",
+  "command": "gh run list --branch <fixed session branch> --json databaseId,name,status,conclusion,headSha,url; gh run watch <explicit id> --exit-status; gh run view <explicit id> --json jobs",
+  "allPassed": true,
+  "runs": [
+    {
+      "kind": "desktop",
+      "id": 47524045756,
+      "conclusion": "success",
+      "watchExit": 0,
+      "url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47524045756",
+      "jobs": "artifacts/round10/hosted-desktop-61e754f.json"
+    },
+    {
+      "kind": "extension",
+      "id": 47524045772,
+      "conclusion": "success",
+      "watchExit": 0,
+      "url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47524045772",
+      "jobs": "artifacts/round10/hosted-extension-61e754f.json"
+    },
+    {
+      "kind": "container",
+      "id": 47524045742,
+      "conclusion": "success",
+      "watchExit": 0,
+      "url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47524045742",
+      "jobs": "artifacts/round10/hosted-container-61e754f.json"
+    }
+  ],
+  "note": "Actual jobs executed after initial billing block cleared; desktop documentation guard fixed without test changes. Exact final documentation delivery-head checks are recorded in existing PR1 after push to avoid an endless receipt-commit cycle. No hosted payment change made."
+}

@@ -1,5 +1,11 @@
 # Round 10 — web build complete; owner-only checks listed
 
+## Round 10 completion — hosted verification PASS
+
+Corrected source/docs head **61e754f** genuinely executed and passed all three workflows: **desktop47524045756** (Windows/macOS/Linux unsigned packages and Linux smoke), **extension47524045772** (full Chromium worker/panel plus package), **container47524045742** (build/start/health). Wait commands all exited0. Raw job/step results and links: `artifacts/round10/hosted-final-source.json` and corresponding job JSON. Earlier billing and plan-guard failures below are historical and resolved for these runs; no billing change was made. This is now real hosted evidence, not a local prerequisite excuse.
+
+**Web build complete; owner-only items remain listed in STATUS.** Original plan retained byte-for-byte in reference documentation, active names neutralized, unchanged naming test PASS; no files/history/original instructions deleted and no assertions weakened. No application/test/build/dependency changes. Therefore accepted191unit/43browser/178statecrawl/534layout0source results were not repeated, as plan item2 requires. Targeted naming and format checks pass. The final evidence/docs-only delivery-head workflows are checked after push and linked in PR1 without another receipt commit. Native clean-user installers/keyring/signing/real accounts/independent security/publication review and disabled product billing remain distinct owner-only acceptance, not implied by hosted package success.
+
 ## Round 10 hosted follow-up — newer than the initial handoff below
 
 Hosted execution resumed onbb3e123: **extension worker/panel/package PASS47523639565**, **container build/health PASS47523639515**. Local full-browser download is still blocked, but this is now real hosted extension evidence, not an inferred pass. Desktop47523639562 actually ran and failed only the documented plan-name guard; the prior payment annotation is no longer the final-head diagnosis.
