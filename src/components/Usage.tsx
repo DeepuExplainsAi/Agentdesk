@@ -163,7 +163,7 @@ export function Usage(props: { agentId?: string } = {}) {
         <div>
           <span>{breakdown() === 'Agent' ? tr('m11b39c93777e') : tr('m51686a90ea97')}</span>
           <span>{tr('m204a5eb2cd28')}</span>
-          <span>{tr('m22a970d2e5b1')}</span>
+          <span>{tr('r11Share')}</span>
           <span>{tr('ma039dfb9628b')}</span>
         </div>
         <For each={groups()}>

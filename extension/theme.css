@@ -3818,3 +3818,42 @@ html {
   height: 100dvh;
   overflow-y: auto;
 }
+
+/* Mail keeps three functional columns on wide displays and one scrollable column on phones. */
+[data-mail] .mail-rules > .form-stack {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.6fr) minmax(140px, 1fr) minmax(120px, 1fr) auto;
+  gap: var(--size-12px);
+  align-items: end;
+}
+[data-mail] .mail-rules > .form-stack > * {
+  min-width: 0;
+}
+[data-mail] .mail-workspace {
+  display: grid;
+  grid-template-columns: minmax(100px, 140px) minmax(180px, 280px) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--size-16px);
+  margin-top: var(--size-16px);
+}
+[data-mail] .mail-workspace > * {
+  min-width: 0;
+}
+[data-mail] .mail-folders {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+[data-mail] .mail-message-list .provider-list-row {
+  width: 100%;
+  text-align: left;
+}
+[data-mail] .mail-reader-pane article {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  [data-mail] .mail-rules > .form-stack,
+  [data-mail] .mail-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

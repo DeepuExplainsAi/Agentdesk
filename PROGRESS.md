@@ -26,6 +26,10 @@ Fresh sourcea0173cc:198units/43files PASS, web build PASS, desktop compilation P
 
 The frozen-source full48-test attempt completed **47PASS;1FAIL**: expanded165-case smoke hit its old480000ms test deadline near the end, with no findings in its completed console records. Its report file was not replaced, so the prior165/0 JSON is not claimed as this attempt's result. Details: `artifacts/round11/smoke-budget-failure.json`. The runtime, detectors, assertions, full182-state crawl, state registry and performance limits remain unchanged. Only the smoke harness budget becomes900000ms to fit the grown matrix. Re-run every non-crawl browser test and full546layout; retain the completed exact-runtime182-state crawl rather than repeat an unrelated hour-long unchanged mechanism sweep. Final results will explicitly distinguish this failed attempt from the subsequent accepted runs.
 
+### Screenshot-driven structural correction before final freeze
+
+The47-test non-crawl rerun passed with0retries and165smoke/0findings, but visual review caught two mismatches that geometry cannot detect: usage percentages retained a stale Completed heading, and desktop mail still stacked its folders/list/reader. Corrected localized Share and actual three-column wide mail (compact rule row), keeping a single phone column. Added explicit header/column-count browser assertions. Focused5/5PASS and targeted6layouts/0findings; fresh1440/1024/390 mail and1440usage captures were opened and inspected. The partly completed full layout was stopped, not labeled complete. Freeze this corrected source and repeat the entire unit/build/desktop/full48browser/full546layout pipeline; prior combined coverage is now historical only.
+
 ## Historical progress (superseded by current section above)
 
 # Round 10 — web build complete; owner-only checks listed

@@ -1,0 +1,21 @@
+{
+  "status": "CORRECTED_BEFORE_FINAL_FREEZE",
+  "observedMismatches": [
+    "Usage percentage values under stale Completed heading",
+    "Mail folders/list/reader vertically stacked on wide screens"
+  ],
+  "corrections": [
+    "Localized Share heading",
+    "Wide three-column mail with compact rule form; one narrow scrollable column"
+  ],
+  "targetedBrowserTestsPassed": 5,
+  "targetedLayoutCaptures": 6,
+  "targetedFindings": 0,
+  "actuallyOpenedCaptures": [
+    "1440x900-mail-tagged",
+    "1024x768-mail-tagged",
+    "390x844-mail-tagged",
+    "1440x900-usage-reported-shares"
+  ],
+  "note": "Subset evidence is not substituted for final full pipeline. Original reference assets were not copied into runtime."
+}
