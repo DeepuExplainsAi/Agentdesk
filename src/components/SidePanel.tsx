@@ -292,10 +292,10 @@ export default function SidePanel(props: {
               <div class="preview-group">
                 <div class="preview-row">
                   <span>
-                    <strong>{label}</strong>
-                    <small>{hint}</small>
+                    <strong>{displayLabel(label)}</strong>
+                    <small>{displayLabel(hint)}</small>
                   </span>
-                  <Toggle label={label} value={false} disabled onChange={() => {}} />
+                  <Toggle label={displayLabel(label)} value={false} disabled onChange={() => {}} />
                 </div>
               </div>
             )}
