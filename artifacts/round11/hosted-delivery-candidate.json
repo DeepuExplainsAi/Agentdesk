@@ -1,0 +1,40 @@
+{
+  "deliveryCandidate": "3f4ffeb2ec46e53ca0c5197c55779883d108cc51",
+  "runtimeSource": "dec14428b8940d8ef07b417853573554399b87b1",
+  "desktopRun": 47571584230,
+  "desktopResult": "failure",
+  "desktopJobs": {
+    "linux": "success",
+    "macos": "success",
+    "windows": "failure"
+  },
+  "failure": {
+    "test": "tests/round6-depth.test.ts",
+    "line": 226,
+    "waitHelperLine": 42,
+    "message": "condition timed out waiting for communication delivery completion",
+    "deadlineMs": 5000,
+    "classification": "Unresolved hosted attempt; transient runner delay suspected, not proven. No source/test/deadline changes."
+  },
+  "companion": {
+    "run": 47571584244,
+    "result": "success"
+  },
+  "container": {
+    "run": 47571584245,
+    "result": "success"
+  },
+  "failedJobRerun": {
+    "attempted": true,
+    "result": "HTTP 403 Resource not accessible by integration"
+  },
+  "logArchiveDownload": "Unavailable: redirect host returned EOF; failure verified from jobs/check annotations API.",
+  "annotations": [
+    {
+      "path": "tests/round6-depth.test.ts",
+      "line": 42,
+      "message": "Error: condition timed out\n \u276f until tests/round6-depth.test.ts:42:9\n \u276f tests/round6-depth.test.ts:226:3\n\n"
+    }
+  ],
+  "nextAction": "Preserve this failed delivery attempt in an evidence-only commit and let existing PR workflows run on that exact new head. Do not relabel this run successful or alter frozen source."
+}

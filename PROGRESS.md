@@ -16,6 +16,8 @@ Frozen runtime/test/build source **dec1442**. Final documentation/evidence commi
 
 The export failure, expanded-smoke deadline and screenshot-discovered mail/header mismatches were retained and resolved, not hidden or relabeled passes. Smoke budget grew from8to15minutes for165isolated cases without weakening assertions, detector, coverage, application performance limits or retries. After the final semantic/structural correction, the **entire48-test suite, complete crawl and full546layouts were rerun on dec1442**; no retained earlier-source heavy gate substitutes for this final acceptance. Earlier interrupted/failed/combined results below are historical only. Real accounts, clean-user devices, signing and independent security review remain unaccepted with exact GAPS procedures.
 
+Delivery candidate3f4ffeb hosted companion/container and Linux/macOS desktop jobs passed, but the Windows communication fixture exceeded its unchanged5second completion deadline. Exact annotations and API403rerun denial are preserved in `artifacts/round11/hosted-delivery-candidate.json`. This is a failed candidate, not a green run. An evidence-only revision triggers fresh existing PR workflows; final exact-head results belong in PR1. Frozen source, tests, thresholds and all complete local acceptance remain unchanged.
+
 ## Round 11 execution chronology and earlier history (superseded by the final table above)
 
 # Round 11 — local sweep, current acceptance
