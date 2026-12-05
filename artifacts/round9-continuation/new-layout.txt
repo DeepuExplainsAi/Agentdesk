@@ -1,0 +1,17 @@
+
+> agentdesk@0.1.0 layout:audit
+> tsx scripts/layout-audit.ts --only=^(task-preview-pending|context-rotated|context-archive|onboarding-language)$
+
+1440x900 onboarding-language: 0
+1440x900 context-rotated: 0
+1440x900 task-preview-pending: 0
+1440x900 context-archive: 0
+1024x768 onboarding-language: 0
+1024x768 task-preview-pending: 0
+1024x768 context-rotated: 0
+1024x768 context-archive: 0
+390x844 onboarding-language: 0
+390x844 task-preview-pending: 0
+390x844 context-rotated: 0
+390x844 context-archive: 0
+12 states/viewports; 0 findings. See artifacts/layout-audit-subset/results.json

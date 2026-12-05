@@ -1,0 +1,12 @@
+Frozen runtime/test/build source:3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0
+Aggregate completed serial acceptance exit:0
+Full browser:43passed (1.2h),0failure/skips/retries
+Full control crawl:178completed registered states;1047enabled;161disabled;0failures;0unreachable;54.9min
+Full layout:178states ×3sizes;534unique nonempty PNG captures;0findings
+Audits:all0/production0
+Live-registry report-validator commands in docs/RELEASE-CHECK.md both exited0.
+Additional final unit run:191tests/42files PASS33.76s exit0.
+Additional extension worker/panel command:exit1, missing installed full Chromium executable; NOT verified. See extension-prerequisite.txt.
+Runtime/test/build paths verified unchanged from frozen source. Only later authoring edit removes1unused TSV row; no shipped catalog changed.
+Six desktop/narrow onboarding/archive/preview images sampled; bounded preview stack intentionally scrolls. Not all images manually reviewed; no pixel-parity or real-service/native acceptance claim.
+No hosted CI wait; no hosted-final-head success claim; no merge or release publication.
