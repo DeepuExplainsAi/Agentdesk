@@ -1,6 +1,6 @@
 import { t as tr } from '../i18n';
 import { createSignal, Show } from 'solid-js';
-import { act, notify } from '../api';
+import { act, notify, command } from '../api';
 import Icon from './Icon';
 import { downloadJSON } from './Workflows';
 export default function WorkspaceData() {
@@ -42,8 +42,13 @@ export default function WorkspaceData() {
           <button
             class="subtle small"
             onClick={async () => {
-              const data = await act('workspace.backup');
-              if (data) downloadJSON('agentdesk-workspace.json', data);
+              // Read-only export must not wait behind unrelated live snapshot refreshes.
+              try {
+                const data = await command('workspace.backup');
+                downloadJSON('agentdesk-workspace.json', data);
+              } catch (error) {
+                notify(error instanceof Error ? error.message : String(error));
+              }
             }}
           >
             <Icon name="download" size="var(--size-12px)" />

@@ -331,3 +331,62 @@ test('reported usage shares are percentages of known cost, not completed counts,
     await context.close();
   }
 });
+
+test('workspace export downloads even while an unrelated live snapshot refresh is blocked', async ({
+  browser,
+}) => {
+  test.setTimeout(120000);
+  const host = await auditServer('round11-export-refresh');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  let release: (() => void) | undefined;
+  try {
+    const data = await fixtures(context.request, host.base, true);
+    const page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await page.goto(host.base);
+    await page.locator('.page-rail').waitFor();
+    await states.find((s) => s.id === 'local-transfer')!.open({ page, base: host.base, ...data });
+    let hold = false;
+    await page.route('**/api/command', async (route) => {
+      if (hold && route.request().postDataJSON()?.command === 'workspace.snapshot') {
+        await new Promise<void>((resolve) => {
+          release = resolve;
+        });
+      }
+      await route.continue();
+    });
+    for (const size of sizes) {
+      await page.setViewportSize(size);
+      hold = true;
+      const blocked = page.waitForRequest(
+        (r) => r.method() === 'POST' && r.postDataJSON()?.command === 'workspace.snapshot',
+      );
+      await data.api('agent.update', {
+        id: data.state.agents[0].id,
+        title: 'Export while refresh waits ' + size.width,
+      });
+      await blocked;
+      await expect.poll(() => Boolean(release)).toBe(true);
+      const download = page.waitForEvent('download', { timeout: 5000 });
+      await page.getByRole('button', { name: 'Export JSON', exact: true }).click();
+      const file = await download;
+      expect(file.suggestedFilename()).toBe('agentdesk-workspace.json');
+      const path = await file.path();
+      expect(JSON.parse(readFileSync(path!, 'utf8')).data.agents.length).toBeGreaterThan(0);
+      hold = false;
+      const finished = page.waitForResponse(
+        (r) =>
+          r.request().method() === 'POST' &&
+          r.request().postDataJSON()?.command === 'workspace.snapshot',
+      );
+      release!();
+      release = undefined;
+      await finished;
+      expect((await auditPage(page)).findings, String(size.width)).toEqual([]);
+    }
+  } finally {
+    release?.();
+    host.close();
+    await context.close();
+  }
+});
