@@ -1,6 +1,6 @@
 {
-  "snapshotHead": "a0173cc5bc0e5e5777efc2d23542d64707bb8ba2",
-  "scope": "Entire on-disk working tree including ignored dependencies/data/private env; excludes .git internal files and symlinks. Text grep skips binary/non-UTF8 files. Exact current private-environment values are additionally checked against ALL bytes. History scans every locally stored blob/commit/tag via batch-all-objects, including unreachable objects; each distinct object counted once, not once per commit. All local ref names counted separately. Remote-only history, screenshot OCR and unknown/encrypted credentials are not covered. Final Round11 runtime-source snapshot includes earlier reports and in-progress test artifacts; totals naturally change as evidence is generated. No matched values or email addresses are reported.",
+  "snapshotHead": "dec14428b8940d8ef07b417853573554399b87b1",
+  "scope": "Entire on-disk working tree including ignored dependencies/data/private env; excludes .git internal files and symlinks. Text grep skips binary/non-UTF8 files. Exact current private-environment values are additionally checked against ALL bytes. History scans every locally stored blob/commit/tag via batch-all-objects, including unreachable objects; each distinct object counted once, not once per commit. All local ref names counted separately. Remote-only history, screenshot OCR and unknown/encrypted credentials are not covered. Final Round11 source snapshot includes earlier reports and ongoing fixture artifacts; counts are snapshot-specific, not self-inclusive publication clearance. No matched values or email addresses are reported.",
   "queries": {
     "openbot": "openbot",
     "nightly": "nightly",
@@ -10,21 +10,21 @@
   },
   "workingTree": {
     "tracked": {
-      "files": 1311,
-      "textFiles": 378,
+      "files": 1315,
+      "textFiles": 382,
       "binaryOrNonUTF8Files": 933,
       "matchedLines": {
-        "openbot": 77,
-        "nightly": 56,
-        "emails": 61,
-        "keyWord": 1130,
+        "openbot": 79,
+        "nightly": 58,
+        "emails": 65,
+        "keyWord": 1009,
         "credentialShaped": 0
       },
       "occurrences": {
-        "openbot": 81,
-        "nightly": 59,
-        "emails": 61,
-        "keyWord": 1245,
+        "openbot": 83,
+        "nightly": 61,
+        "emails": 69,
+        "keyWord": 1126,
         "credentialShaped": 0
       },
       "actualPrivateValueFiles": 0,
@@ -52,9 +52,9 @@
       "credentialShapedFiles": 9
     },
     "ignoredWorkspaceData": {
-      "files": 62030,
-      "textFiles": 42571,
-      "binaryOrNonUTF8Files": 19459,
+      "files": 68032,
+      "textFiles": 46777,
+      "binaryOrNonUTF8Files": 21255,
       "matchedLines": {
         "openbot": 0,
         "nightly": 0,
@@ -73,21 +73,21 @@
       "credentialShapedFiles": 0
     },
     "otherUntracked": {
-      "files": 12778,
-      "textFiles": 6416,
-      "binaryOrNonUTF8Files": 6362,
+      "files": 10588,
+      "textFiles": 5187,
+      "binaryOrNonUTF8Files": 5401,
       "matchedLines": {
         "openbot": 0,
         "nightly": 0,
-        "emails": 5399,
-        "keyWord": 6763,
+        "emails": 4303,
+        "keyWord": 5623,
         "credentialShaped": 2
       },
       "occurrences": {
         "openbot": 0,
         "nightly": 0,
-        "emails": 5421,
-        "keyWord": 342402,
+        "emails": 4307,
+        "keyWord": 252314,
         "credentialShaped": 2
       },
       "actualPrivateValueFiles": 0,
@@ -1205,9 +1205,13 @@
     {
       "path": "docs/MECHANISM.md",
       "matches": {
+        "emails": {
+          "occurrences": 8,
+          "lines": 4
+        },
         "keyWord": {
-          "occurrences": 10,
-          "lines": 5
+          "occurrences": 14,
+          "lines": 7
         }
       }
     },
@@ -1340,12 +1344,12 @@
       "path": "docs/reference/round11-hygiene.json",
       "matches": {
         "openbot": {
-          "occurrences": 39,
-          "lines": 38
+          "occurrences": 41,
+          "lines": 40
         },
         "nightly": {
-          "occurrences": 30,
-          "lines": 29
+          "occurrences": 32,
+          "lines": 31
         },
         "keyWord": {
           "occurrences": 2,
@@ -1384,8 +1388,8 @@
       "path": "artifacts/click-audit/results.json",
       "matches": {
         "keyWord": {
-          "occurrences": 583,
-          "lines": 578
+          "occurrences": 460,
+          "lines": 455
         }
       }
     },
@@ -1533,41 +1537,41 @@
   "privateValuesCompared": 0,
   "history": {
     "blob": {
-      "files": 5076,
-      "textFiles": 1708,
+      "files": 5101,
+      "textFiles": 1733,
       "binaryOrNonUTF8Files": 3368,
       "matchedLines": {
-        "openbot": 84,
-        "nightly": 57,
-        "emails": 340,
-        "keyWord": 12420,
+        "openbot": 124,
+        "nightly": 88,
+        "emails": 360,
+        "keyWord": 13757,
         "credentialShaped": 0
       },
       "occurrences": {
-        "openbot": 88,
-        "nightly": 60,
-        "emails": 349,
-        "keyWord": 13548,
+        "openbot": 129,
+        "nightly": 92,
+        "emails": 373,
+        "keyWord": 14930,
         "credentialShaped": 0
       },
       "actualPrivateValueFiles": 0,
       "credentialShapedFiles": 0
     },
     "commit": {
-      "files": 135,
-      "textFiles": 135,
+      "files": 138,
+      "textFiles": 138,
       "binaryOrNonUTF8Files": 0,
       "matchedLines": {
         "openbot": 0,
         "nightly": 0,
-        "emails": 311,
+        "emails": 317,
         "keyWord": 1,
         "credentialShaped": 0
       },
       "occurrences": {
         "openbot": 0,
         "nightly": 0,
-        "emails": 311,
+        "emails": 317,
         "keyWord": 1,
         "credentialShaped": 0
       },
@@ -2068,6 +2072,17 @@
         "keyWord": {
           "occurrences": 6,
           "lines": 4
+        }
+      }
+    },
+    {
+      "object": "0b6d8a4196b2eb1219f9241a30851a2e0c38fe94",
+      "type": "blob",
+      "path": "PROGRESS.md",
+      "matches": {
+        "keyWord": {
+          "occurrences": 20,
+          "lines": 13
         }
       }
     },
@@ -3023,6 +3038,17 @@
       }
     },
     {
+      "object": "224a01d1cf1b5b64e6757e24cadcf9c899a17a08",
+      "type": "blob",
+      "path": "scripts/locale-translations.tsv",
+      "matches": {
+        "keyWord": {
+          "occurrences": 21,
+          "lines": 20
+        }
+      }
+    },
+    {
       "object": "2276e49559dc04a47897c3c6fcd85866da5a9450",
       "type": "blob",
       "path": null,
@@ -3413,6 +3439,17 @@
         "emails": {
           "occurrences": 3,
           "lines": 3
+        }
+      }
+    },
+    {
+      "object": "2ce4ed3a53d7edcda55b18e4be21a00711f7d2ec",
+      "type": "blob",
+      "path": "DECISIONS.md",
+      "matches": {
+        "keyWord": {
+          "occurrences": 6,
+          "lines": 4
         }
       }
     },
@@ -5153,6 +5190,17 @@
       }
     },
     {
+      "object": "5180897927155dd53bdb3d7a59293077d4d75616",
+      "type": "blob",
+      "path": "src/locales/hi.json",
+      "matches": {
+        "emails": {
+          "occurrences": 1,
+          "lines": 1
+        }
+      }
+    },
+    {
       "object": "51995bcea85870576a84584b284b73e3ba21ec32",
       "type": "blob",
       "path": "src/components/Conversation.tsx",
@@ -5392,6 +5440,17 @@
         "keyWord": {
           "occurrences": 5,
           "lines": 5
+        }
+      }
+    },
+    {
+      "object": "56860cd5c20bb785f815adb964891357e654bd59",
+      "type": "blob",
+      "path": "tests/e2e/round11-sweep.spec.ts",
+      "matches": {
+        "keyWord": {
+          "occurrences": 8,
+          "lines": 4
         }
       }
     },
@@ -6903,6 +6962,17 @@
       }
     },
     {
+      "object": "76f446e422605db10d0e9c5a33988920be90cdc9",
+      "type": "blob",
+      "path": "DECISIONS.md",
+      "matches": {
+        "keyWord": {
+          "occurrences": 6,
+          "lines": 4
+        }
+      }
+    },
+    {
       "object": "7710e08952aba665c3b7802938aec0d7fc7d283b",
       "type": "blob",
       "path": "src/locales/de.json",
@@ -7105,6 +7175,17 @@
         "keyWord": {
           "occurrences": 20,
           "lines": 18
+        }
+      }
+    },
+    {
+      "object": "7b43f6f5757d786a8f66547b5e50fb9ed733995f",
+      "type": "commit",
+      "path": null,
+      "matches": {
+        "emails": {
+          "occurrences": 2,
+          "lines": 2
         }
       }
     },
@@ -7395,6 +7476,17 @@
         "keyWord": {
           "occurrences": 6,
           "lines": 6
+        }
+      }
+    },
+    {
+      "object": "810314e47b35a86a4db95cd791dcd927131eb9de",
+      "type": "blob",
+      "path": "PROGRESS.md",
+      "matches": {
+        "keyWord": {
+          "occurrences": 20,
+          "lines": 13
         }
       }
     },
@@ -8024,6 +8116,21 @@
       }
     },
     {
+      "object": "8d91516dda7e4822b9b6e31482ffcbcbb248709b",
+      "type": "blob",
+      "path": "docs/MECHANISM.md",
+      "matches": {
+        "emails": {
+          "occurrences": 8,
+          "lines": 4
+        },
+        "keyWord": {
+          "occurrences": 14,
+          "lines": 7
+        }
+      }
+    },
+    {
       "object": "8deae840b7d6c5a543d8985e4dc16419dc465e12",
       "type": "blob",
       "path": "DECISIONS.md",
@@ -8469,6 +8576,17 @@
         "keyWord": {
           "occurrences": 4,
           "lines": 4
+        }
+      }
+    },
+    {
+      "object": "979b2762c1962380e4e4f5b651007a57e76ca4ad",
+      "type": "commit",
+      "path": null,
+      "matches": {
+        "emails": {
+          "occurrences": 2,
+          "lines": 2
         }
       }
     },
@@ -9069,6 +9187,17 @@
       }
     },
     {
+      "object": "a40aee4f8c3a98ecc2561dc34d7daf71ffa7316a",
+      "type": "blob",
+      "path": "src/components/Usage.tsx",
+      "matches": {
+        "keyWord": {
+          "occurrences": 3,
+          "lines": 3
+        }
+      }
+    },
+    {
       "object": "a4331a0d0550b498be29c8738345b7089d3f4a0e",
       "type": "blob",
       "path": "tests/security-review.test.ts",
@@ -9408,6 +9537,25 @@
       "path": null,
       "matches": {
         "emails": {
+          "occurrences": 2,
+          "lines": 2
+        }
+      }
+    },
+    {
+      "object": "aca36da15af03baff9797acca73d746864debc25",
+      "type": "blob",
+      "path": "docs/reference/round11-hygiene.json",
+      "matches": {
+        "openbot": {
+          "occurrences": 41,
+          "lines": 40
+        },
+        "nightly": {
+          "occurrences": 32,
+          "lines": 31
+        },
+        "keyWord": {
           "occurrences": 2,
           "lines": 2
         }
@@ -10011,6 +10159,21 @@
       }
     },
     {
+      "object": "ba3009ac79c128a6dd3fa92285b43610e22e43ca",
+      "type": "blob",
+      "path": "artifacts/click-audit/results.json",
+      "matches": {
+        "emails": {
+          "occurrences": 12,
+          "lines": 12
+        },
+        "keyWord": {
+          "occurrences": 1241,
+          "lines": 1234
+        }
+      }
+    },
+    {
       "object": "ba34ee7c9037fc8b1dab6cce10861f9b91430494",
       "type": "blob",
       "path": "PROGRESS.md",
@@ -10104,6 +10267,17 @@
     },
     {
       "object": "bc0171d57ed00f84d3bdaa6fa7a687b3b45c940e",
+      "type": "blob",
+      "path": "src/locales/es.json",
+      "matches": {
+        "emails": {
+          "occurrences": 1,
+          "lines": 1
+        }
+      }
+    },
+    {
+      "object": "bc743e6fe68432029d712bdbefda1725f821f3ae",
       "type": "blob",
       "path": "src/locales/es.json",
       "matches": {
@@ -10330,6 +10504,17 @@
         "keyWord": {
           "occurrences": 12,
           "lines": 9
+        }
+      }
+    },
+    {
+      "object": "c0e38d91f2ad79e8f73dfee27f15f179b732f21c",
+      "type": "blob",
+      "path": "src/locales/de.json",
+      "matches": {
+        "emails": {
+          "occurrences": 1,
+          "lines": 1
         }
       }
     },
@@ -10646,6 +10831,17 @@
         "keyWord": {
           "occurrences": 1,
           "lines": 1
+        }
+      }
+    },
+    {
+      "object": "c7c8aefee524837fdeb0c4b3c07d33ac79b91dd8",
+      "type": "blob",
+      "path": "PROGRESS.md",
+      "matches": {
+        "keyWord": {
+          "occurrences": 20,
+          "lines": 13
         }
       }
     },
@@ -11755,6 +11951,17 @@
         "keyWord": {
           "occurrences": 4,
           "lines": 3
+        }
+      }
+    },
+    {
+      "object": "dec14428b8940d8ef07b417853573554399b87b1",
+      "type": "commit",
+      "path": null,
+      "matches": {
+        "emails": {
+          "occurrences": 2,
+          "lines": 2
         }
       }
     },
@@ -13115,6 +13322,21 @@
         "keyWord": {
           "occurrences": 12,
           "lines": 7
+        }
+      }
+    },
+    {
+      "object": "fd22e1229047b9f77ca1bee371f05456b123fe0c",
+      "type": "blob",
+      "path": "src/locales/en.json",
+      "matches": {
+        "emails": {
+          "occurrences": 1,
+          "lines": 1
+        },
+        "keyWord": {
+          "occurrences": 21,
+          "lines": 20
         }
       }
     },
