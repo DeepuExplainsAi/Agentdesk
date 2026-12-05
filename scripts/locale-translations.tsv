@@ -623,7 +623,6 @@ Choose how the sidebar sorts chats on this device.	इस डिवाइस प
 Manual	मैनुअल	Manual	Manuell
 Recent activity	हाल की गतिविधि	Actividad reciente	Letzte Aktivität
 Show agent steps	एजेंट के चरण दिखाएँ	Mostrar pasos del agente	Agentenschritte anzeigen
-Coming soon · Requires provider tool-event support.	जल्द उपलब्ध · प्रदाता के टूल-इवेंट समर्थन की आवश्यकता है।	Próximamente · Requiere eventos de herramientas del proveedor.	Demnächst · Benötigt Werkzeugereignisse des Anbieters.
 Open external links in	बाहरी लिंक यहाँ खोलें	Abrir enlaces externos en	Externe Links öffnen in
 Chat links use your browser. OS default-link routing is not configured.	चैट लिंक आपके ब्राउज़र में खुलते हैं। सिस्टम का डिफ़ॉल्ट लिंक रूटिंग कॉन्फ़िगर नहीं है।	Los enlaces del chat usan tu navegador. No se ha configurado el enrutamiento de enlaces del sistema.	Chatlinks verwenden den Browser. Die systemweite Standard-Linkzuordnung ist nicht konfiguriert.
 Unavailable: no reviewed native service, artifact or style catalog is configured	अनुपलब्ध: कोई समीक्षित मूल सेवा, आर्टिफ़ैक्ट या शैली कैटलॉग कॉन्फ़िगर नहीं है	No disponible: no hay servicio nativo, artefacto ni catálogo de estilos revisado configurado	Nicht verfügbar: Kein geprüfter nativer Dienst, Artefakt- oder Stilkatalog konfiguriert

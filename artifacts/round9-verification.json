@@ -1,69 +1,106 @@
 {
   "reference": "63112a9",
-  "status": "NOT DONE: hosted CI account prerequisite; remaining disabled preview boundaries recorded in GAPS",
-  "sourceRevision": "4a01906732b6eafb35318cf2b0420c636657507b",
-  "browserAndCaptureRevision": "d1e4cf70686036566084ccd16c2668170cd8705c",
-  "sourceDeltaAfterBrowserAcceptance": ["server/host-volume.ts", "tests/host-volume.test.ts"],
-  "sourceDeltaNote": "Host-only offline archive portability refusal regression; no HTTP/UI/crawler change. Full browser and capture gates were not rerun after this isolated utility change. Complete check and desktop build were rerun successfully.",
+  "status": "Local continuation implemented and accepted without waiting for hosted CI; native, real-service, independent and hosted-final-head acceptance are not established.",
+  "sourceRevision": "3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0",
+  "browserAndCaptureRevision": "3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0",
+  "implementationRevision": "7b25734e0954c8cfdcfc4b181574c05205a166c5",
+  "sourceDeltaAfterBrowserAcceptance": [],
+  "sourceDeltaNote": "All runtime/test/build inputs are identical to frozen source, including host-volume. Later edits are docs/generated evidence and removal of one unused translation-authoring TSV row; no shipped catalog changed. Full units and final format validation repeated. Equality command excludes only that authoring row from scripts; no earlier-SHA browser substitution.",
+  "nonRuntimeAuthoringDelta": [
+    "scripts/locale-translations.tsv: remove one unused noncommercial legacy translation row"
+  ],
+  "executionEnvironment": {
+    "node": "v22.22.3",
+    "npm": "10.9.8",
+    "platform": "linux",
+    "architecture": "x64",
+    "serial": true,
+    "aggregateExitCode": 0,
+    "aggregateStages": [
+      "build",
+      "focused browser and all-new-state axe",
+      "new-state layouts",
+      "complete check",
+      "desktop build",
+      "full browser",
+      "full layout",
+      "all-dependency audit",
+      "production audit"
+    ]
+  },
   "check": {
     "passed": true,
-    "tests": 184,
-    "testFiles": 40,
+    "tests": 191,
+    "testFiles": 42,
     "formatTypeWebBuild": true,
     "desktopBuild": true,
-    "smokeCombinations": 147,
+    "smokeCombinations": 153,
     "smokeFindings": 0,
     "exitCode": 0
   },
   "focusedBrowser": {
-    "passed": 21,
-    "minutes": 5.1,
-    "retries": 0
+    "passed": 7,
+    "reportedDuration": "4.0m",
+    "retries": 0,
+    "newSurfaceAxeWidths": [1440, 1024, 390],
+    "simultaneousPendingPreviews": 2
+  },
+  "focusedLayout": {
+    "screens": 12,
+    "findings": 0,
+    "states": ["onboarding-language", "task-preview-pending", "context-rotated", "context-archive"]
   },
   "e2e": {
-    "passed": 40,
-    "minutes": 66,
-    "reportedDuration": "1.1h",
+    "passed": 43,
+    "reportedDuration": "1.2h",
     "skipped": 0,
     "retried": 0,
     "failed": 0,
     "exitCode": 0
   },
   "click": {
-    "states": 175,
-    "distinctControls": 1021,
-    "disabledControls": 166,
+    "states": 178,
+    "distinctControls": 1047,
+    "disabledControls": 161,
     "failures": 0,
     "unreachable": 0,
-    "minutes": 51.6,
+    "minutes": 54.9,
+    "distinctOutcomeScreenIds": 153,
+    "coverageNote": "Controls globally deduplicate. Outcome screen cardinality is not visited-state coverage. Fresh unfiltered successful full test and generated completed scope/matching raw totals are required; planned states metadata alone is insufficient.",
     "report": "artifacts/click-audit/results.json",
     "generatedMechanism": "docs/MECHANISM.md"
   },
   "layout": {
-    "screens": 525,
+    "screens": 534,
     "findings": 0,
-    "registryStates": 175,
-    "uniqueCombinations": 525,
+    "registryStates": 178,
+    "uniqueCombinations": 534,
     "allCapturesPresent": true,
+    "allCapturesNonemptyPNG": true,
     "viewports": ["1440x900", "1024x768", "390x844"],
     "report": "artifacts/layout-audit/results.json",
+    "captureHashes": "artifacts/round9-continuation/captures.json",
     "sampledCaptures": [
-      "1440x900-appearance-controls.png",
-      "1024x768-team-agent-permissions.png",
-      "390x844-browser-secure-input.png"
+      "1440x900-task-preview-pending.png",
+      "1440x900-context-archive.png",
+      "1440x900-onboarding-language.png",
+      "390x844-task-preview-pending.png",
+      "390x844-context-archive.png",
+      "390x844-onboarding-language.png"
     ],
+    "sampleReviewNote": "Sampled text wraps, archive content and onboarding options render. The preview area intentionally scrolls, so lower checklist/approval content is not initially visible at narrow width; keyboard/scroll/approval browser fixtures pass.",
     "allImagesManuallyReviewed": false
   },
   "localization": {
     "locales": ["en", "hi", "es", "de"],
-    "keysEach": 1925,
+    "keysEach": 1936,
     "authoredDisplayLabels": 435,
-    "mappedEntriesEachTranslatedLocale": 1885,
+    "mappedEntriesEachTranslatedLocale": 1896,
     "expandedJourneyWidths": [390, 1280],
     "expandedJourneyPassed": true
   },
   "performance": {
-    "snapshotMs": 59,
+    "snapshotMs": 61,
     "snapshotBudgetMs": 1000,
     "searchMs": 1,
     "searchBudgetMs": 200,
@@ -74,9 +111,10 @@
     "chunksEach": 30,
     "peak": 50,
     "completed": 50,
-    "milliseconds": 498,
-    "rssGrowthBytes": 14147584,
-    "rssBudgetBytes": 268435456
+    "milliseconds": 426,
+    "rssGrowthBytes": 12345344,
+    "rssBudgetBytes": 268435456,
+    "measuredIn": "complete check on frozen source; see check.txt"
   },
   "audit": {
     "allVulnerabilities": 0,
@@ -84,31 +122,33 @@
     "allReport": "artifacts/round9-audit-all.json",
     "productionReport": "artifacts/round9-audit-production.json"
   },
-  "hygiene": {
-    "filesScanned": 1250,
-    "textFilesScanned": 326,
-    "actualPrivateEnvironmentValuesMatched": 0,
-    "privateKeyMarkers": 0,
-    "forbiddenNameFiles": 0,
-    "envIgnored": true,
-    "envTracked": false,
-    "newCommitAttributionTrailers": 0,
-    "prNameRuleMatches": 0,
-    "note": "Pre-delivery scan of tracked/unignored deliverable files; no secret values or private env names recorded. Rechecked after staging; owner configured identity preserved."
-  },
   "hostedCI": {
-    "sourceRevision": "4a01906732b6eafb35318cf2b0420c636657507b",
-    "passed": false,
-    "jobsStarted": false,
-    "reason": "The job was not started because recent account payments have failed or your spending limit needs to be increased.",
-    "desktop": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390222",
-    "container": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390209",
-    "extension": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390193",
-    "ownerAction": "Resolve hosted account condition and rerun all three workflows on final pushed SHA; no billing changes made here.",
-    "latestObservedEvidenceRevision": "c49b082e3f483912524fa50ffaef06b778878423",
-    "evidenceDesktop": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509163956",
-    "evidenceContainer": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509163983",
-    "evidenceExtension": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509164039"
+    "awaited": false,
+    "finalHeadPassed": false,
+    "finalHeadExecutedClaimed": false,
+    "note": "User explicitly directed local continuation without waiting. Previous pre-job account annotation is historical, not a fresh current-head observation. No account billing changed.",
+    "historicalAccountCondition": {
+      "sourceRevision": "4a01906732b6eafb35318cf2b0420c636657507b",
+      "passed": false,
+      "jobsStarted": false,
+      "reason": "The job was not started because recent account payments have failed or your spending limit needs to be increased.",
+      "desktop": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390222",
+      "container": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390209",
+      "extension": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390193",
+      "ownerAction": "Resolve hosted account condition and rerun all three workflows on final pushed SHA; no billing changes made here.",
+      "latestObservedEvidenceRevision": "c49b082e3f483912524fa50ffaef06b778878423",
+      "evidenceDesktop": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509163956",
+      "evidenceContainer": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509163983",
+      "evidenceExtension": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509164039"
+    }
+  },
+  "additionalExtensionCommand": {
+    "command": "node --import tsx scripts/extension-smoke.ts",
+    "exitCode": 1,
+    "workerAndPanelVerified": false,
+    "reason": "Required installed full Chromium executable is absent. Separate audit browser used by full gates does not fulfill that prerequisite.",
+    "log": "artifacts/round9-continuation/extension-prerequisite.txt",
+    "ownerCommands": "docs/RELEASE-CHECK.md"
   },
   "diagnostics": "artifacts/round9-placeholder-counts.json",
   "notRun": [
@@ -116,17 +156,146 @@
     "Clean-user native OS installation/device/keyring recovery",
     "Production signing/notarization and signed update distribution",
     "Independent penetration review",
-    "Final-head hosted CI job execution"
+    "Final-head hosted CI job execution",
+    "Local full-browser extension worker/panel (launch prerequisite missing)",
+    "Local Docker daemon/container execution"
   ],
+  "historicalBoundary": "Previous full source d1e4cf7 and host-only4a01906 are superseded for browser/captures by the complete3dcc186 run. Native/real-service results were not inferred from fixtures.",
+  "finalEvidenceUnits": {
+    "passed": 191,
+    "testFiles": 42,
+    "reportedDuration": "33.76s",
+    "exitCode": 0,
+    "log": "artifacts/round9-continuation/final-unit.txt"
+  },
   "placeholderCounts": {
-    "baselineRevision": "a8c62c2",
-    "measuredEvidenceRevision": "c49b082",
+    "round9BaselineRevision": "a8c62c2",
+    "continuationBaselineRevision": "73313cb",
+    "measuredTree": "final delivery working tree; runtime/test/build3dcc186",
     "sourceBeforeLines": 158,
-    "sourceAfterLines": 53,
+    "sourceAtContinuationLines": 53,
+    "sourceAfterLines": 18,
     "allTrackedBeforeLines": 396,
-    "allTrackedAfterLines": 418,
     "allTrackedBeforeOccurrences": 397,
-    "allTrackedAfterOccurrences": 446,
-    "note": "Case-insensitive literal English diagnostic includes all catalogs and generated/historical tracked text; excludes immutable reference inputs and binary content. Complete generated mechanisms/reports increased full-scope totals. Translation or report churn is not feature completion."
-  }
+    "allTrackedAtContinuationLines": 418,
+    "allTrackedAtContinuationOccurrences": 446,
+    "allTrackedAfterLines": 135,
+    "allTrackedAfterOccurrences": 150,
+    "note": "Recursive case-insensitive literal English diagnostic; includes every shipped catalog, authoring TSV, generated/historical evidence, newly delivered logs and all tracked/unignored deliverable text. Excludes reference inputs and binary content. Current and baseline scopes match. Lexical count changes do not prove service or implementation completion."
+  },
+  "hygiene": {
+    "filesScanned": 1278,
+    "textFilesScanned": 345,
+    "actualPrivateEnvironmentValuesMatched": 0,
+    "privateKeyMarkers": 0,
+    "forbiddenNameFiles": 0,
+    "envIgnored": true,
+    "envTracked": false,
+    "newCommitTrailers": 0,
+    "ownerIdentityConfigured": true,
+    "note": "All tracked/unignored deliverable files including binary captures scanned for actual private environment values; no values/names recorded. Name exclusions limited to reference inputs and regression dictionary. Rechecked after staging."
+  },
+  "finalFormat": {
+    "passed": true,
+    "exitCode": 0,
+    "log": "artifacts/round9-continuation/final-format.txt"
+  },
+  "artifactIntegrity": [
+    {
+      "path": "artifacts/click-audit/results.json",
+      "bytes": 871057,
+      "sha256": "c95709dd901e458950117ca770c0b233b3dcf6fc20fb26d5418239cc5da30ae4"
+    },
+    {
+      "path": "docs/MECHANISM.md",
+      "bytes": 7534308,
+      "sha256": "192e122c56ab77c2bae1cb10d6514a076d0c49ab10f01dc658badafa92dfea5e"
+    },
+    {
+      "path": "artifacts/layout-audit/results.json",
+      "bytes": 108663,
+      "sha256": "df2ee95358ad672966ad5281701d28bc0fc15e553396a220a1b7a36f5e80d8c6"
+    },
+    {
+      "path": "artifacts/layout-audit-fast/results.json",
+      "bytes": 22977,
+      "sha256": "363d6458f2e6acb7e35a2c7531c845d3c6f2f268f2406e34192cfb4c8c31211c"
+    },
+    {
+      "path": "artifacts/round9-audit-all.json",
+      "bytes": 365,
+      "sha256": "f226b07b719cde31e1ae4d305a3d7be2141aa26cf0914a2d209e684e2ee4c6a8"
+    },
+    {
+      "path": "artifacts/round9-audit-production.json",
+      "bytes": 365,
+      "sha256": "f226b07b719cde31e1ae4d305a3d7be2141aa26cf0914a2d209e684e2ee4c6a8"
+    },
+    {
+      "path": "artifacts/round9-placeholder-counts.json",
+      "bytes": 4970,
+      "sha256": "d0ba75a4f36819b1ce985a56e64f3db0c6652fb7bcd0a93c90d4ed3c2ce5b0b1"
+    },
+    {
+      "path": "artifacts/round9-continuation/build.txt",
+      "bytes": 2938,
+      "sha256": "c659c092d2d66bf8c2628eb1fc7db6c086859eb133bd0b461cb6f1343141e0ed"
+    },
+    {
+      "path": "artifacts/round9-continuation/captures.json",
+      "bytes": 121720,
+      "sha256": "257aae33f42385db499673c5c3e1164efd4dd3c6c28da2d947f3af32c29f570f"
+    },
+    {
+      "path": "artifacts/round9-continuation/check.txt",
+      "bytes": 18871,
+      "sha256": "0e761367678a13838133ce007ce7102c063203528a27b027022557429e22e0bf"
+    },
+    {
+      "path": "artifacts/round9-continuation/desktop.txt",
+      "bytes": 95,
+      "sha256": "6878d6fe3ca385591a6a5108b940fb7584dd78e932a99b84e728a1e5260061ae"
+    },
+    {
+      "path": "artifacts/round9-continuation/e2e.txt",
+      "bytes": 71660,
+      "sha256": "8f3f0fb072cddc3434f5e2b8af254477c09ff810e80c8eb7139417cb509b1859"
+    },
+    {
+      "path": "artifacts/round9-continuation/extension-prerequisite.txt",
+      "bytes": 1257,
+      "sha256": "7b16c0c8b608a602353d315fdf7730e8338eae1d5e0b504876b54c1568aa2845"
+    },
+    {
+      "path": "artifacts/round9-continuation/final-format.txt",
+      "bytes": 186,
+      "sha256": "16c390206e64b14e97181f176739caf45d9414e07611639dfaa03ad8ec7d7658"
+    },
+    {
+      "path": "artifacts/round9-continuation/final-reports.txt",
+      "bytes": 1080,
+      "sha256": "cecfbd7834bd79df4844ffb3e9f6dacf7b3abd183bd853ce371d8b21e65155c0"
+    },
+    {
+      "path": "artifacts/round9-continuation/final-unit.txt",
+      "bytes": 11009,
+      "sha256": "53180981023e9d3eeff824235fc5d6ba410a380ab62ef41c51c0c1d6da450483"
+    },
+    {
+      "path": "artifacts/round9-continuation/focused.txt",
+      "bytes": 1484,
+      "sha256": "52afcb3351b89dfe6fcce74b8091d85d6ad3a5da8b74520d6d0eeea8f589c757"
+    },
+    {
+      "path": "artifacts/round9-continuation/layout.txt",
+      "bytes": 15748,
+      "sha256": "d131793717f933e84bcce8e8ed659862d7e817b1879307d354b45b3121b91d29"
+    },
+    {
+      "path": "artifacts/round9-continuation/new-layout.txt",
+      "bytes": 586,
+      "sha256": "136d29dfb9fcb1f43f4ffcd5cfbad36b62ecde6d620e50e1797e34f23de604d9"
+    }
+  ],
+  "logFormatNote": "Completed command stdout/stderr retained as text with ANSI escapes and trailing whitespace removed only; failed optional extension prerequisite is separate and explicitly retained."
 }

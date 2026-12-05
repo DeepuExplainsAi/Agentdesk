@@ -74,11 +74,11 @@ An already dirty checkout is not automatically a failure, but record its diff an
 These platform-independent commands must print successful, complete results, not merely exit after finding a file:
 
 ```sh
-node -e "const fs=require('fs');const r=JSON.parse(fs.readFileSync('artifacts/layout-audit/results.json'));const names=new Set(r.records.map(x=>x.screenshot));const ok=r.mode==='full'&&r.findings===0&&r.screens===r.registryStates*3&&r.records.length===r.screens&&names.size===r.screens&&r.records.every(x=>x.findings.length===0&&x.screenshot&&fs.existsSync('artifacts/layout-audit/'+x.screenshot));console.log({states:r.registryStates,captures:r.screens,findings:r.findings,complete:ok});if(!ok)process.exit(1)"
-node -e "const fs=require('fs');const r=JSON.parse(fs.readFileSync('artifacts/click-audit/results.json'));const unreachable=r.outcomes.filter(x=>x.outcome==='unreachable-state').length;console.log({states:r.states,enabled:r.distinctControls,disabled:r.disabledControls,failures:r.failures,unreachable});if(r.failures!==0||unreachable!==0||r.states<178)process.exit(1)"
+node --import tsx --input-type=module -e "import fs from 'node:fs';import {states} from './scripts/audit/catalog.ts';const r=JSON.parse(fs.readFileSync('artifacts/layout-audit/results.json'));const names=new Set(r.records.map(x=>x.screenshot));const ok=r.mode==='full'&&r.findings===0&&r.registryStates===states.length&&r.screens===states.length*3&&r.records.length===r.screens&&names.size===r.screens&&r.records.every(x=>x.findings.length===0&&x.screenshot&&fs.existsSync('artifacts/layout-audit/'+x.screenshot)&&fs.statSync('artifacts/layout-audit/'+x.screenshot).size>0);console.log({states:r.registryStates,captures:r.screens,findings:r.findings,complete:ok});if(ok===false)process.exit(1)"
+node --import tsx --input-type=module -e "import fs from 'node:fs';import {states} from './scripts/audit/catalog.ts';const r=JSON.parse(fs.readFileSync('artifacts/click-audit/results.json'));const known=new Set(states.map(x=>x.id));const unreachable=r.outcomes.filter(x=>x.outcome==='unreachable-state').length;const mechanism=fs.readFileSync('docs/MECHANISM.md','utf8');const scope='Full registered crawl. '+states.length+' registered states observed.';const totals='Observed outcomes: '+r.distinctControls+' enabled, '+r.disabledControls+' disabled, 0 failures; 0 unreachable states.';const complete=r.states===states.length&&r.outcomes.every(x=>known.has(x.screen))&&mechanism.includes(scope)&&mechanism.includes(totals);console.log({states:r.states,enabled:r.distinctControls,disabled:r.disabledControls,failures:r.failures,unreachable,complete});if(r.failures!==0||unreachable!==0||complete===false)process.exit(1)"
 ```
 
-In PowerShell, wrap each `node` command above with `Invoke-Checked { ... }`. The control registry currently requires at least **178 states** after the three continuation states were added; if the registry grows, require its new total, never lower this floor to hide an unreachable state. Inspect `docs/MECHANISM.md`: every enabled action needs its observed effect/test ID and disabled controls need a concrete reason. Read the test runner's final summary: **zero failures, retries and skips** are required for the strict local run above.
+In PowerShell, wrap each `node` command above with `Invoke-Checked { ... }`. The commands import the live registry rather than trusting a fixed number in an old report. It currently requires **178states** after the three continuation states were added. The crawler globally deduplicates equivalent controls, so an already-covered state can contribute no new outcome row: the number of distinct `outcomes.screen` values is **not** the number of states visited. Require the generated MECHANISM’s completed178-state scope and matching raw totals as checked above, no unreachable states, and a **fresh successful unfiltered full test command**. The report pair does not by itself prove freshness or replace the actual test exit. Never lower the coverage requirement to hide an unreachable state. Inspect `docs/MECHANISM.md`: every enabled action needs its observed effect/test ID and disabled controls need a concrete reason. Read the test runner's final summary: **zero failures, retries and skips** are required for the strict local run above.
 
 Open fresh captures at all three sizes, particularly onboarding languages, task preview, rotated context, archived context and secure input. Sampled visual review is not the same as reviewing every image. A blank screenshot or unavailable fixture is not a clean screen.
 
@@ -100,7 +100,7 @@ npm.cmd run start
 macOS / Linux:
 
 ```sh
-AGENTDESK_ENV_FILE=none AGENTDESK_DATA_DIR=".agentdesk/release-manual-$(date +%s)-$$" AGENTDESK_BIND_HOST=127.0.0.1 PORT=3012 npm run start
+env -u OPENROUTER_API_KEY AGENTDESK_ENV_FILE=none AGENTDESK_DATA_DIR=".agentdesk/release-manual-$(date +%s)-$$" AGENTDESK_BIND_HOST=127.0.0.1 PORT=3012 npm run start
 ```
 
 Open `http://127.0.0.1:3012`, create a local owner using an independently chosen test password, and create a demo agent. No default owner/password is provided.
@@ -146,7 +146,7 @@ With Docker available locally, these commands build and run a fresh, credential-
 ```sh
 docker build -t agentdesk-local-check .
 docker run --detach --name agentdesk-local-check --publish 127.0.0.1:3013:3001 --env AGENTDESK_ENV_FILE=none --mount type=volume,source=agentdesk-local-check-data,target=/app/data agentdesk-local-check
-node -e "fetch('http://127.0.0.1:3013/healthz').then(async r=>{console.log(r.status,await r.text());if(!r.ok)process.exit(1)}).catch(e=>{console.error(e.message);process.exit(1)})"
+node -e "fetch('http://127.0.0.1:3013/healthz').then(async r=>{console.log(r.status,await r.text());if(r.ok===false)process.exit(1)}).catch(e=>{console.error(e.message);process.exit(1)})"
 docker inspect --format '{{.State.Health.Status}}' agentdesk-local-check
 ```
 

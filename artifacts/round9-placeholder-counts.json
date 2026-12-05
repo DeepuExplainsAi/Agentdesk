@@ -1,8 +1,8 @@
 {
   "pattern": "coming[ -]soon",
   "before": "a8c62c2",
-  "after": "c49b082",
-  "note": "Counts include every catalog. Full tracked-text scope excludes immutable reference inputs and binary files only. Generated evidence and historical reports are included in the full scope. Translation and duplicated registry/report entries change lexical totals without proving implementation completion.",
+  "after": "final delivery working tree; runtime/test/build3dcc186",
+  "note": "Recursive case-insensitive literal English diagnostic; includes every shipped catalog, authoring TSV, generated/historical evidence, newly delivered logs and all tracked/unignored deliverable text. Excludes reference inputs and binary content. Current and baseline scopes match. Lexical count changes do not prove service or implementation completion.",
   "source": {
     "before": {
       "lines": 158,
@@ -22,14 +22,11 @@
       }
     },
     "after": {
-      "lines": 53,
-      "occurrences": 53,
+      "lines": 18,
+      "occurrences": 18,
       "files": {
-        "src/components/NativeSettings.tsx": 2,
         "src/components/ServerPricing.tsx": 1,
-        "src/components/SidePanel.tsx": 2,
-        "src/components/Team.tsx": 2,
-        "src/locales/en.json": 46
+        "src/locales/en.json": 17
       }
     }
   },
@@ -74,6 +71,39 @@
       }
     },
     "after": {
+      "lines": 135,
+      "occurrences": 150,
+      "files": {
+        "artifacts/click-audit/results.json": 36,
+        "artifacts/round9-continuation/e2e.txt": 6,
+        "docs/MECHANISM.md": 30,
+        "docs/PARITY.md": 3,
+        "docs/ROUND-7-PLACEHOLDERS.md": 20,
+        "docs/ROUND-8-PLACEHOLDERS.md": 15,
+        "scripts/audit/catalog.ts": 1,
+        "scripts/locale-translations.tsv": 17,
+        "scripts/parity-round2.ts": 1,
+        "scripts/parity-round4.ts": 1,
+        "src/components/ServerPricing.tsx": 1,
+        "src/locales/en.json": 17,
+        "tests/e2e/workspace.spec.ts": 2
+      }
+    }
+  },
+  "continuationBaseline": {
+    "revision": "73313cb",
+    "source": {
+      "lines": 53,
+      "occurrences": 53,
+      "files": {
+        "src/components/NativeSettings.tsx": 2,
+        "src/components/ServerPricing.tsx": 1,
+        "src/components/SidePanel.tsx": 2,
+        "src/components/Team.tsx": 2,
+        "src/locales/en.json": 46
+      }
+    },
+    "allTrackedText": {
       "lines": 418,
       "occurrences": 446,
       "files": {
@@ -111,5 +141,6 @@
         "tests/e2e/workspace.spec.ts": 3
       }
     }
-  }
+  },
+  "allowedRuntimeRemainder": "17 English commercial catalog entries plus1hosted-pricing option; translated future wording is guarded by the same explicit commercial key set in4catalogs."
 }

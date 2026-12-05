@@ -1,0 +1,14 @@
+[WebServer] (node:2298029) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+  ✓  1 tests/e2e/round9-continuation.spec.ts:7:1 › onboarding selects all four real catalogs, preserves the selection across reload and remains keyboard accessible (13.3s)
+  ✓  2 tests/e2e/round9-continuation.spec.ts:59:1 › enabled rotation and task preview retain prior context, block execution until fresh approval and expose working archive, edit, cancel and reload controls (14.1s)
+  ✓  3 tests/e2e/round9-locales.spec.ts:21:1 › translated navigation and authored catalogs preserve machine settings in all four languages (1.8m)
+  ✓  4 tests/e2e/round9-locales.spec.ts:202:1 › secure host card is accessible and snapshot refreshes do not refocus the same browser tab repeatedly (15.6s)
+  ✓  5 tests/e2e/round9-locales.spec.ts:254:1 › workflow autosave waits for quiet edits, serializes in-flight saves, preserves fresh edits across snapshots and reloads conflicts (6.2s)
+  ✓  6 tests/e2e/round9-new-states.spec.ts:7:1 › new permission and named-profile surfaces have no accessibility or geometry findings at three widths (17.7s)
+  ✓  7 tests/e2e/round9-new-states.spec.ts:57:1 › rotation, archived context and multiple pending task previews pass accessibility and geometry at every registered width (1.0m)
+
+  7 passed (4.0m)

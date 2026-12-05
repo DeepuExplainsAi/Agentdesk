@@ -1,10 +1,29 @@
-# Round 9 continuation — final-source acceptance pending
+# Round 9 continuation — final-source local acceptance
 
-New continuation unit fixtures pass5/5; explicit commercial-placeholder policy2/2, catalog6/6 and token/identity3/3 pass. Extended real HTTP permissions verify that none/view identities cannot approve or cancel another agent’s pending preview. Focused actual browser5/5PASS2.5min/retries0 covers the enabled controls and expanded4locale journey;12state/viewport focused layouts PASS0findings. The focused run found a mobile sidebar masking the conversation and a duplicate German label-key expectation; the fixture now explicitly opens the narrow conversation and uses the existing translated label keys. No geometry/axe/behavior assertion was removed.
+Runtime/test/build source **3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0**, including host-volume portability, passed a fresh complete serial run; no earlier-SHA browser substitution. Evidence index: `artifacts/round9-verification.json`; completed-stage logs: `artifacts/round9-continuation/`.
 
-The source is being frozen for a complete serial check/desktop build/full43E2E (including178statecrawl)/534capture layout/all-production-audit run. **No final-source full-suite pass is claimed until that run completes.** This supersedes earlier local coverage on d1e4cf7. The final source includes the host-volume portability fix as requested; no runtime change may follow acceptance without revalidation.
+| Gate                                           | Actual result                                                                                                 |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| Complete check                                 | PASS:191unit tests/42files, format/type/webbuild,153smoke combinations/0findings                              |
+| Desktop build                                  | PASS                                                                                                          |
+| Focused continuation/locales/new-state browser | 7/7PASS4.0min,0retries; explicit three-width axe/geometry for rotation/archive/two simultaneous held previews |
+| Focused new-state layouts                      | 12/12PASS0findings                                                                                            |
+| Full browser suite                             | 43/43PASS1.2h,0failures/skips/retries                                                                         |
+| Full registered crawl                          | 178completed states;1047enabled/161disabled;0failures/0unreachable;54.9min                                    |
+| Full layout/captures                           | 534/534PASS0findings,178states ×3sizes;534unique nonempty files, every registry pair checked                  |
+| Fresh dependency audits                        | 0all/0production vulnerabilities                                                                              |
 
-PC acceptance commands and exact expected results: [RELEASE-CHECK.md](RELEASE-CHECK.md). Hosted CI is not awaited for this local continuation. The previous account condition is not used to defer these controls. Native OS installation/signing/accounts/devices remain not run here.
+The crawler globally deduplicates equivalent controls: raw outcomes have153distinct screen IDs, not178. That does not measure visited-state coverage. Fresh unfiltered command success and the generated completed178-state MECHANISM scope/totals are required alongside raw outcomes. RELEASE-CHECK validates this distinction and exact unique layout files. MECHANISM rows record actual UI/request/row/file/ordered-event observations, not private implementation guesses. No unexplained enabled no-op is accepted.
+
+5new continuation unit fixtures, the expanded real HTTP none/view approval/cancel denial matrix, commercial-placeholder policy and all4catalog guards pass. Browser journeys verify persisted language/keyboard selection and rotation/archive/edit/approve/cancel/reload. A prior focused fixture failure exposed narrow-sidebar masking and duplicate German key assumptions; those were corrected without dropping behavior/axe/geometry assertions. Four catalogs each1936keys;435authored display labels/1896mapped entries per translated locale.
+
+New-state desktop/narrow captures were sampled; see index for exact filenames. This is not manual review of all534images or pixel parity. Runtime/test/build files stayed unchanged after freeze. Evidence/docs and one unused translation-authoring row are the only later changes; no shipped catalog changed. Final format/unit/catalog/policy/theming checks were repeated.
+
+The additional local extension-worker/panel command was attempted after acceptance but could not launch: the full installed Chromium executable is absent. This environment only supplied the separate audit browser. The extension worker/panel is **not verified here**; RELEASE-CHECK includes the owner browser-install prerequisite. This is separate from the passing HTTP pairing/revocation fixtures and43-test browser gate. Failure log: `artifacts/round9-continuation/extension-prerequisite.txt`.
+
+Recursive catalog-inclusive diagnostic (reference/binaries excluded): source158→18froma8c62c2 or53→18from73313cb. Full delivery text396lines/397occurrences→135/150, or418/446→135/150from continuation baseline. Full per-file counts: `artifacts/round9-placeholder-counts.json`. The18source matches are commercial exceptions only; lexical reductions are not proof of service implementation.
+
+Exact owner PC commands: [RELEASE-CHECK.md](RELEASE-CHECK.md). Hosted CI was not awaited; no final-head hosted green is claimed. Native clean-user installs/signing/keyrings/devices, actual third-party services and independent review remain unexecuted. Historical evidence below does not supersede this fresh run.
 
 ---
 
