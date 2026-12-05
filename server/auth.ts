@@ -399,6 +399,8 @@ export class Auth {
       for (const id of new Set([...value.agentIds, ...Object.keys(value.agentAccess || {})])) {
         this.core.require('agents', id);
         if (this.access(actor, id) === 'none') throw new AccessError('Not found', 404);
+        if (actor.role !== 'owner' && this.access(actor, id) !== 'manage')
+          throw new AccessError('Manage permission required to change agent grants');
       }
       const token = random(),
         expiresAt = Date.now() + value.hours * 3600000;
@@ -430,6 +432,8 @@ export class Auth {
       for (const id of new Set([...value.agentIds, ...Object.keys(value.agentAccess || {})])) {
         this.core.require('agents', id);
         if (this.access(actor, id) === 'none') throw new AccessError('Not found', 404);
+        if (actor.role !== 'owner' && this.access(actor, id) !== 'manage')
+          throw new AccessError('Manage permission required to change agent grants');
       }
       this.save({ ...user, ...value });
       this.revoke(user.id);

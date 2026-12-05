@@ -750,3 +750,43 @@ it('e: owner takeover after host fill refuses submission and still clears the fi
     core.execute('browser.secureInput', { id: request.requestId, secret: 'fixture-sensitive' }),
   ).rejects.toThrow('already used');
 }, 30000);
+
+it('j: restricted administrators cannot elevate agent grants through invitations or member updates', async () => {
+  const auth = new Auth(core, 'fixture-host-token');
+  const agent = await core.execute('agent.create', { name: 'Grant scope' });
+  const administrator: any = {
+    id: 'admin-fixture',
+    email: 'admin@example.test',
+    role: 'admin',
+    agentIds: [agent.id],
+    agentAccess: { [agent.id]: 'view' },
+  };
+  const input = {
+    email: 'invited@example.test',
+    role: 'member',
+    agentIds: [agent.id],
+    agentAccess: { [agent.id]: 'manage' },
+  };
+  expect(() => auth.team(administrator, 'invite', input)).toThrow('Manage permission');
+  expect(core.store.all('authInvites')).toHaveLength(0);
+  auth.save({
+    id: 'member-fixture',
+    email: 'member@example.test',
+    role: 'member',
+    agentIds: [],
+    password: 'unused-fixture',
+    disabled: false,
+    createdAt: Date.now(),
+  });
+  expect(() =>
+    auth.team(administrator, 'update', {
+      id: 'member-fixture',
+      role: 'member',
+      agentIds: [agent.id],
+      agentAccess: { [agent.id]: 'manage' },
+      disabled: false,
+    }),
+  ).toThrow('Manage permission');
+  administrator.agentAccess[agent.id] = 'manage';
+  expect(auth.team(administrator, 'invite', input)).toHaveProperty('token');
+});
