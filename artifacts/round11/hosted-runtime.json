@@ -1,0 +1,34 @@
+[
+  {
+    "conclusion": "success",
+    "head_sha": "a0173cc5bc0e5e5777efc2d23542d64707bb8ba2",
+    "html_url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47539077458",
+    "id": 47539077458,
+    "name": "Browser companion package",
+    "status": "completed"
+  },
+  {
+    "conclusion": "success",
+    "head_sha": "a0173cc5bc0e5e5777efc2d23542d64707bb8ba2",
+    "html_url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47539077562",
+    "id": 47539077562,
+    "name": "Unsigned desktop installers",
+    "status": "completed"
+  },
+  {
+    "conclusion": "success",
+    "head_sha": "a0173cc5bc0e5e5777efc2d23542d64707bb8ba2",
+    "html_url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47539077410",
+    "id": 47539077410,
+    "name": "Container health verification",
+    "status": "completed"
+  },
+  {
+    "conclusion": "success",
+    "head_sha": "a0173cc5bc0e5e5777efc2d23542d64707bb8ba2",
+    "html_url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47539072802",
+    "id": 47539072802,
+    "name": "Container health verification",
+    "status": "completed"
+  }
+]
