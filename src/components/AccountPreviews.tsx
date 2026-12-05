@@ -1,3 +1,4 @@
+import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import { Ownership } from './Account';
 import { For } from 'solid-js';
@@ -53,7 +54,7 @@ export function BillingPreview(props: { onCredits: () => void }) {
             <div class="preview-row">
               <span class="server-square orange" />
               <span>
-                <strong>{label}</strong>
+                <strong>{displayLabel(label)}</strong>
                 <small>{tr('m10b8e8d388c7')}</small>
               </span>
               <button class="subtle" disabled>
@@ -66,7 +67,9 @@ export function BillingPreview(props: { onCredits: () => void }) {
       <header class="preview-heading">
         <h3>{tr('m38da1505ca83')}</h3>
         <div class="segment">
-          <For each={['All', 'Used', 'Added']}>{(label) => <button disabled>{label}</button>}</For>
+          <For each={['All', 'Used', 'Added']}>
+            {(label) => <button disabled>{displayLabel(label)}</button>}
+          </For>
         </div>
       </header>
       <section class="preview-group preview-empty">{tr('md40bce8e2246')}</section>

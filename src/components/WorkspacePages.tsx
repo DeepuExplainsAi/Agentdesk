@@ -30,8 +30,8 @@ export default function WorkspacePages(props: {
           </div>
           <Empty
             icon="sparkles"
-            title={`${props.page} is taking shape`}
-            description="Coming soon in this web build."
+            title={tr('mbb6c27c3c5e5', { v0: props.page })}
+            description={tr('md9d79a8e6e70')}
           />
         </div>
       }

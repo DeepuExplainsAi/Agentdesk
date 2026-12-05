@@ -1,3 +1,4 @@
+import { browserLoginFixture } from '../tests/fixtures/browser-login-server';
 import { oauthFixture } from '../tests/fixtures/oauth-server';
 import { mailFixture } from '../tests/fixtures/mail-server';
 import { fixtureLogin } from './audit/auth';
@@ -6,6 +7,12 @@ import { launchAuditBrowser } from '../server/chromium';
 import { auditServer } from './audit/server';
 import { fixtures, states, type AuditState } from './audit/catalog';
 import { mkdirSync, writeFileSync } from 'node:fs';
+import {
+  mechanismSnapshot,
+  mechanismDiff,
+  mechanismSteps,
+  writeMechanismReport,
+} from './audit/mechanism';
 import { pathToFileURL } from 'node:url';
 import { DatabaseSync } from 'node:sqlite';
 import { join } from 'node:path';
@@ -17,9 +24,24 @@ type Control = {
   disabled: boolean;
   selected: boolean;
   ariaLabel?: string;
-  role?: 'button' | 'link' | 'menuitem';
+  role?:
+    'button' | 'link' | 'menuitem' | 'textbox' | 'combobox' | 'checkbox' | 'slider' | 'spinbutton';
+  action?: 'click' | 'fill' | 'select' | 'range';
+  inputType?: string;
+  reason?: string;
 };
-type Outcome = { screen: string; name: string; key: string; outcome: string; errors: string[] };
+type Outcome = {
+  evidence?: ReturnType<typeof mechanismDiff>;
+  steps?: ReturnType<typeof mechanismSteps>;
+  requests?: string[];
+  uiChanged?: boolean;
+  testId?: string;
+  screen: string;
+  name: string;
+  key: string;
+  outcome: string;
+  errors: string[];
+};
 /** This inventory is evaluated in Chromium, rather than inferred from component source. */
 async function inventory(page: Page): Promise<Control[]> {
   return page.evaluate(() => {
@@ -29,7 +51,9 @@ async function inventory(page: Page): Promise<Control[]> {
     const scope = dialogs.at(-1) || document.body;
     const counts = new Map<string, number>();
     return [
-      ...scope.querySelectorAll<HTMLElement>('button,[role=button],[role=menuitem],a[href]'),
+      ...scope.querySelectorAll<HTMLElement>(
+        'button,[role=button],[role=menuitem],a[href],input:not([type=hidden]),textarea,select',
+      ),
     ].flatMap((e, index) => {
       const s = getComputedStyle(e),
         r = e.getBoundingClientRect();
@@ -39,7 +63,16 @@ async function inventory(page: Page): Promise<Control[]> {
         const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
         if (hit && hit !== e && !e.contains(hit) && !hit.contains(e)) return [];
       }
-      const name = (e.getAttribute('aria-label') || e.textContent || e.getAttribute('title') || '')
+      const input = e as HTMLInputElement;
+      const name = (
+        e.getAttribute('aria-label') ||
+        input.labels?.[0]?.textContent ||
+        (e.tagName === 'SELECT' ? e.getAttribute('name') : e.textContent) ||
+        e.getAttribute('title') ||
+        e.getAttribute('placeholder') ||
+        input.type ||
+        ''
+      )
         .replace(/\s+/g, ' ')
         .trim();
       const section = e.closest(
@@ -56,7 +89,7 @@ async function inventory(page: Page): Promise<Control[]> {
             ? ':' + (surface.querySelector('h1,h2')?.textContent || '')
             : '')
         : '';
-      const base = `${domain}|${owner}|${e.className.replace(/\b(active|selected|ready)\b/g, '').trim()}|${name}`;
+      const base = `${domain.replace(/\b(active|selected|ready|mobile-open)\b/g, '').trim()}|${owner.replace(/\b(active|selected|ready|mobile-open)\b/g, '').trim()}|${e.tagName}:${input.type || ''}|${e.className.replace(/\b(active|selected|ready)\b/g, '').trim()}|${name}`;
       const n = counts.get(base) || 0;
       counts.set(base, n + 1);
       const key = base + '|' + n;
@@ -66,13 +99,40 @@ async function inventory(page: Page): Promise<Control[]> {
           key,
           name,
           ariaLabel: e.getAttribute('aria-label') || undefined,
-          role: (e.tagName === 'A'
-            ? 'link'
-            : e.getAttribute('role') === 'menuitem'
-              ? 'menuitem'
-              : 'button') as 'button' | 'link' | 'menuitem',
+          role: (e.tagName === 'SELECT'
+            ? 'combobox'
+            : input.type === 'checkbox'
+              ? 'checkbox'
+              : input.type === 'range'
+                ? 'slider'
+                : input.type === 'number'
+                  ? 'spinbutton'
+                  : ['INPUT', 'TEXTAREA'].includes(e.tagName)
+                    ? 'textbox'
+                    : e.tagName === 'A'
+                      ? 'link'
+                      : e.getAttribute('role') === 'menuitem'
+                        ? 'menuitem'
+                        : 'button') as Control['role'],
+          action: (e.tagName === 'SELECT'
+            ? 'select'
+            : input.type === 'range'
+              ? 'range'
+              : ['INPUT', 'TEXTAREA'].includes(e.tagName) &&
+                  !['checkbox', 'radio', 'button', 'submit', 'file', 'color'].includes(input.type)
+                ? 'fill'
+                : 'click') as Control['action'],
+          inputType: input.type,
+          reason:
+            e.getAttribute('title') ||
+            e.closest('[title]')?.getAttribute('title') ||
+            (input.readOnly
+              ? 'Read-only value; selection and copying only'
+              : e.matches(':disabled,[aria-disabled=true]')
+                ? 'Disabled in the current prerequisite or selection state'
+                : undefined),
           index,
-          disabled: e.matches(':disabled,[aria-disabled=true]'),
+          disabled: e.matches(':disabled,[aria-disabled=true]') || Boolean(input.readOnly),
           selected: e.matches(
             '[aria-current=page],[aria-pressed=true],button.active,button.selected,.agent-row.selected .agent-hit',
           ),
@@ -146,9 +206,12 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
       ) + '\n',
     );
   const visit = async (state: AuditState) => {
+    const login = state.id === 'browser-secure-input' ? await browserLoginFixture() : undefined;
     const mail = state.id === 'mail-reader' ? await mailFixture() : undefined;
     const oauth = state.id === 'mcp-signin-flow' ? await oauthFixture() : undefined;
     const host = await auditServer('click-' + state.id, {
+      ...(login ? { AGENTDESK_AUDIT_LOGIN_ORIGIN: login.base } : {}),
+      AGENTDESK_MECHANISM_TRACE: '1',
       AGENTDESK_ALLOW_LOCAL_MAIL: '1',
       AGENTDESK_TERMINAL: '1',
       AGENTDESK_TERMINAL_ALLOWLIST: JSON.stringify([
@@ -167,12 +230,13 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
         host.base,
         state.profile === 'populated',
         state.profile === 'anonymous',
+        state.id === 'team-agent-permissions',
       );
       // Test-only database rollback in this disposable workspace: preserves IDs while
       // replaying destructive buttons. Never opens the user's configured workspace.
       const db = new DatabaseSync(join(host.dir, 'agentdesk.db'));
       const baseline = Object.fromEntries(
-        ['documents', 'messages', 'deliveries'].map((table) => [
+        ['documents', 'messages', 'deliveries', 'auth_users'].map((table) => [
           table,
           db.prepare('SELECT * FROM ' + table).all(),
         ]),
@@ -191,7 +255,7 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
         for (const tab of live.browserTabs) await data.api('browser.close', { id: tab.id });
         db.exec('BEGIN IMMEDIATE');
         try {
-          for (const table of ['documents', 'messages', 'deliveries']) {
+          for (const table of ['documents', 'messages', 'deliveries', 'auth_users']) {
             db.exec('DELETE FROM ' + table);
             for (const row of baseline[table]) {
               const values = Object.values(row);
@@ -208,6 +272,8 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
       };
 
       await context.addInitScript((onboarding) => {
+        localStorage.setItem('agentdesk:language', 'en');
+        localStorage.removeItem('agentdesk:appearance');
         if (onboarding) localStorage.removeItem('agentdesk:started');
         else localStorage.setItem('agentdesk:started', 'yes');
         // Observe actual browser effects, without replacing their implementations.
@@ -235,22 +301,43 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
       const open = async () => {
         const page = await context.newPage();
         page.setDefaultTimeout(20000);
-        await page.goto(host.base);
-        if (state.profile !== 'anonymous') await page.locator('.page-rail').waitFor();
-        await page
-          .locator('.onboarding,.creating-agent,.conversation,.page-content')
-          .first()
-          .waitFor();
-        await state.open({ page, base: host.base, dataDir: host.dir, ...data, mail, oauth });
-        await page.mouse.move(3, 3);
-        await page.waitForTimeout(80);
-        return page;
+        try {
+          await page.goto(host.base);
+          if (state.profile !== 'anonymous') await page.locator('.page-rail').waitFor();
+          await page
+            .locator('.onboarding,.creating-agent,.conversation,.page-content')
+            .first()
+            .waitFor();
+          await state.open({
+            page,
+            base: host.base,
+            dataDir: host.dir,
+            ...data,
+            mail,
+            oauth,
+            login,
+          });
+          await page.mouse.move(3, 3);
+          await page.waitForTimeout(80);
+          return page;
+        } catch (error) {
+          await page.close();
+          throw error;
+        }
       };
       const initial = await open();
       const controls = await inventory(initial);
       await initial.close();
       for (const control of controls) {
         if (control.disabled) {
+          if (!disabled.has(control.key))
+            outcomes.push({
+              screen: state.id,
+              key: control.key,
+              name: control.name,
+              outcome: 'disabled: ' + control.reason,
+              errors: [],
+            });
           disabled.add(control.key);
           continue;
         }
@@ -304,22 +391,83 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
             browserEffect = 'window';
             await popup.close();
           });
+          const innerBefore = mechanismSnapshot(db, host.dir);
+          const sequence = mechanismSteps(host.dir).at(-1)?.seq || 0;
+          const requestNames: string[] = [];
+          page.on('request', (request) => {
+            if (request.method() !== 'GET') {
+              let name = request.method() + ' ' + new URL(request.url()).pathname;
+              try {
+                name += ' ' + (request.postDataJSON()?.command || '');
+              } catch {}
+              if (!name.endsWith('browser.loginRequests')) requestNames.push(name);
+            }
+          });
           const before = await fingerprint(page);
           await observeClickNotices(page);
-          await selector.click();
-          await page.waitForTimeout(200);
+          if (target.action === 'fill') {
+            const type = target.inputType;
+            const value =
+              type === 'number'
+                ? await selector.evaluate((e: HTMLInputElement) =>
+                    String(
+                      Math.min(
+                        Number(e.max) || 100,
+                        Math.max(Number(e.min) || 0, Number(e.value || 0) + (Number(e.step) || 1)),
+                      ),
+                    ),
+                  )
+                : type === 'email'
+                  ? 'fixture@example.test'
+                  : type === 'url'
+                    ? 'https://example.org/'
+                    : type === 'date'
+                      ? '2030-01-15'
+                      : type === 'time'
+                        ? '11:45'
+                        : type === 'datetime-local'
+                          ? '2030-01-15T11:45'
+                          : type === 'password'
+                            ? 'fixture-only-password-12'
+                            : 'fixture';
+            await selector.fill(value);
+            await selector.press('Tab');
+          } else if (target.action === 'select') {
+            const alternative = await selector.evaluate(
+              (e: HTMLSelectElement) =>
+                [...e.options].find((o) => !o.disabled && o.value !== e.value)?.value,
+            );
+            if (alternative !== undefined) await selector.selectOption(alternative);
+            else {
+              await selector.focus();
+              await selector.press('ArrowDown');
+              browserEffect = 'native select: only available option';
+            }
+          } else if (target.action === 'range') {
+            await selector.focus();
+            await selector.press('ArrowRight');
+          } else await selector.click();
+          await page.waitForTimeout(550);
           const after = await fingerprint(page);
           const effects = await page.evaluate(() => {
             (window as any).__noticeObserver?.disconnect();
             return (window as any).__clickEffects as string[];
           });
+          result.evidence = mechanismDiff(innerBefore, mechanismSnapshot(db, host.dir));
+          result.steps = mechanismSteps(host.dir).filter(
+            (step) => step.seq > sequence && step.subject !== 'browser.loginRequests',
+          );
+          result.requests = requestNames;
+          result.uiChanged = before !== after;
+          result.testId = 'click:' + state.id + ':' + control.key;
           result.outcome =
             browserEffect ||
             effects.join(',') ||
-            (requests
-              ? 'command'
-              : before !== after
-                ? 'rendered-change'
+            (before !== after
+              ? 'rendered-change'
+              : result.evidence.rows.some((row) => !row.startsWith('audit_log:')) ||
+                  result.evidence.files.length
+                ? 'persisted-change'
                 : control.selected
                   ? 'already-selected'
                   : 'dead-click');
@@ -367,6 +515,7 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
       host.close();
       await mail?.close();
       await oauth?.close();
+      await login?.close();
     }
   };
   try {
@@ -375,6 +524,8 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
   } finally {
     await browser.close();
     save();
+    if (!options.only && !options.fast)
+      await writeMechanismReport(outcomes, { complete: true, states: chosen.length });
   }
   return {
     outcomes,

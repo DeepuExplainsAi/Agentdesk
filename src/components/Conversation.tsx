@@ -1,3 +1,4 @@
+import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import { VoiceLoop } from './WebVoice';
 import { AgentDepth, ActivityCards } from './Depth';
@@ -14,7 +15,7 @@ import {
   onCleanup,
 } from 'solid-js';
 import type { Agent, Message } from '../../shared/types';
-import { snapshot, act, notify, command } from '../api';
+import { snapshot, act, notify, command, refresh } from '../api';
 import Avatar from './Avatar';
 import Icon from './Icon';
 import { IconButton, Badge, Empty } from './UI';
@@ -51,6 +52,8 @@ export default function Conversation(props: {
   const [attachments, setAttachments] = createSignal<
     { name: string; size: number; content: string }[]
   >([]);
+  const [optimistic, setOptimistic] = createSignal<Message>();
+  let retryRequest: any;
   const [sending, setSending] = createSignal(false);
   const [editing, setEditing] = createSignal('');
   const [editText, setEditText] = createSignal('');
@@ -104,7 +107,16 @@ export default function Conversation(props: {
   const cid = createMemo(() => props.conversationId || props.agent.id);
   const messages = createMemo(
     () =>
-      (query() ? searchResults() || [] : snapshot()?.messages)?.filter(
+      (query()
+        ? searchResults() || []
+        : [
+            ...(snapshot()?.messages || []),
+            ...(optimistic() &&
+            !snapshot()?.deliveries.some((d) => d.clientMessageId === retryRequest?.clientMessageId)
+              ? [optimistic()!]
+              : []),
+          ]
+      )?.filter(
         (m) =>
           m.conversationId === cid() &&
           (!query() || m.text.toLowerCase().includes(query().toLowerCase())),
@@ -123,7 +135,7 @@ export default function Conversation(props: {
           if (active) setSearchResults(rows);
         })
         .catch(() => {
-          if (active) notify('Search failed. Try again.');
+          if (active) notify(tr('mf3d879707bd4'));
         });
     }, 180);
     onCleanup(() => {
@@ -163,20 +175,40 @@ export default function Conversation(props: {
     const text = draft();
     setSending(true);
     try {
-      await command('message.send', {
+      const values = {
         agentId: props.agent.id,
         conversationId: cid(),
-        clientMessageId: crypto.randomUUID(),
         text,
         replyTo: reply()?.id,
         attachments: attachments(),
+      };
+      if (
+        !retryRequest ||
+        JSON.stringify({ ...retryRequest, clientMessageId: undefined }) !== JSON.stringify(values)
+      )
+        retryRequest = { ...values, clientMessageId: crypto.randomUUID() };
+      setOptimistic({
+        id: 'optimistic-' + retryRequest.clientMessageId,
+        agentId: props.agent.id,
+        conversationId: cid(),
+        role: 'user',
+        text,
+        status: 'streaming',
+        createdAt: Date.now(),
+        pinned: false,
+        attachments: attachments(),
       });
+      await command('message.send', retryRequest);
+      await refresh();
+      setOptimistic(undefined);
+      retryRequest = undefined;
       setDraft('');
       setAttachments([]);
       setReply(undefined);
       nearBottom = true;
       input?.focus();
     } catch (e: any) {
+      setOptimistic((m) => (m ? { ...m, status: 'error' } : undefined));
       notify(e.message);
     } finally {
       setSending(false);
@@ -186,7 +218,7 @@ export default function Conversation(props: {
     if (!files) return;
     for (const f of Array.from(files)) {
       if (f.size > 1000000 || attachments().length >= 5) {
-        notify('Up to 5 attachments, 1 MB each.');
+        notify(tr('m59177b6afda1'));
         continue;
       }
       const content = await new Promise<string>((resolve, reject) => {
@@ -213,23 +245,33 @@ export default function Conversation(props: {
   const copy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      notify('Copied to clipboard');
+      notify(tr('md37078fe6a1f'));
     } catch {
-      notify('Clipboard is not available in this browser.');
+      notify(tr('m81f31d160075'));
     }
   };
   return (
     <div class="conversation">
       <header class="conversation-header">
+        <Show when={props.agent.pendingModel}>
+          <Badge>{tr('m9efdc483f995') + props.agent.pendingModel}</Badge>
+        </Show>
         <button class="agent-title" aria-expanded={!!props.settingsOpen} onClick={props.onEdit}>
-          <Avatar hue={props.agent.hue} shape={props.agent.shape} size="var(--size-37px)" />
+          <Avatar
+            id={props.agent.id}
+            hue={props.agent.hue}
+            shape={props.agent.shape}
+            size="var(--size-37px)"
+          />
           <span>
             <strong>
               {props.title || props.agent.name}
               <Icon name="down" size="var(--size-12px)" />
             </strong>
             <small>
-              {props.title ? `Led by ${props.agent.name}` : props.agent.title || 'Your AI teammate'}
+              {props.title
+                ? tr('m24fa64c6fa56', { v0: props.agent.name })
+                : props.agent.title || tr('m4367505c5bc8')}
             </small>
           </span>
         </button>
@@ -251,7 +293,9 @@ export default function Conversation(props: {
               {tr('m286b222c35d9')}
             </button>
           </Show>
-          <Badge tone={working() ? 'orange' : 'green'}>{working() ? 'Working' : 'Ready'}</Badge>
+          <Badge tone={working() ? 'orange' : 'green'}>
+            {working() ? tr('ma92f0449a9f7') : tr('m5fa7aac5375c')}
+          </Badge>
           <button
             class="model-picker"
             aria-label={tr('mf6e05dcfcfa8')}
@@ -340,10 +384,10 @@ export default function Conversation(props: {
             <For each={snapshot()?.providers}>
               {(p) => (
                 <button
-                  aria-label={`Browse ${p.name} models`}
+                  aria-label={tr('m83662830704b', { v0: p.name })}
                   aria-pressed={modelProvider() === p.id}
                   onClick={() => setModelProvider(p.id)}
-                  title={p.enabled ? p.name : p.name + ' · Not configured'}
+                  title={p.enabled ? p.name : p.name + tr('mf0cbd792dd70')}
                 >
                   <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size="var(--size-19px)" />
                 </button>
@@ -353,12 +397,12 @@ export default function Conversation(props: {
           <div class="model-menu-body">
             <strong>
               {snapshot()?.providers.find((p) => p.id === modelProvider())?.name ||
-                'Choose provider'}
+                tr('mc95521b4c93a')}
             </strong>
             <small>
               {snapshot()?.providers.find((p) => p.id === modelProvider())?.enabled
-                ? 'Available models'
-                : 'Not configured · Add credentials locally'}
+                ? tr('m9dbfd0478bd5')
+                : tr('m8f353156e9d3')}
             </small>
             <input
               aria-label={tr('m10421935232f')}
@@ -478,17 +522,13 @@ export default function Conversation(props: {
               icon={pinned() ? 'pin' : 'chat'}
               title={
                 pinned()
-                  ? 'No pinned messages'
+                  ? tr('mb8bcc721e4b3')
                   : query()
-                    ? 'No messages match'
-                    : `A fresh start with ${props.agent.name}`
+                    ? tr('m4680724a8a78')
+                    : tr('m61f2e114b596', { v0: props.agent.name })
               }
               description={
-                pinned()
-                  ? 'Pin an important message to keep it close.'
-                  : query()
-                    ? 'Try another search.'
-                    : 'A question, a project, a half-formed idea. Start anywhere.'
+                pinned() ? tr('m5101bf0e439d') : query() ? tr('m06cf1d8d7c75') : tr('m40352e426373')
               }
             >
               <Show when={!query() && !pinned()}>
@@ -507,7 +547,7 @@ export default function Conversation(props: {
                           input.focus();
                         }}
                       >
-                        {t}
+                        {displayLabel(t)}
                         <Icon name="arrow" size="var(--size-12px)" />
                       </button>
                     )}
@@ -530,6 +570,15 @@ export default function Conversation(props: {
               <article id={`message-${m.id}`} class={`message ${m.role} ${m.status}`}>
                 <Show when={m.role !== 'user'}>
                   <Avatar
+                    id={m.agentId || props.agent.id}
+                    eyes={
+                      snapshot()?.agents.find((a) => a.id === m.agentId)?.avatarEyes ??
+                      props.agent.avatarEyes
+                    }
+                    finish={
+                      snapshot()?.agents.find((a) => a.id === m.agentId)?.avatarStyle ??
+                      props.agent.avatarStyle
+                    }
                     hue={snapshot()?.agents.find((a) => a.id === m.agentId)?.hue ?? props.agent.hue}
                     shape={props.agent.shape}
                     size="var(--size-29px)"
@@ -539,11 +588,11 @@ export default function Conversation(props: {
                   <div class="message-meta">
                     <strong>
                       {m.role === 'user'
-                        ? snapshot()?.settings.profileName || 'You'
+                        ? snapshot()?.settings.profileName || tr('m08b041935798')
                         : m.role === 'system'
-                          ? 'AgentDesk'
+                          ? tr('m5b6a58f5aedb')
                           : snapshot()?.agents.find((a) => a.id === m.agentId)?.name ||
-                            'Former teammate'}
+                            tr('m992f2e7e43a1')}
                     </strong>
                     <time>{time(m.createdAt)}</time>
                     <Show when={m.role === 'assistant' && m.provider === 'demo'}>
@@ -556,7 +605,7 @@ export default function Conversation(props: {
                       <Icon name="back" size="var(--size-10px)" />
                       {snapshot()
                         ?.messages.find((v) => v.id === m.replyTo)
-                        ?.text.slice(0, 100) || 'Original message'}
+                        ?.text.slice(0, 100) || tr('m4f2d5db61198')}
                     </div>
                   </Show>
                   <div
@@ -623,8 +672,8 @@ export default function Conversation(props: {
                               </span>
                               <span>
                                 <Icon name="sparkles" size="var(--size-12px)" />
-                                {d.provider || m.provider || 'Pending provider'} ·{' '}
-                                {d.model || m.model || 'Pending model'}
+                                {d.provider || m.provider || tr('m27fd4293c9b1')} ·{' '}
+                                {d.model || m.model || tr('ma826bfcce620')}
                               </span>
                               <span>
                                 <Icon
@@ -637,7 +686,7 @@ export default function Conversation(props: {
                                   }
                                   size="var(--size-12px)"
                                 />
-                                {d.status}
+                                {displayLabel(d.status)}
                               </span>
                               <Show when={d.error}>
                                 <p role="alert">{d.error}</p>
@@ -694,7 +743,7 @@ export default function Conversation(props: {
                         <button
                           onClick={() => {
                             stopSpeech?.();
-                            notify('Browser speech stopped');
+                            notify(tr('ma73044eb9d7f'));
                             setMessageMenu('');
                           }}
                         >
@@ -719,7 +768,7 @@ export default function Conversation(props: {
                                 setMessageMenu('');
                               }}
                             >
-                              {m.reaction === reaction ? 'Remove ' : ''}
+                              {m.reaction === reaction ? tr('m5948954e3b49') : ''}
                               {label}
                               {tr('me52cc9022f36')}
                             </button>
@@ -732,7 +781,7 @@ export default function Conversation(props: {
                           }}
                         >
                           <Icon name="pin" size="var(--size-15px)" />
-                          {m.pinned ? 'Unpin' : 'Pin'}
+                          {m.pinned ? tr('mee3c71613054') : tr('mff1cee744146')}
                         </button>
                         <button
                           onClick={() => {
@@ -760,7 +809,7 @@ export default function Conversation(props: {
                     />
                     <IconButton
                       icon="pin"
-                      label={m.pinned ? 'Unpin message' : 'Pin message'}
+                      label={m.pinned ? tr('mbe8d20ff25bd') : tr('mb936d7787033')}
                       active={m.pinned}
                       onClick={() => void act('message.pin', { id: m.id, pinned: !m.pinned })}
                     />
@@ -827,7 +876,8 @@ export default function Conversation(props: {
           <section class="agent-exchanges">
             <button onClick={() => setExchangeOpen(!exchangeOpen())}>
               <Icon name="chat" size="var(--size-15px)" />
-              {exchanges().length} {exchanges().length === 1 ? 'message' : 'messages'}
+              {exchanges().length}{' '}
+              {exchanges().length === 1 ? tr('mab530a13e459') : tr('mf5cccfb73751')}
               {tr('mf8bed9a5bddb')}
               <Icon name="down" size="var(--size-14px)" />
             </button>
@@ -840,10 +890,15 @@ export default function Conversation(props: {
                     );
                   return (
                     <button onClick={() => other() && props.onAgent(other()!.id)}>
-                      <Avatar hue={other()?.hue} shape={other()?.shape} size="var(--size-18px)" />
-                      <strong>{other()?.name || 'Agent'}</strong>
+                      <Avatar
+                        id={other()?.id}
+                        hue={other()?.hue}
+                        shape={other()?.shape}
+                        size="var(--size-18px)"
+                      />
+                      <strong>{other()?.name || tr('m11b39c93777e')}</strong>
                       <span>{m.text.slice(0, 80)}</span>
-                      <small>{m.status}</small>
+                      <small>{displayLabel(m.status)}</small>
                     </button>
                   );
                 }}
@@ -925,7 +980,7 @@ export default function Conversation(props: {
             <Icon name="back" size="var(--size-13px)" />
             <span>
               {tr('m3d393bf19a86')}
-              {reply()!.role === 'user' ? 'your message' : props.agent.name}
+              {reply()!.role === 'user' ? tr('m21e45fd1c90d') : props.agent.name}
               <small>{reply()!.text.slice(0, 90)}</small>
             </span>
             <IconButton
@@ -951,7 +1006,7 @@ export default function Conversation(props: {
                     {a.name}
                     <button
                       type="button"
-                      aria-label={`Remove ${a.name}`}
+                      aria-label={tr('m9fc9271b9acf', { v0: a.name })}
                       onClick={() => setAttachments((v) => v.filter((_, n) => n !== i()))}
                     >
                       <Icon name="close" size="var(--size-12px)" />
@@ -963,8 +1018,8 @@ export default function Conversation(props: {
           </Show>
           <textarea
             ref={input}
-            aria-label={`Message ${props.agent.name}`}
-            placeholder={`Message ${props.agent.name}…`}
+            aria-label={tr('mfce59a5f1fa1', { v0: props.agent.name })}
+            placeholder={tr('mbc7ccac9545a', { v0: props.agent.name })}
             value={draft()}
             rows={2}
             onInput={(e) => {
@@ -997,7 +1052,14 @@ export default function Conversation(props: {
                       input.focus();
                     }}
                   >
-                    <Avatar hue={a.hue} shape={a.shape} size="var(--size-22px)" />
+                    <Avatar
+                      id={a.id}
+                      eyes={a.avatarEyes}
+                      finish={a.avatarStyle}
+                      hue={a.hue}
+                      shape={a.shape}
+                      size="var(--size-22px)"
+                    />
                     <strong>{a.name}</strong>
                     <span>{a.title}</span>
                     <Badge>{tr('m11b39c93777e')}</Badge>
@@ -1019,9 +1081,7 @@ export default function Conversation(props: {
                     text: draft(),
                   });
                   setDraft('');
-                  notify(
-                    'Steering saved for the next provider call. Queue or send a turn to apply it.',
-                  );
+                  notify(tr('mebced294a871'));
                 } catch (e: any) {
                   notify(e.message);
                 }
@@ -1068,7 +1128,7 @@ export default function Conversation(props: {
                       onClick={() => {
                         props.onPanel('Browser');
                         setAddMenu(false);
-                        notify('Use Teach a task in the browser pane to record and review steps.');
+                        notify(tr('m695920c55172'));
                       }}
                     >
                       <Icon name="globe" size="var(--size-14px)" />
@@ -1106,7 +1166,7 @@ export default function Conversation(props: {
                 }}
               />
               <span class="composer-hint">
-                {working() ? 'Your next message will be queued' : 'Give an idea a little momentum'}
+                {working() ? tr('m45b0f761db35') : tr('m66398184eb78')}
               </span>
             </div>
             <div class="composer-right">
@@ -1117,7 +1177,7 @@ export default function Conversation(props: {
                   <button
                     class="send-button"
                     type="submit"
-                    aria-label={draft().trim() ? 'Send message' : 'Voice conversation'}
+                    aria-label={draft().trim() ? tr('m93a26b1eaff9') : tr('m399d0f64b210')}
                     onClick={(e) => {
                       if (!draft().trim()) {
                         e.preventDefault();
@@ -1160,12 +1220,12 @@ export default function Conversation(props: {
         <div class="composer-caption">
           <span>
             <Icon name="shield" size="var(--size-10px)" />
-            {props.agent.provider === 'demo'
-              ? 'Offline demo · Simulated replies'
-              : 'Runs on this computer'}
+            {props.agent.provider === 'demo' ? tr('m649fa3485621') : tr('mcb935775c420')}
           </span>
           <span>
-            {snapshot()?.settings.sendShortcut === 'mod-enter' ? '⌘/Ctrl + Enter' : 'Enter'}
+            {snapshot()?.settings.sendShortcut === 'mod-enter'
+              ? tr('mb1160f188a9b')
+              : tr('mdc8659db6d41')}
             {tr('ma8cc52c9b83a')} <span class="caption-dot">·</span>
             {tr('m1d78e6d21a81')}
           </span>

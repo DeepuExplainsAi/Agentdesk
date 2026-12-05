@@ -33,6 +33,7 @@ export function expandGraph(graph: Graph, depth = 0): Graph {
         ...child.nodes.map((n) => ({
           ...n,
           id: remap(n.id),
+          sourceKey: short(node.id + ':' + (n.sourceKey || n.id)),
           name: `${node.name} ${iteration + 1} · ${n.name}`,
         })),
       );

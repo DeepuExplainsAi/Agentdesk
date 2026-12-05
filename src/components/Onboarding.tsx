@@ -161,7 +161,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             <div class="code-inputs">
               <For each={Array.from({ length: 8 })}>
                 {(_, i) => (
-                  <input aria-label={`Code character ${i() + 1}`} maxlength={1} disabled />
+                  <input aria-label={tr('mcf5d4512121a', { v0: i() + 1 })} maxlength={1} disabled />
                 )}
               </For>
             </div>

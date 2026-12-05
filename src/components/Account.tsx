@@ -22,10 +22,10 @@ export function AuthGate(props: { children: JSX.Element }) {
             </div>
             <h2>
               {authState().setupRequired
-                ? 'Create owner account'
+                ? tr('m75d8201c860a')
                 : invite()
-                  ? 'Accept invitation'
-                  : 'Sign in to AgentDesk'}
+                  ? tr('m7e17aadc3039')
+                  : tr('macbd0fe4beff')}
             </h2>
             <p>{tr('m8c58ef470309')}</p>
             <form
@@ -76,12 +76,12 @@ export function AuthGate(props: { children: JSX.Element }) {
               </Show>
               <button class="primary" disabled={busy() || authState().loading}>
                 {busy()
-                  ? 'Please wait…'
+                  ? tr('m4660a983366f')
                   : authState().setupRequired
-                    ? 'Create owner'
+                    ? tr('mf3d579b55aff')
                     : invite()
-                      ? 'Join workspace'
-                      : 'Sign in'}
+                      ? tr('m5bc5bd172d1c')
+                      : tr('mbfd402b2f6f3')}
               </button>
             </form>
           </section>
@@ -108,7 +108,7 @@ export function AccountSettings() {
             await authRequest('password', { currentPassword: current(), password: password() });
             setCurrent('');
             setPassword('');
-            notify('Password changed. Other sessions signed out.');
+            notify(tr('mb7d11472a4c2'));
           } catch (e: any) {
             notify(e.message);
           }
@@ -177,7 +177,7 @@ export function Ownership(props: { auditOnly?: boolean }) {
   };
   return (
     <section class="ownership">
-      <h2>{props.auditOnly ? 'Audit log' : 'Members and access'}</h2>
+      <h2>{props.auditOnly ? tr('me4d36f9a4e22') : tr('m5982e4a152c9')}</h2>
       <Show
         when={admin()}
         fallback={
@@ -190,7 +190,7 @@ export function Ownership(props: { auditOnly?: boolean }) {
       >
         <button class="subtle" onClick={load}>
           {tr('m6230f7a0536b')}
-          {props.auditOnly ? 'audit log' : 'members'}
+          {props.auditOnly ? tr('m83825da33d61') : tr('m17373ca1c763')}
         </button>
         <Show when={!props.auditOnly}>
           <form
@@ -226,8 +226,8 @@ export function Ownership(props: { auditOnly?: boolean }) {
                 <Show when={identity()?.role === 'owner'}>
                   <option value="admin">{tr('m8c6976e5b541')}</option>
                 </Show>
-                <option>{tr('me31ab643c44f')}</option>
-                <option>{tr('m4fed3970dcc0')}</option>
+                <option value={'member'}>{tr('me31ab643c44f')}</option>
+                <option value={'read-only'}>{tr('m4fed3970dcc0')}</option>
               </select>
             </label>
             <fieldset>
@@ -263,9 +263,9 @@ export function Ownership(props: { auditOnly?: boolean }) {
               onClick={async () => {
                 try {
                   await navigator.clipboard.writeText(link());
-                  notify('Invitation copied');
+                  notify(tr('ma4c64c220f74'));
                 } catch {
-                  notify('Select and copy the invitation link.');
+                  notify(tr('m6e64a0541b31'));
                 }
               }}
             >
@@ -306,10 +306,10 @@ export function Ownership(props: { auditOnly?: boolean }) {
                       }}
                     >
                       <Show when={identity()?.role === 'owner'}>
-                        <option>{tr('m8c6976e5b541')}</option>
+                        <option value={'admin'}>{tr('m8c6976e5b541')}</option>
                       </Show>
-                      <option>{tr('me31ab643c44f')}</option>
-                      <option>{tr('m4fed3970dcc0')}</option>
+                      <option value={'member'}>{tr('me31ab643c44f')}</option>
+                      <option value={'read-only'}>{tr('m4fed3970dcc0')}</option>
                     </select>
                   </label>
                   <fieldset>
@@ -322,12 +322,31 @@ export function Ownership(props: { auditOnly?: boolean }) {
                         <label>
                           <input
                             type="checkbox"
-                            checked={u.agentIds.includes(a.id)}
+                            checked={
+                              (u.agentAccess?.[a.id] ??
+                                (u.role === 'admin'
+                                  ? 'manage'
+                                  : u.agentIds.includes(a.id)
+                                    ? u.role === 'read-only'
+                                      ? 'view'
+                                      : 'chat'
+                                    : 'none')) !== 'none'
+                            }
                             onChange={async (e) => {
                               try {
                                 await team('update', {
                                   ...u,
                                   disabled: false,
+                                  agentAccess: {
+                                    ...u.agentAccess,
+                                    [a.id]: e.currentTarget.checked
+                                      ? u.role === 'admin'
+                                        ? 'manage'
+                                        : u.role === 'read-only'
+                                          ? 'view'
+                                          : 'chat'
+                                      : 'none',
+                                  },
                                   agentIds: e.currentTarget.checked
                                     ? [...u.agentIds, a.id]
                                     : u.agentIds.filter((id: string) => id !== a.id),
@@ -339,6 +358,43 @@ export function Ownership(props: { auditOnly?: boolean }) {
                             }}
                           />
                           {a.name}
+                          <select
+                            aria-label={tr('m7cedc473ccc5', { v0: a.name })}
+                            value={
+                              u.agentAccess?.[a.id] ??
+                              (u.role === 'admin'
+                                ? 'manage'
+                                : u.agentIds.includes(a.id)
+                                  ? u.role === 'read-only'
+                                    ? 'view'
+                                    : 'chat'
+                                  : 'none')
+                            }
+                            onChange={async (e) => {
+                              const level = e.currentTarget.value;
+                              try {
+                                await team('update', {
+                                  ...u,
+                                  disabled: false,
+                                  agentAccess: { ...u.agentAccess, [a.id]: level },
+                                  agentIds:
+                                    level === 'none'
+                                      ? u.agentIds.filter((id: string) => id !== a.id)
+                                      : [...new Set([...u.agentIds, a.id])],
+                                });
+                                await load();
+                              } catch (error: any) {
+                                notify(error.message);
+                              }
+                            }}
+                          >
+                            <option value="none">{tr('m9b1f0823459d')}</option>
+                            <option value="view">{tr('m9b4c6c8590e9')}</option>
+                            <Show when={u.role !== 'read-only'}>
+                              <option value="chat">{tr('m460b3a7da007')}</option>
+                              <option value="manage">{tr('m5a23444828db')}</option>
+                            </Show>
+                          </select>
                         </label>
                       )}
                     </For>
@@ -349,7 +405,7 @@ export function Ownership(props: { auditOnly?: boolean }) {
                       try {
                         await team('update', { ...u, disabled: true });
                         await load();
-                        notify('Account disabled and sessions revoked');
+                        notify(tr('m5d9b34bbd26f'));
                       } catch (e: any) {
                         notify(e.message);
                       }

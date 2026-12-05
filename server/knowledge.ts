@@ -26,14 +26,25 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
     }
     return core.store.put('memories', {
       ...input,
+      source: input.source || (input.id ? core.require<any>('memories', input.id).source : 'added'),
       id: input.id || uid('memory'),
       createdAt: input.id ? core.require<Memory>('memories', input.id).createdAt : Date.now(),
     });
   });
   core.handlers.set('memory.delete', ({ id }) => {
-    core.require('memories', id);
+    const row = core.require<any>('memories', id);
+    core.store.put('deletedMemories', { ...row, deletedAt: Date.now() });
     core.store.remove('memories', id);
     return { ok: true };
+  });
+  core.handlers.set('memory.restore', ({ id }) => {
+    const row = core.require<any>('deletedMemories', id);
+    core.require('agents', row.agentId);
+    if (Date.now() - row.deletedAt > 300000) throw new PublicError('Undo expired');
+    const { deletedAt, ...restored } = row;
+    core.store.put('memories', restored);
+    core.store.remove('deletedMemories', id);
+    return restored;
   });
   core.handlers.set('memory.clear', ({ agentId }) => {
     core.require('agents', agentId);

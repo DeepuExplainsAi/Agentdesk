@@ -1,4 +1,4 @@
-import { t as tr } from '../i18n';
+import { t as tr, label } from '../i18n';
 import { createSignal, For, Show } from 'solid-js';
 import { snapshot, act } from '../api';
 export default function LocalPreferences(props: { name: string }) {
@@ -26,7 +26,7 @@ export default function LocalPreferences(props: { name: string }) {
       }}
     >
       <h3 class="settings-section-label">
-        {props.name === 'Personality' ? 'Server instructions' : 'New agents'}
+        {props.name === 'Personality' ? tr('m1ec4baa68605') : tr('md489c2d2ee19')}
       </h3>
       <div class="settings-group">
         <Show
@@ -88,7 +88,7 @@ export default function LocalPreferences(props: { name: string }) {
       </div>
       <button class="primary">
         {tr('mf5f25c5769e6')}
-        {props.name}
+        {label(props.name)}
       </button>
     </form>
   );

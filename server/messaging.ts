@@ -18,6 +18,9 @@ export class Messaging {
   timer: ReturnType<typeof setInterval>;
   sockets = new Map<string, WebSocket>();
   busy = new Set<string>();
+  sending = new Set<string>();
+  receiving = new Set<string>();
+  outboxTimer: ReturnType<typeof setInterval>;
   rates = new Map<string, { start: number; count: number }>();
   constructor(
     readonly core: Core,
@@ -50,6 +53,13 @@ export class Messaging {
       secrets.remove('chat-socket-' + id);
       return { deleted: true };
     });
+    core.handlers.set('messaging.file', ({ id, name, content }) =>
+      this.sendFile(core.require<any>('messaging', id), {
+        name,
+        content,
+        size: Buffer.from(content.split(',')[1] || '', 'base64').length,
+      }),
+    );
     core.handlers.set('messaging.poll', ({ id }) => this.poll(id));
     core.handlers.set('messaging.test', async ({ id }) => {
       const c = core.require<any>('messaging', id);
@@ -70,6 +80,8 @@ export class Messaging {
           );
     }, 10000);
     this.timer.unref();
+    this.outboxTimer = setInterval(() => void this.flushOutbox(), 1000);
+    this.outboxTimer.unref();
   }
   base(kind: string) {
     const fixture = process.env.AGENTDESK_MESSAGING_FIXTURE;
@@ -97,6 +109,7 @@ export class Messaging {
       method,
       headers: {
         'Content-Type': 'application/json',
+        ...(c.idempotencyKey ? { 'Idempotency-Key': c.idempotencyKey } : {}),
         Authorization:
           (c.kind === 'discord' ? 'Bot ' : 'Bearer ') +
           (path === '/apps.connections.open'
@@ -135,6 +148,7 @@ export class Messaging {
       const [channel, ts] = thread.split(':');
       return this.call(c, '/chat.postMessage', {
         channel,
+        ...(c.idempotencyKey ? { client_msg_id: c.idempotencyKey } : {}),
         text: content,
         ...(ts ? { thread_ts: ts } : {}),
       });
@@ -142,6 +156,9 @@ export class Messaging {
     if (c.kind === 'discord')
       return this.call(c, `/channels/${encodeURIComponent(thread)}/messages`, {
         content,
+        ...(c.idempotencyKey
+          ? { nonce: digest(c.idempotencyKey).slice(0, 24), enforce_nonce: true }
+          : {}),
         allowed_mentions: { parse: [] },
       });
     const endpoint = process.env.AGENTDESK_MESSAGING_WEBHOOK_HTTPS;
@@ -158,6 +175,16 @@ export class Messaging {
     return { sent: true };
   }
   async incoming(id: string, event: IncomingChat) {
+    const key = digest(id + ':' + event.eventId);
+    if (this.receiving.has(key)) return { duplicate: true };
+    this.receiving.add(key);
+    try {
+      return await this.receive(id, event);
+    } finally {
+      this.receiving.delete(key);
+    }
+  }
+  private async receive(id: string, event: IncomingChat) {
     const c = this.core.require<any>('messaging', id);
     if (!c.enabled || !c.allowed.includes(event.sender))
       throw new PublicError('Sender not allowed or connector disabled');
@@ -193,8 +220,10 @@ export class Messaging {
       attachments.length > 3 ||
       attachments.some(
         (a) =>
-          a.size > 256000 ||
-          !/^data:text\/plain;base64,[a-zA-Z0-9+/=]+$/.test(a.content) ||
+          a.size > 1000000 ||
+          !/^data:(?:text\/plain|image\/(?:png|jpeg|gif|webp));base64,[a-zA-Z0-9+/=]+$/.test(
+            a.content,
+          ) ||
           Buffer.from(a.content.split(',')[1], 'base64').length !== a.size,
       )
     )
@@ -232,27 +261,165 @@ export class Messaging {
   }
   async complete(d: any, text: string) {
     const receipt = this.core.store.all<any>('chatReceipts').find((r) => r.deliveryId === d.id);
-    if (!receipt) return;
+    if (!receipt || this.core.store.get('chatOutbox', d.id)) return;
     const c = this.core.store.get<any>('messaging', receipt.connectorId);
     if (!c?.enabled) return;
-    try {
-      await this.send(
-        c,
-        d.status === 'complete' ? text : 'Agent response stopped or failed.',
-        receipt.thread,
+    this.secrets.set(
+      'chat-outbox-' + d.id,
+      JSON.stringify({
+        text: d.status === 'complete' ? text : 'Agent response stopped or failed.',
+        thread: receipt.thread,
+      }),
+    );
+    this.core.store.put('chatOutbox', {
+      id: d.id,
+      connectorId: c.id,
+      status: 'pending',
+      attempts: 0,
+      nextAt: Date.now(),
+    });
+    await this.flushOutbox();
+  }
+  async flushOutbox(now = Date.now()) {
+    for (const row of this.core.store
+      .all<any>('chatOutbox')
+      .filter((r) => r.status === 'pending' && r.nextAt <= now)
+      .slice(0, 20)) {
+      if (this.sending.has(row.id)) continue;
+      const c = this.core.store.get<any>('messaging', row.connectorId);
+      if (!c?.enabled) continue;
+      this.sending.add(row.id);
+      try {
+        const payload = JSON.parse(this.secrets.get('chat-outbox-' + row.id) || '{}');
+        if (typeof payload.text !== 'string') throw new PublicError('Outbox payload unavailable');
+        await this.send({ ...c, idempotencyKey: row.id }, payload.text, payload.thread);
+        this.core.store.put('chatOutbox', {
+          ...row,
+          attempts: row.attempts + 1,
+          status: 'delivered',
+        });
+        this.secrets.remove('chat-outbox-' + row.id);
+        this.core.store.put('chatAudit', {
+          id: uid('chat-audit'),
+          connectorId: c.id,
+          action: 'replied',
+          at: now,
+        });
+      } catch {
+        const attempts = row.attempts + 1;
+        this.core.store.put('chatOutbox', {
+          ...row,
+          attempts,
+          nextAt: now + Math.min(60000, 1000 * 2 ** attempts),
+          status: attempts >= 5 ? 'failed' : 'pending',
+        });
+        this.core.store.put('messaging', {
+          ...c,
+          state:
+            attempts >= 5
+              ? 'outbox failed after five attempts; review destination before manual retry'
+              : 'reply pending retry; at-least-once delivery',
+        });
+      } finally {
+        this.sending.delete(row.id);
+      }
+    }
+  }
+  async media(c: any, url: string, name: string, mime: string) {
+    const u = new URL(url),
+      fixture = process.env.AGENTDESK_MESSAGING_FIXTURE;
+    const fixtureOrigin = fixture ? new URL(fixture).origin : undefined;
+    const allowed =
+      (u.protocol === 'https:' &&
+        !u.username &&
+        !u.password &&
+        ((c.kind === 'telegram' && u.hostname === 'api.telegram.org') ||
+          (c.kind === 'slack' && u.hostname === 'files.slack.com') ||
+          (c.kind === 'discord' &&
+            ['cdn.discordapp.com', 'media.discordapp.net'].includes(u.hostname)))) ||
+      (fixtureOrigin && u.origin === fixtureOrigin);
+    if (!allowed) throw new PublicError('Untrusted media host');
+    const type = mime.split(';')[0];
+    if (!['text/plain', 'image/png', 'image/jpeg', 'image/gif', 'image/webp'].includes(type))
+      throw new PublicError('Unsupported media type');
+    const response = await this.transport(url, {
+      headers:
+        c.kind === 'slack' ? { Authorization: 'Bearer ' + this.secrets.get('chat-' + c.id) } : {},
+      redirect: 'error',
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw new PublicError('Media download refused');
+    const parts: Buffer[] = [];
+    let size = 0;
+    for await (const chunk of response.body as any) {
+      size += chunk.length;
+      if (size > 1000000) throw new PublicError('Media exceeds 1 MB');
+      parts.push(Buffer.from(chunk));
+    }
+    return {
+      name: name.slice(0, 120),
+      size,
+      content: `data:${type};base64,` + Buffer.concat(parts).toString('base64'),
+    };
+  }
+  async sendFile(c: any, file: { name: string; content: string; size: number }) {
+    const parsed =
+      /^data:(text\/plain|image\/(?:png|jpeg|gif|webp));base64,([a-zA-Z0-9+/=]+)$/.exec(
+        file.content,
       );
-      this.core.store.put('chatAudit', {
-        id: uid('chat-audit'),
-        connectorId: c.id,
-        action: 'replied',
-        at: Date.now(),
+    if (!parsed || file.size > 1000000 || Buffer.from(parsed[2], 'base64').length !== file.size)
+      throw new PublicError('Bounded text/image attachment required');
+    const bytes = Buffer.from(parsed[2], 'base64'),
+      token = this.secrets.get('chat-' + c.id);
+    if (c.kind === 'slack') {
+      const upload = await this.call(c, '/files.getUploadURLExternal', {
+        filename: file.name,
+        length: bytes.length,
       });
-    } catch {
-      this.core.store.put('messaging', {
-        ...c,
-        state: 'reply failed; not retried to avoid duplicates',
+      const target = new URL(upload.upload_url),
+        fixture = process.env.AGENTDESK_MESSAGING_FIXTURE;
+      if (
+        !(target.protocol === 'https:' && target.hostname === 'files.slack.com') &&
+        !(fixture && target.origin === new URL(fixture).origin)
+      )
+        throw new PublicError('Untrusted upload host');
+      const sent = await this.transport(target.href, {
+        method: 'POST',
+        body: bytes,
+        redirect: 'error',
+        signal: AbortSignal.timeout(10000),
+      });
+      if (!sent.ok) throw new PublicError('Upload failed');
+      const [channel_id, thread_ts] = c.destination.split(':');
+      return this.call(c, '/files.completeUploadExternal', {
+        files: [{ id: upload.file_id, title: file.name }],
+        channel_id,
+        ...(thread_ts ? { thread_ts } : {}),
       });
     }
+    if (!['telegram', 'discord'].includes(c.kind))
+      throw new PublicError('File upload requires a configured messaging media API');
+    const form = new FormData();
+    form.set(
+      c.kind === 'telegram' ? 'document' : 'files[0]',
+      new Blob([bytes], { type: parsed[1] }),
+      file.name,
+    );
+    if (c.kind === 'telegram') form.set('chat_id', c.destination.split(':')[0]);
+    else form.set('payload_json', JSON.stringify({ allowed_mentions: { parse: [] } }));
+    const path =
+      c.kind === 'telegram'
+        ? `/bot${token}/sendDocument`
+        : `/channels/${encodeURIComponent(c.destination)}/messages`;
+    const response = await this.transport(this.base(c.kind) + path, {
+      method: 'POST',
+      headers: c.kind === 'discord' ? { Authorization: 'Bot ' + token } : {},
+      body: form,
+      redirect: 'error',
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw new PublicError('Media upload refused');
+    return { sent: true };
   }
   async poll(id: string) {
     assertSpawnAllowed();
@@ -269,11 +436,33 @@ export class Messaging {
         });
         for (const u of (data.result || []).slice(0, 100)) {
           const m = u.message;
-          if (m?.text && !m.from?.is_bot)
+          const files = [];
+          if (m?.document && m.document.file_size <= 1000000) {
+            const metadata = await this.call(c, `/bot${this.secrets.get('chat-' + id)}/getFile`, {
+              file_id: m.document.file_id,
+            });
+            if (
+              !/^[a-zA-Z0-9_./-]+$/.test(metadata.result.file_path) ||
+              metadata.result.file_path.includes('..')
+            )
+              throw new PublicError('Media path refused');
+            files.push(
+              await this.media(
+                c,
+                this.base(c.kind) +
+                  `/file/bot${this.secrets.get('chat-' + id)}/` +
+                  metadata.result.file_path,
+                m.document.file_name || 'attachment.txt',
+                m.document.mime_type || 'text/plain',
+              ),
+            );
+          }
+          if ((m?.text || files.length) && !m.from?.is_bot)
             await this.incoming(id, {
               sender: String(m.from.id),
               thread: String(m.chat.id) + (m.message_thread_id ? ':' + m.message_thread_id : ''),
-              text: m.text,
+              text: m.text || m.caption || 'Attachment',
+              attachments: files,
               eventId: String(u.update_id),
             }).catch(() => {});
           c.offset = u.update_id + 1;
@@ -306,46 +495,98 @@ export class Messaging {
       throw new PublicError('Untrusted gateway');
     const ws = new WebSocket(url, { maxPayload: 256000 });
     this.sockets.set(c.id, ws);
-    let heartbeat: ReturnType<typeof setInterval> | undefined;
+    let heartbeat: ReturnType<typeof setInterval> | undefined,
+      acknowledged = true;
+    let gateway: any;
+    try {
+      gateway = JSON.parse(this.secrets.get('chat-gateway-' + c.id) || '{}');
+    } catch {
+      gateway = {};
+    }
     ws.on('message', async (b) => {
       try {
         const e = JSON.parse(b.toString());
         if (c.kind === 'slack') {
           if (e.envelope_id) ws.send(JSON.stringify({ envelope_id: e.envelope_id }));
           const m = e.payload?.event;
-          if (m?.type === 'message' && !m.bot_id && m.text)
+          const files = [];
+          for (const file of (m?.files || []).slice(0, 3))
+            if (file.size <= 1000000)
+              files.push(
+                await this.media(
+                  c,
+                  file.url_private_download || file.url_private,
+                  file.name,
+                  file.mimetype,
+                ),
+              );
+          if (m?.type === 'message' && !m.bot_id && (m.text || files.length))
             await this.incoming(c.id, {
               sender: m.user,
               thread: m.channel + ':' + (m.thread_ts || m.ts),
-              text: m.text,
+              text: m.text || 'Attachment',
+              attachments: files,
               eventId: e.envelope_id,
             });
         } else {
+          if (e.s !== undefined) gateway.seq = e.s;
+          if (e.t === 'READY') gateway.session = e.d.session_id;
+          if (e.op === 11) acknowledged = true;
+          if (e.op === 9) gateway = {};
+          if (e.op === 7 || e.op === 9) {
+            ws.close();
+            return;
+          }
+          this.secrets.set('chat-gateway-' + c.id, JSON.stringify(gateway));
           if (e.op === 10) {
             ws.send(
               JSON.stringify({
-                op: 2,
-                d: {
-                  token: this.secrets.get('chat-' + c.id),
-                  intents: 33281,
-                  properties: { os: process.platform, browser: 'AgentDesk', device: 'AgentDesk' },
-                },
+                op: gateway.session ? 6 : 2,
+                d: gateway.session
+                  ? {
+                      token: this.secrets.get('chat-' + c.id),
+                      session_id: gateway.session,
+                      seq: gateway.seq,
+                    }
+                  : {
+                      token: this.secrets.get('chat-' + c.id),
+                      intents: 33281,
+                      properties: {
+                        os: process.platform,
+                        browser: 'AgentDesk',
+                        device: 'AgentDesk',
+                      },
+                    },
               }),
             );
             heartbeat = setInterval(
               () => {
-                if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ op: 1, d: null }));
+                if (!acknowledged) {
+                  ws.close();
+                  return;
+                }
+                acknowledged = false;
+                if (ws.readyState === WebSocket.OPEN)
+                  ws.send(JSON.stringify({ op: 1, d: gateway.seq ?? null }));
               },
               Math.max(1000, e.d.heartbeat_interval),
             );
           }
-          if (e.t === 'MESSAGE_CREATE' && !e.d.author.bot)
+          if (e.t === 'MESSAGE_CREATE' && !e.d.author.bot) {
+            const files = [];
+            for (const file of (e.d.attachments || []).slice(0, 3))
+              if (file.size <= 1000000)
+                files.push(
+                  await this.media(c, file.url, file.filename, file.content_type || 'text/plain'),
+                );
             await this.incoming(c.id, {
               sender: e.d.author.id,
               thread: e.d.channel_id,
-              text: e.d.content,
+              text: e.d.content || 'Attachment',
+              attachments: files,
               eventId: e.d.id,
             });
+          }
         }
       } catch {
         /* denied/malformed external events never become commands */
@@ -383,6 +624,7 @@ export class Messaging {
   }
   close() {
     clearInterval(this.timer);
+    clearInterval(this.outboxTimer);
     for (const ws of this.sockets.values()) ws.close();
   }
 }

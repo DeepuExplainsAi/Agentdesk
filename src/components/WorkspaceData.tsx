@@ -66,15 +66,15 @@ export default function WorkspaceData() {
                 const file = field.files?.[0];
                 if (!file) return;
                 if (file.size > 48000000) {
-                  notify('Backup exceeds 48 MB limit');
+                  notify(tr('m9c3caf724cdb'));
                   return;
                 }
                 try {
                   const backup = JSON.parse(await file.text());
                   const restored = await act('workspace.restore', { backup });
-                  if (restored) notify('Workspace restored');
+                  if (restored) notify(tr('m747478a682a6'));
                 } catch {
-                  notify('Invalid backup JSON');
+                  notify(tr('m44ce6e5c345e'));
                 } finally {
                   field.value = '';
                 }

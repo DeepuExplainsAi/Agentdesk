@@ -1,4 +1,10 @@
 export type Agent = {
+  avatarStyle?: 'enamel' | 'outline' | 'soft';
+  avatarEyes?: number | null;
+  effort?: 'default' | 'low' | 'medium' | 'high';
+  pendingProvider?: string;
+  pendingModel?: string;
+  pendingEffort?: 'default' | 'low' | 'medium' | 'high';
   compactReplies?: boolean;
   replyFormat?: 'text' | 'json';
   id: string;
@@ -53,6 +59,7 @@ export type Delivery = {
   error?: string;
   usage?: { promptTokens?: number; completionTokens?: number; cost?: number; currency: 'USD' };
   steering?: string;
+  steeredInto?: string;
   lane: 'main' | 'task' | 'channel' | 'messaging';
   sender?: string;
   provider?: string;
@@ -119,6 +126,8 @@ export type Provider = {
   hasSignIn?: boolean;
 };
 export type WorkflowNode = {
+  /** Host-generated origin shared by expanded loop passes, never accepted from graph input. */
+  sourceKey?: string;
   id: string;
   kind:
     | 'trigger'
@@ -168,6 +177,8 @@ export type WorkflowRun = {
     status: 'running' | 'done' | 'approval' | 'failed' | 'skipped';
     output: string;
     input?: string;
+    inputSignature?: string;
+    cachedFrom?: string;
     deliveryId?: string;
     branch?: 'yes' | 'no';
   }[];

@@ -1,6 +1,6 @@
 import { appearance } from '../appearance';
 import { AppearanceControls, OperationsPanel, CompanionPanel, MessagingPanel } from './Reach';
-import { t as tr } from '../i18n';
+import { t as tr, label } from '../i18n';
 import { browserTone } from '../browser-sound';
 import {
   StorageManager,
@@ -9,6 +9,7 @@ import {
   Sessions,
   BrowserProfiles,
   DesktopControls,
+  DesktopUpdates,
 } from './WebFeatures';
 import LocalPreferences from './LocalPreferences';
 import { AccountSettings, Ownership } from './Account';
@@ -73,18 +74,16 @@ export default function Settings(props: {
   const [query, setQuery] = createSignal('');
   const settings = () => snapshot()?.settings;
   const save = (value: Record<string, unknown>) => void act('settings.update', value);
-  const soon = () =>
-    notify(
-      'Unavailable: this installation has no reviewed native/account service for this action.',
-    );
+  const soon = () => notify(tr('m088df83cbdd6'));
+  const translatedLabel = label;
   const row = (label: string, description: string, key: string) => (
     <div class="setting-row">
       <span>
-        <strong>{label}</strong>
-        <small>{description}</small>
+        <strong>{translatedLabel(label)}</strong>
+        <small>{translatedLabel(description)}</small>
       </span>
       <Toggle
-        label={label}
+        label={translatedLabel(label)}
         value={!!settings()?.[key]}
         onChange={(value) => save({ [key]: value })}
       />
@@ -92,13 +91,11 @@ export default function Settings(props: {
   );
   function listen() {
     if (!('speechSynthesis' in window)) {
-      notify('Speech is not supported by this browser.');
+      notify(tr('m4377c440a5da'));
       return;
     }
     speechSynthesis.cancel();
-    const sample = new SpeechSynthesisUtterance(
-      'Hello. This is how your replies will sound. A little clarity, and a little more possibility.',
-    );
+    const sample = new SpeechSynthesisUtterance(tr('m1cf125998d7c'));
     sample.voice =
       speechSynthesis.getVoices().find((v) => v.voiceURI === settings()?.speechVoice) || null;
     sample.rate = Number(settings()?.speechSpeed || 1);
@@ -118,7 +115,7 @@ export default function Settings(props: {
       </div>
       <div class="settings-layout">
         <nav aria-label={tr('me26d51d36781')}>
-          <h2 class="settings-nav-title">{local() ? '🟠 Local' : 'Your settings'}</h2>
+          <h2 class="settings-nav-title">{local() ? tr('m4968aef3d962') : tr('m7760b0238e10')}</h2>
           <label class="settings-search">
             <Icon name="search" size="var(--size-13px)" />
             <input
@@ -138,18 +135,19 @@ export default function Settings(props: {
             {(group) => (
               <>
                 <Show when={group !== 'Preferences'}>
-                  <h3>{group}</h3>
+                  <h3>{label(group)}</h3>
                 </Show>
                 <For
                   each={(local() ? localSections : sections).filter(
                     (s) =>
-                      s.group === group && s.name.toLowerCase().includes(query().toLowerCase()),
+                      s.group === group &&
+                      label(s.name).toLowerCase().includes(query().toLowerCase()),
                   )}
                 >
                   {(s) => (
                     <button classList={{ active: tab() === s.name }} onClick={() => setTab(s.name)}>
                       <Icon name={s.icon} size="var(--size-14px)" />
-                      {s.name}
+                      {label(s.name)}
                     </button>
                   )}
                 </For>
@@ -165,13 +163,13 @@ export default function Settings(props: {
             }}
           >
             <Icon name={local() ? 'users' : 'monitor'} size="var(--size-14px)" />
-            {local() ? 'Your settings' : 'Local server settings'}
+            {local() ? tr('m7760b0238e10') : tr('m96fa3461d362')}
             <Icon name="right" size="var(--size-12px)" />
           </button>
         </nav>
-        <div class="settings-content">
+        <div class="settings-content" tabindex="0" role="region" aria-label={label(tab())}>
           <header>
-            <h2>{tab()}</h2>
+            <h2>{label(tab())}</h2>
           </header>
           <Show when={local()} fallback={<></>}>
             <Switch>
@@ -220,7 +218,7 @@ export default function Settings(props: {
                   <div class="settings-boundary">
                     <Badge>{tr('m4f7d64017689')}</Badge>
                     <p>
-                      {tab()}
+                      {label(tab())}
                       {tr('m71c8c13a635e')}
                     </p>
                   </div>
@@ -248,6 +246,9 @@ export default function Settings(props: {
               </Match>
               <Match when={local() && hasLocalPreview(tab())}>
                 <LocalSettingsPreview name={tab()} />
+              </Match>
+              <Match when={!local() && tab() === 'Updates'}>
+                <DesktopUpdates />
               </Match>
               <Match when={!local() && tab() !== 'Invitations' && hasNativeLayout(tab())}>
                 <NativeSettings name={tab()} />
@@ -285,8 +286,8 @@ export default function Settings(props: {
                       value={String(settings()?.chatOrder || 'Manual')}
                       onChange={(e) => save({ chatOrder: e.currentTarget.value })}
                     >
-                      <option>{tr('mb0b9fe24ffa9')}</option>
-                      <option>{tr('m6cb44b56336a')}</option>
+                      <option value={'Manual'}>{tr('mb0b9fe24ffa9')}</option>
+                      <option value={'Recent activity'}>{tr('m6cb44b56336a')}</option>
                     </select>
                   </div>
                   <div class="setting-row">
@@ -296,9 +297,8 @@ export default function Settings(props: {
                     </span>
                     <Toggle
                       label={tr('mf8f0664855cf')}
-                      value={false}
-                      disabled
-                      onChange={() => {}}
+                      value={!!settings()?.showSteps}
+                      onChange={(value) => save({ showSteps: value })}
                     />
                   </div>
                   {row(
@@ -438,7 +438,7 @@ export default function Settings(props: {
                       >
                         {(c) => (
                           <button
-                            aria-label={`Use accent ${c}`}
+                            aria-label={tr('m1f2a18b8ce27', { v0: c })}
                             aria-pressed={settings()?.accent === paletteColor(c)}
                             style={{ background: c }}
                             onClick={() => save({ accent: paletteColor(c) })}
@@ -457,9 +457,9 @@ export default function Settings(props: {
                       value={String(settings()?.bubbleStyle)}
                       onChange={(e) => save({ bubbleStyle: e.currentTarget.value })}
                     >
-                      <option>{tr('mb8b311b0f273')}</option>
-                      <option>{tr('m6a822da0d9db')}</option>
-                      <option>{tr('mae25d6481fc1')}</option>
+                      <option value={'Solid'}>{tr('mb8b311b0f273')}</option>
+                      <option value={'Tint'}>{tr('m6a822da0d9db')}</option>
+                      <option value={'Classic'}>{tr('mae25d6481fc1')}</option>
                     </select>
                   </div>
                   <div class="setting-row">
@@ -546,7 +546,7 @@ export default function Settings(props: {
                           <small>{tr('mfa76697038c1')}</small>
                         </span>
                         <Toggle
-                          label={'Notifications for ' + a.name}
+                          label={tr('m823c1f7c0e97') + a.name}
                           value={!a.muted}
                           onChange={(value) =>
                             void act('agent.update', { id: a.id, muted: !value })
@@ -577,13 +577,13 @@ export default function Settings(props: {
                       class="subtle small"
                       onClick={async () => {
                         if (!('Notification' in window)) {
-                          notify('Notifications are not supported by this browser.');
+                          notify(tr('md2fb2d60b810'));
                           return;
                         }
                         const permission = await Notification.requestPermission();
                         if (permission === 'granted')
                           new Notification('AgentDesk', { body: 'Notifications are working.' });
-                        else notify('Browser notification permission was not granted.');
+                        else notify(tr('m5e92856b0aa2'));
                       }}
                     >
                       {tr('m22d7b11d40c9')}
@@ -602,7 +602,7 @@ export default function Settings(props: {
                   <button
                     onClick={() => {
                       browserTone();
-                      notify('Requested local browser tone; autoplay policy may keep it silent.');
+                      notify(tr('m4b87279abc2a'));
                     }}
                   >
                     {tr('m52f21d064e22')}
@@ -652,7 +652,7 @@ export default function Settings(props: {
                       <small>{tr('m43575fd2381e')}</small>
                     </span>
                     <select disabled aria-label={tr('m5b6c09233aae')}>
-                      <option>{tr('m19f9636a595c')}</option>
+                      <option value={'Browser system voice'}>{tr('m19f9636a595c')}</option>
                     </select>
                   </div>
                   {row(

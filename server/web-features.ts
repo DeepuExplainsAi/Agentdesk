@@ -7,7 +7,7 @@ import { PublicError } from './public-error';
 import { safePath } from './safe-path';
 import { assertSpawnAllowed, safeMode, trackProcess } from './safe-mode';
 import { childEnvironment } from './child-environment';
-import { currentActor } from './request-context';
+import { currentActor, agentAccessLevel } from './request-context';
 import { parseCsv } from './customers';
 import { customProviderFetch, resolvePublicUrl } from './network-policy';
 import type { Secrets } from './secrets';
@@ -86,12 +86,13 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
   const access = (table: any, agentId?: string, write = false) => {
     const actor = currentActor();
     if (!agentId) {
-      if (actor && !['owner', 'admin'].includes(actor.role))
+      if (actor && actor.role !== 'owner' && (actor.role !== 'admin' || actor.agentAccess))
         throw new PublicError('Agent context required');
       return;
     }
     core.require('agents', agentId);
-    if (actor && !['owner', 'admin'].includes(actor.role) && !actor.agentIds.includes(agentId))
+    const level = agentAccessLevel(actor, agentId);
+    if (level === 'none' || (write && level === 'view'))
       throw new PublicError('Agent access denied');
     if (!table.grants.some((g: any) => g.agentId === agentId && (!write || g.write)))
       throw new PublicError('Table permission denied');
@@ -160,14 +161,13 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
       .snapshot()
       .messages.filter((m) => {
         const a = currentActor();
-        if (!a || ['owner', 'admin'].includes(a.role)) return true;
+        if (!a || a.role === 'owner' || (a.role === 'admin' && !a.agentAccess)) return true;
+        const visible = (id: string) => agentAccessLevel(a, id) !== 'none';
         const snap = core.snapshot();
         return (
-          a.agentIds.includes(m.conversationId) ||
-          snap.threads.some((t) => t.id === m.conversationId && a.agentIds.includes(t.agentId)) ||
-          snap.channels.some(
-            (c) => c.id === m.conversationId && c.agentIds.every((id) => a.agentIds.includes(id)),
-          )
+          visible(m.conversationId) ||
+          snap.threads.some((t) => t.id === m.conversationId && visible(t.agentId)) ||
+          snap.channels.some((c) => c.id === m.conversationId && c.agentIds.every(visible))
         );
       })
       .filter((m) => !m.deletedAt && (!agentId || m.agentId === agentId))

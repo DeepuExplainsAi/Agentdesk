@@ -77,7 +77,7 @@ registerMcp(core, secrets);
 registerMcpOAuth(core, secrets);
 const webFeatures = registerWebFeatures(core, secrets);
 registerUserState(core);
-const workflowTriggers = new WorkflowTriggers(core);
+const workflowTriggers = new WorkflowTriggers(core, secrets);
 const app = express();
 const token = randomBytes(32).toString('hex');
 writeFileSync(safePath(dir, 'api-token'), token, { mode: 0o600 });
@@ -126,19 +126,25 @@ app.use((req, res, next) => {
   if (req.path.startsWith('/api')) res.setHeader('Cache-Control', 'no-store');
   next();
 });
-app.post('/hooks/:id', express.json({ limit: '16kb' }), async (req, res) => {
-  try {
-    res.json({
-      result: await workflowTriggers.webhook(
-        String(req.params.id),
-        req.get('x-webhook-token') || '',
-        req.body,
-      ),
-    });
-  } catch (e) {
-    res.status(403).json({ error: publicMessage(e) });
-  }
-});
+app.post(
+  '/hooks/:id',
+  express.raw({ type: 'application/json', limit: '16kb' }),
+  async (req, res) => {
+    try {
+      res.json({
+        result: await workflowTriggers.signedWebhook(
+          String(req.params.id),
+          req.get('x-webhook-timestamp') || '',
+          req.get('x-webhook-delivery') || '',
+          req.get('x-webhook-signature') || '',
+          Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0),
+        ),
+      });
+    } catch (e) {
+      res.status(403).json({ error: publicMessage(e) });
+    }
+  },
+);
 app.get('/published/:token/*path', (req, res) => {
   try {
     const path = Array.isArray(req.params.path)
@@ -192,14 +198,14 @@ app.post('/api/auth/:action', async (req, res) => {
   try {
     await auth.route(String(req.params.action), req, res);
   } catch (e) {
-    res.status(e instanceof AccessError ? 403 : 400).json({ error: publicMessage(e) });
+    res.status(e instanceof AccessError ? e.status : 400).json({ error: publicMessage(e) });
   }
 });
 app.post('/api/team/:action', (req, res) => {
   try {
     res.json({ result: auth.team(res.locals.identity, String(req.params.action), req.body) });
   } catch (e) {
-    res.status(e instanceof AccessError ? 403 : 400).json({ error: publicMessage(e) });
+    res.status(e instanceof AccessError ? e.status : 400).json({ error: publicMessage(e) });
   }
 });
 app.get('/api/metrics', (_req, res) => {
@@ -265,7 +271,14 @@ app.post('/api/command', async (req, res) => {
     auth.audit(res.locals.identity, req.body.command);
     res.json({ result: out ?? null });
   } catch (e: any) {
-    res.status(e instanceof AccessError ? 403 : e.name === 'ZodError' ? 400 : 422).json({
+    if (e instanceof AccessError)
+      auth.audit(
+        res.locals.identity,
+        String(req.body?.command || 'command').slice(0, 100),
+        '',
+        'denied',
+      );
+    res.status(e instanceof AccessError ? e.status : e.name === 'ZodError' ? 400 : 422).json({
       error:
         e.name === 'ZodError'
           ? 'Invalid input. Check the highlighted values and try again.'

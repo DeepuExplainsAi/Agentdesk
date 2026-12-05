@@ -1,3 +1,4 @@
+import { label as displayLabel } from '../i18n';
 import { AdapterManager } from './Reach';
 import { t as tr } from '../i18n';
 import { createSignal, createResource, createEffect, For, Show } from 'solid-js';
@@ -66,10 +67,10 @@ export function RunnerManager() {
                 setName('');
                 setPath('');
                 setEnv('{}');
-                notify('Command provider saved');
+                notify(tr('ma0eebb320277'));
               }
             } catch {
-              notify('Arguments must be a JSON array and environment a JSON object');
+              notify(tr('m30980f1c1c85'));
             }
           }}
         >
@@ -113,7 +114,8 @@ export function RunnerManager() {
               <span>
                 <strong>{p.name}</strong>
                 <small>
-                  {rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.version || 'Not checked'}
+                  {rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.version ||
+                    tr('md16948e73a68')}
                 </small>
               </span>
               <button onClick={() => void run('runner.detect', { id: p.id })}>
@@ -144,9 +146,7 @@ export function RunnerManager() {
             const r = await run('provider.discover');
             if (r) {
               setFound(r.found);
-              notify(
-                r.found.length ? 'Local servers found' : 'No server responded on default ports',
-              );
+              notify(r.found.length ? tr('mc1d99ff9459c') : tr('me5d246e24821'));
             }
           }}
         >
@@ -175,7 +175,7 @@ export function RunnerManager() {
             });
             if (r) {
               setKeys('');
-              notify('Encrypted account pool saved');
+              notify(tr('m740d273ffd2f'));
             }
           }}
         >
@@ -207,7 +207,7 @@ export function RunnerManager() {
             try {
               await run('provider.backups', { agentId: agent(), models: JSON.parse(backups()) });
             } catch {
-              notify('Use a JSON array of provider/model pairs');
+              notify(tr('m9d8cfb4c42ab'));
             }
           }}
         >
@@ -283,7 +283,7 @@ export function AgentDepth(props: {
         >
           {(t) => (
             <button aria-pressed={tab() === t} onClick={() => setTab(t)}>
-              {t}
+              {displayLabel(t)}
             </button>
           )}
         </For>
@@ -332,7 +332,7 @@ export function AgentDepth(props: {
             <details>
               <summary>
                 {tr('meaeee1e133b8')}
-                {h.status} · {h.text}
+                {displayLabel(h.status)} · {h.text}
               </summary>
               <p>{h.result}</p>
             </details>
@@ -372,7 +372,7 @@ export function AgentDepth(props: {
               });
               if (r) {
                 setProposal(undefined);
-                notify('Reviewed agent created');
+                notify(tr('mff0c6f027652'));
               }
             }}
           >
@@ -407,7 +407,7 @@ export function AgentDepth(props: {
             </Field>
             <p>
               {tr('m499b4f59f8b6')}
-              {proposal().skills.join(', ') || 'None'}
+              {proposal().skills.join(', ') || tr('mdc937b598926')}
             </p>
             <button>{tr('m202646900e4f')}</button>
           </form>
@@ -473,7 +473,7 @@ export function AgentDepth(props: {
           {(r) => (
             <article>
               <p>{r.text}</p>
-              <small>{r.status}</small>
+              <small>{displayLabel(r.status)}</small>
               <Show when={r.status === 'pending'}>
                 <button onClick={() => void run('review.decide', { id: r.id, approved: true })}>
                   {tr('m1cf6fb9b5fd3')}
@@ -544,7 +544,7 @@ export function AgentDepth(props: {
                   })
                 }
               >
-                {action}
+                {displayLabel(action)}
                 {tr('maaf5fac7422a')}
               </button>
             )}
@@ -642,19 +642,20 @@ export function ActivityCards(props: { agentId: string; conversationId: string }
         each={rows()?.runnerEvents?.filter(
           (r: any) =>
             r.conversationId === props.conversationId &&
-            ['plan', 'tool', 'raw', 'usage'].includes(r.event.type),
+            (r.event.type === 'usage' ||
+              (snapshot()?.settings.showSteps && ['plan', 'tool', 'raw'].includes(r.event.type))),
         )}
       >
         {(r) => (
           <details open={r.event.type === 'plan'}>
             <summary>
               {r.event.type === 'plan'
-                ? 'Live plan'
+                ? tr('m75f7d99a83ef')
                 : r.event.type === 'raw'
-                  ? 'Unrecognized adapter event'
+                  ? tr('m31c888bb34f9')
                   : r.event.type === 'usage'
-                    ? 'Reported adapter usage'
-                    : 'Tool event · ' + r.event.name + ' · ' + r.event.status}
+                    ? tr('m54ce3745e3f3')
+                    : tr('m9b30d605c2ba') + r.event.name + ' · ' + r.event.status}
             </summary>
             <Show
               when={r.event.steps}
@@ -663,7 +664,7 @@ export function ActivityCards(props: { agentId: string; conversationId: string }
               <For each={r.event.steps}>
                 {(step: any) => (
                   <p>
-                    {step.status} · {step.text}
+                    {displayLabel(step.status)} · {step.text}
                   </p>
                 )}
               </For>
@@ -676,7 +677,7 @@ export function ActivityCards(props: { agentId: string; conversationId: string }
           <details>
             <summary>
               {tr('m02bb16cd3242')}
-              {r.status}
+              {displayLabel(r.status)}
             </summary>
             <p>{r.text}</p>
             <p>{r.result}</p>

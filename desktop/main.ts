@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { UpdateManager, numericVersion } from './update-manager';
 import {
   app,
   BrowserWindow,
@@ -89,6 +91,52 @@ else {
       const trusted = (event: Electron.IpcMainInvokeEvent) =>
         event.sender === window?.webContents &&
         allowedNavigation(event.senderFrame?.url || '', base);
+      const updateUrl = process.env.AGENTDESK_UPDATE_URL,
+        updateKey = process.env.AGENTDESK_UPDATE_PUBLIC_KEY_FILE;
+      let updater: UpdateManager | undefined;
+      try {
+        if (app.isPackaged && updateUrl && updateKey) {
+          updater = new UpdateManager(join(app.getPath('userData'), 'updates'), {
+            manifestUrl: updateUrl,
+            publicKey: readFileSync(updateKey, 'utf8'),
+            platform: process.platform + '-' + process.arch,
+            current: numericVersion(app.getVersion()),
+          });
+          updater.confirm(numericVersion(app.getVersion()));
+        }
+      } catch {
+        updater = undefined;
+      }
+      ipcMain.handle('desktop:update', async (event, action: unknown) => {
+        if (!trusted(event)) throw Error('Untrusted renderer');
+        const identity = await (
+          await window!.webContents.session.fetch(base + '/api/session')
+        ).json();
+        if (identity.user?.role !== 'owner')
+          throw Error('Workspace owner sign-in required for desktop updates');
+        if (!updater)
+          return {
+            configured: false,
+            reason:
+              'A packaged app, operator HTTPS update feed and independent public trust-root file are required. Automatic installation is disabled.',
+          };
+        if (action === 'status') return updater.status();
+        try {
+          if (action === 'check')
+            return { available: true, version: (await updater.check()).version };
+          if (action === 'stage') return await updater.stage();
+          if (action === 'install' || action === 'rollback') {
+            const result = await updater.launch(action === 'rollback');
+            app.quit();
+            return result;
+          }
+          throw Error('Unknown update operation');
+        } catch {
+          throw Error(
+            'Signed update operation refused. Check feed availability, trust root, version, platform and artifact integrity.',
+          );
+        }
+      });
       ipcMain.handle('desktop:autostart', (event, value?: boolean) => {
         if (!trusted(event)) throw Error('Untrusted renderer');
         if (value !== undefined && typeof value !== 'boolean') throw Error('Invalid preference');
@@ -135,17 +183,7 @@ else {
       });
       await window.loadURL(base);
       window.show();
-      // Original procedural tray artwork, not copied product artwork.
-      const pixels = Buffer.alloc(16 * 16 * 4);
-      for (let y = 0; y < 16; y++)
-        for (let x = 0; x < 16; x++) {
-          const i = (y * 16 + x) * 4;
-          const on =
-            x >= 3 && x <= 12 && y >= 3 && y <= 12 && !(x >= 6 && x <= 9 && y >= 6 && y <= 9);
-          pixels[i] = pixels[i + 1] = pixels[i + 2] = on ? 220 : 0;
-          pixels[i + 3] = on ? 255 : 0;
-        }
-      tray = new Tray(nativeImage.createFromBitmap(pixels, { width: 16, height: 16 }));
+      tray = new Tray(icon.resize({ width: 16, height: 16 }));
       tray.setToolTip('AgentDesk');
       tray.setContextMenu(
         Menu.buildFromTemplate([

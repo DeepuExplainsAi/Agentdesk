@@ -1,3 +1,37 @@
+# Round 9 — active execution; acceptance is not complete
+
+Reference63112a9; fixed session branch and existing PR1. First hygiene-only commit3490f5c exists, not yet pushed; owner identity preserved, no trailers. Broad implementation remains uncommitted. Continue through the plan without a checkpoint stop.
+
+## Executed evidence (not final-head acceptance)
+
+- Latest full units: **170 passed /36files**, `/tmp/round9-all-unit.log`; subsequent catalog regression **5 passed**, mechanisms **15 passed** and tool-cap fixtures **4 passed**. Tests added since the full run need the next aggregate run.
+- Web and desktop builds passed in the focused verification chain. Latest root typecheck passes after the new localization/browser/workflow fixtures. Format/check/fullE2E/finalCI remain pending.
+- Classic/new token flip: **36combinations,1test passed in2.2min**, zero geometry/axe findings. Later changes require the final repeat.
+- Latest focused layout: **15state/viewport combinations,zero findings** for avatars, appearance, per-agent permissions, named browser profile and secure host input. The avatar thread-label overlap was fixed by intrinsic-width buttons in the scrolling strip.
+- Prior four-state control crawl: **127distinct enabled,11disabled,zero failures**. New five-state crawl is active; it exposed three native-settings label errors that were repaired after its build. It is diagnostic, not acceptance. `docs/MECHANISM.md` is explicitly a partial generated report until the full crawl finishes.
+- Catalogs now **1915keys each**, with1875mapped authored translation entries per translated locale. Strict key lookup no longer falls back to English. Dynamic authored registries now have a separate display-label lookup, and labels are separated from protocol values. A regression requires translated values or a reviewed proper-name/unit/cognate invariant. Rendered four-locale desktop/mobile navigation, settings, geometry and axe journeys passed; user content/model IDs/host diagnostic output retain their source language.
+
+## Current verification repair
+
+- The three new browser tests now pass: all four locales at desktop/mobile with geometry/axe, secure host card with bounded focus and snapshot refresh, and400ms serialized autosave with in-flight edits, snapshot preservation and revision-conflict reload. The autosave test edits a visible step-name field; the workflow-title input is deliberately hidden by the existing layout.
+- The fresh dependency audit found a newly published wildcard-library advisory in installer tooling. Patched archiver overrides plus an original minimal temporary-directory adapter remove the obsolete wildcard-deletion chain. Actual archive round-trip, callback creation, cleanup and symlink-boundary fixture passed. All447packages now audit at zero; production audit also zero. The container copies the local adapter before dependency installation. Three-OS packaging must still pass CI.
+- Show agent steps now persists the real existing showSteps setting and gates provider-reported plan/tool/raw event cards; usage/compaction/helper cards remain independent. Providers without events do not invent steps. Speech preview is localized. Numeric100% registry entry is a reviewed invariant, not translated protocol data.
+- Full serial check/build/desktop/E2E/layout/crawl is running. No final acceptance yet.
+
+## New fixes and assertions
+
+Deferred provider/model/effort edits compose and cancel correctly and apply after failed turns without clearing error state. Per-turn delegation is capped at four actual assignments. Real HTTP role tests cover none404/view/chat/manage, indirect table/file routes, denied audit entries and revoked sessions.
+
+Secure input tests now cover one-use host challenges, origin changes, concurrent approval (at most one submit), protected password/OTP agent typing denial, residual DOM copies keeping capture blocked, database/snapshot non-disclosure and captcha takeover. Dangling tab challenges are pruned. A disposable test-only browser entrypoint intercepts only the fixture origin; the production DNS-pinned public-network boundary is unchanged.
+
+The secure UI fixture revealed repeated focus requests on snapshot updates. A memoized tab ID prevents the loop. The same issue could discard dirty workflow edits during snapshot refresh; workflow identity is now memoized. New browser tests assert serialized400ms autosave, fresh edits surviving in-flight saves, conflict reload and stable browser focus. These tests still need execution against the next build.
+
+## Resume here
+
+Finish the running diagnostic crawl; rerun repaired native states and the new locale/secure/autosave browser tests after rebuilding. Complete remaining untranslated dynamic/technical boundaries or document exact implementation debt without calling it an account blocker. Review every current C ledger row and placeholder reason. Then run serial format/fullunits/build/desktop/check/fullE2E/fullcrawler/three-size layout/axe/audits, regenerate full MECHANISM, update actual counts and CI links, commit/push on the same branch and update PR1. No final acceptance, production certification, external-account success, or OS installer acceptance is claimed.
+
+---
+
 # Round 8 — final verified delivery
 
 This entry supersedes the older running/resume notes below. Source **d29633c**, reference8aafe50, branch `fixed session branch`, existing PR1. Exact-source serial pipeline exited0: **143tests/29files +format/type/webbuild/desktopbuild;138smoke0findings;33/33E2E52.2min no skips/retries;172states/704enabled/142disabled/0clickfailures41.8min;516/516layout0findings**. All516unique captures present. Seven feature journeys/five new-surface axe reviews pass.

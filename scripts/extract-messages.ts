@@ -21,7 +21,74 @@ for (const file of files('src')) {
     catalog[id] = value;
     return id;
   };
+  const expression = (node: ts.Expression): string | undefined => {
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node))
+      return /[a-zA-Z]/.test(node.text) ? `tr('${key(node.text)}')` : undefined;
+    if (ts.isConditionalExpression(node)) {
+      const yes = expression(node.whenTrue),
+        no = expression(node.whenFalse);
+      return yes || no
+        ? `${node.condition.getText(ast)} ? ${yes || node.whenTrue.getText(ast)} : ${no || node.whenFalse.getText(ast)}`
+        : undefined;
+    }
+    if (
+      ts.isBinaryExpression(node) &&
+      [ts.SyntaxKind.BarBarToken, ts.SyntaxKind.QuestionQuestionToken].includes(
+        node.operatorToken.kind,
+      )
+    ) {
+      const right = expression(node.right);
+      return right
+        ? `${node.left.getText(ast)} ${node.operatorToken.getText(ast)} ${right}`
+        : undefined;
+    }
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+      const left = expression(node.left),
+        right = expression(node.right);
+      return left || right
+        ? `(${left || node.left.getText(ast)}) + (${right || node.right.getText(ast)})`
+        : undefined;
+    }
+    if (ts.isTemplateExpression(node)) {
+      let text = node.head.text;
+      const values: string[] = [];
+      node.templateSpans.forEach((span, i) => {
+        text += `{v${i}}` + span.literal.text;
+        values.push(`v${i}: ${span.expression.getText(ast)}`);
+      });
+      if (!/[a-zA-Z]/.test(text.replace(/\{v[0-9]+\}/g, ''))) return;
+      return `tr('${key(text)}', { ${values.join(', ')} })`;
+    }
+  };
   const visit = (node: ts.Node) => {
+    if (
+      ts.isJsxExpression(node) &&
+      node.expression &&
+      (ts.isJsxElement(node.parent) ||
+        ts.isJsxFragment(node.parent) ||
+        (ts.isJsxAttribute(node.parent) &&
+          ['title', 'placeholder', 'aria-label', 'alt', 'label', 'description'].includes(
+            node.parent.name.getText(ast),
+          )))
+    ) {
+      const value = expression(node.expression);
+      if (value)
+        edits.push({ start: node.expression.getStart(ast), end: node.expression.end, text: value });
+    }
+    if (
+      ts.isCallExpression(node) &&
+      node.expression.getText(ast) === 'notify' &&
+      node.arguments[0]
+    ) {
+      const value = expression(node.arguments[0]);
+      if (value)
+        edits.push({
+          start: node.arguments[0].getStart(ast),
+          end: node.arguments[0].end,
+          text: value,
+        });
+    }
+
     if (ts.isJsxText(node)) {
       const lines = node.text.split(/\r\n|\n|\r/);
       let last = 0;
@@ -41,7 +108,9 @@ for (const file of files('src')) {
     }
     if (
       ts.isJsxAttribute(node) &&
-      ['title', 'placeholder', 'aria-label', 'alt', 'label'].includes(node.name.getText(ast)) &&
+      ['title', 'placeholder', 'aria-label', 'alt', 'label', 'description'].includes(
+        node.name.getText(ast),
+      ) &&
       node.initializer &&
       ts.isStringLiteral(node.initializer) &&
       /[a-zA-Z]/.test(node.initializer.text)

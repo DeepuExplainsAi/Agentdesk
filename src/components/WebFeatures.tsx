@@ -1,5 +1,14 @@
+import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
-import { createEffect, createSignal, createResource, onCleanup, For, Show } from 'solid-js';
+import {
+  createEffect,
+  onMount,
+  createSignal,
+  createResource,
+  onCleanup,
+  For,
+  Show,
+} from 'solid-js';
 import {
   act,
   command,
@@ -19,7 +28,7 @@ const parse = (text: string) => {
   try {
     return JSON.parse(text);
   } catch {
-    notify('Use valid JSON');
+    notify(tr('m4e4da2cad183'));
     return undefined;
   }
 };
@@ -68,10 +77,10 @@ export function FileLibrary(props: { agentId?: string; recent?: boolean; folder?
               <small>
                 {f.size}
                 {tr('mee7e3972cf6d')}
-                {f.folder || 'No folder'}
+                {f.folder || tr('mca98f4c7bf9d')}
               </small>
             </span>
-            <Field label={'Folder for ' + f.name}>
+            <Field label={tr('m826297b62bff') + f.name}>
               <input
                 value={f.folder}
                 onChange={async (e) => {
@@ -188,7 +197,7 @@ export function Tables(props: { agentId?: string }) {
               {tr('m66d18c3fc166')}
               {t.name}
             </button>
-            <Field label={'Import CSV into ' + t.name}>
+            <Field label={tr('m8c6d3b33c66b') + t.name}>
               <input
                 type="file"
                 accept=".csv"
@@ -304,7 +313,7 @@ export function Sites() {
             onChange={async (e) => {
               const all = [...(e.currentTarget.files || [])];
               if (all.length > 100 || all.reduce((n, f) => n + f.size, 0) > 2000000) {
-                notify('Folder exceeds site limits');
+                notify(tr('ma5ce8c3390e5'));
                 return;
               }
               const base = all[0]?.webkitRelativePath.split('/')[0];
@@ -341,7 +350,7 @@ export function Sites() {
                 {tr('mb8039d1d54bf')}
                 {site.name}
               </a>
-              <small>{site.enabled ? 'Enabled' : 'Disabled'}</small>
+              <small>{site.enabled ? tr('m92c1cdfdf4cb') : tr('m75081b593d15')}</small>
             </span>
             <button
               onClick={async () => {
@@ -349,7 +358,7 @@ export function Sites() {
                 await refetch();
               }}
             >
-              {site.enabled ? 'Disable' : 'Enable'}
+              {site.enabled ? tr('mb7e3e4aa4257') : tr('m5342e09f2729')}
               {tr('mb2e0c897caa1')}
               {site.name}
             </button>
@@ -474,8 +483,8 @@ export function Connections() {
             <span>
               {c.name}
               <small>
-                {c.enabled ? 'Connected configuration · not a connectivity guarantee' : 'Disabled'}{' '}
-                · {c.hasCredential ? 'credential stored' : 'no credential'}
+                {c.enabled ? tr('m4ed2dabec448') : tr('m75081b593d15')} ·{' '}
+                {c.hasCredential ? tr('m3340c74d069b') : tr('ma69bff84751c')}
               </small>
             </span>
             <button
@@ -501,7 +510,7 @@ export function Connections() {
                 await refetch();
               }}
             >
-              {c.enabled ? 'Disable' : 'Enable'}
+              {c.enabled ? tr('mb7e3e4aa4257') : tr('m5342e09f2729')}
               {tr('m8d65db6e0082')}
               {c.name}
             </button>
@@ -543,11 +552,7 @@ export function Terminal() {
           )}
         </For>
       </details>
-      <p>
-        {data()?.enabled
-          ? 'Enabled · ' + data()?.mode
-          : 'OFF by default. Host must set AGENTDESK_TERMINAL=1; safe mode always blocks execution.'}
-      </p>
+      <p>{data()?.enabled ? tr('m763a73473f0b') + data()?.mode : tr('m27b8a346d079')}</p>
       <button onClick={() => void refetch()}>{tr('me42a7c3277e0')}</button>
       <form
         class="form-stack"
@@ -582,7 +587,7 @@ export function Terminal() {
         {(j) => (
           <article>
             <strong>
-              {j.command} · {j.status}
+              {j.command} · {displayLabel(j.status)}
             </strong>
             <button
               disabled={j.status !== 'running'}
@@ -608,7 +613,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
     if (r) {
       setUserPreferences(r);
       setDraft(JSON.parse(JSON.stringify(r)));
-      notify('Personal preferences saved');
+      notify(tr('mc16a53560764'));
     }
   };
   const [tabQuery, setTabQuery] = createSignal('');
@@ -622,16 +627,16 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
     <section class="form-stack">
       <h2>
         {props.section === 'shortcuts'
-          ? 'Personal keyboard shortcuts'
+          ? tr('m85cc8c642dfa')
           : props.section === 'tabs'
-            ? 'Saved sidebar tabs'
-            : 'Notification rules'}
+            ? tr('m19c4dd633e84')
+            : tr('mafd8c121d8c9')}
       </h2>
       <Show when={props.section === 'shortcuts'}>
         <p>{tr('md88963bed605')}</p>
         <For each={[...shortcutActions]}>
           {(action) => (
-            <Field label={'Shortcut ' + action}>
+            <Field label={tr('m06e53ea89366') + action}>
               <input
                 readonly
                 value={draft().shortcuts?.[action] || defaultShortcuts[action]}
@@ -662,7 +667,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
         <Field label={tr('md90479f4942e')}>
           <select value={filter()} onChange={(e) => setFilter(e.currentTarget.value)}>
             <For each={['All chats', 'Unread', 'Working', 'Hidden', 'Agents', 'Channels']}>
-              {(f) => <option>{f}</option>}
+              {(f) => <option value={f}>{displayLabel(f)}</option>}
             </For>
           </select>
         </Field>
@@ -774,8 +779,8 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
         <For each={draft().notifications?.rules}>
           {(r, i) => (
             <p>
-              {r.agentId || 'All agents'} · {r.channelId || 'All chats'} · {r.event} ·{' '}
-              {r.enabled ? 'Allow' : 'Mute'}
+              {r.agentId || tr('m54c32d3e2cfa')} · {r.channelId || tr('m53dbee7aa310')} · {r.event}{' '}
+              · {r.enabled ? tr('me213c161d5ce') : tr('m8dd6857baf02')}
               <button
                 onClick={() =>
                   setDraft({
@@ -823,7 +828,7 @@ export function Sessions() {
             <span>
               {s.device}
               <small>
-                {s.current ? 'Current session' : 'Other session'}
+                {s.current ? tr('ma32789d2b53d') : tr('md862a5b820ac')}
                 {tr('mb147b3f68731')} {new Date(s.expiresAt).toLocaleString()}
               </small>
             </span>
@@ -835,7 +840,7 @@ export function Sessions() {
               }}
             >
               {tr('mb7c46dbc5097')}
-              {s.current ? 'current' : s.id.slice(0, 8)}
+              {s.current ? tr('m97b0560280ed') : s.id.slice(0, 8)}
             </button>
           </article>
         )}
@@ -855,15 +860,17 @@ export function Sessions() {
 
 export function BrowserProfiles(props: { agentId?: string }) {
   const [agent, setAgent] = createSignal(props.agentId || snapshot()?.agents[0]?.id || ''),
-    [saved, setSaved] = createSignal(false);
+    [saved, setSaved] = createSignal(false),
+    [mode, setMode] = createSignal('agent'),
+    [profileName, setProfileName] = createSignal('');
   const run = async (action: string) => {
     const r = await act('browser.profile', { agentId: agent(), action });
     if (r) {
       setSaved(r.saved);
       notify(
         action === 'status'
-          ? 'Browser profile status loaded'
-          : 'Browser profile ' + action + ' complete',
+          ? tr('me0e11ed3d6f4')
+          : tr('ma77957813cca') + action + tr('m5a00c3be884d'),
       );
     }
   };
@@ -877,11 +884,39 @@ export function BrowserProfiles(props: { agentId?: string }) {
           <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
         </select>
       </Field>
-      <p>{saved() ? 'Saved encrypted profile' : 'No profile loaded'}</p>
+      <Field label={tr('m09ef42ded7b7')}>
+        <select value={mode()} onChange={(e) => setMode(e.currentTarget.value)}>
+          <option value="agent">{tr('m1b1e0870dfd8')}</option>
+          <option value="shared">{tr('m3a2191cabc92')}</option>
+          <option value="named">{tr('ma4654a508799')}</option>
+        </select>
+      </Field>
+      <Show when={mode() === 'named'}>
+        <Field label={tr('md3663280e101')}>
+          <input
+            required
+            value={profileName()}
+            onInput={(e) => setProfileName(e.currentTarget.value)}
+          />
+        </Field>
+      </Show>
+      <button
+        disabled={!agent() || (mode() === 'named' && !profileName())}
+        onClick={() =>
+          void act('browser.session', {
+            agentId: agent(),
+            mode: mode(),
+            ...(mode() === 'named' ? { name: profileName() } : {}),
+          })
+        }
+      >
+        {tr('m347ba385f868')}
+      </button>
+      <p>{saved() ? tr('m72a7cc8a11a3') : tr('m1f64c1e0d671')}</p>
       <For each={['status', 'save', 'restore', 'delete']}>
         {(action) => (
           <button disabled={!agent()} onClick={() => void run(action)}>
-            {action}
+            {displayLabel(action)}
             {tr('m3da520da6a15')}
           </button>
         )}
@@ -928,7 +963,7 @@ export function DesktopControls() {
               try {
                 setEnabled(await api().autoStart(e.currentTarget.checked));
               } catch {
-                notify('System auto-start preference could not be changed');
+                notify(tr('meafac5c29169'));
               }
             }}
           />
@@ -939,5 +974,73 @@ export function DesktopControls() {
         </button>
       </section>
     </Show>
+  );
+}
+
+export function DesktopUpdates() {
+  const api = () => (window as any).agentdeskDesktop;
+  const [status, setStatus] = createSignal<any>({
+    configured: false,
+    reason:
+      'Installed desktop only. The web app is updated by rebuilding the server; it cannot install or roll back a host application.',
+  });
+  const [busy, setBusy] = createSignal(false);
+  onMount(() => {
+    if (api()?.update)
+      void api()
+        .update('status')
+        .then(setStatus)
+        .catch(() => notify(tr('m16e39917f891')));
+  });
+  const run = async (action: string) => {
+    setBusy(true);
+    try {
+      const result = await api().update(action);
+      const refreshed = ['install', 'rollback'].includes(action)
+        ? {}
+        : await api().update('status');
+      setStatus({ ...status(), ...result, ...refreshed });
+      notify(
+        result.notice ||
+          (result.available ? 'A signed update is available' : 'Update operation completed'),
+      );
+    } catch (e: any) {
+      notify(e.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <section class="form-stack" aria-label={tr('m3c11370fe9bb')}>
+      <h2>{tr('m3c11370fe9bb')}</h2>
+      <p>{status().reason || tr('me8c8846b1ea8')}</p>
+      <For each={['check', 'stage', 'install', 'rollback']}>
+        {(action) => (
+          <button
+            disabled={
+              busy() ||
+              !status().configured ||
+              (action === 'install' && !status().staged) ||
+              (action === 'rollback' && !status().previous)
+            }
+            title={
+              !status().configured
+                ? status().reason
+                : action === 'rollback' && !status().previous
+                  ? tr('m628c76c7eeb1')
+                  : action === 'install' && !status().staged
+                    ? tr('mfe0cff4a2c53')
+                    : ''
+            }
+            onClick={() => void run(action)}
+          >
+            {displayLabel(action)}
+          </button>
+        )}
+      </For>
+      <Show when={status().staged}>
+        <p>{tr('md0b83a4c71c7') + status().staged}</p>
+      </Show>
+    </section>
   );
 }

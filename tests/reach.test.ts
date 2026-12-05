@@ -64,7 +64,11 @@ it('maps original public-output samples, preserves unknown data and generates re
       a.format === 'text' ? 'OK' : JSON.stringify(samples[a.format]),
     );
     expect(events.some((e) => e.type === 'delta' && e.text.trim() === 'OK')).toBe(true);
-    expect(adapterArgs(a, 'fixture', 'session').every((s) => !s.includes('{prompt}'))).toBe(true);
+    expect(
+      adapterArgs(a, 'fixture', a.resume.length ? 'session' : undefined).every(
+        (s) => !s.includes('{prompt}'),
+      ),
+    ).toBe(true);
     if (a.format !== 'text')
       expect(parseAdapterEvent(a.format, '{"future":"inert"}')[0].type).toBe('raw');
   }

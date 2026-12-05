@@ -1,4 +1,4 @@
-import { t as tr } from '../i18n';
+import { t as tr, label } from '../i18n';
 import { Connections } from './WebFeatures';
 import { LocalCatalog } from './LocalData';
 import { createSignal, For, Show } from 'solid-js';
@@ -20,7 +20,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
     agentTemplates.filter(
       (t) =>
         (category() === 'All' || t.category === category()) &&
-        `${t.name} ${t.description}`.toLowerCase().includes(query().toLowerCase()),
+        `${label(t.name)} ${label(t.description)}`.toLowerCase().includes(query().toLowerCase()),
     );
   const installed = (id: string) =>
     snapshot()?.installations.find(
@@ -37,12 +37,8 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
       <div class="page-heading">
         <div>
           <div class="eyebrow">{tr('m52e605838159')}</div>
-          <h1>{tab()}</h1>
-          <p>
-            {tab() === 'Apps'
-              ? 'Connect the tools and services that your agents work with.'
-              : 'Thoughtful teammates. Useful skills. More ways to make it happen.'}
-          </p>
+          <h1>{label(tab())}</h1>
+          <p>{tab() === 'Apps' ? tr('m9d2a3532674a') : tr('mcaeb88f8ace5')}</p>
         </div>
         <Badge>{tr('mb23e05d1dc6a')}</Badge>
       </div>
@@ -62,7 +58,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                   name={t === 'Agents' ? 'bot' : t === 'Skills' ? 'sparkles' : 'market'}
                   size="var(--size-14px)"
                 />
-                {t}
+                {label(t)}
                 <span>
                   {t === 'Agents'
                     ? agentTemplates.length
@@ -91,7 +87,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
             class="primary market-add-custom"
             onClick={() => {
               document.querySelector<HTMLInputElement>('[aria-label="Connection name"]')?.focus();
-              notify('Configure the custom connection below.');
+              notify(tr('m509caa14d8fd'));
             }}
           >
             <Icon name="plus" size="var(--size-14px)" />
@@ -108,16 +104,16 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                   <div class="featured-art">
                     <span class="art-orbit" />
                     <span class="art-star">✦</span>
-                    <Avatar hue={t.hue} shape={t.shape} size="var(--size-95px)" />
+                    <Avatar id={t.id} hue={t.hue} shape={t.shape} size="var(--size-95px)" />
                     <span class="art-dot" />
                   </div>
                   <div class="featured-content">
                     <span class="featured-category">
-                      {t.category}
+                      {label(t.category)}
                       {tr('m05eb1313f61a')}
                     </span>
-                    <h2>{t.name}</h2>
-                    <p>{t.title}</p>
+                    <h2>{label(t.name)}</h2>
+                    <p>{label(t.title)}</p>
                     <span>
                       {tr('mc3f37fb6e9b5')}
                       <Icon name="arrow" size="var(--size-13px)" />
@@ -134,7 +130,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
             <For each={['All', 'Research', 'Productivity', 'Writing', 'Coding', 'Creative']}>
               {(v) => (
                 <button classList={{ active: category() === v }} onClick={() => setCategory(v)}>
-                  {v}
+                  {label(v)}
                 </button>
               )}
             </For>
@@ -145,13 +141,13 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
             {(t) => (
               <div>
                 <button class="market-agent-hit" onClick={() => setDetail(t.id)}>
-                  <Avatar hue={t.hue} shape={t.shape} size="var(--size-46px)" />
+                  <Avatar id={t.id} hue={t.hue} shape={t.shape} size="var(--size-46px)" />
                   <span>
                     <strong>
-                      {t.name}
+                      {label(t.name)}
                       <Badge>{tr('m646c19373ac9')}</Badge>
                     </strong>
-                    <small>{t.description}</small>
+                    <small>{label(t.description)}</small>
                   </span>
                 </button>
                 <button
@@ -166,10 +162,14 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                     setBusy(t.id);
                     const a = await act('marketplace.install', { templateId: t.id });
                     setBusy('');
-                    if (a) notify(`${a.name} joined your workspace.`);
+                    if (a) notify(tr('mb3835acc5734', { v0: a.name }));
                   }}
                 >
-                  {busy() === t.id ? 'Adding…' : installed(t.id) ? 'Open chat' : 'Add agent'}
+                  {busy() === t.id
+                    ? tr('mc6de6f45c827')
+                    : installed(t.id)
+                      ? tr('m0600175af842')
+                      : tr('md3e039d4537a')}
                   <Icon name={installed(t.id) ? 'arrow' : 'plus'} size="var(--size-12px)" />
                 </button>
               </div>
@@ -177,11 +177,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
           </For>
         </div>
         <Show when={!templates().length}>
-          <Empty
-            icon="search"
-            title={tr('m6cd304355391')}
-            description="Try a different search or category."
-          />
+          <Empty icon="search" title={tr('m6cd304355391')} description={tr('m7012ae8ddab7')} />
         </Show>
       </Show>
       <Show when={tab() === 'Skills'}>
@@ -193,7 +189,9 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
         <div class="skill-grid">
           <For
             each={skillTemplates.filter((s) =>
-              `${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()),
+              `${label(s.name)} ${label(s.description)}`
+                .toLowerCase()
+                .includes(query().toLowerCase()),
             )}
           >
             {(s) => (
@@ -204,14 +202,14 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                   </span>
                   <Badge>{tr('m3ce780d2e681')}</Badge>
                 </header>
-                <h3>{s.name}</h3>
-                <p>{s.description}</p>
+                <h3>{label(s.name)}</h3>
+                <p>{label(s.description)}</p>
                 <footer>
                   <span>{tr('m70efd50878e9')}</span>
                   <button
                     onClick={() => {
                       if (!snapshot()?.agents.length) {
-                        notify('Add a teammate first.');
+                        notify(tr('mffcf9c8d4c93'));
                         return;
                       }
                       setTarget(snapshot()!.agents[0].id);
@@ -233,14 +231,14 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
       <Show when={skill()}>
         <Modal
           title={tr('m95c39c8b3a1f')}
-          description="Choose a teammate for this skill. You can edit its instructions in the Library."
+          description={tr('m7ea841c58397')}
           onClose={() => setSkill('')}
         >
           <form
             onSubmit={async (e) => {
               e.preventDefault();
               if (await act('marketplace.skill', { templateId: skill(), agentId: target() })) {
-                notify('Skill added to your teammate.');
+                notify(tr('m92432dcfaf65'));
                 setSkill('');
               }
             }}
@@ -266,10 +264,14 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
         {(() => {
           const t = () => agentTemplates.find((t) => t.id === detail())!;
           return (
-            <Modal title={t().name} description={t().title} onClose={() => setDetail('')}>
+            <Modal
+              title={label(t().name)}
+              description={label(t().title)}
+              onClose={() => setDetail('')}
+            >
               <div class="agent-template-detail">
-                <Avatar hue={t().hue} shape={t().shape} size="var(--size-100px)" />
-                <p>{t().description}</p>
+                <Avatar id={t().id} hue={t().hue} shape={t().shape} size="var(--size-100px)" />
+                <p>{label(t().description)}</p>
                 <div class="notice">
                   <Icon name="shield" size="var(--size-15px)" />
                   {tr('mec252ec0f541')}
@@ -291,7 +293,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                     }
                   }}
                 >
-                  {installed(t().id) ? 'Open chat' : 'Add agent'}
+                  {installed(t().id) ? tr('m0600175af842') : tr('md3e039d4537a')}
                   <Icon name="arrow" size="var(--size-14px)" />
                 </button>
               </footer>

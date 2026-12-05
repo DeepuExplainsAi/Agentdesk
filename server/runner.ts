@@ -1,4 +1,4 @@
-import { adapters, adapterArgs, parseAdapterEvent } from '../shared/adapters';
+import { adapters, adapterArgs, adapterPrompt, parseAdapterEvent } from '../shared/adapters';
 import { safePath } from './safe-path';
 import { compactHistory } from './compaction';
 import { memoryContext, modelContent } from './model-context';
@@ -17,6 +17,8 @@ import { assertSpawnAllowed, trackProcess } from './safe-mode';
 import { PublicError } from './public-error';
 export type Definition = {
   adapterId?: string;
+  modelArgs?: string[];
+  liveSteer?: boolean;
   id: string;
   name: string;
   command: string;
@@ -48,6 +50,7 @@ const eventSchema = z.discriminatedUnion('type', [
     status: z.enum(['requested', 'running', 'done', 'error']),
     text: z.string().max(4000).default(''),
   }),
+  z.object({ type: z.literal('steer-ack'), id: z.string().max(80), accepted: z.boolean() }),
   z.object({ type: z.literal('error') }),
   z.object({ type: z.literal('finish') }),
 ]);
@@ -59,6 +62,7 @@ export async function runJsonLines(
   env: NodeJS.ProcessEnv = {},
   timeout = 120000,
   cap = 1000000,
+  controls?: { ready: (steer: (text: string) => Promise<boolean>) => void },
 ) {
   assertSpawnAllowed();
   if (!isAbsolute(def.command) || def.command.includes('\0'))
@@ -67,10 +71,23 @@ export async function runJsonLines(
     const adapter = adapters.find((a) => a.id === def.adapterId);
     if (def.adapterId && !adapter) throw new PublicError('Unknown adapter');
     const request = input as any;
+    if (adapter?.format === 'acp' && request.model && request.model !== 'default')
+      throw new PublicError(
+        'ACP non-default model selection needs a reviewed session model protocol mapping',
+      );
     const child = spawn(
       def.command,
       adapter
-        ? [...def.args, ...adapterArgs(adapter, request.prompt, request.sessionId)]
+        ? [
+            ...def.args,
+            ...adapterArgs(
+              adapter,
+              adapterPrompt(request),
+              request.sessionId,
+              request.model,
+              def.modelArgs,
+            ),
+          ]
         : def.args,
       {
         shell: false,
@@ -79,6 +96,10 @@ export async function runJsonLines(
         detached: process.platform !== 'win32',
       },
     );
+    const steering = new Map<
+      string,
+      { resolve: (value: boolean) => void; timer: ReturnType<typeof setTimeout> }
+    >();
     let settled = false,
       buffer = '',
       bytes = 0,
@@ -93,6 +114,11 @@ export async function runJsonLines(
     const done = (error?: Error) => {
       if (settled) return;
       settled = true;
+      for (const row of steering.values()) {
+        clearTimeout(row.timer);
+        row.resolve(false);
+      }
+      steering.clear();
       untrack();
       clearTimeout(timer);
       signal.removeEventListener('abort', abort);
@@ -111,6 +137,26 @@ export async function runJsonLines(
           : new PublicError('Runner crashed before finish; resume or retry available'),
       ),
     );
+    if (!adapter && def.liveSteer && controls)
+      controls.ready(
+        (text) =>
+          new Promise<boolean>((resolve) => {
+            if (settled || child.stdin.destroyed || steering.size >= 4) return resolve(false);
+            const id = randomUUID(),
+              timer = setTimeout(() => {
+                steering.delete(id);
+                resolve(false);
+              }, 1500);
+            steering.set(id, { resolve, timer });
+            child.stdin.write(JSON.stringify({ type: 'steer', id, text }) + '\n', (error) => {
+              if (error) {
+                clearTimeout(timer);
+                steering.delete(id);
+                resolve(false);
+              }
+            });
+          }),
+      );
     child.stdin.on('error', () => done(new PublicError('Runner input closed')));
     child.stderr.on('data', (b) => {
       bytes += b.length;
@@ -160,7 +206,7 @@ export async function runJsonLines(
               send({
                 id: 3,
                 method: 'session/prompt',
-                params: { sessionId, prompt: [{ type: 'text', text: request.prompt }] },
+                params: { sessionId, prompt: [{ type: 'text', text: adapterPrompt(request) }] },
               });
               continue;
             }
@@ -183,12 +229,25 @@ export async function runJsonLines(
             ? parseAdapterEvent(adapter.format, line)
             : [eventSchema.parse(JSON.parse(line))];
           for (const e of events) {
+            if (e.type === 'steer-ack') {
+              const row = steering.get(e.id);
+              if (row) {
+                clearTimeout(row.timer);
+                row.resolve(e.accepted);
+                steering.delete(e.id);
+              }
+              continue;
+            }
             if (e.type === 'error') {
               done(new PublicError('Runner reported an error'));
               return;
             }
             if (e.type === 'finish') finished = true;
             onEvent(e);
+            if (e.type === 'finish' && !adapter && def.liveSteer) {
+              done();
+              return;
+            }
           }
         } catch {
           done(new PublicError('Invalid runner event'));
@@ -209,6 +268,7 @@ export async function runJsonLines(
           },
         }) + '\n',
       );
+    else if (!adapter && def.liveSteer) child.stdin.write(JSON.stringify(input) + '\n');
     else child.stdin.end(adapter ? '' : JSON.stringify(input) + '\n');
   });
 }
@@ -307,6 +367,10 @@ export async function installPinned(root: string, id: string, lock: InstallLock)
 }
 export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
   const previous = runtime.external;
+  const liveTurns = new Map<string, (text: string) => Promise<boolean>>();
+  const previousSteer = runtime.steerRunning;
+  runtime.steerRunning = (id, text) =>
+    liveTurns.get(id)?.(text) || previousSteer?.(id, text) || Promise.resolve(false);
   const definition = (id: string) => core.require<Definition>('runners', id);
   core.handlers.set('runner.save', (input) => {
     if (!isAbsolute(input.command) || input.command.includes('\0'))
@@ -393,48 +457,55 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
         ),
       Math.max(512, (a.contextWindow || 16000) - 2048),
     ).map((m) => ({ role: m.role, content: modelContent(m) }));
-    await runJsonLines(
-      def,
-      {
-        history,
-        memory: memoryContext(core, a.id, d.text),
-        type: 'send',
-        sessionId: session?.sessionId,
-        prompt: d.text,
-        steering: d.steering || '',
-        model: a.model,
-        instructions: [
-          a.instructions,
-          a.compactReplies ? 'Keep replies concise.' : '',
-          a.replyFormat === 'json' ? 'Reply with valid JSON.' : '',
-        ]
-          .filter(Boolean)
-          .join('\n'),
-      },
-      (e) => {
-        if (e.type === 'delta') delta(e.text);
-        else if (e.type === 'session')
-          core.store.put('runnerSessions', {
-            id: key,
-            sessionId: e.id,
-            agentId: a.id,
-            conversationId: d.conversationId,
-          });
-        else {
-          const id = e.type === 'plan' ? d.id + '-plan' : uid('event');
-          core.store.put('runnerEvents', {
-            id,
-            agentId: a.id,
-            conversationId: d.conversationId,
-            deliveryId: d.id,
-            event: e,
-            createdAt: Date.now(),
-          });
-          core.changed();
-        }
-      },
-      signal,
-      JSON.parse(secrets.get('runner-' + def.id) || '{}'),
-    );
+    try {
+      await runJsonLines(
+        def,
+        {
+          history,
+          memory: memoryContext(core, a.id, d.text),
+          type: 'send',
+          sessionId: session?.sessionId,
+          prompt: d.text,
+          steering: d.steering || '',
+          model: a.model,
+          instructions: [
+            a.instructions,
+            a.compactReplies ? 'Keep replies concise.' : '',
+            a.replyFormat === 'json' ? 'Reply with valid JSON.' : '',
+          ]
+            .filter(Boolean)
+            .join('\n'),
+        },
+        (e) => {
+          if (e.type === 'delta') delta(e.text);
+          else if (e.type === 'session')
+            core.store.put('runnerSessions', {
+              id: key,
+              sessionId: e.id,
+              agentId: a.id,
+              conversationId: d.conversationId,
+            });
+          else {
+            const id = e.type === 'plan' ? d.id + '-plan' : uid('event');
+            core.store.put('runnerEvents', {
+              id,
+              agentId: a.id,
+              conversationId: d.conversationId,
+              deliveryId: d.id,
+              event: e,
+              createdAt: Date.now(),
+            });
+            core.changed();
+          }
+        },
+        signal,
+        JSON.parse(secrets.get('runner-' + def.id) || '{}'),
+        120000,
+        1000000,
+        { ready: (steer) => liveTurns.set(d.id, steer) },
+      );
+    } finally {
+      liveTurns.delete(d.id);
+    }
   };
 }

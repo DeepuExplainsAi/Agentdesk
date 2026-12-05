@@ -146,7 +146,8 @@ export default function Icon(props: { name: IconName; size?: number | string; cl
       component={icons[props.name]}
       size={props.size ?? 'var(--size-18px)'}
       stroke-width="var(--icon-stroke)"
-      class={props.class}
+      class={`interface-icon ${props.class || ''}`}
+      fill="var(--icon-fill)"
       aria-hidden="true"
     />
   );

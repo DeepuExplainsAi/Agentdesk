@@ -125,7 +125,7 @@ export function VoiceLoop(props: { agentId: string; conversationId: string; onCl
           listen();
         }}
         onPointerUp={() => recognition?.stop()}
-        onClick={() => notify('Hold to talk, release to submit speech')}
+        onClick={() => notify(tr('m10cab36cb6de'))}
       >
         {tr('m03fc694c6129')}
       </button>
@@ -171,7 +171,7 @@ export function TeachControls(props: { tabId?: string; agentId: string; onRun: (
               }
             }}
           >
-            {recording() ? 'Stop recording' : 'Start recording'}
+            {recording() ? tr('m3d591e826d54') : tr('m30756af0134e')}
           </button>
           <form
             class="form-stack"
@@ -186,11 +186,11 @@ export function TeachControls(props: { tabId?: string; agentId: string; onRun: (
                   steps: JSON.parse(steps()),
                 });
                 if (result) {
-                  notify('Lesson and disabled routine saved');
+                  notify(tr('mc3054778335d'));
                   await load();
                 }
               } catch {
-                notify('Use a JSON step list');
+                notify(tr('maf9abffb72d3'));
               }
             }}
           >
@@ -219,7 +219,7 @@ export function TeachControls(props: { tabId?: string; agentId: string; onRun: (
                 <button
                   onClick={async () => {
                     if (await act('browser.replay', { id: l.id, tabId: props.tabId })) {
-                      notify('Browser lesson replayed');
+                      notify(tr('m95c4abcc45d7'));
                       await props.onRun();
                     }
                   }}

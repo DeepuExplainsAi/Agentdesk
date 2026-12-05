@@ -1,3 +1,4 @@
+import { browserLoginFixture } from '../tests/fixtures/browser-login-server';
 import { oauthFixture } from '../tests/fixtures/oauth-server';
 import { mailFixture } from '../tests/fixtures/mail-server';
 import { launchAuditBrowser } from '../server/chromium';
@@ -43,7 +44,10 @@ export async function runLayoutAudit(
         // Sharing a mutating server across four pages amplified SSE refreshes into rate limits
         // and leaked open tabs/cleanup plans between unrelated layout fixtures.
         const visit = async (state: AuditState) => {
+          const login =
+            state.id === 'browser-secure-input' ? await browserLoginFixture() : undefined;
           const host = await auditServer(profile, {
+            ...(login ? { AGENTDESK_AUDIT_LOGIN_ORIGIN: login.base } : {}),
             AGENTDESK_ALLOW_LOCAL_MAIL: '1',
             AGENTDESK_ALLOW_LOCAL_PROVIDERS: '1',
             AGENTDESK_TERMINAL: '1',
@@ -73,6 +77,7 @@ export async function runLayoutAudit(
               host.base,
               profile === 'populated',
               profile === 'anonymous',
+              state.id === 'team-agent-permissions',
             );
             mail = state.id === 'mail-reader' ? await mailFixture() : undefined;
             oauth = state.id === 'mcp-signin-flow' ? await oauthFixture() : undefined;
@@ -86,7 +91,15 @@ export async function runLayoutAudit(
               .locator('.onboarding,.creating-agent,.conversation,.page-content')
               .first()
               .waitFor({ timeout: 8000 });
-            await state.open({ page, base: host.base, dataDir: host.dir, ...data, mail, oauth });
+            await state.open({
+              page,
+              base: host.base,
+              dataDir: host.dir,
+              ...data,
+              mail,
+              oauth,
+              login,
+            });
             await page.evaluate(() => document.fonts.ready);
             if (!state.id.includes('hover')) await page.mouse.move(3, 3);
             await page.waitForTimeout(60);
@@ -113,6 +126,7 @@ export async function runLayoutAudit(
             await isolated.close();
             await mail?.close();
             await oauth?.close();
+            await login?.close();
             host.close();
           }
           records.push(record);

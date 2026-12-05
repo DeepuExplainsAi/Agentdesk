@@ -1,3 +1,4 @@
+import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import { FileLibrary } from './WebFeatures';
 import { McpSettings } from './Integrations';
@@ -29,7 +30,7 @@ export function Memories() {
         <button
           class="primary"
           onClick={() =>
-            snapshot()?.agents.length ? setEditor(null) : notify('Create an agent first.')
+            snapshot()?.agents.length ? setEditor(null) : notify(tr('mbcdc1892bdd9'))
           }
         >
           <Icon name="plus" size="var(--size-14px)" />
@@ -68,18 +69,14 @@ export function Memories() {
       <Show
         when={memories().length}
         fallback={
-          <Empty
-            icon="sparkles"
-            title={tr('ma03af5c5b5f8')}
-            description="Add a useful detail about your work, your preferences, or the people you work with."
-          />
+          <Empty icon="sparkles" title={tr('ma03af5c5b5f8')} description={tr('m30417be10d2f')} />
         }
       >
         <For each={[true, false]}>
           {(always) => (
             <Show when={memories().some((m) => m.always === always)}>
               <div class="section-heading space">
-                <h2>{always ? 'Always used' : 'Used when relevant'}</h2>
+                <h2>{always ? tr('mbf0744ccb993') : tr('m1eb3d561940b')}</h2>
                 <Badge>
                   {memories().filter((m) => m.always === always).length}
                   {tr('m89ad77ff4eb4')}
@@ -92,7 +89,7 @@ export function Memories() {
                     return (
                       <article class="memory-card">
                         <div>
-                          <Badge>{always ? 'Always in context' : 'Saved for reference'}</Badge>
+                          <Badge>{always ? tr('mf859f557a232') : tr('m4ac806f7433d')}</Badge>
                           <div>
                             <IconButton
                               icon="edit"
@@ -110,7 +107,12 @@ export function Memories() {
                         </div>
                         <p>{m.text}</p>
                         <footer>
-                          <Avatar hue={a()?.hue} shape={a()?.shape} size="var(--size-21px)" />
+                          <Avatar
+                            id={a()?.id}
+                            hue={a()?.hue}
+                            shape={a()?.shape}
+                            size="var(--size-21px)"
+                          />
                           <span>{a()?.name}</span>
                           <small>{tr('m9933eac95a40')}</small>
                         </footer>
@@ -138,7 +140,7 @@ export function Memories() {
           <button
             onClick={async () => {
               const m = deleted()!;
-              await act('memory.save', { agentId: m.agentId, text: m.text, always: m.always });
+              await act('memory.restore', { id: m.id });
               setDeleted(undefined);
             }}
           >
@@ -157,7 +159,7 @@ export function Memories() {
       <Show when={clear()}>
         <Modal
           title={tr('m5bc9a1c73afc')}
-          description="This removes every memory for the selected agent. Other agents are not affected."
+          description={tr('m5fe0ecd55f15')}
           onClose={() => setClear(false)}
         >
           <footer class="modal-footer">
@@ -187,8 +189,8 @@ function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
   const [relevant, setRelevant] = createSignal(m?.relevant !== false);
   return (
     <Modal
-      title={m ? 'Edit memory' : 'Something worth remembering'}
-      description="Keep it specific. A useful fact is better than a long story."
+      title={m ? tr('mb38b78726a70') : tr('ma56cd69e26f4')}
+      description={tr('mb6f161375ad0')}
       onClose={props.onClose}
     >
       <form
@@ -316,7 +318,14 @@ export function Library() {
                 setLibraryAgent(a.id);
               }}
             >
-              <Avatar hue={a.hue} shape={a.shape} size="var(--size-18px)" />
+              <Avatar
+                id={a.id}
+                eyes={a.avatarEyes}
+                finish={a.avatarStyle}
+                hue={a.hue}
+                shape={a.shape}
+                size="var(--size-18px)"
+              />
               {a.name}
             </button>
           )}
@@ -326,7 +335,7 @@ export function Library() {
         <div class="page-heading">
           <div>
             <div class="eyebrow">{tr('m98d5ae5f8276')}</div>
-            <h1>{tab() === 'Files' ? 'All files' : tab()}</h1>
+            <h1>{tab() === 'Files' ? tr('m866956901fd1') : tab()}</h1>
           </div>
           <Show when={tab() === 'Skills'}>
             <div>
@@ -351,7 +360,7 @@ export function Library() {
                         enabled: true,
                       });
                       await act('workspace.snapshot');
-                      notify('Skill bundle imported');
+                      notify(tr('m4a2a02e0bad8'));
                     } catch (e: any) {
                       notify(e.message);
                     } finally {
@@ -372,7 +381,7 @@ export function Library() {
             <For each={['Skills', 'Files', 'MCP servers']}>
               {(v) => (
                 <button classList={{ active: tab() === v }} onClick={() => setTab(v)}>
-                  {v}
+                  {displayLabel(v)}
                 </button>
               )}
             </For>
@@ -390,11 +399,7 @@ export function Library() {
           <Show
             when={skills().length}
             fallback={
-              <Empty
-                icon="library"
-                title={tr('mac13057f59bc')}
-                description="Create a reusable skill and share it with your agents. Each revision stays safely in your local library."
-              >
+              <Empty icon="library" title={tr('mac13057f59bc')} description={tr('ma52816927d40')}>
                 <button class="subtle" onClick={() => setEditor(null)}>
                   {tr('mf2afd82beefb')}
                   <Icon name="plus" size="var(--size-14px)" />
@@ -415,7 +420,7 @@ export function Library() {
                         {s.revision}
                       </Badge>
                       <Toggle
-                        label={`Enable ${s.name}`}
+                        label={tr('mc92843ec192c', { v0: s.name })}
                         value={s.enabled}
                         onChange={(enabled) => void act('skill.save', { ...s, enabled })}
                       />
@@ -426,7 +431,7 @@ export function Library() {
                       <span>
                         {s.agentIds.length}
                         {tr('m02a0754fddbf')}
-                        {s.agentIds.length === 1 ? '' : 's'}
+                        {s.agentIds.length === 1 ? '' : tr('m043a718774c5')}
                       </span>
                       <button
                         onClick={async () => {
@@ -479,8 +484,8 @@ function SkillForm(props: { skill?: Skill; onClose: () => void }) {
   const [ids, setIds] = createSignal<string[]>(s?.agentIds || []);
   return (
     <Modal
-      title={s ? 'Edit skill' : 'A skill worth sharing'}
-      description="Write a focused, reusable set of instructions. We’ll create the SKILL.md file."
+      title={s ? tr('m20da5974bcee') : tr('m35bf8fff2fe9')}
+      description={tr('mda4dbaa5e777')}
       onClose={props.onClose}
     >
       <form
@@ -541,7 +546,13 @@ function SkillForm(props: { skill?: Skill; onClose: () => void }) {
                       )
                     }
                   />
-                  <Avatar hue={a.hue} size="var(--size-24px)" />
+                  <Avatar
+                    id={a.id}
+                    eyes={a.avatarEyes}
+                    finish={a.avatarStyle}
+                    hue={a.hue}
+                    size="var(--size-24px)"
+                  />
                   {a.name}
                 </label>
               )}
@@ -633,11 +644,7 @@ export function Vault() {
       <Show
         when={items().length}
         fallback={
-          <Empty
-            icon="lock"
-            title={tr('m0f76466a38c1')}
-            description="Add a login, API key, contact, or card. Secret values are encrypted and are never displayed back in the interface."
-          />
+          <Empty icon="lock" title={tr('m0f76466a38c1')} description={tr('m8eb286ec3ae0')} />
         }
       >
         <div class="record-list">
@@ -663,10 +670,14 @@ export function Vault() {
                   <small>{v.website || v.username || v.kind}</small>
                 </button>
                 <span class="secret-dots">••••••••</span>
-                <IconButton icon="edit" label={`Edit ${v.name}`} onClick={() => setEditor(v)} />
+                <IconButton
+                  icon="edit"
+                  label={tr('meab6cca5fe7d', { v0: v.name })}
+                  onClick={() => setEditor(v)}
+                />
                 <IconButton
                   icon="trash"
-                  label={`Delete ${v.name}`}
+                  label={tr('m3468c78743f0', { v0: v.name })}
                   onClick={() => void act('vault.delete', { id: v.id })}
                 />
               </div>
@@ -694,8 +705,8 @@ function VaultForm(props: { item?: VaultItem; onClose: () => void }) {
   const [notes, setNotes] = createSignal('');
   return (
     <Modal
-      title={v ? 'Edit secure item' : 'Keep something safe'}
-      description="Secret values are encrypted and never returned to this interface."
+      title={v ? tr('mdbd2965da2ce') : tr('ma6202093a250')}
+      description={tr('mb8adab15ef04')}
       onClose={props.onClose}
     >
       <form
@@ -752,7 +763,11 @@ function VaultForm(props: { item?: VaultItem; onClose: () => void }) {
         </Field>
         <Field
           label={
-            kind() === 'login' ? 'Password' : kind() === 'apiKey' ? 'API key' : 'Private details'
+            kind() === 'login'
+              ? tr('me7cf3ef4f17c')
+              : kind() === 'apiKey'
+                ? tr('m16f0ee47f993')
+                : tr('m9bfa4072cf6c')
           }
           hint={v ? 'Leave blank to keep the saved value.' : 'Only encrypted ciphertext is saved.'}
         >
@@ -762,7 +777,7 @@ function VaultForm(props: { item?: VaultItem; onClose: () => void }) {
             autocomplete="new-password"
             value={secret()}
             onInput={(e) => setSecret(e.currentTarget.value)}
-            placeholder={v ? 'Saved securely' : 'Enter a secret value'}
+            placeholder={v ? tr('m6becb7727529') : tr('m60a9a2df8de3')}
           />
         </Field>
         <Field label={tr('mcb2c981a9512')}>
@@ -770,7 +785,7 @@ function VaultForm(props: { item?: VaultItem; onClose: () => void }) {
             value={notes()}
             onInput={(e) => setNotes(e.currentTarget.value)}
             rows={2}
-            placeholder={v ? 'Leave blank to keep saved notes' : ''}
+            placeholder={v ? tr('m0ab1cb0e9f19') : ''}
           />
         </Field>
         <footer class="modal-footer">
@@ -806,7 +821,7 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
             <For each={['All', 'Local', 'Enabled']}>
               {(t) => (
                 <button classList={{ active: tab() === t }} onClick={() => setTab(t)}>
-                  {t}
+                  {displayLabel(t)}
                 </button>
               )}
             </For>
@@ -835,7 +850,7 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
                 <small>{s.description}</small>
               </button>
               <Toggle
-                label={`Enable ${s.name}`}
+                label={tr('mc92843ec192c', { v0: s.name })}
                 value={s.enabled}
                 onChange={(enabled) => void act('skill.save', { ...s, enabled })}
               />

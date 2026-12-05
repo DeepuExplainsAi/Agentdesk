@@ -1,3 +1,4 @@
+import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import { RunnerManager, AgentDepth } from './Depth';
 import { RoutineForm } from './Schedule';
@@ -11,8 +12,17 @@ import {
   FileLibrary,
 } from './WebFeatures';
 import { TeachControls } from './WebVoice';
-import { createSignal, createEffect, on, onCleanup, For, Show } from 'solid-js';
-import { snapshot, act, command, notify } from '../api';
+import {
+  createSignal,
+  createMemo,
+  createEffect,
+  on,
+  onMount,
+  onCleanup,
+  For,
+  Show,
+} from 'solid-js';
+import { snapshot, act, command, notify, identity } from '../api';
 import type { Agent } from '../../shared/types';
 import Avatar from './Avatar';
 import Icon from './Icon';
@@ -32,7 +42,7 @@ export default function SidePanel(props: {
     <aside
       role={expanded() ? 'dialog' : undefined}
       aria-modal={expanded() ? true : undefined}
-      aria-label={expanded() ? 'Expanded browser' : undefined}
+      aria-label={expanded() ? tr('m4f2c8c4e4644') : undefined}
       class={`side-panel ${props.tab === 'Browser' ? 'browser-panel' : props.tab === 'Terminal' ? 'terminal-panel' : ''} ${expanded() && props.tab === 'Browser' ? 'browser-expanded' : ''}`}
     >
       <header>
@@ -40,7 +50,7 @@ export default function SidePanel(props: {
           <For each={['Browser', 'Files', 'Threads', 'Terminal', 'Settings']}>
             {(t) => (
               <button classList={{ active: props.tab === t }} onClick={() => props.onTab(t)}>
-                {t}
+                {displayLabel(t)}
               </button>
             )}
           </For>
@@ -48,7 +58,7 @@ export default function SidePanel(props: {
         <Show when={props.tab === 'Browser'}>
           <IconButton
             icon={expanded() ? 'back' : 'maximize'}
-            label={expanded() ? 'Back to chat' : 'Expand browser'}
+            label={expanded() ? tr('m5978844cb617') : tr('m182b7ae1f99f')}
             onClick={() => setExpanded(!expanded())}
           />
         </Show>
@@ -76,7 +86,7 @@ export default function SidePanel(props: {
                   size="var(--size-15px)"
                 />
                 {tr('mb8039d1d54bf')}
-                {name}
+                {displayLabel(name)}
               </button>
             )}
           </For>
@@ -110,11 +120,7 @@ export default function SidePanel(props: {
               )
             }
           >
-            <Empty
-              icon="folder"
-              title={tr('m49abaf804ab3')}
-              description="Attach a file in this agent’s chat to keep it close."
-            />
+            <Empty icon="folder" title={tr('m49abaf804ab3')} description={tr('ma83026d5c99a')} />
           </Show>
         </div>
       </Show>
@@ -137,7 +143,7 @@ export default function SidePanel(props: {
                   <Icon name="branch" size="var(--size-14px)" />
                   {t.name}
                 </button>
-                <Badge>{t.archived ? 'Archived' : 'Active'}</Badge>
+                <Badge>{t.archived ? tr('mbdb86505f806') : tr('m92340695899b')}</Badge>
               </div>
             )}
           </For>
@@ -203,7 +209,7 @@ export default function SidePanel(props: {
                       {routine.time} · {routine.timezone}
                     </small>
                   </span>
-                  <Badge>{routine.enabled ? 'Enabled' : 'Disabled'}</Badge>
+                  <Badge>{routine.enabled ? tr('m92c1cdfdf4cb') : tr('m75081b593d15')}</Badge>
                 </div>
               )}
             </For>
@@ -348,15 +354,16 @@ export default function SidePanel(props: {
           ].includes(props.tab)
         }
       >
-        <Empty
-          icon="folder"
-          title={props.tab}
-          description="Coming soon · This capability is not available in the web runtime."
-        />
+        <Empty icon="folder" title={displayLabel(props.tab)} description={tr('mdca07dc0d432')} />
       </Show>
       <Show when={['Settings'].includes(props.tab)}>
         <div class="panel-scroll agent-details">
-          <Avatar hue={props.agent.hue} shape={props.agent.shape} size="var(--size-88px)" />
+          <Avatar
+            id={props.agent.id}
+            hue={props.agent.hue}
+            shape={props.agent.shape}
+            size="var(--size-88px)"
+          />
           <h2>{props.agent.name}</h2>
           <p>{props.agent.title}</p>
           <button class="subtle full-width" onClick={props.onEdit}>
@@ -374,9 +381,7 @@ export default function SidePanel(props: {
           <div class="section-heading space">
             <h2>{tr('m934652dce41d')}</h2>
           </div>
-          <p class="instruction-preview">
-            {props.agent.instructions || 'No custom instructions. A fresh perspective.'}
-          </p>
+          <p class="instruction-preview">{props.agent.instructions || tr('me59fd0ecde82')}</p>
           <div class="section-heading space">
             <h2>{tr('m66d0f523a379')}</h2>
           </div>
@@ -384,7 +389,7 @@ export default function SidePanel(props: {
             {(s) => (
               <div class="detail-row">
                 <span>{s.name}</span>
-                <Badge>{s.enabled ? 'Enabled' : 'Paused'}</Badge>
+                <Badge>{s.enabled ? tr('m92c1cdfdf4cb') : tr('me159b06187d3')}</Badge>
               </div>
             )}
           </For>
@@ -394,6 +399,19 @@ export default function SidePanel(props: {
   );
 }
 function BrowserPane(props: { agent: Agent }) {
+  const [loginRequests, setLoginRequests] = createSignal<any[]>([]);
+  const [privateInput, setPrivateInput] = createSignal('');
+  onMount(() => {
+    if (identity()?.role !== 'owner') return;
+    const poll = async () => {
+      try {
+        setLoginRequests(await command('browser.loginRequests'));
+      } catch {}
+    };
+    void poll();
+    const timer = setInterval(() => void poll(), 2000);
+    onCleanup(() => clearInterval(timer));
+  });
   const [active, setActive] = createSignal('');
   const [address, setAddress] = createSignal('');
   const [image, setImage] = createSignal('');
@@ -403,14 +421,15 @@ function BrowserPane(props: { agent: Agent }) {
   let currentGeneration = 0;
   const tabs = () => snapshot()?.browserTabs.filter((t) => t.agentId === props.agent.id) || [];
   const tab = () => tabs().find((t) => t.id === active()) || tabs()[0];
+  const focusedTabId = createMemo(() => tab()?.id);
   createEffect(
-    on(
-      () => tab()?.id,
-      (id) => {
-        if (id) void view(id);
-        else setImage('');
-      },
-    ),
+    on(focusedTabId, (id) => {
+      if (id)
+        void command('browser.focus', { id })
+          .then(() => view(id))
+          .catch((e) => setError(e.message));
+      else setImage('');
+    }),
   );
   createEffect(() => setAddress(tab()?.url || ''));
   async function view(id = tab()?.id) {
@@ -452,10 +471,10 @@ function BrowserPane(props: { agent: Agent }) {
                 onClick={() => setActive(t.id)}
               >
                 <Icon name="globe" size="var(--size-10px)" />
-                {t.title || 'New page'}
+                {t.title || tr('m40126b0e9d2e')}
               </button>
               <button
-                aria-label={`Close ${t.title}`}
+                aria-label={tr('m85b9af5d0ea9', { v0: t.title })}
                 onClick={async () => {
                   await act('browser.close', { id: t.id });
                   if (active() === t.id) setActive('');
@@ -522,14 +541,14 @@ function BrowserPane(props: { agent: Agent }) {
         <div class="browser-status">
           <span class="status-dot" />
           <span>
-            {tab()!.takeover ? 'You control this page' : `Browser for ${props.agent.name}`}
+            {tab()!.takeover ? tr('m4e25a5481aaf') : tr('m8d71a9fc340d', { v0: props.agent.name })}
           </span>
           <button
             onClick={() =>
               void act('browser.takeover', { id: tab()!.id, takeover: !tab()!.takeover })
             }
           >
-            {tab()!.takeover ? 'Return to agent' : 'Take over'}
+            {tab()!.takeover ? tr('mccf0cdcce653') : tr('m66abfef02cd8')}
           </button>
         </div>
       </Show>
@@ -539,14 +558,70 @@ function BrowserPane(props: { agent: Agent }) {
           <button onClick={() => void view()}>{tr('m942087cc2d41')}</button>
         </div>
       </Show>
+      <For each={loginRequests().filter((r) => r.tabId === tab()?.id)}>
+        {(request) => (
+          <form
+            class="form-stack"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              const secret = privateInput();
+              setPrivateInput('');
+              try {
+                await command('browser.secureInput', { id: request.id, secret });
+                setLoginRequests((rows) => rows.filter((r) => r.id !== request.id));
+                await view();
+              } catch (e: any) {
+                notify(e.message);
+              }
+            }}
+          >
+            <p>{tr('m71b79eadd7bb') + request.origin + tr('m07b86c5cc195')}</p>
+            <input
+              type="password"
+              required
+              autocomplete="off"
+              aria-label={tr('m8cb0c1cc70fe')}
+              value={privateInput()}
+              onInput={(e) => setPrivateInput(e.currentTarget.value)}
+            />
+            <button type="submit">{tr('mc7a8dc2e0389')}</button>
+            <For
+              each={snapshot()?.vault.filter((item) => {
+                try {
+                  return item.kind === 'login' && new URL(item.website).origin === request.origin;
+                } catch {
+                  return false;
+                }
+              })}
+            >
+              {(item) => (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await command('browser.secureInput', { id: request.id, vaultId: item.id });
+                      setLoginRequests((rows) => rows.filter((r) => r.id !== request.id));
+                      await view();
+                    } catch (e: any) {
+                      notify(e.message);
+                    }
+                  }}
+                >
+                  {tr('mfc2f72e53831') + item.name}
+                </button>
+              )}
+            </For>
+          </form>
+        )}
+      </For>
       <div class="browser-viewport">
         <Show
           when={image()}
           fallback={
             <Empty
               icon="globe"
-              title={busy() ? 'Opening a little window…' : 'A little room to explore.'}
-              description="Open a real Chromium page. Your agent’s browsing space lives here."
+              title={busy() ? tr('m43b5d7fb45d1') : tr('mc9bdb01c67ec')}
+              description={tr('m7cdbf4c212e1')}
             >
               <button
                 class="subtle"
@@ -570,7 +645,7 @@ function BrowserPane(props: { agent: Agent }) {
             classList={{ loading: busy() }}
             onClick={(e) => {
               if (busy() || !tab()?.takeover) {
-                if (!tab()?.takeover) notify('Take over the page to interact.');
+                if (!tab()?.takeover) notify(tr('ma7552dfca8f1'));
                 return;
               }
               const rect = e.currentTarget.getBoundingClientRect();
@@ -618,7 +693,7 @@ function BrowserPane(props: { agent: Agent }) {
         <Icon name="shield" size="var(--size-11px)" />
         <span>
           {tr('m8ca3e7e3ab6c')}
-          {busy() ? 'Updating…' : 'Snapshot view'}
+          {busy() ? tr('mdfe40efe921f') : tr('ma38871e1326b')}
         </span>
         <TeachControls tabId={tab()?.id} agentId={props.agent.id} onRun={view} />
       </div>
