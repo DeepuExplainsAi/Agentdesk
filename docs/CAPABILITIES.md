@@ -1,3 +1,9 @@
+# Round 11 current scope
+
+Current runtime contracts, new palette/notification/mail/usage/companion/window-state work and external owner boundaries are in [FEATURE-MATRIX.md](FEATURE-MATRIX.md), root [PROGRESS.md](../PROGRESS.md) and [GAPS.md](../GAPS.md). Fresh Round11 gates supersede historical counts below; see [STATUS.md](STATUS.md) for the standalone handoff. Historical unavailable native/terminal/profile/voice/localization descriptions below are not current capability dispositions. Fixture behavior is not real-account or production certification.
+
+## Historical evidence and scope
+
 # Round 6 capability update
 
 Command providers, helper/side calls, reviewable agent creation/transfer, communication policy/shared-task controls, local customers/CSV, fixture mail, encrypted MCP accounts/revocable tool grants, routine token integrations and safe-mode container definitions are implemented. Full scope, tested boundaries and remaining unsupported native/external behavior are in [GAPS](../GAPS.md); command contracts in [API](API.md). This section supersedes matching historical Round 5 unavailable statements below. Vendor-native adapters, real mail interoperability, remote MCP and Docker execution are not claimed verified. Current acceptance lives in QA/PROGRESS.
