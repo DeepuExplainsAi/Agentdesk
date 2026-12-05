@@ -1,55 +1,36 @@
 # AgentDesk status
 
-**Web build complete. Owner-only acceptance remains listed below.**
-AgentDesk is an original web-first AI workspace: agents, persisted chats/queues,
-threads/channels, workflows/routines, knowledge, provider adapters and a browser pane.
-SolidJS/TypeScript frontend; Node 22.12+ (22.x), Express and SQLite/WAL backend.
-Designed for a trusted owner, not certified for hostile public multi-tenant use.
-Real providers require owner configuration; the offline demo is explicitly labeled.
+**Round 11 local feature sweep implemented; final verification in progress.**
+Original web-first workspace on SolidJS/TypeScript, Node22.12+ and SQLite/WAL.
+Trusted-owner design, not hostile multi-tenant or OS-isolation certification.
 
-## Run locally
+## Run
 
-From the repository root, use Node 22.12+ and `npm ci`, then `npm run build`
-and `npm start`. Open `http://localhost:3001`, create the first owner and an agent.
-Keep production credentials in the ignored `.env` or protected host configuration;
-never paste them into reports. Do not expose first-owner setup publicly.
-For development use `npm run dev` (frontend port 5173, backend port 3001).
-Exact isolated PowerShell/macOS/Linux commands: [RELEASE-CHECK.md](RELEASE-CHECK.md).
+`npm ci && npm run build && npm start`, then open the printed server address.
+Use Node22.12+; protected bootstrap/host configuration, never public first-owner setup.
+Credentials remain in ignored `.env`/protected encrypted storage, not reports.
+Development: `npm run dev`. Desktop/release procedures: `RELEASE-CHECK.md`.
 
-## Evidence and boundaries
+## Current evidence and boundaries
 
-PASS below means accepted local fixture evidence, not real-service certification.
-STUB means intentionally disabled or owner-only acceptance not established here.
-Runtime/test/build inputs remain identical to accepted source `3dcc186`.
-Round 10 changed documentation/evidence only, so accepted heavy gates were not rerun.
-Unchanged name guard passes after a docs-only correction; hosted desktop/container/extension all passed on `61e754f`; exact delivery-head checks are in PR1.
+Round 11 changes runtime code; Round 9/10 heavy results are historical, not this
+round's acceptance. Fresh results are being recorded in `PROGRESS.md` and
+`artifacts/round11/verification.json`. Full fixture results are not live-account proof.
 
-| area                                              | PASS/FAIL/STUB | how to run                                                                                          |
-| ------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------- |
-| Web build / desktop compilation                   | PASS           | `npm run build`; `npm run desktop:build`                                                            |
-| Unit / browser behavior (retained acceptance)     | PASS           | `npm test`; `npx playwright test --retries=0` (191 units; 43 browser tests)                         |
-| Control mechanisms / geometry (retained)          | PASS           | `npm run click:audit`; `npm run layout:audit` (178 states; 534 captures; zero findings)             |
-| Rotation / approved task preview / four languages | PASS           | See RELEASE-CHECK section 3; actual persistence, HTTP grants and browser fixtures                   |
-| Repository name guard                             | PASS           | `npx vitest run tests/name-hygiene.test.ts`; original plan retained byte-for-byte in reference docs |
-| Extension worker/panel (hosted)                   | PASS           | CI run 47524045772; `node --import tsx scripts/extension-smoke.ts`                                  |
-| Hosted container health                           | PASS           | CI run 47524045742; Docker build/start/health steps succeeded                                       |
-| Hosted desktop packaging (3 OS)                   | PASS           | CI run 47524045756; unsigned build/smoke/packages, not clean-user installation                      |
-| Billing / hosted purchase / credits               | STUB           | Intentionally disabled; no money or purchase success fabricated                                     |
+| Area                                                       | Current disposition                                                                                         |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| Palette files / notifications                              | Implemented strict import/export/reset, policy/agent overrides and sounds; unsupported OS launcher disabled |
+| Mail tags/rules                                            | Implemented bounded owner-only local labels/rules, UID-reuse protection, real fixture sync                  |
+| Companion                                                  | Implemented real backend chat/task updates/retry/revoke; browser API shim is not installed-extension proof  |
+| Desktop                                                    | Implemented bounded window recovery and packaged keyring fail-closed; owner-device checks remain            |
+| Usage                                                      | Corrected cost share, coverage note, localized reported costs; unavailable metrics never invented           |
+| Unit                                                       | 198 tests / 43 files passed; build and desktop compilation passed                                           |
+| Browser / full crawl / layouts                             | Running; final counts belong in PROGRESS and verification artifact                                          |
+| Billing / hosted purchases                                 | Intentionally disabled; no payment/account backend or fake balance                                          |
+| Real accounts / native install / signing / security review | PARTIAL owner acceptance, not inferred from fixtures or unsigned packages                                   |
 
-Local extension installation failed with `ECONNRESET` before TLS at the browser download
-host, outside this sandbox's allowed egress. Worker/panel launch still lacks its
-full Chromium executable; hosted full-browser worker/panel validation did pass.
-Evidence: `artifacts/round9-verification.json`, `artifacts/round10/`, and
-[whole-repo/history hygiene report](reference/round10-hygiene.md).
-Screenshots are reference-only in `docs/reference/` and `docs/reference/full/`;
-text grep does not inspect emails/branding inside image pixels.
-
-## Owner-only checks before public use
-
-- Native installers: clean-user Windows/macOS/Linux install, reopen, tray, autostart and device checks.
-- Keyring: real OS migration/recovery, stopped-volume backup/restore and protected external secrets.
-- Signing: production certificates, notarization, trusted update feed and rollback acceptance.
-- Real accounts: providers, messaging/mail, browser sites, phone/push and installed extension interoperability.
-- Security: independent review, source/history/image publication review and intentional retained fixture/author emails.
-- Billing: owner controls account/limits; hosted jobs now execute; product payments remain deliberately disabled.
-- Procedures/expected results: [MANUAL-CHECKS.md](MANUAL-CHECKS.md) and [RELEASE-CHECK.md](RELEASE-CHECK.md).
+Every requested contract: [FEATURE-MATRIX.md](FEATURE-MATRIX.md).
+Exact owner-PC/account procedures: root `GAPS.md`, `ADAPTERS.md`, `MANUAL-CHECKS.md`.
+References remain in `docs/reference/` and `docs/reference/full/`, never runtime assets.
+Text guards do not inspect private values/branding inside image pixels or certify history.
+Native store app is out of scope; PWA shell is not an offline backend or native app.

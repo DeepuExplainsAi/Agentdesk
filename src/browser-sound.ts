@@ -1,6 +1,7 @@
 /** A user-gesture/unlocked browser tone, not OS push or a remote audio asset. */
 let context: AudioContext | undefined;
-export function browserTone() {
+export function browserTone(choice: 'classic' | 'soft' | 'off' = 'classic') {
+  if (choice === 'off') return;
   try {
     context ||= new AudioContext();
     void context.resume().then(() => {
@@ -9,7 +10,7 @@ export function browserTone() {
         gain = context!.createGain();
       tone.connect(gain);
       gain.connect(context!.destination);
-      tone.frequency.value = 660;
+      tone.frequency.value = choice === 'soft' ? 440 : 660;
       gain.gain.setValueAtTime(0.035, context!.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, context!.currentTime + 0.1);
       tone.start();

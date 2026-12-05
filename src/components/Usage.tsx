@@ -1,6 +1,6 @@
 import { label as displayLabel } from '../i18n';
-import { t as tr } from '../i18n';
-import { filterUsage, usageGroups, usageCsv } from '../../shared/usage';
+import { t as tr, language, formatNumber } from '../i18n';
+import { filterUsage, usageGroups, usageCsv, usageShare } from '../../shared/usage';
 import { downloadText } from './Depth';
 import type { Delivery } from '../../shared/types';
 import { createSignal, For, Show } from 'solid-js';
@@ -14,11 +14,12 @@ export function Usage(props: { agentId?: string } = {}) {
   const knownCost = (rows = deliveries()) => rows.filter((d) => d.usage?.cost !== undefined);
   const cost = (rows = deliveries()) =>
     knownCost(rows).length
-      ? '$' +
-        knownCost(rows)
-          .reduce((n, d) => n + (d.usage?.cost || 0), 0)
-          .toFixed(6)
-      : 'No cost estimate';
+      ? new Intl.NumberFormat(language(), {
+          style: 'currency',
+          currency: 'USD',
+          maximumFractionDigits: 6,
+        }).format(knownCost(rows).reduce((n, d) => n + (d.usage?.cost || 0), 0))
+      : tr('r11NoCost');
   const tokens = (key: 'promptTokens' | 'completionTokens') =>
     deliveries().some((d) => d.usage?.[key] !== undefined)
       ? deliveries()
@@ -49,6 +50,7 @@ export function Usage(props: { agentId?: string } = {}) {
           {tr('md827e0822f86')}
         </button>
       </div>
+      <p>{tr('r11CostCoverage', { known: knownCost().length, total: deliveries().length })}</p>
       <div class="usage-summary">
         <section>
           <h1>{cost()}</h1>
@@ -169,7 +171,14 @@ export function Usage(props: { agentId?: string } = {}) {
             <div>
               <span>{g.name}</span>
               <span>{cost(g.rows)}</span>
-              <span>{g.count}</span>
+              <span>
+                {usageShare(g.rows, deliveries()) === undefined
+                  ? tr('madadface0166')
+                  : new Intl.NumberFormat(language(), {
+                      style: 'percent',
+                      maximumFractionDigits: 1,
+                    }).format(usageShare(g.rows, deliveries())!)}
+              </span>
               <span>
                 {g.rows.some(
                   (d) =>

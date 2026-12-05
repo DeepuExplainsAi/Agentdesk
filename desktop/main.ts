@@ -1,3 +1,4 @@
+import { readWindowState, writeWindowState } from './window-state';
 import { readFileSync } from 'node:fs';
 import { UpdateManager, numericVersion } from './update-manager';
 import {
@@ -8,6 +9,7 @@ import {
   nativeImage,
   utilityProcess,
   safeStorage,
+  screen,
   ipcMain,
   Notification,
 } from 'electron';
@@ -42,6 +44,14 @@ else {
         encrypt: (s) => safeStorage.encryptString(s),
         decrypt: (b) => safeStorage.decryptString(b),
       });
+      const isolatedSmoke =
+        process.argv.includes('--smoke') &&
+        !app.isPackaged &&
+        process.env.AGENTDESK_SAFE_MODE === '1';
+      if (!key && !isolatedSmoke)
+        throw Error(
+          'A working system keyring is required for desktop secret storage. Unlock or configure the OS keyring, then restart.',
+        );
       const env = {
         ...process.env,
         AGENTDESK_ENV_FILE: 'none',
@@ -154,10 +164,17 @@ else {
       });
       const icon = nativeImage.createFromPath(join(app.getAppPath(), 'desktop/assets/icon.png'));
       if (process.platform === 'darwin') app.dock?.setIcon(icon);
+      const statePath = join(app.getPath('userData'), 'window-state.json');
+      const savedWindow = readWindowState(
+        statePath,
+        screen.getAllDisplays().map((d) => d.workArea),
+      );
       window = new BrowserWindow({
         icon,
-        width: 1280,
-        height: 850,
+        x: savedWindow.x,
+        y: savedWindow.y,
+        width: savedWindow.width,
+        height: savedWindow.height,
         show: false,
         webPreferences: {
           preload: join(app.getAppPath(), 'desktop-runtime/preload.cjs'),
@@ -168,6 +185,23 @@ else {
           allowRunningInsecureContent: false,
         },
       });
+      if (savedWindow.maximized) window.maximize();
+      let boundsTimer: ReturnType<typeof setTimeout> | undefined;
+      const saveBounds = () => {
+        clearTimeout(boundsTimer);
+        if (window && !window.isDestroyed()) {
+          const value = { ...window.getNormalBounds(), maximized: window.isMaximized() };
+          if (!writeWindowState(statePath, value)) console.warn('Window state could not be saved.');
+        }
+      };
+      const deferBounds = () => {
+        clearTimeout(boundsTimer);
+        boundsTimer = setTimeout(saveBounds, 250);
+      };
+      window.on('resize', deferBounds);
+      window.on('move', deferBounds);
+      window.on('close', saveBounds);
+      window.on('closed', () => clearTimeout(boundsTimer));
       window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
       window.webContents.on('will-navigate', (event, url) => {
         if (!allowedNavigation(url, base)) event.preventDefault();

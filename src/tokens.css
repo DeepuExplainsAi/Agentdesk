@@ -3762,3 +3762,59 @@ html {
   min-height: var(--size-44px);
   flex-wrap: wrap;
 }
+
+/* Original companion layout; exported verbatim to the extension by reach-assets. */
+.companion-body {
+  margin: 0;
+  padding: 12px;
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-interface, sans-serif);
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.companion-body label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-block: 12px;
+}
+.companion-body input,
+.companion-body select,
+.companion-body textarea,
+.companion-body button {
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 8px;
+  background: var(--surface-control);
+  color: var(--text-primary);
+  border: 1px solid var(--text-muted);
+  border-radius: 8px;
+  font: inherit;
+}
+.companion-body textarea {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+}
+.companion-body button {
+  margin-block: 4px;
+  cursor: pointer;
+}
+.companion-body button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+.companion-body ol {
+  padding-inline-start: 20px;
+}
+.companion-body :focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+.companion-body {
+  box-sizing: border-box;
+  height: 100dvh;
+  overflow-y: auto;
+}

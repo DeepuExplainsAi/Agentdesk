@@ -1,6 +1,6 @@
 import { connect as tcpConnect, type Socket } from 'node:net';
 import { connect as tlsConnect } from 'node:tls';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
 import { resolvePublicUrl } from './network-policy';
 import { PublicError } from './public-error';
 import { uid, type Core } from './core';
@@ -108,6 +108,29 @@ export class MailService {
       });
       return { configured: true };
     });
+    core.handlers.set('mail.tags', ({ id, tags }) => {
+      const message = core.require<any>('mailMessages', id);
+      core.store.put('mailLabels', {
+        id,
+        fingerprint: this.fingerprint(message.raw),
+        tags: [...new Set(tags)],
+      });
+      return this.applyLabels(message);
+    });
+    core.handlers.set('mail.rule', (input) => {
+      if (input.id) core.require('mailRules', input.id);
+      if (!input.id && core.store.all('mailRules').length >= 100)
+        throw new PublicError('Mail rule limit reached');
+      const row = core.store.put('mailRules', { ...input, id: input.id || uid('mail-rule') });
+      this.refreshLabels();
+      return row;
+    });
+    core.handlers.set('mail.ruledelete', ({ id }) => {
+      core.require('mailRules', id);
+      core.store.remove('mailRules', id);
+      this.refreshLabels();
+      return { deleted: true };
+    });
     core.handlers.set('mail.sync', () => this.sync());
     core.handlers.set('mail.draft', (input) => {
       if (input.id) core.require('mailDrafts', input.id);
@@ -130,6 +153,32 @@ export class MailService {
             mail.raw.slice(0, 24000),
         ),
       };
+    });
+  }
+  fingerprint(raw: string) {
+    return createHash('sha256').update(raw).digest('hex');
+  }
+  applyLabels(message: any) {
+    const manual = this.core.store.get<any>('mailLabels', message.id);
+    const tags = manual?.fingerprint === this.fingerprint(message.raw) ? manual.tags : [];
+    const automatic = this.core.store
+      .all<any>('mailRules')
+      .filter(
+        (r) =>
+          r.enabled &&
+          String(message[r.field] || '')
+            .toLocaleLowerCase()
+            .includes(r.contains.toLocaleLowerCase()),
+      )
+      .map((r) => r.tag);
+    return this.core.store.put('mailMessages', {
+      ...message,
+      tags: [...new Set([...tags, ...automatic])],
+    });
+  }
+  refreshLabels() {
+    this.core.store.transaction(() => {
+      for (const m of this.core.store.all('mailMessages')) this.applyLabels(m);
     });
   }
   config() {
@@ -193,7 +242,7 @@ export class MailService {
         for (const row of this.core.store.all<any>('mailFolders'))
           this.core.store.remove('mailFolders', row.id);
         for (const name of names) this.core.store.put('mailFolders', { id: uid('folder'), name });
-        for (const row of records) this.core.store.put('mailMessages', row);
+        for (const row of records) this.applyLabels(row);
         this.core.store.put('mailStatus', {
           id: 'mail',
           configured: true,

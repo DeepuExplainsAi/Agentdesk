@@ -154,7 +154,12 @@ export function MailPage() {
     [body, setBody] = createSignal(''),
     [draft, setDraft] = createSignal<string>(),
     [agent, setAgent] = createSignal(''),
-    [template, setTemplate] = createSignal('');
+    [template, setTemplate] = createSignal(''),
+    [tagFilter, setTagFilter] = createSignal(''),
+    [tags, setTags] = createSignal(''),
+    [ruleField, setRuleField] = createSignal('subject'),
+    [ruleMatch, setRuleMatch] = createSignal(''),
+    [ruleTag, setRuleTag] = createSignal('');
   let timer: ReturnType<typeof setTimeout> | undefined,
     chain = Promise.resolve<any>(undefined);
   const save = () => {
@@ -209,6 +214,61 @@ export function MailPage() {
       >
         {tr('m6589a9896f9c')}
       </button>
+      <section aria-label={tr('r11MailRules')}>
+        <h2>{tr('r11MailRules')}</h2>
+        <p>{tr('r11MailRulesHelp')}</p>
+        <form
+          class="form-stack"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (
+              await run('mail.rule', { field: ruleField(), contains: ruleMatch(), tag: ruleTag() })
+            ) {
+              setRuleMatch('');
+              setRuleTag('');
+            }
+          }}
+        >
+          <Field label={tr('r11RuleField')}>
+            <select value={ruleField()} onChange={(e) => setRuleField(e.currentTarget.value)}>
+              <option value="subject">{tr('r11Subject')}</option>
+              <option value="from">{tr('r11Sender')}</option>
+            </select>
+          </Field>
+          <Field label={tr('r11Contains')}>
+            <input
+              required
+              maxLength={200}
+              value={ruleMatch()}
+              onInput={(e) => setRuleMatch(e.currentTarget.value)}
+            />
+          </Field>
+          <Field label={tr('r11Tag')}>
+            <input
+              required
+              maxLength={40}
+              value={ruleTag()}
+              onInput={(e) => setRuleTag(e.currentTarget.value)}
+            />
+          </Field>
+          <button type="submit">{tr('r11SaveRule')}</button>
+        </form>
+        <For each={data()?.mailRules}>
+          {(r) => (
+            <div class="setting-row">
+              <span>
+                {r.field}: {r.contains} → {r.tag}
+              </span>
+              <button onClick={() => void run('mail.ruledelete', { id: r.id })}>
+                {tr('r11DeleteRule')}
+              </button>
+            </div>
+          )}
+        </For>
+        <Field label={tr('r11FilterTag')}>
+          <input value={tagFilter()} onInput={(e) => setTagFilter(e.currentTarget.value)} />
+        </Field>
+      </section>
       <nav class="library-nav">
         <For each={data()?.mailFolders}>
           {(f) => (
@@ -218,16 +278,24 @@ export function MailPage() {
           )}
         </For>
       </nav>
-      <For each={data()?.mailMessages?.filter((m: any) => m.folder === folder())}>
+      <For
+        each={data()?.mailMessages?.filter(
+          (m: any) => m.folder === folder() && (!tagFilter() || m.tags?.includes(tagFilter())),
+        )}
+      >
         {(m) => (
           <button
             class="provider-list-row"
             aria-pressed={selected()?.id === m.id}
-            onClick={() => setSelected(m)}
+            onClick={() => {
+              setSelected(m);
+              setTags((m.tags || []).join(', '));
+            }}
           >
             <span>
               <strong>{m.subject}</strong>
               <small>{m.from}</small>
+              <small>{(m.tags || []).join(', ')}</small>
             </span>
           </button>
         )}
@@ -252,6 +320,23 @@ export function MailPage() {
         <article>
           <h2>{selected().subject}</h2>
           <pre class="mail-plain">{selected().raw}</pre>
+          <Field label={tr('r11MailTags')}>
+            <input value={tags()} onInput={(e) => setTags(e.currentTarget.value)} />
+          </Field>
+          <button
+            onClick={async () => {
+              const row = await run('mail.tags', {
+                id: selected().id,
+                tags: tags()
+                  .split(',')
+                  .map((t) => t.trim())
+                  .filter(Boolean),
+              });
+              if (row) setSelected(row);
+            }}
+          >
+            {tr('r11SaveTags')}
+          </button>
           <Field label={tr('m5a8718be2e5e')}>
             <select value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
               <option value="">{tr('mf7c0bf69c3cf')}</option>

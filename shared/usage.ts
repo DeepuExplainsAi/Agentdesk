@@ -58,3 +58,12 @@ export function usageCsv(rows: Delivery[]) {
     .map((r) => r.map(cell).join(','))
     .join('\r\n');
 }
+
+/** Share of known reported cost only; missing cost and zero denominators remain unknown. */
+export function usageShare(rows: Delivery[], all: Delivery[]): number | undefined {
+  const known = rows.filter((d) => d.usage?.cost !== undefined);
+  const total = all.reduce((n, d) => n + (d.usage?.cost || 0), 0);
+  return known.length && total > 0
+    ? known.reduce((n, d) => n + (d.usage?.cost || 0), 0) / total
+    : undefined;
+}

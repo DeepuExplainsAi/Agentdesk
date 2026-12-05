@@ -564,6 +564,7 @@ export class Auth {
         command.startsWith(p),
       ) ||
         command.startsWith('runner.') ||
+        command.startsWith('mail.') ||
         [
           'depth.list',
           'browser.login',

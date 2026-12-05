@@ -1,6 +1,8 @@
-import { appearance } from '../appearance';
+import { readPalette } from '../../shared/palette';
+import { downloadJson } from './Depth';
+import { appearance, setAppearance } from '../appearance';
 import { AppearanceControls, OperationsPanel, CompanionPanel, MessagingPanel } from './Reach';
-import { t as tr, label } from '../i18n';
+import { t as tr, label, language } from '../i18n';
 import { browserTone } from '../browser-sound';
 import {
   StorageManager,
@@ -395,6 +397,38 @@ export default function Settings(props: {
               </Match>
               <Match when={tab() === 'Appearance'}>
                 <AppearanceControls />
+                <section aria-label={tr('r11Palette')}>
+                  <h3>{tr('r11Palette')}</h3>
+                  <p>{tr('r11PaletteHelp')}</p>
+                  <Field label={tr('r11ImportPalette')}>
+                    <input
+                      type="file"
+                      accept="application/json,.json"
+                      onChange={async (e) => {
+                        const file = e.currentTarget.files?.[0];
+                        e.currentTarget.value = '';
+                        if (!file) return;
+                        try {
+                          if (file.size > 4096) throw Error(tr('r11PaletteInvalid'));
+                          setAppearance({ palette: readPalette(await file.text()) });
+                        } catch {
+                          notify(tr('r11PaletteInvalid'));
+                        }
+                      }}
+                    />
+                  </Field>
+                  <Show when={appearance().palette}>
+                    <p>{appearance().palette?.name}</p>
+                    <button
+                      onClick={() => downloadJson('workspace-palette.json', appearance().palette)}
+                    >
+                      {tr('r11ExportPalette')}
+                    </button>
+                    <button onClick={() => setAppearance({ palette: undefined })}>
+                      {tr('r11ResetPalette')}
+                    </button>
+                  </Show>
+                </section>
                 <h3 class="settings-section-label">{tr('m88c45d9e526c')}</h3>
                 <div class="settings-group">
                   <div class="setting-row">
@@ -488,23 +522,30 @@ export default function Settings(props: {
                       <strong>{tr('ma4fe65264ef7')}</strong>
                       <small>{tr('m600703ac45c0')}</small>
                     </span>
-                    <Badge>{tr('mba118bf7fc9c')}</Badge>
+                    <Badge>
+                      {
+                        {
+                          en: tr('mba118bf7fc9c'),
+                          hi: tr('mcfab7ea3a4a3'),
+                          es: tr('m4f938b9846a3'),
+                          de: tr('mde0814fb7362'),
+                        }[language()]
+                      }
+                    </Badge>
                   </div>
                   <div class="setting-row">
                     <span>
                       <strong>{tr('me0a25caeb6dc')}</strong>
                       <small>{tr('m974c3925f515')}</small>
                     </span>
-                    <button class="subtle small" disabled title={tr('m197575b99d3a')}>
-                      100%
-                    </button>
+                    <Badge>{appearance().zoom}%</Badge>
                   </div>
                   <div class="setting-row">
                     <span>
                       <strong>{tr('mad55b73eb9e0')}</strong>
                       <small>{tr('m5232d5815dc7')}</small>
                     </span>
-                    <Badge>{tr('m30a4a5bca8f4')}</Badge>
+                    <Badge>{'Manrope'}</Badge>
                   </div>
                 </div>
               </Match>
@@ -545,13 +586,22 @@ export default function Settings(props: {
                           <strong>{a.name}</strong>
                           <small>{tr('mfa76697038c1')}</small>
                         </span>
-                        <Toggle
-                          label={tr('m823c1f7c0e97') + a.name}
-                          value={!a.muted}
-                          onChange={(value) =>
-                            void act('agent.update', { id: a.id, muted: !value })
+                        <select
+                          aria-label={tr('m823c1f7c0e97') + a.name}
+                          value={a.muted ? 'none' : a.notificationLevel || 'inherit'}
+                          onChange={(e) =>
+                            void act('agent.update', {
+                              id: a.id,
+                              muted: false,
+                              notificationLevel: e.currentTarget.value,
+                            })
                           }
-                        />
+                        >
+                          <option value="inherit">{tr('r11Inherit')}</option>
+                          <option value="all">{label('All')}</option>
+                          <option value="needs-me">{label('Needs me')}</option>
+                          <option value="none">{label('Nothing')}</option>
+                        </select>
                       </div>
                     )}
                   </For>
@@ -576,29 +626,60 @@ export default function Settings(props: {
                     <button
                       class="subtle small"
                       onClick={async () => {
+                        const desktop = (window as any).agentdeskDesktop;
+                        if (desktop) {
+                          try {
+                            await desktop.notify('AgentDesk', tr('r11NotificationTest'));
+                          } catch {
+                            notify(tr('md2fb2d60b810'));
+                          }
+                          return;
+                        }
                         if (!('Notification' in window)) {
                           notify(tr('md2fb2d60b810'));
                           return;
                         }
                         const permission = await Notification.requestPermission();
                         if (permission === 'granted')
-                          new Notification('AgentDesk', { body: 'Notifications are working.' });
+                          new Notification('AgentDesk', { body: tr('r11NotificationTest') });
                         else notify(tr('m5e92856b0aa2'));
                       }}
                     >
                       {tr('m22d7b11d40c9')}
                     </button>
                   </div>
-                  {row(
-                    'Browser task sound',
-                    'Short local tone when a task finishes; tab must be open and audio unlocked by a gesture.',
-                    'browserSound',
-                  )}
-                  {row(
-                    'Browser action sound',
-                    'Short local tone for clicked buttons; may be muted by browser autoplay policy.',
-                    'actionSound',
-                  )}
+                  <For
+                    each={[
+                      ['taskSound', 'browserSound', 'Browser task sound'],
+                      ['actionTone', 'actionSound', 'Browser action sound'],
+                    ]}
+                  >
+                    {([key, enabled, title]) => (
+                      <Field label={label(title)}>
+                        <select
+                          aria-label={label(title)}
+                          value={
+                            settings()?.[enabled] ? String(settings()?.[key] || 'classic') : 'off'
+                          }
+                          onChange={(e) => {
+                            save({
+                              [key]: e.currentTarget.value,
+                              [enabled]: e.currentTarget.value !== 'off',
+                            });
+                            browserTone(e.currentTarget.value as 'classic' | 'soft' | 'off');
+                          }}
+                        >
+                          <option value="off">{tr('r11SoundOff')}</option>
+                          <option value="classic">{tr('r11SoundClassic')}</option>
+                          <option value="soft">{tr('r11SoundSoft')}</option>
+                        </select>
+                      </Field>
+                    )}
+                  </For>
+                  <button disabled title={tr('r11SystemSettingsReason')}>
+                    {tr('r11SystemSettings')}
+                  </button>
+                  <p>{tr('r11SystemSettingsReason')}</p>
                   <button
                     onClick={() => {
                       browserTone();
