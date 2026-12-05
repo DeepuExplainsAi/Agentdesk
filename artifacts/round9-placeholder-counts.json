@@ -1,7 +1,7 @@
 {
   "pattern": "coming[ -]soon",
   "before": "a8c62c2",
-  "after": "4a01906",
+  "after": "c49b082",
   "note": "Counts include every catalog. Full tracked-text scope excludes immutable reference inputs and binary files only. Generated evidence and historical reports are included in the full scope. Translation and duplicated registry/report entries change lexical totals without proving implementation completion.",
   "source": {
     "before": {
@@ -74,15 +74,15 @@
       }
     },
     "after": {
-      "lines": 348,
-      "occurrences": 350,
+      "lines": 418,
+      "occurrences": 446,
       "files": {
         "DECISIONS.md": 2,
         "GAPS.md": 1,
         "PROGRESS.md": 21,
-        "artifacts/click-audit/results.json": 12,
+        "artifacts/click-audit/results.json": 58,
         "docs/CLICK-AUDIT.md": 1,
-        "docs/MECHANISM.md": 2,
+        "docs/MECHANISM.md": 52,
         "docs/PARITY.md": 77,
         "docs/QA.md": 3,
         "docs/ROUND-7-PLACEHOLDERS.md": 53,

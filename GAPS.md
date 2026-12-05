@@ -21,7 +21,7 @@ Reference63112a9. This is the current disposition; earlier round ledgers below a
 
 **Hosted CI prerequisite:** source4a01906 jobs did not start because the account reports failed payments or a spending limit; see QA/MANUAL-CHECKS. Prior-source green packaging does not satisfy final-head CI. This ledger does not claim the Round9 DONE list is met.
 
-Recursive case-insensitive English placeholder diagnostic, baselinea8c62c2 →source4a01906: source158→53matching lines/occurrences, catalogs included; all tracked text396→348matching lines /397→350occurrences, immutable reference inputs excluded. Translation/relocation alone is not an implemented capability. These source-revision totals include historical reports and retained catalog entries; the final evidence revision is recounted separately in `artifacts/round9-placeholder-counts.json`. Local check/full40E2E/full175crawl/525layout pass with exact revision boundaries in QA; hosted final-head CI success is not claimed.
+Recursive case-insensitive English placeholder diagnostic, baselinea8c62c2 →source4a01906: source158→53matching lines/occurrences, catalogs included; all tracked text396→348matching lines /397→350occurrences, immutable reference inputs excluded. Translation/relocation alone is not an implemented capability. These source-revision totals include historical reports and retained catalog entries; Evidence revisionc49b082 recursive full tracked-text count is418matching lines/446occurrences, versus396/397baseline; generated complete mechanism/report text explains the increase. Exact per-file diagnostic: `artifacts/round9-placeholder-counts.json`. Local check/full40E2E/full175crawl/525layout pass with exact revision boundaries in QA; hosted final-head CI success is not claimed.
 
 ---
 
