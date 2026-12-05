@@ -30,6 +30,10 @@ The frozen-source full48-test attempt completed **47PASS;1FAIL**: expanded165-ca
 
 The47-test non-crawl rerun passed with0retries and165smoke/0findings, but visual review caught two mismatches that geometry cannot detect: usage percentages retained a stale Completed heading, and desktop mail still stacked its folders/list/reader. Corrected localized Share and actual three-column wide mail (compact rule row), keeping a single phone column. Added explicit header/column-count browser assertions. Focused5/5PASS and targeted6layouts/0findings; fresh1440/1024/390 mail and1440usage captures were opened and inspected. The partly completed full layout was stopped, not labeled complete. Freeze this corrected source and repeat the entire unit/build/desktop/full48browser/full546layout pipeline; prior combined coverage is now historical only.
 
+### Final visual-corrected source — full crawl PASS
+
+Source dec1442 (all runtime/test/build inputs frozen):198units/43files, web build and desktop build PASS. Fresh complete182-state crawl nowPASS with1061enabled/161disabled/0failures/0unreachable. The161disabled count is the actual final-source inventory, not the earlier160 snapshot. MECHANISM/report regenerated from this exact corrected source. Full48browser invocation continues through smoke and remaining regressions, then full546layout follows; do not label the in-progress latter stages green. Exact dec1442 hosted3OS desktop47550211952, installed companion47550211891 and container47550211866 allSUCCESS; fresh hygiene snapshot and241input hashes also coverdec1442. All earlier sources/combined/partial results are historical rather than final-source substitutes.
+
 ## Historical progress (superseded by current section above)
 
 # Round 10 — web build complete; owner-only checks listed
