@@ -931,7 +931,7 @@ export default function Workflows() {
                             disabled={node.locked}
                             value={node.agentId || ''}
                             onChange={(e) =>
-                              updateNode(node.id, { agentId: e.currentTarget.value })
+                              updateNode(node.id, { agentId: e.currentTarget.value || undefined })
                             }
                           >
                             <option value="">{tr('m7c42b83a993e')}</option>

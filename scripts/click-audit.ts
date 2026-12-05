@@ -181,6 +181,7 @@ export function fixtureBusy(state: {
 }
 export async function runClickAudit(options: { only?: string; fast?: boolean } = {}) {
   const out = options.only ? 'artifacts/click-audit-subset' : 'artifacts/click-audit';
+  let completedStates = 0;
   mkdirSync(out, { recursive: true });
   const browser = await launchAuditBrowser();
   const outcomes: Outcome[] = [],
@@ -503,6 +504,7 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
         );
       }
       db.close();
+      completedStates++;
     } catch (error) {
       outcomes.push({
         screen: state.id,
@@ -527,7 +529,10 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
     await browser.close();
     save();
     if (!options.only && !options.fast)
-      await writeMechanismReport(outcomes, { complete: true, states: chosen.length });
+      await writeMechanismReport(outcomes, {
+        complete: completedStates === chosen.length,
+        states: completedStates,
+      });
   }
   return {
     outcomes,

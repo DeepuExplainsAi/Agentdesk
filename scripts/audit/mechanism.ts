@@ -51,7 +51,7 @@ export function mechanismSteps(dir: string): MechanismStep[] {
       }
     });
 }
-export async function writeMechanismReport(
+export async function renderMechanismReport(
   outcomes: any[],
   coverage: { complete: boolean; states: number } = { complete: true, states: 0 },
 ) {
@@ -69,18 +69,22 @@ export async function writeMechanismReport(
     ].filter(Boolean);
     return `| ${clean(o.screen + ' · ' + o.name)} | ${clean(details.join('; '))} | ${clean(o.testId || 'disabled:' + o.screen + ':' + o.key)} |`;
   });
-  writeFileSync(
-    'docs/MECHANISM.md',
-    await format(
-      '# Observed control mechanisms\n\n' +
-        (coverage.complete
-          ? 'Full registered crawl. '
-          : 'PARTIAL targeted crawl only; final full registered coverage remains pending. ') +
-        (coverage.states ? String(coverage.states) + ' registered states observed.\n\n' : '\n\n') +
-        'Generated from the completed real browser crawl against disposable authenticated servers. Rows/files are actual hash differences; values/credentials are never included. Ordered backend steps are content-free observations, not invented private implementation knowledge. UI diff includes accessible rendered state; native validation, chooser, download, notice and already-selected state are explicit outcomes. Read-only/selected controls need no database write. Any unexplained dead click fails the crawl.\n\n| Control | What it did inside | Test id |\n| --- | --- | --- |\n' +
-        lines.join('\n') +
-        '\n',
-      { parser: 'markdown' },
-    ),
+  return format(
+    '# Observed control mechanisms\n\n' +
+      (coverage.complete
+        ? 'Full registered crawl. '
+        : 'PARTIAL targeted or interrupted crawl; final full registered coverage remains pending. ') +
+      (coverage.states ? String(coverage.states) + ' registered states observed.\n\n' : '\n\n') +
+      `Observed outcomes: ${outcomes.filter((o) => !String(o.outcome).startsWith('disabled:')).length} enabled, ${outcomes.filter((o) => String(o.outcome).startsWith('disabled:')).length} disabled, ${outcomes.filter((o) => o.errors?.length).length} failures.\n\n` +
+      'Generated from the real browser crawl against disposable authenticated servers. Rows/files are actual hash differences; values/credentials are never included. Ordered backend steps are content-free observations, not invented private implementation knowledge. UI diff includes accessible rendered state; native validation, chooser, download, notice and already-selected state are explicit outcomes. Read-only/selected controls need no database write. Any unexplained dead click fails the crawl.\n\n| Control | What it did inside | Test id |\n| --- | --- | --- |\n' +
+      lines.join('\n') +
+      '\n',
+    { parser: 'markdown' },
   );
+}
+export async function writeMechanismReport(
+  outcomes: any[],
+  coverage: { complete: boolean; states: number },
+) {
+  writeFileSync('docs/MECHANISM.md', await renderMechanismReport(outcomes, coverage));
 }
