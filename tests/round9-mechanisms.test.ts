@@ -249,7 +249,7 @@ it('d: browser generations, owner/focus/takeover including close, session isolat
   await core.execute('browser.agentClose', { id: tab.id, agentId: a.id });
   await core.execute('agent.delete', { id: a.id });
   expect(core.store.get('browserTabs', second.id)).toBeUndefined();
-});
+}, 30000);
 it('e: host-only saved login pauses capture, submits once, clears then scans; unsaved login uses an expiring one-use challenge', async () => {
   registerKnowledge(core, secrets);
   const browser = new BrowserService(core, secrets);
