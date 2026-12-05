@@ -22,7 +22,7 @@ PASS below means accepted local fixture evidence, not real-service certification
 STUB means intentionally disabled or owner-only acceptance not established here.
 Runtime/test/build inputs remain identical to accepted source `3dcc186`.
 Round 10 changed documentation/evidence only, so accepted heavy gates were not rerun.
-Full heavy gates were not rerun; the unchanged name guard now passes after a documentation-only correction.
+Unchanged name guard passes after a docs-only correction; hosted desktop/container/extension all passed on `61e754f`; exact delivery-head checks are in PR1.
 
 | area                                              | PASS/FAIL/STUB | how to run                                                                                          |
 | ------------------------------------------------- | -------------- | --------------------------------------------------------------------------------------------------- |
@@ -31,9 +31,9 @@ Full heavy gates were not rerun; the unchanged name guard now passes after a doc
 | Control mechanisms / geometry (retained)          | PASS           | `npm run click:audit`; `npm run layout:audit` (178 states; 534 captures; zero findings)             |
 | Rotation / approved task preview / four languages | PASS           | See RELEASE-CHECK section 3; actual persistence, HTTP grants and browser fixtures                   |
 | Repository name guard                             | PASS           | `npx vitest run tests/name-hygiene.test.ts`; original plan retained byte-for-byte in reference docs |
-| Extension worker/panel (hosted)                   | PASS           | CI run 47523639565; local install blocked; `node --import tsx scripts/extension-smoke.ts`           |
-| Hosted container health                           | PASS           | CI run 47523639515; exact delivery-head results in PR1                                              |
-| Hosted desktop packaging                          | FAIL           | Initial run 47523639562 failed plan-name guard; docs corrected, rerun required                      |
+| Extension worker/panel (hosted)                   | PASS           | CI run 47524045772; `node --import tsx scripts/extension-smoke.ts`                                  |
+| Hosted container health                           | PASS           | CI run 47524045742; Docker build/start/health steps succeeded                                       |
+| Hosted desktop packaging (3 OS)                   | PASS           | CI run 47524045756; unsigned build/smoke/packages, not clean-user installation                      |
 | Billing / hosted purchase / credits               | STUB           | Intentionally disabled; no money or purchase success fabricated                                     |
 
 Local extension installation failed with `ECONNRESET` before TLS at the browser download
@@ -51,5 +51,5 @@ text grep does not inspect emails/branding inside image pixels.
 - Signing: production certificates, notarization, trusted update feed and rollback acceptance.
 - Real accounts: providers, messaging/mail, browser sites, phone/push and installed extension interoperability.
 - Security: independent review, source/history/image publication review and intentional retained fixture/author emails.
-- Billing: resolve hosted account prerequisites; product payments remain disabled until genuinely implemented.
+- Billing: owner controls account/limits; hosted jobs now execute; product payments remain deliberately disabled.
 - Procedures/expected results: [MANUAL-CHECKS.md](MANUAL-CHECKS.md) and [RELEASE-CHECK.md](RELEASE-CHECK.md).
