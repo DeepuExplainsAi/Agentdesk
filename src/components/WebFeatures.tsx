@@ -870,7 +870,7 @@ export function BrowserProfiles(props: { agentId?: string }) {
       notify(
         action === 'status'
           ? tr('me0e11ed3d6f4')
-          : tr('ma77957813cca') + action + tr('m5a00c3be884d'),
+          : tr('ma77957813cca') + displayLabel(action) + tr('m5a00c3be884d'),
       );
     }
   };
