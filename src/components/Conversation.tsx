@@ -43,7 +43,12 @@ export default function Conversation(props: {
       notify,
     );
   };
-  const [draft, setDraft] = createSignal('');
+  const [draft, updateDraft] = createSignal('');
+  let draftRevision = 0;
+  const setDraft = (next: string | ((previous: string) => string)) => {
+    draftRevision++;
+    return updateDraft(next);
+  };
   const [query, setQuery] = createSignal('');
   const [searchResults, setSearchResults] = createSignal<Message[] | undefined>();
   const [searching, setSearching] = createSignal(false);
@@ -172,7 +177,9 @@ export default function Conversation(props: {
   async function send(e?: Event) {
     e?.preventDefault();
     if (!draft().trim() || sending()) return;
-    const text = draft();
+    const text = draft(),
+      revision = draftRevision,
+      conversation = cid();
     setSending(true);
     try {
       const values = {
@@ -198,17 +205,21 @@ export default function Conversation(props: {
         pinned: false,
         attachments: attachments(),
       });
-      await command('message.send', retryRequest);
+      const submitted = retryRequest;
+      await command('message.send', submitted);
       await refresh();
-      setOptimistic(undefined);
-      retryRequest = undefined;
-      setDraft('');
-      setAttachments([]);
-      setReply(undefined);
-      nearBottom = true;
-      input?.focus();
+      if (cid() === conversation) {
+        setOptimistic(undefined);
+        if (retryRequest === submitted) retryRequest = undefined;
+        // A response acknowledges this submission, not edits typed while it was pending.
+        if (draftRevision === revision) setDraft('');
+        setAttachments((current) => current.filter((item) => !values.attachments.includes(item)));
+        if (reply()?.id === values.replyTo) setReply(undefined);
+        nearBottom = true;
+        input?.focus();
+      }
     } catch (e: any) {
-      setOptimistic((m) => (m ? { ...m, status: 'error' } : undefined));
+      if (cid() === conversation) setOptimistic((m) => (m ? { ...m, status: 'error' } : undefined));
       notify(e.message);
     } finally {
       setSending(false);
