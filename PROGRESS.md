@@ -1,34 +1,33 @@
-# Round 9 — active execution; acceptance is not complete
+# Round 9 — local acceptance delivered; final hosted CI blocked
 
-Reference63112a9; fixed session branch and existing PR1. First hygiene-only commit3490f5c exists, not yet pushed; owner identity preserved, no trailers. Broad implementation remains uncommitted. Continue through the plan without a checkpoint stop.
+Reference63112a9. Fixed session branch, existing PR1 open. Application/UI source **d1e4cf7**; host-only offline archive portability fix **4a01906**, pushed. No merge/new branch/PR or attribution trailer; owner identity unchanged. Durable evidence index: `artifacts/round9-verification.json`.
 
-## Executed evidence (not final-head acceptance)
+## Executed evidence and exact revision boundary
 
-- Latest full units: **170 passed /36files**, `/tmp/round9-all-unit.log`; subsequent catalog regression **5 passed**, mechanisms **15 passed** and tool-cap fixtures **4 passed**. Tests added since the full run need the next aggregate run.
-- Web and desktop builds passed in the focused verification chain. Latest root typecheck passes after the new localization/browser/workflow fixtures. Format/check/fullE2E/finalCI remain pending.
-- Classic/new token flip: **36combinations,1test passed in2.2min**, zero geometry/axe findings. Later changes require the final repeat.
-- Latest focused layout: **15state/viewport combinations,zero findings** for avatars, appearance, per-agent permissions, named browser profile and secure host input. The avatar thread-label overlap was fixed by intrinsic-width buttons in the scrolling strip.
-- Prior four-state control crawl: **127distinct enabled,11disabled,zero failures**. New five-state crawl is active; it exposed three native-settings label errors that were repaired after its build. It is diagnostic, not acceptance. `docs/MECHANISM.md` is explicitly a partial generated report until the full crawl finishes.
-- Catalogs now **1915keys each**, with1875mapped authored translation entries per translated locale. Strict key lookup no longer falls back to English. Dynamic authored registries now have a separate display-label lookup, and labels are separated from protocol values. A regression requires translated values or a reviewed proper-name/unit/cognate invariant. Rendered four-locale desktop/mobile navigation, settings, geometry and axe journeys passed; user content/model IDs/host diagnostic output retain their source language.
+- **184unit tests/40files PASS**, format/type/webbuild/desktopbuild PASS and **147smoke combinations/0findings**. Complete check/desktop build was rerun after4a01906 and exited0.
+- **40/40full browser tests PASS1.1h, no failures/skips/retries** on d1e4cf7. Includes complete generated **175state /1021enabled /166disabled /0failure /0unreachable crawl PASS51.6min**. No unexplained enabled no-op accepted. Raw JSON and MECHANISM are current full-run evidence, not a focused crawl.
+- **525/525layout captures PASS0findings**:175states ×3sizes. All525unique files exist. Desktop appearance, tablet permissions and narrow secure-input captures sampled; not every capture manually reviewed and no pixel-parity claim.
+- **21focused browser tests PASS5.1min/retries0**, plus expanded4locale/2width journey PASS1.9min;1925keys each/435authored labels/1885mapped entries. Spanish narrow Vault overlap fixed solely in token stylesheet; no assertion dropped.
+- The two source files changed after full browser/capture acceptance are only `server/host-volume.ts` and its test. A demonstrated failing reserved-name regression is fixed by refusing case-insensitive reserved metadata and literal-backslash entries before normalization.3host-volume tests pass afterward and in the complete aggregate. Browser/capture suites were not rerun after that isolated host utility fix; no HTTP/UI/crawler code changed.
+- Both fresh dependency audits **0vulnerabilities**. Final private-value/name/marker/env/owner/trailer checks have0findings; no private values recorded. `.env` ignored/untracked. No live provider/service calls or credential copies.
+- Recursive English placeholder baselinea8c62c2→source4a01906: source158→53lines/occurrences; alltracked396→348lines/397→350occurrences, catalogs included, reference inputs excluded. Final evidence revision is separately recounted in `artifacts/round9-placeholder-counts.json`. Translation or report churn is not feature completion.
 
-## Current verification repair
+## Actual blocker and residual limits — NOT DONE
 
-- The three new browser tests now pass: all four locales at desktop/mobile with geometry/axe, secure host card with bounded focus and snapshot refresh, and400ms serialized autosave with in-flight edits, snapshot preservation and revision-conflict reload. The autosave test edits a visible step-name field; the workflow-title input is deliberately hidden by the existing layout.
-- The fresh dependency audit found a newly published wildcard-library advisory in installer tooling. Patched archiver overrides plus an original minimal temporary-directory adapter remove the obsolete wildcard-deletion chain. Actual archive round-trip, callback creation, cleanup and symlink-boundary fixture passed. All447packages now audit at zero; production audit also zero. The container copies the local adapter before dependency installation. Three-OS packaging must still pass CI.
-- Show agent steps now persists the real existing showSteps setting and gates provider-reported plan/tool/raw event cards; usage/compaction/helper cards remain independent. Providers without events do not invent steps. Speech preview is localized. Numeric100% registry entry is a reviewed invariant, not translated protocol data.
-- Full serial check/build/desktop/E2E/layout/crawl is running. No final acceptance yet.
+Hosted workflows on4a01906 all failed **before jobs started**: desktop47508390222, container47508390209, extension47508390193. Annotation explicitly cites recent account payments failed **or** spending limit needs increasing. Same condition blocked d1e4cf7 and34064c1. Earlier8e28fe6green is not final-source evidence. No billing change was made. Final evidence commit triggers are checked and reported in PR1/delivery; no final-head green is claimed.
 
-## New fixes and assertions
+Owner must resolve the hosted-account condition and rerun all3workflows on the final pushed SHA; MANUAL-CHECKS contains exact checks. Local packaging cannot establish the required3OS/container/extension final-head CI. Native signed installs/keyrings/devices, actual third-party service interoperability and independent review remain not run.
 
-Deferred provider/model/effort edits compose and cancel correctly and apply after failed turns without clearing error state. Per-turn delegation is capped at four actual assignments. Real HTTP role tests cover none404/view/chat/manage, indirect table/file routes, denied audit entries and revoked sessions.
+GAPS explicitly records disabled context-rotation/pre-task preview and old onboarding language-picker implementation boundaries; these are not external-account limitations, are not claimed implemented, and do not become completed through lexical changes. Commercial services stay intentionally disabled. Round9 DONE is not declared.
 
-Secure input tests now cover one-use host challenges, origin changes, concurrent approval (at most one submit), protected password/OTP agent typing denial, residual DOM copies keeping capture blocked, database/snapshot non-disclosure and captcha takeover. Dangling tab challenges are pruned. A disposable test-only browser entrypoint intercepts only the fixture origin; the production DNS-pinned public-network boundary is unchanged.
+## Resume after the account prerequisite
 
-The secure UI fixture revealed repeated focus requests on snapshot updates. A memoized tab ID prevents the loop. The same issue could discard dirty workflow edits during snapshot refresh; workflow identity is now memoized. New browser tests assert serialized400ms autosave, fresh edits surviving in-flight saves, conflict reload and stable browser focus. These tests still need execution against the next build.
+1. Read the evidence index, QA/GAPS and final PR head. Do not repeat reference setup, create a branch/PR, merge, alter billing, or use old green as final evidence.
+2. Resolve disabled preview/runtime-navigation boundaries with their own fixtures if the requested completion scope remains unchanged; never mislabel them as account blockers. Preserve original token-only identity boundaries and environment-managed provider transport.
+3. Run changed-source local gates serially (heavy browser gates must not overlap), then rerun all3hosted workflows against the exact final SHA after the owner resolves the account condition. Keep native/device/account checks explicitly untested until actually run.
+4. Refresh the index/docs and recursive catalog-inclusive counts honestly, commit with hooks disabled/no trailers under owner identity, push only the fixed session branch and update existing PR1. Do not claim DONE without final-head green.
 
-## Resume here
-
-Finish the running diagnostic crawl; rerun repaired native states and the new locale/secure/autosave browser tests after rebuilding. Complete remaining untranslated dynamic/technical boundaries or document exact implementation debt without calling it an account blocker. Review every current C ledger row and placeholder reason. Then run serial format/fullunits/build/desktop/check/fullE2E/fullcrawler/three-size layout/axe/audits, regenerate full MECHANISM, update actual counts and CI links, commit/push on the same branch and update PR1. No final acceptance, production certification, external-account success, or OS installer acceptance is claimed.
+Completed serial process `final-local-acceptance-ebedde34` exited0; its read-only monitor exited0. Follow-up utility aggregate `final-utility-regression-and-bui-70512c17` exited0. Logs `/tmp/round9-delivery-{focused,check,desktop,e2e,layout}.log` and `/tmp/round9-final-utility-{check,desktop}.log` are diagnostic, not durable deliverables. Reports/captures/audits are in tracked artifacts. Longstanding3001/3003/3006/3008/3010 preserved; no test gate remains active.
 
 ---
 

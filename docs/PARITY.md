@@ -1,6 +1,10 @@
 # Round 9 observable contracts and original identity
 
-Implemented contracts are asserted with original local fixtures and content-free ordered observations; private internals of another application are not known or claimed. The partial MECHANISM report will be replaced only by the final full registered crawl. Original token/identity modules support classic/new flipping, with36geometry/axe combinations passed and15new-state layout combinations passed. All-locale rendered journey passed; full registered acceptance is running; no measured pixel or percentage-parity claim is made.
+Original fixtures assert the requested observable contracts and content-free ordered transitions; another application's private internals are not known or claimed. Current source d1e4cf7 passes **184unit tests/40files**, **40/40browser tests1.1h without retries/skips**, and a completed **175state/1021enabled/166disabled crawl with0failures/0unreachable**. Generated MECHANISM contains observed UI/request/row/file/event evidence and test IDs, not invented implementation knowledge.
+
+Original token/identity modules pass classic/modern flip geometry/axe across36theme/size/surface combinations, plus new permissions/named-profile/avatar checks at all3widths and the expanded4locale/2width journey. Full525-combination capture matrix passes0findings;525unique files exist. Sampled desktop appearance, narrow secure-input and tablet permissions images show no sampled clipping/overlap; this is not manual review of every capture. No pixel or percentage-parity claim is made.
+
+Hosted CI on the current source never started because of the account payment/spending-limit condition; final-head green is not claimed. GAPS separates real-account/native/device release prerequisites from remaining account-free disabled preview work. Local checks do not establish complete product parity or the Round9 DONE list.
 
 ---
 

@@ -20,7 +20,7 @@ All adapters use literal argv, filtered child environment, existing output/time 
 
 Do not run an adapter on an untrusted folder or grant it ambient host secrets. Instructions from page content/tool output remain untrusted data. No vendor installer pin or sign-in account is bundled.
 
-Current native mapping scope is prompt plus tool-reported session identity. Application-side instructions/history/memory and selected model values are **not** automatically translated into every tool's system/model flags. Configure reviewed prefix argv/definitions for that behavior; `default` means the tool's own default, not a verified native model name. This differs from the generic reviewed JSONL bridge, which receives the full structured request. Do not attribute a native account/model/tool plan merely from an app-side label.
+Historical pre-Round9 native mapping scope was prompt plus tool-reported session identity. The Round9 contract below supersedes that limitation; it forwards bounded prompt context and reviewed model argv, not arbitrary native system/history-import APIs. Configure reviewed prefix argv/definitions for that behavior; `default` means the tool's own default, not a verified native model name. This differs from the generic reviewed JSONL bridge, which receives the full structured request. Do not attribute a native account/model/tool plan merely from an app-side label.
 
 ## Round 9 mapping contract
 

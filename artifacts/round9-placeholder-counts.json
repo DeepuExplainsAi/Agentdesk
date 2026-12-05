@@ -1,0 +1,115 @@
+{
+  "pattern": "coming[ -]soon",
+  "before": "a8c62c2",
+  "after": "4a01906",
+  "note": "Counts include every catalog. Full tracked-text scope excludes immutable reference inputs and binary files only. Generated evidence and historical reports are included in the full scope. Translation and duplicated registry/report entries change lexical totals without proving implementation completion.",
+  "source": {
+    "before": {
+      "lines": 158,
+      "occurrences": 158,
+      "files": {
+        "src/App.tsx": 1,
+        "src/components/NativeSettings.tsx": 3,
+        "src/components/ServerPricing.tsx": 2,
+        "src/components/SidePanel.tsx": 3,
+        "src/components/Team.tsx": 2,
+        "src/components/Workflows.tsx": 2,
+        "src/components/WorkspacePages.tsx": 1,
+        "src/locales/de.json": 36,
+        "src/locales/en.json": 36,
+        "src/locales/es.json": 36,
+        "src/locales/hi.json": 36
+      }
+    },
+    "after": {
+      "lines": 53,
+      "occurrences": 53,
+      "files": {
+        "src/components/NativeSettings.tsx": 2,
+        "src/components/ServerPricing.tsx": 1,
+        "src/components/SidePanel.tsx": 2,
+        "src/components/Team.tsx": 2,
+        "src/locales/en.json": 46
+      }
+    }
+  },
+  "allTrackedText": {
+    "before": {
+      "lines": 396,
+      "occurrences": 397,
+      "files": {
+        "DECISIONS.md": 2,
+        "GAPS.md": 1,
+        "PROGRESS.md": 21,
+        "artifacts/click-audit/results.json": 12,
+        "docs/CLICK-AUDIT.md": 1,
+        "docs/PARITY.md": 77,
+        "docs/QA.md": 3,
+        "docs/ROUND-7-PLACEHOLDERS.md": 53,
+        "docs/ROUND-8-PLACEHOLDERS.md": 50,
+        "plans/parity-pass.md": 1,
+        "plans/phase-10.md": 1,
+        "plans/phase-11.md": 1,
+        "plans/round-6.md": 2,
+        "plans/round-7.md": 3,
+        "plans/round-8.md": 2,
+        "scripts/audit/catalog.ts": 1,
+        "scripts/parity-round2.ts": 1,
+        "scripts/parity-round4.ts": 1,
+        "server/browser.ts": 1,
+        "server/workflows.ts": 1,
+        "src/App.tsx": 1,
+        "src/components/NativeSettings.tsx": 3,
+        "src/components/ServerPricing.tsx": 2,
+        "src/components/SidePanel.tsx": 3,
+        "src/components/Team.tsx": 2,
+        "src/components/Workflows.tsx": 2,
+        "src/components/WorkspacePages.tsx": 1,
+        "src/locales/de.json": 36,
+        "src/locales/en.json": 36,
+        "src/locales/es.json": 36,
+        "src/locales/hi.json": 36,
+        "tests/e2e/layout.spec.ts": 1,
+        "tests/e2e/workspace.spec.ts": 3
+      }
+    },
+    "after": {
+      "lines": 348,
+      "occurrences": 350,
+      "files": {
+        "DECISIONS.md": 2,
+        "GAPS.md": 1,
+        "PROGRESS.md": 21,
+        "artifacts/click-audit/results.json": 12,
+        "docs/CLICK-AUDIT.md": 1,
+        "docs/MECHANISM.md": 2,
+        "docs/PARITY.md": 77,
+        "docs/QA.md": 3,
+        "docs/ROUND-7-PLACEHOLDERS.md": 53,
+        "docs/ROUND-8-PLACEHOLDERS.md": 50,
+        "plans/parity-pass.md": 1,
+        "plans/phase-10.md": 1,
+        "plans/phase-11.md": 1,
+        "plans/round-6.md": 2,
+        "plans/round-7.md": 3,
+        "plans/round-8.md": 2,
+        "plans/round-9.md": 1,
+        "scripts/audit/catalog.ts": 1,
+        "scripts/display-labels.json": 6,
+        "scripts/locale-translations.tsv": 47,
+        "scripts/parity-round2.ts": 1,
+        "scripts/parity-round4.ts": 1,
+        "server/browser.ts": 1,
+        "server/workflows.ts": 1,
+        "src/components/NativeSettings.tsx": 2,
+        "src/components/ServerPricing.tsx": 1,
+        "src/components/SidePanel.tsx": 2,
+        "src/components/Team.tsx": 2,
+        "src/locales/en.json": 46,
+        "tests/e2e/layout.spec.ts": 1,
+        "tests/e2e/round9-locales.spec.ts": 2,
+        "tests/e2e/workspace.spec.ts": 3
+      }
+    }
+  }
+}
