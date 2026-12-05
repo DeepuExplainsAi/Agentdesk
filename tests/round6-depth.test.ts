@@ -33,8 +33,9 @@ const def: Definition = {
   modelsArgs: ['--models'],
 };
 const delay = (ms = 10) => new Promise((r) => setTimeout(r, ms));
-async function until(fn: () => boolean) {
-  for (let n = 0; n < 300; n++) {
+async function until(fn: () => boolean, timeoutMs = 5000) {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
     if (fn()) return;
     await delay();
   }
@@ -382,7 +383,9 @@ it('persists queued work across a real store reopen and marks interrupted active
   try {
     expect(isolated.getDelivery(interrupted.id).status).toBe('stopped');
     expect(isolated.getDelivery(interrupted.id).error).toContain('restart');
-    await until(() => isolated.getDelivery(queued.id).status === 'complete');
+    // Real child startup/SQLite reopen can exceed five seconds on hosted Windows.
+    // Keep the actual persisted completion assertion and an explicit bounded deadline.
+    await until(() => isolated.getDelivery(queued.id).status === 'complete', 10000);
   } finally {
     engine.close();
     await engine.settle();
