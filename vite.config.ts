@@ -8,5 +8,6 @@ export default defineConfig({
     allowedHosts: ['.e2b.app', 'localhost'],
     proxy: { '/api': { target: 'http://127.0.0.1:3001', changeOrigin: false } },
   },
-  build: { target: 'es2022' },
+  // Keep every bundled font on the same origin; CSP deliberately rejects data-font URLs.
+  build: { target: 'es2022', assetsInlineLimit: 0 },
 });

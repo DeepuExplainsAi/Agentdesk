@@ -2,7 +2,7 @@ import { browserLoginFixture } from '../tests/fixtures/browser-login-server';
 import { oauthFixture } from '../tests/fixtures/oauth-server';
 import { mailFixture } from '../tests/fixtures/mail-server';
 import { fixtureLogin } from './audit/auth';
-import { chromium, type Page } from 'playwright-core';
+import { chromium, type Page, type Request } from 'playwright-core';
 import { launchAuditBrowser } from '../server/chromium';
 import { auditServer } from './audit/server';
 import { fixtures, states, type AuditState } from './audit/catalog';
@@ -140,6 +140,31 @@ async function inventory(page: Page): Promise<Control[]> {
       ];
     });
   });
+}
+/** Wait only for requests caused by the observed action, not perpetual snapshot polling. */
+export async function awaitObservedRequests(
+  requests: Iterable<Pick<Request, 'response'>>,
+  timeout = 20000,
+) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    await Promise.race([
+      Promise.all(
+        [...requests].map(async (request) => {
+          const response = await request.response();
+          await response?.finished();
+        }),
+      ),
+      new Promise((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error('Observed control request did not settle')),
+          timeout,
+        );
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 async function fingerprint(page: Page) {
   return page.evaluate(() =>
@@ -369,12 +394,23 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
               : page.locator('[data-click-audit=' + JSON.stringify(control.key) + ']');
           let requests = 0,
             browserEffect = '';
+          const pendingRequests = new Set<Request>();
+          page.on('requestfinished', (request) => pendingRequests.delete(request));
+          page.on('requestfailed', (request) => pendingRequests.delete(request));
           page.on('pageerror', (e) => result.errors.push('pageerror: ' + e.message));
           page.on('console', (m) => {
             if (m.type() === 'error') result.errors.push('console: ' + m.text());
           });
           page.on('request', (r) => {
-            if (r.method() !== 'GET') requests++;
+            if (r.method() !== 'GET') {
+              requests++;
+              let command = '';
+              try {
+                command = r.postDataJSON()?.command || '';
+              } catch {}
+              if (!['workspace.snapshot', 'browser.loginRequests'].includes(command))
+                pendingRequests.add(r);
+            }
           });
           page.on('requestfailed', (r) => {
             if (!r.failure()?.errorText.includes('ERR_ABORTED'))
@@ -451,6 +487,11 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
             await selector.press('ArrowRight');
           } else await selector.click();
           await page.waitForTimeout(550);
+          await awaitObservedRequests(pendingRequests);
+          await page.waitForTimeout(80);
+          // Session revocation/sign-out can navigate after the command has resolved.
+          // Observe the settled destination document, not a destroyed execution context.
+          await page.waitForLoadState('domcontentloaded');
           const after = await fingerprint(page);
           const effects = await page.evaluate(() => {
             (window as any).__noticeObserver?.disconnect();
