@@ -1,0 +1,5 @@
+Command: git diff --exit-code a0b0b2b -- src server shared tests scripts desktop public package.json package-lock.json "*.ts"
+Exit:0; no executable/test/build source change in Round10.
+Command: git diff --exit-code 3dcc186 -- src server shared tests scripts desktop public package.json package-lock.json "*.ts" :!scripts/locale-translations.tsv
+Exit:0; retained runtime/test/build evidence remains applicable. The sole earlier authoring-only TSV cleanup is unchanged this round.
+Full check/E2E/crawl/layout deliberately NOT rerun under Round10 item2. Initial name guard failed plan lines3/11; original plan now retained byte-for-byte in reference inputs and active literals neutralized. Unchanged guard PASS; no test exclusions. Full aggregate not locally rerun.

@@ -1,0 +1,511 @@
+import { adapters, adapterArgs, adapterPrompt, parseAdapterEvent } from '../shared/adapters';
+import { safePath } from './safe-path';
+import { compactHistory } from './compaction';
+import { memoryContext, modelContent } from './model-context';
+import { StringDecoder } from 'node:string_decoder';
+import { spawn } from 'node:child_process';
+import { isAbsolute, join } from 'node:path';
+import { mkdirSync, readFileSync, writeFileSync, renameSync, chmodSync, rmSync } from 'node:fs';
+import { createHash, randomUUID } from 'node:crypto';
+import { z } from 'zod';
+import { type Core, uid } from './core';
+import type { Runtime } from './runtime';
+import type { Agent, Delivery } from '../shared/types';
+import type { Secrets } from './secrets';
+import { childEnvironment } from './child-environment';
+import { assertSpawnAllowed, trackProcess } from './safe-mode';
+import { PublicError } from './public-error';
+export type Definition = {
+  adapterId?: string;
+  modelArgs?: string[];
+  liveSteer?: boolean;
+  id: string;
+  name: string;
+  command: string;
+  args: string[];
+  models: string[];
+  enabled: boolean;
+  versionArgs: string[];
+  modelsArgs: string[];
+  signInArgs?: string[];
+};
+const eventSchema = z.discriminatedUnion('type', [
+  z.object({ type: z.literal('delta'), text: z.string().max(64000) }),
+  z.object({ type: z.literal('session'), id: z.string().min(1).max(200) }),
+  z.object({
+    type: z.literal('plan'),
+    steps: z
+      .array(
+        z.object({
+          id: z.string().max(80),
+          text: z.string().max(1000),
+          status: z.enum(['pending', 'running', 'done', 'error']),
+        }),
+      )
+      .max(30),
+  }),
+  z.object({
+    type: z.literal('tool'),
+    name: z.string().max(120),
+    status: z.enum(['requested', 'running', 'done', 'error']),
+    text: z.string().max(4000).default(''),
+  }),
+  z.object({ type: z.literal('steer-ack'), id: z.string().max(80), accepted: z.boolean() }),
+  z.object({ type: z.literal('error') }),
+  z.object({ type: z.literal('finish') }),
+]);
+export async function runJsonLines(
+  def: Definition,
+  input: unknown,
+  onEvent: (e: any) => void,
+  signal: AbortSignal,
+  env: NodeJS.ProcessEnv = {},
+  timeout = 120000,
+  cap = 1000000,
+  controls?: { ready: (steer: (text: string) => Promise<boolean>) => void },
+) {
+  assertSpawnAllowed();
+  if (!isAbsolute(def.command) || def.command.includes('\0'))
+    throw new PublicError('Runner executable must be an absolute path');
+  await new Promise<void>((resolve, reject) => {
+    const adapter = adapters.find((a) => a.id === def.adapterId);
+    if (def.adapterId && !adapter) throw new PublicError('Unknown adapter');
+    const request = input as any;
+    if (adapter?.format === 'acp' && request.model && request.model !== 'default')
+      throw new PublicError(
+        'ACP non-default model selection needs a reviewed session model protocol mapping',
+      );
+    const child = spawn(
+      def.command,
+      adapter
+        ? [
+            ...def.args,
+            ...adapterArgs(
+              adapter,
+              adapterPrompt(request),
+              request.sessionId,
+              request.model,
+              def.modelArgs,
+            ),
+          ]
+        : def.args,
+      {
+        shell: false,
+        env: { ...childEnvironment(), ...env },
+        stdio: ['pipe', 'pipe', 'pipe'],
+        detached: process.platform !== 'win32',
+      },
+    );
+    const steering = new Map<
+      string,
+      { resolve: (value: boolean) => void; timer: ReturnType<typeof setTimeout> }
+    >();
+    let settled = false,
+      buffer = '',
+      bytes = 0,
+      finished = false;
+    const decoder = new StringDecoder('utf8');
+    const kill = () => {
+      try {
+        if (child.pid && process.platform !== 'win32') process.kill(-child.pid, 'SIGKILL');
+        else child.kill('SIGKILL');
+      } catch {}
+    };
+    const done = (error?: Error) => {
+      if (settled) return;
+      settled = true;
+      for (const row of steering.values()) {
+        clearTimeout(row.timer);
+        row.resolve(false);
+      }
+      steering.clear();
+      untrack();
+      clearTimeout(timer);
+      signal.removeEventListener('abort', abort);
+      kill();
+      error ? reject(error) : resolve();
+    };
+    const abort = () => done(new PublicError('Runner stopped'));
+    const untrack = trackProcess(() => done(new PublicError('Server shutting down')));
+    const timer = setTimeout(() => done(new PublicError('Runner timed out')), timeout);
+    signal.addEventListener('abort', abort, { once: true });
+    child.on('error', () => done(new PublicError('Runner could not start')));
+    child.on('close', (code) =>
+      done(
+        (finished || !!adapter) && code === 0
+          ? undefined
+          : new PublicError('Runner crashed before finish; resume or retry available'),
+      ),
+    );
+    if (!adapter && def.liveSteer && controls)
+      controls.ready(
+        (text) =>
+          new Promise<boolean>((resolve) => {
+            if (settled || child.stdin.destroyed || steering.size >= 4) return resolve(false);
+            const id = randomUUID(),
+              timer = setTimeout(() => {
+                steering.delete(id);
+                resolve(false);
+              }, 1500);
+            steering.set(id, { resolve, timer });
+            child.stdin.write(JSON.stringify({ type: 'steer', id, text }) + '\n', (error) => {
+              if (error) {
+                clearTimeout(timer);
+                steering.delete(id);
+                resolve(false);
+              }
+            });
+          }),
+      );
+    child.stdin.on('error', () => done(new PublicError('Runner input closed')));
+    child.stderr.on('data', (b) => {
+      bytes += b.length;
+      if (bytes > cap) done(new PublicError('Runner output limit exceeded'));
+    });
+    child.stdout.on('data', (b) => {
+      bytes += b.length;
+      if (bytes > cap) {
+        done(new PublicError('Runner output limit exceeded'));
+        return;
+      }
+      buffer += decoder.write(b);
+      let n;
+      while (!settled && (n = buffer.indexOf('\n')) >= 0) {
+        const line = buffer.slice(0, n);
+        buffer = buffer.slice(n + 1);
+        if (!line.trim()) continue;
+        try {
+          if (adapter?.format === 'acp') {
+            let rpc: any;
+            try {
+              rpc = JSON.parse(line);
+            } catch {}
+            if (!rpc || typeof rpc !== 'object') {
+              onEvent({ type: 'raw', text: line.slice(0, 8000) });
+              continue;
+            }
+            const send = (data: any) =>
+              child.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...data }) + '\n');
+            if (rpc.error) throw new PublicError('ACP request refused');
+            if (rpc.id === 1) {
+              send({
+                id: 2,
+                method: request.sessionId ? 'session/load' : 'session/new',
+                params: {
+                  cwd: process.cwd(),
+                  mcpServers: [],
+                  ...(request.sessionId ? { sessionId: request.sessionId } : {}),
+                },
+              });
+              continue;
+            }
+            if (rpc.id === 2) {
+              const sessionId = rpc.result?.sessionId || request.sessionId;
+              if (!sessionId) throw new PublicError('ACP session missing');
+              onEvent({ type: 'session', id: sessionId });
+              send({
+                id: 3,
+                method: 'session/prompt',
+                params: { sessionId, prompt: [{ type: 'text', text: adapterPrompt(request) }] },
+              });
+              continue;
+            }
+            if (rpc.id === 3) {
+              onEvent({ type: 'finish' });
+              finished = true;
+              done();
+              continue;
+            }
+            if (rpc.id !== undefined && rpc.method) {
+              send({
+                id: rpc.id,
+                ...(rpc.method === 'session/request_permission'
+                  ? { result: { outcome: { outcome: 'cancelled' } } }
+                  : { error: { code: -32601, message: 'Client capability not supported' } }),
+              });
+            }
+          }
+          const events = adapter
+            ? parseAdapterEvent(adapter.format, line)
+            : [eventSchema.parse(JSON.parse(line))];
+          for (const e of events) {
+            if (e.type === 'steer-ack') {
+              const row = steering.get(e.id);
+              if (row) {
+                clearTimeout(row.timer);
+                row.resolve(e.accepted);
+                steering.delete(e.id);
+              }
+              continue;
+            }
+            if (e.type === 'error') {
+              done(new PublicError('Runner reported an error'));
+              return;
+            }
+            if (e.type === 'finish') finished = true;
+            onEvent(e);
+            if (e.type === 'finish' && !adapter && def.liveSteer) {
+              done();
+              return;
+            }
+          }
+        } catch {
+          done(new PublicError('Invalid runner event'));
+        }
+      }
+    });
+    if (signal.aborted) abort();
+    else if (adapter?.format === 'acp')
+      child.stdin.write(
+        JSON.stringify({
+          jsonrpc: '2.0',
+          id: 1,
+          method: 'initialize',
+          params: {
+            protocolVersion: 1,
+            clientCapabilities: {},
+            clientInfo: { name: 'AgentDesk', version: '0.1.0' },
+          },
+        }) + '\n',
+      );
+    else if (!adapter && def.liveSteer) child.stdin.write(JSON.stringify(input) + '\n');
+    else child.stdin.end(adapter ? '' : JSON.stringify(input) + '\n');
+  });
+}
+/** Bounded inspection also supports conventional plain-text --version/model commands. */
+export async function inspectCommand(def: Definition, args: string[], env: NodeJS.ProcessEnv = {}) {
+  assertSpawnAllowed();
+  return new Promise<string>((resolve, reject) => {
+    const child = spawn(def.command, [...def.args, ...args], {
+      shell: false,
+      env: { ...childEnvironment(), ...env },
+      stdio: ['ignore', 'pipe', 'pipe'],
+      detached: process.platform !== 'win32',
+    });
+    let text = '',
+      bytes = 0,
+      ended = false;
+    const finish = (error?: Error) => {
+      if (ended) return;
+      ended = true;
+      untrack();
+      clearTimeout(timer);
+      try {
+        if (child.pid && process.platform !== 'win32') process.kill(-child.pid, 'SIGKILL');
+        else child.kill('SIGKILL');
+      } catch {}
+      error ? reject(error) : resolve(text.slice(0, 4000).trim());
+    };
+    const untrack = trackProcess(() => finish(new PublicError('Server shutting down')));
+    const timer = setTimeout(() => finish(new PublicError('Command inspection timed out')), 10000);
+    child.on('error', () => finish(new PublicError('Command not installed')));
+    child.on('close', (code) =>
+      finish(code === 0 ? undefined : new PublicError('Command inspection failed')),
+    );
+    child.stdout.on('data', (b) => {
+      bytes += b.length;
+      text += b.toString('utf8');
+      if (bytes > 64000) finish(new PublicError('Inspection output limit'));
+    });
+    child.stderr.on('data', (b) => {
+      bytes += b.length;
+      if (bytes > 64000) finish(new PublicError('Inspection output limit'));
+    });
+  });
+}
+export type InstallLock = Record<
+  string,
+  { url: string; sha256: string; file: string; version: string }
+>;
+export async function installPinned(root: string, id: string, lock: InstallLock) {
+  assertSpawnAllowed();
+  const entry = lock[id];
+  if (
+    !entry ||
+    !/^[-a-zA-Z0-9_.]+$/.test(entry.file) ||
+    !/^[-a-zA-Z0-9]+$/.test(id) ||
+    !/^[a-f0-9]{64}$/.test(entry.sha256)
+  )
+    throw new PublicError('No pinned installer available for this provider');
+  const url = new URL(entry.url);
+  if (
+    url.protocol !== 'https:' &&
+    !(
+      process.env.AGENTDESK_ALLOW_LOCAL_PROVIDERS === '1' &&
+      url.protocol === 'http:' &&
+      ['127.0.0.1', 'localhost'].includes(url.hostname)
+    )
+  )
+    throw new PublicError('Installer requires HTTPS');
+  const r = await fetch(url, { signal: AbortSignal.timeout(30000), redirect: 'error' });
+  if (!r.ok) throw new PublicError('Installer download failed');
+  const chunks: Buffer[] = [];
+  let size = 0;
+  for await (const b of r.body as any) {
+    size += b.length;
+    if (size > 32 * 1024 * 1024) {
+      await r.body?.cancel().catch(() => {});
+      throw new PublicError('Installer size limit');
+    }
+    chunks.push(Buffer.from(b));
+  }
+  const data = Buffer.concat(chunks);
+  if (createHash('sha256').update(data).digest('hex') !== entry.sha256)
+    throw new PublicError('Installer hash mismatch');
+  const dir = safePath(root, 'runtimes', id);
+  mkdirSync(dir, { recursive: true, mode: 0o700 });
+  const dest = safePath(root, dir, entry.file),
+    tmp = dest + '.' + randomUUID() + '.tmp';
+  try {
+    writeFileSync(tmp, data, { flag: 'wx', mode: 0o700 });
+    chmodSync(tmp, 0o700);
+    renameSync(tmp, dest);
+  } finally {
+    rmSync(tmp, { force: true });
+  }
+  return { path: dest, version: entry.version };
+}
+export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
+  const previous = runtime.external;
+  const liveTurns = new Map<string, (text: string) => Promise<boolean>>();
+  const previousSteer = runtime.steerRunning;
+  runtime.steerRunning = (id, text) =>
+    liveTurns.get(id)?.(text) || previousSteer?.(id, text) || Promise.resolve(false);
+  const definition = (id: string) => core.require<Definition>('runners', id);
+  core.handlers.set('runner.save', (input) => {
+    if (!isAbsolute(input.command) || input.command.includes('\0'))
+      throw new PublicError('Use an absolute executable path');
+    for (const key of Object.keys(input.env))
+      if (/^(NODE_OPTIONS|LD_|DYLD_|PATH$|HOME$|PYTHONPATH)/.test(key))
+        throw new PublicError('Unsafe child environment override');
+    if (
+      input.id &&
+      (['demo', 'openrouter-env'].includes(input.id) ||
+        (core.store.get<any>('providers', input.id) &&
+          core.store.get<any>('providers', input.id)?.kind !== 'cli'))
+    )
+      throw new PublicError('Reserved provider identity');
+    const id = input.id || uid('runner');
+    const { env, ...fields } = input;
+    secrets.set('runner-' + id, JSON.stringify(env));
+    core.store.put('runners', { ...fields, id });
+    return core.store.put('providers', {
+      id,
+      name: input.name,
+      kind: 'cli',
+      baseUrl: '',
+      models: input.models,
+      enabled: input.enabled,
+      hasKey: false,
+      hasSignIn: !!input.signInArgs,
+    });
+  });
+  const inspect = async (id: string, args: string[]) => {
+    const d = definition(id);
+    return inspectCommand(d, args, JSON.parse(secrets.get('runner-' + id) || '{}'));
+  };
+  core.handlers.set('runner.detect', async ({ id }) => {
+    try {
+      const d = definition(id);
+      const result = {
+        id,
+        installed: true,
+        version: await inspect(id, d.versionArgs),
+        models: await inspect(id, d.modelsArgs),
+        checkedAt: Date.now(),
+      };
+      core.store.put('runnerStatus', result);
+      return result;
+    } catch {
+      const result = { id, installed: false, version: 'Not detected', checkedAt: Date.now() };
+      core.store.put('runnerStatus', result);
+      return result;
+    }
+  });
+  core.handlers.set('runner.signin', async ({ id }) => {
+    const d = definition(id);
+    if (!d.signInArgs)
+      throw new PublicError('No sign-in command configured; authenticate on the trusted host');
+    return { instructions: await inspect(id, d.signInArgs) };
+  });
+  core.handlers.set('runner.install', async ({ id }) =>
+    installPinned(
+      core.store.dir,
+      id,
+      JSON.parse(readFileSync(new URL('../config/provider-lock.json', import.meta.url), 'utf8')),
+    ),
+  );
+  core.handlers.set('runner.resume', ({ agentId, conversationId, text }) =>
+    core.enqueue({ agentId, conversationId, text, clientMessageId: uid('resume') }),
+  );
+  runtime.external = async (a: Agent, d: Delivery, delta, signal) => {
+    if (!core.store.get('runners', a.provider)) {
+      if (previous) return previous(a, d, delta, signal);
+      throw new PublicError('Provider unavailable');
+    }
+    const def = definition(a.provider);
+    if (!def.enabled) throw new PublicError('Runner disabled');
+    const key = `${a.id}-${d.conversationId}`,
+      session = core.store.get<any>('runnerSessions', key);
+    const history = compactHistory(
+      core,
+      d.conversationId,
+      core
+        .snapshot()
+        .messages.filter(
+          (m) => m.conversationId === d.conversationId && m.status === 'complete' && !m.deletedAt,
+        ),
+      Math.max(512, (a.contextWindow || 16000) - 2048),
+    ).map((m) => ({ role: m.role, content: modelContent(m) }));
+    try {
+      await runJsonLines(
+        def,
+        {
+          history,
+          memory: memoryContext(core, a.id, d.text),
+          type: 'send',
+          sessionId: session?.sessionId,
+          prompt: d.text,
+          steering: d.steering || '',
+          model: a.model,
+          instructions: [
+            a.instructions,
+            a.compactReplies ? 'Keep replies concise.' : '',
+            a.replyFormat === 'json' ? 'Reply with valid JSON.' : '',
+          ]
+            .filter(Boolean)
+            .join('\n'),
+        },
+        (e) => {
+          if (e.type === 'delta') delta(e.text);
+          else if (e.type === 'session')
+            core.store.put('runnerSessions', {
+              id: key,
+              sessionId: e.id,
+              agentId: a.id,
+              conversationId: d.conversationId,
+            });
+          else {
+            const id = e.type === 'plan' ? d.id + '-plan' : uid('event');
+            core.store.put('runnerEvents', {
+              id,
+              agentId: a.id,
+              conversationId: d.conversationId,
+              deliveryId: d.id,
+              event: e,
+              createdAt: Date.now(),
+            });
+            core.changed();
+          }
+        },
+        signal,
+        JSON.parse(secrets.get('runner-' + def.id) || '{}'),
+        120000,
+        1000000,
+        { ready: (steer) => liveTurns.set(d.id, steer) },
+      );
+    } finally {
+      liveTurns.delete(d.id);
+    }
+  };
+}

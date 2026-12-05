@@ -1,0 +1,304 @@
+import { previewPending } from './task-preview';
+import { assertSpawnAllowed } from './safe-mode';
+import { memoryContext, consumeSteering } from './model-context';
+import { PublicError, publicMessage } from './public-error';
+import { childEnvironment } from './child-environment';
+import { spawn } from 'node:child_process';
+import { createInterface } from 'node:readline';
+import { fileURLToPath } from 'node:url';
+import type { Core } from './core';
+import { uid } from './core';
+import type { Agent, Delivery, Message } from '../shared/types';
+export class Runtime {
+  active = new Map<string, { abort: AbortController; agentId: string; deliveryId: string }>();
+  readonly maxActive = Math.max(
+    1,
+    Math.min(64, Number(process.env.AGENTDESK_MAX_ACTIVE_DELIVERIES) || 4),
+  );
+  closed = false;
+  scheduled = false;
+  steerRunning?: (deliveryId: string, text: string) => Promise<boolean>;
+  constructor(readonly core: Core) {
+    core.onSteer = async (delivery) => {
+      if (previewPending(delivery)) return false;
+      const running = this.active.get(delivery.conversationId);
+      if (!running || running.agentId !== delivery.agentId) return false;
+      core.delivery({ ...delivery, status: 'held' });
+      core.trace('steer.attempt', delivery.id);
+      let accepted = false;
+      try {
+        accepted = (await this.steerRunning?.(running.deliveryId, delivery.text)) === true;
+      } catch {}
+      if (core.store.get('agents', delivery.agentId))
+        core.delivery({
+          ...delivery,
+          status: accepted ? 'complete' : 'queued',
+          ...(accepted ? { steeredInto: running.deliveryId } : {}),
+        });
+      core.trace(accepted ? 'steer.accepted' : 'steer.queue-fallback', delivery.id);
+      this.schedule();
+      return accepted;
+    };
+    core.onEnqueue = () => this.schedule();
+    core.onInterrupt = (agentId, conversationId) => {
+      for (const [cid, run] of this.active)
+        if (run.agentId === agentId && (!conversationId || cid === conversationId))
+          run.abort.abort();
+    };
+    for (const d of core.snapshot().deliveries)
+      if (d.status === 'running')
+        core.delivery({ ...d, status: 'stopped', error: 'Interrupted by server restart' });
+    for (const m of core.snapshot().messages)
+      if (m.status === 'streaming') core.message({ ...m, status: 'stopped' });
+    for (const a of core.snapshot().agents)
+      if (a.status === 'working') core.store.put('agents', { ...a, status: 'idle' });
+    this.schedule();
+  }
+  schedule() {
+    if (this.scheduled || this.closed) return;
+    this.scheduled = true;
+    queueMicrotask(() => {
+      this.scheduled = false;
+      void this.drain();
+    });
+  }
+  async drain() {
+    if (this.closed) return;
+    for (const d of this.core.snapshot().deliveries) {
+      if (this.active.size >= this.maxActive) break;
+      if (d.status !== 'queued' || previewPending(d) || this.active.has(d.conversationId)) continue;
+      const agent = this.core.store.get<Agent>('agents', d.agentId);
+      if (!agent) {
+        this.core.delivery({ ...d, status: 'error', error: 'Agent was deleted' });
+        continue;
+      }
+      const abort = new AbortController();
+      this.active.set(d.conversationId, { abort, agentId: d.agentId, deliveryId: d.id });
+      void this.run(d, agent, abort.signal).finally(() => {
+        this.active.delete(d.conversationId);
+        const a = this.core.store.get<Agent>('agents', d.agentId);
+        if (a && !Array.from(this.active.values()).some((r) => r.agentId === a.id))
+          this.core.store.put('agents', {
+            ...a,
+            provider: a.pendingProvider || a.provider,
+            model: a.pendingModel || a.model,
+            effort: a.pendingEffort || a.effort,
+            pendingEffort: undefined,
+            pendingProvider: undefined,
+            pendingModel: undefined,
+            status: a.status === 'error' ? 'error' : 'idle',
+          });
+        this.core.changed();
+        this.schedule();
+      });
+    }
+  }
+  onComplete?: (d: Delivery, text: string) => void;
+  resolveAgent?: (agent: Agent) => Agent;
+  async run(d: Delivery, a: Agent, signal: AbortSignal) {
+    a = this.resolveAgent?.(a) || a;
+    const c = this.core;
+    d.steering = consumeSteering(c, a.id, d.conversationId);
+    const message: Message = {
+      id: uid('message'),
+      conversationId: d.conversationId,
+      agentId: a.id,
+      role: 'assistant',
+      deliveryId: d.id,
+      provider: a.provider,
+      model: a.model,
+      text: '',
+      status: 'streaming',
+      createdAt: Date.now() + 1,
+      pinned: false,
+    };
+    c.store.transaction(() => {
+      c.delivery({ ...d, status: 'running', provider: a.provider, model: a.model });
+      c.store.put('agents', {
+        ...c.require<Agent>('agents', a.id),
+        status: 'working',
+        updatedAt: Date.now(),
+      });
+      c.message(message);
+    });
+    c.changed();
+    let pending = '',
+      lastFlush = 0;
+    const flush = () => {
+      if (!pending) return;
+      message.text += pending;
+      pending = '';
+      if (c.store.get('agents', a.id)) {
+        c.message(message);
+        c.changed();
+      }
+      lastFlush = Date.now();
+    };
+    const delta = (text: string) => {
+      pending += text;
+      if (pending.length >= 8192 || Date.now() - lastFlush >= 45) flush();
+    };
+    try {
+      if (a.provider === 'demo')
+        await demoStream(
+          a,
+          d.text + (d.steering ? `\nSteering for this turn: ${d.steering}` : ''),
+          delta,
+          signal,
+          {
+            memories: [
+              c.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
+              a.instructions,
+              memoryContext(c, a.id, d.text),
+            ].filter(Boolean),
+            skills: c
+              .snapshot()
+              .skills.filter((s) => s.enabled && s.agentIds.includes(a.id))
+              .map((s) => ({ name: s.name, content: s.content })),
+          },
+        );
+      else if (this.external) await this.external(a, d, delta, signal);
+      else throw new PublicError('Provider is not available');
+      flush();
+      if (c.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)) {
+        const actual = c.getDelivery(d.id);
+        message.provider = actual.provider || a.provider;
+        message.model = actual.model || a.model;
+      }
+      message.status = signal.aborted ? 'stopped' : 'complete';
+      if (c.store.get('agents', a.id)) {
+        c.store.transaction(() => {
+          c.message(message);
+          c.delivery({ ...c.getDelivery(d.id), status: signal.aborted ? 'stopped' : 'complete' });
+        });
+      }
+    } catch (e: any) {
+      flush();
+      const stopped = signal.aborted;
+      message.status = stopped ? 'stopped' : 'error';
+      if (!stopped) message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);
+      if (c.store.get('agents', a.id)) {
+        c.store.transaction(() => {
+          c.message(message);
+          c.delivery({
+            ...c.getDelivery(d.id),
+            status: stopped ? 'stopped' : 'error',
+            error: stopped ? undefined : message.text,
+          });
+          if (!stopped)
+            c.store.put('agents', { ...c.require<Agent>('agents', a.id), status: 'error' });
+        });
+      }
+    }
+    if (d.sender && c.store.get<Agent>('agents', d.sender) && message.status === 'complete') {
+      const policy = c.store.get<any>('communicationPolicies', d.sender);
+      const updateId = 'update-' + d.id;
+      if (
+        (!policy || policy.allowed.includes(a.id)) &&
+        !c.store.db.prepare('SELECT id FROM messages WHERE id=?').get(updateId)
+      ) {
+        c.message({
+          id: updateId,
+          agentId: d.sender,
+          conversationId: d.sender,
+          role: 'system',
+          text: 'Update from ' + a.name + '\n' + message.text,
+          status: 'complete',
+          createdAt: Date.now(),
+          pinned: false,
+        });
+        c.trace('teammate.update-returned', updateId);
+      }
+    }
+    if (c.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id))
+      this.onComplete?.(c.getDelivery(d.id), message.text);
+    c.changed();
+  }
+  external?: (
+    a: Agent,
+    d: Delivery,
+    delta: (text: string) => void,
+    signal: AbortSignal,
+  ) => Promise<void>;
+  async settle(timeout = 3000) {
+    const until = Date.now() + timeout;
+    while (this.active.size && Date.now() < until) await new Promise((r) => setTimeout(r, 10));
+  }
+  close() {
+    this.closed = true;
+    for (const run of this.active.values()) run.abort.abort();
+  }
+}
+export function demoStream(
+  agent: Agent,
+  prompt: string,
+  delta: (text: string) => void,
+  signal: AbortSignal,
+  context?: { memories: string[]; skills: { name: string; content: string }[] },
+): Promise<void> {
+  assertSpawnAllowed();
+  return new Promise((resolve, reject) => {
+    const child = spawn(
+      process.execPath,
+      [fileURLToPath(new URL('./demo-provider.mjs', import.meta.url))],
+      {
+        stdio: ['pipe', 'pipe', 'pipe'],
+        shell: false,
+        env: {
+          ...childEnvironment(),
+          ...(process.versions.electron ? { ELECTRON_RUN_AS_NODE: '1' } : {}),
+        },
+      },
+    );
+    let completed = false,
+      settled = false,
+      total = 0;
+    const lines = createInterface({ input: child.stdout });
+    const finish = (error?: Error) => {
+      if (settled) return;
+      settled = true;
+      signal.removeEventListener('abort', abort);
+      lines.close();
+      child.kill();
+      error ? reject(error) : resolve();
+    };
+    const abort = () => finish(new PublicError('Stopped'));
+    signal.addEventListener('abort', abort, { once: true });
+    if (signal.aborted) {
+      abort();
+      return;
+    }
+    child.on('error', (e) => finish(e));
+    child.on('exit', (code) =>
+      finish(
+        completed && code === 0
+          ? undefined
+          : new PublicError('Provider process ended before completing'),
+      ),
+    );
+    lines.on('line', (line) => {
+      try {
+        total += line.length;
+        if (total > 1000000) throw new PublicError('Provider output limit exceeded');
+        const event = JSON.parse(line);
+        if (event.type === 'delta' && typeof event.text === 'string') delta(event.text);
+        else if (event.type === 'complete') {
+          completed = true;
+        } else if (event.type === 'error')
+          finish(new PublicError('Offline provider reported an error'));
+      } catch (e: any) {
+        finish(e);
+      }
+    });
+    child.stderr.resume();
+    child.stdin.end(
+      JSON.stringify({
+        name: agent.name,
+        title: agent.title,
+        model: agent.model,
+        prompt,
+        context,
+      }) + '\n',
+    );
+  });
+}

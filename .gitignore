@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.agentdesk/
+playwright-report/
+test-results/
+*.log
+.env
+.cache/
+.venv/
+
+# Redundant smoke captures and transient failing-click captures; full layout evidence is tracked.
+artifacts/layout-audit-fast/*.png
+artifacts/click-audit/*.png
+artifacts/layout-audit-subset/
+
+artifacts/click-audit-subset/
+
+desktop-runtime/
+desktop-installers/

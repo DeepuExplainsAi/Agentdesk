@@ -1,0 +1,72 @@
+{
+  "scope": "Interrupted frozen-source crawl; NOT final acceptance",
+  "failures": [
+    {
+      "screen": "local-transfer",
+      "name": "Export JSON",
+      "key": "settings-content:Transfer|Settings|BUTTON:submit|subtle small|Export JSON|0",
+      "outcome": "dead-click",
+      "errors": [
+        "No rendered, state, command, browser, clipboard or native-validation effect"
+      ],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-b99d801b-96e8-4e4e-983c-42750cf9bdb4"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 67,
+          "stage": "command.accepted",
+          "subject": "workspace.backup"
+        },
+        {
+          "seq": 68,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workspace.backup",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": false,
+      "testId": "click:local-transfer:settings-content:Transfer|Settings|BUTTON:submit|subtle small|Export JSON|0"
+    },
+    {
+      "screen": "local-import",
+      "name": "Export JSON",
+      "key": "settings-content:Import|Settings|BUTTON:submit|subtle small|Export JSON|0",
+      "outcome": "dead-click",
+      "errors": [
+        "No rendered, state, command, browser, clipboard or native-validation effect"
+      ],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-9a165337-a7aa-44e8-a1ce-37fd2475f188"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 67,
+          "stage": "command.accepted",
+          "subject": "workspace.backup"
+        },
+        {
+          "seq": 68,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workspace.backup",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": false,
+      "testId": "click:local-import:settings-content:Import|Settings|BUTTON:submit|subtle small|Export JSON|0"
+    }
+  ],
+  "reason": "Investigate native download timing after workspace snapshot refresh; no success inferred from requests."
+}

@@ -1,0 +1,146 @@
+
+> agentdesk@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:3413247) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round9-mechanisms.test.ts (17 tests) 3884ms
+   ✓ d: browser generations, owner/focus/takeover including close, session isolation, idle unload and agent deletion use real contexts 846ms
+   ✓ e: host-only saved login pauses capture, submits once, clears then scans; unsaved login uses an expiring one-use challenge 495ms
+   ✓ e: successful one-use input never escapes host state; residual copies block capture and protected fields reject agent typing 473ms
+   ✓ e: challenge approval binds the live origin and concurrent host login attempts submit at most once; captcha hands control to the owner 834ms
+   ✓ e: in-flight screenshots and element snapshots are discarded if secure fill begins before they finish, even after protection clears 447ms
+   ✓ e: owner takeover after host fill refuses submission and still clears the field without retry 431ms
+(node:3413658) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/browser.test.ts (4 tests) 2583ms
+   ✓ opens Chromium, captures refs, types into the page and respects takeover 1209ms
+   ✓ records real typing/clicks, replays an edited local lesson and encrypts browser-state snapshots 1068ms
+(node:3413863) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round6-depth.test.ts (15 tests) 2729ms
+   ✓ runs the real JSONL child through send/stream/queue/steer/stop/crash/restart/resume with persisted plan and tool events 410ms
+   ✓ side questions and helpers do not insert chat history; proposals require explicit approval and portable import contains no provider secrets 911ms
+   ✓ enforces communication rules, tombstones deletion, and shared-task state transitions 304ms
+   ✓ creates revocable token calendar/webhook access, routine quiet-change metadata and failed-run retry 335ms
+   ✓ persists queued work across a real store reopen and marks interrupted active turns recoverable 305ms
+(node:3413999) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | tests/round5-reliability.test.ts > measures 200 agents, 50 channels and 20,000 persisted messages with a 1000ms snapshot and 200ms indexed-conversation search budget
+{"fixture":"200 agents / 50 channels / 20k messages","snapshotMs":60,"searchMs":1,"snapshotBudgetMs":1000,"searchBudgetMs":200}
+
+ ✓ tests/round5-reliability.test.ts (6 tests) 1869ms
+   ✓ fans out @everyone to real mock turns, routes named mentions and requests actual channel summaries 1277ms
+   ✓ measures 200 agents, 50 channels and 20,000 persisted messages with a 1000ms snapshot and 200ms indexed-conversation search budget 366ms
+(node:3414034) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/host-volume.test.ts (3 tests) 1366ms
+   ✓ the actual host CLI accepts only environment-held passwords and an explicit stopped-host confirmation 942ms
+(node:3414066) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/runtime.test.ts (2 tests) 1115ms
+   ✓ streams an actual JSON-lines child process and persists before events 815ms
+ ✓ tests/round9-permissions.test.ts (1 test) 986ms
+   ✓ real HTTP routes enforce none/view/chat/manage, indirect references, encrypted host boundaries, denied audits and session revocation 984ms
+(node:3414125) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/auth.test.ts (8 tests) 901ms
+(node:3414138) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/model-context.test.ts (5 tests) 881ms
+   ✓ retains unknown usage as unknown rather than fabricating a demo price, and consumes steering once on the next mock call 622ms
+ ✓ tests/reach-catalogs.test.ts (6 tests) 823ms
+   ✓ keeps every catalog key complete and every extracted static JSX message out of component text 380ms
+(node:3414167) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round6-connections.test.ts (7 tests) 796ms
+   ✓ syncs actual IMAP folder/message literals, encrypts connection credentials, autosaves drafts/templates and sends via SMTP fixture 476ms
+(node:3414211) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/providers.test.ts (7 tests) 541ms
+(node:3414219) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round9-adapters-tools.test.ts (4 tests) 429ms
+   ✓ all native mappings preserve literal context/model argv, refuse unsupported resume/model flags, and structured formats run actual children 314ms
+(node:3414304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | tests/reach-load.test.ts > delivers 50 concurrently streaming fixture conversations without loss, reordering or unbounded memory
+{"fixture":"50 concurrent streams × 30 ordered chunks","peak":50,"completed":50,"milliseconds":446,"rssGrowthBytes":12922880,"budgetBytes":268435456}
+
+ ✓ tests/reach-load.test.ts (1 test) 462ms
+   ✓ delivers 50 concurrently streaming fixture conversations without loss, reordering or unbounded memory 460ms
+(node:3414311) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round5-integrations.test.ts (4 tests) 430ms
+(node:3414346) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/reach.test.ts (9 tests) 348ms
+(node:3414368) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round9-reach.test.ts (3 tests) 322ms
+(node:3414376) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/security-review.test.ts (21 tests) 234ms
+ ✓ tests/theming.test.ts (3 tests) 98ms
+(node:3414391) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round7-web.test.ts (7 tests) 222ms
+ ✓ tests/name-hygiene.test.ts (1 test) 231ms
+(node:3414423) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round9-continuation.test.ts (5 tests) 193ms
+(node:3414430) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/workflows.test.ts (3 tests) 201ms
+ ✓ tests/round9-updater.test.ts (1 test) 110ms
+(node:3414466) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/reach-network.test.ts (1 test) 97ms
+(node:3414474) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/settings.test.ts (4 tests) 96ms
+ ✓ tests/mechanism-report.test.ts (1 test) 66ms
+(node:3414488) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round9-workflow-cache.test.ts (1 test) 85ms
+(node:3414495) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/queue.test.ts (4 tests) 80ms
+(node:3414502) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/core.test.ts (6 tests) 70ms
+(node:3414509) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/routines.test.ts (2 tests) 68ms
+(node:3414516) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/channels.test.ts (3 tests) 54ms
+(node:3414523) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/knowledge.test.ts (3 tests) 49ms
+(node:3414530) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/click-request-observer.test.ts (4 tests) 45ms
+ ✓ tests/desktop.test.ts (4 tests) 74ms
+ ✓ tests/packaging-dependencies.test.ts (1 test) 67ms
+ ✓ tests/placeholder-policy.test.ts (2 tests) 41ms
+(node:3414567) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round5-upgrade-voice.test.ts (2 tests) 26ms
+(node:3414574) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/team.test.ts (1 test) 16ms
+ ✓ tests/avatar.test.ts (2 tests) 13ms
+ ✓ tests/mcp.test.ts (4 tests) 8ms
+ ✓ tests/usage.test.ts (3 tests) 6ms
+
+ Test Files  42 passed (42)
+      Tests  191 passed (191)
+   Start at  12:46:33
+   Duration  33.76s (tests 79%, import 19%, transform 1%, worker 1%)
+
+    Isolate  42 workers spawned · ~107ms startup each (spawn + environment, per file)
+             at least ~4.39s faster with isolate: false — reuses workers across files instead of one per file

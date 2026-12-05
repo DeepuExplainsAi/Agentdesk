@@ -1,0 +1,145 @@
+{
+  "round": 4,
+  "date": "2026-12-03",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "workspace": "Isolated .agentdesk/parity-round4, optional original demo seed, env loading disabled",
+  "notes": [
+    "Full-size manual layout estimates, not pixel-diff scores.",
+    "No account money, referral links, private reference identities or external emails invented.",
+    "security-inert-model-output.png is from an isolated production E2E compatible HTTP fixture, not a live provider.",
+    "Final captures refreshed after Skills dimensions/context, stable accessible sidebar selectors and modal focus fixes."
+  ],
+  "captures": [
+    {
+      "file": "account-billing.png",
+      "category": "account"
+    },
+    {
+      "file": "account-invite-friends.png",
+      "category": "account"
+    },
+    {
+      "file": "core-agent-settings.png",
+      "category": "core"
+    },
+    {
+      "file": "core-browser-pane.png",
+      "category": "core"
+    },
+    {
+      "file": "core-composer-menu.png",
+      "category": "core"
+    },
+    {
+      "file": "core-main-chat.png",
+      "category": "core"
+    },
+    {
+      "file": "core-model-picker.png",
+      "category": "core"
+    },
+    {
+      "file": "core-new-agent.png",
+      "category": "core"
+    },
+    {
+      "file": "core-providers.png",
+      "category": "core"
+    },
+    {
+      "file": "core-settings-general.png",
+      "category": "core"
+    },
+    {
+      "file": "core-sidebar.png",
+      "category": "core"
+    },
+    {
+      "file": "core-skills-dialog.png",
+      "category": "core"
+    },
+    {
+      "file": "integrations-credits.png",
+      "category": "integrations"
+    },
+    {
+      "file": "integrations-crm.png",
+      "category": "integrations"
+    },
+    {
+      "file": "integrations-email.png",
+      "category": "integrations"
+    },
+    {
+      "file": "local-agent-defaults.png",
+      "category": "local"
+    },
+    {
+      "file": "local-audit-log.png",
+      "category": "local"
+    },
+    {
+      "file": "local-browser-profiles.png",
+      "category": "local"
+    },
+    {
+      "file": "local-experimental.png",
+      "category": "local"
+    },
+    {
+      "file": "local-general.png",
+      "category": "local"
+    },
+    {
+      "file": "local-import.png",
+      "category": "local"
+    },
+    {
+      "file": "local-permissions.png",
+      "category": "local"
+    },
+    {
+      "file": "local-personality.png",
+      "category": "local"
+    },
+    {
+      "file": "local-remote-desktop.png",
+      "category": "local"
+    },
+    {
+      "file": "local-sites.png",
+      "category": "local"
+    },
+    {
+      "file": "local-storage.png",
+      "category": "local"
+    },
+    {
+      "file": "local-transfer.png",
+      "category": "local"
+    },
+    {
+      "file": "security-inert-model-output.png",
+      "category": "security"
+    },
+    {
+      "file": "server-pricing.png",
+      "category": "server"
+    },
+    {
+      "file": "server-roles.png",
+      "category": "server"
+    },
+    {
+      "file": "server-team.png",
+      "category": "server"
+    },
+    {
+      "file": "terminal-pane.png",
+      "category": "terminal"
+    }
+  ]
+}

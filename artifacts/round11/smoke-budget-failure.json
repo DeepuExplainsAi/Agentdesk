@@ -1,0 +1,7 @@
+{
+  "runtimeSource": "a0173cc5bc0e5e5777efc2d23542d64707bb8ba2",
+  "outcome": "Full-suite attempt: 47 passed, 1 smoke harness timeout at 480000ms; not a green whole-suite claim",
+  "completedSmokeConsoleRecords": 162,
+  "findingsInCompletedRecords": 0,
+  "correction": "Only smoke harness timeout raised to 900000ms for 165 real isolated combinations. No detector, assertions, performance thresholds, state coverage, product code or retries changed. Re-execute every non-crawl browser test and full layout; retain completed 182-state crawl on byte-identical runtime/crawl source."
+}

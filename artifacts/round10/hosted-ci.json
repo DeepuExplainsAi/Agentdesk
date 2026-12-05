@@ -1,0 +1,70 @@
+{
+  "checkedHead": "a0b0b2ba96292bfe8c977cb243d7b847e63d276a",
+  "command": "gh run list --branch <fixed session branch> --limit 30 --json databaseId,name,status,conclusion,headSha,url",
+  "reasonForClientSideFilter": "Installed client has no --commit flag; exact headSha filtered from branch list.",
+  "runs": [
+    {
+      "conclusion": "failure",
+      "databaseId": 47522803289,
+      "headSha": "a0b0b2ba96292bfe8c977cb243d7b847e63d276a",
+      "name": "Container health verification",
+      "status": "completed",
+      "url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47522803289"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 47522803273,
+      "headSha": "a0b0b2ba96292bfe8c977cb243d7b847e63d276a",
+      "name": "Browser companion package",
+      "status": "completed",
+      "url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47522803273"
+    },
+    {
+      "conclusion": "failure",
+      "databaseId": 47522803234,
+      "headSha": "a0b0b2ba96292bfe8c977cb243d7b847e63d276a",
+      "name": "Unsigned desktop installers",
+      "status": "completed",
+      "url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47522803234"
+    }
+  ],
+  "jobs": {
+    "jobs": [
+      {
+        "check_run_url": "https://api.github.com/repos/DeepuExplainsAi/Agentdesk/check-runs/145682646558",
+        "completed_at": "2026-12-05T13:02:18Z",
+        "conclusion": "failure",
+        "id": 145682646558,
+        "name": "installers (windows-latest)",
+        "started_at": "2026-12-05T13:02:15Z",
+        "status": "completed"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/DeepuExplainsAi/Agentdesk/check-runs/145682646688",
+        "completed_at": "2026-12-05T13:02:18Z",
+        "conclusion": "failure",
+        "id": 145682646688,
+        "name": "installers (ubuntu-latest)",
+        "started_at": "2026-12-05T13:02:16Z",
+        "status": "completed"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/DeepuExplainsAi/Agentdesk/check-runs/145682646826",
+        "completed_at": "2026-12-05T13:02:19Z",
+        "conclusion": "failure",
+        "id": 145682646826,
+        "name": "installers (macos-latest)",
+        "started_at": "2026-12-05T13:02:16Z",
+        "status": "completed"
+      }
+    ],
+    "total_count": 3
+  },
+  "annotation": [
+    {
+      "annotation_level": "failure",
+      "message": "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings"
+    }
+  ],
+  "classification": "BLOCKED before any job steps by payment/spending-limit annotation; recorded once, no billing modification or wait for unavailable execution. Final delivery-head check is reported in the existing PR after push, without an endless evidence-commit cycle."
+}

@@ -1,0 +1,3743 @@
+{
+  "sourceRevision": "3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0",
+  "captures": [
+    {
+      "screen": "auth-setup",
+      "size": "1440x900",
+      "file": "1440x900-auth-setup.png",
+      "bytes": 29890,
+      "sha256": "ed3344e9676949353ab0e070f73de5fd723400811e5d8b1ddeaad54d679f9be7"
+    },
+    {
+      "screen": "auth-login",
+      "size": "1440x900",
+      "file": "1440x900-auth-login.png",
+      "bytes": 29994,
+      "sha256": "cfe8727bac7a2f4d99b51f306071f78529fe1ac0813c7263d696ca8ec0108e4b"
+    },
+    {
+      "screen": "auth-invite",
+      "size": "1440x900",
+      "file": "1440x900-auth-invite.png",
+      "bytes": 29841,
+      "sha256": "d64e8259f1d0fe59f837d8984dbb7f94c009a6666f695bcf5f8eb6396a04a2dc"
+    },
+    {
+      "screen": "empty-threads",
+      "size": "1440x900",
+      "file": "1440x900-empty-threads.png",
+      "bytes": 53463,
+      "sha256": "9e706b7d6d7541a18e5382141fb3c3e8dd22bc91a95a4046fc043720a39e3891"
+    },
+    {
+      "screen": "empty-workflows",
+      "size": "1440x900",
+      "file": "1440x900-empty-workflows.png",
+      "bytes": 66834,
+      "sha256": "5a2a4fd4b77dde397f85e941d69379b501bec12adcd0b96e495f4d7b7c22bd1b"
+    },
+    {
+      "screen": "empty-schedule",
+      "size": "1440x900",
+      "file": "1440x900-empty-schedule.png",
+      "bytes": 46361,
+      "sha256": "e3dd1398829f0ee603e14b161a8442b9d9c00c8140ab5fb89a8a550cdb398771"
+    },
+    {
+      "screen": "empty-usage",
+      "size": "1440x900",
+      "file": "1440x900-empty-usage.png",
+      "bytes": 64247,
+      "sha256": "afd319211c670061ee30c27914f19b84e5f1a72f8890ade36211f69e70bb3c4e"
+    },
+    {
+      "screen": "empty-library",
+      "size": "1440x900",
+      "file": "1440x900-empty-library.png",
+      "bytes": 35454,
+      "sha256": "f711da3114abdf490554410ce0bbd7958ac6889d9a6e5fd139de003bddc85d44"
+    },
+    {
+      "screen": "empty-providers",
+      "size": "1440x900",
+      "file": "1440x900-empty-providers.png",
+      "bytes": 72899,
+      "sha256": "715afdec022acd5f8532f4e06f270c1a60c1c07eef4612ccd8a2e8279edcc377"
+    },
+    {
+      "screen": "empty-marketplace",
+      "size": "1440x900",
+      "file": "1440x900-empty-marketplace.png",
+      "bytes": 84482,
+      "sha256": "eea46672629f74c4b146d51829f358e81d7dd52101c6f9ced9806a86e3ddae52"
+    },
+    {
+      "screen": "empty-memories",
+      "size": "1440x900",
+      "file": "1440x900-empty-memories.png",
+      "bytes": 90969,
+      "sha256": "aeb14e131b0731833089a7f7faf270909f4e44d0718eabe80f339cbe40698012"
+    },
+    {
+      "screen": "empty-vault",
+      "size": "1440x900",
+      "file": "1440x900-empty-vault.png",
+      "bytes": 85477,
+      "sha256": "508f4f8193fb4db115bba988594f32b73c693d8112b6ba1b99ac4f444d74dd04"
+    },
+    {
+      "screen": "empty-team",
+      "size": "1440x900",
+      "file": "1440x900-empty-team.png",
+      "bytes": 115892,
+      "sha256": "15a7e25c2cc9b327b1ca971a648e32103fa2c8e863c47bcb99581aa9bed6c6af"
+    },
+    {
+      "screen": "empty-crm",
+      "size": "1440x900",
+      "file": "1440x900-empty-crm.png",
+      "bytes": 32558,
+      "sha256": "a3e62d567e86bcc22fbfaaa117be61bf4acaa8f0484e86df2f36938236244749"
+    },
+    {
+      "screen": "empty-credits",
+      "size": "1440x900",
+      "file": "1440x900-empty-credits.png",
+      "bytes": 233171,
+      "sha256": "2b08f5364a71c9a67acadcca32c70a6392f663d6356bb1067e229229b1e13ee8"
+    },
+    {
+      "screen": "empty-email",
+      "size": "1440x900",
+      "file": "1440x900-empty-email.png",
+      "bytes": 28448,
+      "sha256": "a8b5bbe2cfa68ba8239f89d4a621b4b08da16904567b9d7a32817af6b7056606"
+    },
+    {
+      "screen": "onboarding-team",
+      "size": "1440x900",
+      "file": "1440x900-onboarding-team.png",
+      "bytes": 60238,
+      "sha256": "762be3bef44023314d55802ab9a13eea1a2fd3daaef260f8e77b609888c8625e"
+    },
+    {
+      "screen": "onboarding-signin",
+      "size": "1440x900",
+      "file": "1440x900-onboarding-signin.png",
+      "bytes": 53500,
+      "sha256": "5aab672a57c1966422625bba4aff62f9649447ce01ad7f2848ed54a7473ce664"
+    },
+    {
+      "screen": "onboarding-language",
+      "size": "1440x900",
+      "file": "1440x900-onboarding-language.png",
+      "bytes": 32789,
+      "sha256": "b8e827b75c63ebbb925df32d240be9633af1b67d5d810855fbf46e64857f1c37"
+    },
+    {
+      "screen": "onboarding-unavailable",
+      "size": "1440x900",
+      "file": "1440x900-onboarding-unavailable.png",
+      "bytes": 61891,
+      "sha256": "0cf0d54fadb3d7616864b5e46d00b9fcb1b33070114e82361f58787062217f38"
+    },
+    {
+      "screen": "onboarding-code",
+      "size": "1440x900",
+      "file": "1440x900-onboarding-code.png",
+      "bytes": 46668,
+      "sha256": "72f74b381bc3ac6eb78681576d8cbf1810855558d2163ba4a3bdacd5d3655dea"
+    },
+    {
+      "screen": "populated-threads",
+      "size": "1440x900",
+      "file": "1440x900-populated-threads.png",
+      "bytes": 83276,
+      "sha256": "b81bf8bedea5aa5d903a6a1f84f95e1649756ae6e60386d3a3c8afaa05c87a72"
+    },
+    {
+      "screen": "populated-workflows",
+      "size": "1440x900",
+      "file": "1440x900-populated-workflows.png",
+      "bytes": 57662,
+      "sha256": "fd873c43594072adfe5844b979db86cd68968c96147f9c8dbba488066a309110"
+    },
+    {
+      "screen": "populated-schedule",
+      "size": "1440x900",
+      "file": "1440x900-populated-schedule.png",
+      "bytes": 48351,
+      "sha256": "4a338323b226a10ed28b87feab627da83a4e114ce267e497b2b575d66927286a"
+    },
+    {
+      "screen": "populated-usage",
+      "size": "1440x900",
+      "file": "1440x900-populated-usage.png",
+      "bytes": 67667,
+      "sha256": "4b08309671459c6928bbde72cf14ca9d82e99dae93a9f9948e0b25907d7a3a21"
+    },
+    {
+      "screen": "populated-library",
+      "size": "1440x900",
+      "file": "1440x900-populated-library.png",
+      "bytes": 45482,
+      "sha256": "e5b849d187098615482d10ff7d8d0a7296e338a9e67cea10baa9ce2c19e65883"
+    },
+    {
+      "screen": "populated-providers",
+      "size": "1440x900",
+      "file": "1440x900-populated-providers.png",
+      "bytes": 77129,
+      "sha256": "8def23f293c94926f6b08576ef155ef43669c702e08472a71952f725b185bf60"
+    },
+    {
+      "screen": "populated-marketplace",
+      "size": "1440x900",
+      "file": "1440x900-populated-marketplace.png",
+      "bytes": 88019,
+      "sha256": "c64d7fdf18cf93fc8f55bbefd1a87c7cdc9642abef489d77e5c6f634572c0c86"
+    },
+    {
+      "screen": "populated-memories",
+      "size": "1440x900",
+      "file": "1440x900-populated-memories.png",
+      "bytes": 106495,
+      "sha256": "a3732579e33433ad6fd14d91fcf21abe50284d0e21cae1e15c90df2643055375"
+    },
+    {
+      "screen": "populated-vault",
+      "size": "1440x900",
+      "file": "1440x900-populated-vault.png",
+      "bytes": 88572,
+      "sha256": "088ea1f7912f5e28a065e734394d0c5ca1698f3ff6ca88d920c89b0228d3271a"
+    },
+    {
+      "screen": "populated-team",
+      "size": "1440x900",
+      "file": "1440x900-populated-team.png",
+      "bytes": 121334,
+      "sha256": "cd081779bb4a3789efdd49e51e7ad756ec481bd72fbe91559c425abf7f5ce363"
+    },
+    {
+      "screen": "populated-crm",
+      "size": "1440x900",
+      "file": "1440x900-populated-crm.png",
+      "bytes": 36185,
+      "sha256": "639e5bea9e26ecbbf9c41c5ff5b3d8d7cd40ed80a9253f62f11e6bfb7047f6f9"
+    },
+    {
+      "screen": "populated-credits",
+      "size": "1440x900",
+      "file": "1440x900-populated-credits.png",
+      "bytes": 236922,
+      "sha256": "0c37c5f1b51ec77cea38778975d68a9b3f97cec5308991cfc2972893a7e3389a"
+    },
+    {
+      "screen": "settings-general",
+      "size": "1440x900",
+      "file": "1440x900-settings-general.png",
+      "bytes": 110428,
+      "sha256": "3a197a9b554058b8cb8d4d0c0f9ee0445db409e762a8e2865879f7858ee35eeb"
+    },
+    {
+      "screen": "populated-email",
+      "size": "1440x900",
+      "file": "1440x900-populated-email.png",
+      "bytes": 32182,
+      "sha256": "9e394d04e75f22f00fcf505b8da64fd52f19b1d5c00f5c818b6ee0b17765d443"
+    },
+    {
+      "screen": "settings-appearance",
+      "size": "1440x900",
+      "file": "1440x900-settings-appearance.png",
+      "bytes": 92082,
+      "sha256": "3cbb2878a9cad84752d5f73d94584f3c31f4cab9c45008a67e8ee961e629f90d"
+    },
+    {
+      "screen": "settings-notifications",
+      "size": "1440x900",
+      "file": "1440x900-settings-notifications.png",
+      "bytes": 83928,
+      "sha256": "c993b21f3f1f14a6718617efc46b7f2685c9af3fb4b91208b23aba86a939b1b6"
+    },
+    {
+      "screen": "settings-keyboard",
+      "size": "1440x900",
+      "file": "1440x900-settings-keyboard.png",
+      "bytes": 82070,
+      "sha256": "c00672de8cb3e0d3bed0b4406bcd52a13c12f605867b5f27edf3b8be830bc453"
+    },
+    {
+      "screen": "settings-voice",
+      "size": "1440x900",
+      "file": "1440x900-settings-voice.png",
+      "bytes": 119635,
+      "sha256": "b6859fe8476c620c266444e600322fb0d2097496824684d8fbb8f1e410f2e290"
+    },
+    {
+      "screen": "settings-billing",
+      "size": "1440x900",
+      "file": "1440x900-settings-billing.png",
+      "bytes": 116937,
+      "sha256": "2a27460accbd1b8c107a48ff47f739b29629f6cae315b2323301bfa22a124126"
+    },
+    {
+      "screen": "settings-profile",
+      "size": "1440x900",
+      "file": "1440x900-settings-profile.png",
+      "bytes": 112867,
+      "sha256": "88652a103cf3de4d3115184eaed046b523590060420d11a316ae1475417ff397"
+    },
+    {
+      "screen": "settings-invitations",
+      "size": "1440x900",
+      "file": "1440x900-settings-invitations.png",
+      "bytes": 86397,
+      "sha256": "c30f67f15a8292a0ff411237446760ef6c74d24caab55a960a79dba779d16bef"
+    },
+    {
+      "screen": "settings-mobile-connect",
+      "size": "1440x900",
+      "file": "1440x900-settings-mobile-connect.png",
+      "bytes": 69596,
+      "sha256": "84d1a2241f6c687fa6fc1b4182ec4563cd6bd9203d8573184abdec147ad7a707"
+    },
+    {
+      "screen": "settings-dynamic-island",
+      "size": "1440x900",
+      "file": "1440x900-settings-dynamic-island.png",
+      "bytes": 100112,
+      "sha256": "88f7abae571f634c3f65cf0fe6dc7431fe369d35ada60d6e1c5827cc7e8bdf68"
+    },
+    {
+      "screen": "settings-app-behavior",
+      "size": "1440x900",
+      "file": "1440x900-settings-app-behavior.png",
+      "bytes": 113670,
+      "sha256": "5457eb0140af55e0d86e8972a917e4b7456ef5a0a0447c3bbe42517f18ee5b3a"
+    },
+    {
+      "screen": "settings-agent-dock",
+      "size": "1440x900",
+      "file": "1440x900-settings-agent-dock.png",
+      "bytes": 115256,
+      "sha256": "0a9bf21b46cca98ad8610eac64269ac3c39f71237f8731a8d8d257d9d8513f81"
+    },
+    {
+      "screen": "settings-computer-use",
+      "size": "1440x900",
+      "file": "1440x900-settings-computer-use.png",
+      "bytes": 71827,
+      "sha256": "aa9ecb67feafe05c1bd86080722fe0470e5dbfcacffc5da5e9b62c1d3a969192"
+    },
+    {
+      "screen": "settings-updates",
+      "size": "1440x900",
+      "file": "1440x900-settings-updates.png",
+      "bytes": 61575,
+      "sha256": "a97fdfb8f9536f87cf94215b4ecbef1d541f3138e5781328ab341969ab347af1"
+    },
+    {
+      "screen": "local-general",
+      "size": "1440x900",
+      "file": "1440x900-local-general.png",
+      "bytes": 95372,
+      "sha256": "35b385a1ee38074596235997a320b5ae3b47ac736e36648fde2027e2049b59fe"
+    },
+    {
+      "screen": "local-personality",
+      "size": "1440x900",
+      "file": "1440x900-local-personality.png",
+      "bytes": 63153,
+      "sha256": "d41e9129833c14ade0f8d144d3cbd2e318ba96fd1ea01c67744f359f4e6a1db0"
+    },
+    {
+      "screen": "local-providers",
+      "size": "1440x900",
+      "file": "1440x900-local-providers.png",
+      "bytes": 103624,
+      "sha256": "6be4b2fbd6ecdcd250e7353a9d817dc5d007782c25f1e67c840c71c6b9d63da1"
+    },
+    {
+      "screen": "local-agent-defaults",
+      "size": "1440x900",
+      "file": "1440x900-local-agent-defaults.png",
+      "bytes": 69622,
+      "sha256": "453238b809067b3ddef9621a8778b421b4843c922a2b0f2df897d441366a7d0a"
+    },
+    {
+      "screen": "local-memory",
+      "size": "1440x900",
+      "file": "1440x900-local-memory.png",
+      "bytes": 126278,
+      "sha256": "0e9d34353757c149c63456feb4b8e6b6e9f5fe2b13abe0171712761a59f358bd"
+    },
+    {
+      "screen": "local-browser-profiles",
+      "size": "1440x900",
+      "file": "1440x900-local-browser-profiles.png",
+      "bytes": 83536,
+      "sha256": "ba4a2f7d0ea40daf1681d92c99ade4975795684237ceda0f58d9925bd9c6a61b"
+    },
+    {
+      "screen": "local-vault",
+      "size": "1440x900",
+      "file": "1440x900-local-vault.png",
+      "bytes": 111782,
+      "sha256": "95957bc1c401f2f385e04ed545588c2586234512905b0b2a1effee49ee93f3e9"
+    },
+    {
+      "screen": "local-routines",
+      "size": "1440x900",
+      "file": "1440x900-local-routines.png",
+      "bytes": 73637,
+      "sha256": "5acd9d807cb0687fa5cbcdfef63d8338800da35e147626142568544ae233bbce"
+    },
+    {
+      "screen": "local-sites",
+      "size": "1440x900",
+      "file": "1440x900-local-sites.png",
+      "bytes": 74092,
+      "sha256": "3a05cabc6b509004fcf3d165e2fed2837e1cf741f41571327faa8bbab1c2940b"
+    },
+    {
+      "screen": "local-permissions",
+      "size": "1440x900",
+      "file": "1440x900-local-permissions.png",
+      "bytes": 80185,
+      "sha256": "f9c88ecb1ccc8936b8caffb61159179a305962999dbe5a2f9775efe6bd548a71"
+    },
+    {
+      "screen": "local-members",
+      "size": "1440x900",
+      "file": "1440x900-local-members.png",
+      "bytes": 79984,
+      "sha256": "49b6de102a39430c37f9bf329da743abc8de03d4c20b910f49cdc4844e364e2f"
+    },
+    {
+      "screen": "local-storage",
+      "size": "1440x900",
+      "file": "1440x900-local-storage.png",
+      "bytes": 115492,
+      "sha256": "3f64b568c47479f9f1ae2e7887fffa4b26526e33ac3cf19f741bcd47dc81215c"
+    },
+    {
+      "screen": "local-audit-log",
+      "size": "1440x900",
+      "file": "1440x900-local-audit-log.png",
+      "bytes": 55007,
+      "sha256": "bf03b5740f4e27c0fe6727e63385dcb7608b42f159edf797844ea6976854f7e0"
+    },
+    {
+      "screen": "local-remote-desktop",
+      "size": "1440x900",
+      "file": "1440x900-local-remote-desktop.png",
+      "bytes": 65872,
+      "sha256": "d34b86115d4db403f6cd5ea0b2b29ee9725023ef4a76acc32669171f30b34df9"
+    },
+    {
+      "screen": "local-import",
+      "size": "1440x900",
+      "file": "1440x900-local-import.png",
+      "bytes": 101041,
+      "sha256": "252fda9eb9c7b5a6fdc1ef5e7df8c9ec57a803c52e6b327b46e18a16bd79ec2f"
+    },
+    {
+      "screen": "local-transfer",
+      "size": "1440x900",
+      "file": "1440x900-local-transfer.png",
+      "bytes": 101432,
+      "sha256": "bca36f5ef979187eb5b52e2abc442a37c3a4678a2739185405e7daed755d8577"
+    },
+    {
+      "screen": "local-experimental",
+      "size": "1440x900",
+      "file": "1440x900-local-experimental.png",
+      "bytes": 101425,
+      "sha256": "bd187faf4fac020bad41afc4dc735eeee1a8c8b12fd270dbcc43f806d5a0ccf2"
+    },
+    {
+      "screen": "agent-settings",
+      "size": "1440x900",
+      "file": "1440x900-agent-settings.png",
+      "bytes": 154246,
+      "sha256": "a8ecdd9b1b30ed67360213e7e27c2c65b52a540cc53f213eeb57c57ed69ff7e3"
+    },
+    {
+      "screen": "new-agent",
+      "size": "1440x900",
+      "file": "1440x900-new-agent.png",
+      "bytes": 93360,
+      "sha256": "13610687c5b58eaad634143ca09c8bbc86385641b55cfc8c391e7ca12d3e1c13"
+    },
+    {
+      "screen": "agent-instructions",
+      "size": "1440x900",
+      "file": "1440x900-agent-instructions.png",
+      "bytes": 138830,
+      "sha256": "8aedcf6e29b255f64155e4908b498c5daa765b7c5c31b6f2ef26bb7361af02d7"
+    },
+    {
+      "screen": "agent-avatars",
+      "size": "1440x900",
+      "file": "1440x900-agent-avatars.png",
+      "bytes": 164169,
+      "sha256": "ac46a420ba55bd382a884e23f97a80b366819ab7643f4af01610bb66ca244a4a"
+    },
+    {
+      "screen": "agent-skills",
+      "size": "1440x900",
+      "file": "1440x900-agent-skills.png",
+      "bytes": 147169,
+      "sha256": "c6f7dc1c26b3d56f2fa3036a28600c520402a728e798eff29e1250c7638d0294"
+    },
+    {
+      "screen": "agent-memories",
+      "size": "1440x900",
+      "file": "1440x900-agent-memories.png",
+      "bytes": 185873,
+      "sha256": "469111b2d24fb6ad2e0897861028e460d266060f491f53630c543a1be91fa28f"
+    },
+    {
+      "screen": "agent-tables",
+      "size": "1440x900",
+      "file": "1440x900-agent-tables.png",
+      "bytes": 133011,
+      "sha256": "9e9ef3c21482e83a1c435b2cbedac00f4f7f06a052a0bf41e6091013155e063b"
+    },
+    {
+      "screen": "agent-files",
+      "size": "1440x900",
+      "file": "1440x900-agent-files.png",
+      "bytes": 133373,
+      "sha256": "d0bac059719aadcfc6a43e9c222d66b32690af65a014c72a3157444ba3a03673"
+    },
+    {
+      "screen": "agent-usage",
+      "size": "1440x900",
+      "file": "1440x900-agent-usage.png",
+      "bytes": 67757,
+      "sha256": "6780787d09370c197c6262262e8b061005e2b85ebc597ca1eb69b2d6640bda80"
+    },
+    {
+      "screen": "agent-routines",
+      "size": "1440x900",
+      "file": "1440x900-agent-routines.png",
+      "bytes": 131742,
+      "sha256": "ba17ccc1a7cb9cdfe8ed72a3afa03965dd7b4adb9d7126f49653d2f6759d0460"
+    },
+    {
+      "screen": "agent-permissions",
+      "size": "1440x900",
+      "file": "1440x900-agent-permissions.png",
+      "bytes": 105498,
+      "sha256": "875515f662850bc5fb349cdfe6d0a0248fcb7db796fe0c9ddbbb6031e547b544"
+    },
+    {
+      "screen": "agent-apps",
+      "size": "1440x900",
+      "file": "1440x900-agent-apps.png",
+      "bytes": 168506,
+      "sha256": "00e72f83943f12115b81eac4ff94cfd69a734b0f1f5dae59b2848f2748e890d0"
+    },
+    {
+      "screen": "agent-folders",
+      "size": "1440x900",
+      "file": "1440x900-agent-folders.png",
+      "bytes": 132982,
+      "sha256": "dff3d1e5c4c6f21f1f14cd30c4a8247de92a6ed13632a8bff6c5fd9b6f8b0fea"
+    },
+    {
+      "screen": "agent-advanced",
+      "size": "1440x900",
+      "file": "1440x900-agent-advanced.png",
+      "bytes": 197857,
+      "sha256": "598d0bdc95aaa158666f984465f0a682015797e47a0990d9c776b0d053f4fa01"
+    },
+    {
+      "screen": "panel-files",
+      "size": "1440x900",
+      "file": "1440x900-panel-files.png",
+      "bytes": 133531,
+      "sha256": "33da2e7a607a6e002ff621e44bb25f6bbab9561733cdc8388f06cd4e9fa675bb"
+    },
+    {
+      "screen": "panel-browser",
+      "size": "1440x900",
+      "file": "1440x900-panel-browser.png",
+      "bytes": 203732,
+      "sha256": "53e2fd9a64575e33a1f9b44e1362dea4804141d491c2b5651ae1cc73cbc8837c"
+    },
+    {
+      "screen": "panel-terminal",
+      "size": "1440x900",
+      "file": "1440x900-panel-terminal.png",
+      "bytes": 143097,
+      "sha256": "c4bfc961e371b7b1e372b6c12105542436d2a484dcb043aef5b7d7e05cc80a39"
+    },
+    {
+      "screen": "panel-threads",
+      "size": "1440x900",
+      "file": "1440x900-panel-threads.png",
+      "bytes": 128325,
+      "sha256": "3d2e4ad34e1bb6c3314351157ff5a1a39849b62eda3c3be964fa9414844c8148"
+    },
+    {
+      "screen": "panel-agent-settings",
+      "size": "1440x900",
+      "file": "1440x900-panel-agent-settings.png",
+      "bytes": 154246,
+      "sha256": "08facc25b47eb74d03b8b00239ab5ed7bc080851be69ab276fd63fef1a2d10a2"
+    },
+    {
+      "screen": "browser-populated",
+      "size": "1440x900",
+      "file": "1440x900-browser-populated.png",
+      "bytes": 188498,
+      "sha256": "c34cd3586cbeed4c5825db7bb9699e4c2fc468ea6475a029c1fde8d5b1994013"
+    },
+    {
+      "screen": "menu-new-chat",
+      "size": "1440x900",
+      "file": "1440x900-menu-new-chat.png",
+      "bytes": 124962,
+      "sha256": "8e6d04068855c900cb6d13a0db4d014e3b8f33bfd6dd9a0f9d1f59123aab724d"
+    },
+    {
+      "screen": "browser-expanded",
+      "size": "1440x900",
+      "file": "1440x900-browser-expanded.png",
+      "bytes": 26203,
+      "sha256": "6a04a324c8b84d92fdc368a09a6264235217127c5421112895ca4535884f8f7e"
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "size": "1440x900",
+      "file": "1440x900-menu-sidebar-filters.png",
+      "bytes": 120068,
+      "sha256": "22d3db1ca5fc077eaa95669a5c89cd2eeeeacd5be87efaeb35f33c5a633e59f1"
+    },
+    {
+      "screen": "menu-edit-sidebar-tabs",
+      "size": "1440x900",
+      "file": "1440x900-menu-edit-sidebar-tabs.png",
+      "bytes": 123257,
+      "sha256": "f581d6bc77aca67c6d679a0175e3c04e3dd759cdec981be2edca03af960561ca"
+    },
+    {
+      "screen": "menu-agent-actions",
+      "size": "1440x900",
+      "file": "1440x900-menu-agent-actions.png",
+      "bytes": 122084,
+      "sha256": "640531aff391d2d7dcb6906043ac77c6c1e9c6251211680bb9f9e4a0264f1cbb"
+    },
+    {
+      "screen": "dialog-delete-agent",
+      "size": "1440x900",
+      "file": "1440x900-dialog-delete-agent.png",
+      "bytes": 118639,
+      "sha256": "1350f141139636457257c0b511bac492f44f6037f7194b164e8c7a6854f87c1c"
+    },
+    {
+      "screen": "dialog-new-folder",
+      "size": "1440x900",
+      "file": "1440x900-dialog-new-folder.png",
+      "bytes": 161947,
+      "sha256": "4d991694c80c1632484da7e41ceb165997997a2b672c502efc9a23c7c0478259"
+    },
+    {
+      "screen": "dialog-new-channel",
+      "size": "1440x900",
+      "file": "1440x900-dialog-new-channel.png",
+      "bytes": 138198,
+      "sha256": "c3358e0234e522a82607f7d0b25d8de555f14c8f30f4b3d32b4f32ba9bf698cd"
+    },
+    {
+      "screen": "menu-more-pages",
+      "size": "1440x900",
+      "file": "1440x900-menu-more-pages.png",
+      "bytes": 112619,
+      "sha256": "d9409e1542888968dafc70e3ff8e92d4313349c4fa2efed5057ab2cc0c41c747"
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "size": "1440x900",
+      "file": "1440x900-menu-workspace-settings.png",
+      "bytes": 136720,
+      "sha256": "8dd2c0e2ae5c7111211d07579009d40d8edb5423b43c5795316fc02f4b603682"
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "size": "1440x900",
+      "file": "1440x900-menu-help-and-shortcuts.png",
+      "bytes": 138121,
+      "sha256": "137933c35b3237a6f38492ccd01b17de341347d51118b04146d56f1c52253762"
+    },
+    {
+      "screen": "chat-choose-model",
+      "size": "1440x900",
+      "file": "1440x900-chat-choose-model.png",
+      "bytes": 136307,
+      "sha256": "dd5bb9d554e08998e35993d8db5f71d1c51cf8acb79b61be1e9dd227ba656c33"
+    },
+    {
+      "screen": "chat-add-to-prompt",
+      "size": "1440x900",
+      "file": "1440x900-chat-add-to-prompt.png",
+      "bytes": 130521,
+      "sha256": "ad9af8f8b67d65a4c35a59b54a612486c095c91944e1de37c3b87e8eb9d4a488"
+    },
+    {
+      "screen": "chat-pinned-messages",
+      "size": "1440x900",
+      "file": "1440x900-chat-pinned-messages.png",
+      "bytes": 129253,
+      "sha256": "a914eba2ee6eb24d7b005170040077a939b4adfbbc826358a56e8ab11a2796c0"
+    },
+    {
+      "screen": "chat-search-messages",
+      "size": "1440x900",
+      "file": "1440x900-chat-search-messages.png",
+      "bytes": 121603,
+      "sha256": "91c02cdbd11c4c8c9bfec18184bd7ca31309017ede04d8bdc9eae40534ca8131"
+    },
+    {
+      "screen": "chat-message-hover",
+      "size": "1440x900",
+      "file": "1440x900-chat-message-hover.png",
+      "bytes": 120047,
+      "sha256": "b56fed7bb944cc05b7237492fdee95e3a623990aa4d1ecb60fc6d8846c5c3710"
+    },
+    {
+      "screen": "chat-message-menu",
+      "size": "1440x900",
+      "file": "1440x900-chat-message-menu.png",
+      "bytes": 138096,
+      "sha256": "205d11a1f36f682bd5f52909ef98d015c906449bb75a5eb8e929d103a2b562a3"
+    },
+    {
+      "screen": "chat-reply",
+      "size": "1440x900",
+      "file": "1440x900-chat-reply.png",
+      "bytes": 126199,
+      "sha256": "419aa3cb2f99ee65544ad83db697a50cce7343aa76449b908c6fc845e0d9023b"
+    },
+    {
+      "screen": "schedule-list",
+      "size": "1440x900",
+      "file": "1440x900-schedule-list.png",
+      "bytes": 34425,
+      "sha256": "be1eef36bd3145329aabee0d2fc6bd9450aabbecf468967df35d441579d98a63"
+    },
+    {
+      "screen": "routine-create",
+      "size": "1440x900",
+      "file": "1440x900-routine-create.png",
+      "bytes": 79299,
+      "sha256": "269716d11cae59f3660bd32ff31b30f51d652b08dd512904aa67eeec3097f860"
+    },
+    {
+      "screen": "vault-create",
+      "size": "1440x900",
+      "file": "1440x900-vault-create.png",
+      "bytes": 126647,
+      "sha256": "193ce52b9f9f010377b59d98d93a0da24329051b04efaad09c9aad7bb9e79ce4"
+    },
+    {
+      "screen": "memory-create",
+      "size": "1440x900",
+      "file": "1440x900-memory-create.png",
+      "bytes": 148875,
+      "sha256": "e6592380c5a02c742b7a492505ca9da0d2d114442292c07b471546dc86ea3941"
+    },
+    {
+      "screen": "library-skills",
+      "size": "1440x900",
+      "file": "1440x900-library-skills.png",
+      "bytes": 53153,
+      "sha256": "9bce62613472f472c4e30427aedd2e8e81f71c9576aa146dff9353c729329fb9"
+    },
+    {
+      "screen": "library-mcp-servers",
+      "size": "1440x900",
+      "file": "1440x900-library-mcp-servers.png",
+      "bytes": 73285,
+      "sha256": "5c73161e254a319ddd5dc1fc855b5e9177e8e65f7855e6405de62ca0b3d2f801"
+    },
+    {
+      "screen": "provider-connect",
+      "size": "1440x900",
+      "file": "1440x900-provider-connect.png",
+      "bytes": 109418,
+      "sha256": "d6b9d64544f305e2e229dca1800e6e891258a5875d262bb23ea56cf03c39f1ed"
+    },
+    {
+      "screen": "skill-create",
+      "size": "1440x900",
+      "file": "1440x900-skill-create.png",
+      "bytes": 86511,
+      "sha256": "ab36c7275f4491245621406f2ed0d5b2db79cc54eb8055dc584086b41b463479"
+    },
+    {
+      "screen": "marketplace-agents",
+      "size": "1440x900",
+      "file": "1440x900-marketplace-agents.png",
+      "bytes": 304262,
+      "sha256": "2f0c77af937a1789a861b4834858cf32e7b3b6b24e49339b550575e1ca449e90"
+    },
+    {
+      "screen": "provider-demo",
+      "size": "1440x900",
+      "file": "1440x900-provider-demo.png",
+      "bytes": 48268,
+      "sha256": "72a6980a0a4c33dd24a9c9bd0c47ce900e7ca9f07f20c9ba02c7bc1e563fec4c"
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "size": "1440x900",
+      "file": "1440x900-marketplace-agent-detail.png",
+      "bytes": 222437,
+      "sha256": "da91fdab71748e091cd6a0106d44e2843dece47ef54515b1b137fe2601ed684f"
+    },
+    {
+      "screen": "marketplace-skills",
+      "size": "1440x900",
+      "file": "1440x900-marketplace-skills.png",
+      "bytes": 95966,
+      "sha256": "afed1befe6617f893e0dd058852ccfd57a17c3133f93ad8fa1aab901777c4ca5"
+    },
+    {
+      "screen": "team-roles-access",
+      "size": "1440x900",
+      "file": "1440x900-team-roles-access.png",
+      "bytes": 126061,
+      "sha256": "579b431695a84f032e5c321d36c2120ed9192b08e56d56bc63d8170c0aed6a11"
+    },
+    {
+      "screen": "team-remote-mobile",
+      "size": "1440x900",
+      "file": "1440x900-team-remote-mobile.png",
+      "bytes": 125700,
+      "sha256": "646ce47b3de07e3633f0065ba5759f0910b69e0a07526a01247981ebac020983"
+    },
+    {
+      "screen": "workflow-create",
+      "size": "1440x900",
+      "file": "1440x900-workflow-create.png",
+      "bytes": 69040,
+      "sha256": "9aecd91f13d35567fa2b74a049965b927284024b6dff086ddd9844f20bfe3f43"
+    },
+    {
+      "screen": "server-pricing",
+      "size": "1440x900",
+      "file": "1440x900-server-pricing.png",
+      "bytes": 101220,
+      "sha256": "b18211a44168a0ca574d786ef028034bd28d54214dd897a7bc9f81b23e3ced02"
+    },
+    {
+      "screen": "workflow-add-node",
+      "size": "1440x900",
+      "file": "1440x900-workflow-add-node.png",
+      "bytes": 91029,
+      "sha256": "40c0661863fcf78b6eeebb707e5331ef967655e797f180a389395a5dea259310"
+    },
+    {
+      "screen": "workflow-versions",
+      "size": "1440x900",
+      "file": "1440x900-workflow-versions.png",
+      "bytes": 68645,
+      "sha256": "1963d48e82524cfa7a492fcced6ca4e277455c1a4331d715dfcef8c7f1dddce8"
+    },
+    {
+      "screen": "team-members-loaded",
+      "size": "1440x900",
+      "file": "1440x900-team-members-loaded.png",
+      "bytes": 121463,
+      "sha256": "1f39879682c0d0139c4e37203701fc4ef3a84302a09ec13dc34226b3f39ac6e5"
+    },
+    {
+      "screen": "workflow-triggers",
+      "size": "1440x900",
+      "file": "1440x900-workflow-triggers.png",
+      "bytes": 78419,
+      "sha256": "13f8a39d7ac93f3205f5e9830a7b84582c3fb1a4cddaff66fed99c4a8166b5fd"
+    },
+    {
+      "screen": "team-invite-created",
+      "size": "1440x900",
+      "file": "1440x900-team-invite-created.png",
+      "bytes": 116420,
+      "sha256": "10eb64dce630ac2626123e335c41eeff50cc11de36de9a1995d56ada5fcfaa36"
+    },
+    {
+      "screen": "folders-populated",
+      "size": "1440x900",
+      "file": "1440x900-folders-populated.png",
+      "bytes": 160059,
+      "sha256": "482be1067b7e159b49749d0beacd6230dfe20abc1431d2177d73666e9971b956"
+    },
+    {
+      "screen": "workflow-private-webhook",
+      "size": "1440x900",
+      "file": "1440x900-workflow-private-webhook.png",
+      "bytes": 95669,
+      "sha256": "7f7525617faedda7784749a79f565ee5d7010ef6ef4a763afddbf3d89a6e7fc3"
+    },
+    {
+      "screen": "mcp-pending-approval",
+      "size": "1440x900",
+      "file": "1440x900-mcp-pending-approval.png",
+      "bytes": 91789,
+      "sha256": "57ebd5aef3acb2a909937e8d8664c2188b15100f03e3839f6ea5601d487f4b26"
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "1440x900",
+      "file": "1440x900-command-provider-manager.png",
+      "bytes": 208784,
+      "sha256": "a5fa01258978a95609d5533d032baf836ff365024bc1d4c19961ac1f3ab58c9e"
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "1440x900",
+      "file": "1440x900-agent-tools-ask-helpers.png",
+      "bytes": 104438,
+      "sha256": "bccae4846966a23507126b043c54430ec2337ad4def6401d42622dc9fd475451"
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "1440x900",
+      "file": "1440x900-agent-tools-memory-review.png",
+      "bytes": 108928,
+      "sha256": "dc616d5b7dd2a53b6fe8c9a5f203bf3553081391562be84a04011285ab4ee897"
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "1440x900",
+      "file": "1440x900-agent-tools-create-transfer.png",
+      "bytes": 102938,
+      "sha256": "03537fa8d00c8a988cbb7273bebf2f695589be574fbf5df5f3f44aeb4f51738d"
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "1440x900",
+      "file": "1440x900-agent-tools-policies-tasks.png",
+      "bytes": 114097,
+      "sha256": "2a97621dd34d27f8d7d3da5ed2f6ac0624df95cd27839a9359027e8334a63dcf"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "1440x900",
+      "file": "1440x900-agent-tools-routines-workflows.png",
+      "bytes": 103111,
+      "sha256": "62cade68fcc902d2f92c162545a7be8d6be470240530ca9809a98b76aad35e61"
+    },
+    {
+      "screen": "crm-create",
+      "size": "1440x900",
+      "file": "1440x900-crm-create.png",
+      "bytes": 48165,
+      "sha256": "e87a14687abcb56a58b88554e6c9bc95c6b1217e75c086e0164156d728725c0a"
+    },
+    {
+      "screen": "crm-records",
+      "size": "1440x900",
+      "file": "1440x900-crm-records.png",
+      "bytes": 45743,
+      "sha256": "6cc53d20f1b4d1c707b7f49552242bac9938b0e025e912eec67dbb5ff9c4dd12"
+    },
+    {
+      "screen": "mail-connection",
+      "size": "1440x900",
+      "file": "1440x900-mail-connection.png",
+      "bytes": 51884,
+      "sha256": "e99570d6426f55115207add042445057241ff049187924370ffe0952d565c375"
+    },
+    {
+      "screen": "mail-compose",
+      "size": "1440x900",
+      "file": "1440x900-mail-compose.png",
+      "bytes": 46121,
+      "sha256": "21c3eac7e8f1396e15ffe957cc1b32ff2d42160db88d8bdf2954320230a19086"
+    },
+    {
+      "screen": "mail-draft-template",
+      "size": "1440x900",
+      "file": "1440x900-mail-draft-template.png",
+      "bytes": 54866,
+      "sha256": "825cf4d2b5358d1f3e159c1ea2bd0abdf8767fa5e09a71b5f235b8f1ee383bef"
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "size": "1440x900",
+      "file": "1440x900-marketplace-local-catalog.png",
+      "bytes": 96727,
+      "sha256": "1ada94f711db4a7b45bedc3e94f7760648974f1aa86cb5194cc70e525cd4ef31"
+    },
+    {
+      "screen": "mail-reader",
+      "size": "1440x900",
+      "file": "1440x900-mail-reader.png",
+      "bytes": 57000,
+      "sha256": "d181b08467b69a9e00792b8c654c820ecbce62117d174aaccb79f06db2348990"
+    },
+    {
+      "screen": "mcp-accounts-grants",
+      "size": "1440x900",
+      "file": "1440x900-mcp-accounts-grants.png",
+      "bytes": 81310,
+      "sha256": "ea217bdd19977047b42d7e3114e5f902e813db680908fdb60847eab03deb934f"
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "1440x900",
+      "file": "1440x900-agent-tools-memory-proposal.png",
+      "bytes": 119491,
+      "sha256": "a5df8f4aeb6ed3733840782f718c42b1276ce999d17993f14f496c97cdf63164"
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "1440x900",
+      "file": "1440x900-agent-tools-proposal-review.png",
+      "bytes": 99630,
+      "sha256": "88a5ed57340fe46072795266c9d24dd15ddc3815164da333141942e4f2053216"
+    },
+    {
+      "screen": "agent-live-plan",
+      "size": "1440x900",
+      "file": "1440x900-agent-live-plan.png",
+      "bytes": 89194,
+      "sha256": "681829c3598020831bbb56585ba5bf8e031778ca120b85b36900c2b409f84c64"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "size": "1440x900",
+      "file": "1440x900-agent-nested-helper.png",
+      "bytes": 119387,
+      "sha256": "59a626514fb50ea375dbdc9213534d0151c75e3252b7ca98af917ed2ec6830c3"
+    },
+    {
+      "screen": "crm-edit",
+      "size": "1440x900",
+      "file": "1440x900-crm-edit.png",
+      "bytes": 59016,
+      "sha256": "2762849079734b6a9ffafb2050389edb868f746d80cbeaa4f0df4c81be0dff68"
+    },
+    {
+      "screen": "command-provider-configured",
+      "size": "1440x900",
+      "file": "1440x900-command-provider-configured.png",
+      "bytes": 210246,
+      "sha256": "db9bc54809f78e40edc9ec42415d2fbcb2639ffa9af43440edc44a0726baf169"
+    },
+    {
+      "screen": "workflow-folder",
+      "size": "1440x900",
+      "file": "1440x900-workflow-folder.png",
+      "bytes": 57703,
+      "sha256": "1d44fd0390ce5afe893de34f8b9f4903974ffc48d80d086900eb2e75c8c87ad4"
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "size": "1440x900",
+      "file": "1440x900-mcp-agent-approval.png",
+      "bytes": 97527,
+      "sha256": "1e9a65407089a74c055aff720c87422eb17ad4e8aad7ce37be54ef74ca47fdbd"
+    },
+    {
+      "screen": "mcp-signin-flow",
+      "size": "1440x900",
+      "file": "1440x900-mcp-signin-flow.png",
+      "bytes": 91598,
+      "sha256": "fb82d087c2ffd1d9540fe19c8cfc8cf5a135f97df684c463a22aba780364b192"
+    },
+    {
+      "screen": "library-real-files",
+      "size": "1440x900",
+      "file": "1440x900-library-real-files.png",
+      "bytes": 49635,
+      "sha256": "e0f6cab1cefb7c738da078235580f616033352e8f98a806afcde1dca685b2e28"
+    },
+    {
+      "screen": "table-editor",
+      "size": "1440x900",
+      "file": "1440x900-table-editor.png",
+      "bytes": 149442,
+      "sha256": "2b1890ccaaa53b1fab5f48c89c906afd59623f9a6b0484cc80426aae943cd5db"
+    },
+    {
+      "screen": "storage-confirmation",
+      "size": "1440x900",
+      "file": "1440x900-storage-confirmation.png",
+      "bytes": 124161,
+      "sha256": "9ac3f4dfb1db28b6bf5ebe5493078293c1ac91f9f2d433dfce40f5698778cd41"
+    },
+    {
+      "screen": "table-populated",
+      "size": "1440x900",
+      "file": "1440x900-table-populated.png",
+      "bytes": 147034,
+      "sha256": "3aadc3305bf22892c5df88f27fe4c686d32c48a54a5ee98b050fb28a724f29f1"
+    },
+    {
+      "screen": "site-published",
+      "size": "1440x900",
+      "file": "1440x900-site-published.png",
+      "bytes": 80456,
+      "sha256": "77f7d1e5b8a20791858ebc0160264aab338e675d53233f201132d78b6955b80e"
+    },
+    {
+      "screen": "browser-profile",
+      "size": "1440x900",
+      "file": "1440x900-browser-profile.png",
+      "bytes": 83520,
+      "sha256": "491f392476722e104e55f8e32725941bc82dca1007ba00e6ec228e6ad114042e"
+    },
+    {
+      "screen": "sessions-live",
+      "size": "1440x900",
+      "file": "1440x900-sessions-live.png",
+      "bytes": 112982,
+      "sha256": "aee51c11eba4922ccc17051a085bb0f5a44521e3275529e736ff158238b2a8cb"
+    },
+    {
+      "screen": "shortcut-recorder",
+      "size": "1440x900",
+      "file": "1440x900-shortcut-recorder.png",
+      "bytes": 82077,
+      "sha256": "e2999e920593dfa5270a779c92f069d1c5a576f6843405195e8fe4c17f64dbd1"
+    },
+    {
+      "screen": "notification-rule",
+      "size": "1440x900",
+      "file": "1440x900-notification-rule.png",
+      "bytes": 85963,
+      "sha256": "4614a7fc6f61568d559d563c1916799b998bca7719eda98502c3fd4fc94c4e16"
+    },
+    {
+      "screen": "connection-configured",
+      "size": "1440x900",
+      "file": "1440x900-connection-configured.png",
+      "bytes": 88015,
+      "sha256": "785e9e6c60a5270b4f84e153984879503287d6e63ba611d56fb85579f944731a"
+    },
+    {
+      "screen": "browser-teach",
+      "size": "1440x900",
+      "file": "1440x900-browser-teach.png",
+      "bytes": 184275,
+      "sha256": "8b8249a394f2081fc68c7fca92f899b77296abcb14fd233c720a2defbef3d0f5"
+    },
+    {
+      "screen": "saved-tabs-editor",
+      "size": "1440x900",
+      "file": "1440x900-saved-tabs-editor.png",
+      "bytes": 113663,
+      "sha256": "2e6fb982e9ba17cfd502333ced6df47252e0f6a92d68bcc8626fdc54b60cd172"
+    },
+    {
+      "screen": "browser-voice",
+      "size": "1440x900",
+      "file": "1440x900-browser-voice.png",
+      "bytes": 131855,
+      "sha256": "f1eaa22b274386c8a3ae3d6ccdc0e7ce37b792607a45ddb58574c028e607f911"
+    },
+    {
+      "screen": "agent-history-confirmation",
+      "size": "1440x900",
+      "file": "1440x900-agent-history-confirmation.png",
+      "bytes": 204838,
+      "sha256": "cee938f5a5af7926fa633631cad45ec2e34f8ea1621345d2e30338ab97a184dc"
+    },
+    {
+      "screen": "inline-routine-editor",
+      "size": "1440x900",
+      "file": "1440x900-inline-routine-editor.png",
+      "bytes": 136420,
+      "sha256": "7f040c96f96ab47be3c686e875f346d6f3c9c13316da88c331db6cdee4649f83"
+    },
+    {
+      "screen": "terminal-output",
+      "size": "1440x900",
+      "file": "1440x900-terminal-output.png",
+      "bytes": 151510,
+      "sha256": "095241fb6134519305568965cb46ceeceaef8d2f828b9efbfced03cd427eae8a"
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "1440x900",
+      "file": "1440x900-browser-lesson-saved.png",
+      "bytes": 200248,
+      "sha256": "02aaed832ad32832ed50918fb7aeff424d6dbf61e77f6aeccad7bdd13e9b77ff"
+    },
+    {
+      "screen": "phone-companion",
+      "size": "1440x900",
+      "file": "1440x900-phone-companion.png",
+      "bytes": 110428,
+      "sha256": "3a197a9b554058b8cb8d4d0c0f9ee0445db409e762a8e2865879f7858ee35eeb"
+    },
+    {
+      "screen": "operations-status",
+      "size": "1440x900",
+      "file": "1440x900-operations-status.png",
+      "bytes": 110417,
+      "sha256": "281c9f6e8d732929e82bcbf50eb9d48cd23d1be8e7d4e80913bf03b428ddef24"
+    },
+    {
+      "screen": "appearance-controls",
+      "size": "1440x900",
+      "file": "1440x900-appearance-controls.png",
+      "bytes": 92101,
+      "sha256": "9242edef258c62c6570f419087bec7b391d851448e3ec8a93e9b188552fd0d7a"
+    },
+    {
+      "screen": "external-messaging",
+      "size": "1440x900",
+      "file": "1440x900-external-messaging.png",
+      "bytes": 102221,
+      "sha256": "0cf1003dd2ee00ea7f53c4f13ee7fb16f360eb36e775b1b55b96274753af716d"
+    },
+    {
+      "screen": "team-agent-permissions",
+      "size": "1440x900",
+      "file": "1440x900-team-agent-permissions.png",
+      "bytes": 121379,
+      "sha256": "299319bd21ed248d5424e95bce397203429469d3039d4032f59afaec34fb877c"
+    },
+    {
+      "screen": "public-adapters",
+      "size": "1440x900",
+      "file": "1440x900-public-adapters.png",
+      "bytes": 208688,
+      "sha256": "58215bb1ab65a264bcf387b4400ff03460869fa86790dfbea14fcb07218859a2"
+    },
+    {
+      "screen": "browser-profile-named",
+      "size": "1440x900",
+      "file": "1440x900-browser-profile-named.png",
+      "bytes": 85603,
+      "sha256": "f5e0d6c268d668ecde05a41c2371a7c98086b3485550ab961263addf02d5a4be"
+    },
+    {
+      "screen": "browser-secure-input",
+      "size": "1440x900",
+      "file": "1440x900-browser-secure-input.png",
+      "bytes": 157873,
+      "sha256": "f35821824c99dac7d4ab6877c047f9f52b13a1e55cf74ef5d665c7c64bb1a8b4"
+    },
+    {
+      "screen": "task-preview-pending",
+      "size": "1440x900",
+      "file": "1440x900-task-preview-pending.png",
+      "bytes": 197817,
+      "sha256": "fde12d8e243eb5f2c13c2b290233c55b10d03594f610cf63493c256bce85f83e"
+    },
+    {
+      "screen": "context-rotated",
+      "size": "1440x900",
+      "file": "1440x900-context-rotated.png",
+      "bytes": 120380,
+      "sha256": "d3478c5f50b3f7fa5169980fb1004884cb1e063521c5d15e7d0146c318ff4890"
+    },
+    {
+      "screen": "context-archive",
+      "size": "1440x900",
+      "file": "1440x900-context-archive.png",
+      "bytes": 166078,
+      "sha256": "d7428a1a7625cedbf97ebbab91e23c7e6a0b6d0d31080b82b28252c21fe6409b"
+    },
+    {
+      "screen": "auth-setup",
+      "size": "1024x768",
+      "file": "1024x768-auth-setup.png",
+      "bytes": 27512,
+      "sha256": "93aa379066f117e694d026fb3db8a0480bc37a6129f4c2b3fcbe13b2dd107c9c"
+    },
+    {
+      "screen": "auth-login",
+      "size": "1024x768",
+      "file": "1024x768-auth-login.png",
+      "bytes": 27582,
+      "sha256": "a20fc419cdb879438cabf53baa9efd763418064e8b54b885ac76053508863da6"
+    },
+    {
+      "screen": "auth-invite",
+      "size": "1024x768",
+      "file": "1024x768-auth-invite.png",
+      "bytes": 27437,
+      "sha256": "5209eaa7007cd8ffe91306bbd26975dac71b18b6d55d9198dd8d39970e4a5255"
+    },
+    {
+      "screen": "empty-threads",
+      "size": "1024x768",
+      "file": "1024x768-empty-threads.png",
+      "bytes": 50420,
+      "sha256": "0965945165f947169d53ed4031934a6959ce12928425449ddc9808bfc68bdb4f"
+    },
+    {
+      "screen": "empty-workflows",
+      "size": "1024x768",
+      "file": "1024x768-empty-workflows.png",
+      "bytes": 65304,
+      "sha256": "2f3e4a33812a4d7c9129dfdba50e6952a697c4fbd1db72141e7c07664c16e251"
+    },
+    {
+      "screen": "empty-schedule",
+      "size": "1024x768",
+      "file": "1024x768-empty-schedule.png",
+      "bytes": 43367,
+      "sha256": "4784beb72f474c70b80e6b3adc3da6ee25be783bf661d00e37451c798d48cd69"
+    },
+    {
+      "screen": "empty-usage",
+      "size": "1024x768",
+      "file": "1024x768-empty-usage.png",
+      "bytes": 49933,
+      "sha256": "c9b27900b5833c3f4f0f393e08578c02952e619b3278b473075f0dd31f370101"
+    },
+    {
+      "screen": "empty-providers",
+      "size": "1024x768",
+      "file": "1024x768-empty-providers.png",
+      "bytes": 60755,
+      "sha256": "5df2646446a3a89aa506c46bb1fcb74da2f54de2804603521060a96bddee4c63"
+    },
+    {
+      "screen": "empty-library",
+      "size": "1024x768",
+      "file": "1024x768-empty-library.png",
+      "bytes": 32660,
+      "sha256": "3b8f2a5c637b1a22249e4cd21cd0c9775f6fb409601117dd371b3fe859d19475"
+    },
+    {
+      "screen": "empty-marketplace",
+      "size": "1024x768",
+      "file": "1024x768-empty-marketplace.png",
+      "bytes": 76433,
+      "sha256": "a8160137fa91d4401312632b65b9278b1496418a8696c80cd0ede63f11c9de95"
+    },
+    {
+      "screen": "empty-memories",
+      "size": "1024x768",
+      "file": "1024x768-empty-memories.png",
+      "bytes": 78981,
+      "sha256": "6a3d1fb05421525e0c1efef19036bfb52a62094e97588e1450bd634cbab88fe5"
+    },
+    {
+      "screen": "empty-vault",
+      "size": "1024x768",
+      "file": "1024x768-empty-vault.png",
+      "bytes": 78263,
+      "sha256": "b9b531c1d2dda3d48e644efa08dea45445309bb6f8fd01a483450c7789603f3c"
+    },
+    {
+      "screen": "empty-team",
+      "size": "1024x768",
+      "file": "1024x768-empty-team.png",
+      "bytes": 107173,
+      "sha256": "456632f91bf212e038fb33fd726d46632e71e2e686cb199c2403535649e5edd3"
+    },
+    {
+      "screen": "empty-crm",
+      "size": "1024x768",
+      "file": "1024x768-empty-crm.png",
+      "bytes": 29951,
+      "sha256": "c9260f87cc838fdbc0c377332bb19042fc49646bd07560f0f41f850643c66f0a"
+    },
+    {
+      "screen": "empty-credits",
+      "size": "1024x768",
+      "file": "1024x768-empty-credits.png",
+      "bytes": 174092,
+      "sha256": "8503208124035e59af535276bb6d6ef815af99f188795cfcd3313bbf0982db53"
+    },
+    {
+      "screen": "onboarding-team",
+      "size": "1024x768",
+      "file": "1024x768-onboarding-team.png",
+      "bytes": 52396,
+      "sha256": "34484c6ad1d7cf19a33771e97d62efefdf6a683943a978ed174e75fa340a71e8"
+    },
+    {
+      "screen": "empty-email",
+      "size": "1024x768",
+      "file": "1024x768-empty-email.png",
+      "bytes": 26106,
+      "sha256": "a093c996842c1994974403d78b79f7e37f737b6092d8e6fe8e36b02602d74bd8"
+    },
+    {
+      "screen": "onboarding-signin",
+      "size": "1024x768",
+      "file": "1024x768-onboarding-signin.png",
+      "bytes": 50074,
+      "sha256": "0961bbe0196f04b65841ecdc8977d144932bc28baae8172c61493039c5ed4af5"
+    },
+    {
+      "screen": "onboarding-language",
+      "size": "1024x768",
+      "file": "1024x768-onboarding-language.png",
+      "bytes": 30337,
+      "sha256": "0662aa3dfa3b1b0e8f2ad210f1812e32a9a32d33a488e85c2a82c5e8b46fc3cf"
+    },
+    {
+      "screen": "onboarding-unavailable",
+      "size": "1024x768",
+      "file": "1024x768-onboarding-unavailable.png",
+      "bytes": 58363,
+      "sha256": "64e0a50f0fd411a3fd24706cbc01fb64024d4d73015d8efbd543630834db6c1d"
+    },
+    {
+      "screen": "onboarding-code",
+      "size": "1024x768",
+      "file": "1024x768-onboarding-code.png",
+      "bytes": 43595,
+      "sha256": "1a51456a4e8fe5f0d213bdd10c3e3eeb832fadaf904513038f758e426e4b8d34"
+    },
+    {
+      "screen": "populated-workflows",
+      "size": "1024x768",
+      "file": "1024x768-populated-workflows.png",
+      "bytes": 52233,
+      "sha256": "4f102b178b950fe1ee30a12bac90b7044c641f7b3e2d3799d7bb05dab404ec52"
+    },
+    {
+      "screen": "populated-threads",
+      "size": "1024x768",
+      "file": "1024x768-populated-threads.png",
+      "bytes": 78864,
+      "sha256": "c54cb5d7e60342ac1b995533bf840a5975736c36d8e886a6bdd8633a6adb37f5"
+    },
+    {
+      "screen": "populated-usage",
+      "size": "1024x768",
+      "file": "1024x768-populated-usage.png",
+      "bytes": 53319,
+      "sha256": "78c2e147c8fde6d70de69e7c36e9e18296f00b22e17c800bb7a04ced65745935"
+    },
+    {
+      "screen": "populated-schedule",
+      "size": "1024x768",
+      "file": "1024x768-populated-schedule.png",
+      "bytes": 38376,
+      "sha256": "6e519ff3d727898170f6dd45d08867acbc33467c0c74d1629bc28816ccfa363c"
+    },
+    {
+      "screen": "populated-library",
+      "size": "1024x768",
+      "file": "1024x768-populated-library.png",
+      "bytes": 42999,
+      "sha256": "dac9e571847b59c9522cbe426f1edaecba5502f7ecda0c72706270611219d28b"
+    },
+    {
+      "screen": "populated-providers",
+      "size": "1024x768",
+      "file": "1024x768-populated-providers.png",
+      "bytes": 65069,
+      "sha256": "56f7b07ac5ac046b16628b99f3e98500cbc659ea9d712caf2eac7350abd91a26"
+    },
+    {
+      "screen": "populated-marketplace",
+      "size": "1024x768",
+      "file": "1024x768-populated-marketplace.png",
+      "bytes": 79960,
+      "sha256": "30968457246ecc88721d9b6fd4b2faa4d5087b36ecca05c393a4e541dea6dcb2"
+    },
+    {
+      "screen": "populated-memories",
+      "size": "1024x768",
+      "file": "1024x768-populated-memories.png",
+      "bytes": 85220,
+      "sha256": "d426903a2976d18871d62fb7bfdbd3b8202aec1c66075342cb7f6d92cad39693"
+    },
+    {
+      "screen": "populated-team",
+      "size": "1024x768",
+      "file": "1024x768-populated-team.png",
+      "bytes": 111282,
+      "sha256": "0befe00bf1b3ba9b614ce1c17c0d3ee0878599526fdf2f6b6d9d3bb61c969bd3"
+    },
+    {
+      "screen": "populated-vault",
+      "size": "1024x768",
+      "file": "1024x768-populated-vault.png",
+      "bytes": 81735,
+      "sha256": "a8ea8c60744e349109dd9d17e61f11778f42dce46ab4d19c9a9df1286dc65fce"
+    },
+    {
+      "screen": "populated-credits",
+      "size": "1024x768",
+      "file": "1024x768-populated-credits.png",
+      "bytes": 177272,
+      "sha256": "97e26c53898511e4ceea7f021c1be8bd24b0b14e10adf82d688f7488db60f24f"
+    },
+    {
+      "screen": "populated-crm",
+      "size": "1024x768",
+      "file": "1024x768-populated-crm.png",
+      "bytes": 33434,
+      "sha256": "8c166747d0563dfdc22d3218812c23f7b2fd0820621ad8702f20ff43ac8f541e"
+    },
+    {
+      "screen": "populated-email",
+      "size": "1024x768",
+      "file": "1024x768-populated-email.png",
+      "bytes": 29512,
+      "sha256": "67e991696ed76860f4eb3d0414a18661c108d6ceefd142f93eaa0a7bf61079d0"
+    },
+    {
+      "screen": "settings-general",
+      "size": "1024x768",
+      "file": "1024x768-settings-general.png",
+      "bytes": 104378,
+      "sha256": "d07283ed52fcc246efbce270194105cf3368601f30d670299445fdea2f0d9635"
+    },
+    {
+      "screen": "settings-notifications",
+      "size": "1024x768",
+      "file": "1024x768-settings-notifications.png",
+      "bytes": 68855,
+      "sha256": "45ca956bda83718f449c3f9f059a025e74fa8de9654e87d532753a8e86fb2847"
+    },
+    {
+      "screen": "settings-appearance",
+      "size": "1024x768",
+      "file": "1024x768-settings-appearance.png",
+      "bytes": 74429,
+      "sha256": "551df35e46ce87d07d85a0c082c840f39ff29953d8d5d0b2c060a2ddcbb89e51"
+    },
+    {
+      "screen": "settings-keyboard",
+      "size": "1024x768",
+      "file": "1024x768-settings-keyboard.png",
+      "bytes": 75753,
+      "sha256": "1abc82188dd59f22ca137667e588561910ce0a14c102839eb3d879bb5cc97ada"
+    },
+    {
+      "screen": "settings-voice",
+      "size": "1024x768",
+      "file": "1024x768-settings-voice.png",
+      "bytes": 100551,
+      "sha256": "681bcd30d182e7bdc673e1492b2e63e37b3dc450f3767cfdaf657aaeceebbe45"
+    },
+    {
+      "screen": "settings-profile",
+      "size": "1024x768",
+      "file": "1024x768-settings-profile.png",
+      "bytes": 99894,
+      "sha256": "a050117802aba9ef182a51bbe9ce432070460cacb47d39b7ac9c837f186c1e06"
+    },
+    {
+      "screen": "settings-billing",
+      "size": "1024x768",
+      "file": "1024x768-settings-billing.png",
+      "bytes": 104841,
+      "sha256": "e86a1c268d62732606f45458403dba71f52aedd25b17cbb5618216da96075b55"
+    },
+    {
+      "screen": "settings-mobile-connect",
+      "size": "1024x768",
+      "file": "1024x768-settings-mobile-connect.png",
+      "bytes": 66089,
+      "sha256": "62c69e730a18d0c738d1d297d83d9f929a439d0d42d8aea33a9c3ec124b5e392"
+    },
+    {
+      "screen": "settings-invitations",
+      "size": "1024x768",
+      "file": "1024x768-settings-invitations.png",
+      "bytes": 82038,
+      "sha256": "e104374612bd6c870cf0d2a75dba6e31043a8767e0cc4c59891dd5524e3c0102"
+    },
+    {
+      "screen": "settings-app-behavior",
+      "size": "1024x768",
+      "file": "1024x768-settings-app-behavior.png",
+      "bytes": 104232,
+      "sha256": "3e9310d3597b7a4bcdd3e580b48e802b437ab60b8c2fc2d6ee4c7b10264ad5b0"
+    },
+    {
+      "screen": "settings-dynamic-island",
+      "size": "1024x768",
+      "file": "1024x768-settings-dynamic-island.png",
+      "bytes": 95283,
+      "sha256": "ed039846283b6933d7a1a0843d8d08041f55adf2c2e38f7383bd7cb96082f266"
+    },
+    {
+      "screen": "settings-agent-dock",
+      "size": "1024x768",
+      "file": "1024x768-settings-agent-dock.png",
+      "bytes": 103579,
+      "sha256": "f557e823d7c85392e138a96e7837d8cccdcb294fbedbc4a26c73d1fbfd275db5"
+    },
+    {
+      "screen": "settings-computer-use",
+      "size": "1024x768",
+      "file": "1024x768-settings-computer-use.png",
+      "bytes": 67903,
+      "sha256": "4023a20d13421d0a8c5ade1ffae192e0a6dc996b658bd1ffae8f49be147b1d07"
+    },
+    {
+      "screen": "settings-updates",
+      "size": "1024x768",
+      "file": "1024x768-settings-updates.png",
+      "bytes": 58806,
+      "sha256": "3fe1b34267a8049cc3dbaee3dcf6ba3206291cbbb67d5e57c833a5d0882cfcb1"
+    },
+    {
+      "screen": "local-general",
+      "size": "1024x768",
+      "file": "1024x768-local-general.png",
+      "bytes": 87422,
+      "sha256": "d3895869d6f15f41cfeeed9a3e6037f071875f90df7b3f31b3e438baf505bf8b"
+    },
+    {
+      "screen": "local-personality",
+      "size": "1024x768",
+      "file": "1024x768-local-personality.png",
+      "bytes": 55067,
+      "sha256": "bcae16c84b58190b4b990db69f31e51c148db64b7ed612ac724bd88513840d81"
+    },
+    {
+      "screen": "local-providers",
+      "size": "1024x768",
+      "file": "1024x768-local-providers.png",
+      "bytes": 86067,
+      "sha256": "110f3a5c5994899e9f9e002b64ea6a1780d28571f76dc75008840b9db4fde1ae"
+    },
+    {
+      "screen": "local-memory",
+      "size": "1024x768",
+      "file": "1024x768-local-memory.png",
+      "bytes": 101773,
+      "sha256": "42dae5e7add5983ece32ae1821b911ee29c8b10019828d7b676fab301f033830"
+    },
+    {
+      "screen": "local-agent-defaults",
+      "size": "1024x768",
+      "file": "1024x768-local-agent-defaults.png",
+      "bytes": 62064,
+      "sha256": "02fbf30fc783ba07ac6d1ed231ef62f15439c03a1ccc1e5d8f95f8cba4ee11fe"
+    },
+    {
+      "screen": "local-vault",
+      "size": "1024x768",
+      "file": "1024x768-local-vault.png",
+      "bytes": 99100,
+      "sha256": "df870ce5eda582cbae2ae33938aea3887096ad172abeda346c4abfede9c65461"
+    },
+    {
+      "screen": "local-browser-profiles",
+      "size": "1024x768",
+      "file": "1024x768-local-browser-profiles.png",
+      "bytes": 76122,
+      "sha256": "dda86117b55b2d29c01cfe65ab8b682c86bb3b5ad293851b0fb97b6ef8f338d3"
+    },
+    {
+      "screen": "local-sites",
+      "size": "1024x768",
+      "file": "1024x768-local-sites.png",
+      "bytes": 67606,
+      "sha256": "64fba5ba13ab138e4b5773e050b4e897b505dc5568ba9f767c6e65a7da279cb1"
+    },
+    {
+      "screen": "local-routines",
+      "size": "1024x768",
+      "file": "1024x768-local-routines.png",
+      "bytes": 61151,
+      "sha256": "530a28ccfe25c88777d81601b87cb2cf728e51760c056993e5fdf8692662d2b2"
+    },
+    {
+      "screen": "local-permissions",
+      "size": "1024x768",
+      "file": "1024x768-local-permissions.png",
+      "bytes": 71524,
+      "sha256": "6c2ecfaec72ddaf5de0d37e5f7bd625bd95f238d511835738a58390ef1b6dd5d"
+    },
+    {
+      "screen": "local-members",
+      "size": "1024x768",
+      "file": "1024x768-local-members.png",
+      "bytes": 71335,
+      "sha256": "a3abe2fccb76ef874a16001ffc5562bdb458abb1c499c8b70b5383852683beff"
+    },
+    {
+      "screen": "local-storage",
+      "size": "1024x768",
+      "file": "1024x768-local-storage.png",
+      "bytes": 110441,
+      "sha256": "71809a526fa9688cc06fd40093b4c77fa28c96ec82ab13a65814afe2eca701e6"
+    },
+    {
+      "screen": "local-audit-log",
+      "size": "1024x768",
+      "file": "1024x768-local-audit-log.png",
+      "bytes": 47318,
+      "sha256": "d20035de56e66271d67f88436dbae847a2ebfac87f55a119a2f30281d440e2b1"
+    },
+    {
+      "screen": "local-remote-desktop",
+      "size": "1024x768",
+      "file": "1024x768-local-remote-desktop.png",
+      "bytes": 58832,
+      "sha256": "03cd059a02c10978d9c24ebf0adf7258301bae4c08e633eca7660c819e0da627"
+    },
+    {
+      "screen": "local-import",
+      "size": "1024x768",
+      "file": "1024x768-local-import.png",
+      "bytes": 95062,
+      "sha256": "6e53eca0ed101096aef5149c6f14a219513245a785c959dc3cf723bbe901097c"
+    },
+    {
+      "screen": "local-experimental",
+      "size": "1024x768",
+      "file": "1024x768-local-experimental.png",
+      "bytes": 90211,
+      "sha256": "bd236ada8255bc380d29ca9c81f193a7e48d093c0864335b8c20c78dad280f66"
+    },
+    {
+      "screen": "local-transfer",
+      "size": "1024x768",
+      "file": "1024x768-local-transfer.png",
+      "bytes": 96474,
+      "sha256": "b2dad9ed0149ec3d0a9e47de26cfecfbab007cc8f66666040e26a7ebb705aab7"
+    },
+    {
+      "screen": "new-agent",
+      "size": "1024x768",
+      "file": "1024x768-new-agent.png",
+      "bytes": 84499,
+      "sha256": "c8329bd1c45589d05a8604aaa7f9044bd95a267dd9d02958e0707e1fd162e248"
+    },
+    {
+      "screen": "agent-settings",
+      "size": "1024x768",
+      "file": "1024x768-agent-settings.png",
+      "bytes": 135932,
+      "sha256": "63de98fe6ff6a60aa664bcfa6bc19d874828ef111a375dfbaab3804e697e1e86"
+    },
+    {
+      "screen": "agent-avatars",
+      "size": "1024x768",
+      "file": "1024x768-agent-avatars.png",
+      "bytes": 145901,
+      "sha256": "b2103aa55a302ab16419f20840b063f18c93101b9d86f7542bc372cfed64b517"
+    },
+    {
+      "screen": "agent-instructions",
+      "size": "1024x768",
+      "file": "1024x768-agent-instructions.png",
+      "bytes": 125757,
+      "sha256": "4af8d93af7db79426f553ff702fbbf2fb8bc4764fc5601ad17a3f997e8a142e3"
+    },
+    {
+      "screen": "agent-memories",
+      "size": "1024x768",
+      "file": "1024x768-agent-memories.png",
+      "bytes": 161790,
+      "sha256": "52f1a78f2675b0173472d848023eb2a9e499574abb5dbeea1f377204b82ea1ee"
+    },
+    {
+      "screen": "agent-skills",
+      "size": "1024x768",
+      "file": "1024x768-agent-skills.png",
+      "bytes": 106431,
+      "sha256": "ce30fe59d760c9917780a670f57bfcf93b55a99f8038e540a4f4f9f317296a10"
+    },
+    {
+      "screen": "agent-tables",
+      "size": "1024x768",
+      "file": "1024x768-agent-tables.png",
+      "bytes": 118100,
+      "sha256": "dfd6c85bde9b9299bd827cad21963f6ce0c40d634e101f961e707adb89777037"
+    },
+    {
+      "screen": "agent-files",
+      "size": "1024x768",
+      "file": "1024x768-agent-files.png",
+      "bytes": 120015,
+      "sha256": "2d9d16887d293d445c71a5f9189beb688f66deb436c9b64c26e8bb6cc337a24d"
+    },
+    {
+      "screen": "agent-routines",
+      "size": "1024x768",
+      "file": "1024x768-agent-routines.png",
+      "bytes": 118499,
+      "sha256": "701a9720830caf80b04d575f0e827dff8f2891647cc0aa61ad4c38336f2c1fb4"
+    },
+    {
+      "screen": "agent-usage",
+      "size": "1024x768",
+      "file": "1024x768-agent-usage.png",
+      "bytes": 53278,
+      "sha256": "b84fb61adfa98fbda8804de9d2d06ccb489de23ae558a0b14e64aee50d77ab1c"
+    },
+    {
+      "screen": "agent-permissions",
+      "size": "1024x768",
+      "file": "1024x768-agent-permissions.png",
+      "bytes": 70722,
+      "sha256": "fa4fed996cef08f51920a45177e9dad45c9e99cb07d95c360fedf4eb1d86af4d"
+    },
+    {
+      "screen": "agent-apps",
+      "size": "1024x768",
+      "file": "1024x768-agent-apps.png",
+      "bytes": 143783,
+      "sha256": "b460a7ac74d6017e9bd60e156abc571dc87e70719eaed0293e9117e250c2f905"
+    },
+    {
+      "screen": "agent-advanced",
+      "size": "1024x768",
+      "file": "1024x768-agent-advanced.png",
+      "bytes": 165878,
+      "sha256": "b83e63b772647e3d473f5d39853aa37b24e71ad810d58c5b02896ab82f06c75c"
+    },
+    {
+      "screen": "agent-folders",
+      "size": "1024x768",
+      "file": "1024x768-agent-folders.png",
+      "bytes": 118092,
+      "sha256": "04ca28e7259ff1e0c63d7cb99c6209690ba913c438f8a6c7499d7bb32e2f71db"
+    },
+    {
+      "screen": "panel-browser",
+      "size": "1024x768",
+      "file": "1024x768-panel-browser.png",
+      "bytes": 168361,
+      "sha256": "fc44918fb0ba7aec3961f5e6904d76ae4f4e6d30a2f3f6b7404597c690d61ac7"
+    },
+    {
+      "screen": "panel-files",
+      "size": "1024x768",
+      "file": "1024x768-panel-files.png",
+      "bytes": 120042,
+      "sha256": "452f4f5e8c2ed74eb7f6326a50769ff039feb7a9c2711669048d38bb8a947715"
+    },
+    {
+      "screen": "panel-threads",
+      "size": "1024x768",
+      "file": "1024x768-panel-threads.png",
+      "bytes": 115069,
+      "sha256": "99c1552eabb6f7fe215af7de98126a4a5c3bda0487d0d0e9baf828972b9efa99"
+    },
+    {
+      "screen": "panel-terminal",
+      "size": "1024x768",
+      "file": "1024x768-panel-terminal.png",
+      "bytes": 128091,
+      "sha256": "bc20c0fcd184ac7f8fbff8b1fb10e8ae191ae83d838015fb51a73c5e819cdf11"
+    },
+    {
+      "screen": "panel-agent-settings",
+      "size": "1024x768",
+      "file": "1024x768-panel-agent-settings.png",
+      "bytes": 135751,
+      "sha256": "ed60076485410b3275d0fb85b625dbeb6bebcf866f5fa979ae1797f9ae745deb"
+    },
+    {
+      "screen": "browser-populated",
+      "size": "1024x768",
+      "file": "1024x768-browser-populated.png",
+      "bytes": 158049,
+      "sha256": "9069410766745e2d281914de796fd6d9cc2ba39e5c106eb158a936ba31f419fd"
+    },
+    {
+      "screen": "browser-expanded",
+      "size": "1024x768",
+      "file": "1024x768-browser-expanded.png",
+      "bytes": 23996,
+      "sha256": "8efe1ebabe65e004bba826b552565777f043734ccb5ac71c5a1c9d0429e27b27"
+    },
+    {
+      "screen": "menu-new-chat",
+      "size": "1024x768",
+      "file": "1024x768-menu-new-chat.png",
+      "bytes": 121212,
+      "sha256": "d3889fdb66c79312c2e7893c54b0976a22f2841b191198d7b8533a514ff0ac39"
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "size": "1024x768",
+      "file": "1024x768-menu-sidebar-filters.png",
+      "bytes": 116668,
+      "sha256": "3e75569ec1eed195f88ed0f9179e4442d2bfdd635b5de52cb21844cf98b8d112"
+    },
+    {
+      "screen": "menu-edit-sidebar-tabs",
+      "size": "1024x768",
+      "file": "1024x768-menu-edit-sidebar-tabs.png",
+      "bytes": 119474,
+      "sha256": "44587906ca0a52d829ccf14ff8a000e63ea5ba511edccd959300f757b0ce1055"
+    },
+    {
+      "screen": "menu-agent-actions",
+      "size": "1024x768",
+      "file": "1024x768-menu-agent-actions.png",
+      "bytes": 117901,
+      "sha256": "dbaf11f95f95900497fcd51f19e71f4dfa9bf7955a27cd46970c7ec1c8b1e76c"
+    },
+    {
+      "screen": "dialog-delete-agent",
+      "size": "1024x768",
+      "file": "1024x768-dialog-delete-agent.png",
+      "bytes": 108306,
+      "sha256": "9f57f774002287740f9a40227112876e01b68956a8a7983b8b534b9112b9842d"
+    },
+    {
+      "screen": "dialog-new-channel",
+      "size": "1024x768",
+      "file": "1024x768-dialog-new-channel.png",
+      "bytes": 100628,
+      "sha256": "31d48f74e800be240357065486efdd04810e2d95c1021d114946939db0e73b13"
+    },
+    {
+      "screen": "dialog-new-folder",
+      "size": "1024x768",
+      "file": "1024x768-dialog-new-folder.png",
+      "bytes": 117766,
+      "sha256": "697b851b38491ea9ad6fcf7e1aebcfe69808abbde094f87bd950e36e53da28e8"
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "size": "1024x768",
+      "file": "1024x768-menu-workspace-settings.png",
+      "bytes": 132450,
+      "sha256": "d2f5caf42a649a731bbea039a0c50054835ad0ef12d1d4c45734c186557d78cf"
+    },
+    {
+      "screen": "menu-more-pages",
+      "size": "1024x768",
+      "file": "1024x768-menu-more-pages.png",
+      "bytes": 109737,
+      "sha256": "7347e0cf0fe73e0e81b6e8012f53236fb93e61553f07e05684df672704e8a243"
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "size": "1024x768",
+      "file": "1024x768-menu-help-and-shortcuts.png",
+      "bytes": 130275,
+      "sha256": "108f1a0fb01ce72dea29e850783f1f776dc185c2807d432650b97f354b099e76"
+    },
+    {
+      "screen": "chat-choose-model",
+      "size": "1024x768",
+      "file": "1024x768-chat-choose-model.png",
+      "bytes": 123225,
+      "sha256": "e167feaacf3473cd728ad000d4dab1535f5a9b568666302c4d63d73627772e9a"
+    },
+    {
+      "screen": "chat-pinned-messages",
+      "size": "1024x768",
+      "file": "1024x768-chat-pinned-messages.png",
+      "bytes": 117247,
+      "sha256": "857d45e4d46ae6b5aacad0a1abd1cf603ebe63caf6dec70ebdece5521c1f1a82"
+    },
+    {
+      "screen": "chat-add-to-prompt",
+      "size": "1024x768",
+      "file": "1024x768-chat-add-to-prompt.png",
+      "bytes": 121806,
+      "sha256": "a95931fd3ea5ceec17a94de8470862ba9c283dc0f3e705380be15ffe0e703b5a"
+    },
+    {
+      "screen": "chat-search-messages",
+      "size": "1024x768",
+      "file": "1024x768-chat-search-messages.png",
+      "bytes": 118054,
+      "sha256": "eeab55566bcfc3cb82f0b9faa640cb81a8523fc863722f45b88de8728393c04b"
+    },
+    {
+      "screen": "chat-message-hover",
+      "size": "1024x768",
+      "file": "1024x768-chat-message-hover.png",
+      "bytes": 116103,
+      "sha256": "d20f5e6e05312c3430e41972219e026bc45e1bf3a4c4acfb98c4050436e638ad"
+    },
+    {
+      "screen": "chat-message-menu",
+      "size": "1024x768",
+      "file": "1024x768-chat-message-menu.png",
+      "bytes": 133174,
+      "sha256": "70eed2065b8718d1d1bf5bc9b2a5f37863a4f52b1dc4c2c5add5df0040a540eb"
+    },
+    {
+      "screen": "chat-reply",
+      "size": "1024x768",
+      "file": "1024x768-chat-reply.png",
+      "bytes": 122330,
+      "sha256": "e2c3c0ed153a44d324709c8a88d640d52a9cf24f931e943f1e049fd8403a008c"
+    },
+    {
+      "screen": "schedule-list",
+      "size": "1024x768",
+      "file": "1024x768-schedule-list.png",
+      "bytes": 31358,
+      "sha256": "2d11fe90d8349e4fb74dc59f03c2d6bd534447c0b4cec2eb776c993b37d4ed24"
+    },
+    {
+      "screen": "routine-create",
+      "size": "1024x768",
+      "file": "1024x768-routine-create.png",
+      "bytes": 63050,
+      "sha256": "d6f59cc8eb2294461803ef1fd45177e40d94353b7f650b0c87b679bb00d31f3b"
+    },
+    {
+      "screen": "vault-create",
+      "size": "1024x768",
+      "file": "1024x768-vault-create.png",
+      "bytes": 77831,
+      "sha256": "dd6919dcd8fe1ebb1c2b952b921279abf60c9f2e89c649d74fab55483b4dbaf0"
+    },
+    {
+      "screen": "memory-create",
+      "size": "1024x768",
+      "file": "1024x768-memory-create.png",
+      "bytes": 87964,
+      "sha256": "27920e938db9aeed5cca85bcb24aa19d605319fb3bc3387726d6737aff539925"
+    },
+    {
+      "screen": "library-skills",
+      "size": "1024x768",
+      "file": "1024x768-library-skills.png",
+      "bytes": 50149,
+      "sha256": "e15bae00d5bbae4b033e1e39c3ed4dc836b1e36959bd9c55bfd3643eade42038"
+    },
+    {
+      "screen": "library-mcp-servers",
+      "size": "1024x768",
+      "file": "1024x768-library-mcp-servers.png",
+      "bytes": 70976,
+      "sha256": "261f5f5aed45c44270126b12295ad586d1ca1c66b498a4437bb3c342686235de"
+    },
+    {
+      "screen": "skill-create",
+      "size": "1024x768",
+      "file": "1024x768-skill-create.png",
+      "bytes": 69592,
+      "sha256": "13574e210c2423cbeef4a44b7bd478a733bfd740f57420a3602ad7d2df1c11cf"
+    },
+    {
+      "screen": "provider-connect",
+      "size": "1024x768",
+      "file": "1024x768-provider-connect.png",
+      "bytes": 88021,
+      "sha256": "9a5299ccb83169b5b831514fdf303c7371b981f7ba6d0ef8be3f2d2b0e045b27"
+    },
+    {
+      "screen": "provider-demo",
+      "size": "1024x768",
+      "file": "1024x768-provider-demo.png",
+      "bytes": 45600,
+      "sha256": "b58f809ac09ea7dcef65567376f8b8f82e8a79dd918a657b01d8a0dc1e064407"
+    },
+    {
+      "screen": "marketplace-agents",
+      "size": "1024x768",
+      "file": "1024x768-marketplace-agents.png",
+      "bytes": 192486,
+      "sha256": "d6d0413f8d1b6cd2a25e16186602c3f9c28b8cb963d0837a62f72872460b2e1d"
+    },
+    {
+      "screen": "marketplace-skills",
+      "size": "1024x768",
+      "file": "1024x768-marketplace-skills.png",
+      "bytes": 70994,
+      "sha256": "7faebbe62ddcdd3ba994e41a1c03569dbc925d7ab2eee22d3b607efedebe50a8"
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "size": "1024x768",
+      "file": "1024x768-marketplace-agent-detail.png",
+      "bytes": 122356,
+      "sha256": "9c887d152c6d7b1325de50d69ed262086641e202b2c9e6a51b90a86468028ef9"
+    },
+    {
+      "screen": "team-roles-access",
+      "size": "1024x768",
+      "file": "1024x768-team-roles-access.png",
+      "bytes": 105994,
+      "sha256": "e552d05329a526b7ae47497768ee73979b6f3f5df5383b116e3dbbb7cbe96dd1"
+    },
+    {
+      "screen": "team-remote-mobile",
+      "size": "1024x768",
+      "file": "1024x768-team-remote-mobile.png",
+      "bytes": 101949,
+      "sha256": "4c428a72ab707d08dd8f3988b63f00ccb06892b237034b5c63073f8843f3c533"
+    },
+    {
+      "screen": "workflow-create",
+      "size": "1024x768",
+      "file": "1024x768-workflow-create.png",
+      "bytes": 56031,
+      "sha256": "c0f4d4989510892b151b11e2cfc560b485c8500f7250a3c126a3ed52874fbdbc"
+    },
+    {
+      "screen": "server-pricing",
+      "size": "1024x768",
+      "file": "1024x768-server-pricing.png",
+      "bytes": 83289,
+      "sha256": "2f126dd8a5942b8673383341785a824269e1b44919fd081d8128c6460d86a9b6"
+    },
+    {
+      "screen": "workflow-add-node",
+      "size": "1024x768",
+      "file": "1024x768-workflow-add-node.png",
+      "bytes": 76472,
+      "sha256": "87bd63cf9a1e45745e36f1deb5fb96f50ea76961ec9c9945b983274a0f925f78"
+    },
+    {
+      "screen": "workflow-versions",
+      "size": "1024x768",
+      "file": "1024x768-workflow-versions.png",
+      "bytes": 56497,
+      "sha256": "9b8aadc48949fce6da11b968ecb48258b49bed405323566d7188d91141395ca3"
+    },
+    {
+      "screen": "team-members-loaded",
+      "size": "1024x768",
+      "file": "1024x768-team-members-loaded.png",
+      "bytes": 111265,
+      "sha256": "92a6bdac6bf37d09e4773abbccc3ac409efd7267c8825c517abe7e340fec9a38"
+    },
+    {
+      "screen": "workflow-triggers",
+      "size": "1024x768",
+      "file": "1024x768-workflow-triggers.png",
+      "bytes": 68544,
+      "sha256": "7f66e3d099fce4426c157fce933063b99abc41509a30ca65c155c18b0fdedcde"
+    },
+    {
+      "screen": "team-invite-created",
+      "size": "1024x768",
+      "file": "1024x768-team-invite-created.png",
+      "bytes": 72526,
+      "sha256": "c83d2fae5ba2e5d145de2d0041f0b94337c7fca156acb1d5513462f6bb7400de"
+    },
+    {
+      "screen": "folders-populated",
+      "size": "1024x768",
+      "file": "1024x768-folders-populated.png",
+      "bytes": 117268,
+      "sha256": "6226424556cd2bd9e02a62fe85204261ed1acd415a9bd89862f4fb3537523657"
+    },
+    {
+      "screen": "workflow-private-webhook",
+      "size": "1024x768",
+      "file": "1024x768-workflow-private-webhook.png",
+      "bytes": 86366,
+      "sha256": "3f00281d6a9ce57ff9c043d8261d9d43401a348aaec45558907a513ee2afe2e2"
+    },
+    {
+      "screen": "mcp-pending-approval",
+      "size": "1024x768",
+      "file": "1024x768-mcp-pending-approval.png",
+      "bytes": 84520,
+      "sha256": "2c75dd4ac95f4784df8461ca60a5d173d984fdf0f8ce7f363871737e1dc8d2b8"
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "1024x768",
+      "file": "1024x768-command-provider-manager.png",
+      "bytes": 134835,
+      "sha256": "2dd91ea8d8e1ab79dc8422a2cc4ee5ca8a4331b50d950dd67748e0c25b1bfc0f"
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "1024x768",
+      "file": "1024x768-agent-tools-ask-helpers.png",
+      "bytes": 74113,
+      "sha256": "5cf4b263ea0b4aefa645cba2abba0be16f898ba1dd9eb1bb42b4741e28261c53"
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "1024x768",
+      "file": "1024x768-agent-tools-create-transfer.png",
+      "bytes": 71993,
+      "sha256": "e35e987423e0fc8fddd6bc69dfcc624c1550bd188707c1429d74f54df857806f"
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "1024x768",
+      "file": "1024x768-agent-tools-memory-review.png",
+      "bytes": 96372,
+      "sha256": "5f56b1b682d707631a3ded9e5bb1fe396d1c877c63344139678692efdc492107"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "1024x768",
+      "file": "1024x768-agent-tools-routines-workflows.png",
+      "bytes": 75047,
+      "sha256": "4a6a1478f5c21886c407f24af5e69f30b7aead2d7a98a8efdfce6c0c9f9a8639"
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "1024x768",
+      "file": "1024x768-agent-tools-policies-tasks.png",
+      "bytes": 80916,
+      "sha256": "fac5ad74da92ac7467e33ee230bd79e2011204c3d85c4883809a6520c36f6eb9"
+    },
+    {
+      "screen": "crm-create",
+      "size": "1024x768",
+      "file": "1024x768-crm-create.png",
+      "bytes": 44612,
+      "sha256": "a33c7779707476db5146e3245c23c849e2d34dcc55a4ec993fa5a67aaa27a020"
+    },
+    {
+      "screen": "crm-records",
+      "size": "1024x768",
+      "file": "1024x768-crm-records.png",
+      "bytes": 43125,
+      "sha256": "e2d31ee87b51c34c1c29ee9cd198ede15351f6bfff79537e58400259476745c1"
+    },
+    {
+      "screen": "mail-connection",
+      "size": "1024x768",
+      "file": "1024x768-mail-connection.png",
+      "bytes": 42907,
+      "sha256": "3ff70d5bbfd82fc059774d0cbc084cc05160d6cc94f35f635446ede5a99339e4"
+    },
+    {
+      "screen": "mail-compose",
+      "size": "1024x768",
+      "file": "1024x768-mail-compose.png",
+      "bytes": 43111,
+      "sha256": "af15309e7a05d98577745e963f2e1d689940a8a0f8663e3d713e19037b6ecc70"
+    },
+    {
+      "screen": "mail-draft-template",
+      "size": "1024x768",
+      "file": "1024x768-mail-draft-template.png",
+      "bytes": 46410,
+      "sha256": "ea7fa62a4af46402b36ea040b9a8a440070c4c7b0616c58698d6fd5f11af0244"
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "size": "1024x768",
+      "file": "1024x768-marketplace-local-catalog.png",
+      "bytes": 77494,
+      "sha256": "882983c45c9eb13710baf6477b87372c73dd5c978f1afb36324b5ff73922acac"
+    },
+    {
+      "screen": "mail-reader",
+      "size": "1024x768",
+      "file": "1024x768-mail-reader.png",
+      "bytes": 53855,
+      "sha256": "7bb3fdafb439619707b940b699ac16f7569175bb70bf27aa263e263e0defba54"
+    },
+    {
+      "screen": "mcp-accounts-grants",
+      "size": "1024x768",
+      "file": "1024x768-mcp-accounts-grants.png",
+      "bytes": 59170,
+      "sha256": "1bc3f4e268695fcfd37addf33f43b41cc0ae421acb104f4d75a17ed06640bf29"
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "1024x768",
+      "file": "1024x768-agent-tools-memory-proposal.png",
+      "bytes": 102231,
+      "sha256": "8c4c2aedbd428d7cbe38a046180a4a5bc3c4ecc3eb877d98973558f1949314c3"
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "1024x768",
+      "file": "1024x768-agent-tools-proposal-review.png",
+      "bytes": 65457,
+      "sha256": "5a70d36f3b2a8a6bdddb47a26713ff39678f40504ac5493a520a212e5c2d8da4"
+    },
+    {
+      "screen": "agent-live-plan",
+      "size": "1024x768",
+      "file": "1024x768-agent-live-plan.png",
+      "bytes": 84550,
+      "sha256": "8f83779c78ba1fad272868efb6b525527c2e631f3dfb0949167393f501ea5bc3"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "size": "1024x768",
+      "file": "1024x768-agent-nested-helper.png",
+      "bytes": 115380,
+      "sha256": "3de402cf602bef00e57538e35f772557206621a9e25ca0ee2d1ec937dffa38df"
+    },
+    {
+      "screen": "crm-edit",
+      "size": "1024x768",
+      "file": "1024x768-crm-edit.png",
+      "bytes": 54740,
+      "sha256": "e22743687dcbf5a29cfe8e8b0af098c22dcf4c224b2ca6ad0c69238c3a71bf58"
+    },
+    {
+      "screen": "command-provider-configured",
+      "size": "1024x768",
+      "file": "1024x768-command-provider-configured.png",
+      "bytes": 134656,
+      "sha256": "c04a5867622ef99aa4750041a1f730479351cb6b2ff3a9c6df06ff1044c594d7"
+    },
+    {
+      "screen": "workflow-folder",
+      "size": "1024x768",
+      "file": "1024x768-workflow-folder.png",
+      "bytes": 52238,
+      "sha256": "bc6709d8cef457576cfb146f55f6ed589c5069dd23fccac3b88e12adaf3c59fd"
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "size": "1024x768",
+      "file": "1024x768-mcp-agent-approval.png",
+      "bytes": 87548,
+      "sha256": "3dd2080195fa6780e07d6e6fff15dde90373074f9590838dfee0dc7eba900044"
+    },
+    {
+      "screen": "library-real-files",
+      "size": "1024x768",
+      "file": "1024x768-library-real-files.png",
+      "bytes": 46693,
+      "sha256": "2e371f41846086bb077794ff6f8f742a72155e0040c4725a34c339d727b53afe"
+    },
+    {
+      "screen": "mcp-signin-flow",
+      "size": "1024x768",
+      "file": "1024x768-mcp-signin-flow.png",
+      "bytes": 54494,
+      "sha256": "4080e6f2828436e3d4a15c1a129380feeef86cbc4968c6aab1418ff81debaf31"
+    },
+    {
+      "screen": "storage-confirmation",
+      "size": "1024x768",
+      "file": "1024x768-storage-confirmation.png",
+      "bytes": 111387,
+      "sha256": "f3270f3c743f72d126cfb795245369d8fdaa6cac1fe5a8f2dfab50b441ff0b56"
+    },
+    {
+      "screen": "table-editor",
+      "size": "1024x768",
+      "file": "1024x768-table-editor.png",
+      "bytes": 112965,
+      "sha256": "796a89e4959739d2fa0ccf09a6d9550f89dff530cec47cebbf0ea5b5205625d3"
+    },
+    {
+      "screen": "site-published",
+      "size": "1024x768",
+      "file": "1024x768-site-published.png",
+      "bytes": 73796,
+      "sha256": "b7eee8fda48ed01e26210cd1814df83bfebf444615e6bf97ba6a128cf32fd417"
+    },
+    {
+      "screen": "table-populated",
+      "size": "1024x768",
+      "file": "1024x768-table-populated.png",
+      "bytes": 131973,
+      "sha256": "836ece60c49c435e04c04b97486590c8897e71c54eae02cafb247cb6b32cf925"
+    },
+    {
+      "screen": "sessions-live",
+      "size": "1024x768",
+      "file": "1024x768-sessions-live.png",
+      "bytes": 99828,
+      "sha256": "e4b0c9369b852c6b4d0e1006b41d370f61f1da1c48f4165d518e33b4a1606cf6"
+    },
+    {
+      "screen": "browser-profile",
+      "size": "1024x768",
+      "file": "1024x768-browser-profile.png",
+      "bytes": 76122,
+      "sha256": "dda86117b55b2d29c01cfe65ab8b682c86bb3b5ad293851b0fb97b6ef8f338d3"
+    },
+    {
+      "screen": "notification-rule",
+      "size": "1024x768",
+      "file": "1024x768-notification-rule.png",
+      "bytes": 71236,
+      "sha256": "6ef04f3e70d31eb7fb2dd57c21659792dbb43f2f5c90adbede7104bab906b422"
+    },
+    {
+      "screen": "shortcut-recorder",
+      "size": "1024x768",
+      "file": "1024x768-shortcut-recorder.png",
+      "bytes": 75753,
+      "sha256": "1abc82188dd59f22ca137667e588561910ce0a14c102839eb3d879bb5cc97ada"
+    },
+    {
+      "screen": "connection-configured",
+      "size": "1024x768",
+      "file": "1024x768-connection-configured.png",
+      "bytes": 79729,
+      "sha256": "4ba6cdf67d682e667c88959e18cf8aaeff41ca4fd3e54c79eb3dc705e4bf1a0e"
+    },
+    {
+      "screen": "browser-teach",
+      "size": "1024x768",
+      "file": "1024x768-browser-teach.png",
+      "bytes": 138613,
+      "sha256": "749fceb98c44c5e9aa9dc079548ca4dfe67fa1df827b8e82984d31ec2457d047"
+    },
+    {
+      "screen": "saved-tabs-editor",
+      "size": "1024x768",
+      "file": "1024x768-saved-tabs-editor.png",
+      "bytes": 96839,
+      "sha256": "369fe13054edee171c1874007c78ff60b845d3f5322805b9b047d333fb892b15"
+    },
+    {
+      "screen": "browser-voice",
+      "size": "1024x768",
+      "file": "1024x768-browser-voice.png",
+      "bytes": 120974,
+      "sha256": "74bc05c58a37a5218364889dd87a49ad62041d0a5e705cc029a50fe192ed8897"
+    },
+    {
+      "screen": "agent-history-confirmation",
+      "size": "1024x768",
+      "file": "1024x768-agent-history-confirmation.png",
+      "bytes": 167353,
+      "sha256": "6894aed0f5f8a846f9095b8a653e048b05e68ec0c09d568cb04ec3a9978ab606"
+    },
+    {
+      "screen": "inline-routine-editor",
+      "size": "1024x768",
+      "file": "1024x768-inline-routine-editor.png",
+      "bytes": 96081,
+      "sha256": "480ac4870ad13db88eb28a5341ea3b56f469302f3cb0b6eb212a54d8de560365"
+    },
+    {
+      "screen": "terminal-output",
+      "size": "1024x768",
+      "file": "1024x768-terminal-output.png",
+      "bytes": 136848,
+      "sha256": "cfd7c3cde096107a31b6fa407d1911b001fdfc860ce6dc4b67b1b0d356a46d9c"
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "1024x768",
+      "file": "1024x768-browser-lesson-saved.png",
+      "bytes": 151062,
+      "sha256": "f79e073ed814eae959965d846d913a9301469cf1c2eccb5132c90d91097aa5cd"
+    },
+    {
+      "screen": "phone-companion",
+      "size": "1024x768",
+      "file": "1024x768-phone-companion.png",
+      "bytes": 104378,
+      "sha256": "d07283ed52fcc246efbce270194105cf3368601f30d670299445fdea2f0d9635"
+    },
+    {
+      "screen": "operations-status",
+      "size": "1024x768",
+      "file": "1024x768-operations-status.png",
+      "bytes": 104378,
+      "sha256": "d07283ed52fcc246efbce270194105cf3368601f30d670299445fdea2f0d9635"
+    },
+    {
+      "screen": "appearance-controls",
+      "size": "1024x768",
+      "file": "1024x768-appearance-controls.png",
+      "bytes": 74429,
+      "sha256": "551df35e46ce87d07d85a0c082c840f39ff29953d8d5d0b2c060a2ddcbb89e51"
+    },
+    {
+      "screen": "external-messaging",
+      "size": "1024x768",
+      "file": "1024x768-external-messaging.png",
+      "bytes": 82965,
+      "sha256": "ebbd2e9fec72df1014452aac44d5cd6da811d4dc9aa77575577fa1dad4998d3e"
+    },
+    {
+      "screen": "team-agent-permissions",
+      "size": "1024x768",
+      "file": "1024x768-team-agent-permissions.png",
+      "bytes": 111103,
+      "sha256": "ad11b895a668ff0afc30b87bd95b0db693af9cc02ba76e8aa6e6664ace515508"
+    },
+    {
+      "screen": "public-adapters",
+      "size": "1024x768",
+      "file": "1024x768-public-adapters.png",
+      "bytes": 139281,
+      "sha256": "726ef6f0f6c56a68adbbcae7256310123dd90f7a64a0194e6ae7c7f5c23449ee"
+    },
+    {
+      "screen": "browser-profile-named",
+      "size": "1024x768",
+      "file": "1024x768-browser-profile-named.png",
+      "bytes": 78170,
+      "sha256": "eb41b6727ba112b8d6f336024ebdbc1c67e380f6c5fe30139aa1355555fc8b2e"
+    },
+    {
+      "screen": "browser-secure-input",
+      "size": "1024x768",
+      "file": "1024x768-browser-secure-input.png",
+      "bytes": 146277,
+      "sha256": "fc9b95225ac95418fedb874850b11bacfea4e47bc796c65b47ecb98219498a71"
+    },
+    {
+      "screen": "task-preview-pending",
+      "size": "1024x768",
+      "file": "1024x768-task-preview-pending.png",
+      "bytes": 164610,
+      "sha256": "ab15c98c7fbdb2fb8e0db52c0466b3c75a21251302edbc3fb57cc45ce24602da"
+    },
+    {
+      "screen": "context-rotated",
+      "size": "1024x768",
+      "file": "1024x768-context-rotated.png",
+      "bytes": 94247,
+      "sha256": "e2126dfd0acfa61a97382f8500a941ec14418bacadc54718cb247d5d3681df25"
+    },
+    {
+      "screen": "context-archive",
+      "size": "1024x768",
+      "file": "1024x768-context-archive.png",
+      "bytes": 107741,
+      "sha256": "917c4c2a0364e8ceb655343e1453dae16d25aa75b6b4e6a9fb09cde200ed5390"
+    },
+    {
+      "screen": "auth-setup",
+      "size": "390x844",
+      "file": "390x844-auth-setup.png",
+      "bytes": 24780,
+      "sha256": "0493c94858b0a47f6cad625dbca6a321eda7846f7948645e92e3a1a95cfad2e1"
+    },
+    {
+      "screen": "auth-login",
+      "size": "390x844",
+      "file": "390x844-auth-login.png",
+      "bytes": 24803,
+      "sha256": "bf4a5ce0bb030cf0beacf6625116cf75a648a6da8a7fac1d4d26b9e22e24297a"
+    },
+    {
+      "screen": "auth-invite",
+      "size": "390x844",
+      "file": "390x844-auth-invite.png",
+      "bytes": 24727,
+      "sha256": "14e3859acfb0dddbc6f8619a24da0f29244f812e487d1c420c1621513870b3ec"
+    },
+    {
+      "screen": "empty-threads",
+      "size": "390x844",
+      "file": "390x844-empty-threads.png",
+      "bytes": 33753,
+      "sha256": "a856a4a76f08bda956029728a5d5189f6707102ce57d8f46d520785e63f19327"
+    },
+    {
+      "screen": "empty-workflows",
+      "size": "390x844",
+      "file": "390x844-empty-workflows.png",
+      "bytes": 50223,
+      "sha256": "5cdea5c654051315398e276e44d9ceec38c743cfc64088774f5f708b7d2e0b4a"
+    },
+    {
+      "screen": "empty-schedule",
+      "size": "390x844",
+      "file": "390x844-empty-schedule.png",
+      "bytes": 37630,
+      "sha256": "4f337a21977f6ae31c0a2421b5f0b77ed28022c495d30dc8d56f6369dce93d10"
+    },
+    {
+      "screen": "empty-usage",
+      "size": "390x844",
+      "file": "390x844-empty-usage.png",
+      "bytes": 44419,
+      "sha256": "b325eee793e8cc54f70c21aaea7f8bc6ee2bafa2d87371e267381e110233af7a"
+    },
+    {
+      "screen": "empty-providers",
+      "size": "390x844",
+      "file": "390x844-empty-providers.png",
+      "bytes": 59373,
+      "sha256": "9b5fd5c97857985cdc6e83fdbd42d9f2785a4ce62e3f8cec9c6b44d710f96119"
+    },
+    {
+      "screen": "empty-library",
+      "size": "390x844",
+      "file": "390x844-empty-library.png",
+      "bytes": 27822,
+      "sha256": "372d905086c762b06331a176509c8564147587c5992c4ac9e1215dda0372590a"
+    },
+    {
+      "screen": "empty-marketplace",
+      "size": "390x844",
+      "file": "390x844-empty-marketplace.png",
+      "bytes": 59785,
+      "sha256": "3096660f6189af91be94f666ca45b581ebc39dbd8dbc7066d5a01b4aa91f592c"
+    },
+    {
+      "screen": "empty-memories",
+      "size": "390x844",
+      "file": "390x844-empty-memories.png",
+      "bytes": 62641,
+      "sha256": "1e7669fcce9429f6c7f90c0881b10341abacfce08cab357c0df157ed4ed6a8c0"
+    },
+    {
+      "screen": "empty-team",
+      "size": "390x844",
+      "file": "390x844-empty-team.png",
+      "bytes": 91671,
+      "sha256": "ec9fbaa0bd6dd7d60d9c8813763ab523f65fb548e77a218fa0835089e224baf3"
+    },
+    {
+      "screen": "empty-vault",
+      "size": "390x844",
+      "file": "390x844-empty-vault.png",
+      "bytes": 60138,
+      "sha256": "bb8258b2c486becf507df39d5aec93077179d26a4ae10cd8d3862bbbb0b94844"
+    },
+    {
+      "screen": "empty-crm",
+      "size": "390x844",
+      "file": "390x844-empty-crm.png",
+      "bytes": 26750,
+      "sha256": "5278a5cd761b826f5621af9c4cbe622d7c8840a78d1a2c8b83299865074b6238"
+    },
+    {
+      "screen": "empty-credits",
+      "size": "390x844",
+      "file": "390x844-empty-credits.png",
+      "bytes": 91197,
+      "sha256": "0e7bc61069e9e9fe2c69b7384955d1bc8f9cc8ade580c23ec79ec469aa8ba133"
+    },
+    {
+      "screen": "onboarding-team",
+      "size": "390x844",
+      "file": "390x844-onboarding-team.png",
+      "bytes": 40481,
+      "sha256": "83c3190ed6329a26fa572762499b0ec3ec3e9e5d37bb64c5280b059c47c4015c"
+    },
+    {
+      "screen": "empty-email",
+      "size": "390x844",
+      "file": "390x844-empty-email.png",
+      "bytes": 23646,
+      "sha256": "e6c564103666dc10fc50ca242ffa101f4ad0b0ef986241495a871386d33f9058"
+    },
+    {
+      "screen": "onboarding-signin",
+      "size": "390x844",
+      "file": "390x844-onboarding-signin.png",
+      "bytes": 39171,
+      "sha256": "bfee3c2b4185a44e9365c4f6e51cba3855786a8ecc84cb9f0b6ebb89f16ce46a"
+    },
+    {
+      "screen": "onboarding-language",
+      "size": "390x844",
+      "file": "390x844-onboarding-language.png",
+      "bytes": 27344,
+      "sha256": "1da6a9ae5de6de305740c84470a86fa039a4089578b57f1248c009a5d0650e9d"
+    },
+    {
+      "screen": "onboarding-code",
+      "size": "390x844",
+      "file": "390x844-onboarding-code.png",
+      "bytes": 34267,
+      "sha256": "2a525e89ebb001066b17051470b902b94df71af0915ce3b79e07198b930214fd"
+    },
+    {
+      "screen": "onboarding-unavailable",
+      "size": "390x844",
+      "file": "390x844-onboarding-unavailable.png",
+      "bytes": 46238,
+      "sha256": "4a6afd3a373ca78b64c072cd57e8c90bb61c63da13d6cca0e80214c14d716b5f"
+    },
+    {
+      "screen": "populated-workflows",
+      "size": "390x844",
+      "file": "390x844-populated-workflows.png",
+      "bytes": 31288,
+      "sha256": "7b7a1487568927f60715a20ef53ec03a8963e422a382053f120351ecd158b7cd"
+    },
+    {
+      "screen": "populated-threads",
+      "size": "390x844",
+      "file": "390x844-populated-threads.png",
+      "bytes": 38825,
+      "sha256": "e29de03a9222aa310c7362981c0cd8f2af4c59fd13875cfb6c812a044d089344"
+    },
+    {
+      "screen": "populated-schedule",
+      "size": "390x844",
+      "file": "390x844-populated-schedule.png",
+      "bytes": 30208,
+      "sha256": "4910870945e87365178346efb46ca9d58bfd583d2ec58a5e428e4b9ed6b29ac6"
+    },
+    {
+      "screen": "populated-usage",
+      "size": "390x844",
+      "file": "390x844-populated-usage.png",
+      "bytes": 44341,
+      "sha256": "376ce2bdd2ab674769c11abb4ed801081bbf898ab1ef832edb3ee367d9263a8c"
+    },
+    {
+      "screen": "populated-providers",
+      "size": "390x844",
+      "file": "390x844-populated-providers.png",
+      "bytes": 59373,
+      "sha256": "9b5fd5c97857985cdc6e83fdbd42d9f2785a4ce62e3f8cec9c6b44d710f96119"
+    },
+    {
+      "screen": "populated-library",
+      "size": "390x844",
+      "file": "390x844-populated-library.png",
+      "bytes": 32638,
+      "sha256": "5f7d1036f9599d49adcba5e6462b8d9dff15e914b768e1b3f42b2627954a2ddd"
+    },
+    {
+      "screen": "populated-memories",
+      "size": "390x844",
+      "file": "390x844-populated-memories.png",
+      "bytes": 63165,
+      "sha256": "6bb4d5ce5950569ece859633aab4fc1bfca4462fe12d28ea9f23978464929f00"
+    },
+    {
+      "screen": "populated-marketplace",
+      "size": "390x844",
+      "file": "390x844-populated-marketplace.png",
+      "bytes": 59787,
+      "sha256": "266a157fd6be3b257480d368ef97f20f4a4791cede2543bcb01cd6a30ebf198f"
+    },
+    {
+      "screen": "populated-vault",
+      "size": "390x844",
+      "file": "390x844-populated-vault.png",
+      "bytes": 60138,
+      "sha256": "bb8258b2c486becf507df39d5aec93077179d26a4ae10cd8d3862bbbb0b94844"
+    },
+    {
+      "screen": "populated-team",
+      "size": "390x844",
+      "file": "390x844-populated-team.png",
+      "bytes": 91678,
+      "sha256": "587476399db4f9cbe627484a1c55eb8f5c97f6c9eecb05e017597705eb541a14"
+    },
+    {
+      "screen": "populated-credits",
+      "size": "390x844",
+      "file": "390x844-populated-credits.png",
+      "bytes": 91197,
+      "sha256": "0e7bc61069e9e9fe2c69b7384955d1bc8f9cc8ade580c23ec79ec469aa8ba133"
+    },
+    {
+      "screen": "populated-crm",
+      "size": "390x844",
+      "file": "390x844-populated-crm.png",
+      "bytes": 26750,
+      "sha256": "5278a5cd761b826f5621af9c4cbe622d7c8840a78d1a2c8b83299865074b6238"
+    },
+    {
+      "screen": "populated-email",
+      "size": "390x844",
+      "file": "390x844-populated-email.png",
+      "bytes": 23646,
+      "sha256": "e6c564103666dc10fc50ca242ffa101f4ad0b0ef986241495a871386d33f9058"
+    },
+    {
+      "screen": "settings-general",
+      "size": "390x844",
+      "file": "390x844-settings-general.png",
+      "bytes": 67388,
+      "sha256": "4e547345d4ff466ff8ac15c05f927968f68bd8e4fc331b6ea531dbbf094b7a2d"
+    },
+    {
+      "screen": "settings-appearance",
+      "size": "390x844",
+      "file": "390x844-settings-appearance.png",
+      "bytes": 47161,
+      "sha256": "f9307f1ed4abfff4a4e6d3c4ec63168d4bf8917ea6968a96f4d98110819c684e"
+    },
+    {
+      "screen": "settings-notifications",
+      "size": "390x844",
+      "file": "390x844-settings-notifications.png",
+      "bytes": 42919,
+      "sha256": "7b50b1bf6b35198e3017c9c520fb3f6967a47ccdeddcbc97f320717f1a4ca1d0"
+    },
+    {
+      "screen": "settings-voice",
+      "size": "390x844",
+      "file": "390x844-settings-voice.png",
+      "bytes": 58454,
+      "sha256": "ce05fe525dc97b8ae8bcf502e9becbfc87ed74f9772aca65d7cf916a89dfe804"
+    },
+    {
+      "screen": "settings-keyboard",
+      "size": "390x844",
+      "file": "390x844-settings-keyboard.png",
+      "bytes": 51035,
+      "sha256": "07578e58e4e666a579e24fa8a770d1403016842198907f0fb46648fd172b7747"
+    },
+    {
+      "screen": "settings-billing",
+      "size": "390x844",
+      "file": "390x844-settings-billing.png",
+      "bytes": 56757,
+      "sha256": "b1f3023de9063c31dad119be85a4b7ebe6236b578b20c69a61d5848a54d0083f"
+    },
+    {
+      "screen": "settings-profile",
+      "size": "390x844",
+      "file": "390x844-settings-profile.png",
+      "bytes": 62049,
+      "sha256": "66e1de1d135a2927a158fa4568a34b9a8d1b69ddc0ea844cfdfc6845880d3227"
+    },
+    {
+      "screen": "settings-mobile-connect",
+      "size": "390x844",
+      "file": "390x844-settings-mobile-connect.png",
+      "bytes": 47409,
+      "sha256": "f627f9234018277670213f8b8d9499a70bf25c7e51b572585ffe28af93654e2a"
+    },
+    {
+      "screen": "settings-invitations",
+      "size": "390x844",
+      "file": "390x844-settings-invitations.png",
+      "bytes": 53523,
+      "sha256": "63b8ed1de7c127b702c52d23369ce87e056edc15ef201b41ffe800d64fbde076"
+    },
+    {
+      "screen": "settings-dynamic-island",
+      "size": "390x844",
+      "file": "390x844-settings-dynamic-island.png",
+      "bytes": 56879,
+      "sha256": "c73e0c22a9903b753bc48280f848d2c41d2e20d8a659302ea984fa2f4fcba25d"
+    },
+    {
+      "screen": "settings-app-behavior",
+      "size": "390x844",
+      "file": "390x844-settings-app-behavior.png",
+      "bytes": 58327,
+      "sha256": "50fcc00ebfb03722ccd5d3c0f6f4f154630357d84be2a62ccfa37ca9aff691fa"
+    },
+    {
+      "screen": "settings-computer-use",
+      "size": "390x844",
+      "file": "390x844-settings-computer-use.png",
+      "bytes": 51517,
+      "sha256": "fcd943f93500436a664d79f0662c34c12e62f32f96f8195db767402eb7887582"
+    },
+    {
+      "screen": "settings-agent-dock",
+      "size": "390x844",
+      "file": "390x844-settings-agent-dock.png",
+      "bytes": 61071,
+      "sha256": "b1668155906136300c0192d3368c859865b187b34ab6c6e7be1d6c2e14580a43"
+    },
+    {
+      "screen": "settings-updates",
+      "size": "390x844",
+      "file": "390x844-settings-updates.png",
+      "bytes": 44089,
+      "sha256": "57bed92f103bbb951d752b14267c0456f834390aceb9818ca06d2e33400bbe80"
+    },
+    {
+      "screen": "local-general",
+      "size": "390x844",
+      "file": "390x844-local-general.png",
+      "bytes": 56284,
+      "sha256": "81d27f6ff98870e9d91ea12b0b607b897324fbc4242b4931994347d4438329fb"
+    },
+    {
+      "screen": "local-personality",
+      "size": "390x844",
+      "file": "390x844-local-personality.png",
+      "bytes": 41368,
+      "sha256": "8e49fd266dfcbf7605be0ecdc217ceb2aabd31bf033cb81481aed0d4ebee043e"
+    },
+    {
+      "screen": "local-providers",
+      "size": "390x844",
+      "file": "390x844-local-providers.png",
+      "bytes": 57771,
+      "sha256": "c6515af66e9b1de5c27d85234b0427191999f3717bd54ba111157c3663ecba86"
+    },
+    {
+      "screen": "local-memory",
+      "size": "390x844",
+      "file": "390x844-local-memory.png",
+      "bytes": 67871,
+      "sha256": "16f0f1c3078e5873bfc035c9b8b24c144e29c483c7378898539dcaf97c0b6843"
+    },
+    {
+      "screen": "local-agent-defaults",
+      "size": "390x844",
+      "file": "390x844-local-agent-defaults.png",
+      "bytes": 48487,
+      "sha256": "16f52fe21d714a84521434f872989c4baa2baacb3bc1166bdd6e82683bd9bc69"
+    },
+    {
+      "screen": "local-vault",
+      "size": "390x844",
+      "file": "390x844-local-vault.png",
+      "bytes": 61542,
+      "sha256": "582991d5ec778cd42f741c588b86aebd0f9b7d63d6228b7eb6e4c95448e0cd9c"
+    },
+    {
+      "screen": "local-browser-profiles",
+      "size": "390x844",
+      "file": "390x844-local-browser-profiles.png",
+      "bytes": 57902,
+      "sha256": "107c9623d833140ed39a2cddb5be9c58f3e36de5942de3271afcb2cc10d7aa33"
+    },
+    {
+      "screen": "local-routines",
+      "size": "390x844",
+      "file": "390x844-local-routines.png",
+      "bytes": 40607,
+      "sha256": "980ac9004934190eb807510c99c3624c4a4f22e029bd6b544670a9f8a685d267"
+    },
+    {
+      "screen": "local-sites",
+      "size": "390x844",
+      "file": "390x844-local-sites.png",
+      "bytes": 50818,
+      "sha256": "f7fac86291aeb140e5a477f9a6206b888d2716814f79a6bc5c74ce1a509f73db"
+    },
+    {
+      "screen": "local-members",
+      "size": "390x844",
+      "file": "390x844-local-members.png",
+      "bytes": 50584,
+      "sha256": "a0a7e71ca32095a30ceea2ec3ae4ecb7d74d6d54d8a0212e775e2188c1acaaa4"
+    },
+    {
+      "screen": "local-permissions",
+      "size": "390x844",
+      "file": "390x844-local-permissions.png",
+      "bytes": 51012,
+      "sha256": "81b53cc49213c73d66f4b9859390ddfc97a74dbb3c5496714bc38973ea11fe31"
+    },
+    {
+      "screen": "local-audit-log",
+      "size": "390x844",
+      "file": "390x844-local-audit-log.png",
+      "bytes": 31591,
+      "sha256": "24b5e94b3d522c30149f66b6ab31c97ad955b424c7e908a530e4f0b0c681e248"
+    },
+    {
+      "screen": "local-storage",
+      "size": "390x844",
+      "file": "390x844-local-storage.png",
+      "bytes": 61841,
+      "sha256": "a72d7b702553de7de971357d91ac78560c0e9738d7c9e7abfb9a11691d4cfaf6"
+    },
+    {
+      "screen": "local-remote-desktop",
+      "size": "390x844",
+      "file": "390x844-local-remote-desktop.png",
+      "bytes": 41586,
+      "sha256": "f88f27d91f7394fbdac1eb591eec5e57cc8fae4bce643c707ad774b706477636"
+    },
+    {
+      "screen": "local-import",
+      "size": "390x844",
+      "file": "390x844-local-import.png",
+      "bytes": 61050,
+      "sha256": "551fd9e5527edb77a03b47d92bbb51c1082ab632dd0f2dae902ea73519ea1ada"
+    },
+    {
+      "screen": "local-experimental",
+      "size": "390x844",
+      "file": "390x844-local-experimental.png",
+      "bytes": 57628,
+      "sha256": "73cdb6905708a6562dac77c108197b2424da955864223e40a3eaf487143b7dce"
+    },
+    {
+      "screen": "local-transfer",
+      "size": "390x844",
+      "file": "390x844-local-transfer.png",
+      "bytes": 61386,
+      "sha256": "ee672eb033f966df128fbf9a06a6d99a3c862627f13dbf4db9e3a53d1ffce281"
+    },
+    {
+      "screen": "new-agent",
+      "size": "390x844",
+      "file": "390x844-new-agent.png",
+      "bytes": 56930,
+      "sha256": "a25103b157b06df464d5c58936d55777a7b499fcb9c260e6059bdb3a1f09e29d"
+    },
+    {
+      "screen": "agent-settings",
+      "size": "390x844",
+      "file": "390x844-agent-settings.png",
+      "bytes": 40039,
+      "sha256": "9169176cc4c0667dbed19d4fe2c1343e92b1731809d190597e24211027fae5be"
+    },
+    {
+      "screen": "agent-instructions",
+      "size": "390x844",
+      "file": "390x844-agent-instructions.png",
+      "bytes": 29878,
+      "sha256": "2bbb68b521a3fd9d0b8e8939afbaca8d7a37595f58a1927f7d39815897f64385"
+    },
+    {
+      "screen": "agent-avatars",
+      "size": "390x844",
+      "file": "390x844-agent-avatars.png",
+      "bytes": 49137,
+      "sha256": "25def3574fc5f4e65af72a3b35a977805356914c3e668636932debd64a109186"
+    },
+    {
+      "screen": "agent-skills",
+      "size": "390x844",
+      "file": "390x844-agent-skills.png",
+      "bytes": 36952,
+      "sha256": "6c6f6a5e7e17d4b4fd1d84e58ea51fec5769ee8e012e3ceb89e157433405a9a8"
+    },
+    {
+      "screen": "agent-memories",
+      "size": "390x844",
+      "file": "390x844-agent-memories.png",
+      "bytes": 62065,
+      "sha256": "17acc0b844ef015ccbff4177627f473e3c0bd7ca0766db5bb760f3ebdbac8786"
+    },
+    {
+      "screen": "agent-files",
+      "size": "390x844",
+      "file": "390x844-agent-files.png",
+      "bytes": 25323,
+      "sha256": "e55882955317aa772017193c9689e9be42c78448c5cb7f005d5e03ecec8b91b1"
+    },
+    {
+      "screen": "agent-tables",
+      "size": "390x844",
+      "file": "390x844-agent-tables.png",
+      "bytes": 24602,
+      "sha256": "278864f2b5f31d1c11deb238d876a5f71c2a8236ae0da8f15a5d775d39fc4ca1"
+    },
+    {
+      "screen": "agent-usage",
+      "size": "390x844",
+      "file": "390x844-agent-usage.png",
+      "bytes": 44325,
+      "sha256": "ddf27527ffdc15722c1169dce25cc47971fa50ac6a145756512f86c7a38d8a89"
+    },
+    {
+      "screen": "agent-routines",
+      "size": "390x844",
+      "file": "390x844-agent-routines.png",
+      "bytes": 24302,
+      "sha256": "cb6abec0b02f02c546240a898346cb200fe95cc474764f8fb149a75618775042"
+    },
+    {
+      "screen": "agent-apps",
+      "size": "390x844",
+      "file": "390x844-agent-apps.png",
+      "bytes": 58913,
+      "sha256": "a315c9c512ca009b121e05ae73456ec062cb9fe3adacd79d5fafb61d15b58282"
+    },
+    {
+      "screen": "agent-permissions",
+      "size": "390x844",
+      "file": "390x844-agent-permissions.png",
+      "bytes": 36063,
+      "sha256": "2c87fad7c2bd853514c540aa9b84c3f6e52bbbfd33852b6ceb25cf6a286ab967"
+    },
+    {
+      "screen": "agent-folders",
+      "size": "390x844",
+      "file": "390x844-agent-folders.png",
+      "bytes": 26120,
+      "sha256": "d3ed5ab388129a8b7f7bc52d9088d595d478a430658b418a869be872a268746d"
+    },
+    {
+      "screen": "agent-advanced",
+      "size": "390x844",
+      "file": "390x844-agent-advanced.png",
+      "bytes": 65733,
+      "sha256": "ea8e9f95ab9ba52c035f18957ad10ffcf70fd1a62be63adc5e433109bb9acb12"
+    },
+    {
+      "screen": "panel-files",
+      "size": "390x844",
+      "file": "390x844-panel-files.png",
+      "bytes": 25323,
+      "sha256": "e55882955317aa772017193c9689e9be42c78448c5cb7f005d5e03ecec8b91b1"
+    },
+    {
+      "screen": "panel-browser",
+      "size": "390x844",
+      "file": "390x844-panel-browser.png",
+      "bytes": 68072,
+      "sha256": "202160f268a1e906205fc66ac9b31e8234d04c234783f5a417cc7330bcd636e2"
+    },
+    {
+      "screen": "panel-threads",
+      "size": "390x844",
+      "file": "390x844-panel-threads.png",
+      "bytes": 20633,
+      "sha256": "800e72e3258c06fe14fe42a53e938b12df3ddc46ec7d755cef872dba15ed7ca9"
+    },
+    {
+      "screen": "panel-terminal",
+      "size": "390x844",
+      "file": "390x844-panel-terminal.png",
+      "bytes": 32243,
+      "sha256": "d8968b62038a8a0e4dd779dc70196568216ec3a82bcf22fe0abca3a056cc8be8"
+    },
+    {
+      "screen": "panel-agent-settings",
+      "size": "390x844",
+      "file": "390x844-panel-agent-settings.png",
+      "bytes": 40038,
+      "sha256": "3bb2435796cef7ace46a24ba0365937d70724b37732f80b7f4242a072103518c"
+    },
+    {
+      "screen": "browser-populated",
+      "size": "390x844",
+      "file": "390x844-browser-populated.png",
+      "bytes": 62938,
+      "sha256": "f44860eeb223f9577b3258e89018d09e1b5321feff5d59e5d021bd4199b4cc61"
+    },
+    {
+      "screen": "menu-new-chat",
+      "size": "390x844",
+      "file": "390x844-menu-new-chat.png",
+      "bytes": 45321,
+      "sha256": "eef22216b8f4005b85d806c45a2cdda912b612e47394a4391f9b78e406557aff"
+    },
+    {
+      "screen": "browser-expanded",
+      "size": "390x844",
+      "file": "390x844-browser-expanded.png",
+      "bytes": 21315,
+      "sha256": "3022af1c1314f031e6a9731a64587f9bace563ee4365fa962ad859b5f7b7b701"
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "size": "390x844",
+      "file": "390x844-menu-sidebar-filters.png",
+      "bytes": 39180,
+      "sha256": "79c782e0dc364237b8abfdabadfc65631862e30206034ba960ce662196ca9019"
+    },
+    {
+      "screen": "menu-edit-sidebar-tabs",
+      "size": "390x844",
+      "file": "390x844-menu-edit-sidebar-tabs.png",
+      "bytes": 44471,
+      "sha256": "41a4a32bc81c6093d2c44cb7f033722a636afa68dcfd22a2c09440d3c4078a1f"
+    },
+    {
+      "screen": "menu-agent-actions",
+      "size": "390x844",
+      "file": "390x844-menu-agent-actions.png",
+      "bytes": 43235,
+      "sha256": "9f2486fc5a59c9252ba4798f10e6b716d920a934caac7a30cf7aa6799cfb1811"
+    },
+    {
+      "screen": "dialog-delete-agent",
+      "size": "390x844",
+      "file": "390x844-dialog-delete-agent.png",
+      "bytes": 40580,
+      "sha256": "869c9155e01b2b6763094e81241f2ea3dece2244f9e8a404ba2f0381fcf4ba05"
+    },
+    {
+      "screen": "dialog-new-channel",
+      "size": "390x844",
+      "file": "390x844-dialog-new-channel.png",
+      "bytes": 51398,
+      "sha256": "34f1277b61ff3bb586c124795b87cfe78e1bd6cc5aff959ab29887ada558b391"
+    },
+    {
+      "screen": "dialog-new-folder",
+      "size": "390x844",
+      "file": "390x844-dialog-new-folder.png",
+      "bytes": 63271,
+      "sha256": "ced666f1735f8defcbc3a00d7570716d6481d270afe707e91fdbfefbe53cd437"
+    },
+    {
+      "screen": "menu-more-pages",
+      "size": "390x844",
+      "file": "390x844-menu-more-pages.png",
+      "bytes": 74047,
+      "sha256": "42dca4e91d5d49e10e383596c7eed1e7ee2415a8c9cd9592cd82cb7195cb1036"
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "size": "390x844",
+      "file": "390x844-menu-workspace-settings.png",
+      "bytes": 71025,
+      "sha256": "5d720a33b8e416ba2a823ba0d8d7ab94347215fed90017ee30c765c6d7908209"
+    },
+    {
+      "screen": "chat-choose-model",
+      "size": "390x844",
+      "file": "390x844-chat-choose-model.png",
+      "bytes": 76881,
+      "sha256": "d6593bd4d46aee0353a486ee407d44c5788f0d487e3deaac477b0ab3bac3ad4f"
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "size": "390x844",
+      "file": "390x844-menu-help-and-shortcuts.png",
+      "bytes": 73318,
+      "sha256": "ee2c6f80b624dc6431ad74c50fc409bd1e12080336d378437db1434f5a1355bd"
+    },
+    {
+      "screen": "chat-pinned-messages",
+      "size": "390x844",
+      "file": "390x844-chat-pinned-messages.png",
+      "bytes": 74338,
+      "sha256": "d884a7246672574fb223a7e1e1542484e46dff4cc1d9dbe1271cee3b83622551"
+    },
+    {
+      "screen": "chat-add-to-prompt",
+      "size": "390x844",
+      "file": "390x844-chat-add-to-prompt.png",
+      "bytes": 76488,
+      "sha256": "63c74654f2ca37eb92633d61ab030d34b2fa9b14b0e6282a86c5e6905d04c392"
+    },
+    {
+      "screen": "chat-search-messages",
+      "size": "390x844",
+      "file": "390x844-chat-search-messages.png",
+      "bytes": 76738,
+      "sha256": "fcee292630d7932d6e93497deee3866a1beeced4f00c7bd64ef0a55eb0d970fa"
+    },
+    {
+      "screen": "chat-message-hover",
+      "size": "390x844",
+      "file": "390x844-chat-message-hover.png",
+      "bytes": 74728,
+      "sha256": "5d069007fa9bf87d7dedfebd9f9adc3fe4b2fb60ced42aefb38aa05a59b03580"
+    },
+    {
+      "screen": "chat-reply",
+      "size": "390x844",
+      "file": "390x844-chat-reply.png",
+      "bytes": 80228,
+      "sha256": "3ce134f3528cf576c64ca7ac6141a3ef34652a7e09e3791178e32cdd0f0692e5"
+    },
+    {
+      "screen": "chat-message-menu",
+      "size": "390x844",
+      "file": "390x844-chat-message-menu.png",
+      "bytes": 86750,
+      "sha256": "5c1dcbf5ba8830bc13cc2dc986a76c23ccd3ab2e4238a676b537c820ac11eb12"
+    },
+    {
+      "screen": "routine-create",
+      "size": "390x844",
+      "file": "390x844-routine-create.png",
+      "bytes": 38323,
+      "sha256": "0004c76db1dcffb918c38b94992048858985c7ac5fc666fc183ed87a10937339"
+    },
+    {
+      "screen": "schedule-list",
+      "size": "390x844",
+      "file": "390x844-schedule-list.png",
+      "bytes": 23873,
+      "sha256": "92e96eeda7a50236714647e1e84f3d8f3f93b1da0bd69f59ffaf39d3b2c4fa83"
+    },
+    {
+      "screen": "memory-create",
+      "size": "390x844",
+      "file": "390x844-memory-create.png",
+      "bytes": 52299,
+      "sha256": "54bbd8b8ec862d6f3f89cc803c0950a3cde548d5d402cb9432bb73fe4ce9b08c"
+    },
+    {
+      "screen": "vault-create",
+      "size": "390x844",
+      "file": "390x844-vault-create.png",
+      "bytes": 44783,
+      "sha256": "f2811f5989794fe65b0eda0b6301e0a2c794c7a75517ab6eac3b26ed6844f28b"
+    },
+    {
+      "screen": "library-mcp-servers",
+      "size": "390x844",
+      "file": "390x844-library-mcp-servers.png",
+      "bytes": 60174,
+      "sha256": "eb14e8aa9f63e3790a8c54a5aa22b21a4b9561076e99d7a029c4d4fffede707b"
+    },
+    {
+      "screen": "library-skills",
+      "size": "390x844",
+      "file": "390x844-library-skills.png",
+      "bytes": 38322,
+      "sha256": "b0b830ec3c21f3b3724dad6e0b51a763ed78465991d0ad54427455ab7a2bdcda"
+    },
+    {
+      "screen": "skill-create",
+      "size": "390x844",
+      "file": "390x844-skill-create.png",
+      "bytes": 43222,
+      "sha256": "3ae6e64b4892f5c5fddfd70589197bd0d65aea2a802623f5ea1a5b7cb4a7c490"
+    },
+    {
+      "screen": "provider-connect",
+      "size": "390x844",
+      "file": "390x844-provider-connect.png",
+      "bytes": 56532,
+      "sha256": "acd3dd38d90f5f6deb3d029fd3083532a5e969139bd731d83a6fe55969817e70"
+    },
+    {
+      "screen": "marketplace-agents",
+      "size": "390x844",
+      "file": "390x844-marketplace-agents.png",
+      "bytes": 123641,
+      "sha256": "01c066588883caaa50b473f9b1d555a54fd792ad2a701da362c3d1f08ba38d1a"
+    },
+    {
+      "screen": "provider-demo",
+      "size": "390x844",
+      "file": "390x844-provider-demo.png",
+      "bytes": 36720,
+      "sha256": "5132aaf98eba2fda4411602fdfb0789f844017a0c0f05c80a6d3b731c53710ba"
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "size": "390x844",
+      "file": "390x844-marketplace-agent-detail.png",
+      "bytes": 66473,
+      "sha256": "0a9db97a254bd1411bd0305882501d8b3446685c687c438a6ee99a8b416359f2"
+    },
+    {
+      "screen": "marketplace-skills",
+      "size": "390x844",
+      "file": "390x844-marketplace-skills.png",
+      "bytes": 45791,
+      "sha256": "c2d0dc9caf48ad99585e8b13bd20168e455c876b7a209d8cbe06b0aa991707bd"
+    },
+    {
+      "screen": "team-remote-mobile",
+      "size": "390x844",
+      "file": "390x844-team-remote-mobile.png",
+      "bytes": 87081,
+      "sha256": "4db2d280d639724572df1f2204a5a576611006780a577e39658f31ef10410d8a"
+    },
+    {
+      "screen": "team-roles-access",
+      "size": "390x844",
+      "file": "390x844-team-roles-access.png",
+      "bytes": 89391,
+      "sha256": "7b8cba62532d942c3398db467ed930350edddef5dc7b9e35bd14f27947d05219"
+    },
+    {
+      "screen": "workflow-create",
+      "size": "390x844",
+      "file": "390x844-workflow-create.png",
+      "bytes": 35974,
+      "sha256": "55aafb89fc6369e34c73cc4d56934fa08e4a0b0b3952234b1fde1a6a3d3b5308"
+    },
+    {
+      "screen": "server-pricing",
+      "size": "390x844",
+      "file": "390x844-server-pricing.png",
+      "bytes": 50281,
+      "sha256": "0bc3cbb4dd3a834876c7cb6247b68d6e54bfa39aa950ce0588d7bf2a579c31d3"
+    },
+    {
+      "screen": "workflow-versions",
+      "size": "390x844",
+      "file": "390x844-workflow-versions.png",
+      "bytes": 34321,
+      "sha256": "c78f5e2f51a457c54b8a034cf51cb34276f4991d8a513b666b8a1345ca400730"
+    },
+    {
+      "screen": "workflow-add-node",
+      "size": "390x844",
+      "file": "390x844-workflow-add-node.png",
+      "bytes": 50961,
+      "sha256": "fba514efb2d6ae233de78be23e15c86ddd14ee0cdabd1a1b797937ad9b239f79"
+    },
+    {
+      "screen": "team-members-loaded",
+      "size": "390x844",
+      "file": "390x844-team-members-loaded.png",
+      "bytes": 92767,
+      "sha256": "fda98b7e66be1805a4ea91451366ccc86a13d1a7ec9a217b145c36b519193fc2"
+    },
+    {
+      "screen": "workflow-triggers",
+      "size": "390x844",
+      "file": "390x844-workflow-triggers.png",
+      "bytes": 46431,
+      "sha256": "fa9756a3925f18491b0ba28e2770332771771fa3f3535f33e8f7207815d00e2f"
+    },
+    {
+      "screen": "folders-populated",
+      "size": "390x844",
+      "file": "390x844-folders-populated.png",
+      "bytes": 61385,
+      "sha256": "27ab560a403155edb39a5f0c28243c0ac0e0e0e6169ff4e4e88586b3bc3257bf"
+    },
+    {
+      "screen": "team-invite-created",
+      "size": "390x844",
+      "file": "390x844-team-invite-created.png",
+      "bytes": 58689,
+      "sha256": "c0d6ba78397160f93b220846942ce98487646d0909b97b796b81feab84c83103"
+    },
+    {
+      "screen": "mcp-pending-approval",
+      "size": "390x844",
+      "file": "390x844-mcp-pending-approval.png",
+      "bytes": 64358,
+      "sha256": "897475440c2ebb91a5f7072d35b3d704b2e9b804782cad5a377a66c45423b64c"
+    },
+    {
+      "screen": "workflow-private-webhook",
+      "size": "390x844",
+      "file": "390x844-workflow-private-webhook.png",
+      "bytes": 60798,
+      "sha256": "bb625c499b654b5de0007e0db516dda5d1392f978ad68ec505ad7c22d4e00cb5"
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "390x844",
+      "file": "390x844-agent-tools-ask-helpers.png",
+      "bytes": 59319,
+      "sha256": "68284e7d38373be9d194a579fae65893c58c060d20c5cc8e78dca6ccfc3beda1"
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "390x844",
+      "file": "390x844-command-provider-manager.png",
+      "bytes": 94472,
+      "sha256": "9192fd9ee779e9fcac3365edbf48629f477b28e7ed04c1da3deea76d8a9ce955"
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "390x844",
+      "file": "390x844-agent-tools-memory-review.png",
+      "bytes": 68323,
+      "sha256": "5f3a41fdfb9caf949ec4da0ac85b2f3aa2c280a5692ae69a64515f6a979240fc"
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "390x844",
+      "file": "390x844-agent-tools-create-transfer.png",
+      "bytes": 55877,
+      "sha256": "cee9671f1663cd10514bdefbd9d98f887560e897b0318a1cf9d40663e5723ef6"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "390x844",
+      "file": "390x844-agent-tools-routines-workflows.png",
+      "bytes": 57361,
+      "sha256": "98ccb9f41f1e09cbb5a7eaccc93be7f29be83ad0a6a4880cab34f13552df8ce2"
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "390x844",
+      "file": "390x844-agent-tools-policies-tasks.png",
+      "bytes": 62321,
+      "sha256": "f0ddd3b3d07808bbfe33fa5bc72d60bccc25b2fa7b1ccab429fa0d210844dc92"
+    },
+    {
+      "screen": "crm-create",
+      "size": "390x844",
+      "file": "390x844-crm-create.png",
+      "bytes": 31711,
+      "sha256": "671e27524581abe1487686ba2a06d57ccc160f62efe1047f097ebe0829d78c34"
+    },
+    {
+      "screen": "crm-records",
+      "size": "390x844",
+      "file": "390x844-crm-records.png",
+      "bytes": 37149,
+      "sha256": "5cdc98a05d606f2bf1756155c66413cfbf35d410fbaec35f39546e8a03551120"
+    },
+    {
+      "screen": "mail-connection",
+      "size": "390x844",
+      "file": "390x844-mail-connection.png",
+      "bytes": 33868,
+      "sha256": "8e8e3feaa3ba15251e19d145afdac1ef4ad0dde4357c27be9631c671a38caae0"
+    },
+    {
+      "screen": "mail-compose",
+      "size": "390x844",
+      "file": "390x844-mail-compose.png",
+      "bytes": 33404,
+      "sha256": "9fa25159534d06c12a5a38b0805755d7675f06c0b993aca692166079dfad88f0"
+    },
+    {
+      "screen": "mail-draft-template",
+      "size": "390x844",
+      "file": "390x844-mail-draft-template.png",
+      "bytes": 37259,
+      "sha256": "fa9c9edd13f6f3e46661323aa1e00e3e781b297d5747913548709502e67890bc"
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "size": "390x844",
+      "file": "390x844-marketplace-local-catalog.png",
+      "bytes": 63628,
+      "sha256": "7902ce0a5db68e8c33c6dd688abe828e17c61e4a4aa34017fb755fa6b34829a1"
+    },
+    {
+      "screen": "mail-reader",
+      "size": "390x844",
+      "file": "390x844-mail-reader.png",
+      "bytes": 46201,
+      "sha256": "c36396372fdab64fe0baefc4aa413409f2036bd83062c4d223ae0d018ad8ebf0"
+    },
+    {
+      "screen": "mcp-accounts-grants",
+      "size": "390x844",
+      "file": "390x844-mcp-accounts-grants.png",
+      "bytes": 40074,
+      "sha256": "04c655aec4da93b8cdffcf4388d32cbf2f6d08d05c2a1c3acfdd5c9836bff1c7"
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "390x844",
+      "file": "390x844-agent-tools-proposal-review.png",
+      "bytes": 44568,
+      "sha256": "e497cbcf30446f6e1ff59cf68a091979e559a045234cf2551120898eb27c8495"
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "390x844",
+      "file": "390x844-agent-tools-memory-proposal.png",
+      "bytes": 75770,
+      "sha256": "e1592489aff4bb53ae4997351369943e550475333ea8080d91ca224c995bd3e9"
+    },
+    {
+      "screen": "agent-live-plan",
+      "size": "390x844",
+      "file": "390x844-agent-live-plan.png",
+      "bytes": 40044,
+      "sha256": "13058c621230b0e0366a909254feab243d7e75b9213de80d42c9f912056f97e4"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "size": "390x844",
+      "file": "390x844-agent-nested-helper.png",
+      "bytes": 74757,
+      "sha256": "a2a75f5dcde5a356f09d92d3ff6b201994efd76ddae6e5d6ef4048b7027d5d0e"
+    },
+    {
+      "screen": "command-provider-configured",
+      "size": "390x844",
+      "file": "390x844-command-provider-configured.png",
+      "bytes": 93566,
+      "sha256": "d4513bc6e157954e0f9f2570f182dda86759121dc89322da51a815ae390fbde4"
+    },
+    {
+      "screen": "crm-edit",
+      "size": "390x844",
+      "file": "390x844-crm-edit.png",
+      "bytes": 34596,
+      "sha256": "6b3ef67b26f2f766dba21140528f8c5b3716a284afc846fccc0b0d116f9863d7"
+    },
+    {
+      "screen": "workflow-folder",
+      "size": "390x844",
+      "file": "390x844-workflow-folder.png",
+      "bytes": 31288,
+      "sha256": "7b7a1487568927f60715a20ef53ec03a8963e422a382053f120351ecd158b7cd"
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "size": "390x844",
+      "file": "390x844-mcp-agent-approval.png",
+      "bytes": 66090,
+      "sha256": "2bf1b09b9c5b3e0995453791eb5ce563a1eeb70f59dbb6ec42d8a7f3ec2b9e65"
+    },
+    {
+      "screen": "library-real-files",
+      "size": "390x844",
+      "file": "390x844-library-real-files.png",
+      "bytes": 36376,
+      "sha256": "662b059b5e8bc454716e2a5420becae243661c74683b825d9e502df29e767b58"
+    },
+    {
+      "screen": "mcp-signin-flow",
+      "size": "390x844",
+      "file": "390x844-mcp-signin-flow.png",
+      "bytes": 40926,
+      "sha256": "e2cd9f6e612f1c8af5fafd7813043c7a12ea77033b863cd0f0d6cb7b344b32e9"
+    },
+    {
+      "screen": "table-editor",
+      "size": "390x844",
+      "file": "390x844-table-editor.png",
+      "bytes": 51794,
+      "sha256": "e40ca0275cc5efba49656a168f01b366e315a35751d7f28b54725b8e72965d71"
+    },
+    {
+      "screen": "storage-confirmation",
+      "size": "390x844",
+      "file": "390x844-storage-confirmation.png",
+      "bytes": 69323,
+      "sha256": "3f048b455a29c676d77945d84a11db47c3b57beaa66952c77a0ddb5339eefeb3"
+    },
+    {
+      "screen": "site-published",
+      "size": "390x844",
+      "file": "390x844-site-published.png",
+      "bytes": 52039,
+      "sha256": "d6593e8492100d4e4cd35a3ac4847e9df3417d5e89651c5d098f96fdd45a7419"
+    },
+    {
+      "screen": "table-populated",
+      "size": "390x844",
+      "file": "390x844-table-populated.png",
+      "bytes": 38059,
+      "sha256": "387762d61cf9a0a46a867f00cb5753195dac6f08646400eff0c2945450e94df3"
+    },
+    {
+      "screen": "sessions-live",
+      "size": "390x844",
+      "file": "390x844-sessions-live.png",
+      "bytes": 62148,
+      "sha256": "a6017d845ab1236e6422d0b9a5169fdaf9fbbad874b0511468f150d2b543a4d9"
+    },
+    {
+      "screen": "browser-profile",
+      "size": "390x844",
+      "file": "390x844-browser-profile.png",
+      "bytes": 57902,
+      "sha256": "107c9623d833140ed39a2cddb5be9c58f3e36de5942de3271afcb2cc10d7aa33"
+    },
+    {
+      "screen": "shortcut-recorder",
+      "size": "390x844",
+      "file": "390x844-shortcut-recorder.png",
+      "bytes": 51035,
+      "sha256": "07578e58e4e666a579e24fa8a770d1403016842198907f0fb46648fd172b7747"
+    },
+    {
+      "screen": "notification-rule",
+      "size": "390x844",
+      "file": "390x844-notification-rule.png",
+      "bytes": 48659,
+      "sha256": "cc4a8b28edb75c531b2142b7dcbe56bfcc893a37df6e1f755b437bb5b6b01c2e"
+    },
+    {
+      "screen": "connection-configured",
+      "size": "390x844",
+      "file": "390x844-connection-configured.png",
+      "bytes": 59771,
+      "sha256": "c9d0c0f475ea553e6a7184c6f7894393c1bc1141f6bc4436dce96e227e549a99"
+    },
+    {
+      "screen": "browser-teach",
+      "size": "390x844",
+      "file": "390x844-browser-teach.png",
+      "bytes": 50321,
+      "sha256": "2fedef1460a6bbf293efec570c5f3ca84b3c6c90f52c8133cf47210a36759dfc"
+    },
+    {
+      "screen": "saved-tabs-editor",
+      "size": "390x844",
+      "file": "390x844-saved-tabs-editor.png",
+      "bytes": 39166,
+      "sha256": "251fbdf0d414aeb35a4ac10684dd4c6e67e7e04cf151d7abc74c7eb75b47c73b"
+    },
+    {
+      "screen": "browser-voice",
+      "size": "390x844",
+      "file": "390x844-browser-voice.png",
+      "bytes": 78957,
+      "sha256": "7fe6ef689e2242fa1f87e335571fe26db4afc9d748baac7d0cb5df068d701e46"
+    },
+    {
+      "screen": "inline-routine-editor",
+      "size": "390x844",
+      "file": "390x844-inline-routine-editor.png",
+      "bytes": 39174,
+      "sha256": "ab35200fc405e6da010ab7d3c4a9dd8d4e7cb8cce571e0ab4e2051873f435472"
+    },
+    {
+      "screen": "agent-history-confirmation",
+      "size": "390x844",
+      "file": "390x844-agent-history-confirmation.png",
+      "bytes": 71902,
+      "sha256": "6c610970e213865666c49740cc8a218daa0c48b800e28b391b30fc3c67c8f8a8"
+    },
+    {
+      "screen": "terminal-output",
+      "size": "390x844",
+      "file": "390x844-terminal-output.png",
+      "bytes": 40084,
+      "sha256": "3d1c703e9ead58f158f378442eec10598fa39fac0fb99774e152ad5b6ef465ed"
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "390x844",
+      "file": "390x844-browser-lesson-saved.png",
+      "bytes": 52852,
+      "sha256": "38c574d13023cd3a48ad7ffe7bc1ac3281ec12a6d3c7ad8d20bfea03e685d67c"
+    },
+    {
+      "screen": "phone-companion",
+      "size": "390x844",
+      "file": "390x844-phone-companion.png",
+      "bytes": 67424,
+      "sha256": "c431a89588a8ef6bc68f9fe29cb19defcfcec719e19bcabe63f75ad78b67fdd9"
+    },
+    {
+      "screen": "operations-status",
+      "size": "390x844",
+      "file": "390x844-operations-status.png",
+      "bytes": 67388,
+      "sha256": "4e547345d4ff466ff8ac15c05f927968f68bd8e4fc331b6ea531dbbf094b7a2d"
+    },
+    {
+      "screen": "external-messaging",
+      "size": "390x844",
+      "file": "390x844-external-messaging.png",
+      "bytes": 46602,
+      "sha256": "03af4828a4ba5f3adfca9c6b4333e67c83371392ef4a67b2f92a6606b72b8722"
+    },
+    {
+      "screen": "appearance-controls",
+      "size": "390x844",
+      "file": "390x844-appearance-controls.png",
+      "bytes": 47127,
+      "sha256": "92ccef14cbdf60cd8a24945945339f06ed4931cf2a6ec734175bd33ccf3d0d16"
+    },
+    {
+      "screen": "team-agent-permissions",
+      "size": "390x844",
+      "file": "390x844-team-agent-permissions.png",
+      "bytes": 92767,
+      "sha256": "fda98b7e66be1805a4ea91451366ccc86a13d1a7ec9a217b145c36b519193fc2"
+    },
+    {
+      "screen": "public-adapters",
+      "size": "390x844",
+      "file": "390x844-public-adapters.png",
+      "bytes": 97569,
+      "sha256": "4d4560eecb1a2c09b694f3b20ff861ad2d97aa6c53e815a67d43a4d5d7523067"
+    },
+    {
+      "screen": "browser-profile-named",
+      "size": "390x844",
+      "file": "390x844-browser-profile-named.png",
+      "bytes": 54282,
+      "sha256": "ba47ac5960e9b1d68650805c42d30672be26d82f07359df211534018c78d3ead"
+    },
+    {
+      "screen": "browser-secure-input",
+      "size": "390x844",
+      "file": "390x844-browser-secure-input.png",
+      "bytes": 69814,
+      "sha256": "7e19eceeaed68d05a47958c96e64332a986a54de3c662bc991520b07fac0b821"
+    },
+    {
+      "screen": "task-preview-pending",
+      "size": "390x844",
+      "file": "390x844-task-preview-pending.png",
+      "bytes": 91419,
+      "sha256": "83439e16e8eaa7c5a6a76d25f39fb643b585b189b44f7ebf8d46b95c3b78f34a"
+    },
+    {
+      "screen": "context-rotated",
+      "size": "390x844",
+      "file": "390x844-context-rotated.png",
+      "bytes": 64416,
+      "sha256": "ba19682180e2ebe6f7cd6ae329f08175f6c9fb4ad482e8481676ad2b00d38ceb"
+    },
+    {
+      "screen": "context-archive",
+      "size": "390x844",
+      "file": "390x844-context-archive.png",
+      "bytes": 64650,
+      "sha256": "65fe3f01979d6f9c2df7a1e3ff9bffe2f9e242ebd9175afb4176f5534bf8a64f"
+    }
+  ]
+}

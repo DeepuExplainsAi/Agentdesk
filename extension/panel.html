@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AgentDesk companion</title>
+    <link rel="stylesheet" href="theme.css" />
+  </head>
+  <body class="companion-body">
+    <main>
+      <h1>AgentDesk</h1>
+      <label
+        ><span data-message="r11Language"></span
+        ><select id="language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="es">Español</option>
+          <option value="de">Deutsch</option>
+        </select></label
+      >
+      <p data-message="r11CompanionHelp"></p>
+      <form id="pair">
+        <label
+          ><span data-message="r11Server"></span
+          ><input id="server" type="url" required autocomplete="url"
+        /></label>
+        <label
+          ><span data-message="r11PairCode"></span
+          ><input id="code" required autocomplete="off" maxlength="100"
+        /></label>
+        <button data-message="r11Pair"></button>
+      </form>
+      <p id="connection" role="status" data-message="r11Disconnected"></p>
+      <label
+        ><span data-message="r11Agent"></span
+        ><select id="agent"></select
+      ></label>
+      <section aria-labelledby="chat-title">
+        <h2 id="chat-title" data-message="r11Chat"></h2>
+        <ol id="messages"></ol>
+      </section>
+      <label
+        ><span data-message="r11Message"></span><textarea id="text" maxlength="30000"></textarea>
+      </label>
+      <button id="send" disabled data-message="r11Send"></button>
+      <button id="refresh" data-message="r11Refresh"></button>
+      <section aria-labelledby="tasks-title">
+        <h2 id="tasks-title" data-message="r11Tasks"></h2>
+        <ol id="tasks" aria-live="polite"></ol>
+      </section>
+      <button id="selection" data-message="r11Selection"></button>
+      <button id="read" data-message="r11Read"></button>
+      <button id="revoke" data-message="r11Revoke"></button>
+      <p id="result" role="status"></p>
+    </main>
+    <script src="locales.js"></script>
+    <script src="panel.js"></script>
+  </body>
+</html>

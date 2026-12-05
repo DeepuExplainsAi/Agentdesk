@@ -1,0 +1,510 @@
+{
+  "reference": "63112a9",
+  "status": "Web build complete. Round10 no application/test/build changes; accepted heavy source gates retained. Actual hosted desktop3OS/container/extension PASS on61e754f; naming/format PASS. Owner-only native/account/signing/keyring/security/publication/billing acceptance remains explicit.",
+  "sourceRevision": "3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0",
+  "browserAndCaptureRevision": "3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0",
+  "implementationRevision": "7b25734e0954c8cfdcfc4b181574c05205a166c5",
+  "sourceDeltaAfterBrowserAcceptance": [],
+  "sourceDeltaNote": "All runtime/test/build inputs are identical to frozen source, including host-volume. Later edits are docs/generated evidence and removal of one unused translation-authoring TSV row; no shipped catalog changed. Full units and final format validation repeated. Equality command excludes only that authoring row from scripts; no earlier-SHA browser substitution.",
+  "nonRuntimeAuthoringDelta": [
+    "scripts/locale-translations.tsv: remove one unused noncommercial legacy translation row"
+  ],
+  "executionEnvironment": {
+    "node": "v22.22.3",
+    "npm": "10.9.8",
+    "platform": "linux",
+    "architecture": "x64",
+    "serial": true,
+    "aggregateExitCode": 0,
+    "aggregateStages": [
+      "build",
+      "focused browser and all-new-state axe",
+      "new-state layouts",
+      "complete check",
+      "desktop build",
+      "full browser",
+      "full layout",
+      "all-dependency audit",
+      "production audit"
+    ]
+  },
+  "check": {
+    "passed": true,
+    "tests": 191,
+    "testFiles": 42,
+    "formatTypeWebBuild": true,
+    "desktopBuild": true,
+    "smokeCombinations": 153,
+    "smokeFindings": 0,
+    "exitCode": 0
+  },
+  "focusedBrowser": {
+    "passed": 7,
+    "reportedDuration": "4.0m",
+    "retries": 0,
+    "newSurfaceAxeWidths": [1440, 1024, 390],
+    "simultaneousPendingPreviews": 2
+  },
+  "focusedLayout": {
+    "screens": 12,
+    "findings": 0,
+    "states": ["onboarding-language", "task-preview-pending", "context-rotated", "context-archive"]
+  },
+  "e2e": {
+    "passed": 43,
+    "reportedDuration": "1.2h",
+    "skipped": 0,
+    "retried": 0,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "click": {
+    "states": 178,
+    "distinctControls": 1047,
+    "disabledControls": 161,
+    "failures": 0,
+    "unreachable": 0,
+    "minutes": 54.9,
+    "distinctOutcomeScreenIds": 153,
+    "coverageNote": "Controls globally deduplicate. Outcome screen cardinality is not visited-state coverage. Fresh unfiltered successful full test and generated completed scope/matching raw totals are required; planned states metadata alone is insufficient.",
+    "report": "artifacts/click-audit/results.json",
+    "generatedMechanism": "docs/MECHANISM.md"
+  },
+  "layout": {
+    "screens": 534,
+    "findings": 0,
+    "registryStates": 178,
+    "uniqueCombinations": 534,
+    "allCapturesPresent": true,
+    "allCapturesNonemptyPNG": true,
+    "viewports": ["1440x900", "1024x768", "390x844"],
+    "report": "artifacts/layout-audit/results.json",
+    "captureHashes": "artifacts/round9-continuation/captures.json",
+    "sampledCaptures": [
+      "1440x900-task-preview-pending.png",
+      "1440x900-context-archive.png",
+      "1440x900-onboarding-language.png",
+      "390x844-task-preview-pending.png",
+      "390x844-context-archive.png",
+      "390x844-onboarding-language.png"
+    ],
+    "sampleReviewNote": "Sampled text wraps, archive content and onboarding options render. The preview area intentionally scrolls, so lower checklist/approval content is not initially visible at narrow width; keyboard/scroll/approval browser fixtures pass.",
+    "allImagesManuallyReviewed": false
+  },
+  "localization": {
+    "locales": ["en", "hi", "es", "de"],
+    "keysEach": 1936,
+    "authoredDisplayLabels": 435,
+    "mappedEntriesEachTranslatedLocale": 1896,
+    "expandedJourneyWidths": [390, 1280],
+    "expandedJourneyPassed": true
+  },
+  "performance": {
+    "snapshotMs": 61,
+    "snapshotBudgetMs": 1000,
+    "searchMs": 1,
+    "searchBudgetMs": 200,
+    "agents": 200,
+    "channels": 50,
+    "persistedMessages": 20000,
+    "streams": 50,
+    "chunksEach": 30,
+    "peak": 50,
+    "completed": 50,
+    "milliseconds": 426,
+    "rssGrowthBytes": 12345344,
+    "rssBudgetBytes": 268435456,
+    "measuredIn": "complete check on frozen source; see check.txt"
+  },
+  "audit": {
+    "allVulnerabilities": 0,
+    "productionVulnerabilities": 0,
+    "allReport": "artifacts/round9-audit-all.json",
+    "productionReport": "artifacts/round9-audit-production.json"
+  },
+  "hostedCI": {
+    "verifiedHead": "61e754fe725a62f5f2f97cf98844de1005c7cce5",
+    "actualExecution": true,
+    "passed": true,
+    "desktop3OS": 47524045756,
+    "container": 47524045742,
+    "extension": 47524045772,
+    "report": "artifacts/round10/hosted-final-source.json",
+    "deliveryHeadCheck": "Existing PR1 includes exact final evidence/docs-head check after push; no false claim about a future head."
+  },
+  "additionalExtensionCommand": {
+    "command": "node --import tsx scripts/extension-smoke.ts",
+    "exitCode": 1,
+    "workerAndPanelVerified": false,
+    "reason": "Required installed full Chromium executable is absent. Separate audit browser used by full gates does not fulfill that prerequisite.",
+    "log": "artifacts/round9-continuation/extension-prerequisite.txt",
+    "ownerCommands": "docs/RELEASE-CHECK.md",
+    "hostedFollowup": "Actual full-browser worker/panel/package PASS47524045772; original local-prerequisite failure retained truthfully."
+  },
+  "diagnostics": "artifacts/round9-placeholder-counts.json",
+  "notRun": [
+    "Real third-party accounts and service interoperability",
+    "Clean-user native OS installation/device/keyring recovery",
+    "Production signing/notarization and signed update distribution",
+    "Independent penetration review",
+    "Local full-browser extension worker/panel (network prerequisite missing; hosted test PASS)",
+    "Local Docker daemon/container execution"
+  ],
+  "historicalBoundary": "Previous full source d1e4cf7 and host-only4a01906 are superseded for browser/captures by the complete3dcc186 run. Native/real-service results were not inferred from fixtures.",
+  "finalEvidenceUnits": {
+    "passed": 191,
+    "testFiles": 42,
+    "reportedDuration": "33.76s",
+    "exitCode": 0,
+    "log": "artifacts/round9-continuation/final-unit.txt"
+  },
+  "placeholderCounts": {
+    "round9BaselineRevision": "a8c62c2",
+    "continuationBaselineRevision": "73313cb",
+    "measuredTree": "final delivery working tree; runtime/test/build3dcc186",
+    "sourceBeforeLines": 158,
+    "sourceAtContinuationLines": 53,
+    "sourceAfterLines": 18,
+    "allTrackedBeforeLines": 396,
+    "allTrackedBeforeOccurrences": 397,
+    "allTrackedAtContinuationLines": 418,
+    "allTrackedAtContinuationOccurrences": 446,
+    "allTrackedAfterLines": 135,
+    "allTrackedAfterOccurrences": 150,
+    "note": "Recursive case-insensitive literal English diagnostic; includes every shipped catalog, authoring TSV, generated/historical evidence, newly delivered logs and all tracked/unignored deliverable text. Excludes reference inputs and binary content. Current and baseline scopes match. Lexical count changes do not prove service or implementation completion."
+  },
+  "hygiene": {
+    "filesScanned": 1278,
+    "textFilesScanned": 345,
+    "actualPrivateEnvironmentValuesMatched": 0,
+    "privateKeyMarkers": 0,
+    "forbiddenNameFiles": 0,
+    "envIgnored": true,
+    "envTracked": false,
+    "newCommitTrailers": 0,
+    "ownerIdentityConfigured": true,
+    "note": "All tracked/unignored deliverable files including binary captures scanned for actual private environment values; no values/names recorded. Name exclusions limited to reference inputs and regression dictionary. Rechecked after staging.",
+    "scopeRevision": "a664cdf delivery scan; historical only, superseded for current repository/documentation findings by round10 report"
+  },
+  "finalFormat": {
+    "passed": true,
+    "exitCode": 0,
+    "log": "artifacts/round9-continuation/final-format.txt"
+  },
+  "artifactIntegrity": [
+    {
+      "path": "artifacts/click-audit/results.json",
+      "bytes": 871057,
+      "sha256": "c95709dd901e458950117ca770c0b233b3dcf6fc20fb26d5418239cc5da30ae4"
+    },
+    {
+      "path": "docs/MECHANISM.md",
+      "bytes": 7534308,
+      "sha256": "192e122c56ab77c2bae1cb10d6514a076d0c49ab10f01dc658badafa92dfea5e"
+    },
+    {
+      "path": "artifacts/layout-audit/results.json",
+      "bytes": 108663,
+      "sha256": "df2ee95358ad672966ad5281701d28bc0fc15e553396a220a1b7a36f5e80d8c6"
+    },
+    {
+      "path": "artifacts/layout-audit-fast/results.json",
+      "bytes": 22977,
+      "sha256": "363d6458f2e6acb7e35a2c7531c845d3c6f2f268f2406e34192cfb4c8c31211c"
+    },
+    {
+      "path": "artifacts/round9-audit-all.json",
+      "bytes": 365,
+      "sha256": "f226b07b719cde31e1ae4d305a3d7be2141aa26cf0914a2d209e684e2ee4c6a8"
+    },
+    {
+      "path": "artifacts/round9-audit-production.json",
+      "bytes": 365,
+      "sha256": "f226b07b719cde31e1ae4d305a3d7be2141aa26cf0914a2d209e684e2ee4c6a8"
+    },
+    {
+      "path": "artifacts/round9-placeholder-counts.json",
+      "bytes": 4970,
+      "sha256": "d0ba75a4f36819b1ce985a56e64f3db0c6652fb7bcd0a93c90d4ed3c2ce5b0b1"
+    },
+    {
+      "path": "artifacts/round9-continuation/build.txt",
+      "bytes": 2938,
+      "sha256": "c659c092d2d66bf8c2628eb1fc7db6c086859eb133bd0b461cb6f1343141e0ed"
+    },
+    {
+      "path": "artifacts/round9-continuation/captures.json",
+      "bytes": 121720,
+      "sha256": "257aae33f42385db499673c5c3e1164efd4dd3c6c28da2d947f3af32c29f570f"
+    },
+    {
+      "path": "artifacts/round9-continuation/check.txt",
+      "bytes": 18871,
+      "sha256": "0e761367678a13838133ce007ce7102c063203528a27b027022557429e22e0bf"
+    },
+    {
+      "path": "artifacts/round9-continuation/desktop.txt",
+      "bytes": 95,
+      "sha256": "6878d6fe3ca385591a6a5108b940fb7584dd78e932a99b84e728a1e5260061ae"
+    },
+    {
+      "path": "artifacts/round9-continuation/e2e.txt",
+      "bytes": 71660,
+      "sha256": "8f3f0fb072cddc3434f5e2b8af254477c09ff810e80c8eb7139417cb509b1859"
+    },
+    {
+      "path": "artifacts/round9-continuation/extension-prerequisite.txt",
+      "bytes": 1257,
+      "sha256": "7b16c0c8b608a602353d315fdf7730e8338eae1d5e0b504876b54c1568aa2845"
+    },
+    {
+      "path": "artifacts/round9-continuation/final-format.txt",
+      "bytes": 186,
+      "sha256": "16c390206e64b14e97181f176739caf45d9414e07611639dfaa03ad8ec7d7658"
+    },
+    {
+      "path": "artifacts/round9-continuation/final-reports.txt",
+      "bytes": 1080,
+      "sha256": "cecfbd7834bd79df4844ffb3e9f6dacf7b3abd183bd853ce371d8b21e65155c0"
+    },
+    {
+      "path": "artifacts/round9-continuation/final-unit.txt",
+      "bytes": 11009,
+      "sha256": "53180981023e9d3eeff824235fc5d6ba410a380ab62ef41c51c0c1d6da450483"
+    },
+    {
+      "path": "artifacts/round9-continuation/focused.txt",
+      "bytes": 1484,
+      "sha256": "52afcb3351b89dfe6fcce74b8091d85d6ad3a5da8b74520d6d0eeea8f589c757"
+    },
+    {
+      "path": "artifacts/round9-continuation/layout.txt",
+      "bytes": 15748,
+      "sha256": "d131793717f933e84bcce8e8ed659862d7e817b1879307d354b45b3121b91d29"
+    },
+    {
+      "path": "artifacts/round9-continuation/new-layout.txt",
+      "bytes": 586,
+      "sha256": "136d29dfb9fcb1f43f4ffcd5cfbad36b62ecde6d620e50e1797e34f23de604d9"
+    }
+  ],
+  "logFormatNote": "Completed command stdout/stderr retained as text with ANSI escapes and trailing whitespace removed only; failed optional extension prerequisite is separate and explicitly retained.",
+  "round10": {
+    "incomingHead": "a0b0b2ba96292bfe8c977cb243d7b847e63d276a",
+    "shippedBehaviorChanged": false,
+    "runtimeTestBuildSourceChanged": false,
+    "acceptedRuntimeRevision": "3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0",
+    "fullCheckE2ECrawlLayoutRerun": false,
+    "reason": "Plan item2: do not repeat already accepted gates if code unchanged. Current documentation name-guard failure separately reported, not hidden by retained 191/43/178/534 results.",
+    "sourceEquality": "artifacts/round10/source-equality.txt",
+    "extension": {
+      "installCommand": "npx playwright install chromium",
+      "installExit": 1,
+      "installError": "ECONNRESET before TLS at cdn.playwright.dev; host outside sandbox permitted egress; browser download not possible in this environment. OS deps cannot repair network rejection. No alternate untrusted binary downloaded.",
+      "installLog": "artifacts/round10/browser-install.txt",
+      "command": "node --import tsx scripts/extension-smoke.ts",
+      "exit": 1,
+      "status": "FAIL prerequisite; worker/panel not executed",
+      "log": "artifacts/round10/extension.txt",
+      "hostedFollowup": {
+        "status": "PASS",
+        "run": 47524045772,
+        "head": "61e754fe725a62f5f2f97cf98844de1005c7cce5",
+        "steps": "Actual full Chromium install, worker/panel smoke and companion package succeeded; local network prerequisite remains blocked, not a local pass."
+      }
+    },
+    "currentNameGuard": {
+      "exit": 0,
+      "status": "PASS",
+      "log": "artifacts/round10/name-guard-fixed.txt",
+      "action": "Preserved owner plan byte-for-byte in docs/reference/round10-original.md; neutralized only active plan literals. No test changes/exclusions; no file/original instruction/history deletion."
+    },
+    "hostedCI": "artifacts/round10/hosted-ci.json",
+    "hygieneReport": "docs/reference/round10-hygiene.md",
+    "hygieneRaw": "docs/reference/round10-hygiene.json",
+    "statusDocument": "docs/STATUS.md",
+    "ownerOnly": [
+      "Native installers",
+      "OS keyring and recovery",
+      "Signing/notarization/update distribution",
+      "Real accounts and installed devices/extension",
+      "Independent security and publication review",
+      "Hosted account billing; product payments remain disabled"
+    ],
+    "statusDocumentLines": 55,
+    "formatCheck": {
+      "exit": 0,
+      "log": "artifacts/round10/format-check.txt"
+    },
+    "reportScopeNote": "Read-only incoming snapshot before generated reports; original inputs retained. Active plan naming correction restored unchanged guard. Actual hosted desktop/container/extension now PASS on61e754f. Local browser-download failure and initial CI failures retained as historical evidence. Zero private values were available for exact comparison, not secret clearance.",
+    "artifactIntegrity": [
+      {
+        "path": "artifacts/round10/browser-install.txt",
+        "bytes": 3395,
+        "sha256": "4b09c67249bf009330d30934e0558778767d0fad1bdbb429d82cc01e3e8a292e"
+      },
+      {
+        "path": "artifacts/round10/extension.txt",
+        "bytes": 1104,
+        "sha256": "bef516d70e883289121cba8ac3d927424c2a757056cfe99fe29efb5ceaa10ed4"
+      },
+      {
+        "path": "artifacts/round10/format-check.txt",
+        "bytes": 186,
+        "sha256": "16c390206e64b14e97181f176739caf45d9414e07611639dfaa03ad8ec7d7658"
+      },
+      {
+        "path": "artifacts/round10/hosted-ci.json",
+        "bytes": 2872,
+        "sha256": "071d7f420f78e0442f2b5b003282e695611ec717e070b5f3ee4c37da29674efe"
+      },
+      {
+        "path": "artifacts/round10/hosted-container-61e754f.json",
+        "bytes": 1984,
+        "sha256": "b7272b2bb3adf1c93d3c6065b4e9838c5e757bd54720d162dfd25970e051d726"
+      },
+      {
+        "path": "artifacts/round10/hosted-container-bb3e123.json",
+        "bytes": 1984,
+        "sha256": "5e24e8145d0f6b962554d14d302135b0104b968a0002f626fd93ed9c094df04c"
+      },
+      {
+        "path": "artifacts/round10/hosted-desktop-61e754f.json",
+        "bytes": 8512,
+        "sha256": "6f7ca86fabde6ee9f9ee28804930d4155610fd042f1e315828e68cd823ecc25c"
+      },
+      {
+        "path": "artifacts/round10/hosted-desktop-bb3e123.json",
+        "bytes": 8512,
+        "sha256": "48c3e97b2cc13881de8d15d4b39b2109e691c2d3b67f1b9247defc77924f71db"
+      },
+      {
+        "path": "artifacts/round10/hosted-extension-61e754f.json",
+        "bytes": 2381,
+        "sha256": "3a3085aa07a1d9d44bb9379d3159b351cb011655bf9c4025b11e642be848d591"
+      },
+      {
+        "path": "artifacts/round10/hosted-extension-bb3e123.json",
+        "bytes": 2381,
+        "sha256": "3425152dacebbd51516a201178fab1be359759ab11a557d210a12b3e7a0cbca7"
+      },
+      {
+        "path": "artifacts/round10/hosted-final-source.json",
+        "bytes": 1382,
+        "sha256": "6dc0d7c23bc579e381e68b441832d6aaed6013eba89a68e22d56ea840d02a486"
+      },
+      {
+        "path": "artifacts/round10/name-guard-fixed.txt",
+        "bytes": 225,
+        "sha256": "85bbb65dde1e38b558060356a58b5a36191a9c5bedcc433c32ba8a6b57761360"
+      },
+      {
+        "path": "artifacts/round10/name-guard.txt",
+        "bytes": 993,
+        "sha256": "bcfc78299ba113ebaefa5ee5137cc4804e458bd49eac569511690a7ea2cb920e"
+      },
+      {
+        "path": "artifacts/round10/source-equality.txt",
+        "bytes": 763,
+        "sha256": "490f1a8f2e805a2def4c3b0e1051997e921d1285e13b41f4825006a550482823"
+      }
+    ],
+    "originalNameGuardFailure": {
+      "exit": 1,
+      "status": "FAIL",
+      "locations": ["plans/round-10.md:3", "plans/round-10.md:11"],
+      "log": "artifacts/round10/name-guard.txt",
+      "action": "Report only per instruction; plan/reference/history retained, no test exclusions/assertion weakening."
+    },
+    "preservedOriginalPlan": {
+      "path": "docs/reference/round10-original.md",
+      "sha256": "7ee6412a5de7f7c72c714bd6bb0fe34ade209823f16ad4a6c569f6d920f4a4d8"
+    },
+    "hostedExecutionResumed": {
+      "head": "bb3e1233df3e2c459895d41efe2ab0a6abb25887",
+      "extension": {
+        "status": "PASS",
+        "run": 47523639565,
+        "jobs": "artifacts/round10/hosted-extension-bb3e123.json"
+      },
+      "container": {
+        "status": "PASS",
+        "run": 47523639515,
+        "jobs": "artifacts/round10/hosted-container-bb3e123.json"
+      },
+      "desktop": {
+        "status": "FAIL",
+        "run": 47523639562,
+        "reason": "Actual executed unit guard failed the two newly supplied plan lines, not billing. Documentation-only repair now passes unchanged guard.",
+        "jobs": "artifacts/round10/hosted-desktop-bb3e123.json",
+        "followup": "PASS47524045756 on61e754f after documentation-only correction"
+      },
+      "correctedDeliveryHead": "Exact results/links attached to existing PR1 after push; no endless receipt commit cycle."
+    },
+    "hostedCorrectedSource": {
+      "checkedHead": "61e754fe725a62f5f2f97cf98844de1005c7cce5",
+      "command": "gh run list --branch <fixed session branch> --json databaseId,name,status,conclusion,headSha,url; gh run watch <explicit id> --exit-status; gh run view <explicit id> --json jobs",
+      "allPassed": true,
+      "runs": [
+        {
+          "kind": "desktop",
+          "id": 47524045756,
+          "conclusion": "success",
+          "watchExit": 0,
+          "url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47524045756",
+          "jobs": "artifacts/round10/hosted-desktop-61e754f.json"
+        },
+        {
+          "kind": "extension",
+          "id": 47524045772,
+          "conclusion": "success",
+          "watchExit": 0,
+          "url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47524045772",
+          "jobs": "artifacts/round10/hosted-extension-61e754f.json"
+        },
+        {
+          "kind": "container",
+          "id": 47524045742,
+          "conclusion": "success",
+          "watchExit": 0,
+          "url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47524045742",
+          "jobs": "artifacts/round10/hosted-container-61e754f.json"
+        }
+      ],
+      "note": "Actual jobs executed after initial billing block cleared; desktop documentation guard fixed without test changes. Exact final documentation delivery-head checks are recorded in existing PR1 after push to avoid an endless receipt-commit cycle. No hosted payment change made."
+    },
+    "finalSummary": {
+      "webBuildComplete": true,
+      "shippedBehaviorChanged": false,
+      "applicationTestBuildDependencyChanges": false,
+      "acceptedHeavyGatesRepeated": false,
+      "unchangedNameGuardPassed": true,
+      "formatPassed": true,
+      "hostedDesktopContainerExtensionPassed": true,
+      "hostedVerifiedHead": "61e754fe725a62f5f2f97cf98844de1005c7cce5",
+      "historyOrFilesDeleted": false,
+      "originalPlanPreservedByteForByte": true,
+      "ownerOnlyChecksRemain": true
+    }
+  },
+  "historicalHostedCIBeforeRound10": {
+    "awaited": false,
+    "finalHeadPassed": false,
+    "finalHeadExecutedClaimed": false,
+    "note": "User explicitly directed local continuation without waiting. Previous pre-job account annotation is historical, not a fresh current-head observation. No account billing changed.",
+    "historicalAccountCondition": {
+      "sourceRevision": "4a01906732b6eafb35318cf2b0420c636657507b",
+      "passed": false,
+      "jobsStarted": false,
+      "reason": "The job was not started because recent account payments have failed or your spending limit needs to be increased.",
+      "desktop": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390222",
+      "container": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390209",
+      "extension": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47508390193",
+      "ownerAction": "Resolve hosted account condition and rerun all three workflows on final pushed SHA; no billing changes made here.",
+      "latestObservedEvidenceRevision": "c49b082e3f483912524fa50ffaef06b778878423",
+      "evidenceDesktop": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509163956",
+      "evidenceContainer": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509163983",
+      "evidenceExtension": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47509164039"
+    }
+  }
+}

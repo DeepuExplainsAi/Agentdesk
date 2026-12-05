@@ -1,0 +1,358 @@
+import { remoteAccessAllowed } from './remote-access';
+import { Messaging } from './messaging';
+import { Operations } from './operations';
+import { PushService } from './push';
+import { ExtensionService } from './extension';
+import { registerAdapters } from './adapters';
+import { registerWebFeatures } from './web-features';
+import { registerUserState } from './user-state';
+import { actors } from './request-context';
+import { stopProcesses } from './safe-mode';
+import { z } from 'zod';
+import { commandSchemas } from '../shared/contracts';
+import { logRecord } from './structured-log';
+import { registerMcpOAuth } from './mcp-oauth';
+import { MailService } from './mail';
+import { registerCustomers } from './customers';
+import { registerLocalCatalog } from './local-catalog';
+import { RoutineDepth } from './routine-depth';
+import { Depth } from './depth';
+import { registerRunner } from './runner';
+import { WorkflowTriggers } from './workflow-triggers';
+import { registerMcp } from './mcp-client';
+import { registerOrganization } from './organization';
+import { registerSkillBundles } from './skill-bundle';
+import { registerBackup } from './backup';
+import { CommandGateway } from './api-security';
+import { Auth, AccessError, type Identity } from './auth';
+import { publicMessage } from './public-error';
+import { safePath } from './safe-path';
+import './environment';
+import express from 'express';
+import { randomBytes } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
+import { resolve, join } from 'node:path';
+import { Core } from './core';
+import { Store } from './db';
+import { Runtime } from './runtime';
+import { Secrets } from './secrets';
+import { registerProviders } from './providers';
+import { Routines } from './routines';
+import { registerKnowledge } from './knowledge';
+import { BrowserService } from './browser';
+import { Workflows } from './workflows';
+import { registerSettings } from './settings';
+const dir = resolve(process.env.AGENTDESK_DATA_DIR || '.agentdesk');
+export const core = new Core(new Store(dir));
+const runtime = new Runtime(core);
+const secrets = new Secrets(core.store);
+registerProviders(core, secrets, runtime);
+registerRunner(core, secrets, runtime);
+registerAdapters(core, secrets);
+const depth = new Depth(core, runtime);
+new MailService(core, secrets, depth);
+registerCustomers(core);
+registerLocalCatalog(core);
+const messaging = new Messaging(core, secrets);
+const operations = new Operations(core);
+const push = new PushService(core, secrets);
+const extension = new ExtensionService(core);
+const routineDepth = new RoutineDepth(core);
+runtime.onComplete = (d, text) => {
+  routineDepth.complete(d, text);
+  void push.completed(d);
+  void messaging.complete(d, text);
+  if (d.status === 'complete' && core.store.get<any>('agents', d.agentId)?.reviewAfterTurns)
+    void core.execute('agent.review', { agentId: d.agentId }).catch(() => {});
+};
+const routines = new Routines(core);
+registerKnowledge(core, secrets);
+const browser = new BrowserService(core, secrets);
+const workflows = new Workflows(core, runtime);
+registerSettings(core);
+registerSkillBundles(core);
+registerBackup(core);
+registerOrganization(core);
+registerMcp(core, secrets);
+registerMcpOAuth(core, secrets);
+const webFeatures = registerWebFeatures(core, secrets);
+registerUserState(core);
+const workflowTriggers = new WorkflowTriggers(core, secrets);
+const app = express();
+const token = randomBytes(32).toString('hex');
+writeFileSync(safePath(dir, 'api-token'), token, { mode: 0o600 });
+app.disable('x-powered-by');
+// Public liveness only, no protected state; usable by container bridge health probes.
+app.get('/healthz', (_req, res) => res.json({ ok: true }));
+app.use((req, res, next) => {
+  if (
+    !remoteAccessAllowed({
+      host: req.get('host') || '',
+      address: req.socket.remoteAddress || '',
+      forwardedProto: req.get('x-forwarded-proto') || '',
+    })
+  ) {
+    res.status(403).json({
+      error: 'Remote access requires a fixed HTTPS public origin and a trusted TLS proxy',
+    });
+    return;
+  }
+  next();
+});
+extension.routes(app);
+messaging.routes(app);
+app.use((req, res, next) => {
+  const start = Date.now();
+  res.on('finish', () => {
+    if (process.env.AGENTDESK_LOG_REQUESTS === '1')
+      console.log(
+        logRecord('request', {
+          status: res.statusCode,
+          method: req.method,
+          durationMs: Date.now() - start,
+        }),
+      );
+  });
+  next();
+});
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'same-origin');
+  if (process.argv.includes('--production'))
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'",
+    );
+  if (req.path.startsWith('/api')) res.setHeader('Cache-Control', 'no-store');
+  next();
+});
+app.post(
+  '/hooks/:id',
+  express.raw({ type: 'application/json', limit: '16kb' }),
+  async (req, res) => {
+    try {
+      res.json({
+        result: await workflowTriggers.signedWebhook(
+          String(req.params.id),
+          req.get('x-webhook-timestamp') || '',
+          req.get('x-webhook-delivery') || '',
+          req.get('x-webhook-signature') || '',
+          Buffer.isBuffer(req.body) ? req.body : Buffer.alloc(0),
+        ),
+      });
+    } catch (e) {
+      res.status(403).json({ error: publicMessage(e) });
+    }
+  },
+);
+app.get('/published/:token/*path', (req, res) => {
+  try {
+    const path = Array.isArray(req.params.path)
+      ? req.params.path.join('/')
+      : String(req.params.path || 'index.html');
+    const file = webFeatures.site(String(req.params.token), path);
+    res.setHeader(
+      'Content-Security-Policy',
+      "default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; sandbox; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+    );
+    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Referrer-Policy', 'no-referrer');
+    res.type(file.type).send(file.content);
+  } catch {
+    res.status(404).type('text/plain').send('Site unavailable');
+  }
+});
+app.get('/feeds/routines/:id/:token', (req, res) => {
+  try {
+    res
+      .type('text/calendar')
+      .attachment('routines.ics')
+      .send(
+        routineDepth.calendar(
+          String(req.params.id),
+          String(req.params.token).replace(/\.ics$/, ''),
+        ),
+      );
+  } catch {
+    res.status(403).json({ error: 'Invalid routine feed credential' });
+  }
+});
+app.post('/routine-hooks/:id', express.json({ limit: '4kb' }), async (req, res) => {
+  try {
+    res.json({
+      result: await routineDepth.webhook(
+        String(req.params.id),
+        req.get('x-webhook-token') || '',
+        req.body?.requestId || '',
+      ),
+    });
+  } catch {
+    res.status(403).json({ error: 'Invalid routine webhook request' });
+  }
+});
+const auth = new Auth(core, token);
+app.use('/api', auth.boundary);
+const gateway = new CommandGateway(core, secrets);
+app.use(express.json({ limit: '64mb' }));
+app.post('/api/auth/:action', async (req, res) => {
+  try {
+    await auth.route(String(req.params.action), req, res);
+  } catch (e) {
+    res.status(e instanceof AccessError ? e.status : 400).json({ error: publicMessage(e) });
+  }
+});
+app.post('/api/team/:action', (req, res) => {
+  try {
+    res.json({ result: auth.team(res.locals.identity, String(req.params.action), req.body) });
+  } catch (e) {
+    res.status(e instanceof AccessError ? e.status : 400).json({ error: publicMessage(e) });
+  }
+});
+app.get('/api/metrics', (_req, res) => {
+  if (res.locals.identity?.role !== 'owner') {
+    res.status(403).json({ error: 'Owner role required' });
+    return;
+  }
+  res.json(operations.status());
+});
+app.get('/api/schema', (_req, res) =>
+  res.json(
+    Object.fromEntries(
+      Object.entries(commandSchemas).map(([name, schema]) => [
+        name,
+        z.toJSONSchema(schema, { io: 'input' }),
+      ]),
+    ),
+  ),
+);
+app.get('/api/files/:messageId/:index', (req, res) => {
+  try {
+    const actor = res.locals.identity as Identity;
+    const m = auth.snapshot(actor).messages.find((m) => m.id === req.params.messageId);
+    const f = m?.attachments?.[Number(req.params.index)];
+    if (!f || m?.deletedAt) throw new Error();
+    const match = /^data:[^;]*;base64,(.*)$/.exec(f.content);
+    if (!match) throw new Error();
+    res.type('application/octet-stream').attachment(f.name).send(Buffer.from(match[1], 'base64'));
+  } catch {
+    res.status(404).json({ error: 'File unavailable' });
+  }
+});
+app.get('/api/health', (_req, res) => res.json({ ok: true }));
+app.get('/api/mcp/oauth/callback', async (req, res) => {
+  try {
+    if (res.locals.identity?.role !== 'owner') throw new AccessError('Owner role required');
+    await core.execute('mcp.oauthfinish', { state: req.query.state, code: req.query.code });
+    res
+      .type('text/plain')
+      .send('MCP account connected. Return to the workspace and refresh accounts.');
+  } catch {
+    res
+      .status(400)
+      .type('text/plain')
+      .send('MCP sign-in failed or expired. Start again from the owner workspace.');
+  }
+});
+app.post('/api/command', async (req, res) => {
+  try {
+    const actor = res.locals.identity as Identity;
+    auth.authorize(actor, req.body?.command, req.body?.input || {});
+    if (req.body?.command === 'workspace.snapshot') {
+      res.json({ result: auth.snapshot(actor) });
+      return;
+    }
+    const out = await actors.run(actor, () =>
+      gateway.execute(
+        req.body?.command,
+        req.body?.input ?? {},
+        req.body?.requestId ? actor.id + '-' + req.body.requestId : undefined,
+      ),
+    );
+    auth.audit(res.locals.identity, req.body.command);
+    res.json({ result: out ?? null });
+  } catch (e: any) {
+    if (e instanceof AccessError)
+      auth.audit(
+        res.locals.identity,
+        String(req.body?.command || 'command').slice(0, 100),
+        '',
+        'denied',
+      );
+    res.status(e instanceof AccessError ? e.status : e.name === 'ZodError' ? 400 : 422).json({
+      error:
+        e.name === 'ZodError'
+          ? 'Invalid input. Check the highlighted values and try again.'
+          : publicMessage(e),
+    });
+  }
+});
+let streams = 0;
+app.get('/api/events', (req, res) => {
+  if (streams >= 8) {
+    res.status(429).json({ error: 'Too many event streams' });
+    return;
+  }
+  streams++;
+  core.events.setMaxListeners(12);
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    Connection: 'keep-alive',
+    'Cache-Control': 'no-cache',
+    'X-Accel-Buffering': 'no',
+  });
+  res.write('event: ready\ndata: {}\n\n');
+  // No protected payloads in SSE. Every event/heartbeat revalidates session and grants.
+  const changed = () => {
+    if (!auth.resolve(req)) {
+      res.end();
+      return;
+    }
+    res.write('event: change\ndata: {}\n\n');
+  };
+  core.events.on('change', changed);
+  const timer = setInterval(changed, 20000);
+  req.on('close', () => {
+    streams--;
+    clearInterval(timer);
+    core.events.off('change', changed);
+  });
+});
+app.use('/api', (_req, res) => {
+  res.status(404).json({ error: 'API route not found' });
+});
+if (process.argv.includes('--production')) {
+  app.use(express.static(resolve('dist')));
+  app.get('/{*path}', (_req, res) => res.sendFile(resolve('dist/index.html')));
+}
+app.use((err: any, _req: any, res: any, _next: any) => {
+  res
+    .status(err.status || 500)
+    .json({ error: err.status === 413 ? 'Request too large' : 'Request could not be processed' });
+});
+const server = app.listen(
+  Number(process.env.PORT ?? 3001),
+  process.env.AGENTDESK_BIND_HOST || '0.0.0.0',
+  () => console.log(JSON.stringify({ event: 'ready', port: (server.address() as any)?.port })),
+);
+let closing = false;
+const shutdown = async () => {
+  if (closing) return;
+  closing = true;
+  console.log(logRecord('shutdown'));
+  workflowTriggers.close();
+  workflows.close();
+  routines.close();
+  runtime.close();
+  depth.close();
+  operations.close();
+  messaging.close();
+  stopProcesses();
+  server.close();
+  server.closeAllConnections();
+  await browser.close();
+  await Promise.all([runtime.settle(), depth.settle()]);
+  core.store.close();
+  process.exit();
+};
+process.on('SIGTERM', () => void shutdown());
+process.on('SIGINT', () => void shutdown());

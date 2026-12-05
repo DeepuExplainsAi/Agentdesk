@@ -1,0 +1,33 @@
+name: Signed update channel manifest
+on:
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: 'Unsigned JSON fields: version (monotonic integer), platform, HTTPS url, sha256, size'
+        required: true
+permissions:
+  contents: read
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    environment: desktop-release
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      - name: Write reviewed manifest
+        env:
+          MANIFEST: ${{ inputs.manifest }}
+        run: node -e "require('fs').writeFileSync('update-input.json',process.env.MANIFEST)"
+      - run: node --import tsx scripts/sign-update.ts update-input.json update-signed.json
+        env:
+          AGENTDESK_UPDATE_SIGNING_KEY: ${{ secrets.AGENTDESK_UPDATE_SIGNING_KEY }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: signed-update-manifest
+          path: update-signed.json
+          if-no-files-found: error

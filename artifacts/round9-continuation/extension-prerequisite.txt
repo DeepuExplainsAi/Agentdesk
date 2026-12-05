@@ -1,0 +1,23 @@
+ADDITIONAL OPTIONAL COMMAND — launch prerequisite absent; not a passing extension test.
+Command: node --import tsx scripts/extension-smoke.ts
+Exit: 1
+
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+browserType.launchPersistentContext: Executable doesn't exist at /home/user/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome
+╔════════════════════════════════════════════════════════════╗
+║ Looks like Playwright was just installed or updated.       ║
+║ Please run the following command to download new browsers: ║
+║                                                            ║
+║     npx playwright install                                 ║
+║                                                            ║
+║ <3 Playwright Team                                         ║
+╚════════════════════════════════════════════════════════════╝
+    at <anonymous> (/home/user/Agentdesk/scripts/extension-smoke.ts:7:28) {
+  log: [],
+  name: 'Error'
+}
+
+Node.js v22.22.3
