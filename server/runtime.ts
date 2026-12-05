@@ -1,3 +1,4 @@
+import { previewPending } from './task-preview';
 import { assertSpawnAllowed } from './safe-mode';
 import { memoryContext, consumeSteering } from './model-context';
 import { PublicError, publicMessage } from './public-error';
@@ -19,6 +20,7 @@ export class Runtime {
   steerRunning?: (deliveryId: string, text: string) => Promise<boolean>;
   constructor(readonly core: Core) {
     core.onSteer = async (delivery) => {
+      if (previewPending(delivery)) return false;
       const running = this.active.get(delivery.conversationId);
       if (!running || running.agentId !== delivery.agentId) return false;
       core.delivery({ ...delivery, status: 'held' });
@@ -64,7 +66,7 @@ export class Runtime {
     if (this.closed) return;
     for (const d of this.core.snapshot().deliveries) {
       if (this.active.size >= this.maxActive) break;
-      if (d.status !== 'queued' || this.active.has(d.conversationId)) continue;
+      if (d.status !== 'queued' || previewPending(d) || this.active.has(d.conversationId)) continue;
       const agent = this.core.store.get<Agent>('agents', d.agentId);
       if (!agent) {
         this.core.delivery({ ...d, status: 'error', error: 'Agent was deleted' });

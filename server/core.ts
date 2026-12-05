@@ -1,3 +1,4 @@
+import { needsTaskPreview, taskPreview, previewPending } from './task-preview';
 import { mechanismRecorder } from './mechanism';
 import { assertSafeCommand } from './safe-mode';
 import { modelContent } from './model-context';
@@ -115,7 +116,9 @@ export class Core {
       const previous: Delivery = JSON.parse(seen.data as string);
       if (
         previous.agentId !== a.id ||
-        previous.conversationId !== conversationId ||
+        (previous.conversationId !== conversationId &&
+          this.store.get<any>('threads', previous.conversationId)?.rotationSource !==
+            conversationId) ||
         previous.text !== input.text ||
         JSON.stringify(this.getMessage(previous.id).attachments || []) !==
           JSON.stringify(input.attachments || []) ||
@@ -134,6 +137,9 @@ export class Core {
       clientMessageId: input.clientMessageId,
       text: input.text,
       status: 'queued',
+      ...(needsTaskPreview(a, input.text) && !input.sender && !input.routineId && !channel
+        ? { status: 'held' as const, preview: taskPreview(input.text) }
+        : {}),
       queueOrder: now,
       createdAt: now,
       routineId: input.routineId,
@@ -146,6 +152,8 @@ export class Core {
       sender: input.sender,
     };
     this.store.transaction(() => {
+      if (a.autoRotateContext && conversationId === a.id && !input.replyTo)
+        this.rotateContext(a, input.text);
       this.delivery(d);
       this.message({
         id: d.id,
@@ -162,6 +170,67 @@ export class Core {
     });
     this.onEnqueue?.(a.id, conversationId);
     return d;
+  }
+  /** Main-chat rotation is atomic with the next enqueue; original IDs stay readable in a thread. */
+  private rotateContext(agent: Agent, nextText: string) {
+    const snapshot = this.snapshot();
+    if (
+      snapshot.deliveries.some(
+        (d) => d.conversationId === agent.id && ['queued', 'held', 'running'].includes(d.status),
+      )
+    )
+      return;
+    if (this.store.all<any>('steering').some((note) => note.conversationId === agent.id)) return;
+    const history = snapshot.messages.filter((m) => m.conversationId === agent.id);
+    const tokens = history
+      .filter((m) => !m.deletedAt)
+      .reduce((n, m) => n + Math.ceil(m.text.length / 4), 0);
+    const budget = Math.max(512, (agent.contextWindow || 16000) - 2048);
+    if (history.length < 2 || tokens + Math.ceil(nextText.length / 4) < budget * 0.75) return;
+    const threads = snapshot.threads.filter((t) => t.agentId === agent.id && !t.archived);
+    if (threads.length >= 50)
+      throw new PublicError(
+        'Up to 50 open threads per agent; remove an unused thread before rotating context',
+      );
+    const thread = {
+      id: uid('thread'),
+      agentId: agent.id,
+      name:
+        'Context archive ' +
+        (snapshot.threads.filter((t) => t.rotationSource === agent.id).length + 1),
+      rotationSource: agent.id,
+      archived: false,
+      createdAt: Date.now(),
+    };
+    this.store.put('threads', thread);
+    for (const message of history) this.message({ ...message, conversationId: thread.id });
+    for (const delivery of snapshot.deliveries.filter((d) => d.conversationId === agent.id))
+      this.delivery({ ...delivery, conversationId: thread.id });
+    const sessionKey = agent.id + '-' + agent.id;
+    const session = this.store.get<any>('runnerSessions', sessionKey);
+    if (session) {
+      this.store.put('runnerSessions', {
+        ...session,
+        id: agent.id + '-' + thread.id,
+        conversationId: thread.id,
+      });
+      this.store.remove('runnerSessions', sessionKey);
+    }
+    for (const event of this.store
+      .all<any>('runnerEvents')
+      .filter((event) => event.conversationId === agent.id))
+      this.store.put('runnerEvents', { ...event, conversationId: thread.id });
+    const compactionKey = 'compact-' + agent.id;
+    const compaction = this.store.get<any>('compactions', compactionKey);
+    if (compaction) {
+      this.store.put('compactions', {
+        ...compaction,
+        id: 'compact-' + thread.id,
+        conversationId: thread.id,
+      });
+      this.store.remove('compactions', compactionKey);
+    }
+    this.trace('context.rotated', thread.id);
   }
   require<T>(collection: string, id: string): T {
     const value = this.store.get<T>(collection, id);
@@ -624,7 +693,11 @@ export class Core {
             .prepare('SELECT id FROM deliveries WHERE client_message_id=?')
             .get(input.clientMessageId);
           const delivery = this.enqueue(input);
-          if (!duplicate && this.require<Agent>('agents', delivery.agentId).busyMode === 'steer')
+          if (
+            !duplicate &&
+            !previewPending(delivery) &&
+            this.require<Agent>('agents', delivery.agentId).busyMode === 'steer'
+          )
             await this.onSteer?.(delivery);
           result = this.getDelivery(delivery.id);
         }
@@ -703,11 +776,33 @@ export class Core {
         const d = this.getDelivery(input.id);
         if (!['queued', 'held'].includes(d.status))
           throw new PublicError('Only queued messages can be edited');
+        const textChanged = input.text !== undefined && input.text !== d.text;
+        const preview =
+          textChanged &&
+          (d.preview || needsTaskPreview(this.require<Agent>('agents', d.agentId), input.text))
+            ? taskPreview(input.text)
+            : d.preview;
+        if (
+          input.approvePreview &&
+          (!preview || textChanged || input.approvePreview !== preview.revision)
+        )
+          throw new PublicError('Task preview changed; review the current task before approval');
+        if (preview && input.approvePreview) preview.status = 'approved';
         const updated = {
           ...d,
+          preview,
           text: input.text ?? d.text,
           queueOrder: input.queueOrder ?? d.queueOrder,
-          status: input.hold === undefined ? d.status : input.hold ? 'held' : 'queued',
+          status:
+            preview?.status === 'pending'
+              ? 'held'
+              : input.approvePreview
+                ? 'queued'
+                : input.hold === undefined
+                  ? d.status
+                  : input.hold
+                    ? 'held'
+                    : 'queued',
         };
         this.store.transaction(() => {
           this.delivery(updated);

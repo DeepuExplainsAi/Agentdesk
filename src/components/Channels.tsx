@@ -1,4 +1,4 @@
-import { t as tr } from '../i18n';
+import { t as tr, threadLabel } from '../i18n';
 import { createSignal, For, Show } from 'solid-js';
 import { act, snapshot, notify } from '../api';
 import { Modal, Field, Empty, IconButton, Badge } from './UI';
@@ -130,7 +130,8 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
   const [rename, setRename] = createSignal('');
   const threads = () =>
     snapshot()?.threads.filter(
-      (t) => t.archived === archived() && t.name.toLowerCase().includes(query().toLowerCase()),
+      (t) =>
+        t.archived === archived() && threadLabel(t).toLowerCase().includes(query().toLowerCase()),
     ) || [];
   return (
     <div class="page-content threads-page">
@@ -234,7 +235,7 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
                   <Icon name="branch" size="var(--size-19px)" />
                 </span>
                 <button class="record-title" onClick={() => props.onOpen(t.agentId, t.id)}>
-                  <strong>{t.name}</strong>
+                  <strong>{threadLabel(t)}</strong>
                   <small>
                     {snapshot()?.agents.find((a) => a.id === t.agentId)?.name} ·{' '}
                     {new Date(t.createdAt).toLocaleDateString()}
@@ -242,7 +243,7 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
                 </button>
                 <IconButton
                   icon="edit"
-                  label={tr('m9ce44b301f71', { v0: t.name })}
+                  label={tr('m9ce44b301f71', { v0: threadLabel(t) })}
                   onClick={() => setRename(t.id)}
                 />
                 <IconButton
@@ -252,7 +253,7 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
                 />
                 <IconButton
                   icon="trash"
-                  label={tr('m3468c78743f0', { v0: t.name })}
+                  label={tr('m3468c78743f0', { v0: threadLabel(t) })}
                   onClick={() => void act('thread.delete', { id: t.id })}
                 />
               </div>

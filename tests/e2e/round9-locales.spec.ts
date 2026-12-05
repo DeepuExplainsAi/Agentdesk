@@ -148,9 +148,9 @@ test('translated navigation and authored catalogs preserve machine settings in a
             .click();
           for (const message of [
             'Agent starts new chats',
-            'Coming soon · Automatic context rotation is unavailable.',
+            'At 75% of the history budget, keep the previous chat in a thread and start fresh. Active or queued work finishes first.',
             'Show the plan before long tasks',
-            'Coming soon · Autonomous planning is unavailable.',
+            'For direct tasks of 240 characters or more, review a host-generated checklist and approve before execution. Editing requires fresh approval.',
           ])
             await expect(
               page.locator('.side-panel').getByText(text(message), { exact: true }),
@@ -159,7 +159,7 @@ test('translated navigation and authored catalogs preserve machine settings in a
             page
               .locator('.side-panel')
               .getByRole('switch', { name: text('Agent starts new chats'), exact: true }),
-          ).toBeDisabled();
+          ).toBeEnabled();
           expect(
             (await auditPage(page)).findings,
             `${locale}:${size.width}:advanced panel`,

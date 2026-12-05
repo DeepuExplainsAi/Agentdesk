@@ -28,6 +28,8 @@ const agentFields = {
   unread: z.boolean().default(false),
   muted: z.boolean().default(false),
   reviewAfterTurns: z.boolean().default(false),
+  autoRotateContext: z.boolean().default(false),
+  previewTasks: z.boolean().default(false),
   contextWindow: z.number().int().min(1024).max(1000000).default(16000),
   busyMode: z.enum(['queue', 'steer']).default('queue'),
   folder: z.string().max(80).default(''),
@@ -397,6 +399,10 @@ export const commandSchemas = {
   'message.delete': z.object({ id }),
   'queue.update': z.object({
     id,
+    approvePreview: z
+      .string()
+      .regex(/^[a-f0-9]{64}$/)
+      .optional(),
     text: text.optional(),
     hold: z.boolean().optional(),
     queueOrder: z.number().finite().optional(),

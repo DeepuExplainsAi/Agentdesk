@@ -7,4 +7,4 @@ Priority: visual/interaction parity before new product scope. All 36 contact she
 3. Replace invented welcome/create flow with reference-aligned build-team and inline creation; agent settings in right panel. Keep original avatars/logo/name.
 4. Replace floating preferences modal with full-height user/local settings navigation; skills become compact list dialog and Library starts in files.
 5. Add deterministic Playwright parity captures and a candid per-screen ledger; no pixel-perfect assertion from approximate assessment.
-6. Only after the visual pass, configure server-side OpenRouter from a private ignored .env; no credential in SQLite, client state, logs or tracked files. Missing key preserves demo. External runtime/payment/native/team services remain explicitly Coming soon.
+6. Only after the visual pass, configure server-side OpenRouter from a private ignored .env; no credential in SQLite, client state, logs or tracked files. Missing key preserves demo. External runtime/payment/native/team services remain explicitly unavailable.

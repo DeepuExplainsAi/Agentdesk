@@ -183,7 +183,7 @@ export default function Team() {
                   icon: 'monitor',
                   name: 'Another computer',
                   description:
-                    'A secure connection to the machine where your agents run. WebRTC relay and host pairing are coming soon.',
+                    'Remote machine control requires an independently configured relay and host pairing. This preview does not create either.',
                 },
                 {
                   icon: 'globe',
@@ -195,7 +195,7 @@ export default function Team() {
                   icon: 'market',
                   name: 'A little help in your browser',
                   description:
-                    'Load the original companion from extension/ and pair once from General settings. Managed automatic installation is coming soon; this preview cannot detect whether your browser has it installed.',
+                    'Load the companion from extension/ and pair from General settings. Installation is manual; this preview cannot detect installed extensions.',
                 },
                 {
                   icon: 'pointer',
@@ -214,7 +214,7 @@ export default function Team() {
                 <h3>{label(c.name)}</h3>
                 <p>{label(c.description)}</p>
                 <button class="subtle small" disabled title={label(c.description)}>
-                  {tr('m4f7d64017689')}
+                  {tr('mca1844969742')}
                   <Icon name="arrow" size="var(--size-12px)" />
                 </button>
               </div>

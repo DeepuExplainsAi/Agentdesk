@@ -1,5 +1,5 @@
 import { label as displayLabel } from '../i18n';
-import { t as tr } from '../i18n';
+import { t as tr, threadLabel } from '../i18n';
 import { VoiceLoop } from './WebVoice';
 import { AgentDepth, ActivityCards } from './Depth';
 import { identity } from '../api';
@@ -484,7 +484,7 @@ export default function Conversation(props: {
               onClick={() => props.onPanel('thread:' + t.id)}
             >
               <Icon name="branch" size="var(--size-12px)" />
-              {t.name}
+              {threadLabel(t)}
             </button>
           )}
         </For>
@@ -920,6 +920,34 @@ export default function Conversation(props: {
               </For>
             </Show>
           </section>
+        </Show>
+        <Show when={queue().some((d) => d.preview?.status === 'pending')}>
+          <div class="task-previews">
+            <For each={queue().filter((d) => d.preview?.status === 'pending')}>
+              {(d) => (
+                <section class="task-preview" aria-label={tr('r9PreviewTitle')}>
+                  <h3>{tr('r9PreviewTitle')}</h3>
+                  <p>{tr('r9PreviewDisclosure')}</p>
+                  <blockquote>{d.preview!.task}</blockquote>
+                  <ul>
+                    <li>{tr('r9PreviewContext')}</li>
+                    <li>{tr('r9PreviewGrants')}</li>
+                    <li>{tr('r9PreviewReview')}</li>
+                  </ul>
+                  <button
+                    onClick={() =>
+                      void act('queue.update', { id: d.id, approvePreview: d.preview!.revision })
+                    }
+                  >
+                    {tr('r9PreviewApprove')}
+                  </button>
+                  <button onClick={() => void act('queue.delete', { id: d.id })}>
+                    {tr('r9PreviewCancel')}
+                  </button>
+                </section>
+              )}
+            </For>
+          </div>
         </Show>
         <Show when={queue().length}>
           <div class="queue-list">

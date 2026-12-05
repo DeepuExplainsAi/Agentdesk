@@ -37,3 +37,9 @@ export function label(english: string) {
   if (!key) throw new Error('Unregistered display label: ' + english);
   return t(key);
 }
+
+/** Only generated rotation names are localized; user-authored thread names are unchanged. */
+export function threadLabel(thread: { name: string; rotationSource?: string }) {
+  const generated = thread.rotationSource && /^Context archive (\d+)$/.exec(thread.name);
+  return generated ? t('r9ContextArchive', { number: generated[1] }) : thread.name;
+}

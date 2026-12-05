@@ -3732,3 +3732,33 @@ html {
 .list-toolbar .segment > button {
   flex-shrink: 0;
 }
+
+/* Continuation surfaces use the same token-only geometry and colors. */
+.task-previews {
+  max-height: var(--size-300px);
+  overflow: auto;
+}
+.task-preview {
+  flex-shrink: 0;
+  padding: var(--size-12px);
+  margin: var(--size-8px);
+  border: var(--local-design-533);
+  border-radius: var(--size-14px);
+  background: var(--surface-raised);
+  overflow-wrap: anywhere;
+}
+.task-preview blockquote {
+  margin: var(--size-8px) var(--size-zero);
+  white-space: pre-wrap;
+}
+.task-preview button {
+  margin: var(--size-4px);
+}
+.onboarding .language-wheel .language-choice > svg {
+  position: static;
+}
+.onboarding .language-wheel .language-choice {
+  height: auto;
+  min-height: var(--size-44px);
+  flex-wrap: wrap;
+}

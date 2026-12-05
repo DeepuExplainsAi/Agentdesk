@@ -216,7 +216,7 @@ export default function Settings(props: {
               fallback={
                 <>
                   <div class="settings-boundary">
-                    <Badge>{tr('m4f7d64017689')}</Badge>
+                    <Badge>{tr('mca1844969742')}</Badge>
                     <p>
                       {label(tab())}
                       {tr('m71c8c13a635e')}

@@ -121,7 +121,7 @@ const layouts: Record<string, { heading: string; rows: Row[] }[]> = {
         {
           name: 'What’s new in AgentDesk',
           hint: 'See changes in this version.',
-          action: 'Coming soon',
+          action: 'Unavailable',
         },
         {
           name: 'Update track',
@@ -153,7 +153,7 @@ const layouts: Record<string, { heading: string; rows: Row[] }[]> = {
       rows: [
         {
           name: 'Mobile Connect',
-          hint: 'Coming soon · Secure device pairing and native mobile clients are unavailable.',
+          hint: 'Native mobile pairing is not configured. Use the browser companion and its explicit device grants.',
           action: 'Connect',
         },
       ],
