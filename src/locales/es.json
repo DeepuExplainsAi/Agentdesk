@@ -1995,5 +1995,6 @@
   "r11Task-unknown": "Estado desconocido",
   "r11NoCost": "Sin coste informado",
   "r11CostCoverage": "{known} de {total} tareas informan del coste. Totales y porcentajes usan solo esos informes.",
-  "r11NotificationTest": "Las notificaciones funcionan."
+  "r11NotificationTest": "Las notificaciones funcionan.",
+  "r11Share": "Porcentaje"
 }

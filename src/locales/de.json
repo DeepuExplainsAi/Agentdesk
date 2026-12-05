@@ -1995,5 +1995,6 @@
   "r11Task-unknown": "Unbekannter Status",
   "r11NoCost": "Keine Kosten gemeldet",
   "r11CostCoverage": "{known} von {total} Aufgaben melden Kosten. Summen und Anteile verwenden nur diese Angaben.",
-  "r11NotificationTest": "Benachrichtigungen funktionieren."
+  "r11NotificationTest": "Benachrichtigungen funktionieren.",
+  "r11Share": "Anteil"
 }

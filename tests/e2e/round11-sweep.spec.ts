@@ -190,6 +190,11 @@ test('local mail rules and tags persist across actual mailbox sync, filter the p
       await expect(page.getByLabel('Manual tags, comma separated', { exact: true })).toHaveValue(
         /Keep/,
       );
+      expect(
+        await page
+          .locator('.mail-workspace')
+          .evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length),
+      ).toBe(size.width > 760 ? 3 : 1);
       expect((await auditPage(page)).findings, String(size.width)).toEqual([]);
       expect(
         (await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze()).violations,
@@ -313,6 +318,7 @@ test('reported usage shares are percentages of known cost, not completed counts,
       .open({ page, base: host.base, ...data });
     for (const size of sizes) {
       await page.setViewportSize(size);
+      await expect(page.locator('.usage-breakdown > div').first()).toContainText('Share');
       await expect(
         page.locator('.usage-breakdown > div').filter({ hasText: 'Reported quarter' }),
       ).toContainText('25%');

@@ -196,7 +196,7 @@ export function MailPage() {
     return r;
   };
   return (
-    <div class="page-content depth-page">
+    <div class="page-content depth-page" data-mail="true">
       <h1>{tr('m969ccbd3cf63')}</h1>
       <p>{tr('m01573b1b5aae')}</p>
       <button onClick={() => setConfigure(true)}>{tr('m77963278016b')}</button>
@@ -214,7 +214,7 @@ export function MailPage() {
       >
         {tr('m6589a9896f9c')}
       </button>
-      <section aria-label={tr('r11MailRules')}>
+      <section class="mail-rules" aria-label={tr('r11MailRules')}>
         <h2>{tr('r11MailRules')}</h2>
         <p>{tr('r11MailRulesHelp')}</p>
         <form
@@ -269,97 +269,105 @@ export function MailPage() {
           <input value={tagFilter()} onInput={(e) => setTagFilter(e.currentTarget.value)} />
         </Field>
       </section>
-      <nav class="library-nav">
-        <For each={data()?.mailFolders}>
-          {(f) => (
-            <button aria-pressed={folder() === f.name} onClick={() => setFolder(f.name)}>
-              {f.name}
-            </button>
-          )}
-        </For>
-      </nav>
-      <For
-        each={data()?.mailMessages?.filter(
-          (m: any) => m.folder === folder() && (!tagFilter() || m.tags?.includes(tagFilter())),
-        )}
-      >
-        {(m) => (
-          <button
-            class="provider-list-row"
-            aria-pressed={selected()?.id === m.id}
-            onClick={() => {
-              setSelected(m);
-              setTags((m.tags || []).join(', '));
-            }}
+      <div class="mail-workspace">
+        <nav class="library-nav mail-folders">
+          <For each={data()?.mailFolders}>
+            {(f) => (
+              <button aria-pressed={folder() === f.name} onClick={() => setFolder(f.name)}>
+                {f.name}
+              </button>
+            )}
+          </For>
+        </nav>
+        <div class="mail-message-list">
+          <For
+            each={data()?.mailMessages?.filter(
+              (m: any) => m.folder === folder() && (!tagFilter() || m.tags?.includes(tagFilter())),
+            )}
           >
-            <span>
-              <strong>{m.subject}</strong>
-              <small>{m.from}</small>
-              <small>{(m.tags || []).join(', ')}</small>
-            </span>
-          </button>
-        )}
-      </For>
-      <h3>{tr('mf592e6a4db3c')}</h3>
-      <For each={data()?.mailDrafts?.filter((d: any) => !d.sentAt)}>
-        {(d) => (
-          <button
-            onClick={() => {
-              setDraft(d.id);
-              setTo(d.to);
-              setSubject(d.subject);
-              setBody(d.text);
-              setCompose(true);
-            }}
-          >
-            {d.subject || tr('mde75377521da')}
-          </button>
-        )}
-      </For>
-      <Show when={selected()}>
-        <article>
-          <h2>{selected().subject}</h2>
-          <pre class="mail-plain">{selected().raw}</pre>
-          <Field label={tr('r11MailTags')}>
-            <input value={tags()} onInput={(e) => setTags(e.currentTarget.value)} />
-          </Field>
-          <button
-            onClick={async () => {
-              const row = await run('mail.tags', {
-                id: selected().id,
-                tags: tags()
-                  .split(',')
-                  .map((t) => t.trim())
-                  .filter(Boolean),
-              });
-              if (row) setSelected(row);
-            }}
-          >
-            {tr('r11SaveTags')}
-          </button>
-          <Field label={tr('m5a8718be2e5e')}>
-            <select value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
-              <option value="">{tr('mf7c0bf69c3cf')}</option>
-              <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
-            </select>
-          </Field>
-          <button
-            disabled={!agent()}
-            onClick={async () => {
-              const r = await run('mail.suggest', { id: selected().id, agentId: agent() });
-              if (r) {
-                setDraft(undefined);
-                setTo(selected().from.replace(/^.*<([^>]+)>.*$/, '$1'));
-                setSubject('Re: ' + selected().subject);
-                setBody(r.text);
-                setCompose(true);
-              }
-            }}
-          >
-            {tr('me62e95baf7f6')}
-          </button>
-        </article>
-      </Show>
+            {(m) => (
+              <button
+                class="provider-list-row"
+                aria-pressed={selected()?.id === m.id}
+                onClick={() => {
+                  setSelected(m);
+                  setTags((m.tags || []).join(', '));
+                }}
+              >
+                <span>
+                  <strong>{m.subject}</strong>
+                  <small>{m.from}</small>
+                  <small>{(m.tags || []).join(', ')}</small>
+                </span>
+              </button>
+            )}
+          </For>
+          <h3>{tr('mf592e6a4db3c')}</h3>
+          <For each={data()?.mailDrafts?.filter((d: any) => !d.sentAt)}>
+            {(d) => (
+              <button
+                onClick={() => {
+                  setDraft(d.id);
+                  setTo(d.to);
+                  setSubject(d.subject);
+                  setBody(d.text);
+                  setCompose(true);
+                }}
+              >
+                {d.subject || tr('mde75377521da')}
+              </button>
+            )}
+          </For>
+        </div>
+        <div class="mail-reader-pane">
+          <Show when={selected()}>
+            <article>
+              <h2>{selected().subject}</h2>
+              <pre class="mail-plain">{selected().raw}</pre>
+              <Field label={tr('r11MailTags')}>
+                <input value={tags()} onInput={(e) => setTags(e.currentTarget.value)} />
+              </Field>
+              <button
+                onClick={async () => {
+                  const row = await run('mail.tags', {
+                    id: selected().id,
+                    tags: tags()
+                      .split(',')
+                      .map((t) => t.trim())
+                      .filter(Boolean),
+                  });
+                  if (row) setSelected(row);
+                }}
+              >
+                {tr('r11SaveTags')}
+              </button>
+              <Field label={tr('m5a8718be2e5e')}>
+                <select value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
+                  <option value="">{tr('mf7c0bf69c3cf')}</option>
+                  <For each={snapshot()?.agents}>
+                    {(a) => <option value={a.id}>{a.name}</option>}
+                  </For>
+                </select>
+              </Field>
+              <button
+                disabled={!agent()}
+                onClick={async () => {
+                  const r = await run('mail.suggest', { id: selected().id, agentId: agent() });
+                  if (r) {
+                    setDraft(undefined);
+                    setTo(selected().from.replace(/^.*<([^>]+)>.*$/, '$1'));
+                    setSubject('Re: ' + selected().subject);
+                    setBody(r.text);
+                    setCompose(true);
+                  }
+                }}
+              >
+                {tr('me62e95baf7f6')}
+              </button>
+            </article>
+          </Show>
+        </div>
+      </div>
       <Show when={configure()}>
         <Modal title={tr('m77963278016b')} onClose={() => setConfigure(false)}>
           <form

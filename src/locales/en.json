@@ -1995,5 +1995,6 @@
   "r11Task-unknown": "Unknown status",
   "r11NoCost": "No cost estimate",
   "r11CostCoverage": "{known} of {total} tasks report cost. Totals and shares use only these reports.",
-  "r11NotificationTest": "Notifications are working."
+  "r11NotificationTest": "Notifications are working.",
+  "r11Share": "Share"
 }
