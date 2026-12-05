@@ -61,6 +61,11 @@ export function registerBrowserLogin(browser: BrowserService) {
         throw new PublicError('Login ownership or origin changed');
       await password.fill(value);
       core.trace('secret.host-filled', input.id);
+      if (
+        new URL(page.url()).origin !== origin ||
+        core.require<BrowserTab>('browserTabs', input.id).takeover
+      )
+        throw new PublicError('Login ownership or origin changed before submit');
       await submit.click({ timeout: 5000 });
       core.trace('secret.submitted-once', input.id);
     } finally {
