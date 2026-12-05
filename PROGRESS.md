@@ -1,3 +1,23 @@
+# Round 11 — local sweep, current acceptance
+
+Current runtime implementation commit `8a30d7c`, integrated with the remote documentation-only addition at `8b78edb`. No remote history rewrite. Work continues on the same working branch and PR1; no PR merge/release.
+
+| Checklist section                                             | Implementation / observed gate                                                                     | Remaining gate or boundary                                                                    |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Rail, agents, composer, channels                              | Existing persisted contracts inspected; fresh full unit suite passed                               | Full browser/crawl running; no rewrite of working mechanisms merely for churn                 |
+| Routines/workflows/server/transfer/vault/browser/terminal/CLI | Existing source and actual-child/context/HTTP fixtures pass in 198-test suite                      | Real releases/accounts/devices remain exact GAPS procedures                                   |
+| Palettes/notification overrides/sounds                        | New bounded files/settings/runtime paths; focused unit/browser fixtures                            | Full final-source three-width registry and native OS owner checks                             |
+| Mail tags/rules                                               | New owner-only deterministic rules/manual labels with raw digest; real mail wire fixtures          | Full final-source crawl/layout; external mail acceptance separate                             |
+| Usage costs                                                   | Corrected task-count-as-share bug; reported-cost percentages/coverage/localization; new fixture    | Full browser usage journey and three-size layout                                              |
+| Companion                                                     | New chat/task rendering/session credentials/retry/revoke; real HTTP backend fixtures               | Full hosted installed worker/panel smoke, no local installed-browser substitution             |
+| Desktop                                                       | Existing wrapper retained; added clamped window-state persistence and packaged keyring fail-closed | Desktop compilation passed; hosted packages and owner-PC/keyring/monitor checks separate      |
+| Build and units                                               | Web build and desktop build passed; 198 tests / 43 files passed                                    | Final focused recheck after test refinements; full browser/crawl/layout running serially      |
+| Documentation/hygiene                                         | 93-contract FEATURE-MATRIX, reference mismatch log and exact GAPS procedures reconciled            | Final counts/artifact/MECHANISM, preserved history/reference review, exact-head hosted checks |
+
+No parity percentages or real-account/native install claim. Current source changes supersede Round 9/10 retained-heavy-gate statements below. Earlier failures and interim counts are retained as history, not current conclusions.
+
+## Historical progress (superseded by current section above)
+
 # Round 10 — web build complete; owner-only checks listed
 
 ## Round 10 completion — hosted verification PASS

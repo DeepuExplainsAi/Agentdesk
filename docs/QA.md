@@ -1,3 +1,9 @@
+# Round 11 current scope
+
+Current runtime contracts, new palette/notification/mail/usage/companion/window-state work and external owner boundaries are in [FEATURE-MATRIX.md](FEATURE-MATRIX.md), root [PROGRESS.md](../PROGRESS.md) and [GAPS.md](../GAPS.md). Fresh Round11 gates supersede historical counts below; see [STATUS.md](STATUS.md) for the standalone handoff. Historical unavailable native/terminal/profile/voice/localization descriptions below are not current capability dispositions. Fixture behavior is not real-account or production certification.
+
+## Historical evidence and scope
+
 # Round 9 continuation — final-source local acceptance
 
 Runtime/test/build source **3dcc18670b1194ac6d47acb6aa3e0ab72e47bfd0**, including host-volume portability, passed a fresh complete serial run; no earlier-SHA browser substitution. Evidence index: `artifacts/round9-verification.json`; completed-stage logs: `artifacts/round9-continuation/`.
