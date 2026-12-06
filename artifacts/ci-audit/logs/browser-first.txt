@@ -1,0 +1,10 @@
+[WebServer] (node:15618) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+  ✓  1 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1440px (21.4s)
+  ✓  2 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1024px (13.1s)
+  ✓  3 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 390px (9.9s)
+
+  3 passed (46.3s)

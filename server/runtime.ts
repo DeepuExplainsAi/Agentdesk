@@ -268,6 +268,7 @@ export function demoStream(
       {
         stdio: ['pipe', 'pipe', 'pipe'],
         shell: false,
+        windowsHide: true,
         env: {
           ...childEnvironment(),
           ...(process.versions.electron ? { ELECTRON_RUN_AS_NODE: '1' } : {}),
@@ -293,7 +294,8 @@ export function demoStream(
       return;
     }
     child.on('error', (e) => finish(e));
-    child.on('exit', (code) =>
+    // exit can precede the final stdout data on Windows; close means pipes drained.
+    child.on('close', (code) =>
       finish(
         completed && code === 0
           ? undefined
@@ -314,6 +316,8 @@ export function demoStream(
         finish(e);
       }
     });
+    child.stdin.on('error', () => finish(new PublicError('Provider input closed')));
+    child.stdout.on('error', () => finish(new PublicError('Provider output closed')));
     child.stderr.resume();
     child.stdin.end(
       JSON.stringify({

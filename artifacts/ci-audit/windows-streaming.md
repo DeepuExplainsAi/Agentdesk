@@ -1,0 +1,9 @@
+# Windows JSON-lines stream completion
+
+The parent used the child `exit` event to decide whether the terminal `complete` JSON line had arrived. Node permits `exit` before stdout is drained. On that ordering the delivery is marked failed even if the successful child's final delta/complete lines are still queued in the pipe. The runtime integration test waits specifically for a completed persisted delivery and consequently reaches its unchanged ten-second deadline.
+
+The parent now waits for `close`, which follows stdio drain, handles input/output pipe errors, and hides the Windows console window. The demo child awaits each stdout write callback, including its terminal line, and exits naturally using exitCode instead of force-exiting while pipe writes can be pending. No pacing, test deadline or threshold was increased.
+
+The deterministic regression in tests/demo-stream-order.test.ts emits process exit before the final delta and completion line, verifies the promise stays pending until drain, and asserts the final output survives. It also covers incomplete protocol and EPIPE. The original real-child tests/runtime.test.ts is unchanged and passes locally; Windows acceptance is the exact-head hosted installer run, not Linux emulation.
+
+Initial local verification: full units, format, web/types build and desktop build pass. Three real rendered browser walkthroughs pass without retries at desktop, tablet and phone sizes: onboarding, demo child stream, persisted chat after reload, local customer forms/export/import/error draft preservation. Fresh captures are kept here; earlier evidence is preserved. Hosted logs could not be downloaded through the available network boundary; the GitHub job API confirms the prior Windows test step failure. The supplied failing test and event-order regression establish the repaired lifecycle error; final exact-head checks will be recorded separately.

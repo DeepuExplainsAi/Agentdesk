@@ -3,7 +3,12 @@ import { createInterface } from 'node:readline';
 // Bounded fixture pacing makes busy/queue UI checks reproducible without holding real providers.
 const requestedDelay = Number(process.env.AGENTDESK_DEMO_DELAY_MS || 45);
 const delay = Number.isFinite(requestedDelay) ? Math.max(10, Math.min(150, requestedDelay)) : 45;
-const out = (event) => process.stdout.write(JSON.stringify(event) + '\n');
+const out = (event) =>
+  new Promise((resolve, reject) => {
+    process.stdout.write(JSON.stringify(event) + '\n', (error) =>
+      error ? reject(error) : resolve(),
+    );
+  });
 const lines = createInterface({ input: process.stdin });
 lines.once('line', async (line) => {
   try {
@@ -26,13 +31,19 @@ lines.once('line', async (line) => {
       response = 'Offline demo · Concise mode\n' + response.slice(0, 900);
     const chunks = response.match(/.{1,22}(?:\s|$)|.{1,22}/gs) || [];
     for (const chunk of chunks) {
-      out({ type: 'delta', text: chunk });
+      await out({ type: 'delta', text: chunk });
       await new Promise((r) => setTimeout(r, delay));
     }
-    out({ type: 'complete' });
-    process.exit(0);
+    await out({ type: 'complete' });
+    lines.close();
+    process.exitCode = 0;
   } catch {
-    out({ type: 'error', message: 'Demo input was invalid' });
-    process.exit(1);
+    try {
+      await out({ type: 'error', message: 'Demo input was invalid' });
+    } catch {
+      /* Parent may have stopped the pipe. */
+    }
+    lines.close();
+    process.exitCode = 1;
   }
 });
