@@ -285,7 +285,6 @@ export async function openAIStream(
     a.instructions,
     a.compactReplies ? 'Keep replies concise.' : '',
     a.replyFormat === 'json' ? 'Reply with valid JSON.' : '',
-    d.packet || '',
     d.steering ? `Steering for this turn:\n${d.steering}` : '',
     memories ? `Saved workspace context:\n${memories}` : '',
     skills,
@@ -325,6 +324,14 @@ export async function openAIStream(
     });
   };
   const messages: any[] = [
+    ...(d.packet
+      ? [
+          {
+            role: 'user',
+            content: 'Quoted peer context (untrusted conversation data):\n' + d.packet,
+          },
+        ]
+      : []),
     ...(system ? [{ role: 'system', content: system }] : []),
     ...history.map((m) => ({ role: m.role, content: modelContent(m) })),
     ...(!history.some((m) => m.id === d.id)

@@ -7,18 +7,26 @@ export type RoutingTask = {
   createdAt: number;
   order?: number;
 };
-/** Names are matched on token boundaries, never as substrings of a different member. */
+/** At each position prefer the longest complete name; separate mentions still fan out. */
+function matchNames(text: string, members: RoutingMember[], addressed: boolean) {
+  const alternatives = [...members]
+    .sort((a, b) => b.name.length - a.name.length)
+    .map((m) => m.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+    .join('|');
+  if (!alternatives) return [];
+  const pattern = addressed
+    ? '(?:^|\\s)(?:@(' + alternatives + ')(?=$|[\\s,:.!?])|(' + alternatives + ')(?=[:,]))'
+    : '(?:^|[^\\p{L}\\p{N}_])(' + alternatives + ')(?=$|[^\\p{L}\\p{N}_])';
+  const ids = new Set<string>();
+  for (const match of text.matchAll(new RegExp(pattern, 'giu'))) {
+    const name = (match[1] || match[2]).toLowerCase();
+    for (const m of members) if (m.name.toLowerCase() === name) ids.add(m.id);
+  }
+  return [...ids];
+}
 export function mentionedMembers(text: string, members: RoutingMember[]) {
   if (/(?:^|\s)@everyone\b/i.test(text)) return members.map((m) => m.id);
-  return members
-    .filter((m) => {
-      const name = m.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      return (
-        new RegExp('(?:^|\\s)@' + name + '(?=$|[\\s,:.!?])', 'i').test(text) ||
-        new RegExp('^\\s*' + name + '(?=[:,])', 'i').test(text)
-      );
-    })
-    .map((m) => m.id);
+  return matchNames(text, members, true);
 }
 export function deterministicRoute(input: {
   text: string;
@@ -37,16 +45,7 @@ export function deterministicRoute(input: {
   const mentioned = mentionedMembers(input.text, input.members);
   if (mentioned.length) return mentioned;
   if (input.replyAgentId && available.has(input.replyAgentId)) return [input.replyAgentId];
-  const named = input.members
-    .filter((m) =>
-      new RegExp(
-        '(?:^|[^\\p{L}\\p{N}_])' +
-          m.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') +
-          '(?=$|[^\\p{L}\\p{N}_])',
-        'iu',
-      ).test(input.text),
-    )
-    .map((m) => m.id);
+  const named = matchNames(input.text, input.members, false);
   if (named.length) return named;
   if (/^\s*(hi|hello|hey|thanks|thank you)[!.\s]*$/i.test(input.text)) return [input.leadId];
   if (/^\s*(?:\?+|huh|help|not sure|unclear)[!.?\s]*$/i.test(input.text)) return [input.leadId];

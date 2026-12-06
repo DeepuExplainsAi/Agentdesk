@@ -2075,5 +2075,8 @@
   "r14Runtimefinishing": "جارٍ الإنهاء",
   "r14Runtimeactive": "نشط",
   "r14Runtimefailed": "فشل",
-  "r14DurationMs": "{count} مللي ثانية"
+  "r14DurationMs": "{count} مللي ثانية",
+  "r14StatusFailed": "تعذر تحديث الحالة. حاول مجددًا.",
+  "r14InstallUpdate": "تثبيت / تحديث",
+  "r14ThreadFailed": "تعذر تحديث المحادثة. اختر عضوًا وحاول مجددًا."
 }

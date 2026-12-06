@@ -13,13 +13,23 @@ export default function TeamDepth() {
   const [peer, setPeer] = createSignal(''),
     [text, setText] = createSignal(''),
     [error, setError] = createSignal('');
+  const [sending, setSending] = createSignal(false);
+  let pending: { peerId: string; text: string; clientId: string; revision: number } | undefined;
+  let revision = 0;
+  let lastState: any;
   const [state, { refetch }] = createResource(
     () => ({ peerId: peer() }),
-    (source) =>
-      command('team.state', { peerId: source.peerId || undefined }).then((value) => ({
-        ...value,
-        peerId: source.peerId,
-      })),
+    async (source) => {
+      try {
+        const value = await command('team.state', { peerId: source.peerId || undefined });
+        lastState = { ...value, peerId: source.peerId };
+        return lastState;
+      } catch {
+        setError(tr('r14ThreadFailed'));
+        if (source.peerId && source.peerId === peer()) setPeer('');
+        return lastState;
+      }
+    },
   );
   const refresh = () => {
     void Promise.resolve(refetch()).catch(() => {});
@@ -32,6 +42,7 @@ export default function TeamDepth() {
   createEffect(() => {
     const rows = state()?.messages;
     if (
+      identity()?.role !== 'read-only' &&
       peer() &&
       state()?.peerId === peer() &&
       rows?.length &&
@@ -61,14 +72,17 @@ export default function TeamDepth() {
         <select
           value={peer()}
           onChange={(e) => {
+            revision++;
             setPeer(e.currentTarget.value);
             setText('');
           }}
         >
-          <option value="">{tr('r14ChooseMember')}</option>
+          <option value="" selected={!peer()}>
+            {tr('r14ChooseMember')}
+          </option>
           <For each={state()?.members.filter((m: any) => m.id !== identity()?.id)}>
             {(m: any) => (
-              <option value={m.id}>
+              <option value={m.id} selected={peer() === m.id}>
                 {m.name} · {tr('r14Presence' + m.status)}
               </option>
             )}
@@ -106,17 +120,30 @@ export default function TeamDepth() {
         <form
           onSubmit={async (e) => {
             e.preventDefault();
+            if (sending()) return;
+            const submission =
+              pending &&
+              pending.peerId === peer() &&
+              pending.text === text() &&
+              pending.revision === revision
+                ? pending
+                : { peerId: peer(), text: text(), clientId: crypto.randomUUID(), revision };
+            pending = submission;
+            setSending(true);
             try {
               await command('team.send', {
-                peerId: peer(),
-                text: text(),
-                clientId: crypto.randomUUID(),
+                peerId: submission.peerId,
+                text: submission.text,
+                clientId: submission.clientId,
               });
-              setText('');
+              if (peer() === submission.peerId && revision === submission.revision) setText('');
+              if (pending === submission) pending = undefined;
               setError('');
               refresh();
             } catch {
               setError(tr('r14MessageFailed'));
+            } finally {
+              setSending(false);
             }
           }}
         >
@@ -127,6 +154,7 @@ export default function TeamDepth() {
               maxlength={12000}
               value={text()}
               onInput={(e) => {
+                revision++;
                 setText(e.currentTarget.value);
                 if (Date.now() - typingAt > 2000) {
                   typingAt = Date.now();
@@ -135,7 +163,7 @@ export default function TeamDepth() {
               }}
             />
           </label>
-          <button type="submit" disabled={identity()?.role === 'read-only'}>
+          <button type="submit" disabled={sending() || identity()?.role === 'read-only'}>
             {tr('r14Send')}
           </button>
         </form>

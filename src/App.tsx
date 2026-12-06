@@ -60,14 +60,9 @@ export default function App() {
   onMount(() => {
     const heartbeat = () => {
       setLimitNow(Date.now());
-      if (identity())
+      if (identity() && identity()?.role !== 'read-only' && document.visibilityState === 'visible')
         void command('team.heartbeat', {
-          status:
-            document.visibilityState === 'visible'
-              ? localStorage.getItem('agentdesk:presence') === 'busy'
-                ? 'busy'
-                : 'online'
-              : 'offline',
+          status: localStorage.getItem('agentdesk:presence') === 'busy' ? 'busy' : 'online',
         }).catch(() => {});
     };
     heartbeat();

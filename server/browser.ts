@@ -1,6 +1,6 @@
 import { rejectConsent, inspectChallenge, safeTabUrl } from './browser-depth';
 import type { Secrets } from './secrets';
-import { currentActor } from './request-context';
+import { agentAccessLevel, currentActor } from './request-context';
 import { assertSpawnAllowed } from './safe-mode';
 import { publicFetch } from './network-policy';
 import { PublicError } from './public-error';
@@ -96,12 +96,21 @@ export class BrowserService {
             'Profile saving disabled after a private popup; credentials remain memory-only',
           );
         if (!this.secrets) throw new PublicError('Secret storage unavailable');
-        this.secrets.set(key, JSON.stringify(await (await this.context(agentId)).storageState()));
+        const context = await this.context(agentId);
+        const state = JSON.stringify(await context.storageState());
+        if (
+          this.privateContexts.has(this.contextKey(agentId)) ||
+          context !== this.contexts.get(this.contextKey(agentId))
+        )
+          throw new PublicError('Profile capture invalidated by private popup or context change');
+        this.secrets.set(key, state);
       }
       if (action === 'delete') this.secrets?.remove(key);
       if (action === 'restore') {
-        await this.contexts.get(agentId)?.close();
-        this.contexts.delete(agentId);
+        const contextId = this.contextKey(agentId);
+        await this.contexts.get(contextId)?.close();
+        this.contexts.delete(contextId);
+        this.privateContexts.delete(contextId);
         for (const [id, page] of this.pages) {
           if (core.store.get<BrowserTab>('browserTabs', id)?.agentId === agentId) {
             await page.close().catch(() => {});
@@ -255,7 +264,9 @@ export class BrowserService {
         throw new PublicError('You control this page. Agent inspection is paused.');
       const personUsing = () =>
         !!core.store.get<BrowserTab>('browserTabs', id)?.takeover || this.humanUse.has(id);
-      const consent = await rejectConsent(page, personUsing);
+      const actor = currentActor();
+      const canAct = ['chat', 'manage'].includes(agentAccessLevel(actor, tab.agentId));
+      const consent = canAct ? await rejectConsent(page, personUsing) : 'inspection-only';
       const challenge = await inspectChallenge(page);
       const refs = await this.refs(page);
       if (core.require<BrowserTab>('browserTabs', id).takeover)
@@ -555,6 +566,12 @@ export class BrowserService {
         throw new PublicError('Agent is no longer available');
       }
       this.contexts.set(agentId, context);
+      context.on('close', () => {
+        if (this.contexts.get(agentId) === context) {
+          this.contexts.delete(agentId);
+          this.privateContexts.delete(agentId);
+        }
+      });
       return context;
     })().finally(() => this.pendingContexts.delete(agentId));
     this.pendingContexts.set(agentId, promise);
@@ -585,9 +602,16 @@ export class BrowserService {
         void popup.close();
         return;
       }
+      this.privateContexts.add(this.contextKey(agentId));
+      if (
+        this.core.store.all<BrowserTab>('browserTabs').filter((t) => t.agentId === agentId)
+          .length >= 10
+      ) {
+        void popup.close().catch(() => {});
+        return;
+      }
       const id = uid('tab');
       const opener = this.core.require<BrowserTab>('browserTabs', openerId);
-      this.privateContexts.add(this.contextKey(agentId));
       this.core.store.put('browserTabs', {
         id,
         agentId,

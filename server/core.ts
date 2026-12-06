@@ -1,3 +1,5 @@
+import { currentActor } from './request-context';
+import type { Identity } from './auth';
 import { memberPacket } from '../shared/channel-packet';
 import { deterministicRoute, resumeRoot } from '../shared/channel-routing';
 import { needsTaskPreview, taskPreview, previewPending } from './task-preview';
@@ -32,6 +34,7 @@ export const defaultSettings: Settings = {
 export class Core {
   readonly events = new EventEmitter();
   readonly handlers = new Map<string, (input: any) => unknown | Promise<unknown>>();
+  authorizeQueued?: (actor: Identity, command: string, input: any) => void;
   routeChannel?: (channel: any, text: string) => Promise<string[]>;
   onSteer?: (delivery: Delivery) => Promise<boolean>;
   onEnqueue: ((agentId: string, conversationId: string) => void) | undefined;
@@ -74,11 +77,14 @@ export class Core {
       );
     if (value.rootTaskId) {
       const task = this.store.get<any>('channelRoots', value.rootTaskId);
-      if (task)
+      if (task?.deliveryId === value.id)
         this.store.put('channelRoots', { ...task, status: value.status, deliveryId: value.id });
     }
     this.trace('delivery.persisted', value.id, value.status);
     return value;
+  }
+  hasDelivery(id: string) {
+    return !!this.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(id);
   }
   getDelivery(id: string): Delivery {
     const r = this.store.db.prepare('SELECT data FROM deliveries WHERE id=?').get(id);
@@ -169,6 +175,10 @@ export class Core {
     this.store.transaction(() => {
       if (a.autoRotateContext && conversationId === a.id && !input.replyTo)
         this.rotateContext(a, input.text);
+      if (d.rootTaskId) {
+        const root = this.store.get<any>('channelRoots', d.rootTaskId);
+        if (root) this.store.put('channelRoots', { ...root, deliveryId: d.id });
+      }
       this.delivery(d);
       this.message({
         id: d.id,
@@ -192,24 +202,35 @@ export class Core {
     if (!request?.sequence) return delivery;
     const roots = this.store.all<any>('channelRoots').filter((t) => t.requestId === request.id);
     const cursorId = delivery.conversationId + '-' + delivery.agentId;
-    const replies = this.snapshot()
-      .messages.filter(
-        (m) =>
-          m.conversationId === delivery.conversationId &&
-          m.role === 'assistant' &&
-          m.status === 'complete' &&
-          m.deliveryId,
+    const seen = this.store.get<any>('channelCursors', cursorId);
+    const replies = this.store.db
+      .prepare(
+        `
+      SELECT m.data AS message, r.data AS request FROM messages m
+      LEFT JOIN deliveries d ON d.id=json_extract(m.data,'$.deliveryId')
+      LEFT JOIN documents r ON r.collection='channelRequests'
+        AND r.id=json_extract(d.data,'$.channelRequestId')
+      WHERE m.conversation_id=? AND json_extract(m.data,'$.role')='assistant'
+        AND json_extract(m.data,'$.status')='complete'
+        AND json_extract(m.data,'$.deletedAt') IS NULL
+        AND coalesce(json_extract(m.data,'$.agentId'),'')<>?
+        AND coalesce(json_extract(r.data,'$.sequence'),0)<?
+        AND m.id NOT IN (SELECT value FROM json_each(?))
+      ORDER BY m.created_at,m.id
+    `,
       )
-      .map((m) => {
-        const row = this.store.db
-          .prepare('SELECT data FROM deliveries WHERE id=?')
-          .get(m.deliveryId!);
-        const d = row ? JSON.parse(row.data as string) : undefined;
+      .all(
+        delivery.conversationId,
+        delivery.agentId,
+        request.sequence,
+        JSON.stringify(seen?.messageIds || []),
+      )
+      .map((row) => {
+        const m = JSON.parse(row.message as string);
         return {
           id: m.id,
           memberId: m.agentId || '',
-          sequence:
-            this.store.get<any>('channelRequests', d?.channelRequestId || '')?.sequence || 0,
+          sequence: row.request ? JSON.parse(row.request as string).sequence : 0,
           text: m.text,
         };
       });
@@ -222,8 +243,13 @@ export class Core {
       requestSequence: request.sequence,
       cursor: this.store.get<any>('channelCursors', cursorId)?.sequence || 0,
       replies,
+      seenMessageIds: seen?.messageIds || [],
     });
-    this.store.put('channelCursors', { id: cursorId, sequence: packet.cursor });
+    this.store.put('channelCursors', {
+      id: cursorId,
+      sequence: packet.cursor,
+      messageIds: [...new Set([...(seen?.messageIds || []), ...packet.messageIds])],
+    });
     return {
       ...delivery,
       packetPrepared: true,
@@ -342,7 +368,13 @@ export class Core {
         : '';
     if (!cid || !this.store.get('channels', cid)) return this.dispatch(command, raw);
     const previous = this.channelSends.get(cid) || Promise.resolve();
-    const pending = previous.catch(() => {}).then(() => this.dispatch(command, raw));
+    const pending = previous
+      .catch(() => {})
+      .then(() => {
+        const actor = currentActor();
+        if (actor) this.authorizeQueued?.(actor, command, raw);
+        return this.dispatch(command, raw);
+      });
     this.channelSends.set(cid, pending);
     try {
       return await pending;
@@ -731,35 +763,73 @@ export class Core {
           if (prior) {
             if (prior.fingerprint !== fingerprint)
               throw new PublicError('Client message id already used for another message');
-            result = { ...this.getDelivery(prior.deliveries[0]), fanout: prior.deliveries };
+            const live = prior.deliveries.filter((id: string) =>
+              this.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(id),
+            );
+            result = {
+              ...(live.length ? this.getDelivery(live[0]) : {}),
+              fanout: live,
+              cancelled: live.length !== prior.deliveries.length,
+            };
             break;
           }
+          const legacy = this.store.db
+            .prepare('SELECT data FROM deliveries WHERE client_message_id=?')
+            .get(input.clientMessageId);
+          if (legacy) {
+            const previous = JSON.parse(legacy.data as string);
+            const delivery = this.enqueue({ ...input, routedAgentId: previous.agentId });
+            result = { ...delivery, fanout: [delivery.id] };
+            break;
+          }
+          const channelVersion = JSON.stringify(channel);
+          const recheck = () => {
+            if (JSON.stringify(this.store.get('channels', channel.id)) !== channelVersion)
+              throw new PublicError('Channel changed while routing; retry');
+            const actor = currentActor();
+            if (actor) this.authorizeQueued?.(actor, 'message.send', input);
+          };
+          recheck();
+          const assignmentCount = () =>
+            this.snapshot().deliveries.filter(
+              (d) =>
+                d.conversationId === channel.id && ['queued', 'held', 'running'].includes(d.status),
+            ).length;
           const members = channel.agentIds.map((id: string) => this.require<Agent>('agents', id));
           const roots = this.store
             .all<any>('channelRoots')
             .filter((t) => t.channelId === channel.id);
-          if (/^\s*(continue|resume)[.!\s]*$/i.test(input.text)) {
+          if (
+            !input.recipientId &&
+            !input.replyTo &&
+            /^\s*(continue|resume)[.!\s]*$/i.test(input.text)
+          ) {
             const root = resumeRoot(roots);
             if (root) {
-              this.store.put('channelTasks', {
-                id: channel.id,
-                ownerId: root.agentId,
-                status: 'running',
-              });
-              const previous = this.getDelivery((root as any).deliveryId);
-              const resumed = this.enqueue({
-                ...input,
-                routedAgentId: root.agentId,
-                rootTaskId: root.id,
-                channelRequestId: root.requestId,
-                packet: previous.packet,
-                packetPrepared: previous.packetPrepared,
-                contextMessageIds: previous.contextMessageIds,
-              });
-              this.store.put('channelRequests', {
-                id: requestId,
-                fingerprint,
-                deliveries: [resumed.id],
+              if (assignmentCount() >= 20)
+                throw new PublicError('Channel assignment cap reached; wait or stop current tasks');
+              const resumed = this.store.transaction(() => {
+                this.store.put('channelTasks', {
+                  id: channel.id,
+                  ownerId: root.agentId,
+                  status: 'running',
+                });
+                const previous = this.getDelivery((root as any).deliveryId);
+                const delivery = this.enqueue({
+                  ...input,
+                  routedAgentId: root.agentId,
+                  rootTaskId: root.id,
+                  channelRequestId: root.requestId,
+                  packet: previous.packet,
+                  packetPrepared: previous.packetPrepared,
+                  contextMessageIds: previous.contextMessageIds,
+                });
+                this.store.put('channelRequests', {
+                  id: requestId,
+                  fingerprint,
+                  deliveries: [delivery.id],
+                });
+                return delivery;
               });
               result = { ...resumed, fanout: [resumed.id] };
               break;
@@ -783,6 +853,7 @@ export class Core {
             this.trace('channel.lead-routing-call', channel.id);
             targets = (await this.routeChannel?.(channel, input.text)) || [channel.leadId];
           } else this.trace('channel.deterministic-route', channel.id);
+          recheck();
           targets = [...new Set(targets)];
           if (!targets.length) targets = [channel.leadId];
           if (targets.length > 20 || targets.some((id) => !channel.agentIds.includes(id)))
@@ -980,6 +1051,14 @@ export class Core {
         if (!['queued', 'held'].includes(d.status))
           throw new PublicError('Only queued messages can be removed');
         this.store.transaction(() => {
+          if (d.rootTaskId) {
+            const root = this.store.get<any>('channelRoots', d.rootTaskId);
+            if (root?.deliveryId === d.id)
+              this.store.put('channelRoots', { ...root, status: 'cancelled' });
+          }
+          this.store.db
+            .prepare("DELETE FROM messages WHERE json_extract(data, '$.deliveryId')=?")
+            .run(d.id);
           this.store.db.prepare('DELETE FROM deliveries WHERE id=?').run(d.id);
           this.store.db.prepare('DELETE FROM messages WHERE id=?').run(d.id);
         });

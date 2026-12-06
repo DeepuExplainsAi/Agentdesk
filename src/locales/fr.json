@@ -2075,5 +2075,8 @@
   "r14Runtimefinishing": "Finalisation",
   "r14Runtimeactive": "Actif",
   "r14Runtimefailed": "Échec",
-  "r14DurationMs": "{count} ms"
+  "r14DurationMs": "{count} ms",
+  "r14StatusFailed": "Impossible d’actualiser l’état. Réessayez.",
+  "r14InstallUpdate": "Installer / mettre à jour",
+  "r14ThreadFailed": "Impossible d’actualiser la discussion. Choisissez un membre et réessayez."
 }

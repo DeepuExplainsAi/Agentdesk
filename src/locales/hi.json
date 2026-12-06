@@ -2075,5 +2075,8 @@
   "r14Runtimefinishing": "पूरा हो रहा है",
   "r14Runtimeactive": "सक्रिय",
   "r14Runtimefailed": "विफल",
-  "r14DurationMs": "{count} मिलीसेकंड"
+  "r14DurationMs": "{count} मिलीसेकंड",
+  "r14StatusFailed": "स्थिति रीफ़्रेश नहीं हो सकी। फिर कोशिश करें।",
+  "r14InstallUpdate": "इंस्टॉल / अपडेट करें",
+  "r14ThreadFailed": "थ्रेड रीफ़्रेश नहीं हो सका। सदस्य चुनकर फिर कोशिश करें।"
 }

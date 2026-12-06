@@ -50,6 +50,7 @@ export class Runtime {
         core.delivery({
           ...d,
           status: 'stopped',
+          quietPending: false,
           error: 'Interrupted by server restart',
           workSteps: d.workSteps?.map((s) =>
             s.outcome === 'running'
@@ -164,6 +165,7 @@ export class Runtime {
           delta,
           signal,
           {
+            peerReplies: d.packet,
             memories: [
               c.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
               a.instructions,
@@ -252,7 +254,11 @@ export function demoStream(
   prompt: string,
   delta: (text: string) => void,
   signal: AbortSignal,
-  context?: { memories: string[]; skills: { name: string; content: string }[] },
+  context?: {
+    peerReplies?: string;
+    memories: string[];
+    skills: { name: string; content: string }[];
+  },
 ): Promise<void> {
   assertSpawnAllowed();
   return new Promise((resolve, reject) => {

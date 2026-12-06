@@ -1,5 +1,9 @@
 import type { Delivery, WorkStep } from '../shared/types';
-type TurnStore = { getDelivery(id: string): Delivery; delivery(value: Delivery): unknown };
+type TurnStore = {
+  hasDelivery?(id: string): boolean;
+  getDelivery(id: string): Delivery;
+  delivery(value: Delivery): unknown;
+};
 /** Record structure only, never arguments, token values, page text or tool output. */
 export function inputShape(value: unknown, depth = 0): unknown {
   if (depth > 3) return 'nested';
@@ -40,9 +44,10 @@ export function beginWorkStep(core: TurnStore, deliveryId: string, tool: string,
   };
   core.delivery({ ...delivery, workSteps: [...rows, row] });
   let ended = false;
-  return (outcome: 'done' | 'error' = 'done') => {
+  return (outcome: 'done' | 'error' | 'unknown' = 'done') => {
     if (ended) return;
     ended = true;
+    if (core.hasDelivery && !core.hasDelivery(deliveryId)) return;
     const current = core.getDelivery(deliveryId);
     core.delivery({
       ...current,

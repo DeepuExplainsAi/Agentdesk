@@ -45,6 +45,7 @@ export const depthSchemas = {
   }),
   'provider.discover': z.object({}),
   'depth.list': z.object({}),
+  'runner.status': z.object({}),
   'agent.question': z.object({ agentId: id, text }),
   'agent.propose': z.object({ agentId: id, description: text }),
   'agent.helper': z.object({ agentId: id, text }),

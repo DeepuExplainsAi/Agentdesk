@@ -79,7 +79,9 @@ export class Auth {
   constructor(
     readonly core: Core,
     readonly localToken: string,
-  ) {}
+  ) {
+    core.authorizeQueued = (actor, command, input) => this.authorize(actor, command, input);
+  }
   get store() {
     return this.core.store;
   }
@@ -481,7 +483,10 @@ export class Auth {
     if (
       ['team.state', 'team.heartbeat', 'team.send', 'team.typing', 'team.read'].includes(command)
     ) {
-      if (actor.role === 'read-only' && ['team.send', 'team.typing'].includes(command))
+      if (
+        actor.role === 'read-only' &&
+        ['team.send', 'team.typing', 'team.read', 'team.heartbeat'].includes(command)
+      )
         throw new AccessError('Read-only account');
       return;
     }

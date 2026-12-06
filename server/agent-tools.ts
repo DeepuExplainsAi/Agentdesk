@@ -229,18 +229,30 @@ export async function executeAgentTool(
   const parsed = Object.hasOwn(tools, name)
     ? tools[name as keyof typeof tools].schema.safeParse(raw)
     : undefined;
-  const finish = beginWorkStep(
-    core,
-    delivery.id,
-    Object.hasOwn(tools, name) ? name : 'unknown',
-    parsed?.success ? parsed.data : undefined,
-  );
+  let finish: (outcome: 'done' | 'error') => void = () => {};
+  try {
+    finish = beginWorkStep(
+      core,
+      delivery.id,
+      Object.hasOwn(tools, name) ? name : 'unknown',
+      parsed?.success ? parsed.data : undefined,
+    );
+  } catch {
+    /* Optional trace storage must not change tool semantics. */
+  }
+  const record = (outcome: 'done' | 'error') => {
+    try {
+      finish(outcome);
+    } catch {
+      /* Optional trace storage must not change tool semantics. */
+    }
+  };
   try {
     const result = await executeTool(core, agent, delivery, name, raw, callId);
-    finish('done');
+    record('done');
     return result;
   } catch (error) {
-    finish('error');
+    record('error');
     throw error;
   }
 }

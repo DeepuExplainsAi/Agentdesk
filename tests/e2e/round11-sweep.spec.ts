@@ -163,6 +163,7 @@ test('local mail rules and tags persist across actual mailbox sync, filter the p
     const page = await context.newPage();
     await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
     for (const size of sizes) {
+      await data.api('mail.tags', { id: fixtureMessageId, tags: [] });
       await data.api('mail.read', { id: fixtureMessageId, read: false });
       await page.setViewportSize(size);
       await page.goto(host.base);
@@ -212,7 +213,9 @@ test('local mail rules and tags persist across actual mailbox sync, filter the p
       await page.getByRole('button', { name: 'Save manual tags', exact: true }).click();
       await expect
         .poll(async () =>
-          (await data.api('depth.list')).mailLabels.some((row: any) => row.tags.includes('Keep')),
+          (await data.api('depth.list')).mailLabels.some(
+            (row: any) => row.id === fixtureMessageId && row.tags.includes('Keep'),
+          ),
         )
         .toBe(true);
       await data.api('mail.sync');

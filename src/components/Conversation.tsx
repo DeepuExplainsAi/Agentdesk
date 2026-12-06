@@ -139,7 +139,10 @@ export default function Conversation(props: {
       )?.filter(
         (m) =>
           m.conversationId === cid() &&
-          !hiddenQuietMessage(m, snapshot()?.deliveries || []) &&
+          (!hiddenQuietMessage(m, snapshot()?.deliveries || []) ||
+            (query() &&
+              !snapshot()?.deliveries.find((d) => d.id === (m.deliveryId || m.id))
+                ?.quietPending)) &&
           (!query() || m.text.toLowerCase().includes(query().toLowerCase())),
       ) || [],
   );
@@ -545,7 +548,10 @@ export default function Conversation(props: {
         }}
       >
         <Show
-          when={messages().length}
+          when={
+            messages().length ||
+            (!query() && snapshot()?.deliveries.some((d) => d.conversationId === cid() && d.quiet))
+          }
           fallback={
             <Empty
               icon={pinned() ? 'pin' : 'chat'}

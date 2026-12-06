@@ -18,8 +18,9 @@ lines.once('line', async (line) => {
       response = `I received your message:\n“${prompt.slice(0, 350)}”\n\nIn a connected workspace, I’d use your instructions and conversation history to help with this. For now, you’re using the **offline demo provider**.\n\nYou can explore the real workspace features:\n• Save a useful fact in Memories.\n• Create a side thread to explore an idea.\n• Add a routine for a recurring task.\n• Connect a model in Providers when you’re ready.\n\nNo external actions were performed.`;
     if (/context|memory|memories|skill/i.test(prompt)) {
       const memories = input.context?.memories || [];
+      const peerReplies = input.context?.peerReplies || 'None';
       const skills = input.context?.skills || [];
-      response = `Offline demo · Deterministic local context inspection, not a language model.\n\nMemories loaded:\n${memories.length ? memories.join('\n') : 'None'}\n\nSkills loaded:\n${skills.length ? skills.map((s) => s.name + ': ' + s.content).join('\n') : 'None'}\n\nNo external actions were performed.`;
+      response = `Offline demo · Deterministic local context inspection, not a language model.\n\nMemories loaded:\n${memories.length ? memories.join('\n') : 'None'}\n\nQuoted peer context:\n${peerReplies}\n\nSkills loaded:\n${skills.length ? skills.map((s) => s.name + ': ' + s.content).join('\n') : 'None'}\n\nNo external actions were performed.`;
     }
     if (input.model === 'demo-concise')
       response = 'Offline demo · Concise mode\n' + response.slice(0, 900);

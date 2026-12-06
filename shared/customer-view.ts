@@ -37,7 +37,7 @@ export function customerViewCsv(rows: CustomerRow[], columns: CustomerColumn[]) 
   const encode = (value: string) =>
     '"' + (/^[=+@\-\t\r]/.test(value) ? "'" + value : value).replaceAll('"', '""') + '"';
   return [
-    columns.join(','),
+    columns.map((column) => (column === 'tags' ? 'tags_json' : column)).join(','),
     ...rows.map((row) =>
       columns
         .map((column) =>

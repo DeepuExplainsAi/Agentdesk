@@ -1,3 +1,4 @@
+import { mkdirSync } from 'node:fs';
 import { test, expect, type BrowserContext } from '@playwright/test';
 import { auditServer } from '../../scripts/audit/server';
 import { fixtureLogin } from '../../scripts/audit/auth';
@@ -90,7 +91,14 @@ test('authenticated direct threads isolate three members and enforce read-only a
     expect(
       (await result(owner, ownerSession.csrf, 'team.state', { peerId: memberId })).typing,
     ).toEqual([memberId]);
+    for (const [name, input] of [
+      ['team.heartbeat', { status: 'online' }],
+      ['team.read', { peerId: ownerId, sequence: 1 }],
+    ] as const)
+      expect((await command(observer.c, observer.session.csrf, name, input)).status()).toBe(403);
     const page = await owner.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
     page.setDefaultTimeout(15000);
     await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
     await page.goto(host.base);
@@ -124,6 +132,84 @@ test('authenticated direct threads isolate three members and enforce read-only a
         }),
       ]),
     );
+    // Hold a committed response while another member's new draft is typed.
+    let releaseSend!: () => void;
+    const sendGate = new Promise<void>((resolve) => {
+      releaseSend = resolve;
+    });
+    let holdSend = true;
+    await page.route('**/api/command', async (route) => {
+      if (route.request().postDataJSON()?.command !== 'team.send' || !holdSend)
+        return route.continue();
+      holdSend = false;
+      const response = await route.fetch();
+      await sendGate;
+      await route.fulfill({ response });
+    });
+    await panel.locator('textarea').fill('Delayed response fixture');
+    await panel.getByRole('button', { name: 'Send', exact: true }).click();
+    await expect(panel.getByRole('button', { name: 'Send', exact: true })).toBeDisabled();
+    await panel.locator('select').nth(1).selectOption(observerId);
+    await expect(panel.locator('textarea')).toBeVisible();
+    await panel.locator('textarea').fill('New peer draft must survive');
+    releaseSend();
+    await expect(panel.getByRole('button', { name: 'Send', exact: true })).toBeEnabled();
+    await expect(panel.locator('textarea')).toHaveValue('New peer draft must survive');
+    await page.unroute('**/api/command');
+    await panel.locator('select').nth(1).selectOption(memberId);
+    await expect(panel.locator('.direct-thread')).toContainText('Delayed response fixture');
+    // Simulate a lost response after commit. The UI retry must reuse clientId.
+    let loseResponse = true;
+    const clientIds: string[] = [];
+    await page.route('**/api/command', async (route) => {
+      const body = route.request().postDataJSON();
+      if (body?.command !== 'team.send') return route.continue();
+      clientIds.push(body.input.clientId);
+      if (!loseResponse) return route.continue();
+      loseResponse = false;
+      await route.fetch();
+      await route.abort('failed');
+    });
+    await panel.locator('textarea').fill('Idempotent retry fixture');
+    await panel.getByRole('button', { name: 'Send', exact: true }).click();
+    await expect(panel.getByRole('alert')).toContainText('Message could not be sent');
+    await expect(panel.locator('textarea')).toHaveValue('Idempotent retry fixture');
+    await panel.getByRole('button', { name: 'Send', exact: true }).click();
+    await expect(panel.locator('textarea')).toHaveValue('');
+    expect(clientIds).toHaveLength(2);
+    expect(clientIds[0]).toBe(clientIds[1]);
+    const retries = (
+      await result(member.c, member.session.csrf, 'team.state', { peerId: ownerId })
+    ).messages.filter((m: any) => m.text === 'Idempotent retry fixture');
+    expect(retries).toHaveLength(1);
+    await page.unroute('**/api/command');
+    // A poll failure gives visible feedback, preserves roster and resets the failed selection.
+    let failPoll = true;
+    await page.route('**/api/command', async (route) => {
+      const body = route.request().postDataJSON();
+      if (body?.command !== 'team.state' || !body.input.peerId || !failPoll)
+        return route.continue();
+      failPoll = false;
+      await route.fulfill({
+        status: 503,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'Fixture unavailable' }),
+      });
+    });
+    await expect(panel.getByRole('alert')).toContainText('Thread could not be refreshed', {
+      timeout: 10000,
+    });
+    await expect(panel.locator('select').nth(1)).toHaveValue('');
+    await panel.locator('select').nth(1).selectOption(memberId);
+    await expect(panel.locator('.direct-thread')).toContainText('Idempotent retry fixture');
+    await expect(panel.locator('select').nth(1)).toHaveValue(memberId);
+    await page.unroute('**/api/command');
+    mkdirSync('artifacts/review-hardening/screenshots', { recursive: true });
+    await page.screenshot({
+      path: 'artifacts/review-hardening/screenshots/team-retry-recovery.png',
+      fullPage: true,
+    });
+    expect(errors).toEqual([]);
     await panel.locator('textarea').fill('Unsent draft');
     await panel.locator('select').nth(1).selectOption(observerId);
     await expect(panel.locator('textarea')).toHaveValue('');

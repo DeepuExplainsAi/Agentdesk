@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { Core } from '../server/core';
 import { Store } from '../server/db';
 import { BrowserService } from '../server/browser';
+import { actors } from '../server/request-context';
 import { RoutineDepth } from '../server/routine-depth';
 
 it('persists one root and visible lead assignment per selected member, serializes replay, and consumes follow-up replies by cursor', async () => {
@@ -119,6 +120,10 @@ it('fixture page rejects visible consent only outside human use, reports challen
     const consent =
       '<section role="dialog" aria-label="Cookie consent"><h2>Cookie preferences</h2><button onclick="document.body.dataset.accepted=\'yes\'">Accept all</button><button hidden onclick="document.body.dataset.hidden=\'yes\'">Reject all</button><button onclick="document.body.dataset.rejected=\'yes\'">Reject all</button></section>';
     await page.setContent(consent);
+    await actors.run({ role: 'read-only', agentIds: [agent.id], agentAccess: {} } as any, () =>
+      core.execute('browser.snapshot', { id: tab.id }),
+    );
+    expect(await page.locator('body').getAttribute('data-rejected')).toBeNull();
     await core.execute('browser.snapshot', { id: tab.id });
     expect(await page.locator('body').getAttribute('data-rejected')).toBe('yes');
     expect(await page.locator('body').getAttribute('data-accepted')).toBeNull();
@@ -150,6 +155,17 @@ it('fixture page rejects visible consent only outside human use, reports challen
     await expect(
       core.execute('browser.profile', { agentId: agent.id, action: 'save' }),
     ).rejects.toThrow('private popup');
+    await core.execute('browser.profile', { agentId: agent.id, action: 'restore' });
+    expect(browser.privateContexts.has(agent.id)).toBe(false);
+    const fresh = await browser.page(tab.id);
+    for (let i = 0; i < 9; i++) await core.execute('browser.open', { agentId: agent.id });
+    const extraPopup = fresh.waitForEvent('popup');
+    await fresh.evaluate(() => {
+      window.open('about:blank');
+    });
+    const excess = await extraPopup;
+    await expect.poll(() => excess.isClosed()).toBe(true);
+    expect(core.snapshot().browserTabs.filter((t) => t.agentId === agent.id)).toHaveLength(10);
   } finally {
     await browser.close();
     core.store.close();

@@ -26,7 +26,17 @@ function owner() {
   return identity()?.role === 'owner';
 }
 export function RunnerManager() {
-  const [rows, { refetch }] = createResource(() => command('depth.list'));
+  const [statusError, setStatusError] = createSignal(false);
+  let lastStatus: any;
+  const [rows, { refetch }] = createResource(async () => {
+    try {
+      lastStatus = await command('runner.status');
+      setStatusError(false);
+    } catch {
+      setStatusError(true);
+    }
+    return lastStatus;
+  });
   onMount(() => {
     const timer = setInterval(() => void refetch(), 2000);
     onCleanup(() => clearInterval(timer));
@@ -53,6 +63,9 @@ export function RunnerManager() {
   return (
     <section>
       <AdapterManager />
+      <Show when={statusError()}>
+        <p role="alert">{tr('r14StatusFailed')}</p>
+      </Show>
       <h2>{tr('mfff342ae5834')}</h2>
       <p>{tr('m86dd27d89747')}</p>
       <button onClick={() => void refetch()}>{tr('mf4123fbad150')}</button>
@@ -155,10 +168,18 @@ export function RunnerManager() {
                     rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.state,
                   )
                 }
-                title={tr('ma9866c7fb5ff')}
+                title={
+                  rows()?.capabilities?.pinnedRunners?.includes(p.id)
+                    ? tr('r14InstallUpdate')
+                    : tr('ma9866c7fb5ff')
+                }
                 onClick={() => void run('runner.install', { id: p.id })}
               >
-                {tr('mbf747e10dd8b')}
+                {tr(
+                  rows()?.capabilities?.pinnedRunners?.includes(p.id)
+                    ? 'r14InstallUpdate'
+                    : 'mbf747e10dd8b',
+                )}
               </button>
             </div>
           )}
@@ -282,7 +303,17 @@ export function AgentDepth(props: {
     [policy, setPolicy] = createSignal<string[]>([]),
     [folder, setFolder] = createSignal(''),
     [work, setWork] = createSignal('');
-  const [rows, { refetch }] = createResource(() => command('depth.list'));
+  const [statusError, setStatusError] = createSignal(false);
+  let lastStatus: any;
+  const [rows, { refetch }] = createResource(async () => {
+    try {
+      lastStatus = await command('runner.status');
+      setStatusError(false);
+    } catch {
+      setStatusError(true);
+    }
+    return lastStatus;
+  });
   createEffect(() =>
     setPolicy(
       rows()?.communicationPolicies?.find((r: any) => r.id === props.agentId)?.allowed || [],

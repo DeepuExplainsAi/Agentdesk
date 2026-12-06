@@ -77,22 +77,22 @@ export function registerCustomers(core: Core) {
     if (
       !header?.includes('name') ||
       new Set(header).size !== header.length ||
-      header.some((column) => !(customerColumns as readonly string[]).includes(column))
+      header.some(
+        (column) =>
+          column !== 'tags_json' && !(customerColumns as readonly string[]).includes(column),
+      ) ||
+      (header.includes('tags') && header.includes('tags_json'))
     )
       throw new PublicError('CSV needs a name column and unique known customer columns');
     const records = rows.map((row) => {
       if (row.length !== header.length) throw new PublicError('CSV row does not match its header');
       const fields = Object.fromEntries(header.map((column, index) => [column, row[index]]));
-      const tagCell = fields.tags || '';
-      let tags: unknown = tagCell.split(';').filter(Boolean);
-      // Current view exports use JSON arrays so commas/semicolons within one
-      // tag survive. Continue accepting legacy semicolon-separated tag cells.
-      if (tagCell.startsWith('[')) {
+      let tags: unknown = (fields.tags || '').split(';').filter(Boolean);
+      if (fields.tags_json !== undefined) {
         try {
-          const parsed: unknown = JSON.parse(tagCell);
-          if (Array.isArray(parsed)) tags = parsed;
+          tags = JSON.parse(fields.tags_json);
         } catch {
-          /* A non-JSON legacy tag is still ordinary text. */
+          throw new PublicError('Invalid JSON tag cell');
         }
       }
       // Imports create new local records; exported updatedAt is display metadata,

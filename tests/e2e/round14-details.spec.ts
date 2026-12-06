@@ -112,6 +112,7 @@ test('persisted trace details, quiet answer grouping, reported zero limits and A
       await expect(quiet).not.toHaveAttribute('open', '');
       await expect(quiet.locator('p')).toBeHidden();
       await quiet.locator('summary').click();
+      await expect(quiet.locator('p')).toBeVisible();
       await expect(quiet).toContainText('Unchanged quiet answer');
       await quiet.locator('summary').click();
       const trace = page.locator('.delivery-trace');

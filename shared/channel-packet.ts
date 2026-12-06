@@ -3,14 +3,29 @@ export function memberPacket(input: {
   answerers: { id: string; name: string }[];
   requestSequence: number;
   cursor: number;
+  seenMessageIds?: string[];
   replies: { id: string; memberId: string; sequence: number; text: string }[];
 }) {
-  const updates = input.replies.filter(
+  const seen = new Set(input.seenMessageIds);
+  const eligible = input.replies.filter(
     (r) =>
       r.memberId !== input.memberId &&
-      r.sequence > input.cursor &&
+      (input.seenMessageIds ? !seen.has(r.id) : r.sequence > input.cursor) &&
       r.sequence < input.requestSequence,
   );
+  let budget = 16000;
+  const updates: string[] = [],
+    messageIds: string[] = [];
+  for (const r of eligible) {
+    if (budget <= 0) break;
+    const text = r.memberId + ': ' + r.text;
+    // A single oversized reply gets a bounded excerpt; never mark a wholly omitted reply seen.
+    if (text.length > budget && updates.length) break;
+    const excerpt = text.slice(0, budget);
+    updates.push(excerpt);
+    messageIds.push(r.id);
+    budget -= excerpt.length + 1;
+  }
   return {
     text:
       'Other answerers for this request: ' +
@@ -19,11 +34,8 @@ export function memberPacket(input: {
         .map((a) => a.name)
         .join(', ') +
       '. Current-request replies are excluded. Prior follow-up updates:\n' +
-      updates
-        .map((r) => r.memberId + ': ' + r.text)
-        .join('\n')
-        .slice(0, 16000),
-    messageIds: updates.map((r) => r.id),
+      updates.join('\n'),
+    messageIds,
     cursor: Math.max(input.cursor, input.requestSequence - 1),
   };
 }

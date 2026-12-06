@@ -1,5 +1,10 @@
 import { beginWorkStep } from './work-steps';
-import { RuntimeReleaseManager, verifyRuntime, type RuntimePin } from './runtime-release';
+import {
+  RuntimeReleaseManager,
+  verifyInstalledRuntime,
+  verifyRuntime,
+  type RuntimePin,
+} from './runtime-release';
 import { adapters, adapterArgs, adapterPrompt, parseAdapterEvent } from '../shared/adapters';
 import { safePath } from './safe-path';
 import { compactHistory } from './compaction';
@@ -49,6 +54,7 @@ const eventSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('tool'),
     name: z.string().max(120),
+    callId: z.string().min(1).max(200).optional(),
     status: z.enum(['requested', 'running', 'done', 'error']),
     text: z.string().max(4000).default(''),
   }),
@@ -73,6 +79,8 @@ export async function runJsonLines(
     const adapter = adapters.find((a) => a.id === def.adapterId);
     if (def.adapterId && !adapter) throw new PublicError('Unknown adapter');
     const request = input as any;
+    if (request.toolsAllowed === false && adapter && adapter.format !== 'acp')
+      throw new PublicError('This command adapter cannot enforce tool-less calls');
     if (adapter?.format === 'acp' && request.model && request.model !== 'default')
       throw new PublicError(
         'ACP non-default model selection needs a reviewed session model protocol mapping',
@@ -326,6 +334,7 @@ export async function installPinned(root: string, id: string, lock: InstallLock)
     !entry ||
     !/^[a-zA-Z0-9][a-zA-Z0-9.-]{0,79}$/.test(entry.version) ||
     !/^[-a-zA-Z0-9_.]+$/.test(entry.file) ||
+    entry.file.toLowerCase() === 'pinned-version.json' ||
     !/^[-a-zA-Z0-9]+$/.test(id) ||
     !/^[a-f0-9]{64}$/.test(entry.sha256)
   )
@@ -383,6 +392,7 @@ export async function installPinned(root: string, id: string, lock: InstallLock)
 }
 export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
   const previous = runtime.external;
+  const activeCalls = new Map<string, number>();
   const liveTurns = new Map<string, (text: string) => Promise<boolean>>();
   const previousSteer = runtime.steerRunning;
   runtime.steerRunning = (id, text) =>
@@ -415,6 +425,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
     idle: async (id) => {
       const until = Date.now() + 120000;
       while (
+        (activeCalls.get(id) || 0) > 0 ||
         core
           .snapshot()
           .deliveries.some(
@@ -432,11 +443,29 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
     const definition = core.require<Definition>('runners', id);
     const managed = core.store.get<any>('managedRuntimes', id);
     if (!managed) return definition;
-    const pin = JSON.parse(readFileSync(join(managed.root, 'pinned-version.json'), 'utf8'));
-    if (JSON.stringify(pin) !== JSON.stringify(managed.pin))
-      throw new PublicError('Runtime pin changed');
-    return { ...definition, command: verifyRuntime(managed.root, pin, blocked(), id) };
+    return {
+      ...definition,
+      command: verifyInstalledRuntime(managed.root, managed.pin, blocked(), id),
+    };
   };
+  // A persisted status is not proof that an interrupted activation left a usable release.
+  for (const managed of core.store.all<any>('managedRuntimes')) {
+    let valid = false;
+    try {
+      verifyInstalledRuntime(managed.root, managed.pin, blocked(), managed.id);
+      valid = true;
+    } catch {
+      /* Keep the pointer for owner recovery, but never advertise it as usable. */
+    }
+    core.store.put('runnerStatus', {
+      ...core.store.get<any>('runnerStatus', managed.id),
+      id: managed.id,
+      installed: valid,
+      state: valid ? 'active' : 'failed',
+      checkedAt: Date.now(),
+      error: valid ? undefined : 'Saved runtime failed verification',
+    });
+  }
   core.handlers.set('runner.save', (input) => {
     if (!isAbsolute(input.command) || input.command.includes('\0'))
       throw new PublicError('Use an absolute executable path');
@@ -495,6 +524,10 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
   });
   core.handlers.set('runner.install', async ({ id }) => {
     const definition = core.require<Definition>('runners', id);
+    const registry = JSON.parse(
+      readFileSync(new URL('../config/provider-lock.json', import.meta.url), 'utf8'),
+    );
+    if (!registry[id]) throw new PublicError('No verified installer in the host lock file');
     return releases.activate(
       id,
       async () =>
@@ -518,93 +551,108 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       if (previous) return previous(a, d, delta, signal);
       throw new PublicError('Provider unavailable');
     }
-    const def = definition(a.provider);
-    if (!def.enabled) throw new PublicError('Runner disabled');
-    const key = `${a.id}-${d.conversationId}`,
-      session = core.store.get<any>('runnerSessions', key);
-    const history = compactHistory(
-      core,
-      d.conversationId,
-      core
-        .snapshot()
-        .messages.filter(
-          (m) =>
-            m.conversationId === d.conversationId &&
-            m.status === 'complete' &&
-            !m.deletedAt &&
-            (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
-        ),
-      Math.max(512, (a.contextWindow || 16000) - 2048),
-    ).map((m) => ({ role: m.role, content: modelContent(m) }));
-    const reportedTools = new Map<string, ReturnType<typeof beginWorkStep>>();
+    if (runtime.heldProviders.has(a.provider))
+      throw new PublicError('Runtime activation in progress');
+    activeCalls.set(a.provider, (activeCalls.get(a.provider) || 0) + 1);
     try {
-      await runJsonLines(
-        def,
-        {
-          history,
-          memory: memoryContext(core, a.id, d.text),
-          type: 'send',
-          sessionId: session?.sessionId,
-          prompt: d.text,
-          steering: d.steering || '',
-          model: a.model,
-          toolsAllowed: !d.noTools,
-          instructions: [
-            a.instructions,
-            d.packet || '',
-            a.compactReplies ? 'Keep replies concise.' : '',
-            a.replyFormat === 'json' ? 'Reply with valid JSON.' : '',
-          ]
-            .filter(Boolean)
-            .join('\n'),
-        },
-        (e) => {
-          if (d.noTools && e.type === 'tool')
-            throw new PublicError('Tool-less session refused a reported tool action');
-          if (
-            e.type === 'tool' &&
-            core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)
-          ) {
-            if (!reportedTools.has(e.name))
-              reportedTools.set(
-                e.name,
-                beginWorkStep(core, d.id, e.name, { reportedSummary: e.text }),
-              );
-            if (e.status === 'done' || e.status === 'error') {
-              reportedTools.get(e.name)!(e.status);
-              reportedTools.delete(e.name);
+      const def = definition(a.provider);
+      if (!def.enabled) throw new PublicError('Runner disabled');
+      const key = `${a.id}-${d.conversationId}`,
+        session = core.store.get<any>('runnerSessions', key);
+      const history = compactHistory(
+        core,
+        d.conversationId,
+        core
+          .snapshot()
+          .messages.filter(
+            (m) =>
+              m.conversationId === d.conversationId &&
+              m.status === 'complete' &&
+              !m.deletedAt &&
+              (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
+          ),
+        Math.max(512, (a.contextWindow || 16000) - 2048),
+      ).map((m) => ({ role: m.role, content: modelContent(m) }));
+      const reportedTools = new Map<string, ReturnType<typeof beginWorkStep>>();
+      let completed = false;
+      try {
+        await runJsonLines(
+          def,
+          {
+            history,
+            context: d.packet ? { peerReplies: d.packet } : undefined,
+            memory: memoryContext(core, a.id, d.text),
+            type: 'send',
+            sessionId: session?.sessionId,
+            prompt: d.text,
+            steering: d.steering || '',
+            model: a.model,
+            toolsAllowed: !d.noTools,
+            instructions: [
+              a.instructions,
+              a.compactReplies ? 'Keep replies concise.' : '',
+              a.replyFormat === 'json' ? 'Reply with valid JSON.' : '',
+            ]
+              .filter(Boolean)
+              .join('\n'),
+          },
+          (e) => {
+            if (d.noTools && e.type === 'tool')
+              throw new PublicError('Tool-less session refused a reported tool action');
+            if (
+              e.type === 'tool' &&
+              core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)
+            ) {
+              const toolKey = e.callId || e.name;
+              if (!reportedTools.has(toolKey))
+                reportedTools.set(
+                  toolKey,
+                  beginWorkStep(core, d.id, 'Runner tool', { reported: true }),
+                );
+              if (e.status === 'done' || e.status === 'error') {
+                reportedTools.get(toolKey)?.(e.status);
+                reportedTools.delete(toolKey);
+              }
             }
-          }
-          if (e.type === 'delta') delta(e.text);
-          else if (e.type === 'session')
-            core.store.put('runnerSessions', {
-              id: key,
-              sessionId: e.id,
-              agentId: a.id,
-              conversationId: d.conversationId,
-            });
-          else {
-            const id = e.type === 'plan' ? d.id + '-plan' : uid('event');
-            core.store.put('runnerEvents', {
-              id,
-              agentId: a.id,
-              conversationId: d.conversationId,
-              deliveryId: d.id,
-              event: e,
-              createdAt: Date.now(),
-            });
-            core.changed();
-          }
-        },
-        signal,
-        JSON.parse(secrets.get('runner-' + def.id) || '{}'),
-        120000,
-        1000000,
-        { ready: (steer) => liveTurns.set(d.id, steer) },
-      );
+            if (e.type === 'delta') delta(e.text);
+            else if (e.type === 'session')
+              core.store.put('runnerSessions', {
+                id: key,
+                sessionId: e.id,
+                agentId: a.id,
+                conversationId: d.conversationId,
+              });
+            else {
+              const id = e.type === 'plan' ? d.id + '-plan' : uid('event');
+              core.store.put('runnerEvents', {
+                id,
+                agentId: a.id,
+                conversationId: d.conversationId,
+                deliveryId: d.id,
+                event: e,
+                createdAt: Date.now(),
+              });
+              core.changed();
+            }
+          },
+          signal,
+          JSON.parse(secrets.get('runner-' + def.id) || '{}'),
+          120000,
+          1000000,
+          { ready: (steer) => liveTurns.set(d.id, steer) },
+        );
+        completed = true;
+      } finally {
+        try {
+          for (const finish of reportedTools.values()) finish(completed ? 'unknown' : 'error');
+        } finally {
+          liveTurns.delete(d.id);
+        }
+      }
     } finally {
-      for (const finish of reportedTools.values()) finish('error');
-      liveTurns.delete(d.id);
+      const count = (activeCalls.get(a.provider) || 1) - 1;
+      if (count) activeCalls.set(a.provider, count);
+      else activeCalls.delete(a.provider);
     }
   };
 }

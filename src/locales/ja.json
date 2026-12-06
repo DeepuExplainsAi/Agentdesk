@@ -2075,5 +2075,8 @@
   "r14Runtimefinishing": "仕上げ中",
   "r14Runtimeactive": "有効",
   "r14Runtimefailed": "失敗",
-  "r14DurationMs": "{count} ミリ秒"
+  "r14DurationMs": "{count} ミリ秒",
+  "r14StatusFailed": "状態を更新できませんでした。もう一度お試しください。",
+  "r14InstallUpdate": "インストール / 更新",
+  "r14ThreadFailed": "スレッドを更新できませんでした。メンバーを選んで再試行してください。"
 }

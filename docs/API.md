@@ -58,3 +58,9 @@ Owner adds an absolute executable + argv, encrypted environment and explicit mod
 Runner stdin: one UTF-8 JSON line `{type:"send",sessionId?,prompt,steering,model,instructions,history,memory}`. History carries validated text/image content. Stdout JSON lines: `session {id}`, `delta {text}`, `plan {steps:[{id,text,status}]}`, `tool {name,status,text}`, `error`, `finish`. Plan statuses: pending/running/done/error. Tool events are descriptors, not permission to execute host commands. Exactly one bounded invocation per delivery; session identifiers persist for later resume. EOF without a successful finish/exit is an error. Stop kills the process group; interrupted deliveries remain stopped/retryable across restart; queued deliveries persist.
 
 The shipped `tests/fixtures/command-agent.mjs` demonstrates the protocol without external accounts. Limits: 120 s and 1 MB combined stdout/stderr per turn; inspection 10 s / 64 KB. Explicit owner processes can read the host as that OS user: **not a sandbox**.
+
+### Runner tool and peer-context boundary
+
+Tool events may carry a stable `callId` per invocation. Overlapping invocations must use distinct IDs. Legacy name-only events must serialize invocations of the same name; requested/running updates are nonterminal. Unmatched terminal events are accepted as terminal-only reports, not dereferenced blindly. Successful runs with no reported tool outcome record `unknown`, not an invented failure. Runner trace labels are fixed, not free-form titles.
+
+Peer replies travel in `context.peerReplies` as quoted untrusted conversation data, not `instructions`. Native runners must honor `toolsAllowed: false` before actions; they are trusted host programs, not sandboxed binaries. ACP permission requests are canceled for tool-less calls. Other command adapters without reviewed prevention are refused before spawn for tool-less calls. `runner.status` is an owner-only nonpersistent narrow status read.

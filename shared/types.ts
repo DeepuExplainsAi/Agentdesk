@@ -53,7 +53,7 @@ export type WorkStep = {
   sequence: number;
   tool: string;
   inputShape: unknown;
-  outcome: 'running' | 'done' | 'error';
+  outcome: 'running' | 'done' | 'error' | 'unknown';
   durationMs: number;
   startedAt: number;
 };

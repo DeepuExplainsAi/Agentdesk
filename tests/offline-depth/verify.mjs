@@ -193,13 +193,21 @@ test('runtime verifies every file and refuses tampering, traversal and blocklist
     assert.throws(() =>
       verifyRuntime(candidate.root, candidate.pin, [{ id: 'local', version: '1.0' }], 'local'),
     );
-    assert.throws(() =>
-      verifyRuntime(
-        candidate.root,
-        { ...candidate.pin, files: { '../escape': '0'.repeat(64) } },
-        [],
-        'local',
-      ),
+    assert.throws(
+      () =>
+        verifyRuntime(
+          candidate.root,
+          {
+            ...candidate.pin,
+            files: {
+              ...candidate.pin.files,
+              'nested/../fake.mjs': candidate.pin.files['fake.mjs'],
+            },
+          },
+          [],
+          'local',
+        ),
+      /Invalid pinned file/,
     );
     writeFileSync(join(candidate.root, 'fake.mjs'), 'modified');
     assert.throws(() => verifyRuntime(candidate.root, candidate.pin, [], 'local'), /hash/);
@@ -388,6 +396,7 @@ test('team: presence expires, busy dominates live sessions, typing expires', () 
     () => now,
   );
   ledger.heartbeat('a', 'session', 'online');
+  ledger.heartbeat('b', 'online-session', 'online');
   ledger.heartbeat('b', 'session', 'busy');
   assert.deepEqual(
     ledger.state('a').members.map((m) => m.status),

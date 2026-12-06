@@ -14,7 +14,12 @@ export function verifyRuntime(
   if (!Object.keys(pin.files).length || !Object.hasOwn(pin.files, pin.executable))
     throw new Error('Pinned executable is missing');
   for (const [file, expected] of Object.entries(pin.files)) {
-    if (isAbsolute(file) || file.split(/[\\/]/).includes('..') || !/^[a-f0-9]{64}$/.test(expected))
+    if (
+      file.toLowerCase() === 'pinned-version.json' ||
+      isAbsolute(file) ||
+      file.split(/[\\/]/).includes('..') ||
+      !/^[a-f0-9]{64}$/.test(expected)
+    )
       throw new Error('Invalid pinned file');
     const path = resolve(base, file),
       actual = realpathSync(path),
@@ -30,6 +35,16 @@ export function verifyRuntime(
       throw new Error('Pinned file hash mismatch');
   }
   return join(base, pin.executable);
+}
+export function verifyInstalledRuntime(
+  root: string,
+  pin: RuntimePin,
+  blocked: { id: string; version: string }[],
+  id: string,
+) {
+  const disk = JSON.parse(readFileSync(join(root, 'pinned-version.json'), 'utf8'));
+  if (JSON.stringify(disk) !== JSON.stringify(pin)) throw new Error('Runtime pin changed');
+  return verifyRuntime(root, disk, blocked, id);
 }
 export class RuntimeReleaseManager {
   private activating = new Set<string>();
@@ -50,15 +65,17 @@ export class RuntimeReleaseManager {
   ) {
     if (this.activating.has(id)) throw new Error('Runtime activation already in progress');
     this.activating.add(id);
-    const old = this.options.active(id);
-    this.options.hold(id, true);
-    this.options.state(id, 'downloading');
+    let old: any;
     try {
+      old = this.options.active(id);
+      this.options.hold(id, true);
+      this.options.state(id, 'downloading');
       await this.options.idle(id);
       const candidate = await stage();
       this.options.state(id, 'finishing');
       const executable = verifyRuntime(candidate.root, candidate.pin, this.options.blocked(), id);
       await probe(executable);
+      verifyRuntime(candidate.root, candidate.pin, this.options.blocked(), id);
       writeFileSync(
         join(candidate.root, 'pinned-version.json'),
         JSON.stringify(candidate.pin, null, 2) + '\n',
@@ -74,7 +91,7 @@ export class RuntimeReleaseManager {
     } catch (error) {
       if (old) {
         try {
-          verifyRuntime(old.root, old.pin, this.options.blocked(), id);
+          verifyInstalledRuntime(old.root, old.pin, this.options.blocked(), id);
           this.options.save(id, old);
           this.options.state(id, 'active', 'Candidate failed; previous verified adapter restored');
         } catch {

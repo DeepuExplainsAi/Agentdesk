@@ -1,6 +1,9 @@
 import type { Delivery, Message } from './types';
 export function messageRun(message: Message, deliveries: Delivery[]) {
-  return deliveries.find((d) => d.id === (message.deliveryId || message.id));
+  return deliveries.find(
+    (d) =>
+      d.id === (message.deliveryId || message.id) && d.conversationId === message.conversationId,
+  );
 }
 export function hiddenQuietMessage(message: Message, deliveries: Delivery[]) {
   const run = messageRun(message, deliveries);
