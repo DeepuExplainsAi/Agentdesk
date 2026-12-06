@@ -112,7 +112,8 @@ export function registerMcpOAuth(core: Core, secrets: Secrets) {
     });
   });
   core.handlers.set('mcp.accountdelete', async ({ id }) => {
-    core.require('mcpAccounts', id);
+    const account = core.require<import('./account-renewal').Account>('mcpAccounts', id);
+    core.store.put('mcpAccounts', { ...account, signInNeeded: true });
     await renewal.revoke(id);
     for (const target of core.store.all<any>('mcpTargets'))
       if (target.accountId === id) core.store.remove('mcpTargets', target.id);

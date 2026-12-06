@@ -1,0 +1,73 @@
+(node:13935) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+depth-chat · AgentDesk home: already-selected
+populated-team · Agents: rendered-change
+populated-team · Threads: rendered-change
+depth-chat · Workflows: rendered-change
+populated-team · Usage: rendered-change
+depth-chat · Schedule: rendered-change
+populated-team · Library: rendered-change
+depth-chat · Providers: rendered-change
+populated-team · More pages: rendered-change
+depth-chat · Marketplace: rendered-change
+depth-chat · Settings: rendered-change
+populated-team · Help and shortcuts: rendered-change
+depth-chat · Workspace settings: rendered-change
+populated-team · Toggle sidebar: rendered-change
+depth-chat · Sidebar filters: rendered-change
+populated-team · Add a server · Coming soon: rendered-change
+depth-chat · New chat: rendered-change
+populated-team · Members: already-selected
+depth-chat · Search chats: rendered-change
+populated-team · Roles & access: rendered-change
+depth-chat · All 5: already-selected
+populated-team · Remote & mobile: rendered-change
+populated-team · Refresh members: rendered-change
+depth-chat · Unread 0: rendered-change
+populated-team · Invitation email: rendered-change
+depth-chat · Edit sidebar tabs: rendered-change
+populated-team · Invitation roleadminmemberread-only: rendered-change
+depth-chat · Open Nova: rendered-change
+depth-chat · Open Atlas: rendered-change
+populated-team · Nova: rendered-change
+depth-chat · Open Pixel: rendered-change
+populated-team · Atlas: rendered-change
+depth-chat · Open Scout: rendered-change
+populated-team · Pixel: rendered-change
+depth-chat · Open A very long teammate name that must never collide with adjac: rendered-change
+populated-team · Scout: rendered-change
+depth-chat · the-idea-room3: rendered-change
+populated-team · A very long teammate name that must never collide with adjacent c: rendered-change
+depth-chat · NovaProjects & planning: rendered-change
+populated-team · Create invitation link: native-validation
+depth-chat · Workspace tools: rendered-change
+populated-team · OnlineOnlineBusy: rendered-change
+depth-chat · Choose model: rendered-change
+populated-team · MemberChoose a member: native select: only available option
+depth-chat · Pinned messages: rendered-change
+populated-team · Switch to Nova: rendered-change
+depth-chat · Search messages: rendered-change
+populated-team · Switch to Atlas: rendered-change
+depth-chat · Open side panel: rendered-change
+populated-team · Switch to Pixel: rendered-change
+depth-chat · Main chat: rendered-change
+populated-team · Switch to Scout: rendered-change
+depth-chat · Audit thread with a long title that must wrap safely across narro: rendered-change
+depth-chat · New thread: rendered-change
+populated-team · Switch to A very long teammate name that must never collide with : rendered-change
+depth-chat · More message actions: rendered-change
+populated-team · Add agent: rendered-change
+depth-chat · Copy message: clipboard,notice
+depth-chat · Reply to message: rendered-change
+depth-chat · Pin message: rendered-change
+depth-chat · Branch from here: rendered-change
+depth-chat · More message actions: rendered-change
+depth-chat · Copy message: clipboard,notice
+depth-chat · Reply to message: rendered-change
+depth-chat · Pin message: rendered-change
+depth-chat · Branch from here: rendered-change
+depth-chat · Message Nova: rendered-change
+depth-chat · Add to prompt: rendered-change
+depth-chat · Create prompt with voice (browser-based): notice
+depth-chat · Voice conversation: rendered-change
+70 distinct enabled controls; 0 failures

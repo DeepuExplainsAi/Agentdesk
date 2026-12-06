@@ -183,7 +183,8 @@ test('authenticated direct threads isolate three members and enforce read-only a
     ).messages.filter((m: any) => m.text === 'Idempotent retry fixture');
     expect(retries).toHaveLength(1);
     await page.unroute('**/api/command');
-    // A poll failure gives visible feedback, preserves roster and resets the failed selection.
+    // Transient poll failures preserve selection and draft, then clear only the refresh error on recovery.
+    await panel.locator('textarea').fill('Draft survives failed refresh');
     let failPoll = true;
     await page.route('**/api/command', async (route) => {
       const body = route.request().postDataJSON();
@@ -199,8 +200,10 @@ test('authenticated direct threads isolate three members and enforce read-only a
     await expect(panel.getByRole('alert')).toContainText('Thread could not be refreshed', {
       timeout: 10000,
     });
-    await expect(panel.locator('select').nth(1)).toHaveValue('');
-    await panel.locator('select').nth(1).selectOption(memberId);
+    await expect(panel.locator('select').nth(1)).toHaveValue(memberId);
+    await expect(panel.locator('textarea')).toHaveValue('Draft survives failed refresh');
+    await expect(panel.getByRole('alert')).toHaveCount(0);
+    await expect(panel.locator('textarea')).toHaveValue('Draft survives failed refresh');
     await expect(panel.locator('.direct-thread')).toContainText('Idempotent retry fixture');
     await expect(panel.locator('select').nth(1)).toHaveValue(memberId);
     await page.unroute('**/api/command');
@@ -209,6 +212,31 @@ test('authenticated direct threads isolate three members and enforce read-only a
       path: 'artifacts/review-hardening/screenshots/team-retry-recovery.png',
       fullPage: true,
     });
+    let heartbeatFails = true;
+    await page.route('**/api/command', async (route) => {
+      if (route.request().postDataJSON()?.command !== 'team.heartbeat' || !heartbeatFails)
+        return route.continue();
+      await route.fulfill({
+        status: 503,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'Presence fixture unavailable' }),
+      });
+    });
+    await panel.locator('select').first().selectOption('busy');
+    await expect(panel.getByRole('alert')).toContainText('Thread could not be refreshed');
+    await expect(panel.locator('select').first()).toHaveValue('online');
+    expect(await page.evaluate(() => localStorage.getItem('agentdesk:presence'))).not.toBe('busy');
+    heartbeatFails = false;
+    await panel.locator('select').first().selectOption('busy');
+    await expect(panel.getByRole('alert')).toHaveCount(0);
+    expect(await page.evaluate(() => localStorage.getItem('agentdesk:presence'))).toBe('busy');
+    await page.unroute('**/api/command');
+    const observerPage = await observer.c.newPage();
+    await observerPage.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await observerPage.goto(host.base);
+    await observerPage.locator('.page-rail').waitFor();
+    await nav(observerPage, 'Team');
+    await expect(observerPage.locator('.team-depth select').first()).toBeDisabled();
     expect(errors).toEqual([]);
     await panel.locator('textarea').fill('Unsent draft');
     await panel.locator('select').nth(1).selectOption(observerId);

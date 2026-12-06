@@ -12,7 +12,9 @@ import { t as tr } from '../i18n';
 export default function TeamDepth() {
   const [peer, setPeer] = createSignal(''),
     [text, setText] = createSignal(''),
-    [error, setError] = createSignal('');
+    [error, setError] = createSignal(''),
+    [refreshError, setRefreshError] = createSignal(''),
+    [presenceError, setPresenceError] = createSignal('');
   const [sending, setSending] = createSignal(false);
   let pending: { peerId: string; text: string; clientId: string; revision: number } | undefined;
   let revision = 0;
@@ -22,11 +24,12 @@ export default function TeamDepth() {
     async (source) => {
       try {
         const value = await command('team.state', { peerId: source.peerId || undefined });
+        if (source.peerId !== peer()) return lastState;
+        setRefreshError('');
         lastState = { ...value, peerId: source.peerId };
         return lastState;
       } catch {
-        setError(tr('r14ThreadFailed'));
-        if (source.peerId && source.peerId === peer()) setPeer('');
+        if (source.peerId === peer()) setRefreshError(tr('r14ThreadFailed'));
         return lastState;
       }
     },
@@ -57,9 +60,21 @@ export default function TeamDepth() {
       <label>
         {tr('r14Presenceonline')}
         <select
+          disabled={identity()?.role === 'read-only'}
           onChange={(e) => {
-            localStorage.setItem('agentdesk:presence', e.currentTarget.value);
-            void command('team.heartbeat', { status: e.currentTarget.value }).then(refresh);
+            const select = e.currentTarget;
+            const previous = localStorage.getItem('agentdesk:presence') || 'online';
+            const value = select.value;
+            void command('team.heartbeat', { status: value })
+              .then(() => {
+                localStorage.setItem('agentdesk:presence', value);
+                setPresenceError('');
+                refresh();
+              })
+              .catch(() => {
+                select.value = previous;
+                setPresenceError(tr('r14ThreadFailed'));
+              });
           }}
           value={localStorage.getItem('agentdesk:presence') || 'online'}
         >
@@ -168,8 +183,8 @@ export default function TeamDepth() {
           </button>
         </form>
       </Show>
-      <Show when={error()}>
-        <p role="alert">{error()}</p>
+      <Show when={error() || presenceError() || refreshError()}>
+        <p role="alert">{error() || presenceError() || refreshError()}</p>
       </Show>
     </section>
   );

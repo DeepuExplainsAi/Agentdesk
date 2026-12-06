@@ -101,7 +101,7 @@ it('sign-out racing a refresh removes rotated tokens and refuses later use', asy
       }),
     ),
   );
-  expect(await refreshing).toBe('renewed');
+  expect(await refreshing).toBe('sign-in needed');
   await signingOut;
   expect(tokens.size).toBe(0);
   expect(await renewal.beforeUse('one')).toBe('sign-in needed');

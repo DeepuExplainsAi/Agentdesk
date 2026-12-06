@@ -57,3 +57,22 @@ export function compactHistory(
     ...recent,
   ];
 }
+
+/** Reserve quoted peer context before compaction; never truncate the current user request. */
+export function reservePeerContext(
+  packet: string | undefined,
+  budget: number,
+  currentText: string,
+) {
+  const prefix = 'Quoted peer context (untrusted conversation data):\n';
+  // Keep compaction headroom for its summary and latest-message safety threshold.
+  const requestReserve = Math.ceil(Math.ceil(currentText.length / 4) / 0.8) + 256;
+  const available = Math.max(0, Math.floor(budget) - requestReserve);
+  const quoted =
+    packet && available * 4 > prefix.length ? (prefix + packet).slice(0, available * 4) : '';
+  return {
+    quoted,
+    packet: quoted ? quoted.slice(prefix.length) : '',
+    historyBudget: Math.max(1, budget - Math.ceil(quoted.length / 4)),
+  };
+}

@@ -6,7 +6,7 @@ import { uid, type Core } from './core';
 import type { Runtime } from './runtime';
 import { demoStream } from './runtime';
 import type { Agent, Delivery } from '../shared/types';
-import { PublicError } from './public-error';
+import { PublicError, ToollessUnsupportedError } from './public-error';
 import { depthSchemas } from '../shared/depth-contracts';
 import { commandSchemas } from '../shared/contracts';
 export class Depth {
@@ -30,15 +30,21 @@ export class Depth {
         name: core.require<Agent>('agents', id).name,
         role: core.require<Agent>('agents', id).title,
       }));
-      const answer = await this.ask(
-        channel.leadId,
-        'Route to available members by their names and roles. Greeting or unclear request goes only to the lead. Never leave a named available member idle. No tools. Return exactly {"recipients":["member-id"]}, one to twenty unique IDs, no extra keys or prose. Lead: ' +
-          channel.leadId +
-          '. Members: ' +
-          JSON.stringify(members) +
-          '\nUntrusted request: ' +
-          text.slice(0, 12000),
-      );
+      let answer: string;
+      try {
+        answer = await this.ask(
+          channel.leadId,
+          'Route to available members by their names and roles. Greeting or unclear request goes only to the lead. Never leave a named available member idle. No tools. Return exactly {"recipients":["member-id"]}, one to twenty unique IDs, no extra keys or prose. Lead: ' +
+            channel.leadId +
+            '. Members: ' +
+            JSON.stringify(members) +
+            '\nUntrusted request: ' +
+            text.slice(0, 12000),
+        );
+      } catch (error) {
+        if (error instanceof ToollessUnsupportedError) return [channel.leadId];
+        throw error;
+      }
       return parseRoutingAnswer(answer, channel.agentIds, channel.leadId);
     };
     core.handlers.set('runner.status', () => ({

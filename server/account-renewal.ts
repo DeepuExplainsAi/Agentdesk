@@ -81,6 +81,7 @@ export class AccountRenewal {
         value.access_token.length > 8000
       )
         return signIn();
+      if (this.signedOut.has(id)) return 'sign-in needed';
       vault.set('mcp-account-' + id, value.access_token);
       if (typeof value.refresh_token === 'string' && value.refresh_token.length <= 8000)
         vault.set('mcp-refresh-' + id, value.refresh_token);

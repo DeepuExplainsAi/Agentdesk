@@ -15,12 +15,16 @@ function matchNames(text: string, members: RoutingMember[], addressed: boolean) 
     .join('|');
   if (!alternatives) return [];
   const pattern = addressed
-    ? '(?:^|\\s)(?:@(' + alternatives + ')(?=$|[\\s,:.!?])|(' + alternatives + ')(?=[:,]))'
+    ? '(?:^|\\s)@(' + alternatives + ')(?=$|[\\s,:.!?])|^(' + alternatives + ')(?=[:,])'
     : '(?:^|[^\\p{L}\\p{N}_])(' + alternatives + ')(?=$|[^\\p{L}\\p{N}_])';
   const ids = new Set<string>();
   for (const match of text.matchAll(new RegExp(pattern, 'giu'))) {
-    const name = (match[1] || match[2]).toLowerCase();
-    for (const m of members) if (m.name.toLowerCase() === name) ids.add(m.id);
+    const name = match[1] || match[2];
+    for (const m of members)
+      if (
+        new RegExp('^(?:' + m.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')$', 'iu').test(name)
+      )
+        ids.add(m.id);
   }
   return [...ids];
 }

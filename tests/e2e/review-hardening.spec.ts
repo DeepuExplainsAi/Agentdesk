@@ -70,6 +70,8 @@ test('quiet-only history, quiet search and status polling recover visibly across
     await page.getByRole('button', { name: 'Search messages', exact: true }).click();
     await page.locator('.message-search input').fill('searchable');
     await expect(page.locator('.message.assistant')).toContainText('Quiet-only searchable answer');
+    await expect(page.locator('details.quiet-run')).toHaveCount(0);
+    await expect(page.getByText('Quiet-only searchable answer', { exact: true })).toHaveCount(1);
     await page.reload();
     await page.locator('.page-rail').waitFor();
     await page.getByRole('button', { name: 'Open Quiet-only fixture', exact: true }).click();
@@ -162,12 +164,12 @@ test('workspace tools retain policies and review records across close and reload
         .getByText('Permitted peer fixture', { exact: true })
         .locator('..')
         .getByRole('checkbox');
-      await expect(checkbox).toBeChecked();
       if (visit === 0) {
+        await expect(checkbox).toBeChecked();
         await checkbox.uncheck();
-        await checkbox.check();
         await modal.getByRole('button', { name: 'Save communication policy', exact: true }).click();
       }
+      if (visit === 1) await expect(checkbox).not.toBeChecked();
       await modal.getByRole('button', { name: 'Memory review', exact: true }).click();
       await expect(modal).toContainText('Persisted review fixture');
       await expect(modal.getByRole('alert')).toHaveCount(0);
@@ -186,7 +188,7 @@ test('workspace tools retain policies and review records across close and reload
     expect(
       (await data.api('depth.list')).communicationPolicies.find((r: any) => r.id === agent.id)
         .allowed,
-    ).toEqual([peer.id]);
+    ).toEqual([]);
     expect(errors).toEqual([]);
   } finally {
     await context.close();

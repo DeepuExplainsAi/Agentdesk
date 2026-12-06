@@ -97,7 +97,10 @@ export class RuntimeReleaseManager {
         } catch {
           this.options.state(id, 'failed', 'Candidate and previous adapter unavailable');
         }
-      } else this.options.state(id, 'failed', 'Candidate activation failed');
+      } else {
+        this.options.save(id, undefined);
+        this.options.state(id, 'failed', 'Candidate activation failed');
+      }
       throw error;
     } finally {
       this.activating.delete(id);

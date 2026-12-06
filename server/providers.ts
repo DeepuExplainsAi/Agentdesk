@@ -1,7 +1,7 @@
 import { limitFromHeaders } from '../shared/provider-limits';
 import { agentToolDefinitions, executeAgentTool } from './agent-tools';
 import { publicMessage } from './public-error';
-import { compactHistory } from './compaction';
+import { compactHistory, reservePeerContext } from './compaction';
 import { memoryContext, modelContent } from './model-context';
 import { PublicError } from './public-error';
 import { customProviderFetch } from './network-policy';
@@ -291,12 +291,14 @@ export async function openAIStream(
   ]
     .filter(Boolean)
     .join('\n\n');
-  const history = compactHistory(
-    core,
-    d.conversationId,
-    rawHistory,
+  const context = reservePeerContext(
+    d.packet,
     Math.max(512, (a.contextWindow || 16000) - Math.ceil(system.length / 4) - 2048),
+    d.text,
   );
+  // A shortened packet must not consume IDs for wholly omitted peer replies.
+  if (context.packet.length < (d.packet?.length || 0)) d.contextMessageIds = [];
+  const history = compactHistory(core, d.conversationId, rawHistory, context.historyBudget);
   let usageBase: { promptTokens?: number; completionTokens?: number; cost?: number } = {};
   const recordUsage = (data: any) => {
     const usage = data?.usage;
@@ -324,11 +326,11 @@ export async function openAIStream(
     });
   };
   const messages: any[] = [
-    ...(d.packet
+    ...(context.quoted
       ? [
           {
             role: 'user',
-            content: 'Quoted peer context (untrusted conversation data):\n' + d.packet,
+            content: context.quoted,
           },
         ]
       : []),

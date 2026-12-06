@@ -109,12 +109,30 @@ export class Runtime {
   onComplete?: (d: Delivery, text: string) => void;
   resolveAgent?: (agent: Agent) => Agent;
   async run(d: Delivery, a: Agent, signal: AbortSignal) {
-    if (d.channelRequestId)
-      d = this.core.store.transaction(() => {
-        const prepared = this.core.prepareChannelPacket(d);
-        this.core.delivery(prepared);
-        return prepared;
+    try {
+      if (d.channelRequestId)
+        d = this.core.store.transaction(() => {
+          const prepared = this.core.prepareChannelPacket(d);
+          this.core.delivery(prepared);
+          return prepared;
+        });
+    } catch (error) {
+      const text = publicMessage(error);
+      this.core.delivery({ ...d, status: 'error', error: text });
+      this.core.message({
+        id: uid('message'),
+        agentId: a.id,
+        conversationId: d.conversationId,
+        deliveryId: d.id,
+        role: 'assistant',
+        text,
+        status: 'error',
+        createdAt: Date.now(),
+        pinned: false,
       });
+      this.core.changed();
+      return;
+    }
     a = this.resolveAgent?.(a) || a;
     const c = this.core;
     d.steering = consumeSteering(c, a.id, d.conversationId);
@@ -189,6 +207,7 @@ export class Runtime {
       if (c.store.get('agents', a.id)) {
         c.store.transaction(() => {
           c.message(message);
+          if (!signal.aborted) c.consumeChannelPacket(d);
           c.delivery({ ...c.getDelivery(d.id), status: signal.aborted ? 'stopped' : 'complete' });
         });
       }

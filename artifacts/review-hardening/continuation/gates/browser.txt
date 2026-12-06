@@ -1,0 +1,15 @@
+[WebServer] (node:19071) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:19028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:19151) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/review-hardening.spec.ts:9:1 › quiet-only history, quiet search and status polling recover visibly across reload (16.0s)
+  ✓  2 tests/e2e/review-hardening.spec.ts:130:1 › workspace tools retain policies and review records across close and reload (12.3s)
+  ✓  3 tests/e2e/round14-depth.spec.ts:9:1 › depth surface capture harness and persisted language at three widths (1.3m)
+  ✓  4 tests/e2e/round14-team.spec.ts:7:1 › authenticated direct threads isolate three members and enforce read-only access, typing, reads and reload persistence (11.5s)
+
+  4 passed (2.0m)

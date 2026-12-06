@@ -77,7 +77,8 @@ export class BrowserService {
     });
     core.handlers.set('browser.focus', ({ id }) => {
       const tab = core.require<BrowserTab>('browserTabs', id);
-      this.humanUse.add(id);
+      if (['chat', 'manage'].includes(agentAccessLevel(currentActor(), tab.agentId)))
+        this.humanUse.add(id);
       return core.store.put('browserFocus', { id: tab.agentId, tabId: id });
     });
     core.handlers.set('browser.agentClose', async ({ id, agentId }) => {
@@ -263,7 +264,10 @@ export class BrowserService {
       if (core.require<BrowserTab>('browserTabs', id).takeover)
         throw new PublicError('You control this page. Agent inspection is paused.');
       const personUsing = () =>
-        !!core.store.get<BrowserTab>('browserTabs', id)?.takeover || this.humanUse.has(id);
+        !!core.store.get<BrowserTab>('browserTabs', id)?.takeover ||
+        this.humanUse.has(id) ||
+        this.captureProtected.has(id) ||
+        epoch !== (this.captureEpoch.get(id) || 0);
       const actor = currentActor();
       const canAct = ['chat', 'manage'].includes(agentAccessLevel(actor, tab.agentId));
       const consent = canAct ? await rejectConsent(page, personUsing) : 'inspection-only';

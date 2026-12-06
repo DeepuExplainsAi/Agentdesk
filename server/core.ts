@@ -245,17 +245,28 @@ export class Core {
       replies,
       seenMessageIds: seen?.messageIds || [],
     });
-    this.store.put('channelCursors', {
-      id: cursorId,
-      sequence: packet.cursor,
-      messageIds: [...new Set([...(seen?.messageIds || []), ...packet.messageIds])],
-    });
     return {
       ...delivery,
       packetPrepared: true,
       packet: packet.text,
       contextMessageIds: packet.messageIds,
     };
+  }
+  /** Conservative acknowledgment: failed/aborted dispatches leave peer replies eligible. */
+  consumeChannelPacket(delivery: Delivery) {
+    if (!delivery.channelRequestId || !delivery.packetPrepared) return;
+    const id = delivery.conversationId + '-' + delivery.agentId;
+    const seen = this.store.get<{ id: string; sequence?: number; messageIds?: string[] }>(
+      'channelCursors',
+      id,
+    );
+    this.store.put('channelCursors', {
+      id,
+      sequence: seen?.sequence || 0,
+      messageIds: [
+        ...new Set([...(seen?.messageIds || []), ...(delivery.contextMessageIds || [])]),
+      ],
+    });
   }
   /** Main-chat rotation is atomic with the next enqueue; original IDs stay readable in a thread. */
   private rotateContext(agent: Agent, nextText: string) {
@@ -778,6 +789,8 @@ export class Core {
             .get(input.clientMessageId);
           if (legacy) {
             const previous = JSON.parse(legacy.data as string);
+            if (input.recipientId && input.recipientId !== previous.agentId)
+              throw new PublicError('Client message id already used for another recipient');
             const delivery = this.enqueue({ ...input, routedAgentId: previous.agentId });
             result = { ...delivery, fanout: [delivery.id] };
             break;
@@ -970,6 +983,10 @@ export class Core {
           conversationId: d.conversationId,
           text: d.text,
           clientMessageId: input.clientMessageId,
+          channelRequestId: d.channelRequestId,
+          packet: d.packet,
+          packetPrepared: d.packetPrepared,
+          contextMessageIds: d.contextMessageIds,
           attachments: m.attachments,
           replyTo: m.replyTo,
         });

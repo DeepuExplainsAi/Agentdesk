@@ -7,7 +7,7 @@ import {
 } from './runtime-release';
 import { adapters, adapterArgs, adapterPrompt, parseAdapterEvent } from '../shared/adapters';
 import { safePath } from './safe-path';
-import { compactHistory } from './compaction';
+import { compactHistory, reservePeerContext } from './compaction';
 import { memoryContext, modelContent } from './model-context';
 import { StringDecoder } from 'node:string_decoder';
 import { spawn } from 'node:child_process';
@@ -21,7 +21,7 @@ import type { Agent, Delivery } from '../shared/types';
 import type { Secrets } from './secrets';
 import { childEnvironment } from './child-environment';
 import { assertSpawnAllowed, trackProcess } from './safe-mode';
-import { PublicError } from './public-error';
+import { PublicError, ToollessUnsupportedError } from './public-error';
 export type Definition = {
   adapterId?: string;
   modelArgs?: string[];
@@ -80,7 +80,7 @@ export async function runJsonLines(
     if (def.adapterId && !adapter) throw new PublicError('Unknown adapter');
     const request = input as any;
     if (request.toolsAllowed === false && adapter && adapter.format !== 'acp')
-      throw new PublicError('This command adapter cannot enforce tool-less calls');
+      throw new ToollessUnsupportedError('This command adapter cannot enforce tool-less calls');
     if (adapter?.format === 'acp' && request.model && request.model !== 'default')
       throw new PublicError(
         'ACP non-default model selection needs a reviewed session model protocol mapping',
@@ -402,7 +402,10 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
   const releases = new RuntimeReleaseManager({
     blocked,
     active: (id) => core.store.get<any>('managedRuntimes', id),
-    save: (id, value) => core.store.put('managedRuntimes', { ...value, id }),
+    save: (id, value) =>
+      value
+        ? core.store.put('managedRuntimes', { ...value, id })
+        : core.store.remove('managedRuntimes', id),
     state: (id, state, error) => {
       core.store.put('runnerStatus', {
         ...core.store.get<any>('runnerStatus', id),
@@ -465,6 +468,19 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       checkedAt: Date.now(),
       error: valid ? undefined : 'Saved runtime failed verification',
     });
+  }
+  for (const status of core.store.all<{ id: string; state?: string }>('runnerStatus')) {
+    if (
+      ['downloading', 'finishing'].includes(status.state || '') &&
+      !core.store.get('managedRuntimes', status.id)
+    )
+      core.store.put('runnerStatus', {
+        ...status,
+        state: 'failed',
+        installed: false,
+        error: 'Activation interrupted; retry installation',
+        checkedAt: Date.now(),
+      });
   }
   core.handlers.set('runner.save', (input) => {
     if (!isAbsolute(input.command) || input.command.includes('\0'))
@@ -559,6 +575,13 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       if (!def.enabled) throw new PublicError('Runner disabled');
       const key = `${a.id}-${d.conversationId}`,
         session = core.store.get<any>('runnerSessions', key);
+      const context = reservePeerContext(
+        d.packet,
+        Math.max(512, (a.contextWindow || 16000) - Math.ceil(a.instructions.length / 4) - 2048),
+        d.text,
+      );
+      // A shortened packet must not consume IDs for wholly omitted peer replies.
+      if (context.packet.length < (d.packet?.length || 0)) d.contextMessageIds = [];
       const history = compactHistory(
         core,
         d.conversationId,
@@ -571,16 +594,26 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
               !m.deletedAt &&
               (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
           ),
-        Math.max(512, (a.contextWindow || 16000) - 2048),
+        context.historyBudget,
       ).map((m) => ({ role: m.role, content: modelContent(m) }));
       const reportedTools = new Map<string, ReturnType<typeof beginWorkStep>>();
+      const finishTrace = (
+        finish: ReturnType<typeof beginWorkStep> | undefined,
+        outcome: 'done' | 'error' | 'unknown',
+      ) => {
+        try {
+          finish?.(outcome);
+        } catch {
+          /* Optional trace persistence must not alter runner semantics. */
+        }
+      };
       let completed = false;
       try {
         await runJsonLines(
           def,
           {
             history,
-            context: d.packet ? { peerReplies: d.packet } : undefined,
+            context: context.packet ? { peerReplies: context.packet } : undefined,
             memory: memoryContext(core, a.id, d.text),
             type: 'send',
             sessionId: session?.sessionId,
@@ -605,13 +638,18 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
             ) {
               // IDs and legacy names are distinct namespaces, even when their text matches.
               const toolKey = e.callId ? `id:${e.callId}` : `name:${e.name}`;
-              if (!reportedTools.has(toolKey))
-                reportedTools.set(
-                  toolKey,
-                  beginWorkStep(core, d.id, 'Runner tool', { reported: true }),
-                );
+              if (!reportedTools.has(toolKey)) {
+                try {
+                  reportedTools.set(
+                    toolKey,
+                    beginWorkStep(core, d.id, 'Runner tool', { reported: true }),
+                  );
+                } catch {
+                  /* Optional trace persistence must not reject a valid tool report. */
+                }
+              }
               if (e.status === 'done' || e.status === 'error') {
-                reportedTools.get(toolKey)?.(e.status);
+                finishTrace(reportedTools.get(toolKey), e.status);
                 reportedTools.delete(toolKey);
               }
             }
@@ -645,7 +683,8 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
         completed = true;
       } finally {
         try {
-          for (const finish of reportedTools.values()) finish(completed ? 'unknown' : 'error');
+          for (const finish of reportedTools.values())
+            finishTrace(finish, completed ? 'unknown' : 'error');
         } finally {
           liveTurns.delete(d.id);
         }

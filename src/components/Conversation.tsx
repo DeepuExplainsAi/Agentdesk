@@ -600,7 +600,13 @@ export default function Conversation(props: {
             })}
             <span />
           </div>
-          <For each={snapshot()?.deliveries.filter((d) => d.conversationId === cid() && d.quiet)}>
+          <For
+            each={
+              !query()
+                ? snapshot()?.deliveries.filter((d) => d.conversationId === cid() && d.quiet)
+                : []
+            }
+          >
             {(run) => (
               <details
                 class="quiet-run"

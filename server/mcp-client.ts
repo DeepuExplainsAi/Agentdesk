@@ -254,9 +254,11 @@ export function registerMcp(core: Core, secrets?: Secrets) {
       const currentTarget = request.agentId
         ? core.store.get<any>('mcpTargets', request.serverId + '-' + request.agentId)
         : undefined;
-      const boundAccount = Object.hasOwn(request, 'targetAccountId')
-        ? request.targetAccountId
-        : request.accountId;
+      const boundAccount = !request.agentId
+        ? null
+        : Object.hasOwn(request, 'targetAccountId')
+          ? request.targetAccountId
+          : request.accountId;
       if ((currentTarget?.accountId || null) !== (boundAccount || null))
         throw new PublicError('Member account target changed');
       if (request.accountId) {
