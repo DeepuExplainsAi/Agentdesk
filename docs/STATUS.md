@@ -1,5 +1,7 @@
 # AgentDesk status
 
+build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM.
+
 **Round 12: local gates PASS; all seven live scenarios STUB (network blocked).**
 Original local-first workspace; Node22.12+, Python3 for the exact-value scan.
 Runtime source from the merged baseline is retained; no paid/demo live substitution.

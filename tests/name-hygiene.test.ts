@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 
-it('keeps tracked source and narratives neutral, excluding reference inputs and the rule dictionary', () => {
+it('keeps tracked source and narratives neutral, excluding only the rule dictionary', () => {
   const dictionary = 'scripts/forbidden-words.txt';
   const rules = readFileSync(dictionary, 'utf8')
     .trim()
@@ -13,8 +13,7 @@ it('keeps tracked source and narratives neutral, excluding reference inputs and 
   for (const file of execFileSync('git', ['ls-files', '-z'], { maxBuffer: 16 * 1024 * 1024 })
     .toString()
     .split('\0')) {
-    if (!file || file.startsWith('docs/reference/') || file === dictionary || !existsSync(file))
-      continue;
+    if (!file || file === dictionary || !existsSync(file)) continue;
     const bytes = readFileSync(file);
     if (bytes.includes(0)) continue;
     const text = bytes.toString('utf8');

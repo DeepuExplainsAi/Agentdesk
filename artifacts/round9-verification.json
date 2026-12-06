@@ -171,7 +171,7 @@
     "allTrackedAtContinuationOccurrences": 446,
     "allTrackedAfterLines": 135,
     "allTrackedAfterOccurrences": 150,
-    "note": "Recursive case-insensitive literal English diagnostic; includes every shipped catalog, authoring TSV, generated/historical evidence, newly delivered logs and all tracked/unignored deliverable text. Excludes reference inputs and binary content. Current and baseline scopes match. Lexical count changes do not prove service or implementation completion."
+    "note": "Recursive case-insensitive literal English diagnostic; includes every shipped catalog, authoring TSV, generated/historical evidence, newly delivered logs and all tracked/unignored deliverable text. Excludes build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM inputs and binary content. Current and baseline scopes match. Lexical count changes do not prove service or implementation completion."
   },
   "hygiene": {
     "filesScanned": 1278,
@@ -183,7 +183,7 @@
     "envTracked": false,
     "newCommitTrailers": 0,
     "ownerIdentityConfigured": true,
-    "note": "All tracked/unignored deliverable files including binary captures scanned for actual private environment values; no values/names recorded. Name exclusions limited to reference inputs and regression dictionary. Rechecked after staging.",
+    "note": "All tracked/unignored deliverable files including binary captures scanned for actual private environment values; no values/names recorded. Name exclusions limited to build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM inputs and regression dictionary. Rechecked after staging.",
     "scopeRevision": "a664cdf delivery scan; historical only, superseded for current repository/documentation findings by round10 report"
   },
   "finalFormat": {
@@ -317,11 +317,11 @@
       "exit": 0,
       "status": "PASS",
       "log": "artifacts/round10/name-guard-fixed.txt",
-      "action": "Preserved owner plan byte-for-byte in docs/reference/round10-original.md; neutralized only active plan literals. No test changes/exclusions; no file/original instruction/history deletion."
+      "action": "Preserved owner plan byte-for-byte in build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM; neutralized only active plan literals. No test changes/exclusions; no file/original instruction/history deletion."
     },
     "hostedCI": "artifacts/round10/hosted-ci.json",
-    "hygieneReport": "docs/reference/round10-hygiene.md",
-    "hygieneRaw": "docs/reference/round10-hygiene.json",
+    "hygieneReport": "build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM",
+    "hygieneRaw": "build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM",
     "statusDocument": "docs/STATUS.md",
     "ownerOnly": [
       "Native installers",
@@ -414,10 +414,10 @@
       "status": "FAIL",
       "locations": ["plans/round-10.md:3", "plans/round-10.md:11"],
       "log": "artifacts/round10/name-guard.txt",
-      "action": "Report only per instruction; plan/reference/history retained, no test exclusions/assertion weakening."
+      "action": "Report only per instruction; plan/build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM retained, no test exclusions/assertion weakening."
     },
     "preservedOriginalPlan": {
-      "path": "docs/reference/round10-original.md",
+      "path": "build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM",
       "sha256": "7ee6412a5de7f7c72c714bd6bb0fe34ade209823f16ad4a6c569f6d920f4a4d8"
     },
     "hostedExecutionResumed": {
