@@ -1,0 +1,7 @@
+07 Agent to Agent
+
+01_Writer-ne-Reviewer-ko-message-bheja.png
+  Writer ne Reviewer ko message bheja: Writer ko bola caption Reviewer ko bhejo. Upar "2 messages with Reviewer" aaya, phir "Update from Reviewer" mein asli feedback wapas aaya.
+
+02_Reviewer-ki-taraf-se-dekha.png
+  Reviewer ki taraf se dekha: Reviewer chat mein "2 messages with Writer": Status done, caption review hua aur feedback Writer ko gaya. Right side panel mein Browser, Files, Threads, Terminal, Agent settings hain.

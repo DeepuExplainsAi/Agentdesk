@@ -1,0 +1,37 @@
+// Original, deliberately limited offline provider. No tools, network, or model claims.
+import { createInterface } from 'node:readline';
+// Bounded fixture pacing makes busy/queue UI checks reproducible without holding real providers.
+const requestedDelay = Number(process.env.AGENTDESK_DEMO_DELAY_MS || 45);
+const delay = Number.isFinite(requestedDelay) ? Math.max(10, Math.min(150, requestedDelay)) : 45;
+const out = (event) => process.stdout.write(JSON.stringify(event) + '\n');
+const lines = createInterface({ input: process.stdin });
+lines.once('line', async (line) => {
+  try {
+    const input = JSON.parse(line);
+    const prompt = String(input.prompt || '');
+    let response;
+    if (/hello|hi\b|work on together|can you do/i.test(prompt))
+      response = `Hello! I’m ${input.name}, your ${input.title || 'AI teammate'}.\n\nThis is an **offline demo**, so I’m not connected to a language model or external tools. You can try chatting, queue another message while I reply, or stop this turn.\n\nTo use a real model, add an OpenAI-compatible provider in Providers, then choose it in my settings. What would you like to work on?`;
+    else if (/plan|project|launch|steps/i.test(prompt))
+      response = `Let’s give that idea a little structure. Here’s an **example plan** for “${prompt.slice(0, 170)}”.\n\n**1. Define the outcome**\nWrite down what done looks like, who it helps, and one way to measure it.\n\n**2. Start with the smallest useful version**\nSeparate what’s essential from what can wait. Turn the essentials into a short checklist.\n\n**3. Make space for a second perspective**\nShare the draft with a teammate, capture open questions, and decide on the next concrete action.\n\n**Next step:** tell me the main constraint — time, scope, or resources.\n\nOffline demo · This is a simulated response, not model-generated work.`;
+    else
+      response = `I received your message:\n“${prompt.slice(0, 350)}”\n\nIn a connected workspace, I’d use your instructions and conversation history to help with this. For now, you’re using the **offline demo provider**.\n\nYou can explore the real workspace features:\n• Save a useful fact in Memories.\n• Create a side thread to explore an idea.\n• Add a routine for a recurring task.\n• Connect a model in Providers when you’re ready.\n\nNo external actions were performed.`;
+    if (/context|memory|memories|skill/i.test(prompt)) {
+      const memories = input.context?.memories || [];
+      const skills = input.context?.skills || [];
+      response = `Offline demo · Deterministic local context inspection, not a language model.\n\nMemories loaded:\n${memories.length ? memories.join('\n') : 'None'}\n\nSkills loaded:\n${skills.length ? skills.map((s) => s.name + ': ' + s.content).join('\n') : 'None'}\n\nNo external actions were performed.`;
+    }
+    if (input.model === 'demo-concise')
+      response = 'Offline demo · Concise mode\n' + response.slice(0, 900);
+    const chunks = response.match(/.{1,22}(?:\s|$)|.{1,22}/gs) || [];
+    for (const chunk of chunks) {
+      out({ type: 'delta', text: chunk });
+      await new Promise((r) => setTimeout(r, delay));
+    }
+    out({ type: 'complete' });
+    process.exit(0);
+  } catch {
+    out({ type: 'error', message: 'Demo input was invalid' });
+    process.exit(1);
+  }
+});

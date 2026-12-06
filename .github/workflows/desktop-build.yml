@@ -1,0 +1,48 @@
+name: Unsigned desktop installers
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    tags: ['desktop-v*']
+permissions:
+  contents: read
+jobs:
+  installers:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        include:
+          - os: macos-latest
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner || matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - if: runner.os == 'Linux'
+        run: npx playwright install --with-deps chromium
+      - if: runner.os != 'Linux'
+        run: npx playwright install chromium
+      - run: node --import tsx scripts/desktop-ci.ts test
+      - run: npm run build
+      - run: npm run desktop:build
+      - if: runner.os == 'Linux'
+        run: xvfb-run -a node_modules/.bin/electron --no-sandbox . --smoke
+        env:
+          AGENTDESK_SAFE_MODE: '1'
+          AGENTDESK_ENV_FILE: none
+      - run: node --import tsx scripts/desktop-ci.ts desktop:package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgentDesk-${{ matrix.os }}-unsigned
+          path: |
+            desktop-installers/*.exe
+            desktop-installers/*.dmg
+            desktop-installers/*.AppImage
+          if-no-files-found: error

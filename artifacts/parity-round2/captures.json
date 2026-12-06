@@ -1,0 +1,452 @@
+[
+  {
+    "section": "main",
+    "screen": "chat",
+    "file": "artifacts/parity-round2/main-chat.png"
+  },
+  {
+    "section": "main",
+    "screen": "server-rail",
+    "file": "artifacts/parity-round2/main-server-rail.png"
+  },
+  {
+    "section": "main",
+    "screen": "compact-sidebar",
+    "file": "artifacts/parity-round2/main-compact-sidebar.png"
+  },
+  {
+    "section": "main",
+    "screen": "expanded-sidebar",
+    "file": "artifacts/parity-round2/main-expanded-sidebar.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "more",
+    "file": "artifacts/parity-round2/left-rail-more.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "threads",
+    "file": "artifacts/parity-round2/left-rail-threads.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "workflows",
+    "file": "artifacts/parity-round2/left-rail-workflows.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "schedule",
+    "file": "artifacts/parity-round2/left-rail-schedule.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "usage",
+    "file": "artifacts/parity-round2/left-rail-usage.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "library",
+    "file": "artifacts/parity-round2/left-rail-library.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "providers",
+    "file": "artifacts/parity-round2/left-rail-providers.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "marketplace",
+    "file": "artifacts/parity-round2/left-rail-marketplace.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "crm",
+    "file": "artifacts/parity-round2/left-rail-crm.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "email",
+    "file": "artifacts/parity-round2/left-rail-email.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "credits",
+    "file": "artifacts/parity-round2/left-rail-credits.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "help",
+    "file": "artifacts/parity-round2/left-rail-help.png"
+  },
+  {
+    "section": "left-rail",
+    "screen": "thread-created",
+    "file": "artifacts/parity-round2/left-rail-thread-created.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "new",
+    "file": "artifacts/parity-round2/sidebar-new.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "folder-unavailable",
+    "file": "artifacts/parity-round2/sidebar-folder-unavailable.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "channel",
+    "file": "artifacts/parity-round2/sidebar-channel.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "channel-search",
+    "file": "artifacts/parity-round2/sidebar-channel-search.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "filters",
+    "file": "artifacts/parity-round2/sidebar-filters.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "edit-tabs",
+    "file": "artifacts/parity-round2/sidebar-edit-tabs.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "context",
+    "file": "artifacts/parity-round2/sidebar-context.png"
+  },
+  {
+    "section": "sidebar",
+    "screen": "unread",
+    "file": "artifacts/parity-round2/sidebar-unread.png"
+  },
+  {
+    "section": "editor",
+    "screen": "create",
+    "file": "artifacts/parity-round2/editor-create.png"
+  },
+  {
+    "section": "editor",
+    "screen": "filled",
+    "file": "artifacts/parity-round2/editor-filled.png"
+  },
+  {
+    "section": "editor",
+    "screen": "created",
+    "file": "artifacts/parity-round2/editor-created.png"
+  },
+  {
+    "section": "editor",
+    "screen": "settings",
+    "file": "artifacts/parity-round2/editor-settings.png"
+  },
+  {
+    "section": "editor",
+    "screen": "twelve-avatars",
+    "file": "artifacts/parity-round2/editor-twelve-avatars.png"
+  },
+  {
+    "section": "editor",
+    "screen": "settings-lower",
+    "file": "artifacts/parity-round2/editor-settings-lower.png"
+  },
+  {
+    "section": "editor",
+    "screen": "skills",
+    "file": "artifacts/parity-round2/editor-skills.png"
+  },
+  {
+    "section": "editor",
+    "screen": "skills-local",
+    "file": "artifacts/parity-round2/editor-skills-local.png"
+  },
+  {
+    "section": "editor",
+    "screen": "skills-enabled",
+    "file": "artifacts/parity-round2/editor-skills-enabled.png"
+  },
+  {
+    "section": "browser",
+    "screen": "launcher",
+    "file": "artifacts/parity-round2/browser-launcher.png"
+  },
+  {
+    "section": "browser",
+    "screen": "browser-empty",
+    "file": "artifacts/parity-round2/browser-browser-empty.png"
+  },
+  {
+    "section": "browser",
+    "screen": "files",
+    "file": "artifacts/parity-round2/browser-files.png"
+  },
+  {
+    "section": "browser",
+    "screen": "threads",
+    "file": "artifacts/parity-round2/browser-threads.png"
+  },
+  {
+    "section": "browser",
+    "screen": "terminal",
+    "file": "artifacts/parity-round2/browser-terminal.png"
+  },
+  {
+    "section": "settings",
+    "screen": "general",
+    "file": "artifacts/parity-round2/settings-general.png"
+  },
+  {
+    "section": "settings",
+    "screen": "appearance",
+    "file": "artifacts/parity-round2/settings-appearance.png"
+  },
+  {
+    "section": "settings",
+    "screen": "notifications",
+    "file": "artifacts/parity-round2/settings-notifications.png"
+  },
+  {
+    "section": "settings",
+    "screen": "voice",
+    "file": "artifacts/parity-round2/settings-voice.png"
+  },
+  {
+    "section": "settings",
+    "screen": "keyboard",
+    "file": "artifacts/parity-round2/settings-keyboard.png"
+  },
+  {
+    "section": "settings",
+    "screen": "profile",
+    "file": "artifacts/parity-round2/settings-profile.png"
+  },
+  {
+    "section": "settings",
+    "screen": "billing",
+    "file": "artifacts/parity-round2/settings-billing.png"
+  },
+  {
+    "section": "settings",
+    "screen": "invite-friends",
+    "file": "artifacts/parity-round2/settings-invite-friends.png"
+  },
+  {
+    "section": "settings",
+    "screen": "mobile-connect",
+    "file": "artifacts/parity-round2/settings-mobile-connect.png"
+  },
+  {
+    "section": "settings",
+    "screen": "app-behavior",
+    "file": "artifacts/parity-round2/settings-app-behavior.png"
+  },
+  {
+    "section": "settings",
+    "screen": "dynamic-island",
+    "file": "artifacts/parity-round2/settings-dynamic-island.png"
+  },
+  {
+    "section": "settings",
+    "screen": "agent-dock",
+    "file": "artifacts/parity-round2/settings-agent-dock.png"
+  },
+  {
+    "section": "settings",
+    "screen": "computer-use",
+    "file": "artifacts/parity-round2/settings-computer-use.png"
+  },
+  {
+    "section": "settings",
+    "screen": "updates",
+    "file": "artifacts/parity-round2/settings-updates.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-general",
+    "file": "artifacts/parity-round2/settings-local-general.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-providers",
+    "file": "artifacts/parity-round2/settings-local-providers.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-personality",
+    "file": "artifacts/parity-round2/settings-local-personality.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-agent-defaults",
+    "file": "artifacts/parity-round2/settings-local-agent-defaults.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-memory",
+    "file": "artifacts/parity-round2/settings-local-memory.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-vault",
+    "file": "artifacts/parity-round2/settings-local-vault.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-browser-profiles",
+    "file": "artifacts/parity-round2/settings-local-browser-profiles.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-routines",
+    "file": "artifacts/parity-round2/settings-local-routines.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-sites",
+    "file": "artifacts/parity-round2/settings-local-sites.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-members",
+    "file": "artifacts/parity-round2/settings-local-members.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-permissions",
+    "file": "artifacts/parity-round2/settings-local-permissions.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-audit-log",
+    "file": "artifacts/parity-round2/settings-local-audit-log.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-storage",
+    "file": "artifacts/parity-round2/settings-local-storage.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-remote-desktop",
+    "file": "artifacts/parity-round2/settings-local-remote-desktop.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-import",
+    "file": "artifacts/parity-round2/settings-local-import.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-transfer",
+    "file": "artifacts/parity-round2/settings-local-transfer.png"
+  },
+  {
+    "section": "settings",
+    "screen": "local-experimental",
+    "file": "artifacts/parity-round2/settings-local-experimental.png"
+  },
+  {
+    "section": "server",
+    "screen": "menu",
+    "file": "artifacts/parity-round2/server-menu.png"
+  },
+  {
+    "section": "server",
+    "screen": "local-settings",
+    "file": "artifacts/parity-round2/server-local-settings.png"
+  },
+  {
+    "section": "server",
+    "screen": "team",
+    "file": "artifacts/parity-round2/server-team.png"
+  },
+  {
+    "section": "server",
+    "screen": "pricing-unavailable",
+    "file": "artifacts/parity-round2/server-pricing-unavailable.png"
+  },
+  {
+    "section": "server",
+    "screen": "roles-unavailable",
+    "file": "artifacts/parity-round2/server-roles-unavailable.png"
+  },
+  {
+    "section": "server",
+    "screen": "remote-unavailable",
+    "file": "artifacts/parity-round2/server-remote-unavailable.png"
+  },
+  {
+    "section": "onboarding",
+    "screen": "team",
+    "file": "artifacts/parity-round2/onboarding-team.png"
+  },
+  {
+    "section": "onboarding",
+    "screen": "language",
+    "file": "artifacts/parity-round2/onboarding-language.png"
+  },
+  {
+    "section": "onboarding",
+    "screen": "signin",
+    "file": "artifacts/parity-round2/onboarding-signin.png"
+  },
+  {
+    "section": "onboarding",
+    "screen": "unavailable",
+    "file": "artifacts/parity-round2/onboarding-unavailable.png"
+  },
+  {
+    "section": "onboarding",
+    "screen": "code-unavailable",
+    "file": "artifacts/parity-round2/onboarding-code-unavailable.png"
+  },
+  {
+    "section": "onboarding",
+    "screen": "create-empty",
+    "file": "artifacts/parity-round2/onboarding-create-empty.png"
+  },
+  {
+    "section": "chat",
+    "screen": "mention",
+    "file": "artifacts/parity-round2/chat-mention.png"
+  },
+  {
+    "section": "chat",
+    "screen": "draft",
+    "file": "artifacts/parity-round2/chat-draft.png"
+  },
+  {
+    "section": "chat",
+    "screen": "add",
+    "file": "artifacts/parity-round2/chat-add.png"
+  },
+  {
+    "section": "chat",
+    "screen": "hover",
+    "file": "artifacts/parity-round2/chat-hover.png"
+  },
+  {
+    "section": "chat",
+    "screen": "more",
+    "file": "artifacts/parity-round2/chat-more.png"
+  },
+  {
+    "section": "chat",
+    "screen": "reply",
+    "file": "artifacts/parity-round2/chat-reply.png"
+  },
+  {
+    "section": "chat",
+    "screen": "pins",
+    "file": "artifacts/parity-round2/chat-pins.png"
+  },
+  {
+    "section": "chat",
+    "screen": "agent-exchanges",
+    "file": "artifacts/parity-round2/chat-agent-exchanges.png"
+  }
+]

@@ -1,0 +1,103 @@
+import { createHash, randomBytes } from 'node:crypto';
+import { uid, type Core } from './core';
+import type { Secrets } from './secrets';
+import { customProviderFetch, resolvePublicUrl } from './network-policy';
+import { PublicError } from './public-error';
+const hash = (s: string) => createHash('sha256').update(s).digest('base64url');
+export function registerMcpOAuth(core: Core, secrets: Secrets) {
+  core.handlers.set('mcp.oauthstart', async (input) => {
+    core.require('mcpServers', input.serverId);
+    for (const endpoint of [input.authorizeUrl, input.tokenUrl]) {
+      const u = new URL(endpoint);
+      if (u.search || u.hash || u.username || u.password)
+        throw new PublicError('OAuth endpoints must not contain query, fragment or credentials');
+      if (
+        u.protocol !== 'https:' &&
+        !(
+          process.env.AGENTDESK_ALLOW_LOCAL_PROVIDERS === '1' &&
+          u.protocol === 'http:' &&
+          ['127.0.0.1', 'localhost'].includes(u.hostname)
+        )
+      )
+        throw new PublicError('OAuth endpoints require HTTPS');
+      if (!(
+        process.env.AGENTDESK_ALLOW_LOCAL_PROVIDERS === '1' &&
+        ['127.0.0.1', 'localhost'].includes(u.hostname)
+      ))
+        await resolvePublicUrl(endpoint);
+    }
+    const state = randomBytes(32).toString('hex'),
+      verifier = randomBytes(48).toString('base64url');
+    secrets.set(
+      'oauth-' + hash(state),
+      JSON.stringify({ ...input, verifier, expiresAt: Date.now() + 300000 }),
+    );
+    const url = new URL(input.authorizeUrl);
+    url.search = new URLSearchParams({
+      response_type: 'code',
+      client_id: input.clientId,
+      redirect_uri: input.redirectUri,
+      state,
+      code_challenge: hash(verifier),
+      code_challenge_method: 'S256',
+    }).toString();
+    return { authorizeUrl: url.toString(), state, expiresIn: 300 };
+  });
+  core.handlers.set('mcp.oauthfinish', async ({ state, code }) => {
+    const key = 'oauth-' + hash(state),
+      encoded = secrets.get(key);
+    if (!encoded) throw new PublicError('OAuth state expired or used');
+    secrets.remove(key);
+    const input = JSON.parse(encoded);
+    if (input.expiresAt < Date.now()) throw new PublicError('OAuth state expired');
+    const response = await customProviderFetch(input.tokenUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        grant_type: 'authorization_code',
+        code,
+        redirect_uri: input.redirectUri,
+        client_id: input.clientId,
+        code_verifier: input.verifier,
+      }),
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw new PublicError('OAuth token exchange refused');
+    const reader = response.body?.getReader();
+    if (!reader) throw new PublicError('Empty OAuth response');
+    let size = 0;
+    const chunks = [];
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        size += value.length;
+        if (size > 64000) throw new PublicError('OAuth response too large');
+        chunks.push(Buffer.from(value));
+      }
+    } finally {
+      await reader.cancel();
+    }
+    const data = JSON.parse(Buffer.concat(chunks).toString());
+    if (typeof data.access_token !== 'string' || data.access_token.length > 8000)
+      throw new PublicError('OAuth access token missing');
+    const id = uid('account');
+    secrets.set('mcp-account-' + id, data.access_token);
+    return core.store.put('mcpAccounts', {
+      id,
+      serverId: input.serverId,
+      name: input.name,
+      createdAt: Date.now(),
+      expiresAt:
+        typeof data.expires_in === 'number'
+          ? Date.now() + Math.max(0, data.expires_in) * 1000
+          : undefined,
+    });
+  });
+  core.handlers.set('mcp.accountdelete', ({ id }) => {
+    core.require('mcpAccounts', id);
+    secrets.remove('mcp-account-' + id);
+    core.store.remove('mcpAccounts', id);
+    return { ok: true };
+  });
+}

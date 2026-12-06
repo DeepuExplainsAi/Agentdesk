@@ -1,0 +1,35 @@
+# Round 8 — reach and operations
+
+Reference `8aafe50`, fixed branch `fixed session branch`, existing PR #1. Baseline 53 case-insensitive unavailable source lines. Original code/assets, token-only appearance, fixtures, ignored/encrypted credentials. Never merge, tag, create another branch/PR or add attribution trailers.
+
+| Item          | Implementation / acceptance test                                                                                                                                                                                                                                                                |
+| ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A adapters    | Data definitions and bounded public-stream parsers for eleven named tools plus generic ACP; owner-only detection/inspection/test/run/stop/resume, raw unknown events; recorded original sample and actual child fixture tests. Uncertain flags marked configurable/unverified.                  |
+| B messaging   | Encrypted owner connector configuration, sender grants, thread routing, bounded attachments/rates/stop/audit, HTTP/websocket transports; local API-shape fixtures. Real accounts explicitly untested.                                                                                           |
+| C phone       | Original manifest/icons, offline shell worker/install/reconnect; per-device revocable push subscription with quiet-hours/fixture tests; remote HTTPS/fixed-origin gate; phone documentation.                                                                                                    |
+| D extension   | Original MV3 pairing/quick chat/page-selection/per-site read grants/revoke, authenticated bounded routes, zip CI; fixture/headless loading where supported, explicit runtime limitations otherwise.                                                                                             |
+| E languages   | Catalog/plural/number/date/RTL framework, persistent language picker, complete-key lint; extract user-facing component strings where safely mechanically identifiable, explicitly inventory untranslated residue. Token light/dark/system/accent/zoom/font/motion/contrast with contrast tests. |
+| F1 desktop    | Inspect actual tag run logs across three OS; fix errors and verify artifacts/smoke where CI permits without tag/branch changes.                                                                                                                                                                 |
+| F2 updates    | Ed25519 signed manifest generation/verification, downgrade/hash refusal and rollback-safe staging, CI configuration and signing docs; tamper/rollback fixtures. No private signing key in repo.                                                                                                 |
+| F3 operations | Bounded daily/weekly backup retention/encryption, restore dry-run/integrity and owner-only metrics/status UI; fake-clock/temp-data tests.                                                                                                                                                       |
+| F4 load       | 50 concurrent fake-provider streams, ordering/no-loss/memory budgets measured and reported.                                                                                                                                                                                                     |
+| G quality     | New states in registry/click/layout and accessibility checks; full check/E2E/layout, all/prod audit zero, docs/current evidence/push.                                                                                                                                                           |
+| H keys        | No live provider/account calls, key output/copy or tracked credentials; verify ignore and tracked-file status.                                                                                                                                                                                  |
+
+## Delivery rule
+
+Continue through failures rather than checkpoints. Anything not safely executable with the available public protocol/toolchain must have a concrete GAPS entry, never a fabricated real-service success. Record actual metrics and workflow links; builds are not runtime proof.
+
+## Executed acceptance and honest disposition
+
+Source d29633c, exact-source serial gate: **143tests/29files +format/type/build/desktopbuild +138smoke zero; full E2E33/33PASS52.2min; click172states/704enabled/142disabled/0failures41.8min; layout516/516zero**. All/prod npm audits0. Detailed durable index `artifacts/round8-verification.json`; QA/GAPS are authoritative.
+
+- A: original samples, actual bounded child/ACP tests, unknown raw parsing and owner-role denial pass. Installed releases/accounts untested; six text mappings and native history/model/auth/resume limits explicitly GAPS/ADAPTERS, not fabricated success.
+- B: actual HTTP/WS API-shape fixtures, encrypted tokens/sender/thread/stop/quotas/audit pass. Reviewed credentialed media/outbox/gateway replay missing; separate Slack socket credential currently API-only. Concrete implementation debt in GAPS.
+- C/D: real offline SW, push policy/quiet-hour/revoke fixture, browser permission denial, exact-origin remote policy and HTTP extension permission boundaries pass. Unpacked extension worker/panel actually loaded in CI47371696158/ZIP. Real push/device accounts untested; autonomous active-tab agent read absent.
+- E:1177keys×4 catalog/key/staticJSX/space-boundary/plural/basecontrast fixtures pass. **Only33/33/32HI/ES/DEvalues differ fromEnglish**; full translation/expression extraction/all-token-pair/RTL acceptance remains concrete implementation work in GAPS, not account-blocked. No visual redesign.
+- F: desktop47371695505all3OS installers+LinuxXvfbPASS; container47371695478PASS. Ephemeral signing/check/staging/rollback fixtures pass, but protected signing workflow unrun and installed-app update integration/trust-root/rollback absent. Backup scheduler/encryption/retention/dryrun/integrity and owner metrics pass; not a whole-host backup.
+- F load:50simultaneous×30ordered chunks,peak50/all50complete,491ms,RSS+13,795,328bytes vs256MiBbudget.200agents/50channels/20kmessages snapshot85ms/search1ms vs1000/200msbudgets.
+- G/H: new states/axe and full gates above pass; docs/evidence sampled visually. future-placeholder53→14TS/TSX, plus36catalog messages×4 gives158recursive matches: relocation is not39implemented capabilities. Billing/hosted purchases/credits remain disabled. `.env` ignored/untracked; fixtures only, no live secret call/copy/output.
+
+Delivery uses the stated DONE alternative for concrete GAPS, not a claim that A–F are feature-complete. Same branch/PR, no merge or new PR.

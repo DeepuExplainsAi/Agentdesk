@@ -1,0 +1,26 @@
+name: Browser companion package
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+        env:
+          ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      - run: npx playwright install --with-deps chromium
+      - run: node --import tsx scripts/extension-smoke.ts
+      - run: node -e "const m=require('./extension/manifest.json');if(m.manifest_version!==3)process.exit(1)"
+      - run: cd extension && zip -r ../agentdesk-companion.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AgentDesk-companion
+          path: agentdesk-companion.zip

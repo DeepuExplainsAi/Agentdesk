@@ -1,0 +1,78 @@
+import { PublicError } from './public-error';
+import type { Core } from './core';
+import { defaultSettings } from './core';
+import { agentTemplates, skillTemplates } from '../shared/catalog';
+import type { Skill } from '../shared/types';
+export function registerSettings(core: Core) {
+  core.handlers.set('team.capabilities', () => ({
+    mode: 'authenticated-workspace',
+    invites: true,
+    roles: true,
+    webrtc: false,
+    mobileNative: false,
+    extension: false,
+  }));
+  core.handlers.set('team.invite', () => ({
+    available: false,
+    message:
+      'Use Team → Members to create an authenticated invitation link. This legacy command sends no email. No invite was sent.',
+  }));
+  core.handlers.set('settings.update', (input) =>
+    core.store.put('settings', {
+      ...defaultSettings,
+      ...core.store.get<any>('settings', 'preferences'),
+      ...input,
+      id: 'preferences',
+      analytics: false,
+    }),
+  );
+  core.handlers.set('workspace.export', () => {
+    const s = core.snapshot();
+    return {
+      format: 'agentdesk-workspace',
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      agents: s.agents,
+      messages: s.messages,
+      channels: s.channels,
+      threads: s.threads,
+      routines: s.routines,
+      memories: s.memories,
+      skills: s.skills,
+      workflows: s.workflows,
+      settings: s.settings,
+      notice:
+        'No vault, provider keys, credentials, browser cookies, delivery state, or workspace files are included.',
+    };
+  });
+  core.handlers.set('marketplace.install', async ({ templateId }) => {
+    const template = agentTemplates.find((t) => t.id === templateId);
+    if (!template) throw new PublicError('Template not found');
+    const installed = core.store.get<any>('installations', templateId);
+    if (installed && core.store.get('agents', installed.agentId))
+      return core.require('agents', installed.agentId);
+    const a = await core.execute('agent.create', {
+      name: template.name,
+      title: template.title,
+      instructions: template.instructions,
+      hue: template.hue,
+      shape: template.shape,
+    });
+    core.store.put('installations', { id: templateId, agentId: a.id });
+    return a;
+  });
+  core.handlers.set('marketplace.skill', async ({ templateId, agentId }) => {
+    const t = skillTemplates.find((t) => t.id === templateId);
+    if (!t) throw new PublicError('Skill template not found');
+    const old = core.store.all<Skill>('skills').find((s) => s.name === t.name);
+    if (old && old.agentIds.includes(agentId)) return old;
+    return core.execute('skill.save', {
+      id: old?.id,
+      name: t.name,
+      description: t.description,
+      content: old?.content || t.content,
+      agentIds: [...(old?.agentIds || []), agentId],
+      enabled: old?.enabled ?? true,
+    });
+  });
+}

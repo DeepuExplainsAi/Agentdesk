@@ -1,0 +1,122 @@
+import { z } from 'zod';
+const id = z.string().regex(/^[a-zA-Z0-9-]{1,120}$/);
+const text = z.string().trim().min(1).max(32000);
+const args = z
+  .array(
+    z
+      .string()
+      .max(4000)
+      .refine((s) => !s.includes('\0')),
+  )
+  .max(40);
+export const depthSchemas = {
+  'runner.save': z.object({
+    adapterId: z.string().max(60).optional(),
+    modelArgs: args.optional(),
+    liveSteer: z.boolean().default(false),
+    id: id.optional(),
+    name: z.string().min(1).max(80),
+    command: z.string().max(1000),
+    args: args.default([]),
+    env: z.record(z.string().regex(/^[A-Z][A-Z0-9_]{0,60}$/), z.string().max(4000)).default({}),
+    versionArgs: args.default(['--version']),
+    modelsArgs: args.default(['--models']),
+    signInArgs: args.optional(),
+    models: z.array(z.string().min(1).max(120)).min(1).max(100),
+    enabled: z.boolean().default(true),
+  }),
+  'runner.detect': z.object({ id }),
+  'runner.install': z.object({ id }),
+  'runner.signin': z.object({ id }),
+  'runner.resume': z.object({
+    agentId: id,
+    conversationId: id.optional(),
+    text: text.default('Resume the previous session.'),
+  }),
+  'provider.accounts': z.object({ id, keys: z.array(z.string().min(1).max(4000)).max(10) }),
+  'provider.backups': z.object({
+    agentId: id,
+    models: z.array(z.object({ provider: id, model: z.string().min(1).max(120) })).max(5),
+  }),
+  'provider.discover': z.object({}),
+  'depth.list': z.object({}),
+  'agent.question': z.object({ agentId: id, text }),
+  'agent.propose': z.object({ agentId: id, description: text }),
+  'agent.helper': z.object({ agentId: id, text }),
+  'agent.review': z.object({ agentId: id }),
+  'review.decide': z.object({ id, approved: z.boolean() }),
+  'agent.portable': z.object({ id }),
+  'agent.import': z.object({ bundle: z.unknown() }),
+  'agent.policy': z.object({ agentId: id, allowed: z.array(id).max(200) }),
+  'channel.control': z.object({
+    id,
+    action: z.enum(['stop', 'resume', 'reassign', 'delegate', 'archive', 'restore']),
+    agentId: id.optional(),
+    text: text.optional(),
+  }),
+  'customer.save': z.object({
+    id: id.optional(),
+    name: z.string().trim().min(1).max(120),
+    email: z.union([z.email(), z.literal('')]).default(''),
+    notes: z.string().max(32000).default(''),
+    tags: z.array(z.string().trim().min(1).max(60)).max(30).default([]),
+  }),
+  'customer.delete': z.object({ id }),
+  'customer.list': z.object({ query: z.string().max(200).default('') }),
+  'customer.csv': z.object({ csv: z.string().max(1000000).optional() }),
+  'catalog.list': z.object({}),
+  'catalog.install': z.object({ id }),
+  'catalog.uninstall': z.object({ id }),
+  'routine.options': z.object({ id, quiet: z.boolean().optional(), token: z.boolean().optional() }),
+  'routine.retry': z.object({ id }),
+  'workflow.folder': z.object({ id, folder: z.string().max(80) }),
+  'workflow.history': z.object({ id }),
+  'mail.configure': z.object({
+    host: z.string().min(1).max(254),
+    imapPort: z.number().int().min(1).max(65535),
+    smtpPort: z.number().int().min(1).max(65535),
+    user: z.string().min(1).max(254),
+    password: z.string().min(1).max(4000),
+    tls: z.boolean().default(true),
+  }),
+  'mail.tags': z.object({ id, tags: z.array(z.string().trim().min(1).max(40)).max(20) }).strict(),
+  'mail.rule': z
+    .object({
+      id: id.optional(),
+      field: z.enum(['from', 'subject']),
+      contains: z.string().trim().min(1).max(200),
+      tag: z.string().trim().min(1).max(40),
+      enabled: z.boolean().default(true),
+    })
+    .strict(),
+  'mail.ruledelete': z.object({ id }).strict(),
+  'mail.sync': z.object({}),
+  'mail.draft': z.object({
+    id: id.optional(),
+    to: z.union([z.email(), z.literal('')]).default(''),
+    subject: z.string().max(200).default(''),
+    text: z.string().max(32000).default(''),
+  }),
+  'mail.send': z.object({ id }),
+  'mail.suggest': z.object({ id, agentId: id }),
+  'mail.template': z.object({ name: z.string().min(1).max(80), text }),
+  'mcp.oauthstart': z.object({
+    serverId: id,
+    name: z.string().min(1).max(80),
+    authorizeUrl: z.url(),
+    tokenUrl: z.url(),
+    clientId: z.string().min(1).max(200),
+    redirectUri: z.url(),
+  }),
+  'mcp.oauthfinish': z.object({
+    state: z.string().min(1).max(200),
+    code: z.string().min(1).max(2000),
+  }),
+  'mcp.accountdelete': z.object({ id }),
+  'mcp.revoke': z.object({ serverId: id, agentId: id }),
+  'mcp.grant': z.object({
+    serverId: id,
+    agentId: id,
+    tools: z.array(z.string().min(1).max(120)).max(100),
+  }),
+} as const;

@@ -1,0 +1,243 @@
+export type Agent = {
+  avatarStyle?: 'enamel' | 'outline' | 'soft';
+  avatarEyes?: number | null;
+  effort?: 'default' | 'low' | 'medium' | 'high';
+  pendingProvider?: string;
+  pendingModel?: string;
+  pendingEffort?: 'default' | 'low' | 'medium' | 'high';
+  compactReplies?: boolean;
+  replyFormat?: 'text' | 'json';
+  id: string;
+  name: string;
+  title: string;
+  instructions: string;
+  provider: string;
+  model: string;
+  hue: number;
+  shape: number;
+  status: 'idle' | 'working' | 'error';
+  pinned: boolean;
+  hidden: boolean;
+  unread: boolean;
+  muted: boolean;
+  notificationLevel?: 'inherit' | 'all' | 'needs-me' | 'none';
+  contextWindow?: number;
+  reviewAfterTurns?: boolean;
+  autoRotateContext?: boolean;
+  previewTasks?: boolean;
+  busyMode: 'queue' | 'steer';
+  createdAt: number;
+  updatedAt: number;
+  folder: string;
+  order?: number;
+};
+export type Message = {
+  id: string;
+  conversationId: string;
+  agentId: string | null;
+  role: 'user' | 'assistant' | 'system';
+  text: string;
+  status: 'complete' | 'streaming' | 'stopped' | 'error';
+  createdAt: number;
+  pinned: boolean;
+  deletedAt?: number;
+  reaction?: '' | 'like' | 'heart' | 'idea';
+  replyTo?: string;
+  deliveryId?: string;
+  provider?: string;
+  model?: string;
+  attachments?: { name: string; size: number; content: string }[];
+};
+export type Delivery = {
+  preview?: { revision: string; fingerprint: string; status: 'pending' | 'approved'; task: string };
+  routineId?: string;
+  suppressNotification?: boolean;
+  id: string;
+  agentId: string;
+  conversationId: string;
+  clientMessageId: string;
+  text: string;
+  status: 'queued' | 'held' | 'running' | 'complete' | 'stopped' | 'error';
+  queueOrder: number;
+  createdAt: number;
+  error?: string;
+  usage?: { promptTokens?: number; completionTokens?: number; cost?: number; currency: 'USD' };
+  steering?: string;
+  steeredInto?: string;
+  lane: 'main' | 'task' | 'channel' | 'messaging';
+  sender?: string;
+  provider?: string;
+  model?: string;
+};
+export type Channel = {
+  folder?: string;
+  order?: number;
+  id: string;
+  name: string;
+  purpose: string;
+  agentIds: string[];
+  leadId: string;
+  archived: boolean;
+  createdAt: number;
+};
+export type Thread = {
+  rotationSource?: string;
+  id: string;
+  agentId: string;
+  name: string;
+  archived: boolean;
+  createdAt: number;
+};
+export type Routine = {
+  id: string;
+  name: string;
+  agentId: string;
+  prompt: string;
+  kind: 'once' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'cron';
+  time: string;
+  cron: string;
+  timezone: string;
+  nextRun: number;
+  enabled: boolean;
+  lastRun?: number;
+  createdAt: number;
+};
+export type Memory = {
+  relevant?: boolean;
+  id: string;
+  agentId: string;
+  text: string;
+  always: boolean;
+  createdAt: number;
+};
+export type Skill = {
+  id: string;
+  name: string;
+  description: string;
+  content: string;
+  agentIds: string[];
+  enabled: boolean;
+  revision: number;
+};
+export type Provider = {
+  id: string;
+  name: string;
+  kind: 'demo' | 'openai' | 'cli';
+  environmentManaged?: boolean;
+  baseUrl: string;
+  models: string[];
+  enabled: boolean;
+  hasKey: boolean;
+  hasSignIn?: boolean;
+};
+export type WorkflowNode = {
+  /** Host-generated origin shared by expanded loop passes, never accepted from graph input. */
+  sourceKey?: string;
+  id: string;
+  kind:
+    | 'trigger'
+    | 'prompt'
+    | 'agent'
+    | 'model'
+    | 'condition'
+    | 'approval'
+    | 'output'
+    | 'note'
+    | 'loop'
+    | 'group';
+  body?: Graph;
+  iterations?: number;
+  name: string;
+  x: number;
+  y: number;
+  text: string;
+  agentId?: string;
+  locked?: boolean;
+  check?: string;
+};
+export type WorkflowEdge = {
+  id: string;
+  from: string;
+  to: string;
+  type: 'text' | 'image' | 'file';
+  branch?: 'yes' | 'no';
+};
+export type Graph = { nodes: WorkflowNode[]; edges: WorkflowEdge[] };
+export type Workflow = {
+  folder?: string;
+  id: string;
+  name: string;
+  revision: number;
+  graph: Graph;
+  paused: boolean;
+  updatedAt: number;
+};
+export type WorkflowRun = {
+  id: string;
+  workflowId: string;
+  graph: Graph;
+  status: 'running' | 'approval' | 'done' | 'failed' | 'stopped';
+  steps: {
+    nodeId: string;
+    status: 'running' | 'done' | 'approval' | 'failed' | 'skipped';
+    output: string;
+    input?: string;
+    inputSignature?: string;
+    cachedFrom?: string;
+    deliveryId?: string;
+    branch?: 'yes' | 'no';
+  }[];
+  createdAt: number;
+  error?: string;
+  requestId?: string;
+};
+export type VaultItem = {
+  id: string;
+  name: string;
+  kind: 'login' | 'apiKey' | 'contact' | 'card';
+  username: string;
+  website: string;
+  createdAt: number;
+};
+export type BrowserTab = {
+  id: string;
+  agentId: string;
+  url: string;
+  title: string;
+  takeover: boolean;
+};
+export type Settings = {
+  workspaceName: string;
+  profileName: string;
+  sendShortcut: 'enter' | 'mod-enter';
+  showSteps: boolean;
+  compactActions: boolean;
+  analytics: boolean;
+  readAloud: boolean;
+  speechSpeed: string;
+  notifications: boolean;
+  preview: boolean;
+  movingFaces: boolean;
+  accent: string;
+  bubbleStyle: string;
+  [key: string]: unknown;
+};
+export type Snapshot = {
+  folders: { id: string; name: string; order: number }[];
+  agents: Agent[];
+  messages: Message[];
+  deliveries: Delivery[];
+  channels: Channel[];
+  threads: Thread[];
+  routines: Routine[];
+  memories: Memory[];
+  skills: Skill[];
+  providers: Provider[];
+  workflows: Workflow[];
+  runs: WorkflowRun[];
+  vault: VaultItem[];
+  browserTabs: BrowserTab[];
+  settings: Settings;
+  demoSeeded: boolean;
+  installations: { id: string; agentId: string }[];
+};

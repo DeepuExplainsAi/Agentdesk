@@ -1,0 +1,1173 @@
+import { createServer as createHttpServer } from 'node:http';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { fixtureLogin } from './auth';
+import { request as httpRequest } from 'playwright-core';
+import type { Page, APIRequestContext } from 'playwright-core';
+export type AuditContext = {
+  page: Page;
+  base: string;
+  dataDir?: string;
+  api: (command: string, input?: unknown) => Promise<any>;
+  state: any;
+  mail?: { imapPort: number; smtpPort: number };
+  oauth?: { base: string };
+  login?: { base: string };
+};
+export type AuditState = {
+  id: string;
+  profile: 'empty' | 'populated' | 'anonymous';
+  open: (c: AuditContext) => Promise<void>;
+  fast?: boolean;
+};
+export const personalTabs = [
+  'General',
+  'Appearance',
+  'Notifications',
+  'Voice',
+  'Keyboard',
+  'Profile',
+  'Billing',
+  'Invitations',
+  'Mobile Connect',
+  'App behavior',
+  'Dynamic Island',
+  'Agent dock',
+  'Computer Use',
+  'Updates',
+];
+export const localTabs = [
+  'General',
+  'Providers',
+  'Personality',
+  'Agent defaults',
+  'Memory',
+  'Vault',
+  'Browser profiles',
+  'Routines',
+  'Sites',
+  'Members',
+  'Permissions',
+  'Audit log',
+  'Storage',
+  'Remote desktop',
+  'Import',
+  'Transfer',
+  'Experimental',
+];
+export const railPages = [
+  'Workflows',
+  'Threads',
+  'Usage',
+  'Schedule',
+  'Library',
+  'Providers',
+  'Marketplace',
+  'Memories',
+  'Vault',
+  'Team',
+  'Credits',
+  'CRM',
+  'Email',
+];
+export const slug = (name: string) =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/-$/, '');
+export async function button(page: Page, name: string) {
+  await page.getByRole('button', { name, exact: true }).click();
+}
+export async function nav(page: Page, name: string) {
+  const rail = page.getByRole('navigation', { name: 'Pages', exact: true });
+  const target = rail.getByRole('button', { name, exact: true });
+  if (await target.isVisible()) await target.click();
+  else {
+    await button(page, 'More pages');
+    await page.locator('.rail-dropdown').getByRole('button', { name, exact: true }).click();
+  }
+}
+export async function chat(c: AuditContext) {
+  await c.page.locator('.conversation,.creating-agent').first().waitFor();
+  if (!(await c.page.locator('.agent-hit').first().isVisible()))
+    await button(c.page, 'Toggle sidebar');
+  await c.page.locator('.agent-hit').first().click();
+}
+async function sidebar(p: Page) {
+  if (!(await p.getByRole('button', { name: 'New chat', exact: true }).isVisible()))
+    await button(p, 'Toggle sidebar');
+}
+async function edit(c: AuditContext) {
+  await chat(c);
+  await c.page.locator('.agent-title').click();
+}
+async function panel(c: AuditContext, name: string) {
+  await chat(c);
+  await button(c.page, 'Open side panel');
+  await button(c.page, 'Open ' + name);
+}
+async function settings(c: AuditContext, name: string, local = false) {
+  await button(c.page, 'Settings');
+  if (local) await button(c.page, 'Local server settings');
+  await c.page
+    .getByRole('navigation', { name: 'Settings sections' })
+    .getByRole('button', { name, exact: true })
+    .click();
+}
+export const states: AuditState[] = [];
+function add(
+  id: string,
+  open: AuditState['open'],
+  profile: AuditState['profile'] = 'populated',
+  fast = false,
+) {
+  states.push({ id, open, profile, fast });
+}
+for (const profile of ['empty', 'populated'] as const) {
+  for (const page of railPages)
+    add(
+      `${profile}-${slug(page)}`,
+      async (c) => nav(c.page, page),
+      profile,
+      ['Schedule', 'Email', 'Library', 'Threads', 'Workflows', 'CRM', 'Team'].includes(page) &&
+        profile === 'populated',
+    );
+}
+for (const tab of personalTabs)
+  add(
+    'settings-' + slug(tab),
+    (c) => settings(c, tab),
+    'populated',
+    tab === 'General' || tab === 'Billing',
+  );
+for (const tab of localTabs)
+  add('local-' + slug(tab), (c) => settings(c, tab, true), 'populated', tab === 'General');
+add('onboarding-team', async () => {}, 'empty', true);
+add('onboarding-language', (c) => button(c.page, 'English'), 'empty'); // All four catalog choices persist through the shared language setter.
+add(
+  'onboarding-signin',
+  async (c) => {
+    await button(c.page, 'Preview emailed-code sign-in');
+  },
+  'empty',
+);
+add(
+  'onboarding-unavailable',
+  async (c) => {
+    await button(c.page, 'Preview emailed-code sign-in');
+    await c.page.getByRole('textbox', { name: 'Email', exact: true }).fill('owner@example.test');
+    await button(c.page, 'Explain unavailable email codes');
+  },
+  'empty',
+);
+add(
+  'onboarding-code',
+  async (c) => {
+    await button(c.page, 'Preview emailed-code sign-in');
+    await c.page.getByRole('textbox', { name: 'Email', exact: true }).fill('owner@example.test');
+    await button(c.page, 'Explain unavailable email codes');
+    await button(c.page, 'Preview code screen · Unavailable');
+  },
+  'empty',
+);
+add(
+  'new-agent',
+  async (c) => {
+    await c.page.keyboard.press('Control+Shift+A');
+  },
+  'populated',
+  true,
+);
+add('agent-settings', edit, 'populated', true);
+add('agent-avatars', async (c) => {
+  await edit(c);
+  await button(c.page, 'Change avatar');
+});
+for (const name of [
+  'Instructions',
+  'Memories',
+  'Skills',
+  'Files',
+  'Tables',
+  'Routines',
+  'Usage',
+  'Apps',
+  'Permissions',
+  'Folders',
+  'Advanced',
+])
+  add('agent-' + slug(name), async (c) => {
+    await edit(c);
+    const control = c.page.locator('.editing-agent').getByRole('button', { name, exact: true });
+    await control.scrollIntoViewIfNeeded();
+    await control.click();
+  });
+for (const name of ['Browser', 'Files', 'Threads', 'Terminal', 'Agent settings'])
+  add(
+    'panel-' + slug(name),
+    (c) => panel(c, name),
+    'populated',
+    name === 'Browser' || name === 'Terminal',
+  );
+add('browser-populated', async (c) => {
+  await panel(c, 'Browser');
+  await button(c.page, 'Open playground');
+  await c.page
+    .locator('.browser-footer')
+    .getByText(/Snapshot view/)
+    .waitFor();
+});
+add('browser-expanded', async (c) => {
+  await panel(c, 'Browser');
+  await button(c.page, 'Expand browser');
+});
+for (const name of ['New chat', 'Sidebar filters', 'Edit sidebar tabs'])
+  add('menu-' + slug(name), async (c) => {
+    await sidebar(c.page);
+    await button(c.page, name);
+  });
+add('menu-agent-actions', async (c) => {
+  await sidebar(c.page);
+  await c.page.locator('.agent-row').first().hover();
+  await c.page
+    .getByRole('button', { name: /^Actions for / })
+    .first()
+    .click();
+});
+add('dialog-delete-agent', async (c) => {
+  await sidebar(c.page);
+  await c.page.locator('.agent-row').first().hover();
+  await c.page
+    .getByRole('button', { name: /^Actions for / })
+    .first()
+    .click();
+  await button(c.page, 'Delete agent');
+});
+add('dialog-new-channel', async (c) => {
+  await sidebar(c.page);
+  await button(c.page, 'New chat');
+  await c.page
+    .locator('.sidebar-menu')
+    .getByRole('button', { name: 'New channel', exact: true })
+    .click();
+});
+add('dialog-new-folder', async (c) => {
+  await sidebar(c.page);
+  await button(c.page, 'New chat');
+  await button(c.page, 'New folder');
+});
+for (const name of ['Workspace settings', 'More pages', 'Help and shortcuts'])
+  add('menu-' + slug(name), (c) => button(c.page, name));
+for (const name of ['Choose model', 'Add to prompt', 'Pinned messages', 'Search messages'])
+  add(
+    'chat-' + slug(name),
+    async (c) => {
+      await chat(c);
+      await button(c.page, name);
+    },
+    'populated',
+    name === 'Choose model' || name === 'Add to prompt',
+  );
+add('chat-message-hover', async (c) => {
+  await chat(c);
+  await c.page.locator('.message.assistant').first().hover();
+});
+add('chat-message-menu', async (c) => {
+  await chat(c);
+  await c.page.locator('.message.assistant').first().hover();
+  await c.page.getByRole('button', { name: 'More message actions', exact: true }).first().click();
+});
+add('chat-reply', async (c) => {
+  await chat(c);
+  await c.page.locator('.message.assistant').first().hover();
+  await c.page.getByRole('button', { name: 'Reply to message', exact: true }).first().click();
+});
+add('schedule-list', async (c) => {
+  await nav(c.page, 'Schedule');
+  await button(c.page, 'List');
+});
+add('routine-create', async (c) => {
+  await nav(c.page, 'Schedule');
+  await button(c.page, 'New routine');
+});
+add('memory-create', async (c) => {
+  await nav(c.page, 'Memories');
+  await button(c.page, 'Add memory');
+});
+add('vault-create', async (c) => {
+  await nav(c.page, 'Vault');
+  await button(c.page, 'Add item');
+});
+for (const tab of ['Skills', 'MCP servers'])
+  add('library-' + slug(tab), async (c) => {
+    await nav(c.page, 'Library');
+    await c.page.locator('.library-nav').getByRole('button', { name: tab, exact: true }).click();
+  });
+add('skill-create', async (c) => {
+  await nav(c.page, 'Library');
+  await c.page.locator('.library-nav').getByRole('button', { name: 'Skills', exact: true }).click();
+  await c.page.getByRole('button', { name: 'Create skill', exact: true }).first().click();
+});
+add('provider-connect', async (c) => {
+  await nav(c.page, 'Providers');
+  await c.page.getByRole('button', { name: /Add custom provider/ }).click();
+});
+add('provider-demo', async (c) => {
+  await nav(c.page, 'Providers');
+  await c.page.locator('.provider-list-row').filter({ hasText: 'Offline demo' }).click();
+});
+for (const tab of ['Agents', 'Skills'])
+  add('marketplace-' + slug(tab), async (c) => {
+    await nav(c.page, 'Marketplace');
+    await c.page
+      .locator('.marketplace-tabs')
+      .getByRole('button', { name: new RegExp('^' + tab) })
+      .click();
+  });
+add('marketplace-agent-detail', async (c) => {
+  await nav(c.page, 'Marketplace');
+  await c.page
+    .locator('.marketplace-tabs')
+    .getByRole('button', { name: /^Agents/ })
+    .click();
+  await c.page.locator('.featured-agents>button').first().click();
+});
+for (const tab of ['Roles & access', 'Remote & mobile'])
+  add('team-' + slug(tab), async (c) => {
+    await nav(c.page, 'Team');
+    await button(c.page, tab);
+  });
+add(
+  'server-pricing',
+  async (c) => {
+    await nav(c.page, 'Team');
+    await button(c.page, 'Add a server · Coming soon');
+  },
+  'populated',
+  true,
+);
+add('workflow-create', async (c) => {
+  await nav(c.page, 'Workflows');
+  await button(c.page, 'New workflow');
+});
+add('workflow-versions', async (c) => {
+  await nav(c.page, 'Workflows');
+  await button(c.page, 'Version history');
+});
+add('workflow-add-node', async (c) => {
+  await nav(c.page, 'Workflows');
+  await c.page.locator('.add-node-button').click();
+});
+export async function fixtures(
+  request: APIRequestContext,
+  base: string,
+  seed: boolean,
+  anonymous = false,
+  members = false,
+) {
+  if (anonymous)
+    return { api: async () => ({ deliveries: [], runs: [], browserTabs: [] }), state: {} };
+  await fixtureLogin(request, base);
+  const api = async (command: string, input: unknown = {}) => {
+    const session = await fixtureLogin(request, base);
+    const r = await request.post(base + '/api/command', {
+      data: { command, input, requestId: crypto.randomUUID() },
+      headers: { 'X-CSRF-Token': session.csrf },
+    });
+    if (!r.ok()) throw new Error(`Fixture ${command}: ${r.status()} ${await r.text()}`);
+    return (await r.json()).result;
+  };
+  await request.get(base + '/api/session');
+  if (seed) {
+    await api('workspace.demo');
+    const s = await api('workspace.snapshot');
+    await api('agent.create', {
+      name: 'A very long teammate name that must never collide with adjacent controls or status'.slice(
+        0,
+        80,
+      ),
+      title: 'Long unbroken title ' + 'W'.repeat(150),
+    });
+    await api('memory.save', {
+      agentId: s.agents[0].id,
+      text: 'Audit long context ' + 'W'.repeat(200),
+      always: false,
+    });
+    await api('thread.create', {
+      agentId: s.agents[0].id,
+      name: 'Audit thread with a long title that must wrap safely across narrow viewports',
+    });
+  }
+  if (members) {
+    const session = await fixtureLogin(request, base),
+      snapshot = await api('workspace.snapshot');
+    const response = await request.post(base + '/api/team/invite', {
+      data: {
+        email: 'audit-member@example.test',
+        role: 'member',
+        agentIds: [snapshot.agents[0].id],
+      },
+      headers: { 'X-CSRF-Token': session.csrf },
+    });
+    if (!response.ok()) throw Error('Fixture invitation failed');
+    const token = (await response.json()).result.token;
+    const member = await httpRequest.newContext({ extraHTTPHeaders: { Origin: base } });
+    try {
+      const accepted = await member.post(base + '/api/auth/accept', {
+        data: {
+          token,
+          email: 'audit-member@example.test',
+          password: 'Disposable-member-fixture-password-932!',
+        },
+      });
+      if (!accepted.ok()) throw Error('Fixture invitation acceptance failed');
+    } finally {
+      await member.dispose();
+    }
+  }
+  return { api, state: await api('workspace.snapshot') };
+}
+
+// Anonymous identity surfaces use real setup/login state in disposable audit servers.
+for (const screen of ['setup', 'login', 'invite'] as const)
+  states.push({
+    id: 'auth-' + screen,
+    profile: 'anonymous',
+    fast: true,
+    open: async ({ page, base }) => {
+      if (screen !== 'setup') {
+        const session = await fixtureLogin(page.request, base);
+        if (screen === 'invite') {
+          const response = await page.request.post(base + '/api/team/invite', {
+            data: { email: 'invitee@example.test', role: 'member', agentIds: [] },
+            headers: { 'X-CSRF-Token': session.csrf },
+          });
+          const data = await response.json();
+          await page.context().clearCookies();
+          await page.goto(base + '/?invite=' + data.result.token);
+          return;
+        }
+      }
+      await page.context().clearCookies();
+      await page.goto(base);
+    },
+  });
+add('workflow-triggers', async (c) => {
+  await nav(c.page, 'Workflows');
+  await button(c.page, 'Triggers');
+});
+add('team-members-loaded', async (c) => {
+  await nav(c.page, 'Team');
+  await button(c.page, 'Refresh members');
+});
+add('team-invite-created', async (c) => {
+  await nav(c.page, 'Team');
+  await c.page.getByLabel('Invitation email', { exact: true }).fill('layout-invite@example.test');
+  await button(c.page, 'Create invitation link');
+});
+
+add('folders-populated', async (c) => {
+  const folder = await c.api('folder.save', { name: 'Audit work' });
+  await c.api('item.move', { kind: 'agents', id: c.state.agents[0].id, folder: folder.id });
+  await c.page.reload();
+  await sidebar(c.page);
+  await button(c.page, 'New chat');
+  await button(c.page, 'New folder');
+});
+add('mcp-pending-approval', async (c) => {
+  const server = await c.api('mcp.save', {
+    name: 'Local audit fixture',
+    executable: process.execPath,
+    args: [resolve('tests/fixtures/mcp-server.mjs')],
+    enabled: true,
+  });
+  await c.api('mcp.request', {
+    id: server.id,
+    tool: 'echo',
+    args: { text: 'Explicit audit fixture' },
+  });
+  await nav(c.page, 'Library');
+  await button(c.page, 'MCP servers');
+});
+add('workflow-private-webhook', async (c) => {
+  await nav(c.page, 'Workflows');
+  await button(c.page, 'Triggers');
+  await button(c.page, 'Create or rotate webhook token');
+});
+
+add(
+  'command-provider-manager',
+  async (c) => {
+    await nav(c.page, 'Providers');
+    await button(c.page, 'Command providers & accounts');
+  },
+  'populated',
+  true,
+);
+for (const tab of [
+  'Ask & helpers',
+  'Create & transfer',
+  'Memory review',
+  'Policies & tasks',
+  'Routines & workflows',
+])
+  add(
+    'agent-tools-' + slug(tab),
+    async (c) => {
+      await chat(c);
+      await button(c.page, 'Workspace tools');
+      await button(c.page, tab);
+    },
+    'populated',
+    tab === 'Ask & helpers',
+  );
+add(
+  'crm-create',
+  async (c) => {
+    await nav(c.page, 'CRM');
+    await button(c.page, 'New customer');
+  },
+  'populated',
+  true,
+);
+add('crm-records', async (c) => {
+  await c.api('customer.save', {
+    name: 'Explicit audit customer',
+    email: 'fixture@example.test',
+    notes: 'Local UI fixture only',
+    tags: ['audit'],
+  });
+  await nav(c.page, 'CRM');
+});
+add(
+  'mail-connection',
+  async (c) => {
+    await nav(c.page, 'Email');
+    await button(c.page, 'Mail connection');
+  },
+  'populated',
+  true,
+);
+add(
+  'mail-compose',
+  async (c) => {
+    await nav(c.page, 'Email');
+    await button(c.page, 'Compose email');
+  },
+  'populated',
+  true,
+);
+add('mail-draft-template', async (c) => {
+  await c.api('mail.draft', {
+    to: 'fixture@example.test',
+    subject: 'Explicit fixture draft',
+    text: 'Unsent fixture',
+  });
+  await c.api('mail.template', { name: 'Fixture greeting', text: 'Fixture greeting body' });
+  await nav(c.page, 'Email');
+  await button(c.page, 'Explicit fixture draft');
+});
+add('marketplace-local-catalog', async (c) => {
+  await nav(c.page, 'Marketplace');
+  await button(c.page, 'Versioned local catalog');
+});
+add(
+  'mcp-accounts-grants',
+  async (c) => {
+    await nav(c.page, 'Library');
+    await button(c.page, 'MCP servers');
+    await button(c.page, 'MCP accounts & grants');
+  },
+  'populated',
+  true,
+);
+
+add('mail-reader', async (c) => {
+  await c.api('mail.configure', {
+    host: '127.0.0.1',
+    imapPort: c.mail!.imapPort,
+    smtpPort: c.mail!.smtpPort,
+    user: 'owner@example.test',
+    password: 'fixture-only-mail',
+    tls: false,
+  });
+  await c.api('mail.sync');
+  await nav(c.page, 'Email');
+  await c.page.getByRole('button', { name: /^Fixture message/ }).click();
+});
+add('agent-tools-proposal-review', async (c) => {
+  await chat(c);
+  await button(c.page, 'Workspace tools');
+  await button(c.page, 'Create & transfer');
+  await c.page
+    .getByLabel('Describe an agent', { exact: true })
+    .fill('An explicit audit review assistant');
+  await button(c.page, 'Propose agent');
+  await c.page.getByLabel('Proposed name', { exact: true }).waitFor();
+});
+add('agent-tools-memory-proposal', async (c) => {
+  await c.api('agent.review', { agentId: c.state.agents[0].id });
+  await chat(c);
+  await button(c.page, 'Workspace tools');
+  await button(c.page, 'Memory review');
+  await c.page.getByRole('button', { name: 'Approve review', exact: true }).first().waitFor();
+});
+add('agent-nested-helper', async (c) => {
+  await c.api('agent.helper', { agentId: c.state.agents[0].id, text: 'Explicit audit sub-task' });
+  await chat(c);
+});
+add('agent-live-plan', async (c) => {
+  await c.api('settings.update', { showSteps: true });
+  const provider = await c.api('runner.save', {
+    name: 'Audit command fixture',
+    command: process.execPath,
+    args: [resolve('tests/fixtures/command-agent.mjs')],
+    models: ['fixture-model'],
+  });
+  const a = await c.api('agent.create', {
+    name: 'Audit command agent',
+    provider: provider.id,
+    model: 'fixture-model',
+  });
+  await c.api('message.send', {
+    agentId: a.id,
+    text: 'Audit plan fixture',
+    clientMessageId: 'audit-plan',
+  });
+  await c.page.reload();
+  await sidebar(c.page);
+  await c.page.locator('.agent-hit').filter({ hasText: 'Audit command agent' }).click();
+  await c.page.getByText('Live plan', { exact: true }).waitFor();
+});
+add('command-provider-configured', async (c) => {
+  const p = await c.api('runner.save', {
+    name: 'Configured audit command',
+    command: process.execPath,
+    args: [resolve('tests/fixtures/command-agent.mjs')],
+    models: ['fixture-model'],
+    signInArgs: ['--signin'],
+  });
+  await c.api('runner.detect', { id: p.id });
+  await nav(c.page, 'Providers');
+  await button(c.page, 'Command providers & accounts');
+});
+add('crm-edit', async (c) => {
+  await c.api('customer.save', {
+    name: 'Edit fixture customer',
+    notes: 'Explicit customer fixture',
+  });
+  await nav(c.page, 'CRM');
+  await button(c.page, 'Edit Edit fixture customer');
+});
+add('mcp-agent-approval', async (c) => {
+  const server = await c.api('mcp.save', {
+    name: 'Agent approval fixture',
+    executable: process.execPath,
+    args: [resolve('tests/fixtures/mcp-server.mjs')],
+    enabled: true,
+  });
+  await c.api('mcp.grant', { serverId: server.id, agentId: c.state.agents[0].id, tools: [] });
+  await c.api('mcp.request', {
+    id: server.id,
+    agentId: c.state.agents[0].id,
+    tool: 'echo',
+    args: { text: 'Agent approval fixture' },
+  });
+  await nav(c.page, 'Library');
+  await button(c.page, 'MCP servers');
+});
+add('workflow-folder', async (c) => {
+  await c.api('workflow.folder', { id: c.state.workflows[0].id, folder: 'Audit folder' });
+  await nav(c.page, 'Workflows');
+});
+
+add('mcp-signin-flow', async (c) => {
+  await c.api('mcp.save', {
+    name: 'OAuth audit fixture',
+    executable: process.execPath,
+    args: [resolve('tests/fixtures/mcp-server.mjs')],
+    enabled: true,
+  });
+  await nav(c.page, 'Library');
+  await button(c.page, 'MCP servers');
+  await button(c.page, 'MCP accounts & grants');
+  await c.page
+    .getByLabel('Account/grant MCP server', { exact: true })
+    .selectOption({ label: 'OAuth audit fixture' });
+  for (const [label, value] of [
+    ['MCP account name', 'Fixture account'],
+    ['Authorization endpoint', c.oauth!.base + '/authorize'],
+    ['Token endpoint', c.oauth!.base + '/token'],
+    ['OAuth client ID', 'fixture-client'],
+    ['Registered redirect URI', c.base + '/api/mcp/oauth/callback'],
+  ])
+    await c.page.getByLabel(label, { exact: true }).fill(value);
+  await button(c.page, 'Start MCP sign-in');
+  await c.page.getByLabel('Returned authorization code', { exact: true }).waitFor();
+});
+
+// Round 7: exercise live empty, populated, edit and confirmation states in both crawls.
+add(
+  'library-real-files',
+  async (c) => {
+    await c.api('message.send', {
+      agentId: c.state.agents[0].id,
+      conversationId: c.state.agents[0].id,
+      text: 'Fixture attachment',
+      clientMessageId: 'audit-file-message',
+      attachments: [{ name: 'fixture.txt', size: 3, content: 'data:text/plain;base64,YWJj' }],
+    });
+    await nav(c.page, 'Library');
+  },
+  'populated',
+  true,
+);
+add(
+  'storage-confirmation',
+  async (c) => {
+    if (!c.dataDir) throw Error('Disposable audit directory required');
+    mkdirSync(join(c.dataDir, 'trash'), { recursive: true });
+    writeFileSync(join(c.dataDir, 'trash', 'fixture-old.txt'), 'fixture cleanup candidate');
+    await settings(c, 'Storage', true);
+    await button(c.page, 'Inspect storage');
+    await button(c.page, 'Review cleanup');
+  },
+  'populated',
+  true,
+);
+
+add(
+  'table-editor',
+  async (c) => {
+    await edit(c);
+    await c.page
+      .locator('.editing-agent')
+      .getByRole('button', { name: 'Tables', exact: true })
+      .click();
+    await button(c.page, 'New table');
+  },
+  'populated',
+  true,
+);
+add(
+  'table-populated',
+  async (c) => {
+    const t = await c.api('table.save', {
+      name: 'Fixture table',
+      columns: ['Name', 'Notes'],
+      grants: [{ agentId: c.state.agents[0].id, write: true }],
+    });
+    await c.api('table.rows', { id: t.id, rows: [['Fixture', 'Actual stored row']] });
+    await edit(c);
+    await c.page
+      .locator('.editing-agent')
+      .getByRole('button', { name: 'Tables', exact: true })
+      .click();
+  },
+  'populated',
+  true,
+);
+add(
+  'site-published',
+  async (c) => {
+    await c.api('site.publish', {
+      name: 'Fixture site',
+      agentId: c.state.agents[0].id,
+      files: [{ path: 'index.html', content: '<h1>Local fixture site</h1>' }],
+    });
+    await settings(c, 'Sites', true);
+  },
+  'populated',
+  true,
+);
+add('browser-profile', (c) => settings(c, 'Browser profiles', true), 'populated', true);
+add('sessions-live', (c) => settings(c, 'Profile'), 'populated', true);
+add(
+  'shortcut-recorder',
+  async (c) => {
+    await settings(c, 'Keyboard');
+  },
+  'populated',
+  true,
+);
+add(
+  'notification-rule',
+  async (c) => {
+    await settings(c, 'Notifications');
+    await button(c.page, 'Add notification rule');
+  },
+  'populated',
+  true,
+);
+add(
+  'connection-configured',
+  async (c) => {
+    await c.api('connection.save', {
+      name: 'Fixture argv',
+      kind: 'command',
+      command: process.execPath,
+      args: ['-e', 'process.stdout.write("Fixture connection response")'],
+      agentIds: [c.state.agents[0].id],
+    });
+    await nav(c.page, 'Marketplace');
+    await button(c.page, 'Apps');
+  },
+  'populated',
+  true,
+);
+add(
+  'browser-teach',
+  async (c) => {
+    await panel(c, 'Browser');
+    // Set up an actual ready playground, independent of prior page/browser-tab state.
+    await c.api('browser.open', { agentId: c.state.agents[0].id, url: 'agentdesk://welcome' });
+    await c.page.getByAltText('Live Chromium page screenshot. Click to interact.').waitFor();
+    await button(c.page, 'Teach a task');
+  },
+  'populated',
+  true,
+);
+add(
+  'browser-voice',
+  async (c) => {
+    await chat(c);
+    await c.page.getByRole('button', { name: 'Voice conversation', exact: true }).click();
+  },
+  'populated',
+  true,
+);
+
+add(
+  'saved-tabs-editor',
+  async (c) => {
+    await sidebar(c.page);
+    await button(c.page, 'Edit sidebar tabs');
+    await button(c.page, 'Manage saved tabs');
+  },
+  'populated',
+  true,
+);
+
+add(
+  'agent-history-confirmation',
+  async (c) => {
+    await edit(c);
+    await c.page
+      .locator('.editing-agent')
+      .getByRole('button', { name: 'Advanced', exact: true })
+      .click();
+    await button(c.page, 'Delete history');
+  },
+  'populated',
+);
+add(
+  'inline-routine-editor',
+  async (c) => {
+    await edit(c);
+    await c.page
+      .locator('.editing-agent')
+      .getByRole('button', { name: 'Routines', exact: true })
+      .click();
+    await button(c.page, 'Create routine in side panel');
+  },
+  'populated',
+);
+add(
+  'browser-lesson-saved',
+  async (c) => {
+    const tab = await c.api('browser.open', { agentId: c.state.agents[0].id });
+    await c.api('browser.lesson', {
+      agentId: c.state.agents[0].id,
+      tabId: tab.id,
+      name: 'Fixture lesson',
+      steps: [{ kind: 'type', selector: '#idea', text: 'A fixture idea' }],
+    });
+    await panel(c, 'Browser');
+    await button(c.page, 'Teach a task');
+  },
+  'populated',
+);
+add(
+  'terminal-output',
+  async (c) => {
+    await c.api('terminal.run', { command: process.execPath, args: ['--version'] });
+    await panel(c, 'Terminal');
+  },
+  'populated',
+  true,
+);
+
+for (const [id, label] of [
+  ['operations-status', 'Operations status'],
+  ['phone-companion', 'Phone and browser companion'],
+  ['external-messaging', 'External messaging'],
+] as const) {
+  add(
+    id,
+    async (c) => {
+      await settings(c, 'General');
+      await c.page.getByRole('region', { name: label, exact: true }).scrollIntoViewIfNeeded();
+    },
+    'populated',
+    true,
+  );
+}
+add(
+  'appearance-controls',
+  async (c) => {
+    await settings(c, 'Appearance');
+    await c.page.getByRole('region', { name: 'Language and appearance' }).scrollIntoViewIfNeeded();
+  },
+  'populated',
+  true,
+);
+add(
+  'public-adapters',
+  async (c) => {
+    await nav(c.page, 'Providers');
+    await button(c.page, 'Command providers & accounts');
+    await c.page.getByRole('region', { name: 'Public command adapters' }).scrollIntoViewIfNeeded();
+  },
+  'populated',
+  true,
+);
+
+add(
+  'team-agent-permissions',
+  async (c) => {
+    await nav(c.page, 'Team');
+    await button(c.page, 'Refresh members');
+    await c.page
+      .getByRole('combobox', { name: 'Role for audit-member@example.test', exact: true })
+      .waitFor();
+  },
+  'populated',
+  true,
+);
+
+add(
+  'browser-profile-named',
+  async (c) => {
+    await settings(c, 'Browser profiles', true);
+    await c.page.getByLabel('Session sharing', { exact: true }).selectOption('named');
+    await c.page.getByLabel('Profile name', { exact: true }).fill('audit-profile');
+  },
+  'populated',
+  true,
+);
+
+add(
+  'browser-secure-input',
+  async (c) => {
+    if (!c.login) throw Error('Disposable login fixture required');
+    const tab = await c.api('browser.open', { agentId: c.state.agents[0].id, url: c.login.base });
+    const refs = await c.api('browser.snapshot', { id: tab.id });
+    await c.api('vault.save', {
+      name: 'Local audit login',
+      kind: 'login',
+      website: c.login.base,
+      username: 'fixture',
+      secret: 'fixture-not-a-real-secret',
+    });
+    await c.api('browser.login', {
+      id: tab.id,
+      usernameRef: refs.filter((r: any) => r.tag === 'input')[0].ref,
+      passwordRef:
+        refs.find((r: any) => r.tag === 'input' && r.type === 'password')?.ref ||
+        refs.filter((r: any) => r.tag === 'input')[1].ref,
+      submitRef: refs.find((r: any) => r.tag === 'button').ref,
+    });
+    await panel(c, 'Browser');
+    await c.page.getByLabel('Secure login value', { exact: true }).waitFor();
+  },
+  'populated',
+  true,
+);
+
+add(
+  'task-preview-pending',
+  async (c) => {
+    const agent = c.state.agents[0];
+    await c.api('agent.update', { id: agent.id, previewTasks: true });
+    await c.api('message.send', {
+      agentId: agent.id,
+      text: 'Review this task and its execution boundary before any work. '.repeat(6),
+      clientMessageId: 'audit-preview-pending',
+    });
+    await c.api('message.send', {
+      agentId: agent.id,
+      text: 'Independently review the second queued task and its permitted actions. '.repeat(6),
+      clientMessageId: 'audit-preview-second',
+    });
+    await c.page.reload();
+    await chat(c);
+    await c.page.getByRole('region', { name: 'Task preview', exact: true }).first().waitFor();
+  },
+  'populated',
+  true,
+);
+
+async function rotatedChat(c: AuditContext) {
+  const agent = c.state.agents[0];
+  await c.api('message.send', {
+    agentId: agent.id,
+    text: 'Retain the original context in its own readable thread. '.repeat(90),
+    clientMessageId: 'audit-context-original',
+  });
+  const settle = async () => {
+    const until = Date.now() + 15000;
+    while (Date.now() < until) {
+      const state = await c.api('workspace.snapshot');
+      if (!state.deliveries.some((d: any) => ['running', 'queued'].includes(d.status)))
+        return state;
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    throw Error('Rotation fixture did not settle');
+  };
+  await settle();
+  await c.api('agent.update', { id: agent.id, contextWindow: 1024, autoRotateContext: true });
+  await c.api('message.send', {
+    agentId: agent.id,
+    text: 'Use fresh context for this new chat.',
+    clientMessageId: 'audit-context-fresh',
+  });
+  const state = await settle();
+  const archive = state.threads.find((t: any) => t.rotationSource === agent.id);
+  if (!archive) throw Error('Context rotation did not retain an archive');
+  await c.page.reload();
+  await chat(c);
+  return archive;
+}
+add(
+  'context-rotated',
+  async (c) => {
+    await rotatedChat(c);
+  },
+  'populated',
+  true,
+);
+add(
+  'context-archive',
+  async (c) => {
+    const archive = await rotatedChat(c);
+    await c.page
+      .locator('.thread-strip')
+      .getByRole('button', { name: archive.name, exact: true })
+      .click();
+  },
+  'populated',
+);
+
+add(
+  'palette-file-loaded',
+  async (c) => {
+    await settings(c, 'Appearance');
+    await c.page.getByLabel('Import palette file', { exact: true }).setInputFiles({
+      name: 'original-palette.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(
+        JSON.stringify({
+          format: 'agentdesk-palette',
+          version: 1,
+          name: 'Original audit palette',
+          background: '#101010',
+          foreground: '#eeeeee',
+          accent: '#aaaaaa',
+        }),
+      ),
+    });
+    await c.page
+      .getByRole('region', { name: 'Palette files', exact: true })
+      .scrollIntoViewIfNeeded();
+  },
+  'populated',
+  true,
+);
+add(
+  'notification-overrides',
+  async (c) => {
+    await c.api('agent.update', { id: c.state.agents[0].id, notificationLevel: 'needs-me' });
+    await c.api('settings.update', { taskSound: 'soft', browserSound: true });
+    await settings(c, 'Notifications');
+  },
+  'populated',
+  true,
+);
+add(
+  'mail-tagged',
+  async (c) => {
+    await c.api('mail.rule', { field: 'subject', contains: 'Fixture', tag: 'Review' });
+    await states.find((s) => s.id === 'mail-reader')!.open(c);
+    const rows = (await c.api('depth.list')).mailMessages;
+    await c.api('mail.tags', { id: rows[0].id, tags: ['Keep'] });
+    await c.page.reload();
+    await nav(c.page, 'Email');
+    await c.page
+      .getByRole('button', { name: /^Fixture message/ })
+      .first()
+      .click();
+  },
+  'populated',
+  true,
+);
+
+add(
+  'usage-reported-shares',
+  async (c) => {
+    let calls = 0;
+    const fixture = createHttpServer((_req, res) => {
+      calls++;
+      res.setHeader('Content-Type', 'text/event-stream');
+      res.end(
+        'data: ' +
+          JSON.stringify({
+            choices: [{ delta: { content: 'Local usage fixture result' } }],
+            usage: { prompt_tokens: 10, completion_tokens: 5, cost: calls === 1 ? 1 : 3 },
+          }) +
+          '\n\ndata: [DONE]\n\n',
+      );
+    });
+    await new Promise<void>((r) => fixture.listen(0, '127.0.0.1', r));
+    try {
+      const port = (fixture.address() as { port: number }).port;
+      const provider = await c.api('provider.save', {
+        name: 'Local reported-usage fixture',
+        baseUrl: `http://127.0.0.1:${port}/v1`,
+        models: ['fixture'],
+        apiKey: 'fixture-only',
+      });
+      for (const name of ['Reported quarter', 'Reported remainder']) {
+        const agent = await c.api('agent.create', {
+          name,
+          provider: provider.id,
+          model: 'fixture',
+        });
+        const delivery = await c.api('message.send', {
+          agentId: agent.id,
+          text: 'Local accounting fixture, not a live service.',
+          clientMessageId: 'usage-' + name.replaceAll(' ', '-'),
+        });
+        const end = Date.now() + 6000;
+        let complete = false;
+        while (Date.now() < end) {
+          const state = await c.api('workspace.snapshot');
+          const row = state.deliveries.find((d: any) => d.id === delivery.id);
+          if (row?.status === 'error') throw Error('Local reported usage fixture failed');
+          if (row?.status === 'complete') {
+            if (row.usage?.cost === undefined) throw Error('Fixture did not persist reported cost');
+            complete = true;
+            break;
+          }
+          await new Promise((r) => setTimeout(r, 20));
+        }
+        if (!complete) throw Error('Reported usage fixture did not complete');
+      }
+      await nav(c.page, 'Usage');
+    } finally {
+      fixture.closeAllConnections();
+      await new Promise<void>((r) => fixture.close(() => r()));
+    }
+  },
+  'populated',
+  true,
+);

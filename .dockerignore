@@ -1,0 +1,13 @@
+.git
+.env
+.env.*
+.agentdesk
+node_modules
+dist
+artifacts
+test-results
+playwright-report
+*.log
+
+desktop-runtime
+desktop-installers
