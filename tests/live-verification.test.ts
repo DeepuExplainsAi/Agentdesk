@@ -121,7 +121,7 @@ it('installs each prebuilt agent and explicitly rebinds it without changing its 
 });
 it('scans binary chunk boundaries and consumes bounded history objects without printing searched bytes', () => {
   const output = execFileSync(
-    'python3',
+    process.platform === 'win32' ? 'python' : 'python3',
     [
       '-c',
       [
