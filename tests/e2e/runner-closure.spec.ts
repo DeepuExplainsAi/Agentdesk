@@ -36,12 +36,13 @@ test('real runner invocation outcomes render independently and survive reload', 
       .fill('tools');
     await page.getByRole('button', { name: 'Send message', exact: true }).click();
     await expect(page.locator('.message.assistant')).toContainText('Fixture response');
+    await expect(page.locator('.message.assistant')).toHaveClass(/complete/);
     const check = async () => {
       const trace = page.locator('.delivery-trace');
       if ((await trace.getAttribute('open')) === null) await trace.locator('summary').click();
       const steps = trace.locator('.work-steps li');
       await expect(steps).toHaveCount(5);
-      for (const [index, outcome] of ['Done', 'Error', 'Done', 'Done', 'Unknown'].entries()) {
+      for (const [index, outcome] of ['done', 'error', 'error', 'done', 'unknown'].entries()) {
         await expect(steps.nth(index)).toBeVisible();
         await expect(steps.nth(index)).toContainText(`${index + 1}. Runner tool`);
         await expect(steps.nth(index)).toContainText(outcome);

@@ -2078,5 +2078,6 @@
   "r14DurationMs": "{count} ミリ秒",
   "r14StatusFailed": "状態を更新できませんでした。もう一度お試しください。",
   "r14InstallUpdate": "インストール / 更新",
-  "r14ThreadFailed": "スレッドを更新できませんでした。メンバーを選んで再試行してください。"
+  "r14ThreadFailed": "スレッドを更新できませんでした。メンバーを選んで再試行してください。",
+  "r15UnknownOutcome": "不明"
 }

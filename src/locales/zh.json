@@ -2078,5 +2078,6 @@
   "r14DurationMs": "{count} 毫秒",
   "r14StatusFailed": "无法刷新状态，请重试。",
   "r14InstallUpdate": "安装 / 更新",
-  "r14ThreadFailed": "无法刷新会话，请选择成员后重试。"
+  "r14ThreadFailed": "无法刷新会话，请选择成员后重试。",
+  "r15UnknownOutcome": "未知"
 }

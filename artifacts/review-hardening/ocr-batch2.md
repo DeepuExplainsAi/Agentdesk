@@ -15,3 +15,13 @@ Focus: authorization across asynchronous channel routing; persisted replay/cance
 No other High/Critical identified in this bounded batch. Original runtime integration test and its deadline remain unchanged. Deterministic event-order regression, mutation test and all five hosted checks already passed on the Windows streaming fix head; the later authorization fix requires fresh gates and hosted checks before final delivery.
 
 Targeted verification: `npx vitest run tests/review-hardening.test.ts` — 22 passed. Final full gates and exact-head hosted results are recorded in the completion report. Re-review the authorization fix and its tests against the same delegated rules before delivery.
+
+## R15 changed-file append (not a rerun of Batch 2)
+
+Applied fresh delegation rules only to this round's changed server file, `server/runner.ts`, and its connected protocol/test paths. Rule payload: `r15/ocr-source-rules.json`. Manual host-agent application; no external model/provider scan.
+
+| File             | Line    | Severity / reason                                                                                                                                                                           | Fix                                                                                                                                    |
+| ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| server/runner.ts | 603–605 | Medium, found during R15 source review before delegation: an invocation ID and a legacy name with equal text alias the same open step, allowing one invocation to finish the other's trace. | eace41f separates ID/name namespaces. A mixed done/error real-process regression fails under the old key and passes after restoration. |
+
+Delegated post-fix review: no additional Critical, High or Medium finding identified in the changed server path. Verified entrypoint counting/outer-finally cleanup and registered hold/idle callbacks with actual concurrent synthetic Depth/workflow calls, not persisted-delivery substitutes. The completed historical batch remains accepted as-is.

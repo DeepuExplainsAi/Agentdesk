@@ -429,6 +429,7 @@
   "streaming",
   "timeout",
   "unavailable",
+  "unknown",
   "weekly",
   "weekly-reflection",
   "working",

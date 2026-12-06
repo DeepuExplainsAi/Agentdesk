@@ -10,7 +10,7 @@ for await (const line of createInterface({ input: process.stdin })) {
     // This legacy name intentionally collides with the first invocation ID.
     emit({ type: 'tool', name: 'first', status: 'running' });
     emit({ type: 'tool', name: 'shared', callId: 'second', status: 'error' });
-    emit({ type: 'tool', name: 'first', status: 'done' });
+    emit({ type: 'tool', name: 'first', status: 'error' });
     emit({ type: 'tool', name: 'shared', callId: 'first', status: 'done' });
     emit({ type: 'tool', name: 'unmatched', callId: 'terminal-only', status: 'done' });
     emit({ type: 'tool', name: 'unfinished', callId: 'unfinished', status: 'running' });

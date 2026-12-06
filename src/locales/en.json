@@ -2078,5 +2078,6 @@
   "r14DurationMs": "{count} ms",
   "r14StatusFailed": "Status could not be refreshed. Try again.",
   "r14InstallUpdate": "Install / update",
-  "r14ThreadFailed": "Thread could not be refreshed. Choose a member and retry."
+  "r14ThreadFailed": "Thread could not be refreshed. Choose a member and retry.",
+  "r15UnknownOutcome": "unknown"
 }

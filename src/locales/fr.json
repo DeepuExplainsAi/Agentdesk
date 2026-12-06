@@ -2078,5 +2078,6 @@
   "r14DurationMs": "{count} ms",
   "r14StatusFailed": "Impossible d’actualiser l’état. Réessayez.",
   "r14InstallUpdate": "Installer / mettre à jour",
-  "r14ThreadFailed": "Impossible d’actualiser la discussion. Choisissez un membre et réessayez."
+  "r14ThreadFailed": "Impossible d’actualiser la discussion. Choisissez un membre et réessayez.",
+  "r15UnknownOutcome": "inconnu"
 }

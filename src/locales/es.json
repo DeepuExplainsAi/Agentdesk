@@ -2078,5 +2078,6 @@
   "r14DurationMs": "{count} ms",
   "r14StatusFailed": "No se pudo actualizar el estado. Inténtalo de nuevo.",
   "r14InstallUpdate": "Instalar / actualizar",
-  "r14ThreadFailed": "No se pudo actualizar la conversación. Elige un miembro y reintenta."
+  "r14ThreadFailed": "No se pudo actualizar la conversación. Elige un miembro y reintenta.",
+  "r15UnknownOutcome": "desconocido"
 }

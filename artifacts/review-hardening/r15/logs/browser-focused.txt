@@ -1,0 +1,8 @@
+[WebServer] (node:11478) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/e2e/runner-closure.spec.ts:7:1 › real runner invocation outcomes render independently and survive reload (5.9s)
+
+  1 passed (7.7s)

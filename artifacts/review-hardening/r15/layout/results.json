@@ -1,0 +1,276 @@
+{
+  "generatedAt": "2026-12-06T17:54:58.591Z",
+  "mode": "targeted",
+  "screens": 33,
+  "expectedScreens": 33,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 187,
+  "records": [
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-ask-helpers.png",
+      "controls": 9
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-command-provider-manager.png",
+      "controls": 23
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-memory-review.png",
+      "controls": 8
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-create-transfer.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-policies-tasks.png",
+      "controls": 11
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-routines-workflows.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-memory-proposal.png",
+      "controls": 10
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-proposal-review.png",
+      "controls": 8
+    },
+    {
+      "screen": "depth-disclosures-closed",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-depth-disclosures-closed.png",
+      "controls": 61
+    },
+    {
+      "screen": "command-provider-configured",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-command-provider-configured.png",
+      "controls": 23
+    },
+    {
+      "screen": "depth-disclosures-open",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-depth-disclosures-open.png",
+      "controls": 56
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-ask-helpers.png",
+      "controls": 6
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-command-provider-manager.png",
+      "controls": 21
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-create-transfer.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-memory-review.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-policies-tasks.png",
+      "controls": 10
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-routines-workflows.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-memory-proposal.png",
+      "controls": 8
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-proposal-review.png",
+      "controls": 6
+    },
+    {
+      "screen": "command-provider-configured",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-command-provider-configured.png",
+      "controls": 21
+    },
+    {
+      "screen": "depth-disclosures-closed",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-depth-disclosures-closed.png",
+      "controls": 60
+    },
+    {
+      "screen": "depth-disclosures-open",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-depth-disclosures-open.png",
+      "controls": 55
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-command-provider-manager.png",
+      "controls": 17
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-ask-helpers.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-memory-review.png",
+      "controls": 8
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-create-transfer.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-routines-workflows.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-policies-tasks.png",
+      "controls": 11
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-memory-proposal.png",
+      "controls": 10
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-proposal-review.png",
+      "controls": 7
+    },
+    {
+      "screen": "depth-disclosures-closed",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-depth-disclosures-closed.png",
+      "controls": 36
+    },
+    {
+      "screen": "command-provider-configured",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-command-provider-configured.png",
+      "controls": 17
+    },
+    {
+      "screen": "depth-disclosures-open",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-depth-disclosures-open.png",
+      "controls": 31
+    }
+  ]
+}

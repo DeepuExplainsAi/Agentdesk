@@ -2078,5 +2078,6 @@
   "r14DurationMs": "{count} ms",
   "r14StatusFailed": "Status konnte nicht aktualisiert werden. Bitte erneut versuchen.",
   "r14InstallUpdate": "Installieren / aktualisieren",
-  "r14ThreadFailed": "Unterhaltung konnte nicht aktualisiert werden. Mitglied wählen und erneut versuchen."
+  "r14ThreadFailed": "Unterhaltung konnte nicht aktualisiert werden. Mitglied wählen und erneut versuchen.",
+  "r15UnknownOutcome": "unbekannt"
 }

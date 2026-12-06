@@ -78,7 +78,7 @@ it('attributes overlapping same-name IDs, legacy-name collisions and unmatched t
     });
     await vi.waitFor(() => expect(core.getDelivery(delivery.id).status).toBe('complete'));
     const steps = core.getDelivery(delivery.id).workSteps!;
-    expect(steps.map((s) => s.outcome)).toEqual(['done', 'error', 'done', 'done', 'unknown']);
+    expect(steps.map((s) => s.outcome)).toEqual(['done', 'error', 'error', 'done', 'unknown']);
     expect(new Set(steps.map((s) => s.id)).size).toBe(5);
     expect(steps.every((s) => s.tool === 'Runner tool')).toBe(true);
     expect(steps.every((s) => s.durationMs >= 0)).toBe(true);

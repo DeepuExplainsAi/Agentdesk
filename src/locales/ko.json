@@ -2078,5 +2078,6 @@
   "r14DurationMs": "{count} 밀리초",
   "r14StatusFailed": "상태를 새로 고치지 못했습니다. 다시 시도하세요.",
   "r14InstallUpdate": "설치 / 업데이트",
-  "r14ThreadFailed": "대화를 새로 고치지 못했습니다. 멤버를 선택하고 다시 시도하세요."
+  "r14ThreadFailed": "대화를 새로 고치지 못했습니다. 멤버를 선택하고 다시 시도하세요.",
+  "r15UnknownOutcome": "알 수 없음"
 }
