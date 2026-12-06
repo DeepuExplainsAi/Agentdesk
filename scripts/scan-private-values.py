@@ -135,10 +135,15 @@ def run():
         'elapsedSeconds': round(time.monotonic() - started, 3),
         'limitations': ['Exact values currently supplied in the local file only; no unknown credential or OCR clearance', 'All objects stored locally, not remote-only objects or external service logs', 'Symlinks not followed outside the repository', 'Platform chat and tool-invocation records are outside this filesystem audit; rotate the chat-shared credential'],
     }
-    out = root / 'artifacts' / 'round12' / 'security.json'
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(report, indent=2) + '\n')
-    print(json.dumps({'status': report['status'], 'privateValuesCompared': len(values), 'matchesOutsideAllowedFile': matches, 'report': 'artifacts/round12/security.json'}))
+    if sys.argv[1:] == ['--stdout']:
+        print(json.dumps(report, indent=2))
+    elif not sys.argv[1:]:
+        out = root / 'artifacts' / 'round12' / 'security.json'
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(report, indent=2) + '\n')
+        print(json.dumps({'status': report['status'], 'privateValuesCompared': len(values), 'matchesOutsideAllowedFile': matches, 'report': 'artifacts/round12/security.json'}))
+    else:
+        raise RuntimeError('Unsupported audit option')
     return 0 if report['status'] == 'PASS' else 1
 
 
