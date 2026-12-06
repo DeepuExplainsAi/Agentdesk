@@ -1,6 +1,7 @@
 import { uid, type Core } from './core';
 import { PublicError } from './public-error';
 import { depthSchemas } from '../shared/depth-contracts';
+import { customerColumns } from '../shared/customer-view';
 export function parseCsv(csv: string) {
   const rows: string[][] = [];
   let row: string[] = [],
@@ -67,15 +68,40 @@ export function registerCustomers(core: Core) {
         ].join('\r\n'),
       };
     const rows = parseCsv(csv);
-    if (rows.shift()?.join(',') !== 'name,email,notes,tags')
-      throw new PublicError('CSV header must be name,email,notes,tags');
+    const header = rows
+      .shift()
+      ?.map((column, index) => (index === 0 ? column.replace(/^\uFEFF/, '') : column).trim());
+    // The UI exports the selected view, not the legacy fixed four-column API
+    // shape. Accept known projections (the UI always keeps Name selected), but
+    // never silently ignore an unknown/duplicate header or a ragged row.
+    if (
+      !header?.includes('name') ||
+      new Set(header).size !== header.length ||
+      header.some((column) => !(customerColumns as readonly string[]).includes(column))
+    )
+      throw new PublicError('CSV needs a name column and unique known customer columns');
     const records = rows.map((row) => {
-      if (row.length !== 4) throw new PublicError('CSV must have four columns');
+      if (row.length !== header.length) throw new PublicError('CSV row does not match its header');
+      const fields = Object.fromEntries(header.map((column, index) => [column, row[index]]));
+      const tagCell = fields.tags || '';
+      let tags: unknown = tagCell.split(';').filter(Boolean);
+      // Current view exports use JSON arrays so commas/semicolons within one
+      // tag survive. Continue accepting legacy semicolon-separated tag cells.
+      if (tagCell.startsWith('[')) {
+        try {
+          const parsed: unknown = JSON.parse(tagCell);
+          if (Array.isArray(parsed)) tags = parsed;
+        } catch {
+          /* A non-JSON legacy tag is still ordinary text. */
+        }
+      }
+      // Imports create new local records; exported updatedAt is display metadata,
+      // not permission to overwrite the fresh timestamp or inject arbitrary keys.
       return depthSchemas['customer.save'].parse({
-        name: row[0],
-        email: row[1],
-        notes: row[2],
-        tags: row[3].split(';').filter(Boolean),
+        name: fields.name,
+        email: fields.email,
+        notes: fields.notes,
+        tags,
       });
     });
     store.transaction(() =>

@@ -107,6 +107,23 @@ test('authenticated direct threads isolate three members and enforce read-only a
           ).reads.find((r: any) => r.user === ownerId)?.sequence,
       )
       .toBe(1);
+    await panel.locator('textarea').fill('Owner reply sent through the visible UI');
+    await panel.getByRole('button', { name: 'Send', exact: true }).click();
+    await expect(panel.locator('textarea')).toHaveValue('');
+    await expect(panel.locator('.direct-thread')).toContainText(
+      'Owner reply sent through the visible UI',
+    );
+    expect(
+      (await result(member.c, member.session.csrf, 'team.state', { peerId: ownerId })).messages,
+    ).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          text: 'Owner reply sent through the visible UI',
+          from: ownerId,
+          to: memberId,
+        }),
+      ]),
+    );
     await panel.locator('textarea').fill('Unsent draft');
     await panel.locator('select').nth(1).selectOption(observerId);
     await expect(panel.locator('textarea')).toHaveValue('');
@@ -118,6 +135,9 @@ test('authenticated direct threads isolate three members and enforce read-only a
     await panel.locator('select').nth(1).selectOption(memberId);
     await expect(panel.locator('.direct-thread')).toContainText(message.text);
     await expect(panel.locator('.direct-thread')).toContainText('Read');
+    await expect(panel.locator('.direct-thread')).toContainText(
+      'Owner reply sent through the visible UI',
+    );
   } finally {
     await Promise.all(contexts.map((c) => c.close().catch(() => {})));
     host.close();

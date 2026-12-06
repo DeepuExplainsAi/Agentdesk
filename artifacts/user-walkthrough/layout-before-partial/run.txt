@@ -1,0 +1,73 @@
+
+> agentdesk@0.1.0 layout:audit
+> tsx scripts/layout-audit.ts --output=artifacts/user-walkthrough/layout
+
+1440x900 auth-setup: 0
+1440x900 auth-login: 0
+1440x900 auth-invite: 0
+1440x900 empty-workflows: 0
+1440x900 empty-threads: 0
+1440x900 empty-schedule: 1
+1440x900 empty-usage: 0
+1440x900 empty-providers: 0
+1440x900 empty-library: 0
+1440x900 empty-marketplace: 0
+1440x900 empty-memories: 0
+1440x900 empty-vault: 0
+1440x900 empty-team: 0
+1440x900 empty-credits: 0
+1440x900 empty-crm: 0
+1440x900 onboarding-team: 0
+1440x900 empty-email: 0
+1440x900 onboarding-language: 0
+1440x900 onboarding-signin: 0
+1440x900 onboarding-unavailable: 0
+1440x900 onboarding-code: 0
+1440x900 populated-workflows: 0
+1440x900 populated-threads: 0
+1440x900 populated-schedule: 0
+1440x900 populated-usage: 0
+1440x900 populated-library: 0
+1440x900 populated-providers: 0
+1440x900 populated-marketplace: 0
+1440x900 populated-memories: 0
+1440x900 populated-vault: 0
+1440x900 populated-team: 0
+1440x900 populated-crm: 0
+1440x900 populated-credits: 0
+1440x900 populated-email: 0
+1440x900 settings-general: 0
+1440x900 settings-appearance: 0
+1440x900 settings-notifications: 0
+1440x900 settings-voice: 0
+1440x900 settings-keyboard: 0
+1440x900 settings-profile: 0
+1440x900 settings-billing: 0
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+browserContext.close: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --ash-no-nudges --disable-domain-reliability --disable-print-preview --disk-cache-size=33554432 --no-default-browser-check --no-pings --font-render-hinting=none --enable-features=SharedArrayBuffer --ignore-gpu-blocklist --in-process-gpu --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --disable-setuid-sandbox --headless='shell' --no-sandbox --no-zygote --user-data-dir=/tmp/playwright_chromiumdev_profile-Oa5ZxT --remote-debugging-pipe --no-startup-window
+<launched> pid=324944
+[pid=324944][err] [1206/092635.899641:ERROR:../gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=324944][err] [1206/092704.393752:ERROR:../gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=324944][err] [1206/092704.394991:ERROR:../gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=324944][err] [1206/092704.395929:ERROR:../gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=324944][err] [1206/092704.396811:ERROR:../gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=324944][err] [1206/092704.397704:ERROR:../gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=324944][err] [1206/092704.398487:ERROR:../gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=324944][err] [1206/092704.399192:ERROR:../gpu/command_buffer/service/shared_image/shared_image_manager.cc:260] SharedImageManager::ProduceSkia: Trying to Produce a Skia representation from a non-existent mailbox.
+[pid=324944] <gracefully close start>
+[pid=324944] <forcefully close>
+[pid=324944] <kill>
+[pid=324944] <will force kill>
+    at async visit (/home/user/Agentdesk/scripts/layout-audit.ts:130:13)
+    at async runLayoutAudit (/home/user/Agentdesk/scripts/layout-audit.ts:140:11)
+    at async <anonymous> (/home/user/Agentdesk/scripts/layout-audit.ts:159:18) {
+  log: []
+}
+
+Node.js v22.22.3

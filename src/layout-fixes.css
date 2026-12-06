@@ -1,5 +1,6 @@
 /* Minimum target size is an accessibility invariant, including icon-only controls. */
 body button,
+body summary,
 body input[type='checkbox'],
 body input[type='radio'] {
   min-width: var(--size-24px) !important;
@@ -1007,4 +1008,10 @@ body .workflow-stage .node-port {
 }
 .conversation-tools > .icon-button[aria-label='Workspace tools'] {
   display: inline-flex;
+}
+
+/* Keep customer row actions readable inside the table's own horizontal scroller.
+ * A narrow viewport must not squeeze a normal customer name into 3-letter lines. */
+.crm-table .crm-row-actions {
+  min-inline-size: var(--size-160px);
 }

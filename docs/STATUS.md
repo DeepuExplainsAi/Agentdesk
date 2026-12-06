@@ -1,3 +1,13 @@
+# AgentDesk status — user-like verification
+
+Latest local evidence: [../artifacts/user-walkthrough/README.md](../artifacts/user-walkthrough/README.md). The full 187-state crawl observed 1,089 enabled controls with two preserved replay errors; corrected affected states pass 88 controls and the compact-only search control passes a separate explicit UI test. **Do not reinterpret that as one clean final 1,089-control rerun.** The full 561-case responsive matrix has zero findings. The functional suite passes 58/58 without retries, followed by one separately passing additional compact-control regression; 229 unit tests/49 files and 37 offline contracts, builds and format pass.
+
+Real user journeys found and fixed customer export/reimport, browser Reload semantics, native disclosure target size and narrow customer action readability. Actual UI send/read/reload, required/error/cancel/retry and download/import flows are distinguished from a mere rendered-change effect. Root `AGENTS.md` makes this a standing requirement.
+
+Remaining boundaries: no real provider/account/payment or native-GUI acceptance, no private-value clearance, no real managed runtime release and no complete eight-catalog prose translation. The full layout matrix measures registered-state activation, not every async task/state combination; ready-content functional assertions and captures are separate. No merge.
+
+## Previous round records (historical; use the receipt above for current coverage)
+
 # AgentDesk status — Round 14 verification follow-up
 
 **Local fixture gates now execute and pass as scoped below. Full behaviour parity remains unaccepted.**

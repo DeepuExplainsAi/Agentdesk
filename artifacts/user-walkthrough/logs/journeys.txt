@@ -1,0 +1,18 @@
+[WebServer] (node:360148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:360029) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:360262) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/audit-inventory.spec.ts:4:1 › all-control inventory includes native disclosures and only their currently visible children (533ms)
+  ✓  2 tests/e2e/audit-inventory.spec.ts:31:1 › layout detector measures native summary click targets too (454ms)
+  ✓  3 tests/e2e/audit-inventory.spec.ts:41:1 › chat navigation waits for delayed rows without collapsing a visible desktop sidebar (418ms)
+  ✓  4 tests/e2e/browser-reload.spec.ts:7:1 › Reload page really navigates the hosted browser, not just recaptures its screenshot (8.1s)
+  ✓  5 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1440px (23.4s)
+  ✓  6 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1024px (15.2s)
+  ✓  7 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 390px (10.6s)
+
+  7 passed (1.0m)

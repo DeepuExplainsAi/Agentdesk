@@ -529,7 +529,7 @@ function BrowserPane(props: { agent: Agent }) {
           icon="refresh"
           label={tr('m437d0d63bfbd')}
           disabled={!tab() || busy()}
-          onClick={() => void view()}
+          onClick={() => void run('reload')}
         />
         <label>
           <Icon name="lock" size="var(--size-10px)" />

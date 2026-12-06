@@ -1,3 +1,11 @@
+# Standing user-like verification requirement — December 2026
+
+- The user explicitly requires opening and interacting with the actual UI whenever building or changing anything. Compilation and a green unit-test count do not substitute for checking whether a user can complete a task.
+- Record this requirement in AGENTS.md. For this follow-up run the entire registered click crawl and three-width layout matrix, supplement with UI-first onboarding/chat/customer create-edit-search-filter-export-delete-import/reload journeys, and inspect screenshots. Do not silently reuse the previous targeted subset as full coverage.
+- Use separate evidence paths under artifacts/user-walkthrough, preserving earlier receipts. Disclose the crawl's identical-control de-duplication and the difference between observable effects and semantic success.
+- Work only in disposable fixture workspaces, with no real account/provider calls. Disabled payments and other unsupported service boundaries are not successful external-service acceptance.
+- Continue on the active branch and draft PR3; no merge. Fix discovered defects and rerun affected interactions before claiming acceptance.
+
 # Round 13 — ordered addendum decisions
 
 - Keep current branch and PR2; no merge or new branch/PR. The latest addendum controls conflicts.

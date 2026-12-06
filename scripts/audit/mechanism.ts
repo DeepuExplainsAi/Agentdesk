@@ -85,6 +85,7 @@ export async function renderMechanismReport(
 export async function writeMechanismReport(
   outcomes: any[],
   coverage: { complete: boolean; states: number },
+  outputPath = 'docs/MECHANISM.md',
 ) {
-  writeFileSync('docs/MECHANISM.md', await renderMechanismReport(outcomes, coverage));
+  writeFileSync(outputPath, await renderMechanismReport(outcomes, coverage));
 }

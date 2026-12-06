@@ -90,8 +90,10 @@ export async function nav(page: Page, name: string) {
 export async function chat(c: AuditContext) {
   // A phone sidebar can legitimately cover/hide the conversation until an agent is selected.
   await c.page.locator('.conversation,.creating-agent').first().waitFor({ state: 'attached' });
-  if (!(await c.page.locator('.agent-hit').first().isVisible()))
-    await button(c.page, 'Toggle sidebar');
+  // A mounted sidebar may still be receiving its agent rows from the first
+  // snapshot. Toggle only a genuinely hidden sidebar, not an unloaded row:
+  // on desktop that same button would otherwise collapse it to compact mode.
+  if (!(await c.page.locator('aside.sidebar').isVisible())) await button(c.page, 'Toggle sidebar');
   await c.page.locator('.agent-hit').first().click();
 }
 async function sidebar(p: Page) {
@@ -1173,3 +1175,93 @@ add(
   'populated',
   true,
 );
+
+// Additional depth disclosure/thread controls belong in the all-control inventory too.
+add(
+  'team-direct-thread',
+  async (c) => {
+    const member = (await c.api('team.state')).members.find(
+      (m: any) => m.name === 'audit-member@example.test',
+    );
+    if (!member) throw new Error('Authenticated direct-thread peer missing');
+    await c.api('team.send', {
+      peerId: member.id,
+      text: 'Local walkthrough thread',
+      clientId: 'walkthrough-thread',
+    });
+    await nav(c.page, 'Team');
+    await c.page.locator('.team-depth select').nth(1).selectOption(member.id);
+    await c.page
+      .locator('.direct-thread')
+      .getByText('Local walkthrough thread', { exact: true })
+      .waitFor();
+  },
+  'populated',
+  true,
+);
+
+for (const expanded of [false, true])
+  add(
+    'depth-disclosures-' + (expanded ? 'open' : 'closed'),
+    async (c) => {
+      if (!c.dataDir) throw new Error('Disposable fixture directory required');
+      const { Core } = await import('../../server/core');
+      const { Store } = await import('../../server/db');
+      const core = new Core(new Store(c.dataDir));
+      try {
+        const agent = c.state.agents[0],
+          now = Date.now();
+        for (const quiet of [false, true]) {
+          const id = 'walkthrough-' + (quiet ? 'quiet' : 'trace');
+          core.delivery({
+            id,
+            agentId: agent.id,
+            conversationId: agent.id,
+            clientMessageId: id,
+            text: 'Local display fixture',
+            status: 'complete',
+            queueOrder: 0,
+            createdAt: now,
+            lane: 'main',
+            quiet,
+            suppressNotification: quiet,
+            workSteps: quiet
+              ? []
+              : [
+                  {
+                    id: id + '-step',
+                    sequence: 1,
+                    tool: 'local.lookup',
+                    inputShape: { query: 'string' },
+                    outcome: 'done',
+                    startedAt: now,
+                    durationMs: 12,
+                  },
+                ],
+          });
+          core.message({
+            id: id + '-answer',
+            deliveryId: id,
+            agentId: agent.id,
+            conversationId: agent.id,
+            role: 'assistant',
+            text: quiet ? 'Quiet display fixture' : 'Trace display fixture',
+            status: 'complete',
+            pinned: false,
+            createdAt: now,
+          });
+        }
+      } finally {
+        core.store.close();
+      }
+      await c.page.reload();
+      await chat(c);
+      const trace = c.page
+        .locator('.delivery-trace')
+        .filter({ has: c.page.locator('.work-steps li') });
+      if (expanded) await trace.locator('summary').click();
+      await c.page.locator('details.quiet-run summary').waitFor();
+    },
+    'populated',
+    true,
+  );
