@@ -124,3 +124,72 @@ test('quiet-only history, quiet search and status polling recover visibly across
     host.close();
   }
 });
+
+test('workspace tools retain policies and review records across close and reload', async ({
+  browser,
+}) => {
+  const host = await auditServer('review-agent-depth');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  try {
+    const data = await fixtures(context.request, host.base, false);
+    const agent = await data.api('agent.create', { name: 'Policy source fixture' });
+    const peer = await data.api('agent.create', { name: 'Permitted peer fixture' });
+    await data.api('agent.policy', { agentId: agent.id, allowed: [peer.id] });
+    const core = new Core(new Store(host.dir));
+    try {
+      core.store.put('reviews', {
+        id: 'review-fixture',
+        agentId: agent.id,
+        text: 'Persisted review fixture',
+        status: 'pending',
+      });
+    } finally {
+      core.store.close();
+    }
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await page.goto(host.base);
+    await page.locator('.page-rail').waitFor();
+    await chat({ page, base: host.base, ...data });
+    await page.getByRole('button', { name: 'Open Policy source fixture', exact: true }).click();
+    for (let visit = 0; visit < 2; visit++) {
+      await page.getByRole('button', { name: 'Workspace tools', exact: true }).click();
+      const modal = page.getByRole('dialog');
+      await modal.getByRole('button', { name: 'Policies & tasks', exact: true }).click();
+      const checkbox = modal
+        .getByText('Permitted peer fixture', { exact: true })
+        .locator('..')
+        .getByRole('checkbox');
+      await expect(checkbox).toBeChecked();
+      if (visit === 0) {
+        await checkbox.uncheck();
+        await checkbox.check();
+        await modal.getByRole('button', { name: 'Save communication policy', exact: true }).click();
+      }
+      await modal.getByRole('button', { name: 'Memory review', exact: true }).click();
+      await expect(modal).toContainText('Persisted review fixture');
+      await expect(modal.getByRole('alert')).toHaveCount(0);
+      if (visit === 1) {
+        mkdirSync('artifacts/ci-audit/final-browser', { recursive: true });
+        await page.screenshot({
+          path: 'artifacts/ci-audit/final-browser/persisted-workspace-tools.png',
+          fullPage: true,
+        });
+      }
+      await modal.getByRole('button', { name: 'Close dialog', exact: true }).click();
+      await page.reload();
+      await page.locator('.page-rail').waitFor();
+      await page.getByRole('button', { name: 'Open Policy source fixture', exact: true }).click();
+    }
+    expect(
+      (await data.api('depth.list')).communicationPolicies.find((r: any) => r.id === agent.id)
+        .allowed,
+    ).toEqual([peer.id]);
+    expect(errors).toEqual([]);
+  } finally {
+    await context.close();
+    host.close();
+  }
+});

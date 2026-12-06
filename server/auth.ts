@@ -80,7 +80,24 @@ export class Auth {
     readonly core: Core,
     readonly localToken: string,
   ) {
-    core.authorizeQueued = (actor, command, input) => this.authorize(actor, command, input);
+    core.authorizeQueued = (actor, command, input) => {
+      if (actor.local) return this.authorize(actor, command, input);
+      // A queued request's AsyncLocalStorage identity is only an admission-time snapshot.
+      const user = this.user(actor.id);
+      const row = actor.sessionId
+        ? this.store.db.prepare('SELECT data FROM auth_sessions WHERE id=?').get(actor.sessionId)
+        : undefined;
+      const session: Session | undefined = row ? JSON.parse(row.data as string) : undefined;
+      if (
+        !user ||
+        user.disabled ||
+        !session ||
+        session.userId !== user.id ||
+        session.expiresAt <= Date.now()
+      )
+        throw new AccessError('Session or access revoked');
+      this.authorize({ ...actor, ...publicUser(user) }, command, input);
+    };
   }
   get store() {
     return this.core.store;

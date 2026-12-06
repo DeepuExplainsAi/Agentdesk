@@ -1,0 +1,180 @@
+{
+  "generatedAt": "2026-12-06T15:10:50.742Z",
+  "mode": "targeted",
+  "screens": 21,
+  "expectedScreens": 21,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 187,
+  "records": [
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-create-transfer.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-ask-helpers.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-memory-review.png",
+      "controls": 8
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-policies-tasks.png",
+      "controls": 11
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-routines-workflows.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-proposal-review.png",
+      "controls": 8
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-memory-proposal.png",
+      "controls": 10
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-create-transfer.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-ask-helpers.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-policies-tasks.png",
+      "controls": 10
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-memory-review.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-routines-workflows.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-proposal-review.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-memory-proposal.png",
+      "controls": 8
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-ask-helpers.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-create-transfer.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-policies-tasks.png",
+      "controls": 11
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-memory-review.png",
+      "controls": 8
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-routines-workflows.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-proposal-review.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-memory-proposal.png",
+      "controls": 10
+    }
+  ]
+}

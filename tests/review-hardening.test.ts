@@ -157,8 +157,23 @@ it('does not create orphan roots for legacy replay and never recreates canceled 
 it('reauthorizes queued sends and refuses channel mutation during a routing await', () =>
   workspace(async (core) => {
     const { a, b, channel, input } = await channelFixture(core);
-    new Auth(core, 'fixture');
+    const auth = new Auth(core, 'fixture');
     const actor: any = { id: 'member', role: 'member', agentIds: [a.id, b.id], agentAccess: {} };
+    actor.sessionId = 'fixture-session';
+    auth.save({
+      ...actor,
+      email: 'member@example.test',
+      password: 'unused-fixture-hash',
+      disabled: false,
+      createdAt: 0,
+    });
+    core.store.db
+      .prepare('INSERT INTO auth_sessions VALUES(?,?,?)')
+      .run(
+        actor.sessionId,
+        Date.now() + 60000,
+        JSON.stringify({ id: actor.sessionId, userId: actor.id, expiresAt: Date.now() + 60000 }),
+      );
     let release!: () => void;
     const gate = new Promise<void>((r) => {
       release = r;
@@ -179,12 +194,74 @@ it('reauthorizes queued sends and refuses channel mutation during a routing awai
       core.execute('message.send', { ...text, clientMessageId: 'queued' }),
     );
     core.store.put('channels', { ...channel, agentIds: [a.id] });
-    actor.agentIds = [];
+    auth.save({ ...auth.user(actor.id)!, agentIds: [] });
     release();
     await expect(first).rejects.toThrow('Channel changed');
     await expect(queued).rejects.toThrow();
     expect(core.store.all('channelRoots')).toHaveLength(0);
   }));
+it.each(['grants', 'disabled', 'session'] as const)(
+  'rejects a queued channel send after persisted %s revocation without mutating its captured actor',
+  (revocation) =>
+    workspace(async (core) => {
+      const { a, b, input } = await channelFixture(core);
+      const auth = new Auth(core, 'fixture');
+      const actor: any = {
+        id: 'member',
+        email: 'member@example.test',
+        role: 'member',
+        agentIds: [a.id, b.id],
+        agentAccess: {},
+        sessionId: 'fixture-session',
+      };
+      auth.save({ ...actor, password: 'unused-fixture-hash', disabled: false, createdAt: 0 });
+      core.store.db
+        .prepare('INSERT INTO auth_sessions VALUES(?,?,?)')
+        .run(
+          actor.sessionId,
+          Date.now() + 60000,
+          JSON.stringify({ id: actor.sessionId, userId: actor.id, expiresAt: Date.now() + 60000 }),
+        );
+      let release!: () => void;
+      let entered!: () => void;
+      const gate = new Promise<void>((r) => {
+        release = r;
+      });
+      const ready = new Promise<void>((r) => {
+        entered = r;
+      });
+      core.routeChannel = async () => {
+        entered();
+        await gate;
+        return [a.id];
+      };
+      const first = actors.run(actor, () =>
+        core.execute('message.send', { ...input, text: 'Investigate fixture' }),
+      );
+      await ready;
+      const queued = actors.run(actor, () =>
+        core.execute('message.send', {
+          ...input,
+          text: '@everyone fixture',
+          clientMessageId: 'queued-revoked',
+        }),
+      );
+      // Attach rejection handlers before releasing the concurrently pending operations.
+      const results = Promise.allSettled([first, queued]);
+      if (revocation === 'session')
+        core.store.db.prepare('DELETE FROM auth_sessions WHERE id=?').run(actor.sessionId);
+      else
+        auth.save({
+          ...auth.user(actor.id)!,
+          ...(revocation === 'disabled' ? { disabled: true } : { agentIds: [] }),
+        });
+      release();
+      expect((await results).map((r) => r.status)).toEqual(['rejected', 'rejected']);
+      expect(actor.agentIds).toEqual([a.id, b.id]);
+      expect(core.store.all('channelRoots')).toHaveLength(0);
+      expect(core.snapshot().deliveries).toHaveLength(0);
+    }),
+);
 it('includes legacy, late and budget-omitted peer replies exactly once by observed IDs', () => {
   const base = {
     memberId: 'a',

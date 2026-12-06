@@ -1,0 +1,20 @@
+
+> agentdesk@0.1.0 click:audit
+> tsx scripts/click-audit.ts --only=^agent-tools-(policies-tasks|memory-review)$ --output=artifacts/ci-audit/tools-click
+
+(node:48184) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+agent-tools-policies-tasks · Ask & helpers: rendered-change
+agent-tools-memory-review · Close dialog: rendered-change
+agent-tools-memory-review · Memory review: already-selected
+agent-tools-policies-tasks · Create & transfer: rendered-change
+agent-tools-memory-review · Policies & tasks: rendered-change
+agent-tools-policies-tasks · Routines & workflows: rendered-change
+agent-tools-memory-review · Propose a background review after completed turns (uses the selec: rendered-change
+agent-tools-policies-tasks · Atlas: rendered-change
+agent-tools-policies-tasks · Pixel: rendered-change
+agent-tools-memory-review · Propose memory review: rendered-change
+agent-tools-policies-tasks · Scout: rendered-change
+agent-tools-policies-tasks · A very long teammate name that must never collide with adjacent c: rendered-change
+agent-tools-policies-tasks · Save communication policy: rendered-change
+13 distinct enabled controls; 0 failures

@@ -37,6 +37,8 @@ Representative screenshots were opened and inspected: Team retry/recovery, phone
 
 Native runners are owner-trusted executables, not sandboxed: the native protocol requires pre-action enforcement of `toolsAllowed: false`. Unreviewed command adapters are now refused for tool-less calls; live adapter behavior is not certified. A single over-budget peer reply supplies an excerpt; wholly omitted replies remain eligible. Legacy cursor migration favors one historical replay over silent loss. CSV spreadsheet-protective apostrophes remain on import and the import size limit is 1 MB. New status/feedback strings have translations in all catalogs; unrelated previously disclosed catalog limitations remain.
 
-## Part 2
+## Part 2 — historical Batch 1 checkpoint
+
+The latest owner instruction supersedes the stop below. All five module reviews are now documented in `ocr-batch1.md` through `ocr-batch5.md`; see `completion.md` for final gates and remaining acceptance boundaries.
 
 Completed shared-module Batch 1 using successfully installed OCR delegation rules, with no High/Critical finding identified. See [ocr-batch1.md](ocr-batch1.md), exact returned rules and [ocr-manifest.json](ocr-manifest.json). This is manual delegated review, not an API-backed scanner result. Stopped before server Batch 2; no audit-only application code fixes.

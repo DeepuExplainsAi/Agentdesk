@@ -1,0 +1,301 @@
+{
+  "generatedAt": "2026-12-06T15:11:12.093Z",
+  "states": 2,
+  "completedStates": 2,
+  "complete": true,
+  "stateIds": [
+    "agent-tools-memory-review",
+    "agent-tools-policies-tasks"
+  ],
+  "status": "PASS",
+  "distinctControls": 13,
+  "disabledControls": 0,
+  "failures": 0,
+  "outcomes": [
+    {
+      "screen": "agent-tools-policies-tasks",
+      "name": "Ask & helpers",
+      "key": "conversation|library-nav|BUTTON:submit||Ask & helpers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-policies-tasks:conversation|library-nav|BUTTON:submit||Ask & helpers|0"
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "name": "Close dialog",
+      "key": "conversation|HEADER|BUTTON:button|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-memory-review:conversation|HEADER|BUTTON:button|icon-button|Close dialog|0"
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "name": "Memory review",
+      "key": "conversation|library-nav|BUTTON:submit||Memory review|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:agent-tools-memory-review:conversation|library-nav|BUTTON:submit||Memory review|0"
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "name": "Create & transfer",
+      "key": "conversation|library-nav|BUTTON:submit||Create & transfer|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-policies-tasks:conversation|library-nav|BUTTON:submit||Create & transfer|0"
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "name": "Policies & tasks",
+      "key": "conversation|library-nav|BUTTON:submit||Policies & tasks|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-memory-review:conversation|library-nav|BUTTON:submit||Policies & tasks|0"
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "name": "Routines & workflows",
+      "key": "conversation|library-nav|BUTTON:submit||Routines & workflows|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-policies-tasks:conversation|library-nav|BUTTON:submit||Routines & workflows|0"
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "name": "Propose a background review after completed turns (uses the selected provider)",
+      "key": "conversation|Agent workspace tools|INPUT:checkbox||Propose a background review after completed turns (uses the selected provider)|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-c669f17a-e7ca-45ab-8f62-277b07d2e69f",
+          "documents:commandReceipts:user-b2b7a754-b007-41ab-a556-2e93d359006a-549aedbe-03cb-4001-a3a5-6ce08d6dc198",
+          "audit_log:audit-d3eb03f7-90ce-4d82-ad21-09048418ddc4",
+          "audit_log:audit-47add3a3-c877-4f78-942c-56199cee0af7"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 69,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 70,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 71,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 72,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-tools-memory-review:conversation|Agent workspace tools|INPUT:checkbox||Propose a background review after completed turns (uses the selected provider)|0"
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "name": "Atlas",
+      "key": "conversation|Agent workspace tools|INPUT:checkbox||Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-policies-tasks:conversation|Agent workspace tools|INPUT:checkbox||Atlas|0"
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "name": "Pixel",
+      "key": "conversation|Agent workspace tools|INPUT:checkbox||Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-policies-tasks:conversation|Agent workspace tools|INPUT:checkbox||Pixel|0"
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "name": "Propose memory review",
+      "key": "conversation|Agent workspace tools|BUTTON:submit||Propose memory review|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:reviews:review-78103aa8-16e8-42d4-8877-a131c8f990b4",
+          "documents:commandReceipts:user-b2b7a754-b007-41ab-a556-2e93d359006a-5a6cc01c-e1c8-43a5-a213-cd6c9dd09888",
+          "audit_log:audit-5647db5c-f90b-434d-a917-1a70cfee062e",
+          "audit_log:audit-9f09b8f3-ea35-4031-9821-6cfc172e9354"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 81,
+          "stage": "command.accepted",
+          "subject": "agent.review"
+        },
+        {
+          "seq": 82,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 83,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 84,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.review",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-tools-memory-review:conversation|Agent workspace tools|BUTTON:submit||Propose memory review|0"
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "name": "Scout",
+      "key": "conversation|Agent workspace tools|INPUT:checkbox||Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-policies-tasks:conversation|Agent workspace tools|INPUT:checkbox||Scout|0"
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "name": "A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "conversation|Agent workspace tools|INPUT:checkbox||A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-policies-tasks:conversation|Agent workspace tools|INPUT:checkbox||A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "name": "Save communication policy",
+      "key": "conversation|Agent workspace tools|BUTTON:submit||Save communication policy|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:communicationPolicies:agent-34e2688f-39c7-4373-81d4-34a22dbe27d2",
+          "documents:commandReceipts:user-98d64a61-88db-4d76-ade7-f35afe1605c1-23b69308-c31c-4990-b121-0ac48ffc4b5c",
+          "audit_log:audit-4bfa023c-a40b-47a0-9b1b-046972d53071",
+          "audit_log:audit-5c8c3cb2-8227-40d3-95c7-5b92324d2060"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 101,
+          "stage": "command.accepted",
+          "subject": "agent.policy"
+        },
+        {
+          "seq": 102,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 103,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 104,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.policy",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-tools-policies-tasks:conversation|Agent workspace tools|BUTTON:submit||Save communication policy|0"
+    }
+  ]
+}

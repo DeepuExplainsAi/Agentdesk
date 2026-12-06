@@ -1,0 +1,26 @@
+
+> agentdesk@0.1.0 layout:audit
+> tsx scripts/layout-audit.ts --only=^agent-tools- --output=artifacts/ci-audit/tools-layout
+
+1440x900 agent-tools-create-transfer: 0
+1440x900 agent-tools-ask-helpers: 0
+1440x900 agent-tools-memory-review: 0
+1440x900 agent-tools-policies-tasks: 0
+1440x900 agent-tools-routines-workflows: 0
+1440x900 agent-tools-proposal-review: 0
+1440x900 agent-tools-memory-proposal: 0
+1024x768 agent-tools-create-transfer: 0
+1024x768 agent-tools-ask-helpers: 0
+1024x768 agent-tools-policies-tasks: 0
+1024x768 agent-tools-memory-review: 0
+1024x768 agent-tools-routines-workflows: 0
+1024x768 agent-tools-proposal-review: 0
+1024x768 agent-tools-memory-proposal: 0
+390x844 agent-tools-ask-helpers: 0
+390x844 agent-tools-create-transfer: 0
+390x844 agent-tools-policies-tasks: 0
+390x844 agent-tools-memory-review: 0
+390x844 agent-tools-routines-workflows: 0
+390x844 agent-tools-proposal-review: 0
+390x844 agent-tools-memory-proposal: 0
+21 states/viewports; 0 findings. See artifacts/ci-audit/tools-layout/results.json

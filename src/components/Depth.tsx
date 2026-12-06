@@ -307,7 +307,7 @@ export function AgentDepth(props: {
   let lastStatus: any;
   const [rows, { refetch }] = createResource(async () => {
     try {
-      lastStatus = await command('runner.status');
+      lastStatus = await command('depth.list');
       setStatusError(false);
     } catch {
       setStatusError(true);
@@ -326,6 +326,9 @@ export function AgentDepth(props: {
   };
   return (
     <Modal title={tr('m9e7d9555ce80')} onClose={props.onClose} wide>
+      <Show when={statusError()}>
+        <p role="alert">{tr('r14StatusFailed')}</p>
+      </Show>
       <nav class="library-nav">
         <For
           each={[

@@ -181,3 +181,12 @@ Candidate3f4ffeb Windows communication fixture timed out at its unchanged5second
 - Read-only means no presence or read-receipt writes. Status polling uses narrow nonpersistent reads, error feedback and cached safe resource values. Direct-message retries retain client identity and draft ownership. Consent actions require chat/manage permission even inside inspection; view-only snapshots are passive.
 - Current-view CSV explicitly labels JSON tag cells as tags_json. Legacy tags keep literal semicolon decoding. Spreadsheet-protective apostrophes and the 1 MB import limit are documented limitations rather than lossless round-trip claims.
 - Historical browser evidence is preserved. Fresh rerun captures live under artifacts/review-hardening, with explicit fixture/local scope and no external account or native-GUI acceptance claim.
+
+## Autonomous delegated review completion
+
+- The latest owner request supersedes the historical Batch 1 approval stop. Continue Batches 2–5 sequentially and fix all High/Critical findings without checkpoints; stay on the same branch and draft PR3, without merging.
+- Fix Windows child completion by waiting for drained stdio (`close`) and awaited child writes. Do not alter the original runtime integration test or its timeout. Keep a deterministic regression and mutation-failure receipt.
+- Revalidate persisted user/session/grants at queued channel execution and routing rechecks, not just captured request identities. Preserve fixture-based admin revocation regressions.
+- Keep narrow runner polling scoped to the runner manager. Agent workspace tools require the full owner-authorized depth response to restore policies/helpers/reviews/tasks; test visible policy save/reload and review records.
+- Explicitly expand delegated review beyond default test/document exclusions. Distinguish binary evidence integrity checks from representative visual inspection, and preserve earlier incomplete/failed receipts.
+- Final delivery requires fresh local gates, rendered regressions and every hosted check green on the exact final pushed head. Unsigned packaging is not native-GUI, signed-release or external-service acceptance.

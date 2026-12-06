@@ -1,0 +1,43 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+ ❯ tests/demo-stream-order.test.ts (2 tests | 2 failed) 15012ms
+   × drains final JSON lines arriving after process exit before completing 8ms
+   × rejects a drained child missing its terminal protocol event and handles input pipe errors 15002ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  14:57:14
+   Duration  15.29s (tests 99%, transform 1%, import 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/demo-stream-order.test.ts > drains final JSON lines arriving after process exit before completing
+AssertionError: expected 'rejected' to be 'pending' // Object.is equality
+
+Expected: "pending"
+Received: "rejected"
+
+ ❯ tests/demo-stream-order.test.ts:41:17
+     39|   child.emit('exit', 0);
+     40|   await Promise.resolve();
+     41|   expect(state).toBe('pending');
+       |                 ^
+     42|   child.stdout.write('{"type":"delta","text":"persist final output"}\n…
+     43|   child.stdout.end('{"type":"complete"}\n');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/demo-stream-order.test.ts > rejects a drained child missing its terminal protocol event and handles input pipe errors
+TestTimeoutError: Test timed out in 15000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/demo-stream-order.test.ts:49:1
+     47|   expect(state).toBe('resolved');
+     48| });
+     49| it('rejects a drained child missing its terminal protocol event and ha…
+       | ^
+     50|   const child = childFixture();
+     51|   vi.mocked(spawn).mockReturnValueOnce(child as any);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
