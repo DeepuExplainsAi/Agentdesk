@@ -1,52 +1,93 @@
 {
-  "status": "STUB",
+  "status": "PARTIAL",
+  "localFixtureGates": "PASS",
+  "fullBehaviourParity": "NOT_ACCEPTED",
   "baseCommit": "639f9b95e2640f9d44a2bf2860dfdb790793e5ed",
   "workingTreeChangesIncluded": true,
+  "sourceManifest": "source-manifest.json",
+  "sourceManifestSha256": "ff1d36019a7069148954697101b49e03c71e02eeda3a444df94614d2b0031ac3",
+  "sourceInputFiles": 278,
+  "dependencies": {
+    "status": "PASS",
+    "command": "npm ci --ignore-scripts --no-audit --no-fund",
+    "packages": 445
+  },
   "offlineContracts": {
     "status": "PASS",
     "tests": 37,
     "command": "npm run test:depth:offline"
   },
   "applicationGates": {
-    "format": {
-      "status": "STUB",
-      "exitCode": 127,
-      "reason": "formatter not installed"
-    },
     "unit": {
-      "status": "STUB",
-      "exitCode": 127,
-      "reason": "unit runner not installed"
+      "status": "PASS",
+      "tests": 226,
+      "files": 48,
+      "command": "npm test"
     },
     "build": {
-      "status": "STUB",
-      "exitCode": 127,
-      "reason": "compiler not installed"
+      "status": "PASS",
+      "command": "npm run build",
+      "scope": "TypeScript/TSX noEmit and production Vite build"
+    },
+    "desktopBuild": {
+      "status": "PASS",
+      "command": "npm run desktop:build",
+      "scope": "Compilation/bundle only, not native GUI/installers"
+    },
+    "format": {
+      "status": "PASS",
+      "command": "npm run format:check"
     },
     "browser": {
-      "status": "STUB",
-      "exitCode": 127,
-      "reason": "browser harness not installed"
+      "status": "PASS",
+      "tests": 51,
+      "retries": 0,
+      "singleRun": true,
+      "command": "npx playwright test --retries=0 --grep-invert 'every distinct enabled button/menu item|registered layout smoke states'",
+      "receipt": "browser-regressions.txt",
+      "excluded": ["global every-control crawl", "global registered layout-smoke matrix"]
     },
     "layout": {
-      "status": "STUB",
-      "exitCode": 127,
-      "reason": "script runner not installed"
+      "status": "PASS",
+      "cases": 21,
+      "findings": 0,
+      "receipt": "layout-results.json",
+      "scope": "Seven selected surfaces at three widths, not global coverage"
     }
   },
-  "privateAudit": {
-    "status": "STUB",
-    "exitCode": 1,
-    "reason": "No private environment file/value available; no clearance"
-  },
   "captures": {
-    "before": 0,
-    "after": 0
+    "before": 21,
+    "after": 21,
+    "additionalDetailsAndRtl": 6,
+    "widths": [1440, 1024, 390],
+    "baselineMethod": "Separate git archive of baseCommit and its own build; current capture harness copied only after baseline build"
+  },
+  "mailRaceRegression": {
+    "oldBuild": "FAIL as expected: Keep overwritten by Review-1440",
+    "fixedBuild": "PASS with deliberately delayed mark-read response",
+    "receipts": ["mail-race-red.txt", "mail-race-green.txt"]
+  },
+  "privateAudit": {
+    "status": "INCOMPLETE",
+    "exitCode": 1,
+    "reason": "No actual local private environment value available; no clearance"
+  },
+  "hostedChecks": {
+    "status": "NOT_CERTIFIED_IN_THIS_RECEIPT",
+    "reason": "Original draft checks failed; exact delivery-head result is tracked in PR3, not retroactively inferred from local fixes"
   },
   "limitations": [
-    "No type or JSX check",
-    "No current full unit/browser/layout run",
-    "Eight prose translations retain English fallback",
-    "No real account/provider requests"
+    "Eight added prose catalogs retain substantial disclosed English fallback",
+    "No fresh complete global control crawl or full layout-smoke matrix",
+    "No real provider/account/mail/push/messaging acceptance",
+    "Managed release registry intentionally empty",
+    "Native GUI/installers/container not executed locally",
+    "No actual-private-value clearance"
+  ],
+  "failedAttemptsPreserved": [
+    "browser-regressions-attempt.txt",
+    "browser-frozen-attempt.txt",
+    "browser-corrections-attempt.txt",
+    "mail-race-red.txt"
   ]
 }

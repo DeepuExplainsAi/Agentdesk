@@ -1,0 +1,8 @@
+[WebServer] (node:81571) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/e2e/round11-sweep.spec.ts:144:1 › local mail rules and tags persist across actual mailbox sync, filter the page and remain usable at all three widths (18.8s)
+
+  1 passed (20.7s)

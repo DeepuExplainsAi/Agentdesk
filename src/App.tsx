@@ -56,12 +56,27 @@ export const pages: { name: Page; icon: IconName }[] = [
   { name: 'Providers', icon: 'market' },
 ];
 export default function App() {
-  const [limitNow,setLimitNow]=createSignal(Date.now());
-  onMount(()=>{
-    const heartbeat=()=>{setLimitNow(Date.now());if(identity())void command('team.heartbeat',{status:document.visibilityState==='visible'?(localStorage.getItem('agentdesk:presence')==='busy'?'busy':'online'):'offline'}).catch(()=>{});};
-    heartbeat();const timer=setInterval(heartbeat,15000);
-    document.addEventListener('visibilitychange',heartbeat);
-    onCleanup(()=>{clearInterval(timer);document.removeEventListener('visibilitychange',heartbeat);});
+  const [limitNow, setLimitNow] = createSignal(Date.now());
+  onMount(() => {
+    const heartbeat = () => {
+      setLimitNow(Date.now());
+      if (identity())
+        void command('team.heartbeat', {
+          status:
+            document.visibilityState === 'visible'
+              ? localStorage.getItem('agentdesk:presence') === 'busy'
+                ? 'busy'
+                : 'online'
+              : 'offline',
+        }).catch(() => {});
+    };
+    heartbeat();
+    const timer = setInterval(heartbeat, 15000);
+    document.addEventListener('visibilitychange', heartbeat);
+    onCleanup(() => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', heartbeat);
+    });
   });
   const [channelEditor, setChannelEditor] = createSignal(false);
   const [conversationId, setConversationId] = createSignal('');
@@ -349,7 +364,34 @@ export default function App() {
             </div>
           </div>
           <div class="rail-bottom">
-            <For each={snapshot()?.providers.filter(p=>remainingShare(p.limits,limitNow())!==undefined)}>{provider=><button class="usage-ring reported-limit" style={{'--remaining-share':String((remainingShare(provider.limits,limitNow())||0)*100)+'%'}} aria-label={provider.name+': '+Math.round((remainingShare(provider.limits,limitNow())||0)*100)+'% '+tr('r14Remaining')} title={provider.name} onClick={()=>navigate('Usage')}><span>{Math.round((remainingShare(provider.limits,limitNow())||0)*100)}%</span></button>}</For>
+            <For
+              each={snapshot()?.providers.filter(
+                (p) => remainingShare(p.limits, limitNow()) !== undefined,
+              )}
+            >
+              {(provider) => (
+                <button
+                  class="usage-ring reported-limit"
+                  style={{
+                    '--remaining-share':
+                      String((remainingShare(provider.limits, limitNow()) || 0) * 100) + '%',
+                  }}
+                  aria-label={
+                    provider.name +
+                    ': ' +
+                    Math.round((remainingShare(provider.limits, limitNow()) || 0) * 100) +
+                    '% ' +
+                    tr('r14Remaining')
+                  }
+                  title={provider.name}
+                  onClick={() => navigate('Usage')}
+                >
+                  <span>
+                    {Math.round((remainingShare(provider.limits, limitNow()) || 0) * 100)}%
+                  </span>
+                </button>
+              )}
+            </For>
             <IconButton
               icon="market"
               label={tr('mc608981d8d68')}
@@ -758,7 +800,11 @@ export default function App() {
                         <small>
                           {a.status === 'working'
                             ? tr('m6a7c277bdc6e')
-                            : sidebarPreview(snapshot()?.messages || [], snapshot()?.deliveries || [], a.id) || tr('mf42e0f66017d')}
+                            : sidebarPreview(
+                                snapshot()?.messages || [],
+                                snapshot()?.deliveries || [],
+                                a.id,
+                              ) || tr('mf42e0f66017d')}
                         </small>
                       </span>
                       {a.unread && <i class="unread-dot" />}

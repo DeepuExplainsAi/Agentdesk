@@ -1,19 +1,23 @@
-# Round 14 — draft depth source, blocked application acceptance
+# Round 14 — local verification follow-up
 
-Nine requested areas now have source changes and an offline37-test contract suite. This is **not** a full behaviour-parity PASS. No dependency download, external provider/account call or copied artwork/code was used.
+Fresh local fixture checks replace the initial blocked-dependency receipt. **Not full behaviour-parity or external-service acceptance.**
 
-| Area | Actual result |
-| --- | --- |
-| Dependency install | STUB:offline install failed, empty package cache and no installed dependencies |
-| Dependency-free contracts | PASS:37tests, including real local database reopen and fake-CLI activation/rollback |
-| Syntax / naming | Built-in TypeScript syntax and tracked naming receipt in artifacts/round14/checks.json; not type/JSX validation |
-| Application integration | STUB:full units, compiler, formatter, browser harness and layout runner unavailable |
-| Visual evidence | STUB:zero before/after captures; authored capture harness is unexecuted |
-| Locales | Twelve-choice mechanics PASS; eight prose translations remain incomplete with visible English fallback |
-| Private audit | STUB:command could not complete without an actual local private environment value; no clearance |
-| Delivery | Current fixed session branch; one new draft PR; no merge |
+| Gate / scope                 | Actual result                                                                                        |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Dependencies                 | Locked npm ci succeeded,445 packages; install scripts skipped                                        |
+| Full units/integration       | PASS226 tests/48 files; plus37 dependency-free contracts                                             |
+| Web / desktop compilation    | PASS production web build/typecheck and desktop bundle; no native installer/GUI certification        |
+| Format                       | PASS; final receipt in artifacts/round14/format.txt                                                  |
+| Depth / Team browser         | PASS2tests/0retries, including authenticated three-member privacy/read-only/UI behavior              |
+| Trace / quiet / limits / RTL | Explicit fixture test and additional screenshots; current final browser receipt in artifacts/round14 |
+| Targeted geometry            | PASS21states/viewports,0findings                                                                     |
+| Before / after               | 21/21 captures; baseline separately built from639f9b9; not reused prior-round images                 |
+| Broader browser coverage     | PASS51tests/0retries in one final stable-source run; global crawl/smoke matrix excluded              |
+| Locales                      | Twelve-choice/persistence/RTL mechanics verified; eight prose translations remain incomplete         |
+| Private audit                | Exit1/no actual local private value; no clearance                                                    |
+| Delivery                     | Existing draft PR3 on fixed session branch; no merge                                                 |
 
-Concrete per-area acceptance steps: GAPS R14 rows. Source control map: docs/MECHANISM.md. Evidence limits and commands: artifacts/round14/README.md. Earlier green tests/screenshots below are historical and are not reused for this source.
+Actual JSX/localization bugs and test-harness/fixture mistakes were fixed, not hidden by skipped assertions. Failed-attempt provenance: artifacts/round14/README.md. Source map: docs/MECHANISM.md; remaining scope: GAPS R14 rows.
 
 ## Earlier progress (historical)
 

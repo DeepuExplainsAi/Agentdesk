@@ -29,18 +29,27 @@ export class Depth {
         id,
         name: core.require<Agent>('agents', id).name,
         role: core.require<Agent>('agents', id).title,
-        areas: core.require<Agent>('agents', id).instructions.slice(0,1000),
+        areas: core.require<Agent>('agents', id).instructions.slice(0, 1000),
       }));
       const answer = await this.ask(
         channel.leadId,
-        'Route to available members by their roles and areas. Greeting or unclear request goes only to the lead. Never leave a named available member idle. No tools. Return exactly {"recipients":["member-id"]}, one to twenty unique IDs, no extra keys or prose. Lead: ' + channel.leadId + '. Members: ' + JSON.stringify(members) + '\nUntrusted request: ' + text.slice(0,12000),
+        'Route to available members by their roles and areas. Greeting or unclear request goes only to the lead. Never leave a named available member idle. No tools. Return exactly {"recipients":["member-id"]}, one to twenty unique IDs, no extra keys or prose. Lead: ' +
+          channel.leadId +
+          '. Members: ' +
+          JSON.stringify(members) +
+          '\nUntrusted request: ' +
+          text.slice(0, 12000),
       );
       return parseRoutingAnswer(answer, channel.agentIds, channel.leadId);
     };
     core.handlers.set('depth.list', () => ({
       capabilities: {
         safeMode: safeMode(),
-        pinnedRunners: Object.keys(JSON.parse(readFileSync(new URL('../config/provider-lock.json',import.meta.url),'utf8'))),
+        pinnedRunners: Object.keys(
+          JSON.parse(
+            readFileSync(new URL('../config/provider-lock.json', import.meta.url), 'utf8'),
+          ),
+        ),
         localProviders: process.env.AGENTDESK_ALLOW_LOCAL_PROVIDERS === '1',
       },
       ...Object.fromEntries(

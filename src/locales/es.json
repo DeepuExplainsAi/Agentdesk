@@ -2074,5 +2074,6 @@
   "r14Runtimedownloading": "Descargando",
   "r14Runtimefinishing": "Finalizando",
   "r14Runtimeactive": "Activo",
-  "r14Runtimefailed": "Fallido"
+  "r14Runtimefailed": "Fallido",
+  "r14DurationMs": "{count} ms"
 }

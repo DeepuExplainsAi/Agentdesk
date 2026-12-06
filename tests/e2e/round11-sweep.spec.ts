@@ -159,9 +159,11 @@ test('local mail rules and tags persist across actual mailbox sync, filter the p
       tls: false,
     });
     await data.api('mail.sync');
+    const fixtureMessageId = (await data.api('depth.list')).mailMessages[0].id;
     const page = await context.newPage();
     await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
     for (const size of sizes) {
+      await data.api('mail.read', { id: fixtureMessageId, read: false });
       await page.setViewportSize(size);
       await page.goto(host.base);
       await page.locator('.page-rail').waitFor();
@@ -171,12 +173,48 @@ test('local mail rules and tags persist across actual mailbox sync, filter the p
       await page.getByLabel('Tag name', { exact: true }).fill(tag);
       await page.getByRole('button', { name: 'Save local rule', exact: true }).click();
       await expect(page.getByText('subject: Fixture → ' + tag, { exact: true })).toBeVisible();
-      await page
-        .getByRole('button', { name: /^Fixture message/ })
-        .first()
-        .click();
-      await page.getByLabel('Manual tags, comma separated', { exact: true }).fill('Keep');
+      let releaseRead!: () => void;
+      const readGate = new Promise<void>((resolve) => {
+        releaseRead = resolve;
+      });
+      let holdRead = true;
+      await page.route('**/api/command', async (route) => {
+        if (route.request().postDataJSON()?.command !== 'mail.read' || !holdRead)
+          return route.continue();
+        holdRead = false;
+        const response = await route.fetch();
+        await readGate;
+        await route.fulfill({ response });
+      });
+      const readDone = page.waitForResponse((response) => {
+        try {
+          return response.request().postDataJSON()?.command === 'mail.read';
+        } catch {
+          return false;
+        }
+      });
+      try {
+        await page
+          .getByRole('button', { name: /^Fixture message/ })
+          .first()
+          .click();
+        await page.getByLabel('Manual tags, comma separated', { exact: true }).fill('Keep');
+      } finally {
+        releaseRead();
+      }
+      await readDone;
+      await expect(
+        page.getByRole('button', { name: 'Mark unread locally', exact: true }),
+      ).toBeVisible();
+      await expect(page.getByLabel('Manual tags, comma separated', { exact: true })).toHaveValue(
+        'Keep',
+      );
       await page.getByRole('button', { name: 'Save manual tags', exact: true }).click();
+      await expect
+        .poll(async () =>
+          (await data.api('depth.list')).mailLabels.some((row: any) => row.tags.includes('Keep')),
+        )
+        .toBe(true);
       await data.api('mail.sync');
       await page.reload();
       await page.locator('.page-rail').waitFor();

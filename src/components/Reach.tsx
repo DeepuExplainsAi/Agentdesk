@@ -11,10 +11,14 @@ export function AppearanceControls() {
       <p>{tr('m0b715e68e935')}</p>
       <Field label={tr('m8027f432a7fb')}>
         <select value={language()} onChange={(e) => setLanguage(e.currentTarget.value as Language)}>
-          <For each={Object.entries(languageNames)}>{([id,name])=><option value={id}>{name}</option>}</For>
+          <For each={Object.entries(languageNames)}>
+            {([id, name]) => <option value={id}>{name}</option>}
+          </For>
         </select>
       </Field>
-      <Show when={!['en','hi','es','de'].includes(language())}><p class="notice">{tr('r14LocaleFallback')}</p></Show>
+      <Show when={!['en', 'hi', 'es', 'de'].includes(language())}>
+        <p class="notice">{tr('r14LocaleFallback')}</p>
+      </Show>
       <Field label={tr('m475074224fc2')}>
         <select
           value={appearance().theme}

@@ -1,37 +1,30 @@
-# AgentDesk status — Round 14 draft
+# AgentDesk status — Round 14 verification follow-up
 
-**Depth source implemented; application acceptance BLOCKED, not full parity PASS.**
-Current session branch from merged main; one new draft PR, no merge.
-No external provider/account calls or dependency downloads this round.
+**Local fixture gates now execute and pass as scoped below. Full behaviour parity remains unaccepted.**
+Current session branch and existing draft PR3 retained; no merge. No external provider/account calls.
 
-## Actual gates
+| Gate                                       | Current result                                                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Locked dependencies                        | PASS445 packages; npm ci with scripts skipped                                                                |
+| Unit/integration                           | PASS226tests/48files                                                                                         |
+| Dependency-free contracts                  | PASS37tests, database reopen/fake-CLI probes included                                                        |
+| Build/type checking                        | PASS actual compiler, TSX and production web build                                                           |
+| Desktop build                              | PASS compilation/bundle, not native GUI/installers                                                           |
+| Format                                     | PASS; artifacts/round14/format.txt                                                                           |
+| Depth/Team browser                         | PASS2tests/0retries; independent authenticated sessions                                                      |
+| Trace/quiet/limits/RTL and broader browser | PASS51functional browser tests/0retries in one final run, including details/RTL; global crawl/smoke excluded |
+| Targeted layout                            | PASS21cases/0findings                                                                                        |
+| Before/after captures                      | 21/21; baseline639f9b9 built separately                                                                      |
+| Eight new locales                          | Selection/key/RTL mechanics pass; substantial English prose fallback remains                                 |
+| Private-value audit                        | Incomplete/exit1; no actual local private value available; no clearance                                      |
 
-| Gate | Result |
-| --- | --- |
-| Offline dependency install | STUB:empty cache, no installed dependencies |
-| Dependency-free tests | PASS:37tests; local database persistence and fake-CLI probes included |
-| Syntax / naming | Limited receipt in artifacts/round14/checks.json; not type/JSX checking |
-| Full units / build / format | STUB:required binaries not installed |
-| Browser / layout | STUB:required harness not installed |
-| Before / after captures | STUB:0/0; no fabricated or reused evidence |
-| Eight new locales | Mechanics/key parity implemented; English prose fallback remains incomplete |
-| Private-value audit | STUB:no local private value available; no clearance claimed |
+## Boundaries before readiness
 
-## Scope
+- Finish/review the eight prose translations. Fixture screenshots and root dir=rtl do not establish full translation quality.
+- No fresh complete global control crawl or full layout-smoke matrix. Keep targeted counts scoped.
+- Managed runtime registry is intentionally empty; no real native release is certified.
+- Native GUI/installers/container execution and exact-head hosted checks are separate. Earlier hosted draft checks failed and are not retroactively green.
+- No real provider/account/mail/push/messaging usage or actual-private-value clearance.
 
-Channels: deterministic routes, strict tool-less lead selection, per-member roots,
-visible assignments, newest stopped/error resume, cursor-delivered peer updates.
-Browser: consent reject-only, human-use exclusion, challenge status, private managed popups.
-Trace/quiet: persisted work-step structure, collapsed details/quiet answers, notification guard.
-Runtime: pinned files/blocklist, install states, turn hold and verified rollback.
-Accounts: before-use renewal/revocation, isolated accounts and member targets.
-Team: session presence, expiring typing, private durable direct threads/read cursors.
-Locales:12choices including Arabic RTL; remaining prose coverage is explicitly not accepted.
-Rail: reported-limit-only rings; no fabricated allowance.
-
-## Finish
-
-Run commands in ../artifacts/round14/README.md after dependencies are available locally.
-Close GAPS R14 rows before marking this PR ready or merging.
-Changed controls: MECHANISM.md; implementation inventory: FEATURE-MATRIX.md.
-Prior-round completed receipts are historical, not validation of this draft source.
+Commands, receipts, failed-attempt provenance and baseline method: ../artifacts/round14/README.md.
+Changed mechanics: MECHANISM.md; implementation inventory: FEATURE-MATRIX.md; remaining scope: root GAPS R14 rows.

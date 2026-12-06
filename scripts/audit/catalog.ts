@@ -88,7 +88,8 @@ export async function nav(page: Page, name: string) {
   }
 }
 export async function chat(c: AuditContext) {
-  await c.page.locator('.conversation,.creating-agent').first().waitFor();
+  // A phone sidebar can legitimately cover/hide the conversation until an agent is selected.
+  await c.page.locator('.conversation,.creating-agent').first().waitFor({ state: 'attached' });
   if (!(await c.page.locator('.agent-hit').first().isVisible()))
     await button(c.page, 'Toggle sidebar');
   await c.page.locator('.agent-hit').first().click();
@@ -179,6 +180,7 @@ add(
   true,
 );
 add('agent-settings', edit, 'populated', true);
+add('depth-chat', chat, 'populated', true);
 add('agent-avatars', async (c) => {
   await edit(c);
   await button(c.page, 'Change avatar');

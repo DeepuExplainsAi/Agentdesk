@@ -478,8 +478,11 @@ export class Auth {
     return s;
   }
   authorize(actor: Identity, command: string, input: any) {
-    if(['team.state','team.heartbeat','team.send','team.typing','team.read'].includes(command)) {
-      if(actor.role==='read-only' && ['team.send','team.typing'].includes(command))throw new AccessError('Read-only account');
+    if (
+      ['team.state', 'team.heartbeat', 'team.send', 'team.typing', 'team.read'].includes(command)
+    ) {
+      if (actor.role === 'read-only' && ['team.send', 'team.typing'].includes(command))
+        throw new AccessError('Read-only account');
       return;
     }
     if (actor.role !== 'owner') {

@@ -347,9 +347,26 @@ function McpAccounts() {
         <button>{tr('m79100a3e4237')}</button>
       </form>
       <Field label={tr('r14Member')}>
-        <select aria-label={tr('r14AccountTarget')} value={data().targets?.find((target:any)=>target.serverId===server()&&target.agentId===agent())?.accountId||''} onChange={e=>{if(server()&&agent())void run('mcp.target',{serverId:server(),agentId:agent(),accountId:e.currentTarget.value||undefined});}}>
+        <select
+          aria-label={tr('r14AccountTarget')}
+          value={
+            data().targets?.find(
+              (target: any) => target.serverId === server() && target.agentId === agent(),
+            )?.accountId || ''
+          }
+          onChange={(e) => {
+            if (server() && agent())
+              void run('mcp.target', {
+                serverId: server(),
+                agentId: agent(),
+                accountId: e.currentTarget.value || undefined,
+              });
+          }}
+        >
           <option value="">{tr('r14ChooseAccount')}</option>
-          <For each={data().accounts?.filter((a:any)=>a.serverId===server())}>{(a:any)=><option value={a.id}>{a.name}</option>}</For>
+          <For each={data().accounts?.filter((a: any) => a.serverId === server())}>
+            {(a: any) => <option value={a.id}>{a.name}</option>}
+          </For>
         </select>
       </Field>
       <For each={data().grants}>

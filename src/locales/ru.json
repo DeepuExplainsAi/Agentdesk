@@ -2074,5 +2074,6 @@
   "r14Runtimedownloading": "Загрузка",
   "r14Runtimefinishing": "Завершение",
   "r14Runtimeactive": "Активен",
-  "r14Runtimefailed": "Ошибка"
+  "r14Runtimefailed": "Ошибка",
+  "r14DurationMs": "{count} мс"
 }

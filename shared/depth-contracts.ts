@@ -10,11 +10,11 @@ const args = z
   )
   .max(40);
 export const depthSchemas = {
-  'team.state': z.object({peerId:id.optional()}),
-  'team.heartbeat': z.object({status:z.enum(['online','busy','offline'])}),
-  'team.send': z.object({peerId:id,text:z.string().trim().min(1).max(12000),clientId:id}),
-  'team.typing': z.object({peerId:id,typing:z.boolean()}),
-  'team.read': z.object({peerId:id,sequence:z.number().int().nonnegative()}),
+  'team.state': z.object({ peerId: id.optional() }),
+  'team.heartbeat': z.object({ status: z.enum(['online', 'busy', 'offline']) }),
+  'team.send': z.object({ peerId: id, text: z.string().trim().min(1).max(12000), clientId: id }),
+  'team.typing': z.object({ peerId: id, typing: z.boolean() }),
+  'team.read': z.object({ peerId: id, sequence: z.number().int().nonnegative() }),
   'runner.save': z.object({
     adapterId: z.string().max(60).optional(),
     modelArgs: args.optional(),
@@ -106,8 +106,8 @@ export const depthSchemas = {
   'mail.send': z.object({ id }),
   'mail.suggest': z.object({ id, agentId: id }),
   'mail.template': z.object({ name: z.string().min(1).max(80), text }),
-  'mcp.renew': z.object({id}),
-  'mcp.target': z.object({serverId:id,agentId:id,accountId:id.optional()}),
+  'mcp.renew': z.object({ id }),
+  'mcp.target': z.object({ serverId: id, agentId: id, accountId: id.optional() }),
   'mcp.oauthstart': z.object({
     serverId: id,
     name: z.string().min(1).max(80),

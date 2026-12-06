@@ -2074,5 +2074,6 @@
   "r14Runtimedownloading": "正在下载",
   "r14Runtimefinishing": "正在完成",
   "r14Runtimeactive": "已激活",
-  "r14Runtimefailed": "失败"
+  "r14Runtimefailed": "失败",
+  "r14DurationMs": "{count} 毫秒"
 }

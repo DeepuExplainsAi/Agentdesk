@@ -2074,5 +2074,6 @@
   "r14Runtimedownloading": "Scaricamento",
   "r14Runtimefinishing": "Completamento",
   "r14Runtimeactive": "Attivo",
-  "r14Runtimefailed": "Non riuscito"
+  "r14Runtimefailed": "Non riuscito",
+  "r14DurationMs": "{count} ms"
 }

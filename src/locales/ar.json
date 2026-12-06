@@ -2074,5 +2074,6 @@
   "r14Runtimedownloading": "جارٍ التنزيل",
   "r14Runtimefinishing": "جارٍ الإنهاء",
   "r14Runtimeactive": "نشط",
-  "r14Runtimefailed": "فشل"
+  "r14Runtimefailed": "فشل",
+  "r14DurationMs": "{count} مللي ثانية"
 }

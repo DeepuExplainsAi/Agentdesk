@@ -528,11 +528,7 @@ export default function Settings(props: {
                       <strong>{tr('ma4fe65264ef7')}</strong>
                       <small>{tr('m600703ac45c0')}</small>
                     </span>
-                    <Badge>
-                      {
-                        languageNames[language()]
-                      }
-                    </Badge>
+                    <Badge>{languageNames[language()]}</Badge>
                   </div>
                   <div class="setting-row">
                     <span>

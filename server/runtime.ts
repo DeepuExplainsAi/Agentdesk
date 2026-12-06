@@ -47,7 +47,16 @@ export class Runtime {
     };
     for (const d of core.snapshot().deliveries)
       if (d.status === 'running')
-        core.delivery({ ...d, status: 'stopped', error: 'Interrupted by server restart',workSteps:d.workSteps?.map(s=>s.outcome==='running'?{...s,outcome:'error',durationMs:Math.max(0,Date.now()-s.startedAt)}:s) });
+        core.delivery({
+          ...d,
+          status: 'stopped',
+          error: 'Interrupted by server restart',
+          workSteps: d.workSteps?.map((s) =>
+            s.outcome === 'running'
+              ? { ...s, outcome: 'error', durationMs: Math.max(0, Date.now() - s.startedAt) }
+              : s,
+          ),
+        });
     for (const m of core.snapshot().messages)
       if (m.status === 'streaming') core.message({ ...m, status: 'stopped' });
     for (const a of core.snapshot().agents)
@@ -67,7 +76,8 @@ export class Runtime {
     if (this.closed) return;
     for (const d of this.core.snapshot().deliveries) {
       if (this.active.size >= this.maxActive) break;
-      if (this.heldProviders.has(this.core.store.get<Agent>('agents',d.agentId)?.provider || '')) continue;
+      if (this.heldProviders.has(this.core.store.get<Agent>('agents', d.agentId)?.provider || ''))
+        continue;
       if (d.status !== 'queued' || previewPending(d) || this.active.has(d.conversationId)) continue;
       const agent = this.core.store.get<Agent>('agents', d.agentId);
       if (!agent) {
@@ -98,7 +108,12 @@ export class Runtime {
   onComplete?: (d: Delivery, text: string) => void;
   resolveAgent?: (agent: Agent) => Agent;
   async run(d: Delivery, a: Agent, signal: AbortSignal) {
-    if(d.channelRequestId)d=this.core.store.transaction(()=>{const prepared=this.core.prepareChannelPacket(d);this.core.delivery(prepared);return prepared;});
+    if (d.channelRequestId)
+      d = this.core.store.transaction(() => {
+        const prepared = this.core.prepareChannelPacket(d);
+        this.core.delivery(prepared);
+        return prepared;
+      });
     a = this.resolveAgent?.(a) || a;
     const c = this.core;
     d.steering = consumeSteering(c, a.id, d.conversationId);

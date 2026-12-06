@@ -1,0 +1,5 @@
+
+> agentdesk@0.1.0 verify:private
+> python3 scripts/scan-private-values.py
+
+Private-value audit failed to complete; no clearance claimed.

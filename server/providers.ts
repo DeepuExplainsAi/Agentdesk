@@ -405,8 +405,12 @@ export async function openAIStream(
           redirect: 'error',
         },
       );
-      const limits=limitFromHeaders(response.headers);
-      if(limits)core.store.put('providers',{...core.require<Provider>('providers',provider.id),limits});
+      const limits = limitFromHeaders(response.headers);
+      if (limits)
+        core.store.put('providers', {
+          ...core.require<Provider>('providers', provider.id),
+          limits,
+        });
     } catch {
       throw new PublicError('Provider could not be reached. Check endpoint and network access.');
     }
@@ -466,7 +470,8 @@ export async function openAIStream(
     if (realTurn) usageBase = { ...core.getDelivery(d.id).usage };
     if (!calls.length) return;
     if (
-      !realTurn || d.noTools ||
+      !realTurn ||
+      d.noTools ||
       callsMade + calls.length > 8 ||
       round === 4 ||
       calls.some((c) => !c?.id || !/^[a-zA-Z0-9_-]{1,80}$/.test(c.id))

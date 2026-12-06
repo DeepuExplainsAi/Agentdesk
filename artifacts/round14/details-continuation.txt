@@ -1,0 +1,11 @@
+(node:33130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:33156) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/round14-details.spec.ts:11:1 › persisted trace details, quiet answer grouping, reported zero limits and Arabic RTL render at three widths (27.9s)
+  ✓  2 tests/e2e/round9-new-states.spec.ts:57:1 › rotation, archived context and multiple pending task previews pass accessibility and geometry at every registered width (1.9m)
+
+  2 passed (2.4m)

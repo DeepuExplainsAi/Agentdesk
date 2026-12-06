@@ -2074,5 +2074,6 @@
   "r14Runtimedownloading": "다운로드 중",
   "r14Runtimefinishing": "마무리 중",
   "r14Runtimeactive": "활성",
-  "r14Runtimefailed": "실패"
+  "r14Runtimefailed": "실패",
+  "r14DurationMs": "{count} 밀리초"
 }

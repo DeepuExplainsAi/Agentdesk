@@ -42,7 +42,8 @@ export class BrowserService {
     readonly core: Core,
     readonly secrets?: Secrets,
   ) {
-    for(const tab of core.store.all<BrowserTab>('browserTabs')) if(tab.ephemeral)core.store.remove('browserTabs',tab.id);
+    for (const tab of core.store.all<BrowserTab>('browserTabs'))
+      if (tab.ephemeral) core.store.remove('browserTabs', tab.id);
     registerBrowserLogin(this);
     this.idleTimer = setInterval(() => void this.unloadIdle(), 60000);
     this.idleTimer.unref();
@@ -90,7 +91,10 @@ export class BrowserService {
       core.require('agents', agentId);
       const key = 'browser-profile-' + this.contextKey(agentId);
       if (action === 'save') {
-        if (this.privateContexts.has(this.contextKey(agentId))) throw new PublicError('Profile saving disabled after a private popup; credentials remain memory-only');
+        if (this.privateContexts.has(this.contextKey(agentId)))
+          throw new PublicError(
+            'Profile saving disabled after a private popup; credentials remain memory-only',
+          );
         if (!this.secrets) throw new PublicError('Secret storage unavailable');
         this.secrets.set(key, JSON.stringify(await (await this.context(agentId)).storageState()));
       }
@@ -211,12 +215,13 @@ export class BrowserService {
       const title = await page.title();
       return core.store.put('browserTabs', {
         ...core.require<BrowserTab>('browserTabs', id),
-        url: tab.ephemeral?safeTabUrl(target):target,
-        title: tab.ephemeral?'Private popup':title,
+        url: tab.ephemeral ? safeTabUrl(target) : target,
+        title: tab.ephemeral ? 'Private popup' : title,
       });
     });
     core.handlers.set('browser.takeover', ({ id, takeover }) => {
-      if(takeover)this.humanUse.add(id);else this.humanUse.delete(id);
+      if (takeover) this.humanUse.add(id);
+      else this.humanUse.delete(id);
       const tab = core.require<BrowserTab>('browserTabs', id);
       return core.store.put('browserTabs', { ...tab, takeover });
     });
@@ -248,7 +253,8 @@ export class BrowserService {
       const page = await this.page(id);
       if (core.require<BrowserTab>('browserTabs', id).takeover)
         throw new PublicError('You control this page. Agent inspection is paused.');
-      const personUsing = () => !!core.store.get<BrowserTab>('browserTabs', id)?.takeover || this.humanUse.has(id);
+      const personUsing = () =>
+        !!core.store.get<BrowserTab>('browserTabs', id)?.takeover || this.humanUse.has(id);
       const consent = await rejectConsent(page, personUsing);
       const challenge = await inspectChallenge(page);
       const refs = await this.refs(page);
@@ -256,7 +262,10 @@ export class BrowserService {
         throw new PublicError('You control this page. Agent inspection is paused.');
       if (this.captureProtected.has(id) || epoch !== (this.captureEpoch.get(id) || 0))
         throw new PublicError('Capture invalidated by secure input');
-      return [...refs, {ref:'page-status',tag:'status',text:challenge.status,consent,challenge}];
+      return [
+        ...refs,
+        { ref: 'page-status', tag: 'status', text: challenge.status, consent, challenge },
+      ];
     });
     for (const command of ['browser.action', 'browser.agentAction'])
       core.handlers.set(command, async (input) => {
@@ -300,7 +309,9 @@ export class BrowserService {
         )
           throw new PublicError('Protected field requires one-use host secure input');
         const recording =
-          command === 'browser.action' && !tab.ephemeral && core.store.get<any>('browserRecordings', input.id);
+          command === 'browser.action' &&
+          !tab.ephemeral &&
+          core.store.get<any>('browserRecordings', input.id);
         let recorded: any;
         if (recording?.recording) {
           if (recording.steps.length >= 100) throw new PublicError('Recording limit reached');
@@ -388,8 +399,12 @@ export class BrowserService {
         if (old)
           core.store.put('browserTabs', {
             ...old,
-            url: old.ephemeral?safeTabUrl(page.url()):page.url() === 'about:blank' ? old.url : page.url(),
-            title: old.ephemeral?'Private popup':await page.title(),
+            url: old.ephemeral
+              ? safeTabUrl(page.url())
+              : page.url() === 'about:blank'
+                ? old.url
+                : page.url(),
+            title: old.ephemeral ? 'Private popup' : await page.title(),
           });
         if (recorded)
           core.store.put('browserRecordings', {
@@ -565,22 +580,37 @@ export class BrowserService {
     return page;
   }
   private managePopup(page: Page, openerId: string, agentId: string) {
-    page.on('popup', popup => {
-      if (this.closed || !this.core.store.get('browserTabs', openerId)) { void popup.close(); return; }
-      const id=uid('tab');
-      const opener=this.core.require<BrowserTab>('browserTabs',openerId);
+    page.on('popup', (popup) => {
+      if (this.closed || !this.core.store.get('browserTabs', openerId)) {
+        void popup.close();
+        return;
+      }
+      const id = uid('tab');
+      const opener = this.core.require<BrowserTab>('browserTabs', openerId);
       this.privateContexts.add(this.contextKey(agentId));
-      this.core.store.put('browserTabs', {id,agentId,openerId,ephemeral:true,url:safeTabUrl(popup.url()),title:'Private popup',takeover:true});
-      this.pages.set(id,popup);
-      popup.on('dialog', dialog=>void dialog.dismiss());
-      popup.on('framenavigated',frame=>{
-        if(frame!==popup.mainFrame())return;
-        const tab=this.core.store.get<BrowserTab>('browserTabs',id);
-        if(tab)this.core.store.put('browserTabs',{...tab,url:safeTabUrl(frame.url())});
+      this.core.store.put('browserTabs', {
+        id,
+        agentId,
+        openerId,
+        ephemeral: true,
+        url: safeTabUrl(popup.url()),
+        title: 'Private popup',
+        takeover: true,
+      });
+      this.pages.set(id, popup);
+      popup.on('dialog', (dialog) => void dialog.dismiss());
+      popup.on('framenavigated', (frame) => {
+        if (frame !== popup.mainFrame()) return;
+        const tab = this.core.store.get<BrowserTab>('browserTabs', id);
+        if (tab) this.core.store.put('browserTabs', { ...tab, url: safeTabUrl(frame.url()) });
         this.core.changed();
       });
-      popup.on('close',()=>{this.pages.delete(id);this.core.store.remove('browserTabs',id);this.core.changed();});
-      this.managePopup(popup,id,agentId);
+      popup.on('close', () => {
+        this.pages.delete(id);
+        this.core.store.remove('browserTabs', id);
+        this.core.changed();
+      });
+      this.managePopup(popup, id, agentId);
       this.core.changed();
     });
   }

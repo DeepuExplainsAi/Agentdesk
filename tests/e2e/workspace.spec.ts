@@ -616,7 +616,9 @@ test('Skills preserves agent settings; billing stays unavailable and CRM uses re
   await page.getByRole('button', { name: 'More pages', exact: true }).click();
   await pageNav(page, 'CRM');
   const customers = await api(request, 'customer.list');
-  await expect(page.getByText(`${customers.length} customers`, { exact: true })).toBeVisible();
+  await expect(
+    page.getByText(`${customers.length} local customers`, { exact: true }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'New customer', exact: true }).click();
   await page.getByLabel('Customer name', { exact: true }).fill('Explicit browser-created customer');
   await page.getByRole('button', { name: 'Save customer', exact: true }).click();

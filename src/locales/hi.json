@@ -2074,5 +2074,6 @@
   "r14Runtimedownloading": "डाउनलोड हो रहा है",
   "r14Runtimefinishing": "पूरा हो रहा है",
   "r14Runtimeactive": "सक्रिय",
-  "r14Runtimefailed": "विफल"
+  "r14Runtimefailed": "विफल",
+  "r14DurationMs": "{count} मिलीसेकंड"
 }

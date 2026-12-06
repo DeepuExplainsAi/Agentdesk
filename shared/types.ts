@@ -48,7 +48,15 @@ export type Message = {
   model?: string;
   attachments?: { name: string; size: number; content: string }[];
 };
-export type WorkStep = { id: string; sequence: number; tool: string; inputShape: unknown; outcome: 'running' | 'done' | 'error'; durationMs: number; startedAt: number };
+export type WorkStep = {
+  id: string;
+  sequence: number;
+  tool: string;
+  inputShape: unknown;
+  outcome: 'running' | 'done' | 'error';
+  durationMs: number;
+  startedAt: number;
+};
 export type Delivery = {
   noTools?: boolean;
   rootTaskId?: string;
@@ -130,7 +138,7 @@ export type Skill = {
   revision: number;
 };
 export type Provider = {
-  limits?: {remaining:number;total:number;reportedAt:number;resetAt?:number};
+  limits?: { remaining: number; total: number; reportedAt: number; resetAt?: number };
   id: string;
   name: string;
   kind: 'demo' | 'openai' | 'cli';

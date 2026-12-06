@@ -1,46 +1,83 @@
-# Round 14 — draft depth implementation, acceptance incomplete
+# Round 14 — local verification follow-up
 
-This is not a full behaviour-parity PASS. Source changes and the dependency-free contracts are reviewable; application integration and visual acceptance remain unverified.
+**Not a full behaviour-parity or external-service PASS.** The original missing-dependency blocker is resolved. This receipt replaces the initial draft's unexecuted application gates; historical failed attempts are retained below rather than relabeled as successes.
 
-## Executed
+## Executed gates
 
-- `npm ci --offline --ignore-scripts`: blocked, empty package cache. No dependency download was attempted as a workaround.
-- `npm run test:depth:offline`: PASS,37tests. Includes deterministic routing rules, strict routing replies, resume precedence, reply cursor packets, consent/challenge helpers, private-popup URL sanitizing, trace shapes/order, quiet preview rules, fake-CLI pin/activation/rollback, account renewal/revocation, team state/persistence, twelve-language persistence/RTL, and reported-limit validation.
-- `node scripts/depth-offline-checks.mjs`: TypeScript syntax and tracked naming check only. See checks.json. This does not validate types or JSX.
-- `git diff --check`: PASS at receipt preparation.
+| Gate                               | Actual result                                                            | Receipt                                                    |
+| ---------------------------------- | ------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| Locked dependencies                | PASS,445 packages; npm ci --ignore-scripts --no-audit --no-fund          | Dependency scripts intentionally not run                   |
+| Full unit/integration suite        | PASS,226 tests/48 files                                                  | unit-tests.txt                                             |
+| Dependency-free contracts          | PASS,37 tests                                                            | offline-tests.txt                                          |
+| Web build                          | PASS, TypeScript noEmit plus production Vite                             | build.txt                                                  |
+| Desktop compilation/bundle         | PASS                                                                     | desktop-build.txt; not a native GUI/installer run          |
+| Formatting                         | PASS                                                                     | format.txt                                                 |
+| Functional browser regressions     | PASS,51 tests/0 retries in one final stable-source run                   | browser-regressions.txt; global crawl/smoke tests excluded |
+| Focused depth/team browser         | PASS,2 tests/0 retries; also included in the51                           | focused-browser.txt                                        |
+| Trace/quiet/reported limits/Arabic | PASS at three widths; steps stay visible across real snapshots           | trace-visibility.txt; details/                             |
+| Targeted layouts                   | PASS,21 states/viewports,0 findings                                      | layout-results.json, layout.txt                            |
+| Baseline captures                  | PASS,21 captures                                                         | before/results.json                                        |
+| Candidate surfaces                 | PASS,21 captures; geometry/axe clean                                     | after/results.json                                         |
+| Private-value scan                 | Exit1, audit could not complete; no actual local private value available | private-audit.txt; **no clearance**                        |
 
-## Attempted but blocked
+The final51-test functional run includes the depth, authenticated Team, trace/quiet/limits/Arabic and corrected prior-round regressions. Details/RTL add six screenshots. Do not infer a complete global control crawl or full layout-smoke matrix from the targeted21count.
 
-| Gate | Actual observation |
-| --- | --- |
-| Format | exit127: formatter not installed |
-| Full unit suite | exit127: unit runner not installed |
-| Build / type checking | exit127: compiler not installed |
-| Focused browser | exit127: browser harness not installed |
-| Targeted layout | exit127: script runner not installed |
-| Current-value private scan | exit1: no local private environment file/value available; no clearance claimed |
+## What was actually verified
 
-No provider or external account requests were made. Loopback/local fake data and fake executables are test mechanisms, not real-service acceptance. The only remote operations authorized for delivery are source push and the new draft PR.
+- Routing rules/strict lead replies, serialized Core fan-out/idempotency, per-member roots/assignments, latest-request resume and cursor-frozen packets. Added literal Unicode/regex-name regressions.
+- Actual local Chromium page: visible consent rejection only, human focus excludes automatic actions, challenges report checking/needs-user without solving, popup opener/adoption, scrubbed metadata and private-profile save refusal.
+- Persisted trace ordering and database reopen;200-step cap and reverse completion; no argument values in stored shapes. Quiet completion finalizes suppression and preserves unread; preview contracts exclude pending/quiet messages.
+- Fake executable activation/pin hashes/tamper/blocklist/hold/rollback; no real downloadable runtime is supplied.
+- Loopback HTTP refresh before invoking an actual MCP fixture child; child sees the refreshed account fingerprint, another account stays unchanged, mismatched member target is refused, sign-out sends best-effort revocation and removes local secrets. Refresh/sign-out race and malformed/network/invalid-grant outcomes have separate contract tests.
+- Three real authenticated local sessions: private direct message isolation, dedupe, busy/typing, read-only refusal, UI read cursor, peer-switch draft clearing and reload persistence. Ledger tests additionally cover expiry and database reopen.
+- All catalog/interpolation checks; eight added language choices reload with root lang/dir and Arabic RTL. This proves selection mechanics, **not full prose translation**.
+- Reported-limit contracts reject missing/invalid/stale/future reports and retain a genuine zero. No real provider allowance or billing quota is invented.
 
-## Missing visual evidence
+No external provider or account calls were made. Dependency downloads and source-control delivery are not real-service acceptance. Local fixtures use disposable accounts, processes and ignored databases; no private credential is required.
 
-**Zero before captures; zero after captures.** No screenshots or layout results were fabricated or reused from the earlier round. `tests/e2e/round14-depth.spec.ts` is authored, not executed. It targets seven surfaces at1440/1024/390 and language reload checks. Its before mode must be run against the merged baseline source, not against the modified implementation. Baseline source is commit639f9b9.
+## Capture provenance and scope
 
-The seven registered capture surfaces are chat, appearance, team, browser, runtime manager, account approval and usage. These captures alone will not prove all depth rules: run the fixture integration/unit tests as well. Trace/quiet interactive UI and real managed-popups still need explicit review.
+Baseline:639f9b95e2640f9d44a2bf2860dfdb790793e5ed, extracted using git archive to ignored .agentdesk/r14-baseline, with its **own npm run build**. Only the capture test/catalog/server/geometry harness was copied after that build. No source-branch switch, no candidate UI labeled as before.
 
-## Remaining locale scope
+Seven surfaces at1440/1024/390: chat, appearance, team, browser, runtime manager, account approval and usage. Candidate Team capture scrolls to the new direct-thread section so the added control is actually visible; baseline has no such section. Other screen state/fixture content is local, not real account data. Geometry and axe assertions are automated checks, not proof of semantic completeness. Details/RTL captures, when successful, are additional fixture checks and are not included in the21surface total.
 
-Twelve language choices persist and Arabic selects RTL. Eight added catalogs have complete keys, authored common labels and a visible English-fallback disclosure. Most existing prose remains English in those eight catalogs. `config/locale-coverage.json` records the fallback count. This is not full translation acceptance; no user names, messages, documents or protocol values are translated.
+## Bugs and failed attempts, preserved
 
-## Finish locally after dependencies are made available
+1. The initial dependency-free syntax receipt missed a real TSX missing brace in TeamDepth. Actual compiler/build found it; corrected and rebuilt. The refreshed syntax-only receipt remains checks.json with its explicit limitation; the actual application compiler is the authoritative TSX/type gate.
+2. Formatting shared tokens drifted the generated extension theme. Regenerated via scripts/reach-assets.ts, then the exact-source test passed.
+3. Trace duration had an unextracted literal unit. Extracted into all12catalogs; did not relax the localization guard. Full units now pass.
+4. The capture harness initially referenced an unregistered state, then attempted to reopen an existing busy browser fixture tab. Registered depth-chat and reset fixture tabs between viewport visits; no forced clicks or skipped checks.
+5. The first broad browser run was stopped during the exhaustive global control crawl. It was **not completed or passed**. The functional regression command excludes that crawl and the global layout-smoke test; targeted layouts are separate.
+6. One parallel Playwright run cleared another run's output scratch directory, causing ENOENT trace errors in the usage test. Subsequent parallel runs use separate ignored output directories; the affected test is rerun rather than counting the failed attempt as PASS.
+7. The old command fixture reported tools even when toolsAllowed=false, causing the automatic review fixture to be correctly rejected. Made the fixture honor the protocol and added a deliberately noncompliant mode to verify refusal. The application guard is unchanged.
+8. The locale journey expected an obsolete connector description removed in the previous round. Updated to the current authored description, retaining all language/machine-value/accessibility checks.
+9. New UI harnesses initially assumed selected-page persistence on reload or ignored the phone sidebar overlay. Tests now explicitly navigate back to Team/select chat after resize; no application assertions or layout detectors were disabled.
 
-1. Restore dependencies from a trusted local cache/artifact, then `npm ci --offline`. Do not infer a successful install from this draft receipt.
-2. `npm run format` then `npm run format:check` (formatting has not been executed here).
-3. `npm run test:depth:offline`, `npm test`, `npm run build`, `npm run desktop:build`.
-4. `npm run test:e2e -- tests/e2e/round14-depth.spec.ts --retries=0`.
-5. `npm run layout:audit -- '--only=populated-agents|settings-appearance|populated-team|browser-populated|command-provider-manager|mcp-agent-approval|populated-usage'`.
-6. Capture the same surfaces/widths from the separate merged-baseline source with `ROUND14_CAPTURE=before`, preserving the current branch; copy only fixture captures back. Capture current source after. Do not label modified-source captures as before.
-7. Finish and review all eight prose translations and RTL layouts. Re-run catalog/interpolation tests and the persistent setter in the browser.
-8. Where a private value actually exists locally, run `npm run verify:private`; never introduce or upload a credential merely to make a scan green. Current-value, OCR, remote history and independent publication clearance are separate scopes.
+10. A production rebuild was incorrectly started while the first broad browser run was active. Clearing dist interrupted a continuation fixture navigation. The affected scenario passed when rerun against a stable build; final51-test browser verification passed without concurrent builds.
+11. The CRM regression expected the old customer-count label. Updated to the current explicit local-customer label while retaining the real API count, create and persistence assertions.
+12. Screenshot inspection caught a genuine UI issue missed by DOM-count assertions: unrelated snapshots collapsed expanded run details. Disclosure choices are now retained by message/run ID across snapshot replacements and reset on conversation changes. The browser test forces a real snapshot refresh and asserts step visibility after both refresh and accessibility analysis.
 
-Draft status is intentional. Do not merge or treat the new mechanics as accepted until the blocked gates and specific GAPS rows close.
+13. A later full functional run exposed a real mail-tag draft race: the async mark-read response replaced a newer manual tag edit. Initialize the tag draft before awaiting the read and ignore stale selection responses. The regression deliberately delays the read response, edits tags, then verifies the edit survives, saves and persists through IMAP fixture sync. It failed against the old build and passed against the fixed build; the entire51-test final functional run then passed.
+
+## Reproduce
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run format:check
+npm run test:depth:offline
+npm test
+npm run build
+npm run desktop:build
+npx playwright test --retries=0 --grep-invert 'every distinct enabled button/menu item|registered layout smoke states'
+npm run layout:audit -- '--only=^(depth-chat|settings-appearance|populated-team|browser-populated|command-provider-manager|mcp-agent-approval|populated-usage)$'
+```
+
+Run Playwright serially, or provide a unique --output directory per parallel invocation. Baseline mode must run against the separately built baseline, never this candidate.
+
+## Still not accepted
+
+- Eight added catalogs retain substantial English prose with a visible fallback disclosure; full translation remains incomplete (config/locale-coverage.json).
+- No complete fresh global enabled-control crawl/full smoke-layout matrix; targeted counts are not global coverage.
+- No actual private-value clearance; unknown-secret/OCR/remote-log/publication review remains independent.
+- Managed runtime registry intentionally empty. Native desktop GUI/installers and container build/health were not executed locally; Electron binary/Docker are absent here. Hosted checks on the original draft failed; a source fix does not retroactively clear those checks.
+- No real provider, mail, authorization, push, messaging or account acceptance. Draft PR remains open; no merge.

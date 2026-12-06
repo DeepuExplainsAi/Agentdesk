@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/e2e/round14-depth.spec.ts:9:1 › depth surface capture harness and persisted language at three widths (1.5m)
+
+  1 passed (1.6m)

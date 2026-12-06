@@ -21,7 +21,7 @@ export const [language, setLanguageSignal] = createSignal<Language>(
   supportedLanguage(stored) ? stored : 'en',
 );
 export function setLanguage(value: Language) {
-  persistLanguage(value,localStorage,document.documentElement);
+  persistLanguage(value, localStorage, document.documentElement);
   setLanguageSignal(value);
 }
 export function t(key: string, values: Record<string, string | number> = {}) {

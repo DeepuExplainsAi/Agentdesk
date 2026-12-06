@@ -2074,5 +2074,6 @@
   "r14Runtimedownloading": "ダウンロード中",
   "r14Runtimefinishing": "仕上げ中",
   "r14Runtimeactive": "有効",
-  "r14Runtimefailed": "失敗"
+  "r14Runtimefailed": "失敗",
+  "r14DurationMs": "{count} ミリ秒"
 }

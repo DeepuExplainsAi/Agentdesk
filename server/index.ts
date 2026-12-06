@@ -80,7 +80,7 @@ registerMcp(core, secrets);
 registerMcpOAuth(core, secrets);
 const webFeatures = registerWebFeatures(core, secrets);
 registerUserState(core);
-registerTeamDepth(core,currentActor);
+registerTeamDepth(core, currentActor);
 const workflowTriggers = new WorkflowTriggers(core, secrets);
 const app = express();
 const token = randomBytes(32).toString('hex');

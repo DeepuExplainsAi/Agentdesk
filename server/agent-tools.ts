@@ -218,9 +218,29 @@ async function executeTool(
   return result;
 }
 
-export async function executeAgentTool(core: Core, agent: Agent, delivery: Delivery, name: string, raw: unknown, callId: string) {
-  const parsed=Object.hasOwn(tools,name)?tools[name as keyof typeof tools].schema.safeParse(raw):undefined;
-  const finish=beginWorkStep(core,delivery.id,Object.hasOwn(tools,name)?name:'unknown',parsed?.success?parsed.data:undefined);
-  try { const result=await executeTool(core,agent,delivery,name,raw,callId);finish('done');return result; }
-  catch(error) {finish('error');throw error;}
+export async function executeAgentTool(
+  core: Core,
+  agent: Agent,
+  delivery: Delivery,
+  name: string,
+  raw: unknown,
+  callId: string,
+) {
+  const parsed = Object.hasOwn(tools, name)
+    ? tools[name as keyof typeof tools].schema.safeParse(raw)
+    : undefined;
+  const finish = beginWorkStep(
+    core,
+    delivery.id,
+    Object.hasOwn(tools, name) ? name : 'unknown',
+    parsed?.success ? parsed.data : undefined,
+  );
+  try {
+    const result = await executeTool(core, agent, delivery, name, raw, callId);
+    finish('done');
+    return result;
+  } catch (error) {
+    finish('error');
+    throw error;
+  }
 }

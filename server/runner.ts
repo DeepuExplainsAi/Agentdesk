@@ -323,7 +323,8 @@ export async function installPinned(root: string, id: string, lock: InstallLock)
   assertSpawnAllowed();
   const entry = lock[id];
   if (
-    !entry || !/^[a-zA-Z0-9][a-zA-Z0-9.-]{0,79}$/.test(entry.version) ||
+    !entry ||
+    !/^[a-zA-Z0-9][a-zA-Z0-9.-]{0,79}$/.test(entry.version) ||
     !/^[-a-zA-Z0-9_.]+$/.test(entry.file) ||
     !/^[-a-zA-Z0-9]+$/.test(id) ||
     !/^[a-f0-9]{64}$/.test(entry.sha256)
@@ -354,7 +355,11 @@ export async function installPinned(root: string, id: string, lock: InstallLock)
   const data = Buffer.concat(chunks);
   if (createHash('sha256').update(data).digest('hex') !== entry.sha256)
     throw new PublicError('Installer hash mismatch');
-  const dir = safePath(root, 'runtimes', id + '/' + entry.version + '-' + entry.sha256.slice(0,12));
+  const dir = safePath(
+    root,
+    'runtimes',
+    id + '/' + entry.version + '-' + entry.sha256.slice(0, 12),
+  );
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   const dest = safePath(root, dir, entry.file),
     tmp = dest + '.' + randomUUID() + '.tmp';
@@ -365,7 +370,16 @@ export async function installPinned(root: string, id: string, lock: InstallLock)
   } finally {
     rmSync(tmp, { force: true });
   }
-  return { path: dest, version: entry.version, root: dir, pin: {version:entry.version,executable:entry.file,files:{[entry.file]:entry.sha256}} satisfies RuntimePin };
+  return {
+    path: dest,
+    version: entry.version,
+    root: dir,
+    pin: {
+      version: entry.version,
+      executable: entry.file,
+      files: { [entry.file]: entry.sha256 },
+    } satisfies RuntimePin,
+  };
 }
 export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
   const previous = runtime.external;
@@ -373,28 +387,55 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
   const previousSteer = runtime.steerRunning;
   runtime.steerRunning = (id, text) =>
     liveTurns.get(id)?.(text) || previousSteer?.(id, text) || Promise.resolve(false);
-  const blocked = () => JSON.parse(readFileSync(new URL('../config/runtime-blocklist.json',import.meta.url),'utf8'));
+  const blocked = () =>
+    JSON.parse(readFileSync(new URL('../config/runtime-blocklist.json', import.meta.url), 'utf8'));
   const releases = new RuntimeReleaseManager({
     blocked,
-    active:id=>core.store.get<any>('managedRuntimes',id),
-    save:(id,value)=>core.store.put('managedRuntimes',{...value,id}),
-    state:(id,state,error)=>{core.store.put('runnerStatus',{...core.store.get<any>('runnerStatus',id),id,state,error,installed:state==='active',version:core.store.get<any>('managedRuntimes',id)?.pin.version,checkedAt:Date.now()});core.changed();},
-    hold:(id,value)=>{if(value)runtime.heldProviders.add(id);else {runtime.heldProviders.delete(id);runtime.schedule();}},
-    idle:async(id)=>{
-      const until=Date.now()+120000;
-      while(core.snapshot().deliveries.some(d=>d.status==='running' && core.store.get<Agent>('agents',d.agentId)?.provider===id)) {
-        if(Date.now()>until)throw new PublicError('Current turn did not finish before activation');
-        await new Promise(r=>setTimeout(r,25));
+    active: (id) => core.store.get<any>('managedRuntimes', id),
+    save: (id, value) => core.store.put('managedRuntimes', { ...value, id }),
+    state: (id, state, error) => {
+      core.store.put('runnerStatus', {
+        ...core.store.get<any>('runnerStatus', id),
+        id,
+        state,
+        error,
+        installed: state === 'active',
+        version: core.store.get<any>('managedRuntimes', id)?.pin.version,
+        checkedAt: Date.now(),
+      });
+      core.changed();
+    },
+    hold: (id, value) => {
+      if (value) runtime.heldProviders.add(id);
+      else {
+        runtime.heldProviders.delete(id);
+        runtime.schedule();
+      }
+    },
+    idle: async (id) => {
+      const until = Date.now() + 120000;
+      while (
+        core
+          .snapshot()
+          .deliveries.some(
+            (d) =>
+              d.status === 'running' && core.store.get<Agent>('agents', d.agentId)?.provider === id,
+          )
+      ) {
+        if (Date.now() > until)
+          throw new PublicError('Current turn did not finish before activation');
+        await new Promise((r) => setTimeout(r, 25));
       }
     },
   });
   const definition = (id: string) => {
-    const definition=core.require<Definition>('runners',id);
-    const managed=core.store.get<any>('managedRuntimes',id);
-    if(!managed)return definition;
-    const pin=JSON.parse(readFileSync(join(managed.root,'pinned-version.json'),'utf8'));
-    if(JSON.stringify(pin)!==JSON.stringify(managed.pin))throw new PublicError('Runtime pin changed');
-    return {...definition,command:verifyRuntime(managed.root,pin,blocked(),id)};
+    const definition = core.require<Definition>('runners', id);
+    const managed = core.store.get<any>('managedRuntimes', id);
+    if (!managed) return definition;
+    const pin = JSON.parse(readFileSync(join(managed.root, 'pinned-version.json'), 'utf8'));
+    if (JSON.stringify(pin) !== JSON.stringify(managed.pin))
+      throw new PublicError('Runtime pin changed');
+    return { ...definition, command: verifyRuntime(managed.root, pin, blocked(), id) };
   };
   core.handlers.set('runner.save', (input) => {
     if (!isAbsolute(input.command) || input.command.includes('\0'))
@@ -452,9 +493,22 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       throw new PublicError('No sign-in command configured; authenticate on the trusted host');
     return { instructions: await inspect(id, d.signInArgs) };
   });
-  core.handlers.set('runner.install', async ({id}) => {
-    const definition=core.require<Definition>('runners',id);
-    return releases.activate(id,async()=>installPinned(core.store.dir,id,JSON.parse(readFileSync(new URL('../config/provider-lock.json',import.meta.url),'utf8'))),async(command)=>{await inspectCommand({...definition,command},definition.versionArgs,{});});
+  core.handlers.set('runner.install', async ({ id }) => {
+    const definition = core.require<Definition>('runners', id);
+    return releases.activate(
+      id,
+      async () =>
+        installPinned(
+          core.store.dir,
+          id,
+          JSON.parse(
+            readFileSync(new URL('../config/provider-lock.json', import.meta.url), 'utf8'),
+          ),
+        ),
+      async (command) => {
+        await inspectCommand({ ...definition, command }, definition.versionArgs, {});
+      },
+    );
   });
   core.handlers.set('runner.resume', ({ agentId, conversationId, text }) =>
     core.enqueue({ agentId, conversationId, text, clientMessageId: uid('resume') }),
@@ -474,11 +528,15 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       core
         .snapshot()
         .messages.filter(
-          (m) => m.conversationId === d.conversationId && m.status === 'complete' && !m.deletedAt && (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
+          (m) =>
+            m.conversationId === d.conversationId &&
+            m.status === 'complete' &&
+            !m.deletedAt &&
+            (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
         ),
       Math.max(512, (a.contextWindow || 16000) - 2048),
     ).map((m) => ({ role: m.role, content: modelContent(m) }));
-    const reportedTools=new Map<string,ReturnType<typeof beginWorkStep>>();
+    const reportedTools = new Map<string, ReturnType<typeof beginWorkStep>>();
     try {
       await runJsonLines(
         def,
@@ -501,10 +559,21 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
             .join('\n'),
         },
         (e) => {
-          if(d.noTools && e.type==='tool')throw new PublicError('Tool-less session refused a reported tool action');
-          if(e.type==='tool' && core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)){
-            if(!reportedTools.has(e.name))reportedTools.set(e.name,beginWorkStep(core,d.id,e.name,{reportedSummary:e.text}));
-            if(e.status==='done'||e.status==='error'){reportedTools.get(e.name)!(e.status);reportedTools.delete(e.name);}
+          if (d.noTools && e.type === 'tool')
+            throw new PublicError('Tool-less session refused a reported tool action');
+          if (
+            e.type === 'tool' &&
+            core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)
+          ) {
+            if (!reportedTools.has(e.name))
+              reportedTools.set(
+                e.name,
+                beginWorkStep(core, d.id, e.name, { reportedSummary: e.text }),
+              );
+            if (e.status === 'done' || e.status === 'error') {
+              reportedTools.get(e.name)!(e.status);
+              reportedTools.delete(e.name);
+            }
           }
           if (e.type === 'delta') delta(e.text);
           else if (e.type === 'session')
@@ -534,7 +603,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
         { ready: (steer) => liveTurns.set(d.id, steer) },
       );
     } finally {
-      for(const finish of reportedTools.values())finish('error');
+      for (const finish of reportedTools.values()) finish('error');
       liveTurns.delete(d.id);
     }
   };

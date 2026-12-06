@@ -1,0 +1,50 @@
+(node:22081) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests/e2e/round11-sweep.spec.ts:304:1 › reported usage shares are percentages of known cost, not completed counts, at desktop/tablet/phone widths (10.4s)
+(node:22107) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  2 tests/e2e/round14-details.spec.ts:11:1 › persisted trace details, quiet answer grouping, reported zero limits and Arabic RTL render at three widths (21.9s)
+  ✓  3 tests/e2e/round6.spec.ts:6:1 › Round 6 command runner streams live plans, side questions stay out of history, customer edits persist and draft autosave works (13.4s)
+  ✓  4 tests/e2e/round9-locales.spec.ts:21:1 › translated navigation and authored catalogs preserve machine settings in all four languages (1.7m)
+
+
+  1) tests/e2e/round14-details.spec.ts:11:1 › persisted trace details, quiet answer grouping, reported zero limits and Arabic RTL render at three widths
+
+    TimeoutError: locator.waitFor: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('.conversation,.creating-agent').first() to be visible
+        34 × locator resolved to hidden <div class="conversation">…</div>
+
+
+       at ../../scripts/audit/catalog.ts:91
+
+      89 | }
+      90 | export async function chat(c: AuditContext) {
+    > 91 |   await c.page.locator('.conversation,.creating-agent').first().waitFor();
+         |                                                                 ^
+      92 |   if (!(await c.page.locator('.agent-hit').first().isVisible()))
+      93 |     await button(c.page, 'Toggle sidebar');
+      94 |   await c.page.locator('.agent-hit').first().click();
+        at chat (/home/user/Agentdesk/scripts/audit/catalog.ts:91:65)
+        at /home/user/Agentdesk/tests/e2e/round14-details.spec.ts:109:13
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/corrected-browser-results/round14-details-persisted--aeef5--RTL-render-at-three-widths/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/corrected-browser-results/round14-details-persisted--aeef5--RTL-render-at-three-widths/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/corrected-browser-results/round14-details-persisted--aeef5--RTL-render-at-three-widths/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/corrected-browser-results/round14-details-persisted--aeef5--RTL-render-at-three-widths/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/round14-details.spec.ts:11:1 › persisted trace details, quiet answer grouping, reported zero limits and Arabic RTL render at three widths
+  3 passed (2.5m)

@@ -29,6 +29,19 @@ export default function Conversation(props: {
   onPanel: (name: string) => void;
   onAgent: (id: string) => void;
 }) {
+  // Snapshot refreshes replace message objects; retain only the user's disclosure choices.
+  const [expandedDetails, setExpandedDetails] = createSignal(new Set<string>());
+  const rememberDetails = (key: string, element: HTMLDetailsElement) => {
+    if (!element.isConnected) return;
+    const open = element.open;
+    setExpandedDetails((previous) => {
+      if (previous.has(key) === open) return previous;
+      const next = new Set(previous);
+      if (open) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+  };
   const [voiceOpen, setVoiceOpen] = createSignal(false);
   const [depthOpen, setDepthOpen] = createSignal(false);
   let stopDictation: (() => void) | undefined;
@@ -111,6 +124,7 @@ export default function Conversation(props: {
   let nearBottom = true;
   const searchAgentId = createMemo(() => props.agent.id);
   const cid = createMemo(() => props.conversationId || props.agent.id);
+  createEffect(on(cid, () => setExpandedDetails(new Set<string>())));
   const messages = createMemo(
     () =>
       (query()
@@ -580,7 +594,24 @@ export default function Conversation(props: {
             })}
             <span />
           </div>
-          <For each={snapshot()?.deliveries.filter(d=>d.conversationId===cid() && d.quiet)}>{run=><details class="quiet-run"><summary>{tr('r14QuietRun')}</summary><For each={snapshot()?.messages.filter(m=>m.deliveryId===run.id || m.id===run.id)}>{m=><p>{m.text}</p>}</For></details>}</For>
+          <For each={snapshot()?.deliveries.filter((d) => d.conversationId === cid() && d.quiet)}>
+            {(run) => (
+              <details
+                class="quiet-run"
+                open={expandedDetails().has('quiet:' + run.id)}
+                onToggle={(e) => rememberDetails('quiet:' + run.id, e.currentTarget)}
+              >
+                <summary>{tr('r14QuietRun')}</summary>
+                <For
+                  each={snapshot()?.messages.filter(
+                    (m) => m.deliveryId === run.id || m.id === run.id,
+                  )}
+                >
+                  {(m) => <p>{m.text}</p>}
+                </For>
+              </details>
+            )}
+          </For>
           <For each={messages()}>
             {(m) => (
               <article id={`message-${m.id}`} class={`message ${m.role} ${m.status}`}>
@@ -670,7 +701,11 @@ export default function Conversation(props: {
                     </For>
                   </div>
                   <Show when={m.deliveryId}>
-                    <details class="delivery-trace">
+                    <details
+                      class="delivery-trace"
+                      open={expandedDetails().has('trace:' + m.id)}
+                      onToggle={(e) => rememberDetails('trace:' + m.id, e.currentTarget)}
+                    >
                       <summary aria-label={tr('m7bbc36905270')} role="button">
                         <Icon name="sliders" size="var(--size-12px)" />
                         {tr('m95d4bc6a944f')}{' '}
@@ -705,7 +740,20 @@ export default function Conversation(props: {
                                 {displayLabel(d.status)}
                               </span>
                               <ol class="work-steps" aria-label={tr('r14WorkSteps')}>
-                                <For each={d.workSteps || []}>{step => <li><strong>{step.sequence}. {step.tool}</strong><span>{displayLabel(step.outcome)} · {step.durationMs} ms</span><code>{JSON.stringify(step.inputShape)}</code></li>}</For>
+                                <For each={d.workSteps || []}>
+                                  {(step) => (
+                                    <li>
+                                      <strong>
+                                        {step.sequence}. {step.tool}
+                                      </strong>
+                                      <span>
+                                        {displayLabel(step.outcome)} ·{' '}
+                                        {tr('r14DurationMs', { count: step.durationMs })}
+                                      </span>
+                                      <code>{JSON.stringify(step.inputShape)}</code>
+                                    </li>
+                                  )}
+                                </For>
                               </ol>
                               <Show when={d.error}>
                                 <p role="alert">{d.error}</p>
