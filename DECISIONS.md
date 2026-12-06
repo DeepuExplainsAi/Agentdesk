@@ -1,3 +1,17 @@
+# Round 12 — live verification decisions
+
+- Execute on the active fixed session branch, based on current main; do not create/switch branches. Open exactly one new PR after verification.
+- Keep the supplied credential only in the ignored local environment file, mode600; no credential values in commands, reports, model prompts or commits. Treat the chat-shared credential as rotation-required.
+- Use only explicitly selected model IDs ending in `:free`, with zero-priced catalog entries. No automatic paid routing, demo substitution, external proxy/relay or fabricated live acceptance.
+- Initial unauthenticated catalog probe failed before authentication with ECONNRESET. The host is outside this sandbox's outbound allowlist. Continue buildable work and local tests; mark unavailable live scenarios STUB with exact owner rerun steps. Do not bypass host restrictions.
+- Add one bounded opt-in live runner for all seven scenarios, including real elapsed scheduler time, a separate-process history reopen, explicit queued steering semantics and signed workflow trigger/approval. Persist only sanitized evidence; isolated run state remains ignored.
+- The requested two prebuilt agents are absent from the bundled catalog. Add original local templates rather than invent an installation result. New templates must be switched explicitly to the selected free model before any live turn.
+- Run an exact-value security scan over repository files, ignored artifacts/logs and all locally stored history objects. Report limits honestly; do not print the searched value or infer remote/platform clearance.
+
+- The incoming plan failed the existing formatter. Preserve its exact bytes at `docs/reference/round12-original.md` and format the active plan; do not weaken formatting checks.
+
+## Earlier decisions
+
 # Decisions
 
 ## Round 10 completion — hosted verification PASS
