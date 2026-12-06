@@ -57,7 +57,7 @@ async function historyCheck(dir: string) {
         digest(message.text) === row.hash && message.status === row.status,
         'Persisted history changed',
       );
-      assertFreeModel(message.model);
+      if (message.role === 'assistant') assertFreeModel(message.model);
     }
     console.log(JSON.stringify({ status: 'PASS', reopenedMessages: expected.length }));
   } finally {
@@ -657,10 +657,7 @@ export async function main() {
       await idle();
       const expected = core
         .snapshot()
-        .messages.filter(
-          (m) => m.role === 'assistant' && m.status === 'complete' && m.provider === provider!.id,
-        )
-        .map((m) => ({ id: m.id, hash: digest(m.text), status: m.status }));
+        .messages.map((m) => ({ id: m.id, hash: digest(m.text), status: m.status }));
       check(expected.length > 0, 'No live history to reopen');
       triggers?.close();
       workflows?.close();
