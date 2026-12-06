@@ -6,6 +6,7 @@
       "source": "system",
       "pattern": "default",
       "files": [
+        "DECISIONS.md",
         "artifacts/review-hardening/ocr-batch2.md",
         "artifacts/review-hardening/ocr-batch3.md",
         "artifacts/review-hardening/ocr-batch4.md",

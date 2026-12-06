@@ -7,7 +7,7 @@ Review closure only on the current session branch and existing draft PR3. No new
 ## Changes and regressions
 
 - Mandatory invocation identity and direct-call drain were already fixed in c449b1b. New real-process tests exercise overlapping same-name IDs, unmatched terminal reports, legacy names equal to IDs, unknown successful outcomes, and two concurrent synthetic calls through actual Depth.ask/workflow paths with no persisted deliveries. Registered hold/idle callbacks reject new direct calls and drain success/abort/error/pre-spawn-error paths.
-- R15 found and fixed two additional Medium defects: ID/name key aliasing (eace41f), and missing `unknown` label registration causing snapshot rendering to throw and leave completed responses visibly running (R15 follow-up source commit). The latter has all twelve authored translations and an exhaustive persisted-outcome/locale regression.
+- R15 found and fixed two additional Medium defects: ID/name key aliasing (eace41f), and missing `unknown` label registration causing snapshot rendering to throw and leave completed responses visibly running (efad5ab). The latter has all twelve authored translations and an exhaustive persisted-outcome/locale regression.
 - A new rendered test sends through the real UI to the local JSON-lines child, checks completed response text and five independently attributed work steps, then reloads and checks persistence. This is not an external CLI/provider certification.
 - Initial mixed-invocation tests had identical terminal outcomes and did not catch the aliasing mutation. Different outcomes now catch it; the old-key mutation fails, restored code passes. Original runtime integration assertions and deadlines are unchanged.
 
@@ -49,3 +49,9 @@ Changed narrative/evidence paths receive a separate final artifact delegation pa
 ## Review and hosted publication boundary
 
 `closure.md` maps every original review item, including 19 inline findings, 27 supplemental entries, scope questions/nits, all 14 follow-up minors and architecture duplicates. All 19 original threads were replied to with commit/evidence mappings and resolved. Review request loop 1 was acknowledged as triggered; acknowledgment is not an independent clean review. Final re-review findings, final loop count, exact pushed SHA and every exact-head hosted job conclusion/link are posted on PR3 only after fresh API verification. Earlier green checks are never substituted for the final head. No merge-ready claim is made merely from local tests or a requested review.
+
+## External blocker — not a completed merge-ready round
+
+**merge-ready: no.** PR3 is still draft and reports CONFLICTING / DIRTY against current main. Non-mutating merge preview identified an add/add AGENTS.md conflict after missing shallow history was fetched. The current session did not merge/rebase/switch branches or delete anything. Synchronizing main into this branch requires explicit owner authorization under the no-merge rule. A workflow-dispatch attempt also returned HTTP403 Resource not accessible by integration. Fresh desktop/extension checks are missing, not green; only container health has run on the R15 source head.
+
+Two CodeRabbit review requests were issued. The original 19 threads were resolved with evidence, but fresh independent review completion is not claimed. The final PR comment records the latest observed state and exact pushed SHA/check URLs. Earlier green hosted jobs are not evidence for this head. DECISIONS.md records the blocked action and approval boundary. R16 remains unstarted.

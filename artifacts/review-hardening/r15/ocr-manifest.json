@@ -90,5 +90,7 @@
       "path": "src/locales/zh.json",
       "sha256": "7db269a14c3af4df8cd566d9ddaa8d9a6cace5f5cd1fcf53afd4f820feee9499"
     }
-  ]
+  ],
+  "artifact_paths_delegated": 92,
+  "artifact_review": "Manual narrative consistency and evidence inventory review; representative screenshot inspection, not textual scanning of binary contents. No additional High/Critical/Medium finding."
 }
