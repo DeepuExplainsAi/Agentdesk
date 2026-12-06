@@ -1,10 +1,10 @@
+import { runScenarioAttempts, firstChunkStop, type ScenarioAttempt } from './scenario-attempts';
 import '../server/environment';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHmac, randomUUID } from 'node:crypto';
-import { setTimeout as abortablePause } from 'node:timers/promises';
 import { Core } from '../server/core';
 import { Store } from '../server/db';
 import { Runtime } from '../server/runtime';
@@ -26,7 +26,15 @@ import {
   until,
 } from './live-checks';
 
-type Result = { area: string; status: 'PASS' | 'FAIL' | 'STUB'; evidence: unknown };
+type Result = {
+  area: string;
+  status: 'PASS' | 'FAIL' | 'STUB';
+  evidence: unknown;
+  attemptCount?: number;
+  attempts?: ScenarioAttempt[];
+  modelDigest?: string | null;
+  failureStep?: string;
+};
 const areas = [
   'basics',
   'agent-to-agent',
@@ -101,28 +109,80 @@ export async function main() {
   const received = new Map<string, string>();
   const failedChecks: string[] = [];
   const rows: unknown[] = [];
+  let scenario = '',
+    scenarioAttempt = 0,
+    currentStep = 'setup';
+  let markStep = (_name: string) => {};
+  const chunkHooks = new Map<string, () => void>();
+  const totalChunks = () => [...chunks.values()].reduce((a, b) => a + b, 0);
   const record = async (area: string, fn: () => Promise<unknown>) => {
+    scenario = area;
     if (blocked) {
-      results.push({ area, status: 'STUB', evidence: { reason: blocked } });
+      results.push({
+        area,
+        status: 'STUB',
+        attemptCount: 0,
+        attempts: [],
+        modelDigest: null,
+        failureStep: 'preflight',
+        evidence: { reason: blocked },
+      });
       return;
     }
+    let chunkBase = totalChunks(),
+      toolBase = core.store.all('agentToolEvents').length;
+    const rowStart = rows.length;
     const at = Date.now();
-    try {
-      const observations = await fn();
-      results.push({
-        area,
-        status: 'PASS',
-        evidence: { elapsedMs: Date.now() - at, observations },
-      });
-    } catch (e) {
-      const reason = e instanceof Error ? e.message : 'Unknown verification failure';
-      failedChecks.push(reason);
-      results.push({
-        area,
-        status: 'FAIL',
-        evidence: { reason: redact(reason, secretValues), failure: safeFailure(e) },
-      });
+    const result = await runScenarioAttempts({
+      modelDigest: () => (currentModel ? digest(currentModel) : null),
+      sideEffectFree: () =>
+        totalChunks() === chunkBase && core.store.all('agentToolEvents').length === toolBase,
+      beforeRetry: async () => {
+        await idle();
+        currentModel = models[(models.indexOf(currentModel) + 1) % models.length];
+        for (const agent of [a, b, c])
+          await core.execute('agent.update', {
+            id: agent.id,
+            provider: provider!.id,
+            model: currentModel,
+          });
+      },
+      run: async (context) => {
+        scenarioAttempt = context.attempt;
+        chunkBase = totalChunks();
+        toolBase = core.store.all('agentToolEvents').length;
+        markStep = (name) => {
+          currentStep = name;
+          context.step(name);
+        };
+        markStep('setup');
+        return fn();
+      },
+    });
+    for (const attempt of result.attempts) {
+      const turns = (rows.slice(rowStart) as any[]).filter(
+        (row) => row.scenarioAttempt === attempt.attempt,
+      );
+      attempt.modelDigests = [...new Set<string>(turns.map((row) => row.modelDigest))];
+      attempt.turnAttemptCount = turns.length;
+      if (turns.length) attempt.modelDigest = turns.at(-1).modelDigest;
     }
+    const last = result.attempts.at(-1)!;
+    if (result.status === 'FAIL') failedChecks.push(last.reason || 'Scenario failed');
+    results.push({
+      area,
+      status: result.status,
+      modelDigest: last.modelDigest,
+      attemptCount: result.attemptCount,
+      attempts: result.attempts,
+      ...(result.status === 'FAIL' ? { failureStep: last.step } : {}),
+      evidence: {
+        elapsedMs: Date.now() - at,
+        observations: result.status === 'PASS' ? result.value : undefined,
+        reason: last.reason ? redact(last.reason, secretValues) : undefined,
+        turnAttempts: rows.slice(rowStart),
+      },
+    });
   };
   const send = (agent: Agent, text: string, conversationId?: string) =>
     core.execute('message.send', {
@@ -242,41 +302,38 @@ export async function main() {
       runtime.external = async (agent, delivery, delta, signal) => {
         check(agent.provider === provider!.id, 'Only the environment provider may execute');
         assertFreeModel(agent.model);
-        // Retry only an explicit rate-limit response before any emitted text or tool side effect.
-        const startEvents = core.store
-          .all<any>('agentToolEvents')
-          .filter((e) => e.deliveryId === delivery.id).length;
-        for (let attempt = 0; attempt < 3; attempt++) {
-          try {
-            await external(
-              agent,
-              delivery,
-              (text) => {
-                chunks.set(delivery.id, (chunks.get(delivery.id) || 0) + 1);
-                received.set(delivery.id, (received.get(delivery.id) || '') + text);
-                delta(text);
-              },
-              signal,
-            );
-            return;
-          } catch (e) {
-            const sideEffects =
-              core.store
-                .all<any>('agentToolEvents')
-                .filter((event) => event.deliveryId === delivery.id).length > startEvents;
-            if (
-              signal.aborted ||
-              chunks.has(delivery.id) ||
-              sideEffects ||
-              !/HTTP 429/.test((e as Error).message) ||
-              attempt === 2
-            )
-              throw e;
-            rows.push({ type: 'rate-limit', attempt: attempt + 1, waitMs: 15000 });
-            await abortablePause(15000, undefined, { signal });
-            signal.throwIfAborted();
-            agent = { ...agent, model: models[(models.indexOf(agent.model) + 1) % models.length] };
-          }
+        // One turn per scenario attempt. The outer safety gate owns the three-attempt budget.
+        const observation: any = {
+          scenario,
+          scenarioAttempt,
+          deliveryId: delivery.id,
+          step: currentStep,
+          attempt: scenarioAttempt,
+          modelDigest: digest(agent.model),
+        };
+        rows.push(observation);
+        try {
+          await external(
+            agent,
+            delivery,
+            (text) => {
+              chunks.set(delivery.id, (chunks.get(delivery.id) || 0) + 1);
+              received.set(delivery.id, (received.get(delivery.id) || '') + text);
+              delta(text);
+              const hook = chunkHooks.get(delivery.id);
+              if (hook) {
+                chunkHooks.delete(delivery.id);
+                hook();
+              }
+            },
+            signal,
+          );
+          if (!chunks.has(delivery.id) && !signal.aborted) throw new Error('Empty provider turn');
+          observation.status = signal.aborted ? 'STOPPED' : 'PASS';
+        } catch (e) {
+          observation.status = 'FAIL';
+          observation.reason = (e as Error).message;
+          throw e;
         }
       };
       depth = new Depth(core, runtime);
@@ -290,67 +347,83 @@ export async function main() {
       c = await createAgent('Review');
     }
     await record(areas[0], async () => {
+      markStep('stream');
       const first = await completed(await send(a!, 'Reply exactly HELLO_LIVE.'));
       check(first.text.includes('HELLO_LIVE'), 'Unexpected greeting');
       check(
         transport.some((t) => t.httpStatus === 200 && t.eventStream),
         'Initial response was not an event stream',
       );
+      markStep('queue');
       const long = await send(
         a!,
         'Write the numbers 1 through 500, one number per line, with no tools.',
       );
-      await until(
-        () =>
-          (chunks.get(long.id) || 0) > 0 ||
-          ['complete', 'error'].includes(core.getDelivery(long.id).status),
-      );
-      check(
-        core.getDelivery(long.id).status === 'running',
-        'Could not observe a busy streamed turn',
-      );
-      const queued = await send(
-        a!,
-        'Follow the steering note for this turn, and answer in five words.',
-      );
-      check(
-        core.getDelivery(queued.id).status === 'queued',
-        'Second message was not queued while busy',
-      );
-      await core.execute('message.steer', {
-        agentId: a!.id,
-        text: 'Start the next response with STEER_OK.',
+      let queuePromise: Promise<Delivery> | undefined, steerPromise: Promise<unknown> | undefined;
+      let queuedWhileBusy = false;
+      chunkHooks.set(long.id, () => {
+        queuedWhileBusy = core.getDelivery(long.id).status === 'running';
+        queuePromise = send(
+          a!,
+          'Follow the steering note for this turn, and answer in five words.',
+        );
+        steerPromise = core.execute('message.steer', {
+          agentId: a!.id,
+          text: 'Start the next response with STEER_OK.',
+        });
       });
-      const longResult = await completed(long),
-        queuedResult = await completed(queued);
+      const longResult = await completed(long);
+      check(queuePromise && queuedWhileBusy, 'Second message was not queued while busy');
+      const queued = await queuePromise;
+      check(queued.status === 'queued', 'Second message was not queued while busy');
+      markStep('steer');
+      await steerPromise;
+      const queuedResult = await completed(queued);
       check(queuedResult.text.includes('STEER_OK'), 'Queued steering was not followed');
+      markStep('stop');
       const stopping = await send(
         a!,
         'Write the numbers 1 through 1000, one per line, with no tools.',
       );
-      await until(
-        () =>
-          (chunks.get(stopping.id) || 0) > 0 ||
-          ['complete', 'error'].includes(core.getDelivery(stopping.id).status),
+      let interruptPromise: Promise<unknown> | undefined;
+      const gate = firstChunkStop(
+        () => core.getDelivery(stopping.id).status === 'running',
+        () => {
+          interruptPromise = core.execute('agent.interrupt', {
+            id: a!.id,
+            conversationId: stopping.conversationId,
+          });
+        },
       );
-      check(
-        core.getDelivery(stopping.id).status === 'running',
-        'Could not observe streaming before stop',
+      chunkHooks.set(stopping.id, gate.observe);
+      await until(() =>
+        ['stopped', 'complete', 'error'].includes(core.getDelivery(stopping.id).status),
       );
-      await core.execute('agent.interrupt', { id: a!.id });
-      await until(() => core.getDelivery(stopping.id).status === 'stopped');
+      await interruptPromise;
+      const stopped = core.getDelivery(stopping.id);
+      check(stopped.status !== 'error', stopped.error || 'Stop turn failed');
+      if (gate.result.stopRequested)
+        check(stopped.status === 'stopped', 'Requested stop did not stop delivery');
+      chunkHooks.delete(stopping.id);
       await idle();
       return {
         first: brief(first),
         queue: brief(queuedResult),
+        queuedWhileBusy,
         initialStreamChunks: chunks.get(long.id),
         initialStreamHash: digest(longResult.text),
         stopped: stopping.id,
-        steeringSemantics:
-          'Persisted note applied to next turn, not claimed as mid-token provider steering',
+        liveStop: {
+          ...gate.result,
+          deliveryStatus: stopped.status,
+          bestEffort: true,
+          deterministicEvidence: 'tests/scenario-attempts.test.ts',
+        },
+        steeringSemantics: 'Persisted note applied to next turn, not mid-token provider steering',
       };
     });
     await record(areas[1], async () => {
+      markStep('delegate');
       await idle();
       await core.execute('agent.policy', { agentId: a!.id, allowed: [] });
       let denied = false;
@@ -397,6 +470,7 @@ export async function main() {
       };
     });
     await record(areas[2], async () => {
+      markStep('delegate-two');
       await idle();
       await core.execute('agent.policy', { agentId: a!.id, allowed: [b!.id, c!.id] });
       const before = new Set(core.snapshot().deliveries.map((d) => d.id));
@@ -416,6 +490,7 @@ export async function main() {
       await until(() =>
         work.every((d) => core.snapshot().messages.some((m) => m.id === 'update-' + d.id)),
       );
+      markStep('combine');
       const combined = await completed(
         await send(
           a!,
@@ -434,6 +509,7 @@ export async function main() {
       };
     });
     await record(areas[3], async () => {
+      markStep('schedule');
       await idle();
       const routine = await core.execute('routine.save', {
         name: 'Live minute check',
@@ -476,6 +552,7 @@ export async function main() {
       }
     });
     await record(areas[4], async () => {
+      markStep('memory');
       await idle();
       const memoryValue = 'violet-' + randomUUID().slice(0, 8);
       await core.execute('memory.save', {
@@ -483,7 +560,9 @@ export async function main() {
         text: `The project verification color is ${memoryValue}.`,
         always: true,
       });
-      const installed = await core.execute('catalog.install', { id: 'local-review' });
+      const installed =
+        core.store.get<any>('catalogInstalls', 'local-review') ||
+        (await core.execute('catalog.install', { id: 'local-review' }));
       const skill = core.require<any>('skills', installed.recordId);
       const skillMarker = 'SKILL_' + randomUUID().slice(0, 8);
       await core.execute('skill.save', {
@@ -508,6 +587,7 @@ export async function main() {
         ),
       );
       check(memory.text.includes(memoryValue), 'New chat did not recall saved memory');
+      markStep('skill');
       const usage = await completed(
         await send(
           c!,
@@ -531,6 +611,7 @@ export async function main() {
       };
     });
     await record(areas[5], async () => {
+      markStep('trigger');
       await idle();
       const graph: Graph = {
         nodes: [
@@ -607,6 +688,7 @@ export async function main() {
           core.require<any>('runs', run.id).status === 'approval',
           'Approval did not stay paused',
         );
+        markStep('approve-resume');
         await core.execute('workflow.decide', { id: run.id, nodeId: 'review', approved: true });
         await until(() => core.require<any>('runs', run.id).status !== 'running');
         check(core.require<any>('runs', run.id).status === 'done', 'Workflow did not resume');
@@ -632,6 +714,7 @@ export async function main() {
       }
     });
     await record(areas[6], async () => {
+      markStep('install');
       await idle();
       const output = [];
       for (const id of ['chief-of-staff', 'dr-eggbot']) {
@@ -671,6 +754,7 @@ export async function main() {
       const env = Object.fromEntries(
         Object.entries(process.env).filter(([key]) => !/(?:_API_KEY|_SECRET|_TOKEN)$/.test(key)),
       );
+      currentStep = 'reopen';
       const child = execFileSync(
         process.execPath,
         ['--import', 'tsx', resolve('scripts/verify-live.ts'), '--check-history', dir],
@@ -692,7 +776,8 @@ export async function main() {
   } catch (e) {
     failedChecks.push((e as Error).message);
     results.push({
-      area: 'runner',
+      area: currentStep === 'reopen' ? 'reopen' : 'runner',
+      failureStep: currentStep,
       status: 'FAIL',
       evidence: { reason: redact((e as Error).message, secretValues), failure: safeFailure(e) },
     });
