@@ -50,3 +50,23 @@ managed-release registry acceptance is claimed.
   Rendered changes are not a claim of backend functional acceptance for every
   control; persisted/error journeys are the separate tests above.
 - Receipts: `gates/`, `layout/results.json`, `controls/`.
+
+## Hosted macOS terminal-state regression
+
+Run `47693976649`, macOS job `146222615963`, failed the compatible HTTP provider
+fixture because the test asserted completion after an unconditional 200 ms sleep.
+The check annotation records `running` at `tests/providers.test.ts:91`; the other
+OS jobs passed. Full log retrieval was blocked at the actions log-storage host,
+but the job steps and failure annotations were available through GitHub's API.
+
+A deliberately delayed 240 ms local HTTP response reproduces the same assertion
+failure (`gates/provider-terminal-red.txt`). The test now observes the persisted
+terminal state, rejects error/stopped states, then retains the original complete,
+answer-text and authorization assertions. No test or runtime timeout was changed.
+The seven provider tests pass (`gates/provider-terminal-green.txt`). Delegated
+rules in `provider-terminal-rules.json` were applied to the test diff: no open
+High/Critical/Medium finding. This local result is not a macOS hosted PASS.
+
+The CSV documentation placement follow-up is `fecd7f2`: the caveat now appears in
+the CSV table entry as well as the preserved closing note. This supersedes the
+earlier disposition's claim that placement was fully addressed in `5fb6f6c`.

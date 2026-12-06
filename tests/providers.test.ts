@@ -65,7 +65,13 @@ it('discovers models and streams a real compatible HTTP response', async () => {
       return;
     }
     res.setHeader('Content-Type', 'text/event-stream');
-    res.end('data: {"choices":[{"delta":{"content":"Hello from fixture"}}]}\n\ndata: [DONE]\n\n');
+    setTimeout(
+      () =>
+        res.end(
+          'data: {"choices":[{"delta":{"content":"Hello from fixture"}}]}\n\ndata: [DONE]\n\n',
+        ),
+      240,
+    );
   });
   await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
   try {
@@ -87,7 +93,19 @@ it('discovers models and streams a real compatible HTTP response', async () => {
       clientMessageId: 'fixture-send',
       text: 'Hello',
     });
-    await new Promise((res) => setTimeout(res, 200));
+    // Streaming/network scheduling is not a 200 ms contract. Observe persisted
+    // completion under the existing test timeout, and fail on any other terminal state.
+    await new Promise<void>((resolve, reject) => {
+      const check = () => {
+        const status = c.getDelivery(d.id).status;
+        if (!['complete', 'error', 'stopped'].includes(status)) return;
+        c.events.off('change', check);
+        if (status === 'complete') resolve();
+        else reject(new Error('Fixture delivery ended as ' + status));
+      };
+      c.events.on('change', check);
+      check();
+    });
     expect(c.getDelivery(d.id).status).toBe('complete');
     expect(c.snapshot().messages.at(-1)?.text).toBe('Hello from fixture');
     expect(authorized).toBe(true);
