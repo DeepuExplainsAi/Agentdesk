@@ -1,0 +1,12 @@
+[WebServer] (node:72249) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:72236) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:72257) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/audit-inventory.spec.ts:101:1 › radio inventory distinguishes checked no-op from enabled alternatives without exempting checkboxes (431ms)
+
+  1 passed (2.5s)

@@ -1,3 +1,4 @@
+import { questionCommands } from './question-contracts';
 import { reachSchemas } from './reach-contracts';
 import { webSchemas } from './web-contracts';
 import { depthSchemas } from './depth-contracts';
@@ -77,6 +78,7 @@ const graph: z.ZodType<Graph> = z.object({
     .max(300),
 });
 export const commandSchemas = {
+  ...questionCommands,
   ...depthSchemas,
   ...webSchemas,
   ...reachSchemas,

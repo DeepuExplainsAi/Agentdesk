@@ -202,3 +202,40 @@ Two fresh review requests have been issued, not three completed independent clea
 ## Owner-authorized stacked continuation
 
 The latest owner message explicitly authorizes synchronizing origin/main into the existing session branch, retaining published history and draft PR3. Resolve AGENTS.md by preserving the branch's existing instructions, placing the roadmap precedence sentence first, and appending main's quality, honest-unfinished-work, clean-room and no-deletion rules. This supersedes the prior synchronization approval blocker; it does not authorize merging PR3. The owner also overrides the round-boundary pause: continue R15, then R16 and feature packs in order without waiting for merge / next, subject to full gates, changed-file delegation and genuine blockers. No force push, rebase, new branch/PR or reference material committed.
+
+## R16 question-flow interpretation
+
+The owner authorized continuous R15 → R16 → pack work on the current draft PR.
+The written A–N specification is used because the recording host is outside this
+sandbox's outbound-host allowlist. The videos have not been watched; no reference
+frames were generated or committed. The gap matrix predates feature changes.
+
+Questions are persisted documents scoped to a real agent and conversation.
+New agents get one deterministic local intro question; existing agents are not
+silently migrated into unsolicited intros. Agent HTTP tool `ask_user` pauses its
+original turn as held. Answering or skipping records one user reply and queues a
+continuation through the ordinary persisted provider queue; the question and
+held turn survive restart. Skip is an explicit skipped-question transcript entry,
+not fabricated user consent. Answers have one method (option, custom text, skip)
+and one stable replay identity; conflicting repeat answers are rejected. Queue
+edit/delete cannot bypass a pending agent question. Keyboard digits only select
+an option when the composer is empty, not during IME composition or modifiers;
+Done confirms it. Viewer access may inspect but never answer. New question UI
+strings have authored translations in all twelve existing catalogs; this does
+not complete the pre-existing wider translation gaps.
+
+### R16 reference-access evidence clarification
+
+The recording hostname is excluded by the session outbound allowlist. This is a
+policy constraint, not an observed HTTP download failure; no HTTP access attempt
+is claimed. Two successful cloud-file metadata searches (exact planned folder /
+neutral filenames, then supplied recording basenames) returned zero matches,
+complete with no next page. No broad personal-drive crawl was performed. Continue
+from the authorized text behaviour map; recordings remain unviewed.
+
+Structured questions now participate in checksummed workspace backups. Older v3
+backups missing this additive collection migrate to an empty question list only
+after checksum verification. Restore validates agent/conversation/source/answer
+delivery links and resolution metadata, restores active deliveries stopped, and
+never launches work by itself. An explicitly answered restored pending question
+queues an ordinary new turn. Resolved question history follows transcript rotation.

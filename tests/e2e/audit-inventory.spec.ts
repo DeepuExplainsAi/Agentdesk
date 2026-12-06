@@ -97,3 +97,25 @@ test('compact sidebar search explicitly expands and focuses the real chat search
     host.close();
   }
 });
+
+test('radio inventory distinguishes checked no-op from enabled alternatives without exempting checkboxes', async ({
+  page,
+}) => {
+  await page.setContent(
+    '<form><label><input type="radio" name="choice" checked>First</label><label><input type="radio" name="choice">Second</label><label><input type="checkbox" checked>Toggle</label></form>',
+  );
+  const rows = await inventory(page);
+  expect(rows.find((row) => row.name === 'First')).toMatchObject({ role: 'radio', selected: true });
+  expect(rows.find((row) => row.name === 'Second')).toMatchObject({
+    role: 'radio',
+    selected: false,
+  });
+  expect(rows.find((row) => row.name === 'Toggle')).toMatchObject({
+    role: 'checkbox',
+    selected: false,
+  });
+  await page.getByLabel('Second', { exact: true }).check();
+  const changed = await inventory(page);
+  expect(changed.find((row) => row.name === 'Second')?.selected).toBe(true);
+  expect(changed.find((row) => row.name === 'First')?.selected).toBe(false);
+});

@@ -1,3 +1,5 @@
+import { questionSchema } from '../shared/question-contracts';
+import type { AgentQuestion } from '../shared/types';
 import { currentActor } from './request-context';
 import type { Identity } from './auth';
 import { memberPacket } from '../shared/channel-packet';
@@ -268,6 +270,61 @@ export class Core {
       ],
     });
   }
+  /** Persist a validated, replay-stable question scoped to one conversation. */
+  askQuestion(raw: unknown, requestId: string) {
+    const input = questionSchema.parse(raw);
+    this.require<Agent>('agents', input.agentId);
+    const conversationId = input.conversationId || input.agentId;
+    const thread = this.store.get<{ agentId: string }>('threads', conversationId);
+    const channel = this.store.get<{ agentIds: string[] }>('channels', conversationId);
+    if (
+      conversationId !== input.agentId &&
+      thread?.agentId !== input.agentId &&
+      !channel?.agentIds.includes(input.agentId)
+    )
+      throw new PublicError('Conversation does not belong to this agent');
+    if (input.deliveryId) {
+      const delivery = this.getDelivery(input.deliveryId);
+      if (
+        delivery.status !== 'running' ||
+        delivery.agentId !== input.agentId ||
+        delivery.conversationId !== conversationId
+      )
+        throw new PublicError('Agent turn is no longer active');
+    }
+    const id =
+      'question-' +
+      createHash('sha256')
+        .update(input.agentId + ':' + requestId)
+        .digest('hex');
+    const previous = this.store.get<AgentQuestion>('questions', id);
+    if (previous) {
+      if (
+        previous.text !== input.text ||
+        JSON.stringify(previous.options) !== JSON.stringify(input.options) ||
+        previous.conversationId !== conversationId ||
+        previous.deliveryId !== input.deliveryId
+      )
+        throw new PublicError('Question request already used for different content');
+      return previous;
+    }
+    if (
+      this.store
+        .all<AgentQuestion>('questions')
+        .filter((q) => q.agentId === input.agentId && q.status === 'pending').length >= 8
+    )
+      throw new PublicError('Answer pending questions before asking more');
+    const question: AgentQuestion = {
+      ...input,
+      id,
+      conversationId,
+      status: 'pending',
+      createdAt: Date.now(),
+    };
+    this.store.put('questions', question);
+    this.changed();
+    return question;
+  }
   /** Main-chat rotation is atomic with the next enqueue; original IDs stay readable in a thread. */
   private rotateContext(agent: Agent, nextText: string) {
     const snapshot = this.snapshot();
@@ -303,6 +360,9 @@ export class Core {
     for (const message of history) this.message({ ...message, conversationId: thread.id });
     for (const delivery of snapshot.deliveries.filter((d) => d.conversationId === agent.id))
       this.delivery({ ...delivery, conversationId: thread.id });
+    for (const question of snapshot.questions || [])
+      if (question.conversationId === agent.id && question.status !== 'pending')
+        this.store.put('questions', { ...question, conversationId: thread.id });
     const sessionKey = agent.id + '-' + agent.id;
     const session = this.store.get<any>('runnerSessions', sessionKey);
     if (session) {
@@ -346,6 +406,7 @@ export class Core {
   snapshot(): Snapshot {
     const s = this.store;
     return {
+      questions: s.all('questions'),
       folders: s.all('folders'),
       agents: s.all('agents'),
       messages: s.db
@@ -572,6 +633,48 @@ export class Core {
         this.changed();
         return this.snapshot();
       }
+      case 'question.answer': {
+        const question = this.require<AgentQuestion>('questions', input.id);
+        const answer = input.skip
+          ? ''
+          : input.option !== undefined
+            ? question.options[input.option]?.label
+            : input.text;
+        if (!input.skip && !answer) throw new PublicError('Choose an option or enter an answer');
+        const status = input.skip ? 'skipped' : 'answered';
+        if (question.status !== 'pending') {
+          if (question.status !== status || question.answer !== answer)
+            throw new PublicError('Question already answered differently');
+          return question;
+        }
+        const source = question.deliveryId ? this.getDelivery(question.deliveryId) : undefined;
+        if (source && !['held', 'stopped', 'error'].includes(source.status))
+          throw new PublicError('Question is not ready; retry shortly');
+        result = this.store.transaction(() => {
+          const delivery = this.enqueue({
+            agentId: question.agentId,
+            routedAgentId: question.agentId,
+            sender: source?.sender,
+            rootTaskId: source?.rootTaskId,
+            conversationId: question.conversationId,
+            text: input.skip ? 'Skipped question: ' + question.text : answer,
+            clientMessageId: question.id + '-answer',
+            channelRequestId: source?.channelRequestId,
+            packet: source?.packet,
+            packetPrepared: source?.packetPrepared,
+            contextMessageIds: source?.contextMessageIds,
+          });
+          if (source) this.delivery({ ...source, status: 'complete' });
+          return this.store.put('questions', {
+            ...question,
+            status,
+            answer,
+            resolvedAt: Date.now(),
+            answerDeliveryId: delivery.id,
+          });
+        });
+        break;
+      }
       case 'agent.create': {
         const defaultProvider = this.store.get<any>('providers', 'openrouter-env');
         if (!(raw as any)?.provider && defaultProvider?.enabled) {
@@ -594,7 +697,25 @@ export class Core {
           updatedAt: now,
         };
         mkdirSync(safePath(this.store.dir, 'Agents', agent.id), { recursive: true, mode: 0o700 });
-        result = this.store.put('agents', agent);
+        result = this.store.transaction(() => {
+          const saved = this.store.put('agents', agent);
+          this.askQuestion(
+            {
+              agentId: agent.id,
+              text: 'What would you like us to focus on first?',
+              options: [
+                { label: 'Plan my next task', hint: 'Turn a goal into practical next steps.' },
+                {
+                  label: 'Research a topic',
+                  hint: 'Compare information and identify useful sources.',
+                },
+                { label: 'Review my work', hint: 'Bring a draft or an idea for feedback.' },
+              ],
+            },
+            'intro',
+          );
+          return saved;
+        });
         break;
       }
       case 'agent.update': {
@@ -709,6 +830,8 @@ export class Core {
           throw new PublicError('Stop running turns and clear the queue before deleting');
         this.store.transaction(() => {
           this.store.remove('threads', input.id);
+          for (const question of this.store.all<AgentQuestion>('questions'))
+            if (question.conversationId === input.id) this.store.remove('questions', question.id);
           this.store.db.prepare('DELETE FROM messages WHERE conversation_id=?').run(input.id);
         });
         result = { ok: true };
@@ -748,7 +871,7 @@ export class Core {
             }
           this.store.db.prepare('DELETE FROM deliveries WHERE agent_id=?').run(input.id);
           this.store.db.prepare('DELETE FROM messages WHERE conversation_id=?').run(input.id);
-          for (const c of ['threads', 'memories', 'routines', 'browserTabs'])
+          for (const c of ['threads', 'memories', 'routines', 'browserTabs', 'questions'])
             for (const item of this.store.all<any>(c))
               if (item.agentId === input.id) {
                 if (c === 'threads')
@@ -1025,6 +1148,12 @@ export class Core {
       }
       case 'queue.update': {
         const d = this.getDelivery(input.id);
+        if (
+          this.store
+            .all<AgentQuestion>('questions')
+            .some((question) => question.deliveryId === d.id && question.status === 'pending')
+        )
+          throw new PublicError('Answer or skip the pending question first');
         if (!['queued', 'held'].includes(d.status))
           throw new PublicError('Only queued messages can be edited');
         const textChanged = input.text !== undefined && input.text !== d.text;
@@ -1065,6 +1194,12 @@ export class Core {
       }
       case 'queue.delete': {
         const d = this.getDelivery(input.id);
+        if (
+          this.store
+            .all<AgentQuestion>('questions')
+            .some((question) => question.deliveryId === d.id && question.status === 'pending')
+        )
+          throw new PublicError('Answer or skip the pending question first');
         if (!['queued', 'held'].includes(d.status))
           throw new PublicError('Only queued messages can be removed');
         this.store.transaction(() => {

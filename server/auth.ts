@@ -476,6 +476,9 @@ export class Auth {
     s.channels = s.channels.filter((c) => c.agentIds.every(allowed));
     s.threads = s.threads.filter((t) => allowed(t.agentId));
     const conversations = new Set([...s.agents, ...s.channels, ...s.threads].map((v) => v.id));
+    s.questions = s.questions?.filter(
+      (q) => allowed(q.agentId) && conversations.has(q.conversationId),
+    );
     s.messages = s.messages.filter(
       (m) => conversations.has(m.conversationId) && (!m.agentId || allowed(m.agentId)),
     );
@@ -523,6 +526,7 @@ export class Auth {
       }
       if (input.tabId) ids.add(this.core.require<any>('browserTabs', input.tabId).agentId);
       const collections: Record<string, string> = {
+        question: 'questions',
         agent: 'agents',
         browser: 'browserTabs',
         thread: 'threads',
@@ -531,6 +535,12 @@ export class Auth {
         skill: 'skills',
         table: 'tables',
       };
+      if (command === 'question.answer')
+        this.conversation(
+          actor,
+          this.core.require<import('../shared/types').AgentQuestion>('questions', input.id)
+            .conversationId,
+        );
       const collection = collections[command.split('.')[0]];
       if (input.id && collection) {
         const row =
@@ -661,6 +671,7 @@ export class Auth {
     if (actor.role === 'read-only' && !read.has(command))
       throw new AccessError('Read-only account');
     const allowed = new Set([
+      'question.answer',
       'message.send',
       'message.search',
       'delivery.retry',
@@ -704,6 +715,13 @@ export class Auth {
         const d = this.core.getDelivery(input.id);
         agentIds.push(d.agentId);
         this.conversation(actor, d.conversationId);
+      } else if (command === 'question.answer') {
+        const question = this.core.require<import('../shared/types').AgentQuestion>(
+          'questions',
+          input.id,
+        );
+        agentIds.push(question.agentId);
+        this.conversation(actor, question.conversationId);
       } else if (command.startsWith('thread.'))
         agentIds.push(this.core.require<any>('threads', input.id).agentId);
       else if (command.startsWith('browser.'))

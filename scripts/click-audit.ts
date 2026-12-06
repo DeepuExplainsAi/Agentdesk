@@ -25,7 +25,15 @@ type Control = {
   selected: boolean;
   ariaLabel?: string;
   role?:
-    'button' | 'link' | 'menuitem' | 'textbox' | 'combobox' | 'checkbox' | 'slider' | 'spinbutton';
+    | 'button'
+    | 'link'
+    | 'menuitem'
+    | 'textbox'
+    | 'combobox'
+    | 'checkbox'
+    | 'radio'
+    | 'slider'
+    | 'spinbutton';
   action?: 'click' | 'fill' | 'select' | 'range';
   inputType?: string;
   reason?: string;
@@ -101,8 +109,8 @@ export async function inventory(page: Page): Promise<Control[]> {
           ariaLabel: e.getAttribute('aria-label') || undefined,
           role: (e.tagName === 'SELECT'
             ? 'combobox'
-            : input.type === 'checkbox'
-              ? 'checkbox'
+            : ['checkbox', 'radio'].includes(input.type)
+              ? input.type
               : input.type === 'range'
                 ? 'slider'
                 : input.type === 'number'
@@ -133,9 +141,11 @@ export async function inventory(page: Page): Promise<Control[]> {
                 : undefined),
           index,
           disabled: e.matches(':disabled,[aria-disabled=true]') || Boolean(input.readOnly),
-          selected: e.matches(
-            '[aria-current=page],[aria-pressed=true],button.active,button.selected,.agent-row.selected .agent-hit',
-          ),
+          selected:
+            (input.type === 'radio' && input.checked) ||
+            e.matches(
+              '[aria-current=page],[aria-pressed=true],button.active,button.selected,.agent-row.selected .agent-hit',
+            ),
         },
       ];
     });

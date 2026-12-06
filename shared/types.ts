@@ -31,6 +31,19 @@ export type Agent = {
   folder: string;
   order?: number;
 };
+export type AgentQuestion = {
+  id: string;
+  agentId: string;
+  conversationId: string;
+  deliveryId?: string;
+  text: string;
+  options: { label: string; hint: string }[];
+  status: 'pending' | 'answered' | 'skipped';
+  createdAt: number;
+  resolvedAt?: number;
+  answer?: string;
+  answerDeliveryId?: string;
+};
 export type Message = {
   id: string;
   conversationId: string;
@@ -244,6 +257,7 @@ export type Settings = {
   [key: string]: unknown;
 };
 export type Snapshot = {
+  questions?: AgentQuestion[];
   folders: { id: string; name: string; order: number }[];
   agents: Agent[];
   messages: Message[];

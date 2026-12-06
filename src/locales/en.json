@@ -2079,5 +2079,19 @@
   "r14StatusFailed": "Status could not be refreshed. Try again.",
   "r14InstallUpdate": "Install / update",
   "r14ThreadFailed": "Thread could not be refreshed. Choose a member and retry.",
-  "r15UnknownOutcome": "unknown"
+  "r15UnknownOutcome": "unknown",
+  "r16Questions": "Questions",
+  "r16NeedsYou": "Needs you",
+  "r16NeedsAgent": "{name} needs you",
+  "r16Waiting": "Waiting for your answer · {seconds}s",
+  "r16ChooseAnswer": "Choose an answer",
+  "r16SomethingElse": "Something else",
+  "r16Skip": "Skip",
+  "r16Done": "Done",
+  "r16Saving": "Saving…",
+  "r16QuestionKeys": "Press 1 on an empty message to answer with keys.",
+  "r16Answered": "Answered: {answer}",
+  "r16Skipped": "Skipped",
+  "r16AnswerFailed": "Answer could not be saved. Please retry.",
+  "r16NoQuestions": "No questions in this conversation."
 }

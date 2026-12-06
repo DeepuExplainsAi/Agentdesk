@@ -2079,5 +2079,19 @@
   "r14StatusFailed": "Não foi possível atualizar o estado. Tente novamente.",
   "r14InstallUpdate": "Instalar / atualizar",
   "r14ThreadFailed": "Não foi possível atualizar a conversa. Escolha um membro e tente novamente.",
-  "r15UnknownOutcome": "desconhecido"
+  "r15UnknownOutcome": "desconhecido",
+  "r16Questions": "Perguntas",
+  "r16NeedsYou": "Precisa de você",
+  "r16NeedsAgent": "{name} precisa de você",
+  "r16Waiting": "Aguardando sua resposta · {seconds} s",
+  "r16ChooseAnswer": "Escolha uma resposta",
+  "r16SomethingElse": "Outra resposta",
+  "r16Skip": "Pular",
+  "r16Done": "Concluir",
+  "r16Saving": "Salvando…",
+  "r16QuestionKeys": "Pressione 1 em uma mensagem vazia para responder pelo teclado.",
+  "r16Answered": "Resposta: {answer}",
+  "r16Skipped": "Ignorada",
+  "r16AnswerFailed": "Não foi possível salvar a resposta. Tente novamente.",
+  "r16NoQuestions": "Nenhuma pergunta nesta conversa."
 }

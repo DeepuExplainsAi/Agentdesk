@@ -1,3 +1,17 @@
+# R16 A — persisted questions (local verification, round still in progress)
+
+| Area           | Implementation                                                                                                                             | Evidence / boundary                                                                                              |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Needs-you      | All/Unread/Needs you filters, authorized counts and row badges; clear-filter empty state                                                   | Three-width rendered journeys in `tests/e2e/questions.spec.ts`                                                   |
+| Question cards | Three/four hinted lettered options, custom answer, Skip/Done, waiting elapsed, Questions history tab                                       | Selection/error/retry, draft survives snapshots, radio focus and composer-only digit selection; persisted reload |
+| Lifecycle      | Intro per new agent; validated `ask_user` tool; held original turn and ordinary durable answer continuation                                | Actual local HTTP tool-loop fixture; no exact provider stack resumption claim                                    |
+| Authority      | Server conversation/agent grants, readonly snapshot filtering, disabled viewer answers                                                     | Member/read-only/restricted-admin unit tests; authenticated viewer browser/API denial                            |
+| Recovery       | Idempotent answer, transaction rollback, restart-held delivery, answered-question transcript rotation and checksum-verified backup/restore | `tests/questions.test.ts`; backup restores work stopped until explicit user action                               |
+| Locale/visual  | New UI keys authored across twelve catalogs, inherited design tokens and RTL mechanics                                                     | No native-speaker acceptance or Arabic visual acceptance claim                                                   |
+
+Full R16 B–N / packs remain in progress; see `GAPS.md` and the source-level
+`artifacts/round16/gap-matrix.md`. Older matrix claims below are historical.
+
 # Feature matrix — user-like verification
 
 Latest local evidence: [../artifacts/user-walkthrough/README.md](../artifacts/user-walkthrough/README.md). The full 187-state crawl observed 1,089 enabled controls with two preserved replay errors; corrected affected states pass 88 controls and the compact-only search control passes a separate explicit UI test. **Do not reinterpret that as one clean final 1,089-control rerun.** The full 561-case responsive matrix has zero findings. The functional suite passes 58/58 without retries, followed by one separately passing additional compact-control regression; 229 unit tests/49 files and 37 offline contracts, builds and format pass.

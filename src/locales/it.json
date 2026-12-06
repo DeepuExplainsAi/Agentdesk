@@ -2079,5 +2079,19 @@
   "r14StatusFailed": "Impossibile aggiornare lo stato. Riprova.",
   "r14InstallUpdate": "Installa / aggiorna",
   "r14ThreadFailed": "Impossibile aggiornare la conversazione. Scegli un membro e riprova.",
-  "r15UnknownOutcome": "sconosciuto"
+  "r15UnknownOutcome": "sconosciuto",
+  "r16Questions": "Domande",
+  "r16NeedsYou": "Serve il tuo aiuto",
+  "r16NeedsAgent": "{name} ha bisogno di te",
+  "r16Waiting": "In attesa della tua risposta · {seconds} s",
+  "r16ChooseAnswer": "Scegli una risposta",
+  "r16SomethingElse": "Altro",
+  "r16Skip": "Salta",
+  "r16Done": "Fatto",
+  "r16Saving": "Salvataggio…",
+  "r16QuestionKeys": "Premi 1 in un messaggio vuoto per rispondere con la tastiera.",
+  "r16Answered": "Risposta: {answer}",
+  "r16Skipped": "Saltata",
+  "r16AnswerFailed": "Impossibile salvare la risposta. Riprova.",
+  "r16NoQuestions": "Nessuna domanda in questa conversazione."
 }

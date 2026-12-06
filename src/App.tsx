@@ -117,6 +117,14 @@ export default function App() {
     if (list?.length && !list.some((a) => a.id === selected()) && editor() !== null)
       setSelected(list[0].id);
   });
+  const pendingQuestions = (agentId?: string) =>
+    (snapshot()?.questions || []).filter(
+      (question) =>
+        question.status === 'pending' &&
+        (agentId
+          ? question.agentId === agentId
+          : snapshot()?.agents.some((agent) => agent.id === question.agentId && !agent.hidden)),
+    );
   const agents = createMemo(() => {
     let a = (snapshot()?.agents || []).filter(
       (a) =>
@@ -125,6 +133,7 @@ export default function App() {
         (!search() || `${a.name} ${a.title}`.toLowerCase().includes(search().toLowerCase())) &&
         (tab() === 'Unread' || filter() === 'Unread' ? a.unread : true),
     );
+    if (tab() === 'Needs you') a = a.filter((agent) => pendingQuestions(agent.id).length > 0);
     if (filter() === 'Working') a = a.filter((a) => a.status === 'working');
     if (sort() === 'Recent activity') a = [...a].sort((a, b) => b.updatedAt - a.updatedAt);
     if (sort() !== 'Recent activity')
@@ -644,6 +653,13 @@ export default function App() {
                 {tr('mb4e02989ab26')}
                 <span>{snapshot()?.agents.filter((a) => a.unread).length || 0}</span>
               </button>
+              <button
+                classList={{ active: tab() === 'Needs you' }}
+                onClick={() => setTab('Needs you')}
+              >
+                {tr('r16NeedsYou')}
+                <span>{pendingQuestions().length}</span>
+              </button>
               <IconButton
                 icon="sliders"
                 label={tr('md9d9d70aa387')}
@@ -802,6 +818,11 @@ export default function App() {
                               ) || tr('mf42e0f66017d')}
                         </small>
                       </span>
+                      <Show when={pendingQuestions(a.id).length}>
+                        <span class="needs-you-badge" aria-label={tr('r16NeedsYou')}>
+                          {pendingQuestions(a.id).length}
+                        </span>
+                      </Show>
                       {a.unread && <i class="unread-dot" />}
                     </button>
                     <button
@@ -894,7 +915,12 @@ export default function App() {
                   </div>
                 )}
               </For>
-              <Show when={!['Agents', 'Working', 'Unread', 'Hidden'].includes(filter())}>
+              <Show
+                when={
+                  tab() !== 'Needs you' &&
+                  !['Agents', 'Working', 'Unread', 'Hidden'].includes(filter())
+                }
+              >
                 <div class="group-label channel-group">
                   <Icon name="down" size="var(--size-12px)" />
                   {tr('m4c8906cf76f5')}
@@ -934,13 +960,13 @@ export default function App() {
                 <div class="sidebar-empty">
                   <Icon name="chat" size="var(--size-24px)" />
                   <p>
-                    {search() || tab() === 'Unread' || filter() !== 'All chats'
+                    {search() || tab() !== 'All' || filter() !== 'All chats'
                       ? tr('m884e655a3eca')
                       : tr('md449e9d89832')}
                   </p>
                   <button
                     onClick={() => {
-                      if (search() || tab() === 'Unread' || filter() !== 'All chats') {
+                      if (search() || tab() !== 'All' || filter() !== 'All chats') {
                         setSearch('');
                         setFilter('All chats');
                         setTab('All');
@@ -950,7 +976,7 @@ export default function App() {
                       }
                     }}
                   >
-                    {search() || tab() === 'Unread' || filter() !== 'All chats'
+                    {search() || tab() !== 'All' || filter() !== 'All chats'
                       ? tr('m7179ea0035fc')
                       : tr('m88dcddea044f')}
                     <Icon name="arrow" size="var(--size-13px)" />

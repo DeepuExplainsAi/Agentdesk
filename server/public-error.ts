@@ -7,3 +7,10 @@ export function publicMessage(error: unknown) {
     ? error.message
     : 'Operation failed. Check configuration and try again.';
 }
+
+/** Control flow: the persisted question pauses this turn, not a provider failure. */
+export class QuestionPendingError extends Error {
+  constructor(readonly questionId: string) {
+    super('Waiting for your answer');
+  }
+}

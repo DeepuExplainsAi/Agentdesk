@@ -2079,5 +2079,19 @@
   "r14StatusFailed": "상태를 새로 고치지 못했습니다. 다시 시도하세요.",
   "r14InstallUpdate": "설치 / 업데이트",
   "r14ThreadFailed": "대화를 새로 고치지 못했습니다. 멤버를 선택하고 다시 시도하세요.",
-  "r15UnknownOutcome": "알 수 없음"
+  "r15UnknownOutcome": "알 수 없음",
+  "r16Questions": "질문",
+  "r16NeedsYou": "확인이 필요해요",
+  "r16NeedsAgent": "{name}님이 기다리고 있어요",
+  "r16Waiting": "답변 대기 중 · {seconds}초",
+  "r16ChooseAnswer": "답변 선택",
+  "r16SomethingElse": "다른 답변",
+  "r16Skip": "건너뛰기",
+  "r16Done": "완료",
+  "r16Saving": "저장 중…",
+  "r16QuestionKeys": "빈 메시지에서 1을 누르면 키보드로 답할 수 있어요.",
+  "r16Answered": "답변: {answer}",
+  "r16Skipped": "건너뜀",
+  "r16AnswerFailed": "답변을 저장하지 못했어요. 다시 시도하세요.",
+  "r16NoQuestions": "이 대화에는 질문이 없어요."
 }

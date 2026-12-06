@@ -4181,3 +4181,10 @@ html {
 [dir='rtl'] .setting-row {
   text-align: start;
 }
+
+:root {
+  --question-1: 55vh;
+  --question-2: 1px solid var(--accent);
+  --question-3: 999px;
+  --question-4: 2px 6px;
+}

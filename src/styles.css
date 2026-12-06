@@ -5439,3 +5439,60 @@ kbd {
 details:not([open]) > :not(summary) {
   display: none;
 }
+
+/* Persisted questions reuse the chat surface without moving focus on refresh. */
+.question-list {
+  overflow: auto;
+  flex: 0 1 auto;
+  max-height: var(--question-1);
+  padding: var(--r4-20);
+}
+.question-card {
+  border: var(--question-2);
+  border-radius: var(--size-12px);
+  padding: var(--harbor-bubble-radius);
+  margin-block-end: var(--size-12px);
+  overflow-wrap: anywhere;
+}
+.question-card h3,
+.question-card p {
+  margin-block: var(--design-201);
+}
+.question-card fieldset {
+  border: var(--playground-35);
+  padding: var(--playground-35);
+  min-width: var(--playground-35);
+}
+.question-option {
+  display: flex;
+  gap: var(--playground-28);
+  align-items: flex-start;
+  margin-block: var(--playground-28);
+}
+.question-option input {
+  width: var(--design-21);
+  flex-shrink: 0;
+  margin-block-start: var(--size-5px);
+}
+.question-option span {
+  min-width: var(--playground-35);
+}
+.question-option small {
+  display: block;
+}
+.question-card input[type='text'] {
+  width: var(--size-100pct);
+  box-sizing: border-box;
+}
+.question-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-12px);
+  margin-block: var(--size-12px);
+}
+.needs-you-badge {
+  border: var(--question-2);
+  border-radius: var(--question-3);
+  padding: var(--question-4);
+  flex-shrink: 0;
+}

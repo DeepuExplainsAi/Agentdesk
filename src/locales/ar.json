@@ -2079,5 +2079,19 @@
   "r14StatusFailed": "تعذر تحديث الحالة. حاول مجددًا.",
   "r14InstallUpdate": "تثبيت / تحديث",
   "r14ThreadFailed": "تعذر تحديث المحادثة. اختر عضوًا وحاول مجددًا.",
-  "r15UnknownOutcome": "غير معروف"
+  "r15UnknownOutcome": "غير معروف",
+  "r16Questions": "الأسئلة",
+  "r16NeedsYou": "بحاجة إليك",
+  "r16NeedsAgent": "{name} بحاجة إليك",
+  "r16Waiting": "بانتظار إجابتك · {seconds} ث",
+  "r16ChooseAnswer": "اختر إجابة",
+  "r16SomethingElse": "إجابة أخرى",
+  "r16Skip": "تخطي",
+  "r16Done": "تم",
+  "r16Saving": "جارٍ الحفظ…",
+  "r16QuestionKeys": "اضغط 1 في رسالة فارغة للإجابة باستخدام لوحة المفاتيح.",
+  "r16Answered": "الإجابة: {answer}",
+  "r16Skipped": "تم التخطي",
+  "r16AnswerFailed": "تعذر حفظ الإجابة. حاول مجددًا.",
+  "r16NoQuestions": "لا توجد أسئلة في هذه المحادثة."
 }

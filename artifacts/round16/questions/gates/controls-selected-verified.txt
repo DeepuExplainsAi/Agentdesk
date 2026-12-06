@@ -1,0 +1,57 @@
+(node:83028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+questions-selected · AgentDesk home: already-selected
+questions-selected · Agents: already-selected
+questions-selected · Workflows: rendered-change
+questions-selected · Threads: rendered-change
+questions-selected · Usage: rendered-change
+questions-selected · Schedule: rendered-change
+questions-selected · Library: rendered-change
+questions-selected · Providers: rendered-change
+questions-selected · More pages: rendered-change
+questions-selected · Marketplace: rendered-change
+questions-selected · Help and shortcuts: rendered-change
+questions-selected · Settings: rendered-change
+questions-selected · Workspace settings: rendered-change
+questions-selected · Sidebar filters: rendered-change
+questions-selected · New chat: rendered-change
+questions-selected · Search chats: rendered-change
+questions-selected · All 6: already-selected
+questions-selected · Unread 0: rendered-change
+questions-selected · Needs you6: rendered-change
+questions-selected · Edit sidebar tabs: rendered-change
+questions-selected · Open Nova: rendered-change
+questions-selected · Open Atlas: rendered-change
+questions-selected · Open Pixel: rendered-change
+questions-selected · Open Scout: rendered-change
+questions-selected · Open A very long teammate name that must never collide with adjac: rendered-change
+questions-selected · Open Question audit teammate: rendered-change
+questions-selected · the-idea-room3: rendered-change
+questions-selected · Toggle sidebar: rendered-change
+questions-selected · Question audit teammateYour AI teammate: rendered-change
+questions-selected · Workspace tools: rendered-change
+questions-selected · Choose model: rendered-change
+questions-selected · Pinned messages: rendered-change
+questions-selected · Search messages: rendered-change
+questions-selected · Open side panel: rendered-change
+questions-selected · Questions (1): rendered-change
+questions-selected · Main chat: rendered-change
+questions-selected · New thread: rendered-change
+questions-selected · A. Plan my next taskTurn a goal into practical next steps.: already-selected
+questions-selected · B. Research a topicCompare information and identify useful source: rendered-change
+questions-selected · C. Review my workBring a draft or an idea for feedback.: rendered-change
+questions-selected · Something else: rendered-change
+questions-selected · Skip: rendered-change
+questions-selected · Done: rendered-change
+questions-selected · Message Question audit teammate: rendered-change
+questions-selected · Add to prompt: rendered-change
+questions-selected · Create prompt with voice (browser-based): notice
+questions-selected · Voice conversation: rendered-change
+questions-selected · Switch to Nova: rendered-change
+questions-selected · Switch to Atlas: rendered-change
+questions-selected · Switch to Pixel: rendered-change
+questions-selected · Switch to Scout: rendered-change
+questions-selected · Switch to A very long teammate name that must never collide with : rendered-change
+questions-selected · Switch to Question audit teammate: rendered-change
+questions-selected · Add agent: rendered-change
+54 distinct enabled controls; 0 failures

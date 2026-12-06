@@ -1,3 +1,5 @@
+import { questionOptions } from '../shared/question-contracts';
+import { QuestionPendingError } from './public-error';
 import { beginWorkStep } from './work-steps';
 import { z } from 'zod';
 import type { Core } from './core';
@@ -6,6 +8,13 @@ import { PublicError } from './public-error';
 import { agentAccessLevel, currentActor } from './request-context';
 const id = z.string().regex(/^[a-zA-Z0-9-]{1,120}$/);
 const tools = {
+  ask_user: {
+    description:
+      'Ask the user a question with three or four options and hints. This pauses the turn until the user answers or skips. Do not call another tool in the same batch.',
+    schema: z
+      .object({ text: z.string().trim().min(1).max(4000), options: questionOptions })
+      .strict(),
+  },
   teammates: {
     description:
       'List permitted teammates before refusing out-of-profile work. Delegate suitable work rather than guessing another agent identity.',
@@ -129,6 +138,18 @@ async function executeTool(
   };
   core.trace('agent.tool-start', name);
   let result: unknown;
+  if (name === 'ask_user') {
+    const question = core.askQuestion(
+      {
+        ...input,
+        agentId: agent.id,
+        conversationId: delivery.conversationId,
+        deliveryId: delivery.id,
+      },
+      delivery.id + '-' + callId,
+    );
+    throw new QuestionPendingError(question.id);
+  }
   if (name === 'teammates')
     result = core
       .snapshot()
@@ -252,7 +273,7 @@ export async function executeAgentTool(
     record('done');
     return result;
   } catch (error) {
-    record('error');
+    record(error instanceof QuestionPendingError ? 'done' : 'error');
     throw error;
   }
 }

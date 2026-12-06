@@ -2079,5 +2079,19 @@
   "r14StatusFailed": "状態を更新できませんでした。もう一度お試しください。",
   "r14InstallUpdate": "インストール / 更新",
   "r14ThreadFailed": "スレッドを更新できませんでした。メンバーを選んで再試行してください。",
-  "r15UnknownOutcome": "不明"
+  "r15UnknownOutcome": "不明",
+  "r16Questions": "質問",
+  "r16NeedsYou": "あなたの確認待ち",
+  "r16NeedsAgent": "{name} があなたを待っています",
+  "r16Waiting": "回答待ち · {seconds} 秒",
+  "r16ChooseAnswer": "回答を選択",
+  "r16SomethingElse": "その他の回答",
+  "r16Skip": "スキップ",
+  "r16Done": "完了",
+  "r16Saving": "保存中…",
+  "r16QuestionKeys": "空のメッセージ欄で 1 を押すとキーボードで回答できます。",
+  "r16Answered": "回答: {answer}",
+  "r16Skipped": "スキップ済み",
+  "r16AnswerFailed": "回答を保存できませんでした。もう一度お試しください。",
+  "r16NoQuestions": "この会話には質問がありません。"
 }

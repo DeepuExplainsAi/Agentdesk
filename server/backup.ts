@@ -129,6 +129,8 @@ export function restoreWorkspace(core: Core, raw: unknown) {
     throw new PublicError('Backup checksum mismatch or size limit exceeded');
   if (bundle.version === 2)
     for (const key of Object.keys(depthBackupSchemas)) bundle.data[key] ??= [];
+  // Additive v3 migration: older authenticated backups predate structured questions.
+  bundle.data.questions ??= [];
   const expected = new Set<string>([...collections, 'messages', 'deliveries', 'settings']);
   if (
     Object.keys(bundle.data).some((k) => !expected.has(k)) ||
@@ -303,6 +305,29 @@ export function restoreWorkspace(core: Core, raw: unknown) {
         throw new PublicError('Backup references missing agent');
       if (row.agentIds?.some((id: string) => !agents.has(id)))
         throw new PublicError('Backup references missing agent');
+    }
+  }
+  for (const question of clean.questions) {
+    const thread = clean.threads.find(
+      (row: { id: string; agentId: string }) => row.id === question.conversationId,
+    );
+    const channel = clean.channels.find(
+      (row: { id: string; agentIds: string[] }) => row.id === question.conversationId,
+    );
+    if (
+      question.conversationId !== question.agentId &&
+      thread?.agentId !== question.agentId &&
+      !channel?.agentIds.includes(question.agentId)
+    )
+      throw new PublicError('Backup question conversation reference invalid');
+    for (const deliveryId of [question.deliveryId, question.answerDeliveryId].filter(Boolean)) {
+      const delivery = clean.deliveries.find((row: { id: string }) => row.id === deliveryId);
+      if (
+        !delivery ||
+        delivery.agentId !== question.agentId ||
+        delivery.conversationId !== question.conversationId
+      )
+        throw new PublicError('Backup question delivery reference invalid');
     }
   }
   for (const rows of [clean.messages, clean.deliveries]) {

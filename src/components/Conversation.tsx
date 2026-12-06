@@ -1,3 +1,4 @@
+import Questions, { canAnswerQuestions } from './Questions';
 import { hiddenQuietMessage } from '../../shared/quiet-run';
 import { label as displayLabel } from '../i18n';
 import { t as tr, threadLabel } from '../i18n';
@@ -42,6 +43,14 @@ export default function Conversation(props: {
       return next;
     });
   };
+  const [questionsOpen, setQuestionsOpen] = createSignal(false);
+  const questions = () =>
+    (snapshot()?.questions || []).filter(
+      (question) => question.agentId === props.agent.id && question.conversationId === cid(),
+    );
+  const pendingQuestions = () => questions().filter((question) => question.status === 'pending');
+  const questionScope = createMemo(() => props.agent.id + ':' + (props.conversationId || ''));
+  createEffect(on(questionScope, () => setQuestionsOpen(false)));
   const [voiceOpen, setVoiceOpen] = createSignal(false);
   const [depthOpen, setDepthOpen] = createSignal(false);
   let stopDictation: (() => void) | undefined;
@@ -489,6 +498,11 @@ export default function Conversation(props: {
         </div>
       </Show>
       <div class="thread-strip">
+        <Show when={questions().length}>
+          <button aria-pressed={questionsOpen()} onClick={() => setQuestionsOpen(!questionsOpen())}>
+            {tr('r16Questions')} ({pendingQuestions().length})
+          </button>
+        </Show>
         <button
           classList={{ active: !props.conversationId || props.conversationId === props.agent.id }}
           onClick={() => props.onAgent(props.agent.id)}
@@ -516,6 +530,12 @@ export default function Conversation(props: {
           }}
         />
       </div>
+      <Show when={questionsOpen() || pendingQuestions().length}>
+        <Questions
+          agentName={props.agent.name}
+          questions={questionsOpen() ? questions() : pendingQuestions()}
+        />
+      </Show>
       <Show when={searching()}>
         <label class="message-search">
           <Icon name="search" size="var(--size-15px)" />
@@ -1136,6 +1156,28 @@ export default function Conversation(props: {
               setMention(e.currentTarget.value.endsWith('@'));
             }}
             onKeyDown={(e) => {
+              const first = pendingQuestions()[0];
+              if (
+                !e.isComposing &&
+                !e.ctrlKey &&
+                !e.metaKey &&
+                !e.altKey &&
+                !draft() &&
+                first &&
+                /^[1-4]$/.test(e.key) &&
+                Number(e.key) <= first.options.length &&
+                canAnswerQuestions(props.agent.id)
+              ) {
+                e.preventDefault();
+                queueMicrotask(() => {
+                  const radio = document.querySelector<HTMLInputElement>(
+                    `[data-question-id="${first.id}"] input[type="radio"][value="${Number(e.key) - 1}"]`,
+                  );
+                  radio?.click();
+                  radio?.focus();
+                });
+                return;
+              }
               if (
                 e.key === 'Enter' &&
                 !e.shiftKey &&

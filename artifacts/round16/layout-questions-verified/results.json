@@ -1,0 +1,108 @@
+{
+  "generatedAt": "2026-12-06T20:10:36.927Z",
+  "mode": "targeted",
+  "screens": 12,
+  "expectedScreens": 12,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 189,
+  "records": [
+    {
+      "screen": "populated-team",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-team.png",
+      "controls": 27
+    },
+    {
+      "screen": "depth-chat",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-depth-chat.png",
+      "controls": 56
+    },
+    {
+      "screen": "questions-answered",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1440x900-questions-answered.png",
+      "controls": 58
+    },
+    {
+      "screen": "questions-pending",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-questions-pending.png",
+      "controls": 52
+    },
+    {
+      "screen": "populated-team",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-team.png",
+      "controls": 27
+    },
+    {
+      "screen": "depth-chat",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-depth-chat.png",
+      "controls": 56
+    },
+    {
+      "screen": "questions-pending",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-questions-pending.png",
+      "controls": 52
+    },
+    {
+      "screen": "questions-answered",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-questions-answered.png",
+      "controls": 52
+    },
+    {
+      "screen": "populated-team",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-team.png",
+      "controls": 21
+    },
+    {
+      "screen": "depth-chat",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-depth-chat.png",
+      "controls": 36
+    },
+    {
+      "screen": "questions-pending",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-questions-pending.png",
+      "controls": 31
+    },
+    {
+      "screen": "questions-answered",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-questions-answered.png",
+      "controls": 31
+    }
+  ]
+}

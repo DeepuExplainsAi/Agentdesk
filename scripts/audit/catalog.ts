@@ -1265,3 +1265,32 @@ for (const expanded of [false, true])
     'populated',
     true,
   );
+
+for (const variant of ['pending', 'selected', 'answered'] as const)
+  add(
+    'questions-' + variant,
+    async (c) => {
+      const answered = variant === 'answered';
+      const rows = await c.api('workspace.snapshot');
+      const agent =
+        rows.agents.find((row: { name: string }) => row.name === 'Question audit teammate') ||
+        (await c.api('agent.create', { name: 'Question audit teammate' }));
+      const state = await c.api('workspace.snapshot');
+      const question = state.questions.find((row: { agentId: string }) => row.agentId === agent.id);
+      if (answered && question.status === 'pending')
+        await c.api('question.answer', { id: question.id, option: 0 });
+      // Seeded API mutations can occur before the page's first event subscription.
+      await c.page.reload();
+      await chat(c);
+      await sidebar(c.page);
+      await c.page
+        .getByRole('button', { name: 'Open Question audit teammate', exact: true })
+        .click();
+      if (answered) await c.page.getByRole('button', { name: /^Questions \(0\)$/ }).click();
+      await c.page.locator('.question-card').waitFor();
+      if (variant === 'selected')
+        await c.page.locator('.question-card input[type=radio]').first().check();
+    },
+    'populated',
+    true,
+  );

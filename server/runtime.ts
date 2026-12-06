@@ -1,3 +1,4 @@
+import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
 import { assertSpawnAllowed } from './safe-mode';
 import { memoryContext, consumeSteering } from './model-context';
@@ -213,6 +214,31 @@ export class Runtime {
       }
     } catch (e: any) {
       flush();
+      if (e instanceof QuestionPendingError && !signal.aborted) {
+        message.status = 'complete';
+        const question = c.store.get<import('../shared/types').AgentQuestion>(
+          'questions',
+          e.questionId,
+        );
+        // The continuation is a new provider turn: retain the question in ordinary
+        // transcript context instead of relying on an in-memory tool-call stack.
+        const prompt = question
+          ? [
+              question.text,
+              ...question.options.map(
+                (option, index) =>
+                  `${String.fromCharCode(65 + index)}. ${option.label} — ${option.hint}`,
+              ),
+            ].join('\n')
+          : 'Waiting for your answer';
+        message.text += (message.text ? '\n\n' : '') + prompt;
+        c.store.transaction(() => {
+          c.message(message);
+          c.delivery({ ...c.getDelivery(d.id), status: 'held' });
+        });
+        c.changed();
+        return;
+      }
       const stopped = signal.aborted;
       message.status = stopped ? 'stopped' : 'error';
       if (!stopped) message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);

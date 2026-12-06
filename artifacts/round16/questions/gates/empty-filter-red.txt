@@ -1,0 +1,47 @@
+[WebServer] (node:45184) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1440 (22.7s)
+
+
+  1) tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1440
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('aside.sidebar').getByRole('button', { name: 'Clear filters', exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('aside.sidebar').getByRole('button', { name: 'Clear filters', exact: true }) with timeout 10000ms
+      - waiting for locator('aside.sidebar').getByRole('button', { name: 'Clear filters', exact: true })
+
+
+      117 |       await expect(
+      118 |         sidebar.getByRole('button', { name: 'Clear filters', exact: true }),
+    > 119 |       ).toBeVisible();
+          |         ^
+      120 |       await sidebar.getByRole('button', { name: 'Clear filters', exact: true }).click();
+      121 |       await expect(
+      122 |         sidebar.getByRole('button', { name: 'Open Question teammate', exact: true }),
+        at /home/user/Agentdesk/tests/e2e/questions.spec.ts:119:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/empty-filter-red/questions-persisted-questi-4a53c-tom-answer-and-skip-at-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/empty-filter-red/questions-persisted-questi-4a53c-tom-answer-and-skip-at-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/empty-filter-red/questions-persisted-questi-4a53c-tom-answer-and-skip-at-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/empty-filter-red/questions-persisted-questi-4a53c-tom-answer-and-skip-at-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1440

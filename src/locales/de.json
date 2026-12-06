@@ -2079,5 +2079,19 @@
   "r14StatusFailed": "Status konnte nicht aktualisiert werden. Bitte erneut versuchen.",
   "r14InstallUpdate": "Installieren / aktualisieren",
   "r14ThreadFailed": "Unterhaltung konnte nicht aktualisiert werden. Mitglied wählen und erneut versuchen.",
-  "r15UnknownOutcome": "unbekannt"
+  "r15UnknownOutcome": "unbekannt",
+  "r16Questions": "Fragen",
+  "r16NeedsYou": "Braucht dich",
+  "r16NeedsAgent": "{name} braucht dich",
+  "r16Waiting": "Wartet auf deine Antwort · {seconds} s",
+  "r16ChooseAnswer": "Antwort auswählen",
+  "r16SomethingElse": "Etwas anderes",
+  "r16Skip": "Überspringen",
+  "r16Done": "Fertig",
+  "r16Saving": "Wird gespeichert…",
+  "r16QuestionKeys": "Drücke 1 im leeren Nachrichtenfeld, um mit der Tastatur zu antworten.",
+  "r16Answered": "Antwort: {answer}",
+  "r16Skipped": "Übersprungen",
+  "r16AnswerFailed": "Die Antwort konnte nicht gespeichert werden. Bitte erneut versuchen.",
+  "r16NoQuestions": "Keine Fragen in diesem Gespräch."
 }

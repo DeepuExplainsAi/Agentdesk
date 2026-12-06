@@ -1,5 +1,6 @@
 import { limitFromHeaders } from '../shared/provider-limits';
 import { agentToolDefinitions, executeAgentTool } from './agent-tools';
+import { QuestionPendingError } from './public-error';
 import { publicMessage } from './public-error';
 import { compactHistory, reservePeerContext } from './compaction';
 import { memoryContext, modelContent } from './model-context';
@@ -501,6 +502,7 @@ export async function openAIStream(
           call.id,
         );
       } catch (error) {
+        if (error instanceof QuestionPendingError) throw error;
         result = { error: publicMessage(error) };
       }
       messages.push({

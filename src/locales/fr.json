@@ -2079,5 +2079,19 @@
   "r14StatusFailed": "Impossible d’actualiser l’état. Réessayez.",
   "r14InstallUpdate": "Installer / mettre à jour",
   "r14ThreadFailed": "Impossible d’actualiser la discussion. Choisissez un membre et réessayez.",
-  "r15UnknownOutcome": "inconnu"
+  "r15UnknownOutcome": "inconnu",
+  "r16Questions": "Questions",
+  "r16NeedsYou": "Votre aide",
+  "r16NeedsAgent": "{name} a besoin de vous",
+  "r16Waiting": "En attente de votre réponse · {seconds} s",
+  "r16ChooseAnswer": "Choisissez une réponse",
+  "r16SomethingElse": "Autre réponse",
+  "r16Skip": "Ignorer",
+  "r16Done": "Terminer",
+  "r16Saving": "Enregistrement…",
+  "r16QuestionKeys": "Appuyez sur 1 dans un message vide pour répondre au clavier.",
+  "r16Answered": "Réponse : {answer}",
+  "r16Skipped": "Ignorée",
+  "r16AnswerFailed": "Impossible d’enregistrer la réponse. Réessayez.",
+  "r16NoQuestions": "Aucune question dans cette conversation."
 }

@@ -2079,5 +2079,19 @@
   "r14StatusFailed": "无法刷新状态，请重试。",
   "r14InstallUpdate": "安装 / 更新",
   "r14ThreadFailed": "无法刷新会话，请选择成员后重试。",
-  "r15UnknownOutcome": "未知"
+  "r15UnknownOutcome": "未知",
+  "r16Questions": "问题",
+  "r16NeedsYou": "需要你",
+  "r16NeedsAgent": "{name} 需要你",
+  "r16Waiting": "等待你的回答 · {seconds} 秒",
+  "r16ChooseAnswer": "选择回答",
+  "r16SomethingElse": "其他回答",
+  "r16Skip": "跳过",
+  "r16Done": "完成",
+  "r16Saving": "正在保存…",
+  "r16QuestionKeys": "在空白消息框中按 1，即可使用键盘回答。",
+  "r16Answered": "回答：{answer}",
+  "r16Skipped": "已跳过",
+  "r16AnswerFailed": "无法保存回答，请重试。",
+  "r16NoQuestions": "此对话中没有问题。"
 }
