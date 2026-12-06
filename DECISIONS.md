@@ -1,3 +1,11 @@
+# Standing user-like verification requirement — December 2026
+
+- The user explicitly requires opening and interacting with the actual UI whenever building or changing anything. Compilation and a green unit-test count do not substitute for checking whether a user can complete a task.
+- Record this requirement in AGENTS.md. For this follow-up run the entire registered click crawl and three-width layout matrix, supplement with UI-first onboarding/chat/customer create-edit-search-filter-export-delete-import/reload journeys, and inspect screenshots. Do not silently reuse the previous targeted subset as full coverage.
+- Use separate evidence paths under artifacts/user-walkthrough, preserving earlier receipts. Disclose the crawl's identical-control de-duplication and the difference between observable effects and semantic success.
+- Work only in disposable fixture workspaces, with no real account/provider calls. Disabled payments and other unsupported service boundaries are not successful external-service acceptance.
+- Continue on the active branch and draft PR3; no merge. Fix discovered defects and rerun affected interactions before claiming acceptance.
+
 # Round 13 — ordered addendum decisions
 
 - Keep current branch and PR2; no merge or new branch/PR. The latest addendum controls conflicts.
@@ -136,3 +144,49 @@ Candidate3f4ffeb Windows communication fixture timed out at its unchanged5second
 - One outer scenario budget permits at most three attempts, with15/30second delays and free-model rotation only after transient errors before any output or tool event. A partial reply or tool action blocks replay. Turn observations and per-scenario attempts include model digests and step failure reasons; no nested retry multiplier.
 - Stream/queue and stream/stop observations run from the actual first delta rather than a polling race. A too-fast live completion reports its reason honestly; deterministic fake-provider runtime stream/stop/reopen coverage is offline evidence, never a substitute for the owner single all-seven run.
 - Publication review reports other tracked candidates without deleting them or rewriting history. Before/after captures are fixture evidence; private exact-value audit includes current-round temporary logs, not unknown credentials, OCR or remote logs.
+
+## Round 14 — depth implementation and verification follow-up
+
+- Use the fixed current session branch based on the merged main checkout. The requested branch name cannot replace the session branch. Open one new draft PR; no merge and no change to the earlier merged PR.
+- No external provider/account calls or copied third-party product code/artwork. Initial offline installation was blocked by an empty cache. The subsequent explicit request for complete testing authorized the normal locked dependency install: npm ci --ignore-scripts --no-audit --no-fund succeeded. This supersedes the initial dependency blocker; retain failed-attempt provenance and report fresh actual gates.
+- Add a dependency-free37-test contract suite using the available runtime, including actual local database reopen and fake executable probes. Built-in TypeScript parsing is syntax-only, explicitly not a type checker or JSX validator. Application/browser fixtures were subsequently executed during the testing follow-up; the fresh receipt supersedes the initial unexecuted state.
+- Channel requests are serialized by channel and persisted atomically with per-member roots/lead assignments. Explicit fan-out supports all channel members (up to the existing20-member bound), rather than the old arbitrary four-member cap; the outstanding-assignment cap remains20. Update the prior assertion to require all five named fixture members and exercise queue-cap refusal, not silently weaken it. Greetings and unclear short messages go to the lead; named available members cannot be dropped by a generic route. Packets freeze at actual delivery, with a persisted cursor and no current-request peer replies.
+- Browser consent rejection uses only visible enabled allowlisted reject buttons inside a consent context, never accept or ambiguous continue controls; human focus/action disables automatic rejection until explicit return. Challenges are reported, never solved. Popups are managed with opener IDs, private takeover by default, scrubbed metadata and no profile saving from tainted contexts; stale private tabs are removed on restart.
+- Trace records store bounded argument structure, not argument values or tool results, including failure outcome and elapsed time. Invalid inputs do not persist arbitrary unknown keys. CLI summaries provide shape only; trusted host executables are not an OS sandbox or a guarantee about their undisclosed internal actions.
+- Quiet candidates are excluded from sidebar preview while pending; fully quiet answers are collapsed, with no new unread mutation and downstream notification suppression finalized before push/messaging. Failures and changed answers remain visible. Preserve prior unread state rather than erase unrelated unread work.
+- Managed releases verify pinned files before probing/activation and at each start, consult a local blocklist, hold new turns while activating, and restore a verified previous release on candidate failure. The release registry remains empty: do not fabricate a downloadable release or enable unsupported installation.
+- Account renewal has three attempted-renewal outcomes: renewed, sign-in needed, unchanged on network error. A not-due account performs no renewal and has no renewal outcome. Network errors leave encrypted state unchanged; sign-out removes local tokens even if best-effort revocation fails. Per-member account targeting is revalidated at approval execution.
+- Human presence is session-heartbeat based with expiry, not inferred from roster membership. Direct thread queries/read state/typing are participant-scoped; typing expires and read cursors are monotonic. The UI is exercised by a dedicated authenticated three-member fixture; current outcome is in the receipt.
+- Twelve locale selectors and Arabic direction/persistence are implemented. Eight new catalogs deliberately disclose English prose fallback; full translation and RTL acceptance remain gaps, not a PASS. Generated UI labels only; no translation of user text or protocol fields.
+- Rail rings are shown only for finite reported limits, including a genuine zero remaining value. No default infinity/fake percentage. No current private value exists in this checkout, so the exact-value audit cannot clear it; do not invent one for a green receipt.
+
+### Verification follow-up decisions
+
+- Fix actual JSX and generated-theme drift before reporting build/format success. Extract the trace duration into all locale catalogs instead of relaxing the static-JSX localization guard.
+- Browser surface captures reset their own fixture browser tabs between viewport visits; do not force-click busy controls. Baseline source comes from git archive639f9b9 in an ignored isolated directory, with its own build and only the current capture harness/catalog copied afterward. No branch switches.
+- Keep the command fixture compliant with toolsAllowed=false; preserve a deliberately noncompliant fixture mode and assert the real tool-less boundary rejects it. Do not remove the application no-tools guard to make older review/helper tests pass.
+- Parallel Playwright runs must use separate output directories: an initial collision deleted another run's trace scratch files. Preserve that failed attempt and rerun affected checks. Reload tests explicitly navigate back to Team; page selection is not a persisted-navigation contract.
+- A complete global control crawl and full layout-smoke matrix are not substituted by targeted counts. The initial global crawl was stopped, not passed. Scope every reported test count and retain external/native/private/translation boundaries.
+
+- Manual screenshot inspection found trace disclosures collapsing during ordinary snapshot replacement. Preserve per-conversation disclosure state keyed by message/run IDs, not object identity. The regression must assert visible steps after a real snapshot update and after axe, not only hidden DOM counts. Rebuild before final browser runs, never concurrently with them.
+
+- Full browser regression exposed an older mail reader race: an asynchronous mark-read completion overwrote a freshly typed tag draft. Initialize tags synchronously on selection, then guard the returned selection by generation. Keep a delayed-read-response browser regression and verify durable tag persistence before synchronizing the mailbox.
+
+## Review remediation and bounded delegation audit
+
+- Follow the review/OCR plan read from fetched main; keep the existing draft PR 3 and current session branch. Finish review remediation and local gates before delegation, then review only the shared-contract module as Batch 1 and stop for owner approval. No fixes to audit-only findings without approval.
+- Channel packets use actual observed message IDs, not a request watermark, so late and budget-omitted replies remain eligible. Legacy cursor records may replay historical peer context once during migration instead of silently dropping it. A single oversized reply contributes a bounded excerpt; wholly omitted replies are never consumed.
+- Channel deletion is cancellation: retire owned roots and replay only surviving fanout IDs, never recreate cancelled work. Explicit recipients/replies outrank resume keywords. Queued sends recheck current membership/grants at dispatch and after asynchronous routing.
+- Native host runners remain owner-trusted programs required to honor toolsAllowed=false. Tool-less calls refuse command adapters lacking reviewed pre-execution prevention; ACP cancels permission requests. Runner invocation IDs disambiguate overlap; successful unreported tool outcomes are unknown, not inferred failures.
+- Read-only means no presence or read-receipt writes. Status polling uses narrow nonpersistent reads, error feedback and cached safe resource values. Direct-message retries retain client identity and draft ownership. Consent actions require chat/manage permission even inside inspection; view-only snapshots are passive.
+- Current-view CSV explicitly labels JSON tag cells as tags_json. Legacy tags keep literal semicolon decoding. Spreadsheet-protective apostrophes and the 1 MB import limit are documented limitations rather than lossless round-trip claims.
+- Historical browser evidence is preserved. Fresh rerun captures live under artifacts/review-hardening, with explicit fixture/local scope and no external account or native-GUI acceptance claim.
+
+## Autonomous delegated review completion
+
+- The latest owner request supersedes the historical Batch 1 approval stop. Continue Batches 2–5 sequentially and fix all High/Critical findings without checkpoints; stay on the same branch and draft PR3, without merging.
+- Fix Windows child completion by waiting for drained stdio (`close`) and awaited child writes. Do not alter the original runtime integration test or its timeout. Keep a deterministic regression and mutation-failure receipt.
+- Revalidate persisted user/session/grants at queued channel execution and routing rechecks, not just captured request identities. Preserve fixture-based admin revocation regressions.
+- Keep narrow runner polling scoped to the runner manager. Agent workspace tools require the full owner-authorized depth response to restore policies/helpers/reviews/tasks; test visible policy save/reload and review records.
+- Explicitly expand delegated review beyond default test/document exclusions. Distinguish binary evidence integrity checks from representative visual inspection, and preserve earlier incomplete/failed receipts.
+- Final delivery requires fresh local gates, rendered regressions and every hosted check green on the exact final pushed head. Unsigned packaging is not native-GUI, signed-release or external-service acceptance.

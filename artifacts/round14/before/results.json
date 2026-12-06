@@ -1,0 +1,8 @@
+{
+  "stage": "before",
+  "captures": 21,
+  "results": [],
+  "errors": [],
+  "sourceCommit": "639f9b95e2640f9d44a2bf2860dfdb790793e5ed",
+  "method": "git archive into ignored isolated directory; baseline npm run build; current capture harness/catalog copied only after baseline build"
+}

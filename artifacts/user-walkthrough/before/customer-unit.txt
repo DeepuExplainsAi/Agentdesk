@@ -1,0 +1,30 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:242404) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/customer-csv-roundtrip.test.ts (1 test | 1 failed) 41ms
+   × reimports the default visible customer CSV without losing notes or delimiter-containing tags 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/customer-csv-roundtrip.test.ts > reimports the default visible customer CSV without losing notes or delimiter-containing tags
+Error: CSV header must be name,email,notes,tags
+ ❯ server/customers.ts:71:13
+     69|     const rows = parseCsv(csv);
+     70|     if (rows.shift()?.join(',') !== 'name,email,notes,tags')
+     71|       throw new PublicError('CSV header must be name,email,notes,tags'…
+       |             ^
+     72|     const records = rows.map((row) => {
+     73|       if (row.length !== 4) throw new PublicError('CSV must have four …
+ ❯ Core.dispatch server/core.ts:364:25
+ ❯ Core.execute server/core.ts:343:63
+ ❯ tests/customer-csv-roundtrip.test.ts:24:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  09:06:53
+   Duration  463ms (import 52%, transform 32%, tests 15%, worker 1%)

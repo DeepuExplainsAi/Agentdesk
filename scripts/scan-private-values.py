@@ -107,7 +107,7 @@ def run():
             child.kill()
             child.wait()
     # The command logs generated in this session live outside the repository.
-    for path in Path('/tmp').glob('r1[23]-*.log'):
+    for path in Path('/tmp').glob('r1[234]-*.log'):
         if path.is_symlink() or not path.is_file():
             continue
         try:

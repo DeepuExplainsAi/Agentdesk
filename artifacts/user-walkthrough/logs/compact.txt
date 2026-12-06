@@ -1,0 +1,12 @@
+[WebServer] (node:523746) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:523733) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:523754) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/audit-inventory.spec.ts:65:1 › compact sidebar search explicitly expands and focuses the real chat search control (3.8s)
+
+  1 passed (5.7s)

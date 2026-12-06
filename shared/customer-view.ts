@@ -37,7 +37,13 @@ export function customerViewCsv(rows: CustomerRow[], columns: CustomerColumn[]) 
   const encode = (value: string) =>
     '"' + (/^[=+@\-\t\r]/.test(value) ? "'" + value : value).replaceAll('"', '""') + '"';
   return [
-    columns.join(','),
-    ...rows.map((row) => columns.map((column) => encode(customerValue(row, column))).join(',')),
+    columns.map((column) => (column === 'tags' ? 'tags_json' : column)).join(','),
+    ...rows.map((row) =>
+      columns
+        .map((column) =>
+          encode(column === 'tags' ? JSON.stringify(row.tags) : customerValue(row, column)),
+        )
+        .join(','),
+    ),
   ].join('\r\n');
 }

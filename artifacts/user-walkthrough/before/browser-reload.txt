@@ -1,0 +1,43 @@
+[WebServer] (node:354110) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/browser-reload.spec.ts:6:1 › Reload page really navigates the hosted browser, not just recaptures its screenshot (9.3s)
+
+
+  1) tests/e2e/browser-reload.spec.ts:6:1 › Reload page really navigates the hosted browser, not just recaptures its screenshot
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 1
+    Received:   1
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      26 |     const original = await screenshot.getAttribute('src');
+      27 |     await page.getByRole('button', { name: 'Reload page', exact: true }).click();
+    > 28 |     await expect.poll(() => login.pageLoads, { timeout: 5000 }).toBeGreaterThan(before);
+         |                                                                 ^
+      29 |     await expect(screenshot).not.toHaveAttribute('src', original!);
+      30 |     await expect(page.getByRole('button', { name: 'Reload page', exact: true })).toBeEnabled();
+      31 |   } finally {
+        at /home/user/Agentdesk/tests/e2e/browser-reload.spec.ts:28:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/user-walkthrough/reload-before/browser-reload-Reload-page-3da40-t-recaptures-its-screenshot/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/user-walkthrough/reload-before/browser-reload-Reload-page-3da40-t-recaptures-its-screenshot/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/user-walkthrough/reload-before/browser-reload-Reload-page-3da40-t-recaptures-its-screenshot/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/user-walkthrough/reload-before/browser-reload-Reload-page-3da40-t-recaptures-its-screenshot/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/browser-reload.spec.ts:6:1 › Reload page really navigates the hosted browser, not just recaptures its screenshot

@@ -84,6 +84,7 @@ export class PushService {
     }
   }
   async completed(event: any) {
+    if (event.suppressNotification || event.quietPending || event.quiet) return;
     for (const d of this.core.store.all<any>('pushDevices'))
       await this.notify(d, event).catch(() => {});
   }

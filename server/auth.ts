@@ -79,7 +79,26 @@ export class Auth {
   constructor(
     readonly core: Core,
     readonly localToken: string,
-  ) {}
+  ) {
+    core.authorizeQueued = (actor, command, input) => {
+      if (actor.local) return this.authorize(actor, command, input);
+      // A queued request's AsyncLocalStorage identity is only an admission-time snapshot.
+      const user = this.user(actor.id);
+      const row = actor.sessionId
+        ? this.store.db.prepare('SELECT data FROM auth_sessions WHERE id=?').get(actor.sessionId)
+        : undefined;
+      const session: Session | undefined = row ? JSON.parse(row.data as string) : undefined;
+      if (
+        !user ||
+        user.disabled ||
+        !session ||
+        session.userId !== user.id ||
+        session.expiresAt <= Date.now()
+      )
+        throw new AccessError('Session or access revoked');
+      this.authorize({ ...actor, ...publicUser(user) }, command, input);
+    };
+  }
   get store() {
     return this.core.store;
   }
@@ -478,6 +497,16 @@ export class Auth {
     return s;
   }
   authorize(actor: Identity, command: string, input: any) {
+    if (
+      ['team.state', 'team.heartbeat', 'team.send', 'team.typing', 'team.read'].includes(command)
+    ) {
+      if (
+        actor.role === 'read-only' &&
+        ['team.send', 'team.typing', 'team.read', 'team.heartbeat'].includes(command)
+      )
+        throw new AccessError('Read-only account');
+      return;
+    }
     if (actor.role !== 'owner') {
       const ids = new Set<string>([input.agentId, input.fromId, input.toId].filter(Boolean));
       for (const id of input.agentIds || []) ids.add(id);

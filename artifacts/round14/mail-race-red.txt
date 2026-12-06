@@ -1,0 +1,49 @@
+[WebServer] (node:81367) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/round11-sweep.spec.ts:144:1 › local mail rules and tags persist across actual mailbox sync, filter the page and remain usable at all three widths (15.1s)
+
+
+  1) tests/e2e/round11-sweep.spec.ts:144:1 › local mail rules and tags persist across actual mailbox sync, filter the page and remain usable at all three widths
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByLabel('Manual tags, comma separated', { exact: true })
+    Expected: "Keep"
+    Received: "Review-1440"
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveValue" getByLabel('Manual tags, comma separated', { exact: true }) with timeout 10000ms
+      - waiting for getByLabel('Manual tags, comma separated', { exact: true })
+        24 × locator resolved to <input id="cl-9-input" aria-labelledby="cl-9-label"/>
+           - unexpected value "Review-1440"
+
+
+      207 |         page.getByRole('button', { name: 'Mark unread locally', exact: true }),
+      208 |       ).toBeVisible();
+    > 209 |       await expect(page.getByLabel('Manual tags, comma separated', { exact: true })).toHaveValue(
+          |                                                                                      ^
+      210 |         'Keep',
+      211 |       );
+      212 |       await page.getByRole('button', { name: 'Save manual tags', exact: true }).click();
+        at /home/user/Agentdesk/tests/e2e/round11-sweep.spec.ts:209:86
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/mail-race-red/round11-sweep-local-mail-r-dc049--usable-at-all-three-widths/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/mail-race-red/round11-sweep-local-mail-r-dc049--usable-at-all-three-widths/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/mail-race-red/round11-sweep-local-mail-r-dc049--usable-at-all-three-widths/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/mail-race-red/round11-sweep-local-mail-r-dc049--usable-at-all-three-widths/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/round11-sweep.spec.ts:144:1 › local mail rules and tags persist across actual mailbox sync, filter the page and remain usable at all three widths

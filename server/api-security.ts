@@ -95,6 +95,9 @@ export function apiBoundary(token: string): RequestHandler {
   };
 }
 const reads = new Set([
+  'team.state',
+  'depth.list',
+  'runner.status',
   'workspace.snapshot',
   'workspace.export',
   'workspace.backup',

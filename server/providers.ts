@@ -1,3 +1,4 @@
+import { limitFromHeaders } from '../shared/provider-limits';
 import { agentToolDefinitions, executeAgentTool } from './agent-tools';
 import { publicMessage } from './public-error';
 import { compactHistory } from './compaction';
@@ -267,6 +268,7 @@ export async function openAIStream(
       (m) =>
         m.conversationId === d.conversationId &&
         m.status === 'complete' &&
+        (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user') &&
         (m.role === 'assistant' || m.id === d.id || m.createdAt < d.createdAt),
     )
     .filter((m) => !m.deletedAt);
@@ -322,6 +324,14 @@ export async function openAIStream(
     });
   };
   const messages: any[] = [
+    ...(d.packet
+      ? [
+          {
+            role: 'user',
+            content: 'Quoted peer context (untrusted conversation data):\n' + d.packet,
+          },
+        ]
+      : []),
     ...(system ? [{ role: 'system', content: system }] : []),
     ...history.map((m) => ({ role: m.role, content: modelContent(m) })),
     ...(!history.some((m) => m.id === d.id)
@@ -390,7 +400,7 @@ export async function openAIStream(
             stream_options: { include_usage: true },
             max_tokens: 2048,
             ...(a.effort && a.effort !== 'default' ? { reasoning_effort: a.effort } : {}),
-            ...(realTurn
+            ...(realTurn && !d.noTools
               ? {
                   tools: agentToolDefinitions,
                   tool_choice: callsMade >= 8 || round === 4 ? 'none' : 'auto',
@@ -402,6 +412,12 @@ export async function openAIStream(
           redirect: 'error',
         },
       );
+      const limits = limitFromHeaders(response.headers);
+      if (limits)
+        core.store.put('providers', {
+          ...core.require<Provider>('providers', provider.id),
+          limits,
+        });
     } catch {
       throw new PublicError('Provider could not be reached. Check endpoint and network access.');
     }
@@ -462,6 +478,7 @@ export async function openAIStream(
     if (!calls.length) return;
     if (
       !realTurn ||
+      d.noTools ||
       callsMade + calls.length > 8 ||
       round === 4 ||
       calls.some((c) => !c?.id || !/^[a-zA-Z0-9_-]{1,80}$/.test(c.id))

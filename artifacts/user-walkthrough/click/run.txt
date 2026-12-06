@@ -1,0 +1,1096 @@
+
+> agentdesk@0.1.0 click:audit
+> tsx scripts/click-audit.ts --output=artifacts/user-walkthrough/click
+
+(node:157048) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+empty-threads · AgentDesk home: rendered-change
+empty-workflows · Agents: rendered-change
+empty-threads · Workflows: rendered-change
+empty-workflows · Threads: rendered-change
+empty-workflows · Schedule: rendered-change
+empty-threads · Usage: rendered-change
+empty-workflows · Library: rendered-change
+empty-threads · Providers: rendered-change
+empty-threads · Marketplace: rendered-change
+empty-workflows · More pages: rendered-change
+empty-threads · Help and shortcuts: rendered-change
+empty-workflows · Settings: rendered-change
+empty-workflows · Toggle sidebar: rendered-change
+empty-threads · Workspace settings: rendered-change
+empty-threads · Sidebar filters: rendered-change
+empty-workflows · New workflow: rendered-change
+empty-threads · New chat: rendered-change
+empty-workflows · Import workflow: filechooser
+empty-threads · Search chats: rendered-change
+empty-workflows · Runs 0: rendered-change
+empty-workflows · Morning briefA manual local draft. Add your notes and run when re: rendered-change
+empty-threads · All 0: already-selected
+empty-threads · Unread 0: rendered-change
+empty-workflows · Weekly reportA manual local draft. Add your notes and run when re: rendered-change
+empty-threads · Edit sidebar tabs: rendered-change
+empty-workflows · Blank canvasBegin with a blank slate: rendered-change
+empty-threads · Create your first agent: rendered-change
+empty-workflows · Create a workflow: rendered-change
+empty-threads · Thread agent: native select: only available option
+empty-workflows · Import workflow JSON: filechooser
+empty-threads · Thread task: rendered-change
+empty-workflows · Add agent: rendered-change
+empty-threads · Search threads: rendered-change
+empty-threads · Active: already-selected
+empty-threads · Archived: rendered-change
+empty-schedule · Previous month: rendered-change
+empty-usage · Usage from: rendered-change
+empty-schedule · Next month: rendered-change
+empty-usage · Usage to: rendered-change
+empty-usage · Export recorded usage CSV: download
+empty-schedule · Today: already-selected
+empty-schedule · New routine: notice
+empty-usage · View daily data: rendered-change
+empty-usage · Model: rendered-change
+empty-schedule · Filter routines by agent: native select: only available option
+empty-schedule · Calendar: already-selected
+empty-usage · Agent: already-selected
+empty-usage · Provider: rendered-change
+empty-schedule · List: rendered-change
+empty-schedule · Create Routine: notice
+empty-usage · Day: rendered-change
+empty-library · Search library: rendered-change
+empty-providers · Command providers & accounts: rendered-change
+empty-library · All files: already-selected
+empty-providers · Search providers: rendered-change
+empty-library · Recent: rendered-change
+empty-providers · Offline demoAvailable on this computer · Simulated replies: rendered-change
+empty-providers · OpenRouterLocal .env key not configured: rendered-change
+empty-library · Not in a folder: rendered-change
+empty-library · Skills: rendered-change
+empty-providers · ◉CodexConfigure an installed JSONL adapter: rendered-change
+empty-library · MCP servers: rendered-change
+empty-providers · ✳Claude CodeConfigure an installed JSONL adapter: rendered-change
+empty-library · Library agent: native select: only available option
+empty-providers · ✦GeminiConfigure an installed JSONL adapter: rendered-change
+empty-library · Library folder filter: rendered-change
+empty-providers · ◧OpenCodeConfigure an installed JSONL adapter: rendered-change
+empty-library · Recent files (7 days): rendered-change
+empty-providers · ◈CursorConfigure an installed JSONL adapter: rendered-change
+empty-providers · ◌OllamaConfigure an installed JSONL adapter: rendered-change
+empty-providers · Add custom providerOpenAI-compatible HTTP API: rendered-change
+empty-marketplace · Versioned local catalog: rendered-change
+empty-memories · Add memory: notice
+empty-marketplace · Apps14: already-selected
+empty-memories · Search memories: rendered-change
+empty-marketplace · Agents6: rendered-change
+empty-memories · Filter memories by agent: native select: only available option
+empty-marketplace · Skills6: rendered-change
+empty-marketplace · Search: rendered-change
+empty-marketplace · Add custom: notice
+empty-marketplace · Configure Custom HTTP connection: rendered-change
+empty-marketplace · Configure Custom command connection: rendered-change
+empty-marketplace · Connection name: rendered-change
+empty-marketplace · Connection kind: rendered-change
+empty-marketplace · Connection endpoint or absolute executable: rendered-change
+empty-marketplace · Connection arguments JSON: rendered-change
+empty-marketplace · Connection credential: rendered-change
+empty-marketplace · Connection agent grant: native select: only available option
+empty-marketplace · Save custom connection: native-validation,native-validation,native-validation
+empty-marketplace · Connection test input: rendered-change
+empty-team · Add a server · Coming soon: rendered-change
+empty-vault · Add item: rendered-change
+empty-team · Members: already-selected
+empty-vault · All items: already-selected
+empty-team · Roles & access: rendered-change
+empty-vault · Logins: rendered-change
+empty-vault · API keys: rendered-change
+empty-team · Remote & mobile: rendered-change
+empty-team · Refresh members: rendered-change
+empty-vault · Contacts: rendered-change
+empty-team · Invitation email: rendered-change
+empty-vault · Cards: rendered-change
+empty-vault · Search vault: rendered-change
+empty-team · Invitation roleadminmemberread-only: rendered-change
+empty-team · Create invitation link: native-validation
+empty-team · OnlineOnlineBusy: rendered-change
+empty-team · MemberChoose a member: native select: only available option
+empty-crm · Customers: already-selected
+empty-credits · Credit amount preview: rendered-change
+empty-credits · Agents can use credits: rendered-change
+empty-crm · Payments: rendered-change
+empty-credits · Ask when credits are needed: rendered-change
+empty-crm · Search customers: rendered-change
+empty-crm · New customer: rendered-change
+empty-crm · Add filter: rendered-change
+empty-crm · Columns: rendered-change
+empty-crm · Export customers CSV: download
+empty-crm · Import customers CSV: filechooser
+empty-crm · Sort by Name: rendered-change
+empty-crm · Sort by Email: rendered-change
+empty-crm · Sort by Tags: rendered-change
+empty-crm · Sort by Notes: rendered-change
+empty-crm · Sort by Updated: rendered-change
+empty-email · Mail connection: rendered-change
+populated-workflows · Open workflow: native select: only available option
+empty-email · Compose email: rendered-change
+populated-workflows · Triggers: rendered-change
+populated-workflows · Export workflow: download
+empty-email · Match field: rendered-change
+populated-workflows · Version history: rendered-change
+empty-email · Contains text: rendered-change
+empty-email · Tag name: rendered-change
+populated-workflows · Run workflow: rendered-change
+empty-email · Save local rule: native-validation,native-validation
+populated-workflows · Step name: rendered-change
+populated-workflows · Prompt instructions: rendered-change
+empty-email · Filter by exact tag: rendered-change
+populated-workflows · A spark of an idea text output: rendered-change
+populated-workflows · Step name: rendered-change
+populated-workflows · Model instructions: rendered-change
+populated-workflows · Step agent: rendered-change
+populated-workflows · Think it through text input: notice
+populated-workflows · Think it through text output: rendered-change
+populated-workflows · Step name: rendered-change
+populated-workflows · Approval instructions: rendered-change
+populated-workflows · A human perspective text input: notice
+populated-workflows · A human perspective text output: rendered-change
+populated-workflows · Step name: rendered-change
+populated-workflows · Output instructions: rendered-change
+populated-workflows · Ready for what’s next text input: notice
+populated-workflows · Select tool: already-selected
+populated-workflows · Pan tool: rendered-change
+populated-workflows · Add node: rendered-change
+populated-workflows · Zoom out: rendered-change
+populated-workflows · 85%: rendered-change
+populated-workflows · Zoom in: rendered-change
+populated-workflows · Fit workflow: rendered-change
+populated-workflows · Switch to Nova: rendered-change
+populated-workflows · Switch to Atlas: rendered-change
+populated-workflows · Switch to Pixel: rendered-change
+populated-workflows · Switch to Scout: rendered-change
+populated-workflows · Switch to A very long teammate name that must never collide with : rendered-change
+populated-threads · All 5: already-selected
+populated-threads · Open Nova: rendered-change
+populated-threads · Open Atlas: rendered-change
+populated-threads · Open Pixel: rendered-change
+populated-threads · Open Scout: rendered-change
+populated-threads · Open A very long teammate name that must never collide with adjac: rendered-change
+populated-threads · the-idea-room3: rendered-change
+populated-threads · Audit thread with a long title that must wrap safely across narro: rendered-change
+populated-threads · Rename Audit thread with a long title that must wrap safely acros: rendered-change
+populated-threads · Archive thread: rendered-change
+populated-threads · Delete Audit thread with a long title that must wrap safely acros: rendered-change
+populated-schedule · 09:00A little morning clarity: rendered-change
+populated-library · Nova: rendered-change
+populated-schedule · A little morning clarityDaily · 09:00 · UTC: rendered-change
+populated-library · Atlas: rendered-change
+populated-library · Pixel: rendered-change
+populated-schedule · Run A little morning clarity now: notice
+populated-library · Scout: rendered-change
+populated-schedule · Enable A little morning clarity: rendered-change
+populated-library · A very long teammate name that must never collide with adjacent c: rendered-change
+populated-schedule · Edit A little morning clarity: rendered-change
+populated-schedule · Delete A little morning clarity: rendered-change
+populated-memories · Edit memory: rendered-change
+populated-memories · Delete memory: rendered-change
+populated-memories · Edit memory: rendered-change
+populated-memories · Delete memory: rendered-change
+populated-team · Nova: rendered-change
+populated-team · Atlas: rendered-change
+populated-team · Pixel: rendered-change
+populated-team · Scout: rendered-change
+populated-team · A very long teammate name that must never collide with adjacent c: rendered-change
+settings-general · Close dialog: rendered-change
+settings-appearance · Back to workspace: rendered-change
+settings-appearance · General: rendered-change
+settings-general · Search settings: rendered-change
+settings-appearance · Appearance: already-selected
+settings-general · Notifications: rendered-change
+settings-general · Keyboard: rendered-change
+settings-appearance · Voice: rendered-change
+settings-appearance · Billing: rendered-change
+settings-general · Profile: rendered-change
+settings-appearance · Invitations: rendered-change
+settings-general · Mobile Connect: rendered-change
+settings-general · Dynamic Island: rendered-change
+settings-appearance · App behavior: rendered-change
+settings-appearance · Computer Use: rendered-change
+settings-general · Agent dock: rendered-change
+settings-general · Local server settings: rendered-change
+settings-appearance · Updates: rendered-change
+settings-general · Refresh operations: rendered-change
+settings-appearance · Interface language: rendered-change
+settings-general · Check integrity: notice
+settings-appearance · Color theme: rendered-change
+settings-general · Backup schedule: rendered-change
+settings-appearance · Accent: rendered-change
+settings-general · Backup retention: rendered-change
+settings-appearance · Interface zoom: rendered-change
+settings-general · Encrypt with private host backup password: rendered-change
+settings-appearance · Interface font size: rendered-change
+settings-general · Save backup schedule: rendered-change
+settings-appearance · Reduced motion: rendered-change
+settings-appearance · High contrast: rendered-change
+settings-general · Create backup now: rendered-change
+settings-general · Create one-time extension pairing code: rendered-change
+settings-appearance · Import palette file: filechooser
+settings-general · Exact website origin: rendered-change
+settings-appearance · Use accent var(--color-7771f6): rendered-change
+settings-appearance · Use accent var(--color-b28dcf): rendered-change
+settings-general · Enable device push: notice
+settings-general · Messaging protocol: rendered-change
+settings-appearance · Use accent var(--color-709f96): rendered-change
+settings-general · Replying agent: rendered-change
+settings-appearance · Use accent var(--color-b79868): rendered-change
+settings-general · Encrypted connector token: rendered-change
+settings-appearance · Use accent var(--color-bb8396): rendered-change
+settings-general · Allowed sender IDs, comma separated: rendered-change
+settings-appearance · Use accent var(--color-7293ba): rendered-change
+settings-general · Test destination ID: rendered-change
+settings-appearance · Your bubbles: rendered-change
+settings-general · Enable receiving: rendered-change
+settings-general · Save messaging connector: native-validation,native-validation,native-validation
+settings-general · Send shortcut: rendered-change
+settings-general · Sort chats: rendered-change
+settings-general · Show agent steps: rendered-change
+settings-general · Compact message actions: rendered-change
+settings-general · Calculate database storage: rendered-change
+settings-general · Export JSON: download
+settings-general · Import workspace backup: filechooser
+settings-voice · Read replies aloud: rendered-change
+settings-notifications · Quiet hours start (local hour): rendered-change
+settings-notifications · Quiet hours end (local hour): rendered-change
+settings-voice · Spoken replies voice: native select: only available option
+settings-voice · Speech speed: rendered-change
+settings-notifications · Notification agent: rendered-change
+settings-notifications · Notification channel: rendered-change
+settings-voice · Listen: speech-cancel,speech-speak
+settings-notifications · Notification event: rendered-change
+settings-voice · Stop: speech-cancel
+settings-notifications · Allow selected event: rendered-change
+settings-notifications · Add notification rule: rendered-change
+settings-notifications · Save notification rules: notice
+settings-notifications · All: rendered-change
+settings-notifications · Needs me: rendered-change
+settings-notifications · Nothing: rendered-change
+settings-notifications · Notifications for Nova: rendered-change
+settings-notifications · Notifications for Atlas: rendered-change
+settings-notifications · Notifications for Pixel: rendered-change
+settings-notifications · Notifications for Scout: rendered-change
+settings-notifications · Notifications for A very long teammate name that must never colli: rendered-change
+settings-notifications · Desktop notifications: rendered-change
+settings-notifications · Show message preview: rendered-change
+settings-notifications · Send test: notice
+settings-notifications · Browser task sound: rendered-change
+settings-notifications · Browser action sound: rendered-change
+settings-notifications · Test browser sound: notice
+settings-profile · Current password: rendered-change
+settings-keyboard · Save shortcuts: notice
+settings-profile · New password: rendered-change
+settings-profile · Change password: native-validation,native-validation
+settings-profile · Sign out: rendered-change
+settings-profile · Refresh sessions: rendered-change
+settings-profile · Revoke session current: rendered-change
+settings-profile · Sign out everywhere: rendered-change
+settings-profile · Manage local invitations: rendered-change
+settings-profile · Your name: rendered-change
+settings-profile · Workspace name: rendered-change
+settings-invitations · Refresh members: rendered-change
+settings-billing · Buy credits: rendered-change
+settings-invitations · Invitation email: rendered-change
+settings-invitations · Invitation roleadminmemberread-only: rendered-change
+settings-invitations · Nova: rendered-change
+settings-invitations · Atlas: rendered-change
+settings-invitations · Pixel: rendered-change
+settings-invitations · Scout: rendered-change
+settings-invitations · A very long teammate name that must never collide with adjacent c: rendered-change
+settings-invitations · Create invitation link: native-validation
+local-general · Providers: rendered-change
+local-providers · Personality: rendered-change
+local-providers · Memory: rendered-change
+local-general · Agent defaults: rendered-change
+local-providers · Vault: rendered-change
+local-general · Browser profiles: rendered-change
+local-providers · Routines: rendered-change
+local-general · Sites: rendered-change
+local-providers · Members: rendered-change
+local-general · Permissions: rendered-change
+local-general · Storage: rendered-change
+local-providers · Audit log: rendered-change
+local-providers · Import: rendered-change
+local-general · Remote desktop: rendered-change
+local-providers · Transfer: rendered-change
+local-general · Experimental: rendered-change
+local-providers · Your settings: rendered-change
+local-general · Server name: rendered-change
+local-providers · Command providers & accounts: rendered-change
+local-providers · Search providers: rendered-change
+local-providers · Offline demoAvailable on this computer · Simulated replies: rendered-change
+local-providers · OpenRouterLocal .env key not configured: rendered-change
+local-providers · ◉CodexConfigure an installed JSONL adapter: rendered-change
+local-providers · ✳Claude CodeConfigure an installed JSONL adapter: rendered-change
+local-providers · ✦GeminiConfigure an installed JSONL adapter: rendered-change
+local-providers · ◧OpenCodeConfigure an installed JSONL adapter: rendered-change
+local-providers · ◈CursorConfigure an installed JSONL adapter: rendered-change
+local-providers · ◌OllamaConfigure an installed JSONL adapter: rendered-change
+local-providers · Add custom providerOpenAI-compatible HTTP API: rendered-change
+local-agent-defaults · Default providerAutomatic (existing environment default)Offline d: rendered-change
+local-personality · Shared server instructions: rendered-change
+local-personality · Save Personality: persisted-change
+local-agent-defaults · Default instructions: rendered-change
+local-agent-defaults · Save Agent defaults: persisted-change
+local-vault · Add item: rendered-change
+local-memory · Add memory: rendered-change
+local-vault · All items: already-selected
+local-memory · Search memories: rendered-change
+local-vault · Logins: rendered-change
+local-memory · Filter memories by agent: rendered-change
+local-memory · Edit memory: rendered-change
+local-vault · API keys: rendered-change
+local-memory · Delete memory: rendered-change
+local-vault · Contacts: rendered-change
+local-memory · Edit memory: rendered-change
+local-vault · Cards: rendered-change
+local-vault · Search vault: rendered-change
+local-memory · Delete memory: rendered-change
+local-routines · New routine: rendered-change
+local-browser-profiles · Browser profile agent: rendered-change
+local-browser-profiles · Session sharing: rendered-change
+local-routines · Previous month: rendered-change
+local-routines · Next month: rendered-change
+local-browser-profiles · Apply session sharing: rendered-change
+local-browser-profiles · status browser profile: notice
+local-routines · Today: rendered-change
+local-routines · New routine: rendered-change
+local-browser-profiles · save browser profile: notice
+local-browser-profiles · restore browser profile: notice
+local-routines · Filter routines by agent: rendered-change
+local-routines · Calendar: already-selected
+local-browser-profiles · delete browser profile: notice
+local-routines · List: rendered-change
+local-routines · 09:00A little morning clarity: rendered-change
+local-routines · A little morning clarityDaily · 09:00 · UTC: rendered-change
+local-routines · Run A little morning clarity now: notice
+local-routines · Enable A little morning clarity: rendered-change
+local-routines · Edit A little morning clarity: rendered-change
+local-routines · Delete A little morning clarity: rendered-change
+local-sites · Site name: rendered-change
+local-members · Refresh members: rendered-change
+local-members · Invitation email: rendered-change
+local-sites · Publishing agent: rendered-change
+local-members · Invitation roleadminmemberread-only: rendered-change
+local-sites · Static folder files: filechooser
+local-members · Nova: rendered-change
+local-sites · Site audit: rendered-change
+local-members · Atlas: rendered-change
+local-members · Pixel: rendered-change
+local-members · Scout: rendered-change
+local-members · A very long teammate name that must never collide with adjacent c: rendered-change
+local-members · Create invitation link: native-validation
+local-permissions · Refresh members: rendered-change
+local-audit-log · Refresh audit log: rendered-change
+local-permissions · Invitation email: rendered-change
+local-permissions · Invitation roleadminmemberread-only: rendered-change
+local-permissions · Nova: rendered-change
+local-permissions · Atlas: rendered-change
+local-permissions · Pixel: rendered-change
+local-permissions · Scout: rendered-change
+local-permissions · A very long teammate name that must never collide with adjacent c: rendered-change
+local-permissions · Create invitation link: native-validation
+local-storage · Calculate database storage: rendered-change
+local-storage · Export JSON: download
+local-storage · Import workspace backup: filechooser
+local-storage · Inspect storage: rendered-change
+local-import · Calculate database storage: rendered-change
+local-transfer · Calculate database storage: rendered-change
+local-import · Export JSON: download
+local-transfer · Export JSON: download
+local-transfer · Import workspace backup: filechooser
+local-import · Import workspace backup: filechooser
+onboarding-team · English: rendered-change
+local-experimental · Configure Custom HTTP connection: rendered-change
+onboarding-team · Use free modelsNo AI subscription needed. Offline demo included.: rendered-change
+onboarding-team · Use my AI subscriptionConnect your model provider.: rendered-change
+local-experimental · Configure Custom command connection: rendered-change
+onboarding-team · Preview emailed-code sign-in: rendered-change
+local-experimental · Connection name: rendered-change
+local-experimental · Connection kind: rendered-change
+local-experimental · Connection endpoint or absolute executable: rendered-change
+local-experimental · Connection arguments JSON: rendered-change
+local-experimental · Connection credential: rendered-change
+local-experimental · Connection agent grant: rendered-change
+local-experimental · Save custom connection: native-validation,native-validation,native-validation
+local-experimental · Connection test input: rendered-change
+onboarding-language · ENEnglish: already-selected
+onboarding-signin · Email: rendered-change
+onboarding-signin · Explain unavailable email codes: rendered-change
+onboarding-language · HIहिन्दी: rendered-change
+onboarding-language · ESEspañol: rendered-change
+onboarding-signin · Continue on this computer: rendered-change
+onboarding-language · DEDeutsch: rendered-change
+onboarding-language · Continue: rendered-change
+onboarding-code · Change email: rendered-change
+onboarding-unavailable · Preview code screen · Unavailable: rendered-change
+onboarding-code · Continue on this computer: rendered-change
+new-agent · Cancel: rendered-change
+agent-settings · NovaProjects & planning: rendered-change
+new-agent · Avatar hue 260 option 0: already-selected
+agent-settings · Workspace tools: rendered-change
+new-agent · Avatar hue 0 option 1: rendered-change
+agent-settings · Choose model: rendered-change
+agent-settings · Pinned messages: rendered-change
+new-agent · Avatar hue 24 option 2: rendered-change
+new-agent · Avatar hue 45 option 3: rendered-change
+agent-settings · Search messages: rendered-change
+new-agent · Avatar hue 85 option 4: rendered-change
+agent-settings · Open side panel: rendered-change
+new-agent · Avatar hue 150 option 5: rendered-change
+agent-settings · Main chat: rendered-change
+new-agent · Avatar hue 173 option 6: rendered-change
+agent-settings · Audit thread with a long title that must wrap safely across narro: rendered-change
+new-agent · Avatar hue 195 option 7: rendered-change
+agent-settings · New thread: rendered-change
+new-agent · Avatar hue 215 option 8: rendered-change
+agent-settings · More message actions: rendered-change
+new-agent · Avatar hue 235 option 9: rendered-change
+agent-settings · Copy message: clipboard,notice
+new-agent · Avatar hue 275 option 10: rendered-change
+agent-settings · Reply to message: rendered-change
+new-agent · Avatar hue 305 option 11: rendered-change
+agent-settings · Pin message: rendered-change
+new-agent · Avatar hue 330 option 12: rendered-change
+agent-settings · Branch from here: rendered-change
+new-agent · Avatar hue 350 option 13: rendered-change
+agent-settings · More message actions: rendered-change
+agent-settings · Copy message: clipboard,notice
+new-agent · Avatar hue 28 option 14: rendered-change
+new-agent · Avatar hue 48 option 15: rendered-change
+agent-settings · Reply to message: rendered-change
+new-agent · Avatar hue 210 option 16: rendered-change
+agent-settings · Pin message: rendered-change
+new-agent · Avatar hue 0 option 17: rendered-change
+agent-settings · Branch from here: rendered-change
+new-agent · Avatar finish: rendered-change
+agent-settings · Message Nova: rendered-change
+new-agent · Avatar eyes: rendered-change
+agent-settings · Add to prompt: rendered-change
+agent-settings · Create prompt with voice (browser-based): notice
+new-agent · Randomize avatar: rendered-change
+agent-settings · Voice conversation: rendered-change
+new-agent · Avatar shape 1: already-selected
+new-agent · Avatar shape 2: rendered-change
+agent-settings · submit: rendered-change
+new-agent · Avatar shape 3: rendered-change
+agent-settings · Change avatar: rendered-change
+new-agent · Avatar shape 4: rendered-change
+agent-settings · Name: rendered-change
+new-agent · Avatar shape 5: rendered-change
+agent-settings · Title: rendered-change
+new-agent · Avatar shape 6: rendered-change
+agent-settings · Description: rendered-change
+new-agent · Avatar shape 7: rendered-change
+agent-settings · Reasoning effort: rendered-change
+new-agent · Avatar shape 8: rendered-change
+agent-settings · Model: rendered-change
+agent-settings · Backup modelsConfigure: rendered-change
+new-agent · Avatar shape 9: rendered-change
+new-agent · Avatar shape 10: rendered-change
+agent-settings · Compact repliesOff: rendered-change
+new-agent · Avatar shape 11: rendered-change
+agent-settings · Reply formattext: rendered-change
+new-agent · Avatar shape 12: rendered-change
+agent-settings · Instructions: rendered-change
+agent-settings · Memories: rendered-change
+new-agent · Name: rendered-change
+new-agent · What should this agent help with?: rendered-change
+agent-settings · Skills: rendered-change
+new-agent · Reasoning effort: rendered-change
+new-agent · Model: rendered-change
+agent-settings · Files: rendered-change
+agent-settings · Tables: rendered-change
+new-agent · Create agent: rendered-change
+new-agent · Inbox HelperDrafts replies and keeps follow-ups from slipping.: rendered-change
+agent-settings · Routines: rendered-change
+new-agent · Trip PlannerCompares options and builds practical itineraries.: rendered-change
+agent-settings · Usage: rendered-change
+new-agent · Personal OrganizerTurns notes, errands, and tasks into a simple p: rendered-change
+agent-settings · Apps: rendered-change
+new-agent · Shopping ScoutCompares products, prices, and reviews before I buy: rendered-change
+agent-settings · Permissions: rendered-change
+agent-settings · Folders: rendered-change
+agent-settings · Advanced: rendered-change
+agent-avatars · Avatar hue 260 option 0: rendered-change
+agent-avatars · Avatar hue 0 option 1: rendered-change
+agent-avatars · Avatar hue 24 option 2: rendered-change
+agent-avatars · Avatar hue 45 option 3: rendered-change
+agent-avatars · Avatar hue 85 option 4: rendered-change
+agent-avatars · Avatar hue 150 option 5: rendered-change
+agent-avatars · Avatar hue 173 option 6: rendered-change
+agent-avatars · Avatar hue 195 option 7: rendered-change
+agent-avatars · Avatar hue 215 option 8: rendered-change
+agent-avatars · Avatar hue 235 option 9: rendered-change
+agent-avatars · Avatar hue 275 option 10: rendered-change
+agent-avatars · Avatar hue 305 option 11: rendered-change
+agent-avatars · Avatar hue 330 option 12: rendered-change
+agent-avatars · Avatar hue 350 option 13: rendered-change
+agent-avatars · Avatar hue 28 option 14: rendered-change
+agent-avatars · Avatar hue 48 option 15: rendered-change
+agent-avatars · Avatar hue 210 option 16: rendered-change
+agent-avatars · Avatar hue 0 option 17: rendered-change
+agent-avatars · Avatar finish: rendered-change
+agent-avatars · Avatar eyes: rendered-change
+agent-avatars · Randomize avatar: rendered-change
+agent-avatars · Reset avatar: rendered-change
+agent-avatars · Avatar shape 1: already-selected
+agent-avatars · Avatar shape 2: rendered-change
+agent-avatars · Avatar shape 3: rendered-change
+agent-avatars · Avatar shape 4: rendered-change
+agent-avatars · Avatar shape 5: rendered-change
+agent-avatars · Avatar shape 6: rendered-change
+agent-avatars · Avatar shape 7: rendered-change
+agent-avatars · Avatar shape 8: rendered-change
+agent-avatars · Avatar shape 9: rendered-change
+agent-avatars · Avatar shape 10: rendered-change
+agent-avatars · Avatar shape 11: rendered-change
+agent-avatars · Avatar shape 12: rendered-change
+agent-instructions · Browser: rendered-change
+agent-memories · Files: rendered-change
+agent-memories · Terminal: rendered-change
+agent-instructions · Threads: rendered-change
+agent-instructions · Close side panel: rendered-change
+agent-memories · Settings: rendered-change
+agent-memories · Add memory: rendered-change
+agent-instructions · Agent instructions: rendered-change
+agent-memories · Search memories: rendered-change
+agent-memories · Filter memories by agent: rendered-change
+agent-memories · Edit memory: rendered-change
+agent-memories · Delete memory: rendered-change
+agent-memories · Edit memory: rendered-change
+agent-memories · Delete memory: rendered-change
+agent-skills · Close dialog: rendered-change
+agent-skills · All: already-selected
+agent-skills · Local: rendered-change
+agent-skills · Enabled: rendered-change
+agent-skills · Create skill: rendered-change
+agent-skills · Search skills: rendered-change
+agent-skills · a-clear-next-stepTurn an idea into one small, useful action.: rendered-change
+agent-skills · Enable a-clear-next-step: rendered-change
+agent-tables · New table: rendered-change
+agent-routines · Create routine in side panel: rendered-change
+agent-apps · Configure Custom HTTP connection: rendered-change
+agent-apps · Configure Custom command connection: rendered-change
+agent-apps · Connection name: rendered-change
+agent-apps · Connection kind: rendered-change
+agent-apps · Connection endpoint or absolute executable: rendered-change
+agent-apps · Connection arguments JSON: rendered-change
+agent-apps · Connection credential: rendered-change
+agent-apps · Connection agent grant: rendered-change
+agent-apps · Save custom connection: native-validation,native-validation,native-validation
+agent-apps · Connection test input: rendered-change
+agent-folders · Library agent: rendered-change
+agent-permissions · Close dialog: rendered-change
+agent-permissions · Ask & helpers: already-selected
+agent-folders · Library folder filter: rendered-change
+agent-permissions · Create & transfer: rendered-change
+agent-folders · Recent files (7 days): rendered-change
+agent-permissions · Memory review: rendered-change
+agent-permissions · Policies & tasks: rendered-change
+agent-permissions · Routines & workflows: rendered-change
+agent-permissions · Side question or helper task: rendered-change
+agent-permissions · Ask side question: native-validation
+agent-permissions · Resume provider session: rendered-change
+agent-advanced · Return to composer: rendered-change
+panel-browser · Browser: already-selected
+agent-advanced · Start: rendered-change
+panel-browser · Files: rendered-change
+agent-advanced · Delete history: rendered-change
+panel-browser · Threads: rendered-change
+panel-browser · Terminal: rendered-change
+agent-advanced · Agent starts new chats: rendered-change
+panel-browser · Settings: rendered-change
+agent-advanced · Show the plan before long tasks: rendered-change
+panel-browser · Expand browser: rendered-change
+agent-advanced · Manage automatic memory relevance: rendered-change
+agent-advanced · Browser profile agent: rendered-change
+panel-browser · Close side panel: rendered-change
+agent-advanced · Session sharing: rendered-change
+panel-browser · New browser tab: rendered-change
+agent-advanced · Apply session sharing: rendered-change
+panel-browser · Browser address: rendered-change
+agent-advanced · status browser profile: notice
+panel-browser · Go to address: native-validation
+panel-browser · Open playground: rendered-change
+agent-advanced · save browser profile: notice
+agent-advanced · restore browser profile: notice
+agent-advanced · delete browser profile: notice
+panel-threads · New thread: rendered-change
+panel-threads · Audit thread with a long title that must wrap safely across narro: rendered-change
+panel-terminal · Terminal audit log: rendered-change
+panel-terminal · Refresh terminal status: rendered-change
+panel-terminal · Terminal executable: rendered-change
+panel-terminal · Terminal arguments JSON: rendered-change
+panel-terminal · Run terminal command: native-validation
+panel-terminal · Host command allow-list: rendered-change
+browser-expanded · Browser: already-selected
+browser-populated · A little room to explore: rendered-change
+browser-expanded · Back to chat: rendered-change
+browser-expanded · Close side panel: rendered-change
+browser-populated · Close A little room to explore: rendered-change
+browser-expanded · New browser tab: rendered-change
+browser-populated · Go back: rendered-change
+browser-expanded · Browser address: rendered-change
+browser-populated · Reload page: rendered-change
+browser-expanded · Go to address: native-validation
+browser-expanded · Open playground: rendered-change
+browser-populated · Take over: rendered-change
+browser-populated · Teach a task: rendered-change
+menu-sidebar-filters · All chats: rendered-change
+menu-new-chat · New agent⇧⌘A: rendered-change
+menu-sidebar-filters · Agents: rendered-change
+menu-new-chat · New folder: rendered-change
+menu-sidebar-filters · Channels: rendered-change
+menu-new-chat · New channel: rendered-change
+menu-sidebar-filters · Unread: rendered-change
+menu-sidebar-filters · Working: rendered-change
+menu-sidebar-filters · Hidden: rendered-change
+menu-sidebar-filters · Manual: rendered-change
+menu-sidebar-filters · Recent activity: rendered-change
+menu-agent-actions · New thread: rendered-change
+menu-edit-sidebar-tabs · Manage saved tabs: rendered-change
+menu-agent-actions · Open in new window: window
+menu-agent-actions · Edit agent: rendered-change
+menu-agent-actions · Duplicate agent: rendered-change
+menu-agent-actions · Unpin: rendered-change
+menu-agent-actions · Mark unread: rendered-change
+menu-agent-actions · Hide agent: rendered-change
+menu-agent-actions · Delete agent: rendered-change
+dialog-new-channel · Channel name: rendered-change
+dialog-delete-agent · Keep agent: rendered-change
+dialog-new-channel · Purpose: rendered-change
+dialog-delete-agent · Delete agent: rendered-change
+dialog-new-channel · Search channel agents: rendered-change
+dialog-new-channel · NovaProjects & planning: rendered-change
+dialog-new-channel · AtlasResearch & discovery: rendered-change
+dialog-new-channel · PixelDesign & creative: rendered-change
+dialog-new-channel · ScoutEveryday operations: rendered-change
+dialog-new-channel · A very long teammate name that must never collide with adjacent c: rendered-change
+dialog-new-channel · Lead agent: native select: only available option
+dialog-new-channel · Cancel: rendered-change
+menu-workspace-settings · Buy creditsPreview: rendered-change
+dialog-new-folder · Folder name: rendered-change
+menu-workspace-settings · Local: rendered-change
+dialog-new-folder · Create folder: native-validation
+dialog-new-folder · Folder for NovaNot in a folder: native select: only available option
+menu-workspace-settings · Add a server: rendered-change
+menu-workspace-settings · Server settings: rendered-change
+dialog-new-folder · Move Nova down: rendered-change
+menu-workspace-settings · Server layout Server rail: rendered-change
+dialog-new-folder · Folder for AtlasNot in a folder: native select: only available option
+dialog-new-folder · Move Atlas up: rendered-change
+dialog-new-folder · Move Atlas down: rendered-change
+dialog-new-folder · Folder for PixelNot in a folder: native select: only available option
+dialog-new-folder · Move Pixel up: rendered-change
+dialog-new-folder · Move Pixel down: rendered-change
+dialog-new-folder · Folder for ScoutNot in a folder: native select: only available option
+dialog-new-folder · Move Scout up: rendered-change
+dialog-new-folder · Move Scout down: rendered-change
+dialog-new-folder · Folder for A very long teammate name that must never collide with: native select: only available option
+dialog-new-folder · Move A very long teammate name that must never collide with adjac: rendered-change
+dialog-new-folder · Folder for the-idea-roomNot in a folder: native select: only available option
+menu-help-and-shortcuts · Full changelog: rendered-change
+menu-more-pages · Workflows: rendered-change
+menu-more-pages · Threads: rendered-change
+menu-help-and-shortcuts · Guides: rendered-change
+menu-more-pages · Schedule: rendered-change
+menu-help-and-shortcuts · What are credits?: rendered-change
+menu-help-and-shortcuts · Report a problem: rendered-change
+menu-more-pages · Usage: rendered-change
+menu-more-pages · Library: rendered-change
+menu-help-and-shortcuts · Send feedback: rendered-change
+menu-help-and-shortcuts · Keyboard shortcuts: notice
+menu-more-pages · Providers: rendered-change
+menu-more-pages · CRM: rendered-change
+menu-more-pages · Email: rendered-change
+menu-more-pages · Memories: rendered-change
+menu-more-pages · Vault: rendered-change
+menu-more-pages · Team: rendered-change
+menu-more-pages · Credits: rendered-change
+chat-add-to-prompt · Attach files: filechooser
+chat-choose-model · Browse Offline demo models: already-selected
+chat-choose-model · Browse OpenRouter models: rendered-change
+chat-add-to-prompt · Use a skill: rendered-change
+chat-add-to-prompt · Teach a task: notice
+chat-choose-model · Search models: rendered-change
+chat-add-to-prompt · Side question: rendered-change
+chat-choose-model · demo-v1: rendered-change
+chat-choose-model · demo-concise: rendered-change
+chat-add-to-prompt · Browser voice conversation: rendered-change
+chat-choose-model · Close model picker: rendered-change
+chat-pinned-messages · Close pinned messages: rendered-change
+chat-search-messages · Search messages: rendered-change
+chat-search-messages · Close message search: rendered-change
+chat-message-menu · Reply: rendered-change
+chat-message-menu · Copy message: clipboard,notice
+chat-message-menu · Read aloud · Browser speech: speech-cancel,speech-speak,notice,notice
+chat-message-menu · Stop browser speech: notice
+chat-message-menu · Like reaction: rendered-change
+chat-message-menu · Heart reaction: rendered-change
+chat-message-menu · Idea reaction: rendered-change
+chat-message-menu · Pin: rendered-change
+chat-message-menu · Mark unread: rendered-change
+chat-reply · Cancel reply: rendered-change
+memory-create · Close dialog: rendered-change
+routine-create · Close dialog: rendered-change
+memory-create · Remember this: rendered-change
+routine-create · Name: rendered-change
+memory-create · Automatic relevance retrieval: rendered-change
+routine-create · Teammate: rendered-change
+routine-create · What should they do?: rendered-change
+memory-create · For this teammate: rendered-change
+memory-create · Use in every chat: native-validation
+routine-create · When to run: rendered-change
+memory-create · Cancel: rendered-change
+routine-create · Time: rendered-change
+memory-create · Save memory: native-validation
+routine-create · Timezone: rendered-change
+routine-create · Cancel: rendered-change
+routine-create · Create routine: native-validation,native-validation
+library-skills · Import skill ZIP: filechooser
+vault-create · Name: rendered-change
+library-skills · Create skill: rendered-change
+vault-create · Type: rendered-change
+library-skills · Skills: already-selected
+vault-create · Website (not secret): rendered-change
+library-skills · Files: rendered-change
+vault-create · Username or label (not secret): rendered-change
+library-skills · MCP servers: rendered-change
+vault-create · Password: rendered-change
+vault-create · Private notes (encrypted): rendered-change
+library-skills · Search your library: rendered-change
+library-skills · Enable a-clear-next-step: rendered-change
+vault-create · Save securely: native-validation,native-validation
+library-skills · Export ZIP: download
+library-skills · Edit skill: rendered-change
+library-mcp-servers · MCP accounts & grants: rendered-change
+skill-create · Close dialog: rendered-change
+library-mcp-servers · MCP server name: rendered-change
+skill-create · Skill name: rendered-change
+skill-create · Description: rendered-change
+library-mcp-servers · Absolute executable path: rendered-change
+library-mcp-servers · Arguments JSON array: rendered-change
+skill-create · Instructions (Markdown): rendered-change
+skill-create · Nova: rendered-change
+library-mcp-servers · Add MCP server: native-validation,native-validation
+skill-create · Atlas: rendered-change
+library-mcp-servers · Refresh MCP approvals: rendered-change
+skill-create · Pixel: rendered-change
+skill-create · Scout: rendered-change
+skill-create · A very long teammate name that must never collide with adjacent c: rendered-change
+skill-create · Cancel: rendered-change
+skill-create · Save skill: native-validation,native-validation,native-validation
+provider-connect · Display name: rendered-change
+provider-demo · Providers: rendered-change
+provider-demo · Check: notice
+provider-connect · Base URL: rendered-change
+provider-connect · API key (optional): rendered-change
+provider-connect · Model IDs: rendered-change
+provider-connect · Save provider: native-validation,native-validation,native-validation
+marketplace-agents · ✦Research · FEATUREDResearch partnerFind the signal in the noiseM: rendered-change
+marketplace-agents · ✦Productivity · FEATUREDProject partnerSmall steps. Real momentum: rendered-change
+marketplace-agents · ✦Writing · FEATUREDWriting partnerSound a little more like yourse: rendered-change
+marketplace-agents · All: already-selected
+marketplace-agents · Research: rendered-change
+marketplace-agents · Productivity: rendered-change
+marketplace-agents · Writing: rendered-change
+marketplace-agents · Coding: rendered-change
+marketplace-agents · Creative: rendered-change
+marketplace-agents · Research partnerLOCALA curious second mind for the questions wort: rendered-change
+marketplace-agents · Add agent: notice
+marketplace-agents · Project partnerLOCALFrom a half-formed idea to a thoughtful plan.: rendered-change
+marketplace-agents · Add agent: notice
+marketplace-agents · Writing partnerLOCALFind the words you were looking for. A carefu: rendered-change
+marketplace-agents · Add agent: notice
+marketplace-agents · Review partnerLOCALSpot the overlooked detail. Review ideas and c: rendered-change
+marketplace-agents · Add agent: notice
+marketplace-agents · Launch partnerLOCALRelease notes, loose ends, and a little peace : rendered-change
+marketplace-agents · Add agent: notice
+marketplace-agents · Idea partnerLOCALA playful perspective when the obvious answer is: rendered-change
+marketplace-agents · Add agent: notice
+marketplace-agent-detail · Close dialog: rendered-change
+marketplace-skills · Add to agents: rendered-change
+marketplace-agent-detail · Back to browsing: rendered-change
+marketplace-skills · Add to agents: rendered-change
+marketplace-agent-detail · Add agent: rendered-change
+marketplace-skills · Add to agents: rendered-change
+marketplace-skills · Add to agents: rendered-change
+marketplace-skills · Add to agents: rendered-change
+marketplace-skills · Add to agents: rendered-change
+team-roles-access · Manage agent grants: rendered-change
+server-pricing · Monthly: already-selected
+workflow-create · Workflow name: rendered-change
+workflow-create · Create workflow: native-validation
+server-pricing · Yearly: rendered-change
+server-pricing · Close preview: rendered-change
+server-pricing · Your computerAvailable locallyLocal: already-selected
+server-pricing · StarterComing soon · Hosting unavailable—: rendered-change
+server-pricing · StandardComing soon · Hosting unavailable—: rendered-change
+server-pricing · ProComing soon · Hosting unavailable—: rendered-change
+server-pricing · Personal use Local web build—: already-selected
+server-pricing · Starter licenseComing soon · Licensing unavailable—: rendered-change
+server-pricing · Team licenseComing soon · Licensing unavailable—: rendered-change
+workflow-add-node · TriggerGive your workflow a starting point: rendered-change
+workflow-add-node · PromptSet the scene with a little context: rendered-change
+workflow-add-node · AgentLet a teammate take the next step: rendered-change
+workflow-add-node · ModelGenerate a reply without tools: rendered-change
+workflow-add-node · ConditionChoose a path based on the result: rendered-change
+workflow-add-node · ApprovalPause for a human perspective: rendered-change
+workflow-add-node · OutputBring it all together: rendered-change
+workflow-add-node · LoopRepeat a bounded body graph up to 10 times.: rendered-change
+workflow-add-node · GroupRun a nested body graph.: rendered-change
+workflow-add-node · NoteLeave a thought on the canvas: rendered-change
+auth-setup · Password: rendered-change
+auth-login · Email: rendered-change
+auth-login · Sign in: native-validation,native-validation
+auth-setup · Create owner: native-validation,native-validation
+auth-invite · Join workspace: native-validation,native-validation
+workflow-triggers · Cron expression: rendered-change
+workflow-triggers · IANA timezone: rendered-change
+workflow-triggers · Enable schedule: notice
+workflow-triggers · Disable schedule: notice
+workflow-triggers · Create or rotate webhook token: notice
+workflow-triggers · Disable webhook: notice
+team-invite-created · Copy invitation: clipboard,notice
+mcp-pending-approval · List tools for Local audit fixture: rendered-change
+folders-populated · Delete Audit work: rendered-change
+mcp-pending-approval · Disable Local audit fixture: rendered-change
+mcp-pending-approval · Remove Local audit fixture: rendered-change
+folders-populated · Folder for NovaNot in a folderAudit work: rendered-change
+mcp-pending-approval · Approve echo: rendered-change
+folders-populated · Folder for AtlasNot in a folderAudit work: rendered-change
+mcp-pending-approval · Refuse echo: rendered-change
+folders-populated · Folder for PixelNot in a folderAudit work: rendered-change
+folders-populated · Folder for ScoutNot in a folderAudit work: rendered-change
+folders-populated · Folder for A very long teammate name that must never collide with: rendered-change
+folders-populated · Folder for the-idea-roomNot in a folderAudit work: rendered-change
+command-provider-manager · Detect and inspect Claude Code: rendered-change
+command-provider-manager · Detect and inspect Codex: rendered-change
+command-provider-manager · Detect and inspect OpenCode: rendered-change
+command-provider-manager · Detect and inspect Gemini CLI: rendered-change
+command-provider-manager · Detect and inspect Grok CLI: rendered-change
+command-provider-manager · Detect and inspect Cursor CLI: rendered-change
+command-provider-manager · Detect and inspect Cline: rendered-change
+command-provider-manager · Detect and inspect Kimi: rendered-change
+command-provider-manager · Detect and inspect GitHub Copilot CLI: rendered-change
+command-provider-manager · Detect and inspect Mistral Vibe: rendered-change
+command-provider-manager · Detect and inspect Generic ACP: rendered-change
+command-provider-manager · Refresh command status: persisted-change
+command-provider-manager · Command provider name: rendered-change
+command-provider-manager · Absolute executable path: rendered-change
+command-provider-manager · Arguments JSON: rendered-change
+command-provider-manager · Command models (comma separated): rendered-change
+command-provider-manager · Version arguments JSON: rendered-change
+command-provider-manager · Model list arguments JSON: rendered-change
+command-provider-manager · Optional sign-in arguments JSON: rendered-change
+command-provider-manager · Encrypted child environment JSON: rendered-change
+command-provider-manager · Save command provider: native-validation,native-validation,native-validation
+command-provider-manager · Detect local model servers: notice
+command-provider-manager · Account pool provider: native select: only available option
+command-provider-manager · Account keys (one per line): rendered-change
+command-provider-manager · Save encrypted account pool: native-validation
+command-provider-manager · Failover agent: rendered-change
+command-provider-manager · Backup models JSON: rendered-change
+command-provider-manager · Save backup models: native-validation
+command-provider-manager · Agent context window tokens: rendered-change
+agent-tools-create-transfer · Ask & helpers: rendered-change
+agent-tools-ask-helpers · Close dialog: rendered-change
+agent-tools-ask-helpers · Memory review: rendered-change
+agent-tools-create-transfer · Create & transfer: already-selected
+agent-tools-create-transfer · Routines & workflows: rendered-change
+agent-tools-ask-helpers · Policies & tasks: rendered-change
+agent-tools-create-transfer · Describe an agent: rendered-change
+agent-tools-ask-helpers · Side question or helper task: rendered-change
+agent-tools-ask-helpers · Ask side question: native-validation
+agent-tools-create-transfer · Propose agent: native-validation
+agent-tools-create-transfer · Export this agent: download
+agent-tools-ask-helpers · Resume provider session: rendered-change
+agent-tools-create-transfer · Import single agent: filechooser
+agent-tools-create-transfer · Toggle hidden agent: rendered-change
+agent-tools-memory-review · Propose a background review after completed turns (uses the selec: rendered-change
+agent-tools-policies-tasks · Atlas: rendered-change
+agent-tools-policies-tasks · Pixel: rendered-change
+agent-tools-memory-review · Propose memory review: persisted-change
+agent-tools-policies-tasks · Scout: rendered-change
+agent-tools-policies-tasks · A very long teammate name that must never collide with adjacent c: rendered-change
+agent-tools-policies-tasks · Save communication policy: rendered-change
+agent-tools-routines-workflows · Quiet unless changed or failed: rendered-change
+crm-create · Close dialog: rendered-change
+agent-tools-routines-workflows · Rotate calendar/webhook token: download
+crm-create · Customer name: rendered-change
+crm-create · Customer email: rendered-change
+agent-tools-routines-workflows · Workflow to organize: rendered-change
+crm-create · Customer notes: rendered-change
+agent-tools-routines-workflows · Workflow folder: rendered-change
+agent-tools-routines-workflows · Save workflow folder: native-validation
+crm-create · Customer tags: rendered-change
+crm-create · Save customer: native-validation
+crm-records · Edit Explicit audit customer: rendered-change
+mail-connection · Close dialog: rendered-change
+mail-connection · Mail host: rendered-change
+crm-records · Delete Explicit audit customer: rendered-change
+mail-connection · IMAP port: rendered-change
+mail-connection · SMTP port: rendered-change
+mail-connection · Mail username: rendered-change
+mail-connection · Mail password: rendered-change
+mail-connection · Verified TLS (required except opted-in local fixtures): rendered-change
+mail-connection · Save encrypted mail connection: native-validation,native-validation,native-validation
+mail-compose · Email recipient: rendered-change
+mail-draft-template · Email subject: rendered-change
+mail-compose · Email body: rendered-change
+mail-draft-template · Save draft: rendered-change
+mail-compose · Mail template name: rendered-change
+mail-draft-template · Use Fixture greeting: rendered-change
+mcp-accounts-grants · Account/grant MCP server: native select: only available option
+marketplace-local-catalog · Install Research companion: rendered-change
+mcp-accounts-grants · Grant agent: rendered-change
+marketplace-local-catalog · Install evidence-review: rendered-change
+marketplace-local-catalog · Install Chief of staff: rendered-change
+mcp-accounts-grants · Always-allowed tools (comma separated): rendered-change
+marketplace-local-catalog · Install Dr Eggbot: rendered-change
+mcp-accounts-grants · Save agent tool grant: native-validation
+mcp-accounts-grants · Account target: native select: only available option
+mcp-accounts-grants · MCP account name: rendered-change
+mcp-accounts-grants · Authorization endpoint: rendered-change
+mcp-accounts-grants · Token endpoint: rendered-change
+mcp-accounts-grants · OAuth client ID: rendered-change
+mcp-accounts-grants · Registered redirect URI: rendered-change
+mcp-accounts-grants · Start MCP sign-in: native-validation,native-validation,native-validation,native-validation,native-validation
+mcp-accounts-grants · Refresh MCP accounts: persisted-change
+mail-reader · Sync mailbox: rendered-change
+agent-tools-proposal-review · Proposed name: rendered-change
+mail-reader · INBOX0: already-selected
+mail-reader · Archive1: rendered-change
+agent-tools-proposal-review · Proposed instructions: rendered-change
+mail-reader · Fixture messageFixture <sender@example.test>: rendered-change
+mail-reader · Mark unread locally: rendered-change
+agent-tools-proposal-review · Avatar hue: rendered-change
+mail-reader · Manual tags, comma separated: rendered-change
+mail-reader · Save manual tags: rendered-change
+agent-tools-proposal-review · Avatar shape: rendered-change
+mail-reader · Reply suggestion model: rendered-change
+agent-tools-proposal-review · Create reviewed agent: notice
+agent-tools-memory-proposal · Approve review: rendered-change
+agent-tools-memory-proposal · Reject review: rendered-change
+command-provider-configured · Detect Configured audit command: rendered-change
+agent-live-plan · All 6: already-selected
+command-provider-configured · Sign in to Configured audit command: notice
+agent-live-plan · Open Audit command agent: rendered-change
+agent-live-plan · Audit command agentYour AI teammate: rendered-change
+agent-live-plan · Run details: rendered-change
+agent-live-plan · Live plan: rendered-change
+agent-live-plan · Tool event · fixture-inspect · done: rendered-change
+agent-live-plan · Message Audit command agent: rendered-change
+agent-live-plan · Switch to Audit command agent: rendered-change
+crm-edit · Customer name: rendered-change
+mcp-agent-approval · List tools for Agent approval fixture: rendered-change
+crm-edit · Customer email: rendered-change
+mcp-agent-approval · Disable Agent approval fixture: rendered-change
+mcp-agent-approval · Remove Agent approval fixture: rendered-change
+crm-edit · Customer notes: rendered-change
+mcp-agent-approval · Always allow echo for this agent: rendered-change
+crm-edit · Customer tags: rendered-change
+crm-edit · Save customer: rendered-change
+mcp-signin-flow · Open authorization: window
+mcp-signin-flow · Returned authorization code: rendered-change
+mcp-signin-flow · Exchange authorization code: native-validation
+library-real-files · fixture.txt: download
+storage-confirmation · Close dialog: rendered-change
+library-real-files · Folder for fixture.txt: rendered-change
+storage-confirmation · Delete listed files: rendered-change
+table-populated · Edit table Fixture table: rendered-change
+table-editor · Table name: rendered-change
+table-populated · Export table Fixture table: download
+table-editor · Table columns (comma separated): rendered-change
+table-editor · Table rows JSON: rendered-change
+table-populated · Import CSV into Fixture table: filechooser
+table-editor · Table grants JSON: rendered-change
+table-populated · Delete table Fixture table: rendered-change
+table-editor · Save table: native-validation
+site-published · Open Fixture site: window
+site-published · Disable site Fixture site: rendered-change
+site-published · Delete site Fixture site: rendered-change
+connection-configured · Invoke Fixture argv: rendered-change
+notification-rule · Remove notification rule 1: rendered-change
+connection-configured · Disable connection Fixture argv: rendered-change
+connection-configured · Delete connection Fixture argv: rendered-change
+browser-voice · Continuous browser voice loop: rendered-change
+browser-voice · Start browser voice: rendered-change
+browser-teach · Close dialog: rendered-change
+browser-voice · Push to talk: notice
+browser-teach · Start recording: rendered-change
+browser-teach · Browser lesson name: rendered-change
+browser-teach · Reviewed browser steps JSON: rendered-change
+browser-teach · Save browser routine: native-validation
+agent-history-confirmation · Confirm history tombstones: rendered-change
+saved-tabs-editor · Saved tab name: rendered-change
+saved-tabs-editor · Saved tab query: rendered-change
+saved-tabs-editor · Saved tab filter: rendered-change
+inline-routine-editor · Name: rendered-change
+browser-lesson-saved · Edit steps Fixture lesson: rendered-change
+inline-routine-editor · Teammate: rendered-change
+browser-lesson-saved · Replay Fixture lesson: rendered-change
+inline-routine-editor · What should they do?: rendered-change
+inline-routine-editor · When to run: rendered-change
+inline-routine-editor · Time: rendered-change
+inline-routine-editor · Timezone: rendered-change
+inline-routine-editor · Cancel: rendered-change
+inline-routine-editor · Create routine: native-validation,native-validation
+browser-profile-named · Profile name: rendered-change
+team-agent-permissions · Role for audit-member@example.testadminmemberread-only: rendered-change
+team-agent-permissions · NovaNo accessView onlyChatManage: rendered-change
+team-agent-permissions · Agent permission for Nova: rendered-change
+team-agent-permissions · AtlasNo accessView onlyChatManage: rendered-change
+team-agent-permissions · Agent permission for Atlas: rendered-change
+team-agent-permissions · PixelNo accessView onlyChatManage: rendered-change
+team-agent-permissions · Agent permission for Pixel: rendered-change
+team-agent-permissions · ScoutNo accessView onlyChatManage: rendered-change
+team-agent-permissions · Agent permission for Scout: rendered-change
+team-agent-permissions · A very long teammate name that must never collide with adjacent c: rendered-change
+team-agent-permissions · Agent permission for A very long teammate name that must never co: rendered-change
+team-agent-permissions · Disable audit-member@example.test: notice
+team-agent-permissions · MemberChoose a memberaudit-member@example.test · Offline: rendered-change
+task-preview-pending · Expand sidebar search: failed FAIL Error: Control disappeared on state replay
+browser-secure-input · Local login fixture: rendered-change
+task-preview-pending · Open Nova: rendered-change
+browser-secure-input · Close Local login fixture: rendered-change
+browser-secure-input · Secure login value: rendered-change
+task-preview-pending · Open Atlas: rendered-change
+task-preview-pending · Open Pixel: rendered-change
+task-preview-pending · Open Scout: rendered-change
+task-preview-pending · Open A very long teammate name that must never collide with adjac: rendered-change
+task-preview-pending · More message actions: rendered-change
+task-preview-pending · Copy message: clipboard,notice
+task-preview-pending · Reply to message: rendered-change
+task-preview-pending · Pin message: rendered-change
+task-preview-pending · Branch from here: rendered-change
+browser-secure-input · Submit once on host: failed FAIL TimeoutError: locator.click: Timeout 20000ms exceeded. Call log:   - waiting for locator('[data-click-audit="side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Submit once on host|0"]')
+task-preview-pending · Approve and run: rendered-change
+browser-secure-input · Use saved login: Local audit login: rendered-change
+task-preview-pending · Cancel task: rendered-change
+task-preview-pending · Edit queued message: rendered-change
+task-preview-pending · Remove queued message: rendered-change
+task-preview-pending · Move queued message up: rendered-change
+task-preview-pending · Edit queued message: rendered-change
+task-preview-pending · Remove queued message: rendered-change
+context-rotated · Context archive 1: rendered-change
+context-archive · More message actions: rendered-change
+context-archive · Copy message: clipboard,notice
+context-archive · Reply to message: rendered-change
+context-archive · Pin message: rendered-change
+context-archive · Branch from here: rendered-change
+palette-file-loaded · Export palette file: download
+palette-file-loaded · Reset custom palette: rendered-change
+usage-reported-shares · Switch to Reported quarter: rendered-change
+mail-tagged · Fixture messageFixture <sender@example.test>KeepReview: rendered-change
+usage-reported-shares · Switch to Reported remainder: rendered-change
+mail-tagged · Delete local rule: rendered-change
+team-direct-thread · Direct message: rendered-change
+depth-disclosures-closed · Quiet run: rendered-change
+team-direct-thread · Send: native-validation
+1089 distinct enabled controls; 2 failures

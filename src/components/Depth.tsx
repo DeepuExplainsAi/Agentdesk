@@ -1,7 +1,15 @@
 import { label as displayLabel } from '../i18n';
 import { AdapterManager } from './Reach';
 import { t as tr } from '../i18n';
-import { createSignal, createResource, createEffect, For, Show } from 'solid-js';
+import {
+  createSignal,
+  createResource,
+  createEffect,
+  For,
+  Show,
+  onMount,
+  onCleanup,
+} from 'solid-js';
 import { act, command, snapshot, identity, notify } from '../api';
 import { Modal, Field } from './UI';
 export const downloadJson = (name: string, data: unknown) =>
@@ -18,7 +26,21 @@ function owner() {
   return identity()?.role === 'owner';
 }
 export function RunnerManager() {
-  const [rows, { refetch }] = createResource(() => command('depth.list'));
+  const [statusError, setStatusError] = createSignal(false);
+  let lastStatus: any;
+  const [rows, { refetch }] = createResource(async () => {
+    try {
+      lastStatus = await command('runner.status');
+      setStatusError(false);
+    } catch {
+      setStatusError(true);
+    }
+    return lastStatus;
+  });
+  onMount(() => {
+    const timer = setInterval(() => void refetch(), 2000);
+    onCleanup(() => clearInterval(timer));
+  });
   const [name, setName] = createSignal(''),
     [path, setPath] = createSignal(''),
     [args, setArgs] = createSignal('[]'),
@@ -41,6 +63,9 @@ export function RunnerManager() {
   return (
     <section>
       <AdapterManager />
+      <Show when={statusError()}>
+        <p role="alert">{tr('r14StatusFailed')}</p>
+      </Show>
       <h2>{tr('mfff342ae5834')}</h2>
       <p>{tr('m86dd27d89747')}</p>
       <button onClick={() => void refetch()}>{tr('mf4123fbad150')}</button>
@@ -116,6 +141,9 @@ export function RunnerManager() {
                 <small>
                   {rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.version ||
                     tr('md16948e73a68')}
+                  <Show when={rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.state}>
+                    {(state) => <span>{tr('r14Runtime' + state())}</span>}
+                  </Show>
                 </small>
               </span>
               <button onClick={() => void run('runner.detect', { id: p.id })}>
@@ -133,8 +161,25 @@ export function RunnerManager() {
                   {p.name}
                 </button>
               </Show>
-              <button disabled title={tr('ma9866c7fb5ff')}>
-                {tr('mbf747e10dd8b')}
+              <button
+                disabled={
+                  !rows()?.capabilities?.pinnedRunners?.includes(p.id) ||
+                  ['downloading', 'finishing'].includes(
+                    rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.state,
+                  )
+                }
+                title={
+                  rows()?.capabilities?.pinnedRunners?.includes(p.id)
+                    ? tr('r14InstallUpdate')
+                    : tr('ma9866c7fb5ff')
+                }
+                onClick={() => void run('runner.install', { id: p.id })}
+              >
+                {tr(
+                  rows()?.capabilities?.pinnedRunners?.includes(p.id)
+                    ? 'r14InstallUpdate'
+                    : 'mbf747e10dd8b',
+                )}
               </button>
             </div>
           )}
@@ -258,7 +303,17 @@ export function AgentDepth(props: {
     [policy, setPolicy] = createSignal<string[]>([]),
     [folder, setFolder] = createSignal(''),
     [work, setWork] = createSignal('');
-  const [rows, { refetch }] = createResource(() => command('depth.list'));
+  const [statusError, setStatusError] = createSignal(false);
+  let lastStatus: any;
+  const [rows, { refetch }] = createResource(async () => {
+    try {
+      lastStatus = await command('depth.list');
+      setStatusError(false);
+    } catch {
+      setStatusError(true);
+    }
+    return lastStatus;
+  });
   createEffect(() =>
     setPolicy(
       rows()?.communicationPolicies?.find((r: any) => r.id === props.agentId)?.allowed || [],
@@ -271,6 +326,9 @@ export function AgentDepth(props: {
   };
   return (
     <Modal title={tr('m9e7d9555ce80')} onClose={props.onClose} wide>
+      <Show when={statusError()}>
+        <p role="alert">{tr('r14StatusFailed')}</p>
+      </Show>
       <nav class="library-nav">
         <For
           each={[

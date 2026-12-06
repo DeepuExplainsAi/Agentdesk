@@ -1,3 +1,4 @@
+import { beginWorkStep } from './work-steps';
 import { z } from 'zod';
 import type { Core } from './core';
 import type { Agent, BrowserTab, Delivery } from '../shared/types';
@@ -85,7 +86,7 @@ export const agentToolDefinitions = Object.entries(tools).map(([name, row]) => (
   function: { name, description: row.description, parameters: z.toJSONSchema(row.schema) },
 }));
 /** Identity and conversation come from a persisted running delivery, never model arguments. No arbitrary command/vault/terminal tool. */
-export async function executeAgentTool(
+async function executeTool(
   core: Core,
   agent: Agent,
   delivery: Delivery,
@@ -215,4 +216,43 @@ export async function executeAgentTool(
   core.trace('agent.tool-complete', name);
   core.changed();
   return result;
+}
+
+export async function executeAgentTool(
+  core: Core,
+  agent: Agent,
+  delivery: Delivery,
+  name: string,
+  raw: unknown,
+  callId: string,
+) {
+  const parsed = Object.hasOwn(tools, name)
+    ? tools[name as keyof typeof tools].schema.safeParse(raw)
+    : undefined;
+  let finish: (outcome: 'done' | 'error') => void = () => {};
+  try {
+    finish = beginWorkStep(
+      core,
+      delivery.id,
+      Object.hasOwn(tools, name) ? name : 'unknown',
+      parsed?.success ? parsed.data : undefined,
+    );
+  } catch {
+    /* Optional trace storage must not change tool semantics. */
+  }
+  const record = (outcome: 'done' | 'error') => {
+    try {
+      finish(outcome);
+    } catch {
+      /* Optional trace storage must not change tool semantics. */
+    }
+  };
+  try {
+    const result = await executeTool(core, agent, delivery, name, raw, callId);
+    record('done');
+    return result;
+  } catch (error) {
+    record('error');
+    throw error;
+  }
 }

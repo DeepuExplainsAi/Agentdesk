@@ -1,0 +1,12 @@
+[WebServer] (node:39355) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:39342) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:39363) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/round14-details.spec.ts:11:1 › persisted trace details, quiet answer grouping, reported zero limits and Arabic RTL render at three widths (13.3s)
+
+  1 passed (15.6s)

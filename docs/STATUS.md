@@ -1,40 +1,40 @@
-# AgentDesk status — Round 13
+# AgentDesk status — user-like verification
 
-build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM.
+Latest local evidence: [../artifacts/user-walkthrough/README.md](../artifacts/user-walkthrough/README.md). The full 187-state crawl observed 1,089 enabled controls with two preserved replay errors; corrected affected states pass 88 controls and the compact-only search control passes a separate explicit UI test. **Do not reinterpret that as one clean final 1,089-control rerun.** The full 561-case responsive matrix has zero findings. The functional suite passes 58/58 without retries, followed by one separately passing additional compact-control regression; 229 unit tests/49 files and 37 offline contracts, builds and format pass.
 
-**Local UI/offline gates PASS; single all-seven owner live run STUB.**
-Current session branch and existing PR2 only; no merge, new branch or new PR.
-No provider network calls were made from this sandbox this round.
-Owner reports two six-of-seven runs, not one all-seven acceptance.
+Real user journeys found and fixed customer export/reimport, browser Reload semantics, native disclosure target size and narrow customer action readability. Actual UI send/read/reload, required/error/cancel/retry and download/import flows are distinguished from a mere rendered-change effect. Root `AGENTS.md` makes this a standing requirement.
 
-## Run it
+Remaining boundaries: no real provider/account/payment or native-GUI acceptance, no private-value clearance, no real managed runtime release and no complete eight-catalog prose translation. The full layout matrix measures registered-state activation, not every async task/state combination; ready-content functional assertions and captures are separate. No merge.
 
-`npm ci && npm run build && npm start` after protecting first-owner setup.
-Node22.12+, Python3 for the offline private-value audit.
-Owner live sequence: `npm ci`, `npm run build`, `npm run verify:live`, `npm run verify:private`.
-Privately configure the ignored environment file; never paste credentials into commands/evidence.
-The runner alone enforces free-suffix models; ordinary application defaults are independent.
+## Previous round records (historical; use the receipt above for current coverage)
 
-## Fresh evidence
+# AgentDesk status — Round 14 verification follow-up
 
-| Area              | Result                                                                                    |
-| ----------------- | ----------------------------------------------------------------------------------------- |
-| Hygiene           | PASS:201reference files removed normally; links repaired; stricter name guard; no rewrite |
-| Marketplace       | PASS local grid:14cards;12external STUB with reasons;2local Configure flows retained      |
-| CRM               | PASS local sort/filter/columns/current-view CSV; Payments STUB, no backend                |
-| Email             | PASS local unread/tag/three-column plaintext layout; remote flags/accounts unaccepted     |
-| General           | PASS checkbox/control spacing at three widths                                             |
-| Offline runner    | PASS5deterministic tests: bounded safe retries and stream→stop→reopen; no live inference  |
-| Units/builds      | PASS218tests/46files; web and desktop builds                                              |
-| Browser           | PASS2focused tests/0retries; four surfaces at1440/1024/390 plus template lifecycle        |
-| Layout / controls | PASS42targeted cases/0findings;14crawl states/0failures, not full registry rerun          |
-| Private audit     | PASS:1private value compared;0outside matches; ignored/untracked mode600                  |
-| Live acceptance   | STUB:single unrestricted all-seven owner run outstanding (R13-LIVE)                       |
+**Local fixture gates now execute and pass as scoped below. Full behaviour parity remains unaccepted.**
+Current session branch and existing draft PR3 retained; no merge. No external provider/account calls.
 
-Evidence: ../artifacts/round13/README.md and commands.txt; before/after12captures each.
-Changed control rows: MECHANISM.md; boundary ledger: ../GAPS.md; inventory: FEATURE-MATRIX.md.
-Exact owner steps/legacy report paths: LIVE-VERIFICATION.md.
-Other tracked publication candidates were reported, not deleted: PUBLICATION-REVIEW.md.
-No real account/payment/native device/signing/security certification is claimed.
-Private audit does not clear unknown credentials, OCR, remote-only history or platform logs.
-Earlier full-suite/layout/hosted receipts are historical; exact-head hosted status belongs in PR2.
+| Gate                                       | Current result                                                                                               |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| Locked dependencies                        | PASS445 packages; npm ci with scripts skipped                                                                |
+| Unit/integration                           | PASS226tests/48files                                                                                         |
+| Dependency-free contracts                  | PASS37tests, database reopen/fake-CLI probes included                                                        |
+| Build/type checking                        | PASS actual compiler, TSX and production web build                                                           |
+| Desktop build                              | PASS compilation/bundle, not native GUI/installers                                                           |
+| Format                                     | PASS; artifacts/round14/format.txt                                                                           |
+| Depth/Team browser                         | PASS2tests/0retries; independent authenticated sessions                                                      |
+| Trace/quiet/limits/RTL and broader browser | PASS51functional browser tests/0retries in one final run, including details/RTL; global crawl/smoke excluded |
+| Targeted layout                            | PASS21cases/0findings                                                                                        |
+| Before/after captures                      | 21/21; baseline639f9b9 built separately                                                                      |
+| Eight new locales                          | Selection/key/RTL mechanics pass; substantial English prose fallback remains                                 |
+| Private-value audit                        | Incomplete/exit1; no actual local private value available; no clearance                                      |
+
+## Boundaries before readiness
+
+- Finish/review the eight prose translations. Fixture screenshots and root dir=rtl do not establish full translation quality.
+- No fresh complete global control crawl or full layout-smoke matrix. Keep targeted counts scoped.
+- Managed runtime registry is intentionally empty; no real native release is certified.
+- Native GUI/installers/container execution and exact-head hosted checks are separate. Earlier hosted draft checks failed and are not retroactively green.
+- No real provider/account/mail/push/messaging usage or actual-private-value clearance.
+
+Commands, receipts, failed-attempt provenance and baseline method: ../artifacts/round14/README.md.
+Changed mechanics: MECHANISM.md; implementation inventory: FEATURE-MATRIX.md; remaining scope: root GAPS R14 rows.

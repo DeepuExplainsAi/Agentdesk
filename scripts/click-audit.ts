@@ -43,7 +43,7 @@ type Outcome = {
   errors: string[];
 };
 /** This inventory is evaluated in Chromium, rather than inferred from component source. */
-async function inventory(page: Page): Promise<Control[]> {
+export async function inventory(page: Page): Promise<Control[]> {
   return page.evaluate(() => {
     const dialogs = [...document.querySelectorAll('[role=dialog]')].filter(
       (e) => (e as HTMLElement).offsetWidth > 0,
@@ -52,7 +52,7 @@ async function inventory(page: Page): Promise<Control[]> {
     const counts = new Map<string, number>();
     return [
       ...scope.querySelectorAll<HTMLElement>(
-        'button,[role=button],[role=menuitem],a[href],input:not([type=hidden]),textarea,select',
+        'button,[role=button],[role=menuitem],summary,a[href],input:not([type=hidden]),textarea,select',
       ),
     ].flatMap((e, index) => {
       const s = getComputedStyle(e),
@@ -239,8 +239,12 @@ export function fixtureBusy(state: {
     state.runs.some((r) => r.status === 'running')
   );
 }
-export async function runClickAudit(options: { only?: string; fast?: boolean } = {}) {
-  const out = options.only ? 'artifacts/click-audit-subset' : 'artifacts/click-audit';
+export async function runClickAudit(
+  options: { only?: string; fast?: boolean; outputDir?: string } = {},
+) {
+  const out =
+    options.outputDir || (options.only ? 'artifacts/click-audit-subset' : 'artifacts/click-audit');
+  let finished = false;
   let completedStates = 0;
   mkdirSync(out, { recursive: true });
   const browser = await launchAuditBrowser();
@@ -257,6 +261,14 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
         {
           generatedAt: new Date().toISOString(),
           states: chosen.length,
+          completedStates,
+          complete: finished && completedStates === chosen.length,
+          stateIds: chosen.map((state) => state.id),
+          status: !finished
+            ? 'PARTIAL'
+            : completedStates !== chosen.length || outcomes.some((o) => o.errors.length)
+              ? 'FAIL'
+              : 'PASS',
           distinctControls: seen.size,
           disabledControls: disabled.size,
           failures: outcomes.filter((o) => o.errors.length).length,
@@ -293,7 +305,7 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
         host.base,
         state.profile === 'populated',
         state.profile === 'anonymous',
-        state.id === 'team-agent-permissions',
+        ['team-agent-permissions', 'team-direct-thread'].includes(state.id),
       );
       // Test-only database rollback in this disposable workspace: preserves IDs while
       // replaying destructive buttons. Never opens the user's configured workspace.
@@ -390,6 +402,14 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
       };
       const initial = await open();
       const controls = await inventory(initial);
+      // A previous click may persist compact navigation, theme or other preferences.
+      // Replay every control from this state's actual starting storage, rather than
+      // letting one user's toggle erase the next control from the inventory.
+      const initialStorage = await initial.evaluate(() => ({ ...localStorage }));
+      await context.addInitScript((storage) => {
+        localStorage.clear();
+        for (const [key, value] of Object.entries(storage)) localStorage.setItem(key, value);
+      }, initialStorage);
       await initial.close();
       for (const control of controls) {
         if (control.disabled) {
@@ -420,14 +440,22 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
           const current = await inventory(page),
             target = current.find((c) => c.key === control.key);
           if (!target) throw new Error('Control disappeared on state replay');
-          const labelled = target.ariaLabel
-            ? page.getByRole(target.role || 'button', { name: target.ariaLabel, exact: true })
+          const accessibleName = target.ariaLabel || target.name;
+          const labelled = accessibleName
+            ? page.getByRole(target.role || 'button', { name: accessibleName, exact: true })
             : undefined;
-          // Reactive snapshots can replace a node after inventory. Prefer its unique accessible
-          // locator so a detached test-only data attribute cannot turn a real control into a timeout.
+          // Snapshot refreshes also replace repeated controls (one Reply/Approve per
+          // message/task). Preserve the accessible ordinal, not a disposable DOM
+          // attribute, while refusing to guess when inventory and role counts differ.
+          const peers = current.filter(
+            (candidate) =>
+              candidate.role === target.role &&
+              (candidate.ariaLabel || candidate.name) === accessibleName,
+          );
+          const count = labelled ? await labelled.count() : 0;
           const selector =
-            labelled && (await labelled.count()) === 1
-              ? labelled
+            labelled && count === peers.length && peers.indexOf(target) >= 0
+              ? labelled.nth(peers.indexOf(target))
               : page.locator('[data-click-audit=' + JSON.stringify(control.key) + ']');
           let requests = 0,
             browserEffect = '';
@@ -600,14 +628,19 @@ export async function runClickAudit(options: { only?: string; fast?: boolean } =
   try {
     // Each state can launch its own real Chromium pane; bound peak memory, not coverage.
     for (let i = 0; i < chosen.length; i += 2) await Promise.all(chosen.slice(i, i + 2).map(visit));
+    finished = true;
   } finally {
     await browser.close();
     save();
     if (!options.only && !options.fast)
-      await writeMechanismReport(outcomes, {
-        complete: completedStates === chosen.length,
-        states: completedStates,
-      });
+      await writeMechanismReport(
+        outcomes,
+        {
+          complete: finished && completedStates === chosen.length,
+          states: completedStates,
+        },
+        options.outputDir ? join(out, 'MECHANISM.md') : undefined,
+      );
   }
   return {
     outcomes,
@@ -619,6 +652,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const result = await runClickAudit({
     only: process.argv.find((a) => a.startsWith('--only='))?.slice(7),
     fast: process.argv.includes('--fast'),
+    outputDir: process.argv.find((a) => a.startsWith('--output='))?.slice(9),
   });
   console.log(`${result.distinctControls} distinct enabled controls; ${result.failures} failures`);
   if (result.failures) process.exitCode = 1;

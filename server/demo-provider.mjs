@@ -3,7 +3,12 @@ import { createInterface } from 'node:readline';
 // Bounded fixture pacing makes busy/queue UI checks reproducible without holding real providers.
 const requestedDelay = Number(process.env.AGENTDESK_DEMO_DELAY_MS || 45);
 const delay = Number.isFinite(requestedDelay) ? Math.max(10, Math.min(150, requestedDelay)) : 45;
-const out = (event) => process.stdout.write(JSON.stringify(event) + '\n');
+const out = (event) =>
+  new Promise((resolve, reject) => {
+    process.stdout.write(JSON.stringify(event) + '\n', (error) =>
+      error ? reject(error) : resolve(),
+    );
+  });
 const lines = createInterface({ input: process.stdin });
 lines.once('line', async (line) => {
   try {
@@ -18,20 +23,27 @@ lines.once('line', async (line) => {
       response = `I received your message:\n“${prompt.slice(0, 350)}”\n\nIn a connected workspace, I’d use your instructions and conversation history to help with this. For now, you’re using the **offline demo provider**.\n\nYou can explore the real workspace features:\n• Save a useful fact in Memories.\n• Create a side thread to explore an idea.\n• Add a routine for a recurring task.\n• Connect a model in Providers when you’re ready.\n\nNo external actions were performed.`;
     if (/context|memory|memories|skill/i.test(prompt)) {
       const memories = input.context?.memories || [];
+      const peerReplies = input.context?.peerReplies || 'None';
       const skills = input.context?.skills || [];
-      response = `Offline demo · Deterministic local context inspection, not a language model.\n\nMemories loaded:\n${memories.length ? memories.join('\n') : 'None'}\n\nSkills loaded:\n${skills.length ? skills.map((s) => s.name + ': ' + s.content).join('\n') : 'None'}\n\nNo external actions were performed.`;
+      response = `Offline demo · Deterministic local context inspection, not a language model.\n\nMemories loaded:\n${memories.length ? memories.join('\n') : 'None'}\n\nQuoted peer context:\n${peerReplies}\n\nSkills loaded:\n${skills.length ? skills.map((s) => s.name + ': ' + s.content).join('\n') : 'None'}\n\nNo external actions were performed.`;
     }
     if (input.model === 'demo-concise')
       response = 'Offline demo · Concise mode\n' + response.slice(0, 900);
     const chunks = response.match(/.{1,22}(?:\s|$)|.{1,22}/gs) || [];
     for (const chunk of chunks) {
-      out({ type: 'delta', text: chunk });
+      await out({ type: 'delta', text: chunk });
       await new Promise((r) => setTimeout(r, delay));
     }
-    out({ type: 'complete' });
-    process.exit(0);
+    await out({ type: 'complete' });
+    lines.close();
+    process.exitCode = 0;
   } catch {
-    out({ type: 'error', message: 'Demo input was invalid' });
-    process.exit(1);
+    try {
+      await out({ type: 'error', message: 'Demo input was invalid' });
+    } catch {
+      /* Parent may have stopped the pipe. */
+    }
+    lines.close();
+    process.exitCode = 1;
   }
 });

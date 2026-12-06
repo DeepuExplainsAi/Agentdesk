@@ -1,0 +1,7 @@
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/e2e/round14-depth.spec.ts:9:1 › depth surface capture harness and persisted language at three widths (1.8m)
+  ✓  2 tests/e2e/round14-team.spec.ts:6:1 › authenticated direct threads isolate three members and enforce read-only access, typing, reads and reload persistence (11.4s)
+
+  2 passed (2.0m)

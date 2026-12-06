@@ -1,0 +1,133 @@
+{
+  "stage": "after",
+  "captures": 21,
+  "results": [
+    {
+      "id": "depth-chat",
+      "width": 1440,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "settings-appearance",
+      "width": 1440,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "populated-team",
+      "width": 1440,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "browser-populated",
+      "width": 1440,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "command-provider-manager",
+      "width": 1440,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "mcp-agent-approval",
+      "width": 1440,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "populated-usage",
+      "width": 1440,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "depth-chat",
+      "width": 1024,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "settings-appearance",
+      "width": 1024,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "populated-team",
+      "width": 1024,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "browser-populated",
+      "width": 1024,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "command-provider-manager",
+      "width": 1024,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "mcp-agent-approval",
+      "width": 1024,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "populated-usage",
+      "width": 1024,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "depth-chat",
+      "width": 390,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "settings-appearance",
+      "width": 390,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "populated-team",
+      "width": 390,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "browser-populated",
+      "width": 390,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "command-provider-manager",
+      "width": 390,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "mcp-agent-approval",
+      "width": 390,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "id": "populated-usage",
+      "width": 390,
+      "findings": [],
+      "accessibilityViolations": []
+    }
+  ],
+  "errors": []
+}

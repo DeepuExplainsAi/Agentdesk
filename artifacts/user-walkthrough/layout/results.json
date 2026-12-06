@@ -1,0 +1,4500 @@
+{
+  "generatedAt": "2026-12-06T10:01:15.868Z",
+  "mode": "full",
+  "screens": 561,
+  "expectedScreens": 561,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 187,
+  "records": [
+    {
+      "screen": "auth-setup",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-auth-setup.png",
+      "controls": 1
+    },
+    {
+      "screen": "auth-login",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-auth-login.png",
+      "controls": 1
+    },
+    {
+      "screen": "auth-invite",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-auth-invite.png",
+      "controls": 1
+    },
+    {
+      "screen": "empty-threads",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-threads.png",
+      "controls": 25
+    },
+    {
+      "screen": "empty-workflows",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-workflows.png",
+      "controls": 29
+    },
+    {
+      "screen": "empty-schedule",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-schedule.png",
+      "controls": 22
+    },
+    {
+      "screen": "empty-usage",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-usage.png",
+      "controls": 22
+    },
+    {
+      "screen": "empty-library",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-library.png",
+      "controls": 21
+    },
+    {
+      "screen": "empty-providers",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-providers.png",
+      "controls": 25
+    },
+    {
+      "screen": "empty-marketplace",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-marketplace.png",
+      "controls": 25
+    },
+    {
+      "screen": "empty-memories",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-memories.png",
+      "controls": 16
+    },
+    {
+      "screen": "empty-team",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-team.png",
+      "controls": 22
+    },
+    {
+      "screen": "empty-vault",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-vault.png",
+      "controls": 21
+    },
+    {
+      "screen": "empty-credits",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-credits.png",
+      "controls": 18
+    },
+    {
+      "screen": "empty-crm",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-crm.png",
+      "controls": 26
+    },
+    {
+      "screen": "empty-email",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-email.png",
+      "controls": 19
+    },
+    {
+      "screen": "onboarding-team",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-onboarding-team.png",
+      "controls": 6
+    },
+    {
+      "screen": "onboarding-language",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-onboarding-language.png",
+      "controls": 6
+    },
+    {
+      "screen": "onboarding-signin",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-onboarding-signin.png",
+      "controls": 4
+    },
+    {
+      "screen": "onboarding-code",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-onboarding-code.png",
+      "controls": 4
+    },
+    {
+      "screen": "onboarding-unavailable",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-onboarding-unavailable.png",
+      "controls": 5
+    },
+    {
+      "screen": "populated-threads",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1440x900-populated-threads.png",
+      "controls": 39
+    },
+    {
+      "screen": "populated-workflows",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-workflows.png",
+      "controls": 42
+    },
+    {
+      "screen": "populated-usage",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-usage.png",
+      "controls": 27
+    },
+    {
+      "screen": "populated-schedule",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-schedule.png",
+      "controls": 32
+    },
+    {
+      "screen": "populated-library",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-populated-library.png",
+      "controls": 31
+    },
+    {
+      "screen": "populated-providers",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-providers.png",
+      "controls": 30
+    },
+    {
+      "screen": "populated-memories",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-memories.png",
+      "controls": 25
+    },
+    {
+      "screen": "populated-marketplace",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-marketplace.png",
+      "controls": 30
+    },
+    {
+      "screen": "populated-vault",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-vault.png",
+      "controls": 26
+    },
+    {
+      "screen": "populated-team",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-team.png",
+      "controls": 27
+    },
+    {
+      "screen": "populated-credits",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-credits.png",
+      "controls": 23
+    },
+    {
+      "screen": "populated-crm",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-crm.png",
+      "controls": 31
+    },
+    {
+      "screen": "populated-email",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-email.png",
+      "controls": 24
+    },
+    {
+      "screen": "settings-general",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-general.png",
+      "controls": 25
+    },
+    {
+      "screen": "settings-notifications",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-notifications.png",
+      "controls": 23
+    },
+    {
+      "screen": "settings-appearance",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-appearance.png",
+      "controls": 20
+    },
+    {
+      "screen": "settings-voice",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-voice.png",
+      "controls": 23
+    },
+    {
+      "screen": "settings-keyboard",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-keyboard.png",
+      "controls": 17
+    },
+    {
+      "screen": "settings-profile",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-profile.png",
+      "controls": 22
+    },
+    {
+      "screen": "settings-billing",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-billing.png",
+      "controls": 25
+    },
+    {
+      "screen": "settings-invitations",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-invitations.png",
+      "controls": 24
+    },
+    {
+      "screen": "settings-mobile-connect",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-mobile-connect.png",
+      "controls": 18
+    },
+    {
+      "screen": "settings-dynamic-island",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-dynamic-island.png",
+      "controls": 23
+    },
+    {
+      "screen": "settings-app-behavior",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-app-behavior.png",
+      "controls": 24
+    },
+    {
+      "screen": "settings-agent-dock",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-agent-dock.png",
+      "controls": 26
+    },
+    {
+      "screen": "settings-computer-use",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-computer-use.png",
+      "controls": 19
+    },
+    {
+      "screen": "local-general",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-general.png",
+      "controls": 24
+    },
+    {
+      "screen": "settings-updates",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-updates.png",
+      "controls": 21
+    },
+    {
+      "screen": "local-providers",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-providers.png",
+      "controls": 30
+    },
+    {
+      "screen": "local-personality",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-personality.png",
+      "controls": 21
+    },
+    {
+      "screen": "local-memory",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-memory.png",
+      "controls": 25
+    },
+    {
+      "screen": "local-agent-defaults",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-agent-defaults.png",
+      "controls": 21
+    },
+    {
+      "screen": "local-browser-profiles",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-browser-profiles.png",
+      "controls": 25
+    },
+    {
+      "screen": "local-vault",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-vault.png",
+      "controls": 26
+    },
+    {
+      "screen": "local-sites",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-sites.png",
+      "controls": 22
+    },
+    {
+      "screen": "local-routines",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-local-routines.png",
+      "controls": 28
+    },
+    {
+      "screen": "local-members",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-members.png",
+      "controls": 27
+    },
+    {
+      "screen": "local-permissions",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-permissions.png",
+      "controls": 27
+    },
+    {
+      "screen": "local-storage",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-storage.png",
+      "controls": 24
+    },
+    {
+      "screen": "local-audit-log",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-audit-log.png",
+      "controls": 21
+    },
+    {
+      "screen": "local-import",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-import.png",
+      "controls": 22
+    },
+    {
+      "screen": "local-remote-desktop",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-remote-desktop.png",
+      "controls": 21
+    },
+    {
+      "screen": "local-experimental",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-experimental.png",
+      "controls": 24
+    },
+    {
+      "screen": "local-transfer",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-local-transfer.png",
+      "controls": 22
+    },
+    {
+      "screen": "new-agent",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-new-agent.png",
+      "controls": 59
+    },
+    {
+      "screen": "agent-settings",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-settings.png",
+      "controls": 57
+    },
+    {
+      "screen": "agent-avatars",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-avatars.png",
+      "controls": 82
+    },
+    {
+      "screen": "depth-chat",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-depth-chat.png",
+      "controls": 54
+    },
+    {
+      "screen": "agent-memories",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-memories.png",
+      "controls": 59
+    },
+    {
+      "screen": "agent-instructions",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-instructions.png",
+      "controls": 54
+    },
+    {
+      "screen": "agent-files",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-files.png",
+      "controls": 54
+    },
+    {
+      "screen": "agent-skills",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-skills.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-tables",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-tables.png",
+      "controls": 55
+    },
+    {
+      "screen": "agent-routines",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-routines.png",
+      "controls": 55
+    },
+    {
+      "screen": "agent-usage",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-usage.png",
+      "controls": 27
+    },
+    {
+      "screen": "agent-apps",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-apps.png",
+      "controls": 57
+    },
+    {
+      "screen": "agent-permissions",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-permissions.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-folders",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-folders.png",
+      "controls": 56
+    },
+    {
+      "screen": "panel-browser",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-browser.png",
+      "controls": 61
+    },
+    {
+      "screen": "agent-advanced",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-advanced.png",
+      "controls": 59
+    },
+    {
+      "screen": "panel-threads",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-threads.png",
+      "controls": 56
+    },
+    {
+      "screen": "panel-files",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-files.png",
+      "controls": 54
+    },
+    {
+      "screen": "panel-agent-settings",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-agent-settings.png",
+      "controls": 57
+    },
+    {
+      "screen": "panel-terminal",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-terminal.png",
+      "controls": 52
+    },
+    {
+      "screen": "browser-expanded",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-expanded.png",
+      "controls": 5
+    },
+    {
+      "screen": "browser-populated",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-browser-populated.png",
+      "controls": 65
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-menu-sidebar-filters.png",
+      "controls": 62
+    },
+    {
+      "screen": "menu-new-chat",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-menu-new-chat.png",
+      "controls": 57
+    },
+    {
+      "screen": "menu-agent-actions",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-menu-agent-actions.png",
+      "controls": 62
+    },
+    {
+      "screen": "menu-edit-sidebar-tabs",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-menu-edit-sidebar-tabs.png",
+      "controls": 55
+    },
+    {
+      "screen": "dialog-delete-agent",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-dialog-delete-agent.png",
+      "controls": 3
+    },
+    {
+      "screen": "dialog-new-channel",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-dialog-new-channel.png",
+      "controls": 8
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-menu-workspace-settings.png",
+      "controls": 60
+    },
+    {
+      "screen": "dialog-new-folder",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-dialog-new-folder.png",
+      "controls": 12
+    },
+    {
+      "screen": "menu-more-pages",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-menu-more-pages.png",
+      "controls": 66
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-menu-help-and-shortcuts.png",
+      "controls": 61
+    },
+    {
+      "screen": "chat-add-to-prompt",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-chat-add-to-prompt.png",
+      "controls": 59
+    },
+    {
+      "screen": "chat-choose-model",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-chat-choose-model.png",
+      "controls": 59
+    },
+    {
+      "screen": "chat-pinned-messages",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-chat-pinned-messages.png",
+      "controls": 55
+    },
+    {
+      "screen": "chat-search-messages",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-chat-search-messages.png",
+      "controls": 55
+    },
+    {
+      "screen": "chat-message-hover",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-chat-message-hover.png",
+      "controls": 54
+    },
+    {
+      "screen": "chat-message-menu",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-chat-message-menu.png",
+      "controls": 63
+    },
+    {
+      "screen": "chat-reply",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-chat-reply.png",
+      "controls": 55
+    },
+    {
+      "screen": "schedule-list",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-schedule-list.png",
+      "controls": 31
+    },
+    {
+      "screen": "memory-create",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-memory-create.png",
+      "controls": 5
+    },
+    {
+      "screen": "routine-create",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-routine-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "library-skills",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-library-skills.png",
+      "controls": 37
+    },
+    {
+      "screen": "vault-create",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-vault-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "library-mcp-servers",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-library-mcp-servers.png",
+      "controls": 36
+    },
+    {
+      "screen": "skill-create",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-skill-create.png",
+      "controls": 8
+    },
+    {
+      "screen": "provider-demo",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-provider-demo.png",
+      "controls": 23
+    },
+    {
+      "screen": "provider-connect",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-provider-connect.png",
+      "controls": 3
+    },
+    {
+      "screen": "marketplace-agents",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-marketplace-agents.png",
+      "controls": 43
+    },
+    {
+      "screen": "marketplace-apps",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-marketplace-apps.png",
+      "controls": 30
+    },
+    {
+      "screen": "marketplace-skills",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-marketplace-skills.png",
+      "controls": 30
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-marketplace-agent-detail.png",
+      "controls": 3
+    },
+    {
+      "screen": "team-roles-access",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-team-roles-access.png",
+      "controls": 26
+    },
+    {
+      "screen": "team-remote-mobile",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-team-remote-mobile.png",
+      "controls": 28
+    },
+    {
+      "screen": "server-pricing",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-server-pricing.png",
+      "controls": 13
+    },
+    {
+      "screen": "workflow-create",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "workflow-versions",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-versions.png",
+      "controls": 1
+    },
+    {
+      "screen": "workflow-add-node",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-add-node.png",
+      "controls": 52
+    },
+    {
+      "screen": "workflow-triggers",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-triggers.png",
+      "controls": 5
+    },
+    {
+      "screen": "team-members-loaded",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-team-members-loaded.png",
+      "controls": 27
+    },
+    {
+      "screen": "team-invite-created",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-team-invite-created.png",
+      "controls": 31
+    },
+    {
+      "screen": "folders-populated",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-folders-populated.png",
+      "controls": 13
+    },
+    {
+      "screen": "workflow-private-webhook",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-private-webhook.png",
+      "controls": 5
+    },
+    {
+      "screen": "mcp-pending-approval",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-mcp-pending-approval.png",
+      "controls": 41
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-ask-helpers.png",
+      "controls": 9
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-command-provider-manager.png",
+      "controls": 23
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-create-transfer.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-memory-review.png",
+      "controls": 8
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-policies-tasks.png",
+      "controls": 11
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-routines-workflows.png",
+      "controls": 9
+    },
+    {
+      "screen": "crm-records",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-crm-records.png",
+      "controls": 33
+    },
+    {
+      "screen": "crm-create",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-crm-create.png",
+      "controls": 2
+    },
+    {
+      "screen": "mail-compose",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-compose.png",
+      "controls": 4
+    },
+    {
+      "screen": "mail-connection",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-connection.png",
+      "controls": 3
+    },
+    {
+      "screen": "mail-draft-template",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-draft-template.png",
+      "controls": 5
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-marketplace-local-catalog.png",
+      "controls": 5
+    },
+    {
+      "screen": "mail-reader",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-reader.png",
+      "controls": 30
+    },
+    {
+      "screen": "mcp-accounts-grants",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mcp-accounts-grants.png",
+      "controls": 2
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-memory-proposal.png",
+      "controls": 10
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-proposal-review.png",
+      "controls": 8
+    },
+    {
+      "screen": "agent-live-plan",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-live-plan.png",
+      "controls": 58
+    },
+    {
+      "screen": "agent-nested-helper",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-nested-helper.png",
+      "controls": 54
+    },
+    {
+      "screen": "command-provider-configured",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-command-provider-configured.png",
+      "controls": 23
+    },
+    {
+      "screen": "crm-edit",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-crm-edit.png",
+      "controls": 2
+    },
+    {
+      "screen": "workflow-folder",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-folder.png",
+      "controls": 42
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-mcp-agent-approval.png",
+      "controls": 42
+    },
+    {
+      "screen": "library-real-files",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-library-real-files.png",
+      "controls": 31
+    },
+    {
+      "screen": "mcp-signin-flow",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mcp-signin-flow.png",
+      "controls": 2
+    },
+    {
+      "screen": "table-editor",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-table-editor.png",
+      "controls": 0
+    },
+    {
+      "screen": "storage-confirmation",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-storage-confirmation.png",
+      "controls": 2
+    },
+    {
+      "screen": "site-published",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-site-published.png",
+      "controls": 24
+    },
+    {
+      "screen": "table-populated",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-table-populated.png",
+      "controls": 58
+    },
+    {
+      "screen": "sessions-live",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-sessions-live.png",
+      "controls": 22
+    },
+    {
+      "screen": "browser-profile",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-profile.png",
+      "controls": 25
+    },
+    {
+      "screen": "shortcut-recorder",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-shortcut-recorder.png",
+      "controls": 17
+    },
+    {
+      "screen": "notification-rule",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-notification-rule.png",
+      "controls": 24
+    },
+    {
+      "screen": "connection-configured",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-connection-configured.png",
+      "controls": 30
+    },
+    {
+      "screen": "browser-teach",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-teach.png",
+      "controls": 3
+    },
+    {
+      "screen": "saved-tabs-editor",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-saved-tabs-editor.png",
+      "controls": 2
+    },
+    {
+      "screen": "browser-voice",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-voice.png",
+      "controls": 5
+    },
+    {
+      "screen": "inline-routine-editor",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-inline-routine-editor.png",
+      "controls": 0
+    },
+    {
+      "screen": "agent-history-confirmation",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-history-confirmation.png",
+      "controls": 0
+    },
+    {
+      "screen": "terminal-output",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-terminal-output.png",
+      "controls": 53
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-lesson-saved.png",
+      "controls": 5
+    },
+    {
+      "screen": "operations-status",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-operations-status.png",
+      "controls": 25
+    },
+    {
+      "screen": "phone-companion",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-phone-companion.png",
+      "controls": 25
+    },
+    {
+      "screen": "external-messaging",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-external-messaging.png",
+      "controls": 22
+    },
+    {
+      "screen": "appearance-controls",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-appearance-controls.png",
+      "controls": 20
+    },
+    {
+      "screen": "public-adapters",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-public-adapters.png",
+      "controls": 23
+    },
+    {
+      "screen": "team-agent-permissions",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-team-agent-permissions.png",
+      "controls": 27
+    },
+    {
+      "screen": "browser-profile-named",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-profile-named.png",
+      "controls": 25
+    },
+    {
+      "screen": "browser-secure-input",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-browser-secure-input.png",
+      "controls": 67
+    },
+    {
+      "screen": "context-rotated",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-context-rotated.png",
+      "controls": 56
+    },
+    {
+      "screen": "task-preview-pending",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 4,
+      "screenshot": "1440x900-task-preview-pending.png",
+      "controls": 67
+    },
+    {
+      "screen": "palette-file-loaded",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-palette-file-loaded.png",
+      "controls": 21
+    },
+    {
+      "screen": "context-archive",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-context-archive.png",
+      "controls": 56
+    },
+    {
+      "screen": "notification-overrides",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-notification-overrides.png",
+      "controls": 23
+    },
+    {
+      "screen": "mail-tagged",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-tagged.png",
+      "controls": 31
+    },
+    {
+      "screen": "usage-reported-shares",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-usage-reported-shares.png",
+      "controls": 29
+    },
+    {
+      "screen": "team-direct-thread",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-team-direct-thread.png",
+      "controls": 27
+    },
+    {
+      "screen": "depth-disclosures-closed",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-depth-disclosures-closed.png",
+      "controls": 61
+    },
+    {
+      "screen": "depth-disclosures-open",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-depth-disclosures-open.png",
+      "controls": 56
+    },
+    {
+      "screen": "auth-setup",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-auth-setup.png",
+      "controls": 1
+    },
+    {
+      "screen": "auth-login",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-auth-login.png",
+      "controls": 1
+    },
+    {
+      "screen": "auth-invite",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-auth-invite.png",
+      "controls": 1
+    },
+    {
+      "screen": "empty-workflows",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-workflows.png",
+      "controls": 29
+    },
+    {
+      "screen": "empty-threads",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-threads.png",
+      "controls": 25
+    },
+    {
+      "screen": "empty-usage",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-usage.png",
+      "controls": 17
+    },
+    {
+      "screen": "empty-schedule",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-schedule.png",
+      "controls": 22
+    },
+    {
+      "screen": "empty-providers",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-providers.png",
+      "controls": 23
+    },
+    {
+      "screen": "empty-library",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-library.png",
+      "controls": 21
+    },
+    {
+      "screen": "empty-marketplace",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-marketplace.png",
+      "controls": 22
+    },
+    {
+      "screen": "empty-memories",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-memories.png",
+      "controls": 16
+    },
+    {
+      "screen": "empty-vault",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-vault.png",
+      "controls": 21
+    },
+    {
+      "screen": "empty-team",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-team.png",
+      "controls": 22
+    },
+    {
+      "screen": "empty-crm",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-crm.png",
+      "controls": 26
+    },
+    {
+      "screen": "empty-credits",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-credits.png",
+      "controls": 18
+    },
+    {
+      "screen": "onboarding-team",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-onboarding-team.png",
+      "controls": 6
+    },
+    {
+      "screen": "empty-email",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-email.png",
+      "controls": 19
+    },
+    {
+      "screen": "onboarding-signin",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-onboarding-signin.png",
+      "controls": 4
+    },
+    {
+      "screen": "onboarding-language",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-onboarding-language.png",
+      "controls": 6
+    },
+    {
+      "screen": "onboarding-unavailable",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-onboarding-unavailable.png",
+      "controls": 5
+    },
+    {
+      "screen": "onboarding-code",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-onboarding-code.png",
+      "controls": 4
+    },
+    {
+      "screen": "populated-threads",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-populated-threads.png",
+      "controls": 39
+    },
+    {
+      "screen": "populated-workflows",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-workflows.png",
+      "controls": 42
+    },
+    {
+      "screen": "populated-schedule",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-populated-schedule.png",
+      "controls": 27
+    },
+    {
+      "screen": "populated-usage",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-usage.png",
+      "controls": 22
+    },
+    {
+      "screen": "populated-providers",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-providers.png",
+      "controls": 28
+    },
+    {
+      "screen": "populated-library",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-populated-library.png",
+      "controls": 31
+    },
+    {
+      "screen": "populated-memories",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-memories.png",
+      "controls": 25
+    },
+    {
+      "screen": "populated-marketplace",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-marketplace.png",
+      "controls": 27
+    },
+    {
+      "screen": "populated-team",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-team.png",
+      "controls": 27
+    },
+    {
+      "screen": "populated-vault",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-vault.png",
+      "controls": 26
+    },
+    {
+      "screen": "populated-crm",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-crm.png",
+      "controls": 31
+    },
+    {
+      "screen": "populated-credits",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-credits.png",
+      "controls": 23
+    },
+    {
+      "screen": "populated-email",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-email.png",
+      "controls": 24
+    },
+    {
+      "screen": "settings-general",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-general.png",
+      "controls": 25
+    },
+    {
+      "screen": "settings-notifications",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-notifications.png",
+      "controls": 20
+    },
+    {
+      "screen": "settings-appearance",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-appearance.png",
+      "controls": 19
+    },
+    {
+      "screen": "settings-keyboard",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-keyboard.png",
+      "controls": 17
+    },
+    {
+      "screen": "settings-voice",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-voice.png",
+      "controls": 23
+    },
+    {
+      "screen": "settings-profile",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-profile.png",
+      "controls": 22
+    },
+    {
+      "screen": "settings-billing",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-billing.png",
+      "controls": 25
+    },
+    {
+      "screen": "settings-mobile-connect",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-mobile-connect.png",
+      "controls": 18
+    },
+    {
+      "screen": "settings-invitations",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-invitations.png",
+      "controls": 24
+    },
+    {
+      "screen": "settings-dynamic-island",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-dynamic-island.png",
+      "controls": 23
+    },
+    {
+      "screen": "settings-app-behavior",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-app-behavior.png",
+      "controls": 24
+    },
+    {
+      "screen": "settings-agent-dock",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-agent-dock.png",
+      "controls": 26
+    },
+    {
+      "screen": "settings-computer-use",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-computer-use.png",
+      "controls": 19
+    },
+    {
+      "screen": "settings-updates",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-updates.png",
+      "controls": 21
+    },
+    {
+      "screen": "local-general",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-general.png",
+      "controls": 22
+    },
+    {
+      "screen": "local-personality",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-personality.png",
+      "controls": 19
+    },
+    {
+      "screen": "local-providers",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-providers.png",
+      "controls": 26
+    },
+    {
+      "screen": "local-agent-defaults",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-agent-defaults.png",
+      "controls": 19
+    },
+    {
+      "screen": "local-memory",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-memory.png",
+      "controls": 23
+    },
+    {
+      "screen": "local-vault",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-vault.png",
+      "controls": 24
+    },
+    {
+      "screen": "local-browser-profiles",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-browser-profiles.png",
+      "controls": 23
+    },
+    {
+      "screen": "local-sites",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-sites.png",
+      "controls": 20
+    },
+    {
+      "screen": "local-routines",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-local-routines.png",
+      "controls": 26
+    },
+    {
+      "screen": "local-permissions",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-permissions.png",
+      "controls": 25
+    },
+    {
+      "screen": "local-members",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-members.png",
+      "controls": 25
+    },
+    {
+      "screen": "local-storage",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-storage.png",
+      "controls": 22
+    },
+    {
+      "screen": "local-audit-log",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-audit-log.png",
+      "controls": 19
+    },
+    {
+      "screen": "local-remote-desktop",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-remote-desktop.png",
+      "controls": 19
+    },
+    {
+      "screen": "local-import",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-import.png",
+      "controls": 20
+    },
+    {
+      "screen": "local-experimental",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-experimental.png",
+      "controls": 24
+    },
+    {
+      "screen": "local-transfer",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-local-transfer.png",
+      "controls": 20
+    },
+    {
+      "screen": "new-agent",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-new-agent.png",
+      "controls": 58
+    },
+    {
+      "screen": "agent-settings",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-agent-settings.png",
+      "controls": 48
+    },
+    {
+      "screen": "depth-chat",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-depth-chat.png",
+      "controls": 54
+    },
+    {
+      "screen": "agent-avatars",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-agent-avatars.png",
+      "controls": 76
+    },
+    {
+      "screen": "agent-memories",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-memories.png",
+      "controls": 52
+    },
+    {
+      "screen": "agent-instructions",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-instructions.png",
+      "controls": 47
+    },
+    {
+      "screen": "agent-skills",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-skills.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-files",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-files.png",
+      "controls": 47
+    },
+    {
+      "screen": "agent-tables",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-tables.png",
+      "controls": 53
+    },
+    {
+      "screen": "agent-routines",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-routines.png",
+      "controls": 48
+    },
+    {
+      "screen": "agent-usage",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-usage.png",
+      "controls": 22
+    },
+    {
+      "screen": "agent-apps",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-apps.png",
+      "controls": 54
+    },
+    {
+      "screen": "agent-folders",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-folders.png",
+      "controls": 54
+    },
+    {
+      "screen": "agent-permissions",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-permissions.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-advanced",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-advanced.png",
+      "controls": 51
+    },
+    {
+      "screen": "panel-browser",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-panel-browser.png",
+      "controls": 53
+    },
+    {
+      "screen": "panel-files",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-panel-files.png",
+      "controls": 47
+    },
+    {
+      "screen": "panel-threads",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-panel-threads.png",
+      "controls": 49
+    },
+    {
+      "screen": "panel-terminal",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-panel-terminal.png",
+      "controls": 50
+    },
+    {
+      "screen": "panel-agent-settings",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-panel-agent-settings.png",
+      "controls": 48
+    },
+    {
+      "screen": "browser-expanded",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-expanded.png",
+      "controls": 5
+    },
+    {
+      "screen": "browser-populated",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-browser-populated.png",
+      "controls": 62
+    },
+    {
+      "screen": "menu-new-chat",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-menu-new-chat.png",
+      "controls": 57
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-menu-sidebar-filters.png",
+      "controls": 62
+    },
+    {
+      "screen": "menu-edit-sidebar-tabs",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-menu-edit-sidebar-tabs.png",
+      "controls": 55
+    },
+    {
+      "screen": "menu-agent-actions",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-menu-agent-actions.png",
+      "controls": 62
+    },
+    {
+      "screen": "dialog-new-channel",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-dialog-new-channel.png",
+      "controls": 8
+    },
+    {
+      "screen": "dialog-delete-agent",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-dialog-delete-agent.png",
+      "controls": 3
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-menu-workspace-settings.png",
+      "controls": 60
+    },
+    {
+      "screen": "dialog-new-folder",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-dialog-new-folder.png",
+      "controls": 11
+    },
+    {
+      "screen": "menu-more-pages",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-menu-more-pages.png",
+      "controls": 66
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-menu-help-and-shortcuts.png",
+      "controls": 61
+    },
+    {
+      "screen": "chat-add-to-prompt",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-chat-add-to-prompt.png",
+      "controls": 59
+    },
+    {
+      "screen": "chat-choose-model",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-chat-choose-model.png",
+      "controls": 59
+    },
+    {
+      "screen": "chat-search-messages",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-chat-search-messages.png",
+      "controls": 55
+    },
+    {
+      "screen": "chat-pinned-messages",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-chat-pinned-messages.png",
+      "controls": 55
+    },
+    {
+      "screen": "chat-message-menu",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-chat-message-menu.png",
+      "controls": 63
+    },
+    {
+      "screen": "chat-message-hover",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-chat-message-hover.png",
+      "controls": 54
+    },
+    {
+      "screen": "schedule-list",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-schedule-list.png",
+      "controls": 31
+    },
+    {
+      "screen": "chat-reply",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-chat-reply.png",
+      "controls": 55
+    },
+    {
+      "screen": "routine-create",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-routine-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "memory-create",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-memory-create.png",
+      "controls": 5
+    },
+    {
+      "screen": "vault-create",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-vault-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "library-skills",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-library-skills.png",
+      "controls": 37
+    },
+    {
+      "screen": "skill-create",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-skill-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "library-mcp-servers",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-library-mcp-servers.png",
+      "controls": 36
+    },
+    {
+      "screen": "provider-demo",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-provider-demo.png",
+      "controls": 23
+    },
+    {
+      "screen": "provider-connect",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-provider-connect.png",
+      "controls": 3
+    },
+    {
+      "screen": "marketplace-apps",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-marketplace-apps.png",
+      "controls": 27
+    },
+    {
+      "screen": "marketplace-agents",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-marketplace-agents.png",
+      "controls": 35
+    },
+    {
+      "screen": "marketplace-skills",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-marketplace-skills.png",
+      "controls": 26
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-marketplace-agent-detail.png",
+      "controls": 3
+    },
+    {
+      "screen": "team-roles-access",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-team-roles-access.png",
+      "controls": 26
+    },
+    {
+      "screen": "team-remote-mobile",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-team-remote-mobile.png",
+      "controls": 26
+    },
+    {
+      "screen": "server-pricing",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-server-pricing.png",
+      "controls": 10
+    },
+    {
+      "screen": "workflow-create",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "workflow-versions",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-versions.png",
+      "controls": 1
+    },
+    {
+      "screen": "workflow-add-node",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-add-node.png",
+      "controls": 52
+    },
+    {
+      "screen": "workflow-triggers",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-triggers.png",
+      "controls": 5
+    },
+    {
+      "screen": "team-members-loaded",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-team-members-loaded.png",
+      "controls": 27
+    },
+    {
+      "screen": "team-invite-created",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-team-invite-created.png",
+      "controls": 28
+    },
+    {
+      "screen": "folders-populated",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-folders-populated.png",
+      "controls": 11
+    },
+    {
+      "screen": "mcp-pending-approval",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-mcp-pending-approval.png",
+      "controls": 41
+    },
+    {
+      "screen": "workflow-private-webhook",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-private-webhook.png",
+      "controls": 5
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-ask-helpers.png",
+      "controls": 6
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-command-provider-manager.png",
+      "controls": 21
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-memory-review.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-create-transfer.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-policies-tasks.png",
+      "controls": 10
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-routines-workflows.png",
+      "controls": 7
+    },
+    {
+      "screen": "crm-records",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-crm-records.png",
+      "controls": 33
+    },
+    {
+      "screen": "crm-create",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-crm-create.png",
+      "controls": 2
+    },
+    {
+      "screen": "mail-compose",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-compose.png",
+      "controls": 4
+    },
+    {
+      "screen": "mail-connection",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-connection.png",
+      "controls": 3
+    },
+    {
+      "screen": "mail-draft-template",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-draft-template.png",
+      "controls": 5
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-marketplace-local-catalog.png",
+      "controls": 5
+    },
+    {
+      "screen": "mcp-accounts-grants",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mcp-accounts-grants.png",
+      "controls": 1
+    },
+    {
+      "screen": "mail-reader",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-reader.png",
+      "controls": 30
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-proposal-review.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-memory-proposal.png",
+      "controls": 8
+    },
+    {
+      "screen": "agent-live-plan",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-agent-live-plan.png",
+      "controls": 58
+    },
+    {
+      "screen": "agent-nested-helper",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-agent-nested-helper.png",
+      "controls": 54
+    },
+    {
+      "screen": "crm-edit",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-crm-edit.png",
+      "controls": 2
+    },
+    {
+      "screen": "command-provider-configured",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-command-provider-configured.png",
+      "controls": 21
+    },
+    {
+      "screen": "workflow-folder",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-folder.png",
+      "controls": 42
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-mcp-agent-approval.png",
+      "controls": 42
+    },
+    {
+      "screen": "library-real-files",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-library-real-files.png",
+      "controls": 31
+    },
+    {
+      "screen": "mcp-signin-flow",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mcp-signin-flow.png",
+      "controls": 0
+    },
+    {
+      "screen": "storage-confirmation",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-storage-confirmation.png",
+      "controls": 2
+    },
+    {
+      "screen": "table-editor",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-table-editor.png",
+      "controls": 1
+    },
+    {
+      "screen": "site-published",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-site-published.png",
+      "controls": 22
+    },
+    {
+      "screen": "table-populated",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-table-populated.png",
+      "controls": 56
+    },
+    {
+      "screen": "browser-profile",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-profile.png",
+      "controls": 23
+    },
+    {
+      "screen": "sessions-live",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-sessions-live.png",
+      "controls": 22
+    },
+    {
+      "screen": "notification-rule",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-notification-rule.png",
+      "controls": 21
+    },
+    {
+      "screen": "shortcut-recorder",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-shortcut-recorder.png",
+      "controls": 17
+    },
+    {
+      "screen": "connection-configured",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-connection-configured.png",
+      "controls": 27
+    },
+    {
+      "screen": "browser-teach",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-teach.png",
+      "controls": 3
+    },
+    {
+      "screen": "saved-tabs-editor",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-saved-tabs-editor.png",
+      "controls": 2
+    },
+    {
+      "screen": "browser-voice",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-voice.png",
+      "controls": 5
+    },
+    {
+      "screen": "inline-routine-editor",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-inline-routine-editor.png",
+      "controls": 2
+    },
+    {
+      "screen": "agent-history-confirmation",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-history-confirmation.png",
+      "controls": 0
+    },
+    {
+      "screen": "terminal-output",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-terminal-output.png",
+      "controls": 51
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-lesson-saved.png",
+      "controls": 5
+    },
+    {
+      "screen": "operations-status",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-operations-status.png",
+      "controls": 25
+    },
+    {
+      "screen": "phone-companion",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-phone-companion.png",
+      "controls": 25
+    },
+    {
+      "screen": "external-messaging",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-external-messaging.png",
+      "controls": 20
+    },
+    {
+      "screen": "appearance-controls",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-appearance-controls.png",
+      "controls": 19
+    },
+    {
+      "screen": "public-adapters",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-public-adapters.png",
+      "controls": 22
+    },
+    {
+      "screen": "team-agent-permissions",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-team-agent-permissions.png",
+      "controls": 27
+    },
+    {
+      "screen": "browser-profile-named",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-profile-named.png",
+      "controls": 23
+    },
+    {
+      "screen": "browser-secure-input",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-browser-secure-input.png",
+      "controls": 65
+    },
+    {
+      "screen": "task-preview-pending",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 4,
+      "screenshot": "1024x768-task-preview-pending.png",
+      "controls": 57
+    },
+    {
+      "screen": "context-rotated",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-context-rotated.png",
+      "controls": 56
+    },
+    {
+      "screen": "palette-file-loaded",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-palette-file-loaded.png",
+      "controls": 21
+    },
+    {
+      "screen": "context-archive",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-context-archive.png",
+      "controls": 56
+    },
+    {
+      "screen": "notification-overrides",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-notification-overrides.png",
+      "controls": 20
+    },
+    {
+      "screen": "mail-tagged",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-tagged.png",
+      "controls": 31
+    },
+    {
+      "screen": "usage-reported-shares",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-usage-reported-shares.png",
+      "controls": 24
+    },
+    {
+      "screen": "team-direct-thread",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-team-direct-thread.png",
+      "controls": 27
+    },
+    {
+      "screen": "depth-disclosures-closed",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-depth-disclosures-closed.png",
+      "controls": 60
+    },
+    {
+      "screen": "depth-disclosures-open",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-depth-disclosures-open.png",
+      "controls": 55
+    },
+    {
+      "screen": "auth-setup",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-auth-setup.png",
+      "controls": 1
+    },
+    {
+      "screen": "auth-login",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-auth-login.png",
+      "controls": 1
+    },
+    {
+      "screen": "auth-invite",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-auth-invite.png",
+      "controls": 1
+    },
+    {
+      "screen": "empty-threads",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-threads.png",
+      "controls": 17
+    },
+    {
+      "screen": "empty-workflows",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-workflows.png",
+      "controls": 26
+    },
+    {
+      "screen": "empty-usage",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-usage.png",
+      "controls": 16
+    },
+    {
+      "screen": "empty-schedule",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-schedule.png",
+      "controls": 21
+    },
+    {
+      "screen": "empty-library",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-library.png",
+      "controls": 20
+    },
+    {
+      "screen": "empty-providers",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-providers.png",
+      "controls": 24
+    },
+    {
+      "screen": "empty-memories",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-memories.png",
+      "controls": 15
+    },
+    {
+      "screen": "empty-marketplace",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-marketplace.png",
+      "controls": 20
+    },
+    {
+      "screen": "empty-vault",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-vault.png",
+      "controls": 20
+    },
+    {
+      "screen": "empty-team",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-team.png",
+      "controls": 21
+    },
+    {
+      "screen": "empty-crm",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-crm.png",
+      "controls": 23
+    },
+    {
+      "screen": "empty-credits",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-credits.png",
+      "controls": 15
+    },
+    {
+      "screen": "onboarding-team",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-onboarding-team.png",
+      "controls": 6
+    },
+    {
+      "screen": "empty-email",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-email.png",
+      "controls": 18
+    },
+    {
+      "screen": "onboarding-signin",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-onboarding-signin.png",
+      "controls": 5
+    },
+    {
+      "screen": "onboarding-language",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-onboarding-language.png",
+      "controls": 6
+    },
+    {
+      "screen": "onboarding-unavailable",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-onboarding-unavailable.png",
+      "controls": 6
+    },
+    {
+      "screen": "onboarding-code",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-onboarding-code.png",
+      "controls": 5
+    },
+    {
+      "screen": "populated-threads",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-populated-threads.png",
+      "controls": 21
+    },
+    {
+      "screen": "populated-workflows",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-workflows.png",
+      "controls": 32
+    },
+    {
+      "screen": "populated-schedule",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-schedule.png",
+      "controls": 21
+    },
+    {
+      "screen": "populated-usage",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-usage.png",
+      "controls": 16
+    },
+    {
+      "screen": "populated-providers",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-providers.png",
+      "controls": 24
+    },
+    {
+      "screen": "populated-library",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-populated-library.png",
+      "controls": 25
+    },
+    {
+      "screen": "populated-memories",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-memories.png",
+      "controls": 19
+    },
+    {
+      "screen": "populated-marketplace",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-marketplace.png",
+      "controls": 20
+    },
+    {
+      "screen": "populated-vault",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-vault.png",
+      "controls": 20
+    },
+    {
+      "screen": "populated-team",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-team.png",
+      "controls": 21
+    },
+    {
+      "screen": "populated-crm",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-crm.png",
+      "controls": 23
+    },
+    {
+      "screen": "populated-credits",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-credits.png",
+      "controls": 15
+    },
+    {
+      "screen": "settings-general",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-general.png",
+      "controls": 21
+    },
+    {
+      "screen": "populated-email",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-email.png",
+      "controls": 18
+    },
+    {
+      "screen": "settings-notifications",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-notifications.png",
+      "controls": 17
+    },
+    {
+      "screen": "settings-appearance",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-appearance.png",
+      "controls": 17
+    },
+    {
+      "screen": "settings-keyboard",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-keyboard.png",
+      "controls": 16
+    },
+    {
+      "screen": "settings-voice",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-voice.png",
+      "controls": 20
+    },
+    {
+      "screen": "settings-profile",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-profile.png",
+      "controls": 21
+    },
+    {
+      "screen": "settings-billing",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-billing.png",
+      "controls": 17
+    },
+    {
+      "screen": "settings-invitations",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-invitations.png",
+      "controls": 21
+    },
+    {
+      "screen": "settings-mobile-connect",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-mobile-connect.png",
+      "controls": 17
+    },
+    {
+      "screen": "settings-app-behavior",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-app-behavior.png",
+      "controls": 20
+    },
+    {
+      "screen": "settings-dynamic-island",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-dynamic-island.png",
+      "controls": 20
+    },
+    {
+      "screen": "settings-computer-use",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-computer-use.png",
+      "controls": 18
+    },
+    {
+      "screen": "settings-agent-dock",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-agent-dock.png",
+      "controls": 21
+    },
+    {
+      "screen": "local-general",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-general.png",
+      "controls": 19
+    },
+    {
+      "screen": "settings-updates",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-updates.png",
+      "controls": 20
+    },
+    {
+      "screen": "local-providers",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-providers.png",
+      "controls": 23
+    },
+    {
+      "screen": "local-personality",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-personality.png",
+      "controls": 18
+    },
+    {
+      "screen": "local-memory",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-memory.png",
+      "controls": 20
+    },
+    {
+      "screen": "local-agent-defaults",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-agent-defaults.png",
+      "controls": 18
+    },
+    {
+      "screen": "local-vault",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-vault.png",
+      "controls": 23
+    },
+    {
+      "screen": "local-browser-profiles",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-browser-profiles.png",
+      "controls": 22
+    },
+    {
+      "screen": "local-sites",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-sites.png",
+      "controls": 19
+    },
+    {
+      "screen": "local-routines",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-routines.png",
+      "controls": 25
+    },
+    {
+      "screen": "local-members",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-members.png",
+      "controls": 23
+    },
+    {
+      "screen": "local-permissions",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-permissions.png",
+      "controls": 23
+    },
+    {
+      "screen": "local-storage",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-storage.png",
+      "controls": 19
+    },
+    {
+      "screen": "local-audit-log",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-audit-log.png",
+      "controls": 18
+    },
+    {
+      "screen": "local-import",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-import.png",
+      "controls": 19
+    },
+    {
+      "screen": "local-remote-desktop",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-remote-desktop.png",
+      "controls": 18
+    },
+    {
+      "screen": "local-experimental",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-experimental.png",
+      "controls": 18
+    },
+    {
+      "screen": "local-transfer",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-local-transfer.png",
+      "controls": 19
+    },
+    {
+      "screen": "agent-settings",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-settings.png",
+      "controls": 20
+    },
+    {
+      "screen": "new-agent",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-new-agent.png",
+      "controls": 48
+    },
+    {
+      "screen": "depth-chat",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-depth-chat.png",
+      "controls": 35
+    },
+    {
+      "screen": "agent-avatars",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-avatars.png",
+      "controls": 48
+    },
+    {
+      "screen": "agent-memories",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-memories.png",
+      "controls": 25
+    },
+    {
+      "screen": "agent-instructions",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-instructions.png",
+      "controls": 20
+    },
+    {
+      "screen": "agent-files",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-files.png",
+      "controls": 20
+    },
+    {
+      "screen": "agent-skills",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-agent-skills.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-tables",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tables.png",
+      "controls": 21
+    },
+    {
+      "screen": "agent-routines",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-routines.png",
+      "controls": 21
+    },
+    {
+      "screen": "agent-usage",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-usage.png",
+      "controls": 16
+    },
+    {
+      "screen": "agent-apps",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-apps.png",
+      "controls": 22
+    },
+    {
+      "screen": "agent-folders",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-folders.png",
+      "controls": 22
+    },
+    {
+      "screen": "agent-permissions",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-permissions.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-advanced",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-advanced.png",
+      "controls": 24
+    },
+    {
+      "screen": "panel-browser",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-browser.png",
+      "controls": 27
+    },
+    {
+      "screen": "panel-files",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-files.png",
+      "controls": 20
+    },
+    {
+      "screen": "panel-threads",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-threads.png",
+      "controls": 22
+    },
+    {
+      "screen": "panel-terminal",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-terminal.png",
+      "controls": 18
+    },
+    {
+      "screen": "panel-agent-settings",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-agent-settings.png",
+      "controls": 20
+    },
+    {
+      "screen": "browser-expanded",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-expanded.png",
+      "controls": 7
+    },
+    {
+      "screen": "browser-populated",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-populated.png",
+      "controls": 31
+    },
+    {
+      "screen": "menu-sidebar-filters",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "390x844-menu-sidebar-filters.png",
+      "controls": 34
+    },
+    {
+      "screen": "menu-new-chat",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "390x844-menu-new-chat.png",
+      "controls": 29
+    },
+    {
+      "screen": "menu-agent-actions",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "390x844-menu-agent-actions.png",
+      "controls": 34
+    },
+    {
+      "screen": "menu-edit-sidebar-tabs",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "390x844-menu-edit-sidebar-tabs.png",
+      "controls": 27
+    },
+    {
+      "screen": "dialog-new-channel",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "390x844-dialog-new-channel.png",
+      "controls": 8
+    },
+    {
+      "screen": "dialog-delete-agent",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-dialog-delete-agent.png",
+      "controls": 3
+    },
+    {
+      "screen": "menu-workspace-settings",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-menu-workspace-settings.png",
+      "controls": 41
+    },
+    {
+      "screen": "dialog-new-folder",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-dialog-new-folder.png",
+      "controls": 12
+    },
+    {
+      "screen": "menu-help-and-shortcuts",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-menu-help-and-shortcuts.png",
+      "controls": 42
+    },
+    {
+      "screen": "menu-more-pages",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-menu-more-pages.png",
+      "controls": 47
+    },
+    {
+      "screen": "chat-choose-model",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-chat-choose-model.png",
+      "controls": 40
+    },
+    {
+      "screen": "chat-add-to-prompt",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-chat-add-to-prompt.png",
+      "controls": 40
+    },
+    {
+      "screen": "chat-search-messages",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-chat-search-messages.png",
+      "controls": 36
+    },
+    {
+      "screen": "chat-pinned-messages",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-chat-pinned-messages.png",
+      "controls": 36
+    },
+    {
+      "screen": "chat-message-menu",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-chat-message-menu.png",
+      "controls": 44
+    },
+    {
+      "screen": "chat-message-hover",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-chat-message-hover.png",
+      "controls": 35
+    },
+    {
+      "screen": "schedule-list",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-schedule-list.png",
+      "controls": 25
+    },
+    {
+      "screen": "chat-reply",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-chat-reply.png",
+      "controls": 31
+    },
+    {
+      "screen": "memory-create",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-memory-create.png",
+      "controls": 5
+    },
+    {
+      "screen": "routine-create",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-routine-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "library-skills",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-library-skills.png",
+      "controls": 31
+    },
+    {
+      "screen": "vault-create",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-vault-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "library-mcp-servers",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-library-mcp-servers.png",
+      "controls": 30
+    },
+    {
+      "screen": "skill-create",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-skill-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "provider-demo",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-provider-demo.png",
+      "controls": 17
+    },
+    {
+      "screen": "provider-connect",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-provider-connect.png",
+      "controls": 3
+    },
+    {
+      "screen": "marketplace-agents",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-marketplace-agents.png",
+      "controls": 20
+    },
+    {
+      "screen": "marketplace-apps",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-marketplace-apps.png",
+      "controls": 20
+    },
+    {
+      "screen": "marketplace-skills",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-marketplace-skills.png",
+      "controls": 19
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-marketplace-agent-detail.png",
+      "controls": 3
+    },
+    {
+      "screen": "team-roles-access",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-team-roles-access.png",
+      "controls": 20
+    },
+    {
+      "screen": "team-remote-mobile",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-team-remote-mobile.png",
+      "controls": 20
+    },
+    {
+      "screen": "server-pricing",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-server-pricing.png",
+      "controls": 7
+    },
+    {
+      "screen": "workflow-create",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "workflow-versions",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-versions.png",
+      "controls": 1
+    },
+    {
+      "screen": "workflow-add-node",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-add-node.png",
+      "controls": 42
+    },
+    {
+      "screen": "workflow-triggers",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-triggers.png",
+      "controls": 5
+    },
+    {
+      "screen": "team-members-loaded",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-team-members-loaded.png",
+      "controls": 21
+    },
+    {
+      "screen": "team-invite-created",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-team-invite-created.png",
+      "controls": 22
+    },
+    {
+      "screen": "folders-populated",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-folders-populated.png",
+      "controls": 11
+    },
+    {
+      "screen": "mcp-pending-approval",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-mcp-pending-approval.png",
+      "controls": 32
+    },
+    {
+      "screen": "workflow-private-webhook",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-private-webhook.png",
+      "controls": 5
+    },
+    {
+      "screen": "agent-tools-ask-helpers",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-ask-helpers.png",
+      "controls": 9
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-command-provider-manager.png",
+      "controls": 17
+    },
+    {
+      "screen": "agent-tools-create-transfer",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-create-transfer.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-memory-review",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-memory-review.png",
+      "controls": 8
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-routines-workflows.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-tools-policies-tasks",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-policies-tasks.png",
+      "controls": 11
+    },
+    {
+      "screen": "crm-create",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-crm-create.png",
+      "controls": 2
+    },
+    {
+      "screen": "crm-records",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-crm-records.png",
+      "controls": 24
+    },
+    {
+      "screen": "mail-compose",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-compose.png",
+      "controls": 4
+    },
+    {
+      "screen": "mail-connection",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-connection.png",
+      "controls": 3
+    },
+    {
+      "screen": "mail-draft-template",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-draft-template.png",
+      "controls": 5
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-marketplace-local-catalog.png",
+      "controls": 5
+    },
+    {
+      "screen": "mail-reader",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-reader.png",
+      "controls": 23
+    },
+    {
+      "screen": "mcp-accounts-grants",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mcp-accounts-grants.png",
+      "controls": 1
+    },
+    {
+      "screen": "agent-tools-memory-proposal",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-memory-proposal.png",
+      "controls": 10
+    },
+    {
+      "screen": "agent-tools-proposal-review",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-proposal-review.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-live-plan",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-live-plan.png",
+      "controls": 38
+    },
+    {
+      "screen": "agent-nested-helper",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-nested-helper.png",
+      "controls": 36
+    },
+    {
+      "screen": "command-provider-configured",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-command-provider-configured.png",
+      "controls": 17
+    },
+    {
+      "screen": "crm-edit",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-crm-edit.png",
+      "controls": 2
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-mcp-agent-approval.png",
+      "controls": 31
+    },
+    {
+      "screen": "workflow-folder",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-folder.png",
+      "controls": 32
+    },
+    {
+      "screen": "library-real-files",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-library-real-files.png",
+      "controls": 25
+    },
+    {
+      "screen": "mcp-signin-flow",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mcp-signin-flow.png",
+      "controls": 0
+    },
+    {
+      "screen": "table-editor",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-table-editor.png",
+      "controls": 0
+    },
+    {
+      "screen": "storage-confirmation",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-storage-confirmation.png",
+      "controls": 2
+    },
+    {
+      "screen": "table-populated",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-table-populated.png",
+      "controls": 24
+    },
+    {
+      "screen": "site-published",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-site-published.png",
+      "controls": 18
+    },
+    {
+      "screen": "browser-profile",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-profile.png",
+      "controls": 22
+    },
+    {
+      "screen": "sessions-live",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-sessions-live.png",
+      "controls": 21
+    },
+    {
+      "screen": "shortcut-recorder",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-shortcut-recorder.png",
+      "controls": 16
+    },
+    {
+      "screen": "notification-rule",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-notification-rule.png",
+      "controls": 23
+    },
+    {
+      "screen": "connection-configured",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-connection-configured.png",
+      "controls": 20
+    },
+    {
+      "screen": "browser-teach",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-teach.png",
+      "controls": 3
+    },
+    {
+      "screen": "browser-voice",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-voice.png",
+      "controls": 5
+    },
+    {
+      "screen": "saved-tabs-editor",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-saved-tabs-editor.png",
+      "controls": 2
+    },
+    {
+      "screen": "agent-history-confirmation",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-history-confirmation.png",
+      "controls": 0
+    },
+    {
+      "screen": "inline-routine-editor",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-inline-routine-editor.png",
+      "controls": 3
+    },
+    {
+      "screen": "terminal-output",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-terminal-output.png",
+      "controls": 19
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-lesson-saved.png",
+      "controls": 5
+    },
+    {
+      "screen": "phone-companion",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-phone-companion.png",
+      "controls": 22
+    },
+    {
+      "screen": "operations-status",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-operations-status.png",
+      "controls": 21
+    },
+    {
+      "screen": "external-messaging",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-external-messaging.png",
+      "controls": 17
+    },
+    {
+      "screen": "appearance-controls",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-appearance-controls.png",
+      "controls": 18
+    },
+    {
+      "screen": "team-agent-permissions",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-team-agent-permissions.png",
+      "controls": 21
+    },
+    {
+      "screen": "public-adapters",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-public-adapters.png",
+      "controls": 18
+    },
+    {
+      "screen": "browser-profile-named",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-profile-named.png",
+      "controls": 20
+    },
+    {
+      "screen": "browser-secure-input",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-secure-input.png",
+      "controls": 34
+    },
+    {
+      "screen": "task-preview-pending",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "390x844-task-preview-pending.png",
+      "controls": 36
+    },
+    {
+      "screen": "context-rotated",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-context-rotated.png",
+      "controls": 31
+    },
+    {
+      "screen": "palette-file-loaded",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-palette-file-loaded.png",
+      "controls": 21
+    },
+    {
+      "screen": "context-archive",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-context-archive.png",
+      "controls": 32
+    },
+    {
+      "screen": "notification-overrides",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-notification-overrides.png",
+      "controls": 17
+    },
+    {
+      "screen": "mail-tagged",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-tagged.png",
+      "controls": 22
+    },
+    {
+      "screen": "team-direct-thread",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-team-direct-thread.png",
+      "controls": 21
+    },
+    {
+      "screen": "usage-reported-shares",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-usage-reported-shares.png",
+      "controls": 16
+    },
+    {
+      "screen": "depth-disclosures-closed",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-depth-disclosures-closed.png",
+      "controls": 36
+    },
+    {
+      "screen": "depth-disclosures-open",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-depth-disclosures-open.png",
+      "controls": 31
+    }
+  ]
+}

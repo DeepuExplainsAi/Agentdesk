@@ -1,3 +1,5 @@
+import { remainingShare } from '../shared/provider-limits';
+import { sidebarPreview } from '../shared/quiet-run';
 import { appearance } from './appearance';
 import { label as displayLabel } from './i18n';
 import { t as tr, label } from './i18n';
@@ -54,6 +56,23 @@ export const pages: { name: Page; icon: IconName }[] = [
   { name: 'Providers', icon: 'market' },
 ];
 export default function App() {
+  const [limitNow, setLimitNow] = createSignal(Date.now());
+  onMount(() => {
+    const heartbeat = () => {
+      setLimitNow(Date.now());
+      if (identity() && identity()?.role !== 'read-only' && document.visibilityState === 'visible')
+        void command('team.heartbeat', {
+          status: localStorage.getItem('agentdesk:presence') === 'busy' ? 'busy' : 'online',
+        }).catch(() => {});
+    };
+    heartbeat();
+    const timer = setInterval(heartbeat, 15000);
+    document.addEventListener('visibilitychange', heartbeat);
+    onCleanup(() => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', heartbeat);
+    });
+  });
   const [channelEditor, setChannelEditor] = createSignal(false);
   const [conversationId, setConversationId] = createSignal('');
   const [page, setPage] = createSignal<Page>('Agents');
@@ -211,7 +230,7 @@ export default function App() {
     for (const d of complete) {
       if (seenDeliveries.has(d.id)) continue;
       seenDeliveries.add(d.id);
-      if (d.suppressNotification) continue;
+      if (d.suppressNotification || d.quietPending || d.quiet) continue;
       const allowed = deliveryNotificationAllowed(
         state.agents.find((a) => a.id === d.agentId),
         state.settings.notificationLevel,
@@ -340,15 +359,34 @@ export default function App() {
             </div>
           </div>
           <div class="rail-bottom">
-            <button
-              class="usage-ring"
-              aria-label={tr('ma5f5c2f55182')}
-              aria-current={page() === 'Usage' ? 'page' : undefined}
-              title={tr('m0cabe02810d5')}
-              onClick={() => navigate('Usage')}
+            <For
+              each={snapshot()?.providers.filter(
+                (p) => remainingShare(p.limits, limitNow()) !== undefined,
+              )}
             >
-              ∞
-            </button>
+              {(provider) => (
+                <button
+                  class="usage-ring reported-limit"
+                  style={{
+                    '--remaining-share':
+                      String((remainingShare(provider.limits, limitNow()) || 0) * 100) + '%',
+                  }}
+                  aria-label={
+                    provider.name +
+                    ': ' +
+                    Math.round((remainingShare(provider.limits, limitNow()) || 0) * 100) +
+                    '% ' +
+                    tr('r14Remaining')
+                  }
+                  title={provider.name}
+                  onClick={() => navigate('Usage')}
+                >
+                  <span>
+                    {Math.round((remainingShare(provider.limits, limitNow()) || 0) * 100)}%
+                  </span>
+                </button>
+              )}
+            </For>
             <IconButton
               icon="market"
               label={tr('mc608981d8d68')}
@@ -757,10 +795,11 @@ export default function App() {
                         <small>
                           {a.status === 'working'
                             ? tr('m6a7c277bdc6e')
-                            : snapshot()
-                                ?.messages.filter((m) => m.agentId === a.id)
-                                .at(-1)
-                                ?.text.slice(0, 70) || tr('mf42e0f66017d')}
+                            : sidebarPreview(
+                                snapshot()?.messages || [],
+                                snapshot()?.deliveries || [],
+                                a.id,
+                              ) || tr('mf42e0f66017d')}
                         </small>
                       </span>
                       {a.unread && <i class="unread-dot" />}

@@ -1,0 +1,95 @@
+
+> agentdesk@0.1.0 click:audit
+> tsx scripts/click-audit.ts --only=^(task-preview-pending|browser-secure-input)$ --output=artifacts/user-walkthrough/click-retest
+
+(node:365373) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+task-preview-pending · AgentDesk home: already-selected
+browser-secure-input · Agents: already-selected
+task-preview-pending · Workflows: rendered-change
+browser-secure-input · Threads: rendered-change
+task-preview-pending · Usage: rendered-change
+browser-secure-input · Schedule: rendered-change
+task-preview-pending · Library: rendered-change
+browser-secure-input · Providers: rendered-change
+browser-secure-input · Marketplace: rendered-change
+task-preview-pending · More pages: rendered-change
+browser-secure-input · Help and shortcuts: rendered-change
+task-preview-pending · Settings: rendered-change
+task-preview-pending · Sidebar filters: rendered-change
+browser-secure-input · Workspace settings: rendered-change
+task-preview-pending · New chat: rendered-change
+browser-secure-input · Search chats: rendered-change
+task-preview-pending · All 5: already-selected
+browser-secure-input · Unread 0: rendered-change
+browser-secure-input · Open Nova: rendered-change
+task-preview-pending · Edit sidebar tabs: rendered-change
+browser-secure-input · Open Atlas: rendered-change
+task-preview-pending · Open Pixel: rendered-change
+browser-secure-input · Open Scout: rendered-change
+task-preview-pending · Open A very long teammate name that must never collide with adjac: rendered-change
+task-preview-pending · Toggle sidebar: rendered-change
+browser-secure-input · the-idea-room3: rendered-change
+task-preview-pending · NovaProjects & planning: rendered-change
+browser-secure-input · Workspace tools: rendered-change
+task-preview-pending · Choose model: rendered-change
+browser-secure-input · Pinned messages: rendered-change
+task-preview-pending · Search messages: rendered-change
+browser-secure-input · Open side panel: rendered-change
+task-preview-pending · Main chat: rendered-change
+browser-secure-input · Audit thread with a long title that must wrap safely across narro: rendered-change
+task-preview-pending · New thread: rendered-change
+browser-secure-input · More message actions: rendered-change
+task-preview-pending · Copy message: clipboard,notice
+task-preview-pending · Pin message: rendered-change
+browser-secure-input · Reply to message: rendered-change
+task-preview-pending · Branch from here: rendered-change
+browser-secure-input · More message actions: rendered-change
+task-preview-pending · Copy message: clipboard,notice
+browser-secure-input · Reply to message: rendered-change
+task-preview-pending · Pin message: rendered-change
+browser-secure-input · Branch from here: rendered-change
+task-preview-pending · More message actions: rendered-change
+browser-secure-input · Message Nova: rendered-change
+task-preview-pending · Copy message: clipboard,notice
+browser-secure-input · Add to prompt: rendered-change
+task-preview-pending · Reply to message: rendered-change
+browser-secure-input · Create prompt with voice (browser-based): notice
+task-preview-pending · Pin message: rendered-change
+browser-secure-input · Voice conversation: rendered-change
+task-preview-pending · Branch from here: rendered-change
+browser-secure-input · Browser: rendered-change
+task-preview-pending · Approve and run: rendered-change
+browser-secure-input · Files: rendered-change
+browser-secure-input · Threads: rendered-change
+task-preview-pending · Cancel task: rendered-change
+task-preview-pending · Approve and run: rendered-change
+browser-secure-input · Terminal: rendered-change
+task-preview-pending · Cancel task: rendered-change
+browser-secure-input · Settings: rendered-change
+task-preview-pending · Edit queued message: persisted-change
+browser-secure-input · Expand browser: rendered-change
+task-preview-pending · Remove queued message: rendered-change
+browser-secure-input · Close side panel: rendered-change
+task-preview-pending · Move queued message up: rendered-change
+browser-secure-input · Local login fixture: persisted-change
+task-preview-pending · Edit queued message: rendered-change
+browser-secure-input · Close Local login fixture: rendered-change
+task-preview-pending · Remove queued message: rendered-change
+browser-secure-input · New browser tab: rendered-change
+task-preview-pending · Switch to Nova: rendered-change
+browser-secure-input · Go back: rendered-change
+task-preview-pending · Switch to Atlas: rendered-change
+browser-secure-input · Reload page: rendered-change
+task-preview-pending · Switch to Pixel: rendered-change
+browser-secure-input · Browser address: rendered-change
+browser-secure-input · Go to address: rendered-change
+task-preview-pending · Switch to Scout: rendered-change
+task-preview-pending · Switch to A very long teammate name that must never collide with : rendered-change
+browser-secure-input · Take over: rendered-change
+browser-secure-input · Secure login value: rendered-change
+task-preview-pending · Add agent: rendered-change
+browser-secure-input · Submit once on host: native-validation
+browser-secure-input · Use saved login: Local audit login: rendered-change
+browser-secure-input · Teach a task: rendered-change
+88 distinct enabled controls; 0 failures

@@ -162,7 +162,7 @@ export function inspectLayout(): {
         acceptedTruncations++;
       else add('clipped-text', el, `content ${el.scrollWidth}px / box ${el.clientWidth}px`);
     }
-    if (el.matches('button,[role=button],input[type=checkbox],input[type=radio]')) {
+    if (el.matches('button,[role=button],summary,input[type=checkbox],input[type=radio]')) {
       controls++;
       if (r.width < 23.5 || r.height < 23.5)
         add('small-target', el, `${Math.round(r.width)}×${Math.round(r.height)}`);

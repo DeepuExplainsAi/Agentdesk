@@ -282,6 +282,8 @@ export function Customers() {
   );
 }
 export function MailPage() {
+  let selectionGeneration = 0;
+  let tagRevision = 0;
   const [data, { refetch }] = createResource(() => command('depth.list'));
   const [configure, setConfigure] = createSignal(false),
     [compose, setCompose] = createSignal(false),
@@ -395,10 +397,16 @@ export function MailPage() {
                 class="provider-list-row"
                 aria-pressed={selected()?.id === m.id}
                 onClick={async () => {
+                  const generation = ++selectionGeneration;
                   setSelected(m);
-                  const row = await run('mail.read', { id: m.id, read: true });
-                  if (row) setSelected(row);
+                  // Initialize before the asynchronous read: never overwrite a newer tag draft.
                   setTags((m.tags || []).join(', '));
+                  const revision = tagRevision;
+                  const row = await run('mail.read', { id: m.id, read: true });
+                  if (row && generation === selectionGeneration) {
+                    setSelected(row);
+                    if (revision === tagRevision) setTags((row.tags || []).join(', '));
+                  }
                 }}
               >
                 <span>
@@ -451,7 +459,13 @@ export function MailPage() {
               </button>
               <pre class="mail-plain">{selected().raw}</pre>
               <Field label={tr('r11MailTags')}>
-                <input value={tags()} onInput={(e) => setTags(e.currentTarget.value)} />
+                <input
+                  value={tags()}
+                  onInput={(e) => {
+                    tagRevision++;
+                    setTags(e.currentTarget.value);
+                  }}
+                />
               </Field>
               <button
                 onClick={async () => {
