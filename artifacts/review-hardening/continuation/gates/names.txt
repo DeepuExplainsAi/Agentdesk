@@ -8,4 +8,3 @@
       Tests  1 passed (1)
    Start at  19:36:17
    Duration  619ms (tests 96%, import 3%, worker 1%)
-

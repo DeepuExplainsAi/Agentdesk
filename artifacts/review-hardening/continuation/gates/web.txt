@@ -30,7 +30,7 @@ dist/assets/noto-sans-devanagari-devanagari-wght-normal-DWI_L5Cu.woff2    121.19
 dist/assets/index-BzqqGBh3.css                                            320.35 kB │ gzip:  59.43 kB
 dist/assets/index-BoAu7Nzc.js                                           1,649.86 kB │ gzip: 622.66 kB
 
-[plugin builtin:vite-reporter] 
+[plugin builtin:vite-reporter]
 (!) Some chunks are larger than 500 kB after minification. Consider:
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
@@ -46,4 +46,3 @@ A "-" means calls of that hook overlapped, so their times include other work.
 To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
 
 Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
-

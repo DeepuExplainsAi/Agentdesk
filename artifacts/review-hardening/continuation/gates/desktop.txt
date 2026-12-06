@@ -1,4 +1,3 @@
 
 > agentdesk@0.1.0 desktop:build
 > tsc --project desktop/tsconfig.json && tsx desktop/build.ts
-

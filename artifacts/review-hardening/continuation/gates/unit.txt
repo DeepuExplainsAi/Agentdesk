@@ -189,4 +189,3 @@ stdout | tests/reach-load.test.ts > delivers 50 concurrently streaming fixture c
 
     Isolate  53 workers spawned · ~163ms startup each (spawn + environment, per file)
              at least ~8.49s faster with isolate: false — reuses workers across files instead of one per file
-
