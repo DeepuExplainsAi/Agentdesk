@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "sourceCommit": "4aa011e7fbdf12468db69f17f17e696c851eefba",
+  "privateValuesCompared": 1,
+  "allowedPrivateFile": ".env",
+  "environmentFileUntracked": true,
+  "environmentFileIgnored": true,
+  "environmentFileMode": "0o600",
+  "matchesOutsideAllowedFile": 0,
+  "scopes": {
+    "tracked": {
+      "files": 524,
+      "matches": 0,
+      "bytes": 40704780
+    },
+    "ignored-or-untracked": {
+      "files": 24199,
+      "matches": 0,
+      "bytes": 395724050
+    },
+    "artifacts-and-logs": {
+      "files": 828,
+      "matches": 0,
+      "bytes": 66459860
+    },
+    "git-metadata": {
+      "files": 30,
+      "matches": 0,
+      "bytes": 179161
+    },
+    "history-objects": {
+      "files": 1407,
+      "matches": 0,
+      "bytes": 105367819
+    },
+    "session-logs": {
+      "files": 12,
+      "matches": 0,
+      "bytes": 21042
+    }
+  },
+  "unreadableFiles": 0,
+  "unfollowedSymlinks": 52,
+  "elapsedSeconds": 1.165,
+  "limitations": [
+    "Exact values currently supplied in the local file only; no unknown credential or OCR clearance",
+    "All objects stored locally, not remote-only objects or external service logs",
+    "Symlinks not followed outside the repository",
+    "Platform chat and tool-invocation records are outside this filesystem audit; rotate the chat-shared credential"
+  ]
+}

@@ -1,3 +1,19 @@
+# Round 12 — observed execution, no live acceptance
+
+| Area              | Actual result                                                                                                              | Evidence / rerun                                                                  |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Live scenarios1–7 | STUB:3unauthenticated catalog probes failed ECONNRESET;0generation requests,0live replies                                  | artifacts/round12/live.json; `npm run verify:live` from unrestricted direct HTTPS |
+| Local templates   | PASS:original chief-of-staff and dr-eggbot installed/reloaded/uninstalled; explicitly rebound in unit contracts            | config/catalog.json/hash; new unit/browser tests; no live inference               |
+| Runner safeguards | PASS:10new offline tests; free-only selection/guards, redaction, bounded waits, catalog install and binary scan boundaries | scripts/verify-live.ts; scripts/live-checks.ts; tests/live-verification.test.ts   |
+| Full units/builds | PASS:208tests/44files;web and desktop builds                                                                               | artifacts/round12/commands.txt                                                    |
+| Focused browser   | PASS:1test/0retries at1440/1024/390;axe/geometry0findings;three fresh captures opened                                      | tests/e2e/live-templates.spec.ts; artifacts/round12/catalog-*.png                 |
+| Security          | PASS:actual1private value compared;0matches outside.env;ignored/untracked/mode600                                          | artifacts/round12/security.json; `npm run verify:private`                         |
+| External boundary | STUB:network is outside the sandbox allowlist, not a missing-key or billing diagnosis                                      | GAPS R12-LIVE; docs/LIVE-VERIFICATION.md with exact owner steps                   |
+
+Use the current fixed session branch based on the latest main; branch creation/switching is prohibited by this session. One new PR at the end, no merge/release, no credential upload or external proxy. No model/provider transport, UI layout or existing fixture assertion was weakened. The live runner observes native responses; only its unit tests use offline contracts. Earlier heavy gates below remain historical, not newly rerun Round12 evidence. The three final catalog captures were actually opened and reviewed; controls fit at phone/tablet/desktop sizes. No new reference artwork or third-party templates were copied.
+
+## Earlier progress (superseded above where applicable)
+
 # Round 11 — final local acceptance
 
 Frozen runtime/test/build source **dec1442**. Final documentation/evidence commits do not change those inputs. Same working branch and PR1; no PR merge/release. Verification index: `artifacts/round11/verification.json`;241input hashes: `source-manifest.json`.

@@ -10,6 +10,8 @@
 
 - The incoming plan failed the existing formatter. Preserve its exact bytes at `docs/reference/round12-original.md` and format the active plan; do not weaken formatting checks.
 
+- Final executable freeze is `4aa011e`:208unit tests/44files, web/desktop builds and the three-width catalog browser test passed. Fresh live command returned2/STUB after3unauthenticated ECONNRESET probes,0generation requests. Exact-value audit compared1actual private value and found0matches outside the ignored file. No live feature disposition is upgraded. Final audit can use `--stdout` to avoid recursive evidence commits.
+
 ## Earlier decisions
 
 # Decisions

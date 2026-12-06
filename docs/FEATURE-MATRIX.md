@@ -1,4 +1,6 @@
-# Round 11 feature matrix
+# Feature matrix — Round 12 live evidence reconciliation
+
+Round12 does not promote any row to live-accepted: every live scenario is STUB due to the documented network boundary R12-LIVE. The original93local-contract dispositions remain87REAL/5PARTIAL/1STUB. New original templates have local unit/browser installation evidence, not real replies. See LIVE-VERIFICATION.md and artifacts/round12/live.json.
 
 Reconciled source-backed inventory. REAL means implemented local behavior exercised by fixtures, never real-account, native-device or exact reference-product certification. Each requested subitem has a stable row. PARTIAL external rows retain concrete owner acceptance procedures; disabled product-only surfaces are STUB. No parity percentages.
 
@@ -13,7 +15,7 @@ Reconciled source-backed inventory. REAL means implemented local behavior exerci
 | rail-7       | rail       | CRM                                                       | REAL    | src/App.tsx; src/components/                                                            | tests/e2e/workspace.spec.ts; scripts/audit/catalog.ts                                             | —                   |
 | rail-8       | rail       | Email                                                     | REAL    | src/App.tsx; src/components/                                                            | tests/e2e/workspace.spec.ts; scripts/audit/catalog.ts                                             | —                   |
 | rail-9       | rail       | Dashboard                                                 | REAL    | src/App.tsx; src/components/                                                            | tests/e2e/workspace.spec.ts; scripts/audit/catalog.ts                                             | —                   |
-| rail-10      | rail       | Marketplace                                               | REAL    | src/App.tsx; src/components/                                                            | tests/e2e/workspace.spec.ts; scripts/audit/catalog.ts                                             | —                   |
+| rail-10      | rail       | Marketplace                                               | REAL    | src/components/Marketplace.tsx; config/catalog.json; server/local-catalog.ts            | tests/live-verification.test.ts; tests/e2e/live-templates.spec.ts (local install, not live)       | R12-LIVE            |
 | rail-11      | rail       | Settings                                                  | REAL    | src/App.tsx; src/components/                                                            | tests/e2e/workspace.spec.ts; scripts/audit/catalog.ts                                             | —                   |
 | rail-12      | rail       | Server settings                                           | REAL    | src/App.tsx; src/components/                                                            | tests/e2e/workspace.spec.ts; scripts/audit/catalog.ts                                             | —                   |
 | rail-13      | rail       | Credits and hosted purchases                              | STUB    | src/components/AccountPreviews.tsx                                                      | tests/e2e/workspace.spec.ts                                                                       | R11-COMMERCE        |
@@ -142,3 +144,18 @@ Final executed counts and source identification are recorded in `PROGRESS.md` an
 | Unsupported / external | Commerce and OS-settings launcher disabled;5external acceptance rows remainPARTIAL                                                                                                       | Exact owner-PC/keyring/monitor, CLI/account/site/mail/voice/push, signing/update and independent review procedures; no fake acceptance |
 
 Final exact-source acceptance: `artifacts/round11/verification.json`; source dec1442. No previous combined/partial run is substituted for the complete final48-test invocation/full crawl/full546layouts.
+
+## Round 12 live-only acceptance overlay
+
+These rows are an evidence overlay, not additional entries in the93-contract inventory. None gained live evidence in this restricted environment.
+
+| Live area                                         | Status | Evidence / exact next action                                                                                        |
+| ------------------------------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------- |
+| Basics, streaming, queue, steering, stop, restart | STUB   | artifacts/round12/live.json; docs/LIVE-VERIFICATION.md; R12-LIVE                                                    |
+| Agent-to-agent and policy                         | STUB   | Same report/runner; do not infer model tool use from fixtures                                                       |
+| Three-agent combined answer                       | STUB   | Same report/runner; explicit owner continuation documented                                                          |
+| Every-minute routine                              | STUB   | Same report/runner; two real minute boundaries required                                                             |
+| New-chat memory and installed skill               | STUB   | Same report/runner; random context-only values required                                                             |
+| Signed trigger, agent, condition and approval     | STUB   | Same report/runner; actual pause/decision/resume required                                                           |
+| Both original prebuilt agent replies              | STUB   | Local install/reload/uninstall PASS; actual free-model replies unavailable                                          |
+| Exact-value filesystem/history/log scan           | PASS   | artifacts/round12/security.json;1private value actually compared,0matches outside.env; platform/remote/OCR excluded |
