@@ -11,3 +11,9 @@ Every round, always:
 - Final table columns: area | PASS/FAIL/STUB | how to run it | OCR result.
 - Clean-room: your own design and code; no reference product name, no copied assets or code, in files, commits or PR text. Keep the current AgentDesk look.
 - Do not stop mid-round: finish end to end, green hosted checks on the final head, then report.
+
+## Self-fixing rule (overrides any "stop and ask" about review or audit findings)
+- Run OCR (delegation mode) on every changed file, and read every CodeRabbit comment on the PR. Fix every valid High, Critical and Medium finding yourself in the same round, without asking. Add a regression test for each real bug.
+- After each fix rerun the gates, then rerun OCR on the files you touched. Repeat until OCR shows no High/Critical and CodeRabbit has no open valid comment (max 3 loops, report the loop count).
+- Rebut an invalid finding with a one-line reason. Never weaken tests, assertions or thresholds. Never raise a timeout to hide a failure; find the root cause.
+- Ask the owner only for: merging, deleting branches, history rewrites, anything touching secrets, or a real conflict between two plan files.
