@@ -1,34 +1,40 @@
-# AgentDesk status
+# AgentDesk status — Round 13
 
-**Round 11 local sweep complete; external owner acceptance remains.**
-Original TypeScript/SolidJS workspace, Node22.12+ and SQLite/WAL.
-Existing Electron wrapper retained; no second native stack.
-Trusted-owner design, not hostile multi-tenant/OS-isolation certification.
+build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM.
 
-## Run
+**Local UI/offline gates PASS; single all-seven owner live run STUB.**
+Current session branch and existing PR2 only; no merge, new branch or new PR.
+No provider network calls were made from this sandbox this round.
+Owner reports two six-of-seven runs, not one all-seven acceptance.
 
-`npm ci && npm run build && npm start`, after protecting first-owner setup.
-Credentials belong in ignored `.env`/protected encrypted storage, never reports.
-Release/owner-device steps: `RELEASE-CHECK.md`; generic CLI: `ADAPTERS.md`.
+## Run it
 
-## Final observed local evidence
+`npm ci && npm run build && npm start` after protecting first-owner setup.
+Node22.12+, Python3 for the offline private-value audit.
+Owner live sequence: `npm ci`, `npm run build`, `npm run verify:live`, `npm run verify:private`.
+Privately configure the ignored environment file; never paste credentials into commands/evidence.
+The runner alone enforces free-suffix models; ordinary application defaults are independent.
 
-Runtime/test/build source dec1442; later delivery commits change evidence/docs only.
+## Fresh evidence
 
-| Area                                                             | Result                                                                                                                      |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Unit / builds                                                    | PASS:198tests/43files; web and desktop builds                                                                               |
-| Full browser suite                                               | PASS:48/48 in one invocation,0retries                                                                                       |
-| Full mechanisms                                                  | PASS:182states/1061enabled/161disabled/0failures/0unreachable                                                               |
-| Full layouts                                                     | PASS:546captures at1440/1024/390,0findings;165smoke also0                                                                   |
-| Features                                                         | Palettes, notification overrides/sounds, mail tags/rules/columns, cost shares, companion chat/tasks/revoke, window recovery |
-| Hosted runtime                                                   | PASS:3OS unsigned desktop/Linux smoke, installed companion/package, container health                                        |
-| Billing / OS-settings launcher                                   | STUB: disabled with concrete reasons                                                                                        |
-| Real accounts / clean-device install / signing / security review | PARTIAL: exact owner steps, never inferred from fixtures/packages                                                           |
+| Area              | Result                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| Hygiene           | PASS:201reference files removed normally; links repaired; stricter name guard; no rewrite |
+| Marketplace       | PASS local grid:14cards;12external STUB with reasons;2local Configure flows retained      |
+| CRM               | PASS local sort/filter/columns/current-view CSV; Payments STUB, no backend                |
+| Email             | PASS local unread/tag/three-column plaintext layout; remote flags/accounts unaccepted     |
+| General           | PASS checkbox/control spacing at three widths                                             |
+| Offline runner    | PASS5deterministic tests: bounded safe retries and stream→stop→reopen; no live inference  |
+| Units/builds      | PASS218tests/46files; web and desktop builds                                              |
+| Browser           | PASS2focused tests/0retries; four surfaces at1440/1024/390 plus template lifecycle        |
+| Layout / controls | PASS42targeted cases/0findings;14crawl states/0failures, not full registry rerun          |
+| Private audit     | PASS:1private value compared;0outside matches; ignored/untracked mode600                  |
+| Live acceptance   | STUB:single unrestricted all-seven owner run outstanding (R13-LIVE)                       |
 
-Evidence: `../artifacts/round11/verification.json`; [FEATURE-MATRIX.md](FEATURE-MATRIX.md).
-Exact final delivery-head hosted checks are in PR1; resolved failures remain documented.
-Full scope/history: root `PROGRESS.md`; exact remaining boundaries: root `GAPS.md`.
-Reference images stay in `docs/reference/` and `docs/reference/full/`, never runtime assets.
-Hygiene: `reference/round11-hygiene.md`; text scans do not clear image pixels/history.
-Phone store client is out of scope; PWA shell is not an offline backend/native app.
+Evidence: ../artifacts/round13/README.md and commands.txt; before/after12captures each.
+Changed control rows: MECHANISM.md; boundary ledger: ../GAPS.md; inventory: FEATURE-MATRIX.md.
+Exact owner steps/legacy report paths: LIVE-VERIFICATION.md.
+Other tracked publication candidates were reported, not deleted: PUBLICATION-REVIEW.md.
+No real account/payment/native device/signing/security certification is claimed.
+Private audit does not clear unknown credentials, OCR, remote-only history or platform logs.
+Earlier full-suite/layout/hosted receipts are historical; exact-head hosted status belongs in PR2.

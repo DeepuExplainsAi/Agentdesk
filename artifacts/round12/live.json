@@ -1,0 +1,98 @@
+{
+  "startedAt": "2026-12-06T05:50:50.218Z",
+  "finishedAt": "2026-12-06T05:50:52.280Z",
+  "sourceCommit": "4aa011e7fbdf12468db69f17f17e696c851eefba",
+  "runId": "5701f00f-b323-4d93-8856-0ea9ce01645e",
+  "isolatedState": ".agentdesk/live-verification/5701f00f-b323-4d93-8856-0ea9ce01645e",
+  "scope": "Opt-in core/runtime integration with native live transport; no browser/UI acceptance inferred",
+  "status": "STUB",
+  "catalogAttempts": [
+    {
+      "attempt": 1,
+      "failure": {
+        "type": "TypeError",
+        "code": "ECONNRESET"
+      },
+      "elapsedMs": 24,
+      "authenticated": false
+    },
+    {
+      "attempt": 2,
+      "failure": {
+        "type": "TypeError",
+        "code": "ECONNRESET"
+      },
+      "elapsedMs": 15,
+      "authenticated": false
+    },
+    {
+      "attempt": 3,
+      "failure": {
+        "type": "TypeError",
+        "code": "ECONNRESET"
+      },
+      "elapsedMs": 5,
+      "authenticated": false
+    }
+  ],
+  "selectedModels": [],
+  "transport": [],
+  "results": [
+    {
+      "area": "basics",
+      "status": "STUB",
+      "evidence": {
+        "reason": "Catalog/network unavailable or no eligible free models; no authenticated generation attempted"
+      }
+    },
+    {
+      "area": "agent-to-agent",
+      "status": "STUB",
+      "evidence": {
+        "reason": "Catalog/network unavailable or no eligible free models; no authenticated generation attempted"
+      }
+    },
+    {
+      "area": "three-agent-combination",
+      "status": "STUB",
+      "evidence": {
+        "reason": "Catalog/network unavailable or no eligible free models; no authenticated generation attempted"
+      }
+    },
+    {
+      "area": "routine",
+      "status": "STUB",
+      "evidence": {
+        "reason": "Catalog/network unavailable or no eligible free models; no authenticated generation attempted"
+      }
+    },
+    {
+      "area": "memory-and-skill",
+      "status": "STUB",
+      "evidence": {
+        "reason": "Catalog/network unavailable or no eligible free models; no authenticated generation attempted"
+      }
+    },
+    {
+      "area": "workflow",
+      "status": "STUB",
+      "evidence": {
+        "reason": "Catalog/network unavailable or no eligible free models; no authenticated generation attempted"
+      }
+    },
+    {
+      "area": "prebuilt-agents",
+      "status": "STUB",
+      "evidence": {
+        "reason": "Catalog/network unavailable or no eligible free models; no authenticated generation attempted"
+      }
+    }
+  ],
+  "observations": [],
+  "securityReport": "artifacts/round12/security.json",
+  "limitations": [
+    "No paid routing or demo fallback",
+    "No provider key in persisted configuration",
+    "No remote/platform-log or device certification"
+  ]
+}

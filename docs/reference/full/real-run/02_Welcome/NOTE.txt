@@ -1,7 +1,0 @@
-02 Welcome
-
-01_Build-your-AI-team-screen.png
-  "Build your AI team" screen: Sign-in ke baad app poochta hai ki AI kaunsa use karna hai. Humne "Use free models" chuna, OpenRouter baad mein Settings se joda.
-
-02_Pehla-agent-banane-ka-page.png
-  Pehla agent banane ka page: Seedha "Create your first agent" form khulta hai. Default model OpenCode / Big Pickle (free) hota hai.

@@ -1,3 +1,4 @@
+import connectorCatalog from '../../config/connections.json';
 import { t as tr, label } from '../i18n';
 import { Connections } from './WebFeatures';
 import { LocalCatalog } from './LocalData';
@@ -64,7 +65,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                     ? agentTemplates.length
                     : t === 'Skills'
                       ? skillTemplates.length
-                      : 3}
+                      : connectorCatalog.length}
                 </span>
               </button>
             )}
@@ -226,7 +227,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
         </div>
       </Show>
       <Show when={tab() === 'Apps'}>
-        <Connections />
+        <Connections query={query()} />
       </Show>
       <Show when={skill()}>
         <Modal

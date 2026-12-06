@@ -1,0 +1,33 @@
+Source 4aa011e7fbdf12468db69f17f17e696c851eefba
+Actual output excerpts from executed commands; full transient logs remain local.
+Local gate chain exit0; live command exit2 means STUB, not PASS.
+
+[format]
+Checking formatting...
+All matched files use Prettier code style!
+
+[unit]
+Test Files  44 passed (44)
+Tests  208 passed (208)
+Duration  26.70s (tests 82%, import 17%, transform 1%, worker 1%)
+
+[web build]
+✓ built in 4.67s
+
+[desktop build]
+> tsc --project desktop/tsconfig.json && tsx desktop/build.ts
+
+[focused browser]
+Running 1 test using 1 worker
+✓  1 tests/e2e/live-templates.spec.ts:8:1 › both original prebuilt templates install and uninstall through the catalog at three widths without sending a model request (11.4s)
+1 passed (13.1s)
+
+[live attempt]
+basics: STUB
+agent-to-agent: STUB
+three-agent-combination: STUB
+routine: STUB
+memory-and-skill: STUB
+workflow: STUB
+prebuilt-agents: STUB
+Report: artifacts/round12/live.json; overall STUB

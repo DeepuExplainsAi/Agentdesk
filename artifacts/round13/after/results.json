@@ -1,0 +1,91 @@
+{
+  "stage": "after",
+  "captures": 12,
+  "findings": [
+    {
+      "surface": "marketplace",
+      "width": 1440,
+      "height": 900,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "surface": "crm",
+      "width": 1440,
+      "height": 900,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "surface": "email",
+      "width": 1440,
+      "height": 900,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "surface": "general",
+      "width": 1440,
+      "height": 900,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "surface": "marketplace",
+      "width": 1024,
+      "height": 768,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "surface": "crm",
+      "width": 1024,
+      "height": 768,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "surface": "email",
+      "width": 1024,
+      "height": 768,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "surface": "general",
+      "width": 1024,
+      "height": 768,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "surface": "marketplace",
+      "width": 390,
+      "height": 844,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "surface": "crm",
+      "width": 390,
+      "height": 844,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "surface": "email",
+      "width": 390,
+      "height": 844,
+      "findings": [],
+      "accessibilityViolations": []
+    },
+    {
+      "surface": "general",
+      "width": 390,
+      "height": 844,
+      "findings": [],
+      "accessibilityViolations": []
+    }
+  ],
+  "errors": []
+}

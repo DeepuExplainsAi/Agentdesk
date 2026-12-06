@@ -1,5 +1,7 @@
 # Local PC release check
 
+build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM.
+
 Run these commands from the repository root on the **existing session branch**. Do not merge, switch branches, publish a release, or change account billing. Hosted CI is not a prerequisite for running this checklist. Record the exact `git rev-parse HEAD`, OS, Node/npm versions, exit codes and installer hashes alongside your results. This is an owner-run checklist, **not a claim that native PC acceptance was executed here**.
 
 ## 1. Prerequisites and isolation

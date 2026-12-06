@@ -64,7 +64,7 @@
     "note": "Native OS-settings launcher is also explicitly disabled in the matrix reconciliation; each external PARTIAL row has exact GAPS owner steps."
   },
   "referenceComparison": "docs/FEATURE-MATRIX.md",
-  "hygiene": "docs/reference/round11-hygiene.md",
+  "hygiene": "build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM",
   "locales": {
     "languages": ["en", "hi", "es", "de"],
     "newAuthoredKeysPerLanguage": 62

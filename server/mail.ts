@@ -108,6 +108,11 @@ export class MailService {
       });
       return { configured: true };
     });
+    core.handlers.set('mail.read', ({ id, read }) => {
+      const message = core.require<any>('mailMessages', id);
+      core.store.put('mailRead', { id, fingerprint: this.fingerprint(message.raw), read });
+      return this.applyLabels(message);
+    });
     core.handlers.set('mail.tags', ({ id, tags }) => {
       const message = core.require<any>('mailMessages', id);
       core.store.put('mailLabels', {
@@ -160,6 +165,7 @@ export class MailService {
   }
   applyLabels(message: any) {
     const manual = this.core.store.get<any>('mailLabels', message.id);
+    const read = this.core.store.get<any>('mailRead', message.id);
     const tags = manual?.fingerprint === this.fingerprint(message.raw) ? manual.tags : [];
     const automatic = this.core.store
       .all<any>('mailRules')
@@ -174,6 +180,7 @@ export class MailService {
     return this.core.store.put('mailMessages', {
       ...message,
       tags: [...new Set([...tags, ...automatic])],
+      unread: !(read?.fingerprint === this.fingerprint(message.raw) && read.read),
     });
   }
   refreshLabels() {

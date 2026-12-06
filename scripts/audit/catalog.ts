@@ -316,7 +316,7 @@ add('provider-demo', async (c) => {
   await nav(c.page, 'Providers');
   await c.page.locator('.provider-list-row').filter({ hasText: 'Offline demo' }).click();
 });
-for (const tab of ['Agents', 'Skills'])
+for (const tab of ['Apps', 'Agents', 'Skills'])
   add('marketplace-' + slug(tab), async (c) => {
     await nav(c.page, 'Marketplace');
     await c.page

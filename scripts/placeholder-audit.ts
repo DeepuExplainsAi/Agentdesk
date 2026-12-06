@@ -6,7 +6,7 @@ function count(revision: string, paths: string[]) {
   try {
     output = execFileSync(
       'git',
-      ['grep', '-I', '-i', '-E', '-n', '-e', pattern, revision, '--', ...paths, ':!docs/reference'],
+      ['grep', '-I', '-i', '-E', '-n', '-e', pattern, revision, '--', ...paths],
       { maxBuffer: 32 * 1024 * 1024 },
     ).toString();
   } catch (error: any) {
@@ -31,7 +31,7 @@ const result = {
   pattern,
   before,
   after,
-  note: 'Counts include every catalog. Full tracked-text scope excludes immutable reference inputs and binary files only. Generated evidence and historical reports are included in the full scope. Translation and duplicated registry/report entries change lexical totals without proving implementation completion.',
+  note: 'Counts include every catalog. Full tracked-text scope excludes binary files only. Generated evidence and historical reports are included in the full scope. Translation and duplicated registry/report entries change lexical totals without proving implementation completion.',
   source: { before: count(before, ['src']), after: count(after, ['src']) },
   allTrackedText: { before: count(before, ['.']), after: count(after, ['.']) },
 };

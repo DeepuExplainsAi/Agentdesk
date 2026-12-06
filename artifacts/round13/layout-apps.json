@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-06T06:43:29.050Z",
+  "mode": "full",
+  "screens": 3,
+  "findings": 0,
+  "registryStates": 183,
+  "records": [
+    {
+      "screen": "marketplace-apps",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-marketplace-apps.png",
+      "controls": 31
+    },
+    {
+      "screen": "marketplace-apps",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-marketplace-apps.png",
+      "controls": 28
+    },
+    {
+      "screen": "marketplace-apps",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-marketplace-apps.png",
+      "controls": 21
+    }
+  ]
+}

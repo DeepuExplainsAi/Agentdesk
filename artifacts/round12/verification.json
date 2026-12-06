@@ -1,0 +1,38 @@
+{
+  "status": "LOCAL_PASS_LIVE_STUB_NETWORK_RESTRICTED",
+  "sourceCommit": "4aa011e7fbdf12468db69f17f17e696c851eefba",
+  "unit": {
+    "tests": 208,
+    "files": 44,
+    "status": "PASS"
+  },
+  "format": "PASS",
+  "webBuild": "PASS",
+  "desktopBuild": "PASS",
+  "focusedBrowser": {
+    "tests": 1,
+    "retries": 0,
+    "widths": [1440, 1024, 390],
+    "accessibilityAndGeometryFindings": 0,
+    "scope": "Template local installation only; no live model requests",
+    "status": "PASS"
+  },
+  "live": {
+    "status": "STUB",
+    "scenarios": 7,
+    "catalogAttempts": 3,
+    "generationRequests": 0,
+    "realReplies": 0,
+    "report": "artifacts/round12/live.json",
+    "reason": "Catalog host outside sandbox outbound allowlist; unauthenticated probes ECONNRESET"
+  },
+  "securityReport": "artifacts/round12/security.json",
+  "commands": "artifacts/round12/commands.txt",
+  "sourceManifest": "artifacts/round12/source-manifest.json",
+  "ownerRunbook": "docs/LIVE-VERIFICATION.md",
+  "gap": "R12-LIVE",
+  "priorHeavyGates": "Historical only; full browser/crawl/layout not repeated this round",
+  "hostedReceipt": "Final exact-head PR comment; hosted packaging is not live provider acceptance",
+  "referenceOriginalSha256": "dc8f167aa2b6cdf10f7f6a7e5f5f12879634afbfe4e83b70fd3a953d9041990b",
+  "nativeOrAccountCertification": false
+}

@@ -33,7 +33,7 @@ New-state desktop/narrow captures were sampled; see index for exact filenames. T
 
 The additional local extension-worker/panel command was attempted after acceptance but could not launch: the full installed Chromium executable is absent. This environment only supplied the separate audit browser. The extension worker/panel is **not verified here**; RELEASE-CHECK includes the owner browser-install prerequisite. This is separate from the passing HTTP pairing/revocation fixtures and43-test browser gate. Failure log: `artifacts/round9-continuation/extension-prerequisite.txt`.
 
-Recursive catalog-inclusive diagnostic (reference/binaries excluded): source158→18froma8c62c2 or53→18from73313cb. Full delivery text396lines/397occurrences→135/150, or418/446→135/150from continuation baseline. Full per-file counts: `artifacts/round9-placeholder-counts.json`. The18source matches are commercial exceptions only; lexical reductions are not proof of service implementation.
+Recursive catalog-inclusive diagnostic (build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM excluded): source158→18froma8c62c2 or53→18from73313cb. Full delivery text396lines/397occurrences→135/150, or418/446→135/150from continuation baseline. Full per-file counts: `artifacts/round9-placeholder-counts.json`. The18source matches are commercial exceptions only; lexical reductions are not proof of service implementation.
 
 Exact owner PC commands: [RELEASE-CHECK.md](RELEASE-CHECK.md). Hosted CI was not awaited; no final-head hosted green is claimed. Native clean-user installs/signing/keyrings/devices, actual third-party services and independent review remain unexecuted. Historical evidence below does not supersede this fresh run.
 

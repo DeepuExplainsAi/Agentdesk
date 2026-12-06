@@ -79,6 +79,7 @@ export const depthSchemas = {
     password: z.string().min(1).max(4000),
     tls: z.boolean().default(true),
   }),
+  'mail.read': z.object({ id, read: z.boolean().default(true) }).strict(),
   'mail.tags': z.object({ id, tags: z.array(z.string().trim().min(1).max(40)).max(20) }).strict(),
   'mail.rule': z
     .object({

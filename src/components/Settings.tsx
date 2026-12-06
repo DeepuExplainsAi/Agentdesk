@@ -169,7 +169,13 @@ export default function Settings(props: {
             <Icon name="right" size="var(--size-12px)" />
           </button>
         </nav>
-        <div class="settings-content" tabindex="0" role="region" aria-label={label(tab())}>
+        <div
+          class="settings-content"
+          classList={{ 'general-settings': tab() === 'General' }}
+          tabindex="0"
+          role="region"
+          aria-label={label(tab())}
+        >
           <header>
             <h2>{label(tab())}</h2>
           </header>

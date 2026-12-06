@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "4aa011e7fbdf12468db69f17f17e696c851eefba",
+  "sha256ByPath": {
+    "config/catalog.json": "440d2e316e989d3ef8c149f4619f631c8616354c0cd39a30a7249a009560a00b",
+    "config/catalog.sha256": "27fc35796ae93ec1170844aedce00783d170e824ef3d7c5dea3469d0ae409d67",
+    "package.json": "574e8f9fba9ac4667af8515a5085962ae82d641258620574b3b3121b9231d224",
+    "scripts/live-checks.ts": "69e8e7f60441488e2d1fd22c5bf191f5e297eb028b855a71a2c265dfbe2c35db",
+    "scripts/scan-private-values.py": "f8c29ccc3285baa4c6b074b5a33868f31bfd0e8bdd1237ad08dfe18be890c445",
+    "scripts/verify-live.ts": "2b4e081241342d9eba5059d6296ae705099f0305cd50d2717a911085b23ccdd6",
+    "tests/e2e/live-templates.spec.ts": "3b32fda343eff877f77f4ae2c53d1e72def2b34c95e170a8b3544d4cf3f09e37",
+    "tests/live-verification.test.ts": "f46af691eb6e151eafdcc64d49c87d0d104c2ee23e2909911d319b438b3db93a"
+  }
+}

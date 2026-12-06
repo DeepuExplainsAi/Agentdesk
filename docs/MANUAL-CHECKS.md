@@ -1,5 +1,7 @@
 # Continuation: local PC commands without hosted CI
 
+build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM.
+
 Run [RELEASE-CHECK.md](RELEASE-CHECK.md) for exact Windows PowerShell and macOS/Linux setup, strict serial tests, report completeness checks, enabled rotation/preview/language journeys, unsigned per-OS packaging, container health and installed extension steps. These steps do not require hosted CI to be available. Local fixture results do not certify real OS/device/account/signing acceptance; record each command actually run against the exact SHA.
 
 The three account-free controls are implemented and locally accepted on frozen3dcc186, including the host-volume fix: complete check191unit/42files/153smoke0, desktopbuild,43full browser/178statecrawl,534layouts0 and both audits0. Durable evidence/logs: artifacts/round9-verification.json. No previous-SHA browser substitution. Their old disabled/manual-only status is superseded. These automated Linux results do not mark any native-PC/manual checklist below executed. Existing real account/native/device checklists below still apply to those distinct services, not to these controls.

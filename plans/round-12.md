@@ -5,6 +5,7 @@ Context: PR #1 is merged into main and the old working branch is deleted. Create
 Key: the owner puts an OpenRouter test key in the local `.env` as `OPENROUTER_API_KEY` (free account, no billing). Use ONLY models whose id ends with `:free`. Never print, log, commit or write the key anywhere (reports, screenshots, artifacts). If a free model is rate limited, wait and retry or switch to another `:free` model. If the key is missing, stop that part and write one GAPS.md row.
 
 Do, with real model replies (not the demo provider), and report PASS / FAIL / STUB with command output as evidence. Fix FAILs.
+
 1. Basics: create agent, send message, streamed reply, queue a 2nd message while busy, steer, stop. Restart: history is still there.
 2. Agent-to-agent: A sends a task to B, B replies to A, thread visible in both, communication policy enforced.
 3. One agent distributes work to 2 others and returns one combined answer (3 agents, real task).

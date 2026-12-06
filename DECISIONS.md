@@ -1,3 +1,30 @@
+# Round 13 — ordered addendum decisions
+
+- Keep current branch and PR2; no merge or new branch/PR. The latest addendum controls conflicts.
+- Remove build-time visual guides/images in a normal tracked deletion first, repair links and strengthen the existing naming guard by removing its obsolete directory exemption. No history rewrite.
+- No provider network requests; owner-PC all-seven acceptance stays unverified. The existing ignored local credential is never displayed or copied.
+- Capture current Apps, CRM, Email and General at three widths before UI edits, then implement original local controls and repeat captures/tests.
+
+build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM.
+
+## Earlier decisions
+
+# Round 12 — live verification decisions
+
+- Execute on the active fixed session branch, based on current main; do not create/switch branches. Open exactly one new PR after verification.
+- Keep the supplied credential only in the ignored local environment file, mode600; no credential values in commands, reports, model prompts or commits. Treat the chat-shared credential as rotation-required.
+- Use only explicitly selected model IDs ending in `:free`, with zero-priced catalog entries. No automatic paid routing, demo substitution, external proxy/relay or fabricated live acceptance.
+- Initial unauthenticated catalog probe failed before authentication with ECONNRESET. The host is outside this sandbox's outbound allowlist. Continue buildable work and local tests; mark unavailable live scenarios STUB with exact owner rerun steps. Do not bypass host restrictions.
+- Add one bounded opt-in live runner for all seven scenarios, including real elapsed scheduler time, a separate-process history reopen, explicit queued steering semantics and signed workflow trigger/approval. Persist only sanitized evidence; isolated run state remains ignored.
+- The requested two prebuilt agents are absent from the bundled catalog. Add original local templates rather than invent an installation result. New templates must be switched explicitly to the selected free model before any live turn.
+- Run an exact-value security scan over repository files, ignored artifacts/logs and all locally stored history objects. Report limits honestly; do not print the searched value or infer remote/platform clearance.
+
+- The incoming plan failed the existing formatter. Preserve its exact bytes at build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM and format the active plan; do not weaken formatting checks.
+
+- Final executable freeze is `4aa011e`:208unit tests/44files, web/desktop builds and the three-width catalog browser test passed. Fresh live command returned2/STUB after3unauthenticated ECONNRESET probes,0generation requests. Exact-value audit compared1actual private value and found0matches outside the ignored file. No live feature disposition is upgraded. Final audit can use `--stdout` to avoid recursive evidence commits.
+
+## Earlier decisions
+
 # Decisions
 
 ## Round 10 completion — hosted verification PASS
@@ -10,7 +37,7 @@ Corrected source/docs head **61e754f** genuinely executed and passed all three w
 
 Hosted execution resumed onbb3e123: **extension worker/panel/package PASS47523639565**, **container build/health PASS47523639515**. Local full-browser download is still blocked, but this is now real hosted extension evidence, not an inferred pass. Desktop47523639562 actually ran and failed only the documented plan-name guard; the prior payment annotation is no longer the final-head diagnosis.
 
-To satisfy both unchanged assertions and preservation: retained the supplied plan **byte-for-byte** as `docs/reference/round10-original.md` (SHA2567ee6412a5de7f7c72c714bd6bb0fe34ade209823f16ad4a6c569f6d920f4a4d8); active plan only replaces fixed-branch/reference-name literals with neutral wording/links. No file or original instruction, reference image, email, credential or history was deleted. No test exclusion/assertion or shipped behavior changed. The unchanged name guard now **PASS1/1**, log `artifacts/round10/name-guard-fixed.txt`. The initial read-only hygiene snapshot and failure logs remain intact as history.
+To satisfy both unchanged assertions and preservation: retained the supplied plan **byte-for-byte** as build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM (SHA2567ee6412a5de7f7c72c714bd6bb0fe34ade209823f16ad4a6c569f6d920f4a4d8); active plan only replaces fixed-branch/reference-name literals with neutral wording/links. No file or original instruction, reference image, email, credential or history was deleted. No test exclusion/assertion or shipped behavior changed. The unchanged name guard now **PASS1/1**, log `artifacts/round10/name-guard-fixed.txt`. The initial read-only hygiene snapshot and failure logs remain intact as history.
 
 Rerun hosted desktop on the corrected documentation; exact pushed-head results go in PR1. Retain the accepted191/43/178/534web-source gates under plan item2 because **all runtime/test/build source remains unchanged**. Native clean-user installs/keyring/signing/real accounts/security review and product billing remain owner-only. Web build complete. STATUS is the current standalone handoff; the initial failure dispositions below are historical.
 
@@ -92,10 +119,20 @@ Rerun hosted desktop on the corrected documentation; exact pushed-head results g
 
 - Expanded smoke registry has55states/165real isolated cases. On unchanged corrected runtime the full browser attempt passed47tests but its smoke deadline expired at8minutes near the end, with zero findings in completed records. Increased only that harness timeout to15minutes; no assertion, detector, coverage or application performance limit weakened, no retries enabled. Preserve failed-attempt metadata and re-run every non-crawl browser test plus the full546layout. The complete182-state mechanism crawl remains accepted because all of its inputs/runtime are byte-identical and the changed timeout belongs to a different test.
 
-- Manual reference/capture review caught semantics/structure missed by zero geometry findings: usage percentage header still said Completed; mail folders/messages/reader were all vertically stacked on desktop. Corrected localized Share and real wide three-column mail with compact rule form, preserving single-column phone flow and all existing handlers. New browser assertions require the semantic heading and3wide/1narrow columns. Focused5tests and6targeted layouts pass; all three mail widths and corrected usage capture were actually opened. Stop the incomplete full layout and rerun the entire48-test/full546 final pipeline on this new freeze, rather than claim prior source parity.
+- Manual build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM review caught semantics/structure missed by zero geometry findings: usage percentage header still said Completed; mail folders/messages/reader were all vertically stacked on desktop. Corrected localized Share and real wide three-column mail with compact rule form, preserving single-column phone flow and all existing handlers. New browser assertions require the semantic heading and3wide/1narrow columns. Focused5tests and6targeted layouts pass; all three mail widths and corrected usage capture were actually opened. Stop the incomplete full layout and rerun the entire48-test/full546 final pipeline on this new freeze, rather than claim prior source parity.
 
 - Final freeze dec1442 passed198units/43files, web/desktop builds, entire48browser/0retries including fresh182-state mechanism crawl and full546layout/0findings. All final gates rerun after the last visual correction; earlier combined/partial results are historical, not substitutes. Preserve resolved failure metadata, originals/history and exact external owner boundaries. Receipt commits contain docs/evidence only; exact delivery-head hosted checks are recorded in PR1 without a recursive commit loop.
 
 ## Final delivery hosted candidate retention
 
 Candidate3f4ffeb Windows communication fixture timed out at its unchanged5second deadline; Linux/macOS packages, companion and container passed. Preserve failed candidate annotations instead of claiming all-green. Direct failed-job rerun was attempted and denied HTTP403. Publish an evidence-only revision to trigger the existing PR workflows without modifying runtime/test/build files, timeouts or assertions. A fresh success will not erase or relabel the earlier failure. Final exact-head receipt stays in PR1 to avoid a recursive evidence-commit loop.
+
+## Round 13 — fixed-branch reconciliation and original UI
+
+- Latest addendum controls order: normal hygiene deletion, four UI surfaces, offline runner hardening, then evidence. Remain on the current session branch and existing PR2; no new branch/PR, merge or provider network calls.
+- Fourteen original connector cards use the existing authored icon vocabulary and new original names/descriptions, with translated registry text in four catalogs. Twelve external cards remain visibly unavailable, each with its own GAPS row; local HTTP/command forms and grants are retained. This is not third-party integration parity.
+- CRM exports the current sorted/filtered view and visible columns, escaping formulas; arbitrary selected-column CSV is not claimed compatible with the fixed-schema importer. Payments remains visibly disabled without a backend.
+- Unread mail is explicit local reading state, fingerprint-bound to raw content to avoid reused-ID contamination. No server FLAGS parser or remote-read claim was added. Rules stay below the wide three-column workspace; phone flow stacks.
+- One outer scenario budget permits at most three attempts, with15/30second delays and free-model rotation only after transient errors before any output or tool event. A partial reply or tool action blocks replay. Turn observations and per-scenario attempts include model digests and step failure reasons; no nested retry multiplier.
+- Stream/queue and stream/stop observations run from the actual first delta rather than a polling race. A too-fast live completion reports its reason honestly; deterministic fake-provider runtime stream/stop/reopen coverage is offline evidence, never a substitute for the owner single all-seven run.
+- Publication review reports other tracked candidates without deleting them or rewriting history. Before/after captures are fixture evidence; private exact-value audit includes current-round temporary logs, not unknown credentials, OCR or remote logs.
