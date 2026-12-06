@@ -603,7 +603,8 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
               e.type === 'tool' &&
               core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)
             ) {
-              const toolKey = e.callId || e.name;
+              // IDs and legacy names are distinct namespaces, even when their text matches.
+              const toolKey = e.callId ? `id:${e.callId}` : `name:${e.name}`;
               if (!reportedTools.has(toolKey))
                 reportedTools.set(
                   toolKey,
