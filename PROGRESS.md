@@ -1,3 +1,22 @@
+# Round 14 — draft depth source, blocked application acceptance
+
+Nine requested areas now have source changes and an offline37-test contract suite. This is **not** a full behaviour-parity PASS. No dependency download, external provider/account call or copied artwork/code was used.
+
+| Area | Actual result |
+| --- | --- |
+| Dependency install | STUB:offline install failed, empty package cache and no installed dependencies |
+| Dependency-free contracts | PASS:37tests, including real local database reopen and fake-CLI activation/rollback |
+| Syntax / naming | Built-in TypeScript syntax and tracked naming receipt in artifacts/round14/checks.json; not type/JSX validation |
+| Application integration | STUB:full units, compiler, formatter, browser harness and layout runner unavailable |
+| Visual evidence | STUB:zero before/after captures; authored capture harness is unexecuted |
+| Locales | Twelve-choice mechanics PASS; eight prose translations remain incomplete with visible English fallback |
+| Private audit | STUB:command could not complete without an actual local private environment value; no clearance |
+| Delivery | Current fixed session branch; one new draft PR; no merge |
+
+Concrete per-area acceptance steps: GAPS R14 rows. Source control map: docs/MECHANISM.md. Evidence limits and commands: artifacts/round14/README.md. Earlier green tests/screenshots below are historical and are not reused for this source.
+
+## Earlier progress (historical)
+
 # Round 13 — targeted UI delivery and offline runner hardening
 
 | Area             | Actual current result                                                                                                                              | Evidence / rerun                                                              |

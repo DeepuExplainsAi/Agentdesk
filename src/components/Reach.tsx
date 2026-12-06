@@ -3,7 +3,7 @@ import { createSignal, createResource, For, Show, onMount, onCleanup } from 'sol
 import { act, command, snapshot, notify } from '../api';
 import { Field } from './UI';
 import { appearance, setAppearance } from '../appearance';
-import { language, setLanguage, type Language } from '../i18n';
+import { language, setLanguage, languageNames, type Language } from '../i18n';
 export function AppearanceControls() {
   return (
     <section aria-label={tr('m2be72c27f553')}>
@@ -11,12 +11,10 @@ export function AppearanceControls() {
       <p>{tr('m0b715e68e935')}</p>
       <Field label={tr('m8027f432a7fb')}>
         <select value={language()} onChange={(e) => setLanguage(e.currentTarget.value as Language)}>
-          <option value="en">{tr('mba118bf7fc9c')}</option>
-          <option value="hi">{tr('mcfab7ea3a4a3')}</option>
-          <option value="es">{tr('m4f938b9846a3')}</option>
-          <option value="de">{tr('mde0814fb7362')}</option>
+          <For each={Object.entries(languageNames)}>{([id,name])=><option value={id}>{name}</option>}</For>
         </select>
       </Field>
+      <Show when={!['en','hi','es','de'].includes(language())}><p class="notice">{tr('r14LocaleFallback')}</p></Show>
       <Field label={tr('m475074224fc2')}>
         <select
           value={appearance().theme}

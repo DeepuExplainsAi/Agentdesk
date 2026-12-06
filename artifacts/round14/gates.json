@@ -1,0 +1,52 @@
+{
+  "status": "STUB",
+  "baseCommit": "639f9b95e2640f9d44a2bf2860dfdb790793e5ed",
+  "workingTreeChangesIncluded": true,
+  "offlineContracts": {
+    "status": "PASS",
+    "tests": 37,
+    "command": "npm run test:depth:offline"
+  },
+  "applicationGates": {
+    "format": {
+      "status": "STUB",
+      "exitCode": 127,
+      "reason": "formatter not installed"
+    },
+    "unit": {
+      "status": "STUB",
+      "exitCode": 127,
+      "reason": "unit runner not installed"
+    },
+    "build": {
+      "status": "STUB",
+      "exitCode": 127,
+      "reason": "compiler not installed"
+    },
+    "browser": {
+      "status": "STUB",
+      "exitCode": 127,
+      "reason": "browser harness not installed"
+    },
+    "layout": {
+      "status": "STUB",
+      "exitCode": 127,
+      "reason": "script runner not installed"
+    }
+  },
+  "privateAudit": {
+    "status": "STUB",
+    "exitCode": 1,
+    "reason": "No private environment file/value available; no clearance"
+  },
+  "captures": {
+    "before": 0,
+    "after": 0
+  },
+  "limitations": [
+    "No type or JSX check",
+    "No current full unit/browser/layout run",
+    "Eight prose translations retain English fallback",
+    "No real account/provider requests"
+  ]
+}

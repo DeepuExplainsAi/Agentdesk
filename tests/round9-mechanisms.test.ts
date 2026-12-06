@@ -196,7 +196,7 @@ it('c: deterministic mention, reply, one-member and explicit routes avoid lead c
   expect((await send('explicit', { recipientId: b.id })).agentId).toBe(b.id);
   expect((await send('reply', { replyTo: everyone.fanout[1] })).agentId).toBe(b.id);
   expect(router).not.toHaveBeenCalled();
-  expect((await send('ambiguous', {})).agentId).toBe(b.id);
+  expect((await send('ambiguous', { text: 'Please choose a specialist for this work' })).agentId).toBe(b.id);
   expect(router).toHaveBeenCalledTimes(1);
   const solo = await core.execute('channel.save', { name: 'Solo', agentIds: [a.id], leadId: a.id });
   await send('solo', { conversationId: solo.id });
@@ -205,7 +205,9 @@ it('c: deterministic mention, reply, one-member and explicit routes avoid lead c
   for (let i = 0; i < 3; i++)
     ids.push((await core.execute('agent.create', { name: 'Member ' + i })).id);
   const big = await core.execute('channel.save', { name: 'Cap', agentIds: ids, leadId: a.id });
-  await expect(send('cap', { conversationId: big.id, text: '@everyone' })).rejects.toThrow('four');
+  expect((await send('cap', { conversationId: big.id, text: '@everyone' })).fanout).toHaveLength(ids.length);
+  for(let i=0;i<3;i++)await send('cap-'+i,{conversationId:big.id,text:'@everyone'});
+  await expect(send('cap-exhausted',{conversationId:big.id,text:'@everyone'})).rejects.toThrow('cap');
 });
 it('d: browser generations, owner/focus/takeover including close, session isolation, idle unload and agent deletion use real contexts', async () => {
   const browser = new BrowserService(core, secrets);

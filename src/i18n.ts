@@ -1,20 +1,28 @@
+import zh from './locales/zh.json';
+import ko from './locales/ko.json';
+import ja from './locales/ja.json';
+import ar from './locales/ar.json';
+import ru from './locales/ru.json';
+import it from './locales/it.json';
+import pt from './locales/pt.json';
+import fr from './locales/fr.json';
+import { languageNames, persistLanguage, supportedLanguage } from '../shared/languages';
+export { languageNames };
 import { createSignal } from 'solid-js';
 import en from './locales/en.json';
 import hi from './locales/hi.json';
 import es from './locales/es.json';
 import de from './locales/de.json';
-export const catalogs = { en, hi, es, de };
+export const catalogs = { en, hi, es, de, fr, pt, it, ru, ar, ja, ko, zh };
 export type Language = keyof typeof catalogs;
 const stored =
   typeof localStorage === 'undefined' ? 'en' : localStorage.getItem('agentdesk:language') || 'en';
 export const [language, setLanguageSignal] = createSignal<Language>(
-  stored in catalogs ? (stored as Language) : 'en',
+  supportedLanguage(stored) ? stored : 'en',
 );
 export function setLanguage(value: Language) {
+  persistLanguage(value,localStorage,document.documentElement);
   setLanguageSignal(value);
-  localStorage.setItem('agentdesk:language', value);
-  document.documentElement.lang = value;
-  document.documentElement.dir = 'ltr';
 }
 export function t(key: string, values: Record<string, string | number> = {}) {
   const row = catalogs[language()] as Record<string, string>;

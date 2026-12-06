@@ -1,3 +1,25 @@
+# Round 14 — source mechanism map, browser receipt pending
+
+**Source-wired, not a fresh observed crawl.**37dependency-free contracts PASS. Browser/application fixtures were authored but could not run without installed dependencies. No before/after screenshots or fresh control-crawl acceptance is claimed. Older observed receipts below belong to earlier source. Current gaps: R14-GATES/VISUAL and per-area rows in root GAPS.
+
+| Changed control / mechanic | Source and actual persistence design | Evidence status |
+| --- | --- | --- |
+| Channel selected recipient / mentions / reply / follow-up | Core serializes channel sends; deterministicRoute before any side-call. Strict lead schema with member roles/areas; no tools. channelRequests/roots and assignment messages are atomic. Explicit fan-out includes all bounded members. | Helper routing rules PASS; Core fixture authored, unrun |
+| Channel continue / resume | Latest-request root ordering; stopped before error; reuse root identity. Per-member packets name peers, exclude current replies, and persist delivery-time cursor/context. | Resume and packet contracts PASS; live routing not attempted |
+| Browser automatic consent | rejectConsent scopes visible enabled exact reject labels to consent context; human focus/action persists exclusion until explicit return. Accept/ambiguous controls never selected. | Allowlist/fake-page contracts PASS; actual page fixture unrun |
+| Browser snapshot status | Status entry appended to existing refs array: consent reason plus cleared/checking/needs-user, takeover suggestion, autoSolved=false. No challenge action. | Pure detector PASS; actual snapshot fixture unrun |
+| Browser popup / profile saving | Adopt managed ephemeral tab with openerId and private takeover. URLs omit query/fragment; private popup metadata fixed. Tainted context refuses profile saving; ephemeral tabs removed on restart. | URL scrub contract PASS; popup/profile fixture unrun |
+| Run details expander | Delivery workSteps stores ordered tool/shape/outcome/duration records; native details renders a bounded list. No argument/result content is stored. CLI events expose summary shape, not hidden internal work. | Real local database trace reopen PASS; rendering pending |
+| Quiet marker / sidebar / notification | Quiet candidates excluded from preview; unchanged successful results finalize quiet and suppression before downstream push/messaging. Answers grouped in closed details; prior unread state not erased. | Preview contracts PASS; completion fixture authored, UI/push pending |
+| Runtime Install / status | Local pin registry controls availability; states downloading/finishing/active or failed. Candidate holds provider turns, verifies all files/blocklist, probes then activates; failure restores verified previous adapter. Start re-verifies persisted pin/files. | Fake-CLI activation/rollback contracts PASS; no real release available; UI pending |
+| Account/member target select | mcp.target binds server/member/account; requests and approval execution reject mismatched target. Multiple accounts stay separately encrypted. | Renewal isolation contracts PASS; application targeting fixture pending |
+| Before-use / sign-out | Due account refresh coalesced per account; three outcomes, no mutation on network error. Revocation best effort; sign-out deletes local access/refresh tokens. Not-due performs no attempt. | Renewed/sign-in/network/revoke contracts PASS |
+| Team presence / direct thread / typing / reads | Auth identity supplies sender; session heartbeat expiry derives online/busy/offline. Participant-pair thread hash, idempotent sends, expiring typing and monotonic durable reads. State queries return only that participant pair. | Ledger/privacy/database reopen PASS; multi-session UI pending |
+| Language select | Twelve catalog names, validated persistent setter, root lang/dir with Arabic RTL. Only generated interface labels change. Eight new catalogs visibly disclose remaining English prose. | Twelve-choice/key/interpolation/persistence PASS; full translations and layouts incomplete |
+| Rail limit rings | Only finite reported remaining/total request-limit headers create provider limits. Invalid/missing/stale reports have no ring. Genuine zero remains zero; no synthetic infinity control. | Data contracts PASS; rendered rail pending |
+
+## Earlier observed mechanisms (historical, not Round 14 acceptance)
+
 # Round 13 — current changed control mechanisms
 
 Targeted crawl only: 14 states (13 surface states plus the new Apps state), zero failures. The two subsets observed 119 and 37 distinct enabled controls respectively, with 7 and 12 disabled controls; shared navigation overlaps between subsets, so these are not a global distinct total. Earlier full-crawl evidence is retained below as historical, not freshly rerun coverage. Current registry has 183 states. Focused three-width functional assertions additionally exercise conditional Columns/filter/read controls.

@@ -1,3 +1,4 @@
+import { hiddenQuietMessage } from '../../shared/quiet-run';
 import { label as displayLabel } from '../i18n';
 import { t as tr, threadLabel } from '../i18n';
 import { VoiceLoop } from './WebVoice';
@@ -124,6 +125,7 @@ export default function Conversation(props: {
       )?.filter(
         (m) =>
           m.conversationId === cid() &&
+          !hiddenQuietMessage(m, snapshot()?.deliveries || []) &&
           (!query() || m.text.toLowerCase().includes(query().toLowerCase())),
       ) || [],
   );
@@ -578,6 +580,7 @@ export default function Conversation(props: {
             })}
             <span />
           </div>
+          <For each={snapshot()?.deliveries.filter(d=>d.conversationId===cid() && d.quiet)}>{run=><details class="quiet-run"><summary>{tr('r14QuietRun')}</summary><For each={snapshot()?.messages.filter(m=>m.deliveryId===run.id || m.id===run.id)}>{m=><p>{m.text}</p>}</For></details>}</For>
           <For each={messages()}>
             {(m) => (
               <article id={`message-${m.id}`} class={`message ${m.role} ${m.status}`}>
@@ -701,6 +704,9 @@ export default function Conversation(props: {
                                 />
                                 {displayLabel(d.status)}
                               </span>
+                              <ol class="work-steps" aria-label={tr('r14WorkSteps')}>
+                                <For each={d.workSteps || []}>{step => <li><strong>{step.sequence}. {step.tool}</strong><span>{displayLabel(step.outcome)} · {step.durationMs} ms</span><code>{JSON.stringify(step.inputShape)}</code></li>}</For>
+                              </ol>
                               <Show when={d.error}>
                                 <p role="alert">{d.error}</p>
                               </Show>

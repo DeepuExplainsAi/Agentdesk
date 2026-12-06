@@ -1,3 +1,4 @@
+import { AccountRenewal } from './account-renewal';
 import { createHash, randomBytes } from 'node:crypto';
 import { uid, type Core } from './core';
 import type { Secrets } from './secrets';
@@ -5,9 +6,11 @@ import { customProviderFetch, resolvePublicUrl } from './network-policy';
 import { PublicError } from './public-error';
 const hash = (s: string) => createHash('sha256').update(s).digest('base64url');
 export function registerMcpOAuth(core: Core, secrets: Secrets) {
+  const renewal = new AccountRenewal({get:id=>core.require<any>('mcpAccounts',id),save:account=>core.store.put('mcpAccounts',account),vault:secrets,transport:customProviderFetch});
+  core.handlers.set('mcp.renew',async({id})=>({outcome:await renewal.beforeUse(id)}));
   core.handlers.set('mcp.oauthstart', async (input) => {
     core.require('mcpServers', input.serverId);
-    for (const endpoint of [input.authorizeUrl, input.tokenUrl]) {
+    for (const endpoint of [input.authorizeUrl, input.tokenUrl, ...(input.revokeUrl?[input.revokeUrl]:[])]) {
       const u = new URL(endpoint);
       if (u.search || u.hash || u.username || u.password)
         throw new PublicError('OAuth endpoints must not contain query, fragment or credentials');
@@ -83,9 +86,13 @@ export function registerMcpOAuth(core: Core, secrets: Secrets) {
       throw new PublicError('OAuth access token missing');
     const id = uid('account');
     secrets.set('mcp-account-' + id, data.access_token);
+    if(typeof data.refresh_token==='string' && data.refresh_token.length<=8000)secrets.set('mcp-refresh-'+id,data.refresh_token);
     return core.store.put('mcpAccounts', {
       id,
       serverId: input.serverId,
+      tokenUrl:input.tokenUrl,
+      revokeUrl:input.revokeUrl,
+      clientId:input.clientId,
       name: input.name,
       createdAt: Date.now(),
       expiresAt:
@@ -94,9 +101,10 @@ export function registerMcpOAuth(core: Core, secrets: Secrets) {
           : undefined,
     });
   });
-  core.handlers.set('mcp.accountdelete', ({ id }) => {
+  core.handlers.set('mcp.accountdelete', async ({ id }) => {
     core.require('mcpAccounts', id);
-    secrets.remove('mcp-account-' + id);
+    await renewal.revoke(id);
+    for(const target of core.store.all<any>('mcpTargets')) if(target.accountId===id)core.store.remove('mcpTargets',target.id);
     core.store.remove('mcpAccounts', id);
     return { ok: true };
   });

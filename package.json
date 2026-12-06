@@ -23,7 +23,8 @@
     "desktop:start": "electron .",
     "desktop:package": "electron-builder --config desktop/electron-builder.yml",
     "verify:live": "tsx scripts/verify-live.ts",
-    "verify:private": "python3 scripts/scan-private-values.py"
+    "verify:private": "python3 scripts/scan-private-values.py",
+    "test:depth:offline": "node --experimental-transform-types --test tests/offline-depth/verify.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

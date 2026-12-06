@@ -84,6 +84,8 @@ export class RoutineDepth {
     const digest = hash(text);
     this.core.delivery({
       ...d,
+      quietPending: false,
+      quiet: !!options?.quiet && previous?.digest === digest && d.status === 'complete',
       suppressNotification:
         !!options?.quiet && previous?.digest === digest && d.status === 'complete',
     });

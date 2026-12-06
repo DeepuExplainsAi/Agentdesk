@@ -1,0 +1,13 @@
+{
+  "scope": "Generated UI labels only; user content is unchanged. English fallback is explicit; full prose translation remains unaccepted.",
+  "englishFallbackEntries": {
+    "fr": 2015,
+    "pt": 2012,
+    "it": 2012,
+    "ru": 2012,
+    "ar": 2012,
+    "ja": 2012,
+    "ko": 2012,
+    "zh": 2012
+  }
+}

@@ -1,40 +1,37 @@
-# AgentDesk status — Round 13
+# AgentDesk status — Round 14 draft
 
-build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM.
+**Depth source implemented; application acceptance BLOCKED, not full parity PASS.**
+Current session branch from merged main; one new draft PR, no merge.
+No external provider/account calls or dependency downloads this round.
 
-**Local UI/offline gates PASS; single all-seven owner live run STUB.**
-Current session branch and existing PR2 only; no merge, new branch or new PR.
-No provider network calls were made from this sandbox this round.
-Owner reports two six-of-seven runs, not one all-seven acceptance.
+## Actual gates
 
-## Run it
+| Gate | Result |
+| --- | --- |
+| Offline dependency install | STUB:empty cache, no installed dependencies |
+| Dependency-free tests | PASS:37tests; local database persistence and fake-CLI probes included |
+| Syntax / naming | Limited receipt in artifacts/round14/checks.json; not type/JSX checking |
+| Full units / build / format | STUB:required binaries not installed |
+| Browser / layout | STUB:required harness not installed |
+| Before / after captures | STUB:0/0; no fabricated or reused evidence |
+| Eight new locales | Mechanics/key parity implemented; English prose fallback remains incomplete |
+| Private-value audit | STUB:no local private value available; no clearance claimed |
 
-`npm ci && npm run build && npm start` after protecting first-owner setup.
-Node22.12+, Python3 for the offline private-value audit.
-Owner live sequence: `npm ci`, `npm run build`, `npm run verify:live`, `npm run verify:private`.
-Privately configure the ignored environment file; never paste credentials into commands/evidence.
-The runner alone enforces free-suffix models; ordinary application defaults are independent.
+## Scope
 
-## Fresh evidence
+Channels: deterministic routes, strict tool-less lead selection, per-member roots,
+visible assignments, newest stopped/error resume, cursor-delivered peer updates.
+Browser: consent reject-only, human-use exclusion, challenge status, private managed popups.
+Trace/quiet: persisted work-step structure, collapsed details/quiet answers, notification guard.
+Runtime: pinned files/blocklist, install states, turn hold and verified rollback.
+Accounts: before-use renewal/revocation, isolated accounts and member targets.
+Team: session presence, expiring typing, private durable direct threads/read cursors.
+Locales:12choices including Arabic RTL; remaining prose coverage is explicitly not accepted.
+Rail: reported-limit-only rings; no fabricated allowance.
 
-| Area              | Result                                                                                    |
-| ----------------- | ----------------------------------------------------------------------------------------- |
-| Hygiene           | PASS:201reference files removed normally; links repaired; stricter name guard; no rewrite |
-| Marketplace       | PASS local grid:14cards;12external STUB with reasons;2local Configure flows retained      |
-| CRM               | PASS local sort/filter/columns/current-view CSV; Payments STUB, no backend                |
-| Email             | PASS local unread/tag/three-column plaintext layout; remote flags/accounts unaccepted     |
-| General           | PASS checkbox/control spacing at three widths                                             |
-| Offline runner    | PASS5deterministic tests: bounded safe retries and stream→stop→reopen; no live inference  |
-| Units/builds      | PASS218tests/46files; web and desktop builds                                              |
-| Browser           | PASS2focused tests/0retries; four surfaces at1440/1024/390 plus template lifecycle        |
-| Layout / controls | PASS42targeted cases/0findings;14crawl states/0failures, not full registry rerun          |
-| Private audit     | PASS:1private value compared;0outside matches; ignored/untracked mode600                  |
-| Live acceptance   | STUB:single unrestricted all-seven owner run outstanding (R13-LIVE)                       |
+## Finish
 
-Evidence: ../artifacts/round13/README.md and commands.txt; before/after12captures each.
-Changed control rows: MECHANISM.md; boundary ledger: ../GAPS.md; inventory: FEATURE-MATRIX.md.
-Exact owner steps/legacy report paths: LIVE-VERIFICATION.md.
-Other tracked publication candidates were reported, not deleted: PUBLICATION-REVIEW.md.
-No real account/payment/native device/signing/security certification is claimed.
-Private audit does not clear unknown credentials, OCR, remote-only history or platform logs.
-Earlier full-suite/layout/hosted receipts are historical; exact-head hosted status belongs in PR2.
+Run commands in ../artifacts/round14/README.md after dependencies are available locally.
+Close GAPS R14 rows before marking this PR ready or merging.
+Changed controls: MECHANISM.md; implementation inventory: FEATURE-MATRIX.md.
+Prior-round completed receipts are historical, not validation of this draft source.

@@ -48,7 +48,17 @@ export type Message = {
   model?: string;
   attachments?: { name: string; size: number; content: string }[];
 };
+export type WorkStep = { id: string; sequence: number; tool: string; inputShape: unknown; outcome: 'running' | 'done' | 'error'; durationMs: number; startedAt: number };
 export type Delivery = {
+  noTools?: boolean;
+  rootTaskId?: string;
+  channelRequestId?: string;
+  packet?: string;
+  packetPrepared?: boolean;
+  contextMessageIds?: string[];
+  quietPending?: boolean;
+  quiet?: boolean;
+  workSteps?: WorkStep[];
   preview?: { revision: string; fingerprint: string; status: 'pending' | 'approved'; task: string };
   routineId?: string;
   suppressNotification?: boolean;
@@ -120,6 +130,7 @@ export type Skill = {
   revision: number;
 };
 export type Provider = {
+  limits?: {remaining:number;total:number;reportedAt:number;resetAt?:number};
   id: string;
   name: string;
   kind: 'demo' | 'openai' | 'cli';
@@ -200,6 +211,8 @@ export type VaultItem = {
   createdAt: number;
 };
 export type BrowserTab = {
+  openerId?: string;
+  ephemeral?: boolean;
   id: string;
   agentId: string;
   url: string;

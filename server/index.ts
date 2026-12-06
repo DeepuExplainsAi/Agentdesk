@@ -1,3 +1,5 @@
+import { currentActor } from './request-context';
+import { registerTeamDepth } from './team-depth';
 import { remoteAccessAllowed } from './remote-access';
 import { Messaging } from './messaging';
 import { Operations } from './operations';
@@ -60,8 +62,9 @@ const extension = new ExtensionService(core);
 const routineDepth = new RoutineDepth(core);
 runtime.onComplete = (d, text) => {
   routineDepth.complete(d, text);
-  void push.completed(d);
-  void messaging.complete(d, text);
+  const finalized = core.getDelivery(d.id);
+  void push.completed(finalized);
+  if (!finalized.suppressNotification) void messaging.complete(finalized, text);
   if (d.status === 'complete' && core.store.get<any>('agents', d.agentId)?.reviewAfterTurns)
     void core.execute('agent.review', { agentId: d.agentId }).catch(() => {});
 };
@@ -77,6 +80,7 @@ registerMcp(core, secrets);
 registerMcpOAuth(core, secrets);
 const webFeatures = registerWebFeatures(core, secrets);
 registerUserState(core);
+registerTeamDepth(core,currentActor);
 const workflowTriggers = new WorkflowTriggers(core, secrets);
 const app = express();
 const token = randomBytes(32).toString('hex');

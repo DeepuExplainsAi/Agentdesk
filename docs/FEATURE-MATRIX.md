@@ -1,3 +1,21 @@
+# Feature matrix — Round 14 draft depth additions
+
+**Not full behaviour-parity accepted.**37dependency-free contracts PASS; application build/type/format/full-unit/browser/layout gates are blocked by missing offline dependencies. The eight new locale catalogs still disclose English prose fallback. See root GAPS R14 rows and artifacts/round14/README.md. Earlier completed-round evidence below does not certify this source.
+
+| Area | Current implementation | Current evidence / acceptance |
+| --- | --- | --- |
+| Channels | Deterministic routes; strict tool-less lead selection; per-member roots/lead messages; cursor packets; latest-request resume; serialized replay | Helper contracts PASS; Core fixture authored, unrun (R14-CHANNEL) |
+| Browser | Consent-context visible reject-only allowlist; human-use exclusion; challenge status; private managed popups with opener metadata | Helpers PASS; real browser fixture unrun (R14-BROWSER) |
+| Trace | Ordered bounded shape/outcome/duration records on each delivery; collapsible run-details rendering | Local database persistence PASS; UI unverified (R14-TRACE-QUIET) |
+| Quiet runs | Pending preview exclusion, finalized quiet flag, collapsed answers, push/messaging suppression | Pure preview contracts PASS; app/notification fixture unrun (R14-TRACE-QUIET) |
+| Runtime manager | Per-file pin verification, blocklist, downloading/finishing/active states, held turns, verified rollback | Fake-CLI contracts PASS; full runner build pending, no published pins (R14-RUNTIME) |
+| Accounts | Before-use renewal, three attempted-renewal outcomes, revocation, multi-account member targets | Offline outcome contracts PASS; app fixtures unrun (R14-MCP) |
+| Team | Authenticated heartbeat, expiring presence/typing, participant direct threads, durable monotonic reads | Ledger/database contracts PASS; authenticated UI pending (R14-TEAM) |
+| Locales | Twelve choices/key parity, persistent setter, Arabic RTL, common authored labels | Mechanics PASS; full eight-language prose/visual review incomplete (R14-LOCALES) |
+| Usage rings | Per-provider reported-only finite remaining share; missing/invalid/stale data hidden | Data contracts PASS; rendered rail pending (R14-LIMITS) |
+
+## Historical matrix (earlier rounds)
+
 # Feature matrix — Round 13 targeted additions
 
 These are original local implementations and fixture evidence, not new real-account certification. The current boundaries are R13-LIVE, R13-PAYMENTS, R13-MAIL and twelve R13-APP rows in root GAPS. Historical counts below are retained, not relabeled as this round's full inventory run.
