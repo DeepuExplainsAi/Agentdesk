@@ -17,3 +17,13 @@ Every round, always:
 - After each fix rerun the gates, then rerun OCR on the files you touched. Repeat until OCR shows no High/Critical and CodeRabbit has no open valid comment (max 3 loops, report the loop count).
 - Rebut an invalid finding with a one-line reason. Never weaken tests, assertions or thresholds. Never raise a timeout to hide a failure; find the root cause.
 - Ask the owner only for: merging, deleting branches, history rewrites, anything touching secrets, or a real conflict between two plan files.
+
+## Honest unfinished work (how the app grows)
+- A feature that is not built yet shows as an honest "Coming soon" item (visible, disabled or toast) with a row in `GAPS.md`: where | element | planned round. Never fake behaviour, never fake data, never mark it REAL. When a round builds it, replace the placeholder with the real thing, remove the GAPS row and update FEATURE-MATRIX. Fill the app in step by step this way.
+- A feature you did build must be fully real (no half-working buttons). "No stubs" in the quality bar applies to built features; unbuilt ones use the honest placeholder above.
+
+## Reference material and the end goal
+- The final product must be completely the owner's own: own name, own look, own content. No reference-product screenshots, recordings or notes remain once the product is feature-complete.
+- Until the owner says feature-complete, change nothing about the existing reference material and DELETE NOTHING (files, branches, history, artifacts, docs). Ask the owner and wait for an explicit yes before any deletion.
+- Reference recordings are not stored in the repo. Keep them in your own sandbox outside the repo, watch them there, never commit them.
+- When the owner declares feature-complete, prepare a cleanup plan (list of every reference file, branch and history item) and wait for approval before executing it.

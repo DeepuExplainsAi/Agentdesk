@@ -14,4 +14,5 @@
 - Same branch and PR as the current round unless the plan says otherwise. No merge, no branch deletion, no history rewrite without the owner's explicit word.
 - Never print, log or commit secrets. No provider network calls from the sandbox unless a plan allows it. No live-PASS claims without evidence.
 - Clean-room: no copied code, assets or pixel design from any other product; do not name any reference product or builder tool in files, commits or PR text. No attribution trailers. Author is DeepuExplainsAi.
+- Unbuilt features are honest "Coming soon" placeholders with a GAPS.md row (see ROADMAP); built features are fully real. Delete nothing (files, branches, history, reference material) without the owner's explicit yes; reference cleanup happens only after the owner declares feature-complete. The final product is entirely the owner's own.
 - Reference recordings, if the owner links them, are for understanding behaviour only. Download them outside the repo, never commit them.
