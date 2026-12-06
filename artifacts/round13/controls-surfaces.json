@@ -1,0 +1,2640 @@
+{
+  "generatedAt": "2026-12-06T06:44:59.794Z",
+  "states": 13,
+  "distinctControls": 119,
+  "disabledControls": 7,
+  "failures": 0,
+  "outcomes": [
+    {
+      "screen": "empty-email",
+      "name": "AgentDesk home",
+      "key": "|Pages|BUTTON:submit|brand-mark|AgentDesk home|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:|Pages|BUTTON:submit|brand-mark|AgentDesk home|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Agents",
+      "key": "|Pages|BUTTON:submit|rail-button|Agents|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:|Pages|BUTTON:submit|rail-button|Agents|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Workflows",
+      "key": "|Pages|BUTTON:submit|rail-button|Workflows|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:|Pages|BUTTON:submit|rail-button|Workflows|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Threads",
+      "key": "|Pages|BUTTON:submit|rail-button|Threads|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:|Pages|BUTTON:submit|rail-button|Threads|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Schedule",
+      "key": "|Pages|BUTTON:submit|rail-button|Schedule|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:|Pages|BUTTON:submit|rail-button|Schedule|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Usage",
+      "key": "|Pages|BUTTON:submit|rail-button|Usage|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:|Pages|BUTTON:submit|rail-button|Usage|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Providers",
+      "key": "|Pages|BUTTON:submit|rail-button|Providers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:|Pages|BUTTON:submit|rail-button|Providers|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Library",
+      "key": "|Pages|BUTTON:submit|rail-button|Library|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-c688ec53-d594-4fe4-b062-695f00e2a4d7-7d189a44-307d-4249-8246-bbfbf617d063",
+          "audit_log:audit-69b59a37-bb04-4a95-971b-79eb2065bcb8"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 21,
+          "stage": "command.accepted",
+          "subject": "library.list"
+        },
+        {
+          "seq": 22,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command library.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:empty-crm:|Pages|BUTTON:submit|rail-button|Library|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Provider usage",
+      "key": "|Pages|BUTTON:submit|usage-ring|Provider usage|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:|Pages|BUTTON:submit|usage-ring|Provider usage|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "More pages",
+      "key": "|Pages|BUTTON:button|icon-button|More pages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:|Pages|BUTTON:button|icon-button|More pages|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Marketplace",
+      "key": "|Pages|BUTTON:button|icon-button|Marketplace|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-c688ec53-d594-4fe4-b062-695f00e2a4d7-df0b9310-763e-45b2-a2b8-1ff9427a4232",
+          "audit_log:audit-ecdc0eb9-871a-4ab2-b409-31d49ee44446"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 31,
+          "stage": "command.accepted",
+          "subject": "connection.list"
+        },
+        {
+          "seq": 32,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command connection.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:empty-crm:|Pages|BUTTON:button|icon-button|Marketplace|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Help and shortcuts",
+      "key": "|Pages|BUTTON:button|icon-button|Help and shortcuts|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:|Pages|BUTTON:button|icon-button|Help and shortcuts|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Settings",
+      "key": "|Pages|BUTTON:button|icon-button|Settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-c688ec53-d594-4fe4-b062-695f00e2a4d7-88141add-cc43-4a75-8db1-ffa5cb63311e",
+          "documents:commandReceipts:user-c688ec53-d594-4fe4-b062-695f00e2a4d7-5c027907-a920-4a9d-b9f0-780f0766306b",
+          "documents:commandReceipts:user-c688ec53-d594-4fe4-b062-695f00e2a4d7-aea592f8-9d35-428d-b0f6-3a47a0cc8861",
+          "documents:commandReceipts:user-c688ec53-d594-4fe4-b062-695f00e2a4d7-b6c23a0d-a659-4ab7-a821-1d3bcd75c0d3",
+          "audit_log:audit-276a8148-1779-431f-9f1a-485fe4b8d9b2",
+          "audit_log:audit-772b5ba7-1538-4d3e-9451-f1e5dfb40b7f",
+          "audit_log:audit-7ebe2226-8440-44c3-b62b-e2769fb694cc",
+          "audit_log:audit-5071fb9f-bdc2-4b98-b725-39ddf02cadcc"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 37,
+          "stage": "command.accepted",
+          "subject": "operations.status"
+        },
+        {
+          "seq": 38,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 39,
+          "stage": "command.accepted",
+          "subject": "extension.devices"
+        },
+        {
+          "seq": 40,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 41,
+          "stage": "command.accepted",
+          "subject": "push.devices"
+        },
+        {
+          "seq": 42,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 43,
+          "stage": "command.accepted",
+          "subject": "messaging.list"
+        },
+        {
+          "seq": 44,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command operations.status",
+        "POST /api/command extension.devices",
+        "POST /api/command push.devices",
+        "POST /api/command messaging.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:empty-crm:|Pages|BUTTON:button|icon-button|Settings|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Workspace settings",
+      "key": "|Pages|BUTTON:submit|profile-square|Workspace settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:|Pages|BUTTON:submit|profile-square|Workspace settings|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Mail connection",
+      "key": "page-content depth-page||BUTTON:submit||Mail connection|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:page-content depth-page||BUTTON:submit||Mail connection|0"
+    },
+    {
+      "screen": "empty-email",
+      "key": "page-content depth-page||BUTTON:submit||Sync mailbox|0",
+      "name": "Sync mailbox",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Toggle sidebar",
+      "key": "|topbar|BUTTON:button|icon-button|Toggle sidebar|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:|topbar|BUTTON:button|icon-button|Toggle sidebar|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Customers",
+      "key": "page-content depth-page crm-page|CRM views|BUTTON:submit||Customers|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:empty-crm:page-content depth-page crm-page|CRM views|BUTTON:submit||Customers|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Compose email",
+      "key": "page-content depth-page||BUTTON:submit||Compose email|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:page-content depth-page||BUTTON:submit||Compose email|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Match field",
+      "key": "page-content depth-page||SELECT:select-one||Match field|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:page-content depth-page||SELECT:select-one||Match field|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Payments",
+      "key": "page-content depth-page crm-page|CRM views|BUTTON:submit||Payments|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:page-content depth-page crm-page|CRM views|BUTTON:submit||Payments|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Contains text",
+      "key": "page-content depth-page||INPUT:text||Contains text|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:page-content depth-page||INPUT:text||Contains text|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Search customers",
+      "key": "page-content depth-page crm-page||INPUT:text||Search customers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-c688ec53-d594-4fe4-b062-695f00e2a4d7-de637a75-e619-45f6-8f93-cd121fa3a74c",
+          "audit_log:audit-db48606a-05dc-413d-9b3b-e19d743d413e"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 61,
+          "stage": "command.accepted",
+          "subject": "customer.list"
+        },
+        {
+          "seq": 62,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command customer.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:empty-crm:page-content depth-page crm-page||INPUT:text||Search customers|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Tag name",
+      "key": "page-content depth-page||INPUT:text||Tag name|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:page-content depth-page||INPUT:text||Tag name|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "New customer",
+      "key": "page-content depth-page crm-page||BUTTON:submit||New customer|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:page-content depth-page crm-page||BUTTON:submit||New customer|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Save local rule",
+      "key": "page-content depth-page||BUTTON:submit||Save local rule|0",
+      "outcome": "native-validation,native-validation",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:empty-email:page-content depth-page||BUTTON:submit||Save local rule|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Add filter",
+      "key": "page-content depth-page crm-page||BUTTON:submit||Add filter|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:page-content depth-page crm-page||BUTTON:submit||Add filter|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Filter by exact tag",
+      "key": "page-content depth-page||INPUT:text||Filter by exact tag|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:page-content depth-page||INPUT:text||Filter by exact tag|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Export customers CSV",
+      "key": "page-content depth-page crm-page||BUTTON:submit||Export customers CSV|0",
+      "outcome": "download",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:empty-crm:page-content depth-page crm-page||BUTTON:submit||Export customers CSV|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Import customers CSV",
+      "key": "page-content depth-page crm-page||INPUT:file||Import customers CSV|0",
+      "outcome": "filechooser",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:empty-crm:page-content depth-page crm-page||INPUT:file||Import customers CSV|0"
+    },
+    {
+      "screen": "empty-email",
+      "name": "Add agent",
+      "key": "|Agent dock|BUTTON:button|icon-button|Add agent|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-email:|Agent dock|BUTTON:button|icon-button|Add agent|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Sort by Name",
+      "key": "page-content depth-page crm-page||BUTTON:submit||Sort by Name|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:page-content depth-page crm-page||BUTTON:submit||Sort by Name|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Sort by Email",
+      "key": "page-content depth-page crm-page||BUTTON:submit||Sort by Email|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:page-content depth-page crm-page||BUTTON:submit||Sort by Email|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Sort by Tags",
+      "key": "page-content depth-page crm-page||BUTTON:submit||Sort by Tags|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:page-content depth-page crm-page||BUTTON:submit||Sort by Tags|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Sort by Notes",
+      "key": "page-content depth-page crm-page||BUTTON:submit||Sort by Notes|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:page-content depth-page crm-page||BUTTON:submit||Sort by Notes|0"
+    },
+    {
+      "screen": "empty-crm",
+      "name": "Sort by Updated",
+      "key": "page-content depth-page crm-page||BUTTON:submit||Sort by Updated|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-crm:page-content depth-page crm-page||BUTTON:submit||Sort by Updated|0"
+    },
+    {
+      "screen": "populated-email",
+      "name": "Switch to Nova",
+      "key": "|Agent dock|BUTTON:submit||Switch to Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-c70cbf8c-2dce-4f56-9413-1f96627d38e0",
+          "documents:commandReceipts:user-df6b175d-aaff-461a-84d9-b57c9aa0153c-78888b15-203e-4103-a9d3-4700134cefca",
+          "documents:commandReceipts:user-df6b175d-aaff-461a-84d9-b57c9aa0153c-cc8420fc-33a0-4f6a-9573-2b5ec009d047",
+          "audit_log:audit-746e6293-e941-41a2-873e-27e7be88a307",
+          "audit_log:audit-6d1fe52a-44df-4f17-8900-4e1e8c0df622"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 41,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 42,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 43,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 44,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-email:|Agent dock|BUTTON:submit||Switch to Nova|0"
+    },
+    {
+      "screen": "populated-crm",
+      "name": "Switch to Atlas",
+      "key": "|Agent dock|BUTTON:submit||Switch to Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-aa362e00-dbf7-4b3f-87bc-cdb5304a0bd5",
+          "documents:commandReceipts:user-ef79e9ce-674b-4d2e-bc23-c8be38cdb320-2de9d82c-28a9-4b7a-927f-f500e15220b5",
+          "documents:commandReceipts:user-ef79e9ce-674b-4d2e-bc23-c8be38cdb320-65491e97-ee52-4434-8fff-02416ced8f8f",
+          "audit_log:audit-a412aea5-fde0-4b03-ae70-171d4977570e",
+          "audit_log:audit-a0d9587b-bd72-4497-9c34-3cc51dc86347"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 41,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 42,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 43,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 44,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-crm:|Agent dock|BUTTON:submit||Switch to Atlas|0"
+    },
+    {
+      "screen": "populated-crm",
+      "name": "Switch to Scout",
+      "key": "|Agent dock|BUTTON:submit||Switch to Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-b45c5153-a889-49fc-aaab-220782c3fbeb",
+          "documents:commandReceipts:user-ef79e9ce-674b-4d2e-bc23-c8be38cdb320-b4a0440f-8698-4ffb-ae1e-f791fbf9880f",
+          "documents:commandReceipts:user-ef79e9ce-674b-4d2e-bc23-c8be38cdb320-c2498a2f-0d05-4b67-9e26-5856a2de5451",
+          "audit_log:audit-397b1ca6-2c07-48ec-9307-7b4a42144a17",
+          "audit_log:audit-c4963673-269e-48a5-9738-d8e6dc268ef7"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 51,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 52,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 53,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 54,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-crm:|Agent dock|BUTTON:submit||Switch to Scout|0"
+    },
+    {
+      "screen": "populated-email",
+      "name": "Switch to Pixel",
+      "key": "|Agent dock|BUTTON:submit||Switch to Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-c1f4de35-7c74-4ad9-a601-30a22fe9d479",
+          "documents:commandReceipts:user-df6b175d-aaff-461a-84d9-b57c9aa0153c-42e9fb57-45f3-4718-84bb-c0bd0d61d277",
+          "documents:commandReceipts:user-df6b175d-aaff-461a-84d9-b57c9aa0153c-9935fed6-3c27-493c-89b2-a1429835eb83",
+          "audit_log:audit-d9a70b68-6e7d-442f-987f-b2bab05c725c",
+          "audit_log:audit-874994bc-bc99-4c9b-8c26-eb6a15c91009"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 51,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 52,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 53,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 54,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-email:|Agent dock|BUTTON:submit||Switch to Pixel|0"
+    },
+    {
+      "screen": "populated-crm",
+      "name": "Switch to A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-9f6ae708-1b84-4461-a968-304fd5ef3a88",
+          "documents:commandReceipts:user-ef79e9ce-674b-4d2e-bc23-c8be38cdb320-18d59f9b-da6d-4ec9-bc77-083aae5c7688",
+          "documents:commandReceipts:user-ef79e9ce-674b-4d2e-bc23-c8be38cdb320-80113c74-ad7c-417d-9921-20c45ef38d0b",
+          "audit_log:audit-6c8c6ce5-a2af-4bfb-997b-d2a1c330e163",
+          "audit_log:audit-16dce9cf-20c7-4d62-bbd8-1337a4aac522"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 61,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 62,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 63,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 64,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-crm:|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Back to workspace",
+      "key": "|Settings|BUTTON:button|icon-button|Back to workspace|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings|BUTTON:button|icon-button|Back to workspace|0"
+    },
+    {
+      "screen": "crm-create",
+      "name": "Close dialog",
+      "key": "page-content depth-page crm-page|HEADER|BUTTON:button|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:crm-create:page-content depth-page crm-page|HEADER|BUTTON:button|icon-button|Close dialog|0"
+    },
+    {
+      "screen": "crm-create",
+      "name": "Customer name",
+      "key": "page-content depth-page crm-page|New customer|INPUT:text||Customer name|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:crm-create:page-content depth-page crm-page|New customer|INPUT:text||Customer name|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Close dialog",
+      "key": "|Settings|BUTTON:button|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings|BUTTON:button|icon-button|Close dialog|0"
+    },
+    {
+      "screen": "crm-create",
+      "name": "Customer email",
+      "key": "page-content depth-page crm-page|New customer|INPUT:email||Customer email|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:crm-create:page-content depth-page crm-page|New customer|INPUT:email||Customer email|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Search settings",
+      "key": "|Settings sections|INPUT:text||Search settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|INPUT:text||Search settings|0"
+    },
+    {
+      "screen": "crm-create",
+      "name": "Customer notes",
+      "key": "page-content depth-page crm-page|New customer|TEXTAREA:textarea||Customer notes|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:crm-create:page-content depth-page crm-page|New customer|TEXTAREA:textarea||Customer notes|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "General",
+      "key": "|Settings sections|BUTTON:submit||General|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||General|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Appearance",
+      "key": "|Settings sections|BUTTON:submit||Appearance|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Appearance|0"
+    },
+    {
+      "screen": "crm-create",
+      "name": "Customer tags",
+      "key": "page-content depth-page crm-page|New customer|INPUT:text||Customer tags|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:crm-create:page-content depth-page crm-page|New customer|INPUT:text||Customer tags|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Notifications",
+      "key": "|Settings sections|BUTTON:submit||Notifications|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Notifications|0"
+    },
+    {
+      "screen": "crm-create",
+      "name": "Save customer",
+      "key": "page-content depth-page crm-page|New customer|BUTTON:submit||Save customer|0",
+      "outcome": "native-validation",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:crm-create:page-content depth-page crm-page|New customer|BUTTON:submit||Save customer|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Voice",
+      "key": "|Settings sections|BUTTON:submit||Voice|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Voice|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Keyboard",
+      "key": "|Settings sections|BUTTON:submit||Keyboard|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Keyboard|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Profile",
+      "key": "|Settings sections|BUTTON:submit||Profile|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [
+        "POST /api/auth/sessions "
+      ],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Profile|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Billing",
+      "key": "|Settings sections|BUTTON:submit||Billing|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Billing|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Invitations",
+      "key": "|Settings sections|BUTTON:submit||Invitations|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Invitations|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Mobile Connect",
+      "key": "|Settings sections|BUTTON:submit||Mobile Connect|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Mobile Connect|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "App behavior",
+      "key": "|Settings sections|BUTTON:submit||App behavior|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||App behavior|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Dynamic Island",
+      "key": "|Settings sections|BUTTON:submit||Dynamic Island|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Dynamic Island|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Agent dock",
+      "key": "|Settings sections|BUTTON:submit||Agent dock|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Agent dock|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Computer Use",
+      "key": "|Settings sections|BUTTON:submit||Computer Use|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Computer Use|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Updates",
+      "key": "|Settings sections|BUTTON:submit||Updates|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit||Updates|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Local server settings",
+      "key": "|Settings sections|BUTTON:submit|settings-scope|Local server settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:|Settings sections|BUTTON:submit|settings-scope|Local server settings|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Refresh operations",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit||Refresh operations|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-676a2f91-1684-4eda-aa59-dbbd09152689",
+          "audit_log:audit-317c16f0-1842-4c3e-96d5-98d4d4dc97c0"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 269,
+          "stage": "command.accepted",
+          "subject": "operations.status"
+        },
+        {
+          "seq": 270,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command operations.status",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|BUTTON:submit||Refresh operations|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Check integrity",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit||Check integrity|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-25d53c44-cb65-497d-b116-6e1795bedb89",
+          "audit_log:audit-2ec57642-f3b0-414f-85e9-baf4f801693e"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 283,
+          "stage": "command.accepted",
+          "subject": "operations.integrity"
+        },
+        {
+          "seq": 284,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command operations.integrity",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|BUTTON:submit||Check integrity|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Backup schedule",
+      "key": "settings-content general-settings:General|Settings|SELECT:select-one||Backup schedule|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|SELECT:select-one||Backup schedule|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Backup retention",
+      "key": "settings-content general-settings:General|Settings|INPUT:number||Backup retention|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|INPUT:number||Backup retention|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Encrypt with private host backup password",
+      "key": "settings-content general-settings:General|Settings|INPUT:checkbox||Encrypt with private host backup password|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|INPUT:checkbox||Encrypt with private host backup password|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Save backup schedule",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit||Save backup schedule|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:operations:backup",
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-d12f4cc1-4eb5-4c49-8948-d0952bf6e20f",
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-585bdf4e-5117-4346-815e-9fadad3e48e9",
+          "audit_log:audit-941748c6-80d4-408b-8ffa-1291ee57881b",
+          "audit_log:audit-b479f0b4-8baf-479a-b774-51c7355ba9c0"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 333,
+          "stage": "command.accepted",
+          "subject": "operations.schedule"
+        },
+        {
+          "seq": 334,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 335,
+          "stage": "command.accepted",
+          "subject": "operations.status"
+        },
+        {
+          "seq": 336,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command operations.schedule",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command operations.status",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|BUTTON:submit||Save backup schedule|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Create backup now",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit||Create backup now|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:operations:backup",
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-838fe6dd-9524-4fde-a736-580c79b9646c",
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-f87fa482-3060-45d7-82f9-44cb90012781",
+          "audit_log:audit-d24df418-1281-49ea-9775-7f4a6cbd64ba",
+          "audit_log:audit-5f22a273-5b61-467e-a6d8-dee25fbe7fe5"
+        ],
+        "files": [
+          "backups/backup-1796539391299.json"
+        ]
+      },
+      "steps": [
+        {
+          "seq": 349,
+          "stage": "command.accepted",
+          "subject": "operations.backup"
+        },
+        {
+          "seq": 350,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 351,
+          "stage": "command.accepted",
+          "subject": "operations.status"
+        },
+        {
+          "seq": 352,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command operations.backup",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command operations.status",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|BUTTON:submit||Create backup now|0"
+    },
+    {
+      "screen": "settings-general",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit||Install workspace app|0",
+      "name": "Install workspace app",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Create one-time extension pairing code",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit||Create one-time extension pairing code|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:extensionCodes:6fa49ff903ef4c8b2f4f3aa8313cfeeaee6f249f25e391cd238e5ad23c40c022",
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-398f9377-9e15-45f6-81fc-5802e866820b",
+          "audit_log:audit-2bf5b055-1d0f-4c61-ba99-02014420eae9"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 365,
+          "stage": "command.accepted",
+          "subject": "extension.code"
+        },
+        {
+          "seq": 366,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command extension.code",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|BUTTON:submit||Create one-time extension pairing code|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Exact website origin",
+      "key": "settings-content general-settings:General|Settings|INPUT:text||Exact website origin|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|INPUT:text||Exact website origin|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Enable device push",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit||Enable device push|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|BUTTON:submit||Enable device push|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Messaging protocol",
+      "key": "settings-content general-settings:General|Settings|SELECT:select-one||Messaging protocol|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|SELECT:select-one||Messaging protocol|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Replying agent",
+      "key": "settings-content general-settings:General|Settings|SELECT:select-one||Replying agent|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|SELECT:select-one||Replying agent|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Encrypted connector token",
+      "key": "settings-content general-settings:General|Settings|INPUT:password||Encrypted connector token|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|INPUT:password||Encrypted connector token|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Allowed sender IDs, comma separated",
+      "key": "settings-content general-settings:General|Settings|INPUT:text||Allowed sender IDs, comma separated|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|INPUT:text||Allowed sender IDs, comma separated|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Test destination ID",
+      "key": "settings-content general-settings:General|Settings|INPUT:text||Test destination ID|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|INPUT:text||Test destination ID|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Enable receiving",
+      "key": "settings-content general-settings:General|Settings|INPUT:checkbox||Enable receiving|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|INPUT:checkbox||Enable receiving|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Save messaging connector",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit||Save messaging connector|0",
+      "outcome": "native-validation,native-validation,native-validation",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|BUTTON:submit||Save messaging connector|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Send shortcut",
+      "key": "settings-content general-settings:General|Settings|SELECT:select-one||Send shortcut|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:settings:preferences",
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-e17b140a-8c36-4158-a48d-b059d7e3d699",
+          "audit_log:audit-8a5c4084-0fff-434f-8d4b-d31346f711b5"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 487,
+          "stage": "command.accepted",
+          "subject": "settings.update"
+        },
+        {
+          "seq": 488,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command settings.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|SELECT:select-one||Send shortcut|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Sort chats",
+      "key": "settings-content general-settings:General|Settings|SELECT:select-one||Sort chats|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:settings:preferences",
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-54667098-a078-4951-8638-7a721f1744fe",
+          "audit_log:audit-dfd7b8a3-0011-440e-9b3c-e2e9211ca6cb"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 501,
+          "stage": "command.accepted",
+          "subject": "settings.update"
+        },
+        {
+          "seq": 502,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command settings.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|SELECT:select-one||Sort chats|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Show agent steps",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit|toggle|Show agent steps|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:settings:preferences",
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-487d99e7-d9d3-409e-beee-fbf85a154e8c",
+          "audit_log:audit-8c4b9332-0df9-40af-9cce-7286b1710693"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 515,
+          "stage": "command.accepted",
+          "subject": "settings.update"
+        },
+        {
+          "seq": 516,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command settings.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|BUTTON:submit|toggle|Show agent steps|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Compact message actions",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit|toggle|Compact message actions|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:settings:preferences",
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-d02025d2-e0f7-4c73-8634-1473fb66ebf0",
+          "audit_log:audit-9aae1cfd-9fb2-4b69-8e2d-b01139647242"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 529,
+          "stage": "command.accepted",
+          "subject": "settings.update"
+        },
+        {
+          "seq": 530,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command settings.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|BUTTON:submit|toggle|Compact message actions|0"
+    },
+    {
+      "screen": "settings-general",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit|subtle small|Default browser|0",
+      "name": "Default browser",
+      "outcome": "disabled: Unavailable: no reviewed native service, artifact or style catalog is configured",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit|toggle|Analytics|0",
+      "name": "Analytics",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "settings-general",
+      "name": "Calculate database storage",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit|subtle small|Calculate database storage|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-6d7c0238-0cfb-498a-9295-4fae1f4f4e6c-8851bf35-3c15-4b3f-94ec-e3a3f058ea84",
+          "audit_log:audit-280c0b28-d965-438a-8f5f-82f0c57e65b3"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 543,
+          "stage": "command.accepted",
+          "subject": "workspace.storage"
+        },
+        {
+          "seq": 544,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workspace.storage",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|BUTTON:submit|subtle small|Calculate database storage|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Export JSON",
+      "key": "settings-content general-settings:General|Settings|BUTTON:submit|subtle small|Export JSON|0",
+      "outcome": "download",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-e80fd204-deea-46f0-93d9-671031dabb5b"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 557,
+          "stage": "command.accepted",
+          "subject": "workspace.backup"
+        },
+        {
+          "seq": 558,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workspace.backup",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": false,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|BUTTON:submit|subtle small|Export JSON|0"
+    },
+    {
+      "screen": "settings-general",
+      "name": "Import workspace backup",
+      "key": "settings-content general-settings:General|Settings|INPUT:file||Import workspace backup|0",
+      "outcome": "filechooser",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:settings-general:settings-content general-settings:General|Settings|INPUT:file||Import workspace backup|0"
+    },
+    {
+      "screen": "mail-connection",
+      "name": "Close dialog",
+      "key": "page-content depth-page|HEADER|BUTTON:button|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:mail-connection:page-content depth-page|HEADER|BUTTON:button|icon-button|Close dialog|0"
+    },
+    {
+      "screen": "crm-records",
+      "name": "Edit Explicit audit customer",
+      "key": "page-content depth-page crm-page||BUTTON:submit||Edit Explicit audit customer|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:crm-records:page-content depth-page crm-page||BUTTON:submit||Edit Explicit audit customer|0"
+    },
+    {
+      "screen": "crm-records",
+      "name": "Delete Explicit audit customer",
+      "key": "page-content depth-page crm-page||BUTTON:submit||Delete Explicit audit customer|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:customers:customer-9c8b290a-dfce-4334-8692-576b35fa72b6",
+          "documents:commandReceipts:user-8efab314-8b3d-4d82-8303-724667446e72-bbf149b0-be21-4553-a98d-a75a1f6f8895",
+          "documents:commandReceipts:user-8efab314-8b3d-4d82-8303-724667446e72-b8a93a82-8011-4656-85bf-ab0c218df6ed",
+          "audit_log:audit-6e3e9af4-398a-45f3-ac74-27930c389e3e",
+          "audit_log:audit-4396f636-b30f-4b39-a3a1-d7b68b8d6c99"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 53,
+          "stage": "command.accepted",
+          "subject": "customer.delete"
+        },
+        {
+          "seq": 54,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 55,
+          "stage": "command.accepted",
+          "subject": "customer.list"
+        },
+        {
+          "seq": 56,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command customer.delete",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command customer.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:crm-records:page-content depth-page crm-page||BUTTON:submit||Delete Explicit audit customer|0"
+    },
+    {
+      "screen": "mail-connection",
+      "name": "Mail host",
+      "key": "page-content depth-page|Mail connection|INPUT:text||Mail host|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:mail-connection:page-content depth-page|Mail connection|INPUT:text||Mail host|0"
+    },
+    {
+      "screen": "mail-connection",
+      "name": "IMAP port",
+      "key": "page-content depth-page|Mail connection|INPUT:number||IMAP port|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:mail-connection:page-content depth-page|Mail connection|INPUT:number||IMAP port|0"
+    },
+    {
+      "screen": "mail-connection",
+      "name": "SMTP port",
+      "key": "page-content depth-page|Mail connection|INPUT:number||SMTP port|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:mail-connection:page-content depth-page|Mail connection|INPUT:number||SMTP port|0"
+    },
+    {
+      "screen": "mail-connection",
+      "name": "Mail username",
+      "key": "page-content depth-page|Mail connection|INPUT:email||Mail username|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:mail-connection:page-content depth-page|Mail connection|INPUT:email||Mail username|0"
+    },
+    {
+      "screen": "mail-connection",
+      "name": "Mail password",
+      "key": "page-content depth-page|Mail connection|INPUT:password||Mail password|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:mail-connection:page-content depth-page|Mail connection|INPUT:password||Mail password|0"
+    },
+    {
+      "screen": "mail-connection",
+      "name": "Verified TLS (required except opted-in local fixtures)",
+      "key": "page-content depth-page|Mail connection|INPUT:checkbox||Verified TLS (required except opted-in local fixtures)|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:mail-connection:page-content depth-page|Mail connection|INPUT:checkbox||Verified TLS (required except opted-in local fixtures)|0"
+    },
+    {
+      "screen": "mail-connection",
+      "name": "Save encrypted mail connection",
+      "key": "page-content depth-page|Mail connection|BUTTON:submit||Save encrypted mail connection|0",
+      "outcome": "native-validation,native-validation,native-validation",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:mail-connection:page-content depth-page|Mail connection|BUTTON:submit||Save encrypted mail connection|0"
+    },
+    {
+      "screen": "mail-compose",
+      "name": "Email recipient",
+      "key": "page-content depth-page|Compose email|INPUT:email||Email recipient|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:mailDrafts:draft-c5a26eb8-0ca0-4b23-a9d9-81d7c1b2818a",
+          "documents:commandReceipts:user-bc774bc8-3f4d-4138-b074-4d5cf57288a7-1f41cab2-67b0-436a-9103-502cab5cdf2e",
+          "audit_log:audit-7392e72a-4226-45c2-90cd-e2607708254f"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 41,
+          "stage": "command.accepted",
+          "subject": "mail.draft"
+        },
+        {
+          "seq": 42,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command mail.draft",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:mail-compose:page-content depth-page|Compose email|INPUT:email||Email recipient|0"
+    },
+    {
+      "screen": "mail-draft-template",
+      "name": "Email subject",
+      "key": "page-content depth-page|Compose email|INPUT:text||Email subject|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:mailDrafts:draft-877eaf7c-f246-4929-b895-be559dc0cd24"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 49,
+          "stage": "command.accepted",
+          "subject": "mail.draft"
+        },
+        {
+          "seq": 50,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command mail.draft",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:mail-draft-template:page-content depth-page|Compose email|INPUT:text||Email subject|0"
+    },
+    {
+      "screen": "mail-draft-template",
+      "name": "Save draft",
+      "key": "page-content depth-page|Compose email|BUTTON:button||Save draft|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:mailDrafts:draft-b69aca4f-d7b0-428f-9cb5-60fa4d1b5bfa",
+          "documents:commandReceipts:user-b3f78cda-a163-40c5-b24f-ba4ed2830a2e-6388f1e3-a4c0-4e04-8eca-7ed0e2b5c7cc",
+          "documents:commandReceipts:user-b3f78cda-a163-40c5-b24f-ba4ed2830a2e-2cbcd021-1d2d-482b-a520-31b39adb98a4",
+          "audit_log:audit-c7be4703-40dd-4d7d-8267-c63a68a7e3df",
+          "audit_log:audit-dfe43a9e-c93d-4255-a39d-df480208b98f"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 61,
+          "stage": "command.accepted",
+          "subject": "mail.draft"
+        },
+        {
+          "seq": 62,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 63,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 64,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command mail.draft",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:mail-draft-template:page-content depth-page|Compose email|BUTTON:button||Save draft|0"
+    },
+    {
+      "screen": "mail-draft-template",
+      "key": "page-content depth-page|Compose email|BUTTON:submit||Send email|0",
+      "name": "Send email",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "mail-compose",
+      "name": "Email body",
+      "key": "page-content depth-page|Compose email|TEXTAREA:textarea||Email body|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 49,
+          "stage": "command.accepted",
+          "subject": "mail.draft"
+        }
+      ],
+      "requests": [
+        "POST /api/command mail.draft"
+      ],
+      "uiChanged": true,
+      "testId": "click:mail-compose:page-content depth-page|Compose email|TEXTAREA:textarea||Email body|0"
+    },
+    {
+      "screen": "mail-compose",
+      "key": "page-content depth-page|Compose email|BUTTON:button||Save mail template|0",
+      "name": "Save mail template",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "mail-draft-template",
+      "name": "Mail template name",
+      "key": "page-content depth-page|Compose email|INPUT:text||Mail template name|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:mail-draft-template:page-content depth-page|Compose email|INPUT:text||Mail template name|0"
+    },
+    {
+      "screen": "mail-draft-template",
+      "name": "Use Fixture greeting",
+      "key": "page-content depth-page|Compose email|BUTTON:button||Use Fixture greeting|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [
+        "POST /api/command mail.draft"
+      ],
+      "uiChanged": true,
+      "testId": "click:mail-draft-template:page-content depth-page|Compose email|BUTTON:button||Use Fixture greeting|0"
+    },
+    {
+      "screen": "mail-reader",
+      "name": "Sync mailbox",
+      "key": "page-content depth-page||BUTTON:submit||Sync mailbox|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:mailStatus:mail",
+          "documents:mailFolders:folder-af482952-3b1e-467c-a8a3-2858372833a1",
+          "documents:mailFolders:folder-113c4d72-8c36-4968-8ceb-319bdc1191ea",
+          "documents:mailFolders:folder-05c3052e-2795-41a8-b4f9-7bac237e5962",
+          "documents:mailFolders:folder-f88ab58c-4a45-4c9e-8cf0-69327f65e710",
+          "documents:commandReceipts:user-d505cfb3-be86-43eb-b0bb-3f5b64e91591-8a91f14b-f41a-4764-8dfd-c7fabab3495a",
+          "documents:commandReceipts:user-d505cfb3-be86-43eb-b0bb-3f5b64e91591-55594d88-6b9a-4003-878b-73efad8a73e9",
+          "audit_log:audit-89feba02-c19f-4155-8e3f-31833790ab15",
+          "audit_log:audit-b6ff0411-c705-475f-8190-6502ccde4ba7"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 57,
+          "stage": "command.accepted",
+          "subject": "mail.sync"
+        },
+        {
+          "seq": 58,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 59,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 60,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command mail.sync",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:mail-reader:page-content depth-page||BUTTON:submit||Sync mailbox|0"
+    },
+    {
+      "screen": "crm-edit",
+      "name": "Customer name",
+      "key": "page-content depth-page crm-page|Edit customer|INPUT:text||Customer name|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:crm-edit:page-content depth-page crm-page|Edit customer|INPUT:text||Customer name|0"
+    },
+    {
+      "screen": "mail-reader",
+      "name": "INBOX0",
+      "key": "page-content depth-page|Mail folders|BUTTON:submit||INBOX0|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:mail-reader:page-content depth-page|Mail folders|BUTTON:submit||INBOX0|0"
+    },
+    {
+      "screen": "crm-edit",
+      "name": "Customer email",
+      "key": "page-content depth-page crm-page|Edit customer|INPUT:email||Customer email|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:crm-edit:page-content depth-page crm-page|Edit customer|INPUT:email||Customer email|0"
+    },
+    {
+      "screen": "mail-reader",
+      "name": "Archive1",
+      "key": "page-content depth-page|Mail folders|BUTTON:submit||Archive1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:mail-reader:page-content depth-page|Mail folders|BUTTON:submit||Archive1|0"
+    },
+    {
+      "screen": "crm-edit",
+      "name": "Customer notes",
+      "key": "page-content depth-page crm-page|Edit customer|TEXTAREA:textarea||Customer notes|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:crm-edit:page-content depth-page crm-page|Edit customer|TEXTAREA:textarea||Customer notes|0"
+    },
+    {
+      "screen": "mail-reader",
+      "name": "Fixture messageFixture <sender@example.test>",
+      "key": "page-content depth-page||BUTTON:submit|provider-list-row|Fixture messageFixture <sender@example.test>|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-d505cfb3-be86-43eb-b0bb-3f5b64e91591-1cb3b315-8010-4b35-b4e2-aab3f4eead31",
+          "documents:commandReceipts:user-d505cfb3-be86-43eb-b0bb-3f5b64e91591-617a461d-4f09-4a34-a889-d6281a2dcc9c",
+          "audit_log:audit-a2cab09d-1117-4ee4-92ff-8d6f71451262",
+          "audit_log:audit-cc341b6b-6212-4f6f-a57a-91023eaf1f45"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 103,
+          "stage": "command.accepted",
+          "subject": "mail.read"
+        },
+        {
+          "seq": 104,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 105,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 106,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command mail.read",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:mail-reader:page-content depth-page||BUTTON:submit|provider-list-row|Fixture messageFixture <sender@example.test>|0"
+    },
+    {
+      "screen": "crm-edit",
+      "name": "Customer tags",
+      "key": "page-content depth-page crm-page|Edit customer|INPUT:text||Customer tags|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:crm-edit:page-content depth-page crm-page|Edit customer|INPUT:text||Customer tags|0"
+    },
+    {
+      "screen": "mail-reader",
+      "name": "Mark unread locally",
+      "key": "page-content depth-page||BUTTON:submit||Mark unread locally|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:mailMessages:mail-494e424f58-1",
+          "documents:mailRead:mail-494e424f58-1",
+          "documents:commandReceipts:user-d505cfb3-be86-43eb-b0bb-3f5b64e91591-52032e6b-258d-4d88-a699-1c8665ab4032",
+          "documents:commandReceipts:user-d505cfb3-be86-43eb-b0bb-3f5b64e91591-3ace3a48-2a62-46c4-ba1d-b843b3463ab0",
+          "audit_log:audit-9a76a7db-2bd3-489c-8a99-2f7810a516ee",
+          "audit_log:audit-40e23cd2-beff-47ac-93c8-5ed1b4d9b754"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 121,
+          "stage": "command.accepted",
+          "subject": "mail.read"
+        },
+        {
+          "seq": 122,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 123,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 124,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command mail.read",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:mail-reader:page-content depth-page||BUTTON:submit||Mark unread locally|0"
+    },
+    {
+      "screen": "crm-edit",
+      "name": "Save customer",
+      "key": "page-content depth-page crm-page|Edit customer|BUTTON:submit||Save customer|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:customers:customer-37d3863c-7537-490d-a42e-3f3aadc10efe",
+          "documents:commandReceipts:user-1f7e49aa-bdd5-424f-b71a-43a97f5af7c1-4a42bd3e-f037-4422-a693-813ce3cb31a6",
+          "documents:commandReceipts:user-1f7e49aa-bdd5-424f-b71a-43a97f5af7c1-3269930b-0b7e-41a0-8d8c-c8fd9356a41d",
+          "audit_log:audit-49967399-f32f-410e-8ed0-e63affde40fa",
+          "audit_log:audit-a82b2c5d-2e13-428b-b537-a9a3f2e9097f"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 77,
+          "stage": "command.accepted",
+          "subject": "customer.save"
+        },
+        {
+          "seq": 78,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 79,
+          "stage": "command.accepted",
+          "subject": "customer.list"
+        },
+        {
+          "seq": 80,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command customer.save",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command customer.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:crm-edit:page-content depth-page crm-page|Edit customer|BUTTON:submit||Save customer|0"
+    },
+    {
+      "screen": "mail-reader",
+      "name": "Manual tags, comma separated",
+      "key": "page-content depth-page||INPUT:text||Manual tags, comma separated|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:mail-reader:page-content depth-page||INPUT:text||Manual tags, comma separated|0"
+    },
+    {
+      "screen": "mail-reader",
+      "name": "Save manual tags",
+      "key": "page-content depth-page||BUTTON:submit||Save manual tags|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:mailLabels:mail-494e424f58-1",
+          "documents:commandReceipts:user-d505cfb3-be86-43eb-b0bb-3f5b64e91591-4733e432-b4dc-476c-b127-5312c9d8bdc4",
+          "documents:commandReceipts:user-d505cfb3-be86-43eb-b0bb-3f5b64e91591-556d3a5a-e467-4593-bc1d-ccaaf559a18f",
+          "audit_log:audit-693bb668-77f7-43b2-b0ab-5f4586a03f35",
+          "audit_log:audit-f412d42c-fa0e-4a8a-a8e7-f0bf7a2f6c06"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 153,
+          "stage": "command.accepted",
+          "subject": "mail.tags"
+        },
+        {
+          "seq": 154,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 155,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 156,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command mail.tags",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:mail-reader:page-content depth-page||BUTTON:submit||Save manual tags|0"
+    },
+    {
+      "screen": "mail-reader",
+      "name": "Reply suggestion model",
+      "key": "page-content depth-page||SELECT:select-one||Reply suggestion model|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:mail-reader:page-content depth-page||SELECT:select-one||Reply suggestion model|0"
+    },
+    {
+      "screen": "mail-reader",
+      "key": "page-content depth-page||BUTTON:submit||Suggest reply (never sends)|0",
+      "name": "Suggest reply (never sends)",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "mail-tagged",
+      "name": "Fixture messageFixture <sender@example.test>KeepReview",
+      "key": "page-content depth-page||BUTTON:submit|provider-list-row|Fixture messageFixture <sender@example.test>KeepReview|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-1f8cd6bb-0b38-4515-8879-26d48593157f-9e022db8-4a39-43d5-81fe-0a366999206a",
+          "documents:commandReceipts:user-1f8cd6bb-0b38-4515-8879-26d48593157f-e4487d5c-1a39-4c1f-a68d-ddaf8ece9304",
+          "audit_log:audit-3b2d00dc-7888-4f9f-925c-97e37760e43b",
+          "audit_log:audit-5b401889-adf6-4060-921d-38889760df2b"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 89,
+          "stage": "command.accepted",
+          "subject": "mail.read"
+        },
+        {
+          "seq": 90,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 91,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 92,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command mail.read",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:mail-tagged:page-content depth-page||BUTTON:submit|provider-list-row|Fixture messageFixture <sender@example.test>KeepReview|0"
+    },
+    {
+      "screen": "mail-tagged",
+      "name": "Delete local rule",
+      "key": "page-content depth-page||BUTTON:submit||Delete local rule|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:mailRules:mail-rule-8b520f0a-5d62-452a-beda-453271222b1b",
+          "documents:mailMessages:mail-494e424f58-1",
+          "documents:mailMessages:mail-41726368697665-1",
+          "documents:commandReceipts:user-1f8cd6bb-0b38-4515-8879-26d48593157f-6e26d044-6819-4a1b-8249-bc97adffd8c3",
+          "documents:commandReceipts:user-1f8cd6bb-0b38-4515-8879-26d48593157f-f4d409e1-0579-4336-9831-845ebe623ecb",
+          "audit_log:audit-87b89596-642f-41be-9712-4851521ba6ca",
+          "audit_log:audit-38c6f40a-eb7c-46fc-a84a-ce2896fa59e4"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 123,
+          "stage": "command.accepted",
+          "subject": "mail.ruledelete"
+        },
+        {
+          "seq": 124,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 125,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 126,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command mail.ruledelete",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:mail-tagged:page-content depth-page||BUTTON:submit||Delete local rule|0"
+    }
+  ]
+}

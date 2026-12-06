@@ -126,3 +126,13 @@ Rerun hosted desktop on the corrected documentation; exact pushed-head results g
 ## Final delivery hosted candidate retention
 
 Candidate3f4ffeb Windows communication fixture timed out at its unchanged5second deadline; Linux/macOS packages, companion and container passed. Preserve failed candidate annotations instead of claiming all-green. Direct failed-job rerun was attempted and denied HTTP403. Publish an evidence-only revision to trigger the existing PR workflows without modifying runtime/test/build files, timeouts or assertions. A fresh success will not erase or relabel the earlier failure. Final exact-head receipt stays in PR1 to avoid a recursive evidence-commit loop.
+
+## Round 13 — fixed-branch reconciliation and original UI
+
+- Latest addendum controls order: normal hygiene deletion, four UI surfaces, offline runner hardening, then evidence. Remain on the current session branch and existing PR2; no new branch/PR, merge or provider network calls.
+- Fourteen original connector cards use the existing authored icon vocabulary and new original names/descriptions, with translated registry text in four catalogs. Twelve external cards remain visibly unavailable, each with its own GAPS row; local HTTP/command forms and grants are retained. This is not third-party integration parity.
+- CRM exports the current sorted/filtered view and visible columns, escaping formulas; arbitrary selected-column CSV is not claimed compatible with the fixed-schema importer. Payments remains visibly disabled without a backend.
+- Unread mail is explicit local reading state, fingerprint-bound to raw content to avoid reused-ID contamination. No server FLAGS parser or remote-read claim was added. Rules stay below the wide three-column workspace; phone flow stacks.
+- One outer scenario budget permits at most three attempts, with15/30second delays and free-model rotation only after transient errors before any output or tool event. A partial reply or tool action blocks replay. Turn observations and per-scenario attempts include model digests and step failure reasons; no nested retry multiplier.
+- Stream/queue and stream/stop observations run from the actual first delta rather than a polling race. A too-fast live completion reports its reason honestly; deterministic fake-provider runtime stream/stop/reopen coverage is offline evidence, never a substitute for the owner single all-seven run.
+- Publication review reports other tracked candidates without deleting them or rewriting history. Before/after captures are fixture evidence; private exact-value audit includes current-round temporary logs, not unknown credentials, OCR or remote logs.

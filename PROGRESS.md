@@ -1,3 +1,20 @@
+# Round 13 — targeted UI delivery and offline runner hardening
+
+| Area             | Actual current result                                                                                                                              | Evidence / rerun                                                              |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Hygiene first    | PASS201files removed normally; repaired links; obsolete exemption removed; publication risks reported, not more deletions                          | commits6ea26dd; docs/PUBLICATION-REVIEW.md; naming test                       |
+| Four UI surfaces | PASS categorized14card catalog; local CRM table workflow; local unread/tag/three-column mail; General checkbox spacing                             | 685ef3f; artifacts/round13/{before,after}; tests/e2e/round13-surfaces.spec.ts |
+| Offline runner   | PASS3attempt pre-output safety gate,15/30second backoff, model/step receipts; deterministic runtime stream→stop→reopen                             | ce3a4ab; tests/scenario-attempts.test.ts; no provider network calls           |
+| Fast gates       | PASS218units/46files, web and desktop builds; naming guard included                                                                                | artifacts/round13/commands.txt                                                |
+| Focused browser  | PASS2tests/0retries; original template lifecycle plus all four new surfaces at1440/1024/390; geometry/axe clean                                    | artifacts/round13/after/results.json                                          |
+| Targeted audit   | PASS42layout cases/0findings;13surface states119enabled/7disabled plus1Apps state37enabled/12disabled controls;0failures                           | artifacts/round13/layout-_.json and controls-_.json; subset counts overlap    |
+| Security         | PASS:1private value compared;0outside matches;ignored/untracked mode600                                                                            | artifacts/round13/security.json; npm run verify:private                       |
+| Live acceptance  | STUB:no sandbox provider calls. Owner two6/7runs is not a single all-seven run; every scenario has passed at least once across those owner reports | GAPS R13-LIVE; docs/LIVE-VERIFICATION.md exact owner commands                 |
+
+Remain on the current session branch and existing PR2; no new PR, merge or release. build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM. Before captures were preserved; real mail sidebar overflow was fixed before after evidence. Current targeted audits do not replace earlier full-suite/hosted receipts, and those older receipts are not fresh evidence for this head.
+
+## Earlier progress (historical scope)
+
 # Round 12 — observed execution, no live acceptance
 
 | Area              | Actual result                                                                                                              | Evidence / rerun                                                                  |

@@ -1,0 +1,321 @@
+{
+  "generatedAt": "2026-12-06T06:42:27.773Z",
+  "mode": "full",
+  "screens": 39,
+  "findings": 0,
+  "registryStates": 182,
+  "records": [
+    {
+      "screen": "empty-crm",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-crm.png",
+      "controls": 26
+    },
+    {
+      "screen": "empty-email",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-email.png",
+      "controls": 20
+    },
+    {
+      "screen": "populated-crm",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-crm.png",
+      "controls": 31
+    },
+    {
+      "screen": "populated-email",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-email.png",
+      "controls": 25
+    },
+    {
+      "screen": "settings-general",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-settings-general.png",
+      "controls": 25
+    },
+    {
+      "screen": "crm-create",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-crm-create.png",
+      "controls": 2
+    },
+    {
+      "screen": "crm-records",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-crm-records.png",
+      "controls": 33
+    },
+    {
+      "screen": "mail-connection",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-connection.png",
+      "controls": 3
+    },
+    {
+      "screen": "mail-draft-template",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-draft-template.png",
+      "controls": 5
+    },
+    {
+      "screen": "mail-compose",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-compose.png",
+      "controls": 4
+    },
+    {
+      "screen": "crm-edit",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-crm-edit.png",
+      "controls": 2
+    },
+    {
+      "screen": "mail-reader",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-reader.png",
+      "controls": 31
+    },
+    {
+      "screen": "mail-tagged",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-mail-tagged.png",
+      "controls": 32
+    },
+    {
+      "screen": "empty-crm",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-crm.png",
+      "controls": 26
+    },
+    {
+      "screen": "empty-email",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-email.png",
+      "controls": 20
+    },
+    {
+      "screen": "populated-crm",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-crm.png",
+      "controls": 31
+    },
+    {
+      "screen": "populated-email",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-email.png",
+      "controls": 25
+    },
+    {
+      "screen": "settings-general",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-settings-general.png",
+      "controls": 25
+    },
+    {
+      "screen": "crm-create",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-crm-create.png",
+      "controls": 2
+    },
+    {
+      "screen": "mail-connection",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-connection.png",
+      "controls": 3
+    },
+    {
+      "screen": "crm-records",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-crm-records.png",
+      "controls": 33
+    },
+    {
+      "screen": "mail-draft-template",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-draft-template.png",
+      "controls": 5
+    },
+    {
+      "screen": "mail-compose",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-compose.png",
+      "controls": 4
+    },
+    {
+      "screen": "mail-reader",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-reader.png",
+      "controls": 31
+    },
+    {
+      "screen": "crm-edit",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-crm-edit.png",
+      "controls": 2
+    },
+    {
+      "screen": "mail-tagged",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-mail-tagged.png",
+      "controls": 32
+    },
+    {
+      "screen": "empty-email",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-email.png",
+      "controls": 19
+    },
+    {
+      "screen": "empty-crm",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-crm.png",
+      "controls": 23
+    },
+    {
+      "screen": "populated-email",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-email.png",
+      "controls": 19
+    },
+    {
+      "screen": "populated-crm",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-crm.png",
+      "controls": 23
+    },
+    {
+      "screen": "crm-create",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-crm-create.png",
+      "controls": 2
+    },
+    {
+      "screen": "settings-general",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-settings-general.png",
+      "controls": 21
+    },
+    {
+      "screen": "mail-connection",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-connection.png",
+      "controls": 3
+    },
+    {
+      "screen": "crm-records",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-crm-records.png",
+      "controls": 23
+    },
+    {
+      "screen": "mail-draft-template",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-draft-template.png",
+      "controls": 5
+    },
+    {
+      "screen": "mail-compose",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-compose.png",
+      "controls": 4
+    },
+    {
+      "screen": "mail-reader",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-reader.png",
+      "controls": 24
+    },
+    {
+      "screen": "crm-edit",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-crm-edit.png",
+      "controls": 2
+    },
+    {
+      "screen": "mail-tagged",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-mail-tagged.png",
+      "controls": 23
+    }
+  ]
+}

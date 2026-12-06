@@ -1,0 +1,29 @@
+Round 13 local-only receipts; no provider network calls, no verify:live execution.
+Source implementation commits: hygiene 6ea26dd; UI 685ef3f; runner ce3a4ab.
+Evidence/docs receipt commits may follow; historical live.json remains untouched.
+
+PASS: normal deletion of 201 requested build-time reference files and repaired links.
+PASS: tracked retired-path grep empty; naming test no longer exempts deleted tree.
+PASS: npm run format:check (rerun after final doc/evidence staging).
+PASS: npm test — 218 tests, 46 files (10 additional tests this round).
+PASS: npm run build.
+PASS: npm run desktop:build.
+PASS: npx vitest run tests/scenario-attempts.test.ts tests/live-verification.test.ts tests/name-hygiene.test.ts — 16 tests.
+PASS: npx playwright test tests/e2e/round13-surfaces.spec.ts tests/e2e/live-templates.spec.ts --retries=0 — 2 tests, 0 retries.
+PASS: ROUND13_CAPTURE=before npx playwright test tests/e2e/round13-surfaces.spec.ts --retries=0 — before UI edits; 12 captures.
+PASS: after capture/function assertions at 1440/1024/390 — 12 views, geometry/accessibility clean.
+PASS: npm run layout:audit -- '--only=marketplace-apps|crm|mail|settings-general' — 39 cases, zero findings (initial registry lacked Apps state).
+PASS: npm run layout:audit -- '--only=marketplace-apps' — 3 cases, zero findings after registering Apps; combined 42 targeted cases, not a full registry rerun.
+PASS: npm run click:audit -- '--only=marketplace-apps|crm|mail|settings-general' — 13 states, 119 distinct enabled/7 disabled controls, zero failures (before Apps registry addition).
+PASS: npm run click:audit -- '--only=marketplace-apps' — 1 state, 37 distinct enabled/12 disabled controls, zero failures. Counts overlap across subsets.
+PASS: npm run verify:private — 1 private value compared; 0 outside matches, ignored/untracked mode600; sanitized current receipt copied to artifacts/round13/security.json; default legacy output path retained.
+
+Remaining owner acceptance, unrestricted machine only:
+npm ci
+npm run build
+npm run verify:live
+npm run verify:private
+Require one all-seven PASS run, actual live replies/tool records, and zero private matches outside the ignored allowed file. Two separate six-of-seven reports are not this acceptance.
+Live streaming stop is best effort with explicit reason; deterministic fake-provider success is offline evidence only.
+
+Historical evidence is not fresh acceptance. No full browser suite, full 183-state crawl/layout, native real-account test or exact-head hosted CI success is claimed by this receipt.

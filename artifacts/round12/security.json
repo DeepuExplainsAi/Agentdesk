@@ -1,6 +1,6 @@
 {
   "status": "PASS",
-  "sourceCommit": "4aa011e7fbdf12468db69f17f17e696c851eefba",
+  "sourceCommit": "ce3a4ab80c07686568294cdff5a16db45f191a41",
   "privateValuesCompared": 1,
   "allowedPrivateFile": ".env",
   "environmentFileUntracked": true,
@@ -9,39 +9,39 @@
   "matchesOutsideAllowedFile": 0,
   "scopes": {
     "tracked": {
-      "files": 524,
+      "files": 329,
       "matches": 0,
-      "bytes": 40704780
+      "bytes": 12276425
     },
     "ignored-or-untracked": {
-      "files": 24199,
+      "files": 24682,
       "matches": 0,
-      "bytes": 395724050
+      "bytes": 404664470
     },
     "artifacts-and-logs": {
-      "files": 828,
+      "files": 904,
       "matches": 0,
-      "bytes": 66459860
+      "bytes": 70993274
     },
     "git-metadata": {
-      "files": 30,
+      "files": 34,
       "matches": 0,
-      "bytes": 179161
+      "bytes": 155895
     },
     "history-objects": {
-      "files": 1407,
+      "files": 1527,
       "matches": 0,
-      "bytes": 105367819
+      "bytes": 109162938
     },
     "session-logs": {
-      "files": 12,
+      "files": 38,
       "matches": 0,
-      "bytes": 21042
+      "bytes": 105277
     }
   },
   "unreadableFiles": 0,
   "unfollowedSymlinks": 52,
-  "elapsedSeconds": 1.165,
+  "elapsedSeconds": 1.302,
   "limitations": [
     "Exact values currently supplied in the local file only; no unknown credential or OCR clearance",
     "All objects stored locally, not remote-only objects or external service logs",

@@ -1,36 +1,40 @@
-# AgentDesk status
+# AgentDesk status — Round 13
 
 build-time visual references removed before release; behaviour sources remain in FEATURE-MATRIX/GAPS/MECHANISM.
 
-**Round 12: local gates PASS; all seven live scenarios STUB (network blocked).**
-Original local-first workspace; Node22.12+, Python3 for the exact-value scan.
-Runtime source from the merged baseline is retained; no paid/demo live substitution.
+**Local UI/offline gates PASS; single all-seven owner live run STUB.**
+Current session branch and existing PR2 only; no merge, new branch or new PR.
+No provider network calls were made from this sandbox this round.
+Owner reports two six-of-seven runs, not one all-seven acceptance.
 
-## Run
+## Run it
 
 `npm ci && npm run build && npm start` after protecting first-owner setup.
-For this round use `npm run verify:live` on a machine with direct provider HTTPS.
-Privately configure the ignored `.env`; rotate the credential previously shared in chat.
-Never put credentials in commands, reports, screenshots or commits.
-The runner alone enforces explicit free-suffix models; normal UI defaults are unchanged.
+Node22.12+, Python3 for the offline private-value audit.
+Owner live sequence: `npm ci`, `npm run build`, `npm run verify:live`, `npm run verify:private`.
+Privately configure the ignored environment file; never paste credentials into commands/evidence.
+The runner alone enforces free-suffix models; ordinary application defaults are independent.
 
-## Latest observed gates
+## Fresh evidence
 
-| Area                   | Result                                                                                  |
-| ---------------------- | --------------------------------------------------------------------------------------- |
-| Live scenarios1–7      | STUB:3catalog probes ECONNRESET, no authenticated generation requests                   |
-| New local work         | Original chief-of-staff/dr-eggbot templates; bounded opt-in runner; exact-value scanner |
-| Units                  | PASS:208tests/44files, including10new contract tests                                    |
-| Builds                 | PASS:web and desktop                                                                    |
-| New browser regression | PASS:1test,0retries; install/reload/uninstall at1440/1024/390; axe/geometry0findings    |
-| Security               | PASS:1private value compared;0matches outside.env; ignored/untracked,mode600            |
-| CI / PR                | Exact delivery-head receipt is in the new PR; never infer live replies from CI          |
+| Area              | Result                                                                                    |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| Hygiene           | PASS:201reference files removed normally; links repaired; stricter name guard; no rewrite |
+| Marketplace       | PASS local grid:14cards;12external STUB with reasons;2local Configure flows retained      |
+| CRM               | PASS local sort/filter/columns/current-view CSV; Payments STUB, no backend                |
+| Email             | PASS local unread/tag/three-column plaintext layout; remote flags/accounts unaccepted     |
+| General           | PASS checkbox/control spacing at three widths                                             |
+| Offline runner    | PASS5deterministic tests: bounded safe retries and stream→stop→reopen; no live inference  |
+| Units/builds      | PASS218tests/46files; web and desktop builds                                              |
+| Browser           | PASS2focused tests/0retries; four surfaces at1440/1024/390 plus template lifecycle        |
+| Layout / controls | PASS42targeted cases/0findings;14crawl states/0failures, not full registry rerun          |
+| Private audit     | PASS:1private value compared;0outside matches; ignored/untracked mode600                  |
+| Live acceptance   | STUB:single unrestricted all-seven owner run outstanding (R13-LIVE)                       |
 
-Evidence: `../artifacts/round12/live.json`, `security.json`, `commands.txt`.
-Exact owner commands and scenario assertions: [LIVE-VERIFICATION.md](LIVE-VERIFICATION.md).
-Current boundary: root GAPS row R12-LIVE; full inventory: FEATURE-MATRIX.
-Earlier48browser/182crawl/546layout results are Round11 historical evidence, not fresh Round12 runs.
-No full browser/crawl/layout rerun is claimed this round; no UI structure/style changed.
-Real accounts/devices/signing/independent review remain unaccepted; native store app is out of scope.
-Text/exact-value scans do not clear image pixels, remote-only history or platform logs.
-Same fixed session branch; one new PR at the end; no merge or release.
+Evidence: ../artifacts/round13/README.md and commands.txt; before/after12captures each.
+Changed control rows: MECHANISM.md; boundary ledger: ../GAPS.md; inventory: FEATURE-MATRIX.md.
+Exact owner steps/legacy report paths: LIVE-VERIFICATION.md.
+Other tracked publication candidates were reported, not deleted: PUBLICATION-REVIEW.md.
+No real account/payment/native device/signing/security certification is claimed.
+Private audit does not clear unknown credentials, OCR, remote-only history or platform logs.
+Earlier full-suite/layout/hosted receipts are historical; exact-head hosted status belongs in PR2.
