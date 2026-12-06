@@ -1,7 +1,7 @@
 {
   "complete": false,
   "status": "INTERRUPTED",
-  "reason": "Stopped after confirmed summary target-size findings to apply fix and rerun the entire matrix. Shutdown errors in run.txt are from intentionally terminating Chromium, not additional application failures.",
+  "reason": "Stopped during the exploratory matrix while investigating its one finding and improving disclosure coverage. The saved empty-schedule-error.png classifies the finding as a state-open/capture error, not proof of an undersized disclosure. Underlying cause was not established. Shutdown errors in run.txt are from intentionally terminating Chromium. The entire final 561-case matrix was subsequently completed with zero findings.",
   "completedCasesFromLog": 41,
   "records": [
     {
@@ -32,7 +32,9 @@
     {
       "size": "1440x900",
       "screen": "empty-schedule",
-      "findingsCount": 1
+      "findingsCount": 1,
+      "classificationFromSavedErrorFrame": "unreachable-state / state-open-or-capture-error",
+      "rootCause": "not established"
     },
     {
       "size": "1440x900",
