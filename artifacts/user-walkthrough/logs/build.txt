@@ -35,11 +35,11 @@ dist/assets/index-C-x293JJ.js                                           1,645.19
 - Using dynamic import() to code-split the application
 - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
 - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
-✓ built in 6.57s
-[PLUGIN_TIMINGS] JavaScript callbacks ran for 5.8s of the 6.6s build (88%).
+✓ built in 6.33s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 5.5s of the 6.3s build (88%).
 
   total  %build  calls    avg    max  callback
-   5.5s     84%   1929  2.9ms  299ms  plugin solid · transform
+   5.2s     83%   1929  2.7ms  298ms  plugin solid · transform
       -       -     10      -      -  plugin vite:css · transform
 
 A "-" means calls of that hook overlapped, so their times include other work.

@@ -19,7 +19,7 @@ The user's standing requirement is now recorded in root `AGENTS.md`: whenever bu
 | Web, compiler and desktop bundle           | **PASS**                                                                                                         | `logs/build.txt`, `logs/desktop.txt`; desktop compilation is not native GUI certification |
 | Formatting                                 | **PASS**                                                                                                         | `logs/format.txt`                                                                         |
 
-The final compact-control regression was added and run after the 58-test suite. These are **58 in one full functional run plus one separately passing additional test**, not a claimed single 59-test run. Application/runtime code was unchanged for that supplement. `full-pipeline-inputs.sha256` records the 283 pipeline inputs; `source-inputs.sha256` records the final inputs including the additional compact test. Their only difference is that test-file addition.
+The final compact-control regression was added and run after the 58-test suite. These are **58 in one full functional run plus one separately passing additional test**, not a claimed single 59-test run. Application/runtime code was unchanged for that supplement and the hosted hygiene follow-up. `full-pipeline-inputs.sha256` records the 283 pipeline inputs; `source-inputs.sha256` records the final inputs including the additional compact test and the subsequent strengthened name-hygiene guard. Only these two test files differ; application/runtime inputs are unchanged.
 
 **Important click-crawl qualification:** the original full crawl remains marked FAIL in its raw receipt. It was not relabeled or overwritten. The two affected states were rerun after corrections; the compact control absent from their corrected initial state was explicitly exercised in a separate real-app regression. The entire 1,089-control crawl was **not rerun from scratch after the fixes**. The 88-control retest is not added to 1,089 as a new unique-control total.
 
@@ -55,6 +55,10 @@ The 58-test functional run also exercises authentication/sign-out/protected rout
 
 Receipt correction: an earlier progress update incorrectly attributed that first Schedule finding to target size. Final evidence review caught the error-frame classification; this report and `layout-before-partial/partial-summary.json` correct it. The complete final matrix and the independent deliberate-small-target detector test remain passing.
 
+## Hosted publication check caught an additional hygiene gap
+
+The first published-head installer jobs failed **at the unit gate, before packaging**, on a newly tracked `AGENTS.md` policy line. Container health and companion ZIP checks passed. The local name-hygiene test had only used tracked files, so the initial untracked policy file was outside its input set. The policy wording is corrected; the test now includes both cached and new **non-ignored** files, without adding any exemption or scanning ignored private workspaces. A deliberate untracked probe passed the old guard and failed the strengthened guard; the probe was removed before the final clean full-unit rerun. See `hosted-first-attempt.json` and `logs/hygiene-untracked-*.txt`. Final hosted-head results are recorded separately on PR3 to avoid a recursive receipt-only commit loop.
+
 ## Screenshot review and interpretation
 
 Representative images were actually opened and inspected: before/after phone customer actions, desktop/tablet/phone error-and-draft forms, phone and desktop chat, disabled payments, real browser reload, and phone browser/Team/trace/quiet captures. Visual inspection led to the action-width correction; it was not only a geometry-test pass.
@@ -87,4 +91,4 @@ npm run format:check
 sha256sum -c artifacts/user-walkthrough/source-inputs.sha256
 ```
 
-The current functional command includes the additional compact regression (59 tests); the preserved full-suite receipt predates only that added test and is the 58-test run described above. Build before browser runs; do not rebuild/clear dist during them. Use separate output paths and disposable fixtures for independent runs. The full responsive matrix replaces, rather than silently reusing, the older targeted 21-case acceptance.
+The current functional command includes the additional compact regression (59 tests); the preserved full-browser receipt predates that added browser test and is the 58-test run described above. The later hygiene change is a unit-test-only input change, not a browser/application change. Build before browser runs; do not rebuild/clear dist during them. Use separate output paths and disposable fixtures for independent runs. The full responsive matrix replaces, rather than silently reusing, the older targeted 21-case acceptance.

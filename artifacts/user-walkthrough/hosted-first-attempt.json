@@ -1,0 +1,19 @@
+{
+  "head": "cfca6f45253cdbdc5b5a2f315246d9b2d33cf358",
+  "run": 47637794232,
+  "result": "FAILURE",
+  "failedGate": "unit test: name hygiene",
+  "affectedJobs": [
+    "installers (ubuntu-latest)",
+    "installers (windows-latest)",
+    "installers (macos-latest)"
+  ],
+  "annotation": "tests/name-hygiene.test.ts: AGENTS.md:5",
+  "packagingReached": false,
+  "otherChecks": {
+    "health": "SUCCESS",
+    "zip": "SUCCESS"
+  },
+  "cause": "New policy wording violated the existing rule. The local guard previously scanned tracked files only, so it missed the file before staging. Wording corrected and guard extended to cached plus other non-ignored files.",
+  "regressionProof": "The same untracked probe passes the old guard and fails the strengthened guard; the probe was then removed. See logs/hygiene-untracked-*.txt."
+}

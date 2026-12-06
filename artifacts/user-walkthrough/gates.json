@@ -69,5 +69,15 @@
   "privateValueClearance": false,
   "fullProseTranslationAccepted": false,
   "pr": 3,
-  "mergeAuthorized": false
+  "mergeAuthorized": false,
+  "publicationHygiene": {
+    "firstHostedAttempt": "FAIL at unit gate; packaging not reached",
+    "policyWordingCorrected": true,
+    "guardIncludesTrackedAndNewNonIgnoredFiles": true,
+    "sameUntrackedProbeOldGuard": "PASS (blind spot demonstrated)",
+    "sameUntrackedProbeStrengthenedGuard": "FAIL (detection demonstrated)",
+    "probeRemoved": true,
+    "postStageFullUnitsAndBuildsAndFormat": "PASS",
+    "finalHostedHead": "See current PR3 checks and exact-head follow-up comment"
+  }
 }
