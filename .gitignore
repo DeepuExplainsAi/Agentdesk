@@ -17,3 +17,10 @@ artifacts/click-audit-subset/
 
 desktop-runtime/
 desktop-installers/
+
+# reference recordings must never be committed
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
