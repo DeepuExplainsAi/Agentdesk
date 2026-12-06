@@ -39,4 +39,4 @@ Native runners are owner-trusted executables, not sandboxed: the native protocol
 
 ## Part 2
 
-Audit evidence and the approval boundary are recorded separately after the required install/preview/rule commands. Only Batch 1 is authorized; no audit-only fixes and no Batch 2 without owner approval.
+Completed shared-module Batch 1 using successfully installed OCR delegation rules, with no High/Critical finding identified. See [ocr-batch1.md](ocr-batch1.md), exact returned rules and [ocr-manifest.json](ocr-manifest.json). This is manual delegated review, not an API-backed scanner result. Stopped before server Batch 2; no audit-only application code fixes.

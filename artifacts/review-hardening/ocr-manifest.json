@@ -1,0 +1,118 @@
+{
+  "reviewed_commit": "c449b1b5a06e0863c47efadd688c7c17046ccd66",
+  "tool": "open-code-review v1.14.9 (90457245)",
+  "preview": {
+    "schema_version": "1",
+    "mode": "range",
+    "from": "main",
+    "to": "HEAD",
+    "merge_base": "639f9b95e2640f9d44a2bf2860dfdb790793e5ed",
+    "total_files": 901,
+    "reviewable_count": 81,
+    "excluded_count": 820
+  },
+  "raw_preview_sha256": "e476d180eda1df0508c1b7d74ad7427a6d37bc3c0f7f1b984532e21887bd256f",
+  "rules_sha256": "3e067a125c3f465751dbf745186104108f0c35be3768dc15cb66eb085ae99205",
+  "batch_1_files": [
+    {
+      "path": "shared/adapters.ts",
+      "lines": 212,
+      "sha256": "95f18a11fdfba05b0c4f080d15bb77004cd6b4ae6a3ed0d1cc64a7627a201b1e",
+      "changed_in_preview": true
+    },
+    {
+      "path": "shared/catalog.ts",
+      "lines": 118,
+      "sha256": "07ee41975d230b5e2192558629659ddb8640ae2afe9516bacf78a424d6e230e3",
+      "changed_in_preview": false
+    },
+    {
+      "path": "shared/channel-packet.ts",
+      "lines": 41,
+      "sha256": "716f226edeba2c38f1487576a9252cd62a6ac63df9414709b3b94b8a6feec3de",
+      "changed_in_preview": true
+    },
+    {
+      "path": "shared/channel-routing.ts",
+      "lines": 90,
+      "sha256": "e6e89e3a644fdf5ba392655875026cb8f1513d57cd33c2920bce5d277cd56ac9",
+      "changed_in_preview": true
+    },
+    {
+      "path": "shared/contracts.ts",
+      "lines": 418,
+      "sha256": "6f8ff8a1342e4ec12237adfd1e93b92497070ecd75bc7d494bd4d09677bf5ac9",
+      "changed_in_preview": false
+    },
+    {
+      "path": "shared/customer-view.ts",
+      "lines": 49,
+      "sha256": "f4c2eeda1838db42611b9dd5327e00c0d0e09160eaf8181a7ccade86c2cd7e94",
+      "changed_in_preview": true
+    },
+    {
+      "path": "shared/depth-contracts.ts",
+      "lines": 132,
+      "sha256": "c9e90b1483dc83e0da4f8a072eaf3f3b83120a710b50dc980e50e1a8bff84f93",
+      "changed_in_preview": true
+    },
+    {
+      "path": "shared/languages.ts",
+      "lines": 33,
+      "sha256": "e7a0be9e8bcbffe9e5b6962c837865f9b8ba0c2e17a4c2b4fa6533966a546327",
+      "changed_in_preview": true
+    },
+    {
+      "path": "shared/palette.ts",
+      "lines": 35,
+      "sha256": "515396584dbf765bade598a01968866f5882dda6c946529006cf3ca1833b254c",
+      "changed_in_preview": false
+    },
+    {
+      "path": "shared/provider-limits.ts",
+      "lines": 29,
+      "sha256": "5179cd31bc3762dc4baa1997a27184622766840f3f17ac9753dd74b8a42e3951",
+      "changed_in_preview": true
+    },
+    {
+      "path": "shared/quiet-run.ts",
+      "lines": 17,
+      "sha256": "99cb797f8b4cd6dd274d5ec4671e4d43275d51dad31e889000991bf4df5ec8f9",
+      "changed_in_preview": true
+    },
+    {
+      "path": "shared/reach-contracts.ts",
+      "lines": 50,
+      "sha256": "7b4d6734dff16a0c1f7770284ace551d821f37c8d65c86bcd9de571235d6b274",
+      "changed_in_preview": false
+    },
+    {
+      "path": "shared/types.ts",
+      "lines": 264,
+      "sha256": "6362d8e532e67a0f5c463b513fa190e0d05ac6b2cd7b6712e883231d7723e9d8",
+      "changed_in_preview": true
+    },
+    {
+      "path": "shared/usage.ts",
+      "lines": 69,
+      "sha256": "d6907ece76a492e03531abc57f6dbad9434d0151d99a7a84bd7a378254829f2c",
+      "changed_in_preview": false
+    },
+    {
+      "path": "shared/user-behavior.ts",
+      "lines": 86,
+      "sha256": "b64b0c8b815c4db6e3f51531b0e58809ef9c2ea93254240bbc1885d75a7d0c25",
+      "changed_in_preview": false
+    },
+    {
+      "path": "shared/web-contracts.ts",
+      "lines": 142,
+      "sha256": "a9de5376a0e0752beac6ea8957479eb807f4eefe4b8fb3288571156c586649e7",
+      "changed_in_preview": false
+    }
+  ],
+  "high_findings": [],
+  "critical_findings": [],
+  "other_batches_reviewed": false,
+  "audit_code_fixes": false
+}
