@@ -3857,3 +3857,237 @@ html {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Original connector cards, local customer table and readable owner settings. */
+.connector-group {
+  margin-block: var(--size-24px);
+}
+.connector-group > h3 {
+  margin-bottom: var(--size-12px);
+}
+.connector-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: var(--size-16px);
+}
+.connector-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--size-12px);
+  padding: var(--size-20px);
+  border: 1px solid var(--surface-control);
+  border-radius: var(--size-12px);
+  background: var(--surface-raised);
+}
+.connector-card h4,
+.connector-card p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.connector-card p {
+  flex: 1;
+  line-height: 1.5;
+}
+.connector-card button {
+  max-width: 100%;
+  white-space: normal;
+  text-align: left;
+}
+.connector-card small {
+  line-height: 1.5;
+}
+.connector-icon {
+  display: grid;
+  place-items: center;
+  width: var(--size-36px);
+  height: var(--size-36px);
+  border-radius: var(--size-8px);
+  background: var(--surface-control);
+}
+.crm-tabs,
+.crm-actions,
+.crm-filter,
+.crm-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-12px);
+  margin-block: var(--size-12px);
+}
+.crm-actions > input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+.crm-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-8px);
+}
+.crm-columns {
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+.crm-columns summary {
+  cursor: pointer;
+  padding: var(--size-8px);
+}
+.crm-columns > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-12px);
+  padding: var(--size-12px);
+}
+.crm-columns label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-8px);
+}
+.crm-columns input[type='checkbox'] {
+  width: var(--size-16px);
+  height: var(--size-16px);
+}
+.crm-filter .field {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.crm-table-scroll {
+  overflow: auto;
+  max-width: 100%;
+  border: 1px solid var(--surface-control);
+  border-radius: var(--size-8px);
+}
+.crm-table {
+  width: 100%;
+  min-width: 660px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.crm-table caption {
+  text-align: left;
+  padding: var(--size-12px);
+}
+.crm-table th,
+.crm-table td {
+  padding: var(--size-12px);
+  border-bottom: 1px solid var(--surface-control);
+  max-width: 260px;
+  overflow-wrap: anywhere;
+  vertical-align: top;
+}
+.crm-table th button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--size-8px);
+  white-space: nowrap;
+}
+.crm-table .crm-row-actions {
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+}
+.crm-table .crm-row-actions button {
+  white-space: normal;
+  text-align: left;
+}
+.crm-payment-empty {
+  padding: var(--size-24px);
+  border: 1px solid var(--surface-control);
+  border-radius: var(--size-12px);
+}
+.general-settings > section {
+  margin-block: var(--size-16px);
+  padding-block: var(--size-16px);
+  border-bottom: 1px solid var(--surface-control);
+}
+.general-settings label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--size-12px);
+  margin-block: var(--size-16px);
+  max-width: 100%;
+  min-height: var(--size-32px);
+  line-height: 1.5;
+}
+.general-settings label input[type='checkbox'] {
+  flex: 0 0 var(--size-18px);
+  width: var(--size-18px);
+  height: var(--size-18px);
+  min-width: var(--size-18px);
+  margin: var(--size-2px) 0 0;
+}
+.general-settings section > button {
+  margin-block: var(--size-8px);
+  margin-right: var(--size-8px);
+}
+.general-settings .setting-row {
+  min-height: var(--size-64px);
+  gap: var(--size-16px);
+  flex-wrap: wrap;
+  padding-block: var(--size-16px);
+}
+.general-settings .setting-row > span {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+[data-mail] .mail-folders {
+  padding: var(--size-12px);
+  border: 1px solid var(--surface-control);
+  border-radius: var(--size-8px);
+}
+[data-mail] .mail-folders h2 {
+  font-size: var(--size-16px);
+}
+[data-mail] .mail-folders p {
+  font-size: var(--size-12px);
+  line-height: 1.5;
+}
+[data-mail] .mail-folders button {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--size-8px);
+  text-align: left;
+}
+.mail-unread-count {
+  font-variant-numeric: tabular-nums;
+}
+.mail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+  margin-block: var(--size-8px);
+}
+.mail-tag {
+  display: inline-block;
+  border: 1px solid var(--surface-control);
+  border-radius: var(--size-12px);
+  padding: var(--size-2px) var(--size-8px);
+  font-size: var(--size-12px);
+  line-height: 1.5;
+}
+[data-mail] .mail-message-list {
+  border: 1px solid var(--surface-control);
+  border-radius: var(--size-8px);
+  padding: var(--size-12px);
+}
+[data-mail] .mail-message-list .unread {
+  font-weight: 700;
+}
+[data-mail] .mail-reader-pane {
+  padding: var(--size-12px);
+  border: 1px solid var(--surface-control);
+  border-radius: var(--size-8px);
+}
+[data-mail] .mail-rules {
+  margin-top: var(--size-24px);
+}
+[data-mail] .mail-folders {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+[data-mail] .mail-folders > button > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

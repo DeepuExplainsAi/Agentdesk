@@ -1,1 +1,102 @@
-[{"id":"custom-http","name":"Custom HTTP connection","kind":"http","state":"needs credentials","description":"Owner endpoint, bounded JSON POST, explicit per-agent grant."},{"id":"custom-command","name":"Custom command connection","kind":"command","state":"needs credentials","description":"Owner-trusted absolute executable and literal argv. No shell."},{"id":"hosted-bridge","name":"Hosted messaging bridge","state":"unavailable","description":"No bridge service or external account authorization is supplied."}]
+[
+  {
+    "id": "custom-http",
+    "name": "Custom HTTP connection",
+    "kind": "http",
+    "state": "needs credentials",
+    "description": "Owner endpoint, bounded JSON POST, explicit per-agent grant.",
+    "group": "Local connections"
+  },
+  {
+    "id": "custom-command",
+    "name": "Custom command connection",
+    "kind": "command",
+    "state": "needs credentials",
+    "description": "Owner-trusted absolute executable and literal argv. No shell.",
+    "group": "Local connections"
+  },
+  {
+    "id": "hosted-bridge",
+    "name": "Hosted messaging bridge",
+    "state": "unavailable",
+    "description": "A hosted message relay requires an independently configured external account service.",
+    "group": "Messaging"
+  },
+  {
+    "id": "team-relay",
+    "name": "Team relay",
+    "group": "Messaging",
+    "state": "unavailable",
+    "description": "Route team conversations through a separately authorized messaging service."
+  },
+  {
+    "id": "pocket-messenger",
+    "name": "Pocket messenger",
+    "group": "Messaging",
+    "state": "unavailable",
+    "description": "Receive mobile conversation updates through an external message account."
+  },
+  {
+    "id": "community-room",
+    "name": "Community room",
+    "group": "Messaging",
+    "state": "unavailable",
+    "description": "Connect a community conversation through an external account bridge."
+  },
+  {
+    "id": "personal-vault",
+    "name": "Personal vault bridge",
+    "group": "Password managers",
+    "state": "unavailable",
+    "description": "Connect an external personal credential store after owner authorization."
+  },
+  {
+    "id": "team-vault",
+    "name": "Team vault bridge",
+    "group": "Password managers",
+    "state": "unavailable",
+    "description": "Connect a shared credential service with separately reviewed grants."
+  },
+  {
+    "id": "device-vault",
+    "name": "Device vault bridge",
+    "group": "Password managers",
+    "state": "unavailable",
+    "description": "Connect a device credential manager through an independently installed bridge."
+  },
+  {
+    "id": "file-shelf",
+    "name": "File shelf",
+    "group": "Storage",
+    "state": "unavailable",
+    "description": "Read authorized external files through a separately connected storage account."
+  },
+  {
+    "id": "cloud-archive",
+    "name": "Cloud archive",
+    "group": "Storage",
+    "state": "unavailable",
+    "description": "Connect an external archive account for reviewed document access."
+  },
+  {
+    "id": "repository-bridge",
+    "name": "Repository bridge",
+    "group": "Code",
+    "state": "unavailable",
+    "description": "Read an external code repository through an authorized account service."
+  },
+  {
+    "id": "issue-board",
+    "name": "Issue board",
+    "group": "Code",
+    "state": "unavailable",
+    "description": "Connect external work items through a separately authorized issue service."
+  },
+  {
+    "id": "design-canvas",
+    "name": "Design canvas",
+    "group": "Design",
+    "state": "unavailable",
+    "description": "Read design documents through a separately connected external account."
+  }
+]

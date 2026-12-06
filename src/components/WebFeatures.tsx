@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import {
@@ -387,7 +388,7 @@ export function Sites() {
     </section>
   );
 }
-export function Connections() {
+export function Connections(props: { query?: string } = {}) {
   const [data, { refetch }] = createResource(() => command('connection.list'));
   const [name, setName] = createSignal(''),
     [kind, setKind] = createSignal('http'),
@@ -400,25 +401,68 @@ export function Connections() {
   return (
     <section class="depth-page">
       <h2>{tr('m59de68ea4fcd')}</h2>
-      <For each={data()?.catalog}>
-        {(c) => (
-          <article class="setting-row">
-            <span>
-              <strong>{displayLabel(c.name)}</strong>
-              <small>{displayLabel(c.description)}</small>
-              <small>{displayLabel(c.state)}</small>
-            </span>
-            <button
-              disabled={c.state === 'unavailable'}
-              onClick={() => {
-                setKind(c.kind);
-                setName(c.name);
-              }}
-            >
-              {tr('m23c778bec476')}
-              {displayLabel(c.name)}
-            </button>
-          </article>
+      <For
+        each={['Messaging', 'Password managers', 'Storage', 'Code', 'Design', 'Local connections']}
+      >
+        {(group) => (
+          <section class="connector-group" aria-label={displayLabel(group)}>
+            <h3>{displayLabel(group)}</h3>
+            <div class="connector-grid">
+              <For
+                each={data()?.catalog.filter(
+                  (c: any) =>
+                    c.group === group &&
+                    (!props.query ||
+                      (displayLabel(c.name) + ' ' + displayLabel(c.description))
+                        .toLocaleLowerCase()
+                        .includes(props.query.toLocaleLowerCase())),
+                )}
+              >
+                {(c: any) => (
+                  <article class="connector-card" data-connector={c.id}>
+                    <span class="connector-icon" aria-hidden="true">
+                      <Icon
+                        name={
+                          group === 'Messaging'
+                            ? 'chat'
+                            : group === 'Password managers'
+                              ? 'lock'
+                              : group === 'Storage'
+                                ? 'folder'
+                                : group === 'Code'
+                                  ? 'branch'
+                                  : group === 'Design'
+                                    ? 'grid'
+                                    : 'link'
+                        }
+                      />
+                    </span>
+                    <h4>{displayLabel(c.name)}</h4>
+                    <p>{displayLabel(c.description)}</p>
+                    <small>
+                      {c.state === 'unavailable'
+                        ? tr('r13ExternalDisabled')
+                        : displayLabel(c.state)}
+                    </small>
+                    <button
+                      disabled={c.state === 'unavailable'}
+                      title={c.state === 'unavailable' ? tr('r13ExternalDisabled') : undefined}
+                      onClick={() => {
+                        setKind(c.kind);
+                        setName(c.name);
+                        document
+                          .querySelector<HTMLInputElement>('[aria-label="Endpoint or executable"]')
+                          ?.focus();
+                      }}
+                    >
+                      {tr(c.state === 'unavailable' ? 'r13Connect' : 'r13Configure')}{' '}
+                      {displayLabel(c.name)}
+                    </button>
+                  </article>
+                )}
+              </For>
+            </div>
+          </section>
         )}
       </For>
       <form
