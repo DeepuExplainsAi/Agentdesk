@@ -8,10 +8,10 @@ import { snapshot, act, notify, command } from '../api';
 import Icon from './Icon';
 import Avatar from './Avatar';
 import { Badge, Empty, Field, Modal, IconButton, Toggle } from './UI';
-export function Memories() {
+export function Memories(props: { agentId?: string } = {}) {
   const [editor, setEditor] = createSignal<Memory | null | undefined>();
   const [query, setQuery] = createSignal('');
-  const [agent, setAgent] = createSignal('');
+  const [agent, setAgent] = createSignal(props.agentId || '');
   const [deleted, setDeleted] = createSignal<Memory>();
   const [clear, setClear] = createSignal(false);
   const memories = () =>
@@ -58,6 +58,7 @@ export function Memories() {
         </label>
         <select
           class="filter-select"
+          disabled={!!props.agentId}
           aria-label={tr('m577da8c2f1d1')}
           value={agent()}
           onChange={(e) => setAgent(e.currentTarget.value)}
@@ -156,7 +157,11 @@ export function Memories() {
         </div>
       </Show>
       <Show when={editor() !== undefined}>
-        <MemoryForm memory={editor() || undefined} onClose={() => setEditor(undefined)} />
+        <MemoryForm
+          agentId={props.agentId}
+          memory={editor() || undefined}
+          onClose={() => setEditor(undefined)}
+        />
       </Show>
       <Show when={clear()}>
         <Modal
@@ -183,10 +188,12 @@ export function Memories() {
     </div>
   );
 }
-function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
+function MemoryForm(props: { agentId?: string; memory?: Memory; onClose: () => void }) {
   const m = props.memory;
   const [text, setText] = createSignal(m?.text || '');
-  const [agent, setAgent] = createSignal(m?.agentId || snapshot()?.agents[0]?.id || '');
+  const [agent, setAgent] = createSignal(
+    m?.agentId || props.agentId || snapshot()?.agents[0]?.id || '',
+  );
   const [always, setAlways] = createSignal(m?.always ?? true);
   const [relevant, setRelevant] = createSignal(m?.relevant !== false);
   return (
@@ -229,7 +236,11 @@ function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
           {tr('m4a48b075595c')}
         </label>
         <Field label={tr('mc3a2b3815b3b')}>
-          <select disabled={!!m} value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
+          <select
+            disabled={!!m || !!props.agentId}
+            value={agent()}
+            onChange={(e) => setAgent(e.currentTarget.value)}
+          >
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
           </select>
         </Field>
@@ -478,12 +489,14 @@ export function Library() {
     </div>
   );
 }
-function SkillForm(props: { skill?: Skill; onClose: () => void }) {
+function SkillForm(props: { agentId?: string; skill?: Skill; onClose: () => void }) {
   const s = props.skill;
   const [name, setName] = createSignal(s?.name || '');
   const [description, setDescription] = createSignal(s?.description || '');
   const [content, setContent] = createSignal(s?.content || '');
-  const [ids, setIds] = createSignal<string[]>(s?.agentIds || []);
+  const [ids, setIds] = createSignal<string[]>(
+    s?.agentIds || (props.agentId ? [props.agentId] : []),
+  );
   return (
     <Modal
       title={s ? tr('m20da5974bcee') : tr('m35bf8fff2fe9')}
@@ -813,6 +826,7 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
       (s) =>
         (!props.agentId || s.agentIds.includes(props.agentId)) &&
         (tab() !== 'Enabled' || s.enabled) &&
+        (tab() !== 'Local' || s.origin !== 'catalog') &&
         `${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()),
     ) || [];
   return (
@@ -850,6 +864,9 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
               <button onClick={() => setEditor(s)}>
                 <strong>{s.name}</strong>
                 <small>{s.description}</small>
+                <Show when={s.origin !== 'catalog'}>
+                  <small>{`v${s.revision}`}</small>
+                </Show>
               </button>
               <Toggle
                 label={tr('mc92843ec192c', { v0: s.name })}
@@ -864,7 +881,11 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
         </Show>
       </div>
       <Show when={editor() !== undefined}>
-        <SkillForm skill={editor() || undefined} onClose={() => setEditor(undefined)} />
+        <SkillForm
+          agentId={props.agentId}
+          skill={editor() || undefined}
+          onClose={() => setEditor(undefined)}
+        />
       </Show>
     </Modal>
   );

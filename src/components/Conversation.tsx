@@ -63,12 +63,54 @@ export default function Conversation(props: {
     stopSpeech?.();
   });
   const dictate = () => {
+    if (props.agent.voiceEnabled === false) return;
     stopDictation?.();
     stopDictation = startBrowserDictation(
       (text) => setDraft((d) => d + (d ? ' ' : '') + text),
       notify,
     );
   };
+  let autoSpeech: (() => void) | undefined;
+  let spokenScope = '';
+  let spokenIds = new Set<string>();
+  createEffect(() => {
+    const scope = props.agent.id + ':' + (props.conversationId || props.agent.id);
+    const completed = (snapshot()?.messages || []).filter(
+      (message) =>
+        message.conversationId === (props.conversationId || props.agent.id) &&
+        message.agentId === props.agent.id &&
+        message.role === 'assistant' &&
+        message.status === 'complete' &&
+        !message.deletedAt,
+    );
+    if (spokenScope !== scope) {
+      stopSpeech?.();
+      stopDictation?.();
+      setVoiceOpen(false);
+      autoSpeech?.();
+      autoSpeech = undefined;
+      spokenScope = scope;
+      spokenIds = new Set(completed.map((message) => message.id));
+      return;
+    }
+    const fresh = completed.filter((message) => !spokenIds.has(message.id));
+    completed.forEach((message) => spokenIds.add(message.id));
+    if (!props.agent.spokenReplies) {
+      autoSpeech?.();
+      autoSpeech = undefined;
+      return;
+    }
+    if (voiceOpen()) return; // The active voice session owns its own playback.
+    for (const message of fresh)
+      autoSpeech = speakBrowserText(message.text, notify, { interrupt: false });
+  });
+  createEffect(() => {
+    if (props.agent.voiceEnabled === false) {
+      stopDictation?.();
+      setVoiceOpen(false);
+    }
+  });
+  onCleanup(() => autoSpeech?.());
   const [draft, updateDraft] = createSignal('');
   let draftRevision = 0;
   const setDraft = (next: string | ((previous: string) => string)) => {
@@ -293,7 +335,7 @@ export default function Conversation(props: {
     }
   };
   return (
-    <div class="conversation">
+    <div class="conversation" data-chat-color={props.agent.chatColor || 'inherit'}>
       <header class="conversation-header">
         <Show when={props.agent.pendingModel}>
           <Badge>{tr('m9efdc483f995') + props.agent.pendingModel}</Badge>
@@ -1313,8 +1355,9 @@ export default function Conversation(props: {
                     </button>
                     <button
                       type="button"
+                      disabled={props.agent.voiceEnabled === false}
                       onClick={() => {
-                        setVoiceOpen(true);
+                        if (props.agent.voiceEnabled !== false) setVoiceOpen(true);
                         setAddMenu(false);
                       }}
                     >
@@ -1337,7 +1380,12 @@ export default function Conversation(props: {
               </span>
             </div>
             <div class="composer-right">
-              <IconButton icon="mic" label={tr('md9847d29cc12')} onClick={dictate} />
+              <IconButton
+                icon="mic"
+                label={tr('md9847d29cc12')}
+                disabled={props.agent.voiceEnabled === false}
+                onClick={dictate}
+              />
               <Show
                 when={working()}
                 fallback={
@@ -1348,10 +1396,10 @@ export default function Conversation(props: {
                     onClick={(e) => {
                       if (!draft().trim()) {
                         e.preventDefault();
-                        setVoiceOpen(true);
+                        if (props.agent.voiceEnabled !== false) setVoiceOpen(true);
                       }
                     }}
-                    disabled={sending()}
+                    disabled={sending() || (!draft().trim() && props.agent.voiceEnabled === false)}
                   >
                     <Icon name={draft().trim() ? 'up' : 'voice'} size="var(--size-18px)" />
                   </button>

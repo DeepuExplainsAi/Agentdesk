@@ -104,6 +104,14 @@ async function edit(c: AuditContext) {
   await chat(c);
   await c.page.locator('.agent-title').click();
 }
+async function agentCollection(c: AuditContext, name: string) {
+  await c.page
+    .locator('.editing-agent details.agent-collection')
+    .filter({ has: c.page.locator('summary').filter({ hasText: new RegExp('^' + name + '\\s') }) })
+    .locator('summary')
+    .click();
+  await c.page.locator('.editing-agent').getByRole('button', { name, exact: true }).click();
+}
 async function panel(c: AuditContext, name: string) {
   await chat(c);
   await button(c.page, 'Open side panel');
@@ -182,6 +190,54 @@ add(
   true,
 );
 add('agent-settings', edit, 'populated', true);
+add('agent-model-picker', async (c) => {
+  await edit(c);
+  await button(c.page, 'Browse models');
+});
+for (const mode of ['empty', 'ordered', 'load-error'] as const)
+  add('agent-backups-' + mode, async (c) => {
+    const agentId = c.state.agents[0].id;
+    const provider = await c.api('provider.save', {
+      name: 'Backup audit provider',
+      baseUrl: 'https://fixture.invalid/v1',
+      models: ['backup-one', 'backup-two', 'backup-three'],
+    });
+    if (mode === 'ordered')
+      await c.api('provider.backups', {
+        agentId,
+        models: [
+          { provider: provider.id, model: 'backup-one' },
+          { provider: provider.id, model: 'backup-two' },
+        ],
+      });
+    if (mode === 'load-error') {
+      let failed = false;
+      await c.page.route('**/api/command', async (route) => {
+        if (!failed && route.request().postDataJSON()?.command === 'provider.agentBackups') {
+          failed = true;
+          await route.fulfill({
+            status: 503,
+            contentType: 'application/json',
+            body: JSON.stringify({ error: 'Local load failure fixture' }),
+          });
+        } else await route.continue();
+      });
+    }
+    await edit(c);
+    await c.page
+      .locator('.editing-agent')
+      .getByRole('button', { name: /^Backup models/ })
+      .click();
+    await c.page.locator('.side-panel h2').filter({ hasText: 'Backup models' }).waitFor();
+    if (mode === 'ordered') await c.page.locator('.backup-model-list li').first().waitFor();
+    if (mode === 'load-error') await c.page.locator('.side-panel [role=alert]').waitFor();
+  });
+for (const tab of ['Local', 'Enabled'])
+  add('agent-skills-' + tab.toLowerCase(), async (c) => {
+    await edit(c);
+    await agentCollection(c, 'Skills');
+    await button(c.page, tab);
+  });
 add('depth-chat', chat, 'populated', true);
 add('agent-avatars', async (c) => {
   await edit(c);
@@ -202,9 +258,13 @@ for (const name of [
 ])
   add('agent-' + slug(name), async (c) => {
     await edit(c);
-    const control = c.page.locator('.editing-agent').getByRole('button', { name, exact: true });
-    await control.scrollIntoViewIfNeeded();
-    await control.click();
+    if (['Instructions', 'Memories', 'Skills', 'Files', 'Tables', 'Routines'].includes(name)) {
+      await agentCollection(c, name);
+    } else {
+      const control = c.page.locator('.editing-agent').getByRole('button', { name, exact: true });
+      await control.scrollIntoViewIfNeeded();
+      await control.click();
+    }
   });
 for (const name of ['Browser', 'Files', 'Threads', 'Terminal', 'Agent settings'])
   add(
@@ -759,10 +819,7 @@ add(
   'table-editor',
   async (c) => {
     await edit(c);
-    await c.page
-      .locator('.editing-agent')
-      .getByRole('button', { name: 'Tables', exact: true })
-      .click();
+    await agentCollection(c, 'Tables');
     await button(c.page, 'New table');
   },
   'populated',
@@ -778,10 +835,7 @@ add(
     });
     await c.api('table.rows', { id: t.id, rows: [['Fixture', 'Actual stored row']] });
     await edit(c);
-    await c.page
-      .locator('.editing-agent')
-      .getByRole('button', { name: 'Tables', exact: true })
-      .click();
+    await agentCollection(c, 'Tables');
   },
   'populated',
   true,
@@ -883,10 +937,7 @@ add(
   'inline-routine-editor',
   async (c) => {
     await edit(c);
-    await c.page
-      .locator('.editing-agent')
-      .getByRole('button', { name: 'Routines', exact: true })
-      .click();
+    await agentCollection(c, 'Routines');
     await button(c.page, 'Create routine in side panel');
   },
   'populated',

@@ -623,6 +623,7 @@ export class Auth {
           'provider.accounts',
           'provider.discover',
           'provider.backups',
+          'provider.agentBackups',
           'review.decide',
           'mail.configure',
           'mail.send',

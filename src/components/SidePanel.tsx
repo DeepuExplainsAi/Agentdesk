@@ -1,8 +1,9 @@
+import BackupModels from './BackupModels';
 import ChatInsight from './ChatInsight';
 import { BrowserThumbnail } from './BrowserActivity';
 import { label as displayLabel } from '../i18n';
 import { t as tr, threadLabel } from '../i18n';
-import { RunnerManager, AgentDepth } from './Depth';
+import { AgentDepth } from './Depth';
 import { RoutineForm } from './Schedule';
 import { Usage } from './Usage';
 import {
@@ -192,7 +193,9 @@ export default function SidePanel(props: {
         <SkillsDialog agentId={props.agent.id} onClose={props.onClose} />
       </Show>
       <Show when={props.tab === 'Memories'}>
-        <Memories />
+        <Show when={props.agent.id} keyed>
+          {(agentId) => <Memories agentId={agentId} />}
+        </Show>
       </Show>
       <Show when={props.tab === 'Folders'}>
         <div class="panel-scroll">
@@ -204,7 +207,7 @@ export default function SidePanel(props: {
       </Show>
       <Show when={props.tab === 'Backup models'}>
         <div class="panel-scroll">
-          <RunnerManager />
+          <BackupModels agentId={props.agent.id} />
         </div>
       </Show>
       <Show when={props.tab === 'Apps'}>

@@ -12,6 +12,9 @@ const id = z
 const name = z.string().trim().min(1).max(80);
 const text = z.string().trim().min(1).max(100000);
 const agentFields = {
+  chatColor: z.enum(['inherit', 'mint', 'amber', 'rose', 'sky', 'violet']).default('inherit'),
+  voiceEnabled: z.boolean().default(true),
+  spokenReplies: z.boolean().default(false),
   name,
   avatarStyle: z.enum(['enamel', 'outline', 'soft']).optional(),
   avatarEyes: z.number().int().min(0).max(2).nullable().optional(),

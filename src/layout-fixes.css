@@ -1058,3 +1058,40 @@ body .workflow-stage .node-port {
   border-block-start: var(--audit-11);
   padding-block: var(--size-12px);
 }
+
+.conversation[data-chat-color='mint'] {
+  --agent-chat-background: var(--agent-chat-mint);
+}
+.conversation[data-chat-color='amber'] {
+  --agent-chat-background: var(--agent-chat-amber);
+}
+.conversation[data-chat-color='rose'] {
+  --agent-chat-background: var(--agent-chat-rose);
+}
+.conversation[data-chat-color='sky'] {
+  --agent-chat-background: var(--agent-chat-sky);
+}
+.conversation[data-chat-color='violet'] {
+  --agent-chat-background: var(--agent-chat-violet);
+}
+:root
+  .app
+  .conversation[data-chat-color]:not([data-chat-color='inherit'])
+  .message.user
+  .message-bubble {
+  background: var(--agent-chat-background);
+  color: var(--agent-chat-ink);
+}
+.model-choice-groups {
+  max-height: var(--size-320px);
+  overflow-y: auto;
+}
+.model-choice-option {
+  display: flex;
+  justify-content: space-between;
+  width: var(--size-100pct);
+  overflow-wrap: anywhere;
+}
+.model-choice-option > span {
+  min-width: var(--size-zero);
+}

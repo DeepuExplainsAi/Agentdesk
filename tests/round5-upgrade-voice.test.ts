@@ -89,3 +89,25 @@ it('feature-detects browser speech, handles recognition text/errors and cancels 
     vi.unstubAllGlobals();
   }
 });
+
+it('ignores late dictation callbacks after stopping or leaving the conversation', () => {
+  const onText = vi.fn();
+  let recognition: any;
+  class Recognition {
+    start() {}
+    abort() {}
+    constructor() {
+      recognition = this;
+    }
+  }
+  try {
+    vi.stubGlobal('navigator', { language: 'en' });
+    vi.stubGlobal('window', { SpeechRecognition: Recognition });
+    const stop = startBrowserDictation(onText, vi.fn());
+    stop();
+    recognition.onresult({ results: [[{ transcript: 'Late text for the previous chat' }]] });
+    expect(onText).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllGlobals();
+  }
+});

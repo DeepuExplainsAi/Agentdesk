@@ -1,3 +1,17 @@
+# R16 E — scoped agent settings (local checkpoint)
+
+| Area                 | Implementation                                                                                                                | Evidence / boundary                                                                                              |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Model and autosave   | Searchable configured-provider groups, effort, exact model identity after reload, serialized save/error/retry                 | `tests/e2e/agent-settings.spec.ts`; no invented price/free availability                                          |
+| Appearance and voice | Validated per-agent accent, explicit conversation/spoken-reply booleans; only new selected-chat replies automatically spoken  | Actual bubble style, disabled controls, reload and sibling isolation; browser speech is not offline/native audio |
+| Scoped knowledge     | Collection disclosures, stored-byte file units, local/catalog skill origin, revision, create/toggle/filter persistence        | Three-width rendered skills and collections plus durable origin tests                                            |
+| Ordered fallback     | Owner-only compatible HTTP backup add/reorder/remove, failure/retry and reload                                                | Existing failover runner; per-agent order and empty sibling state; confirmation-first policy remains Coming soon |
+| Local verification   | 305 units / 58 files, 37 offline contracts, format/hygiene/web/desktop, 12 settings/inventory and 18 regression browser tests | `artifacts/round16/settings/`; overlapping inventory tests are not additive unique coverage                      |
+| Targeted audits      | 19 states / 57 geometry combinations, zero findings; 205 distinct enabled controls, zero failures; 25 disabled excluded       | Complete targeted reports and host-applied three-pass review; not whole-app/native/live acceptance               |
+
+**F–N and later packs remain unfinished.** Same draft PR; exact-head hosted
+verification is linked in the PR checkpoint. Earlier ledgers below are historical.
+
 # R16 D — docked conversation tools (local checkpoint)
 
 | Area                       | Implementation                                                                                                                                                          | Evidence / boundary                                                                                                                                |

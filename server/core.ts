@@ -16,7 +16,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { EventEmitter } from 'node:events';
 import { commandSchemas, type CommandName } from '../shared/contracts';
-import type { Agent, Snapshot, Settings, Message, Delivery } from '../shared/types';
+import type { Agent, Snapshot, Settings, Message, Delivery, Skill } from '../shared/types';
 import { Store } from './db';
 export const uid = (prefix: string) => `${prefix}-${randomUUID()}`;
 export const defaultSettings: Settings = {
@@ -414,6 +414,12 @@ export class Core {
   snapshot(): Snapshot {
     const s = this.store;
     const browserFocus = new Set(s.all<{ tabId: string }>('browserFocus').map((row) => row.tabId));
+    const catalogSkills = new Set(
+      s
+        .all<{ kind: string; recordId: string }>('catalogInstalls')
+        .filter((row) => row.kind === 'skill')
+        .map((row) => row.recordId),
+    );
     return {
       questions: s.all('questions'),
       folders: s.all('folders'),
@@ -430,7 +436,10 @@ export class Core {
       threads: s.all('threads'),
       routines: s.all('routines'),
       memories: s.all('memories'),
-      skills: s.all('skills'),
+      skills: s.all<Skill>('skills').map((skill) => ({
+        ...skill,
+        origin: catalogSkills.has(skill.id) ? ('catalog' as const) : ('local' as const),
+      })),
       providers: s.all('providers'),
       workflows: s.all('workflows'),
       runs: s.all('runs'),
@@ -481,6 +490,7 @@ export class Core {
         ![
           'browser.view',
           'agent.sideQuestions',
+          'provider.agentBackups',
           'browser.snapshot',
           'browser.loginRequests',
           'provider.probe',

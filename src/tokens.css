@@ -4193,3 +4193,13 @@ html {
   --delegation-question-max: 30vh;
   --delegation-progress-max: 20vh;
 }
+
+/* User-selected per-agent chat accents: one semantic palette, no arbitrary CSS input. */
+:root {
+  --agent-chat-mint: #b7e0d2;
+  --agent-chat-amber: #efbd85;
+  --agent-chat-rose: #e6b2c3;
+  --agent-chat-sky: #b0d4ed;
+  --agent-chat-violet: #c8b9ef;
+  --agent-chat-ink: #14231f;
+}

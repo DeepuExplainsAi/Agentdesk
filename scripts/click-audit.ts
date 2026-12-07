@@ -74,8 +74,8 @@ export async function inventory(page: Page): Promise<Control[]> {
       const input = e as HTMLInputElement;
       const name = (
         e.getAttribute('aria-label') ||
-        input.labels?.[0]?.textContent ||
-        (e.tagName === 'SELECT' ? e.getAttribute('name') : e.textContent) ||
+        (input.labels && [...input.labels].map((label) => label.innerText).join(' ')) ||
+        (e.tagName === 'SELECT' ? e.getAttribute('name') : e.innerText || e.textContent) ||
         e.getAttribute('title') ||
         e.getAttribute('placeholder') ||
         input.type ||

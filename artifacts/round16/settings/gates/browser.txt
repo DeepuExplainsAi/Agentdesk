@@ -1,0 +1,23 @@
+[WebServer] (node:523711) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:523691) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 1 worker
+
+  ✓   1 tests/e2e/agent-settings.spec.ts:9:3 › agent settings search, appearance, voice preferences and save recovery at 1440 (29.8s)
+  ✓   2 tests/e2e/agent-settings.spec.ts:9:3 › agent settings search, appearance, voice preferences and save recovery at 1024 (17.7s)
+  ✓   3 tests/e2e/agent-settings.spec.ts:9:3 › agent settings search, appearance, voice preferences and save recovery at 390 (15.0s)
+  ✓   4 tests/e2e/agent-settings.spec.ts:331:3 › scoped skill origin, creation, toggle and reload at 1440 (9.1s)
+  ✓   5 tests/e2e/agent-settings.spec.ts:331:3 › scoped skill origin, creation, toggle and reload at 1024 (8.3s)
+  ✓   6 tests/e2e/agent-settings.spec.ts:331:3 › scoped skill origin, creation, toggle and reload at 390 (7.5s)
+(node:523750) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 tests/e2e/audit-inventory.spec.ts:4:1 › all-control inventory includes native disclosures and only their currently visible children (926ms)
+  ✓   8 tests/e2e/audit-inventory.spec.ts:31:1 › layout detector measures native summary click targets too (427ms)
+  ✓   9 tests/e2e/audit-inventory.spec.ts:41:1 › chat navigation waits for delayed rows without collapsing a visible desktop sidebar (511ms)
+  ✓  10 tests/e2e/audit-inventory.spec.ts:65:1 › compact sidebar search explicitly expands and focuses the real chat search control (5.6s)
+  ✓  11 tests/e2e/audit-inventory.spec.ts:101:1 › radio inventory distinguishes checked no-op from enabled alternatives without exempting checkboxes (444ms)
+  ✓  12 tests/e2e/audit-inventory.spec.ts:123:1 › inventory keeps block-separated native radio labels addressable after snapshot node replacement (538ms)
+
+  12 passed (1.7m)

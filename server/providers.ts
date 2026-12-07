@@ -134,6 +134,15 @@ export function registerProviders(
     core.store.put('providerPools', { id, count: keys.length, next: 0 });
     return { count: keys.length };
   });
+  core.handlers.set('provider.agentBackups', ({ agentId }) => {
+    core.require('agents', agentId);
+    return (
+      core.store.get<{ id: string; models: { provider: string; model: string }[] }>(
+        'backupModels',
+        agentId,
+      )?.models || []
+    );
+  });
   core.handlers.set('provider.backups', ({ agentId, models }) => {
     core.require('agents', agentId);
     for (const m of models) {

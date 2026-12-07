@@ -39,9 +39,18 @@ export const depthSchemas = {
     text: text.default('Resume the previous session.'),
   }),
   'provider.accounts': z.object({ id, keys: z.array(z.string().min(1).max(4000)).max(10) }),
+  'provider.agentBackups': z.object({ agentId: id }),
   'provider.backups': z.object({
     agentId: id,
-    models: z.array(z.object({ provider: id, model: z.string().min(1).max(120) })).max(5),
+    models: z
+      .array(z.object({ provider: id, model: z.string().min(1).max(120) }))
+      .max(5)
+      .refine(
+        (rows) =>
+          new Set(rows.map((row) => JSON.stringify([row.provider, row.model]))).size ===
+          rows.length,
+        'Choose distinct backup models',
+      ),
   }),
   'provider.discover': z.object({}),
   'depth.list': z.object({}),

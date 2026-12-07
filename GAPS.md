@@ -10,7 +10,7 @@ surfaces must not be described as implemented merely because they are visible.
 | Conversation / delegation         | Resolved by R16 B checkpoint: persisted reply lifecycle, bounded chain, combined answer; see artifacts/round16/delegation (historical gap retained)           | R16 B                             |
 | Agent browser / teaching          | Resolved by R16 C local checkpoint: reviewed parameterized chat learning/replay and protected thumbnail; artifacts/round16/teaching (historical gap retained) | R16 C                             |
 | Conversation side panel           | Resolved by R16 D local checkpoint: docked overview and selected-chat side answers; artifacts/round16/panels                                                  | R16 D                             |
-| Agent settings                    | Per-agent chat colour and fully consolidated skill/count/model picker surfaces                                                                                | R16 E                             |
+| Agent settings                    | Core local implementation complete; acceptance receipts in artifacts/round16/settings. Inherited voice defaults remain separate from explicit booleans        | R16 E                             |
 | Workflows canvas                  | Remaining drawing/shape/colour and complete per-node toolbar/result states                                                                                    | R16 F                             |
 | Usage                             | Full cache/skill attribution and authoritative budget denominator (unknown, not estimated from nothing)                                                       | R16 G / pack 8                    |
 | Dashboard                         | Persisted agent/user chart, number and note widgets — Coming soon                                                                                             | R16 H / pack 8                    |
@@ -316,3 +316,16 @@ This supersedes historical unavailable claims from earlier rounds, which incorre
 - OpenRouter live replies were verified externally by the user. Sandbox tests use native-fetch/local HTTP fixtures; outbound hosts here exclude OpenRouter. No live request/key disclosure was performed, and the verified transport was not rerouted.
 - Production sharing still requires TLS/trusted proxy, fixed origin, host/process resource limits, protected bootstrap, backups and independent security review. Authentication is no longer a preview, but this is not production certification or a hostile-OS/tenant sandbox. See `docs/SECURITY-REVIEW.md`.
 - Exact visual/product parity is not claimed. Original artwork and implemented data differ intentionally from reference screenshots; smaller web layouts adapt. `docs/PARITY.md` records manual structural comparisons, not measured pixel/behavior percentages. `PROGRESS.md` and `docs/QA.md` contain current executed totals; older evidence is historical.
+
+## R16 behavioral refinement ledger — still unbuilt
+
+These refine existing gaps and do not supersede delivered checkpoint evidence.
+
+| where                          | element                                                                                              | planned round                  |
+| ------------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Agent settings / backup runner | Confirmation-first fallback policy (distinct from existing automatic ordered failover) — Coming soon | R16 E gap / provider extension |
+| Workspace learning settings    | Passive browsing learning with separate opt-in and typed-text exclusion — Coming soon                | R16 L / settings pack          |
+| Notification settings          | Device-away cross-device push routing — Coming soon                                                  | R16 K / polish pack            |
+| Voice settings                 | Downloaded bundled offline recognition/reply engines — Coming soon                                   | R16 K / voice extension        |
+| Native dock settings           | Above-app window capability checks, target-display fallback and idle edge reveal — Coming soon       | R16 M / dock pack              |
+| Remote desktop settings        | Full screen-streaming host, eligible-controller policy and local consent — Coming soon               | R16 L / desktop extension      |

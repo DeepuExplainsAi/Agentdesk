@@ -5,18 +5,10 @@ This is a source-level gap check, not a parity or acceptance claim. Existing
 REAL entries in `docs/FEATURE-MATRIX.md` are narrower than completion of the
 whole corresponding section below. Reuse those implementations.
 
-The three linked recordings are on a host outside this sandbox's permitted
-outbound hosts. They have not been downloaded, watched, sampled or inspected;
-no video-derived evidence is claimed. This matrix uses the owner's written
-A–N specification, which explicitly permits that fallback. No recordings or
-reference frames are stored in the repository.
-
-Reference-access clarification: the hostname is excluded by the session's explicit
-outbound allowlist; no HTTP download was attempted and no HTTP failure is claimed.
-The enabled cloud-file connector was queried for the exact planned folder/neutral
-filenames and the three supplied recording basenames: both successful searches
-returned zero matches, no next page and no incomplete-search flag. This does not
-prove the account contains no other recordings. Written-spec work continues.
+Planning status: the initial access limitation is superseded. The behavior-only
+requirements below extend the baseline gap check. Implementation acceptance
+comes only from our own rendered journeys, durable data and quality-gate receipts;
+labels and planned requirements do not establish successful operation.
 
 | section / feature                                              | exists (file/route)                                                                      | gap                                                                                                     | work                                                                                                        |
 | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
@@ -139,3 +131,77 @@ not successful operations. Detailed receipts and boundaries are in
 `artifacts/round16/panels/`. Retained side answers block destructive scope edits;
 archive/hide preserves both history and backup references. Expanded-browser
 controls remain accessible after the new menu action. E–N and packs remain open.
+
+## Behavioral refinements — implementation requirements
+
+These rows refine the baseline, not certify completion. Existing checkpoints
+remain the only implementation evidence. Unactivated control effects, external
+service success, native capability and cross-device behavior are not inferred
+from labels. Recheck the applicable rows before each E–N implementation; reuse
+existing scoped stores, authorization and adapters.
+
+| area | requirement                                                                                                               | existing surface / gap                                                       | next implementation or verification                                                                            |
+| ---- | ------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| A    | Pending questions survive navigation; submitted answer survives provider failure                                          | Persisted questions and deliveries exist                                     | Add rate-limit/error recovery journey without resubmitting the answer twice                                    |
+| B    | Peer exchange summary expands separately from final attributed synthesis                                                  | Correlated exchanges implemented                                             | Preserve peer scope while switching agents during work; no completion inferred from queued status              |
+| C/D  | Compact page preview, open-page thumbnails, expanded browser, maximize/restore and return-to-chat are distinct operations | Existing browser and panel launcher                                          | Verify focus, active tab, takeover ownership and page state through each transition                            |
+| C    | Explicit teaching consent differs from optional passive browsing learning                                                 | Reviewed teach-to-skill exists; passive learning not built                   | Keep passive learning Coming soon; never retain typed secrets or silently record all browsing                  |
+| D    | Empty terminal is not proof of an agent shell session                                                                     | Owner command jobs implemented                                               | Keep owner jobs distinct from provider-internal shell output; no fabricated transcript                         |
+| E    | Agent name, short title and long behavior instructions remain independently editable                                      | Existing editor fields                                                       | Verify separate persistence, validation and dirty-draft/error recovery                                         |
+| E    | Model identity survives panel remount and page reload; availability differs from selection                                | Searchable picker implemented; rendered reload regression passes locally     | Fix the root cause before marking E complete; preserve configured identifiers verbatim                         |
+| E    | Backup summary distinguishes ordered failover from confirmation-first policy                                              | Ordered backup editor in progress; confirmation-first policy not implemented | State actual automatic/manual semantics; confirmation-first remains Coming soon until enforced in runner       |
+| E    | Voice settings distinguish per-agent override from inherited personal defaults                                            | Effective per-agent booleans in progress                                     | Document current boolean semantics; do not label a fixed boolean as inherited Default                          |
+| E    | Skills distinguish all/local/enabled; local revisions differ from catalog descriptions                                    | Existing local/catalog stores plus scoped filters in progress                | Verify origin, revisions, assignment counts, toggles and creation persist independently per agent              |
+| E/H  | File summary reports stored bytes as well as file count; collections use appropriate units                                | Agent-scoped list counts in progress                                         | Derive bytes from authorized library records; distinguish unavailable/error from empty                         |
+| F    | Per-step queue, elapsed run, stop, result and copy-result are independent from global run/pause                           | Workflow engine exists; canvas controls partial                              | Test queued-to-running-to-terminal transitions, stop and repeated run; no false success while queued           |
+| F    | Output body can inherit prior node input when empty                                                                       | Existing graph executor                                                      | Verify explicit title/body overrides and empty-body behavior with typed edges                                  |
+| F    | Toolbar controls have persisted semantics, including text/notes and graph overview                                        | Canvas tools partial                                                         | Audit each enabled tool; absent tools remain Coming soon, not decorative clickable controls                    |
+| G    | Unknown cost and missing cache data remain unknown even when token totals exist                                           | Reported-usage aggregation exists                                            | No zero-cost inference; preserve independent cache denominators and collection/update timestamps               |
+| H    | Empty filtered library differs from an empty workspace; folder scope survives view changes                                | Existing library filters                                                     | Test folder/recent/unfiled/search/list-grid transitions with real attachments                                  |
+| I    | App details expose actual connection status, metadata, connect action and return navigation                               | Existing marketplace/connection editor                                       | Gap-check details route and category/search back-navigation; do not infer successful connection from a button  |
+| I    | Installing an agent template can require explicit computer-use permission                                                 | Existing template grants and permissions                                     | Require consent before capability use, retain denial as valid outcome                                          |
+| J    | Runtime availability, account sign-in, API-key presence and enabled use are separate states                               | Provider adapters have distinct capabilities                                 | Render truthful per-adapter state, install failure and recovery; never imply native login from saved key alone |
+| J    | Cache mode/retention is provider-specific                                                                                 | Prompt-cache controls vary                                                   | Expose only supported/effective adapter behavior; unknown capabilities stay disabled                           |
+| J    | Runtime removal preserves agents, history and account configuration                                                       | Existing runtime operations need scoped verification                         | Separate runtime uninstall from credential/config deletion; no owner cleanup without authorization             |
+| J    | Local discovery includes opt-in scan, endpoint/folder rows, registry and custom process agents                            | Existing provider discovery partial                                          | Validate each add/remove/rescan; no network-wide scanning or external account calls in fixtures                |
+| J    | Device-code login has connecting/cancel, code entry, expiry and failure recovery                                          | Native login adapters partial                                                | Use fake CLI fixtures only; QR display is not authentication success                                           |
+| K    | Notification categories, preview privacy, test delivery, sound preview and device-away routing are distinct               | Browser notifications partly implemented; cross-device relay absent          | Test actual browser effects; cross-device routing remains Coming soon                                          |
+| K    | Speech engines/downloads, preferred languages, reply voice/speed and conversation silence/PTT are separate settings       | Browser speech exists; local bundled engines absent                          | Preserve platform limitations; no downloaded-offline-engine claim from browser speech                          |
+| K    | Profile includes sessions, activity, frequent collaborators and model usage                                               | Sessions/usage exist; profile aggregation partial                            | Compute from actual account-authorized events; no fabricated insights or referral credits                      |
+| K/N  | Mobile pairing transport and permanent-link management are separate from phone-store promotion                            | Local companion exists; managed relay/store setup absent                     | Show real local setup only; no native phone-app acceptance or managed relay claim                              |
+| K    | Startup/restore/background and update download/install options must have native effects                                   | Desktop shell partial                                                        | Unsupported platform controls remain disabled with reason; no persisted-only fake operation                    |
+| L    | Default limits distinguish global threads, per-agent threads and total agents                                             | Current concurrency/defaults partial                                         | Verify actual enforcement and per-agent overrides; credits require real ledger, never invented balance         |
+| L    | Memory count/review interval, skill-learning policy and browsing-learning consent are distinct                            | Memory store exists; automated policy partial                                | Bound actual review work; keep unbuilt policy disabled and explicit                                            |
+| L    | Browser profile/proxy assignment, secret calendar-feed reveal and sites are independent                                   | Existing profiles/routines/sites                                             | Verify ownership, redaction and permission boundaries; feed URLs are secrets                                   |
+| L    | Storage shows remeasurement, timestamp, free disk, processes, area totals, per-agent usage and largest chats              | Inventory/diagnostics exist; presentation partial                            | Use measured bytes and real process state; log-clear is explicit destructive operation                         |
+| L    | Remote control eligibility, local consent and host-component availability are separate                                    | Remote command companion is not full desktop streaming                       | Keep streaming Coming soon; deny on missing host/consent, no fake active session                               |
+| L    | Transfer excludes credentials, sign-ins, connector secrets and personal-device preferences unless explicitly reviewed     | Existing portable bundles have defined scope                                 | Retain versioned dry-run/integrity/rollback; document actual collection scope, no silent secret migration      |
+| M    | Above-app dock requires platform capability; missing target display has fallback                                          | Native floating dock absent; in-app strip exists                             | Native capability warning and display fallback are required before calling this implemented                    |
+| M    | Attention inclusion, finished-work display, idle hide/reveal strip and per-agent membership are separate                  | Disabled native settings                                                     | Build effective lifecycle/window behavior, not preference-only switches                                        |
+| N    | Desktop browser use does not establish native mobile application operation                                                | Companion/extension boundaries documented                                    | Test each actual distribution/connection route separately; retain honest Coming soon                           |
+
+### E acceptance refinements
+
+The persisted model-selection regression passes locally at all three widths.
+Collection-unit/origin and backup-order/recovery journeys now run locally;
+retain sibling-agent isolation and exercise
+unsupported speech/transport states. Existing E changes are work in progress,
+not delivered acceptance. No F–N implementation is marked complete here.
+
+### E local acceptance checkpoint
+
+Extended existing stores and surfaces without a parallel configuration system.
+Model identity, autosave draft/retry, real chat accent and explicit per-agent
+browser voice preferences now pass rendered persistence checks. Scoped file
+count/bytes, memories, tables and skill local/catalog filters, creation, revisions
+and enable state are checked. Ordered backup add/reorder/remove, load/save error
+recovery, reload, restart and sibling isolation reuse the compatible runner.
+
+Local gates: 305 units / 58 files, 37 offline contracts, format/hygiene/web/desktop;
+12 settings/skill/inventory browser tests and 18 prior-feature regressions (shared
+inventory cases overlap); 57 targeted state/viewports / zero findings; 205 enabled
+controls / zero failures, 25 disabled excluded. Three-pass host-applied delegated
+review and explicit-path rules are in `artifacts/round16/settings/`. No native,
+offline speech, real-account or live-provider acceptance is inferred. Advanced
+confirmation-first/inherited-default policy stays separate; F–N and packs remain
+unfinished. Exact-head hosted verification is tracked on the draft PR.

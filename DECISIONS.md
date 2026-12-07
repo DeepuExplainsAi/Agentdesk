@@ -297,3 +297,21 @@ are test fixtures, not evidence of live autonomous provider or account quality.
   scope edits: archive a thread/channel or hide an agent instead of deleting its
   side-answer scope/removing its members. This preserves backup validity without
   deleting retained answers or changing their recorded conversation.
+
+# R16 E — scoped agent settings
+
+- Extend the existing editor, model/provider registry, knowledge store and backup
+  runner rather than adding parallel configuration. Model identities use a JSON
+  pair so configured model IDs containing separators survive save/reload.
+- Voice conversation and spoken replies are explicit per-agent booleans. Existing
+  records retain enabled conversation / disabled automatic playback; these are
+  not falsely labelled inherited personal defaults. Only newly completed replies
+  in the selected chat are read; replaying history is not automatic playback.
+- Browser/system speech may use vendor services. No offline engine, streaming
+  provider-native audio, real microphone or live-provider acceptance is implied.
+- Backups are the existing automatic ordered compatible-HTTP failover policy,
+  owner-managed and capped at five distinct entries. Confirmation-first behavior
+  is a separate unimplemented policy, not a preference pretending to enforce it.
+- File summaries show count and measured stored bytes; unavailable collection
+  reads are not zero files. Local skill origin is derived from the installation
+  ledger rather than trusting a client-provided provenance field.

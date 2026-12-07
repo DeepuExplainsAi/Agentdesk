@@ -119,3 +119,17 @@ test('radio inventory distinguishes checked no-op from enabled alternatives with
   expect(changed.find((row) => row.name === 'Second')?.selected).toBe(true);
   expect(changed.find((row) => row.name === 'First')?.selected).toBe(false);
 });
+
+test('inventory keeps block-separated native radio labels addressable after snapshot node replacement', async ({
+  page,
+}) => {
+  const markup =
+    '<label><input type="radio" name="choice"><span><strong>C. Review</strong><small style="display:block">Bring a draft.</small></span></label>';
+  await page.setContent(markup);
+  const rows = await inventory(page);
+  const radio = rows.find((row) => row.role === 'radio')!;
+  expect(radio.name).toBe('C. Review Bring a draft.');
+  await page.setContent(markup);
+  await page.getByRole('radio', { name: radio.name, exact: true }).check();
+  await expect(page.getByRole('radio', { name: radio.name, exact: true })).toBeChecked();
+});

@@ -1,0 +1,468 @@
+{
+  "generatedAt": "2026-12-07T08:17:06.285Z",
+  "mode": "targeted",
+  "screens": 57,
+  "expectedScreens": 57,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 206,
+  "records": [
+    {
+      "screen": "new-agent",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-new-agent.png",
+      "controls": 60
+    },
+    {
+      "screen": "agent-settings",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-settings.png",
+      "controls": 55
+    },
+    {
+      "screen": "agent-model-picker",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-model-picker.png",
+      "controls": 5
+    },
+    {
+      "screen": "agent-backups-empty",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-backups-empty.png",
+      "controls": 59
+    },
+    {
+      "screen": "agent-backups-load-error",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-backups-load-error.png",
+      "controls": 60
+    },
+    {
+      "screen": "agent-backups-ordered",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-backups-ordered.png",
+      "controls": 65
+    },
+    {
+      "screen": "agent-skills-local",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-skills-local.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-skills-enabled",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-skills-enabled.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-memories",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-memories.png",
+      "controls": 62
+    },
+    {
+      "screen": "agent-instructions",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-instructions.png",
+      "controls": 57
+    },
+    {
+      "screen": "agent-files",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-files.png",
+      "controls": 57
+    },
+    {
+      "screen": "agent-skills",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-skills.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-routines",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-routines.png",
+      "controls": 58
+    },
+    {
+      "screen": "agent-tables",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-tables.png",
+      "controls": 58
+    },
+    {
+      "screen": "agent-usage",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-usage.png",
+      "controls": 27
+    },
+    {
+      "screen": "agent-apps",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-apps.png",
+      "controls": 60
+    },
+    {
+      "screen": "agent-permissions",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-permissions.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-folders",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-folders.png",
+      "controls": 59
+    },
+    {
+      "screen": "agent-advanced",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-agent-advanced.png",
+      "controls": 62
+    },
+    {
+      "screen": "new-agent",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-new-agent.png",
+      "controls": 59
+    },
+    {
+      "screen": "agent-settings",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-agent-settings.png",
+      "controls": 53
+    },
+    {
+      "screen": "agent-model-picker",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-model-picker.png",
+      "controls": 5
+    },
+    {
+      "screen": "agent-backups-empty",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-backups-empty.png",
+      "controls": 57
+    },
+    {
+      "screen": "agent-backups-ordered",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-backups-ordered.png",
+      "controls": 63
+    },
+    {
+      "screen": "agent-backups-load-error",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-backups-load-error.png",
+      "controls": 58
+    },
+    {
+      "screen": "agent-skills-local",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-skills-local.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-skills-enabled",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-skills-enabled.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-instructions",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-instructions.png",
+      "controls": 55
+    },
+    {
+      "screen": "agent-memories",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-memories.png",
+      "controls": 60
+    },
+    {
+      "screen": "agent-skills",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-skills.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-files",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-files.png",
+      "controls": 55
+    },
+    {
+      "screen": "agent-routines",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-routines.png",
+      "controls": 56
+    },
+    {
+      "screen": "agent-tables",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-tables.png",
+      "controls": 56
+    },
+    {
+      "screen": "agent-usage",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-usage.png",
+      "controls": 22
+    },
+    {
+      "screen": "agent-apps",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-apps.png",
+      "controls": 57
+    },
+    {
+      "screen": "agent-permissions",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-permissions.png",
+      "controls": 6
+    },
+    {
+      "screen": "agent-folders",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-folders.png",
+      "controls": 57
+    },
+    {
+      "screen": "agent-advanced",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-agent-advanced.png",
+      "controls": 59
+    },
+    {
+      "screen": "new-agent",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-new-agent.png",
+      "controls": 49
+    },
+    {
+      "screen": "agent-settings",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-settings.png",
+      "controls": 18
+    },
+    {
+      "screen": "agent-backups-empty",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-backups-empty.png",
+      "controls": 23
+    },
+    {
+      "screen": "agent-model-picker",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-model-picker.png",
+      "controls": 5
+    },
+    {
+      "screen": "agent-backups-load-error",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-backups-load-error.png",
+      "controls": 24
+    },
+    {
+      "screen": "agent-backups-ordered",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-backups-ordered.png",
+      "controls": 29
+    },
+    {
+      "screen": "agent-skills-enabled",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-agent-skills-enabled.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-skills-local",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-agent-skills-local.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-instructions",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-instructions.png",
+      "controls": 21
+    },
+    {
+      "screen": "agent-memories",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-memories.png",
+      "controls": 26
+    },
+    {
+      "screen": "agent-skills",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-agent-skills.png",
+      "controls": 7
+    },
+    {
+      "screen": "agent-files",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-files.png",
+      "controls": 21
+    },
+    {
+      "screen": "agent-tables",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tables.png",
+      "controls": 22
+    },
+    {
+      "screen": "agent-routines",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-routines.png",
+      "controls": 22
+    },
+    {
+      "screen": "agent-usage",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-usage.png",
+      "controls": 16
+    },
+    {
+      "screen": "agent-apps",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-apps.png",
+      "controls": 23
+    },
+    {
+      "screen": "agent-permissions",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-permissions.png",
+      "controls": 9
+    },
+    {
+      "screen": "agent-folders",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-folders.png",
+      "controls": 23
+    },
+    {
+      "screen": "agent-advanced",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-advanced.png",
+      "controls": 25
+    }
+  ]
+}

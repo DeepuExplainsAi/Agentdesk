@@ -1072,25 +1072,30 @@ export default function App() {
                   }}
                   onAgent={openAgent}
                 />
-                <Show when={['Agent settings', 'Skills'].includes(panel()) && editor()?.id}>
-                  <AgentEditor
-                    agent={editor()!}
-                    onClose={() => {
-                      setEditor(undefined);
-                      setPanel('');
-                    }}
-                    onCreated={openAgent}
-                    onPanel={(name) => {
-                      if (name === 'Usage') {
+                <Show
+                  when={['Agent settings', 'Skills'].includes(panel()) ? editor() : undefined}
+                  keyed
+                >
+                  {(editingAgent) => (
+                    <AgentEditor
+                      agent={editingAgent}
+                      onClose={() => {
                         setEditor(undefined);
                         setPanel('');
-                        navigate('Usage');
-                        return;
-                      }
-                      if (name !== 'Skills') setEditor(undefined);
-                      setPanel(name);
-                    }}
-                  />
+                      }}
+                      onCreated={openAgent}
+                      onPanel={(name) => {
+                        if (name === 'Usage') {
+                          setEditor(undefined);
+                          setPanel('');
+                          navigate('Usage');
+                          return;
+                        }
+                        if (name !== 'Skills') setEditor(undefined);
+                        setPanel(name);
+                      }}
+                    />
+                  )}
                 </Show>
                 <Show when={panel() === 'Skills' && editor()?.id}>
                   <SkillsDialog agentId={agent()!.id} onClose={() => setPanel('Agent settings')} />

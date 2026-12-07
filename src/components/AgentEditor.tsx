@@ -1,11 +1,12 @@
+import ModelPicker from './ModelPicker';
 import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
-import { createSignal, createEffect, on, onCleanup, For, Show } from 'solid-js';
-import type { Agent } from '../../shared/types';
-import { act, snapshot, notify } from '../api';
+import { createSignal, createEffect, createResource, on, onCleanup, For, Show } from 'solid-js';
+import type { Agent, ChatColor } from '../../shared/types';
+import { act, snapshot, notify, command } from '../api';
 import Avatar from './Avatar';
 import Icon from './Icon';
-import { Field } from './UI';
+import { Field, Toggle } from './UI';
 const colors = [260, 0, 24, 45, 85, 150, 173, 195, 215, 235, 275, 305, 330, 350, 28, 48, 210, 0];
 export default function AgentEditor(props: {
   agent?: Agent;
@@ -26,18 +27,61 @@ export default function AgentEditor(props: {
   const defaultProvider = () =>
     snapshot()?.providers.find((p) => p.environmentManaged && p.enabled);
   const [selection, setSelection] = createSignal(
-    `${props.agent?.provider || defaultProvider()?.id || 'demo'}|${props.agent?.model || defaultProvider()?.models[0] || 'demo-v1'}`,
+    JSON.stringify([
+      props.agent?.provider || defaultProvider()?.id || 'demo',
+      props.agent?.model || defaultProvider()?.models[0] || 'demo-v1',
+    ]),
   );
+  const [modelPicker, setModelPicker] = createSignal(false);
+  const [chatColor, setChatColor] = createSignal<ChatColor>(props.agent?.chatColor || 'inherit');
+  const [voiceEnabled, setVoiceEnabled] = createSignal(props.agent?.voiceEnabled !== false);
+  const [spokenReplies, setSpokenReplies] = createSignal(!!props.agent?.spokenReplies);
+  const [saveState, setSaveState] = createSignal<'saved' | 'saving' | 'error'>('saved');
   const [busy, setBusy] = createSignal(false);
   const providers = () => snapshot()?.providers.filter((p) => p.enabled) || [];
+  const [collections, { refetch: refreshCollections }] = createResource(
+    () => props.agent?.id,
+    async (agentId) => {
+      const read = async (name: string) => {
+        try {
+          return await command<{ name: string; size?: number }[]>(name, { agentId });
+        } catch {
+          return undefined;
+        }
+      };
+      const [files, tables] = await Promise.all([read('library.list'), read('table.list')]);
+      return { files, tables };
+    },
+  );
+  const collectionRows = (label: string): string[] | undefined => {
+    const id = props.agent?.id;
+    if (label === 'Instructions') return instructions().trim() ? [tr('ma54ff182c7e8')] : [];
+    if (label === 'Memories')
+      return snapshot()
+        ?.memories.filter((row) => row.agentId === id)
+        .map((row) => row.text.slice(0, 100));
+    if (label === 'Skills')
+      return snapshot()
+        ?.skills.filter((row) => row.agentIds.includes(id || ''))
+        .map((row) => row.name);
+    if (label === 'Routines')
+      return snapshot()
+        ?.routines.filter((row) => row.agentId === id)
+        .map((row) => row.name);
+    if (label === 'Files') return collections()?.files?.map((row) => row.name);
+    if (label === 'Tables') return collections()?.tables?.map((row) => row.name);
+    return undefined;
+  };
+
   let timer: ReturnType<typeof setTimeout> | undefined;
   let dirty = false;
-  const persist = () => {
-    if (!editing) return;
-    dirty = false;
-    const [provider, model] = selection().split('|');
-    void act('agent.update', {
-      id: props.agent!.id,
+  let revision = 0;
+  let queuedRevision = -1;
+  let inFlight = false;
+  let saving: Promise<boolean> = Promise.resolve(true);
+  const fields = () => {
+    const [provider, model] = JSON.parse(selection()) as [string, string];
+    return {
       name: name(),
       title: title(),
       instructions: instructions(),
@@ -48,45 +92,76 @@ export default function AgentEditor(props: {
       provider,
       model,
       effort: effort(),
-    });
+      chatColor: chatColor(),
+      voiceEnabled: voiceEnabled(),
+      spokenReplies: spokenReplies(),
+    };
+  };
+  const persist = (): Promise<boolean> => {
+    if (!editing) return Promise.resolve(true);
+    clearTimeout(timer);
+    if (inFlight && queuedRevision === revision) return saving;
+    const version = revision;
+    const input = { id: props.agent!.id, ...fields() };
+    queuedRevision = version;
+    inFlight = true;
+    setSaveState('saving');
+    saving = saving
+      .catch(() => false)
+      .then(async () => {
+        const result = await act('agent.update', input);
+        if (version === revision) {
+          dirty = !result;
+          setSaveState(result ? 'saved' : 'error');
+        }
+        return !!result;
+      })
+      .finally(() => {
+        if (queuedRevision === version) inFlight = false;
+      });
+    return saving;
+  };
+  const close = async () => {
+    if (!dirty || (await persist())) props.onClose();
   };
   createEffect(
     on(
-      [name, title, instructions, hue, shape, selection, effort, avatarStyle, avatarEyes],
+      [
+        name,
+        title,
+        instructions,
+        hue,
+        shape,
+        selection,
+        effort,
+        avatarStyle,
+        avatarEyes,
+        chatColor,
+        voiceEnabled,
+        spokenReplies,
+      ],
       () => {
         if (!editing) return;
+        revision++;
         dirty = true;
         clearTimeout(timer);
-        timer = setTimeout(persist, 400);
+        timer = setTimeout(() => void persist(), 400);
       },
       { defer: true },
     ),
   );
   onCleanup(() => {
     clearTimeout(timer);
-    if (dirty) persist();
+    if (dirty) void persist();
   });
   async function save(e: SubmitEvent) {
     e.preventDefault();
     if (editing) {
-      persist();
+      await persist();
       return;
     }
     setBusy(true);
-    const [provider, model] = selection().split('|');
-    const a = await act<Agent>(editing ? 'agent.update' : 'agent.create', {
-      ...(editing ? { id: props.agent!.id } : {}),
-      name: name(),
-      title: title(),
-      instructions: instructions(),
-      hue: hue(),
-      shape: shape(),
-      avatarStyle: avatarStyle(),
-      avatarEyes: avatarEyes(),
-      provider,
-      model,
-      effort: effort(),
-    });
+    const a = await act<Agent>('agent.create', fields());
     setBusy(false);
     if (a) {
       props.onCreated(a.id);
@@ -103,7 +178,7 @@ export default function AgentEditor(props: {
           <Icon name="bot" size="var(--size-14px)" />
           {editing ? tr('m41cd6b4ee879') : tr('m98a23e6db343')}
         </span>
-        <button aria-label={tr('m19766ed6ccb2')} onClick={props.onClose}>
+        <button aria-label={tr('m19766ed6ccb2')} onClick={() => void close()}>
           {editing ? <Icon name="close" size="var(--size-14px)" /> : tr('m19766ed6ccb2')}
         </button>
       </header>
@@ -286,12 +361,28 @@ export default function AgentEditor(props: {
             value={selection()}
             onChange={(e) => setSelection(e.currentTarget.value)}
           >
+            <Show
+              when={
+                !providers().some((provider) =>
+                  provider.models.some(
+                    (model) => JSON.stringify([provider.id, model]) === selection(),
+                  ),
+                )
+              }
+            >
+              <option value={selection()} selected disabled>
+                {JSON.parse(selection())[1]} — {displayLabel('Unavailable')}
+              </option>
+            </Show>
             <For each={providers()}>
               {(p) => (
                 <optgroup label={p.name}>
                   <For each={p.models}>
                     {(m) => (
-                      <option value={`${p.id}|${m}`}>
+                      <option
+                        value={JSON.stringify([p.id, m])}
+                        selected={selection() === JSON.stringify([p.id, m])}
+                      >
                         {p.name} / {m}
                       </option>
                     )}
@@ -301,14 +392,56 @@ export default function AgentEditor(props: {
             </For>
           </select>
         </label>
+        <button type="button" class="editor-link" onClick={() => setModelPicker(true)}>
+          {tr('r16BrowseModels')}
+        </button>
         <Show when={editing}>
-          <For each={['Backup models', 'Chat color', 'Compact replies', 'Reply format']}>
+          <p role="status">
+            {saveState() === 'saving'
+              ? tr('r16AgentSaving')
+              : saveState() === 'error'
+                ? tr('r16AgentSaveFailed')
+                : tr('r16AgentSaved')}
+          </p>
+          <Show when={saveState() === 'error'}>
+            <button type="button" onClick={() => void persist()}>
+              {tr('r16RetrySave')}
+            </button>
+          </Show>
+          <Field label={displayLabel('Chat color')}>
+            <select
+              value={chatColor()}
+              onChange={(event) => setChatColor(event.currentTarget.value as ChatColor)}
+            >
+              <For each={['inherit', 'mint', 'amber', 'rose', 'sky', 'violet'] as const}>
+                {(color) => (
+                  <option value={color}>
+                    {tr(('r16Color' + color) as Parameters<typeof tr>[0])}
+                  </option>
+                )}
+              </For>
+            </select>
+          </Field>
+          <div class="setting-row">
+            <span>{tr('m399d0f64b210')}</span>
+            <Toggle label={tr('m399d0f64b210')} value={voiceEnabled()} onChange={setVoiceEnabled} />
+          </div>
+          <div class="setting-row">
+            <span>{tr('r16SpokenReplies')}</span>
+            <Toggle
+              label={tr('r16SpokenReplies')}
+              value={spokenReplies()}
+              onChange={setSpokenReplies}
+            />
+          </div>
+          <p>{tr('mcb6ac8020e2a')}</p>
+        </Show>
+        <Show when={editing}>
+          <For each={['Backup models', 'Compact replies', 'Reply format']}>
             {(label) => (
               <button
                 type="button"
                 class="editor-link"
-                disabled={label === 'Chat color'}
-                title={label === 'Chat color' ? tr('m6ccabfae3995') : undefined}
                 onClick={() => {
                   if (label === 'Backup models') props.onPanel?.('Backup models');
                   else if (label === 'Compact replies')
@@ -330,16 +463,14 @@ export default function AgentEditor(props: {
               >
                 {displayLabel(label)}
                 <span>
-                  {label === 'Chat color'
-                    ? tr('mdc937b598926')
-                    : label === 'Reply format'
-                      ? snapshot()?.agents.find((a) => a.id === props.agent!.id)?.replyFormat ||
-                        tr('m982d9e3eb996')
-                      : label === 'Compact replies'
-                        ? snapshot()?.agents.find((a) => a.id === props.agent!.id)?.compactReplies
-                          ? tr('m130011756125')
-                          : tr('mca7981b46ecf')
-                        : tr('m6defafa2caa6')}{' '}
+                  {label === 'Reply format'
+                    ? snapshot()?.agents.find((a) => a.id === props.agent!.id)?.replyFormat ||
+                      tr('m982d9e3eb996')
+                    : label === 'Compact replies'
+                      ? snapshot()?.agents.find((a) => a.id === props.agent!.id)?.compactReplies
+                        ? tr('m130011756125')
+                        : tr('mca7981b46ecf')
+                      : tr('m6defafa2caa6')}{' '}
                   <Icon name="right" size="var(--size-12px)" />
                 </span>
               </button>
@@ -355,62 +486,76 @@ export default function AgentEditor(props: {
         </Show>
         <Show when={editing}>
           <h3 class="editor-group-label">{tr('m949711f21744')}</h3>
-          <For
-            each={[
-              'Instructions',
-              'Memories',
-              'Skills',
-              'Files',
-              'Tables',
-              'Routines',
-              'Usage',
-              'Apps',
-              'Permissions',
-              'Folders',
-              'Advanced',
-            ]}
-          >
+          <Show when={collections() && (!collections()?.files || !collections()?.tables)}>
+            <p role="alert">{tr('r14StatusFailed')}</p>
+            <button type="button" onClick={() => void refreshCollections()}>
+              {tr('m942087cc2d41')}
+            </button>
+          </Show>
+          <For each={['Instructions', 'Memories', 'Skills', 'Files', 'Tables', 'Routines']}>
             {(label) => (
-              <>
-                <Show when={label === 'Routines' || label === 'Permissions'}>
-                  <h3 class="editor-group-label">
-                    {label === 'Routines' ? tr('mc3c25857485f') : tr('m4228aeb07c41')}
-                  </h3>
-                </Show>
+              <details class="agent-collection">
+                <summary>
+                  {displayLabel(label)}{' '}
+                  <span class="badge">{collectionRows(label)?.length ?? '—'}</span>
+                  <Show when={label === 'Files' && collections()?.files}>
+                    <span class="badge">
+                      {new Intl.NumberFormat(undefined, {
+                        style: 'unit',
+                        unit: 'byte',
+                        unitDisplay: 'short',
+                      }).format(
+                        collections()!.files!.reduce((sum, file) => sum + (file.size || 0), 0),
+                      )}
+                    </span>
+                  </Show>
+                </summary>
+                <ul>
+                  <For each={collectionRows(label)?.slice(0, 5)}>{(name) => <li>{name}</li>}</For>
+                </ul>
                 <button
                   type="button"
                   class="editor-link"
                   disabled={!props.onPanel}
                   onClick={() => props.onPanel?.(label)}
                 >
-                  <span class="editor-link-name">
-                    <Icon
-                      name={
-                        label === 'Skills'
-                          ? 'market'
-                          : label === 'Files' || label === 'Folders'
-                            ? 'folder'
-                            : label === 'Routines'
-                              ? 'calendar'
-                              : label === 'Usage'
-                                ? 'usage'
-                                : label === 'Advanced'
-                                  ? 'sliders'
-                                  : label === 'Permissions'
-                                    ? 'shield'
-                                    : 'file'
-                      }
-                      size="var(--size-15px)"
-                    />
-                    {displayLabel(label)}
-                  </span>
+                  {displayLabel(label)}
                   <Icon name="right" size="var(--size-12px)" />
                 </button>
-              </>
+              </details>
+            )}
+          </For>
+          <For each={['Usage', 'Apps', 'Permissions', 'Folders', 'Advanced']}>
+            {(label) => (
+              <button
+                type="button"
+                class="editor-link"
+                disabled={!props.onPanel}
+                onClick={() => props.onPanel?.(label)}
+              >
+                <span class="editor-link-name">{displayLabel(label)}</span>
+                <Icon name="right" size="var(--size-12px)" />
+              </button>
             )}
           </For>
         </Show>
       </form>
+      <Show when={modelPicker()}>
+        <ModelPicker
+          providers={snapshot()?.providers || []}
+          value={{
+            provider: JSON.parse(selection())[0],
+            model: JSON.parse(selection())[1],
+            effort: effort(),
+          }}
+          onClose={() => setModelPicker(false)}
+          onSelect={async (choice) => {
+            setSelection(JSON.stringify([choice.provider, choice.model]));
+            setEffort(choice.effort);
+            return !editing || (await persist());
+          }}
+        />
+      </Show>
       <Show when={!editing}>
         <div class="agent-suggestions">
           <span>{tr('m16c1d601fc66')}</span>

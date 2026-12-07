@@ -1,4 +1,8 @@
+export type ChatColor = 'inherit' | 'mint' | 'amber' | 'rose' | 'sky' | 'violet';
 export type Agent = {
+  chatColor?: ChatColor;
+  voiceEnabled?: boolean;
+  spokenReplies?: boolean;
   avatarStyle?: 'enamel' | 'outline' | 'soft';
   avatarEyes?: number | null;
   effort?: 'default' | 'low' | 'medium' | 'high';
@@ -152,6 +156,8 @@ export type Memory = {
   createdAt: number;
 };
 export type Skill = {
+  /** Derived from the catalog installation ledger; not a client-writable provenance claim. */
+  origin?: 'local' | 'catalog';
   id: string;
   name: string;
   description: string;
