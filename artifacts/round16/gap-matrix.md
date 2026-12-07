@@ -111,3 +111,31 @@ Verified local receipts: `artifacts/round16/teaching/README.md` and `REVIEW.md`.
 browser tests (no retries), 21 targeted layouts / zero findings and 106 distinct
 enabled controls / zero failures. Tests are compatible local HTTP/page fixtures,
 not real account or autonomous live-model acceptance. D–N / packs remain open.
+
+## D implementation checkpoint (acceptance running)
+
+Extended the existing launcher, browser/files/threads/settings and owner terminal;
+no duplicate panel system. Big picture and Ask about this chat are docked. Side
+answers use the selected conversation, persist separately from chat messages,
+validate restore scope, recover interrupted work as errors and recheck permission
+before returning. The existing modal reuses the same scoped component. The owner
+terminal now associates/filter jobs by optional agent id while retaining global
+jobs. Actual allowlisted child output is tested; no provider-internal shell-log
+integration or autonomous model command capability is claimed.
+
+The three-width rendered journey passes its launcher/keyboard, scoped answer,
+transport failure/draft recovery, overview, terminal output, file download,
+browser/settings, reload and sibling-isolation assertions. Final consolidated
+A–D gates and registered panel/browser audits are running. See
+`artifacts/round16/panels/README.md`; do not treat this as E–N / packs completion.
+
+### D final local acceptance
+
+The later release verification supersedes the running note above: 301 units / 57
+files, 37 offline contracts, format/web/desktop builds, 16 rendered browser tests
+(no retries), 48 registered panel/browser state/viewports with zero findings and
+150 distinct enabled controls with zero failures. Twelve disabled controls are
+not successful operations. Detailed receipts and boundaries are in
+`artifacts/round16/panels/`. Retained side answers block destructive scope edits;
+archive/hide preserves both history and backup references. Expanded-browser
+controls remain accessible after the new menu action. E–N and packs remain open.

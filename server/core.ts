@@ -1,3 +1,4 @@
+import type { SideQuestion } from '../shared/side-question';
 import { questionSchema } from '../shared/question-contracts';
 import type { AgentQuestion } from '../shared/types';
 import { currentActor } from './request-context';
@@ -479,6 +480,7 @@ export class Core {
       if (
         ![
           'browser.view',
+          'agent.sideQuestions',
           'browser.snapshot',
           'browser.loginRequests',
           'provider.probe',
@@ -781,6 +783,15 @@ export class Core {
           throw new PublicError('The lead must be a channel member');
         for (const id of input.agentIds) this.require('agents', id);
         const old = input.id ? this.require<any>('channels', input.id) : undefined;
+        if (
+          old &&
+          this.store
+            .all<SideQuestion>('sideQuestions')
+            .some((row) => row.conversationId === old.id && !input.agentIds.includes(row.agentId))
+        )
+          throw new PublicError(
+            'This channel has retained side answers. Archive it instead of removing their agents.',
+          );
         result = this.store.put('channels', {
           ...old,
           ...input,
@@ -843,6 +854,12 @@ export class Core {
       case 'thread.delete': {
         this.require('threads', input.id);
         if (
+          this.store
+            .all<SideQuestion>('sideQuestions')
+            .some((row) => row.conversationId === input.id)
+        )
+          throw new PublicError('This thread has retained side answers. Archive it instead.');
+        if (
           this.snapshot().deliveries.some(
             (d) =>
               d.conversationId === input.id && ['running', 'queued', 'held'].includes(d.status),
@@ -871,6 +888,8 @@ export class Core {
       }
       case 'agent.delete': {
         this.require('agents', input.id);
+        if (this.store.all<SideQuestion>('sideQuestions').some((row) => row.agentId === input.id))
+          throw new PublicError('This agent has retained side answers. Hide it instead.');
         this.onInterrupt?.(input.id);
         this.store.transaction(() => {
           this.store.remove('agents', input.id);

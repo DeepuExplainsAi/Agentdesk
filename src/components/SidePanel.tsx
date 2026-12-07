@@ -1,3 +1,4 @@
+import ChatInsight from './ChatInsight';
 import { BrowserThumbnail } from './BrowserActivity';
 import { label as displayLabel } from '../i18n';
 import { t as tr, threadLabel } from '../i18n';
@@ -57,6 +58,13 @@ export default function SidePanel(props: {
             )}
           </For>
         </div>
+        <Show when={props.tab !== 'Launcher'}>
+          <IconButton
+            icon="back"
+            label={tr('r16PanelMenu')}
+            onClick={() => props.onTab('Launcher')}
+          />
+        </Show>
         <Show when={props.tab === 'Browser'}>
           <IconButton
             icon={expanded() ? 'back' : 'maximize'}
@@ -73,7 +81,17 @@ export default function SidePanel(props: {
       </header>
       <Show when={props.tab === 'Launcher'}>
         <div class="side-panel-launcher">
-          <For each={['Browser', 'Files', 'Threads', 'Terminal', 'Agent settings']}>
+          <For
+            each={[
+              'Browser',
+              'Files',
+              'Threads',
+              'Terminal',
+              'Agent settings',
+              'Big picture',
+              'Ask about this chat',
+            ]}
+          >
             {(name) => (
               <button
                 onClick={() => (name === 'Agent settings' ? props.onEdit() : props.onTab(name))}
@@ -93,15 +111,28 @@ export default function SidePanel(props: {
                   size="var(--size-15px)"
                 />
                 {tr('mb8039d1d54bf')}
-                {displayLabel(name)}
+                {name === 'Big picture'
+                  ? tr('r16BigPicture')
+                  : name === 'Ask about this chat'
+                    ? tr('r16AskChat')
+                    : displayLabel(name)}
               </button>
             )}
           </For>
           <BrowserThumbnail agentId={props.agent.id} onOpen={() => props.onTab('Browser')} />
         </div>
       </Show>
+      <Show when={props.tab === 'Big picture' || props.tab === 'Ask about this chat'}>
+        <div class="panel-scroll">
+          <ChatInsight
+            agentId={props.agent.id}
+            conversationId={props.conversationId || props.agent.id}
+            overview={props.tab === 'Big picture'}
+          />
+        </div>
+      </Show>
       <Show when={props.tab === 'Terminal'}>
-        <Terminal />
+        <Terminal agentId={props.agent.id} />
       </Show>
       <Show when={props.tab === 'Browser'}>
         <BrowserPane agent={props.agent} conversationId={props.conversationId} />
@@ -189,7 +220,7 @@ export default function SidePanel(props: {
       <Show when={props.tab === 'Permissions'}>
         <AgentDepth
           agentId={props.agent.id}
-          conversationId={props.agent.id}
+          conversationId={props.conversationId || props.agent.id}
           onClose={props.onClose}
         />
       </Show>
@@ -365,6 +396,8 @@ export default function SidePanel(props: {
             'Permissions',
             'Usage',
             'Backup models',
+            'Big picture',
+            'Ask about this chat',
           ].includes(props.tab)
         }
       >

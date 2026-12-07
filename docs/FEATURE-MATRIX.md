@@ -1,3 +1,18 @@
+# R16 D — docked conversation tools (local checkpoint)
+
+| Area                       | Implementation                                                                                                                                                          | Evidence / boundary                                                                                                                                |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Right-side launcher        | Reuses Browser, Files, Threads, Terminal and Agent settings; adds Big picture and Ask about this chat with a labelled return menu                                       | All destinations clicked in three-width rendered journeys, actual file download and allowlisted executable output                                  |
+| Side answers               | Selected-conversation context, separate durable history, tool-free bounded call, recoverable failures and restart, validated backup, current access check before return | Main/sibling isolation, no chat pollution, view/chat permissions, revoked grants, empty output, invalid restore and retained-reference regressions |
+| Source gates               | 301 units / 57 files, 37 offline contracts, format/web/desktop builds, 16 browser tests without retries                                                                 | `artifacts/round16/panels/gates/`                                                                                                                  |
+| Targeted registered audits | 16 states, 48 viewport combinations / zero geometry findings; 150 distinct enabled controls / zero failures; 12 disabled controls excluded                              | `artifacts/round16/panels/layout/` and `controls/`; not a whole-repository audit                                                                   |
+
+The terminal remains an owner-run, host-opt-in process tool, now with agent-scoped
+jobs. No autonomous host command capability, provider-internal shell transcript,
+native GUI, live provider/account or native-language acceptance is implied.
+**E–N and later packs remain unfinished.** Earlier checkpoints below are retained
+as history; exact-head hosted checks are linked in the draft PR checkpoint.
+
 # R16 C — reviewed browser teaching (local checkpoint, round still in progress)
 
 | Area                  | Implementation                                                                                                                                                                     | Evidence / boundary                                                                                                                            |

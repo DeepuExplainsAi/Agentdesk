@@ -2116,5 +2116,14 @@
   "r16RefreshThumbnail": "미리보기 새로 고침",
   "r16SkillSaved": "스킬 저장됨",
   "r16ReviewProcedure": "기록된 선택자와 일반 입력을 검토하세요. 비밀 정보를 포함하지 마세요. 검토한 클릭, 입력, 키 누르기, 스크롤 단계만 재생 가능한 스킬로 저장할 수 있습니다.",
-  "r16CollapseBrowser": "브라우저 축소"
+  "r16CollapseBrowser": "브라우저 축소",
+  "r16BigPicture": "전체 개요",
+  "r16AskChat": "이 채팅에 대해 질문",
+  "r16ChatQuestion": "이 채팅에 대한 질문",
+  "r16SideWorking": "처리 중…",
+  "r16SideEmpty": "아직 별도 답변이 없습니다.",
+  "r16SideFailed": "별도 질문에 실패했습니다. 다시 시도하세요.",
+  "r16SideComplete": "완료",
+  "r16RefreshOverview": "개요 새로 고침",
+  "r16PanelMenu": "패널 메뉴"
 }

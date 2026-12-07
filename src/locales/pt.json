@@ -2116,5 +2116,14 @@
   "r16RefreshThumbnail": "Atualizar miniatura",
   "r16SkillSaved": "Habilidade salva",
   "r16ReviewProcedure": "Revise os seletores gravados e as entradas comuns. Nunca inclua segredos. Apenas cliques, digitação, teclas e rolagem revisados podem se tornar habilidades reproduzíveis.",
-  "r16CollapseBrowser": "Recolher navegador"
+  "r16CollapseBrowser": "Recolher navegador",
+  "r16BigPicture": "Visão geral",
+  "r16AskChat": "Perguntar sobre esta conversa",
+  "r16ChatQuestion": "Sua pergunta sobre esta conversa",
+  "r16SideWorking": "Trabalhando…",
+  "r16SideEmpty": "Ainda não há respostas separadas.",
+  "r16SideFailed": "A pergunta separada falhou. Tente novamente.",
+  "r16SideComplete": "Concluído",
+  "r16RefreshOverview": "Atualizar resumo",
+  "r16PanelMenu": "Menu do painel"
 }

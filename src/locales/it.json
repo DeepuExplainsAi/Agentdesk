@@ -2116,5 +2116,14 @@
   "r16RefreshThumbnail": "Aggiorna anteprima",
   "r16SkillSaved": "Competenza salvata",
   "r16ReviewProcedure": "Controlla i selettori registrati e gli input ordinari. Non includere segreti. Solo clic, digitazione, tasti e scorrimenti verificati possono diventare competenze riproducibili.",
-  "r16CollapseBrowser": "Riduci browser"
+  "r16CollapseBrowser": "Riduci browser",
+  "r16BigPicture": "Quadro generale",
+  "r16AskChat": "Chiedi di questa chat",
+  "r16ChatQuestion": "La tua domanda su questa chat",
+  "r16SideWorking": "In corso…",
+  "r16SideEmpty": "Nessuna risposta separata ancora.",
+  "r16SideFailed": "Domanda separata non riuscita. Riprova.",
+  "r16SideComplete": "Completato",
+  "r16RefreshOverview": "Aggiorna riepilogo",
+  "r16PanelMenu": "Menu del pannello"
 }

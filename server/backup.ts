@@ -143,6 +143,7 @@ export function restoreWorkspace(core: Core, raw: unknown) {
   // Additive v3 migration: older authenticated backups predate structured questions.
   bundle.data.questions ??= [];
   bundle.data.browserLessons ??= [];
+  bundle.data.sideQuestions ??= [];
   const expected = new Set<string>([...collections, 'messages', 'deliveries', 'settings']);
   if (
     Object.keys(bundle.data).some((k) => !expected.has(k)) ||
@@ -369,6 +370,16 @@ export function restoreWorkspace(core: Core, raw: unknown) {
       if (row.agentIds?.some((id: string) => !agents.has(id)))
         throw new PublicError('Backup references missing agent');
     }
+  }
+  for (const row of clean.sideQuestions) {
+    const thread = clean.threads.find((t: any) => t.id === row.conversationId);
+    const channel = clean.channels.find((c: any) => c.id === row.conversationId);
+    if (
+      row.conversationId !== row.agentId &&
+      thread?.agentId !== row.agentId &&
+      !channel?.agentIds.includes(row.agentId)
+    )
+      throw new PublicError('Backup side question conversation reference invalid');
   }
   for (const question of clean.questions) {
     const thread = clean.threads.find(

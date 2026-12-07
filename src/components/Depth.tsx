@@ -1,3 +1,4 @@
+import ChatInsight from './ChatInsight';
 import { label as displayLabel } from '../i18n';
 import { AdapterManager } from './Reach';
 import { t as tr } from '../i18n';
@@ -347,29 +348,23 @@ export function AgentDepth(props: {
         </For>
       </nav>
       <Show when={tab() === 'Ask & helpers'}>
-        <p>{tr('mf2b3a6c1df44')}</p>
+        <ChatInsight agentId={props.agentId} conversationId={props.conversationId} />
         <form
           class="form-stack"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            const r = await run('agent.question', { agentId: props.agentId, text: text() });
-            if (r) setAnswer(r.text);
+          onSubmit={async (event) => {
+            event.preventDefault();
+            const result = await run('agent.helper', { agentId: props.agentId, text: text() });
+            if (result) setAnswer(result.result);
           }}
         >
           <Field label={tr('m577741808437')}>
-            <textarea required value={text()} onInput={(e) => setText(e.currentTarget.value)} />
+            <textarea
+              required
+              value={text()}
+              onInput={(event) => setText(event.currentTarget.value)}
+            />
           </Field>
-          <button>{tr('m78cae1ca0727')}</button>
-          <button
-            type="button"
-            disabled={!text().trim()}
-            onClick={async () => {
-              const r = await run('agent.helper', { agentId: props.agentId, text: text() });
-              if (r) setAnswer(r.result);
-            }}
-          >
-            {tr('m71e12a9b6cf8')}
-          </button>
+          <button disabled={!text().trim()}>{tr('m71e12a9b6cf8')}</button>
           <button
             type="button"
             onClick={() =>

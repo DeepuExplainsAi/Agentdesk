@@ -1034,3 +1034,27 @@ body .workflow-stage .node-port {
 .browser-back-to-chat {
   white-space: nowrap;
 }
+
+/* Docked conversation tools share compact navigation without forcing overflow. */
+.side-panel:not(.browser-panel) > header {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4px);
+  min-width: var(--size-zero);
+}
+.side-panel:not(.browser-panel) > header .panel-tabs {
+  display: flex;
+  flex: 1 1 0;
+  min-width: var(--size-zero);
+  overflow-x: auto;
+}
+.chat-insight,
+.side-answer-history,
+.side-answer {
+  min-width: var(--size-zero);
+  overflow-wrap: anywhere;
+}
+.side-answer {
+  border-block-start: var(--audit-11);
+  padding-block: var(--size-12px);
+}

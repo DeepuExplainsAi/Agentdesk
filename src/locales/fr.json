@@ -2116,5 +2116,14 @@
   "r16RefreshThumbnail": "Actualiser l’aperçu",
   "r16SkillSaved": "Compétence enregistrée",
   "r16ReviewProcedure": "Vérifiez les sélecteurs enregistrés et les saisies ordinaires. Aucun secret. Seules les étapes vérifiées de clic, saisie, touche et défilement peuvent devenir des compétences rejouables.",
-  "r16CollapseBrowser": "Réduire le navigateur"
+  "r16CollapseBrowser": "Réduire le navigateur",
+  "r16BigPicture": "Vue d’ensemble",
+  "r16AskChat": "Poser une question sur ce chat",
+  "r16ChatQuestion": "Votre question sur ce chat",
+  "r16SideWorking": "En cours…",
+  "r16SideEmpty": "Aucune réponse séparée pour le moment.",
+  "r16SideFailed": "Échec de la question séparée. Réessayez.",
+  "r16SideComplete": "Terminé",
+  "r16RefreshOverview": "Actualiser le résumé",
+  "r16PanelMenu": "Menu du panneau"
 }

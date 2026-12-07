@@ -103,7 +103,7 @@ export default function AgentEditor(props: {
           <Icon name="bot" size="var(--size-14px)" />
           {editing ? tr('m41cd6b4ee879') : tr('m98a23e6db343')}
         </span>
-        <button onClick={props.onClose}>
+        <button aria-label={tr('m19766ed6ccb2')} onClick={props.onClose}>
           {editing ? <Icon name="close" size="var(--size-14px)" /> : tr('m19766ed6ccb2')}
         </button>
       </header>

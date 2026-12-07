@@ -1,0 +1,127 @@
+[WebServer] (node:337928) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:337915) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 1 worker
+
+  ✓   1 tests/e2e/browser-reload.spec.ts:7:1 › Reload page really navigates the hosted browser, not just recaptures its screenshot (7.8s)
+  ✘   2 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1440 (45.1s)
+  ✘   3 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1024 (45.1s)
+  ✘   4 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390 (45.0s)
+  ✓   5 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1440 (11.9s)
+  ✓   6 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1024 (7.2s)
+  ✓   7 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 390 (6.8s)
+(node:352778) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1440 (10.8s)
+  ✓   9 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1024 (5.6s)
+  ✓  10 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 390 (4.7s)
+  ✓  11 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1440 (20.7s)
+  ✓  12 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1024 (11.4s)
+  ✓  13 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 390 (8.2s)
+  ✓  14 tests/e2e/questions.spec.ts:145:1 › view-only member sees the persisted question but cannot answer or activate keyboard choices (2.2s)
+
+
+  1) tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1440
+
+    Test timeout of 45000ms exceeded.
+
+    Error: locator.click: Test ended.
+    Browser logs:
+
+    <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --ash-no-nudges --disable-domain-reliability --disable-print-preview --disk-cache-size=33554432 --no-default-browser-check --no-pings --font-render-hinting=none --enable-features=SharedArrayBuffer --ignore-gpu-blocklist --in-process-gpu --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --disable-setuid-sandbox --headless='shell' --no-sandbox --no-zygote --user-data-dir=/tmp/playwright_chromiumdev_profile-n9KB3R --remote-debugging-pipe --no-startup-window
+    <launched> pid=337948
+    [pid=337948] <gracefully close start>
+    Call log:
+      - waiting for locator('.side-panel').getByRole('button', { name: 'Collapse browser', exact: true })
+        - locator resolved to <button type="button" class="icon-button  " title="Collapse browser" aria-label="Collapse browser">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="active">…</div> from <div class="browser-pane">…</div> subtree intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <div class="active">…</div> from <div class="browser-pane">…</div> subtree intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        82 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <div class="active">…</div> from <div class="browser-pane">…</div> subtree intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      106 |       await panel.getByRole('button', { name: 'Expand browser', exact: true }).click();
+      107 |       await expect(panel.getByRole('button', { name: 'Back to chat', exact: true })).toHaveCount(1);
+    > 108 |       await panel.getByRole('button', { name: 'Collapse browser', exact: true }).click();
+          |                                                                                  ^
+      109 |       await expect(panel).not.toHaveClass(/browser-expanded/);
+      110 |       await panel.getByRole('button', { name: 'Take over', exact: true }).click();
+      111 |       await expect(panel.getByRole('button', { name: 'Type on page', exact: true })).toBeDisabled();
+        at /home/user/Agentdesk/tests/e2e/browser-teaching.spec.ts:108:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-773ff-lays-with-new-input-at-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-773ff-lays-with-new-input-at-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-773ff-lays-with-new-input-at-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-773ff-lays-with-new-input-at-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1024
+
+    Test timeout of 45000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-80f64-lays-with-new-input-at-1024/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-80f64-lays-with-new-input-at-1024/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-80f64-lays-with-new-input-at-1024/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-80f64-lays-with-new-input-at-1024/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390
+
+    Test timeout of 45000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/panels/final-verified/traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1440
+    tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1024
+    tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390
+  11 passed (4.0m)

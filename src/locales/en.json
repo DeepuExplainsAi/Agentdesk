@@ -2116,5 +2116,14 @@
   "r16RefreshThumbnail": "Refresh page thumbnail",
   "r16SkillSaved": "Skill saved",
   "r16ReviewProcedure": "Review recorded selectors and ordinary input text. Never include secrets. Only reviewed click, type, press and scroll steps can become agent-replayable skills.",
-  "r16CollapseBrowser": "Collapse browser"
+  "r16CollapseBrowser": "Collapse browser",
+  "r16BigPicture": "Big picture",
+  "r16AskChat": "Ask about this chat",
+  "r16ChatQuestion": "Your question about this chat",
+  "r16SideWorking": "Working…",
+  "r16SideEmpty": "No side answers yet.",
+  "r16SideFailed": "Side question failed. Try again.",
+  "r16SideComplete": "Complete",
+  "r16RefreshOverview": "Refresh overview",
+  "r16PanelMenu": "Panel menu"
 }

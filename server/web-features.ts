@@ -428,13 +428,17 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
   });
   const jobs = new Map<string, () => void>();
   const terminalEnabled = () => process.env.AGENTDESK_TERMINAL === '1' && !safeMode();
-  core.handlers.set('terminal.status', () => {
+  core.handlers.set('terminal.status', ({ agentId }) => {
     owner();
+    if (agentId) core.require('agents', agentId);
     return {
       enabled: terminalEnabled(),
       mode: process.env.AGENTDESK_TERMINAL_MODE === 'free' ? 'free' : 'allowlist',
       allowlist: JSON.parse(process.env.AGENTDESK_TERMINAL_ALLOWLIST || '[]'),
-      jobs: s.all<any>('terminalJobs').slice(-20),
+      jobs: s
+        .all<any>('terminalJobs')
+        .filter((job) => !agentId || job.agentId === agentId)
+        .slice(-20),
       audit: s
         .all<any>('featureAudit')
         .filter((e) => e.action.startsWith('terminal.'))
@@ -449,8 +453,9 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
     event('terminal.kill', id);
     return { ok: true };
   });
-  core.handlers.set('terminal.run', ({ command, args }) => {
+  core.handlers.set('terminal.run', ({ command, args, agentId }) => {
     owner();
+    if (agentId) core.require('agents', agentId);
     assertSpawnAllowed();
     if (!terminalEnabled()) throw new PublicError('Terminal is OFF; host must opt in');
     if (jobs.size >= 2) throw new PublicError('Two terminal jobs already running');
@@ -481,7 +486,7 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
     let output = '',
       ended = false;
     const save = (status: string) =>
-      s.put('terminalJobs', { id, command, args, output, status, at: Date.now() });
+      s.put('terminalJobs', { id, agentId, command, args, output, status, at: Date.now() });
     const stop = () => {
       try {
         if (child.pid && process.platform !== 'win32') process.kill(-child.pid, 'SIGKILL');

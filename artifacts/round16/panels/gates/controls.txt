@@ -1,0 +1,153 @@
+(node:401881) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+panel-files · AgentDesk home: rendered-change
+panel-browser · Agents: already-selected
+panel-browser · Threads: rendered-change
+panel-files · Workflows: rendered-change
+panel-files · Schedule: rendered-change
+panel-browser · Usage: rendered-change
+panel-files · Library: rendered-change
+panel-browser · Providers: rendered-change
+panel-browser · Marketplace: rendered-change
+panel-files · More pages: rendered-change
+panel-files · Settings: rendered-change
+panel-browser · Help and shortcuts: rendered-change
+panel-files · Workspace settings: rendered-change
+panel-browser · Sidebar filters: rendered-change
+panel-browser · Search chats: rendered-change
+panel-files · New chat: rendered-change
+panel-files · Unread 0: rendered-change
+panel-browser · All 5: already-selected
+panel-files · Needs you5: rendered-change
+panel-browser · Edit sidebar tabs: rendered-change
+panel-browser · Open Atlas: rendered-change
+panel-files · Open Nova: rendered-change
+panel-browser · Open Pixel: rendered-change
+panel-files · Open Scout: rendered-change
+panel-browser · Open A very long teammate name that must never collide with adjac: rendered-change
+panel-files · the-idea-room3: rendered-change
+panel-files · NovaProjects & planning: rendered-change
+panel-browser · Toggle sidebar: rendered-change
+panel-browser · Choose model: rendered-change
+panel-files · Workspace tools: rendered-change
+panel-browser · Pinned messages: rendered-change
+panel-files · Search messages: rendered-change
+panel-browser · Open side panel: rendered-change
+panel-files · Questions (1): rendered-change
+panel-files · Audit thread with a long title that must wrap safely across narro: rendered-change
+panel-browser · Main chat: rendered-change
+panel-files · New thread: rendered-change
+panel-browser · A. Plan my next taskTurn a goal into practical next steps.: rendered-change
+panel-files · B. Research a topicCompare information and identify useful source: rendered-change
+panel-browser · C. Review my workBring a draft or an idea for feedback.: rendered-change
+panel-files · Something else: rendered-change
+panel-browser · Skip: rendered-change
+panel-browser · Copy message: clipboard,notice
+panel-files · More message actions: rendered-change
+panel-browser · Reply to message: rendered-change
+panel-files · Pin message: rendered-change
+panel-files · Message Nova: rendered-change
+panel-browser · Branch from here: rendered-change
+panel-files · Add to prompt: rendered-change
+panel-browser · Create prompt with voice (browser-based): notice
+panel-files · Voice conversation: rendered-change
+panel-browser · Browser: already-selected
+panel-browser · Files: rendered-change
+panel-files · Browser: rendered-change
+panel-files · Files: already-selected
+panel-browser · Threads: rendered-change
+panel-files · Threads: rendered-change
+panel-browser · Terminal: rendered-change
+panel-files · Terminal: rendered-change
+panel-browser · Settings: rendered-change
+panel-files · Settings: rendered-change
+panel-browser · Panel menu: rendered-change
+panel-files · Panel menu: rendered-change
+panel-browser · Expand browser: rendered-change
+panel-browser · Back to chat: rendered-change
+panel-files · Close side panel: rendered-change
+panel-browser · Close side panel: rendered-change
+panel-browser · New browser tab: rendered-change
+panel-browser · Browser address: rendered-change
+panel-browser · Go to address: native-validation
+panel-browser · Open playground: rendered-change
+panel-threads · New thread: rendered-change
+panel-terminal · Browser: rendered-change
+panel-threads · Audit thread with a long title that must wrap safely across narro: rendered-change
+panel-terminal · Files: rendered-change
+panel-terminal · Threads: rendered-change
+panel-terminal · Terminal: already-selected
+panel-terminal · Settings: rendered-change
+panel-terminal · Panel menu: rendered-change
+panel-terminal · Close side panel: rendered-change
+panel-terminal · Terminal audit log: rendered-change
+panel-terminal · Refresh terminal status: rendered-change
+panel-terminal · Terminal executable: rendered-change
+panel-terminal · Terminal arguments JSON: rendered-change
+panel-terminal · Run terminal command: native-validation
+panel-terminal · Host command allow-list: rendered-change
+panel-launcher · Open Browser: rendered-change
+panel-agent-settings · Cancel: rendered-change
+panel-launcher · Open Files: rendered-change
+panel-agent-settings · Change avatar: rendered-change
+panel-agent-settings · Name: rendered-change
+panel-launcher · Open Threads: rendered-change
+panel-agent-settings · Title: rendered-change
+panel-launcher · Open Terminal: rendered-change
+panel-agent-settings · Description: rendered-change
+panel-launcher · Open Agent settings: rendered-change
+panel-launcher · Open Big picture: rendered-change
+panel-agent-settings · Reasoning effort: rendered-change
+panel-agent-settings · Model: rendered-change
+panel-launcher · Open Ask about this chat: rendered-change
+panel-agent-settings · Backup modelsConfigure: rendered-change
+panel-agent-settings · Compact repliesOff: rendered-change
+panel-agent-settings · Reply formattext: rendered-change
+panel-agent-settings · Instructions: rendered-change
+panel-agent-settings · Memories: rendered-change
+panel-agent-settings · Skills: rendered-change
+panel-agent-settings · Files: rendered-change
+panel-agent-settings · Tables: rendered-change
+panel-agent-settings · Routines: rendered-change
+panel-agent-settings · Usage: rendered-change
+panel-agent-settings · Apps: rendered-change
+panel-agent-settings · Permissions: rendered-change
+panel-agent-settings · Folders: rendered-change
+panel-agent-settings · Advanced: rendered-change
+panel-big-picture · Refresh overview: rendered-change
+panel-ask-about-this-chat · Your question about this chat: rendered-change
+browser-expanded · Browser: rendered-change
+browser-expanded · Panel menu: rendered-change
+browser-expanded · Collapse browser: rendered-change
+browser-expanded · Back to chat: rendered-change
+browser-expanded · Close side panel: rendered-change
+browser-expanded · New browser tab: rendered-change
+browser-expanded · Browser address: rendered-change
+browser-expanded · Go to address: native-validation
+browser-expanded · Open playground: rendered-change
+browser-lesson-saved · Close dialog: rendered-change
+browser-teach · Start recording: rendered-change
+browser-lesson-saved · Browser lesson name: rendered-change
+browser-teach · Reviewed browser steps JSON: rendered-change
+browser-lesson-saved · Input parameters (name to typing-step index, starting at zero): rendered-change
+browser-teach · Save reviewed lesson: native-validation
+browser-lesson-saved · Edit steps Fixture lesson: rendered-change
+browser-lesson-saved · Replay Fixture lesson: notice
+browser-lesson-saved · Save as skill: notice
+browser-parameterized-skill · Edit steps Reviewed idea: rendered-change
+browser-recording-status · Hide: rendered-change
+browser-parameterized-skill · Input: idea: rendered-change
+browser-recording-status · A little room to explore: persisted-change
+browser-parameterized-skill · Replay Reviewed idea: notice
+browser-recording-status · Close A little room to explore: rendered-change
+browser-recording-status · Go back: rendered-change
+browser-recording-status · Reload page: rendered-change
+browser-recording-status · Return to agent: rendered-change
+browser-recording-status · Type on browser page: rendered-change
+browser-recording-status · Press Enter on page: rendered-change
+browser-recording-status · Teach a task: rendered-change
+browser-activity-thumbnail · Open pages: rendered-change
+browser-stop-recording · Stop recording: rendered-change
+browser-activity-thumbnail · Refresh page thumbnail: rendered-change
+browser-activity-thumbnail · Open pages: rendered-change
+150 distinct enabled controls; 0 failures

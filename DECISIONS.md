@@ -277,3 +277,23 @@ require a deliberate fresh replay. Ordinary recordings/reviewed lessons persist
 locally; backup carries reviewed lessons/skills but excludes raw recordings,
 private profiles and credentials. The compatible local provider and local pages
 are test fixtures, not evidence of live autonomous provider or account quality.
+
+# R16 D — docked scoped questions and terminal association
+
+- Reuse the existing conversation launcher and bounded tool-free `Depth.ask`;
+  persist side answers separately, shared with authorized conversation viewers.
+  A side question is not a private per-person note or a new chat message.
+- An omitted scope remains the agent main chat for old callers. Explicit thread
+  and channel scopes must belong to that agent. Recheck scope and current grants
+  after the provider returns. No automatic retry on restart/restore.
+- The terminal remains a trusted-owner, host-opt-in allowlisted process tool.
+  Optional agent association scopes the docked output without silently granting
+  models a host terminal tool. Provider-internal shell transcripts are not
+  invented from the test output or work-step counts.
+- Keep old screenshot bytes and diagnostic evidence. Fresh compatible captures
+  go under this checkpoint before historical fixture paths are restored.
+
+- Durable side-answer referential integrity takes precedence over destructive
+  scope edits: archive a thread/channel or hide an agent instead of deleting its
+  side-answer scope/removing its members. This preserves backup validity without
+  deleting retained answers or changing their recorded conversation.

@@ -1,3 +1,4 @@
+import { sideQuestionSchema } from '../shared/side-question';
 import { browserProcedure } from '../shared/browser-teaching';
 import { questionSchema } from '../shared/question-contracts';
 import { z } from 'zod';
@@ -6,6 +7,11 @@ const id = z.string().regex(/^[a-zA-Z0-9-]{1,200}$/),
   time = z.number().int().min(0),
   text = z.string().max(64000);
 export const depthBackupSchemas = {
+  sideQuestions: sideQuestionSchema.transform((row) =>
+    row.status === 'running'
+      ? { ...row, status: 'error' as const, result: 'Interrupted. Ask again to retry.' }
+      : row,
+  ),
   browserLessons: z.preprocess(
     (value) => (value && typeof value === 'object' ? { version: 1, ...value } : value),
     browserProcedure.safeExtend({ id, agentId: id, tabId: id, name: z.string().min(1).max(100) }),

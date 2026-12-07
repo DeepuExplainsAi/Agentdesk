@@ -1,0 +1,25 @@
+[WebServer] (node:368844) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:368777) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 1 worker
+
+  ✓   1 tests/e2e/browser-reload.spec.ts:7:1 › Reload page really navigates the hosted browser, not just recaptures its screenshot (8.4s)
+  ✓   2 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1440 (24.5s)
+  ✓   3 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1024 (17.6s)
+  ✓   4 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390 (13.4s)
+  ✓   5 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1440 (9.7s)
+  ✓   6 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1024 (7.1s)
+  ✓   7 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 390 (7.0s)
+(node:368991) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1440 (11.4s)
+  ✓   9 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1024 (5.5s)
+  ✓  10 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 390 (5.1s)
+  ✓  11 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1440 (21.3s)
+  ✓  12 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1024 (12.4s)
+  ✓  13 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 390 (8.8s)
+  ✓  14 tests/e2e/questions.spec.ts:145:1 › view-only member sees the persisted question but cannot answer or activate keyboard choices (2.5s)
+
+  14 passed (2.6m)

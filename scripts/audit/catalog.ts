@@ -213,6 +213,21 @@ for (const name of ['Browser', 'Files', 'Threads', 'Terminal', 'Agent settings']
     'populated',
     name === 'Browser' || name === 'Terminal',
   );
+add('panel-launcher', async (c) => {
+  await chat(c);
+  await button(c.page, 'Open side panel');
+});
+for (const name of ['Big picture', 'Ask about this chat'])
+  add('panel-' + slug(name), (c) => panel(c, name));
+add('panel-side-answer', async (c) => {
+  await panel(c, 'Ask about this chat');
+  const agentId = c.state.agents[0].id;
+  await c.api('agent.question', { agentId, text: 'What is the next step?' });
+  // Reopen to load the durable answer through the real scoped list command.
+  await button(c.page, 'Panel menu');
+  await button(c.page, 'Open Ask about this chat');
+  await c.page.locator('.side-answer').first().waitFor();
+});
 add('browser-populated', async (c) => {
   await panel(c, 'Browser');
   await button(c.page, 'Open playground');

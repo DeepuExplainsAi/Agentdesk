@@ -2116,5 +2116,14 @@
   "r16RefreshThumbnail": "刷新页面缩略图",
   "r16SkillSaved": "技能已保存",
   "r16ReviewProcedure": "请检查记录的选择器和普通输入。不要包含秘密信息。只有已审核的点击、输入、按键和滚动步骤才能成为可供代理重放的技能。",
-  "r16CollapseBrowser": "收起浏览器"
+  "r16CollapseBrowser": "收起浏览器",
+  "r16BigPicture": "全局概览",
+  "r16AskChat": "询问此聊天",
+  "r16ChatQuestion": "关于此聊天的问题",
+  "r16SideWorking": "处理中…",
+  "r16SideEmpty": "暂无独立回答。",
+  "r16SideFailed": "独立提问失败，请重试。",
+  "r16SideComplete": "已完成",
+  "r16RefreshOverview": "刷新概览",
+  "r16PanelMenu": "面板菜单"
 }

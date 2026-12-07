@@ -574,8 +574,21 @@ export function Connections(props: { query?: string } = {}) {
     </section>
   );
 }
-export function Terminal() {
-  const [data, { refetch }] = createResource(() => command('terminal.status'));
+export function Terminal(props: { agentId?: string } = {}) {
+  const [statusError, setStatusError] = createSignal(false);
+  const [data, { refetch }] = createResource(
+    () => props.agentId || 'workspace',
+    async () => {
+      try {
+        const result = await command('terminal.status', { agentId: props.agentId });
+        setStatusError(false);
+        return result;
+      } catch {
+        setStatusError(true);
+        return undefined;
+      }
+    },
+  );
   const [exe, setExe] = createSignal(''),
     [args, setArgs] = createSignal('[]');
   const timer = setInterval(() => {
@@ -585,6 +598,9 @@ export function Terminal() {
   return (
     <section class="panel-scroll">
       <h2>{tr('m2f30ea7e95b7')}</h2>
+      <Show when={statusError()}>
+        <p role="alert">{tr('r14StatusFailed')}</p>
+      </Show>
       <p>{data()?.notice}</p>
       <details>
         <summary>{tr('me62db693833b')}</summary>
@@ -603,7 +619,11 @@ export function Terminal() {
         onSubmit={async (e) => {
           e.preventDefault();
           const argv = parse(args());
-          if (argv && (await act('terminal.run', { command: exe(), args: argv }))) await refetch();
+          if (
+            argv &&
+            (await act('terminal.run', { command: exe(), args: argv, agentId: props.agentId }))
+          )
+            await refetch();
         }}
       >
         <Field label={tr('m185eccded2df')}>

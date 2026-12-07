@@ -587,7 +587,8 @@ export class Auth {
           command,
         ) ||
         (command === 'table.csv' && input.csv === undefined) ||
-        command === 'browser.lessons';
+        command === 'browser.lessons' ||
+        command === 'agent.sideQuestions';
       const manage =
         /^(?:agent\.(?:update|delete|duplicate)|memory\.|routine\.|skill\.|channel\.(?:save|archive)|browser\.(?:profile|session|learnSkill|lesson$)|table\.(?:save|delete))/.test(
           command,
@@ -677,11 +678,14 @@ export class Auth {
       'browser.focus',
       'browser.lessons',
       'message.search',
+      'agent.sideQuestions',
     ]);
     if (actor.role === 'read-only' && !read.has(command))
       throw new AccessError('Read-only account');
     const allowed = new Set([
       'question.answer',
+      'agent.question',
+      'agent.sideQuestions',
       'message.send',
       'message.search',
       'delivery.retry',

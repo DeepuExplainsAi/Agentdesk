@@ -112,8 +112,9 @@ export const webSchemas = {
   }),
   'connection.invoke': z.object({ id, agentId: id, input: z.string().max(32000) }),
   'connection.delete': z.object({ id }),
-  'terminal.status': z.object({}),
+  'terminal.status': z.object({ agentId: id.optional() }),
   'terminal.run': z.object({
+    agentId: id.optional(),
     command: z.string().min(1).max(1000),
     args: z.array(z.string().max(4000)).max(40).default([]),
   }),

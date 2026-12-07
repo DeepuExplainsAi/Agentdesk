@@ -2116,5 +2116,14 @@
   "r16RefreshThumbnail": "Seitenvorschau aktualisieren",
   "r16SkillSaved": "Fähigkeit gespeichert",
   "r16ReviewProcedure": "Prüfe aufgezeichnete Selektoren und gewöhnliche Eingaben. Keine Geheimnisse einfügen. Nur geprüfte Klick-, Schreib-, Tasten- und Scrollschritte können vom Agenten wiederholt werden.",
-  "r16CollapseBrowser": "Browser verkleinern"
+  "r16CollapseBrowser": "Browser verkleinern",
+  "r16BigPicture": "Überblick",
+  "r16AskChat": "Zu diesem Chat fragen",
+  "r16ChatQuestion": "Deine Frage zu diesem Chat",
+  "r16SideWorking": "In Bearbeitung…",
+  "r16SideEmpty": "Noch keine separaten Antworten.",
+  "r16SideFailed": "Separate Frage fehlgeschlagen. Erneut versuchen.",
+  "r16SideComplete": "Abgeschlossen",
+  "r16RefreshOverview": "Überblick aktualisieren",
+  "r16PanelMenu": "Panelmenü"
 }

@@ -2116,5 +2116,14 @@
   "r16RefreshThumbnail": "サムネイルを更新",
   "r16SkillSaved": "スキルを保存しました",
   "r16ReviewProcedure": "記録したセレクターと通常の入力を確認してください。秘密情報は含めないでください。確認済みのクリック、入力、キー操作、スクロールのみを再生可能なスキルにできます。",
-  "r16CollapseBrowser": "ブラウザーを縮小"
+  "r16CollapseBrowser": "ブラウザーを縮小",
+  "r16BigPicture": "全体像",
+  "r16AskChat": "このチャットについて質問",
+  "r16ChatQuestion": "このチャットについての質問",
+  "r16SideWorking": "処理中…",
+  "r16SideEmpty": "別枠の回答はまだありません。",
+  "r16SideFailed": "別枠の質問に失敗しました。再試行してください。",
+  "r16SideComplete": "完了",
+  "r16RefreshOverview": "概要を更新",
+  "r16PanelMenu": "パネルメニュー"
 }

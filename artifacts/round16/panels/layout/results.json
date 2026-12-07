@@ -1,0 +1,396 @@
+{
+  "generatedAt": "2026-12-07T06:25:57.032Z",
+  "mode": "targeted",
+  "screens": 48,
+  "expectedScreens": 48,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 200,
+  "records": [
+    {
+      "screen": "panel-files",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-files.png",
+      "controls": 57
+    },
+    {
+      "screen": "panel-browser",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-browser.png",
+      "controls": 65
+    },
+    {
+      "screen": "panel-threads",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-threads.png",
+      "controls": 59
+    },
+    {
+      "screen": "panel-terminal",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-terminal.png",
+      "controls": 61
+    },
+    {
+      "screen": "panel-agent-settings",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-agent-settings.png",
+      "controls": 59
+    },
+    {
+      "screen": "panel-launcher",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-launcher.png",
+      "controls": 63
+    },
+    {
+      "screen": "panel-ask-about-this-chat",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-ask-about-this-chat.png",
+      "controls": 58
+    },
+    {
+      "screen": "panel-big-picture",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-big-picture.png",
+      "controls": 58
+    },
+    {
+      "screen": "browser-expanded",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-expanded.png",
+      "controls": 6
+    },
+    {
+      "screen": "panel-side-answer",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-panel-side-answer.png",
+      "controls": 58
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-lesson-saved.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-teach",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-teach.png",
+      "controls": 3
+    },
+    {
+      "screen": "browser-parameterized-skill",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-parameterized-skill.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-recording-status",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-browser-recording-status.png",
+      "controls": 71
+    },
+    {
+      "screen": "browser-stop-recording",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-stop-recording.png",
+      "controls": 3
+    },
+    {
+      "screen": "browser-activity-thumbnail",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-browser-activity-thumbnail.png",
+      "controls": 67
+    },
+    {
+      "screen": "panel-browser",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-panel-browser.png",
+      "controls": 58
+    },
+    {
+      "screen": "panel-files",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-panel-files.png",
+      "controls": 50
+    },
+    {
+      "screen": "panel-terminal",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-panel-terminal.png",
+      "controls": 59
+    },
+    {
+      "screen": "panel-threads",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-panel-threads.png",
+      "controls": 52
+    },
+    {
+      "screen": "panel-launcher",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-panel-launcher.png",
+      "controls": 56
+    },
+    {
+      "screen": "panel-agent-settings",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-panel-agent-settings.png",
+      "controls": 50
+    },
+    {
+      "screen": "panel-ask-about-this-chat",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-panel-ask-about-this-chat.png",
+      "controls": 51
+    },
+    {
+      "screen": "panel-big-picture",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-panel-big-picture.png",
+      "controls": 51
+    },
+    {
+      "screen": "browser-expanded",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-expanded.png",
+      "controls": 6
+    },
+    {
+      "screen": "panel-side-answer",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-panel-side-answer.png",
+      "controls": 56
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-lesson-saved.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-teach",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-teach.png",
+      "controls": 3
+    },
+    {
+      "screen": "browser-parameterized-skill",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-parameterized-skill.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-recording-status",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-browser-recording-status.png",
+      "controls": 69
+    },
+    {
+      "screen": "browser-activity-thumbnail",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-browser-activity-thumbnail.png",
+      "controls": 60
+    },
+    {
+      "screen": "browser-stop-recording",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-stop-recording.png",
+      "controls": 3
+    },
+    {
+      "screen": "panel-files",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-files.png",
+      "controls": 21
+    },
+    {
+      "screen": "panel-browser",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-browser.png",
+      "controls": 29
+    },
+    {
+      "screen": "panel-threads",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-threads.png",
+      "controls": 23
+    },
+    {
+      "screen": "panel-terminal",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-terminal.png",
+      "controls": 25
+    },
+    {
+      "screen": "panel-launcher",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-launcher.png",
+      "controls": 27
+    },
+    {
+      "screen": "panel-agent-settings",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-agent-settings.png",
+      "controls": 20
+    },
+    {
+      "screen": "panel-big-picture",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-big-picture.png",
+      "controls": 22
+    },
+    {
+      "screen": "panel-ask-about-this-chat",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-ask-about-this-chat.png",
+      "controls": 22
+    },
+    {
+      "screen": "browser-expanded",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-expanded.png",
+      "controls": 8
+    },
+    {
+      "screen": "panel-side-answer",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-panel-side-answer.png",
+      "controls": 22
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-lesson-saved.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-teach",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-teach.png",
+      "controls": 3
+    },
+    {
+      "screen": "browser-parameterized-skill",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-parameterized-skill.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-recording-status",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-recording-status.png",
+      "controls": 33
+    },
+    {
+      "screen": "browser-activity-thumbnail",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-activity-thumbnail.png",
+      "controls": 29
+    },
+    {
+      "screen": "browser-stop-recording",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-stop-recording.png",
+      "controls": 3
+    }
+  ]
+}

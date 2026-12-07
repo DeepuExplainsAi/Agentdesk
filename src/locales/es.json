@@ -2116,5 +2116,14 @@
   "r16RefreshThumbnail": "Actualizar miniatura",
   "r16SkillSaved": "Habilidad guardada",
   "r16ReviewProcedure": "Revisa los selectores grabados y las entradas normales. No incluyas secretos. Solo los pasos revisados de clic, escritura, tecla y desplazamiento pueden convertirse en habilidades del agente.",
-  "r16CollapseBrowser": "Contraer navegador"
+  "r16CollapseBrowser": "Contraer navegador",
+  "r16BigPicture": "Vista general",
+  "r16AskChat": "Preguntar sobre este chat",
+  "r16ChatQuestion": "Tu pregunta sobre este chat",
+  "r16SideWorking": "Trabajando…",
+  "r16SideEmpty": "Aún no hay respuestas aparte.",
+  "r16SideFailed": "La pregunta aparte falló. Inténtalo de nuevo.",
+  "r16SideComplete": "Completado",
+  "r16RefreshOverview": "Actualizar resumen",
+  "r16PanelMenu": "Menú del panel"
 }
