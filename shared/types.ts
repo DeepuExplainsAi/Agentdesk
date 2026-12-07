@@ -202,6 +202,9 @@ export type WorkflowNode = {
   agentId?: string;
   locked?: boolean;
   check?: string;
+  outputMode?: 'result' | 'notification';
+  outputTitle?: string;
+  color?: ChatColor;
 };
 export type WorkflowEdge = {
   id: string;
@@ -221,6 +224,9 @@ export type Workflow = {
   updatedAt: number;
 };
 export type WorkflowRun = {
+  targetNodeId?: string;
+  initialInput?: string;
+  sourceGraphDigest?: string;
   id: string;
   workflowId: string;
   graph: Graph;

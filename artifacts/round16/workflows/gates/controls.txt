@@ -1,0 +1,125 @@
+(node:791695) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+empty-workflows · AgentDesk home: rendered-change
+populated-workflows · Agents: rendered-change
+empty-workflows · Workflows: already-selected
+populated-workflows · Threads: rendered-change
+empty-workflows · Usage: rendered-change
+populated-workflows · Schedule: rendered-change
+populated-workflows · Providers: rendered-change
+empty-workflows · Library: rendered-change
+populated-workflows · More pages: rendered-change
+empty-workflows · Marketplace: rendered-change
+empty-workflows · Settings: rendered-change
+populated-workflows · Help and shortcuts: rendered-change
+empty-workflows · Workspace settings: rendered-change
+populated-workflows · Toggle sidebar: rendered-change
+populated-workflows · Open workflow: native select: only available option
+empty-workflows · New workflow: rendered-change
+empty-workflows · Import workflow: filechooser
+populated-workflows · Triggers: rendered-change
+empty-workflows · Runs 0: rendered-change
+populated-workflows · Export workflow: download
+empty-workflows · Morning brief A manual local draft. Add your notes and run when r: rendered-change
+populated-workflows · Version history: rendered-change
+empty-workflows · Weekly report A manual local draft. Add your notes and run when r: rendered-change
+populated-workflows · Active · automatic triggers on: rendered-change
+empty-workflows · Blank canvas Begin with a blank slate: rendered-change
+populated-workflows · Run workflow: rendered-change
+populated-workflows · Search canvas nodes: rendered-change
+empty-workflows · Create a workflow: rendered-change
+populated-workflows · Step name: rendered-change
+empty-workflows · Import workflow JSON: filechooser
+populated-workflows · Prompt instructions: rendered-change
+empty-workflows · Add agent: rendered-change
+populated-workflows · A spark of an idea text output: rendered-change
+populated-workflows · Run step: rendered-change
+populated-workflows · Step name: rendered-change
+populated-workflows · Model instructions: rendered-change
+populated-workflows · Step agent: rendered-change
+populated-workflows · Think it through text input: notice
+populated-workflows · Think it through text output: rendered-change
+populated-workflows · Step name: rendered-change
+populated-workflows · Approval instructions: rendered-change
+populated-workflows · A human perspective text input: notice
+populated-workflows · A human perspective text output: rendered-change
+populated-workflows · Step name: rendered-change
+populated-workflows · Output destination: rendered-change
+populated-workflows · Output title: rendered-change
+populated-workflows · Output instructions: rendered-change
+populated-workflows · Ready for what’s next text input: notice
+populated-workflows · Select tool: already-selected
+populated-workflows · Pan tool: rendered-change
+populated-workflows · Add note: rendered-change
+populated-workflows · Add node: rendered-change
+populated-workflows · Zoom out: rendered-change
+populated-workflows · 85%: rendered-change
+populated-workflows · Zoom in: rendered-change
+populated-workflows · Fit workflow: rendered-change
+populated-workflows · Switch to Nova: rendered-change
+populated-workflows · Switch to Atlas: rendered-change
+populated-workflows · Switch to Pixel: rendered-change
+populated-workflows · Switch to Scout: rendered-change
+populated-workflows · Switch to A very long teammate name that must never collide with : rendered-change
+workflow-create · Close dialog: rendered-change
+workflow-create · Workflow name: rendered-change
+workflow-create · Cancel: rendered-change
+workflow-create · Create workflow: native-validation
+workflow-isolated-output · Runs 1: rendered-change
+workflow-node-tools · Duplicate Canvas note: rendered-change
+workflow-isolated-output · Duplicate Canvas output: rendered-change
+workflow-node-tools · Copy node Canvas note: clipboard,notice
+workflow-isolated-output · Copy node Canvas output: clipboard,notice
+workflow-node-tools · Lock node: rendered-change
+workflow-isolated-output · Delete Canvas output: rendered-change
+workflow-node-tools · Delete Canvas note: rendered-change
+workflow-node-tools · Note instructions: rendered-change
+workflow-isolated-output · Canvas output text input: notice
+workflow-node-tools · Selected node color: rendered-change
+workflow-isolated-output · Result: rendered-change
+workflow-output-notification · Undo: rendered-change
+workflow-conditional-join · Remove connection: rendered-change
+workflow-conditional-join · Remove connection: rendered-change
+workflow-conditional-join · Seed text output: rendered-change
+workflow-conditional-join · Condition instructions: rendered-change
+workflow-conditional-join · Condition check: rendered-change
+workflow-conditional-join · Choice text input: notice
+workflow-conditional-join · Choice yes output: rendered-change
+workflow-conditional-join · Choice no output: rendered-change
+workflow-conditional-join · Result: rendered-change
+workflow-conditional-join · Duplicate Branch join: rendered-change
+workflow-conditional-join · Copy node Branch join: clipboard,notice
+workflow-conditional-join · Delete Branch join: rendered-change
+workflow-conditional-join · Branch join text input: notice
+workflow-conditional-join · Run step: rendered-change
+workflow-conditional-join · Result: rendered-change
+workflow-paused · Paused · automatic triggers off: rendered-change
+workflow-node-search · Canvas note: rendered-change
+workflow-triggers · Cron expression: rendered-change
+workflow-add-node · Trigger Give your workflow a starting point: rendered-change
+workflow-add-node · Prompt Set the scene with a little context: rendered-change
+workflow-triggers · IANA timezone: rendered-change
+workflow-triggers · Enable schedule: notice
+workflow-add-node · Agent Let a teammate take the next step: rendered-change
+workflow-triggers · Disable schedule: notice
+workflow-add-node · Model Generate a reply without tools: rendered-change
+workflow-triggers · Create or rotate webhook token: notice
+workflow-add-node · Condition Choose a path based on the result: rendered-change
+workflow-triggers · Disable webhook: notice
+workflow-add-node · Approval Pause for a human perspective: rendered-change
+workflow-add-node · Output Bring it all together: rendered-change
+workflow-add-node · Loop Repeat a bounded body graph up to 10 times.: rendered-change
+workflow-add-node · Group Run a nested body graph.: rendered-change
+workflow-add-node · Note Leave a thought on the canvas: rendered-change
+agent-tools-routines-workflows · Close dialog: rendered-change
+agent-tools-routines-workflows · Ask & helpers: rendered-change
+agent-tools-routines-workflows · Create & transfer: rendered-change
+agent-tools-routines-workflows · Memory review: rendered-change
+agent-tools-routines-workflows · Policies & tasks: rendered-change
+agent-tools-routines-workflows · Routines & workflows: already-selected
+agent-tools-routines-workflows · Quiet unless changed or failed: rendered-change
+agent-tools-routines-workflows · Rotate calendar/webhook token: download
+agent-tools-routines-workflows · Workflow to organize: rendered-change
+agent-tools-routines-workflows · Workflow folder: rendered-change
+agent-tools-routines-workflows · Save workflow folder: native-validation
+122 distinct enabled controls; 0 failures

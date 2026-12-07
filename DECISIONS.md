@@ -315,3 +315,19 @@ are test fixtures, not evidence of live autonomous provider or account quality.
 - File summaries show count and measured stored bytes; unavailable collection
   reads are not zero files. Local skill origin is derived from the installation
   ledger rather than trusting a client-provided provenance field.
+
+# R16 F — isolated steps and activation scope
+
+- Reuse immutable workflow runs for isolated execution. A selected step requires
+  completed direct inputs from the same saved-graph digest; missing or stale inputs
+  fail visibly rather than running unrelated nodes or fabricating input.
+- Trigger Run now means run the connected workflow. Agent/model/output Run step
+  means only that node. Stop run stops its actual owning run, including a queued
+  agent delivery; queued is never presented as a completed answer.
+- Paused disables automatic schedule/webhook starts. Explicit manual runs remain
+  available. Re-enabling retains the existing single overdue-occurrence policy.
+- New output configuration uses explicit body override with blank-body input
+  fallback. Legacy output concatenation is retained until that output is edited.
+  Notification means a foreground in-app notice, not background/native delivery.
+- Keep unsupported drawing and shape tools visibly disabled and listed in GAPS;
+  notes, selected-node colours and node search have real persisted/navigation effects.

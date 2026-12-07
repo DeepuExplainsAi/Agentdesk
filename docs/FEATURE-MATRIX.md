@@ -1,3 +1,18 @@
+# R16 F — isolated workflow steps and canvas (local checkpoint)
+
+| Area                  | Implementation                                                                                                                                                 | Evidence / boundary                                                                                                                                     |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scoped execution      | Existing immutable run ledger; prompt/agent/model/output isolated runs, request-scope idempotency, saved-graph input validation and eligible conditional joins | Five executor/activation regressions; three-width rendered queue-stop, retry, result, clipboard, notification and conditional-join journeys             |
+| Activation and output | Persisted active/paused automatic triggers; manual execution remains available; explicit title/body or blank-body input fallback                               | Real local delivery state; legacy concatenation preserved; notices are foreground in-app only                                                           |
+| Canvas tools          | Persisted note/accent/lock state, copy/duplicate/delete, pan/select, zoom/fit, node search and actual saved agent/model                                        | Search results do not cover ports; zoom-aware minimum targets; drawing/shapes remain disabled Coming soon                                               |
+| Local gates           | 311 units / 59 files, 37 offline contracts, format/hygiene/web/desktop, three expanded journeys and seven inventory regressions                                | `artifacts/round16/workflows/`; fifteen prior workspace browser regressions are separate evidence, not additive duplicate journeys                      |
+| Registered audits     | 15 states, 45 geometry combinations / zero findings; 122 distinct enabled controls / zero failures; 15 disabled excluded                                       | Complete connector-aware crawl, authored labels in twelve catalogs and three-pass host-applied delegated review; not independent/native/live acceptance |
+
+**G–N and later packs remain unfinished.** Unsupported external-tool templates,
+drawing/shapes and background/native output delivery remain explicit gaps.
+Exact-head hosted checks are tracked separately on the same draft PR; no merge.
+Earlier checkpoints below retain their historical scope statements.
+
 # R16 E — scoped agent settings (local checkpoint)
 
 | Area                 | Implementation                                                                                                                | Evidence / boundary                                                                                              |

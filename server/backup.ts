@@ -231,8 +231,23 @@ export function restoreWorkspace(core: Core, raw: unknown) {
             createdAt: time,
             error: text.optional(),
             requestId: id.optional(),
+            targetNodeId: id.optional(),
+            initialInput: z.string().max(100000).optional(),
+            sourceGraphDigest: z
+              .string()
+              .regex(/^[a-f0-9]{64}$/)
+              .optional(),
           })
           .parse(raw);
+        if (
+          run.targetNodeId &&
+          (run.graph.nodes.length !== 1 ||
+            run.graph.nodes[0].id !== run.targetNodeId ||
+            run.graph.edges.length)
+        )
+          throw new PublicError('Backup step scope is invalid');
+        if (!run.targetNodeId && run.initialInput !== undefined)
+          throw new PublicError('Backup step input has no scope');
         return {
           ...run,
           status: ['running', 'approval'].includes(run.status) ? 'stopped' : run.status,

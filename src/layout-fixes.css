@@ -1095,3 +1095,48 @@ body .workflow-stage .node-port {
 .model-choice-option > span {
   min-width: var(--size-zero);
 }
+
+.workflow-page .canvas-tools {
+  flex-wrap: wrap;
+  max-width: var(--workflow-viewport-inset-width);
+  bottom: var(--size-70px);
+}
+.workflow-page .canvas-tools select {
+  max-width: var(--size-160px);
+}
+.workflow-node-search {
+  position: relative;
+  flex-shrink: 0;
+  top: var(--size-zero);
+  left: var(--size-24px);
+  width: var(--size-240px);
+  max-width: var(--workflow-viewport-inset-width);
+  z-index: 6;
+}
+.workflow-node-search-results {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--size-180px);
+  overflow-y: auto;
+  background: var(--color-2b2531);
+}
+.workflow-node-search-results button {
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.workflow-node .node-run-button {
+  width: var(--size-100pct);
+}
+.workflow-node .node-fields small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+/* Canvas zoom must not shrink interactive targets below their screen-space minimum. */
+body .workflow-stage .node-toolbar button,
+body .workflow-stage .node-run-button,
+body .workflow-stage .node-result button,
+body .workflow-stage .node-result summary {
+  min-width: var(--workflow-hit-size) !important;
+  min-height: var(--workflow-hit-size) !important;
+}

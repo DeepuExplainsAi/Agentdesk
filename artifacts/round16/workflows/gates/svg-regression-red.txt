@@ -1,0 +1,43 @@
+[WebServer] (node:790429) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:790416) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:790437) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/audit-inventory.spec.ts:137:1 › SVG connectors remain inventoried and actionable despite animated className objects (374ms)
+
+
+  1) tests/e2e/audit-inventory.spec.ts:137:1 › SVG connectors remain inventoried and actionable despite animated className objects
+
+    Error: page.evaluate: TypeError: e.className.replace is not a function
+        at eval (eval at evaluate (:370:30), <anonymous>:21:213)
+        at Array.flatMap (<anonymous>)
+        at eval (eval at evaluate (:370:30), <anonymous>:5:137)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (eval at evaluate (:370:30), <anonymous>:21:213)
+        at eval (eval at evaluate (:370:30), <anonymous>:5:137)
+        at UtilityScript.evaluate (<anonymous>:372:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at inventory (/home/user/Agentdesk/scripts/click-audit.ts:55:15)
+        at /home/user/Agentdesk/tests/e2e/audit-inventory.spec.ts:143:22
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/workflows/traces-svg-red/audit-inventory-SVG-connec-4d6af--animated-className-objects/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/workflows/traces-svg-red/audit-inventory-SVG-connec-4d6af--animated-className-objects/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/workflows/traces-svg-red/audit-inventory-SVG-connec-4d6af--animated-className-objects/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/workflows/traces-svg-red/audit-inventory-SVG-connec-4d6af--animated-className-objects/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/audit-inventory.spec.ts:137:1 › SVG connectors remain inventoried and actionable despite animated className objects

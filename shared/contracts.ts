@@ -62,6 +62,9 @@ const graph: z.ZodType<Graph> = z.object({
         text: z.string().max(32000),
         agentId: id.optional(),
         locked: z.boolean().optional(),
+        outputMode: z.enum(['result', 'notification']).optional(),
+        outputTitle: z.string().max(120).optional(),
+        color: z.enum(['inherit', 'mint', 'amber', 'rose', 'sky', 'violet']).optional(),
         check: z.string().max(2000).optional(),
         body: z.lazy(() => graph).optional(),
         iterations: z.number().int().min(1).max(10).optional(),
@@ -283,7 +286,7 @@ export const commandSchemas = {
   'workflow.versions': z.object({ id }),
   'workflow.restore': z.object({ id, versionId: id, revision: z.number().int().min(0) }),
   'workflow.retry': z.object({ id }),
-  'workflow.run': z.object({ id, requestId: id }),
+  'workflow.run': z.object({ id, requestId: id, nodeId: id.optional() }),
   'workflow.stop': z.object({ id }),
   'workflow.decide': z.object({ id, nodeId: id, approved: z.boolean() }),
   'browser.open': z.object({

@@ -64,3 +64,30 @@ The shipped `tests/fixtures/command-agent.mjs` demonstrates the protocol without
 Tool events may carry a stable `callId` per invocation. Overlapping invocations must use distinct IDs, stable across requested/running/terminal updates. Invocation IDs and legacy names are separate namespaces; identical text in those two fields does not join their steps. Legacy name-only events must serialize invocations of the same name; requested/running updates are nonterminal. Unmatched terminal events are accepted as terminal-only reports, not dereferenced blindly. Successful runs with no reported tool outcome record `unknown`, not an invented failure. Runner trace labels are fixed, not free-form titles.
 
 Peer replies travel in `context.peerReplies` as quoted untrusted conversation data, not `instructions`. Native runners must honor `toolsAllowed: false` before actions; they are trusted host programs, not sandboxed binaries. ACP permission requests are canceled for tool-less calls. Other command adapters without reviewed prevention are refused before spawn for tool-less calls. `runner.status` is an owner-only nonpersistent narrow status read.
+
+### Isolated workflow execution
+
+`workflow.run` accepts `{ id, requestId, nodeId? }`. Omit `nodeId` to execute the
+saved workflow. A selected trigger/prompt/agent/model/output step executes alone;
+the canvas trigger's **Run now** intentionally omits `nodeId` to start the whole
+workflow. Repeating a request ID returns the existing run only for the same scope;
+reusing it for another scope is refused.
+
+Direct inputs for isolated execution must be completed results from a successful
+run of the same saved expanded graph. Missing, stale or wrong-branch results are
+refused; the executor does not run upstream or unrelated nodes implicitly. Run
+metadata includes `targetNodeId`, `initialInput` and `sourceGraphDigest` when
+applicable. A digest proves graph identity, not external-source freshness.
+`workflow.stop` still takes the actual run ID and stops its queued/running work.
+
+New output nodes may set `outputMode: "result" | "notification"` and a bounded
+`outputTitle`. An explicit nonblank body overrides input; a blank body uses input.
+Legacy nodes with no output mode retain their concatenation behavior until edited.
+Notification means a foreground in-app notice while the canvas is open, not a
+native/background delivery guarantee. Graph node `color` uses the existing chat
+accent enum. These fields and isolated-run metadata survive validated backup;
+restoring a running record stops it instead of executing it.
+
+`workflow.save`'s existing `paused` flag now prevents automatic schedule/webhook
+starts. It does not prevent an explicit manual run. Resuming preserves the
+existing single-overdue-occurrence scheduling policy.

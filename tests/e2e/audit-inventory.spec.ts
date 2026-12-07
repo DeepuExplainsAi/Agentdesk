@@ -133,3 +133,19 @@ test('inventory keeps block-separated native radio labels addressable after snap
   await page.getByRole('radio', { name: radio.name, exact: true }).check();
   await expect(page.getByRole('radio', { name: radio.name, exact: true })).toBeChecked();
 });
+
+test('SVG connectors remain inventoried and actionable despite animated className objects', async ({
+  page,
+}) => {
+  await page.setContent(
+    '<svg width="300" height="120"><path role="button" tabindex="0" aria-label="Remove connection" class="workflow-edge active" d="M20 20 L200 60" stroke="black" stroke-width="12" onclick="this.remove()" /></svg>',
+  );
+  const rows = await inventory(page);
+  expect(rows.find((row) => row.name === 'Remove connection')).toMatchObject({
+    role: 'button',
+    disabled: false,
+    action: 'click',
+  });
+  await page.getByRole('button', { name: 'Remove connection', exact: true }).click();
+  expect((await inventory(page)).some((row) => row.name === 'Remove connection')).toBe(false);
+});

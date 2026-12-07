@@ -87,17 +87,20 @@ export async function inventory(page: Page): Promise<Control[]> {
         'nav,aside,header,footer,[role=dialog],.dropdown,.sidebar-menu,.agent-menu,.model-menu,.canvas-tools,.canvas-zoom',
       ) as HTMLElement | null;
       const owner =
-        section?.getAttribute('aria-label') || section?.className || section?.tagName || '';
+        section?.getAttribute('aria-label') ||
+        section?.getAttribute('class') ||
+        section?.tagName ||
+        '';
       const surface = e.closest<HTMLElement>(
         '.page-content,.settings-content,.side-panel,.conversation,.creating-agent',
       );
       const domain = surface
-        ? surface.className +
+        ? (surface.getAttribute('class') || '') +
           (surface.matches('.settings-content')
             ? ':' + (surface.querySelector('h1,h2')?.textContent || '')
             : '')
         : '';
-      const base = `${domain.replace(/\b(active|selected|ready|mobile-open)\b/g, '').trim()}|${owner.replace(/\b(active|selected|ready|mobile-open)\b/g, '').trim()}|${e.tagName}:${input.type || ''}|${e.className.replace(/\b(active|selected|ready)\b/g, '').trim()}|${name}`;
+      const base = `${domain.replace(/\b(active|selected|ready|mobile-open)\b/g, '').trim()}|${owner.replace(/\b(active|selected|ready|mobile-open)\b/g, '').trim()}|${e.tagName}:${input.type || ''}|${(e.getAttribute('class') || '').replace(/\b(active|selected|ready)\b/g, '').trim()}|${name}`;
       const n = counts.get(base) || 0;
       counts.set(base, n + 1);
       const key = base + '|' + n;

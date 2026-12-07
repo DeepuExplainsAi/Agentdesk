@@ -1,0 +1,25 @@
+[WebServer] (node:633407) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 18 tests using 1 worker
+
+  ✓   1 tests/e2e/workflow-steps.spec.ts:9:3 › workflow isolated runs, queue stop, output fallback and canvas persistence at 1440 (17.1s)
+  ✓   2 tests/e2e/workflow-steps.spec.ts:9:3 › workflow isolated runs, queue stop, output fallback and canvas persistence at 1024 (10.2s)
+  ✓   3 tests/e2e/workflow-steps.spec.ts:9:3 › workflow isolated runs, queue stop, output fallback and canvas persistence at 390 (7.4s)
+  ✓   4 tests/e2e/workspace.spec.ts:28:1 › empty workspace, agent creation, streamed replies and persistence (12.5s)
+  ✓   5 tests/e2e/workspace.spec.ts:56:1 › queue hold and edit, stop and pin a message (17.1s)
+  ✓   6 tests/e2e/workspace.spec.ts:102:1 › channel creation and isolated thread navigation (25.5s)
+  ✓   7 tests/e2e/workspace.spec.ts:128:1 › knowledge, routine and encrypted vault forms (7.6s)
+  ✓   8 tests/e2e/workspace.spec.ts:152:1 › workflow starter, actual model run, approval and versions (10.5s)
+  ✓   9 tests/e2e/workspace.spec.ts:170:1 › marketplace install, settings persistence and page smoke checks (9.4s)
+  ✓  10 tests/e2e/workspace.spec.ts:214:1 › real Chromium pane and narrow-screen navigation (6.3s)
+  ✓  11 tests/e2e/workspace.spec.ts:241:1 › accessibility audit of workspace and settings (3.9s)
+  ✓  12 tests/e2e/workspace.spec.ts:257:1 › HTTP command boundary rejects unauthenticated, cross-origin and malformed requests (333ms)
+  ✓  13 tests/e2e/workspace.spec.ts:286:1 › parity regressions: drafts survive refresh, settings trap focus and inline edits autosave (4.0s)
+  ✓  14 tests/e2e/workspace.spec.ts:323:1 › round two boundaries: original avatars, real local activity and no hosted checkout (5.4s)
+  ✓  15 tests/e2e/workspace.spec.ts:361:1 › round three mock walkthrough: queue, model, reusable context and routine execution (49.6s)
+  ✓  16 tests/e2e/workspace.spec.ts:510:1 › rejected provider credentials are visible in chat, never replaced by a demo result (8.1s)
+  ✓  17 tests/e2e/workspace.spec.ts:548:1 › untrusted provider HTML and markdown are inert text, not executable model output (2.9s)
+  ✓  18 tests/e2e/workspace.spec.ts:588:1 › Skills preserves agent settings; billing stays unavailable and CRM uses real local data (6.1s)
+
+  18 passed (3.4m)

@@ -11,7 +11,7 @@ surfaces must not be described as implemented merely because they are visible.
 | Agent browser / teaching          | Resolved by R16 C local checkpoint: reviewed parameterized chat learning/replay and protected thumbnail; artifacts/round16/teaching (historical gap retained) | R16 C                             |
 | Conversation side panel           | Resolved by R16 D local checkpoint: docked overview and selected-chat side answers; artifacts/round16/panels                                                  | R16 D                             |
 | Agent settings                    | Core local implementation complete; acceptance receipts in artifacts/round16/settings. Inherited voice defaults remain separate from explicit booleans        | R16 E                             |
-| Workflows canvas                  | Remaining drawing/shape/colour and complete per-node toolbar/result states                                                                                    | R16 F                             |
+| Workflows canvas                  | Persisted freehand/shape geometry, unsupported external-tool templates and background/native output delivery                                                  | R16 F                             |
 | Usage                             | Full cache/skill attribution and authoritative budget denominator (unknown, not estimated from nothing)                                                       | R16 G / pack 8                    |
 | Dashboard                         | Persisted agent/user chart, number and note widgets — Coming soon                                                                                             | R16 H / pack 8                    |
 | Provider details                  | Device-code login and managed downloads for registries with no reviewed release entries — Coming soon                                                         | R16 J                             |
@@ -329,3 +329,9 @@ These refine existing gaps and do not supersede delivered checkpoint evidence.
 | Voice settings                 | Downloaded bundled offline recognition/reply engines — Coming soon                                   | R16 K / voice extension        |
 | Native dock settings           | Above-app window capability checks, target-display fallback and idle edge reveal — Coming soon       | R16 M / dock pack              |
 | Remote desktop settings        | Full screen-streaming host, eligible-controller policy and local consent — Coming soon               | R16 L / desktop extension      |
+
+| where                   | element                                                                                                      | planned round                     |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------ | --------------------------------- |
+| Workflow canvas toolbar | Freehand drawing with persisted strokes — Coming soon, disabled                                              | R16 F follow-on drawing extension |
+| Workflow canvas toolbar | Shape nodes with persisted geometry — Coming soon, disabled                                                  | R16 F follow-on drawing extension |
+| Workflow output         | Background/native notification delivery distinct from the implemented foreground in-app notice — Coming soon | R16 K / notification pack         |

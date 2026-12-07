@@ -433,6 +433,110 @@ add('workflow-versions', async (c) => {
   await nav(c.page, 'Workflows');
   await button(c.page, 'Version history');
 });
+// Workflow extension surfaces get both control enumeration and all three layout widths.
+async function workflowSurface(c: AuditContext, kind: 'output' | 'note') {
+  const workflow = c.state.workflows[0];
+  await c.api('workflow.save', {
+    id: workflow.id,
+    name: workflow.name,
+    revision: workflow.revision,
+    graph: {
+      nodes: [
+        {
+          id: 'audit-step',
+          kind,
+          name: kind === 'note' ? 'Canvas note' : 'Canvas output',
+          x: 0,
+          y: 0,
+          text: kind === 'note' ? 'Saved note' : 'Saved output',
+          ...(kind === 'output' ? { outputMode: 'result', outputTitle: 'Receipt' } : {}),
+        },
+      ],
+      edges: [],
+    },
+  });
+  // The editor intentionally retains its draft across same-ID snapshot updates.
+  // Mount against the completed fixture save, rather than racing an older SSE snapshot.
+  await c.page.reload();
+  await nav(c.page, 'Workflows');
+  await c.page
+    .getByRole('searchbox', { name: 'Search canvas nodes', exact: true })
+    .fill(kind === 'note' ? 'Canvas note' : 'Canvas output');
+  await c.page.locator('.workflow-node-search-results button').first().click();
+  await c.page.getByRole('searchbox', { name: 'Search canvas nodes', exact: true }).fill('');
+}
+add('workflow-node-tools', async (c) => {
+  await workflowSurface(c, 'note');
+});
+add('workflow-isolated-output', async (c) => {
+  await workflowSurface(c, 'output');
+  await c.page
+    .locator('[data-node-id="audit-step"]')
+    .getByRole('button', { name: 'Run step', exact: true })
+    .click();
+  await c.page.locator('.node-result summary').waitFor();
+});
+add('workflow-conditional-join', async (c) => {
+  const workflow = c.state.workflows[0];
+  await c.api('workflow.save', {
+    id: workflow.id,
+    name: workflow.name,
+    revision: workflow.revision,
+    graph: {
+      nodes: [
+        { id: 'seed', kind: 'prompt', name: 'Seed', x: 0, y: 0, text: 'Branch context' },
+        {
+          id: 'choice',
+          kind: 'condition',
+          name: 'Choice',
+          x: 300,
+          y: 0,
+          text: '',
+          check: 'not-empty',
+        },
+        {
+          id: 'join',
+          kind: 'output',
+          name: 'Branch join',
+          x: 600,
+          y: 0,
+          text: '',
+          outputMode: 'result',
+        },
+      ],
+      edges: [
+        { id: 'a', from: 'seed', to: 'choice', type: 'text' },
+        { id: 'yes', from: 'choice', to: 'join', type: 'text', branch: 'yes' },
+        { id: 'no', from: 'choice', to: 'join', type: 'text', branch: 'no' },
+      ],
+    },
+  });
+  await c.api('workflow.run', { id: workflow.id, requestId: 'conditional-audit' });
+  await c.page.reload();
+  await nav(c.page, 'Workflows');
+  await c.page
+    .getByRole('searchbox', { name: 'Search canvas nodes', exact: true })
+    .fill('Branch join');
+  await c.page.locator('.workflow-node-search-results button').first().click();
+  await c.page.locator('[data-node-id="join"] .node-result summary').waitFor();
+});
+add('workflow-output-notification', async (c) => {
+  await workflowSurface(c, 'output');
+  await c.page
+    .getByRole('combobox', { name: 'Output destination', exact: true })
+    .selectOption('notification');
+});
+add('workflow-node-search', async (c) => {
+  await workflowSurface(c, 'note');
+  await c.page.getByRole('searchbox', { name: 'Search canvas nodes', exact: true }).fill('Canvas');
+});
+add('workflow-paused', async (c) => {
+  await workflowSurface(c, 'output');
+  await button(c.page, 'Active · automatic triggers on');
+  await c.page
+    .getByRole('button', { name: 'Paused · automatic triggers off', exact: true })
+    .waitFor();
+});
 add('workflow-add-node', async (c) => {
   await nav(c.page, 'Workflows');
   await c.page.locator('.add-node-button').click();

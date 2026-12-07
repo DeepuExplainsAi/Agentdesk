@@ -1,0 +1,152 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:589746) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/workflow-steps.test.ts (4 tests | 3 failed) 115ms
+   × runs only the selected step, requires matching preceding results and protects idempotency scope 35ms
+   × uses an explicit output body instead of appending prior input, and restores isolated run metadata without executing 16ms
+   ✓ stops a real queued agent delivery without completing or executing another node 20ms
+   × pauses automatic schedule and webhook delivery without disabling explicit manual runs 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/workflow-steps.test.ts > runs only the selected step, requires matching preceding results and protects idempotency scope
+AssertionError: promise resolved "{ …(7) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "createdAt": 1796632368142,
++   "graph": {
++     "edges": [
++       {
++         "from": "input",
++         "id": "expanded-38634ae21331b888c613e3af8050cbb2877308154f446fc2",
++         "to": "output",
++         "type": "text",
++       },
++     ],
++     "nodes": [
++       {
++         "id": "input",
++         "kind": "prompt",
++         "name": "Context",
++         "text": "Actual preceding context",
++         "x": 0,
++         "y": 0,
++       },
++       {
++         "id": "output",
++         "kind": "output",
++         "name": "Receipt",
++         "outputMode": "result",
++         "outputTitle": "Result title",
++         "text": "",
++         "x": 300,
++         "y": 0,
++       },
++     ],
++   },
++   "id": "run-20aba8c1-0408-432e-b717-ac17a0254fef",
++   "requestId": "missing-input",
++   "status": "running",
++   "steps": [],
++   "workflowId": "workflow-d519fa40-a5d2-4042-81bc-8ff1008b5705",
+  }
+
+ ❯ tests/workflow-steps.test.ts:48:4
+     46|   await expect(
+     47|     core.execute('workflow.run', { id: workflow.id, requestId: 'missin…
+     48|   ).rejects.toThrow('preceding');
+       |    ^
+     49|   expect(core.snapshot().runs).toHaveLength(0);
+     50|   const first = await core.execute('workflow.run', {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/workflow-steps.test.ts > uses an explicit output body instead of appending prior input, and restores isolated run metadata without executing
+AssertionError: expected 'Authored body\n\nActual preceding con…' to be 'Authored body' // Object.is equality
+
+- Expected
++ Received
+
+  Authored body
++
++ Actual preceding context
+
+ ❯ tests/workflow-steps.test.ts:113:57
+    111|   });
+    112|   const run = await core.execute('workflow.run', { id: workflow.id, re…
+    113|   expect((await terminal(run.id)).steps.at(-1)?.output).toBe('Authored…
+       |                                                         ^
+    114|   const target = new Core(new Store(mkdtempSync(join(tmpdir(), 'ad-wor…
+    115|   try {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/workflow-steps.test.ts > pauses automatic schedule and webhook delivery without disabling explicit manual runs
+AssertionError: promise resolved "{ …(7) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "createdAt": 1796632368231,
++   "graph": {
++     "edges": [
++       {
++         "from": "input",
++         "id": "expanded-38634ae21331b888c613e3af8050cbb2877308154f446fc2",
++         "to": "output",
++         "type": "text",
++       },
++     ],
++     "nodes": [
++       {
++         "id": "input",
++         "kind": "prompt",
++         "name": "Context",
++         "text": "Actual preceding context",
++         "x": 0,
++         "y": 0,
++       },
++       {
++         "id": "output",
++         "kind": "output",
++         "name": "Receipt",
++         "outputMode": "result",
++         "outputTitle": "Result title",
++         "text": "",
++         "x": 300,
++         "y": 0,
++       },
++     ],
++   },
++   "id": "run-700a99c2-c1b5-4aa9-837e-b760ac436b92",
++   "requestId": "hook-paused-hook",
++   "status": "running",
++   "steps": [],
++   "workflowId": "workflow-73f8b16c-2db8-4d29-bb24-01cb42bb2559",
+  }
+
+ ❯ tests/workflow-steps.test.ts:208:6
+    206|     await expect(
+    207|       triggers.webhook(hook.id, hook.secret, { requestId: 'paused-hook…
+    208|     ).rejects.toThrow('paused');
+       |      ^
+    209|     await triggers.tick(schedule.nextRun + 1);
+    210|     expect(core.snapshot().runs).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  08:32:47
+   Duration  464ms (import 44%, tests 37%, transform 18%, worker 1%)

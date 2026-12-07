@@ -205,3 +205,22 @@ review and explicit-path rules are in `artifacts/round16/settings/`. No native,
 offline speech, real-account or live-provider acceptance is inferred. Advanced
 confirmation-first/inherited-default policy stays separate; F–N and packs remain
 unfinished. Exact-head hosted verification is tracked on the draft PR.
+
+## F local acceptance checkpoint
+
+Extends the existing run/version/trigger services, not a second executor or queue.
+Isolated execution uses matching saved-graph results with scope-safe idempotency;
+conditional joins select the latest predecessor and eligible branch, not both
+mutually exclusive outcomes. Real queued stop, run/result display, clipboard,
+foreground output title/body fallback, activation, persisted note/accent/lock and
+node search have actual effects. Unsupported drawing/shapes, external-tool
+templates and background/native notification delivery remain in `GAPS.md`.
+
+Local receipts: 311 units / 59 files, 37 offline contracts, format/hygiene/web/desktop,
+three expanded workflow journeys and seven inventory regressions; fifteen earlier
+workspace browser regressions remain separately reported. Fifteen registered
+states / 45 layout combinations have zero findings; 122 distinct enabled controls
+have zero failures, 15 disabled excluded. See `artifacts/round16/workflows/`
+for exact reproduction and three-pass host-applied delegated review. No live
+provider/account, installed-extension, native GUI or native-speaker acceptance.
+G–N and packs remain unfinished. Exact-head hosted verification is separate.

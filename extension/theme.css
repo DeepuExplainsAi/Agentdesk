@@ -4203,3 +4203,7 @@ html {
   --agent-chat-violet: #c8b9ef;
   --agent-chat-ink: #14231f;
 }
+
+:root {
+  --workflow-viewport-inset-width: calc(var(--size-100pct) - var(--size-48px));
+}
