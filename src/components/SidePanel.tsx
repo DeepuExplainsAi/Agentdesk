@@ -1,3 +1,4 @@
+import { BrowserThumbnail } from './BrowserActivity';
 import { label as displayLabel } from '../i18n';
 import { t as tr, threadLabel } from '../i18n';
 import { RunnerManager, AgentDepth } from './Depth';
@@ -30,6 +31,7 @@ import { IconButton, Empty, Badge, Modal, Toggle } from './UI';
 import { SkillsDialog, Memories } from './Knowledge';
 export default function SidePanel(props: {
   agent: Agent;
+  conversationId?: string;
   tab: string;
   onTab: (tab: string) => void;
   onClose: () => void;
@@ -58,9 +60,14 @@ export default function SidePanel(props: {
         <Show when={props.tab === 'Browser'}>
           <IconButton
             icon={expanded() ? 'back' : 'maximize'}
-            label={expanded() ? tr('m5978844cb617') : tr('m182b7ae1f99f')}
+            label={expanded() ? tr('r16CollapseBrowser') : tr('m182b7ae1f99f')}
             onClick={() => setExpanded(!expanded())}
           />
+        </Show>
+        <Show when={props.tab === 'Browser'}>
+          <button class="browser-back-to-chat" onClick={props.onClose}>
+            {tr('r16BackToChat')}
+          </button>
         </Show>
         <IconButton icon="close" label={tr('m952218264350')} onClick={props.onClose} />
       </header>
@@ -90,13 +97,14 @@ export default function SidePanel(props: {
               </button>
             )}
           </For>
+          <BrowserThumbnail agentId={props.agent.id} onOpen={() => props.onTab('Browser')} />
         </div>
       </Show>
       <Show when={props.tab === 'Terminal'}>
         <Terminal />
       </Show>
       <Show when={props.tab === 'Browser'}>
-        <BrowserPane agent={props.agent} />
+        <BrowserPane agent={props.agent} conversationId={props.conversationId} />
       </Show>
       <Show when={props.tab === 'Files'}>
         <div class="panel-scroll">
@@ -406,7 +414,7 @@ export default function SidePanel(props: {
     </aside>
   );
 }
-function BrowserPane(props: { agent: Agent }) {
+function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [loginRequests, setLoginRequests] = createSignal<any[]>([]);
   const [privateInput, setPrivateInput] = createSignal('');
   onMount(() => {
@@ -428,7 +436,8 @@ function BrowserPane(props: { agent: Agent }) {
   const [text, setText] = createSignal('');
   let currentGeneration = 0;
   const tabs = () => snapshot()?.browserTabs.filter((t) => t.agentId === props.agent.id) || [];
-  const tab = () => tabs().find((t) => t.id === active()) || tabs()[0];
+  const tab = () =>
+    tabs().find((t) => t.id === active()) || tabs().find((t) => t.focused) || tabs()[0];
   const focusedTabId = createMemo(() => tab()?.id);
   createEffect(
     on(focusedTabId, (id) => {
@@ -549,7 +558,11 @@ function BrowserPane(props: { agent: Agent }) {
         <div class="browser-status">
           <span class="status-dot" />
           <span>
-            {tab()!.takeover ? tr('m4e25a5481aaf') : tr('m8d71a9fc340d', { v0: props.agent.name })}
+            {tab()!.recording
+              ? tr('r16RecordsSteps', { name: props.agent.name })
+              : tab()!.takeover
+                ? tr('m4e25a5481aaf')
+                : tr('m8d71a9fc340d', { v0: props.agent.name })}
           </span>
           <button
             onClick={() =>
@@ -674,7 +687,7 @@ function BrowserPane(props: { agent: Agent }) {
             disabled={!tab()?.takeover || busy()}
             onInput={(e) => setText(e.currentTarget.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') {
+              if (e.key === 'Enter' && text().length) {
                 void run('type', { text: text() });
                 setText('');
               }
@@ -683,7 +696,7 @@ function BrowserPane(props: { agent: Agent }) {
           <IconButton
             icon="send"
             label={tr('m922b4f8b15a5')}
-            disabled={!tab()?.takeover || busy()}
+            disabled={!tab()?.takeover || busy() || !text().length}
             onClick={() => {
               void run('type', { text: text() });
               setText('');
@@ -703,7 +716,12 @@ function BrowserPane(props: { agent: Agent }) {
           {tr('m8ca3e7e3ab6c')}
           {busy() ? tr('mdfe40efe921f') : tr('ma38871e1326b')}
         </span>
-        <TeachControls tabId={tab()?.id} agentId={props.agent.id} onRun={view} />
+        <TeachControls
+          tabId={tab()?.id}
+          agentId={props.agent.id}
+          conversationId={props.conversationId}
+          onRun={view}
+        />
       </div>
     </div>
   );

@@ -1,6 +1,8 @@
+import { Portal } from 'solid-js/web';
+import type { BrowserProcedure } from '../../shared/browser-teaching';
 import { t as tr } from '../i18n';
-import { createSignal, createEffect, onCleanup, For, Show } from 'solid-js';
-import { act, command, snapshot, notify } from '../api';
+import { createSignal, createMemo, createEffect, on, onCleanup, For, Show } from 'solid-js';
+import { act, command, snapshot, notify, refresh } from '../api';
 import { Field, Modal } from './UI';
 export function VoiceLoop(props: { agentId: string; conversationId: string; onClose: () => void }) {
   const [status, setStatus] = createSignal('Stopped'),
@@ -138,14 +140,74 @@ export function VoiceLoop(props: { agentId: string; conversationId: string; onCl
     </Modal>
   );
 }
-export function TeachControls(props: { tabId?: string; agentId: string; onRun: () => any }) {
+export function TeachControls(props: {
+  tabId?: string;
+  agentId: string;
+  conversationId?: string;
+  onRun: () => unknown;
+}) {
+  type Lesson = {
+    id: string;
+    name: string;
+    steps: BrowserProcedure['steps'];
+    parameters?: Record<string, number>;
+  };
   const [open, setOpen] = createSignal(false),
-    [recording, setRecording] = createSignal(false),
     [steps, setSteps] = createSignal('[]'),
     [name, setName] = createSignal(''),
     [editing, setEditing] = createSignal<string>(),
-    [lessons, setLessons] = createSignal<any[]>([]);
-  const load = async () => setLessons(await command('browser.lessons', { agentId: props.agentId }));
+    [parameters, setParameters] = createSignal('{}'),
+    [lessons, setLessons] = createSignal<Lesson[]>([]),
+    [error, setError] = createSignal(''),
+    [busy, setBusy] = createSignal(false),
+    [values, setValues] = createSignal<Record<string, string>>({});
+  const recording = () =>
+    snapshot()?.browserTabs.find((tab) => tab.id === props.tabId)?.recording || false;
+  let generation = 0;
+  const editorIdentity = createMemo(
+    () => props.agentId + ':' + props.tabId + ':' + props.conversationId,
+  );
+  createEffect(
+    on(editorIdentity, () => {
+      generation++;
+      setOpen(false);
+      setLessons([]);
+      setEditing(undefined);
+      setSteps('[]');
+      setName('');
+      setParameters('{}');
+      setValues({});
+      setError('');
+    }),
+  );
+  async function load() {
+    const gen = generation;
+    try {
+      const rows = await command('browser.lessons', { agentId: props.agentId });
+      if (gen === generation) setLessons(rows);
+    } catch (cause) {
+      if (gen === generation)
+        setError(cause instanceof Error ? cause.message : tr('r16AnswerFailed'));
+    }
+  }
+  onCleanup(() => {
+    generation++;
+  });
+  async function operate(action: (current: () => boolean) => Promise<void>) {
+    const gen = generation;
+    const current = () => gen === generation;
+    if (busy()) return;
+    setBusy(true);
+    setError('');
+    try {
+      await action(current);
+      await refresh();
+    } catch (cause) {
+      if (current()) setError(cause instanceof Error ? cause.message : tr('r16AnswerFailed'));
+    } finally {
+      if (current()) setBusy(false);
+    }
+  }
   return (
     <>
       <button
@@ -158,79 +220,157 @@ export function TeachControls(props: { tabId?: string; agentId: string; onRun: (
         {tr('m2ff0fbbee287')}
       </button>
       <Show when={open()}>
-        <Modal title={tr('m8e90b91a890d')} onClose={() => setOpen(false)}>
-          <p>{tr('mb97955ade2ac')}</p>
-          <button
-            disabled={!props.tabId}
-            onClick={async () => {
-              const r = await act('browser.teach', { id: props.tabId, recording: !recording() });
-              if (r) {
-                setRecording(r.recording);
-                setSteps(JSON.stringify(r.steps, null, 2));
-                setOpen(r.recording ? false : true);
+        <Portal>
+          <Modal title={tr('m8e90b91a890d')} onClose={() => setOpen(false)}>
+            <p>{tr('r16ReviewProcedure')}</p>
+            <button
+              disabled={!props.tabId || busy()}
+              onClick={() =>
+                void operate(async (current) => {
+                  const stopping = recording();
+                  const result = await command('browser.teach', {
+                    id: props.tabId,
+                    recording: !stopping,
+                    conversationId: props.conversationId,
+                  });
+                  if (!current()) return;
+                  if (stopping) {
+                    setSteps(JSON.stringify(result.steps, null, 2));
+                    const index = result.steps.findIndex(
+                      (step: { kind: string }) => step.kind === 'type',
+                    );
+                    setParameters(JSON.stringify(index >= 0 ? { input: index } : {}, null, 2));
+                  } else setOpen(false);
+                })
               }
-            }}
-          >
-            {recording() ? tr('m3d591e826d54') : tr('m30756af0134e')}
-          </button>
-          <form
-            class="form-stack"
-            onSubmit={async (e) => {
-              e.preventDefault();
-              try {
-                const result = await act('browser.lesson', {
-                  id: editing(),
-                  agentId: props.agentId,
-                  tabId: props.tabId,
-                  name: name(),
-                  steps: JSON.parse(steps()),
-                });
-                if (result) {
+            >
+              {recording() ? tr('m3d591e826d54') : tr('m30756af0134e')}
+            </button>
+            <form
+              class="form-stack"
+              onSubmit={(event) => {
+                event.preventDefault();
+                void operate(async (current) => {
+                  const result = await command('browser.lesson', {
+                    id: editing(),
+                    agentId: props.agentId,
+                    tabId: props.tabId,
+                    name: name(),
+                    steps: JSON.parse(steps()),
+                    parameters: JSON.parse(parameters()),
+                  });
+                  if (!current()) return;
+                  setEditing(result.id);
                   notify(tr('mc3054778335d'));
                   await load();
-                }
-              } catch {
-                notify(tr('maf9abffb72d3'));
-              }
-            }}
-          >
-            <Field label={tr('mb266c864bd8c')}>
-              <input required value={name()} onInput={(e) => setName(e.currentTarget.value)} />
-            </Field>
-            <Field label={tr('m6139110c1ed2')}>
-              <textarea value={steps()} onInput={(e) => setSteps(e.currentTarget.value)} />
-            </Field>
-            <button>{tr('m864464bebe7a')}</button>
-          </form>
-          <For each={lessons()}>
-            {(l) => (
-              <article>
-                <strong>{l.name}</strong>
-                <button
-                  onClick={() => {
-                    setEditing(l.id);
-                    setName(l.name);
-                    setSteps(JSON.stringify(l.steps, null, 2));
-                  }}
-                >
-                  {tr('m53c424052482')}
-                  {l.name}
-                </button>
-                <button
-                  onClick={async () => {
-                    if (await act('browser.replay', { id: l.id, tabId: props.tabId })) {
-                      notify(tr('m95c4abcc45d7'));
-                      await props.onRun();
+                });
+              }}
+            >
+              <Field label={tr('mb266c864bd8c')}>
+                <input
+                  required
+                  value={name()}
+                  onInput={(event) => setName(event.currentTarget.value)}
+                />
+              </Field>
+              <Field label={tr('m6139110c1ed2')}>
+                <textarea
+                  value={steps()}
+                  onInput={(event) => setSteps(event.currentTarget.value)}
+                />
+              </Field>
+              <Field label={tr('r16ProcedureParameters')}>
+                <textarea
+                  value={parameters()}
+                  onInput={(event) => setParameters(event.currentTarget.value)}
+                />
+              </Field>
+              <button disabled={busy()}>{tr('m864464bebe7a')}</button>
+            </form>
+            <For each={lessons()}>
+              {(lesson) => (
+                <article class="reviewed-browser-lesson">
+                  <strong>{lesson.name}</strong>
+                  <button
+                    disabled={busy()}
+                    onClick={() => {
+                      setEditing(lesson.id);
+                      setName(lesson.name);
+                      setSteps(JSON.stringify(lesson.steps, null, 2));
+                      setParameters(JSON.stringify(lesson.parameters || {}, null, 2));
+                    }}
+                  >
+                    {tr('m53c424052482')}
+                    {lesson.name}
+                  </button>
+                  <For each={Object.keys(lesson.parameters || {})}>
+                    {(key) => (
+                      <Field label={tr('r16ProcedureInput', { name: key })}>
+                        <input
+                          value={values()[lesson.id + ':' + key] || ''}
+                          maxlength={4000}
+                          onInput={(event) =>
+                            setValues({
+                              ...values(),
+                              [lesson.id + ':' + key]: event.currentTarget.value,
+                            })
+                          }
+                        />
+                      </Field>
+                    )}
+                  </For>
+                  <button
+                    disabled={busy() || !props.tabId}
+                    onClick={() =>
+                      void operate(async (current) => {
+                        await command('browser.replay', {
+                          id: lesson.id,
+                          tabId: props.tabId,
+                          values: Object.fromEntries(
+                            Object.keys(lesson.parameters || {}).map((key) => [
+                              key,
+                              values()[lesson.id + ':' + key] || '',
+                            ]),
+                          ),
+                        });
+                        if (!current()) return;
+                        notify(tr('m95c4abcc45d7'));
+                        await props.onRun();
+                      })
                     }
-                  }}
-                >
-                  {tr('m1a22aec7fdec')}
-                  {l.name}
-                </button>
-              </article>
-            )}
-          </For>
-        </Modal>
+                  >
+                    {tr('m1a22aec7fdec')}
+                    {lesson.name}
+                  </button>
+                  <button
+                    disabled={busy() || !props.tabId}
+                    onClick={() =>
+                      void operate(async (current) => {
+                        await command('browser.learnSkill', {
+                          id: props.tabId,
+                          lessonId: lesson.id,
+                          name:
+                            lesson.name
+                              .toLowerCase()
+                              .replace(/[^a-z0-9]+/g, '-')
+                              .replace(/^-|-$/g, '')
+                              .slice(0, 60) || 'learned-browser-procedure',
+                          description: lesson.name,
+                        });
+                        if (current()) notify(tr('r16SkillSaved'));
+                      })
+                    }
+                  >
+                    {tr('r16SaveBrowserSkill')}
+                  </button>
+                </article>
+              )}
+            </For>
+            <Show when={error()}>
+              <p role="alert">{error()}</p>
+            </Show>
+          </Modal>
+        </Portal>
       </Show>
     </>
   );

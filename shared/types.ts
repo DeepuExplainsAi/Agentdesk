@@ -242,6 +242,8 @@ export type VaultItem = {
   createdAt: number;
 };
 export type BrowserTab = {
+  focused?: boolean;
+  recording?: boolean;
   openerId?: string;
   ephemeral?: boolean;
   id: string;

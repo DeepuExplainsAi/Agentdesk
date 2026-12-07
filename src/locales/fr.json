@@ -930,7 +930,7 @@
   "mb97955ade2ac": "Record clicks/ordinary typing performed through this browser pane, then review selectors/text. Password/payment/secret fields are blocked. Replays may submit forms; review before running. Saved routine is disabled until enabled on Schedule.",
   "mb266c864bd8c": "Browser lesson name",
   "m6139110c1ed2": "Reviewed browser steps JSON",
-  "m864464bebe7a": "Save browser routine",
+  "m864464bebe7a": "Enregistrer la leçon vérifiée",
   "m5595dfb265e0": "Edit steps",
   "mc8dae6371b33": "Replay",
   "m8d5f02899560": "Open workflow",
@@ -2103,5 +2103,18 @@
   "r16PeerWorking": "En cours",
   "r16NoReplyYet": "Pas encore de réponse",
   "r16RepliesPaused": "Synthèse des réponses suspendue après restauration",
-  "r16ResumeReplies": "Reprendre les réponses"
+  "r16ResumeReplies": "Reprendre les réponses",
+  "r16ProcedureParameters": "Paramètres (nom vers indice de saisie, à partir de zéro)",
+  "r16SaveBrowserSkill": "Enregistrer comme compétence",
+  "r16ProcedureInput": "Entrée : {name}",
+  "r16RecordsSteps": "{name} enregistre vos étapes",
+  "r16BackToChat": "Retour au chat",
+  "r16BrowserPages": "{name} a ouvert {count} pages du navigateur",
+  "r16OpenPages": "Ouvrir les pages",
+  "r16HidePages": "Masquer",
+  "r16BrowserThumbnail": "Aperçu de la page actuelle",
+  "r16RefreshThumbnail": "Actualiser l’aperçu",
+  "r16SkillSaved": "Compétence enregistrée",
+  "r16ReviewProcedure": "Vérifiez les sélecteurs enregistrés et les saisies ordinaires. Aucun secret. Seules les étapes vérifiées de clic, saisie, touche et défilement peuvent devenir des compétences rejouables.",
+  "r16CollapseBrowser": "Réduire le navigateur"
 }

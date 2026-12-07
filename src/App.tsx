@@ -1058,6 +1058,7 @@ export default function App() {
                   agent={agent()!}
                   conversationId={conversationId() || undefined}
                   title={channel()?.name}
+                  browserOpen={panel() === 'Browser'}
                   settingsOpen={panel() === 'Agent settings' && editor()?.id === agent()?.id}
                   onEdit={() => {
                     if (panel() === 'Agent settings' && editor()?.id === agent()?.id) {
@@ -1102,6 +1103,7 @@ export default function App() {
                   }
                 >
                   <SidePanel
+                    conversationId={conversationId() || undefined}
                     agent={agent()!}
                     tab={panel()}
                     onTab={setPanel}

@@ -930,7 +930,7 @@
   "mb97955ade2ac": "Record clicks/ordinary typing performed through this browser pane, then review selectors/text. Password/payment/secret fields are blocked. Replays may submit forms; review before running. Saved routine is disabled until enabled on Schedule.",
   "mb266c864bd8c": "Browser lesson name",
   "m6139110c1ed2": "Reviewed browser steps JSON",
-  "m864464bebe7a": "Save browser routine",
+  "m864464bebe7a": "검토한 절차 저장",
   "m5595dfb265e0": "Edit steps",
   "mc8dae6371b33": "Replay",
   "m8d5f02899560": "Open workflow",
@@ -2103,5 +2103,18 @@
   "r16PeerWorking": "작업 중",
   "r16NoReplyYet": "아직 답변 없음",
   "r16RepliesPaused": "복원 후 답변 요약이 일시 중지됨",
-  "r16ResumeReplies": "답변 재개"
+  "r16ResumeReplies": "답변 재개",
+  "r16ProcedureParameters": "입력 매개변수 (이름과 입력 단계 번호, 0부터 시작)",
+  "r16SaveBrowserSkill": "스킬로 저장",
+  "r16ProcedureInput": "입력: {name}",
+  "r16RecordsSteps": "{name}이(가) 단계를 기록하고 있습니다",
+  "r16BackToChat": "채팅으로 돌아가기",
+  "r16BrowserPages": "{name}이(가) 브라우저 페이지 {count}개를 열었습니다",
+  "r16OpenPages": "페이지 열기",
+  "r16HidePages": "숨기기",
+  "r16BrowserThumbnail": "현재 페이지 미리보기",
+  "r16RefreshThumbnail": "미리보기 새로 고침",
+  "r16SkillSaved": "스킬 저장됨",
+  "r16ReviewProcedure": "기록된 선택자와 일반 입력을 검토하세요. 비밀 정보를 포함하지 마세요. 검토한 클릭, 입력, 키 누르기, 스크롤 단계만 재생 가능한 스킬로 저장할 수 있습니다.",
+  "r16CollapseBrowser": "브라우저 축소"
 }

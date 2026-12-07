@@ -1015,3 +1015,22 @@ body .workflow-stage .node-port {
 .crm-table .crm-row-actions {
   min-inline-size: var(--size-160px);
 }
+
+.side-panel.browser-panel > header {
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  height: var(--size-80px);
+  min-height: var(--size-80px);
+}
+.side-panel.browser-panel > header .panel-tabs {
+  flex-basis: var(--size-100pct);
+  justify-content: space-between;
+  min-width: var(--size-zero);
+  gap: var(--size-8px);
+}
+.side-panel.browser-panel > header .panel-tabs > button {
+  height: var(--size-32px);
+}
+.browser-back-to-chat {
+  white-space: nowrap;
+}

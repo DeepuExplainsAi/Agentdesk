@@ -930,7 +930,7 @@
   "mb97955ade2ac": "Record clicks/ordinary typing performed through this browser pane, then review selectors/text. Password/payment/secret fields are blocked. Replays may submit forms; review before running. Saved routine is disabled until enabled on Schedule.",
   "mb266c864bd8c": "Browser lesson name",
   "m6139110c1ed2": "Reviewed browser steps JSON",
-  "m864464bebe7a": "Save browser routine",
+  "m864464bebe7a": "確認済みの手順を保存",
   "m5595dfb265e0": "Edit steps",
   "mc8dae6371b33": "Replay",
   "m8d5f02899560": "Open workflow",
@@ -2103,5 +2103,18 @@
   "r16PeerWorking": "作業中",
   "r16NoReplyYet": "まだ返信がありません",
   "r16RepliesPaused": "復元後に返信の要約を一時停止しています",
-  "r16ResumeReplies": "返信を再開"
+  "r16ResumeReplies": "返信を再開",
+  "r16ProcedureParameters": "入力パラメーター（名前と入力手順の番号、ゼロから開始）",
+  "r16SaveBrowserSkill": "スキルとして保存",
+  "r16ProcedureInput": "入力: {name}",
+  "r16RecordsSteps": "{name} が操作を記録しています",
+  "r16BackToChat": "チャットに戻る",
+  "r16BrowserPages": "{name} がブラウザーページを {count} 件開きました",
+  "r16OpenPages": "ページを開く",
+  "r16HidePages": "非表示",
+  "r16BrowserThumbnail": "現在のページのサムネイル",
+  "r16RefreshThumbnail": "サムネイルを更新",
+  "r16SkillSaved": "スキルを保存しました",
+  "r16ReviewProcedure": "記録したセレクターと通常の入力を確認してください。秘密情報は含めないでください。確認済みのクリック、入力、キー操作、スクロールのみを再生可能なスキルにできます。",
+  "r16CollapseBrowser": "ブラウザーを縮小"
 }

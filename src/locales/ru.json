@@ -930,7 +930,7 @@
   "mb97955ade2ac": "Record clicks/ordinary typing performed through this browser pane, then review selectors/text. Password/payment/secret fields are blocked. Replays may submit forms; review before running. Saved routine is disabled until enabled on Schedule.",
   "mb266c864bd8c": "Browser lesson name",
   "m6139110c1ed2": "Reviewed browser steps JSON",
-  "m864464bebe7a": "Save browser routine",
+  "m864464bebe7a": "Сохранить проверенный урок",
   "m5595dfb265e0": "Edit steps",
   "mc8dae6371b33": "Replay",
   "m8d5f02899560": "Open workflow",
@@ -2103,5 +2103,18 @@
   "r16PeerWorking": "Работает",
   "r16NoReplyYet": "Ответа пока нет",
   "r16RepliesPaused": "Сводка ответов приостановлена после восстановления",
-  "r16ResumeReplies": "Продолжить ответы"
+  "r16ResumeReplies": "Продолжить ответы",
+  "r16ProcedureParameters": "Параметры (имя и индекс шага ввода, начиная с нуля)",
+  "r16SaveBrowserSkill": "Сохранить как навык",
+  "r16ProcedureInput": "Ввод: {name}",
+  "r16RecordsSteps": "{name} записывает ваши действия",
+  "r16BackToChat": "Вернуться в чат",
+  "r16BrowserPages": "{name} открыл страниц браузера: {count}",
+  "r16OpenPages": "Открыть страницы",
+  "r16HidePages": "Скрыть",
+  "r16BrowserThumbnail": "Миниатюра текущей страницы",
+  "r16RefreshThumbnail": "Обновить миниатюру",
+  "r16SkillSaved": "Навык сохранён",
+  "r16ReviewProcedure": "Проверьте записанные селекторы и обычный ввод. Не включайте секреты. Навыком могут стать только проверенные щелчки, ввод, нажатия клавиш и прокрутка.",
+  "r16CollapseBrowser": "Свернуть браузер"
 }

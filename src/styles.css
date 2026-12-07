@@ -5547,3 +5547,30 @@ details:not([open]) > :not(summary) {
   max-height: var(--delegation-progress-max);
   min-height: var(--size-zero);
 }
+
+.browser-activity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-8px);
+  padding-block: var(--size-8px);
+  padding-inline: var(--size-16px);
+  flex-shrink: 0;
+}
+.browser-thumbnail img {
+  width: var(--size-100pct);
+  max-height: var(--delegation-progress-max);
+  object-fit: contain;
+}
+.reviewed-browser-lesson {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+  align-items: center;
+  margin-block: var(--size-12px);
+}
+.reviewed-browser-lesson strong,
+.reviewed-browser-lesson .field {
+  flex-basis: var(--size-100pct);
+  overflow-wrap: anywhere;
+}

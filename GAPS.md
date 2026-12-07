@@ -5,20 +5,20 @@ records incomplete capabilities, not evidence that the whole round is complete.
 Existing controls retain their supported local behavior; disabled/native-only
 surfaces must not be described as implemented merely because they are visible.
 
-| where                             | element                                                                                                                                             | planned round                     |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| Conversation / delegation         | Resolved by R16 B checkpoint: persisted reply lifecycle, bounded chain, combined answer; see artifacts/round16/delegation (historical gap retained) | R16 B                             |
-| Agent browser / teaching          | Complete parameterized teach-to-skill chat handoff and compact current-page thumbnail                                                               | R16 C                             |
-| Agent settings                    | Per-agent chat colour and fully consolidated skill/count/model picker surfaces                                                                      | R16 E                             |
-| Workflows canvas                  | Remaining drawing/shape/colour and complete per-node toolbar/result states                                                                          | R16 F                             |
-| Usage                             | Full cache/skill attribution and authoritative budget denominator (unknown, not estimated from nothing)                                             | R16 G / pack 8                    |
-| Dashboard                         | Persisted agent/user chart, number and note widgets — Coming soon                                                                                   | R16 H / pack 8                    |
-| Provider details                  | Device-code login and managed downloads for registries with no reviewed release entries — Coming soon                                               | R16 J                             |
-| User settings / native overlays   | Separate always-on dock/island and unavailable native controls — Coming soon                                                                        | R16 K–M / pack 10                 |
-| Workspace import / remote desktop | Live remote transfer and general desktop streaming — Coming soon                                                                                    | R16 L / pack 5                    |
-| Global overlay                    | Persisted draggable status pill — Coming soon                                                                                                       | pack 1, before schedule extension |
-| Workspace switcher                | Multiple isolated local/remote workspaces — Coming soon                                                                                             | pack 2                            |
-| Billing / distribution promos     | Real billing and unconfigured mobile store distribution — Coming soon                                                                               | R16 K / N                         |
+| where                             | element                                                                                                                                                       | planned round                     |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| Conversation / delegation         | Resolved by R16 B checkpoint: persisted reply lifecycle, bounded chain, combined answer; see artifacts/round16/delegation (historical gap retained)           | R16 B                             |
+| Agent browser / teaching          | Resolved by R16 C local checkpoint: reviewed parameterized chat learning/replay and protected thumbnail; artifacts/round16/teaching (historical gap retained) | R16 C                             |
+| Agent settings                    | Per-agent chat colour and fully consolidated skill/count/model picker surfaces                                                                                | R16 E                             |
+| Workflows canvas                  | Remaining drawing/shape/colour and complete per-node toolbar/result states                                                                                    | R16 F                             |
+| Usage                             | Full cache/skill attribution and authoritative budget denominator (unknown, not estimated from nothing)                                                       | R16 G / pack 8                    |
+| Dashboard                         | Persisted agent/user chart, number and note widgets — Coming soon                                                                                             | R16 H / pack 8                    |
+| Provider details                  | Device-code login and managed downloads for registries with no reviewed release entries — Coming soon                                                         | R16 J                             |
+| User settings / native overlays   | Separate always-on dock/island and unavailable native controls — Coming soon                                                                                  | R16 K–M / pack 10                 |
+| Workspace import / remote desktop | Live remote transfer and general desktop streaming — Coming soon                                                                                              | R16 L / pack 5                    |
+| Global overlay                    | Persisted draggable status pill — Coming soon                                                                                                                 | pack 1, before schedule extension |
+| Workspace switcher                | Multiple isolated local/remote workspaces — Coming soon                                                                                                       | pack 2                            |
+| Billing / distribution promos     | Real billing and unconfigured mobile store distribution — Coming soon                                                                                         | R16 K / N                         |
 
 The new structured-question flow is being verified separately; no blanket A–N
 or packs-complete claim is made. Historical boundary records below are preserved.

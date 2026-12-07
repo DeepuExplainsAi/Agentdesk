@@ -1,0 +1,22 @@
+[WebServer] (node:276139) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:276126) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 11 tests using 1 worker
+
+  ✓   1 tests/e2e/browser-reload.spec.ts:7:1 › Reload page really navigates the hosted browser, not just recaptures its screenshot (9.1s)
+  ✓   2 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1440 (24.9s)
+  ✓   3 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1024 (18.6s)
+  ✓   4 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390 (13.1s)
+(node:276372) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   5 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1440 (10.6s)
+  ✓   6 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1024 (5.6s)
+  ✓   7 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 390 (5.2s)
+  ✓   8 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1440 (22.0s)
+  ✓   9 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1024 (13.0s)
+  ✓  10 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 390 (10.1s)
+  ✓  11 tests/e2e/questions.spec.ts:145:1 › view-only member sees the persisted question but cannot answer or activate keyboard choices (3.6s)
+
+  11 passed (2.3m)

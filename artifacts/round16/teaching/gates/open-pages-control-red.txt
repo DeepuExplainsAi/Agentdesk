@@ -1,0 +1,96 @@
+(node:184219) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+browser-lesson-saved · Close dialog: rendered-change
+browser-teach · Start recording: rendered-change
+browser-lesson-saved · Browser lesson name: rendered-change
+browser-teach · Reviewed browser steps JSON: rendered-change
+browser-lesson-saved · Input parameters (name to typing-step index, starting at zero): rendered-change
+browser-teach · Save browser routine: native-validation
+browser-lesson-saved · Edit steps Fixture lesson: rendered-change
+browser-lesson-saved · Replay Fixture lesson: notice
+browser-lesson-saved · Save as skill: notice
+browser-recording-status · AgentDesk home: rendered-change
+browser-parameterized-skill · Edit steps Reviewed idea: rendered-change
+browser-recording-status · Agents: already-selected
+browser-parameterized-skill · Input: idea: rendered-change
+browser-recording-status · Workflows: rendered-change
+browser-parameterized-skill · Replay Reviewed idea: notice
+browser-recording-status · Threads: rendered-change
+browser-recording-status · Usage: rendered-change
+browser-recording-status · Schedule: rendered-change
+browser-recording-status · Library: rendered-change
+browser-recording-status · Providers: rendered-change
+browser-recording-status · More pages: rendered-change
+browser-recording-status · Marketplace: rendered-change
+browser-recording-status · Help and shortcuts: rendered-change
+browser-recording-status · Settings: rendered-change
+browser-recording-status · Workspace settings: rendered-change
+browser-recording-status · Sidebar filters: rendered-change
+browser-recording-status · New chat: rendered-change
+browser-recording-status · Search chats: rendered-change
+browser-recording-status · All 5: rendered-change
+browser-recording-status · Unread 0: rendered-change
+browser-recording-status · Needs you5: rendered-change
+browser-recording-status · Edit sidebar tabs: rendered-change
+browser-recording-status · Open Nova: rendered-change
+browser-recording-status · Open Atlas: rendered-change
+browser-recording-status · Open Pixel: rendered-change
+browser-recording-status · Open Scout: rendered-change
+browser-recording-status · Open A very long teammate name that must never collide with adjac: rendered-change
+browser-recording-status · the-idea-room3: rendered-change
+browser-recording-status · Toggle sidebar: rendered-change
+browser-recording-status · NovaProjects & planning: rendered-change
+browser-recording-status · Workspace tools: rendered-change
+browser-recording-status · Choose model: rendered-change
+browser-recording-status · Pinned messages: rendered-change
+browser-recording-status · Search messages: rendered-change
+browser-recording-status · Open side panel: rendered-change
+browser-recording-status · Questions (1): rendered-change
+browser-recording-status · Main chat: rendered-change
+browser-recording-status · Audit thread with a long title that must wrap safely across narro: rendered-change
+browser-recording-status · New thread: rendered-change
+browser-recording-status · A. Plan my next taskTurn a goal into practical next steps.: rendered-change
+browser-recording-status · B. Research a topicCompare information and identify useful source: rendered-change
+browser-recording-status · C. Review my workBring a draft or an idea for feedback.: rendered-change
+browser-recording-status · Something else: rendered-change
+browser-recording-status · Skip: rendered-change
+browser-recording-status · Open pages: dead-click FAIL No rendered, state, command, browser, clipboard or native-validation effect
+browser-recording-status · Hide: rendered-change
+browser-recording-status · More message actions: rendered-change
+browser-recording-status · Copy message: clipboard,notice
+browser-recording-status · Reply to message: rendered-change
+browser-recording-status · Pin message: rendered-change
+browser-recording-status · Branch from here: rendered-change
+browser-recording-status · Message Nova: rendered-change
+browser-recording-status · Add to prompt: rendered-change
+browser-recording-status · Create prompt with voice (browser-based): notice
+browser-recording-status · Voice conversation: rendered-change
+browser-recording-status · Browser: rendered-change
+browser-recording-status · Files: rendered-change
+browser-recording-status · Threads: rendered-change
+browser-recording-status · Terminal: rendered-change
+browser-recording-status · Settings: rendered-change
+browser-recording-status · Expand browser: rendered-change
+browser-recording-status · Back to chat: rendered-change
+browser-recording-status · Close side panel: rendered-change
+browser-recording-status · A little room to explore: rendered-change
+browser-recording-status · Close A little room to explore: rendered-change
+browser-recording-status · New browser tab: rendered-change
+browser-recording-status · Browser address: rendered-change
+browser-recording-status · Go to address: rendered-change
+browser-recording-status · Return to agent: rendered-change
+browser-recording-status · Teach a task: rendered-change
+browser-activity-thumbnail · Browser: rendered-change
+browser-activity-thumbnail · Files: rendered-change
+browser-activity-thumbnail · Threads: rendered-change
+browser-activity-thumbnail · Terminal: rendered-change
+browser-activity-thumbnail · Settings: rendered-change
+browser-activity-thumbnail · Close side panel: rendered-change
+browser-activity-thumbnail · Open Browser: rendered-change
+browser-activity-thumbnail · Open Files: rendered-change
+browser-activity-thumbnail · Open Threads: rendered-change
+browser-activity-thumbnail · Open Terminal: rendered-change
+browser-activity-thumbnail · Open Agent settings: rendered-change
+browser-activity-thumbnail · Refresh page thumbnail: rendered-change
+browser-activity-thumbnail · Open pages: rendered-change
+93 distinct enabled controls; 1 failures

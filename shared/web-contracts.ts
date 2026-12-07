@@ -1,3 +1,4 @@
+import { lessonStep, lessonParameters, procedureValues } from './browser-teaching';
 import { z } from 'zod';
 const id = z.string().regex(/^[a-zA-Z0-9-]{1,120}$/);
 const name = z.string().trim().min(1).max(100);
@@ -117,26 +118,29 @@ export const webSchemas = {
     args: z.array(z.string().max(4000)).max(40).default([]),
   }),
   'terminal.kill': z.object({ id }),
-  'browser.teach': z.object({ id, recording: z.boolean() }),
+  'browser.teach': z.object({ id, recording: z.boolean(), conversationId: id.optional() }),
   'browser.lesson': z.object({
     id: id.optional(),
     agentId: id,
     tabId: id,
     name,
-    steps: z
-      .array(
-        z.object({
-          kind: z.enum(['click', 'type', 'press', 'back', 'forward', 'reload', 'scroll']),
-          selector: z.string().max(500).optional(),
-          text: z.string().max(4000).optional(),
-          key: z.string().max(60).optional(),
-          x: z.number().optional(),
-          y: z.number().optional(),
-        }),
-      )
-      .min(1)
-      .max(100),
+    steps: z.array(lessonStep).min(1).max(100),
+    parameters: lessonParameters.default({}),
   }),
   'browser.lessons': z.object({ agentId: id }),
-  'browser.replay': z.object({ id, tabId: id }),
+  'browser.replay': z.object({ id, tabId: id, values: procedureValues.default({}) }),
+  'browser.learnSkill': z
+    .object({
+      id,
+      lessonId: id,
+      name: z
+        .string()
+        .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+        .max(60),
+      description: z.string().trim().min(1).max(1024),
+    })
+    .strict(),
+  'browser.replaySkill': z
+    .object({ id, skillId: id, values: procedureValues.default({}), deliveryId: id.optional() })
+    .strict(),
 };

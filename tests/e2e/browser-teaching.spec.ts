@@ -1,0 +1,271 @@
+import { test, expect } from '@playwright/test';
+import { createServer } from 'node:http';
+import { mkdirSync } from 'node:fs';
+import { auditServer } from '../../scripts/audit/server';
+import { fixtureLogin } from '../../scripts/audit/auth';
+import { auditPage } from '../../scripts/audit/geometry';
+
+for (const width of [1440, 1024, 390])
+  test(`owner records, reviews, teaches in chat and replays with new input at ${width}`, async ({
+    browser,
+  }) => {
+    let lessonId = '',
+      tabId = '',
+      skillId = '',
+      challenge = false;
+    const calls: string[] = [];
+    const fixture = createServer(async (req, res) => {
+      if (req.method !== 'POST') {
+        res.setHeader('Content-Type', 'text/html');
+        res.end(
+          `<!doctype html><title>Local teaching page</title><style>body{font:20px sans-serif}input{position:absolute;left:20px;top:60px;width:400px;height:40px}button{position:absolute;left:20px;top:120px}p{position:absolute;left:20px;top:180px}</style>${challenge ? '<h1>Verify you are human</h1><button type="button" style="left:520px;top:20px" onclick="document.querySelector(\'h1\').remove();this.remove()">Solve local fixture</button>' : ''}<form onsubmit="event.preventDefault();document.querySelector('p').textContent='Actual result: '+document.querySelector('input').value"><input id="query" aria-label="Query"><button>Search</button><p></p></form>`,
+        );
+        return;
+      }
+      let raw = '';
+      for await (const chunk of req) raw += chunk;
+      const body = JSON.parse(raw),
+        last = body.messages.at(-1),
+        user = [...body.messages].reverse().find((row: any) => row.role === 'user')?.content || '';
+      const learn = user === 'Learn this as a skill';
+      const name = learn ? 'browser_learn_skill' : 'browser_replay_skill';
+      const args = learn
+        ? { tabId, lessonId, name: 'reviewed-search', description: 'A reviewed local search' }
+        : { tabId, skillId, values: { input: 'different keywords' } };
+      const delta =
+        last.role === 'tool'
+          ? {
+              content:
+                (JSON.parse(last.content)?.error
+                  ? 'Replay refused: '
+                  : learn
+                    ? 'Learned the reviewed search. Skill saved: '
+                    : 'Actual replay result: ') + last.content,
+            }
+          : {
+              tool_calls: [
+                {
+                  index: 0,
+                  id: 'fixture-' + name,
+                  type: 'function',
+                  function: { name, arguments: JSON.stringify(args) },
+                },
+              ],
+            };
+      if (last.role !== 'tool') calls.push(name);
+      res.setHeader('Content-Type', 'text/event-stream');
+      res.end('data: ' + JSON.stringify({ choices: [{ delta }] }) + '\n\ndata: [DONE]\n\n');
+    });
+    await new Promise<void>((resolve) => fixture.listen(0, '127.0.0.1', resolve));
+    const origin = 'http://127.0.0.1:' + (fixture.address() as { port: number }).port;
+    const host = await auditServer('teaching-ui', {
+      AGENTDESK_ALLOW_LOCAL_PROVIDERS: '1',
+      AGENTDESK_AUDIT_LOGIN_ORIGIN: origin,
+    });
+    const context = await browser.newContext({
+      viewport: { width, height: 900 },
+      extraHTTPHeaders: { Origin: host.base },
+    });
+    try {
+      const session = await fixtureLogin(context.request, host.base);
+      const api = async (command: string, input: unknown = {}) => {
+        const response = await context.request.post(host.base + '/api/command', {
+          headers: { 'X-CSRF-Token': session.csrf },
+          data: { command, input },
+        });
+        expect(response.ok(), await response.text()).toBe(true);
+        return (await response.json()).result;
+      };
+      const provider = await api('provider.save', {
+        name: 'Local teaching HTTP fixture',
+        baseUrl: origin + '/v1',
+        models: ['teacher'],
+      });
+      const agent = await api('agent.create', {
+        name: 'Teacher',
+        provider: provider.id,
+        model: 'teacher',
+      });
+      const page = await context.newPage();
+      const errors: string[] = [];
+      page.on('pageerror', (error) => errors.push(error.message));
+      await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+      await page.goto(host.base);
+      if (!(await page.locator('aside.sidebar').isVisible()))
+        await page.getByRole('button', { name: 'Toggle sidebar', exact: true }).click();
+      await page.getByRole('button', { name: 'Open Teacher', exact: true }).click();
+      const tab = await api('browser.open', { agentId: agent.id, url: origin });
+      tabId = tab.id;
+      await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+      const panel = page.locator('.side-panel');
+      await expect(
+        page
+          .locator('.browser-activity')
+          .getByRole('button', { name: 'Open pages', exact: true, includeHidden: true }),
+      ).toBeDisabled();
+      await panel.getByRole('button', { name: 'Expand browser', exact: true }).click();
+      await expect(panel.getByRole('button', { name: 'Back to chat', exact: true })).toHaveCount(1);
+      await panel.getByRole('button', { name: 'Collapse browser', exact: true }).click();
+      await expect(panel).not.toHaveClass(/browser-expanded/);
+      await panel.getByRole('button', { name: 'Take over', exact: true }).click();
+      await expect(panel.getByRole('button', { name: 'Type on page', exact: true })).toBeDisabled();
+      await panel.getByRole('button', { name: 'Teach a task', exact: true }).click();
+      let modal = page.getByRole('dialog');
+      await modal.getByRole('button', { name: 'Start recording', exact: true }).focus();
+      await page.keyboard.press('Enter');
+      await expect(modal).toHaveCount(0);
+      await expect(panel).toContainText('Teacher records your steps');
+      const screen = panel.getByAltText('Live Chromium page screenshot. Click to interact.');
+      await expect(screen).toBeVisible();
+      const bounds = (await screen.boundingBox())!;
+      await screen.click({
+        position: { x: (bounds.width * 60) / 1200, y: (bounds.height * 80) / 800 },
+      });
+      await panel
+        .getByRole('textbox', { name: 'Type on browser page', exact: true })
+        .fill('first keywords');
+      await panel.getByRole('button', { name: 'Type on page', exact: true }).click();
+      await panel.getByRole('button', { name: 'Press Enter on page', exact: true }).click();
+      await panel.getByRole('button', { name: 'Teach a task', exact: true }).click();
+      modal = page.getByRole('dialog');
+      await modal.getByRole('button', { name: 'Stop recording', exact: true }).click();
+      const steps = modal.getByRole('textbox', {
+        name: 'Reviewed browser steps JSON',
+        exact: true,
+      });
+      await expect(steps).toHaveValue(/first keywords/);
+      await modal
+        .getByRole('textbox', { name: 'Browser lesson name', exact: true })
+        .fill('Reviewed search');
+      const recorded = await steps.inputValue();
+      await steps.fill('{invalid');
+      await modal.getByRole('button', { name: 'Save reviewed lesson', exact: true }).click();
+      await expect(modal.getByRole('alert')).toBeVisible();
+      expect(await api('browser.lessons', { agentId: agent.id })).toHaveLength(0);
+      await steps.fill(recorded);
+      await modal.getByRole('button', { name: 'Save reviewed lesson', exact: true }).click();
+      await expect(modal.locator('.reviewed-browser-lesson')).toContainText('Reviewed search');
+      lessonId = (await api('browser.lessons', { agentId: agent.id }))[0].id;
+      await page.keyboard.press('Escape');
+      await panel.getByRole('button', { name: 'Return to agent', exact: true }).click();
+      await panel.getByRole('button', { name: 'Back to chat', exact: true }).click();
+      await expect(
+        page.getByRole('link', { name: /browser-recording-summary.json/ }),
+      ).toBeVisible();
+      const composer = page.getByRole('textbox', { name: 'Message Teacher', exact: true });
+      await composer.fill('Learn this as a skill');
+      await composer.press('Enter');
+      await expect(
+        page
+          .locator('.message-text')
+          .filter({ hasText: /Learned the reviewed search. Skill saved:/ }),
+      ).toBeVisible();
+      const saved = (await api('workspace.snapshot')).skills.find(
+        (row: any) => row.name === 'reviewed-search',
+      );
+      expect(saved.enabled).toBe(true);
+      skillId = saved.id;
+      await composer.fill('Replay with different keywords');
+      await composer.press('Enter');
+      await expect(
+        page.locator('.message-text').filter({ hasText: /Actual replay result:/ }),
+      ).toBeVisible();
+      expect(
+        (await api('browser.snapshot', { id: tabId })).some(
+          (row: any) => row.text === 'Actual result: different keywords',
+        ),
+      ).toBe(true);
+      await page.reload();
+      if (!(await page.locator('.conversation').isVisible())) {
+        if (!(await page.locator('aside.sidebar').isVisible()))
+          await page.getByRole('button', { name: 'Toggle sidebar', exact: true }).click();
+        await page.getByRole('button', { name: 'Open Teacher', exact: true }).click();
+      }
+      await page.getByRole('button', { name: 'Hide', exact: true }).click();
+      await expect(page.locator('.browser-activity')).not.toContainText('Teacher opened');
+      await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+      await panel.getByRole('button', { name: 'Teach a task', exact: true }).click();
+      modal = page.getByRole('dialog');
+      const lesson = modal.locator('.reviewed-browser-lesson');
+      await expect(lesson).toContainText('Reviewed search');
+      await lesson.getByRole('button', { name: 'Edit steps Reviewed search', exact: true }).click();
+      await expect(
+        modal.getByRole('textbox', { name: 'Reviewed browser steps JSON', exact: true }),
+      ).toHaveValue(recorded);
+      await lesson
+        .getByRole('textbox', { name: 'Input: input', exact: true })
+        .fill('manual new keywords');
+      await lesson.getByRole('button', { name: 'Replay Reviewed search', exact: true }).click();
+      await expect(
+        lesson.getByRole('button', { name: 'Replay Reviewed search', exact: true }),
+      ).toBeEnabled();
+      expect(
+        (await api('browser.snapshot', { id: tabId })).some(
+          (row: any) => row.text === 'Actual result: manual new keywords',
+        ),
+      ).toBe(true);
+      mkdirSync('artifacts/round16/teaching/journeys', { recursive: true });
+      const modalBounds = (await modal.boundingBox())!;
+      expect(modalBounds.x, 'Teach dialog must remain inside the viewport').toBeGreaterThanOrEqual(
+        0,
+      );
+      expect(modalBounds.x + modalBounds.width).toBeLessThanOrEqual(width);
+      expect(
+        await modal.evaluate((el) => {
+          const r = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(r.left + 4, r.top + r.height / 2));
+        }),
+        'The app rail must not cover the teach dialog',
+      ).toBe(true);
+      expect((await auditPage(page)).findings).toEqual([]);
+      await page.screenshot({ path: `artifacts/round16/teaching/journeys/reviewed-${width}.png` });
+      await page.keyboard.press('Escape');
+      challenge = true;
+      await panel.getByRole('button', { name: 'Back to chat', exact: true }).click();
+      await composer.fill('Replay while a human check is present');
+      await composer.press('Enter');
+      await expect(
+        page.locator('.message-text').filter({ hasText: /Replay refused:.*Human check/ }),
+      ).toBeVisible();
+      await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+      await panel.getByRole('button', { name: 'Take over', exact: true }).click();
+      await page.screenshot({
+        path: `artifacts/round16/teaching/journeys/human-check-${width}.png`,
+      });
+      const checkBounds = (await screen.boundingBox())!;
+      await screen.click({
+        position: { x: (checkBounds.width * 580) / 1200, y: (checkBounds.height * 30) / 800 },
+      });
+      await expect(
+        panel.getByRole('button', { name: 'Press Enter on page', exact: true }),
+      ).toBeEnabled();
+      challenge = false;
+      await panel.getByRole('button', { name: 'Return to agent', exact: true }).click();
+      expect((await api('browser.snapshot', { id: tabId })).at(-1).text).toBe('cleared');
+      await panel.getByRole('button', { name: 'Back to chat', exact: true }).click();
+      await composer.fill('Replay after the local check is solved');
+      await composer.press('Enter');
+      await expect(
+        page.locator('.message-text').filter({ hasText: /Actual replay result:/ }),
+      ).toHaveCount(2);
+      await page.getByRole('button', { name: 'Open side panel', exact: true }).click();
+      await expect(
+        page.getByRole('button', { name: 'Refresh page thumbnail', exact: true }),
+      ).toBeVisible();
+      await page.getByRole('button', { name: 'Refresh page thumbnail', exact: true }).click();
+      await expect(page.getByAltText('Current browser page thumbnail')).toBeVisible();
+      await page.screenshot({ path: `artifacts/round16/teaching/journeys/thumbnail-${width}.png` });
+      expect(calls).toEqual([
+        'browser_learn_skill',
+        'browser_replay_skill',
+        'browser_replay_skill',
+        'browser_replay_skill',
+      ]);
+      expect(errors).toEqual([]);
+    } finally {
+      await context.close();
+      host.close();
+      fixture.closeAllConnections();
+      await new Promise<void>((resolve) => fixture.close(() => resolve()));
+    }
+  });

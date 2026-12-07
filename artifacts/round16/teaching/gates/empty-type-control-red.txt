@@ -1,0 +1,109 @@
+(node:241345) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+browser-expanded · Browser: already-selected
+browser-teach · Close dialog: rendered-change
+browser-expanded · Collapse browser: rendered-change
+browser-teach · Start recording: rendered-change
+browser-expanded · Back to chat: rendered-change
+browser-expanded · Close side panel: rendered-change
+browser-teach · Browser lesson name: rendered-change
+browser-expanded · New browser tab: rendered-change
+browser-expanded · Browser address: rendered-change
+browser-teach · Reviewed browser steps JSON: rendered-change
+browser-expanded · Go to address: native-validation
+browser-expanded · Open playground: rendered-change
+browser-teach · Input parameters (name to typing-step index, starting at zero): rendered-change
+browser-teach · Save reviewed lesson: native-validation
+browser-parameterized-skill · Edit steps Reviewed idea: rendered-change
+browser-lesson-saved · Edit steps Fixture lesson: rendered-change
+browser-parameterized-skill · Input: idea: rendered-change
+browser-lesson-saved · Replay Fixture lesson: notice
+browser-parameterized-skill · Replay Reviewed idea: notice
+browser-lesson-saved · Save as skill: notice
+browser-recording-status · AgentDesk home: rendered-change
+browser-activity-thumbnail · Agents: rendered-change
+browser-recording-status · Workflows: rendered-change
+browser-activity-thumbnail · Threads: rendered-change
+browser-recording-status · Usage: rendered-change
+browser-activity-thumbnail · Schedule: rendered-change
+browser-recording-status · Library: rendered-change
+browser-activity-thumbnail · Providers: rendered-change
+browser-activity-thumbnail · Marketplace: rendered-change
+browser-recording-status · More pages: rendered-change
+browser-recording-status · Settings: rendered-change
+browser-activity-thumbnail · Help and shortcuts: rendered-change
+browser-recording-status · Workspace settings: rendered-change
+browser-activity-thumbnail · Sidebar filters: rendered-change
+browser-activity-thumbnail · Search chats: rendered-change
+browser-recording-status · New chat: rendered-change
+browser-recording-status · Unread 0: rendered-change
+browser-activity-thumbnail · All 5: rendered-change
+browser-activity-thumbnail · Edit sidebar tabs: rendered-change
+browser-recording-status · Needs you5: rendered-change
+browser-recording-status · Open Atlas: rendered-change
+browser-activity-thumbnail · Open Nova: rendered-change
+browser-recording-status · Open Pixel: rendered-change
+browser-activity-thumbnail · Open Scout: rendered-change
+browser-activity-thumbnail · the-idea-room3: rendered-change
+browser-recording-status · Open A very long teammate name that must never collide with adjac: rendered-change
+browser-recording-status · NovaProjects & planning: rendered-change
+browser-activity-thumbnail · Toggle sidebar: rendered-change
+browser-activity-thumbnail · Choose model: rendered-change
+browser-recording-status · Workspace tools: rendered-change
+browser-recording-status · Search messages: rendered-change
+browser-activity-thumbnail · Pinned messages: rendered-change
+browser-recording-status · Open side panel: rendered-change
+browser-activity-thumbnail · Questions (1): rendered-change
+browser-recording-status · Main chat: rendered-change
+browser-activity-thumbnail · Audit thread with a long title that must wrap safely across narro: rendered-change
+browser-activity-thumbnail · A. Plan my next taskTurn a goal into practical next steps.: rendered-change
+browser-recording-status · New thread: rendered-change
+browser-recording-status · C. Review my workBring a draft or an idea for feedback.: rendered-change
+browser-activity-thumbnail · B. Research a topicCompare information and identify useful source: rendered-change
+browser-recording-status · Something else: rendered-change
+browser-activity-thumbnail · Skip: rendered-change
+browser-recording-status · Hide: rendered-change
+browser-activity-thumbnail · Open pages: rendered-change
+browser-recording-status · More message actions: rendered-change
+browser-activity-thumbnail · Copy message: clipboard,notice
+browser-recording-status · Reply to message: rendered-change
+browser-activity-thumbnail · Pin message: rendered-change
+browser-recording-status · Branch from here: rendered-change
+browser-activity-thumbnail · Message Nova: rendered-change
+browser-activity-thumbnail · Create prompt with voice (browser-based): notice
+browser-recording-status · Add to prompt: rendered-change
+browser-activity-thumbnail · Voice conversation: rendered-change
+browser-recording-status · Browser: rendered-change
+browser-recording-status · Files: rendered-change
+browser-activity-thumbnail · Browser: rendered-change
+browser-recording-status · Threads: rendered-change
+browser-activity-thumbnail · Files: rendered-change
+browser-recording-status · Terminal: rendered-change
+browser-activity-thumbnail · Threads: rendered-change
+browser-activity-thumbnail · Terminal: rendered-change
+browser-recording-status · Settings: rendered-change
+browser-recording-status · Expand browser: rendered-change
+browser-activity-thumbnail · Settings: rendered-change
+browser-recording-status · Back to chat: rendered-change
+browser-activity-thumbnail · Close side panel: rendered-change
+browser-recording-status · Close side panel: rendered-change
+browser-activity-thumbnail · Open Browser: rendered-change
+browser-recording-status · A little room to explore: already-selected
+browser-activity-thumbnail · Open Files: rendered-change
+browser-recording-status · Close A little room to explore: rendered-change
+browser-activity-thumbnail · Open Threads: rendered-change
+browser-recording-status · New browser tab: rendered-change
+browser-activity-thumbnail · Open Terminal: rendered-change
+browser-recording-status · Go back: rendered-change
+browser-activity-thumbnail · Open Agent settings: rendered-change
+browser-recording-status · Reload page: rendered-change
+browser-activity-thumbnail · Refresh page thumbnail: rendered-change
+browser-activity-thumbnail · Open pages: rendered-change
+browser-recording-status · Browser address: rendered-change
+browser-recording-status · Go to address: rendered-change
+browser-recording-status · Return to agent: rendered-change
+browser-recording-status · Type on browser page: rendered-change
+browser-recording-status · Type on page: rendered-change FAIL HTTP 422 /api/command; console: Failed to load resource: the server responded with a status of 422 (Unprocessable Entity)
+browser-recording-status · Press Enter on page: rendered-change
+browser-recording-status · Teach a task: rendered-change
+106 distinct enabled controls; 1 failures

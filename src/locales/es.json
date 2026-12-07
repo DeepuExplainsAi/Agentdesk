@@ -930,7 +930,7 @@
   "mb97955ade2ac": "Graba clics/escritura normal en este panel y revisa selectores/texto. Se bloquean contraseñas/pagos/secretos. La reproducción puede enviar formularios; revísala antes de ejecutar. La rutina guardada queda desactivada hasta activarla en Calendario.",
   "mb266c864bd8c": "Nombre de lección del navegador",
   "m6139110c1ed2": "Pasos revisados del navegador en JSON",
-  "m864464bebe7a": "Guardar rutina del navegador",
+  "m864464bebe7a": "Guardar lección revisada",
   "m5595dfb265e0": "Editar pasos",
   "mc8dae6371b33": "Reproducir",
   "m8d5f02899560": "Abrir flujo",
@@ -2103,5 +2103,18 @@
   "r16PeerWorking": "Trabajando",
   "r16NoReplyYet": "Sin respuesta aún",
   "r16RepliesPaused": "Síntesis de respuestas pausada tras restaurar",
-  "r16ResumeReplies": "Reanudar respuestas"
+  "r16ResumeReplies": "Reanudar respuestas",
+  "r16ProcedureParameters": "Parámetros de entrada (nombre a índice de escritura, desde cero)",
+  "r16SaveBrowserSkill": "Guardar como habilidad",
+  "r16ProcedureInput": "Entrada: {name}",
+  "r16RecordsSteps": "{name} está grabando tus pasos",
+  "r16BackToChat": "Volver al chat",
+  "r16BrowserPages": "{name} abrió {count} páginas del navegador",
+  "r16OpenPages": "Abrir páginas",
+  "r16HidePages": "Ocultar",
+  "r16BrowserThumbnail": "Miniatura de la página actual",
+  "r16RefreshThumbnail": "Actualizar miniatura",
+  "r16SkillSaved": "Habilidad guardada",
+  "r16ReviewProcedure": "Revisa los selectores grabados y las entradas normales. No incluyas secretos. Solo los pasos revisados de clic, escritura, tecla y desplazamiento pueden convertirse en habilidades del agente.",
+  "r16CollapseBrowser": "Contraer navegador"
 }

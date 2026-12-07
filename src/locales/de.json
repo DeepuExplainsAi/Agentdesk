@@ -930,7 +930,7 @@
   "mb97955ade2ac": "Zeichne Klicks/normale Eingaben in diesem Browserbereich auf und prüfe Selektoren/Text. Passwort-/Zahlungs-/Geheimfelder sind gesperrt. Wiedergaben können Formulare absenden; vorher prüfen. Die gespeicherte Routine bleibt bis zur Aktivierung im Zeitplan deaktiviert.",
   "mb266c864bd8c": "Name der Browserlektion",
   "m6139110c1ed2": "Geprüfte Browserschritte als JSON",
-  "m864464bebe7a": "Browserroutine speichern",
+  "m864464bebe7a": "Geprüfte Lektion speichern",
   "m5595dfb265e0": "Schritte bearbeiten",
   "mc8dae6371b33": "Wiedergeben",
   "m8d5f02899560": "Arbeitsablauf öffnen",
@@ -2103,5 +2103,18 @@
   "r16PeerWorking": "In Arbeit",
   "r16NoReplyYet": "Noch keine Antwort",
   "r16RepliesPaused": "Antwortzusammenfassung nach Wiederherstellung pausiert",
-  "r16ResumeReplies": "Antworten fortsetzen"
+  "r16ResumeReplies": "Antworten fortsetzen",
+  "r16ProcedureParameters": "Eingabeparameter (Name zu Schreibschrittindex, ab null)",
+  "r16SaveBrowserSkill": "Als Fähigkeit speichern",
+  "r16ProcedureInput": "Eingabe: {name}",
+  "r16RecordsSteps": "{name} zeichnet deine Schritte auf",
+  "r16BackToChat": "Zurück zum Chat",
+  "r16BrowserPages": "{name} hat {count} Browserseiten geöffnet",
+  "r16OpenPages": "Seiten öffnen",
+  "r16HidePages": "Ausblenden",
+  "r16BrowserThumbnail": "Vorschau der aktuellen Browserseite",
+  "r16RefreshThumbnail": "Seitenvorschau aktualisieren",
+  "r16SkillSaved": "Fähigkeit gespeichert",
+  "r16ReviewProcedure": "Prüfe aufgezeichnete Selektoren und gewöhnliche Eingaben. Keine Geheimnisse einfügen. Nur geprüfte Klick-, Schreib-, Tasten- und Scrollschritte können vom Agenten wiederholt werden.",
+  "r16CollapseBrowser": "Browser verkleinern"
 }

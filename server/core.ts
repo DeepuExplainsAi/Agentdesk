@@ -412,6 +412,7 @@ export class Core {
   }
   snapshot(): Snapshot {
     const s = this.store;
+    const browserFocus = new Set(s.all<{ tabId: string }>('browserFocus').map((row) => row.tabId));
     return {
       questions: s.all('questions'),
       folders: s.all('folders'),
@@ -433,7 +434,9 @@ export class Core {
       workflows: s.all('workflows'),
       runs: s.all('runs'),
       vault: s.all('vaultMetadata'),
-      browserTabs: s.all('browserTabs'),
+      browserTabs: s
+        .all<import('../shared/types').BrowserTab>('browserTabs')
+        .map((tab) => (browserFocus.has(tab.id) ? { ...tab, focused: true } : tab)),
       settings: { ...defaultSettings, ...s.get<any>('settings', 'preferences') },
       installations: s.all('installations'),
       demoSeeded: !!s.get('settings', 'demoSeeded'),

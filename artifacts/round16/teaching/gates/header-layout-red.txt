@@ -1,0 +1,16 @@
+1440x900 browser-lesson-saved: 0
+1440x900 browser-teach: 0
+1440x900 browser-parameterized-skill: 0
+1440x900 browser-recording-status: 1
+1440x900 browser-activity-thumbnail: 0
+1024x768 browser-lesson-saved: 0
+1024x768 browser-teach: 0
+1024x768 browser-recording-status: 1
+1024x768 browser-parameterized-skill: 0
+1024x768 browser-activity-thumbnail: 0
+390x844 browser-lesson-saved: 0
+390x844 browser-teach: 0
+390x844 browser-parameterized-skill: 0
+390x844 browser-recording-status: 0
+390x844 browser-activity-thumbnail: 0
+15 states/viewports; 2 findings. See artifacts/round16/teaching/layout/results.json

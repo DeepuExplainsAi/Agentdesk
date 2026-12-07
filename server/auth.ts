@@ -589,7 +589,7 @@ export class Auth {
         (command === 'table.csv' && input.csv === undefined) ||
         command === 'browser.lessons';
       const manage =
-        /^(?:agent\.(?:update|delete|duplicate)|memory\.|routine\.|skill\.|channel\.(?:save|archive)|browser\.(?:profile|session)|table\.(?:save|delete))/.test(
+        /^(?:agent\.(?:update|delete|duplicate)|memory\.|routine\.|skill\.|channel\.(?:save|archive)|browser\.(?:profile|session|learnSkill|lesson$)|table\.(?:save|delete))/.test(
           command,
         );
       for (const id of ids) {
@@ -707,6 +707,7 @@ export class Auth {
       'browser.focus',
       'browser.agentAction',
       'browser.agentClose',
+      'browser.replaySkill',
       'browser.navigate',
       'browser.close',
       'browser.action',

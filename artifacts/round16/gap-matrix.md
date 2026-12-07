@@ -93,3 +93,21 @@ Build in A→N order. Record each newly effective capability in
 real persisted/error browser journeys at three widths, registered controls and
 layouts, full local gates, delegated review on every changed path. Exact-head
 hosted checks and latest CodeRabbit dispositions remain separate requirements.
+
+## C implementation checkpoint
+
+The original analysis matrix above is retained. The teaching checkpoint now
+connects the actual browser recorder to conversation-scoped safe attachments,
+reviewed parameterized lessons, real skill revisions, the provider tool loop and
+new-input replay. Current-page thumbnails reuse protected capture. Agent replay
+checks active turns, permissions, unique selectors, takeover, protected fields and
+human checks. Automatic replay, including an owner-started lesson, cannot solve a
+human check. Parameterized lessons require explicit values and do not create an
+unusable automatic routine; older linked routines are disabled when parameters
+are added, without removing history.
+
+Verified local receipts: `artifacts/round16/teaching/README.md` and `REVIEW.md`.
+296 units / 56 files, 37 offline contracts, format/web/desktop builds, 13 rendered
+browser tests (no retries), 21 targeted layouts / zero findings and 106 distinct
+enabled controls / zero failures. Tests are compatible local HTTP/page fixtures,
+not real account or autonomous live-model acceptance. D–N / packs remain open.

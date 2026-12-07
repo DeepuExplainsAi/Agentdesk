@@ -259,3 +259,21 @@ Agent schedule requests persist the real cron/IANA timezone routine and one run-
 delivery under deterministic request IDs. Existing management grants apply; a
 scheduled turn cannot create more schedules. Cron labels omit the unrelated clock
 field rather than suggesting an extra midnight execution. No live provider claim.
+
+### R16 C reviewed browser teaching
+
+A recording summary attachment is a bounded action-kind manifest, not a private
+profile or a silent copy of typed input. Its conversation is retained from the
+recording start. The owner explicitly reviews selectors and a zero-based map of
+input names to typing steps before an agent can learn the lesson. Parameterized
+example text is blanked in the saved real skill; replay requires exactly those
+input names. Saving a lesson with parameters does not create a routine that has
+no values to run with; an older linked routine is disabled, not removed.
+
+Agent skill replay is exclusive per tab, rechecks current grants/content and
+handoff/challenge boundaries, and returns real query-free page metadata. Errors
+never become simulated success. Human checks are solved only by the owner and
+require a deliberate fresh replay. Ordinary recordings/reviewed lessons persist
+locally; backup carries reviewed lessons/skills but excludes raw recordings,
+private profiles and credentials. The compatible local provider and local pages
+are test fixtures, not evidence of live autonomous provider or account quality.

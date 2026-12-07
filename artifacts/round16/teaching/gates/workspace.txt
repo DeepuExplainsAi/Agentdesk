@@ -1,0 +1,9 @@
+[WebServer] (node:289392) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/e2e/workspace.spec.ts:28:1 › empty workspace, agent creation, streamed replies and persistence (17.0s)
+  ✓  2 tests/e2e/workspace.spec.ts:361:1 › round three mock walkthrough: queue, model, reusable context and routine execution (48.7s)
+
+  2 passed (1.2m)

@@ -1,3 +1,4 @@
+import BrowserActivity from './BrowserActivity';
 import Delegations from './Delegations';
 import Questions, { canAnswerQuestions } from './Questions';
 import { hiddenQuietMessage } from '../../shared/quiet-run';
@@ -28,6 +29,7 @@ export default function Conversation(props: {
   title?: string;
   onEdit: () => void;
   settingsOpen?: boolean;
+  browserOpen?: boolean;
   onPanel: (name: string) => void;
   onAgent: (id: string) => void;
 }) {
@@ -537,6 +539,12 @@ export default function Conversation(props: {
           questions={questionsOpen() ? questions() : pendingQuestions()}
         />
       </Show>
+      <BrowserActivity
+        open={props.browserOpen}
+        agentId={props.agent.id}
+        agentName={props.agent.name}
+        onOpen={() => props.onPanel('Browser')}
+      />
       <Delegations agentId={props.agent.id} conversationId={cid()} onAgent={props.onAgent} />
       <Show when={searching()}>
         <label class="message-search">

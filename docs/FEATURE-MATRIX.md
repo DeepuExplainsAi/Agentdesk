@@ -1,3 +1,18 @@
+# R16 C — reviewed browser teaching (local checkpoint, round still in progress)
+
+| Area                  | Implementation                                                                                                                                                                     | Evidence / boundary                                                                                                                            |
+| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Browser activity      | Real tab count, Open pages / Hide, Back to chat, recording banner, owner handoff, focused-tab thumbnail                                                                            | Actual screenshot/input at three widths; active-pane Open pages disabled, separate collapse label                                              |
+| Teaching and learning | Serialized real actions, durable conversation-scoped safe summary attachment, owner-reviewed selectors/input parameters, real revisioned skill files and agent tools               | Chat learn/replay through a compatible local HTTP fixture, no live autonomous model-quality claim                                              |
+| Replay security       | Exact inputs, tab exclusivity, active delivery/grant/content checks, protected targets and human-check refusal                                                                     | Actual Chromium navigation-time stop/revoke, ambiguous target, permission and sensitive-field tests; owner solves local fixture and hands back |
+| Persistence           | Reviewed lessons/skills survive restart and validated backup; raw recordings/profiles excluded from backup                                                                         | Restart/restore tests with real page output; no automatic execution on restore                                                                 |
+| Verification          | 296 units / 56 files, 37 offline contracts, web/desktop builds, 13 rendered browser tests, 21 targeted geometry combinations / zero findings, 106 enabled controls / zero failures | `artifacts/round16/teaching/`; seven registered states, three widths, zero browser retries                                                     |
+
+No live provider/account/site, native GUI, installed-extension, native-speaker or
+Arabic visual acceptance. **D–N and the later packs are still in progress.**
+Older checkpoint scope statements below are historical, not a replacement for this
+current ledger. Same draft PR; not whole-request merge-ready.
+
 # R16 B — correlated delegation (checkpoint, round still in progress)
 
 | Area                   | Implementation                                                                                                                                  | Evidence / boundary                                                                                     |

@@ -142,6 +142,7 @@ export function restoreWorkspace(core: Core, raw: unknown) {
     for (const key of Object.keys(depthBackupSchemas)) bundle.data[key] ??= [];
   // Additive v3 migration: older authenticated backups predate structured questions.
   bundle.data.questions ??= [];
+  bundle.data.browserLessons ??= [];
   const expected = new Set<string>([...collections, 'messages', 'deliveries', 'settings']);
   if (
     Object.keys(bundle.data).some((k) => !expected.has(k)) ||

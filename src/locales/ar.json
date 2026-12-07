@@ -930,7 +930,7 @@
   "mb97955ade2ac": "Record clicks/ordinary typing performed through this browser pane, then review selectors/text. Password/payment/secret fields are blocked. Replays may submit forms; review before running. Saved routine is disabled until enabled on Schedule.",
   "mb266c864bd8c": "Browser lesson name",
   "m6139110c1ed2": "Reviewed browser steps JSON",
-  "m864464bebe7a": "Save browser routine",
+  "m864464bebe7a": "حفظ الدرس الذي تمت مراجعته",
   "m5595dfb265e0": "Edit steps",
   "mc8dae6371b33": "Replay",
   "m8d5f02899560": "Open workflow",
@@ -2103,5 +2103,18 @@
   "r16PeerWorking": "قيد العمل",
   "r16NoReplyYet": "لا يوجد رد بعد",
   "r16RepliesPaused": "تم إيقاف تلخيص الردود بعد الاستعادة",
-  "r16ResumeReplies": "استئناف الردود"
+  "r16ResumeReplies": "استئناف الردود",
+  "r16ProcedureParameters": "معلمات الإدخال (الاسم إلى رقم خطوة الكتابة، بدءًا من الصفر)",
+  "r16SaveBrowserSkill": "حفظ كمهارة",
+  "r16ProcedureInput": "الإدخال: {name}",
+  "r16RecordsSteps": "يسجل {name} خطواتك",
+  "r16BackToChat": "العودة إلى المحادثة",
+  "r16BrowserPages": "فتح {name} عدد {count} من صفحات المتصفح",
+  "r16OpenPages": "فتح الصفحات",
+  "r16HidePages": "إخفاء",
+  "r16BrowserThumbnail": "صورة مصغرة للصفحة الحالية",
+  "r16RefreshThumbnail": "تحديث الصورة المصغرة",
+  "r16SkillSaved": "تم حفظ المهارة",
+  "r16ReviewProcedure": "راجع المحددات المسجلة والنصوص العادية. لا تدرج أسرارًا. يمكن فقط تحويل خطوات النقر والكتابة والضغط والتمرير التي تمت مراجعتها إلى مهارات قابلة لإعادة التنفيذ.",
+  "r16CollapseBrowser": "تصغير المتصفح"
 }

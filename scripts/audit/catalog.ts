@@ -1351,3 +1351,60 @@ for (const ready of [false, true])
     'populated',
     true,
   );
+
+add(
+  'browser-parameterized-skill',
+  async (c) => {
+    const tab = await c.api('browser.open', { agentId: c.state.agents[0].id });
+    await c.api('browser.lesson', {
+      agentId: c.state.agents[0].id,
+      tabId: tab.id,
+      name: 'Reviewed idea',
+      steps: [
+        { kind: 'type', selector: '#idea', text: 'ordinary example' },
+        { kind: 'press', key: 'Enter' },
+      ],
+      parameters: { idea: 0 },
+    });
+    await panel(c, 'Browser');
+    await button(c.page, 'Teach a task');
+  },
+  'populated',
+  true,
+);
+add(
+  'browser-recording-status',
+  async (c) => {
+    const tab = await c.api('browser.open', { agentId: c.state.agents[0].id });
+    await c.api('browser.takeover', { id: tab.id, takeover: true });
+    await c.api('browser.teach', { id: tab.id, recording: true });
+    await panel(c, 'Browser');
+    await c.page.getByAltText('Live Chromium page screenshot. Click to interact.').waitFor();
+    await c.page.locator('.browser-owner-input button:not(:disabled)').first().waitFor();
+  },
+  'populated',
+  true,
+);
+add(
+  'browser-activity-thumbnail',
+  async (c) => {
+    await c.api('browser.open', { agentId: c.state.agents[0].id });
+    await c.api('browser.open', { agentId: c.state.agents[0].id });
+    await chat(c);
+    await button(c.page, 'Open side panel');
+    await button(c.page, 'Refresh page thumbnail');
+    await c.page.getByAltText('Current browser page thumbnail').waitFor();
+  },
+  'populated',
+  true,
+);
+
+add(
+  'browser-stop-recording',
+  async (c) => {
+    await states.find((state) => state.id === 'browser-recording-status')!.open(c);
+    await button(c.page, 'Teach a task');
+  },
+  'populated',
+  true,
+);
