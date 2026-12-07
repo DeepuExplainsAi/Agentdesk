@@ -98,6 +98,10 @@ const deliverySchema = z.object({
     })
     .optional(),
 });
+const validFileFolder = (id: string, attachments: Map<string, number>) => {
+  const match = /^(.*)-([0-4])$/.exec(id);
+  return !!match && Number(match[2]) < (attachments.get(match[1]) || 0);
+};
 export function workspaceBackup(core: Core) {
   const s = core.snapshot();
   const data: any = {};
@@ -117,6 +121,13 @@ export function workspaceBackup(core: Core) {
     enabled: false,
   }));
   data.routineOptions = data.routineOptions.map(({ secretHash, ...row }: any) => row);
+  const attachmentCounts = new Map(
+    s.messages.map((message) => [message.id, message.attachments?.length || 0]),
+  );
+  // Metadata for already-purged attachments is not part of a portable backup.
+  data.fileFolders = data.fileFolders.filter((row: { id: string }) =>
+    validFileFolder(row.id, attachmentCounts),
+  );
   data.messages = s.messages;
   data.deliveries = s.deliveries;
   data.settings = s.settings;
@@ -150,6 +161,7 @@ export function restoreWorkspace(core: Core, raw: unknown) {
   bundle.data.questions ??= [];
   bundle.data.browserLessons ??= [];
   bundle.data.sideQuestions ??= [];
+  bundle.data.fileFolders ??= [];
   const expected = new Set<string>([...collections, 'messages', 'deliveries', 'settings']);
   if (
     Object.keys(bundle.data).some((k) => !expected.has(k)) ||
@@ -392,6 +404,15 @@ export function restoreWorkspace(core: Core, raw: unknown) {
         throw new PublicError('Backup references missing agent');
     }
   }
+  const attachmentCounts = new Map<string, number>(
+    clean.messages.map((message: { id: string; attachments?: unknown[] }) => [
+      message.id,
+      message.attachments?.length || 0,
+    ]),
+  );
+  for (const row of clean.fileFolders)
+    if (!validFileFolder(row.id, attachmentCounts))
+      throw new PublicError('Backup file folder reference invalid');
   for (const row of clean.sideQuestions) {
     const thread = clean.threads.find((t: any) => t.id === row.conversationId);
     const channel = clean.channels.find((c: any) => c.id === row.conversationId);

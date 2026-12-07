@@ -13,13 +13,21 @@ surfaces must not be described as implemented merely because they are visible.
 | Agent settings                    | Core local implementation complete; acceptance receipts in artifacts/round16/settings. Inherited voice defaults remain separate from explicit booleans        | R16 E                             |
 | Workflows canvas                  | Persisted freehand/shape geometry, unsupported external-tool templates and background/native output delivery                                                  | R16 F                             |
 | Usage                             | Unreported/incompatible cache fields, skill attribution and authoritative budget denominator; compatible reported cache accounting is real                    | R16 G / pack 8                    |
-| Dashboard                         | Persisted agent/user chart, number and note widgets — Coming soon                                                                                             | R16 H / pack 8                    |
+| Dashboard                         | Persisted agent/user chart, number and note widgets — Coming soon                                                                                             | pack 8                            |
 | Provider details                  | Device-code login and managed downloads for registries with no reviewed release entries — Coming soon                                                         | R16 J                             |
 | User settings / native overlays   | Separate always-on dock/island and unavailable native controls — Coming soon                                                                                  | R16 K–M / pack 10                 |
 | Workspace import / remote desktop | Live remote transfer and general desktop streaming — Coming soon                                                                                              | R16 L / pack 5                    |
 | Global overlay                    | Persisted draggable status pill — Coming soon                                                                                                                 | pack 1, before schedule extension |
 | Workspace switcher                | Multiple isolated local/remote workspaces — Coming soon                                                                                                       | pack 2                            |
 | Billing / distribution promos     | Real billing and unconfigured mobile store distribution — Coming soon                                                                                         | R16 K / N                         |
+
+Library H now supports real retained-attachment search, list/grid, sort, agent/
+recent/unfiled scopes and recoverable persisted folder moves. Dashboard H is an
+honest empty destination only. Agent widget tools and chart/number/note creation
+remain the disabled pack-8 boundary. Full upload-to-agent-read/create, automatic
+agent output ingestion, richer folder management/counts and three-kind preview
+remain pack-9 work; stored assistant attachments alone do not establish that
+pipeline. See `artifacts/round16/library/` for the H verification scope.
 
 The new structured-question flow is being verified separately; no blanket A–N
 or packs-complete claim is made. Historical boundary records below are preserved.

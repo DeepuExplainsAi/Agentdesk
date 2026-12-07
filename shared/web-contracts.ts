@@ -1,3 +1,4 @@
+import { unfiledFolder } from './library';
 import { lessonStep, lessonParameters, procedureValues } from './browser-teaching';
 import { z } from 'zod';
 const id = z.string().regex(/^[a-zA-Z0-9-]{1,120}$/);
@@ -29,7 +30,11 @@ export const webSchemas = {
   'library.folder': z.object({
     messageId: id,
     index: z.number().int().min(0).max(4),
-    folder: z.string().max(120),
+    folder: z
+      .string()
+      .trim()
+      .max(120)
+      .refine((folder) => folder !== unfiledFolder, 'Choose a different folder name'),
   }),
   'storage.inspect': z.object({}),
   'storage.cleanup': z.object({ confirmation: z.string().min(1).max(100) }),

@@ -33,73 +33,7 @@ const parse = (text: string) => {
     return undefined;
   }
 };
-export function FileLibrary(props: { agentId?: string; recent?: boolean; folder?: string }) {
-  const [recent, setRecent] = createSignal(props.recent || false),
-    [folder, setFolder] = createSignal(props.folder || ''),
-    [agent, setAgent] = createSignal(props.agentId || '');
-  createEffect(() => {
-    setAgent(props.agentId || '');
-    setRecent(!!props.recent);
-    setFolder(props.folder || '');
-  });
-  const [files, { refetch }] = createResource(
-    () => [recent(), folder(), agent()],
-    ([recent, folder, agentId]) =>
-      command('library.list', { recent, folder, agentId: agentId || undefined }),
-  );
-  return (
-    <section class="depth-page">
-      <h2>{tr('mbb2e2d0fd34f')}</h2>
-      <div class="form-stack">
-        <Field label={tr('m74fdefe3605f')}>
-          <select value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
-            <option value="">{tr('m54c32d3e2cfa')}</option>
-            <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
-          </select>
-        </Field>
-        <Field label={tr('mb3da4370a0d9')}>
-          <input value={folder()} onInput={(e) => setFolder(e.currentTarget.value)} />
-        </Field>
-        <button aria-pressed={recent()} onClick={() => setRecent(!recent())}>
-          {tr('mb3171d164f7b')}
-        </button>
-      </div>
-      <p>
-        {files()?.length || 0}
-        {tr('mb7a283ad3fd6')}
-      </p>
-      <For each={files()}>
-        {(f) => (
-          <article class="setting-row">
-            <span>
-              <a href={f.url} download={f.name}>
-                {f.name}
-              </a>
-              <small>
-                {f.size}
-                {tr('mee7e3972cf6d')}
-                {f.folder || tr('mca98f4c7bf9d')}
-              </small>
-            </span>
-            <Field label={tr('m826297b62bff') + f.name}>
-              <input
-                value={f.folder}
-                onChange={async (e) => {
-                  await act('library.folder', {
-                    messageId: f.messageId,
-                    index: f.index,
-                    folder: e.currentTarget.value,
-                  });
-                  await refetch();
-                }}
-              />
-            </Field>
-          </article>
-        )}
-      </For>
-    </section>
-  );
-}
+export { FileLibrary } from './FileLibrary';
 export function StorageManager() {
   const [data, { refetch }] = createResource(() => command('storage.inspect'));
   const [confirm, setConfirm] = createSignal(false);

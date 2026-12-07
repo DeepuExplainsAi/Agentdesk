@@ -1,3 +1,4 @@
+import { libraryRecentWindowMs, unfiledFolder } from '../shared/library';
 import { createHash, randomBytes } from 'node:crypto';
 import { readdirSync, lstatSync, readFileSync, unlinkSync, mkdirSync } from 'node:fs';
 import { join, isAbsolute, relative, extname } from 'node:path';
@@ -172,27 +173,36 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
       })
       .filter((m) => !m.deletedAt && (!agentId || m.agentId === agentId))
       .flatMap((m) =>
-        (m.attachments || []).map((f, index) => ({
-          messageId: m.id,
-          index,
-          name: f.name,
-          size: f.size,
-          agentId: m.agentId,
-          createdAt: m.createdAt,
-          folder: s.get<any>('fileFolders', m.id + '-' + index)?.folder || '',
-          url: `/api/files/${m.id}/${index}`,
-        })),
+        (m.attachments || []).map((f, index) => {
+          const assignment = s.get<{ folder: string; updatedAt?: number }>(
+            'fileFolders',
+            m.id + '-' + index,
+          );
+          return {
+            messageId: m.id,
+            index,
+            name: f.name,
+            size: f.size,
+            agentId: m.agentId,
+            createdAt: m.createdAt,
+            updatedAt: assignment?.updatedAt || m.createdAt,
+            kind: /^data:([^;,]+)[;,]/.exec(f.content)?.[1] || 'application/octet-stream',
+            source: m.role,
+            folder: assignment?.folder || '',
+            url: `/api/files/${m.id}/${index}`,
+          };
+        }),
       )
       .filter(
         (f) =>
-          (!recent || Date.now() - f.createdAt < 7 * 86400000) &&
-          (!folder || (folder === '__unfiled__' ? !f.folder : f.folder === folder)),
+          (!recent || Date.now() - f.createdAt < libraryRecentWindowMs) &&
+          (!folder || (folder === unfiledFolder ? !f.folder : f.folder === folder)),
       )
       .sort((a, b) => b.createdAt - a.createdAt),
   );
   core.handlers.set('library.folder', ({ messageId, index, folder }) => {
     if (!core.getMessage(messageId).attachments?.[index]) throw new PublicError('File not found');
-    return s.put('fileFolders', { id: messageId + '-' + index, folder });
+    return s.put('fileFolders', { id: messageId + '-' + index, folder, updatedAt: Date.now() });
   });
   const inventory = () => {
     const files: { path: string; bytes: number; modified: number; cleanup: boolean }[] = [];

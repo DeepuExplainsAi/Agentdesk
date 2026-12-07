@@ -61,6 +61,7 @@ export const railPages = [
   'Usage',
   'Schedule',
   'Library',
+  'Dashboard',
   'Providers',
   'Marketplace',
   'Memories',
@@ -893,6 +894,13 @@ add('mcp-signin-flow', async (c) => {
 add(
   'library-real-files',
   async (c) => {
+    // Replay starts with the state's captured storage, which may contain its empty search.
+    // Scope/view persistence is exercised by the dedicated journey, not fixture setup.
+    await c.page.evaluate(() => {
+      for (const key of Object.keys(localStorage))
+        if (key.startsWith('agentdesk:library:') || key.startsWith('agentdesk:library-view:'))
+          localStorage.removeItem(key);
+    });
     await c.api('message.send', {
       agentId: c.state.agents[0].id,
       conversationId: c.state.agents[0].id,
@@ -1615,6 +1623,49 @@ for (const variant of ['tokens', 'invalid-range', 'empty-range', 'refresh-error'
       }
       if (variant === 'about')
         await c.page.getByText('About these estimates', { exact: true }).click();
+    },
+    'populated',
+    true,
+  );
+
+for (const variant of [
+  'grid',
+  'search-empty',
+  'folder-draft',
+  'folder-error',
+  'refresh-error',
+] as const)
+  add(
+    'library-' + variant,
+    async (c) => {
+      await states.find((state) => state.id === 'library-real-files')!.open(c);
+      await c.page.locator('.library-file').first().waitFor();
+      if (variant === 'grid') await button(c.page, 'Grid view');
+      if (variant === 'search-empty')
+        await c.page
+          .getByRole('textbox', { name: 'Search files', exact: true })
+          .fill('No matching fixture');
+      if (variant === 'folder-draft' || variant === 'folder-error')
+        await c.page.locator('.library-file').first().getByRole('textbox').fill('Research');
+      if (variant === 'folder-error' || variant === 'refresh-error') {
+        const command = variant === 'folder-error' ? 'library.folder' : 'library.list';
+        await c.page.route('**/api/command', async (route) => {
+          if (route.request().postDataJSON()?.command === command) {
+            await route.fulfill({
+              status: 503,
+              contentType: 'application/json',
+              body: JSON.stringify({ error: 'Local file request interrupted' }),
+            });
+            await c.page.unroute('**/api/command');
+          } else await route.continue();
+        });
+        if (variant === 'folder-error')
+          await c.page
+            .getByRole('button', { name: 'Save folder for fixture.txt', exact: true })
+            .click();
+        else await button(c.page, 'Refresh files');
+        await c.page.locator('.file-library').getByRole('alert').waitFor();
+      }
     },
     'populated',
     true,

@@ -1202,3 +1202,120 @@ body .workflow-stage .node-result summary {
 .usage-estimates {
   margin-top: var(--size-20px);
 }
+
+.library-content[data-tab='Files'] .library-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+}
+.file-library-filters,
+.file-library-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--size-12px);
+  margin-bottom: var(--size-12px);
+}
+.file-library-filters .field,
+.file-library-toolbar .field {
+  flex: 1 1 var(--size-160px);
+  min-width: var(--size-zero);
+  max-width: var(--size-240px);
+}
+.file-library input,
+.file-library select {
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+.library-file-results {
+  display: grid;
+  gap: var(--size-12px);
+}
+.library-file-grid {
+  grid-template-columns: var(--library-card-columns);
+}
+.library-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  min-width: var(--size-zero);
+  gap: var(--size-12px);
+}
+.library-file-description {
+  flex: 1 1 var(--size-180px);
+  min-width: var(--size-zero);
+  overflow-wrap: anywhere;
+}
+.library-file-description small {
+  display: block;
+  margin-top: var(--size-4px);
+}
+.library-file-move {
+  flex: 1 1 var(--size-180px);
+  min-width: var(--size-zero);
+}
+.library-file-move .field {
+  margin: var(--size-zero);
+}
+.library-file-move > div:not(.field) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+  margin-top: var(--size-8px);
+}
+.dashboard-page .empty-state p {
+  max-width: var(--size-100pct);
+}
+
+.library-content > .page-heading {
+  height: var(--design-21);
+  flex-wrap: wrap;
+}
+.library-content > .page-heading > div {
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+.library-content > .page-heading label {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: var(--size-100pct);
+}
+.library-content > .page-heading input[type='file'] {
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+
+.library-toolbar .segment {
+  flex-wrap: wrap;
+  max-width: var(--size-100pct);
+}
+@media (max-width: 700px) {
+  .library-workspace {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .library-nav {
+    display: flex;
+    flex-wrap: wrap;
+    width: var(--size-100pct);
+    min-width: var(--size-zero);
+    gap: var(--size-6px);
+  }
+  .library-nav > button {
+    width: var(--design-21);
+    max-width: var(--size-100pct);
+  }
+  .library-nav > h3 {
+    width: var(--size-100pct);
+  }
+  .library-content {
+    flex: 0 0 auto;
+    width: var(--size-100pct);
+    min-width: var(--size-zero);
+    overflow: visible;
+  }
+}
+
+/* The selected destination is already named in the page header. */
+.rail-button.selected:hover .rail-tooltip {
+  display: none;
+}

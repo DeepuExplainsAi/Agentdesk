@@ -2,6 +2,8 @@ import { it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const registeredPlaceholderKeys = new Set([
+  // Dashboard widgets remain disabled until pack 8; see GAPS.md.
+  'r16DashboardBoundary',
   // Disabled canvas tools have explicit gap rows and cannot be activated.
   'r16WorkflowPenSoon',
   'r16WorkflowShapeSoon',
@@ -67,4 +69,13 @@ it('keeps planned canvas tools disabled, individually named and documented', () 
   const gaps = readFileSync('GAPS.md', 'utf8');
   expect(gaps).toContain('Freehand drawing');
   expect(gaps).toContain('Shape nodes');
+});
+
+it('keeps Dashboard widget creation disabled with an explicit tool boundary and gap', () => {
+  const source = readFileSync('src/components/Dashboard.tsx', 'utf8');
+  expect(source).toMatch(/<button[^>]*disabled[^>]*>/);
+  expect(source).toContain("tr('r16DashboardBoundary')");
+  expect(readFileSync('GAPS.md', 'utf8')).toContain(
+    'Persisted agent/user chart, number and note widgets',
+  );
 });

@@ -268,3 +268,41 @@ review passes, not independent/native/live acceptance. Skill causality,
 authoritative budgets/invoices, incompatible cache fields and non-delivery direct
 calls remain explicit gaps. H–N and packs are unfinished; exact-head hosted
 verification is separate.
+
+## H refinement before implementation
+
+Extend the current message-attachment library and persisted folder assignments,
+not a second file store. Wire both search fields to file results, make sidebar
+scope changes explicit and resettable, add genuine list/grid rendering and
+recoverable loading/move failures. Preserve scoped attachment downloads and
+existing skill/connection tabs. File source/kind/timestamps must come from stored
+messages and attachments. Folder moves must survive restart and validated
+backup, not merely appear changed in the browser.
+
+Expose a truthful Dashboard empty destination; chart/number/note widget creation
+remains an explicit disabled Coming soon boundary for pack 8, not a pretend tool
+or sample data. The later attachment-pipeline pack will gap-check these existing
+capabilities rather than replace them. No H acceptance is claimed yet.
+
+## H local acceptance checkpoint
+
+The existing attachment Library now has shared search, real all/recent/unfiled/
+agent scopes, clear/reset, list/grid, locale-aware name/update sort, stored source/
+kind/time, identity-scoped reload preferences and explicit folder save/cancel.
+Move failures retain drafts and the backend remains unchanged until retry;
+refresh failure retains rows. Stable row identity preserves unsaved drafts on
+refresh and live attachment updates; stale prior-agent responses cannot replace
+the newer scope. Backup migration preserves legacy labels and validates retained
+attachment references without a duplicate file store.
+
+Dashboard is a navigable empty page with disabled Coming soon widget creation
+and an explicit no-agent-widget-tool disclosure. Pack 8 widgets and the full pack
+9 upload/read/create/preview pipeline remain gaps. This is not sample-widget or
+mock file-generation acceptance.
+
+Local evidence: 326 units / 61 files, 37 offline contracts, format/hygiene/web/
+desktop, three expanded journeys without retries plus the existing Library
+shortcut regression. Thirteen registered states, 39 layouts with zero findings;
+complete control totals and three host-applied delegated review passes are in
+`artifacts/round16/library/`. Hosted verification is separate; I–N and packs remain
+unfinished. Prior screenshots and failed/interrupted receipts are preserved.

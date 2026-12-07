@@ -7,6 +7,11 @@ const id = z.string().regex(/^[a-zA-Z0-9-]{1,200}$/),
   time = z.number().int().min(0),
   text = z.string().max(64000);
 export const depthBackupSchemas = {
+  fileFolders: z.object({
+    id,
+    folder: z.string().max(120),
+    updatedAt: time.optional(),
+  }),
   sideQuestions: sideQuestionSchema.transform((row) =>
     row.status === 'running'
       ? { ...row, status: 'error' as const, result: 'Interrupted. Ask again to retry.' }

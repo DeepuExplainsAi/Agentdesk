@@ -38,6 +38,7 @@ export type Page =
   | 'Workflows'
   | 'Memories'
   | 'Library'
+  | 'Dashboard'
   | 'Providers'
   | 'Usage'
   | 'Marketplace'
@@ -351,6 +352,7 @@ export default function App() {
                         'Schedule',
                         'Usage',
                         'Library',
+                        'Dashboard',
                         'Providers',
                         'CRM',
                         'Email',

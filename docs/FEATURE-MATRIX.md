@@ -1,3 +1,17 @@
+# R16 H — retained-attachment Library (local checkpoint)
+
+| Area               | Implementation                                                                                                               | Evidence / boundary                                                                                                        |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Search and scopes  | Shared query, real all/recent/unfiled/agent results; clear/reset; identity-scoped preferences                                | Chat upload/download bytes and saved filters exercised at three widths                                                     |
+| Views and metadata | Actual list/grid, locale-aware name/update sort, stored source/kind/size/time                                                | Existing attachment store reused; no parallel library database                                                             |
+| Recoverable edits  | Explicit save/cancel, failed-move retained draft, successful retry/restart/backup                                            | Refresh and live updates preserve retained drafts; stale prior-agent responses ignored                                     |
+| Dashboard          | Navigable truthful empty page with disabled widget creation and no-tool disclosure                                           | Widget grid/creation remain pack 8; full attachment pipeline remains pack 9                                                |
+| Local verification | 326 units / 61 files; 37 offline contracts; format/hygiene/web/desktop; 3 expanded journeys and existing shortcut regression | `artifacts/round16/library/`; 13 states, 39 layouts/zero findings; 109 enabled controls/zero failures; 8 disabled excluded |
+
+Three host-applied delegated passes are not independent/native/live acceptance.
+Exact-head hosted verification is separate. I–N and later packs remain unfinished.
+Historical scope statements below are retained as earlier checkpoints.
+
 # R16 G — reported usage accounting (local checkpoint)
 
 | Area                | Implementation                                                                                                                                                | Evidence / boundary                                                                                                                         |
