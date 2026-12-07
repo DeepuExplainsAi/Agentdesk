@@ -2093,5 +2093,15 @@
   "r16Answered": "Réponse : {answer}",
   "r16Skipped": "Ignorée",
   "r16AnswerFailed": "Impossible d’enregistrer la réponse. Réessayez.",
-  "r16NoQuestions": "Aucune question dans cette conversation."
+  "r16NoQuestions": "Aucune question dans cette conversation.",
+  "r16Delegation": "Demandes aux collègues",
+  "r16Messaged": "Message envoyé à {count} collègues",
+  "r16RepliesReady": "Réponses reçues {done}/{total}",
+  "r16WaitingReplies": "En attente de réponses {done}/{total}",
+  "r16UnavailablePeer": "Collègue indisponible",
+  "r16Replied": "A répondu",
+  "r16PeerWorking": "En cours",
+  "r16NoReplyYet": "Pas encore de réponse",
+  "r16RepliesPaused": "Synthèse des réponses suspendue après restauration",
+  "r16ResumeReplies": "Reprendre les réponses"
 }

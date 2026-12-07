@@ -239,3 +239,23 @@ after checksum verification. Restore validates agent/conversation/source/answer
 delivery links and resolution metadata, restores active deliveries stopped, and
 never launches work by itself. An explicitly answered restored pending question
 queues an ordinary new turn. Resolved question history follows transcript rotation.
+
+### R16 B delegation lifecycle
+
+Extend the existing delivery queue with parent, ancestry, continuation and result
+revision links; do not create a parallel exchange queue. A turn can ask up to four
+teammates, with a four-teammate ancestry depth and no ancestor acknowledgements.
+When all children settle, persist the actual peer updates and one ordinary
+**tool-less** synthesis turn atomically. Returned peer content is untrusted task
+data; revoked communication policies suppress it. Failed peers stay visibly failed.
+Explicit peer retries preserve old evidence and produce one new result-set revision.
+
+Question answers carry ancestry and atomically transfer outstanding child links to
+the answer continuation, so neither the lead nor an intermediate requester can
+synthesize around an unanswered clarification. Backup restores preserve validated
+links but pause new synthesis until an authorized user explicitly resumes replies.
+
+Agent schedule requests persist the real cron/IANA timezone routine and one run-now
+delivery under deterministic request IDs. Existing management grants apply; a
+scheduled turn cannot create more schedules. Cron labels omit the unrelated clock
+field rather than suggesting an extra midnight execution. No live provider claim.

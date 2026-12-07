@@ -1,0 +1,44 @@
+[WebServer] (node:125341) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:125328) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:125349) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 390 (5.7s)
+
+
+  1) tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 390
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 120
+    Received:    76
+
+      205 |       ).toBeVisible();
+      206 |       await expect(page.locator('.delegation-card')).toContainText('Replies received 1/1');
+    > 207 |       expect((await page.locator('.timeline').boundingBox())!.height).toBeGreaterThanOrEqual(120);
+          |                                                                       ^
+      208 |       const geometry = await auditPage(page);
+      209 |       expect(geometry.findings).toEqual([]);
+      210 |       expect(errors).toEqual([]);
+        at /home/user/Agentdesk/tests/e2e/delegation.spec.ts:207:71
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/delegation-timeline-red/delegation-delegated-chain-cd9de-sted-combined-answer-at-390/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/delegation-timeline-red/delegation-delegated-chain-cd9de-sted-combined-answer-at-390/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/delegation-timeline-red/delegation-delegated-chain-cd9de-sted-combined-answer-at-390/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/delegation-timeline-red/delegation-delegated-chain-cd9de-sted-combined-answer-at-390/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 390

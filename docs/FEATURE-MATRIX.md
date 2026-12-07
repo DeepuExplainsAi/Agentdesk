@@ -1,3 +1,15 @@
+# R16 B — correlated delegation (checkpoint, round still in progress)
+
+| Area                   | Implementation                                                                                                                                  | Evidence / boundary                                                                                     |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Request/reply progress | Existing queue with persisted parent/ancestry/result links; grouped counts, Working/Replied/error state, peer face/navigation and last response | Three-width actual local HTTP lead→writer→reviewer→lead journeys                                        |
+| Synthesis              | Durable completion-driven return, one ordinary tool-less combined-answer turn per result set; original updates and retry revisions retained     | Bounded chain/cycle/cap, question continuation, restart, failed enqueue/retry and result revision tests |
+| Permissions/recovery   | Policy recheck on peer return; conversation-scoped explicit resume; backup history paused on restore                                            | Readonly/member/restricted-admin denial; policy revocation/restore tests                                |
+| Agent-created routines | Validated actual cron/IANA timezone, deterministic save and one run-now; manage-only, no schedule creation by scheduled deliveries              | Tool unit contracts plus rendered chat confirmation and Schedule navigation/reload                      |
+
+Full R16 C–N and packs are still in progress. B receipts and delegated review are
+under `artifacts/round16/delegation/`. No real-provider/account/native acceptance.
+
 # R16 A — persisted questions (local verification, round still in progress)
 
 | Area           | Implementation                                                                                                                             | Evidence / boundary                                                                                              |

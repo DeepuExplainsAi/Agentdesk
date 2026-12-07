@@ -1,3 +1,4 @@
+import { advanceDelegations } from './delegation';
 import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
 import { assertSpawnAllowed } from './safe-mode';
@@ -76,6 +77,7 @@ export class Runtime {
   }
   async drain() {
     if (this.closed) return;
+    advanceDelegations(this.core);
     for (const d of this.core.snapshot().deliveries) {
       if (this.active.size >= this.maxActive) break;
       if (this.heldProviders.has(this.core.store.get<Agent>('agents', d.agentId)?.provider || ''))
@@ -255,7 +257,13 @@ export class Runtime {
         });
       }
     }
-    if (d.sender && c.store.get<Agent>('agents', d.sender) && message.status === 'complete') {
+    if (
+      d.sender &&
+      !d.parentDeliveryId &&
+      !d.summaryFor &&
+      c.store.get<Agent>('agents', d.sender) &&
+      message.status === 'complete'
+    ) {
       const policy = c.store.get<any>('communicationPolicies', d.sender);
       const updateId = 'update-' + d.id;
       if (

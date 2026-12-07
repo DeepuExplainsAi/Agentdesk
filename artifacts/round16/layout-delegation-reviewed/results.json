@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-12-07T04:15:59.566Z",
+  "mode": "targeted",
+  "screens": 9,
+  "expectedScreens": 9,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 192,
+  "records": [
+    {
+      "screen": "populated-schedule",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-schedule.png",
+      "controls": 32
+    },
+    {
+      "screen": "delegation-pending",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-delegation-pending.png",
+      "controls": 60
+    },
+    {
+      "screen": "delegation-ready",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-delegation-ready.png",
+      "controls": 60
+    },
+    {
+      "screen": "populated-schedule",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-populated-schedule.png",
+      "controls": 27
+    },
+    {
+      "screen": "delegation-pending",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-delegation-pending.png",
+      "controls": 58
+    },
+    {
+      "screen": "delegation-ready",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-delegation-ready.png",
+      "controls": 58
+    },
+    {
+      "screen": "populated-schedule",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-schedule.png",
+      "controls": 21
+    },
+    {
+      "screen": "delegation-pending",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-delegation-pending.png",
+      "controls": 37
+    },
+    {
+      "screen": "delegation-ready",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-delegation-ready.png",
+      "controls": 37
+    }
+  ]
+}

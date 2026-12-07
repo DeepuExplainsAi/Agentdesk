@@ -25,3 +25,10 @@ from this run are under `../regressions-final/`.
 
 Screenshots were inspected as described in REVIEW.md. Local fixture/demo responses
 remain explicitly labelled and are not claims of live agent/model output.
+
+## Published A checkpoint
+
+Implementation `39b5e2e` subsequently passed all five exact-head hosted checks.
+PR checkpoint with exact URLs and table:
+https://github.com/DeepuExplainsAi/Agentdesk/pull/3#issuecomment-7464464416.
+This does not certify subsequent B or whole-round work.

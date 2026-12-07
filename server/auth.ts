@@ -480,7 +480,10 @@ export class Auth {
       (q) => allowed(q.agentId) && conversations.has(q.conversationId),
     );
     s.messages = s.messages.filter(
-      (m) => conversations.has(m.conversationId) && (!m.agentId || allowed(m.agentId)),
+      (m) =>
+        conversations.has(m.conversationId) &&
+        (!m.agentId || allowed(m.agentId)) &&
+        (!m.fromAgentId || allowed(m.fromAgentId)),
     );
     s.deliveries = s.deliveries.filter(
       (d) =>
@@ -553,8 +556,15 @@ export class Auth {
         for (const id of row?.agentIds || []) ids.add(id);
         for (const grant of row?.grants || []) ids.add(grant.agentId);
       }
-      if (input.id && (command.startsWith('queue.') || command === 'delivery.retry'))
-        ids.add(this.core.getDelivery(input.id).agentId);
+      if (
+        input.id &&
+        (command.startsWith('queue.') ||
+          ['delivery.retry', 'delivery.resumeReplies'].includes(command))
+      ) {
+        const delivery = this.core.getDelivery(input.id);
+        ids.add(delivery.agentId);
+        this.conversation(actor, delivery.conversationId);
+      }
       if (
         input.id &&
         command.startsWith('message.') &&
@@ -675,6 +685,7 @@ export class Auth {
       'message.send',
       'message.search',
       'delivery.retry',
+      'delivery.resumeReplies',
       'channel.summarize',
       'message.steer',
       'message.react',
@@ -711,7 +722,10 @@ export class Auth {
         const m = this.core.getMessage(input.id);
         if (m.agentId) agentIds.push(m.agentId);
         this.conversation(actor, m.conversationId);
-      } else if (command.startsWith('queue.') || command === 'delivery.retry') {
+      } else if (
+        command.startsWith('queue.') ||
+        ['delivery.retry', 'delivery.resumeReplies'].includes(command)
+      ) {
         const d = this.core.getDelivery(input.id);
         agentIds.push(d.agentId);
         this.conversation(actor, d.conversationId);

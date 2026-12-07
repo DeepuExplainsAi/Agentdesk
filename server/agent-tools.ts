@@ -1,3 +1,4 @@
+import { scheduleAgentTask } from './routines';
 import { questionOptions } from '../shared/question-contracts';
 import { QuestionPendingError } from './public-error';
 import { beginWorkStep } from './work-steps';
@@ -8,6 +9,18 @@ import { PublicError } from './public-error';
 import { agentAccessLevel, currentActor } from './request-context';
 const id = z.string().regex(/^[a-zA-Z0-9-]{1,120}$/);
 const tools = {
+  schedule_task: {
+    description:
+      'Create a recurring task for yourself using a five-field cron expression and IANA timezone; persist it and run it once now. Return its actual ID, schedule and timezone. The task prompt can ask you to delegate to a permitted teammate.',
+    schema: z
+      .object({
+        name: z.string().trim().min(1).max(80),
+        prompt: z.string().trim().min(1).max(12000),
+        cron: z.string().min(1).max(200),
+        timezone: z.string().min(1).max(120),
+      })
+      .strict(),
+  },
   ask_user: {
     description:
       'Ask the user a question with three or four options and hints. This pauses the turn until the user answers or skips. Do not call another tool in the same batch.',
@@ -111,6 +124,7 @@ async function executeTool(
     actual.conversationId !== delivery.conversationId
   )
     throw new PublicError('Agent turn is no longer active');
+  if (actual.noTools) throw new PublicError('This continuation cannot use tools');
   const input: any = tools[name as keyof typeof tools].schema.parse(raw);
   const actor = currentActor();
   const permitted = (target: string) => {
@@ -150,16 +164,25 @@ async function executeTool(
     );
     throw new QuestionPendingError(question.id);
   }
-  if (name === 'teammates')
+  if (name === 'schedule_task') {
+    if (agentAccessLevel(actor, agent.id) !== 'manage')
+      throw new PublicError('Manage permission required to create schedules');
+    if (actual.routineId) throw new PublicError('Scheduled turns cannot create more schedules');
+    result = scheduleAgentTask(core, agent.id, input, delivery.id + '-' + callId);
+  } else if (name === 'teammates')
     result = core
       .snapshot()
       .agents.filter((a) => permitted(a.id))
       .map(({ id, name, title }) => ({ id, name, title }));
   else if (name === 'delegate' || name === 'channel_delegate') {
-    if (delivery.sender && core.store.get('agents', delivery.sender))
-      throw new PublicError(
-        'Delegated turns return updates; they cannot create acknowledgement or delegation loops',
-      );
+    const path = actual.delegationPath || [agent.id];
+    if (
+      actual.noTools ||
+      path.includes(input.toId) ||
+      path.length >= 4 ||
+      (actual.sender && core.store.get('agents', actual.sender) && !actual.parentDeliveryId)
+    )
+      throw new PublicError('Delegation loops and chains beyond four teammates are not permitted');
     if (!permitted(input.toId) || agentAccessLevel(actor, input.toId) === 'view')
       throw new PublicError('Agent communication policy denied');
     const conversationId = name === 'channel_delegate' ? channel().id : input.toId;
@@ -187,6 +210,9 @@ async function executeTool(
       text: input.text,
       clientMessageId: recordId.slice(0, 120),
       sender: agent.id,
+      routedAgentId: input.toId,
+      parentDeliveryId: delivery.id,
+      delegationPath: [...path, input.toId],
     });
   } else if (name === 'channel_tasks') {
     const row = channel();

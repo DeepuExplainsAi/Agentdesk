@@ -1,0 +1,39 @@
+RUN  v5.1.2 /home/user/Agentdesk
+
+(node:127140) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/delegation.test.ts (10 tests | 1 failed | 9 skipped) 65ms
+   ↓ runs a bounded lead writer reviewer chain and returns one combined answer through persisted correlations
+   ↓ rejects cycles, excessive depth, policy denials and tools in summary turns without enqueueing work
+   ↓ waits for a delegated user question, carries the answer correlation and resumes its lead only once
+   ↓ rolls back a failed synthesis enqueue and recovers explicitly without duplicate reply blocks
+   ↓ backs up correlations but pauses new synthesis after restore until explicit resume
+   ↓ creates an exact timezone cron routine and one real run-now delivery idempotently, rejecting invalid schedules
+   ↓ recovers completed peer results on server restart and honors a newly revoked communication policy
+   ↓ scopes explicit reply resume to conversation chat grants for members and restricted administrators
+   ↓ retains earlier summaries and creates one new result revision after an explicit peer retry
+   × moves outstanding child correlations to the user-answer continuation instead of synthesizing around it 63ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/delegation.test.ts > moves outstanding child correlations to the user-answer continuation instead of synthesizing around it
+AssertionError: expected 'delivery-c2fb9366-3662-4e53-9f93-afb5…' to be 'delivery-36898378-2e0d-4f48-bc74-433f…' // Object.is equality
+
+Expected: "delivery-36898378-2e0d-4f48-bc74-433f8fb8b809"
+Received: "delivery-c2fb9366-3662-4e53-9f93-afb5897e3213"
+
+ ❯ tests/delegation.test.ts:586:57
+    584|     core.delivery({ ...core.getDelivery(source.id), status: 'held' });
+    585|     const answered = await core.execute('question.answer', { id: quest…
+    586|     expect(core.getDelivery(child.id).parentDeliveryId).toBe(answered.…
+       |                                                         ^
+    587|     const { advanceDelegations } = await import('../server/delegation'…
+    588|     core.delivery({ ...core.getDelivery(child.id), status: 'complete' …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  04:11:37
+   Duration  456ms (import 50%, transform 29%, tests 20%, worker 1%)

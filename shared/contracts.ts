@@ -126,6 +126,7 @@ export const commandSchemas = {
     conversationId: id.optional(),
     query: z.string().trim().min(1).max(200),
   }),
+  'delivery.resumeReplies': z.object({ id }),
   'delivery.retry': z.object({ id, clientMessageId: id }),
   'channel.summarize': z.object({ id, clientMessageId: id }),
   'workspace.snapshot': z.object({}),

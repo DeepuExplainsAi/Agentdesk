@@ -45,6 +45,7 @@ export type AgentQuestion = {
   answerDeliveryId?: string;
 };
 export type Message = {
+  fromAgentId?: string;
   id: string;
   conversationId: string;
   agentId: string | null;
@@ -71,6 +72,15 @@ export type WorkStep = {
   startedAt: number;
 };
 export type Delivery = {
+  continuationOf?: string;
+  repliesPaused?: boolean;
+  replyError?: string;
+  resumedBy?: string;
+  parentDeliveryId?: string;
+  delegationPath?: string[];
+  summaryFor?: string;
+  summarySources?: string[];
+  summaryRevision?: number;
   noTools?: boolean;
   rootTaskId?: string;
   channelRequestId?: string;

@@ -1294,3 +1294,60 @@ for (const variant of ['pending', 'selected', 'answered'] as const)
     'populated',
     true,
   );
+
+for (const ready of [false, true])
+  add(
+    'delegation-' + (ready ? 'ready' : 'pending'),
+    async (c) => {
+      const name = 'Delegation audit lead';
+      const state = await c.api('workspace.snapshot');
+      const lead =
+        state.agents.find((row: { name: string }) => row.name === name) ||
+        (await c.api('agent.create', { name }));
+      const peer =
+        state.agents.find((row: { name: string }) => row.name === 'Delegation audit peer') ||
+        (await c.api('agent.create', { name: 'Delegation audit peer' }));
+      if (!c.dataDir) throw new Error('Disposable fixture directory required');
+      const { Core } = await import('../../server/core');
+      const { Store } = await import('../../server/db');
+      const core = new Core(new Store(c.dataDir));
+      try {
+        const source = core.enqueue({
+          agentId: lead.id,
+          text: 'Local display fixture task',
+          clientMessageId: 'audit-delegation-root',
+        });
+        core.delivery({ ...source, status: 'complete', repliesPaused: true });
+        const child = core.enqueue({
+          agentId: peer.id,
+          text: 'Local display fixture peer task',
+          clientMessageId: 'audit-delegation-peer',
+          sender: lead.id,
+          parentDeliveryId: source.id,
+          delegationPath: [lead.id, peer.id],
+        });
+        core.delivery({ ...child, status: ready ? 'complete' : 'held' });
+        if (ready)
+          core.message({
+            id: 'audit-delegation-response',
+            agentId: peer.id,
+            conversationId: peer.id,
+            deliveryId: child.id,
+            role: 'assistant',
+            text: 'Local display fixture reply',
+            status: 'complete',
+            createdAt: Date.now(),
+            pinned: false,
+          });
+      } finally {
+        core.store.close();
+      }
+      await c.page.reload();
+      await chat(c);
+      await sidebar(c.page);
+      await c.page.getByRole('button', { name: 'Open ' + name, exact: true }).click();
+      await c.page.locator('.delegation-card').waitFor();
+    },
+    'populated',
+    true,
+  );

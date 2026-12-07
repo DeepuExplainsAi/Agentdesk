@@ -1,3 +1,4 @@
+import Delegations from './Delegations';
 import Questions, { canAnswerQuestions } from './Questions';
 import { hiddenQuietMessage } from '../../shared/quiet-run';
 import { label as displayLabel } from '../i18n';
@@ -536,6 +537,7 @@ export default function Conversation(props: {
           questions={questionsOpen() ? questions() : pendingQuestions()}
         />
       </Show>
+      <Delegations agentId={props.agent.id} conversationId={cid()} onAgent={props.onAgent} />
       <Show when={searching()}>
         <label class="message-search">
           <Icon name="search" size="var(--size-15px)" />
@@ -649,17 +651,23 @@ export default function Conversation(props: {
               <article id={`message-${m.id}`} class={`message ${m.role} ${m.status}`}>
                 <Show when={m.role !== 'user'}>
                   <Avatar
-                    id={m.agentId || props.agent.id}
+                    id={m.fromAgentId || m.agentId || props.agent.id}
                     eyes={
-                      snapshot()?.agents.find((a) => a.id === m.agentId)?.avatarEyes ??
-                      props.agent.avatarEyes
+                      snapshot()?.agents.find((a) => a.id === (m.fromAgentId || m.agentId))
+                        ?.avatarEyes ?? props.agent.avatarEyes
                     }
                     finish={
-                      snapshot()?.agents.find((a) => a.id === m.agentId)?.avatarStyle ??
-                      props.agent.avatarStyle
+                      snapshot()?.agents.find((a) => a.id === (m.fromAgentId || m.agentId))
+                        ?.avatarStyle ?? props.agent.avatarStyle
                     }
-                    hue={snapshot()?.agents.find((a) => a.id === m.agentId)?.hue ?? props.agent.hue}
-                    shape={props.agent.shape}
+                    hue={
+                      snapshot()?.agents.find((a) => a.id === (m.fromAgentId || m.agentId))?.hue ??
+                      props.agent.hue
+                    }
+                    shape={
+                      snapshot()?.agents.find((a) => a.id === (m.fromAgentId || m.agentId))
+                        ?.shape ?? props.agent.shape
+                    }
                     size="var(--size-29px)"
                   />
                 </Show>

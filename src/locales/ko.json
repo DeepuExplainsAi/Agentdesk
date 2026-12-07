@@ -2093,5 +2093,15 @@
   "r16Answered": "답변: {answer}",
   "r16Skipped": "건너뜀",
   "r16AnswerFailed": "답변을 저장하지 못했어요. 다시 시도하세요.",
-  "r16NoQuestions": "이 대화에는 질문이 없어요."
+  "r16NoQuestions": "이 대화에는 질문이 없어요.",
+  "r16Delegation": "팀원 요청",
+  "r16Messaged": "팀원 {count}명에게 메시지 전송",
+  "r16RepliesReady": "답변 수신 {done}/{total}",
+  "r16WaitingReplies": "답변 대기 중 {done}/{total}",
+  "r16UnavailablePeer": "팀원을 사용할 수 없음",
+  "r16Replied": "답변 완료",
+  "r16PeerWorking": "작업 중",
+  "r16NoReplyYet": "아직 답변 없음",
+  "r16RepliesPaused": "복원 후 답변 요약이 일시 중지됨",
+  "r16ResumeReplies": "답변 재개"
 }

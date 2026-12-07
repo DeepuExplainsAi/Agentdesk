@@ -41,6 +41,7 @@ const collections = [
 const checksum = (data: unknown) => createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const messageSchema = z.object({
   id,
+  fromAgentId: id.optional(),
   conversationId: id,
   agentId: id.nullable(),
   role: z.enum(['user', 'assistant', 'system']),
@@ -58,6 +59,16 @@ const messageSchema = z.object({
 });
 const deliverySchema = z.object({
   id,
+  noTools: z.boolean().optional(),
+  continuationOf: id.optional(),
+  resumedBy: id.optional(),
+  parentDeliveryId: id.optional(),
+  summaryFor: id.optional(),
+  summarySources: z.array(id).max(4).optional(),
+  summaryRevision: z.number().int().min(1).max(10000).optional(),
+  delegationPath: z.array(id).min(1).max(4).optional(),
+  repliesPaused: z.boolean().optional(),
+  replyError: z.string().max(1000000).optional(),
   agentId: id,
   conversationId: id,
   clientMessageId: id,
@@ -284,6 +295,57 @@ export function restoreWorkspace(core: Core, raw: unknown) {
       ...d,
       status: ['running', 'queued', 'held'].includes(d.status) ? 'stopped' : d.status,
     }));
+  // Restoring history must not synthesize a new provider turn by itself.
+  for (const source of clean.deliveries)
+    if (
+      clean.deliveries.some(
+        (row: { parentDeliveryId?: string }) => row.parentDeliveryId === source.id,
+      )
+    )
+      source.repliesPaused = true;
+  const byDelivery = new Map<string, import('../shared/types').Delivery>(
+    clean.deliveries.map((row: import('../shared/types').Delivery) => [row.id, row]),
+  );
+  for (const row of byDelivery.values()) {
+    for (const linked of [
+      row.parentDeliveryId,
+      row.summaryFor,
+      row.continuationOf,
+      row.resumedBy,
+    ].filter(Boolean))
+      if (!byDelivery.has(linked!)) throw new PublicError('Backup delegation reference invalid');
+    if (row.parentDeliveryId && byDelivery.get(row.parentDeliveryId)?.agentId !== row.sender)
+      throw new PublicError('Backup delegation sender invalid');
+    if (
+      row.delegationPath &&
+      (new Set(row.delegationPath).size !== row.delegationPath.length ||
+        row.delegationPath.at(-1) !== row.agentId)
+    )
+      throw new PublicError('Backup delegation path invalid');
+    for (const sameTurn of [row.summaryFor, row.continuationOf].filter(Boolean)) {
+      const source = byDelivery.get(sameTurn!)!;
+      if (source.agentId !== row.agentId || source.conversationId !== row.conversationId)
+        throw new PublicError('Backup delegation continuation invalid');
+    }
+  }
+  for (const row of byDelivery.values()) {
+    if (row.summarySources?.some((id) => !byDelivery.has(id)))
+      throw new PublicError('Backup summary source invalid');
+    if (row.summaryFor && !row.noTools)
+      throw new PublicError('Backup synthesis must remain tool-less');
+    if (row.resumedBy && byDelivery.get(row.resumedBy)?.continuationOf !== row.id)
+      throw new PublicError('Backup resumed turn reference invalid');
+    for (const link of ['parentDeliveryId', 'resumedBy', 'summaryFor'] as const) {
+      let current: import('../shared/types').Delivery | undefined = row;
+      const visited = new Set<string>();
+      while (current) {
+        if (visited.has(current.id) || visited.size >= 16)
+          throw new PublicError('Backup delegation cycle or depth invalid');
+        visited.add(current.id);
+        current = current[link] ? byDelivery.get(current[link]!) : undefined;
+      }
+    }
+  }
   clean.settings = commands['settings.update'].strip().parse(bundle.data.settings);
   const clientIds = new Set<string>();
   for (const d of clean.deliveries) {
@@ -338,7 +400,11 @@ export function restoreWorkspace(core: Core, raw: unknown) {
     }
   }
   for (const m of [...clean.messages, ...clean.deliveries])
-    if (!conversations.has(m.conversationId) || (m.agentId && !agents.has(m.agentId)))
+    if (
+      !conversations.has(m.conversationId) ||
+      (m.agentId && !agents.has(m.agentId)) ||
+      ('fromAgentId' in m && m.fromAgentId && !agents.has(m.fromAgentId))
+    )
       throw new PublicError('Backup conversation reference invalid');
   // Preflight every managed destination. No archive path or arbitrary host file is trusted.
   const files: { path: string; content: string }[] = [];

@@ -1,0 +1,64 @@
+(node:137529) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+delegation-ready · AgentDesk home: rendered-change
+delegation-pending · Agents: rendered-change
+delegation-ready · Workflows: rendered-change
+delegation-pending · Threads: rendered-change
+delegation-ready · Usage: rendered-change
+delegation-pending · Schedule: rendered-change
+delegation-pending · Providers: rendered-change
+delegation-ready · Library: rendered-change
+delegation-ready · Marketplace: rendered-change
+delegation-pending · More pages: rendered-change
+delegation-pending · Settings: rendered-change
+delegation-ready · Help and shortcuts: rendered-change
+delegation-ready · Sidebar filters: rendered-change
+delegation-pending · Workspace settings: rendered-change
+delegation-pending · Search chats: rendered-change
+delegation-ready · New chat: rendered-change
+delegation-ready · Unread 0: rendered-change
+delegation-pending · All 7: rendered-change
+delegation-ready · Needs you7: rendered-change
+delegation-pending · Edit sidebar tabs: rendered-change
+delegation-ready · Open Nova: rendered-change
+delegation-pending · Open Atlas: rendered-change
+delegation-ready · Open Pixel: rendered-change
+delegation-pending · Open Scout: rendered-change
+delegation-pending · Open Delegation audit lead: rendered-change
+delegation-ready · Open A very long teammate name that must never collide with adjac: rendered-change
+delegation-ready · the-idea-room3: rendered-change
+delegation-pending · Open Delegation audit peer: rendered-change
+delegation-pending · Delegation audit leadYour AI teammate: rendered-change
+delegation-ready · Toggle sidebar: rendered-change
+delegation-ready · Choose model: rendered-change
+delegation-pending · Workspace tools: rendered-change
+delegation-pending · Search messages: rendered-change
+delegation-ready · Pinned messages: rendered-change
+delegation-pending · Open side panel: rendered-change
+delegation-ready · Questions (1): rendered-change
+delegation-pending · Main chat: rendered-change
+delegation-ready · New thread: rendered-change
+delegation-pending · A. Plan my next taskTurn a goal into practical next steps.: rendered-change
+delegation-ready · B. Research a topicCompare information and identify useful source: rendered-change
+delegation-pending · C. Review my workBring a draft or an idea for feedback.: rendered-change
+delegation-ready · Delegation audit peer: rendered-change
+delegation-pending · Resume replies: rendered-change
+delegation-ready · More message actions: rendered-change
+delegation-pending · Copy message: clipboard,notice
+delegation-ready · Reply to message: rendered-change
+delegation-pending · Pin message: rendered-change
+delegation-ready · Branch from here: rendered-change
+delegation-ready · Message Delegation audit lead: rendered-change
+delegation-pending · 1 message with agents: rendered-change
+delegation-pending · Create prompt with voice (browser-based): notice
+delegation-ready · Add to prompt: rendered-change
+delegation-pending · Voice conversation: rendered-change
+delegation-ready · Switch to Nova: rendered-change
+delegation-pending · Switch to Atlas: rendered-change
+delegation-ready · Switch to Pixel: rendered-change
+delegation-ready · Switch to A very long teammate name that must never collide with : rendered-change
+delegation-pending · Switch to Scout: rendered-change
+delegation-ready · Switch to Delegation audit lead: rendered-change
+delegation-pending · Switch to Delegation audit peer: rendered-change
+delegation-ready · Add agent: rendered-change
+61 distinct enabled controls; 0 failures

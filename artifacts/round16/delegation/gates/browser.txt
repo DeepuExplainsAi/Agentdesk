@@ -1,0 +1,20 @@
+[WebServer] (node:130195) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:130182) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:130203) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1440 (12.5s)
+  ✓  2 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1024 (5.4s)
+  ✓  3 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 390 (5.0s)
+  ✓  4 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1440 (22.6s)
+  ✓  5 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1024 (11.1s)
+  ✓  6 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 390 (8.5s)
+  ✓  7 tests/e2e/questions.spec.ts:145:1 › view-only member sees the persisted question but cannot answer or activate keyboard choices (2.7s)
+  ✓  8 tests/e2e/review-hardening.spec.ts:9:1 › quiet-only history, quiet search and status polling recover visibly across reload (8.2s)
+  ✓  9 tests/e2e/review-hardening.spec.ts:130:1 › workspace tools retain policies and review records across close and reload (6.2s)
+
+  9 passed (1.4m)

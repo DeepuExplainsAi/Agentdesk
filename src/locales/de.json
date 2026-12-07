@@ -2093,5 +2093,15 @@
   "r16Answered": "Antwort: {answer}",
   "r16Skipped": "Übersprungen",
   "r16AnswerFailed": "Die Antwort konnte nicht gespeichert werden. Bitte erneut versuchen.",
-  "r16NoQuestions": "Keine Fragen in diesem Gespräch."
+  "r16NoQuestions": "Keine Fragen in diesem Gespräch.",
+  "r16Delegation": "Anfragen an Teammitglieder",
+  "r16Messaged": "{count} Teammitglieder angeschrieben",
+  "r16RepliesReady": "Antworten erhalten {done}/{total}",
+  "r16WaitingReplies": "Warte auf Antworten {done}/{total}",
+  "r16UnavailablePeer": "Teammitglied nicht verfügbar",
+  "r16Replied": "Geantwortet",
+  "r16PeerWorking": "In Arbeit",
+  "r16NoReplyYet": "Noch keine Antwort",
+  "r16RepliesPaused": "Antwortzusammenfassung nach Wiederherstellung pausiert",
+  "r16ResumeReplies": "Antworten fortsetzen"
 }

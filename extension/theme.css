@@ -4188,3 +4188,8 @@ html {
   --question-3: 999px;
   --question-4: 2px 6px;
 }
+
+:root {
+  --delegation-question-max: 30vh;
+  --delegation-progress-max: 20vh;
+}

@@ -2093,5 +2093,15 @@
   "r16Answered": "Risposta: {answer}",
   "r16Skipped": "Saltata",
   "r16AnswerFailed": "Impossibile salvare la risposta. Riprova.",
-  "r16NoQuestions": "Nessuna domanda in questa conversazione."
+  "r16NoQuestions": "Nessuna domanda in questa conversazione.",
+  "r16Delegation": "Richieste ai colleghi",
+  "r16Messaged": "Messaggio inviato a {count} colleghi",
+  "r16RepliesReady": "Risposte ricevute {done}/{total}",
+  "r16WaitingReplies": "In attesa di risposte {done}/{total}",
+  "r16UnavailablePeer": "Collega non disponibile",
+  "r16Replied": "Ha risposto",
+  "r16PeerWorking": "Al lavoro",
+  "r16NoReplyYet": "Nessuna risposta ancora",
+  "r16RepliesPaused": "Sintesi delle risposte sospesa dopo il ripristino",
+  "r16ResumeReplies": "Riprendi risposte"
 }

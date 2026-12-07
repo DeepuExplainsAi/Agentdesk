@@ -2093,5 +2093,15 @@
   "r16Answered": "回答: {answer}",
   "r16Skipped": "スキップ済み",
   "r16AnswerFailed": "回答を保存できませんでした。もう一度お試しください。",
-  "r16NoQuestions": "この会話には質問がありません。"
+  "r16NoQuestions": "この会話には質問がありません。",
+  "r16Delegation": "チームメイトへの依頼",
+  "r16Messaged": "{count} 人に送信済み",
+  "r16RepliesReady": "返信受信 {done}/{total}",
+  "r16WaitingReplies": "返信待ち {done}/{total}",
+  "r16UnavailablePeer": "チームメイトは利用できません",
+  "r16Replied": "返信済み",
+  "r16PeerWorking": "作業中",
+  "r16NoReplyYet": "まだ返信がありません",
+  "r16RepliesPaused": "復元後に返信の要約を一時停止しています",
+  "r16ResumeReplies": "返信を再開"
 }

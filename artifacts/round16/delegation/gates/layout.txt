@@ -1,0 +1,12 @@
+(node:135599) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+1440x900 populated-schedule: 0
+1440x900 delegation-pending: 0
+1440x900 delegation-ready: 0
+1024x768 populated-schedule: 0
+1024x768 delegation-pending: 0
+1024x768 delegation-ready: 0
+390x844 populated-schedule: 0
+390x844 delegation-pending: 0
+390x844 delegation-ready: 0
+9 states/viewports; 0 findings. See artifacts/round16/layout-delegation-reviewed/results.json

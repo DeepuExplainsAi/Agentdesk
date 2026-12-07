@@ -7,7 +7,9 @@ import Avatar from './Avatar';
 import Icon from './Icon';
 import { IconButton, Toggle, Badge, Modal, Field, Empty } from './UI';
 const format = (r: Routine) =>
-  `${r.kind === 'cron' ? r.cron : r.kind[0].toUpperCase() + r.kind.slice(1)} · ${r.time} · ${r.timezone}`;
+  r.kind === 'cron'
+    ? `${r.cron} · ${r.timezone}`
+    : `${r.kind[0].toUpperCase() + r.kind.slice(1)} · ${r.time} · ${r.timezone}`;
 export default function Schedule() {
   const [editing, setEditing] = createSignal<Routine | null | undefined>();
   const [month, setMonth] = createSignal(

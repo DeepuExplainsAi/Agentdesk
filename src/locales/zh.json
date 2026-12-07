@@ -2093,5 +2093,15 @@
   "r16Answered": "回答：{answer}",
   "r16Skipped": "已跳过",
   "r16AnswerFailed": "无法保存回答，请重试。",
-  "r16NoQuestions": "此对话中没有问题。"
+  "r16NoQuestions": "此对话中没有问题。",
+  "r16Delegation": "队友请求",
+  "r16Messaged": "已向 {count} 位队友发送消息",
+  "r16RepliesReady": "已收到回复 {done}/{total}",
+  "r16WaitingReplies": "等待回复 {done}/{total}",
+  "r16UnavailablePeer": "队友不可用",
+  "r16Replied": "已回复",
+  "r16PeerWorking": "工作中",
+  "r16NoReplyYet": "暂无回复",
+  "r16RepliesPaused": "恢复后已暂停回复汇总",
+  "r16ResumeReplies": "继续回复"
 }

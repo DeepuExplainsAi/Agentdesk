@@ -1,0 +1,60 @@
+{
+  "generatedAt": "2026-12-07T04:06:06.037Z",
+  "mode": "targeted",
+  "screens": 6,
+  "expectedScreens": 6,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 192,
+  "records": [
+    {
+      "screen": "delegation-ready",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-delegation-ready.png",
+      "controls": 62
+    },
+    {
+      "screen": "delegation-pending",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-delegation-pending.png",
+      "controls": 62
+    },
+    {
+      "screen": "delegation-pending",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-delegation-pending.png",
+      "controls": 62
+    },
+    {
+      "screen": "delegation-ready",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-delegation-ready.png",
+      "controls": 62
+    },
+    {
+      "screen": "delegation-ready",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-delegation-ready.png",
+      "controls": 34
+    },
+    {
+      "screen": "delegation-pending",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-delegation-pending.png",
+      "controls": 34
+    }
+  ]
+}

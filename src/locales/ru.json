@@ -2093,5 +2093,15 @@
   "r16Answered": "Ответ: {answer}",
   "r16Skipped": "Пропущено",
   "r16AnswerFailed": "Не удалось сохранить ответ. Повторите попытку.",
-  "r16NoQuestions": "В этом разговоре нет вопросов."
+  "r16NoQuestions": "В этом разговоре нет вопросов.",
+  "r16Delegation": "Запросы коллегам",
+  "r16Messaged": "Сообщения отправлены коллегам: {count}",
+  "r16RepliesReady": "Получено ответов {done}/{total}",
+  "r16WaitingReplies": "Ожидание ответов {done}/{total}",
+  "r16UnavailablePeer": "Коллега недоступен",
+  "r16Replied": "Ответил",
+  "r16PeerWorking": "Работает",
+  "r16NoReplyYet": "Ответа пока нет",
+  "r16RepliesPaused": "Сводка ответов приостановлена после восстановления",
+  "r16ResumeReplies": "Продолжить ответы"
 }

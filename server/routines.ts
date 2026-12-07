@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+import { commandSchemas } from '../shared/contracts';
 import { PublicError } from './public-error';
 import { CronExpressionParser } from 'cron-parser';
 import type { Core } from './core';
@@ -42,6 +44,53 @@ export function nextOccurrence(
   } catch {
     throw new PublicError('This cron schedule is invalid or has no upcoming run');
   }
+}
+/** Agent tool requests use deterministic IDs and atomic save/run-now persistence. */
+export function scheduleAgentTask(core: Core, agentId: string, raw: unknown, requestId: string) {
+  const input = commandSchemas['routine.save'].parse({
+    ...(raw as object),
+    agentId,
+    kind: 'cron',
+    time: '00:00',
+    startAt: Date.now(),
+    enabled: true,
+  });
+  core.require('agents', agentId);
+  const id = 'routine-' + createHash('sha256').update(requestId).digest('hex');
+  const previous = core.store.get<Routine>('routines', id);
+  if (
+    previous &&
+    ['agentId', 'name', 'prompt', 'cron', 'timezone'].some(
+      (key) => previous[key as keyof Routine] !== input[key as keyof typeof input],
+    )
+  )
+    throw new PublicError('Schedule request already used for different content');
+  const routine: Routine = previous || {
+    ...input,
+    id,
+    nextRun: nextOccurrence(input),
+    createdAt: Date.now(),
+  };
+  const delivery = core.store.transaction(() => {
+    core.store.put('routines', routine);
+    const turn = core.enqueue({
+      agentId,
+      text: routine.prompt,
+      clientMessageId: 'run-' + id,
+      sender: 'routine',
+      routineId: id,
+    });
+    core.store.put('routines', { ...routine, lastRun: Date.now() });
+    return turn;
+  });
+  return {
+    id: routine.id,
+    name: routine.name,
+    cron: routine.cron,
+    timezone: routine.timezone,
+    nextRun: routine.nextRun,
+    runNowDeliveryId: delivery.id,
+  };
 }
 export class Routines {
   timer: ReturnType<typeof setInterval>;

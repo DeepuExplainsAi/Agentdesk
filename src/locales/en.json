@@ -2093,5 +2093,15 @@
   "r16Answered": "Answered: {answer}",
   "r16Skipped": "Skipped",
   "r16AnswerFailed": "Answer could not be saved. Please retry.",
-  "r16NoQuestions": "No questions in this conversation."
+  "r16NoQuestions": "No questions in this conversation.",
+  "r16Delegation": "Teammate requests",
+  "r16Messaged": "Teammates messaged: {count}",
+  "r16RepliesReady": "Replies received {done}/{total}",
+  "r16WaitingReplies": "Waiting for replies {done}/{total}",
+  "r16UnavailablePeer": "Unavailable teammate",
+  "r16Replied": "Replied",
+  "r16PeerWorking": "Working",
+  "r16NoReplyYet": "No reply yet",
+  "r16RepliesPaused": "Reply synthesis paused after restore",
+  "r16ResumeReplies": "Resume replies"
 }

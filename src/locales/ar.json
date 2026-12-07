@@ -2093,5 +2093,15 @@
   "r16Answered": "الإجابة: {answer}",
   "r16Skipped": "تم التخطي",
   "r16AnswerFailed": "تعذر حفظ الإجابة. حاول مجددًا.",
-  "r16NoQuestions": "لا توجد أسئلة في هذه المحادثة."
+  "r16NoQuestions": "لا توجد أسئلة في هذه المحادثة.",
+  "r16Delegation": "طلبات الزملاء",
+  "r16Messaged": "تمت مراسلة {count} من الزملاء",
+  "r16RepliesReady": "تم استلام الردود {done}/{total}",
+  "r16WaitingReplies": "بانتظار الردود {done}/{total}",
+  "r16UnavailablePeer": "الزميل غير متاح",
+  "r16Replied": "تم الرد",
+  "r16PeerWorking": "قيد العمل",
+  "r16NoReplyYet": "لا يوجد رد بعد",
+  "r16RepliesPaused": "تم إيقاف تلخيص الردود بعد الاستعادة",
+  "r16ResumeReplies": "استئناف الردود"
 }

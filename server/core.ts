@@ -161,6 +161,13 @@ export class Core {
         input.routineId && this.store.get<any>('routineOptions', input.routineId)?.quiet
       ),
       routineId: input.routineId,
+      continuationOf: input.continuationOf,
+      parentDeliveryId: input.parentDeliveryId,
+      delegationPath: input.delegationPath,
+      summaryFor: input.summaryFor,
+      summarySources: input.summarySources,
+      summaryRevision: input.summaryRevision,
+      noTools: input.noTools,
       rootTaskId: input.rootTaskId,
       channelRequestId: input.channelRequestId,
       packet: input.packet,
@@ -655,6 +662,11 @@ export class Core {
             agentId: question.agentId,
             routedAgentId: question.agentId,
             sender: source?.sender,
+            continuationOf: source?.id,
+            parentDeliveryId: source?.parentDeliveryId,
+            delegationPath: source?.delegationPath,
+            noTools: source?.noTools,
+            summaryFor: source?.summaryFor,
             rootTaskId: source?.rootTaskId,
             conversationId: question.conversationId,
             text: input.skip ? 'Skipped question: ' + question.text : answer,
@@ -664,7 +676,13 @@ export class Core {
             packetPrepared: source?.packetPrepared,
             contextMessageIds: source?.contextMessageIds,
           });
-          if (source) this.delivery({ ...source, status: 'complete' });
+          if (source) {
+            // Keep outstanding peer work attached to the user-answer continuation.
+            for (const child of this.snapshot().deliveries)
+              if (child.parentDeliveryId === source.id)
+                this.delivery({ ...child, parentDeliveryId: delivery.id });
+            this.delivery({ ...source, status: 'complete', resumedBy: delivery.id });
+          }
           return this.store.put('questions', {
             ...question,
             status,
@@ -1096,12 +1114,20 @@ export class Core {
         });
         break;
       }
+      case 'delivery.resumeReplies': {
+        const source = this.getDelivery(input.id);
+        if (source.status !== 'complete' || (!source.repliesPaused && !source.replyError))
+          throw new PublicError('Replies are not paused');
+        result = this.delivery({ ...source, repliesPaused: false, replyError: undefined });
+        this.onEnqueue?.(source.agentId, source.conversationId);
+        break;
+      }
       case 'delivery.retry': {
         const d = this.getDelivery(input.id);
         if (!['error', 'stopped'].includes(d.status))
           throw new PublicError('Only failed or stopped deliveries can be retried');
         const m = this.getMessage(d.id);
-        result = this.enqueue({
+        const retried = this.enqueue({
           agentId: d.agentId,
           conversationId: d.conversationId,
           text: d.text,
@@ -1112,7 +1138,17 @@ export class Core {
           contextMessageIds: d.contextMessageIds,
           attachments: m.attachments,
           replyTo: m.replyTo,
+          continuationOf: d.parentDeliveryId || d.summaryFor ? d.id : undefined,
+          parentDeliveryId: d.parentDeliveryId,
+          delegationPath: d.delegationPath,
+          summaryFor: d.summaryFor,
+          summarySources: d.summarySources,
+          summaryRevision: d.summaryRevision,
+          noTools: d.noTools,
+          sender: d.sender,
         });
+        if (d.parentDeliveryId || d.summaryFor) this.delivery({ ...d, resumedBy: retried.id });
+        result = retried;
         break;
       }
       case 'message.search': {
