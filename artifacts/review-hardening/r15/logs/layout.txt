@@ -1,0 +1,40 @@
+
+> agentdesk@0.1.0 layout:audit
+> tsx scripts/layout-audit.ts --only=^(agent-tools-|command-provider-(configured|manager)|depth-disclosures-) --output=artifacts/review-hardening/r15/layout
+
+1440x900 agent-tools-ask-helpers: 0
+1440x900 command-provider-manager: 0
+1440x900 agent-tools-memory-review: 0
+1440x900 agent-tools-create-transfer: 0
+1440x900 agent-tools-policies-tasks: 0
+1440x900 agent-tools-routines-workflows: 0
+1440x900 agent-tools-memory-proposal: 0
+1440x900 agent-tools-proposal-review: 0
+(node:18211) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+1440x900 depth-disclosures-closed: 0
+1440x900 command-provider-configured: 0
+1440x900 depth-disclosures-open: 0
+1024x768 agent-tools-ask-helpers: 0
+1024x768 command-provider-manager: 0
+1024x768 agent-tools-create-transfer: 0
+1024x768 agent-tools-memory-review: 0
+1024x768 agent-tools-policies-tasks: 0
+1024x768 agent-tools-routines-workflows: 0
+1024x768 agent-tools-memory-proposal: 0
+1024x768 agent-tools-proposal-review: 0
+1024x768 command-provider-configured: 0
+1024x768 depth-disclosures-closed: 0
+1024x768 depth-disclosures-open: 0
+390x844 command-provider-manager: 0
+390x844 agent-tools-ask-helpers: 0
+390x844 agent-tools-memory-review: 0
+390x844 agent-tools-create-transfer: 0
+390x844 agent-tools-routines-workflows: 0
+390x844 agent-tools-policies-tasks: 0
+390x844 agent-tools-memory-proposal: 0
+390x844 agent-tools-proposal-review: 0
+390x844 depth-disclosures-closed: 0
+390x844 command-provider-configured: 0
+390x844 depth-disclosures-open: 0
+33 states/viewports; 0 findings. See artifacts/review-hardening/r15/layout/results.json

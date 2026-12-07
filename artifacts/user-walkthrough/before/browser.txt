@@ -1,0 +1,47 @@
+[WebServer] (node:273964) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1440px (47.8s)
+
+
+  1) tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1440px
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.crm-table tbody tr').filter({ hasText: 'Walkthrough customer' })
+    Expected substring: "Updated through visible UI"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('.crm-table tbody tr').filter({ hasText: 'Walkthrough customer' }) with timeout 10000ms
+      - waiting for locator('.crm-table tbody tr').filter({ hasText: 'Walkthrough customer' })
+
+
+      158 |         .getByLabel('Import customers CSV', { exact: true })
+      159 |         .setInputFiles({ name: 'customers.csv', mimeType: 'text/csv', buffer: Buffer.from(csv) });
+    > 160 |       await expect(customerRow()).toContainText('Updated through visible UI');
+          |                                   ^
+      161 |       await page.reload();
+      162 |       await nav(page, 'CRM');
+      163 |       await expect(customerRow()).toContainText('customer@example.test');
+        at /home/user/Agentdesk/tests/e2e/user-walkthrough.spec.ts:160:35
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/user-walkthrough/browser-before/user-walkthrough-user-walk-5f6f1-ustomer-lifecycle-at-1440px/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/user-walkthrough/browser-before/user-walkthrough-user-walk-5f6f1-ustomer-lifecycle-at-1440px/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/user-walkthrough/browser-before/user-walkthrough-user-walk-5f6f1-ustomer-lifecycle-at-1440px/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/user-walkthrough/browser-before/user-walkthrough-user-walk-5f6f1-ustomer-lifecycle-at-1440px/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1440px

@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "parsedTypeScriptFiles": 179,
+  "failures": [],
+  "limitations": [
+    "TypeScript syntax only; no type checking or JSX validation",
+    "Naming scope is tracked files, including staged additions",
+    "No build, browser, capture or layout acceptance inferred"
+  ]
+}

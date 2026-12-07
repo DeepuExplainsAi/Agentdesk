@@ -1,0 +1,10 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+ ✓ tests/name-hygiene.test.ts (1 test) 467ms
+   ✓ keeps tracked and new non-ignored source and narratives neutral, excluding only the rule dictionary 462ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:36:17
+   Duration  619ms (tests 96%, import 3%, worker 1%)

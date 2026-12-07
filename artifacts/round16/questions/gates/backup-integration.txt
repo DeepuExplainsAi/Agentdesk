@@ -1,0 +1,27 @@
+RUN  v5.1.2 /home/user/Agentdesk
+
+(node:61173) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round6-depth.test.ts (15 tests) 3447ms
+   ✓ runs the real JSONL child through send/stream/queue/steer/stop/crash/restart/resume with persisted plan and tool events 483ms
+   ✓ bounds child output, timeout, invalid events and unsafe environment; never interprets shell text 525ms
+   ✓ side questions and helpers do not insert chat history; proposals require explicit approval and portable import contains no provider secrets 1017ms
+   ✓ enforces communication rules, tombstones deletion, and shared-task state transitions 341ms
+   ✓ creates revocable token calendar/webhook access, routine quiet-change metadata and failed-run retry 393ms
+   ✓ persists queued work across a real store reopen and marks interrupted active turns recoverable 323ms
+(node:61316) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+stdout | tests/round5-reliability.test.ts > measures 200 agents, 50 channels and 20,000 persisted messages with a 1000ms snapshot and 200ms indexed-conversation search budget
+{"fixture":"200 agents / 50 channels / 20k messages","snapshotMs":74,"searchMs":1,"snapshotBudgetMs":1000,"searchBudgetMs":200}
+
+ ✓ tests/round5-reliability.test.ts (6 tests) 2452ms
+   ✓ fans out @everyone to real mock turns, routes named mentions and requests actual channel summaries 1575ms
+   ✓ measures 200 agents, 50 channels and 20,000 persisted messages with a 1000ms snapshot and 200ms indexed-conversation search budget 452ms
+(node:61382) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/questions.test.ts (10 tests) 639ms
+
+ Test Files  3 passed (3)
+      Tests  31 passed (31)
+   Start at  20:11:43
+   Duration  8.19s (tests 85%, import 12%, transform 3%)

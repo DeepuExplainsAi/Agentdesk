@@ -1,0 +1,83 @@
+{
+  "status": "SCOPED_LOCAL_VERIFICATION_COMPLETE",
+  "standingPolicy": "AGENTS.md",
+  "fullClick": {
+    "states": 187,
+    "completedStates": 187,
+    "complete": true,
+    "status": "FAIL",
+    "distinctControls": 1089,
+    "disabledControls": 193,
+    "failures": 2
+  },
+  "clickRetest": {
+    "states": 2,
+    "completedStates": 2,
+    "complete": true,
+    "status": "PASS",
+    "distinctControls": 88,
+    "disabledControls": 5,
+    "failures": 0
+  },
+  "compactControl": {
+    "tests": 1,
+    "status": "PASS",
+    "retries": 0,
+    "receipt": "logs/compact.txt"
+  },
+  "fullLayout": {
+    "mode": "full",
+    "screens": 561,
+    "expectedScreens": 561,
+    "complete": true,
+    "status": "PASS",
+    "findings": 0,
+    "registryStates": 187
+  },
+  "functionalBrowser": {
+    "tests": 58,
+    "status": "PASS",
+    "retries": 0,
+    "duration": "13.2m",
+    "receipt": "logs/functional.txt",
+    "excludedDuplicateGlobals": [
+      "every distinct enabled button/menu item",
+      "registered layout smoke states"
+    ]
+  },
+  "focusedNewBrowser": {
+    "tests": 7,
+    "status": "PASS",
+    "includedInFunctional58": true
+  },
+  "unit": {
+    "tests": 229,
+    "files": 49,
+    "status": "PASS"
+  },
+  "offline": {
+    "tests": 37,
+    "status": "PASS"
+  },
+  "build": "PASS",
+  "desktopBundle": "PASS",
+  "format": "PASS",
+  "entireClickCrawlRepeatedAfterFixes": false,
+  "applicationChangedForCompactSupplement": false,
+  "nativeGuiAccepted": false,
+  "realServicesAccepted": false,
+  "privateValueClearance": false,
+  "fullProseTranslationAccepted": false,
+  "pr": 3,
+  "mergeAuthorized": false,
+  "publicationHygiene": {
+    "firstHostedAttempt": "FAIL at unit gate; packaging not reached",
+    "policyWordingCorrected": true,
+    "guardIncludesTrackedAndNewNonIgnoredFiles": true,
+    "sameUntrackedProbeOldGuard": "PASS (blind spot demonstrated)",
+    "sameUntrackedProbeStrengthenedGuard": "FAIL (detection demonstrated)",
+    "probeRemoved": true,
+    "postStageFullUnitsAndBuildsAndFormat": "PASS",
+    "finalHostedHead": "See current PR3 checks and exact-head follow-up comment"
+  }
+}

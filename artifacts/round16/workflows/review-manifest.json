@@ -1,0 +1,314 @@
+{
+  "mode": "host-applied delegated review; not independent",
+  "passes": 3,
+  "high": 0,
+  "critical": 0,
+  "medium": 0,
+  "files": [
+    {
+      "path": "DECISIONS.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "08043e626d89c93c38f877bb055e5ebc80f2cca338721c1c31f31ef59211daea"
+    },
+    {
+      "path": "GAPS.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "68b6cfa46acdac9ce577e648a7503ea21a2759f1313a749df5e322745bebd0f5"
+    },
+    {
+      "path": "artifacts/round16/gap-matrix.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "2bde9b8c47f07a3ea8f74eee08d5c47a3f814128a857cd01f795378ac9a11f32"
+    },
+    {
+      "path": "artifacts/round16/workflows/README.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "35684fc6bc76ad47c79dba8ff2827b2577fee4bcf80f4196caa9716bbb448f59"
+    },
+    {
+      "path": "artifacts/round16/workflows/REVIEW.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "a9e8d164289572be29b16d5fee6237f3bf8cb7f4e2154576a2cc64e139b851ef"
+    },
+    {
+      "path": "artifacts/round16/workflows/controls.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "60227db73aeed8899a9aaac9e6fcb33499a614bfccbe16161c4f0bd09319e707"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/branch-regression-green.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "bf34136e225ac9b549743215361a9fa7e8992cccef80ddbf8ccee58015295ed2"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/branch-regression-red.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "6cd723a49193da7cd4638110506b0798c957e7c9d83b14533287f6f42f833342"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/browser.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "7f80286290215aa162ee90a75676fc2340d896c1f33a5fd2a7e7fc61a171d901"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/controls.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "e6f44c1c4a4a1c14109077c5324b300ef12c1a5bd01ade57eaa824ae58d96720"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/desktop.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "6878d6fe3ca385591a6a5108b940fb7584dd78e932a99b84e728a1e5260061ae"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/format.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "16c390206e64b14e97181f176739caf45d9414e07611639dfaa03ad8ec7d7658"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/hygiene.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "ca5035fec8b94d350b5160940bcd0ce723d28c4333314d46af042f55b067fbe5"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/initial-regression-red.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "3c5444a5ade715fecae559374753eba8e0d8c1ecd6a669153e3763fb04cffe70"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/inventory.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "fe0d277244f9d4be523d033ef2d201b69ebaac94613835b947b04155cd0ccdc2"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/layouts.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "4a36d72c246e05f2a56f8254fc76b344fb8cc47f9bb9a46608374b8a45e690af"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/offline.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "83feecee097d8a09de77b02c159dbcb28afb06105adf2009803d626549192088"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/regressions.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "8d1b54526a414e4e130eeec21b03fc040a6579d5041cca20f5ca712740de0e41"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/svg-regression-green.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "d8d7223e561c9085591fb7ebbc0535ef3d4c2fbfafbfb6d069bd719a01ebdfc7"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/svg-regression-red.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "72f69d3d119900a5a1ceb67d033c965a9a6b3d5ae56a87e8c66992116e34306e"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/units.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "be8d2e4ace63c0cb31457f87823187fa3e1919aa557631ada49a691811baba8d"
+    },
+    {
+      "path": "artifacts/round16/workflows/gates/web.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "e954a5d255908dbc33bbd02282294049e82ee13206bb70e14620fed83ef017a7"
+    },
+    {
+      "path": "artifacts/round16/workflows/layouts.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "bc3772884a0392ef6a69d4933d542b7859b3703b1bc700854548319da4f39e5c"
+    },
+    {
+      "path": "artifacts/round16/workflows/ocr-final-rules.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "049acf810ea81ea0db78dfc9e024d6bd5718b5f503506676a56879aa30647651"
+    },
+    {
+      "path": "artifacts/round16/workflows/review-manifest.json",
+      "review": "explicit delegation rules and host inspection",
+      "note": "Self hash omitted; generated manifest inspected as metadata."
+    },
+    {
+      "path": "artifacts/round16/workflows/screenshots/1024-canvas.png",
+      "review": "own-app capture; representative screenshots visually inspected",
+      "sha256": "f18c67212f089e5eb96b4f0c1da860d8cd6879d7d506f812ad4a98fc118d0dff"
+    },
+    {
+      "path": "artifacts/round16/workflows/screenshots/1024-conditional-join.png",
+      "review": "own-app capture; representative screenshots visually inspected",
+      "sha256": "99fe382ff230529abfd4257615289287c42272e524bd08f652c6ddd5d67e8b49"
+    },
+    {
+      "path": "artifacts/round16/workflows/screenshots/1440-canvas.png",
+      "review": "own-app capture; representative screenshots visually inspected",
+      "sha256": "6ca454d06c5fad558ae9b716eaaf54aebe66139cd9bfeb2892c790e528ddbcd3"
+    },
+    {
+      "path": "artifacts/round16/workflows/screenshots/1440-conditional-join.png",
+      "review": "own-app capture; representative screenshots visually inspected",
+      "sha256": "13afeb4551c94252a02dbcaae2fc1ed185c3400ae1facd6d10b48f6647c46af3"
+    },
+    {
+      "path": "artifacts/round16/workflows/screenshots/390-canvas.png",
+      "review": "own-app capture; representative screenshots visually inspected",
+      "sha256": "7dfa070240f17f1aae6601aa8e4e57ad8fc3bd4912505bba70e0173b73eb08f4"
+    },
+    {
+      "path": "artifacts/round16/workflows/screenshots/390-conditional-join.png",
+      "review": "own-app capture; representative screenshots visually inspected",
+      "sha256": "4b2b9678ce3eb7e628c61bad45b6d7312b0a9a29af51efc71f0f9f4c0cc68698"
+    },
+    {
+      "path": "docs/API.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "1104fe7b40f07b8f1a81b9ece83e39b0f4a77507640cc97e1c7a1b581f98bc41"
+    },
+    {
+      "path": "docs/FEATURE-MATRIX.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "5e36b3d66b96cdb4de43492309cbb72aaa5af8a28580d2f89bfea633461e4f51"
+    },
+    {
+      "path": "extension/theme.css",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "9a7f6561338f42616736349abfe2e268d970fb60aebfda91d9f7a4afb9d5cbac"
+    },
+    {
+      "path": "scripts/audit/catalog.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "ad280a5a6db8fdb54c3b25993154644f216a825185f25e942887a50dbbe98dd0"
+    },
+    {
+      "path": "scripts/click-audit.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "dd53d5b8e647932952202da9f9b45c230530d88ca223606c4d37e4dac006b17d"
+    },
+    {
+      "path": "server/backup.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "45982c893de3f28c5e84bc339e2a81c27017b3459a09ede1e047fbad93445bb2"
+    },
+    {
+      "path": "server/workflow-triggers.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "621cd5037433a817ab7240a2155b104bf8e6fd1437369c81add3b8b7fa16fb30"
+    },
+    {
+      "path": "server/workflows.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "773416c52e72333a474d48296ae25731477ae480d82f43a2a08d44dee0ce4e81"
+    },
+    {
+      "path": "shared/contracts.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "5bf9a69d5a31f20a33395e6bb3dd64f719780991e68c2d564b23aa259cb06726"
+    },
+    {
+      "path": "shared/types.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "bb161bf07f62218138b77809dd23775f1115537440abed4c8b66a4309e8abf6a"
+    },
+    {
+      "path": "shared/workflow-inputs.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "ffbb6ab49a52c4767b32be8329df23c641696759afaf7e931a34ae61f79595f1"
+    },
+    {
+      "path": "src/components/Workflows.tsx",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "7b70c6ae8132a9ded58a9b6adcb86bd5d03b9818fac80b5de0a58a9ca1d1b10f"
+    },
+    {
+      "path": "src/layout-fixes.css",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "b829b60bef8611b8830ae54e3053b967ffaf03c36dd4fed8fd239ea145a7eb45"
+    },
+    {
+      "path": "src/locales/ar.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "ad0a4858453206c4b9e1de7cbe92bffcf12039dd95a0f1e365254e916ee22b2d"
+    },
+    {
+      "path": "src/locales/de.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "d13ab0fdb62f9bf5d617898da81b2a9d6cb39320eb25fe35cb6d3f6ab915a4f5"
+    },
+    {
+      "path": "src/locales/en.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "a7bc7ea04d78300e180c47f9b38da554c31309fd025f81740bbee5b087cab4fa"
+    },
+    {
+      "path": "src/locales/es.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "99bea219519709d292c71359ec83bccb9df58678d20cd4b5a9f2057941e3cf50"
+    },
+    {
+      "path": "src/locales/fr.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "d65c74448644c9ddb1daae02c1a2c20b54b7ac69205db8d0b4fcd5c0e4528584"
+    },
+    {
+      "path": "src/locales/hi.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "473794fc43be1e6f39fa5974812a98e71954634f3dd10720e601fc422bbf142e"
+    },
+    {
+      "path": "src/locales/it.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "cd51fbc945915c7d1806543ba9582d7cda0f914048f62c4f3e7802250ce7516f"
+    },
+    {
+      "path": "src/locales/ja.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "2a63c00a18361c87cfed01be050618c8d10c58e51bff1f99f67b94a7a67eebfc"
+    },
+    {
+      "path": "src/locales/ko.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "c5a89fe244f098f8d071c7ebe1e7958ae41090ea9b2136d03e368e979a092269"
+    },
+    {
+      "path": "src/locales/pt.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "54063c2a1572432b69852a4ae480d16817db7e4ffc5a19b2ad158b68e6bd73e7"
+    },
+    {
+      "path": "src/locales/ru.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "20ccdcbec12bdd8d917541ada19850272988bca8386d9776151c7215b3ab026a"
+    },
+    {
+      "path": "src/locales/zh.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "6bc090d55dddc64ce92bfa090711472c25ef5d4856845335bec57deace136a28"
+    },
+    {
+      "path": "src/tokens.css",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "9a7f6561338f42616736349abfe2e268d970fb60aebfda91d9f7a4afb9d5cbac"
+    },
+    {
+      "path": "tests/e2e/audit-inventory.spec.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "85b2548a1458f67668afeed3969aaf7c5c77a32c8bdbcd033262f76b3f99242b"
+    },
+    {
+      "path": "tests/e2e/workflow-steps.spec.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "8c7a3e9579fd34c7e4e6af989cb97171a292677c8d52c9343e42ce6782bf40e0"
+    },
+    {
+      "path": "tests/placeholder-policy.test.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "f9b9ef8152b72a78e991227cf07329529b5cb185dacdad5376dc1846a331e43d"
+    },
+    {
+      "path": "tests/workflow-steps.test.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "508d2d6d75c60fe9b640f7bdb66a8b44c6bb7d15e0837bebd37ef63658c68d6f"
+    }
+  ]
+}

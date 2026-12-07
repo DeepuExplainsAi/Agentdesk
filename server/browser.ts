@@ -1,5 +1,8 @@
+import { registerBrowserTeaching, recordingAttachment } from './browser-teaching';
+import { browserProcedure, type BrowserProcedure } from '../shared/browser-teaching';
+import { rejectConsent, inspectChallenge, safeTabUrl } from './browser-depth';
 import type { Secrets } from './secrets';
-import { currentActor } from './request-context';
+import { agentAccessLevel, currentActor } from './request-context';
 import { assertSpawnAllowed } from './safe-mode';
 import { publicFetch } from './network-policy';
 import { PublicError } from './public-error';
@@ -29,7 +32,11 @@ export class BrowserService {
   contexts = new Map<string, BrowserContext>();
   pending = new Map<string, Promise<Page>>();
   pendingContexts = new Map<string, Promise<BrowserContext>>();
+  private actionTails = new Map<string, Promise<unknown>>();
+  private replayingTabs = new Map<string, () => void>();
   closed = false;
+  humanUse = new Set<string>();
+  privateContexts = new Set<string>();
   referenceGeneration = 0;
   captureProtected = new Set<string>();
   captureEpoch = new Map<string, number>();
@@ -39,7 +46,10 @@ export class BrowserService {
     readonly core: Core,
     readonly secrets?: Secrets,
   ) {
+    for (const tab of core.store.all<BrowserTab>('browserTabs'))
+      if (tab.ephemeral) core.store.remove('browserTabs', tab.id);
     registerBrowserLogin(this);
+    registerBrowserTeaching(this);
     this.idleTimer = setInterval(() => void this.unloadIdle(), 60000);
     this.idleTimer.unref();
     this.cleanup = () => {
@@ -72,6 +82,8 @@ export class BrowserService {
     });
     core.handlers.set('browser.focus', ({ id }) => {
       const tab = core.require<BrowserTab>('browserTabs', id);
+      if (['chat', 'manage'].includes(agentAccessLevel(currentActor(), tab.agentId)))
+        this.humanUse.add(id);
       return core.store.put('browserFocus', { id: tab.agentId, tabId: id });
     });
     core.handlers.set('browser.agentClose', async ({ id, agentId }) => {
@@ -85,13 +97,26 @@ export class BrowserService {
       core.require('agents', agentId);
       const key = 'browser-profile-' + this.contextKey(agentId);
       if (action === 'save') {
+        if (this.privateContexts.has(this.contextKey(agentId)))
+          throw new PublicError(
+            'Profile saving disabled after a private popup; credentials remain memory-only',
+          );
         if (!this.secrets) throw new PublicError('Secret storage unavailable');
-        this.secrets.set(key, JSON.stringify(await (await this.context(agentId)).storageState()));
+        const context = await this.context(agentId);
+        const state = JSON.stringify(await context.storageState());
+        if (
+          this.privateContexts.has(this.contextKey(agentId)) ||
+          context !== this.contexts.get(this.contextKey(agentId))
+        )
+          throw new PublicError('Profile capture invalidated by private popup or context change');
+        this.secrets.set(key, state);
       }
       if (action === 'delete') this.secrets?.remove(key);
       if (action === 'restore') {
-        await this.contexts.get(agentId)?.close();
-        this.contexts.delete(agentId);
+        const contextId = this.contextKey(agentId);
+        await this.contexts.get(contextId)?.close();
+        this.contexts.delete(contextId);
+        this.privateContexts.delete(contextId);
         for (const [id, page] of this.pages) {
           if (core.store.get<BrowserTab>('browserTabs', id)?.agentId === agentId) {
             await page.close().catch(() => {});
@@ -101,15 +126,33 @@ export class BrowserService {
       }
       return { saved: !!this.secrets?.get(key) };
     });
-    core.handlers.set('browser.teach', ({ id, recording }) => {
+    core.handlers.set('browser.teach', ({ id, recording, conversationId }) => {
       const tab = core.require<BrowserTab>('browserTabs', id);
       const old = core.store.get<any>('browserRecordings', id);
-      return core.store.put('browserRecordings', {
-        id,
-        agentId: tab.agentId,
-        url: tab.url,
-        recording,
-        steps: recording ? [] : old?.steps || [],
+      const cid = recording
+        ? conversationId || tab.agentId
+        : old?.conversationId || conversationId || tab.agentId;
+      const thread = core.store.get<{ agentId: string }>('threads', cid),
+        channel = core.store.get<{ agentIds: string[] }>('channels', cid);
+      const validScope =
+        cid === tab.agentId ||
+        thread?.agentId === tab.agentId ||
+        !!channel?.agentIds.includes(tab.agentId);
+      if (recording && !validScope)
+        throw new PublicError('Conversation does not belong to this agent');
+      return core.store.transaction(() => {
+        const row = core.store.put('browserRecordings', {
+          id,
+          agentId: tab.agentId,
+          url: recording ? tab.url : old?.url || tab.url,
+          conversationId: recording ? cid : old?.conversationId || cid,
+          recording,
+          sessionId: recording ? uid('recording') : old?.sessionId,
+          steps: recording ? [] : old?.steps || [],
+        });
+        core.store.put('browserTabs', { ...tab, recording });
+        if (old?.recording && !recording && validScope) recordingAttachment(this, tab, row);
+        return row;
       });
     });
     core.handlers.set('browser.lessons', ({ agentId }) =>
@@ -118,7 +161,15 @@ export class BrowserService {
     core.handlers.set('browser.lesson', async (input) => {
       const tab = core.require<BrowserTab>('browserTabs', input.tabId);
       if (tab.agentId !== input.agentId) throw new PublicError('Lesson agent mismatch');
+      if (agentAccessLevel(currentActor(), tab.agentId) !== 'manage')
+        throw new PublicError('Manage permission required to review browser lessons');
       const recording = core.store.get<any>('browserRecordings', input.tabId);
+      browserProcedure.parse({
+        version: 1,
+        url: recording?.url || tab.url,
+        steps: input.steps,
+        parameters: input.parameters,
+      });
       const id = input.id || uid('lesson');
       const old = input.id ? core.require<any>('browserLessons', id) : undefined;
       if (old && old.agentId !== input.agentId)
@@ -128,7 +179,7 @@ export class BrowserService {
         id,
         url: recording?.url || tab.url,
       });
-      if (!old) {
+      if (!old && !Object.keys(input.parameters).length) {
         const r = await core.execute('routine.save', {
           name: input.name,
           agentId: input.agentId,
@@ -141,31 +192,29 @@ export class BrowserService {
         });
         core.store.put('routines', { ...r, browserLessonId: id });
       }
+      if (Object.keys(input.parameters).length)
+        for (const routine of core.store.all<
+          import('../shared/types').Routine & { browserLessonId?: string }
+        >('routines'))
+          if (routine.browserLessonId === id)
+            core.store.put('routines', { ...routine, enabled: false });
       return row;
     });
-    core.handlers.set('browser.replay', async ({ id, tabId }) => {
-      const lesson = core.require<any>('browserLessons', id),
-        tab = core.require<BrowserTab>('browserTabs', tabId);
+    core.handlers.set('browser.replay', async ({ id, tabId, values }) => {
+      const lesson = core.require<any>('browserLessons', id);
+      const tab = core.require<BrowserTab>('browserTabs', tabId);
       if (tab.agentId !== lesson.agentId) throw new PublicError('Lesson agent mismatch');
-      await core.execute('browser.navigate', { id: tabId, url: lesson.url });
-      await core.execute('browser.teach', { id: tabId, recording: false });
-      for (const step of lesson.steps) {
-        let ref: string | undefined;
-        if (step.selector) {
-          const page = await this.page(tabId);
-          const target = page.locator(step.selector);
-          if ((await target.count()) !== 1)
-            throw new PublicError('Lesson target changed; review steps');
-          await page
-            .locator('[data-agentdesk-ref="e999999"]')
-            .evaluateAll((els) => els.forEach((el) => el.removeAttribute('data-agentdesk-ref')));
-          await target.evaluate((el) => el.setAttribute('data-agentdesk-ref', 'e999999'));
-          ref = 'e999999';
-        }
-        const { selector, ...action } = step;
-        await core.execute('browser.action', { ...action, id: tabId, ...(ref ? { ref } : {}) });
-      }
-      return { steps: lesson.steps.length };
+      return this.replayProcedure(
+        browserProcedure.parse({
+          version: 1,
+          url: lesson.url,
+          steps: lesson.steps,
+          parameters: lesson.parameters || {},
+        }),
+        tabId,
+        values,
+        false,
+      );
     });
     core.handlers.set('browser.open', async ({ agentId, url }) => {
       core.require('agents', agentId);
@@ -205,11 +254,13 @@ export class BrowserService {
       const title = await page.title();
       return core.store.put('browserTabs', {
         ...core.require<BrowserTab>('browserTabs', id),
-        url: target,
-        title,
+        url: tab.ephemeral ? safeTabUrl(target) : target,
+        title: tab.ephemeral ? 'Private popup' : title,
       });
     });
     core.handlers.set('browser.takeover', ({ id, takeover }) => {
+      if (takeover) this.humanUse.add(id);
+      else this.humanUse.delete(id);
       const tab = core.require<BrowserTab>('browserTabs', id);
       return core.store.put('browserTabs', { ...tab, takeover });
     });
@@ -241,16 +292,29 @@ export class BrowserService {
       const page = await this.page(id);
       if (core.require<BrowserTab>('browserTabs', id).takeover)
         throw new PublicError('You control this page. Agent inspection is paused.');
+      const personUsing = () =>
+        !!core.store.get<BrowserTab>('browserTabs', id)?.takeover ||
+        this.humanUse.has(id) ||
+        this.captureProtected.has(id) ||
+        epoch !== (this.captureEpoch.get(id) || 0);
+      const actor = currentActor();
+      const canAct = ['chat', 'manage'].includes(agentAccessLevel(actor, tab.agentId));
+      const consent = canAct ? await rejectConsent(page, personUsing) : 'inspection-only';
+      const challenge = await inspectChallenge(page);
       const refs = await this.refs(page);
       if (core.require<BrowserTab>('browserTabs', id).takeover)
         throw new PublicError('You control this page. Agent inspection is paused.');
       if (this.captureProtected.has(id) || epoch !== (this.captureEpoch.get(id) || 0))
         throw new PublicError('Capture invalidated by secure input');
-      return refs;
+      return [
+        ...refs,
+        { ref: 'page-status', tag: 'status', text: challenge.status, consent, challenge },
+      ];
     });
     for (const command of ['browser.action', 'browser.agentAction'])
       core.handlers.set(command, async (input) => {
         const tab = core.require<BrowserTab>('browserTabs', input.id);
+        if (command === 'browser.action') this.humanUse.add(input.id);
         if (command === 'browser.agentAction' && tab.takeover)
           throw new PublicError('You control this page. Agent input is blocked.');
         if (command === 'browser.agentAction')
@@ -289,13 +353,36 @@ export class BrowserService {
         )
           throw new PublicError('Protected field requires one-use host secure input');
         const recording =
-          command === 'browser.action' && core.store.get<any>('browserRecordings', input.id);
+          command === 'browser.action' &&
+          !tab.ephemeral &&
+          core.store.get<any>('browserRecordings', input.id);
         let recorded: any;
         if (recording?.recording) {
           if (recording.steps.length >= 100) throw new PublicError('Recording limit reached');
           let selector: string | undefined;
-          if (target)
-            selector = await target.evaluate((el) => {
+          let recordedTarget = target;
+          if (!recordedTarget && input.kind === 'type') recordedTarget = page.locator(':focus');
+          if (
+            !recordedTarget &&
+            input.kind === 'click' &&
+            input.x !== undefined &&
+            input.y !== undefined
+          ) {
+            await page.evaluate(
+              ({ x, y }) => {
+                document
+                  .querySelectorAll('[data-agentdesk-record-target]')
+                  .forEach((el) => el.removeAttribute('data-agentdesk-record-target'));
+                document
+                  .elementFromPoint(x, y)
+                  ?.setAttribute('data-agentdesk-record-target', 'yes');
+              },
+              { x: input.x, y: input.y },
+            );
+            recordedTarget = page.locator('[data-agentdesk-record-target=yes]');
+          }
+          if (recordedTarget && (await recordedTarget.count()) === 1)
+            selector = await recordedTarget.evaluate((el) => {
               if (el.id) return '#' + CSS.escape(el.id);
               const parts: string[] = [];
               let p: Element | null = el;
@@ -377,8 +464,12 @@ export class BrowserService {
         if (old)
           core.store.put('browserTabs', {
             ...old,
-            url: page.url() === 'about:blank' ? old.url : page.url(),
-            title: await page.title(),
+            url: old.ephemeral
+              ? safeTabUrl(page.url())
+              : page.url() === 'about:blank'
+                ? old.url
+                : page.url(),
+            title: old.ephemeral ? 'Private popup' : await page.title(),
           });
         if (recorded)
           core.store.put('browserRecordings', {
@@ -387,6 +478,18 @@ export class BrowserService {
           });
         return { ok: true };
       });
+    // A stop must include every already accepted action, never resurrect an older recording.
+    for (const name of ['browser.action', 'browser.agentAction', 'browser.teach']) {
+      const handler = core.handlers.get(name)!;
+      core.handlers.set(name, (input) => {
+        const previous = this.actionTails.get(input.id) || Promise.resolve();
+        const pending = previous.catch(() => {}).then(() => handler(input));
+        this.actionTails.set(input.id, pending);
+        return pending.finally(() => {
+          if (this.actionTails.get(input.id) === pending) this.actionTails.delete(input.id);
+        });
+      });
+    }
   }
   contextKey(agentId: string) {
     const mode = this.core.store.get<any>('browserSessionModes', agentId);
@@ -396,8 +499,91 @@ export class BrowserService {
         ? 'profile:' + mode.name
         : agentId;
   }
+  async replayProcedure(
+    procedure: BrowserProcedure,
+    tabId: string,
+    values: Record<string, string>,
+    agentDriven: boolean,
+    reauthorize: () => void = () => {},
+  ) {
+    if (this.replayingTabs.has(tabId))
+      throw new PublicError('A replay is already running on this tab');
+    this.replayingTabs.set(tabId, reauthorize);
+    try {
+      return await this.runProcedure(procedure, tabId, values, agentDriven, reauthorize);
+    } finally {
+      this.replayingTabs.delete(tabId);
+    }
+  }
+  private async runProcedure(
+    procedure: BrowserProcedure,
+    tabId: string,
+    values: Record<string, string>,
+    agentDriven: boolean,
+    reauthorize: () => void,
+  ) {
+    const core = this.core,
+      tab = core.require<BrowserTab>('browserTabs', tabId);
+    const names = Object.keys(procedure.parameters);
+    if (
+      Object.keys(values).some((name) => !names.includes(name)) ||
+      names.some((name) => !Object.hasOwn(values, name))
+    )
+      throw new PublicError('Provide exactly the reviewed procedure input parameters');
+    if (agentDriven) {
+      this.assertAgentTab(tab, tab.agentId);
+      if (
+        procedure.steps.some(
+          (step) =>
+            !['click', 'type', 'press', 'scroll'].includes(step.kind) ||
+            (['click', 'type'].includes(step.kind) && !step.selector),
+        )
+      )
+        throw new PublicError(
+          'Agent replay needs reviewed selectors and click/type/press/scroll steps',
+        );
+    }
+    reauthorize();
+    await core.execute('browser.navigate', { id: tabId, url: procedure.url });
+    await core.execute('browser.teach', { id: tabId, recording: false });
+    for (let index = 0; index < procedure.steps.length; index++) {
+      reauthorize();
+      const step = procedure.steps[index],
+        page = await this.page(tabId);
+      if (agentDriven)
+        this.assertAgentTab(core.require<BrowserTab>('browserTabs', tabId), tab.agentId);
+      // Replaying a lesson is automation even when an owner starts it manually.
+      if ((await inspectChallenge(page)).status !== 'cleared')
+        throw new PublicError('Human check needs owner takeover before replay can continue');
+      let ref: string | undefined;
+      if (step.selector) {
+        const target = page.locator(step.selector);
+        if ((await target.count()) !== 1)
+          throw new PublicError('Lesson target changed; review steps');
+        await page
+          .locator('[data-agentdesk-ref=e999999]')
+          .evaluateAll((elements) =>
+            elements.forEach((el) => el.removeAttribute('data-agentdesk-ref')),
+          );
+        await target.evaluate((el) => el.setAttribute('data-agentdesk-ref', 'e999999'));
+        ref = 'e999999';
+      }
+      const parameter = names.find((name) => procedure.parameters[name] === index);
+      const { selector, ...action } = step;
+      reauthorize();
+      await core.execute(agentDriven ? 'browser.agentAction' : 'browser.action', {
+        ...action,
+        id: tabId,
+        ...(agentDriven ? { agentId: tab.agentId } : {}),
+        ...(ref ? { ref } : {}),
+        ...(parameter ? { text: values[parameter] } : {}),
+      });
+    }
+    return { steps: procedure.steps.length };
+  }
   assertAgentTab(tab: BrowserTab, agentId: string) {
     if (tab.agentId !== agentId) throw new PublicError('Tab owner mismatch');
+    this.replayingTabs.get(tab.id)?.();
     if (tab.takeover || this.captureProtected.has(tab.id))
       throw new PublicError('You control this page. Agent input is blocked.');
     const focus = this.core.store.get<any>('browserFocus', agentId);
@@ -529,6 +715,12 @@ export class BrowserService {
         throw new PublicError('Agent is no longer available');
       }
       this.contexts.set(agentId, context);
+      context.on('close', () => {
+        if (this.contexts.get(agentId) === context) {
+          this.contexts.delete(agentId);
+          this.privateContexts.delete(agentId);
+        }
+      });
       return context;
     })().finally(() => this.pendingContexts.delete(agentId));
     this.pendingContexts.set(agentId, promise);
@@ -542,7 +734,7 @@ export class BrowserService {
     this.core.require('browserTabs', id);
     const page = await context.newPage();
     page.on('dialog', (dialog) => void dialog.dismiss());
-    page.on('popup', (popup) => void popup.close());
+    this.managePopup(page, id, tab.agentId);
     this.pages.set(id, page);
     await this.goto(page, tab.url);
     const latest = this.core.store.get<BrowserTab>('browserTabs', id);
@@ -552,6 +744,48 @@ export class BrowserService {
     }
     this.core.store.put('browserTabs', { ...latest, title: await page.title() });
     return page;
+  }
+  private managePopup(page: Page, openerId: string, agentId: string) {
+    page.on('popup', (popup) => {
+      if (this.closed || !this.core.store.get('browserTabs', openerId)) {
+        void popup.close();
+        return;
+      }
+      this.privateContexts.add(this.contextKey(agentId));
+      if (
+        this.core.store.all<BrowserTab>('browserTabs').filter((t) => t.agentId === agentId)
+          .length >= 10
+      ) {
+        void popup.close().catch(() => {});
+        return;
+      }
+      const id = uid('tab');
+      const opener = this.core.require<BrowserTab>('browserTabs', openerId);
+      this.core.store.put('browserTabs', {
+        id,
+        agentId,
+        openerId,
+        ephemeral: true,
+        url: safeTabUrl(popup.url()),
+        title: 'Private popup',
+        takeover: true,
+      });
+      this.pages.set(id, popup);
+      popup.on('dialog', (dialog) => void dialog.dismiss());
+      popup.on('framenavigated', (frame) => {
+        if (frame !== popup.mainFrame()) return;
+        const tab = this.core.store.get<BrowserTab>('browserTabs', id);
+        if (tab) this.core.store.put('browserTabs', { ...tab, url: safeTabUrl(frame.url()) });
+        this.core.changed();
+      });
+      popup.on('close', () => {
+        this.pages.delete(id);
+        this.core.store.remove('browserTabs', id);
+        this.core.changed();
+      });
+      this.managePopup(popup, id, agentId);
+      this.core.changed();
+    });
   }
   async goto(page: Page, url: string) {
     if (url === 'agentdesk://welcome') await page.setContent(welcome);

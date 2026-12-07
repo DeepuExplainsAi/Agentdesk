@@ -1,0 +1,22 @@
+[WebServer] (node:5995) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:5975) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 11 tests using 1 worker
+
+  ✓   1 tests/e2e/round11-sweep.spec.ts:21:1 › palette import/export/reset and persisted notification overrides/sound choices work with keyboard and geometry at three widths (17.1s)
+  ✓   2 tests/e2e/round11-sweep.spec.ts:144:1 › local mail rules and tags persist across actual mailbox sync, filter the page and remain usable at all three widths (12.6s)
+  ✓   3 tests/e2e/round11-sweep.spec.ts:253:1 › companion panel renders real persisted chat/tasks without HTML execution and revokes its real bearer at all widths (browser API prompt shim only) (5.8s)
+  ✓   4 tests/e2e/round11-sweep.spec.ts:345:1 › reported usage shares are percentages of known cost, not completed counts, at desktop/tablet/phone widths (6.1s)
+  ✓   5 tests/e2e/round11-sweep.spec.ts:382:1 › workspace export downloads even while an unrelated live snapshot refresh is blocked (3.8s)
+  ✓   6 tests/e2e/round13-surfaces.spec.ts:14:1 › four reviewed surfaces at three widths (27.3s)
+(node:6021) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 tests/e2e/round14-details.spec.ts:11:1 › persisted trace details, quiet answer grouping, reported zero limits and Arabic RTL render at three widths (10.0s)
+  ✓   8 tests/e2e/round14-team.spec.ts:7:1 › authenticated direct threads isolate three members and enforce read-only access, typing, reads and reload persistence (5.9s)
+  ✓   9 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1440px (15.1s)
+  ✓  10 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1024px (12.1s)
+  ✓  11 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 390px (8.4s)
+
+  11 passed (2.1m)

@@ -1,0 +1,67 @@
+[WebServer] (node:6501) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:6481) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 1 worker
+
+(node:6527) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/review-hardening.spec.ts:9:1 › quiet-only history, quiet search and status polling recover visibly across reload (8.8s)
+  ✓   2 tests/e2e/review-hardening.spec.ts:128:1 › workspace tools retain policies and review records across close and reload (5.1s)
+  ✓   3 tests/e2e/round11-sweep.spec.ts:21:1 › palette import/export/reset and persisted notification overrides/sound choices work with keyboard and geometry at three widths (18.4s)
+  ✓   4 tests/e2e/round11-sweep.spec.ts:144:1 › local mail rules and tags persist across actual mailbox sync, filter the page and remain usable at all three widths (12.7s)
+  ✓   5 tests/e2e/round11-sweep.spec.ts:253:1 › companion panel renders real persisted chat/tasks without HTML execution and revokes its real bearer at all widths (browser API prompt shim only) (4.6s)
+  ✓   6 tests/e2e/round11-sweep.spec.ts:345:1 › reported usage shares are percentages of known cost, not completed counts, at desktop/tablet/phone widths (6.0s)
+  ✓   7 tests/e2e/round11-sweep.spec.ts:382:1 › workspace export downloads even while an unrelated live snapshot refresh is blocked (4.3s)
+  ✓   8 tests/e2e/round13-surfaces.spec.ts:14:1 › four reviewed surfaces at three widths (36.7s)
+  ✓   9 tests/e2e/round14-details.spec.ts:11:1 › persisted trace details, quiet answer grouping, reported zero limits and Arabic RTL render at three widths (14.9s)
+  ✓  10 tests/e2e/round14-team.spec.ts:7:1 › authenticated direct threads isolate three members and enforce read-only access, typing, reads and reload persistence (8.5s)
+  ✘  11 tests/e2e/runner-closure.spec.ts:7:1 › real runner invocation outcomes render independently and survive reload (12.0s)
+  ✓  12 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1440px (30.6s)
+  ✓  13 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1024px (12.5s)
+  ✓  14 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 390px (9.9s)
+
+
+  1) tests/e2e/runner-closure.spec.ts:7:1 › real runner invocation outcomes render independently and survive reload
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('.message.assistant')
+    Expected substring: "Fixture response"
+    Received string:    "Invocation fixture05:46 PMRun details · runningQueued 05:46 PMrunner-51348149-94a2-4962-bf97-c956d1e7b0f8 · fixturerunningReported command-provider tool events and live plans appear above the composer. No implicit tool execution is inferred."
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" locator('.message.assistant') with timeout 10000ms
+      - waiting for locator('.message.assistant')
+        20 × locator resolved to <article class="message assistant streaming" id="message-message-56472c26-bd8c-4e9c-9a3b-9e19742838d8">…</article>
+           - unexpected value "Invocation fixture05:46 PMRun details · runningQueued 05:46 PMrunner-51348149-94a2-4962-bf97-c956d1e7b0f8 · fixturerunningReported command-provider tool events and live plans appear above the composer. No implicit tool execution is inferred."
+
+
+      36 |       .fill('tools');
+      37 |     await page.getByRole('button', { name: 'Send message', exact: true }).click();
+    > 38 |     await expect(page.locator('.message.assistant')).toContainText('Fixture response');
+         |                                                      ^
+      39 |     const check = async () => {
+      40 |       const trace = page.locator('.delivery-trace');
+      41 |       if ((await trace.getAttribute('open')) === null) await trace.locator('summary').click();
+        at /home/user/Agentdesk/tests/e2e/runner-closure.spec.ts:38:54
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/r15/playwright/runner-closure-real-runner-701de-endently-and-survive-reload/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/r15/playwright/runner-closure-real-runner-701de-endently-and-survive-reload/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/r15/playwright/runner-closure-real-runner-701de-endently-and-survive-reload/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/r15/playwright/runner-closure-real-runner-701de-endently-and-survive-reload/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/runner-closure.spec.ts:7:1 › real runner invocation outcomes render independently and survive reload
+  13 passed (3.2m)

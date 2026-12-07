@@ -79,7 +79,26 @@ export class Auth {
   constructor(
     readonly core: Core,
     readonly localToken: string,
-  ) {}
+  ) {
+    core.authorizeQueued = (actor, command, input) => {
+      if (actor.local) return this.authorize(actor, command, input);
+      // A queued request's AsyncLocalStorage identity is only an admission-time snapshot.
+      const user = this.user(actor.id);
+      const row = actor.sessionId
+        ? this.store.db.prepare('SELECT data FROM auth_sessions WHERE id=?').get(actor.sessionId)
+        : undefined;
+      const session: Session | undefined = row ? JSON.parse(row.data as string) : undefined;
+      if (
+        !user ||
+        user.disabled ||
+        !session ||
+        session.userId !== user.id ||
+        session.expiresAt <= Date.now()
+      )
+        throw new AccessError('Session or access revoked');
+      this.authorize({ ...actor, ...publicUser(user) }, command, input);
+    };
+  }
   get store() {
     return this.core.store;
   }
@@ -457,8 +476,14 @@ export class Auth {
     s.channels = s.channels.filter((c) => c.agentIds.every(allowed));
     s.threads = s.threads.filter((t) => allowed(t.agentId));
     const conversations = new Set([...s.agents, ...s.channels, ...s.threads].map((v) => v.id));
+    s.questions = s.questions?.filter(
+      (q) => allowed(q.agentId) && conversations.has(q.conversationId),
+    );
     s.messages = s.messages.filter(
-      (m) => conversations.has(m.conversationId) && (!m.agentId || allowed(m.agentId)),
+      (m) =>
+        conversations.has(m.conversationId) &&
+        (!m.agentId || allowed(m.agentId)) &&
+        (!m.fromAgentId || allowed(m.fromAgentId)),
     );
     s.deliveries = s.deliveries.filter(
       (d) =>
@@ -478,6 +503,16 @@ export class Auth {
     return s;
   }
   authorize(actor: Identity, command: string, input: any) {
+    if (
+      ['team.state', 'team.heartbeat', 'team.send', 'team.typing', 'team.read'].includes(command)
+    ) {
+      if (
+        actor.role === 'read-only' &&
+        ['team.send', 'team.typing', 'team.read', 'team.heartbeat'].includes(command)
+      )
+        throw new AccessError('Read-only account');
+      return;
+    }
     if (actor.role !== 'owner') {
       const ids = new Set<string>([input.agentId, input.fromId, input.toId].filter(Boolean));
       for (const id of input.agentIds || []) ids.add(id);
@@ -494,6 +529,7 @@ export class Auth {
       }
       if (input.tabId) ids.add(this.core.require<any>('browserTabs', input.tabId).agentId);
       const collections: Record<string, string> = {
+        question: 'questions',
         agent: 'agents',
         browser: 'browserTabs',
         thread: 'threads',
@@ -502,6 +538,12 @@ export class Auth {
         skill: 'skills',
         table: 'tables',
       };
+      if (command === 'question.answer')
+        this.conversation(
+          actor,
+          this.core.require<import('../shared/types').AgentQuestion>('questions', input.id)
+            .conversationId,
+        );
       const collection = collections[command.split('.')[0]];
       if (input.id && collection) {
         const row =
@@ -514,8 +556,15 @@ export class Auth {
         for (const id of row?.agentIds || []) ids.add(id);
         for (const grant of row?.grants || []) ids.add(grant.agentId);
       }
-      if (input.id && (command.startsWith('queue.') || command === 'delivery.retry'))
-        ids.add(this.core.getDelivery(input.id).agentId);
+      if (
+        input.id &&
+        (command.startsWith('queue.') ||
+          ['delivery.retry', 'delivery.resumeReplies'].includes(command))
+      ) {
+        const delivery = this.core.getDelivery(input.id);
+        ids.add(delivery.agentId);
+        this.conversation(actor, delivery.conversationId);
+      }
       if (
         input.id &&
         command.startsWith('message.') &&
@@ -538,9 +587,10 @@ export class Auth {
           command,
         ) ||
         (command === 'table.csv' && input.csv === undefined) ||
-        command === 'browser.lessons';
+        command === 'browser.lessons' ||
+        command === 'agent.sideQuestions';
       const manage =
-        /^(?:agent\.(?:update|delete|duplicate)|memory\.|routine\.|skill\.|channel\.(?:save|archive)|browser\.(?:profile|session)|table\.(?:save|delete))/.test(
+        /^(?:agent\.(?:update|delete|duplicate)|memory\.|routine\.|skill\.|channel\.(?:save|archive)|browser\.(?:profile|session|learnSkill|lesson$)|table\.(?:save|delete))/.test(
           command,
         );
       for (const id of ids) {
@@ -573,6 +623,7 @@ export class Auth {
           'provider.accounts',
           'provider.discover',
           'provider.backups',
+          'provider.agentBackups',
           'review.decide',
           'mail.configure',
           'mail.send',
@@ -628,13 +679,18 @@ export class Auth {
       'browser.focus',
       'browser.lessons',
       'message.search',
+      'agent.sideQuestions',
     ]);
     if (actor.role === 'read-only' && !read.has(command))
       throw new AccessError('Read-only account');
     const allowed = new Set([
+      'question.answer',
+      'agent.question',
+      'agent.sideQuestions',
       'message.send',
       'message.search',
       'delivery.retry',
+      'delivery.resumeReplies',
       'channel.summarize',
       'message.steer',
       'message.react',
@@ -656,6 +712,7 @@ export class Auth {
       'browser.focus',
       'browser.agentAction',
       'browser.agentClose',
+      'browser.replaySkill',
       'browser.navigate',
       'browser.close',
       'browser.action',
@@ -671,10 +728,20 @@ export class Auth {
         const m = this.core.getMessage(input.id);
         if (m.agentId) agentIds.push(m.agentId);
         this.conversation(actor, m.conversationId);
-      } else if (command.startsWith('queue.') || command === 'delivery.retry') {
+      } else if (
+        command.startsWith('queue.') ||
+        ['delivery.retry', 'delivery.resumeReplies'].includes(command)
+      ) {
         const d = this.core.getDelivery(input.id);
         agentIds.push(d.agentId);
         this.conversation(actor, d.conversationId);
+      } else if (command === 'question.answer') {
+        const question = this.core.require<import('../shared/types').AgentQuestion>(
+          'questions',
+          input.id,
+        );
+        agentIds.push(question.agentId);
+        this.conversation(actor, question.conversationId);
       } else if (command.startsWith('thread.'))
         agentIds.push(this.core.require<any>('threads', input.id).agentId);
       else if (command.startsWith('browser.'))

@@ -41,6 +41,7 @@ const collections = [
 const checksum = (data: unknown) => createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const messageSchema = z.object({
   id,
+  fromAgentId: id.optional(),
   conversationId: id,
   agentId: id.nullable(),
   role: z.enum(['user', 'assistant', 'system']),
@@ -58,6 +59,16 @@ const messageSchema = z.object({
 });
 const deliverySchema = z.object({
   id,
+  noTools: z.boolean().optional(),
+  continuationOf: id.optional(),
+  resumedBy: id.optional(),
+  parentDeliveryId: id.optional(),
+  summaryFor: id.optional(),
+  summarySources: z.array(id).max(4).optional(),
+  summaryRevision: z.number().int().min(1).max(10000).optional(),
+  delegationPath: z.array(id).min(1).max(4).optional(),
+  repliesPaused: z.boolean().optional(),
+  replyError: z.string().max(1000000).optional(),
   agentId: id,
   conversationId: id,
   clientMessageId: id,
@@ -77,10 +88,20 @@ const deliverySchema = z.object({
       promptTokens: z.number().min(0).optional(),
       completionTokens: z.number().min(0).optional(),
       cost: z.number().min(0).optional(),
+      cachedInputTokens: z.number().min(0).optional(),
+      cacheCreationTokens: z.number().min(0).optional(),
+      promptComplete: z.boolean().optional(),
+      completionComplete: z.boolean().optional(),
+      cacheReadComplete: z.boolean().optional(),
+      cacheCreationComplete: z.boolean().optional(),
       currency: z.literal('USD'),
     })
     .optional(),
 });
+const validFileFolder = (id: string, attachments: Map<string, number>) => {
+  const match = /^(.*)-([0-4])$/.exec(id);
+  return !!match && Number(match[2]) < (attachments.get(match[1]) || 0);
+};
 export function workspaceBackup(core: Core) {
   const s = core.snapshot();
   const data: any = {};
@@ -100,6 +121,13 @@ export function workspaceBackup(core: Core) {
     enabled: false,
   }));
   data.routineOptions = data.routineOptions.map(({ secretHash, ...row }: any) => row);
+  const attachmentCounts = new Map(
+    s.messages.map((message) => [message.id, message.attachments?.length || 0]),
+  );
+  // Metadata for already-purged attachments is not part of a portable backup.
+  data.fileFolders = data.fileFolders.filter((row: { id: string }) =>
+    validFileFolder(row.id, attachmentCounts),
+  );
   data.messages = s.messages;
   data.deliveries = s.deliveries;
   data.settings = s.settings;
@@ -129,6 +157,11 @@ export function restoreWorkspace(core: Core, raw: unknown) {
     throw new PublicError('Backup checksum mismatch or size limit exceeded');
   if (bundle.version === 2)
     for (const key of Object.keys(depthBackupSchemas)) bundle.data[key] ??= [];
+  // Additive v3 migration: older authenticated backups predate structured questions.
+  bundle.data.questions ??= [];
+  bundle.data.browserLessons ??= [];
+  bundle.data.sideQuestions ??= [];
+  bundle.data.fileFolders ??= [];
   const expected = new Set<string>([...collections, 'messages', 'deliveries', 'settings']);
   if (
     Object.keys(bundle.data).some((k) => !expected.has(k)) ||
@@ -216,8 +249,23 @@ export function restoreWorkspace(core: Core, raw: unknown) {
             createdAt: time,
             error: text.optional(),
             requestId: id.optional(),
+            targetNodeId: id.optional(),
+            initialInput: z.string().max(100000).optional(),
+            sourceGraphDigest: z
+              .string()
+              .regex(/^[a-f0-9]{64}$/)
+              .optional(),
           })
           .parse(raw);
+        if (
+          run.targetNodeId &&
+          (run.graph.nodes.length !== 1 ||
+            run.graph.nodes[0].id !== run.targetNodeId ||
+            run.graph.edges.length)
+        )
+          throw new PublicError('Backup step scope is invalid');
+        if (!run.targetNodeId && run.initialInput !== undefined)
+          throw new PublicError('Backup step input has no scope');
         return {
           ...run,
           status: ['running', 'approval'].includes(run.status) ? 'stopped' : run.status,
@@ -282,6 +330,57 @@ export function restoreWorkspace(core: Core, raw: unknown) {
       ...d,
       status: ['running', 'queued', 'held'].includes(d.status) ? 'stopped' : d.status,
     }));
+  // Restoring history must not synthesize a new provider turn by itself.
+  for (const source of clean.deliveries)
+    if (
+      clean.deliveries.some(
+        (row: { parentDeliveryId?: string }) => row.parentDeliveryId === source.id,
+      )
+    )
+      source.repliesPaused = true;
+  const byDelivery = new Map<string, import('../shared/types').Delivery>(
+    clean.deliveries.map((row: import('../shared/types').Delivery) => [row.id, row]),
+  );
+  for (const row of byDelivery.values()) {
+    for (const linked of [
+      row.parentDeliveryId,
+      row.summaryFor,
+      row.continuationOf,
+      row.resumedBy,
+    ].filter(Boolean))
+      if (!byDelivery.has(linked!)) throw new PublicError('Backup delegation reference invalid');
+    if (row.parentDeliveryId && byDelivery.get(row.parentDeliveryId)?.agentId !== row.sender)
+      throw new PublicError('Backup delegation sender invalid');
+    if (
+      row.delegationPath &&
+      (new Set(row.delegationPath).size !== row.delegationPath.length ||
+        row.delegationPath.at(-1) !== row.agentId)
+    )
+      throw new PublicError('Backup delegation path invalid');
+    for (const sameTurn of [row.summaryFor, row.continuationOf].filter(Boolean)) {
+      const source = byDelivery.get(sameTurn!)!;
+      if (source.agentId !== row.agentId || source.conversationId !== row.conversationId)
+        throw new PublicError('Backup delegation continuation invalid');
+    }
+  }
+  for (const row of byDelivery.values()) {
+    if (row.summarySources?.some((id) => !byDelivery.has(id)))
+      throw new PublicError('Backup summary source invalid');
+    if (row.summaryFor && !row.noTools)
+      throw new PublicError('Backup synthesis must remain tool-less');
+    if (row.resumedBy && byDelivery.get(row.resumedBy)?.continuationOf !== row.id)
+      throw new PublicError('Backup resumed turn reference invalid');
+    for (const link of ['parentDeliveryId', 'resumedBy', 'summaryFor'] as const) {
+      let current: import('../shared/types').Delivery | undefined = row;
+      const visited = new Set<string>();
+      while (current) {
+        if (visited.has(current.id) || visited.size >= 16)
+          throw new PublicError('Backup delegation cycle or depth invalid');
+        visited.add(current.id);
+        current = current[link] ? byDelivery.get(current[link]!) : undefined;
+      }
+    }
+  }
   clean.settings = commands['settings.update'].strip().parse(bundle.data.settings);
   const clientIds = new Set<string>();
   for (const d of clean.deliveries) {
@@ -305,6 +404,48 @@ export function restoreWorkspace(core: Core, raw: unknown) {
         throw new PublicError('Backup references missing agent');
     }
   }
+  const attachmentCounts = new Map<string, number>(
+    clean.messages.map((message: { id: string; attachments?: unknown[] }) => [
+      message.id,
+      message.attachments?.length || 0,
+    ]),
+  );
+  for (const row of clean.fileFolders)
+    if (!validFileFolder(row.id, attachmentCounts))
+      throw new PublicError('Backup file folder reference invalid');
+  for (const row of clean.sideQuestions) {
+    const thread = clean.threads.find((t: any) => t.id === row.conversationId);
+    const channel = clean.channels.find((c: any) => c.id === row.conversationId);
+    if (
+      row.conversationId !== row.agentId &&
+      thread?.agentId !== row.agentId &&
+      !channel?.agentIds.includes(row.agentId)
+    )
+      throw new PublicError('Backup side question conversation reference invalid');
+  }
+  for (const question of clean.questions) {
+    const thread = clean.threads.find(
+      (row: { id: string; agentId: string }) => row.id === question.conversationId,
+    );
+    const channel = clean.channels.find(
+      (row: { id: string; agentIds: string[] }) => row.id === question.conversationId,
+    );
+    if (
+      question.conversationId !== question.agentId &&
+      thread?.agentId !== question.agentId &&
+      !channel?.agentIds.includes(question.agentId)
+    )
+      throw new PublicError('Backup question conversation reference invalid');
+    for (const deliveryId of [question.deliveryId, question.answerDeliveryId].filter(Boolean)) {
+      const delivery = clean.deliveries.find((row: { id: string }) => row.id === deliveryId);
+      if (
+        !delivery ||
+        delivery.agentId !== question.agentId ||
+        delivery.conversationId !== question.conversationId
+      )
+        throw new PublicError('Backup question delivery reference invalid');
+    }
+  }
   for (const rows of [clean.messages, clean.deliveries]) {
     const ids = new Set();
     for (const row of rows) {
@@ -313,7 +454,11 @@ export function restoreWorkspace(core: Core, raw: unknown) {
     }
   }
   for (const m of [...clean.messages, ...clean.deliveries])
-    if (!conversations.has(m.conversationId) || (m.agentId && !agents.has(m.agentId)))
+    if (
+      !conversations.has(m.conversationId) ||
+      (m.agentId && !agents.has(m.agentId)) ||
+      ('fromAgentId' in m && m.fromAgentId && !agents.has(m.fromAgentId))
+    )
       throw new PublicError('Backup conversation reference invalid');
   // Preflight every managed destination. No archive path or arbitrary host file is trusted.
   const files: { path: string; content: string }[] = [];

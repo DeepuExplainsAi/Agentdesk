@@ -1,0 +1,215 @@
+{
+  "complete": false,
+  "status": "INTERRUPTED",
+  "reason": "Stopped during the exploratory matrix while investigating its one finding and improving disclosure coverage. The saved empty-schedule-error.png classifies the finding as a state-open/capture error, not proof of an undersized disclosure. Underlying cause was not established. Shutdown errors in run.txt are from intentionally terminating Chromium. The entire final 561-case matrix was subsequently completed with zero findings.",
+  "completedCasesFromLog": 41,
+  "records": [
+    {
+      "size": "1440x900",
+      "screen": "auth-setup",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "auth-login",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "auth-invite",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-workflows",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-threads",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-schedule",
+      "findingsCount": 1,
+      "classificationFromSavedErrorFrame": "unreachable-state / state-open-or-capture-error",
+      "rootCause": "not established"
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-usage",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-providers",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-library",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-marketplace",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-memories",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-vault",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-team",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-credits",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-crm",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "onboarding-team",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "empty-email",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "onboarding-language",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "onboarding-signin",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "onboarding-unavailable",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "onboarding-code",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-workflows",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-threads",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-schedule",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-usage",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-library",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-providers",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-marketplace",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-memories",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-vault",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-team",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-crm",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-credits",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "populated-email",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "settings-general",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "settings-appearance",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "settings-notifications",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "settings-voice",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "settings-keyboard",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "settings-profile",
+      "findingsCount": 0
+    },
+    {
+      "size": "1440x900",
+      "screen": "settings-billing",
+      "findingsCount": 0
+    }
+  ]
+}

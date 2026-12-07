@@ -136,6 +136,8 @@ export class WorkflowTriggers {
       digest(token) !== row.secretHash
     )
       throw new PublicError('Webhook credential invalid');
+    if (this.core.require<{ paused: boolean }>('workflows', row.workflowId).paused)
+      throw new PublicError('Workflow is paused');
     const { requestId } = z
       .object({ requestId: z.string().regex(/^[a-zA-Z0-9-]{1,80}$/) })
       .strict()
@@ -153,6 +155,8 @@ export class WorkflowTriggers {
         const row = this.core.store.get<Trigger>('workflowTriggers', candidate.id);
         if (!row || !row.enabled || row.kind !== 'schedule' || !row.nextRun || row.nextRun > now)
           continue;
+        const workflow = this.core.store.get<{ paused: boolean }>('workflows', row.workflowId);
+        if (!workflow || workflow.paused) continue;
         const occurrence = row.nextRun;
         try {
           const nextRun = CronExpressionParser.parse(row.cron, {

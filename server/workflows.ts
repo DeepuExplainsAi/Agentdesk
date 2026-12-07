@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { workflowInputs } from '../shared/workflow-inputs';
 import { expandGraph } from './workflow-expansion';
 import { PublicError, publicMessage } from './public-error';
 import type { Core } from './core';
@@ -135,12 +136,16 @@ export class Workflows {
         if (v.workflowId === id) core.store.remove('versions', v.id);
       return { ok: true };
     });
-    core.handlers.set('workflow.run', ({ id, requestId }) => {
+    core.handlers.set('workflow.run', ({ id, requestId, nodeId }) => {
       const w = core.require<Workflow>('workflows', id);
       const seen = core.store
         .all<WorkflowRun>('runs')
         .find((r) => r.workflowId === id && r.requestId === requestId);
-      if (seen) return seen;
+      if (seen) {
+        if (seen.targetNodeId !== nodeId)
+          throw new PublicError('Request already used for another workflow scope');
+        return seen;
+      }
       if (
         core.store
           .all<WorkflowRun>('runs')
@@ -151,10 +156,41 @@ export class Workflows {
       if (!w.graph.nodes.some((n) => n.kind !== 'note')) throw new PublicError('Add a step first');
       const expanded = expandGraph(w.graph);
       topological(expanded);
+      const sourceGraphDigest = createHash('sha256').update(JSON.stringify(expanded)).digest('hex');
+      let execution = expanded;
+      let initialInput: string | undefined;
+      if (nodeId) {
+        const node = expanded.nodes.find((row) => row.id === nodeId);
+        if (!node || !['trigger', 'prompt', 'agent', 'model', 'output'].includes(node.kind))
+          throw new PublicError('Choose a runnable step');
+        const history = core.store
+          .all<WorkflowRun>('runs')
+          .filter(
+            (row) =>
+              row.workflowId === id &&
+              row.status === 'done' &&
+              (row.sourceGraphDigest === sourceGraphDigest ||
+                (!row.sourceGraphDigest && JSON.stringify(row.graph) === JSON.stringify(expanded))),
+          )
+          .sort((a, b) => b.createdAt - a.createdAt);
+        const incoming = expanded.edges.filter((edge) => edge.to === nodeId);
+        const inputs = workflowInputs(incoming, history);
+        if (inputs.missing)
+          throw new PublicError('Run preceding steps for the current graph first');
+        if (incoming.length && !inputs.eligible.length)
+          throw new PublicError('This step has no eligible preceding branch');
+        initialInput = inputs.eligible.join('\n\n');
+        if (initialInput.length > 100000)
+          throw new PublicError('Step input exceeds the workflow text limit');
+        execution = { nodes: [structuredClone(node)], edges: [] };
+      }
       const run: WorkflowRun = {
         id: uid('run'),
         workflowId: id,
-        graph: structuredClone(expanded),
+        targetNodeId: nodeId,
+        initialInput,
+        sourceGraphDigest,
+        graph: structuredClone(execution),
         status: 'running',
         steps: [],
         createdAt: Date.now(),
@@ -273,9 +309,11 @@ export class Workflows {
           const s = run.steps.find((s) => s.nodeId === e.from)!;
           return s.status === 'done' && (!e.branch || s.branch === e.branch);
         });
-        const input = eligible
-          .map((e) => run.steps.find((s) => s.nodeId === e.from)!.output)
-          .join('\n\n');
+        const input = incoming.length
+          ? eligible.map((e) => run.steps.find((s) => s.nodeId === e.from)!.output).join('\n\n')
+          : run.targetNodeId === node.id
+            ? run.initialInput || ''
+            : '';
         step = { nodeId: node.id, status: 'done', output: '', input };
         run.steps.push(step);
         if (incoming.length && !eligible.length) {
@@ -335,7 +373,11 @@ export class Workflows {
             c.changed();
             return;
           case 'output':
-            step.output = [node.text, input].filter(Boolean).join('\n\n');
+            step.output = node.outputMode
+              ? node.text.trim()
+                ? node.text
+                : input
+              : [node.text, input].filter(Boolean).join('\n\n');
             break;
           case 'agent': {
             if (!node.agentId) throw new PublicError('Choose an agent for this step');

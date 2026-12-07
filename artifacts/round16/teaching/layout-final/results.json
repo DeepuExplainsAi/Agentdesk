@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-12-07T05:11:48.256Z",
+  "mode": "targeted",
+  "screens": 18,
+  "expectedScreens": 18,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 195,
+  "records": [
+    {
+      "screen": "browser-expanded",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-expanded.png",
+      "controls": 5
+    },
+    {
+      "screen": "browser-teach",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-teach.png",
+      "controls": 3
+    },
+    {
+      "screen": "browser-parameterized-skill",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-parameterized-skill.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-browser-lesson-saved.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-recording-status",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-browser-recording-status.png",
+      "controls": 70
+    },
+    {
+      "screen": "browser-activity-thumbnail",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-browser-activity-thumbnail.png",
+      "controls": 65
+    },
+    {
+      "screen": "browser-expanded",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-expanded.png",
+      "controls": 5
+    },
+    {
+      "screen": "browser-teach",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-teach.png",
+      "controls": 3
+    },
+    {
+      "screen": "browser-parameterized-skill",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-parameterized-skill.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-browser-lesson-saved.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-activity-thumbnail",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-browser-activity-thumbnail.png",
+      "controls": 58
+    },
+    {
+      "screen": "browser-recording-status",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-browser-recording-status.png",
+      "controls": 68
+    },
+    {
+      "screen": "browser-expanded",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-expanded.png",
+      "controls": 7
+    },
+    {
+      "screen": "browser-teach",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-teach.png",
+      "controls": 3
+    },
+    {
+      "screen": "browser-lesson-saved",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-lesson-saved.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-parameterized-skill",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-parameterized-skill.png",
+      "controls": 6
+    },
+    {
+      "screen": "browser-recording-status",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-recording-status.png",
+      "controls": 32
+    },
+    {
+      "screen": "browser-activity-thumbnail",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-activity-thumbnail.png",
+      "controls": 27
+    }
+  ]
+}

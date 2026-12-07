@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-06T20:23:51.377Z",
+  "mode": "targeted",
+  "screens": 3,
+  "expectedScreens": 3,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 190,
+  "records": [
+    {
+      "screen": "questions-selected",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-questions-selected.png",
+      "controls": 52
+    },
+    {
+      "screen": "questions-selected",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-questions-selected.png",
+      "controls": 52
+    },
+    {
+      "screen": "questions-selected",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-questions-selected.png",
+      "controls": 31
+    }
+  ]
+}

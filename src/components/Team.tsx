@@ -1,3 +1,4 @@
+import TeamDepth from './TeamDepth';
 import { label as displayLabel } from '../i18n';
 import { t as tr, label } from '../i18n';
 import { Ownership } from './Account';
@@ -70,6 +71,7 @@ export default function Team() {
       </div>
       <Show when={tab() === 'Members'}>
         <Ownership />
+        <TeamDepth />
       </Show>
       <Show when={tab() === 'Roles & access'}>
         <div class="notice">

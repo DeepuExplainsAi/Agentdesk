@@ -1,0 +1,49 @@
+[WebServer] (node:184664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390 (16.0s)
+
+
+  1) tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.side-panel').getByRole('button', { name: 'Back to chat', exact: true })
+    Expected: 1
+    Received: 2
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.side-panel').getByRole('button', { name: 'Back to chat', exact: true }) with timeout 10000ms
+      - waiting for locator('.side-panel').getByRole('button', { name: 'Back to chat', exact: true })
+        24 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      100 |       const panel = page.locator('.side-panel');
+      101 |       await panel.getByRole('button', { name: 'Expand browser', exact: true }).click();
+    > 102 |       await expect(panel.getByRole('button', { name: 'Back to chat', exact: true })).toHaveCount(1);
+          |                                                                                      ^
+      103 |       await panel.getByRole('button', { name: 'Collapse browser', exact: true }).click();
+      104 |       await expect(panel).not.toHaveClass(/browser-expanded/);
+      105 |       await panel.getByRole('button', { name: 'Take over', exact: true }).click();
+        at /home/user/Agentdesk/tests/e2e/browser-teaching.spec.ts:102:86
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/teaching-expanded-red-traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/teaching-expanded-red-traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/teaching-expanded-red-traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/teaching-expanded-red-traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390

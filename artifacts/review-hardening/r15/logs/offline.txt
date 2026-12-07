@@ -1,0 +1,239 @@
+
+> agentdesk@0.1.0 test:depth:offline
+> node --experimental-transform-types --test tests/offline-depth/verify.mjs
+
+TAP version 13
+# (node:15483) ExperimentalWarning: Transform Types is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:15483) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# Subtest: routing: selected recipient wins
+ok 1 - routing: selected recipient wins
+  ---
+  duration_ms: 1.729288
+  type: 'test'
+  ...
+# Subtest: routing: reply attached task
+ok 2 - routing: reply attached task
+  ---
+  duration_ms: 7.046766
+  type: 'test'
+  ...
+# Subtest: routing: single open task follows up
+ok 3 - routing: single open task follows up
+  ---
+  duration_ms: 6.332514
+  type: 'test'
+  ...
+# Subtest: routing: two open tasks need lead routing
+ok 4 - routing: two open tasks need lead routing
+  ---
+  duration_ms: 0.7573
+  type: 'test'
+  ...
+# Subtest: routing: single member never idles
+ok 5 - routing: single member never idles
+  ---
+  duration_ms: 1.220918
+  type: 'test'
+  ...
+# Subtest: routing: greeting lead only
+ok 6 - routing: greeting lead only
+  ---
+  duration_ms: 4.688303
+  type: 'test'
+  ...
+# Subtest: routing: typed mention
+ok 7 - routing: typed mention
+  ---
+  duration_ms: 0.147304
+  type: 'test'
+  ...
+# Subtest: routing: leading mention
+ok 8 - routing: leading mention
+  ---
+  duration_ms: 0.198508
+  type: 'test'
+  ...
+# Subtest: routing: everyone no routing turn
+ok 9 - routing: everyone no routing turn
+  ---
+  duration_ms: 0.341917
+  type: 'test'
+  ...
+# Subtest: routing: available named member never idle
+ok 10 - routing: available named member never idle
+  ---
+  duration_ms: 0.363147
+  type: 'test'
+  ...
+# Subtest: routing: name substring never selects
+ok 11 - routing: name substring never selects
+  ---
+  duration_ms: 0.14085
+  type: 'test'
+  ...
+# Subtest: routing rejects unavailable selected member
+ok 12 - routing rejects unavailable selected member
+  ---
+  duration_ms: 0.298967
+  type: 'test'
+  ...
+# Subtest: mentions match complete names including punctuation
+ok 13 - mentions match complete names including punctuation
+  ---
+  duration_ms: 0.11714
+  type: 'test'
+  ...
+# Subtest: strict routing schema rejects extra keys, duplicate, empty and foreign IDs
+ok 14 - strict routing schema rejects extra keys, duplicate, empty and foreign IDs
+  ---
+  duration_ms: 5.899497
+  type: 'test'
+  ...
+# Subtest: resume uses newest stopped root of latest request before a newer error
+ok 15 - resume uses newest stopped root of latest request before a newer error
+  ---
+  duration_ms: 0.242422
+  type: 'test'
+  ...
+# Subtest: consent never clicks hidden buttons or a tab in human use
+ok 16 - consent never clicks hidden buttons or a tab in human use
+  ---
+  duration_ms: 0.418822
+  type: 'test'
+  ...
+# Subtest: challenge reports cleared/checking/needs-user without solving
+ok 17 - challenge reports cleared/checking/needs-user without solving
+  ---
+  duration_ms: 0.472328
+  type: 'test'
+  ...
+# Subtest: private popup metadata strips code, state, fragment and credentials
+ok 18 - private popup metadata strips code, state, fragment and credentials
+  ---
+  duration_ms: 0.131331
+  type: 'test'
+  ...
+# Subtest: ordered trace persists structure/outcome/duration without sensitive values
+ok 19 - ordered trace persists structure/outcome/duration without sensitive values
+  ---
+  duration_ms: 0.745777
+  type: 'test'
+  ...
+# Subtest: fully quiet runs restore prior preview and exclude pending answers
+ok 20 - fully quiet runs restore prior preview and exclude pending answers
+  ---
+  duration_ms: 0.208148
+  type: 'test'
+  ...
+# Subtest: runtime verifies every file and refuses tampering, traversal and blocklist
+ok 21 - runtime verifies every file and refuses tampering, traversal and blocklist
+  ---
+  duration_ms: 2.152524
+  type: 'test'
+  ...
+# Subtest: runtime candidate holds turns, exposes states, activates fake CLI then rolls back failed probe
+ok 22 - runtime candidate holds turns, exposes states, activates fake CLI then rolls back failed probe
+  ---
+  duration_ms: 43.968848
+  type: 'test'
+  ...
+# Subtest: runtime refuses concurrent activation and always releases hold
+ok 23 - runtime refuses concurrent activation and always releases hold
+  ---
+  duration_ms: 3.688324
+  type: 'test'
+  ...
+# Subtest: renewal: refresh before use rotates tokens without touching other account
+ok 24 - renewal: refresh before use rotates tokens without touching other account
+  ---
+  duration_ms: 74.679295
+  type: 'test'
+  ...
+# Subtest: renewal: invalid grant needs sign-in; network error leaves account unchanged
+ok 25 - renewal: invalid grant needs sign-in; network error leaves account unchanged
+  ---
+  duration_ms: 0.486414
+  type: 'test'
+  ...
+# Subtest: renewal coalesces concurrent use and sign-out revokes best effort
+ok 26 - renewal coalesces concurrent use and sign-out revokes best effort
+  ---
+  duration_ms: 2.599244
+  type: 'test'
+  ...
+# Subtest: team: presence expires, busy dominates live sessions, typing expires
+ok 27 - team: presence expires, busy dominates live sessions, typing expires
+  ---
+  duration_ms: 0.645872
+  type: 'test'
+  ...
+# Subtest: team: private direct messages, idempotency, monotonic read cursor and membership refusal
+ok 28 - team: private direct messages, idempotency, monotonic read cursor and membership refusal
+  ---
+  duration_ms: 0.529901
+  type: 'test'
+  ...
+# Subtest: all twelve language choices persist; Arabic sets RTL and switching restores LTR
+ok 29 - all twelve language choices persist; Arabic sets RTL and switching restores LTR
+  ---
+  duration_ms: 0.276894
+  type: 'test'
+  ...
+# Subtest: twelve catalogs have matching interpolation keys and nonempty generated labels
+ok 30 - twelve catalogs have matching interpolation keys and nonempty generated labels
+  ---
+  duration_ms: 160.725687
+  type: 'test'
+  ...
+# Subtest: provider rings require reported finite limits, including honest zero remaining
+ok 31 - provider rings require reported finite limits, including honest zero remaining
+  ---
+  duration_ms: 1.259834
+  type: 'test'
+  ...
+# Subtest: packets name other answerers but deliver other replies only at a later request, once per cursor
+ok 32 - packets name other answerers but deliver other replies only at a later request, once per cursor
+  ---
+  duration_ms: 7.497201
+  type: 'test'
+  ...
+# Subtest: named available member takes precedence over an unrelated open task
+ok 33 - named available member takes precedence over an unrelated open task
+  ---
+  duration_ms: 0.15866
+  type: 'test'
+  ...
+# Subtest: root resume order is deterministic when two requests share a timestamp
+ok 34 - root resume order is deterministic when two requests share a timestamp
+  ---
+  duration_ms: 0.090357
+  type: 'test'
+  ...
+# Subtest: team messages and read state survive a real local database reopen
+ok 35 - team messages and read state survive a real local database reopen
+  ---
+  duration_ms: 16.804738
+  type: 'test'
+  ...
+# Subtest: ordered work trace survives a real local database reopen
+ok 36 - ordered work trace survives a real local database reopen
+  ---
+  duration_ms: 10.883275
+  type: 'test'
+  ...
+# Subtest: consent allowlist rejects accept and ambiguous controls
+ok 37 - consent allowlist rejects accept and ambiguous controls
+  ---
+  duration_ms: 0.493247
+  type: 'test'
+  ...
+1..37
+# tests 37
+# suites 0
+# pass 37
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 730.54507

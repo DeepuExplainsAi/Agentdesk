@@ -1,0 +1,53 @@
+[WebServer] (node:125745) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:125732) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:125753) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1440 (19.5s)
+
+
+  1) tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1440
+
+    Error: expect(locator).not.toContainText(expected) failed
+
+    Locator: locator('.routine-list')
+    Expected substring: not "00:00"
+    Received string: "Weekday review0 9 * * 1-5 · 00:00 · Asia/KolkataScheduled"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "not toContainText" locator('.routine-list') with timeout 10000ms
+      - waiting for locator('.routine-list')
+        24 × locator resolved to <div class="record-list routine-list">…</div>
+           - unexpected value "Weekday review0 9 * * 1-5 · 00:00 · Asia/KolkataScheduled"
+
+
+      240 |         await expect(page.locator('.routine-list')).toContainText('Weekday review');
+      241 |         await expect(page.locator('.routine-list')).toContainText('0 9 * * 1-5');
+    > 242 |         await expect(page.locator('.routine-list')).not.toContainText('00:00');
+          |                                                         ^
+      243 |         await page.reload();
+      244 |         await nav(page, 'Schedule');
+      245 |         await expect(page.locator('.routine-list')).toContainText('Asia/Kolkata');
+        at /home/user/Agentdesk/tests/e2e/delegation.spec.ts:242:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/delegation-cron-label-red/delegation-delegated-chain-ac4f2-ted-combined-answer-at-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/delegation-cron-label-red/delegation-delegated-chain-ac4f2-ted-combined-answer-at-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/delegation-cron-label-red/delegation-delegated-chain-ac4f2-ted-combined-answer-at-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/delegation-cron-label-red/delegation-delegated-chain-ac4f2-ted-combined-answer-at-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1440

@@ -6,6 +6,7 @@ export const [identity, setIdentity] = createSignal<{
   email: string;
   role: string;
   agentIds: string[];
+  agentAccess?: Record<string, 'none' | 'view' | 'chat' | 'manage'>;
 } | null>(null);
 export const [authState, setAuthState] = createSignal<{
   setupRequired: boolean;

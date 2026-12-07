@@ -1,13 +1,12 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { mkdirSync } from 'node:fs';
 import { auditServer } from '../../scripts/audit/server';
 import { fixtures, states } from '../../scripts/audit/catalog';
 import { auditPage } from '../../scripts/audit/geometry';
 
 test('both original prebuilt templates install and uninstall through the catalog at three widths without sending a model request', async ({
   browser,
-}) => {
+}, testInfo) => {
   test.setTimeout(180000);
   const host = await auditServer('live-template-contract');
   const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
@@ -15,7 +14,6 @@ test('both original prebuilt templates install and uninstall through the catalog
   const page = await context.newPage();
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  mkdirSync('artifacts/round12', { recursive: true });
   try {
     await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
     for (const size of [
@@ -47,7 +45,7 @@ test('both original prebuilt templates install and uninstall through the catalog
         .analyze();
       expect(axe.violations).toEqual([]);
       expect((await auditPage(page)).findings).toEqual([]);
-      await page.screenshot({ path: `artifacts/round12/catalog-${size.width}.png` });
+      await page.screenshot({ path: testInfo.outputPath(`catalog-${size.width}.png`) });
       await page.reload();
       await page.locator('.page-rail').waitFor();
       await states

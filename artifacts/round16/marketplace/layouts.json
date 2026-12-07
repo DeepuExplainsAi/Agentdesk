@@ -1,0 +1,348 @@
+{
+  "generatedAt": "2026-12-07T19:15:42.085Z",
+  "mode": "targeted",
+  "screens": 42,
+  "expectedScreens": 42,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 231,
+  "records": [
+    {
+      "screen": "empty-marketplace",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-empty-marketplace.png",
+      "controls": 26
+    },
+    {
+      "screen": "populated-marketplace",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-populated-marketplace.png",
+      "controls": 31
+    },
+    {
+      "screen": "marketplace-apps",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-apps.png",
+      "controls": 31
+    },
+    {
+      "screen": "marketplace-agents",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-agents.png",
+      "controls": 42
+    },
+    {
+      "screen": "marketplace-skills",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-skills.png",
+      "controls": 33
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-agent-detail.png",
+      "controls": 3
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-local-catalog.png",
+      "controls": 5
+    },
+    {
+      "screen": "marketplace-category",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-category.png",
+      "controls": 29
+    },
+    {
+      "screen": "marketplace-search-empty",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-search-empty.png",
+      "controls": 27
+    },
+    {
+      "screen": "marketplace-load-error",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-load-error.png",
+      "controls": 28
+    },
+    {
+      "screen": "marketplace-custom-error",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-custom-error.png",
+      "controls": 23
+    },
+    {
+      "screen": "marketplace-skills-category",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-skills-category.png",
+      "controls": 32
+    },
+    {
+      "screen": "marketplace-skill-error",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-skill-error.png",
+      "controls": 3
+    },
+    {
+      "screen": "marketplace-install-error",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-marketplace-install-error.png",
+      "controls": 42
+    },
+    {
+      "screen": "empty-marketplace",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-empty-marketplace.png",
+      "controls": 26
+    },
+    {
+      "screen": "marketplace-apps",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-apps.png",
+      "controls": 31
+    },
+    {
+      "screen": "populated-marketplace",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-populated-marketplace.png",
+      "controls": 31
+    },
+    {
+      "screen": "marketplace-skills",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-skills.png",
+      "controls": 32
+    },
+    {
+      "screen": "marketplace-agents",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-agents.png",
+      "controls": 36
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-local-catalog.png",
+      "controls": 5
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-agent-detail.png",
+      "controls": 3
+    },
+    {
+      "screen": "marketplace-category",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-category.png",
+      "controls": 29
+    },
+    {
+      "screen": "marketplace-search-empty",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-search-empty.png",
+      "controls": 27
+    },
+    {
+      "screen": "marketplace-load-error",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-load-error.png",
+      "controls": 28
+    },
+    {
+      "screen": "marketplace-custom-error",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-custom-error.png",
+      "controls": 22
+    },
+    {
+      "screen": "marketplace-skill-error",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-skill-error.png",
+      "controls": 3
+    },
+    {
+      "screen": "marketplace-skills-category",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-skills-category.png",
+      "controls": 32
+    },
+    {
+      "screen": "marketplace-install-error",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-marketplace-install-error.png",
+      "controls": 36
+    },
+    {
+      "screen": "empty-marketplace",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-empty-marketplace.png",
+      "controls": 23
+    },
+    {
+      "screen": "populated-marketplace",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-populated-marketplace.png",
+      "controls": 23
+    },
+    {
+      "screen": "marketplace-apps",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-apps.png",
+      "controls": 23
+    },
+    {
+      "screen": "marketplace-skills",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-skills.png",
+      "controls": 24
+    },
+    {
+      "screen": "marketplace-agents",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-agents.png",
+      "controls": 21
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-local-catalog.png",
+      "controls": 5
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-agent-detail.png",
+      "controls": 3
+    },
+    {
+      "screen": "marketplace-category",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-category.png",
+      "controls": 22
+    },
+    {
+      "screen": "marketplace-search-empty",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-search-empty.png",
+      "controls": 21
+    },
+    {
+      "screen": "marketplace-load-error",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-load-error.png",
+      "controls": 22
+    },
+    {
+      "screen": "marketplace-custom-error",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-custom-error.png",
+      "controls": 17
+    },
+    {
+      "screen": "marketplace-skills-category",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-skills-category.png",
+      "controls": 24
+    },
+    {
+      "screen": "marketplace-skill-error",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-skill-error.png",
+      "controls": 3
+    },
+    {
+      "screen": "marketplace-install-error",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-marketplace-install-error.png",
+      "controls": 28
+    }
+  ]
+}

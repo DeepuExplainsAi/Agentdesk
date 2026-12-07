@@ -1,0 +1,35 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:713086) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/workflow-steps.test.ts (5 tests | 1 failed) 286ms
+   ✓ runs only the selected step, requires matching preceding results and protects idempotency scope 59ms
+   ✓ uses an explicit output body instead of appending prior input, and restores isolated run metadata without executing 69ms
+   ✓ stops a real queued agent delivery without completing or executing another node 38ms
+   ✓ pauses automatic schedule and webhook delivery without disabling explicit manual runs 66ms
+   × isolated joins use only the latest eligible branch instead of requiring both condition outcomes 51ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/workflow-steps.test.ts > isolated joins use only the latest eligible branch instead of requiring both condition outcomes
+Error: Run preceding steps for the current graph first
+ ❯ server/workflows.ts:186:30
+    184|                   (!edge.branch || step.branch === edge.branch),
+    185|               );
+    186|             if (!step) throw new PublicError('Run preceding steps for …
+       |                              ^
+    187|             return step.output;
+    188|           });
+ ❯ server/workflows.ts:177:12
+ ❯ Core.dispatch server/core.ts:488:25
+ ❯ Core.execute server/core.ts:461:63
+ ❯ tests/workflow-steps.test.ts:266:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  09:02:26
+   Duration  786ms (tests 48%, import 32%, transform 20%, worker 1%)

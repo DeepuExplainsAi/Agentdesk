@@ -1,0 +1,42 @@
+[WebServer] (node:152220) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390 (10.4s)
+
+
+  1) tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390
+
+    Error: The app rail must not cover the teach dialog
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      203 |         }),
+      204 |         'The app rail must not cover the teach dialog',
+    > 205 |       ).toBe(true);
+          |         ^
+      206 |       expect((await auditPage(page)).findings).toEqual([]);
+      207 |       await page.screenshot({ path: `artifacts/round16/teaching/journeys/reviewed-${width}.png` });
+      208 |       await page.keyboard.press('Escape');
+        at /home/user/Agentdesk/tests/e2e/browser-teaching.spec.ts:205:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/teaching-modal-occlusion-red-traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/teaching-modal-occlusion-red-traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/teaching-modal-occlusion-red-traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/teaching-modal-occlusion-red-traces/browser-teaching-owner-rec-35a33-plays-with-new-input-at-390/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390

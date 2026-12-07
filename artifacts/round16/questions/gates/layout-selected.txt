@@ -1,0 +1,4 @@
+1440x900 questions-selected: 0
+1024x768 questions-selected: 0
+390x844 questions-selected: 0
+3 states/viewports; 0 findings. See artifacts/round16/layout-questions-selected/results.json

@@ -208,3 +208,19 @@ it('localizes authored destructured labels and the bundled connection registry w
   for (const state of ['unavailable', 'connected', 'needs credentials'])
     expect(values.has(state)).toBe(true);
 });
+
+it('registers every persisted tool outcome in every language before rendering traces', async () => {
+  const { catalogs, label } = await import('../src/i18n');
+  const outcomes: Record<import('../shared/types').WorkStep['outcome'], true> = {
+    running: true,
+    done: true,
+    error: true,
+    unknown: true,
+  };
+  for (const outcome of Object.keys(outcomes)) {
+    expect(() => label(outcome), outcome).not.toThrow();
+    const key = Object.entries(en).find(([, value]) => value === outcome)![0];
+    for (const [locale, catalog] of Object.entries(catalogs))
+      expect((catalog as Record<string, string>)[key], locale + ':' + outcome).toBeTruthy();
+  }
+});

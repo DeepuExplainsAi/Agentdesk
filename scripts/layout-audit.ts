@@ -13,13 +13,15 @@ export const sizes = [
   { width: 390, height: 844 },
 ];
 export async function runLayoutAudit(
-  options: { fast?: boolean; only?: string; capture?: boolean } = {},
+  options: { fast?: boolean; only?: string; capture?: boolean; outputDir?: string } = {},
 ) {
-  const out = options.only
-    ? 'artifacts/layout-audit-subset'
-    : options.fast
-      ? 'artifacts/layout-audit-fast'
-      : 'artifacts/layout-audit';
+  const out =
+    options.outputDir ||
+    (options.only
+      ? 'artifacts/layout-audit-subset'
+      : options.fast
+        ? 'artifacts/layout-audit-fast'
+        : 'artifacts/layout-audit');
   mkdirSync(out, { recursive: true });
   const records: {
     screen: string;
@@ -29,6 +31,28 @@ export async function runLayoutAudit(
     screenshot?: string;
     error?: string;
   }[] = [];
+  const expectedScreens =
+    states.filter(
+      (state) =>
+        (!options.fast || state.fast) && (!options.only || new RegExp(options.only).test(state.id)),
+    ).length * sizes.length;
+  let finished = false;
+  const report = () => ({
+    generatedAt: new Date().toISOString(),
+    mode: options.only ? 'targeted' : options.fast ? 'fast' : 'full',
+    screens: records.length,
+    expectedScreens,
+    complete: finished && records.length === expectedScreens,
+    status: !finished
+      ? 'PARTIAL'
+      : records.length !== expectedScreens || records.some((r) => r.findings.length)
+        ? 'FAIL'
+        : 'PASS',
+    findings: records.reduce((n, r) => n + r.findings.length, 0),
+    registryStates: states.length,
+    records,
+  });
+  const save = () => writeFileSync(out + '/results.json', JSON.stringify(report(), null, 2) + '\n');
   const browser = await launchAuditBrowser();
   try {
     for (const size of sizes) {
@@ -77,7 +101,7 @@ export async function runLayoutAudit(
               host.base,
               profile === 'populated',
               profile === 'anonymous',
-              state.id === 'team-agent-permissions',
+              ['team-agent-permissions', 'team-direct-thread'].includes(state.id),
             );
             mail = ['mail-reader', 'mail-tagged'].includes(state.id)
               ? await mailFixture()
@@ -132,35 +156,31 @@ export async function runLayoutAudit(
             host.close();
           }
           records.push(record);
+          save();
           console.log(`${record.size} ${state.id}: ${record.findings.length}`);
         };
         for (let i = 0; i < selected.length; i += 2)
           await Promise.all(selected.slice(i, i + 2).map(visit));
       }
     }
+    finished = true;
   } finally {
     await browser.close();
+    save();
   }
-  const report = {
-    generatedAt: new Date().toISOString(),
-    mode: options.fast ? 'fast' : 'full',
-    screens: records.length,
-    findings: records.reduce((n, r) => n + r.findings.length, 0),
-    registryStates: states.length,
-    records,
-  };
-  writeFileSync(out + '/results.json', JSON.stringify(report, null, 2) + '\n');
-  return report;
+  return report();
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const only = process.argv.find((a) => a.startsWith('--only='))?.slice(7);
+  const outputDir = process.argv.find((a) => a.startsWith('--output='))?.slice(9);
   const report = await runLayoutAudit({
     fast: process.argv.includes('--fast'),
     only,
     capture: !process.argv.includes('--no-capture'),
+    outputDir,
   });
   console.log(
-    `${report.screens} states/viewports; ${report.findings} findings. See ${only ? 'artifacts/layout-audit-subset' : report.mode === 'fast' ? 'artifacts/layout-audit-fast' : 'artifacts/layout-audit'}/results.json`,
+    `${report.screens} states/viewports; ${report.findings} findings. See ${outputDir || (only ? 'artifacts/layout-audit-subset' : report.mode === 'fast' ? 'artifacts/layout-audit-fast' : 'artifacts/layout-audit')}/results.json`,
   );
   if (report.findings) process.exitCode = 1;
 }

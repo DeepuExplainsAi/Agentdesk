@@ -180,7 +180,7 @@ test('recorded shortcuts reject conflicts and work globally after persistence', 
     await recorder.focus();
     await page.keyboard.press('Control+Alt+G');
     await page.getByRole('button', { name: 'Save shortcuts', exact: true }).click();
-    await expect(page.getByRole('status')).toContainText('Shortcut conflict');
+    await expect(page.locator('.toast[role=status]')).toContainText('Shortcut conflict');
     await recorder.focus();
     await page.keyboard.press('Control+Alt+Y');
     await page.getByRole('button', { name: 'Save shortcuts', exact: true }).click();

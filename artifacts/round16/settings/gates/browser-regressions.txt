@@ -1,0 +1,29 @@
+[WebServer] (node:501000) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:500972) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 18 tests using 1 worker
+
+(node:501100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/audit-inventory.spec.ts:4:1 › all-control inventory includes native disclosures and only their currently visible children (1.0s)
+  ✓   2 tests/e2e/audit-inventory.spec.ts:31:1 › layout detector measures native summary click targets too (331ms)
+  ✓   3 tests/e2e/audit-inventory.spec.ts:41:1 › chat navigation waits for delayed rows without collapsing a visible desktop sidebar (691ms)
+  ✓   4 tests/e2e/audit-inventory.spec.ts:65:1 › compact sidebar search explicitly expands and focuses the real chat search control (10.1s)
+  ✓   5 tests/e2e/audit-inventory.spec.ts:101:1 › radio inventory distinguishes checked no-op from enabled alternatives without exempting checkboxes (590ms)
+  ✓   6 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1440 (43.3s)
+  ✓   7 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1024 (25.5s)
+  ✓   8 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 390 (21.2s)
+  ✓   9 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1440 (11.5s)
+  ✓  10 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1024 (8.1s)
+  ✓  11 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 390 (5.7s)
+  ✓  12 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1440 (10.8s)
+  ✓  13 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 1024 (5.5s)
+  ✓  14 tests/e2e/delegation.spec.ts:12:3 › delegated chain shows real progress, retry, peer navigation and persisted combined answer at 390 (5.1s)
+  ✓  15 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1440 (23.2s)
+  ✓  16 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 1024 (12.3s)
+  ✓  17 tests/e2e/questions.spec.ts:8:3 › persisted questions: create, keys, failed save, retry, custom answer and skip at 390 (9.1s)
+  ✓  18 tests/e2e/questions.spec.ts:145:1 › view-only member sees the persisted question but cannot answer or activate keyboard choices (2.6s)
+
+  18 passed (3.4m)

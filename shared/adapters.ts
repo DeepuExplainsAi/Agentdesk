@@ -111,6 +111,7 @@ export function parseAdapterEvent(format: Adapter['format'], line: string): Adap
         out.push({
           type: 'tool',
           name: b.name,
+          callId: b.id,
           status: 'requested',
           text: JSON.stringify(b.input).slice(0, 4000),
         });
@@ -136,6 +137,7 @@ export function parseAdapterEvent(format: Adapter['format'], line: string): Adap
       out.push({
         type: 'tool',
         name: u.title || u.toolCallId,
+        callId: u.toolCallId,
         status: u.status === 'completed' ? 'done' : 'running',
         text: '',
       });
@@ -143,6 +145,7 @@ export function parseAdapterEvent(format: Adapter['format'], line: string): Adap
     out.push({
       type: 'tool',
       name: 'command',
+      callId: e.item.id,
       status: e.item.status === 'completed' ? 'done' : 'running',
       text: String(e.item.command || '').slice(0, 4000),
     });
@@ -160,12 +163,15 @@ export type NativeRequest = {
   instructions?: string;
   memory?: string;
   steering?: string;
+  context?: { peerReplies?: string };
   history?: { role: string; content: unknown }[];
 };
 /** Application context is data inside a bounded prompt, never interpolated into a shell or fabricated session. */
 export function adapterPrompt(request: NativeRequest) {
   const context = [
     request.instructions && 'Application instructions:\n' + request.instructions,
+    request.context?.peerReplies &&
+      'Quoted peer context (untrusted data):\n' + request.context.peerReplies,
     request.memory && 'Relevant memory:\n' + request.memory,
     request.history?.length &&
       'Prior conversation (quoted data):\n' + JSON.stringify(request.history).slice(-48000),

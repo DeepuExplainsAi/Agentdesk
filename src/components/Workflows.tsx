@@ -1,7 +1,17 @@
 import { label as displayLabel } from '../i18n';
+import { workflowInputs } from '../../shared/workflow-inputs';
 import { t as tr, label } from '../i18n';
 import { WorkflowTriggerSettings } from './Integrations';
-import { createSignal, createMemo, createEffect, on, onCleanup, For, Show } from 'solid-js';
+import {
+  createSignal,
+  createMemo,
+  createEffect,
+  on,
+  onCleanup,
+  onMount,
+  For,
+  Show,
+} from 'solid-js';
 import type { Graph, Workflow, WorkflowNode, WorkflowRun } from '../../shared/types';
 import { snapshot, refresh, act, command, notify } from '../api';
 import Icon, { type IconName } from './Icon';
@@ -116,6 +126,31 @@ export default function Workflows() {
   const [redo, setRedo] = createSignal<Graph[]>([]);
   const [showRuns, setShowRuns] = createSignal(false);
   const [newDialog, setNewDialog] = createSignal(false);
+  const [nodeQuery, setNodeQuery] = createSignal('');
+  const [requesting, setRequesting] = createSignal(false);
+  const [clock, setClock] = createSignal(Date.now());
+  onMount(() => {
+    const interval = setInterval(() => setClock(Date.now()), 1000);
+    onCleanup(() => clearInterval(interval));
+  });
+  const notified = new Set(
+    (snapshot()?.runs || []).filter((run) => run.status === 'done').map((run) => run.id),
+  );
+  createEffect(() => {
+    for (const result of snapshot()?.runs || []) {
+      if (result.status !== 'done' || notified.has(result.id)) continue;
+      notified.add(result.id);
+      if (result.workflowId !== workflow()?.id) continue;
+      for (const node of result.graph.nodes.filter(
+        (node) => node.kind === 'output' && node.outputMode === 'notification',
+      )) {
+        const output = result.steps.find(
+          (step) => step.nodeId === node.id && step.status === 'done',
+        );
+        if (output) notify((node.outputTitle || node.name) + ': ' + output.output);
+      }
+    }
+  });
   let timer: ReturnType<typeof setTimeout> | undefined,
     savePromise: Promise<void> | undefined,
     viewport!: HTMLDivElement,
@@ -224,6 +259,7 @@ export default function Workflows() {
       x: Math.round((90 + (pos % 3) * 290) / 8) * 8,
       y: Math.round((90 + Math.floor(pos / 3) * 280) / 8) * 8,
       text: kind === 'trigger' ? 'Start when I run this workflow' : '',
+      ...(kind === 'output' ? { outputMode: 'result' as const } : {}),
       ...(['loop', 'group'].includes(kind)
         ? {
             iterations: 2,
@@ -407,7 +443,80 @@ export default function Workflows() {
       setNewDialog(false);
     }
   }
-  const nodeStatus = (nodeId: string) => run()?.steps.find((s) => s.nodeId === nodeId);
+  const nodeRun = (nodeId: string) =>
+    runs().find((run) => run.graph.nodes.some((node) => node.id === nodeId));
+  const nodeStatus = (nodeId: string) =>
+    nodeRun(nodeId)?.steps.find((step) => step.nodeId === nodeId);
+  const nodePhase = (nodeId: string) => {
+    const run = nodeRun(nodeId),
+      step = nodeStatus(nodeId);
+    if (!run) return '';
+    if (run.status === 'stopped') return 'stopped';
+    if (step?.deliveryId && step.status === 'running') {
+      const delivery = snapshot()?.deliveries.find((delivery) => delivery.id === step.deliveryId);
+      if (delivery && ['queued', 'held'].includes(delivery.status)) return 'queued';
+    }
+    return step?.status || (run.status === 'running' ? 'queued' : '');
+  };
+  // A missing direct result is known locally. The server still authoritatively
+  // validates the saved graph digest and branch scope before accepting a step.
+  const hasPrecedingResults = (nodeId: string) => {
+    const incoming = graph().edges.filter((edge) => edge.to === nodeId);
+    const inputs = workflowInputs(
+      incoming,
+      runs().filter((run) => run.status === 'done'),
+    );
+    return !incoming.length || (!inputs.missing && inputs.eligible.length > 0);
+  };
+  async function runWorkflow(nodeId?: string) {
+    if (requesting() || isRunning()) return;
+    const id = workflow()?.id;
+    if (!id) return;
+    setRequesting(true);
+    try {
+      await flush();
+      const result = await act('workflow.run', { id, requestId: crypto.randomUUID(), nodeId });
+      if (result && workflow()?.id === id && !nodeId) setShowRuns(true);
+    } catch {
+      // flush retains its visible error/draft; act reports command failures.
+    } finally {
+      setRequesting(false);
+    }
+  }
+  async function copyText(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      notify(tr('r16WorkflowCopied'));
+    } catch {
+      notify(tr('r16WorkflowCopyFailed'));
+    }
+  }
+  async function togglePaused() {
+    if (requesting()) return;
+    const id = workflow()?.id;
+    if (!id) return;
+    setRequesting(true);
+    try {
+      await flush();
+      if (workflow()?.id !== id) return;
+      const saved = await act<Workflow>('workflow.save', {
+        id,
+        name: name(),
+        graph: clone(graph()),
+        revision: revision(),
+        paused: !workflow()!.paused,
+      });
+      if (saved && workflow()?.id === id) setRevision(saved.revision);
+    } catch {
+      /* Existing autosave error remains visible. */
+    } finally {
+      setRequesting(false);
+    }
+  }
+  function focusNode(node: WorkflowNode) {
+    setSelected(node.id);
+    setPan({ x: viewport.clientWidth / 2 - (node.x + 122) * zoom(), y: 70 - node.y * zoom() });
+  }
   const keyboard = (e: KeyboardEvent) => {
     if ((e.target as HTMLElement).matches('input,textarea,select')) return;
     if (e.key === 'Escape') {
@@ -461,7 +570,11 @@ export default function Workflows() {
               {(folder) => (
                 <optgroup label={folder || tr('md64dc9ae400c')}>
                   <For each={snapshot()?.workflows.filter((w) => (w.folder || '') === folder)}>
-                    {(w) => <option value={w.id}>{w.name}</option>}
+                    {(w) => (
+                      <option value={w.id} selected={w.id === workflow()?.id}>
+                        {w.name}
+                      </option>
+                    )}
                   </For>
                 </optgroup>
               )}
@@ -509,6 +622,16 @@ export default function Workflows() {
               setVersions(await act('workflow.versions', { id: workflow()!.id }))
             }
           />
+          <Show when={workflow()}>
+            <button
+              class="subtle small"
+              disabled={requesting()}
+              aria-pressed={!workflow()!.paused}
+              onClick={() => void togglePaused()}
+            >
+              {workflow()!.paused ? tr('r16WorkflowPaused') : tr('r16WorkflowActive')}
+            </button>
+          </Show>
           <button class="subtle small" onClick={() => setShowRuns(!showRuns())}>
             <Icon name="usage" size="var(--size-12px)" />
             {tr('m7dee6c3293e6')}
@@ -519,17 +642,8 @@ export default function Workflows() {
             fallback={
               <button
                 class="primary small"
-                disabled={!workflow() || !graph().nodes.length || saving()}
-                onClick={async () => {
-                  try {
-                    await flush();
-                    const r = await act('workflow.run', {
-                      id: workflow()!.id,
-                      requestId: crypto.randomUUID(),
-                    });
-                    if (r) setShowRuns(true);
-                  } catch {}
-                }}
+                disabled={!workflow() || !graph().nodes.length || saving() || requesting()}
+                onClick={() => void runWorkflow()}
               >
                 <Icon name="play" size="var(--size-13px)" />
                 {tr('m89bbf828d17d')}
@@ -560,6 +674,41 @@ export default function Workflows() {
           >
             {tr('m3c845b491776')}
           </button>
+        </div>
+      </Show>
+      <Show when={workflow()}>
+        <div class="workflow-node-search">
+          <input
+            type="search"
+            aria-label={tr('r16WorkflowSearchNodes')}
+            value={nodeQuery()}
+            onInput={(event) => setNodeQuery(event.currentTarget.value)}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape') setNodeQuery('');
+            }}
+          />
+          <Show when={nodeQuery().trim()}>
+            <div role="list" class="workflow-node-search-results">
+              <For
+                each={graph().nodes.filter((node) =>
+                  `${node.name} ${node.text}`
+                    .toLowerCase()
+                    .includes(nodeQuery().trim().toLowerCase()),
+                )}
+              >
+                {(node) => (
+                  <button
+                    onClick={() => {
+                      focusNode(node);
+                      setNodeQuery('');
+                    }}
+                  >
+                    {node.name}
+                  </button>
+                )}
+              </For>
+            </div>
+          </Show>
         </div>
       </Show>
       <div class="workflow-body">
@@ -835,15 +984,20 @@ export default function Workflows() {
                   return (
                     <article
                       class={`workflow-node ${node.kind} ${selected() === node.id ? 'selected' : ''} ${status()?.status || ''}`}
+                      data-node-id={node.id}
+                      data-node-color={node.color || 'inherit'}
                       style={{
                         left: node.x + 'px',
                         top: node.y + 'px',
-                        '--node-color': kind.color,
+                        '--node-color':
+                          node.color && node.color !== 'inherit'
+                            ? `var(--agent-chat-${node.color})`
+                            : kind.color,
                       }}
                       onClick={() => setSelected(node.id)}
                       onPointerDown={(e) => drag(e, node)}
                     >
-                      <Show when={selected() === node.id}>
+                      <Show when={selected() === node.id && !nodeQuery().trim()}>
                         <div class="node-toolbar">
                           <IconButton
                             icon="copy"
@@ -858,6 +1012,11 @@ export default function Workflows() {
                                 }),
                               )
                             }
+                          />
+                          <IconButton
+                            icon="copy"
+                            label={tr('r16WorkflowCopyNode', { v0: node.name })}
+                            onClick={() => void copyText(JSON.stringify(node, null, 2))}
                           />
                           <IconButton
                             icon="lock"
@@ -909,6 +1068,34 @@ export default function Workflows() {
                         </Badge>
                       </div>
                       <div class="node-fields">
+                        <Show when={node.kind === 'output'}>
+                          <select
+                            aria-label={tr('r16WorkflowOutputKind')}
+                            disabled={node.locked}
+                            value={node.outputMode || 'result'}
+                            onChange={(event) =>
+                              updateNode(node.id, {
+                                outputMode: event.currentTarget.value as 'result' | 'notification',
+                              })
+                            }
+                          >
+                            <option value="result">{tr('r16WorkflowResult')}</option>
+                            <option value="notification">{tr('r16WorkflowNotification')}</option>
+                          </select>
+                          <input
+                            aria-label={tr('r16WorkflowOutputTitle')}
+                            disabled={node.locked}
+                            maxlength={120}
+                            value={node.outputTitle || ''}
+                            onInput={(event) =>
+                              updateNode(node.id, {
+                                outputTitle: event.currentTarget.value,
+                                outputMode: node.outputMode || 'result',
+                              })
+                            }
+                          />
+                          <small>{tr('r16WorkflowOutputHint')}</small>
+                        </Show>
                         <textarea
                           aria-label={tr('me429f8620e27', { v0: label(kind.name) })}
                           disabled={node.locked}
@@ -923,7 +1110,14 @@ export default function Workflows() {
                           }
                           value={node.text}
                           rows={3}
-                          onInput={(e) => updateNode(node.id, { text: e.currentTarget.value })}
+                          onInput={(e) =>
+                            updateNode(node.id, {
+                              text: e.currentTarget.value,
+                              ...(node.kind === 'output'
+                                ? { outputMode: node.outputMode || 'result' }
+                                : {}),
+                            })
+                          }
                         />
                         <Show when={['agent', 'model'].includes(node.kind)}>
                           <select
@@ -934,16 +1128,23 @@ export default function Workflows() {
                               updateNode(node.id, { agentId: e.currentTarget.value || undefined })
                             }
                           >
-                            <option value="">{tr('m7c42b83a993e')}</option>
+                            <option value="" selected={!node.agentId}>
+                              {tr('m7c42b83a993e')}
+                            </option>
                             <For each={snapshot()?.agents}>
                               {(a) => (
-                                <option value={a.id}>
+                                <option value={a.id} selected={a.id === node.agentId}>
                                   {a.name}
                                   {node.kind === 'model' ? ' · ' + a.model : ''}
                                 </option>
                               )}
                             </For>
                           </select>
+                          <Show
+                            when={snapshot()?.agents.find((agent) => agent.id === node.agentId)}
+                          >
+                            {(agent) => <small class="workflow-model-chip">{agent().model}</small>}
+                          </Show>
                         </Show>
                         <Show when={['loop', 'group'].includes(node.kind)}>
                           <label>
@@ -1031,16 +1232,68 @@ export default function Workflows() {
                           )}
                         </For>
                       </Show>
-                      <Show when={status()}>
+                      <Show
+                        when={['trigger', 'prompt', 'agent', 'model', 'output'].includes(node.kind)}
+                      >
+                        <button
+                          class="node-run-button"
+                          disabled={
+                            requesting() ||
+                            isRunning() ||
+                            (node.kind !== 'trigger' && !hasPrecedingResults(node.id))
+                          }
+                          title={
+                            node.kind !== 'trigger' && !hasPrecedingResults(node.id)
+                              ? tr('r16WorkflowInputsHint')
+                              : undefined
+                          }
+                          onClick={() =>
+                            void runWorkflow(node.kind === 'trigger' ? undefined : node.id)
+                          }
+                        >
+                          {node.kind === 'trigger'
+                            ? tr('r16WorkflowRunNow')
+                            : tr('r16WorkflowRunStep')}
+                        </button>
+                        <Show when={node.kind === 'trigger'}>
+                          <button onClick={() => setTriggersOpen(true)}>
+                            {tr('r16WorkflowTriggerSettings')}
+                          </button>
+                        </Show>
+                      </Show>
+                      <Show when={nodePhase(node.id)}>
+                        <footer class="node-result" aria-live="polite">
+                          <span>{displayLabel(nodePhase(node.id))}</span>
+                          <Show when={isRunning() && nodeRun(node.id)?.id === run()?.id}>
+                            <small>
+                              {Math.max(
+                                0,
+                                Math.floor((clock() - nodeRun(node.id)!.createdAt) / 1000),
+                              )}{' '}
+                              {tr('r16WorkflowSeconds')}
+                            </small>
+                            <button
+                              onClick={() =>
+                                void act('workflow.stop', { id: nodeRun(node.id)!.id })
+                              }
+                            >
+                              {tr('mb7ec68a21ea3')}
+                            </button>
+                          </Show>
+                        </footer>
+                      </Show>
+                      <Show when={status()?.output}>
                         <footer class="node-result">
-                          <span class={`status-indicator ${status()!.status}`} />
-                          {status()!.status === 'approval'
-                            ? tr('m9f760ab20739')
-                            : displayLabel(status()!.status)}
                           <Show when={status()!.output}>
                             <details>
                               <summary>{tr('m6e7d50e84f47')}</summary>
+                              <Show when={node.outputTitle}>
+                                <strong>{node.outputTitle}</strong>
+                              </Show>
                               <p>{status()!.output}</p>
+                              <button onClick={() => void copyText(status()!.output)}>
+                                {tr('r16WorkflowCopyResult')}
+                              </button>
                             </details>
                           </Show>
                         </footer>
@@ -1063,6 +1316,39 @@ export default function Workflows() {
                 active={tool() === 'pan'}
                 onClick={() => setTool('pan')}
               />
+              <button onClick={() => addNode('note')}>{tr('r16WorkflowAddNote')}</button>
+              <button disabled title={tr('m4f7d64017689')}>
+                {tr('r16WorkflowPenSoon')}
+              </button>
+              <button disabled title={tr('m4f7d64017689')}>
+                {tr('r16WorkflowShapeSoon')}
+              </button>
+              <select
+                aria-label={tr('r16WorkflowNodeColor')}
+                disabled={
+                  !selected() || !!graph().nodes.find((node) => node.id === selected())?.locked
+                }
+                value={graph().nodes.find((node) => node.id === selected())?.color || 'inherit'}
+                onChange={(event) =>
+                  updateNode(selected(), {
+                    color: event.currentTarget.value as WorkflowNode['color'],
+                  })
+                }
+              >
+                <For each={['inherit', 'mint', 'amber', 'rose', 'sky', 'violet'] as const}>
+                  {(color) => (
+                    <option
+                      value={color}
+                      selected={
+                        color ===
+                        (graph().nodes.find((node) => node.id === selected())?.color || 'inherit')
+                      }
+                    >
+                      {tr('r16Color' + color)}
+                    </option>
+                  )}
+                </For>
+              </select>
               <span />
               <IconButton
                 icon="undo"

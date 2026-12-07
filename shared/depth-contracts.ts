@@ -10,6 +10,11 @@ const args = z
   )
   .max(40);
 export const depthSchemas = {
+  'team.state': z.object({ peerId: id.optional() }),
+  'team.heartbeat': z.object({ status: z.enum(['online', 'busy', 'offline']) }),
+  'team.send': z.object({ peerId: id, text: z.string().trim().min(1).max(12000), clientId: id }),
+  'team.typing': z.object({ peerId: id, typing: z.boolean() }),
+  'team.read': z.object({ peerId: id, sequence: z.number().int().nonnegative() }),
   'runner.save': z.object({
     adapterId: z.string().max(60).optional(),
     modelArgs: args.optional(),
@@ -34,13 +39,29 @@ export const depthSchemas = {
     text: text.default('Resume the previous session.'),
   }),
   'provider.accounts': z.object({ id, keys: z.array(z.string().min(1).max(4000)).max(10) }),
+  'provider.agentBackups': z.object({ agentId: id }),
   'provider.backups': z.object({
     agentId: id,
-    models: z.array(z.object({ provider: id, model: z.string().min(1).max(120) })).max(5),
+    models: z
+      .array(z.object({ provider: id, model: z.string().min(1).max(120) }))
+      .max(5)
+      .refine(
+        (rows) =>
+          new Set(rows.map((row) => JSON.stringify([row.provider, row.model]))).size ===
+          rows.length,
+        'Choose distinct backup models',
+      ),
   }),
   'provider.discover': z.object({}),
   'depth.list': z.object({}),
-  'agent.question': z.object({ agentId: id, text }),
+  'runner.status': z.object({}),
+  'agent.question': z.object({
+    agentId: id,
+    conversationId: id.optional(),
+    text,
+    kind: z.enum(['question', 'overview']).default('question'),
+  }),
+  'agent.sideQuestions': z.object({ agentId: id, conversationId: id.optional() }),
   'agent.propose': z.object({ agentId: id, description: text }),
   'agent.helper': z.object({ agentId: id, text }),
   'agent.review': z.object({ agentId: id }),
@@ -101,10 +122,13 @@ export const depthSchemas = {
   'mail.send': z.object({ id }),
   'mail.suggest': z.object({ id, agentId: id }),
   'mail.template': z.object({ name: z.string().min(1).max(80), text }),
+  'mcp.renew': z.object({ id }),
+  'mcp.target': z.object({ serverId: id, agentId: id, accountId: id.optional() }),
   'mcp.oauthstart': z.object({
     serverId: id,
     name: z.string().min(1).max(80),
     authorizeUrl: z.url(),
+    revokeUrl: z.url().optional(),
     tokenUrl: z.url(),
     clientId: z.string().min(1).max(200),
     redirectUri: z.url(),

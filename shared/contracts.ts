@@ -1,3 +1,4 @@
+import { questionCommands } from './question-contracts';
 import { reachSchemas } from './reach-contracts';
 import { webSchemas } from './web-contracts';
 import { depthSchemas } from './depth-contracts';
@@ -11,6 +12,9 @@ const id = z
 const name = z.string().trim().min(1).max(80);
 const text = z.string().trim().min(1).max(100000);
 const agentFields = {
+  chatColor: z.enum(['inherit', 'mint', 'amber', 'rose', 'sky', 'violet']).default('inherit'),
+  voiceEnabled: z.boolean().default(true),
+  spokenReplies: z.boolean().default(false),
   name,
   avatarStyle: z.enum(['enamel', 'outline', 'soft']).optional(),
   avatarEyes: z.number().int().min(0).max(2).nullable().optional(),
@@ -58,6 +62,9 @@ const graph: z.ZodType<Graph> = z.object({
         text: z.string().max(32000),
         agentId: id.optional(),
         locked: z.boolean().optional(),
+        outputMode: z.enum(['result', 'notification']).optional(),
+        outputTitle: z.string().max(120).optional(),
+        color: z.enum(['inherit', 'mint', 'amber', 'rose', 'sky', 'violet']).optional(),
         check: z.string().max(2000).optional(),
         body: z.lazy(() => graph).optional(),
         iterations: z.number().int().min(1).max(10).optional(),
@@ -77,6 +84,7 @@ const graph: z.ZodType<Graph> = z.object({
     .max(300),
 });
 export const commandSchemas = {
+  ...questionCommands,
   ...depthSchemas,
   ...webSchemas,
   ...reachSchemas,
@@ -124,6 +132,7 @@ export const commandSchemas = {
     conversationId: id.optional(),
     query: z.string().trim().min(1).max(200),
   }),
+  'delivery.resumeReplies': z.object({ id }),
   'delivery.retry': z.object({ id, clientMessageId: id }),
   'channel.summarize': z.object({ id, clientMessageId: id }),
   'workspace.snapshot': z.object({}),
@@ -277,7 +286,7 @@ export const commandSchemas = {
   'workflow.versions': z.object({ id }),
   'workflow.restore': z.object({ id, versionId: id, revision: z.number().int().min(0) }),
   'workflow.retry': z.object({ id }),
-  'workflow.run': z.object({ id, requestId: id }),
+  'workflow.run': z.object({ id, requestId: id, nodeId: id.optional() }),
   'workflow.stop': z.object({ id }),
   'workflow.decide': z.object({ id, nodeId: id, approved: z.boolean() }),
   'browser.open': z.object({

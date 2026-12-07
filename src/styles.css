@@ -5439,3 +5439,138 @@ kbd {
 details:not([open]) > :not(summary) {
   display: none;
 }
+
+/* Persisted questions reuse the chat surface without moving focus on refresh. */
+.question-list {
+  overflow: auto;
+  flex: 0 1 auto;
+  max-height: var(--question-1);
+  padding: var(--r4-20);
+}
+.question-card {
+  border: var(--question-2);
+  border-radius: var(--size-12px);
+  padding: var(--harbor-bubble-radius);
+  margin-block-end: var(--size-12px);
+  overflow-wrap: anywhere;
+}
+.question-card h3,
+.question-card p {
+  margin-block: var(--design-201);
+}
+.question-card fieldset {
+  border: var(--playground-35);
+  padding: var(--playground-35);
+  min-width: var(--playground-35);
+}
+.question-option {
+  display: flex;
+  gap: var(--playground-28);
+  align-items: flex-start;
+  margin-block: var(--playground-28);
+}
+.question-option input {
+  width: var(--design-21);
+  flex-shrink: 0;
+  margin-block-start: var(--size-5px);
+}
+.question-option span {
+  min-width: var(--playground-35);
+}
+.question-option small {
+  display: block;
+}
+.question-card input[type='text'] {
+  width: var(--size-100pct);
+  box-sizing: border-box;
+}
+.question-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-12px);
+  margin-block: var(--size-12px);
+}
+.needs-you-badge {
+  border: var(--question-2);
+  border-radius: var(--question-3);
+  padding: var(--question-4);
+  flex-shrink: 0;
+}
+
+.delegations:empty {
+  display: none;
+}
+.delegations {
+  max-height: var(--question-1);
+  overflow: auto;
+  padding-inline: var(--size-16px);
+}
+.delegation-card {
+  border: var(--local-design-11);
+  border-radius: var(--size-12px);
+  padding: var(--size-12px);
+  margin-block: var(--size-8px);
+}
+.delegation-card ul {
+  list-style: none;
+  padding: var(--size-zero);
+}
+.delegation-card li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+  align-items: center;
+  margin-block: var(--size-8px);
+}
+.delegation-card li button {
+  display: flex;
+  gap: var(--size-8px);
+  align-items: center;
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+.delegation-card strong,
+.delegation-card p {
+  overflow-wrap: anywhere;
+}
+.delegation-card li p {
+  flex-basis: var(--size-100pct);
+  margin: var(--size-zero);
+}
+
+/* Simultaneous waiting panels must leave the actual transcript usable. */
+.conversation:has(.delegation-card) .question-list {
+  max-height: var(--delegation-question-max);
+}
+.delegations {
+  flex: 0 1 auto;
+  max-height: var(--delegation-progress-max);
+  min-height: var(--size-zero);
+}
+
+.browser-activity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-8px);
+  padding-block: var(--size-8px);
+  padding-inline: var(--size-16px);
+  flex-shrink: 0;
+}
+.browser-thumbnail img {
+  width: var(--size-100pct);
+  max-height: var(--delegation-progress-max);
+  object-fit: contain;
+}
+.reviewed-browser-lesson {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+  align-items: center;
+  margin-block: var(--size-12px);
+}
+.reviewed-browser-lesson strong,
+.reviewed-browser-lesson .field {
+  flex-basis: var(--size-100pct);
+  overflow-wrap: anywhere;
+}

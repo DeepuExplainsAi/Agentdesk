@@ -1,0 +1,324 @@
+{
+  "generatedAt": "2026-12-07T18:39:46.035Z",
+  "mode": "targeted",
+  "screens": 39,
+  "expectedScreens": 39,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 224,
+  "records": [
+    {
+      "screen": "empty-library",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-empty-library.png",
+      "controls": 28
+    },
+    {
+      "screen": "empty-dashboard",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-empty-dashboard.png",
+      "controls": 16
+    },
+    {
+      "screen": "populated-dashboard",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-populated-dashboard.png",
+      "controls": 21
+    },
+    {
+      "screen": "populated-library",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1440x900-populated-library.png",
+      "controls": 38
+    },
+    {
+      "screen": "library-skills",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1440x900-library-skills.png",
+      "controls": 37
+    },
+    {
+      "screen": "agent-folders",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "layouts/1440x900-agent-folders.png",
+      "controls": 62
+    },
+    {
+      "screen": "library-mcp-servers",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1440x900-library-mcp-servers.png",
+      "controls": 36
+    },
+    {
+      "screen": "library-real-files",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1440x900-library-real-files.png",
+      "controls": 40
+    },
+    {
+      "screen": "library-search-empty",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1440x900-library-search-empty.png",
+      "controls": 38
+    },
+    {
+      "screen": "library-grid",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1440x900-library-grid.png",
+      "controls": 40
+    },
+    {
+      "screen": "library-folder-draft",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1440x900-library-folder-draft.png",
+      "controls": 40
+    },
+    {
+      "screen": "library-folder-error",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1440x900-library-folder-error.png",
+      "controls": 40
+    },
+    {
+      "screen": "library-refresh-error",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1440x900-library-refresh-error.png",
+      "controls": 40
+    },
+    {
+      "screen": "empty-library",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-empty-library.png",
+      "controls": 28
+    },
+    {
+      "screen": "empty-dashboard",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-empty-dashboard.png",
+      "controls": 16
+    },
+    {
+      "screen": "populated-library",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1024x768-populated-library.png",
+      "controls": 38
+    },
+    {
+      "screen": "populated-dashboard",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-populated-dashboard.png",
+      "controls": 21
+    },
+    {
+      "screen": "library-skills",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1024x768-library-skills.png",
+      "controls": 37
+    },
+    {
+      "screen": "agent-folders",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "layouts/1024x768-agent-folders.png",
+      "controls": 60
+    },
+    {
+      "screen": "library-mcp-servers",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1024x768-library-mcp-servers.png",
+      "controls": 36
+    },
+    {
+      "screen": "library-real-files",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1024x768-library-real-files.png",
+      "controls": 40
+    },
+    {
+      "screen": "library-search-empty",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1024x768-library-search-empty.png",
+      "controls": 38
+    },
+    {
+      "screen": "library-grid",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1024x768-library-grid.png",
+      "controls": 40
+    },
+    {
+      "screen": "library-folder-error",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1024x768-library-folder-error.png",
+      "controls": 40
+    },
+    {
+      "screen": "library-folder-draft",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1024x768-library-folder-draft.png",
+      "controls": 40
+    },
+    {
+      "screen": "library-refresh-error",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/1024x768-library-refresh-error.png",
+      "controls": 40
+    },
+    {
+      "screen": "empty-dashboard",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-empty-dashboard.png",
+      "controls": 15
+    },
+    {
+      "screen": "empty-library",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-empty-library.png",
+      "controls": 27
+    },
+    {
+      "screen": "populated-dashboard",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-populated-dashboard.png",
+      "controls": 15
+    },
+    {
+      "screen": "populated-library",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/390x844-populated-library.png",
+      "controls": 32
+    },
+    {
+      "screen": "library-skills",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/390x844-library-skills.png",
+      "controls": 31
+    },
+    {
+      "screen": "agent-folders",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-agent-folders.png",
+      "controls": 26
+    },
+    {
+      "screen": "library-mcp-servers",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/390x844-library-mcp-servers.png",
+      "controls": 28
+    },
+    {
+      "screen": "library-real-files",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/390x844-library-real-files.png",
+      "controls": 32
+    },
+    {
+      "screen": "library-grid",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/390x844-library-grid.png",
+      "controls": 32
+    },
+    {
+      "screen": "library-search-empty",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/390x844-library-search-empty.png",
+      "controls": 32
+    },
+    {
+      "screen": "library-folder-error",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/390x844-library-folder-error.png",
+      "controls": 29
+    },
+    {
+      "screen": "library-folder-draft",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/390x844-library-folder-draft.png",
+      "controls": 27
+    },
+    {
+      "screen": "library-refresh-error",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "layouts/390x844-library-refresh-error.png",
+      "controls": 32
+    }
+  ]
+}

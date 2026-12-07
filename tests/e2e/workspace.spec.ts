@@ -597,6 +597,11 @@ test('Skills preserves agent settings; billing stays unavailable and CRM uses re
   await page.goto('/');
   await page.getByRole('button', { name: 'Open ' + a.name, exact: true }).click();
   await page.locator('.agent-title').click();
+  await page
+    .locator('.editing-agent details.agent-collection')
+    .filter({ has: page.locator('summary').filter({ hasText: /^Skills\s/ }) })
+    .locator('summary')
+    .click();
   await page.locator('.editing-agent').getByRole('button', { name: 'Skills', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Skills', exact: true })).toBeVisible();
   await expect(page.locator('.editing-agent')).toBeVisible();
@@ -616,7 +621,9 @@ test('Skills preserves agent settings; billing stays unavailable and CRM uses re
   await page.getByRole('button', { name: 'More pages', exact: true }).click();
   await pageNav(page, 'CRM');
   const customers = await api(request, 'customer.list');
-  await expect(page.getByText(`${customers.length} customers`, { exact: true })).toBeVisible();
+  await expect(
+    page.getByText(`${customers.length} local customers`, { exact: true }),
+  ).toBeVisible();
   await page.getByRole('button', { name: 'New customer', exact: true }).click();
   await page.getByLabel('Customer name', { exact: true }).fill('Explicit browser-created customer');
   await page.getByRole('button', { name: 'Save customer', exact: true }).click();

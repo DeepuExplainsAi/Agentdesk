@@ -1,0 +1,47 @@
+> agentdesk@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 1929 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                             0.69 kB │ gzip:   0.41 kB
+dist/assets/manrope-cyrillic-ext-wght-normal-C8S-KRRz.woff2                 2.55 kB
+dist/assets/manrope-vietnamese-wght-normal-usUDDRr7.woff2                   8.52 kB
+dist/assets/manrope-greek-wght-normal-DL7QRZyv.woff2                        9.44 kB
+dist/assets/inter-vietnamese-wght-normal-CBcvBZtf.woff2                    10.25 kB
+dist/assets/inter-greek-ext-wght-normal-DlzME5K_.woff2                     11.23 kB
+dist/assets/newsreader-vietnamese-wght-normal-Czsa-EzN.woff2               11.93 kB
+dist/assets/noto-sans-devanagari-latin-ext-wght-normal-CLkupaxV.woff2      13.85 kB
+dist/assets/manrope-cyrillic-wght-normal-Dvxsihut.woff2                    14.50 kB
+dist/assets/manrope-latin-ext-wght-normal-Ch3YOpNY.woff2                   15.12 kB
+dist/assets/inter-cyrillic-wght-normal-DqGufNeO.woff2                      18.74 kB
+dist/assets/inter-greek-wght-normal-CkhJZR-_.woff2                         18.99 kB
+dist/assets/manrope-latin-wght-normal-DHIcAJRg.woff2                       24.83 kB
+dist/assets/noto-sans-devanagari-latin-wght-normal-Bxfr4UJH.woff2          25.38 kB
+dist/assets/inter-cyrillic-ext-wght-normal-BOeWTOD4.woff2                  25.96 kB
+dist/assets/newsreader-latin-ext-wght-normal-C-3rgBeH.woff2                36.24 kB
+dist/assets/inter-latin-wght-normal-Dx4kXJAl.woff2                         48.25 kB
+dist/assets/newsreader-latin-wght-normal-CCVVNp6i.woff2                    58.08 kB
+dist/assets/inter-latin-ext-wght-normal-DO1Apj_S.woff2                     85.06 kB
+dist/assets/noto-sans-devanagari-devanagari-wght-normal-DWI_L5Cu.woff2    121.19 kB
+dist/assets/index-BzqqGBh3.css                                            320.35 kB │ gzip:  59.43 kB
+dist/assets/index-DHK_J6mW.js                                           1,649.12 kB │ gzip: 622.35 kB
+
+[plugin builtin:vite-reporter]
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.85s
+[PLUGIN_TIMINGS] JavaScript callbacks ran for 5.3s of the 5.8s build (90%).
+
+  total  %build  calls    avg    max  callback
+   5.0s     85%   1929  2.6ms  263ms  plugin solid · transform
+      -       -     10      -      -  plugin vite:css · transform
+
+A "-" means calls of that hook overlapped, so their times include other work.
+To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+
+Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings

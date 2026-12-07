@@ -2,7 +2,7 @@ import { readPalette } from '../../shared/palette';
 import { downloadJson } from './Depth';
 import { appearance, setAppearance } from '../appearance';
 import { AppearanceControls, OperationsPanel, CompanionPanel, MessagingPanel } from './Reach';
-import { t as tr, label, language } from '../i18n';
+import { t as tr, label, language, languageNames } from '../i18n';
 import { browserTone } from '../browser-sound';
 import {
   StorageManager,
@@ -528,16 +528,7 @@ export default function Settings(props: {
                       <strong>{tr('ma4fe65264ef7')}</strong>
                       <small>{tr('m600703ac45c0')}</small>
                     </span>
-                    <Badge>
-                      {
-                        {
-                          en: tr('mba118bf7fc9c'),
-                          hi: tr('mcfab7ea3a4a3'),
-                          es: tr('m4f938b9846a3'),
-                          de: tr('mde0814fb7362'),
-                        }[language()]
-                      }
-                    </Badge>
+                    <Badge>{languageNames[language()]}</Badge>
                   </div>
                   <div class="setting-row">
                     <span>

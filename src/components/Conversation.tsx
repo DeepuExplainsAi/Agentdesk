@@ -1,3 +1,7 @@
+import BrowserActivity from './BrowserActivity';
+import Delegations from './Delegations';
+import Questions, { canAnswerQuestions } from './Questions';
+import { hiddenQuietMessage } from '../../shared/quiet-run';
 import { label as displayLabel } from '../i18n';
 import { t as tr, threadLabel } from '../i18n';
 import { VoiceLoop } from './WebVoice';
@@ -25,9 +29,31 @@ export default function Conversation(props: {
   title?: string;
   onEdit: () => void;
   settingsOpen?: boolean;
+  browserOpen?: boolean;
   onPanel: (name: string) => void;
   onAgent: (id: string) => void;
 }) {
+  // Snapshot refreshes replace message objects; retain only the user's disclosure choices.
+  const [expandedDetails, setExpandedDetails] = createSignal(new Set<string>());
+  const rememberDetails = (key: string, element: HTMLDetailsElement) => {
+    if (!element.isConnected) return;
+    const open = element.open;
+    setExpandedDetails((previous) => {
+      if (previous.has(key) === open) return previous;
+      const next = new Set(previous);
+      if (open) next.add(key);
+      else next.delete(key);
+      return next;
+    });
+  };
+  const [questionsOpen, setQuestionsOpen] = createSignal(false);
+  const questions = () =>
+    (snapshot()?.questions || []).filter(
+      (question) => question.agentId === props.agent.id && question.conversationId === cid(),
+    );
+  const pendingQuestions = () => questions().filter((question) => question.status === 'pending');
+  const questionScope = createMemo(() => props.agent.id + ':' + (props.conversationId || ''));
+  createEffect(on(questionScope, () => setQuestionsOpen(false)));
   const [voiceOpen, setVoiceOpen] = createSignal(false);
   const [depthOpen, setDepthOpen] = createSignal(false);
   let stopDictation: (() => void) | undefined;
@@ -37,12 +63,54 @@ export default function Conversation(props: {
     stopSpeech?.();
   });
   const dictate = () => {
+    if (props.agent.voiceEnabled === false) return;
     stopDictation?.();
     stopDictation = startBrowserDictation(
       (text) => setDraft((d) => d + (d ? ' ' : '') + text),
       notify,
     );
   };
+  let autoSpeech: (() => void) | undefined;
+  let spokenScope = '';
+  let spokenIds = new Set<string>();
+  createEffect(() => {
+    const scope = props.agent.id + ':' + (props.conversationId || props.agent.id);
+    const completed = (snapshot()?.messages || []).filter(
+      (message) =>
+        message.conversationId === (props.conversationId || props.agent.id) &&
+        message.agentId === props.agent.id &&
+        message.role === 'assistant' &&
+        message.status === 'complete' &&
+        !message.deletedAt,
+    );
+    if (spokenScope !== scope) {
+      stopSpeech?.();
+      stopDictation?.();
+      setVoiceOpen(false);
+      autoSpeech?.();
+      autoSpeech = undefined;
+      spokenScope = scope;
+      spokenIds = new Set(completed.map((message) => message.id));
+      return;
+    }
+    const fresh = completed.filter((message) => !spokenIds.has(message.id));
+    completed.forEach((message) => spokenIds.add(message.id));
+    if (!props.agent.spokenReplies) {
+      autoSpeech?.();
+      autoSpeech = undefined;
+      return;
+    }
+    if (voiceOpen()) return; // The active voice session owns its own playback.
+    for (const message of fresh)
+      autoSpeech = speakBrowserText(message.text, notify, { interrupt: false });
+  });
+  createEffect(() => {
+    if (props.agent.voiceEnabled === false) {
+      stopDictation?.();
+      setVoiceOpen(false);
+    }
+  });
+  onCleanup(() => autoSpeech?.());
   const [draft, updateDraft] = createSignal('');
   let draftRevision = 0;
   const setDraft = (next: string | ((previous: string) => string)) => {
@@ -110,6 +178,7 @@ export default function Conversation(props: {
   let nearBottom = true;
   const searchAgentId = createMemo(() => props.agent.id);
   const cid = createMemo(() => props.conversationId || props.agent.id);
+  createEffect(on(cid, () => setExpandedDetails(new Set<string>())));
   const messages = createMemo(
     () =>
       (query()
@@ -124,6 +193,10 @@ export default function Conversation(props: {
       )?.filter(
         (m) =>
           m.conversationId === cid() &&
+          (!hiddenQuietMessage(m, snapshot()?.deliveries || []) ||
+            (query() &&
+              !snapshot()?.deliveries.find((d) => d.id === (m.deliveryId || m.id))
+                ?.quietPending)) &&
           (!query() || m.text.toLowerCase().includes(query().toLowerCase())),
       ) || [],
   );
@@ -262,7 +335,7 @@ export default function Conversation(props: {
     }
   };
   return (
-    <div class="conversation">
+    <div class="conversation" data-chat-color={props.agent.chatColor || 'inherit'}>
       <header class="conversation-header">
         <Show when={props.agent.pendingModel}>
           <Badge>{tr('m9efdc483f995') + props.agent.pendingModel}</Badge>
@@ -470,6 +543,11 @@ export default function Conversation(props: {
         </div>
       </Show>
       <div class="thread-strip">
+        <Show when={questions().length}>
+          <button aria-pressed={questionsOpen()} onClick={() => setQuestionsOpen(!questionsOpen())}>
+            {tr('r16Questions')} ({pendingQuestions().length})
+          </button>
+        </Show>
         <button
           classList={{ active: !props.conversationId || props.conversationId === props.agent.id }}
           onClick={() => props.onAgent(props.agent.id)}
@@ -497,6 +575,19 @@ export default function Conversation(props: {
           }}
         />
       </div>
+      <Show when={questionsOpen() || pendingQuestions().length}>
+        <Questions
+          agentName={props.agent.name}
+          questions={questionsOpen() ? questions() : pendingQuestions()}
+        />
+      </Show>
+      <BrowserActivity
+        open={props.browserOpen}
+        agentId={props.agent.id}
+        agentName={props.agent.name}
+        onOpen={() => props.onPanel('Browser')}
+      />
+      <Delegations agentId={props.agent.id} conversationId={cid()} onAgent={props.onAgent} />
       <Show when={searching()}>
         <label class="message-search">
           <Icon name="search" size="var(--size-15px)" />
@@ -529,7 +620,10 @@ export default function Conversation(props: {
         }}
       >
         <Show
-          when={messages().length}
+          when={
+            messages().length ||
+            (!query() && snapshot()?.deliveries.some((d) => d.conversationId === cid() && d.quiet))
+          }
           fallback={
             <Empty
               icon={pinned() ? 'pin' : 'chat'}
@@ -578,22 +672,52 @@ export default function Conversation(props: {
             })}
             <span />
           </div>
+          <For
+            each={
+              !query()
+                ? snapshot()?.deliveries.filter((d) => d.conversationId === cid() && d.quiet)
+                : []
+            }
+          >
+            {(run) => (
+              <details
+                class="quiet-run"
+                open={expandedDetails().has('quiet:' + run.id)}
+                onToggle={(e) => rememberDetails('quiet:' + run.id, e.currentTarget)}
+              >
+                <summary>{tr('r14QuietRun')}</summary>
+                <For
+                  each={snapshot()?.messages.filter(
+                    (m) => m.deliveryId === run.id || m.id === run.id,
+                  )}
+                >
+                  {(m) => <p>{m.text}</p>}
+                </For>
+              </details>
+            )}
+          </For>
           <For each={messages()}>
             {(m) => (
               <article id={`message-${m.id}`} class={`message ${m.role} ${m.status}`}>
                 <Show when={m.role !== 'user'}>
                   <Avatar
-                    id={m.agentId || props.agent.id}
+                    id={m.fromAgentId || m.agentId || props.agent.id}
                     eyes={
-                      snapshot()?.agents.find((a) => a.id === m.agentId)?.avatarEyes ??
-                      props.agent.avatarEyes
+                      snapshot()?.agents.find((a) => a.id === (m.fromAgentId || m.agentId))
+                        ?.avatarEyes ?? props.agent.avatarEyes
                     }
                     finish={
-                      snapshot()?.agents.find((a) => a.id === m.agentId)?.avatarStyle ??
-                      props.agent.avatarStyle
+                      snapshot()?.agents.find((a) => a.id === (m.fromAgentId || m.agentId))
+                        ?.avatarStyle ?? props.agent.avatarStyle
                     }
-                    hue={snapshot()?.agents.find((a) => a.id === m.agentId)?.hue ?? props.agent.hue}
-                    shape={props.agent.shape}
+                    hue={
+                      snapshot()?.agents.find((a) => a.id === (m.fromAgentId || m.agentId))?.hue ??
+                      props.agent.hue
+                    }
+                    shape={
+                      snapshot()?.agents.find((a) => a.id === (m.fromAgentId || m.agentId))
+                        ?.shape ?? props.agent.shape
+                    }
                     size="var(--size-29px)"
                   />
                 </Show>
@@ -667,7 +791,11 @@ export default function Conversation(props: {
                     </For>
                   </div>
                   <Show when={m.deliveryId}>
-                    <details class="delivery-trace">
+                    <details
+                      class="delivery-trace"
+                      open={expandedDetails().has('trace:' + m.id)}
+                      onToggle={(e) => rememberDetails('trace:' + m.id, e.currentTarget)}
+                    >
                       <summary aria-label={tr('m7bbc36905270')} role="button">
                         <Icon name="sliders" size="var(--size-12px)" />
                         {tr('m95d4bc6a944f')}{' '}
@@ -701,6 +829,22 @@ export default function Conversation(props: {
                                 />
                                 {displayLabel(d.status)}
                               </span>
+                              <ol class="work-steps" aria-label={tr('r14WorkSteps')}>
+                                <For each={d.workSteps || []}>
+                                  {(step) => (
+                                    <li>
+                                      <strong>
+                                        {step.sequence}. {step.tool}
+                                      </strong>
+                                      <span>
+                                        {displayLabel(step.outcome)} ·{' '}
+                                        {tr('r14DurationMs', { count: step.durationMs })}
+                                      </span>
+                                      <code>{JSON.stringify(step.inputShape)}</code>
+                                    </li>
+                                  )}
+                                </For>
+                              </ol>
                               <Show when={d.error}>
                                 <p role="alert">{d.error}</p>
                               </Show>
@@ -1070,6 +1214,28 @@ export default function Conversation(props: {
               setMention(e.currentTarget.value.endsWith('@'));
             }}
             onKeyDown={(e) => {
+              const first = pendingQuestions()[0];
+              if (
+                !e.isComposing &&
+                !e.ctrlKey &&
+                !e.metaKey &&
+                !e.altKey &&
+                !draft() &&
+                first &&
+                /^[1-4]$/.test(e.key) &&
+                Number(e.key) <= first.options.length &&
+                canAnswerQuestions(props.agent.id)
+              ) {
+                e.preventDefault();
+                queueMicrotask(() => {
+                  const radio = document.querySelector<HTMLInputElement>(
+                    `[data-question-id="${first.id}"] input[type="radio"][value="${Number(e.key) - 1}"]`,
+                  );
+                  radio?.click();
+                  radio?.focus();
+                });
+                return;
+              }
               if (
                 e.key === 'Enter' &&
                 !e.shiftKey &&
@@ -1189,8 +1355,9 @@ export default function Conversation(props: {
                     </button>
                     <button
                       type="button"
+                      disabled={props.agent.voiceEnabled === false}
                       onClick={() => {
-                        setVoiceOpen(true);
+                        if (props.agent.voiceEnabled !== false) setVoiceOpen(true);
                         setAddMenu(false);
                       }}
                     >
@@ -1213,7 +1380,12 @@ export default function Conversation(props: {
               </span>
             </div>
             <div class="composer-right">
-              <IconButton icon="mic" label={tr('md9847d29cc12')} onClick={dictate} />
+              <IconButton
+                icon="mic"
+                label={tr('md9847d29cc12')}
+                disabled={props.agent.voiceEnabled === false}
+                onClick={dictate}
+              />
               <Show
                 when={working()}
                 fallback={
@@ -1224,10 +1396,10 @@ export default function Conversation(props: {
                     onClick={(e) => {
                       if (!draft().trim()) {
                         e.preventDefault();
-                        setVoiceOpen(true);
+                        if (props.agent.voiceEnabled !== false) setVoiceOpen(true);
                       }
                     }}
-                    disabled={sending()}
+                    disabled={sending() || (!draft().trim() && props.agent.voiceEnabled === false)}
                   >
                     <Icon name={draft().trim() ? 'up' : 'voice'} size="var(--size-18px)" />
                   </button>

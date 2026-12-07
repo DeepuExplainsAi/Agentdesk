@@ -1,3 +1,5 @@
+import { advanceDelegations } from './delegation';
+import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
 import { assertSpawnAllowed } from './safe-mode';
 import { memoryContext, consumeSteering } from './model-context';
@@ -47,13 +49,24 @@ export class Runtime {
     };
     for (const d of core.snapshot().deliveries)
       if (d.status === 'running')
-        core.delivery({ ...d, status: 'stopped', error: 'Interrupted by server restart' });
+        core.delivery({
+          ...d,
+          status: 'stopped',
+          quietPending: false,
+          error: 'Interrupted by server restart',
+          workSteps: d.workSteps?.map((s) =>
+            s.outcome === 'running'
+              ? { ...s, outcome: 'error', durationMs: Math.max(0, Date.now() - s.startedAt) }
+              : s,
+          ),
+        });
     for (const m of core.snapshot().messages)
       if (m.status === 'streaming') core.message({ ...m, status: 'stopped' });
     for (const a of core.snapshot().agents)
       if (a.status === 'working') core.store.put('agents', { ...a, status: 'idle' });
     this.schedule();
   }
+  heldProviders = new Set<string>();
   schedule() {
     if (this.scheduled || this.closed) return;
     this.scheduled = true;
@@ -64,8 +77,11 @@ export class Runtime {
   }
   async drain() {
     if (this.closed) return;
+    advanceDelegations(this.core);
     for (const d of this.core.snapshot().deliveries) {
       if (this.active.size >= this.maxActive) break;
+      if (this.heldProviders.has(this.core.store.get<Agent>('agents', d.agentId)?.provider || ''))
+        continue;
       if (d.status !== 'queued' || previewPending(d) || this.active.has(d.conversationId)) continue;
       const agent = this.core.store.get<Agent>('agents', d.agentId);
       if (!agent) {
@@ -96,6 +112,30 @@ export class Runtime {
   onComplete?: (d: Delivery, text: string) => void;
   resolveAgent?: (agent: Agent) => Agent;
   async run(d: Delivery, a: Agent, signal: AbortSignal) {
+    try {
+      if (d.channelRequestId)
+        d = this.core.store.transaction(() => {
+          const prepared = this.core.prepareChannelPacket(d);
+          this.core.delivery(prepared);
+          return prepared;
+        });
+    } catch (error) {
+      const text = publicMessage(error);
+      this.core.delivery({ ...d, status: 'error', error: text });
+      this.core.message({
+        id: uid('message'),
+        agentId: a.id,
+        conversationId: d.conversationId,
+        deliveryId: d.id,
+        role: 'assistant',
+        text,
+        status: 'error',
+        createdAt: Date.now(),
+        pinned: false,
+      });
+      this.core.changed();
+      return;
+    }
     a = this.resolveAgent?.(a) || a;
     const c = this.core;
     d.steering = consumeSteering(c, a.id, d.conversationId);
@@ -146,6 +186,7 @@ export class Runtime {
           delta,
           signal,
           {
+            peerReplies: d.packet,
             memories: [
               c.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
               a.instructions,
@@ -169,11 +210,37 @@ export class Runtime {
       if (c.store.get('agents', a.id)) {
         c.store.transaction(() => {
           c.message(message);
+          if (!signal.aborted) c.consumeChannelPacket(d);
           c.delivery({ ...c.getDelivery(d.id), status: signal.aborted ? 'stopped' : 'complete' });
         });
       }
     } catch (e: any) {
       flush();
+      if (e instanceof QuestionPendingError && !signal.aborted) {
+        message.status = 'complete';
+        const question = c.store.get<import('../shared/types').AgentQuestion>(
+          'questions',
+          e.questionId,
+        );
+        // The continuation is a new provider turn: retain the question in ordinary
+        // transcript context instead of relying on an in-memory tool-call stack.
+        const prompt = question
+          ? [
+              question.text,
+              ...question.options.map(
+                (option, index) =>
+                  `${String.fromCharCode(65 + index)}. ${option.label} — ${option.hint}`,
+              ),
+            ].join('\n')
+          : 'Waiting for your answer';
+        message.text += (message.text ? '\n\n' : '') + prompt;
+        c.store.transaction(() => {
+          c.message(message);
+          c.delivery({ ...c.getDelivery(d.id), status: 'held' });
+        });
+        c.changed();
+        return;
+      }
       const stopped = signal.aborted;
       message.status = stopped ? 'stopped' : 'error';
       if (!stopped) message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);
@@ -190,7 +257,13 @@ export class Runtime {
         });
       }
     }
-    if (d.sender && c.store.get<Agent>('agents', d.sender) && message.status === 'complete') {
+    if (
+      d.sender &&
+      !d.parentDeliveryId &&
+      !d.summaryFor &&
+      c.store.get<Agent>('agents', d.sender) &&
+      message.status === 'complete'
+    ) {
       const policy = c.store.get<any>('communicationPolicies', d.sender);
       const updateId = 'update-' + d.id;
       if (
@@ -234,7 +307,11 @@ export function demoStream(
   prompt: string,
   delta: (text: string) => void,
   signal: AbortSignal,
-  context?: { memories: string[]; skills: { name: string; content: string }[] },
+  context?: {
+    peerReplies?: string;
+    memories: string[];
+    skills: { name: string; content: string }[];
+  },
 ): Promise<void> {
   assertSpawnAllowed();
   return new Promise((resolve, reject) => {
@@ -244,6 +321,7 @@ export function demoStream(
       {
         stdio: ['pipe', 'pipe', 'pipe'],
         shell: false,
+        windowsHide: true,
         env: {
           ...childEnvironment(),
           ...(process.versions.electron ? { ELECTRON_RUN_AS_NODE: '1' } : {}),
@@ -269,7 +347,8 @@ export function demoStream(
       return;
     }
     child.on('error', (e) => finish(e));
-    child.on('exit', (code) =>
+    // exit can precede the final stdout data on Windows; close means pipes drained.
+    child.on('close', (code) =>
       finish(
         completed && code === 0
           ? undefined
@@ -290,6 +369,8 @@ export function demoStream(
         finish(e);
       }
     });
+    child.stdin.on('error', () => finish(new PublicError('Provider input closed')));
+    child.stdout.on('error', () => finish(new PublicError('Provider output closed')));
     child.stderr.resume();
     child.stdin.end(
       JSON.stringify({

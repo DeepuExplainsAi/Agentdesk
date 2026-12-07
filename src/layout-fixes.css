@@ -1,5 +1,6 @@
 /* Minimum target size is an accessibility invariant, including icon-only controls. */
 body button,
+body summary,
 body input[type='checkbox'],
 body input[type='radio'] {
   min-width: var(--size-24px) !important;
@@ -1007,4 +1008,349 @@ body .workflow-stage .node-port {
 }
 .conversation-tools > .icon-button[aria-label='Workspace tools'] {
   display: inline-flex;
+}
+
+/* Keep customer row actions readable inside the table's own horizontal scroller.
+ * A narrow viewport must not squeeze a normal customer name into 3-letter lines. */
+.crm-table .crm-row-actions {
+  min-inline-size: var(--size-160px);
+}
+
+.side-panel.browser-panel > header {
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  height: var(--size-80px);
+  min-height: var(--size-80px);
+}
+.side-panel.browser-panel > header .panel-tabs {
+  flex-basis: var(--size-100pct);
+  justify-content: space-between;
+  min-width: var(--size-zero);
+  gap: var(--size-8px);
+}
+.side-panel.browser-panel > header .panel-tabs > button {
+  height: var(--size-32px);
+}
+.browser-back-to-chat {
+  white-space: nowrap;
+}
+
+/* Docked conversation tools share compact navigation without forcing overflow. */
+.side-panel:not(.browser-panel) > header {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4px);
+  min-width: var(--size-zero);
+}
+.side-panel:not(.browser-panel) > header .panel-tabs {
+  display: flex;
+  flex: 1 1 0;
+  min-width: var(--size-zero);
+  overflow-x: auto;
+}
+.chat-insight,
+.side-answer-history,
+.side-answer {
+  min-width: var(--size-zero);
+  overflow-wrap: anywhere;
+}
+.side-answer {
+  border-block-start: var(--audit-11);
+  padding-block: var(--size-12px);
+}
+
+.conversation[data-chat-color='mint'] {
+  --agent-chat-background: var(--agent-chat-mint);
+}
+.conversation[data-chat-color='amber'] {
+  --agent-chat-background: var(--agent-chat-amber);
+}
+.conversation[data-chat-color='rose'] {
+  --agent-chat-background: var(--agent-chat-rose);
+}
+.conversation[data-chat-color='sky'] {
+  --agent-chat-background: var(--agent-chat-sky);
+}
+.conversation[data-chat-color='violet'] {
+  --agent-chat-background: var(--agent-chat-violet);
+}
+:root
+  .app
+  .conversation[data-chat-color]:not([data-chat-color='inherit'])
+  .message.user
+  .message-bubble {
+  background: var(--agent-chat-background);
+  color: var(--agent-chat-ink);
+}
+.model-choice-groups {
+  max-height: var(--size-320px);
+  overflow-y: auto;
+}
+.model-choice-option {
+  display: flex;
+  justify-content: space-between;
+  width: var(--size-100pct);
+  overflow-wrap: anywhere;
+}
+.model-choice-option > span {
+  min-width: var(--size-zero);
+}
+
+.workflow-page .canvas-tools {
+  flex-wrap: wrap;
+  max-width: var(--workflow-viewport-inset-width);
+  bottom: var(--size-70px);
+}
+.workflow-page .canvas-tools select {
+  max-width: var(--size-160px);
+}
+.workflow-node-search {
+  position: relative;
+  flex-shrink: 0;
+  top: var(--size-zero);
+  left: var(--size-24px);
+  width: var(--size-240px);
+  max-width: var(--workflow-viewport-inset-width);
+  z-index: 6;
+}
+.workflow-node-search-results {
+  display: flex;
+  flex-direction: column;
+  max-height: var(--size-180px);
+  overflow-y: auto;
+  background: var(--color-2b2531);
+}
+.workflow-node-search-results button {
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.workflow-node .node-run-button {
+  width: var(--size-100pct);
+}
+.workflow-node .node-fields small {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+/* Canvas zoom must not shrink interactive targets below their screen-space minimum. */
+body .workflow-stage .node-toolbar button,
+body .workflow-stage .node-run-button,
+body .workflow-stage .node-result button,
+body .workflow-stage .node-result summary {
+  min-width: var(--workflow-hit-size) !important;
+  min-height: var(--workflow-hit-size) !important;
+}
+
+.usage-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--size-12px);
+}
+.usage-filters label {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 var(--size-140px);
+  min-width: var(--size-zero);
+  max-width: var(--size-240px);
+  gap: var(--size-4px);
+}
+.usage-filters select,
+.usage-filters input {
+  width: var(--size-100pct);
+  min-width: var(--size-zero);
+}
+.usage-chart {
+  display: flex;
+  overflow-x: auto;
+  max-width: var(--size-100pct);
+  gap: var(--size-8px);
+}
+.usage-day {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 var(--size-120px);
+  gap: var(--size-6px);
+  font-size: var(--size-11px);
+  overflow-wrap: anywhere;
+}
+.usage-bar-track {
+  display: flex;
+  align-items: end;
+  height: var(--size-120px);
+  width: var(--size-100pct);
+}
+.usage-bar-fill {
+  display: block;
+  width: var(--size-100pct);
+  background: var(--color-b99bd1);
+}
+.usage-page .usage-breakdown > div {
+  grid-template-columns: var(--usage-breakdown-columns);
+}
+.usage-page .usage-breakdown > div > span {
+  min-width: var(--size-zero);
+  overflow-wrap: anywhere;
+}
+.usage-collection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-12px);
+  margin-top: var(--size-20px);
+  font-size: var(--size-11px);
+}
+.usage-estimates {
+  margin-top: var(--size-20px);
+}
+
+.library-content[data-tab='Files'] .library-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+}
+.file-library-filters,
+.file-library-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--size-12px);
+  margin-bottom: var(--size-12px);
+}
+.file-library-filters .field,
+.file-library-toolbar .field {
+  flex: 1 1 var(--size-160px);
+  min-width: var(--size-zero);
+  max-width: var(--size-240px);
+}
+.file-library input,
+.file-library select {
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+.library-file-results {
+  display: grid;
+  gap: var(--size-12px);
+}
+.library-file-grid {
+  grid-template-columns: var(--library-card-columns);
+}
+.library-file {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  min-width: var(--size-zero);
+  gap: var(--size-12px);
+}
+.library-file-description {
+  flex: 1 1 var(--size-180px);
+  min-width: var(--size-zero);
+  overflow-wrap: anywhere;
+}
+.library-file-description small {
+  display: block;
+  margin-top: var(--size-4px);
+}
+.library-file-move {
+  flex: 1 1 var(--size-180px);
+  min-width: var(--size-zero);
+}
+.library-file-move .field {
+  margin: var(--size-zero);
+}
+.library-file-move > div:not(.field) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+  margin-top: var(--size-8px);
+}
+.dashboard-page .empty-state p {
+  max-width: var(--size-100pct);
+}
+
+.library-content > .page-heading {
+  height: var(--design-21);
+  flex-wrap: wrap;
+}
+.library-content > .page-heading > div {
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+.library-content > .page-heading label {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: var(--size-100pct);
+}
+.library-content > .page-heading input[type='file'] {
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+
+.library-toolbar .segment {
+  flex-wrap: wrap;
+  max-width: var(--size-100pct);
+}
+@media (max-width: 700px) {
+  .library-workspace {
+    flex-direction: column;
+    overflow-y: auto;
+  }
+  .library-nav {
+    display: flex;
+    flex-wrap: wrap;
+    width: var(--size-100pct);
+    min-width: var(--size-zero);
+    gap: var(--size-6px);
+  }
+  .library-nav > button {
+    width: var(--design-21);
+    max-width: var(--size-100pct);
+  }
+  .library-nav > h3 {
+    width: var(--size-100pct);
+  }
+  .library-content {
+    flex: 0 0 auto;
+    width: var(--size-100pct);
+    min-width: var(--size-zero);
+    overflow: visible;
+  }
+}
+
+/* The selected destination is already named in the page header. */
+.rail-button.selected:hover .rail-tooltip {
+  display: none;
+}
+
+.market-category-toolbar,
+.market-skill-categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-8px);
+  margin-block: var(--size-12px);
+}
+.marketplace-connections .connector-group > header {
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+}
+.marketplace-connections .connector-group h3 {
+  min-width: var(--size-zero);
+  overflow-wrap: anywhere;
+}
+.marketplace-connections > form {
+  scroll-margin-top: var(--size-20px);
+}
+
+/* Keep the catalog as the main column's scroll area, not a full-height minimum
+   that pushes its sibling header out when a lower form receives focus. */
+.marketplace-page {
+  min-height: var(--size-zero);
+}
+.marketplace-page .section-heading,
+.marketplace-page .section-heading .segment {
+  flex-wrap: wrap;
+  max-width: var(--size-100pct);
+}
+.marketplace-page .section-heading .segment > button,
+.market-skill-categories > button {
+  flex: var(--size-zero) var(--size-zero) var(--design-21);
 }

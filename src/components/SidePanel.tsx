@@ -1,6 +1,9 @@
+import BackupModels from './BackupModels';
+import ChatInsight from './ChatInsight';
+import { BrowserThumbnail } from './BrowserActivity';
 import { label as displayLabel } from '../i18n';
 import { t as tr, threadLabel } from '../i18n';
-import { RunnerManager, AgentDepth } from './Depth';
+import { AgentDepth } from './Depth';
 import { RoutineForm } from './Schedule';
 import { Usage } from './Usage';
 import {
@@ -30,6 +33,7 @@ import { IconButton, Empty, Badge, Modal, Toggle } from './UI';
 import { SkillsDialog, Memories } from './Knowledge';
 export default function SidePanel(props: {
   agent: Agent;
+  conversationId?: string;
   tab: string;
   onTab: (tab: string) => void;
   onClose: () => void;
@@ -55,18 +59,40 @@ export default function SidePanel(props: {
             )}
           </For>
         </div>
+        <Show when={props.tab !== 'Launcher'}>
+          <IconButton
+            icon="back"
+            label={tr('r16PanelMenu')}
+            onClick={() => props.onTab('Launcher')}
+          />
+        </Show>
         <Show when={props.tab === 'Browser'}>
           <IconButton
             icon={expanded() ? 'back' : 'maximize'}
-            label={expanded() ? tr('m5978844cb617') : tr('m182b7ae1f99f')}
+            label={expanded() ? tr('r16CollapseBrowser') : tr('m182b7ae1f99f')}
             onClick={() => setExpanded(!expanded())}
           />
+        </Show>
+        <Show when={props.tab === 'Browser'}>
+          <button class="browser-back-to-chat" onClick={props.onClose}>
+            {tr('r16BackToChat')}
+          </button>
         </Show>
         <IconButton icon="close" label={tr('m952218264350')} onClick={props.onClose} />
       </header>
       <Show when={props.tab === 'Launcher'}>
         <div class="side-panel-launcher">
-          <For each={['Browser', 'Files', 'Threads', 'Terminal', 'Agent settings']}>
+          <For
+            each={[
+              'Browser',
+              'Files',
+              'Threads',
+              'Terminal',
+              'Agent settings',
+              'Big picture',
+              'Ask about this chat',
+            ]}
+          >
             {(name) => (
               <button
                 onClick={() => (name === 'Agent settings' ? props.onEdit() : props.onTab(name))}
@@ -86,17 +112,31 @@ export default function SidePanel(props: {
                   size="var(--size-15px)"
                 />
                 {tr('mb8039d1d54bf')}
-                {displayLabel(name)}
+                {name === 'Big picture'
+                  ? tr('r16BigPicture')
+                  : name === 'Ask about this chat'
+                    ? tr('r16AskChat')
+                    : displayLabel(name)}
               </button>
             )}
           </For>
+          <BrowserThumbnail agentId={props.agent.id} onOpen={() => props.onTab('Browser')} />
+        </div>
+      </Show>
+      <Show when={props.tab === 'Big picture' || props.tab === 'Ask about this chat'}>
+        <div class="panel-scroll">
+          <ChatInsight
+            agentId={props.agent.id}
+            conversationId={props.conversationId || props.agent.id}
+            overview={props.tab === 'Big picture'}
+          />
         </div>
       </Show>
       <Show when={props.tab === 'Terminal'}>
-        <Terminal />
+        <Terminal agentId={props.agent.id} />
       </Show>
       <Show when={props.tab === 'Browser'}>
-        <BrowserPane agent={props.agent} />
+        <BrowserPane agent={props.agent} conversationId={props.conversationId} />
       </Show>
       <Show when={props.tab === 'Files'}>
         <div class="panel-scroll">
@@ -153,7 +193,9 @@ export default function SidePanel(props: {
         <SkillsDialog agentId={props.agent.id} onClose={props.onClose} />
       </Show>
       <Show when={props.tab === 'Memories'}>
-        <Memories />
+        <Show when={props.agent.id} keyed>
+          {(agentId) => <Memories agentId={agentId} />}
+        </Show>
       </Show>
       <Show when={props.tab === 'Folders'}>
         <div class="panel-scroll">
@@ -165,7 +207,7 @@ export default function SidePanel(props: {
       </Show>
       <Show when={props.tab === 'Backup models'}>
         <div class="panel-scroll">
-          <RunnerManager />
+          <BackupModels agentId={props.agent.id} />
         </div>
       </Show>
       <Show when={props.tab === 'Apps'}>
@@ -181,7 +223,7 @@ export default function SidePanel(props: {
       <Show when={props.tab === 'Permissions'}>
         <AgentDepth
           agentId={props.agent.id}
-          conversationId={props.agent.id}
+          conversationId={props.conversationId || props.agent.id}
           onClose={props.onClose}
         />
       </Show>
@@ -357,6 +399,8 @@ export default function SidePanel(props: {
             'Permissions',
             'Usage',
             'Backup models',
+            'Big picture',
+            'Ask about this chat',
           ].includes(props.tab)
         }
       >
@@ -406,7 +450,7 @@ export default function SidePanel(props: {
     </aside>
   );
 }
-function BrowserPane(props: { agent: Agent }) {
+function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [loginRequests, setLoginRequests] = createSignal<any[]>([]);
   const [privateInput, setPrivateInput] = createSignal('');
   onMount(() => {
@@ -428,7 +472,8 @@ function BrowserPane(props: { agent: Agent }) {
   const [text, setText] = createSignal('');
   let currentGeneration = 0;
   const tabs = () => snapshot()?.browserTabs.filter((t) => t.agentId === props.agent.id) || [];
-  const tab = () => tabs().find((t) => t.id === active()) || tabs()[0];
+  const tab = () =>
+    tabs().find((t) => t.id === active()) || tabs().find((t) => t.focused) || tabs()[0];
   const focusedTabId = createMemo(() => tab()?.id);
   createEffect(
     on(focusedTabId, (id) => {
@@ -529,7 +574,7 @@ function BrowserPane(props: { agent: Agent }) {
           icon="refresh"
           label={tr('m437d0d63bfbd')}
           disabled={!tab() || busy()}
-          onClick={() => void view()}
+          onClick={() => void run('reload')}
         />
         <label>
           <Icon name="lock" size="var(--size-10px)" />
@@ -549,7 +594,11 @@ function BrowserPane(props: { agent: Agent }) {
         <div class="browser-status">
           <span class="status-dot" />
           <span>
-            {tab()!.takeover ? tr('m4e25a5481aaf') : tr('m8d71a9fc340d', { v0: props.agent.name })}
+            {tab()!.recording
+              ? tr('r16RecordsSteps', { name: props.agent.name })
+              : tab()!.takeover
+                ? tr('m4e25a5481aaf')
+                : tr('m8d71a9fc340d', { v0: props.agent.name })}
           </span>
           <button
             onClick={() =>
@@ -674,7 +723,7 @@ function BrowserPane(props: { agent: Agent }) {
             disabled={!tab()?.takeover || busy()}
             onInput={(e) => setText(e.currentTarget.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') {
+              if (e.key === 'Enter' && text().length) {
                 void run('type', { text: text() });
                 setText('');
               }
@@ -683,7 +732,7 @@ function BrowserPane(props: { agent: Agent }) {
           <IconButton
             icon="send"
             label={tr('m922b4f8b15a5')}
-            disabled={!tab()?.takeover || busy()}
+            disabled={!tab()?.takeover || busy() || !text().length}
             onClick={() => {
               void run('type', { text: text() });
               setText('');
@@ -703,7 +752,12 @@ function BrowserPane(props: { agent: Agent }) {
           {tr('m8ca3e7e3ab6c')}
           {busy() ? tr('mdfe40efe921f') : tr('ma38871e1326b')}
         </span>
-        <TeachControls tabId={tab()?.id} agentId={props.agent.id} onRun={view} />
+        <TeachControls
+          tabId={tab()?.id}
+          agentId={props.agent.id}
+          conversationId={props.conversationId}
+          onRun={view}
+        />
       </div>
     </div>
   );

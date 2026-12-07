@@ -1,0 +1,27 @@
+# Delegated review — Batch 2 (server)
+
+Completed sequentially after Batch 1. The latest owner instruction supersedes the historical Batch 1 approval stop: continue autonomously and fix High/Critical findings.
+
+Fresh preview and rule delegation succeeded at `0a822f002a7bb4f11d479fb518062307b7efd547`; merge base `639f9b95e2640f9d44a2bf2860dfdb790793e5ed`. Reviewed all 21 changed server files, their patch and connected authorization, request context, runtime and schema behavior. New files were read in full; existing files' changed paths and relevant surrounding implementations were inspected. This is manual application of delegated rules, not an external model scan or proof of absence. Rule payload is `ocr-batch2-rules.json`. No external provider/account calls were made.
+
+Focus: authorization across asynchronous channel routing; persisted replay/cancel behavior; bounded peer packets; child stream completion; runtime pin/activation rollback; OAuth renewal/revocation and MCP target/grant rechecks; browser takeover, private popup persistence and consent; structural-only work-step traces; quiet notification propagation; CSV import validation; direct-thread membership and idempotency.
+
+## High/Critical only
+
+| File             | Line | Exact reason                                                                                                                                                                                                                                               | Fix                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `server/auth.ts` | 83   | **High:** queued channel authorization reused a captured request identity after its persisted user grants, disabled state or session had been revoked. The old regression mutated the captured object, so it did not cover real administrative revocation. | Reload the persisted user and session at every queued/recheck authorization; reject disabled, expired, deleted or mismatched sessions; authorize current grants. Keep trusted local-owner behavior. Three regression variants revoke persisted grants, disable the user or delete the session while routing is paused, leaving the captured identity unchanged. |
+
+No other High/Critical identified in this bounded batch. Original runtime integration test and its deadline remain unchanged. Deterministic event-order regression, mutation test and all five hosted checks already passed on the Windows streaming fix head; the later authorization fix requires fresh gates and hosted checks before final delivery.
+
+Targeted verification: `npx vitest run tests/review-hardening.test.ts` — 22 passed. Final full gates and exact-head hosted results are recorded in the completion report. Re-review the authorization fix and its tests against the same delegated rules before delivery.
+
+## R15 changed-file append (not a rerun of Batch 2)
+
+Applied fresh delegation rules only to this round's changed server file, `server/runner.ts`, and its connected protocol/test paths. Rule payload: `r15/ocr-source-rules.json`. Manual host-agent application; no external model/provider scan.
+
+| File             | Line    | Severity / reason                                                                                                                                                                           | Fix                                                                                                                                    |
+| ---------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| server/runner.ts | 603–605 | Medium, found during R15 source review before delegation: an invocation ID and a legacy name with equal text alias the same open step, allowing one invocation to finish the other's trace. | eace41f separates ID/name namespaces. A mixed done/error real-process regression fails under the old key and passes after restoration. |
+
+Delegated post-fix review: no additional Critical, High or Medium finding identified in the changed server path. Verified entrypoint counting/outer-finally cleanup and registered hold/idle callbacks with actual concurrent synthetic Depth/workflow calls, not persisted-delivery substitutes. The completed historical batch remains accepted as-is.

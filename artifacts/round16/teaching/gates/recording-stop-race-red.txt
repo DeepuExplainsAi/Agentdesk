@@ -1,0 +1,36 @@
+[WebServer] (node:150911) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1440 (12.6s)
+
+
+  1) tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1440
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      161 |           (row: any) => row.text === 'Actual result: different keywords',
+      162 |         ),
+    > 163 |       ).toBe(true);
+          |         ^
+      164 |       await page.reload();
+      165 |       if (!(await page.locator('.conversation').isVisible())) {
+      166 |         if (!(await page.locator('aside.sidebar').isVisible()))
+        at /home/user/Agentdesk/tests/e2e/browser-teaching.spec.ts:163:9
+
+    Error Context: .agentdesk/round16/teaching-third-traces/browser-teaching-owner-rec-773ff-lays-with-new-input-at-1440/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/teaching-third-traces/browser-teaching-owner-rec-773ff-lays-with-new-input-at-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/teaching-third-traces/browser-teaching-owner-rec-773ff-lays-with-new-input-at-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/browser-teaching.spec.ts:9:3 › owner records, reviews, teaches in chat and replays with new input at 1440

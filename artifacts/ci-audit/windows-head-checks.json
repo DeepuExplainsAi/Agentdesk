@@ -1,0 +1,44 @@
+[
+  {
+    "name": "installers (macos-latest)",
+    "head_sha": "0a822f002a7bb4f11d479fb518062307b7efd547",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47663227074/job/146125279545"
+  },
+  {
+    "name": "installers (windows-latest)",
+    "head_sha": "0a822f002a7bb4f11d479fb518062307b7efd547",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47663227074/job/146125279353"
+  },
+  {
+    "name": "health",
+    "head_sha": "0a822f002a7bb4f11d479fb518062307b7efd547",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47663227116/job/146125279329"
+  },
+  {
+    "name": "installers (ubuntu-latest)",
+    "head_sha": "0a822f002a7bb4f11d479fb518062307b7efd547",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47663227074/job/146125279203"
+  },
+  {
+    "name": "zip",
+    "head_sha": "0a822f002a7bb4f11d479fb518062307b7efd547",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47663227072/job/146125279125"
+  },
+  {
+    "name": "health",
+    "head_sha": "0a822f002a7bb4f11d479fb518062307b7efd547",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/DeepuExplainsAi/Agentdesk/actions/runs/47663221359/job/146125262028"
+  }
+]

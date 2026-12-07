@@ -1,0 +1,123 @@
+{
+  "generatedAt": "2026-12-06T20:09:40.071Z",
+  "mode": "targeted",
+  "screens": 12,
+  "expectedScreens": 12,
+  "complete": true,
+  "status": "FAIL",
+  "findings": 3,
+  "registryStates": 189,
+  "records": [
+    {
+      "screen": "depth-chat",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-depth-chat.png",
+      "controls": 56
+    },
+    {
+      "screen": "populated-team",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-team.png",
+      "controls": 27
+    },
+    {
+      "screen": "questions-answered",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1440x900-questions-answered.png",
+      "controls": 58
+    },
+    {
+      "screen": "questions-pending",
+      "size": "1440x900",
+      "findings": [
+        {
+          "kind": "unreachable-state",
+          "target": "questions-pending",
+          "detail": "TimeoutError: locator.click: Timeout 12000ms exceeded. Call log:   - waiting for getByRole('button', { name: 'Open Question audit teammate', exact: true }) "
+        }
+      ],
+      "acceptedTruncations": 0,
+      "error": "TimeoutError: locator.click: Timeout 12000ms exceeded. Call log:   - waiting for getByRole('button', { name: 'Open Question audit teammate', exact: true }) "
+    },
+    {
+      "screen": "populated-team",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-team.png",
+      "controls": 27
+    },
+    {
+      "screen": "depth-chat",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-depth-chat.png",
+      "controls": 56
+    },
+    {
+      "screen": "questions-answered",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "1024x768-questions-answered.png",
+      "controls": 52
+    },
+    {
+      "screen": "questions-pending",
+      "size": "1024x768",
+      "findings": [
+        {
+          "kind": "unreachable-state",
+          "target": "questions-pending",
+          "detail": "TimeoutError: locator.click: Timeout 12000ms exceeded. Call log:   - waiting for getByRole('button', { name: 'Open Question audit teammate', exact: true }) "
+        }
+      ],
+      "acceptedTruncations": 0,
+      "error": "TimeoutError: locator.click: Timeout 12000ms exceeded. Call log:   - waiting for getByRole('button', { name: 'Open Question audit teammate', exact: true }) "
+    },
+    {
+      "screen": "depth-chat",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-depth-chat.png",
+      "controls": 36
+    },
+    {
+      "screen": "populated-team",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-team.png",
+      "controls": 21
+    },
+    {
+      "screen": "questions-answered",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-questions-answered.png",
+      "controls": 31
+    },
+    {
+      "screen": "questions-pending",
+      "size": "390x844",
+      "findings": [
+        {
+          "kind": "unreachable-state",
+          "target": "questions-pending",
+          "detail": "TimeoutError: locator.click: Timeout 12000ms exceeded. Call log:   - waiting for getByRole('button', { name: 'Open Question audit teammate', exact: true }) "
+        }
+      ],
+      "acceptedTruncations": 0,
+      "error": "TimeoutError: locator.click: Timeout 12000ms exceeded. Call log:   - waiting for getByRole('button', { name: 'Open Question audit teammate', exact: true }) "
+    }
+  ]
+}

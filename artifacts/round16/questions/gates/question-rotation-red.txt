@@ -1,0 +1,45 @@
+RUN  v5.1.2 /home/user/Agentdesk
+
+(node:47220) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/questions.test.ts (9 tests | 1 failed | 8 skipped) 33ms
+   ↓ persists one intro question per new agent without migrating existing agents into unsolicited questions
+   ↓ validates exclusive answers, preserves rejected state, and replays the same answer exactly once
+   ↓ preserves a pending question and no partial answer when queue persistence fails, then recovers
+   ↓ pauses an actual agent tool turn, survives restart, and resumes once with the user answer
+   ↓ keeps channel answers with the asking peer rather than rerouting them to the lead
+   ↓ scopes snapshots and answer authority, including restricted administrators and channel visibility
+   ↓ validates question binding and bounds pending work without silently changing replay identity
+   ↓ pauses and resumes the real HTTP tool loop without converting a question into a provider error
+   × archives answered questions with their transcript when automatic context rotation creates a thread 31ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/questions.test.ts > archives answered questions with their transcript when automatic context rotation creates a thread
+AssertionError: expected { …(10) } to match object { …(2) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "conversationId": "thread-192995db-f442-4f45-b7d7-6a0f0310e160",
++   "conversationId": "agent-496604f8-c31b-4fe9-ab8d-edb065e1d8ce",
+    "status": "answered",
+  }
+
+ ❯ tests/questions.test.ts:353:52
+    351|     const archived = core.snapshot().threads.find((t) => t.rotationSou…
+    352|     expect(archived).toBeDefined();
+    353|     expect(core.require('questions', question.id)).toMatchObject({
+       |                                                    ^
+    354|       conversationId: archived.id,
+    355|       status: 'answered',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 skipped (9)
+   Start at  20:04:10
+   Duration  592ms (import 65%, transform 27%, tests 7%, worker 1%)

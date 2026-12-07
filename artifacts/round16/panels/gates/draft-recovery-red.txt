@@ -1,0 +1,110 @@
+[WebServer] (node:326354) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+  ✘  1 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1440 (15.2s)
+  ✘  2 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1024 (14.7s)
+  ✘  3 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 390 (45.1s)
+
+
+  1) tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1440
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  locator('.side-panel').getByRole('textbox', { name: 'Your question about this chat', exact: true })
+    Expected: "Keep this draft"
+    Received: ""
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveValue" locator('.side-panel').getByRole('textbox', { name: 'Your question about this chat', exact: true }) with timeout 10000ms
+      - waiting for locator('.side-panel').getByRole('textbox', { name: 'Your question about this chat', exact: true })
+        24 × locator resolved to <textarea required="" id="cl-5-input" maxlength="32000" aria-labelledby="cl-5-label"></textarea>
+           - unexpected value ""
+
+
+      135 |       await panel.getByRole('button', { name: 'Ask side question', exact: true }).click();
+      136 |       await expect(panel.getByRole('alert')).toContainText('Local connection interrupted');
+    > 137 |       await expect(question).toHaveValue('Keep this draft');
+          |                              ^
+      138 |       await page.unroute('**/api/command');
+      139 |       await panel.getByRole('button', { name: 'Ask side question', exact: true }).click();
+      140 |       await expect(panel.locator('.side-answer')).toHaveCount(2);
+        at /home/user/Agentdesk/tests/e2e/conversation-panels.spec.ts:137:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/traces-2/conversation-panels-docked-c8e33-ped-and-recoverable-at-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/panels/traces-2/conversation-panels-docked-c8e33-ped-and-recoverable-at-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/traces-2/conversation-panels-docked-c8e33-ped-and-recoverable-at-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/panels/traces-2/conversation-panels-docked-c8e33-ped-and-recoverable-at-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1024
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  locator('.side-panel').getByRole('textbox', { name: 'Your question about this chat', exact: true })
+    Expected: "Keep this draft"
+    Received: ""
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveValue" locator('.side-panel').getByRole('textbox', { name: 'Your question about this chat', exact: true }) with timeout 10000ms
+      - waiting for locator('.side-panel').getByRole('textbox', { name: 'Your question about this chat', exact: true })
+        24 × locator resolved to <textarea required="" id="cl-5-input" maxlength="32000" aria-labelledby="cl-5-label"></textarea>
+           - unexpected value ""
+
+
+      135 |       await panel.getByRole('button', { name: 'Ask side question', exact: true }).click();
+      136 |       await expect(panel.getByRole('alert')).toContainText('Local connection interrupted');
+    > 137 |       await expect(question).toHaveValue('Keep this draft');
+          |                              ^
+      138 |       await page.unroute('**/api/command');
+      139 |       await panel.getByRole('button', { name: 'Ask side question', exact: true }).click();
+      140 |       await expect(panel.locator('.side-answer')).toHaveCount(2);
+        at /home/user/Agentdesk/tests/e2e/conversation-panels.spec.ts:137:30
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/traces-2/conversation-panels-docked-5f171-ped-and-recoverable-at-1024/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/panels/traces-2/conversation-panels-docked-5f171-ped-and-recoverable-at-1024/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/traces-2/conversation-panels-docked-5f171-ped-and-recoverable-at-1024/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/panels/traces-2/conversation-panels-docked-5f171-ped-and-recoverable-at-1024/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 390
+
+    Test timeout of 45000ms exceeded.
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/traces-2/conversation-panels-docked-65a26-oped-and-recoverable-at-390/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/panels/traces-2/conversation-panels-docked-65a26-oped-and-recoverable-at-390/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/panels/traces-2/conversation-panels-docked-65a26-oped-and-recoverable-at-390/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/panels/traces-2/conversation-panels-docked-65a26-oped-and-recoverable-at-390/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1440
+    tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1024
+    tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 390

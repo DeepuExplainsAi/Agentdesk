@@ -1,0 +1,41 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:358555) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/side-questions.test.ts (5 tests | 1 failed | 4 skipped) 40ms
+   ↓ answers about the selected thread without reading the main or sibling chat or adding messages
+   ↓ persists scoped overview and errors, recovers interrupted calls, validates restore and keeps deliveries tool-free
+   ↓ rejects mismatched scopes and rechecks retired conversations before exposing an answer
+   ↓ allows scoped chat grants, lists for viewers, denies hidden chats and reauthorizes pending answers
+   × preserves durable side-answer references when destructive scope edits are requested 39ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/side-questions.test.ts > preserves durable side-answer references when destructive scope edits are requested
+AssertionError: promise resolved "{ ok: true }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "ok": true,
+  }
+
+ ❯ tests/side-questions.test.ts:280:67
+    278|       text: 'Shared context',
+    279|     });
+    280|     await expect(core.execute('thread.delete', { id: thread.id })).rej…
+       |                                                                   ^
+    281|     await expect(core.execute('agent.delete', { id: agent.id })).rejec…
+    282|     await expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  06:18:21
+   Duration  372ms (transform 41%, import 41%, tests 16%, worker 2%)

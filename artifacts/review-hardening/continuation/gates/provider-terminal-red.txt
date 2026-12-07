@@ -1,0 +1,36 @@
+RUN  v5.1.2 /home/user/Agentdesk
+
+(node:37796) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/providers.test.ts (7 tests | 1 failed | 6 skipped) 3346ms
+   ↓ encrypts and authenticates secrets without including them in snapshots
+   ↓ validates URLs and protects assigned provider models
+   × discovers models and streams a real compatible HTTP response 3344ms
+   ↓ uses the environment-only OpenRouter key without storing or returning it
+   ↓ shows an error instead of a fake reply when an assigned OpenRouter key is absent
+   ↓ does not inherit the server credential into browser or offline subprocesses
+   ↓ shows a clear chat error on rejected OpenRouter credentials without leaking or falling back
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/providers.test.ts > discovers models and streams a real compatible HTTP response
+AssertionError: expected 'running' to be 'complete' // Object.is equality
+
+Expected: "complete"
+Received: "running"
+
+ ❯ tests/providers.test.ts:91:40
+     89|     });
+     90|     await new Promise((res) => setTimeout(res, 200));
+     91|     expect(c.getDelivery(d.id).status).toBe('complete');
+       |                                        ^
+     92|     expect(c.snapshot().messages.at(-1)?.text).toBe('Hello from fixtur…
+     93|     expect(authorized).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 skipped (7)
+   Start at  19:57:40
+   Duration  3.74s (tests 92%, import 5%, transform 3%)

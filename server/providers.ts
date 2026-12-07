@@ -1,6 +1,10 @@
+import { accumulateUsage } from '../shared/usage';
+import type { ReportedUsage } from '../shared/types';
+import { limitFromHeaders } from '../shared/provider-limits';
 import { agentToolDefinitions, executeAgentTool } from './agent-tools';
+import { QuestionPendingError } from './public-error';
 import { publicMessage } from './public-error';
-import { compactHistory } from './compaction';
+import { compactHistory, reservePeerContext } from './compaction';
 import { memoryContext, modelContent } from './model-context';
 import { PublicError } from './public-error';
 import { customProviderFetch } from './network-policy';
@@ -131,6 +135,15 @@ export function registerProviders(
     secrets.set('pool-' + id, JSON.stringify(keys));
     core.store.put('providerPools', { id, count: keys.length, next: 0 });
     return { count: keys.length };
+  });
+  core.handlers.set('provider.agentBackups', ({ agentId }) => {
+    core.require('agents', agentId);
+    return (
+      core.store.get<{ id: string; models: { provider: string; model: string }[] }>(
+        'backupModels',
+        agentId,
+      )?.models || []
+    );
   });
   core.handlers.set('provider.backups', ({ agentId, models }) => {
     core.require('agents', agentId);
@@ -267,6 +280,7 @@ export async function openAIStream(
       (m) =>
         m.conversationId === d.conversationId &&
         m.status === 'complete' &&
+        (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user') &&
         (m.role === 'assistant' || m.id === d.id || m.createdAt < d.createdAt),
     )
     .filter((m) => !m.deletedAt);
@@ -289,39 +303,36 @@ export async function openAIStream(
   ]
     .filter(Boolean)
     .join('\n\n');
-  const history = compactHistory(
-    core,
-    d.conversationId,
-    rawHistory,
+  const context = reservePeerContext(
+    d.packet,
     Math.max(512, (a.contextWindow || 16000) - Math.ceil(system.length / 4) - 2048),
+    d.text,
   );
-  let usageBase: { promptTokens?: number; completionTokens?: number; cost?: number } = {};
-  const recordUsage = (data: any) => {
-    const usage = data?.usage;
-    if (!usage || !core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)) return;
-    const finite = (n: unknown) =>
-      typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : undefined;
+  // A shortened packet must not consume IDs for wholly omitted peer replies.
+  if (context.packet.length < (d.packet?.length || 0)) d.contextMessageIds = [];
+  const history = compactHistory(core, d.conversationId, rawHistory, context.historyBudget);
+  let usageBase: ReportedUsage | undefined;
+  const recordUsage = (data: unknown) => {
+    if (
+      !data ||
+      typeof data !== 'object' ||
+      !('usage' in data) ||
+      !core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)
+    )
+      return;
     const previous = core.getDelivery(d.id);
-    core.delivery({
-      ...previous,
-      usage: {
-        currency: 'USD',
-        promptTokens:
-          finite(usage.prompt_tokens) === undefined
-            ? previous.usage?.promptTokens
-            : (usageBase.promptTokens || 0) + usage.prompt_tokens,
-        completionTokens:
-          finite(usage.completion_tokens) === undefined
-            ? previous.usage?.completionTokens
-            : (usageBase.completionTokens || 0) + usage.completion_tokens,
-        cost:
-          finite(usage.cost) === undefined
-            ? previous.usage?.cost
-            : (usageBase.cost || 0) + usage.cost,
-      },
-    });
+    const usage = accumulateUsage(data.usage, usageBase, previous.usage, usageBase === undefined);
+    if (usage) core.delivery({ ...previous, usage });
   };
   const messages: any[] = [
+    ...(context.quoted
+      ? [
+          {
+            role: 'user',
+            content: context.quoted,
+          },
+        ]
+      : []),
     ...(system ? [{ role: 'system', content: system }] : []),
     ...history.map((m) => ({ role: m.role, content: modelContent(m) })),
     ...(!history.some((m) => m.id === d.id)
@@ -348,6 +359,23 @@ export async function openAIStream(
   let callsMade = 0;
   for (let round = 0; round < 5; round++) {
     signal.throwIfAborted();
+    if (realTurn) {
+      const previous = core.getDelivery(d.id);
+      // A new request has not reported counters yet. Missing/error rounds
+      // must not leave an older request's completeness claim in the ledger.
+      if (previous.usage)
+        core.delivery({
+          ...previous,
+          usage: {
+            ...previous.usage,
+            promptComplete: false,
+            completionComplete: false,
+            cacheReadComplete: false,
+            cacheCreationComplete: false,
+          },
+        });
+    }
+
     const calls: { id: string; type: 'function'; function: { name: string; arguments: string } }[] =
       [];
     let answer = '';
@@ -390,7 +418,7 @@ export async function openAIStream(
             stream_options: { include_usage: true },
             max_tokens: 2048,
             ...(a.effort && a.effort !== 'default' ? { reasoning_effort: a.effort } : {}),
-            ...(realTurn
+            ...(realTurn && !d.noTools
               ? {
                   tools: agentToolDefinitions,
                   tool_choice: callsMade >= 8 || round === 4 ? 'none' : 'auto',
@@ -402,13 +430,30 @@ export async function openAIStream(
           redirect: 'error',
         },
       );
+      const limits = limitFromHeaders(response.headers);
+      if (limits)
+        core.store.put('providers', {
+          ...core.require<Provider>('providers', provider.id),
+          limits,
+        });
     } catch {
+      if (callsMade)
+        throw new PublicError(
+          'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
+        );
       throw new PublicError('Provider could not be reached. Check endpoint and network access.');
     }
-    if (!response.ok)
+    if (!response.ok) {
+      // Restarting the whole turn would replay already executed tools and lose
+      // their reported accounting. Automatic failover is safe only before tools.
+      if (callsMade)
+        throw new PublicError(
+          'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
+        );
       throw new PublicError(
         `Provider returned HTTP ${response.status}. Check its key and model availability.`,
       );
+    }
     if (!response.headers.get('content-type')?.includes('text/event-stream')) {
       const data = await boundedJson(response);
       recordUsage(data);
@@ -458,10 +503,11 @@ export async function openAIStream(
         await reader.cancel();
       }
     }
-    if (realTurn) usageBase = { ...core.getDelivery(d.id).usage };
+    if (realTurn) usageBase = { currency: 'USD', ...core.getDelivery(d.id).usage };
     if (!calls.length) return;
     if (
       !realTurn ||
+      d.noTools ||
       callsMade + calls.length > 8 ||
       round === 4 ||
       calls.some((c) => !c?.id || !/^[a-zA-Z0-9_-]{1,80}$/.test(c.id))
@@ -482,6 +528,7 @@ export async function openAIStream(
           call.id,
         );
       } catch (error) {
+        if (error instanceof QuestionPendingError) throw error;
         result = { error: publicMessage(error) };
       }
       messages.push({

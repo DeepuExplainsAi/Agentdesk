@@ -113,6 +113,10 @@ it('persists actual SSE token/cost data and text file parts without changing env
   expect(done.usage).toEqual({
     promptTokens: 42,
     completionTokens: 7,
+    promptComplete: true,
+    completionComplete: true,
+    cacheReadComplete: false,
+    cacheCreationComplete: false,
     cost: 0.00123,
     currency: 'USD',
   });

@@ -1,7 +1,12 @@
 import { it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 
-const commercialKeys = new Set([
+const registeredPlaceholderKeys = new Set([
+  // Dashboard widgets remain disabled until pack 8; see GAPS.md.
+  'r16DashboardBoundary',
+  // Disabled canvas tools have explicit gap rows and cannot be activated.
+  'r16WorkflowPenSoon',
+  'r16WorkflowShapeSoon',
   'md8daba395c47',
   'm05001861a703',
   'm10b8e8d388c7',
@@ -25,11 +30,11 @@ const walk = (directory: string): string[] =>
   readdirSync(directory, { withFileTypes: true }).flatMap((entry) =>
     entry.isDirectory() ? walk(directory + '/' + entry.name) : [directory + '/' + entry.name],
   );
-it('allows future-placeholder wording only for the explicit commercial catalog entries in every shipped language', () => {
+it('allows future-placeholder wording only for explicitly registered disabled features in every shipped language', () => {
   for (const locale of ['en', 'hi', 'es', 'de']) {
     const catalog = JSON.parse(readFileSync('src/locales/' + locale + '.json', 'utf8'));
     const unexpected = Object.entries(catalog).filter(
-      ([key, value]) => future.test(value as string) && !commercialKeys.has(key),
+      ([key, value]) => future.test(value as string) && !registeredPlaceholderKeys.has(key),
     );
     expect(unexpected, locale).toEqual([]);
   }
@@ -52,4 +57,25 @@ it('keeps noncommercial runtime code free of future promises and does not reuse 
     expect(readFileSync('src/components/' + file + '.tsx', 'utf8')).not.toContain(
       "tr('m4f7d64017689')",
     );
+});
+
+it('keeps planned canvas tools disabled, individually named and documented', () => {
+  const source = readFileSync('src/components/Workflows.tsx', 'utf8');
+  for (const key of ['r16WorkflowPenSoon', 'r16WorkflowShapeSoon']) {
+    expect(source).toMatch(
+      new RegExp("<button[^>]*disabled[^>]*>\\s*\\{tr\\('" + key + "'\\)\\}\\s*</button>"),
+    );
+  }
+  const gaps = readFileSync('GAPS.md', 'utf8');
+  expect(gaps).toContain('Freehand drawing');
+  expect(gaps).toContain('Shape nodes');
+});
+
+it('keeps Dashboard widget creation disabled with an explicit tool boundary and gap', () => {
+  const source = readFileSync('src/components/Dashboard.tsx', 'utf8');
+  expect(source).toMatch(/<button[^>]*disabled[^>]*>/);
+  expect(source).toContain("tr('r16DashboardBoundary')");
+  expect(readFileSync('GAPS.md', 'utf8')).toContain(
+    'Persisted agent/user chart, number and note widgets',
+  );
 });

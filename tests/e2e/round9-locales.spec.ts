@@ -179,7 +179,7 @@ test('translated navigation and authored catalogs preserve machine settings in a
             'Owner endpoint, bounded JSON POST, explicit per-agent grant.',
             'Custom command connection',
             'Hosted messaging bridge',
-            'No bridge service or external account authorization is supplied.',
+            'A hosted message relay requires an independently configured external account service.',
           ])
             await expect(
               page.locator('.side-panel').getByText(text(message), { exact: true }),

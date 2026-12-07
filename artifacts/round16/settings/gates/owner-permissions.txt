@@ -1,0 +1,11 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:510664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/agent-settings.test.ts (3 tests) 228ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  08:13:25
+   Duration  2.88s (import 73%, transform 15%, tests 11%, worker 1%)

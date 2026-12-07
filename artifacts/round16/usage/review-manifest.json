@@ -1,0 +1,424 @@
+{
+  "mode": "host-applied delegated review; not independent",
+  "passes": 3,
+  "high": 0,
+  "critical": 0,
+  "medium": 0,
+  "files": [
+    {
+      "path": "GAPS.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "2db0bb2bea877f99d9e1358319cba1961110d4a89398a9b47271da6868593f6d"
+    },
+    {
+      "path": "artifacts/round16/gap-matrix.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "d398771055a8108a01a960647253e7cf71a3da1925ff858d0ffe603f7081079a"
+    },
+    {
+      "path": "artifacts/round16/usage/README.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "53a98a830074e59fdefd0408decf95f78ccd77ef7f316f05d250a93e0f3bde72"
+    },
+    {
+      "path": "artifacts/round16/usage/REVIEW.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "9fca13610c33d4e900872405a1a097a0af1121a8755d3feb6f34895fd4b09b86"
+    },
+    {
+      "path": "artifacts/round16/usage/controls.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "7dafeef4340fef46bbbb15ca494ec56e2be0bd707869700b14630ae46b429cb8"
+    },
+    {
+      "path": "artifacts/round16/usage/gates/accounting-regressions.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "5b653a1c757c6bfd28d957a7e1f93d1effaa44f96f683ed93afa16d6ed0d6ed8"
+    },
+    {
+      "path": "artifacts/round16/usage/gates/browser.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "0eeb1435a572aaf2d7bd0d95a0844ac2b23513c5593c849b6be3bfe64ee0150d"
+    },
+    {
+      "path": "artifacts/round16/usage/gates/desktop.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "4637a9eab13f5483447f7e00ba6d982f0867dc348b02506333026177924dce75"
+    },
+    {
+      "path": "artifacts/round16/usage/gates/format.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "7af90d543748c5991cf333407cb7ef7d3efde04c8ffed1159f8c96d30e1471c6"
+    },
+    {
+      "path": "artifacts/round16/usage/gates/hygiene.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "48f24153571b1d69f3ee042e152ccfcdc2b1a73aeaadbef0f9179b58f0447ea3"
+    },
+    {
+      "path": "artifacts/round16/usage/gates/missing-tool-rounds.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "4039f7c0dacb898a19dfac44e3377144a47377b2e0984b0645dc65e9b412c1e4"
+    },
+    {
+      "path": "artifacts/round16/usage/gates/offline.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "b06213d5758ae8b987e93270b1a00aa0886b853d7aea5823b1765034082c6f83"
+    },
+    {
+      "path": "artifacts/round16/usage/gates/tool-failover.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "5dc9c55711cdcd57fedd86f89049bb25da3cd27cadb02df8f2f5cfb9cb9487f6"
+    },
+    {
+      "path": "artifacts/round16/usage/gates/units.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "6254462409db9b2f10c74c9b2310f65d7911bc9bbe4dc07e97b5758a7557b761"
+    },
+    {
+      "path": "artifacts/round16/usage/gates/web.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "e6c73e5af80778a31e9576c62b964f126fdd338520eae11f117dd9e97e82c686"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "020749486fbcaba8b458d9188dba7e05851c449ce746fe10272448ad73146748"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1024x768-agent-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "7d11a39ec00c6744333c8ef75595af739be698e7c3df828ca18d0eb372841d59"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1024x768-empty-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "946cba4f757a23ac41a20ea41dfda441b3e05659a2320a40babf4f4ebdc63528"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1024x768-populated-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "ced9e06ddcba5d84d7e125007cab8ee2b6c75cd2d8d93c0ba663fa46062194cc"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1024x768-usage-about.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "634264d20bf74cf4d9f6029c44f0a05cae66880d57a56bcccfe6195617fd14dd"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1024x768-usage-empty-range.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "53fb320b9ab95334299e83c5eb7498af784ac17eb3826f0b5c5cd5eef2f7368f"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1024x768-usage-invalid-range.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "ef403f69a89670a31e0212f391945dbecc1f7affeb63c87bbaaefd33d3fd8b35"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1024x768-usage-refresh-error.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "f382c2d2c261c1e0417f5f8646790fb1005f21b5411ed5436e34586d54210b0b"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1024x768-usage-reported-shares.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "8f5da983616f9b51c8785ebdf284af4c01dd7abf49cccee9556195ce57e7b334"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1024x768-usage-tokens.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "42be3b808a6c188b217ce8af96276f02a305b7eb0ec9578dd89c777cda856691"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1440x900-agent-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "e093fc0c88bc0da72ee5e04cd326931ed86ec1fd962c3e37968c70abec3f9e7d"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1440x900-empty-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "f7ea5161026d931a4966ac6e28a979fdfa91c10ab2f69f209be2b8b136510f1d"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1440x900-populated-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "8d3cffad62bab6ce7c8adcc928e43af770ea73226736c6d1a582312aabb6fd6f"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1440x900-usage-about.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "085a96145fa5d830546c02b1b3ee9b1d1d40fc55e240d6b51b3c302faffda8da"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1440x900-usage-empty-range.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "6a3bb6f66ba6159e1b0e41526ffa1d3c0808a4bb600ade6135c1685993e83898"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1440x900-usage-invalid-range.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "fe41cea90600f27542d66cc07657c971ea55bb44ff6435bfc2a0241ab5ad9279"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1440x900-usage-refresh-error.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "b636b844b958a2c7543f7306e7c701de33954d627a996bedf643fe5853465321"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1440x900-usage-reported-shares.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "5251a65d0e060ca2fe41e9d1b6662ddce73a85efc32296d777546749a9dd38a1"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/1440x900-usage-tokens.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "ee4167e060556bd4064ec4bdf1338dcf00815ef9a40107263e23aa0bc7b44b77"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/390x844-agent-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "1d2f926d186dba6c41a7917814979c4ca13fa2bfb0a711644659fea6ffb1385d"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/390x844-empty-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "0cc46daf938c71d95770e7440c20f3e47384e728e30d21b95e608f0be5c91025"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/390x844-populated-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "24c9c7879a759b4ccddd849e3c2ef1a8946d661439635a2d78e35373d911424f"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/390x844-usage-about.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "02b78c765b7c157cef06921d3d7d780585adafc858b535efc862d4db7f071acf"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/390x844-usage-empty-range.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "59a37e49eea6cce711596e3b0959516715b21f901ae6712c911b573355c33bcb"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/390x844-usage-invalid-range.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "918d0fd3a6525c5d301200ff9364a805d8f8efb03dabdc5e593138d1b71e5997"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/390x844-usage-refresh-error.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "cf5e782b972af4ac390cf797edbd03b10a9aac5c65abffca1f8e0710b57cba75"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/390x844-usage-reported-shares.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "34240ee65b7623dbf9ddf568ae5b46c6f2e58856c48eaab1c24ce1f9f8c44a26"
+    },
+    {
+      "path": "artifacts/round16/usage/layouts/390x844-usage-tokens.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "15da939cfc00c9297d1d4ee98c493644f2dcd5c7f5566005485ed98078e317c5"
+    },
+    {
+      "path": "artifacts/round16/usage/ocr-final-rules.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "85c8d3a12b136e029ed3afcc3e36e30923b39a0c68fb06063930aa6bbf90aeb1"
+    },
+    {
+      "path": "artifacts/round16/usage/review-manifest.json",
+      "review": "explicit delegation rules and host inspection",
+      "note": "Self hash omitted; generated manifest inspected as metadata."
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/1024-refresh-error.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "533785c521ab96f462d81c7dd9fb0097ef672b670ff0055c3a014ed7d578cee8"
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/1024-scoped-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "b364c722085b057ac7cb45f54567454781a6163b90e78bde6031e12d5aa7a260"
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/1024-tool-interruption.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "7f572bbd9183030d0120d455492f81254dcce6fbad1004c16428eb5bbb32e677"
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/1024-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "611868545f3e5e606f2e731b23c7d6dfa426d31f2389745a5c67efb87c1d0320"
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/1440-refresh-error.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "97d4c88f28459d5f056176d62e1e96489a92615f0e0637076d9eb69831521409"
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/1440-scoped-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "993d8e73a3d620eacf94846863f6732c47ce59eab756bbca4c3110db3d06b4e5"
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/1440-tool-interruption.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "cb96eed734251876025552c79efddd303e07f5e62d13ceb96f236ab3aa37fc4f"
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/1440-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "cf89b43d16ab33b1d0709a2cc8bb6fce9512a1100843a545143e96ddaec93151"
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/390-refresh-error.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "5633668ddc0ffa11e7174fad53e1be204da3802eed5cb308ddf7edc4ffbc6167"
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/390-scoped-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "b4ee2456e8b365be347577213abbb085f71b436f956ecea1510691a4e2b63cb5"
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/390-tool-interruption.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "9ec13de52b0430504aff10b5045feb620d23dfe8cb4e991407be4681c93951f0"
+    },
+    {
+      "path": "artifacts/round16/usage/screenshots/390-usage.png",
+      "review": "own-app local fixture capture; representative pixel inspection at three widths; registered geometry and journeys",
+      "sha256": "e6100345d29f546e36cb11b154c4850084db965743d88b0094a41abcb85d2430"
+    },
+    {
+      "path": "docs/FEATURE-MATRIX.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "e3096fe3e698b8f28fc28019d9d142222006a9f0d3820d9083ec58344f562d91"
+    },
+    {
+      "path": "extension/theme.css",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "66b7e3e2bcef1624a48412228503a97559e171bd745ae34e730d1819c55e407f"
+    },
+    {
+      "path": "scripts/audit/catalog.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "e0393a070a6659c536a51db9b998cf40749f7bb4d6f22a64d379a70544059f5d"
+    },
+    {
+      "path": "server/backup.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "7fa49ec291879d294e2b193cc6f2ee664693832720736a26499517e2e8d4e153"
+    },
+    {
+      "path": "server/providers.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "d26c7fcc4ec45395dc064ae974bb25043899f82928c8b4cd590def7a060c2b3a"
+    },
+    {
+      "path": "shared/types.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "bfafbdd81cc7bfb9a1156f6a12842d7142a769ad227c5b289cb6616dda25695c"
+    },
+    {
+      "path": "shared/usage.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "060fe2fbf21d4c43bb9ce3dfeeb94885e492d212839c15faefc8000e1033a85f"
+    },
+    {
+      "path": "src/App.tsx",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "04e9646c68849decbd77bdcaaffbfebdac3b3d61040ea7ffea2a275165dfe420"
+    },
+    {
+      "path": "src/components/Usage.tsx",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "d8ea3fdf5986c0c3cfde80db57a63da96478cd339d48191a00ce65910bfca22e"
+    },
+    {
+      "path": "src/layout-fixes.css",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "650a12584532875da638cb875024c7792e5fcd83c5326e14b775c81a9012bb27"
+    },
+    {
+      "path": "src/locales/ar.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "ef567c44cd32658c39b4e8f0f86605d8507187f9747dad4cf58b1e89052b7592"
+    },
+    {
+      "path": "src/locales/de.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "fb49040c796846a181a9dc00375dc41761914b211ab70891ec3fb25b665a4e47"
+    },
+    {
+      "path": "src/locales/en.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "3241040f7037e428a523cf7f6b923b7b4230c2dc381f2624e68f75d892059ac9"
+    },
+    {
+      "path": "src/locales/es.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "e78ea311a22457c20ab825834afb66742a943e6c60046490ee586bd4ebd99c73"
+    },
+    {
+      "path": "src/locales/fr.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "d92dd1a3cfe6408f2fd14d4e365bf399081fab74dc92e43e165b1ff7b1b308d1"
+    },
+    {
+      "path": "src/locales/hi.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "e4898c28e0a74137829ca86346d13f2fffadd4a62beebb89de926d5b74cd9c09"
+    },
+    {
+      "path": "src/locales/it.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "fbecebc177e9143bf66e1f577ed68e59e6313110fc0225fe7e0d96b4063d275f"
+    },
+    {
+      "path": "src/locales/ja.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "645d453f8d25f8239ae94dd232ca33a6296d55c9724a145723ee35498974141d"
+    },
+    {
+      "path": "src/locales/ko.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "c9f295131834ab9bd27889cf009180d618e5c6cd8caeae4d2b45348b3591da4a"
+    },
+    {
+      "path": "src/locales/pt.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "17c5b24d371356bf337aab96e712d6f2d3727ef25398bf14100164b7bb27f450"
+    },
+    {
+      "path": "src/locales/ru.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "faf1df89703ff4f696a68de4db7605a80776bab6eae201d3eec7779302390478"
+    },
+    {
+      "path": "src/locales/zh.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "c6f2601f85940616208439ab8ecd19ac444927d5a734318cd782d85bedfc2ea2"
+    },
+    {
+      "path": "src/tokens.css",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "66b7e3e2bcef1624a48412228503a97559e171bd745ae34e730d1819c55e407f"
+    },
+    {
+      "path": "tests/e2e/usage-accounting.spec.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "b50b1e860bdf16892e1e460f24ece97e53f09ca2cdc48bcb689495e41c6380fe"
+    },
+    {
+      "path": "tests/model-context.test.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "59ee6ab350eb12b4d8c16ab9fb11414c98d06f3272de6b47b78fa2b0e6873edb"
+    },
+    {
+      "path": "tests/usage-accounting.test.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "8fe2f192a2fffa76d4f817286739a94210e113ed5b63bdcc0de55f752375a1a8"
+    }
+  ]
+}

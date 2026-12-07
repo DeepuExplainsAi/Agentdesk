@@ -2,7 +2,7 @@ import { PublicError } from './public-error';
 import type { Core } from './core';
 import { defaultSettings } from './core';
 import { agentTemplates, skillTemplates } from '../shared/catalog';
-import type { Skill } from '../shared/types';
+import type { Skill, Agent } from '../shared/types';
 export function registerSettings(core: Core) {
   core.handlers.set('team.capabilities', () => ({
     mode: 'authenticated-workspace',
@@ -45,21 +45,33 @@ export function registerSettings(core: Core) {
         'No vault, provider keys, credentials, browser cookies, delivery state, or workspace files are included.',
     };
   });
+  const installing = new Map<string, Promise<Agent>>();
   core.handlers.set('marketplace.install', async ({ templateId }) => {
     const template = agentTemplates.find((t) => t.id === templateId);
     if (!template) throw new PublicError('Template not found');
-    const installed = core.store.get<any>('installations', templateId);
+    const installed = core.store.get<{ id: string; agentId: string }>('installations', templateId);
     if (installed && core.store.get('agents', installed.agentId))
       return core.require('agents', installed.agentId);
-    const a = await core.execute('agent.create', {
-      name: template.name,
-      title: template.title,
-      instructions: template.instructions,
-      hue: template.hue,
-      shape: template.shape,
-    });
-    core.store.put('installations', { id: templateId, agentId: a.id });
-    return a;
+    const pending = installing.get(templateId);
+    if (pending) return pending;
+    // Requests from separate rendered controls/tabs share one in-flight install.
+    const work = (async () => {
+      const agent: Agent = await core.execute('agent.create', {
+        name: template.name,
+        title: template.title,
+        instructions: template.instructions,
+        hue: template.hue,
+        shape: template.shape,
+      });
+      core.store.put('installations', { id: templateId, agentId: agent.id });
+      return agent;
+    })();
+    installing.set(templateId, work);
+    try {
+      return await work;
+    } finally {
+      installing.delete(templateId);
+    }
   });
   core.handlers.set('marketplace.skill', async ({ templateId, agentId }) => {
     const t = skillTemplates.find((t) => t.id === templateId);

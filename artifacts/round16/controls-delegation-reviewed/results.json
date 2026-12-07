@@ -1,0 +1,1417 @@
+{
+  "generatedAt": "2026-12-07T04:18:45.796Z",
+  "states": 2,
+  "completedStates": 2,
+  "complete": true,
+  "stateIds": [
+    "delegation-pending",
+    "delegation-ready"
+  ],
+  "status": "PASS",
+  "distinctControls": 61,
+  "disabledControls": 1,
+  "failures": 0,
+  "outcomes": [
+    {
+      "screen": "delegation-ready",
+      "name": "AgentDesk home",
+      "key": "|Pages|BUTTON:submit|brand-mark|AgentDesk home|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|Pages|BUTTON:submit|brand-mark|AgentDesk home|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Agents",
+      "key": "|Pages|BUTTON:submit|rail-button|Agents|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|Pages|BUTTON:submit|rail-button|Agents|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Workflows",
+      "key": "|Pages|BUTTON:submit|rail-button|Workflows|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|Pages|BUTTON:submit|rail-button|Workflows|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Threads",
+      "key": "|Pages|BUTTON:submit|rail-button|Threads|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|Pages|BUTTON:submit|rail-button|Threads|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Usage",
+      "key": "|Pages|BUTTON:submit|rail-button|Usage|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|Pages|BUTTON:submit|rail-button|Usage|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Schedule",
+      "key": "|Pages|BUTTON:submit|rail-button|Schedule|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|Pages|BUTTON:submit|rail-button|Schedule|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Providers",
+      "key": "|Pages|BUTTON:submit|rail-button|Providers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|Pages|BUTTON:submit|rail-button|Providers|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Library",
+      "key": "|Pages|BUTTON:submit|rail-button|Library|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-723348dd-6760-4ded-b131-4d4b3903a8dd",
+          "audit_log:audit-c09d00a2-8942-413f-a7ac-62726e940dfb"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 124,
+          "stage": "command.accepted",
+          "subject": "library.list"
+        },
+        {
+          "seq": 125,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command library.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|Pages|BUTTON:submit|rail-button|Library|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Marketplace",
+      "key": "|Pages|BUTTON:button|icon-button|Marketplace|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-b2b8852d-1cf4-43ad-9f9f-044b552cc1cf",
+          "audit_log:audit-67cb19d4-b8b0-41e0-b88e-0912ec5f9d4c"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 144,
+          "stage": "command.accepted",
+          "subject": "connection.list"
+        },
+        {
+          "seq": 145,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command connection.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|Pages|BUTTON:button|icon-button|Marketplace|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "More pages",
+      "key": "|Pages|BUTTON:button|icon-button|More pages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|Pages|BUTTON:button|icon-button|More pages|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Settings",
+      "key": "|Pages|BUTTON:button|icon-button|Settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-b642a275-ac32-4985-95fa-ea10471cd63d",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-6d4d275e-2377-47c1-8c8b-be3f60154760",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-79842b3e-90c5-4803-922a-aefaba7f5222",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-df611ea7-ffc3-44a6-bb25-e08be4798aa9",
+          "audit_log:audit-f5676524-483b-4238-99d5-bb9d2272428c",
+          "audit_log:audit-bd8b0ab0-5feb-403d-be1f-bfdb39f74b21",
+          "audit_log:audit-956ea395-530f-42f6-a2d9-d7f34ab335fe",
+          "audit_log:audit-058c3524-ccd9-4349-b991-564d7586ad13"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 164,
+          "stage": "command.accepted",
+          "subject": "operations.status"
+        },
+        {
+          "seq": 165,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 166,
+          "stage": "command.accepted",
+          "subject": "extension.devices"
+        },
+        {
+          "seq": 167,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 168,
+          "stage": "command.accepted",
+          "subject": "messaging.list"
+        },
+        {
+          "seq": 169,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 170,
+          "stage": "command.accepted",
+          "subject": "push.devices"
+        },
+        {
+          "seq": 171,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command operations.status",
+        "POST /api/command extension.devices",
+        "POST /api/command push.devices",
+        "POST /api/command messaging.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|Pages|BUTTON:button|icon-button|Settings|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Help and shortcuts",
+      "key": "|Pages|BUTTON:button|icon-button|Help and shortcuts|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|Pages|BUTTON:button|icon-button|Help and shortcuts|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Sidebar filters",
+      "key": "|sidebar|BUTTON:button|icon-button|Sidebar filters|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|sidebar|BUTTON:button|icon-button|Sidebar filters|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Workspace settings",
+      "key": "|Pages|BUTTON:submit|profile-square|Workspace settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|Pages|BUTTON:submit|profile-square|Workspace settings|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Search chats",
+      "key": "|sidebar|INPUT:text||Search chats|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|sidebar|INPUT:text||Search chats|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "New chat",
+      "key": "|sidebar|BUTTON:button|icon-button|New chat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|sidebar|BUTTON:button|icon-button|New chat|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Unread 0",
+      "key": "|sidebar|BUTTON:submit||Unread 0|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|sidebar|BUTTON:submit||Unread 0|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "All 7",
+      "key": "|sidebar|BUTTON:submit||All 7|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|sidebar|BUTTON:submit||All 7|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Needs you7",
+      "key": "|sidebar|BUTTON:submit||Needs you7|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|sidebar|BUTTON:submit||Needs you7|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Edit sidebar tabs",
+      "key": "|sidebar|BUTTON:button|icon-button|Edit sidebar tabs|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|sidebar|BUTTON:button|icon-button|Edit sidebar tabs|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Open Nova",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-5a530909-9288-4e09-86b0-b5704f646956",
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-e760de35-fba0-4499-b8bf-77cae02d8fa9",
+          "audit_log:audit-0c89b38c-a32c-418d-8b16-90ce4275f51a"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 254,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 255,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|sidebar|BUTTON:submit|agent-hit|Open Nova|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Open Atlas",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-9fb1cfed-3bec-4a8f-8b5c-13d21b7dfc6a",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-c1086df0-7f12-4386-8891-2c6112f69106",
+          "audit_log:audit-459fef62-3688-4aaf-a610-b0539877c24d"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 264,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 265,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|sidebar|BUTTON:submit|agent-hit|Open Atlas|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Open Pixel",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-53f36287-6d3d-4265-9324-0d7c31614884",
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-4e86cd7c-b31a-4714-a260-79a19a5036c5",
+          "audit_log:audit-2e724312-bfda-4469-b95a-32bc47900547"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 274,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 275,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|sidebar|BUTTON:submit|agent-hit|Open Pixel|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Open Scout",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-792da87b-3671-49c8-9a7f-1dd51e4163f9",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-b1b501d7-6be4-478e-9ecf-76e0a64902ff",
+          "audit_log:audit-c20a3b00-3cf5-4b22-a3e4-c53d4bcac459"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 284,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 285,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|sidebar|BUTTON:submit|agent-hit|Open Scout|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Open Delegation audit lead",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Delegation audit lead|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-44b93a31-89e8-49c9-a4f8-449caf39c290",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-2380ba96-6299-438b-b502-261b4e641b6e",
+          "audit_log:audit-5e634ae9-4b93-4162-a43d-a4aae35247fc"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 304,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 305,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|sidebar|BUTTON:submit|agent-hit|Open Delegation audit lead|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Open A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-fd7f0e34-2a4a-4eb7-8429-34762bd035a0",
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-03b74d9a-c6f3-4626-8073-0589f55916fc",
+          "audit_log:audit-81a023cd-1605-4245-9700-b0f523741ba8"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 294,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 295,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|sidebar|BUTTON:submit|agent-hit|Open A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "the-idea-room3",
+      "key": "|sidebar|BUTTON:submit||the-idea-room3|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|sidebar|BUTTON:submit||the-idea-room3|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "key": "|sidebar|BUTTON:submit||Download|0",
+      "name": "Download",
+      "outcome": "disabled: Unsigned builds require manual download; no signed update feed is configured",
+      "errors": []
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Open Delegation audit peer",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Delegation audit peer|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-16792264-f745-4be3-a9cf-7aa19bde4f01",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-cd5cd565-815b-464a-a935-8d837b1fcfcf",
+          "audit_log:audit-69cb749a-4621-44d5-a1dc-89eeeaf4df4f"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 324,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 325,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|sidebar|BUTTON:submit|agent-hit|Open Delegation audit peer|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Delegation audit leadYour AI teammate",
+      "key": "conversation|conversation-header|BUTTON:submit|agent-title|Delegation audit leadYour AI teammate|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation|conversation-header|BUTTON:submit|agent-title|Delegation audit leadYour AI teammate|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Toggle sidebar",
+      "key": "|topbar|BUTTON:button|icon-button|Toggle sidebar|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|topbar|BUTTON:button|icon-button|Toggle sidebar|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Choose model",
+      "key": "conversation|conversation-header|BUTTON:submit|model-picker|Choose model|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:conversation|conversation-header|BUTTON:submit|model-picker|Choose model|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Workspace tools",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Workspace tools|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-0d135cec-7848-4500-8ec8-79932e3e616c"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 362,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 363,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation|conversation-header|BUTTON:button|icon-button|Workspace tools|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Search messages",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Search messages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation|conversation-header|BUTTON:button|icon-button|Search messages|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Pinned messages",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Pinned messages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:conversation|conversation-header|BUTTON:button|icon-button|Pinned messages|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Open side panel",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Open side panel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation|conversation-header|BUTTON:button|icon-button|Open side panel|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Questions (1)",
+      "key": "conversation||BUTTON:submit||Questions (1)|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:conversation||BUTTON:submit||Questions (1)|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Main chat",
+      "key": "conversation||BUTTON:submit||Main chat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-3fcc15e2-67df-40d0-99a9-89da30c5f7d7",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-10af2116-8c6d-4064-83e2-2f6da7b5b452",
+          "audit_log:audit-62bd33a3-fe71-4872-a145-c7314396f9c6"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 418,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 419,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation||BUTTON:submit||Main chat|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "New thread",
+      "key": "conversation||BUTTON:button|icon-button|New thread|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:threads:thread-243893a2-6d85-4f31-85b6-f2e6d7842310",
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-0b42e7d5-cf47-4a00-b171-fc5c47aaba27",
+          "audit_log:audit-675b17be-63b6-4bea-96a5-8ce2585ac831"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 404,
+          "stage": "command.accepted",
+          "subject": "thread.create"
+        },
+        {
+          "seq": 405,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command thread.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:conversation||BUTTON:button|icon-button|New thread|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "A. Plan my next taskTurn a goal into practical next steps.",
+      "key": "conversation||INPUT:radio||A. Plan my next taskTurn a goal into practical next steps.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation||INPUT:radio||A. Plan my next taskTurn a goal into practical next steps.|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "B. Research a topicCompare information and identify useful sources.",
+      "key": "conversation||INPUT:radio||B. Research a topicCompare information and identify useful sources.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:conversation||INPUT:radio||B. Research a topicCompare information and identify useful sources.|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "C. Review my workBring a draft or an idea for feedback.",
+      "key": "conversation||INPUT:radio||C. Review my workBring a draft or an idea for feedback.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation||INPUT:radio||C. Review my workBring a draft or an idea for feedback.|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Delegation audit peer",
+      "key": "conversation||BUTTON:submit||Delegation audit peer|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-c91cced5-f30b-420b-bfc1-4222535687ed",
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-d609124c-1f36-4d41-b8af-83cfdaafee11",
+          "audit_log:audit-72987700-c391-4d3c-afb2-3f7f319fa120"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 442,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 443,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:conversation||BUTTON:submit||Delegation audit peer|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Resume replies",
+      "key": "conversation||BUTTON:submit||Resume replies|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "deliveries:delivery-ae884c9e-5cef-49e0-b96d-00c217a64fd3",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-27729a8d-bee4-482d-bc31-cd51753a5d0b",
+          "audit_log:audit-b6ee98bf-f24a-4a87-83fb-a0319516bf8f"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 476,
+          "stage": "command.accepted",
+          "subject": "delivery.resumeReplies"
+        },
+        {
+          "seq": 477,
+          "stage": "delivery.persisted",
+          "subject": "delivery-ae884c9e-5cef-49e0-b96d-00c217a64fd3",
+          "status": "complete"
+        },
+        {
+          "seq": 478,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command delivery.resumeReplies",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation||BUTTON:submit||Resume replies|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "More message actions",
+      "key": "conversation||BUTTON:button|icon-button|More message actions|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:conversation||BUTTON:button|icon-button|More message actions|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Copy message",
+      "key": "conversation||BUTTON:button|icon-button|Copy message|0",
+      "outcome": "clipboard,notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation||BUTTON:button|icon-button|Copy message|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Reply to message",
+      "key": "conversation||BUTTON:button|icon-button|Reply to message|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:conversation||BUTTON:button|icon-button|Reply to message|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Pin message",
+      "key": "conversation||BUTTON:button|icon-button|Pin message|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "messages:delivery-c625a83e-3808-4918-ba7f-8e60a9c6d855",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-b153b41f-a507-4f19-beba-51c9b481d998",
+          "audit_log:audit-a5d668a5-bbea-4cdb-b094-66015f9d73d8"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 517,
+          "stage": "command.accepted",
+          "subject": "message.pin"
+        },
+        {
+          "seq": 518,
+          "stage": "message.persisted",
+          "subject": "delivery-c625a83e-3808-4918-ba7f-8e60a9c6d855",
+          "status": "complete"
+        },
+        {
+          "seq": 519,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command message.pin",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation||BUTTON:button|icon-button|Pin message|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Branch from here",
+      "key": "conversation||BUTTON:button|icon-button|Branch from here|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:threads:thread-136ff165-7f22-47f9-83d6-82278de74b4e",
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-85c6f78c-c158-4d0b-b150-9f71d048f85d",
+          "messages:message-71e51336-c2af-4663-b230-25e41d886ecd",
+          "audit_log:audit-8465f791-7e31-4378-af47-6f059576c102"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 498,
+          "stage": "command.accepted",
+          "subject": "thread.create"
+        },
+        {
+          "seq": 499,
+          "stage": "message.persisted",
+          "subject": "message-71e51336-c2af-4663-b230-25e41d886ecd",
+          "status": "complete"
+        },
+        {
+          "seq": 500,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command thread.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:conversation||BUTTON:button|icon-button|Branch from here|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Message Delegation audit lead",
+      "key": "conversation||TEXTAREA:textarea||Message Delegation audit lead|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:conversation||TEXTAREA:textarea||Message Delegation audit lead|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "1 message with agents",
+      "key": "conversation||BUTTON:submit||1 message with agents|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation||BUTTON:submit||1 message with agents|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Create prompt with voice (browser-based)",
+      "key": "conversation||BUTTON:button|icon-button|Create prompt with voice (browser-based)|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation||BUTTON:button|icon-button|Create prompt with voice (browser-based)|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Add to prompt",
+      "key": "conversation||BUTTON:button|icon-button|Add to prompt|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:conversation||BUTTON:button|icon-button|Add to prompt|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Voice conversation",
+      "key": "conversation||BUTTON:submit|send-button|Voice conversation|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:conversation||BUTTON:submit|send-button|Voice conversation|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Switch to Nova",
+      "key": "|Agent dock|BUTTON:submit||Switch to Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-5a530909-9288-4e09-86b0-b5704f646956",
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-9bdf6da1-dabf-426e-9f36-8fde29c62901",
+          "audit_log:audit-72c09d32-1562-49f1-a169-0dd81241a39b"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 555,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 556,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|Agent dock|BUTTON:submit||Switch to Nova|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Switch to Atlas",
+      "key": "|Agent dock|BUTTON:submit||Switch to Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-9fb1cfed-3bec-4a8f-8b5c-13d21b7dfc6a",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-d70e36d5-f409-4db7-a128-1e8cf520fa98",
+          "audit_log:audit-9a8b7c1b-d3e7-4f67-be4d-29c2d6f0b125"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 592,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 593,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|Agent dock|BUTTON:submit||Switch to Atlas|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Switch to Pixel",
+      "key": "|Agent dock|BUTTON:submit||Switch to Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-53f36287-6d3d-4265-9324-0d7c31614884",
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-7dc1bf59-8314-4676-996d-dbd919cc3db6",
+          "audit_log:audit-508fe2ef-e209-4c3e-9ef2-ed4fba2bccce"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 575,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 576,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|Agent dock|BUTTON:submit||Switch to Pixel|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Switch to A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-fd7f0e34-2a4a-4eb7-8429-34762bd035a0",
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-15f26942-711b-40b0-99cc-3da6aee12061",
+          "audit_log:audit-e4f618c4-4611-484c-b95d-8eae171d7eae"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 595,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 596,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Switch to Scout",
+      "key": "|Agent dock|BUTTON:submit||Switch to Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-792da87b-3671-49c8-9a7f-1dd51e4163f9",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-0616548a-035a-442b-a55b-0ca4d36cf96c",
+          "audit_log:audit-cf7376ad-7e5b-4f1d-8d98-541c08cb2b03"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 612,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 613,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|Agent dock|BUTTON:submit||Switch to Scout|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Switch to Delegation audit lead",
+      "key": "|Agent dock|BUTTON:submit||Switch to Delegation audit lead|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-978c4f85-3d0d-48c2-a7c6-ba4738712134",
+          "documents:commandReceipts:user-d9f953b5-501b-46e8-b811-d4acfe331eec-79135ddc-7f9a-43a7-98e7-4d1cc228192f",
+          "audit_log:audit-8c3c43e1-730f-44a9-9774-508b9ca3179c"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 615,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 616,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|Agent dock|BUTTON:submit||Switch to Delegation audit lead|0"
+    },
+    {
+      "screen": "delegation-pending",
+      "name": "Switch to Delegation audit peer",
+      "key": "|Agent dock|BUTTON:submit||Switch to Delegation audit peer|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-5a9f5122-1530-44ad-91dd-9fd5319f61d7",
+          "documents:commandReceipts:user-3050f7fb-a7a5-485d-ad8d-afd52d5d4b2c-143b8747-3d70-4319-a485-bf6882ef3e29",
+          "audit_log:audit-5062ccef-c6c8-49b5-a733-a8a2a312fa81"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 632,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 633,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:delegation-pending:|Agent dock|BUTTON:submit||Switch to Delegation audit peer|0"
+    },
+    {
+      "screen": "delegation-ready",
+      "name": "Add agent",
+      "key": "|Agent dock|BUTTON:button|icon-button|Add agent|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:delegation-ready:|Agent dock|BUTTON:button|icon-button|Add agent|0"
+    }
+  ]
+}

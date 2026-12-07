@@ -140,6 +140,18 @@ export function registerMcp(core: Core, secrets?: Secrets) {
     core.store.remove('mcpGrants', serverId + '-' + agentId);
     return { ok: true };
   });
+  core.handlers.set('mcp.target', ({ serverId, agentId, accountId }) => {
+    core.require('mcpServers', serverId);
+    core.require('agents', agentId);
+    if (accountId && core.require<any>('mcpAccounts', accountId).serverId !== serverId)
+      throw new PublicError('Account belongs to another server');
+    return core.store.put('mcpTargets', {
+      id: serverId + '-' + agentId,
+      serverId,
+      agentId,
+      accountId,
+    });
+  });
   core.handlers.set('mcp.grant', ({ serverId, agentId, tools }) => {
     core.require('mcpServers', serverId);
     core.require('agents', agentId);
@@ -147,6 +159,7 @@ export function registerMcp(core: Core, secrets?: Secrets) {
   });
   core.handlers.set('mcp.servers', () => ({
     grants: core.store.all('mcpGrants'),
+    targets: core.store.all('mcpTargets'),
     accounts: core.store.all('mcpAccounts'),
     servers: core.store.all('mcpServers'),
     approvals: core.store.all('mcpApprovals'),
@@ -186,18 +199,37 @@ export function registerMcp(core: Core, secrets?: Secrets) {
       const grant = core.store.get<any>('mcpGrants', id + '-' + agentId);
       if (!grant) throw new PublicError('Agent has no access grant for this MCP server');
     }
+    const target = agentId ? core.store.get<any>('mcpTargets', id + '-' + agentId) : undefined;
+    if (target?.accountId && accountId && target.accountId !== accountId)
+      throw new PublicError('Member account target mismatch');
+    const targetAccountId = target?.accountId || null;
+    accountId = targetAccountId || accountId;
     if (accountId) {
+      const renewal = await core.execute('mcp.renew', { id: accountId });
+      if (renewal.outcome === 'sign-in needed')
+        throw new PublicError('Account expired or revoked; sign in needed');
       const account = core.require<any>('mcpAccounts', accountId);
-      if (account.serverId !== id) throw new PublicError('Account belongs to another server');
-      if (account.expiresAt && account.expiresAt <= Date.now())
-        throw new PublicError('Account expired; sign in again');
+      if (
+        account.serverId !== id ||
+        account.signInNeeded ||
+        (account.expiresAt && account.expiresAt <= Date.now())
+      )
+        throw new PublicError('Account expired or unavailable');
     }
+    if (agentId && !core.store.get('mcpGrants', id + '-' + agentId))
+      throw new PublicError('Agent grant revoked');
+    if (
+      ((agentId ? core.store.get<any>('mcpTargets', id + '-' + agentId)?.accountId : undefined) ||
+        null) !== targetAccountId
+    )
+      throw new PublicError('Member account target changed');
     const config = core.require<ServerConfig>('mcpServers', id);
     if (!config.enabled) throw new PublicError('MCP server disabled');
     if (JSON.stringify(args).length > 64000) throw new PublicError('MCP arguments too large');
     const request = core.store.put('mcpApprovals', {
       agentId,
       accountId,
+      targetAccountId,
       id: uid('approval'),
       serverId: id,
       tool,
@@ -216,27 +248,48 @@ export function registerMcp(core: Core, secrets?: Secrets) {
       throw new PublicError('Agent grant revoked');
     if (always && !request.agentId)
       throw new PublicError('Always allow requires an explicit agent');
-    if (always && approved) {
-      const key = request.serverId + '-' + request.agentId;
-      const grant = core.require<any>('mcpGrants', key);
-      core.store.put('mcpGrants', {
-        ...grant,
-        tools: [...new Set([...grant.tools, request.tool])],
-      });
-    }
     core.store.put('mcpApprovals', { ...request, status: approved ? 'running' : 'refused' });
     if (!approved) return { ok: true, status: 'refused' };
     try {
+      const currentTarget = request.agentId
+        ? core.store.get<any>('mcpTargets', request.serverId + '-' + request.agentId)
+        : undefined;
+      const boundAccount = !request.agentId
+        ? null
+        : Object.hasOwn(request, 'targetAccountId')
+          ? request.targetAccountId
+          : request.accountId;
+      if ((currentTarget?.accountId || null) !== (boundAccount || null))
+        throw new PublicError('Member account target changed');
       if (request.accountId) {
+        const renewal = await core.execute('mcp.renew', { id: request.accountId });
+        if (renewal.outcome === 'sign-in needed')
+          throw new PublicError('Account expired or revoked; sign in needed');
         const account = core.require<any>('mcpAccounts', request.accountId);
         if (
           account.serverId !== request.serverId ||
+          account.signInNeeded ||
           (account.expiresAt && account.expiresAt <= Date.now())
         )
           throw new PublicError('Account expired or unavailable');
       }
+      if (request.agentId && !core.store.get('mcpGrants', request.serverId + '-' + request.agentId))
+        throw new PublicError('Agent grant revoked');
+      const renewedTarget = request.agentId
+        ? core.store.get<any>('mcpTargets', request.serverId + '-' + request.agentId)
+        : undefined;
+      if ((renewedTarget?.accountId || null) !== (boundAccount || null))
+        throw new PublicError('Member account target changed');
       const config = core.require<ServerConfig>('mcpServers', request.serverId);
       if (!config.enabled) throw new PublicError('MCP server disabled');
+      if (always && approved) {
+        const key = request.serverId + '-' + request.agentId;
+        const grant = core.require<any>('mcpGrants', key);
+        core.store.put('mcpGrants', {
+          ...grant,
+          tools: [...new Set([...grant.tools, request.tool])],
+        });
+      }
       const result = await mcpExchange(
         config,
         'tools/call',

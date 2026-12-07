@@ -1,17 +1,18 @@
+import { unfiledFolder } from '../../shared/library';
 import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
 import { FileLibrary } from './WebFeatures';
 import { McpSettings } from './Integrations';
-import { createSignal, createMemo, For, Show } from 'solid-js';
+import { createSignal, createMemo, createEffect, on, For, Show } from 'solid-js';
 import type { Memory, Skill, VaultItem } from '../../shared/types';
-import { snapshot, act, notify, command } from '../api';
+import { snapshot, act, notify, command, identity } from '../api';
 import Icon from './Icon';
 import Avatar from './Avatar';
 import { Badge, Empty, Field, Modal, IconButton, Toggle } from './UI';
-export function Memories() {
+export function Memories(props: { agentId?: string } = {}) {
   const [editor, setEditor] = createSignal<Memory | null | undefined>();
   const [query, setQuery] = createSignal('');
-  const [agent, setAgent] = createSignal('');
+  const [agent, setAgent] = createSignal(props.agentId || '');
   const [deleted, setDeleted] = createSignal<Memory>();
   const [clear, setClear] = createSignal(false);
   const memories = () =>
@@ -58,6 +59,7 @@ export function Memories() {
         </label>
         <select
           class="filter-select"
+          disabled={!!props.agentId}
           aria-label={tr('m577da8c2f1d1')}
           value={agent()}
           onChange={(e) => setAgent(e.currentTarget.value)}
@@ -156,7 +158,11 @@ export function Memories() {
         </div>
       </Show>
       <Show when={editor() !== undefined}>
-        <MemoryForm memory={editor() || undefined} onClose={() => setEditor(undefined)} />
+        <MemoryForm
+          agentId={props.agentId}
+          memory={editor() || undefined}
+          onClose={() => setEditor(undefined)}
+        />
       </Show>
       <Show when={clear()}>
         <Modal
@@ -183,10 +189,12 @@ export function Memories() {
     </div>
   );
 }
-function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
+function MemoryForm(props: { agentId?: string; memory?: Memory; onClose: () => void }) {
   const m = props.memory;
   const [text, setText] = createSignal(m?.text || '');
-  const [agent, setAgent] = createSignal(m?.agentId || snapshot()?.agents[0]?.id || '');
+  const [agent, setAgent] = createSignal(
+    m?.agentId || props.agentId || snapshot()?.agents[0]?.id || '',
+  );
   const [always, setAlways] = createSignal(m?.always ?? true);
   const [relevant, setRelevant] = createSignal(m?.relevant !== false);
   return (
@@ -229,7 +237,11 @@ function MemoryForm(props: { memory?: Memory; onClose: () => void }) {
           {tr('m4a48b075595c')}
         </label>
         <Field label={tr('mc3a2b3815b3b')}>
-          <select disabled={!!m} value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
+          <select
+            disabled={!!m || !!props.agentId}
+            value={agent()}
+            onChange={(e) => setAgent(e.currentTarget.value)}
+          >
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
           </select>
         </Field>
@@ -260,6 +272,45 @@ export function Library() {
   const [libraryAgent, setLibraryAgent] = createSignal('');
   const [recent, setRecent] = createSignal(false);
   const [folderFilter, setFolderFilter] = createSignal('');
+  const preferenceKey = () => 'agentdesk:library:' + (identity()?.id || 'anonymous');
+  const clearScope = () => {
+    setLibraryAgent('');
+    setRecent(false);
+    setFolderFilter('');
+  };
+  createEffect(
+    on(preferenceKey, (key) => {
+      let saved: Record<string, unknown> = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
+      } catch {
+        /* safe defaults */
+      }
+      setTab(
+        ['Files', 'Skills', 'MCP servers'].includes(String(saved.tab))
+          ? String(saved.tab)
+          : 'Files',
+      );
+      setQuery(typeof saved.query === 'string' ? saved.query : '');
+      setLibraryAgent(typeof saved.agent === 'string' ? saved.agent : '');
+      setRecent(saved.recent === true);
+      setFolderFilter(typeof saved.folder === 'string' ? saved.folder : '');
+    }),
+  );
+  createEffect(() => {
+    const saved = {
+      tab: tab(),
+      query: query(),
+      agent: libraryAgent(),
+      recent: recent(),
+      folder: folderFilter(),
+    };
+    try {
+      localStorage.setItem(preferenceKey(), JSON.stringify(saved));
+    } catch {
+      /* local preferences may be unavailable */
+    }
+  });
   const skills = () =>
     snapshot()?.skills.filter((s) =>
       `${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()),
@@ -276,7 +327,16 @@ export function Library() {
             onInput={(e) => setQuery(e.currentTarget.value)}
           />
         </label>
-        <button classList={{ active: tab() === 'Files' }} onClick={() => setTab('Files')}>
+        <button
+          aria-pressed={tab() === 'Files' && !libraryAgent() && !recent() && !folderFilter()}
+          classList={{
+            active: tab() === 'Files' && !libraryAgent() && !recent() && !folderFilter(),
+          }}
+          onClick={() => {
+            setTab('Files');
+            clearScope();
+          }}
+        >
           <Icon name="folder" size="var(--size-14px)" />
           {tr('m866956901fd1')}
         </button>
@@ -284,7 +344,9 @@ export function Library() {
           aria-pressed={recent()}
           onClick={() => {
             setTab('Files');
-            setRecent(!recent());
+            const next = !recent();
+            clearScope();
+            setRecent(next);
           }}
         >
           <Icon name="clock" size="var(--size-14px)" />
@@ -294,7 +356,9 @@ export function Library() {
           aria-pressed={!!folderFilter()}
           onClick={() => {
             setTab('Files');
-            setFolderFilter(folderFilter() ? '' : '__unfiled__');
+            const next = folderFilter() === unfiledFolder ? '' : unfiledFolder;
+            clearScope();
+            setFolderFilter(next);
           }}
         >
           <Icon name="folder" size="var(--size-14px)" />
@@ -317,6 +381,7 @@ export function Library() {
               aria-pressed={libraryAgent() === a.id}
               onClick={() => {
                 setTab('Files');
+                clearScope();
                 setLibraryAgent(a.id);
               }}
             >
@@ -337,7 +402,7 @@ export function Library() {
         <div class="page-heading">
           <div>
             <div class="eyebrow">{tr('m98d5ae5f8276')}</div>
-            <h1>{tab() === 'Files' ? tr('m866956901fd1') : tab()}</h1>
+            <h1>{tab() === 'Files' ? tr('m866956901fd1') : displayLabel(tab())}</h1>
           </div>
           <Show when={tab() === 'Skills'}>
             <div>
@@ -391,6 +456,7 @@ export function Library() {
           <label class="page-search">
             <Icon name="search" size="var(--size-14px)" />
             <input
+              aria-label={tr('r16LibrarySearch')}
               placeholder={tr('m9d62624ed457')}
               value={query()}
               onInput={(e) => setQuery(e.currentTarget.value)}
@@ -462,10 +528,25 @@ export function Library() {
           </Show>
         </Show>
         <Show when={tab() === 'Files'}>
+          <button
+            disabled={!query() && !libraryAgent() && !recent() && !folderFilter()}
+            onClick={() => {
+              clearScope();
+              setQuery('');
+            }}
+          >
+            {tr('r16LibraryClear')}
+          </button>
           <FileLibrary
             agentId={libraryAgent() || undefined}
             recent={recent()}
             folder={folderFilter()}
+            query={query()}
+            onScopeChange={(scope) => {
+              setLibraryAgent(scope.agentId);
+              setRecent(scope.recent);
+              setFolderFilter(scope.folder);
+            }}
           />
         </Show>
         <Show when={tab() === 'MCP servers'}>
@@ -478,12 +559,14 @@ export function Library() {
     </div>
   );
 }
-function SkillForm(props: { skill?: Skill; onClose: () => void }) {
+function SkillForm(props: { agentId?: string; skill?: Skill; onClose: () => void }) {
   const s = props.skill;
   const [name, setName] = createSignal(s?.name || '');
   const [description, setDescription] = createSignal(s?.description || '');
   const [content, setContent] = createSignal(s?.content || '');
-  const [ids, setIds] = createSignal<string[]>(s?.agentIds || []);
+  const [ids, setIds] = createSignal<string[]>(
+    s?.agentIds || (props.agentId ? [props.agentId] : []),
+  );
   return (
     <Modal
       title={s ? tr('m20da5974bcee') : tr('m35bf8fff2fe9')}
@@ -813,6 +896,7 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
       (s) =>
         (!props.agentId || s.agentIds.includes(props.agentId)) &&
         (tab() !== 'Enabled' || s.enabled) &&
+        (tab() !== 'Local' || s.origin !== 'catalog') &&
         `${s.name} ${s.description}`.toLowerCase().includes(query().toLowerCase()),
     ) || [];
   return (
@@ -850,6 +934,9 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
               <button onClick={() => setEditor(s)}>
                 <strong>{s.name}</strong>
                 <small>{s.description}</small>
+                <Show when={s.origin !== 'catalog'}>
+                  <small>{`v${s.revision}`}</small>
+                </Show>
               </button>
               <Toggle
                 label={tr('mc92843ec192c', { v0: s.name })}
@@ -864,7 +951,11 @@ export function SkillsDialog(props: { agentId?: string; onClose: () => void }) {
         </Show>
       </div>
       <Show when={editor() !== undefined}>
-        <SkillForm skill={editor() || undefined} onClose={() => setEditor(undefined)} />
+        <SkillForm
+          agentId={props.agentId}
+          skill={editor() || undefined}
+          onClose={() => setEditor(undefined)}
+        />
       </Show>
     </Modal>
   );

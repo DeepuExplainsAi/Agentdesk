@@ -1,9 +1,46 @@
+import { sideQuestionSchema } from '../shared/side-question';
+import { browserProcedure } from '../shared/browser-teaching';
+import { questionSchema } from '../shared/question-contracts';
 import { z } from 'zod';
 import { depthSchemas } from '../shared/depth-contracts';
 const id = z.string().regex(/^[a-zA-Z0-9-]{1,200}$/),
   time = z.number().int().min(0),
   text = z.string().max(64000);
 export const depthBackupSchemas = {
+  fileFolders: z.object({
+    id,
+    folder: z.string().max(120),
+    updatedAt: time.optional(),
+  }),
+  sideQuestions: sideQuestionSchema.transform((row) =>
+    row.status === 'running'
+      ? { ...row, status: 'error' as const, result: 'Interrupted. Ask again to retry.' }
+      : row,
+  ),
+  browserLessons: z.preprocess(
+    (value) => (value && typeof value === 'object' ? { version: 1, ...value } : value),
+    browserProcedure.safeExtend({ id, agentId: id, tabId: id, name: z.string().min(1).max(100) }),
+  ),
+  questions: questionSchema
+    .extend({
+      id,
+      conversationId: id,
+      status: z.enum(['pending', 'answered', 'skipped']),
+      createdAt: time,
+      resolvedAt: time.optional(),
+      answer: z.string().max(12000).optional(),
+      answerDeliveryId: id.optional(),
+    })
+    .strict()
+    .refine(
+      (question) =>
+        question.status === 'pending'
+          ? !question.answerDeliveryId && question.resolvedAt === undefined
+          : !!question.answerDeliveryId &&
+            question.resolvedAt !== undefined &&
+            question.answer !== undefined,
+      'Invalid question resolution',
+    ),
   customers: depthSchemas['customer.save'].extend({ id, updatedAt: time.optional() }),
   communicationPolicies: z.object({ id, allowed: z.array(id).max(200) }),
   channelTasks: z.object({

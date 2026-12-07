@@ -1,0 +1,19 @@
+1440x900 populated-usage: 0
+1440x900 populated-team: 0
+1440x900 depth-chat: 0
+1440x900 browser-populated: 0
+1440x900 mcp-agent-approval: 0
+1440x900 command-provider-manager: 0
+1024x768 populated-usage: 0
+1024x768 populated-team: 0
+1024x768 depth-chat: 0
+1024x768 browser-populated: 0
+1024x768 command-provider-manager: 0
+1024x768 mcp-agent-approval: 0
+390x844 populated-usage: 0
+390x844 populated-team: 0
+390x844 depth-chat: 0
+390x844 browser-populated: 0
+390x844 command-provider-manager: 0
+390x844 mcp-agent-approval: 0
+18 states/viewports; 0 findings. See artifacts/review-hardening/continuation/layout/results.json

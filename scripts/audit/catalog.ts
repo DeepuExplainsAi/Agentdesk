@@ -61,6 +61,7 @@ export const railPages = [
   'Usage',
   'Schedule',
   'Library',
+  'Dashboard',
   'Providers',
   'Marketplace',
   'Memories',
@@ -88,9 +89,12 @@ export async function nav(page: Page, name: string) {
   }
 }
 export async function chat(c: AuditContext) {
-  await c.page.locator('.conversation,.creating-agent').first().waitFor();
-  if (!(await c.page.locator('.agent-hit').first().isVisible()))
-    await button(c.page, 'Toggle sidebar');
+  // A phone sidebar can legitimately cover/hide the conversation until an agent is selected.
+  await c.page.locator('.conversation,.creating-agent').first().waitFor({ state: 'attached' });
+  // A mounted sidebar may still be receiving its agent rows from the first
+  // snapshot. Toggle only a genuinely hidden sidebar, not an unloaded row:
+  // on desktop that same button would otherwise collapse it to compact mode.
+  if (!(await c.page.locator('aside.sidebar').isVisible())) await button(c.page, 'Toggle sidebar');
   await c.page.locator('.agent-hit').first().click();
 }
 async function sidebar(p: Page) {
@@ -100,6 +104,14 @@ async function sidebar(p: Page) {
 async function edit(c: AuditContext) {
   await chat(c);
   await c.page.locator('.agent-title').click();
+}
+async function agentCollection(c: AuditContext, name: string) {
+  await c.page
+    .locator('.editing-agent details.agent-collection')
+    .filter({ has: c.page.locator('summary').filter({ hasText: new RegExp('^' + name + '\\s') }) })
+    .locator('summary')
+    .click();
+  await c.page.locator('.editing-agent').getByRole('button', { name, exact: true }).click();
 }
 async function panel(c: AuditContext, name: string) {
   await chat(c);
@@ -179,6 +191,55 @@ add(
   true,
 );
 add('agent-settings', edit, 'populated', true);
+add('agent-model-picker', async (c) => {
+  await edit(c);
+  await button(c.page, 'Browse models');
+});
+for (const mode of ['empty', 'ordered', 'load-error'] as const)
+  add('agent-backups-' + mode, async (c) => {
+    const agentId = c.state.agents[0].id;
+    const provider = await c.api('provider.save', {
+      name: 'Backup audit provider',
+      baseUrl: 'https://fixture.invalid/v1',
+      models: ['backup-one', 'backup-two', 'backup-three'],
+    });
+    if (mode === 'ordered')
+      await c.api('provider.backups', {
+        agentId,
+        models: [
+          { provider: provider.id, model: 'backup-one' },
+          { provider: provider.id, model: 'backup-two' },
+        ],
+      });
+    if (mode === 'load-error') {
+      let failed = false;
+      await c.page.route('**/api/command', async (route) => {
+        if (!failed && route.request().postDataJSON()?.command === 'provider.agentBackups') {
+          failed = true;
+          await route.fulfill({
+            status: 503,
+            contentType: 'application/json',
+            body: JSON.stringify({ error: 'Local load failure fixture' }),
+          });
+        } else await route.continue();
+      });
+    }
+    await edit(c);
+    await c.page
+      .locator('.editing-agent')
+      .getByRole('button', { name: /^Backup models/ })
+      .click();
+    await c.page.locator('.side-panel h2').filter({ hasText: 'Backup models' }).waitFor();
+    if (mode === 'ordered') await c.page.locator('.backup-model-list li').first().waitFor();
+    if (mode === 'load-error') await c.page.locator('.side-panel [role=alert]').waitFor();
+  });
+for (const tab of ['Local', 'Enabled'])
+  add('agent-skills-' + tab.toLowerCase(), async (c) => {
+    await edit(c);
+    await agentCollection(c, 'Skills');
+    await button(c.page, tab);
+  });
+add('depth-chat', chat, 'populated', true);
 add('agent-avatars', async (c) => {
   await edit(c);
   await button(c.page, 'Change avatar');
@@ -198,9 +259,13 @@ for (const name of [
 ])
   add('agent-' + slug(name), async (c) => {
     await edit(c);
-    const control = c.page.locator('.editing-agent').getByRole('button', { name, exact: true });
-    await control.scrollIntoViewIfNeeded();
-    await control.click();
+    if (['Instructions', 'Memories', 'Skills', 'Files', 'Tables', 'Routines'].includes(name)) {
+      await agentCollection(c, name);
+    } else {
+      const control = c.page.locator('.editing-agent').getByRole('button', { name, exact: true });
+      await control.scrollIntoViewIfNeeded();
+      await control.click();
+    }
   });
 for (const name of ['Browser', 'Files', 'Threads', 'Terminal', 'Agent settings'])
   add(
@@ -209,6 +274,21 @@ for (const name of ['Browser', 'Files', 'Threads', 'Terminal', 'Agent settings']
     'populated',
     name === 'Browser' || name === 'Terminal',
   );
+add('panel-launcher', async (c) => {
+  await chat(c);
+  await button(c.page, 'Open side panel');
+});
+for (const name of ['Big picture', 'Ask about this chat'])
+  add('panel-' + slug(name), (c) => panel(c, name));
+add('panel-side-answer', async (c) => {
+  await panel(c, 'Ask about this chat');
+  const agentId = c.state.agents[0].id;
+  await c.api('agent.question', { agentId, text: 'What is the next step?' });
+  // Reopen to load the durable answer through the real scoped list command.
+  await button(c.page, 'Panel menu');
+  await button(c.page, 'Open Ask about this chat');
+  await c.page.locator('.side-answer').first().waitFor();
+});
 add('browser-populated', async (c) => {
   await panel(c, 'Browser');
   await button(c.page, 'Open playground');
@@ -316,20 +396,25 @@ add('provider-demo', async (c) => {
   await nav(c.page, 'Providers');
   await c.page.locator('.provider-list-row').filter({ hasText: 'Offline demo' }).click();
 });
-for (const tab of ['Apps', 'Agents', 'Skills'])
-  add('marketplace-' + slug(tab), async (c) => {
-    await nav(c.page, 'Marketplace');
-    await c.page
-      .locator('.marketplace-tabs')
-      .getByRole('button', { name: new RegExp('^' + tab) })
-      .click();
+async function marketplaceTab(c: AuditContext, tab: string) {
+  // Audit replay establishes a named initial state, not a previous saved search.
+  await c.page.evaluate(() => {
+    for (const key of Object.keys(localStorage))
+      if (key.startsWith('agentdesk:marketplace:')) localStorage.removeItem(key);
   });
-add('marketplace-agent-detail', async (c) => {
   await nav(c.page, 'Marketplace');
   await c.page
     .locator('.marketplace-tabs')
-    .getByRole('button', { name: /^Agents/ })
+    .getByRole('button', { name: new RegExp('^' + tab) })
     .click();
+}
+
+for (const tab of ['Apps', 'Agents', 'Skills'])
+  add('marketplace-' + slug(tab), async (c) => {
+    await marketplaceTab(c, tab);
+  });
+add('marketplace-agent-detail', async (c) => {
+  await marketplaceTab(c, 'Agents');
   await c.page.locator('.featured-agents>button').first().click();
 });
 for (const tab of ['Roles & access', 'Remote & mobile'])
@@ -353,6 +438,110 @@ add('workflow-create', async (c) => {
 add('workflow-versions', async (c) => {
   await nav(c.page, 'Workflows');
   await button(c.page, 'Version history');
+});
+// Workflow extension surfaces get both control enumeration and all three layout widths.
+async function workflowSurface(c: AuditContext, kind: 'output' | 'note') {
+  const workflow = c.state.workflows[0];
+  await c.api('workflow.save', {
+    id: workflow.id,
+    name: workflow.name,
+    revision: workflow.revision,
+    graph: {
+      nodes: [
+        {
+          id: 'audit-step',
+          kind,
+          name: kind === 'note' ? 'Canvas note' : 'Canvas output',
+          x: 0,
+          y: 0,
+          text: kind === 'note' ? 'Saved note' : 'Saved output',
+          ...(kind === 'output' ? { outputMode: 'result', outputTitle: 'Receipt' } : {}),
+        },
+      ],
+      edges: [],
+    },
+  });
+  // The editor intentionally retains its draft across same-ID snapshot updates.
+  // Mount against the completed fixture save, rather than racing an older SSE snapshot.
+  await c.page.reload();
+  await nav(c.page, 'Workflows');
+  await c.page
+    .getByRole('searchbox', { name: 'Search canvas nodes', exact: true })
+    .fill(kind === 'note' ? 'Canvas note' : 'Canvas output');
+  await c.page.locator('.workflow-node-search-results button').first().click();
+  await c.page.getByRole('searchbox', { name: 'Search canvas nodes', exact: true }).fill('');
+}
+add('workflow-node-tools', async (c) => {
+  await workflowSurface(c, 'note');
+});
+add('workflow-isolated-output', async (c) => {
+  await workflowSurface(c, 'output');
+  await c.page
+    .locator('[data-node-id="audit-step"]')
+    .getByRole('button', { name: 'Run step', exact: true })
+    .click();
+  await c.page.locator('.node-result summary').waitFor();
+});
+add('workflow-conditional-join', async (c) => {
+  const workflow = c.state.workflows[0];
+  await c.api('workflow.save', {
+    id: workflow.id,
+    name: workflow.name,
+    revision: workflow.revision,
+    graph: {
+      nodes: [
+        { id: 'seed', kind: 'prompt', name: 'Seed', x: 0, y: 0, text: 'Branch context' },
+        {
+          id: 'choice',
+          kind: 'condition',
+          name: 'Choice',
+          x: 300,
+          y: 0,
+          text: '',
+          check: 'not-empty',
+        },
+        {
+          id: 'join',
+          kind: 'output',
+          name: 'Branch join',
+          x: 600,
+          y: 0,
+          text: '',
+          outputMode: 'result',
+        },
+      ],
+      edges: [
+        { id: 'a', from: 'seed', to: 'choice', type: 'text' },
+        { id: 'yes', from: 'choice', to: 'join', type: 'text', branch: 'yes' },
+        { id: 'no', from: 'choice', to: 'join', type: 'text', branch: 'no' },
+      ],
+    },
+  });
+  await c.api('workflow.run', { id: workflow.id, requestId: 'conditional-audit' });
+  await c.page.reload();
+  await nav(c.page, 'Workflows');
+  await c.page
+    .getByRole('searchbox', { name: 'Search canvas nodes', exact: true })
+    .fill('Branch join');
+  await c.page.locator('.workflow-node-search-results button').first().click();
+  await c.page.locator('[data-node-id="join"] .node-result summary').waitFor();
+});
+add('workflow-output-notification', async (c) => {
+  await workflowSurface(c, 'output');
+  await c.page
+    .getByRole('combobox', { name: 'Output destination', exact: true })
+    .selectOption('notification');
+});
+add('workflow-node-search', async (c) => {
+  await workflowSurface(c, 'note');
+  await c.page.getByRole('searchbox', { name: 'Search canvas nodes', exact: true }).fill('Canvas');
+});
+add('workflow-paused', async (c) => {
+  await workflowSurface(c, 'output');
+  await button(c.page, 'Active · automatic triggers on');
+  await c.page
+    .getByRole('button', { name: 'Paused · automatic triggers off', exact: true })
+    .waitFor();
 });
 add('workflow-add-node', async (c) => {
   await nav(c.page, 'Workflows');
@@ -710,6 +899,13 @@ add('mcp-signin-flow', async (c) => {
 add(
   'library-real-files',
   async (c) => {
+    // Replay starts with the state's captured storage, which may contain its empty search.
+    // Scope/view persistence is exercised by the dedicated journey, not fixture setup.
+    await c.page.evaluate(() => {
+      for (const key of Object.keys(localStorage))
+        if (key.startsWith('agentdesk:library:') || key.startsWith('agentdesk:library-view:'))
+          localStorage.removeItem(key);
+    });
     await c.api('message.send', {
       agentId: c.state.agents[0].id,
       conversationId: c.state.agents[0].id,
@@ -740,10 +936,7 @@ add(
   'table-editor',
   async (c) => {
     await edit(c);
-    await c.page
-      .locator('.editing-agent')
-      .getByRole('button', { name: 'Tables', exact: true })
-      .click();
+    await agentCollection(c, 'Tables');
     await button(c.page, 'New table');
   },
   'populated',
@@ -759,10 +952,7 @@ add(
     });
     await c.api('table.rows', { id: t.id, rows: [['Fixture', 'Actual stored row']] });
     await edit(c);
-    await c.page
-      .locator('.editing-agent')
-      .getByRole('button', { name: 'Tables', exact: true })
-      .click();
+    await agentCollection(c, 'Tables');
   },
   'populated',
   true,
@@ -864,10 +1054,7 @@ add(
   'inline-routine-editor',
   async (c) => {
     await edit(c);
-    await c.page
-      .locator('.editing-agent')
-      .getByRole('button', { name: 'Routines', exact: true })
-      .click();
+    await agentCollection(c, 'Routines');
     await button(c.page, 'Create routine in side panel');
   },
   'populated',
@@ -1122,7 +1309,12 @@ add(
         'data: ' +
           JSON.stringify({
             choices: [{ delta: { content: 'Local usage fixture result' } }],
-            usage: { prompt_tokens: 10, completion_tokens: 5, cost: calls === 1 ? 1 : 3 },
+            usage: {
+              prompt_tokens: 10,
+              completion_tokens: 5,
+              cost: calls === 1 ? 1 : 3,
+              prompt_tokens_details: { cached_tokens: 4, cache_creation_tokens: 1 },
+            },
           }) +
           '\n\ndata: [DONE]\n\n',
       );
@@ -1171,3 +1363,399 @@ add(
   'populated',
   true,
 );
+
+// Additional depth disclosure/thread controls belong in the all-control inventory too.
+add(
+  'team-direct-thread',
+  async (c) => {
+    const member = (await c.api('team.state')).members.find(
+      (m: any) => m.name === 'audit-member@example.test',
+    );
+    if (!member) throw new Error('Authenticated direct-thread peer missing');
+    await c.api('team.send', {
+      peerId: member.id,
+      text: 'Local walkthrough thread',
+      clientId: 'walkthrough-thread',
+    });
+    await nav(c.page, 'Team');
+    await c.page.locator('.team-depth select').nth(1).selectOption(member.id);
+    await c.page
+      .locator('.direct-thread')
+      .getByText('Local walkthrough thread', { exact: true })
+      .waitFor();
+  },
+  'populated',
+  true,
+);
+
+for (const expanded of [false, true])
+  add(
+    'depth-disclosures-' + (expanded ? 'open' : 'closed'),
+    async (c) => {
+      if (!c.dataDir) throw new Error('Disposable fixture directory required');
+      const { Core } = await import('../../server/core');
+      const { Store } = await import('../../server/db');
+      const core = new Core(new Store(c.dataDir));
+      try {
+        const agent = c.state.agents[0],
+          now = Date.now();
+        for (const quiet of [false, true]) {
+          const id = 'walkthrough-' + (quiet ? 'quiet' : 'trace');
+          core.delivery({
+            id,
+            agentId: agent.id,
+            conversationId: agent.id,
+            clientMessageId: id,
+            text: 'Local display fixture',
+            status: 'complete',
+            queueOrder: 0,
+            createdAt: now,
+            lane: 'main',
+            quiet,
+            suppressNotification: quiet,
+            workSteps: quiet
+              ? []
+              : [
+                  {
+                    id: id + '-step',
+                    sequence: 1,
+                    tool: 'local.lookup',
+                    inputShape: { query: 'string' },
+                    outcome: 'done',
+                    startedAt: now,
+                    durationMs: 12,
+                  },
+                ],
+          });
+          core.message({
+            id: id + '-answer',
+            deliveryId: id,
+            agentId: agent.id,
+            conversationId: agent.id,
+            role: 'assistant',
+            text: quiet ? 'Quiet display fixture' : 'Trace display fixture',
+            status: 'complete',
+            pinned: false,
+            createdAt: now,
+          });
+        }
+      } finally {
+        core.store.close();
+      }
+      await c.page.reload();
+      await chat(c);
+      const trace = c.page
+        .locator('.delivery-trace')
+        .filter({ has: c.page.locator('.work-steps li') });
+      if (expanded) await trace.locator('summary').click();
+      await c.page.locator('details.quiet-run summary').waitFor();
+    },
+    'populated',
+    true,
+  );
+
+for (const variant of ['pending', 'selected', 'answered'] as const)
+  add(
+    'questions-' + variant,
+    async (c) => {
+      const answered = variant === 'answered';
+      const rows = await c.api('workspace.snapshot');
+      const agent =
+        rows.agents.find((row: { name: string }) => row.name === 'Question audit teammate') ||
+        (await c.api('agent.create', { name: 'Question audit teammate' }));
+      const state = await c.api('workspace.snapshot');
+      const question = state.questions.find((row: { agentId: string }) => row.agentId === agent.id);
+      if (answered && question.status === 'pending')
+        await c.api('question.answer', { id: question.id, option: 0 });
+      // Seeded API mutations can occur before the page's first event subscription.
+      await c.page.reload();
+      await chat(c);
+      await sidebar(c.page);
+      await c.page
+        .getByRole('button', { name: 'Open Question audit teammate', exact: true })
+        .click();
+      if (answered) await c.page.getByRole('button', { name: /^Questions \(0\)$/ }).click();
+      await c.page.locator('.question-card').waitFor();
+      if (variant === 'selected')
+        await c.page.locator('.question-card input[type=radio]').first().check();
+    },
+    'populated',
+    true,
+  );
+
+for (const ready of [false, true])
+  add(
+    'delegation-' + (ready ? 'ready' : 'pending'),
+    async (c) => {
+      const name = 'Delegation audit lead';
+      const state = await c.api('workspace.snapshot');
+      const lead =
+        state.agents.find((row: { name: string }) => row.name === name) ||
+        (await c.api('agent.create', { name }));
+      const peer =
+        state.agents.find((row: { name: string }) => row.name === 'Delegation audit peer') ||
+        (await c.api('agent.create', { name: 'Delegation audit peer' }));
+      if (!c.dataDir) throw new Error('Disposable fixture directory required');
+      const { Core } = await import('../../server/core');
+      const { Store } = await import('../../server/db');
+      const core = new Core(new Store(c.dataDir));
+      try {
+        const source = core.enqueue({
+          agentId: lead.id,
+          text: 'Local display fixture task',
+          clientMessageId: 'audit-delegation-root',
+        });
+        core.delivery({ ...source, status: 'complete', repliesPaused: true });
+        const child = core.enqueue({
+          agentId: peer.id,
+          text: 'Local display fixture peer task',
+          clientMessageId: 'audit-delegation-peer',
+          sender: lead.id,
+          parentDeliveryId: source.id,
+          delegationPath: [lead.id, peer.id],
+        });
+        core.delivery({ ...child, status: ready ? 'complete' : 'held' });
+        if (ready)
+          core.message({
+            id: 'audit-delegation-response',
+            agentId: peer.id,
+            conversationId: peer.id,
+            deliveryId: child.id,
+            role: 'assistant',
+            text: 'Local display fixture reply',
+            status: 'complete',
+            createdAt: Date.now(),
+            pinned: false,
+          });
+      } finally {
+        core.store.close();
+      }
+      await c.page.reload();
+      await chat(c);
+      await sidebar(c.page);
+      await c.page.getByRole('button', { name: 'Open ' + name, exact: true }).click();
+      await c.page.locator('.delegation-card').waitFor();
+    },
+    'populated',
+    true,
+  );
+
+add(
+  'browser-parameterized-skill',
+  async (c) => {
+    const tab = await c.api('browser.open', { agentId: c.state.agents[0].id });
+    await c.api('browser.lesson', {
+      agentId: c.state.agents[0].id,
+      tabId: tab.id,
+      name: 'Reviewed idea',
+      steps: [
+        { kind: 'type', selector: '#idea', text: 'ordinary example' },
+        { kind: 'press', key: 'Enter' },
+      ],
+      parameters: { idea: 0 },
+    });
+    await panel(c, 'Browser');
+    await button(c.page, 'Teach a task');
+  },
+  'populated',
+  true,
+);
+add(
+  'browser-recording-status',
+  async (c) => {
+    const tab = await c.api('browser.open', { agentId: c.state.agents[0].id });
+    await c.api('browser.takeover', { id: tab.id, takeover: true });
+    await c.api('browser.teach', { id: tab.id, recording: true });
+    await panel(c, 'Browser');
+    await c.page.getByAltText('Live Chromium page screenshot. Click to interact.').waitFor();
+    await c.page.locator('.browser-owner-input button:not(:disabled)').first().waitFor();
+  },
+  'populated',
+  true,
+);
+add(
+  'browser-activity-thumbnail',
+  async (c) => {
+    await c.api('browser.open', { agentId: c.state.agents[0].id });
+    await c.api('browser.open', { agentId: c.state.agents[0].id });
+    await chat(c);
+    await button(c.page, 'Open side panel');
+    await button(c.page, 'Refresh page thumbnail');
+    await c.page.getByAltText('Current browser page thumbnail').waitFor();
+  },
+  'populated',
+  true,
+);
+
+add(
+  'browser-stop-recording',
+  async (c) => {
+    await states.find((state) => state.id === 'browser-recording-status')!.open(c);
+    await button(c.page, 'Teach a task');
+  },
+  'populated',
+  true,
+);
+
+for (const variant of ['tokens', 'invalid-range', 'empty-range', 'refresh-error', 'about'] as const)
+  add(
+    'usage-' + variant,
+    async (c) => {
+      await states.find((state) => state.id === 'usage-reported-shares')!.open(c);
+      if (variant === 'tokens')
+        await c.page.getByRole('combobox', { name: 'Metric', exact: true }).selectOption('tokens');
+      if (variant === 'invalid-range' || variant === 'empty-range') {
+        const tomorrow = new Date(Date.parse(new Date().toISOString().slice(0, 10)) + 86400000)
+          .toISOString()
+          .slice(0, 10);
+        await c.page.getByLabel('Usage from', { exact: true }).fill(tomorrow);
+        if (variant === 'empty-range')
+          await c.page.getByLabel('Usage to', { exact: true }).fill(tomorrow);
+      }
+      if (variant === 'refresh-error') {
+        await c.page.route('**/api/command', async (route) => {
+          if (route.request().postDataJSON()?.command === 'workspace.snapshot') {
+            await route.fulfill({
+              status: 503,
+              contentType: 'application/json',
+              body: JSON.stringify({ error: 'Local refresh unavailable' }),
+            });
+            await c.page.unroute('**/api/command');
+          } else await route.continue();
+        });
+        await button(c.page, 'Refresh');
+        await c.page.getByRole('alert').waitFor();
+      }
+      if (variant === 'about')
+        await c.page.getByText('About these estimates', { exact: true }).click();
+    },
+    'populated',
+    true,
+  );
+
+for (const variant of [
+  'grid',
+  'search-empty',
+  'folder-draft',
+  'folder-error',
+  'refresh-error',
+] as const)
+  add(
+    'library-' + variant,
+    async (c) => {
+      await states.find((state) => state.id === 'library-real-files')!.open(c);
+      await c.page.locator('.library-file').first().waitFor();
+      if (variant === 'grid') await button(c.page, 'Grid view');
+      if (variant === 'search-empty')
+        await c.page
+          .getByRole('textbox', { name: 'Search files', exact: true })
+          .fill('No matching fixture');
+      if (variant === 'folder-draft' || variant === 'folder-error')
+        await c.page.locator('.library-file').first().getByRole('textbox').fill('Research');
+      if (variant === 'folder-error' || variant === 'refresh-error') {
+        const command = variant === 'folder-error' ? 'library.folder' : 'library.list';
+        await c.page.route('**/api/command', async (route) => {
+          if (route.request().postDataJSON()?.command === command) {
+            await route.fulfill({
+              status: 503,
+              contentType: 'application/json',
+              body: JSON.stringify({ error: 'Local file request interrupted' }),
+            });
+            await c.page.unroute('**/api/command');
+          } else await route.continue();
+        });
+        if (variant === 'folder-error')
+          await c.page
+            .getByRole('button', { name: 'Save folder for fixture.txt', exact: true })
+            .click();
+        else await button(c.page, 'Refresh files');
+        await c.page.locator('.file-library').getByRole('alert').waitFor();
+      }
+    },
+    'populated',
+    true,
+  );
+
+for (const variant of [
+  'category',
+  'search-empty',
+  'load-error',
+  'custom-error',
+  'skills-category',
+  'skill-error',
+  'install-error',
+] as const)
+  add(
+    'marketplace-' + variant,
+    async (c) => {
+      const interrupted = async (command: string) => {
+        await c.page.route('**/api/command', async (route) => {
+          if (route.request().postDataJSON()?.command === command) {
+            await route.fulfill({
+              status: 503,
+              contentType: 'application/json',
+              body: JSON.stringify({ error: 'Local catalog operation interrupted' }),
+            });
+            await c.page.unroute('**/api/command');
+          } else await route.continue();
+        });
+      };
+      if (variant === 'load-error') await interrupted('connection.list');
+      const tab =
+        variant === 'install-error' ? 'Agents' : variant.startsWith('skill') ? 'Skills' : 'Apps';
+      await marketplaceTab(c, tab);
+      if (variant === 'load-error') {
+        await c.page.getByRole('alert').waitFor();
+        return;
+      }
+      if (variant === 'category') await button(c.page, 'See all Local connections');
+      if (variant === 'search-empty')
+        await c.page
+          .getByRole('textbox', { name: 'Search marketplace', exact: true })
+          .fill('No matching fixture');
+      if (variant === 'skills-category')
+        await c.page
+          .getByRole('navigation', { name: 'Skill categories', exact: true })
+          .getByRole('button', { name: 'Writing', exact: true })
+          .click();
+      if (variant === 'custom-error') {
+        await button(c.page, 'Add custom');
+        await c.page
+          .getByRole('textbox', { name: 'Connection name', exact: true })
+          .fill('Audit command');
+        await c.page
+          .getByRole('combobox', { name: 'Connection kind', exact: true })
+          .selectOption('command');
+        await c.page
+          .getByRole('textbox', { name: 'Connection endpoint or absolute executable', exact: true })
+          .fill(process.execPath);
+        await c.page
+          .getByRole('textbox', { name: 'Connection arguments JSON', exact: true })
+          .fill('["--version"]');
+        await c.page
+          .getByRole('combobox', { name: 'Connection agent grant', exact: true })
+          .selectOption(c.state.agents[0].id);
+        await interrupted('connection.save');
+        await button(c.page, 'Save custom connection');
+      }
+      if (variant === 'skill-error') {
+        await c.page.locator('.skill-card').first().getByRole('button').click();
+        await interrupted('marketplace.skill');
+        await c.page
+          .getByRole('dialog')
+          .getByRole('button', { name: 'Add skill', exact: true })
+          .click();
+      }
+      if (variant === 'install-error') {
+        await interrupted('marketplace.install');
+        await c.page
+          .locator('.market-agent-list > div')
+          .first()
+          .getByRole('button', { name: 'Add agent', exact: true })
+          .click();
+      }
+      if (variant.endsWith('error')) await c.page.getByRole('alert').first().waitFor();
+    },
+    'populated',
+    true,
+  );

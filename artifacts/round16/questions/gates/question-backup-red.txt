@@ -1,0 +1,65 @@
+RUN  v5.1.2 /home/user/Agentdesk
+
+(node:60798) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/questions.test.ts (10 tests | 1 failed | 9 skipped) 148ms
+   ↓ persists one intro question per new agent without migrating existing agents into unsolicited questions
+   ↓ validates exclusive answers, preserves rejected state, and replays the same answer exactly once
+   ↓ preserves a pending question and no partial answer when queue persistence fails, then recovers
+   ↓ pauses an actual agent tool turn, survives restart, and resumes once with the user answer
+   ↓ keeps channel answers with the asking peer rather than rerouting them to the lead
+   ↓ scopes snapshots and answer authority, including restricted administrators and channel visibility
+   ↓ validates question binding and bounds pending work without silently changing replay identity
+   ↓ pauses and resumes the real HTTP tool loop without converting a question into a provider error
+   ↓ archives answered questions with their transcript when automatic context rotation creates a thread
+   × includes questions in verified workspace backups and permits an explicit answer after restore 146ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/questions.test.ts > includes questions in verified workspace backups and permits an explicit answer after restore
+AssertionError: expected undefined to deeply equal [ { …(7) } ]
+
+- Expected:
+[
+  {
+    "agentId": "agent-34de4669-6d06-4d80-b971-1b03606af6fb",
+    "conversationId": "agent-34de4669-6d06-4d80-b971-1b03606af6fb",
+    "createdAt": 1796587865137,
+    "id": "question-8b51d812bf85854f5f490bb28c55da9cf3a96f1d405324365951a10889f95643",
+    "options": [
+      {
+        "hint": "Turn a goal into practical next steps.",
+        "label": "Plan my next task",
+      },
+      {
+        "hint": "Compare information and identify useful sources.",
+        "label": "Research a topic",
+      },
+      {
+        "hint": "Bring a draft or an idea for feedback.",
+        "label": "Review my work",
+      },
+    ],
+    "status": "pending",
+    "text": "What would you like us to focus on first?",
+  },
+]
+
++ Received:
+undefined
+
+ ❯ tests/questions.test.ts:371:35
+    369|     const question = core.snapshot().questions![0];
+    370|     const bundle = workspaceBackup(core);
+    371|     expect(bundle.data.questions).toEqual([question]);
+       |                                   ^
+    372|     restoreWorkspace(restored, bundle);
+    373|     expect(restored.snapshot().questions).toEqual([question]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  20:11:04
+   Duration  1.01s (import 62%, transform 20%, tests 18%, worker 1%)

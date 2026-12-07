@@ -1,4 +1,8 @@
+export type ChatColor = 'inherit' | 'mint' | 'amber' | 'rose' | 'sky' | 'violet';
 export type Agent = {
+  chatColor?: ChatColor;
+  voiceEnabled?: boolean;
+  spokenReplies?: boolean;
   avatarStyle?: 'enamel' | 'outline' | 'soft';
   avatarEyes?: number | null;
   effort?: 'default' | 'low' | 'medium' | 'high';
@@ -31,7 +35,21 @@ export type Agent = {
   folder: string;
   order?: number;
 };
+export type AgentQuestion = {
+  id: string;
+  agentId: string;
+  conversationId: string;
+  deliveryId?: string;
+  text: string;
+  options: { label: string; hint: string }[];
+  status: 'pending' | 'answered' | 'skipped';
+  createdAt: number;
+  resolvedAt?: number;
+  answer?: string;
+  answerDeliveryId?: string;
+};
 export type Message = {
+  fromAgentId?: string;
   id: string;
   conversationId: string;
   agentId: string | null;
@@ -48,7 +66,46 @@ export type Message = {
   model?: string;
   attachments?: { name: string; size: number; content: string }[];
 };
+export type WorkStep = {
+  id: string;
+  sequence: number;
+  tool: string;
+  inputShape: unknown;
+  outcome: 'running' | 'done' | 'error' | 'unknown';
+  durationMs: number;
+  startedAt: number;
+};
+export type ReportedUsage = {
+  promptComplete?: boolean;
+  completionComplete?: boolean;
+  promptTokens?: number;
+  completionTokens?: number;
+  cost?: number;
+  currency: 'USD';
+  cachedInputTokens?: number;
+  cacheCreationTokens?: number;
+  cacheReadComplete?: boolean;
+  cacheCreationComplete?: boolean;
+};
 export type Delivery = {
+  continuationOf?: string;
+  repliesPaused?: boolean;
+  replyError?: string;
+  resumedBy?: string;
+  parentDeliveryId?: string;
+  delegationPath?: string[];
+  summaryFor?: string;
+  summarySources?: string[];
+  summaryRevision?: number;
+  noTools?: boolean;
+  rootTaskId?: string;
+  channelRequestId?: string;
+  packet?: string;
+  packetPrepared?: boolean;
+  contextMessageIds?: string[];
+  quietPending?: boolean;
+  quiet?: boolean;
+  workSteps?: WorkStep[];
   preview?: { revision: string; fingerprint: string; status: 'pending' | 'approved'; task: string };
   routineId?: string;
   suppressNotification?: boolean;
@@ -61,7 +118,7 @@ export type Delivery = {
   queueOrder: number;
   createdAt: number;
   error?: string;
-  usage?: { promptTokens?: number; completionTokens?: number; cost?: number; currency: 'USD' };
+  usage?: ReportedUsage;
   steering?: string;
   steeredInto?: string;
   lane: 'main' | 'task' | 'channel' | 'messaging';
@@ -111,6 +168,8 @@ export type Memory = {
   createdAt: number;
 };
 export type Skill = {
+  /** Derived from the catalog installation ledger; not a client-writable provenance claim. */
+  origin?: 'local' | 'catalog';
   id: string;
   name: string;
   description: string;
@@ -120,6 +179,7 @@ export type Skill = {
   revision: number;
 };
 export type Provider = {
+  limits?: { remaining: number; total: number; reportedAt: number; resetAt?: number };
   id: string;
   name: string;
   kind: 'demo' | 'openai' | 'cli';
@@ -154,6 +214,9 @@ export type WorkflowNode = {
   agentId?: string;
   locked?: boolean;
   check?: string;
+  outputMode?: 'result' | 'notification';
+  outputTitle?: string;
+  color?: ChatColor;
 };
 export type WorkflowEdge = {
   id: string;
@@ -173,6 +236,9 @@ export type Workflow = {
   updatedAt: number;
 };
 export type WorkflowRun = {
+  targetNodeId?: string;
+  initialInput?: string;
+  sourceGraphDigest?: string;
   id: string;
   workflowId: string;
   graph: Graph;
@@ -200,6 +266,10 @@ export type VaultItem = {
   createdAt: number;
 };
 export type BrowserTab = {
+  focused?: boolean;
+  recording?: boolean;
+  openerId?: string;
+  ephemeral?: boolean;
   id: string;
   agentId: string;
   url: string;
@@ -223,6 +293,7 @@ export type Settings = {
   [key: string]: unknown;
 };
 export type Snapshot = {
+  questions?: AgentQuestion[];
   folders: { id: string; name: string; order: number }[];
   agents: Agent[];
   messages: Message[];

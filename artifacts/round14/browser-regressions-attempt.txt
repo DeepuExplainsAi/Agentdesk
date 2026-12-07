@@ -1,0 +1,243 @@
+[WebServer] (node:12385) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:12365) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 49 tests using 1 worker
+
+  ✓   1 tests/e2e/auth.spec.ts:3:1 › owner first-run, sign out/in, password rotation and protected routes (14.7s)
+  ✓   2 tests/e2e/layout.spec.ts:16:1 › layout detector catches clipped, overlapping, covered, undersized and fully escaped content (593ms)
+(node:12481) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   3 tests/e2e/layout.spec.ts:40:1 › click observer retains transient notices but not focus or pre-existing status (928ms)
+  ✓   4 tests/e2e/layout.spec.ts:60:1 › post-action observation reads a navigated destination without replaying the control (653ms)
+  ✓   5 tests/e2e/layout.spec.ts:86:1 › fixture rollback waits for direct workflow model steps without delivery rows (3ms)
+  ✓   6 tests/e2e/layout.spec.ts:96:1 › layout detector ignores only the occluded part of a line behind an opaque popover (547ms)
+  ✓   7 tests/e2e/live-templates.spec.ts:8:1 › both original prebuilt templates install and uninstall through the catalog at three widths without sending a model request (34.2s)
+  ✓   8 tests/e2e/round11-sweep.spec.ts:21:1 › palette import/export/reset and persisted notification overrides/sound choices work with keyboard and geometry at three widths (21.8s)
+  ✓   9 tests/e2e/round11-sweep.spec.ts:144:1 › local mail rules and tags persist across actual mailbox sync, filter the page and remain usable at all three widths (14.9s)
+  ✓  10 tests/e2e/round11-sweep.spec.ts:212:1 › companion panel renders real persisted chat/tasks without HTML execution and revokes its real bearer at all widths (browser API prompt shim only) (5.7s)
+  ✘  11 tests/e2e/round11-sweep.spec.ts:304:1 › reported usage shares are percentages of known cost, not completed counts, at desktop/tablet/phone widths (6.6s)
+  ✓  12 tests/e2e/round11-sweep.spec.ts:341:1 › workspace export downloads even while an unrelated live snapshot refresh is blocked (9.3s)
+  ✓  13 tests/e2e/round13-surfaces.spec.ts:14:1 › four reviewed surfaces at three widths (36.1s)
+  ✓  14 tests/e2e/round14-depth.spec.ts:9:1 › depth surface capture harness and persisted language at three widths (51.8s)
+  ✓  15 tests/e2e/round5.spec.ts:5:1 › Round 5 folders keyboard ordering, browser voice and indexed conversation search (6.2s)
+  ✓  16 tests/e2e/round5.spec.ts:81:1 › Round 5 real file inputs import ZIP skills and restore a secret-free bundle into an empty workspace without async event errors (6.2s)
+  ✘  17 tests/e2e/round6.spec.ts:6:1 › Round 6 command runner streams live plans, side questions stay out of history, customer edits persist and draft autosave works (13.1s)
+  ✓  18 tests/e2e/round6.spec.ts:99:1 › Round 6 mailbox UI reads a real local IMAP fixture as inert text and sends only after explicit compose submission (5.2s)
+  ✓  19 tests/e2e/round7.spec.ts:4:1 › browser voice runs speech-in/model/speech-out fixture cycle and interrupt without a microphone service (5.8s)
+  ✓  20 tests/e2e/round7.spec.ts:68:1 › shared tables, saved sidebar tab and token static publication use real persisted records (3.3s)
+  ✓  21 tests/e2e/round7.spec.ts:107:1 › sidebar drag order persists and saved named queries filter real agent records (4.4s)
+  ✓  22 tests/e2e/round7.spec.ts:160:1 › recorded shortcuts reject conflicts and work globally after persistence (4.8s)
+  ✓  23 tests/e2e/round8.spec.ts:6:1 › reach screens expose accessible labelled controls and operations preserve live data (17.4s)
+  ✓  24 tests/e2e/round8.spec.ts:56:1 › installed worker serves an offline shell without caching authenticated API content (2.1s)
+  ✓  25 tests/e2e/round8.spec.ts:94:1 › extension HTTP pairing, per-site read denial and revocation are enforced across the real server boundary (1.0s)
+  ✓  26 tests/e2e/round9-composer.spec.ts:5:1 › send acknowledgement preserves newer composer edits, including retyped identical text, and persists each submission once (10.0s)
+  ✓  27 tests/e2e/round9-continuation.spec.ts:7:1 › onboarding selects all four real catalogs, preserves the selection across reload and remains keyboard accessible (20.0s)
+  ✓  28 tests/e2e/round9-continuation.spec.ts:59:1 › enabled rotation and task preview retain prior context, block execution until fresh approval and expose working archive, edit, cancel and reload controls (25.6s)
+  ✘  29 tests/e2e/round9-locales.spec.ts:21:1 › translated navigation and authored catalogs preserve machine settings in all four languages (54.3s)
+  ✓  30 tests/e2e/round9-locales.spec.ts:202:1 › secure host card is accessible and snapshot refreshes do not refocus the same browser tab repeatedly (30.9s)
+  ✓  31 tests/e2e/round9-locales.spec.ts:254:1 › workflow autosave waits for quiet edits, serializes in-flight saves, preserves fresh edits across snapshots and reloads conflicts (9.5s)
+  ✓  32 tests/e2e/round9-new-states.spec.ts:7:1 › new permission and named-profile surfaces have no accessibility or geometry findings at three widths (32.5s)
+  ✘  33 tests/e2e/round9-new-states.spec.ts:57:1 › rotation, archived context and multiple pending task previews pass accessibility and geometry at every registered width (3.0m)
+  ✓  34 tests/e2e/round9.spec.ts:7:1 › classic/new token flip preserves behavior and new identity passes both themes at three sizes (2.0m)
+  ✓  35 tests/e2e/workspace.spec.ts:28:1 › empty workspace, agent creation, streamed replies and persistence (21.7s)
+  ✓  36 tests/e2e/workspace.spec.ts:56:1 › queue hold and edit, stop and pin a message (19.4s)
+  ✓  37 tests/e2e/workspace.spec.ts:102:1 › channel creation and isolated thread navigation (35.1s)
+  ✓  38 tests/e2e/workspace.spec.ts:128:1 › knowledge, routine and encrypted vault forms (17.7s)
+  ✓  39 tests/e2e/workspace.spec.ts:152:1 › workflow starter, actual model run, approval and versions (15.8s)
+  ✓  40 tests/e2e/workspace.spec.ts:170:1 › marketplace install, settings persistence and page smoke checks (28.0s)
+  ✓  41 tests/e2e/workspace.spec.ts:214:1 › real Chromium pane and narrow-screen navigation (10.7s)
+  ✓  42 tests/e2e/workspace.spec.ts:241:1 › accessibility audit of workspace and settings (3.2s)
+  ✓  43 tests/e2e/workspace.spec.ts:257:1 › HTTP command boundary rejects unauthenticated, cross-origin and malformed requests (338ms)
+  ✓  44 tests/e2e/workspace.spec.ts:286:1 › parity regressions: drafts survive refresh, settings trap focus and inline edits autosave (3.1s)
+  ✓  45 tests/e2e/workspace.spec.ts:323:1 › round two boundaries: original avatars, real local activity and no hosted checkout (4.4s)
+  ✓  46 tests/e2e/workspace.spec.ts:361:1 › round three mock walkthrough: queue, model, reusable context and routine execution (52.1s)
+  ✓  47 tests/e2e/workspace.spec.ts:510:1 › rejected provider credentials are visible in chat, never replaced by a demo result (6.5s)
+  ✓  48 tests/e2e/workspace.spec.ts:548:1 › untrusted provider HTML and markdown are inert text, not executable model output (2.9s)
+  ✘  49 tests/e2e/workspace.spec.ts:588:1 › Skills preserves agent settings; billing stays unavailable and CRM uses real local data (13.5s)
+
+
+  1) tests/e2e/round11-sweep.spec.ts:304:1 › reported usage shares are percentages of known cost, not completed counts, at desktop/tablet/phone widths
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile '/home/user/Agentdesk/test-results/.playwright-artifacts-0/traces/e04fbdc9c6ab7ac83ada-b95c111456daa1c45c2c-recording19.network' -> '/home/user/Agentdesk/test-results/.playwright-artifacts-0/traces/e04fbdc9c6ab7ac83ada-b95c111456daa1c45c2c-recording19-pwnetcopy-1.network'
+
+      335 |   } finally {
+      336 |     host.close();
+    > 337 |     await context.close();
+          |                   ^
+      338 |   }
+      339 | });
+      340 |
+        at /home/user/Agentdesk/tests/e2e/round11-sweep.spec.ts:337:19
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open '/home/user/Agentdesk/test-results/.playwright-artifacts-0/traces/e04fbdc9c6ab7ac83ada-b95c111456daa1c45c2c-recording18.trace'
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/round11-sweep-reported-usa-fdc3a-desktop-tablet-phone-widths/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/round11-sweep-reported-usa-fdc3a-desktop-tablet-phone-widths/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/round11-sweep-reported-usa-fdc3a-desktop-tablet-phone-widths/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/e2e/round6.spec.ts:6:1 › Round 6 command runner streams live plans, side questions stay out of history, customer edits persist and draft autosave works
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      52 |         ),
+      53 |       )
+    > 54 |       .toBe(true);
+         |        ^
+      55 |     expect((await api('workspace.snapshot')).memories).toHaveLength(0);
+      56 |     const n = (await api('workspace.snapshot')).messages.length;
+      57 |     await page.getByRole('button', { name: 'Workspace tools', exact: true }).click();
+        at /home/user/Agentdesk/tests/e2e/round6.spec.ts:54:8
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/round6-Round-6-command-run-bb428-st-and-draft-autosave-works/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/round6-Round-6-command-run-bb428-st-and-draft-autosave-works/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/round6-Round-6-command-run-bb428-st-and-draft-autosave-works/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/round6-Round-6-command-run-bb428-st-and-draft-autosave-works/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests/e2e/round9-locales.spec.ts:21:1 › translated navigation and authored catalogs preserve machine settings in all four languages
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('.side-panel').getByText('No bridge service or external account authorization is supplied.', { exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('.side-panel').getByText('No bridge service or external account authorization is supplied.', { exact: true }) with timeout 10000ms
+      - waiting for locator('.side-panel').getByText('No bridge service or external account authorization is supplied.', { exact: true })
+
+
+      184 |             await expect(
+      185 |               page.locator('.side-panel').getByText(text(message), { exact: true }),
+    > 186 |             ).toBeVisible();
+          |               ^
+      187 |           expect(
+      188 |             (await auditPage(page)).findings,
+      189 |             `${locale}:${size.width}:connection catalog`,
+        at /home/user/Agentdesk/tests/e2e/round9-locales.spec.ts:186:15
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/round9-locales-translated--ad24e-tings-in-all-four-languages/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/round9-locales-translated--ad24e-tings-in-all-four-languages/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/round9-locales-translated--ad24e-tings-in-all-four-languages/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/round9-locales-translated--ad24e-tings-in-all-four-languages/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests/e2e/round9-new-states.spec.ts:57:1 › rotation, archived context and multiple pending task previews pass accessibility and geometry at every registered width
+
+    Test timeout of 180000ms exceeded.
+
+    Error: browserContext.close: Test ended.
+    Browser logs:
+
+    <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --ash-no-nudges --disable-domain-reliability --disable-print-preview --disk-cache-size=33554432 --no-default-browser-check --no-pings --font-render-hinting=none --enable-features=SharedArrayBuffer --ignore-gpu-blocklist --in-process-gpu --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --disable-setuid-sandbox --headless='shell' --no-sandbox --no-zygote --user-data-dir=/tmp/playwright_chromiumdev_profile-86Rmfn --remote-debugging-pipe --no-startup-window
+    <launched> pid=19770
+    [pid=19770] <gracefully close start>
+
+      92 |         expect(errors).toEqual([]);
+      93 |       } finally {
+    > 94 |         await context.close();
+         |         ^
+      95 |         host.close();
+      96 |       }
+      97 |     }
+        at /home/user/Agentdesk/tests/e2e/round9-new-states.spec.ts:94:9
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/round9-new-states-rotation-d0d75-y-at-every-registered-width/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/round9-new-states-rotation-d0d75-y-at-every-registered-width/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/round9-new-states-rotation-d0d75-y-at-every-registered-width/test-failed-3.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/round9-new-states-rotation-d0d75-y-at-every-registered-width/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/round9-new-states-rotation-d0d75-y-at-every-registered-width/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/round9-new-states-rotation-d0d75-y-at-every-registered-width/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests/e2e/workspace.spec.ts:588:1 › Skills preserves agent settings; billing stays unavailable and CRM uses real local data
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('0 customers', { exact: true })
+    Expected: visible
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('0 customers', { exact: true }) with timeout 10000ms
+      - waiting for getByText('0 customers', { exact: true })
+
+
+      617 |   await pageNav(page, 'CRM');
+      618 |   const customers = await api(request, 'customer.list');
+    > 619 |   await expect(page.getByText(`${customers.length} customers`, { exact: true })).toBeVisible();
+          |                                                                                  ^
+      620 |   await page.getByRole('button', { name: 'New customer', exact: true }).click();
+      621 |   await page.getByLabel('Customer name', { exact: true }).fill('Explicit browser-created customer');
+      622 |   await page.getByRole('button', { name: 'Save customer', exact: true }).click();
+        at /home/user/Agentdesk/tests/e2e/workspace.spec.ts:619:82
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/workspace-Skills-preserves-ac068-nd-CRM-uses-real-local-data/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/workspace-Skills-preserves-ac068-nd-CRM-uses-real-local-data/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/workspace-Skills-preserves-ac068-nd-CRM-uses-real-local-data/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/workspace-Skills-preserves-ac068-nd-CRM-uses-real-local-data/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    tests/e2e/round11-sweep.spec.ts:304:1 › reported usage shares are percentages of known cost, not completed counts, at desktop/tablet/phone widths
+    tests/e2e/round6.spec.ts:6:1 › Round 6 command runner streams live plans, side questions stay out of history, customer edits persist and draft autosave works
+    tests/e2e/round9-locales.spec.ts:21:1 › translated navigation and authored catalogs preserve machine settings in all four languages
+    tests/e2e/round9-new-states.spec.ts:57:1 › rotation, archived context and multiple pending task previews pass accessibility and geometry at every registered width
+    tests/e2e/workspace.spec.ts:588:1 › Skills preserves agent settings; billing stays unavailable and CRM uses real local data
+  44 passed (16.7m)

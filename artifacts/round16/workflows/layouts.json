@@ -1,0 +1,372 @@
+{
+  "generatedAt": "2026-12-07T09:10:25.375Z",
+  "mode": "targeted",
+  "screens": 45,
+  "expectedScreens": 45,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 212,
+  "records": [
+    {
+      "screen": "empty-workflows",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-empty-workflows.png",
+      "controls": 29
+    },
+    {
+      "screen": "workflow-create",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "populated-workflows",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-workflows.png",
+      "controls": 49
+    },
+    {
+      "screen": "workflow-versions",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-versions.png",
+      "controls": 1
+    },
+    {
+      "screen": "workflow-node-tools",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-node-tools.png",
+      "controls": 44
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-conditional-join.png",
+      "controls": 54
+    },
+    {
+      "screen": "workflow-isolated-output",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-isolated-output.png",
+      "controls": 47
+    },
+    {
+      "screen": "workflow-output-notification",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-output-notification.png",
+      "controls": 46
+    },
+    {
+      "screen": "workflow-node-search",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-node-search.png",
+      "controls": 41
+    },
+    {
+      "screen": "workflow-add-node",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-add-node.png",
+      "controls": 59
+    },
+    {
+      "screen": "workflow-paused",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-paused.png",
+      "controls": 46
+    },
+    {
+      "screen": "workflow-private-webhook",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-private-webhook.png",
+      "controls": 5
+    },
+    {
+      "screen": "workflow-triggers",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-triggers.png",
+      "controls": 5
+    },
+    {
+      "screen": "workflow-folder",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-workflow-folder.png",
+      "controls": 49
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-agent-tools-routines-workflows.png",
+      "controls": 9
+    },
+    {
+      "screen": "empty-workflows",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-empty-workflows.png",
+      "controls": 29
+    },
+    {
+      "screen": "workflow-create",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "populated-workflows",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-workflows.png",
+      "controls": 49
+    },
+    {
+      "screen": "workflow-versions",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-versions.png",
+      "controls": 1
+    },
+    {
+      "screen": "workflow-node-tools",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-node-tools.png",
+      "controls": 44
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-conditional-join.png",
+      "controls": 54
+    },
+    {
+      "screen": "workflow-isolated-output",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-isolated-output.png",
+      "controls": 47
+    },
+    {
+      "screen": "workflow-node-search",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-node-search.png",
+      "controls": 41
+    },
+    {
+      "screen": "workflow-output-notification",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-output-notification.png",
+      "controls": 46
+    },
+    {
+      "screen": "workflow-add-node",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-add-node.png",
+      "controls": 58
+    },
+    {
+      "screen": "workflow-paused",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-paused.png",
+      "controls": 46
+    },
+    {
+      "screen": "workflow-triggers",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-triggers.png",
+      "controls": 5
+    },
+    {
+      "screen": "workflow-private-webhook",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-private-webhook.png",
+      "controls": 5
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-agent-tools-routines-workflows.png",
+      "controls": 7
+    },
+    {
+      "screen": "workflow-folder",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-workflow-folder.png",
+      "controls": 49
+    },
+    {
+      "screen": "empty-workflows",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-empty-workflows.png",
+      "controls": 26
+    },
+    {
+      "screen": "workflow-create",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-create.png",
+      "controls": 3
+    },
+    {
+      "screen": "populated-workflows",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-workflows.png",
+      "controls": 38
+    },
+    {
+      "screen": "workflow-versions",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-versions.png",
+      "controls": 1
+    },
+    {
+      "screen": "workflow-node-tools",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-node-tools.png",
+      "controls": 38
+    },
+    {
+      "screen": "workflow-isolated-output",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-isolated-output.png",
+      "controls": 41
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-conditional-join.png",
+      "controls": 44
+    },
+    {
+      "screen": "workflow-output-notification",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-output-notification.png",
+      "controls": 40
+    },
+    {
+      "screen": "workflow-node-search",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-node-search.png",
+      "controls": 35
+    },
+    {
+      "screen": "workflow-add-node",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-add-node.png",
+      "controls": 47
+    },
+    {
+      "screen": "workflow-paused",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-paused.png",
+      "controls": 40
+    },
+    {
+      "screen": "workflow-triggers",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-triggers.png",
+      "controls": 5
+    },
+    {
+      "screen": "workflow-private-webhook",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-private-webhook.png",
+      "controls": 5
+    },
+    {
+      "screen": "workflow-folder",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-workflow-folder.png",
+      "controls": 38
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-agent-tools-routines-workflows.png",
+      "controls": 9
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+RUN  v5.1.2 /home/user/Agentdesk
+
+ ✓ tests/theming.test.ts (3 tests) 195ms
+ ✓ tests/placeholder-policy.test.ts (4 tests) 43ms
+
+ Test Files  2 passed (2)
+      Tests  7 passed (7)
+   Start at  17:22:41
+   Duration  648ms (tests 65%, import 20%, transform 13%, worker 2%)

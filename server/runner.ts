@@ -1,6 +1,13 @@
+import { beginWorkStep } from './work-steps';
+import {
+  RuntimeReleaseManager,
+  verifyInstalledRuntime,
+  verifyRuntime,
+  type RuntimePin,
+} from './runtime-release';
 import { adapters, adapterArgs, adapterPrompt, parseAdapterEvent } from '../shared/adapters';
 import { safePath } from './safe-path';
-import { compactHistory } from './compaction';
+import { compactHistory, reservePeerContext } from './compaction';
 import { memoryContext, modelContent } from './model-context';
 import { StringDecoder } from 'node:string_decoder';
 import { spawn } from 'node:child_process';
@@ -14,7 +21,7 @@ import type { Agent, Delivery } from '../shared/types';
 import type { Secrets } from './secrets';
 import { childEnvironment } from './child-environment';
 import { assertSpawnAllowed, trackProcess } from './safe-mode';
-import { PublicError } from './public-error';
+import { PublicError, ToollessUnsupportedError } from './public-error';
 export type Definition = {
   adapterId?: string;
   modelArgs?: string[];
@@ -47,6 +54,7 @@ const eventSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('tool'),
     name: z.string().max(120),
+    callId: z.string().min(1).max(200).optional(),
     status: z.enum(['requested', 'running', 'done', 'error']),
     text: z.string().max(4000).default(''),
   }),
@@ -71,6 +79,8 @@ export async function runJsonLines(
     const adapter = adapters.find((a) => a.id === def.adapterId);
     if (def.adapterId && !adapter) throw new PublicError('Unknown adapter');
     const request = input as any;
+    if (request.toolsAllowed === false && adapter && adapter.format !== 'acp')
+      throw new ToollessUnsupportedError('This command adapter cannot enforce tool-less calls');
     if (adapter?.format === 'acp' && request.model && request.model !== 'default')
       throw new PublicError(
         'ACP non-default model selection needs a reviewed session model protocol mapping',
@@ -322,7 +332,9 @@ export async function installPinned(root: string, id: string, lock: InstallLock)
   const entry = lock[id];
   if (
     !entry ||
+    !/^[a-zA-Z0-9][a-zA-Z0-9.-]{0,79}$/.test(entry.version) ||
     !/^[-a-zA-Z0-9_.]+$/.test(entry.file) ||
+    entry.file.toLowerCase() === 'pinned-version.json' ||
     !/^[-a-zA-Z0-9]+$/.test(id) ||
     !/^[a-f0-9]{64}$/.test(entry.sha256)
   )
@@ -352,7 +364,11 @@ export async function installPinned(root: string, id: string, lock: InstallLock)
   const data = Buffer.concat(chunks);
   if (createHash('sha256').update(data).digest('hex') !== entry.sha256)
     throw new PublicError('Installer hash mismatch');
-  const dir = safePath(root, 'runtimes', id);
+  const dir = safePath(
+    root,
+    'runtimes',
+    id + '/' + entry.version + '-' + entry.sha256.slice(0, 12),
+  );
   mkdirSync(dir, { recursive: true, mode: 0o700 });
   const dest = safePath(root, dir, entry.file),
     tmp = dest + '.' + randomUUID() + '.tmp';
@@ -363,15 +379,109 @@ export async function installPinned(root: string, id: string, lock: InstallLock)
   } finally {
     rmSync(tmp, { force: true });
   }
-  return { path: dest, version: entry.version };
+  return {
+    path: dest,
+    version: entry.version,
+    root: dir,
+    pin: {
+      version: entry.version,
+      executable: entry.file,
+      files: { [entry.file]: entry.sha256 },
+    } satisfies RuntimePin,
+  };
 }
 export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
   const previous = runtime.external;
+  const activeCalls = new Map<string, number>();
   const liveTurns = new Map<string, (text: string) => Promise<boolean>>();
   const previousSteer = runtime.steerRunning;
   runtime.steerRunning = (id, text) =>
     liveTurns.get(id)?.(text) || previousSteer?.(id, text) || Promise.resolve(false);
-  const definition = (id: string) => core.require<Definition>('runners', id);
+  const blocked = () =>
+    JSON.parse(readFileSync(new URL('../config/runtime-blocklist.json', import.meta.url), 'utf8'));
+  const releases = new RuntimeReleaseManager({
+    blocked,
+    active: (id) => core.store.get<any>('managedRuntimes', id),
+    save: (id, value) =>
+      value
+        ? core.store.put('managedRuntimes', { ...value, id })
+        : core.store.remove('managedRuntimes', id),
+    state: (id, state, error) => {
+      core.store.put('runnerStatus', {
+        ...core.store.get<any>('runnerStatus', id),
+        id,
+        state,
+        error,
+        installed: state === 'active',
+        version: core.store.get<any>('managedRuntimes', id)?.pin.version,
+        checkedAt: Date.now(),
+      });
+      core.changed();
+    },
+    hold: (id, value) => {
+      if (value) runtime.heldProviders.add(id);
+      else {
+        runtime.heldProviders.delete(id);
+        runtime.schedule();
+      }
+    },
+    idle: async (id) => {
+      const until = Date.now() + 120000;
+      while (
+        (activeCalls.get(id) || 0) > 0 ||
+        core
+          .snapshot()
+          .deliveries.some(
+            (d) =>
+              d.status === 'running' && core.store.get<Agent>('agents', d.agentId)?.provider === id,
+          )
+      ) {
+        if (Date.now() > until)
+          throw new PublicError('Current turn did not finish before activation');
+        await new Promise((r) => setTimeout(r, 25));
+      }
+    },
+  });
+  const definition = (id: string) => {
+    const definition = core.require<Definition>('runners', id);
+    const managed = core.store.get<any>('managedRuntimes', id);
+    if (!managed) return definition;
+    return {
+      ...definition,
+      command: verifyInstalledRuntime(managed.root, managed.pin, blocked(), id),
+    };
+  };
+  // A persisted status is not proof that an interrupted activation left a usable release.
+  for (const managed of core.store.all<any>('managedRuntimes')) {
+    let valid = false;
+    try {
+      verifyInstalledRuntime(managed.root, managed.pin, blocked(), managed.id);
+      valid = true;
+    } catch {
+      /* Keep the pointer for owner recovery, but never advertise it as usable. */
+    }
+    core.store.put('runnerStatus', {
+      ...core.store.get<any>('runnerStatus', managed.id),
+      id: managed.id,
+      installed: valid,
+      state: valid ? 'active' : 'failed',
+      checkedAt: Date.now(),
+      error: valid ? undefined : 'Saved runtime failed verification',
+    });
+  }
+  for (const status of core.store.all<{ id: string; state?: string }>('runnerStatus')) {
+    if (
+      ['downloading', 'finishing'].includes(status.state || '') &&
+      !core.store.get('managedRuntimes', status.id)
+    )
+      core.store.put('runnerStatus', {
+        ...status,
+        state: 'failed',
+        installed: false,
+        error: 'Activation interrupted; retry installation',
+        checkedAt: Date.now(),
+      });
+  }
   core.handlers.set('runner.save', (input) => {
     if (!isAbsolute(input.command) || input.command.includes('\0'))
       throw new PublicError('Use an absolute executable path');
@@ -428,13 +538,27 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       throw new PublicError('No sign-in command configured; authenticate on the trusted host');
     return { instructions: await inspect(id, d.signInArgs) };
   });
-  core.handlers.set('runner.install', async ({ id }) =>
-    installPinned(
-      core.store.dir,
+  core.handlers.set('runner.install', async ({ id }) => {
+    const definition = core.require<Definition>('runners', id);
+    const registry = JSON.parse(
+      readFileSync(new URL('../config/provider-lock.json', import.meta.url), 'utf8'),
+    );
+    if (!registry[id]) throw new PublicError('No verified installer in the host lock file');
+    return releases.activate(
       id,
-      JSON.parse(readFileSync(new URL('../config/provider-lock.json', import.meta.url), 'utf8')),
-    ),
-  );
+      async () =>
+        installPinned(
+          core.store.dir,
+          id,
+          JSON.parse(
+            readFileSync(new URL('../config/provider-lock.json', import.meta.url), 'utf8'),
+          ),
+        ),
+      async (command) => {
+        await inspectCommand({ ...definition, command }, definition.versionArgs, {});
+      },
+    );
+  });
   core.handlers.set('runner.resume', ({ agentId, conversationId, text }) =>
     core.enqueue({ agentId, conversationId, text, clientMessageId: uid('resume') }),
   );
@@ -443,69 +567,132 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       if (previous) return previous(a, d, delta, signal);
       throw new PublicError('Provider unavailable');
     }
-    const def = definition(a.provider);
-    if (!def.enabled) throw new PublicError('Runner disabled');
-    const key = `${a.id}-${d.conversationId}`,
-      session = core.store.get<any>('runnerSessions', key);
-    const history = compactHistory(
-      core,
-      d.conversationId,
-      core
-        .snapshot()
-        .messages.filter(
-          (m) => m.conversationId === d.conversationId && m.status === 'complete' && !m.deletedAt,
-        ),
-      Math.max(512, (a.contextWindow || 16000) - 2048),
-    ).map((m) => ({ role: m.role, content: modelContent(m) }));
+    if (runtime.heldProviders.has(a.provider))
+      throw new PublicError('Runtime activation in progress');
+    activeCalls.set(a.provider, (activeCalls.get(a.provider) || 0) + 1);
     try {
-      await runJsonLines(
-        def,
-        {
-          history,
-          memory: memoryContext(core, a.id, d.text),
-          type: 'send',
-          sessionId: session?.sessionId,
-          prompt: d.text,
-          steering: d.steering || '',
-          model: a.model,
-          instructions: [
-            a.instructions,
-            a.compactReplies ? 'Keep replies concise.' : '',
-            a.replyFormat === 'json' ? 'Reply with valid JSON.' : '',
-          ]
-            .filter(Boolean)
-            .join('\n'),
-        },
-        (e) => {
-          if (e.type === 'delta') delta(e.text);
-          else if (e.type === 'session')
-            core.store.put('runnerSessions', {
-              id: key,
-              sessionId: e.id,
-              agentId: a.id,
-              conversationId: d.conversationId,
-            });
-          else {
-            const id = e.type === 'plan' ? d.id + '-plan' : uid('event');
-            core.store.put('runnerEvents', {
-              id,
-              agentId: a.id,
-              conversationId: d.conversationId,
-              deliveryId: d.id,
-              event: e,
-              createdAt: Date.now(),
-            });
-            core.changed();
-          }
-        },
-        signal,
-        JSON.parse(secrets.get('runner-' + def.id) || '{}'),
-        120000,
-        1000000,
-        { ready: (steer) => liveTurns.set(d.id, steer) },
+      const def = definition(a.provider);
+      if (!def.enabled) throw new PublicError('Runner disabled');
+      const key = `${a.id}-${d.conversationId}`,
+        session = core.store.get<any>('runnerSessions', key);
+      const context = reservePeerContext(
+        d.packet,
+        Math.max(512, (a.contextWindow || 16000) - Math.ceil(a.instructions.length / 4) - 2048),
+        d.text,
       );
+      // A shortened packet must not consume IDs for wholly omitted peer replies.
+      if (context.packet.length < (d.packet?.length || 0)) d.contextMessageIds = [];
+      const history = compactHistory(
+        core,
+        d.conversationId,
+        core
+          .snapshot()
+          .messages.filter(
+            (m) =>
+              m.conversationId === d.conversationId &&
+              m.status === 'complete' &&
+              !m.deletedAt &&
+              (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
+          ),
+        context.historyBudget,
+      ).map((m) => ({ role: m.role, content: modelContent(m) }));
+      const reportedTools = new Map<string, ReturnType<typeof beginWorkStep>>();
+      const finishTrace = (
+        finish: ReturnType<typeof beginWorkStep> | undefined,
+        outcome: 'done' | 'error' | 'unknown',
+      ) => {
+        try {
+          finish?.(outcome);
+        } catch {
+          /* Optional trace persistence must not alter runner semantics. */
+        }
+      };
+      let completed = false;
+      try {
+        await runJsonLines(
+          def,
+          {
+            history,
+            context: context.packet ? { peerReplies: context.packet } : undefined,
+            memory: memoryContext(core, a.id, d.text),
+            type: 'send',
+            sessionId: session?.sessionId,
+            prompt: d.text,
+            steering: d.steering || '',
+            model: a.model,
+            toolsAllowed: !d.noTools,
+            instructions: [
+              a.instructions,
+              a.compactReplies ? 'Keep replies concise.' : '',
+              a.replyFormat === 'json' ? 'Reply with valid JSON.' : '',
+            ]
+              .filter(Boolean)
+              .join('\n'),
+          },
+          (e) => {
+            if (d.noTools && e.type === 'tool')
+              throw new PublicError('Tool-less session refused a reported tool action');
+            if (
+              e.type === 'tool' &&
+              core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)
+            ) {
+              // IDs and legacy names are distinct namespaces, even when their text matches.
+              const toolKey = e.callId ? `id:${e.callId}` : `name:${e.name}`;
+              if (!reportedTools.has(toolKey)) {
+                try {
+                  reportedTools.set(
+                    toolKey,
+                    beginWorkStep(core, d.id, 'Runner tool', { reported: true }),
+                  );
+                } catch {
+                  /* Optional trace persistence must not reject a valid tool report. */
+                }
+              }
+              if (e.status === 'done' || e.status === 'error') {
+                finishTrace(reportedTools.get(toolKey), e.status);
+                reportedTools.delete(toolKey);
+              }
+            }
+            if (e.type === 'delta') delta(e.text);
+            else if (e.type === 'session')
+              core.store.put('runnerSessions', {
+                id: key,
+                sessionId: e.id,
+                agentId: a.id,
+                conversationId: d.conversationId,
+              });
+            else {
+              const id = e.type === 'plan' ? d.id + '-plan' : uid('event');
+              core.store.put('runnerEvents', {
+                id,
+                agentId: a.id,
+                conversationId: d.conversationId,
+                deliveryId: d.id,
+                event: e,
+                createdAt: Date.now(),
+              });
+              core.changed();
+            }
+          },
+          signal,
+          JSON.parse(secrets.get('runner-' + def.id) || '{}'),
+          120000,
+          1000000,
+          { ready: (steer) => liveTurns.set(d.id, steer) },
+        );
+        completed = true;
+      } finally {
+        try {
+          for (const finish of reportedTools.values())
+            finishTrace(finish, completed ? 'unknown' : 'error');
+        } finally {
+          liveTurns.delete(d.id);
+        }
+      }
     } finally {
-      liveTurns.delete(d.id);
+      const count = (activeCalls.get(a.provider) || 1) - 1;
+      if (count) activeCalls.set(a.provider, count);
+      else activeCalls.delete(a.provider);
     }
   };
 }

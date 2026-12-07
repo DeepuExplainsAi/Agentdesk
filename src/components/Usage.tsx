@@ -1,203 +1,413 @@
 import { label as displayLabel } from '../i18n';
 import { t as tr, language, formatNumber } from '../i18n';
-import { filterUsage, usageGroups, usageCsv, usageShare } from '../../shared/usage';
+import {
+  filterUsage,
+  filterUsageMessages,
+  usageGroups,
+  usageCsv,
+  usageShare,
+  usageSummary,
+} from '../../shared/usage';
 import { downloadText } from './Depth';
-import type { Delivery } from '../../shared/types';
-import { createSignal, For, Show } from 'solid-js';
-import { snapshot, notify, act } from '../api';
+import type { Delivery, Snapshot } from '../../shared/types';
+import { createSignal, createEffect, on, onMount, onCleanup, For, Show } from 'solid-js';
+import { snapshot, setSnapshot, identity, command, act } from '../api';
 import Icon from './Icon';
 import { Toggle } from './UI';
 export function Usage(props: { agentId?: string } = {}) {
+  const [agentId, setAgentId] = createSignal('');
+  const [metric, setMetric] = createSignal<'cost' | 'tokens'>('cost');
+  const [range, setRange] = createSignal('30');
   const [from, setFrom] = createSignal(''),
     [to, setTo] = createSignal('');
-  const [daily, setDaily] = createSignal(false);
-  const knownCost = (rows = deliveries()) => rows.filter((d) => d.usage?.cost !== undefined);
-  const cost = (rows = deliveries()) =>
-    knownCost(rows).length
-      ? new Intl.NumberFormat(language(), {
+  const [breakdown, setBreakdown] = createSignal('Agent');
+  const [day, setDay] = createSignal('');
+  const [loading, setLoading] = createSignal(false),
+    [error, setError] = createSignal('');
+  const [updated, setUpdated] = createSignal<number>();
+  const storageKey = () =>
+    'agentdesk:usage:' + (identity()?.id || 'anonymous') + ':' + (props.agentId || 'all');
+  const date = (value: unknown) =>
+    typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : '';
+  createEffect(
+    on(storageKey, (key) => {
+      let saved: Record<string, unknown> = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
+      } catch {
+        /* use safe defaults */
+      }
+      setAgentId(typeof saved.agentId === 'string' ? saved.agentId : '');
+      setMetric(saved.metric === 'tokens' ? 'tokens' : 'cost');
+      setRange(
+        ['7', '30', '90', 'all', 'custom'].includes(String(saved.range))
+          ? String(saved.range)
+          : '30',
+      );
+      setFrom(date(saved.from));
+      setTo(date(saved.to));
+      setDay('');
+    }),
+  );
+  createEffect(() => {
+    const values = { agentId: agentId(), metric: metric(), range: range(), from: from(), to: to() };
+    try {
+      localStorage.setItem(storageKey(), JSON.stringify(values));
+    } catch {
+      /* accounting remains available without browser preference storage */
+    }
+  });
+  const selectedAgent = () =>
+    props.agentId || (snapshot()?.agents.some((agent) => agent.id === agentId()) ? agentId() : '');
+  const dateTo = () =>
+    range() === 'custom' ? to() : range() === 'all' ? '' : new Date().toISOString().slice(0, 10);
+  const dateFrom = () =>
+    range() === 'custom'
+      ? from()
+      : range() === 'all'
+        ? ''
+        : new Date(
+            Date.parse(new Date().toISOString().slice(0, 10)) - (Number(range()) - 1) * 86400000,
+          )
+            .toISOString()
+            .slice(0, 10);
+  const invalid = () => !!dateFrom() && !!dateTo() && dateFrom() > dateTo();
+  const deliveries = () =>
+    invalid()
+      ? []
+      : filterUsage(snapshot()?.deliveries || [], selectedAgent(), dateFrom(), dateTo());
+  const messages = () =>
+    invalid()
+      ? []
+      : filterUsageMessages(snapshot()?.messages || [], selectedAgent(), dateFrom(), dateTo());
+  const summary = () => usageSummary(deliveries());
+  const cost = (rows = deliveries()) => {
+    const value = usageSummary(rows).cost;
+    return value === undefined
+      ? tr('r11NoCost')
+      : new Intl.NumberFormat(language(), {
           style: 'currency',
           currency: 'USD',
           maximumFractionDigits: 6,
-        }).format(knownCost(rows).reduce((n, d) => n + (d.usage?.cost || 0), 0))
-      : tr('r11NoCost');
-  const tokens = (key: 'promptTokens' | 'completionTokens') =>
-    deliveries().some((d) => d.usage?.[key] !== undefined)
-      ? deliveries()
-          .reduce((n, d) => n + (d.usage?.[key] || 0), 0)
-          .toLocaleString()
-      : '—';
-  const [breakdown, setBreakdown] = createSignal('Agent');
-  const deliveries = () => filterUsage(snapshot()?.deliveries || [], props.agentId, from(), to());
-  const complete = () => deliveries().filter((d) => d.status === 'complete');
+        }).format(value);
+  };
+  const number = (value: number | undefined) =>
+    value === undefined ? tr('madadface0166') : formatNumber(value);
+  const rate = (value: number | undefined) =>
+    value === undefined
+      ? tr('madadface0166')
+      : new Intl.NumberFormat(language(), { style: 'percent', maximumFractionDigits: 1 }).format(
+          value,
+        );
+  const metricValue = (rows: Delivery[]) =>
+    metric() === 'cost' ? usageSummary(rows).cost : usageSummary(rows).processedTokens;
+  const metricText = (rows: Delivery[]) =>
+    metric() === 'cost' ? cost(rows) : number(usageSummary(rows).processedTokens);
+  const days = () =>
+    usageGroups(deliveries(), [], [], 'Day').sort((a, b) => a.id.localeCompare(b.id));
+  const maximum = () =>
+    days().reduce((max, group) => Math.max(max, metricValue(group.rows) || 0), 0);
   const groups = () =>
-    usageGroups(deliveries(), snapshot()?.agents || [], snapshot()?.providers || [], breakdown());
+    usageGroups(
+      day()
+        ? deliveries().filter((row) => new Date(row.createdAt).toISOString().startsWith(day()))
+        : deliveries(),
+      snapshot()?.agents || [],
+      snapshot()?.providers || [],
+      breakdown(),
+    );
+  const collectionStart = () => {
+    const events = [
+      ...filterUsage(snapshot()?.deliveries || [], selectedAgent()).map((row) => row.createdAt),
+      ...filterUsageMessages(snapshot()?.messages || [], selectedAgent()).map(
+        (row) => row.createdAt,
+      ),
+    ];
+    return events.length ? events.reduce((min, time) => Math.min(min, time), Infinity) : undefined;
+  };
+  const timestamp = (value: number | undefined) =>
+    value === undefined ? tr('madadface0166') : new Date(value).toLocaleString(language());
+  let alive = true;
+  onCleanup(() => {
+    alive = false;
+  });
+  async function reload() {
+    if (loading()) return;
+    setLoading(true);
+    setError('');
+    try {
+      const next = await command<Snapshot>('workspace.snapshot');
+      if (alive) {
+        setSnapshot(next);
+        setUpdated(Date.now());
+      }
+    } catch (reason) {
+      if (alive) setError(reason instanceof Error ? reason.message : String(reason));
+    } finally {
+      if (alive) setLoading(false);
+    }
+  }
+  onMount(() => void reload());
+  const changeDate = (which: 'from' | 'to', value: string) => {
+    const priorFrom = dateFrom(),
+      priorTo = dateTo();
+    setFrom(which === 'from' ? value : priorFrom);
+    setTo(which === 'to' ? value : priorTo);
+    setRange('custom');
+    setDay('');
+  };
   return (
     <div class="page-content usage-page">
-      <div class="form-grid">
+      <div class="usage-filters">
+        <label>
+          {tr('m11b39c93777e')}
+          <select
+            aria-label={tr('r16UsageAgent')}
+            disabled={!!props.agentId}
+            value={selectedAgent()}
+            onChange={(event) => {
+              setAgentId(event.currentTarget.value);
+              setDay('');
+            }}
+          >
+            <option value="" selected={!selectedAgent()}>
+              {tr('m54c32d3e2cfa')}
+            </option>
+            <For each={snapshot()?.agents}>
+              {(agent) => (
+                <option value={agent.id} selected={agent.id === selectedAgent()}>
+                  {agent.name}
+                </option>
+              )}
+            </For>
+          </select>
+        </label>
+        <label>
+          {tr('r16UsageMetric')}
+          <select
+            aria-label={tr('r16UsageMetric')}
+            value={metric()}
+            onChange={(event) => setMetric(event.currentTarget.value as 'cost' | 'tokens')}
+          >
+            <option value="cost">{tr('m204a5eb2cd28')}</option>
+            <option value="tokens">{tr('ma039dfb9628b')}</option>
+          </select>
+        </label>
+        <label>
+          {tr('r16UsageRange')}
+          <select
+            aria-label={tr('r16UsageRange')}
+            value={range()}
+            onChange={(event) => {
+              setRange(event.currentTarget.value);
+              setDay('');
+            }}
+          >
+            <For each={['7', '30', '90']}>
+              {(days) => (
+                <option value={days} selected={range() === days}>
+                  {tr('r16UsageDays', { days })}
+                </option>
+              )}
+            </For>
+            <option value="all" selected={range() === 'all'}>
+              {tr('r16UsageAllTime')}
+            </option>
+            <option value="custom" selected={range() === 'custom'}>
+              {tr('r16UsageCustom')}
+            </option>
+          </select>
+        </label>
         <label>
           {tr('mf17f692a4c1b')}
-          <input type="date" value={from()} onInput={(e) => setFrom(e.currentTarget.value)} />
+          <input
+            type="date"
+            value={dateFrom()}
+            onInput={(event) => changeDate('from', event.currentTarget.value)}
+          />
         </label>
         <label>
           {tr('m4c91bf437e83')}
-          <input type="date" value={to()} onInput={(e) => setTo(e.currentTarget.value)} />
+          <input
+            type="date"
+            value={dateTo()}
+            onInput={(event) => changeDate('to', event.currentTarget.value)}
+          />
         </label>
+        <button disabled={loading()} onClick={() => void reload()}>
+          {tr('m0e9161011702')}
+        </button>
         <button
-          onClick={() => {
-            downloadText('reported-usage.csv', usageCsv(deliveries()), 'text/csv');
-          }}
+          disabled={invalid()}
+          onClick={() => downloadText('reported-usage.csv', usageCsv(deliveries()), 'text/csv')}
         >
           {tr('md827e0822f86')}
         </button>
       </div>
-      <p>{tr('r11CostCoverage', { known: knownCost().length, total: deliveries().length })}</p>
+      <Show when={invalid()}>
+        <p role="alert">{tr('r16UsageInvalidRange')}</p>
+      </Show>
+      <Show when={error()}>
+        <div class="notice" role="alert">
+          {error()}
+          <button onClick={() => void reload()} disabled={loading()}>
+            {tr('m0e9161011702')}
+          </button>
+        </div>
+      </Show>
+      <p>{tr('r11CostCoverage', { known: summary().knownCostRows, total: summary().totalRows })}</p>
       <div class="usage-summary">
         <section>
-          <h1>{cost()}</h1>
-          <p>
-            {deliveries().length}
-            {tr('mfbd40c6f98c0')}
-          </p>
-          <For each={snapshot()?.providers}>
-            {(p) => (
+          <h1>{metricText(deliveries())}</h1>
+          <p>{tr('r16UsageDeliveries', { count: deliveries().length })}</p>
+          <For each={usageGroups(deliveries(), [], snapshot()?.providers || [], 'Provider')}>
+            {(provider) => (
               <div class="usage-provider">
-                <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size="var(--size-14px)" />
-                <span>{p.name}</span>
-                <small>{cost(deliveries().filter((d) => d.provider === p.id))}</small>
+                <Icon name="globe" size="var(--size-14px)" />
+                <span>{provider.name}</span>
+                <small>{metricText(provider.rows)}</small>
               </div>
             )}
           </For>
         </section>
         <section class="usage-daily">
           <header>
-            <h2>{tr('m77086c018197')}</h2>
-            <button class="subtle small" aria-expanded={daily()} onClick={() => setDaily(!daily())}>
-              {tr('mfb73e097441a')}
-            </button>
+            <h2>{metric() === 'cost' ? tr('m77086c018197') : tr('r16UsageDailyTokens')}</h2>
           </header>
-          <p>
-            {cost(
-              deliveries().filter(
-                (d) => new Date(d.createdAt).toDateString() === new Date().toDateString(),
-              ),
-            )}
-          </p>
-          <Show when={daily()}>
-            <For
-              each={[
-                ...new Set(
-                  deliveries().map((d) => new Date(d.createdAt).toISOString().slice(0, 10)),
-                ),
-              ]}
-            >
-              {(day) => (
-                <p>
-                  {day} ·{' '}
-                  {cost(
-                    deliveries().filter((d) => new Date(d.createdAt).toISOString().startsWith(day)),
-                  )}
-                </p>
-              )}
-            </For>
+          <Show
+            when={days().length}
+            fallback={<p>{metric() === 'cost' ? tr('r11NoCost') : tr('madadface0166')}</p>}
+          >
+            <div class="usage-chart">
+              <For each={days()}>
+                {(group) => (
+                  <button
+                    class="usage-day"
+                    aria-pressed={day() === group.id}
+                    aria-label={group.id + ' · ' + metricText(group.rows)}
+                    onClick={() => {
+                      setDay(group.id);
+                      setBreakdown('Day');
+                    }}
+                  >
+                    <span class="usage-bar-track" aria-hidden="true">
+                      <span
+                        class="usage-bar-fill"
+                        style={{
+                          height:
+                            (maximum() ? ((metricValue(group.rows) || 0) / maximum()) * 100 : 0) +
+                            '%',
+                        }}
+                      />
+                    </span>
+                    <span>{group.id}</span>
+                    <strong>{metricText(group.rows)}</strong>
+                  </button>
+                )}
+              </For>
+            </div>
           </Show>
         </section>
       </div>
       <h2>{tr('m6bd6df68b5e9')}</h2>
+      <p>{tr('r16UsageCacheHint')}</p>
       <div class="usage-totals">
         <For
-          each={[
-            'Tokens without cache reads',
-            'Processed tokens with cache reads',
-            'Cached input',
-            'Uncached input',
-            'Cache creation',
-            'Output',
-          ]}
+          each={
+            [
+              [displayLabel('Tokens without cache reads'), summary().tokensWithoutCacheReads],
+              [displayLabel('Processed tokens with cache reads'), summary().processedTokens],
+              [displayLabel('Cached input'), summary().cachedInputTokens],
+              [displayLabel('Uncached input'), summary().uncachedInputTokens],
+              [displayLabel('Cache creation'), summary().cacheCreationTokens],
+              [displayLabel('Output'), summary().outputTokens],
+            ] as [string, number | undefined][]
+          }
         >
-          {(label) => (
+          {([name, value]) => (
             <div>
-              <span>{displayLabel(label)}</span>
-              <strong>
-                {label === 'Uncached input'
-                  ? tokens('promptTokens')
-                  : label === 'Output'
-                    ? tokens('completionTokens')
-                    : '—'}
-              </strong>
+              <span>{name}</span>
+              <strong>{number(value)}</strong>
             </div>
           )}
         </For>
         <div>
-          <span>{tr('m341331bec3e1')}</span>
-          <strong>{snapshot()?.messages.filter((m) => m.role === 'user').length || 0}</strong>
+          <span>{tr('r16UsageCacheHit')}</span>
+          <strong>{rate(summary().cacheHitRate)}</strong>
         </div>
         <div>
-          <span>{tr('m440ad653fd2a')}</span>
-          <strong>{complete().length}</strong>
+          <span>{tr('m341331bec3e1')}</span>
+          <strong>
+            {formatNumber(messages().filter((message) => message.role === 'user').length)}
+          </strong>
+        </div>
+        <div>
+          <span>{tr('r16UsageCompletedMessages')}</span>
+          <strong>
+            {formatNumber(
+              messages().filter(
+                (message) => message.role === 'assistant' && message.status === 'complete',
+              ).length,
+            )}
+          </strong>
         </div>
         <div>
           <span>{tr('m1d432f58690c')}</span>
-          <strong>{new Set(snapshot()?.messages.map((m) => m.conversationId)).size}</strong>
+          <strong>
+            {formatNumber(new Set(messages().map((message) => message.conversationId)).size)}
+          </strong>
         </div>
       </div>
       <div class="section-heading">
         <h2>{tr('m3ffe201a2034')}</h2>
         <div class="segment">
           <For each={['Model', 'Agent', 'Provider', 'Day', 'Skill']}>
-            {(label) => (
+            {(name) => (
               <button
-                disabled={label === 'Skill'}
-                title={label === 'Skill' ? tr('m8b7968605f69') : undefined}
-                classList={{ active: breakdown() === label }}
-                onClick={() => {
-                  setBreakdown(label);
-                }}
+                disabled={name === 'Skill'}
+                title={name === 'Skill' ? tr('m8b7968605f69') : undefined}
+                classList={{ active: breakdown() === name }}
+                onClick={() => setBreakdown(name)}
               >
-                {displayLabel(label)}
+                {displayLabel(name)}
               </button>
             )}
           </For>
         </div>
       </div>
+      <Show when={day()}>
+        <button class="subtle" onClick={() => setDay('')}>
+          {tr('r16UsageClearDay', { day: day() })}
+        </button>
+      </Show>
       <div class="usage-breakdown">
         <div>
           <span>{breakdown() === 'Agent' ? tr('m11b39c93777e') : tr('m51686a90ea97')}</span>
           <span>{tr('m204a5eb2cd28')}</span>
           <span>{tr('r11Share')}</span>
           <span>{tr('ma039dfb9628b')}</span>
+          <span>{tr('r16UsageCacheHit')}</span>
         </div>
         <For each={groups()}>
-          {(g) => (
+          {(group) => (
             <div>
-              <span>{g.name}</span>
-              <span>{cost(g.rows)}</span>
-              <span>
-                {usageShare(g.rows, deliveries()) === undefined
-                  ? tr('madadface0166')
-                  : new Intl.NumberFormat(language(), {
-                      style: 'percent',
-                      maximumFractionDigits: 1,
-                    }).format(usageShare(g.rows, deliveries())!)}
-              </span>
-              <span>
-                {g.rows.some(
-                  (d) =>
-                    d.usage?.promptTokens !== undefined || d.usage?.completionTokens !== undefined,
-                )
-                  ? g.rows.reduce(
-                      (n, d) => n + (d.usage?.promptTokens || 0) + (d.usage?.completionTokens || 0),
-                      0,
-                    )
-                  : tr('madadface0166')}
-              </span>
+              <span>{group.name}</span>
+              <span>{cost(group.rows)}</span>
+              <span>{rate(usageShare(group.rows, deliveries()))}</span>
+              <span>{number(usageSummary(group.rows).processedTokens)}</span>
+              <span>{rate(usageSummary(group.rows).cacheHitRate)}</span>
             </div>
           )}
         </For>
       </div>
-      <div class="notice">
-        <Icon name="circle" size="var(--size-15px)" />
-        {tr('m55a86106f65e')}
-      </div>
+      <details class="usage-estimates">
+        <summary>{tr('r16UsageAbout')}</summary>
+        <p>{tr('r16UsageAboutBody')}</p>
+      </details>
+      <footer class="usage-collection">
+        <span>{tr('r16UsageCollection', { time: timestamp(collectionStart()) })}</span>
+        <span>{tr('r16UsageUpdated', { time: timestamp(updated()) })}</span>
+      </footer>
     </div>
   );
 }

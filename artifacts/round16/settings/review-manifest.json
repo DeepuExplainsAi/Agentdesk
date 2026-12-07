@@ -1,0 +1,334 @@
+{
+  "mode": "host-applied delegated review; not independent",
+  "passes": 3,
+  "high": 0,
+  "critical": 0,
+  "medium": 0,
+  "files": [
+    {
+      "path": "DECISIONS.md",
+      "review": "explicit rules and host inspection",
+      "sha256": "059521b2a1fd34f464d5526cb0fa34208872b8d9f20bb6320f8e44900c3549e5"
+    },
+    {
+      "path": "GAPS.md",
+      "review": "explicit rules and host inspection",
+      "sha256": "3b3ec02abc7902433b23535934e83358540356f1efc7612c527c1b6fd22ad8e6"
+    },
+    {
+      "path": "artifacts/round16/gap-matrix.md",
+      "review": "explicit rules and host inspection",
+      "sha256": "5104dad7df51a03a5e41c647adccea721365eef1d943a3fd911eb0172897b904"
+    },
+    {
+      "path": "artifacts/round16/settings/README.md",
+      "review": "explicit rules and host inspection",
+      "sha256": "eb036abdc580fb25a6f999f656bf8d29628141ce02f26f55e41500d7eb4ed46d"
+    },
+    {
+      "path": "artifacts/round16/settings/REVIEW.md",
+      "review": "explicit rules and host inspection",
+      "sha256": "b5f9566bd5ceaf83b202a620f11645165a61d36e2fca3794874917ed26c5e0df"
+    },
+    {
+      "path": "artifacts/round16/settings/controls.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "e7a97ea972764c61f35bb9c252454528c2577ade5e1f20b6cbe0d392f6548d06"
+    },
+    {
+      "path": "artifacts/round16/settings/gates/browser-regressions.txt",
+      "review": "explicit rules and host inspection",
+      "sha256": "44681857494506603b9271c1bdd3b05ab189cf2d64d02e91a9b3d6ffcf4f4222"
+    },
+    {
+      "path": "artifacts/round16/settings/gates/browser.txt",
+      "review": "explicit rules and host inspection",
+      "sha256": "9d11f0519361fe54ecb3b46febcb5b66f306db76344990fdcd1c469631fc7903"
+    },
+    {
+      "path": "artifacts/round16/settings/gates/controls.txt",
+      "review": "explicit rules and host inspection",
+      "sha256": "05f7718a652c1fb6f2513420f7bbbffbd91e55c027c95da89a2ba0c50e6185e3"
+    },
+    {
+      "path": "artifacts/round16/settings/gates/desktop.txt",
+      "review": "explicit rules and host inspection",
+      "sha256": "6878d6fe3ca385591a6a5108b940fb7584dd78e932a99b84e728a1e5260061ae"
+    },
+    {
+      "path": "artifacts/round16/settings/gates/format.txt",
+      "review": "explicit rules and host inspection",
+      "sha256": "16c390206e64b14e97181f176739caf45d9414e07611639dfaa03ad8ec7d7658"
+    },
+    {
+      "path": "artifacts/round16/settings/gates/hygiene.txt",
+      "review": "explicit rules and host inspection",
+      "sha256": "0a50fb56adda4ef10081c611bbaf976c40e0c593e320bb139660e322e9f78973"
+    },
+    {
+      "path": "artifacts/round16/settings/gates/layouts.txt",
+      "review": "explicit rules and host inspection",
+      "sha256": "d8edf66cafa2ceb5a2ef9b8b84493eb0a83d988917aa6d6b9c035b027c5bcfd5"
+    },
+    {
+      "path": "artifacts/round16/settings/gates/offline.txt",
+      "review": "explicit rules and host inspection",
+      "sha256": "b1a10509ff4c845c83f11c6c3e8cc751d2ed54dca7e97280a317be8870066c20"
+    },
+    {
+      "path": "artifacts/round16/settings/gates/owner-permissions.txt",
+      "review": "explicit rules and host inspection",
+      "sha256": "216b67f5cd21877bf39b2d3a2b849c3768c9dbecfeacb0a4c10c8175a1a67101"
+    },
+    {
+      "path": "artifacts/round16/settings/gates/unit.txt",
+      "review": "explicit rules and host inspection",
+      "sha256": "65974bbba657ba38c7903c29dd02d689a93e761bece6efecadbb4e71a6cfd029"
+    },
+    {
+      "path": "artifacts/round16/settings/gates/web.txt",
+      "review": "explicit rules and host inspection",
+      "sha256": "1316cc72fc7fd14fa7d33918117e5abc4cb24573454b2c5b668964c670b31d7f"
+    },
+    {
+      "path": "artifacts/round16/settings/layouts.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "205af39dfc71c0cd0fc47e09db9076c3fd15c209b16f1c7f90ad57c880ea5c96"
+    },
+    {
+      "path": "artifacts/round16/settings/ocr-final-rules.json",
+      "review": "explicit rules and host inspection",
+      "digestNote": "Review receipt metadata; no recursive self-digest"
+    },
+    {
+      "path": "artifacts/round16/settings/review-manifest.json",
+      "review": "explicit rules and host inspection",
+      "digestNote": "Review receipt metadata; no recursive self-digest"
+    },
+    {
+      "path": "artifacts/round16/settings/screenshots/1440-appearance.png",
+      "review": "visual own-app image",
+      "sha256": "f1918b2306bb97f7a83ea20c6d0dc6969064e0a849c4e0c35a0112cd3ad11d26"
+    },
+    {
+      "path": "artifacts/round16/settings/screenshots/1440-backups.png",
+      "review": "visual own-app image",
+      "sha256": "3b50153f7c9857f8b4cc51009f4b9ade68e4ed449f88c065a96f36900503a3f1"
+    },
+    {
+      "path": "artifacts/round16/settings/screenshots/1440-model-picker.png",
+      "review": "visual own-app image",
+      "sha256": "63a9936b6139259c68198b85b7d9ab041cc8db00b6abdb2980c21701112d01f3"
+    },
+    {
+      "path": "artifacts/round16/settings/screenshots/1440-skills.png",
+      "review": "visual own-app image",
+      "sha256": "ac1404f6e6b9653c3a0aeb212cfd5e91a3da0ec2cd53b5e95bf8106e7b3f231c"
+    },
+    {
+      "path": "artifacts/round16/settings/screenshots/390-appearance.png",
+      "review": "visual own-app image",
+      "sha256": "c785aa5901bbb16536973559f71cf8754380e3e50f0608ed6483072fd684fc9b"
+    },
+    {
+      "path": "artifacts/round16/settings/screenshots/390-backups.png",
+      "review": "visual own-app image",
+      "sha256": "dadf7e2c7a7d5ecccdb1b34115bdf2fe2f9be8ccdd6bbfdd67f73465bc55c08c"
+    },
+    {
+      "path": "artifacts/round16/settings/screenshots/390-settings.png",
+      "review": "visual own-app image",
+      "sha256": "08c4f768acead5db16fe97385dbd10b7cde465597409076cd1e5077274fa753c"
+    },
+    {
+      "path": "artifacts/round16/settings/screenshots/390-skills.png",
+      "review": "visual own-app image",
+      "sha256": "c425dd549162a8686a4bc113dda3706786f0db2d632db1e8167bc5818029aeda"
+    },
+    {
+      "path": "docs/FEATURE-MATRIX.md",
+      "review": "explicit rules and host inspection",
+      "sha256": "026baeea205d8e620198a93a81c1f2a6c5ecfe445342c6a01956b80283a59896"
+    },
+    {
+      "path": "extension/theme.css",
+      "review": "explicit rules and host inspection",
+      "sha256": "de86cf5939c620885bb68f46c4f0ffdf9940b19fe5c83f0f0d425772f8928c14"
+    },
+    {
+      "path": "scripts/audit/catalog.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "d12b834938f107dd5a9952c2914207b1f4823064a02e599ede4e3b5aaf1fb4b5"
+    },
+    {
+      "path": "scripts/click-audit.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "4ecbed8b739e1a1e1af50114b0ae33b2806d918e0655e15a7cbc5d76ccdbd13c"
+    },
+    {
+      "path": "server/auth.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "603a48463a7d3cc37c41aff3e3b408f8dbd3189c07be50513bf0aa75b9fc7a77"
+    },
+    {
+      "path": "server/core.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "db6085a835aeadddfeba0a19aecffa4df662cbf2fa081e713a76a42bfca6a085"
+    },
+    {
+      "path": "server/providers.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "0c8b6ce13954ae429905bf4ff3c234ef5e6357b3a330a105ab8c65d904bc3fc5"
+    },
+    {
+      "path": "shared/contracts.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "9a8c6e9a1e48849493af231436728b548400da40b4b007942cc073f104d0c8d2"
+    },
+    {
+      "path": "shared/depth-contracts.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "3c698cbec91b6952af61bf06d0a6984060662a8210a31b7d7af9ad5053a7a67d"
+    },
+    {
+      "path": "shared/types.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "5d78d08a273bc45e2482c54eb846c36de87a700c9668e09f01df8c999ff4d895"
+    },
+    {
+      "path": "src/App.tsx",
+      "review": "explicit rules and host inspection",
+      "sha256": "8a1c9c0ca5b1e0db8aab7ebd3f3d67e73a5f148bb229d17364d6ca82e5f14d25"
+    },
+    {
+      "path": "src/browser-voice.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "4f6345d23faf1f66626c6d23436909ccd74a1835e08fd376c812e4356a04f0bc"
+    },
+    {
+      "path": "src/components/AgentEditor.tsx",
+      "review": "explicit rules and host inspection",
+      "sha256": "6df7d7b9002f3c97e76eca117ae93e5bc6f7f48212e70b52616051c892da8385"
+    },
+    {
+      "path": "src/components/BackupModels.tsx",
+      "review": "explicit rules and host inspection",
+      "sha256": "b2d549771962fef3c6386ad685c63db1e0d6f4ae75c7f89e1344a9ffc54d59e0"
+    },
+    {
+      "path": "src/components/Conversation.tsx",
+      "review": "explicit rules and host inspection",
+      "sha256": "d15c7e002dcc7537c0929fc41df7f392582c0f8f79501e688ba8e70ca867212a"
+    },
+    {
+      "path": "src/components/Knowledge.tsx",
+      "review": "explicit rules and host inspection",
+      "sha256": "5449de4aba05b62287f9204c3f550dc4995a4dad896b4bff57e02c6a8af31712"
+    },
+    {
+      "path": "src/components/ModelPicker.tsx",
+      "review": "explicit rules and host inspection",
+      "sha256": "d14a548f6460a2a5312facee95d8051a4ccff0baf2d43e577c0de2a87bb34406"
+    },
+    {
+      "path": "src/components/SidePanel.tsx",
+      "review": "explicit rules and host inspection",
+      "sha256": "808328b81f88af4be0bb9a989c0ca6a23aa8bb597b708f4f2eb837394a0b7af2"
+    },
+    {
+      "path": "src/layout-fixes.css",
+      "review": "explicit rules and host inspection",
+      "sha256": "2f815f09f9052f070e703e396be4955cba477598f14fbe42b74bcfbe802fdf52"
+    },
+    {
+      "path": "src/locales/ar.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "8961cc63d55fdfcf74f5de2fa87587c14f82351388a2863007243ae15be53f36"
+    },
+    {
+      "path": "src/locales/de.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "4186b327e8c32fecd99682b833199407dc8b648b02c5606dc717aaf9df62a85b"
+    },
+    {
+      "path": "src/locales/en.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "31a14cfe9ff7250969000868753afabc7b835aad91ab60eca68dbdb5f18eb802"
+    },
+    {
+      "path": "src/locales/es.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "a5e01c99eba05d25d4d364e4a95977621749dc7024fbefbc11e8670969b86fbd"
+    },
+    {
+      "path": "src/locales/fr.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "ed228fa35dde42b6bfeb02498cfccf043203d31a5bbaa54ccf2781e2c324ecd5"
+    },
+    {
+      "path": "src/locales/hi.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "ac81551811d4256c93df4cb92e78311f6acd61636887d555e2bb84d97a434fc0"
+    },
+    {
+      "path": "src/locales/it.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "b9a17ba8c926ac917a96325e512685382e72e0fcb62cec32e3af11d7e204b386"
+    },
+    {
+      "path": "src/locales/ja.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "3167433b90f1e6533438194dd545b3cc92ed8896c9e3b4dd3e28925f773f522b"
+    },
+    {
+      "path": "src/locales/ko.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "8260c124f7c30086ee2f293b985ac729268b8eee083daf2e58801bbeda561987"
+    },
+    {
+      "path": "src/locales/pt.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "15600d6be8d9390fd92c6430662da489b2a6098393353984833d7066af8ddab6"
+    },
+    {
+      "path": "src/locales/ru.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "a48fce1c95f31381366ac0b8fb29a081d3f9f448e7b6674a810abcafefd9058e"
+    },
+    {
+      "path": "src/locales/zh.json",
+      "review": "explicit rules and host inspection",
+      "sha256": "44ba7fcd1620d13b1f34f97ff853a8b69ab869304dee1b599e68421da0493f8f"
+    },
+    {
+      "path": "src/tokens.css",
+      "review": "explicit rules and host inspection",
+      "sha256": "de86cf5939c620885bb68f46c4f0ffdf9940b19fe5c83f0f0d425772f8928c14"
+    },
+    {
+      "path": "tests/agent-settings.test.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "a9b942053a8531dcd51cefa3fb1e94dbdf5336ca22b1d1d2310d9702bc943807"
+    },
+    {
+      "path": "tests/e2e/agent-settings.spec.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "8feb5bed68fca066400c52d08f800bab2d6afaf94a04811c0615d4b6033d06f9"
+    },
+    {
+      "path": "tests/e2e/audit-inventory.spec.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "4a9347a66e8d95adf5b2b44aebad7381c20ce6d7465c5010200d83e4939c4975"
+    },
+    {
+      "path": "tests/e2e/workspace.spec.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "d136835a4b5e72de7a2bc019a7a0df3b698b68ae54358002ed4753709bfb89c7"
+    },
+    {
+      "path": "tests/round5-upgrade-voice.test.ts",
+      "review": "explicit rules and host inspection",
+      "sha256": "903d53c30c651fde5189784babfbe03bf5476605e31b05a3ad7e317f4b2d967b"
+    }
+  ]
+}

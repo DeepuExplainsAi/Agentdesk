@@ -1,0 +1,212 @@
+
+> agentdesk@0.1.0 click:audit
+> tsx scripts/click-audit.ts --only=^(agent-(settings|model-picker|backups-.+|instructions|memories|skills(-.+)?|files|tables|routines|usage|apps|permissions|folders|advanced)|new-agent)$ --output=.agentdesk/round16/settings/controls-release
+
+(node:509794) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+new-agent · AgentDesk home: rendered-change
+agent-settings · Agents: rendered-change
+new-agent · Workflows: rendered-change
+agent-settings · Threads: rendered-change
+new-agent · Usage: rendered-change
+agent-settings · Schedule: rendered-change
+new-agent · Library: rendered-change
+agent-settings · Providers: rendered-change
+new-agent · More pages: rendered-change
+agent-settings · Marketplace: rendered-change
+new-agent · Help and shortcuts: rendered-change
+agent-settings · Settings: rendered-change
+new-agent · Workspace settings: rendered-change
+agent-settings · Sidebar filters: rendered-change
+new-agent · New chat: rendered-change
+new-agent · All: already-selected
+agent-settings · Search chats: rendered-change
+new-agent · Unread: rendered-change
+agent-settings · Needs you: rendered-change
+new-agent · Edit sidebar tabs: rendered-change
+agent-settings · Open Nova: rendered-change
+new-agent · Open Atlas: rendered-change
+agent-settings · Open Pixel: rendered-change
+new-agent · Open Scout: rendered-change
+agent-settings · Open A very long teammate name that must never collide with adjac: rendered-change
+new-agent · the-idea-room 3: rendered-change
+agent-settings · Toggle sidebar: rendered-change
+new-agent · Cancel: rendered-change
+agent-settings · Nova Projects & planning: rendered-change
+new-agent · Avatar hue 260 option 0: already-selected
+agent-settings · Workspace tools: rendered-change
+new-agent · Avatar hue 0 option 1: rendered-change
+agent-settings · Choose model: rendered-change
+new-agent · Avatar hue 24 option 2: rendered-change
+new-agent · Avatar hue 45 option 3: rendered-change
+agent-settings · Pinned messages: rendered-change
+new-agent · Avatar hue 85 option 4: rendered-change
+agent-settings · Search messages: rendered-change
+new-agent · Avatar hue 150 option 5: rendered-change
+agent-settings · Open side panel: rendered-change
+new-agent · Avatar hue 173 option 6: rendered-change
+new-agent · Avatar hue 195 option 7: rendered-change
+agent-settings · Questions (1): rendered-change
+new-agent · Avatar hue 215 option 8: rendered-change
+new-agent · Avatar hue 235 option 9: rendered-change
+agent-settings · Main chat: rendered-change
+new-agent · Avatar hue 275 option 10: rendered-change
+agent-settings · Audit thread with a long title that must wrap safely across narro: rendered-change
+new-agent · Avatar hue 305 option 11: rendered-change
+new-agent · Avatar hue 330 option 12: rendered-change
+agent-settings · New thread: rendered-change
+new-agent · Avatar hue 350 option 13: rendered-change
+agent-settings · A. Plan my next task Turn a goal into practical next steps.: rendered-change
+new-agent · Avatar hue 28 option 14: rendered-change
+new-agent · Avatar hue 48 option 15: rendered-change
+agent-settings · B. Research a topic Compare information and identify useful sourc: rendered-change
+new-agent · Avatar hue 210 option 16: rendered-change
+agent-settings · C. Review my work Bring a draft or an idea for feedback.: rendered-change
+new-agent · Avatar hue 0 option 17: rendered-change
+new-agent · Avatar finish: rendered-change
+agent-settings · Something else: rendered-change
+new-agent · Avatar eyes: rendered-change
+new-agent · Randomize avatar: rendered-change
+agent-settings · Skip: rendered-change
+new-agent · Avatar shape 1: already-selected
+agent-settings · More message actions: rendered-change
+new-agent · Avatar shape 2: rendered-change
+agent-settings · Copy message: clipboard,notice
+new-agent · Avatar shape 3: rendered-change
+agent-settings · Reply to message: rendered-change
+new-agent · Avatar shape 4: rendered-change
+agent-settings · Pin message: rendered-change
+new-agent · Avatar shape 5: rendered-change
+new-agent · Avatar shape 6: rendered-change
+agent-settings · Branch from here: rendered-change
+agent-settings · Message Nova: rendered-change
+new-agent · Avatar shape 7: rendered-change
+agent-settings · Add to prompt: rendered-change
+new-agent · Avatar shape 8: rendered-change
+agent-settings · Create prompt with voice (browser-based): notice
+new-agent · Avatar shape 9: rendered-change
+agent-settings · Voice conversation: rendered-change
+new-agent · Avatar shape 10: rendered-change
+agent-settings · Cancel: rendered-change
+new-agent · Avatar shape 11: rendered-change
+new-agent · Avatar shape 12: rendered-change
+agent-settings · Change avatar: rendered-change
+new-agent · Name: rendered-change
+agent-settings · Name: rendered-change
+new-agent · What should this agent help with?: rendered-change
+agent-settings · Title: rendered-change
+new-agent · Reasoning effort: rendered-change
+agent-settings · Description: rendered-change
+new-agent · Model: rendered-change
+agent-settings · Reasoning effort: rendered-change
+new-agent · Browse models: rendered-change
+agent-settings · Model: rendered-change
+new-agent · Create agent: rendered-change
+agent-settings · Browse models: rendered-change
+new-agent · Inbox Helper Drafts replies and keeps follow-ups from slipping.: rendered-change
+new-agent · Trip Planner Compares options and builds practical itineraries.: rendered-change
+agent-settings · Chat color: rendered-change
+new-agent · Personal Organizer Turns notes, errands, and tasks into a simple : rendered-change
+new-agent · Shopping Scout Compares products, prices, and reviews before I bu: rendered-change
+agent-settings · Voice conversation: rendered-change
+agent-settings · Spoken replies: rendered-change
+agent-settings · Backup models Configure: rendered-change
+agent-settings · Compact replies Off: rendered-change
+agent-settings · Reply format text: rendered-change
+agent-settings · Instructions 1: rendered-change
+agent-settings · Memories 2: rendered-change
+agent-settings · Skills 1: rendered-change
+agent-settings · Files 00 byte: rendered-change
+agent-settings · Tables 0: rendered-change
+agent-settings · Routines 1: rendered-change
+agent-settings · Usage: rendered-change
+agent-settings · Apps: rendered-change
+agent-settings · Permissions: rendered-change
+agent-settings · Folders: rendered-change
+agent-settings · Advanced: rendered-change
+agent-model-picker · Close dialog: rendered-change
+agent-backups-empty · Browser: rendered-change
+agent-model-picker · Search models: rendered-change
+agent-backups-empty · Files: rendered-change
+agent-model-picker · demo-v1: already-selected
+agent-backups-empty · Threads: rendered-change
+agent-model-picker · demo-concise: rendered-change
+agent-backups-empty · Terminal: rendered-change
+agent-model-picker · Reasoning effort: rendered-change
+agent-backups-empty · Settings: rendered-change
+agent-model-picker · Save changes: rendered-change
+agent-backups-empty · Panel menu: rendered-change
+agent-backups-empty · Close side panel: rendered-change
+agent-backups-empty · Add backup model: rendered-change
+agent-backups-ordered · Move backup 1 down: rendered-change
+agent-backups-load-error · Retry: rendered-change
+agent-backups-ordered · Remove backup 1: rendered-change
+agent-backups-ordered · Move backup 2 up: rendered-change
+agent-backups-ordered · Remove backup 2: rendered-change
+agent-skills-enabled · All: rendered-change
+agent-skills-local · Local: rendered-change
+agent-skills-enabled · Enabled: already-selected
+agent-skills-local · Create skill: rendered-change
+agent-skills-enabled · Search skills: rendered-change
+agent-skills-local · a-clear-next-step Turn an idea into one small, useful action. v1: rendered-change
+agent-skills-enabled · Enable a-clear-next-step: rendered-change
+agent-memories · Add memory: rendered-change
+agent-instructions · Agent instructions: rendered-change
+agent-memories · Search memories: rendered-change
+agent-memories · Edit memory: rendered-change
+agent-memories · Delete memory: rendered-change
+agent-memories · Edit memory: rendered-change
+agent-memories · Delete memory: rendered-change
+agent-memories · Clear all memories for this agent: rendered-change
+agent-routines · Create routine in side panel: rendered-change
+agent-tables · New table: rendered-change
+agent-usage · Usage from: rendered-change
+agent-apps · Configure Custom HTTP connection: rendered-change
+agent-usage · Usage to: rendered-change
+agent-apps · Configure Custom command connection: rendered-change
+agent-usage · Export recorded usage CSV: download
+agent-apps · Connection name: rendered-change
+agent-apps · Connection kind: rendered-change
+agent-usage · View daily data: rendered-change
+agent-usage · Model: rendered-change
+agent-apps · Connection endpoint or absolute executable: rendered-change
+agent-usage · Agent: already-selected
+agent-apps · Connection arguments JSON: rendered-change
+agent-usage · Provider: rendered-change
+agent-apps · Connection credential: rendered-change
+agent-usage · Day: rendered-change
+agent-apps · Connection agent grant: rendered-change
+agent-usage · Switch to Nova: rendered-change
+agent-apps · Save custom connection: native-validation,native-validation,native-validation
+agent-usage · Switch to Atlas: rendered-change
+agent-apps · Connection test input: rendered-change
+agent-usage · Switch to Pixel: rendered-change
+agent-usage · Switch to Scout: rendered-change
+agent-usage · Switch to A very long teammate name that must never collide with : rendered-change
+agent-usage · Add agent: rendered-change
+agent-permissions · Close dialog: rendered-change
+agent-folders · Library agent: rendered-change
+agent-permissions · Ask & helpers: already-selected
+agent-folders · Library folder filter: rendered-change
+agent-permissions · Create & transfer: rendered-change
+agent-permissions · Memory review: rendered-change
+agent-folders · Recent files (7 days): rendered-change
+agent-permissions · Policies & tasks: rendered-change
+agent-permissions · Routines & workflows: rendered-change
+agent-permissions · Your question about this chat: rendered-change
+agent-permissions · Side question or helper task: rendered-change
+agent-permissions · Resume provider session: rendered-change
+agent-advanced · Return to composer: rendered-change
+agent-advanced · Start: rendered-change
+agent-advanced · Delete history: rendered-change
+agent-advanced · Agent starts new chats: rendered-change
+agent-advanced · Show the plan before long tasks: rendered-change
+agent-advanced · Manage automatic memory relevance: rendered-change
+agent-advanced · Browser profile agent: rendered-change
+agent-advanced · Session sharing: rendered-change
+agent-advanced · Apply session sharing: rendered-change
+agent-advanced · status browser profile: notice
+agent-advanced · save browser profile: notice
+agent-advanced · restore browser profile: notice
+agent-advanced · delete browser profile: notice
+205 distinct enabled controls; 0 failures

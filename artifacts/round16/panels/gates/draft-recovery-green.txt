@@ -1,0 +1,10 @@
+[WebServer] (node:332781) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+  ✓  1 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1440 (9.6s)
+  ✓  2 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 1024 (7.1s)
+  ✓  3 tests/e2e/conversation-panels.spec.ts:9:3 › docked conversation tools keep answers scoped and recoverable at 390 (6.4s)
+
+  3 passed (24.7s)

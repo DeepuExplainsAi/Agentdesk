@@ -1,0 +1,18 @@
+[WebServer] (node:790818) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:790766) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 7 tests using 1 worker
+
+(node:790962) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/e2e/audit-inventory.spec.ts:4:1 › all-control inventory includes native disclosures and only their currently visible children (829ms)
+  ✓  2 tests/e2e/audit-inventory.spec.ts:31:1 › layout detector measures native summary click targets too (310ms)
+  ✓  3 tests/e2e/audit-inventory.spec.ts:41:1 › chat navigation waits for delayed rows without collapsing a visible desktop sidebar (548ms)
+  ✓  4 tests/e2e/audit-inventory.spec.ts:65:1 › compact sidebar search explicitly expands and focuses the real chat search control (6.0s)
+  ✓  5 tests/e2e/audit-inventory.spec.ts:101:1 › radio inventory distinguishes checked no-op from enabled alternatives without exempting checkboxes (421ms)
+  ✓  6 tests/e2e/audit-inventory.spec.ts:123:1 › inventory keeps block-separated native radio labels addressable after snapshot node replacement (391ms)
+  ✓  7 tests/e2e/audit-inventory.spec.ts:137:1 › SVG connectors remain inventoried and actionable despite animated className objects (281ms)
+
+  7 passed (12.2s)

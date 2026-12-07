@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-12-06T19:36:17.576Z",
+  "mode": "targeted",
+  "screens": 18,
+  "expectedScreens": 18,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 187,
+  "records": [
+    {
+      "screen": "populated-usage",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-usage.png",
+      "controls": 27
+    },
+    {
+      "screen": "populated-team",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-populated-team.png",
+      "controls": 27
+    },
+    {
+      "screen": "depth-chat",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-depth-chat.png",
+      "controls": 54
+    },
+    {
+      "screen": "browser-populated",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1440x900-browser-populated.png",
+      "controls": 65
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1440x900-mcp-agent-approval.png",
+      "controls": 42
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1440x900-command-provider-manager.png",
+      "controls": 23
+    },
+    {
+      "screen": "populated-usage",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-usage.png",
+      "controls": 22
+    },
+    {
+      "screen": "populated-team",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-populated-team.png",
+      "controls": 27
+    },
+    {
+      "screen": "depth-chat",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-depth-chat.png",
+      "controls": 54
+    },
+    {
+      "screen": "browser-populated",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "1024x768-browser-populated.png",
+      "controls": 63
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "1024x768-command-provider-manager.png",
+      "controls": 21
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "1024x768-mcp-agent-approval.png",
+      "controls": 42
+    },
+    {
+      "screen": "populated-usage",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-usage.png",
+      "controls": 16
+    },
+    {
+      "screen": "populated-team",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-populated-team.png",
+      "controls": 21
+    },
+    {
+      "screen": "depth-chat",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-depth-chat.png",
+      "controls": 35
+    },
+    {
+      "screen": "browser-populated",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-browser-populated.png",
+      "controls": 31
+    },
+    {
+      "screen": "command-provider-manager",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "390x844-command-provider-manager.png",
+      "controls": 17
+    },
+    {
+      "screen": "mcp-agent-approval",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 1,
+      "screenshot": "390x844-mcp-agent-approval.png",
+      "controls": 31
+    }
+  ]
+}

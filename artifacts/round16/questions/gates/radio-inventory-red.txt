@@ -1,0 +1,50 @@
+[WebServer] (node:72122) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:72109) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:72130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 tests/e2e/audit-inventory.spec.ts:101:1 › radio inventory distinguishes checked no-op from enabled alternatives without exempting checkboxes (422ms)
+
+
+  1) tests/e2e/audit-inventory.spec.ts:101:1 › radio inventory distinguishes checked no-op from enabled alternatives without exempting checkboxes
+
+    Error: expect(received).toMatchObject(expected)
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+        "role": "radio",
+    -   "selected": true,
+    +   "selected": false,
+      }
+
+      106 |   );
+      107 |   const rows = await inventory(page);
+    > 108 |   expect(rows.find((row) => row.name === 'First')).toMatchObject({ role: 'radio', selected: true });
+          |                                                    ^
+      109 |   expect(rows.find((row) => row.name === 'Second')).toMatchObject({
+      110 |     role: 'radio',
+      111 |     selected: false,
+        at /home/user/Agentdesk/tests/e2e/audit-inventory.spec.ts:108:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/round16/radio-inventory-red/audit-inventory-radio-inve-3159c-ithout-exempting-checkboxes/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/round16/radio-inventory-red/audit-inventory-radio-inve-3159c-ithout-exempting-checkboxes/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round16/radio-inventory-red/audit-inventory-radio-inve-3159c-ithout-exempting-checkboxes/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round16/radio-inventory-red/audit-inventory-radio-inve-3159c-ithout-exempting-checkboxes/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/audit-inventory.spec.ts:101:1 › radio inventory distinguishes checked no-op from enabled alternatives without exempting checkboxes

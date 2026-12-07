@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 
-it('keeps tracked source and narratives neutral, excluding only the rule dictionary', () => {
+it('keeps tracked and new non-ignored source and narratives neutral, excluding only the rule dictionary', () => {
   const dictionary = 'scripts/forbidden-words.txt';
   const rules = readFileSync(dictionary, 'utf8')
     .trim()
@@ -10,7 +10,11 @@ it('keeps tracked source and narratives neutral, excluding only the rule diction
     .map((s) => new RegExp(s, 'i'));
   expect(rules.length).toBeGreaterThanOrEqual(5);
   const violations: string[] = [];
-  for (const file of execFileSync('git', ['ls-files', '-z'], { maxBuffer: 16 * 1024 * 1024 })
+  for (const file of execFileSync(
+    'git',
+    ['ls-files', '--cached', '--others', '--exclude-standard', '-z'],
+    { maxBuffer: 16 * 1024 * 1024 },
+  )
     .toString()
     .split('\0')) {
     if (!file || file === dictionary || !existsSync(file)) continue;

@@ -1,0 +1,96 @@
+{
+  "round_base": "6202cff0c48ad16e3d5c4a3f785c66797c38c4d2",
+  "mode": "delegation; manual host-agent application; no external model/provider scan",
+  "source_files_scanned": 19,
+  "new_findings_during_post_fix_delegation": {
+    "critical": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "round_findings_before_delegation": {
+    "critical": 0,
+    "high": 0,
+    "medium": 2
+  },
+  "source_files": [
+    {
+      "path": "server/runner.ts",
+      "sha256": "9408bca84f1da701750969f9a5814d996871041bffc6fa6b9e4549954712a9b9"
+    },
+    {
+      "path": "tests/runner-closure.test.ts",
+      "sha256": "af6b31e664f52f5dd84852d192fe29b020907bd9b458d8e9610ffc2850358e05"
+    },
+    {
+      "path": "tests/fixtures/runner-events.mjs",
+      "sha256": "18b1c9bb70d68cba2eada05200e5da59ecc92e617e0c8842c0f43ceedd21000d"
+    },
+    {
+      "path": "tests/e2e/runner-closure.spec.ts",
+      "sha256": "868190ab137bac2beea8f141208bb94700811bfed9cbfcc89c514ef154fe36fb"
+    },
+    {
+      "path": "tests/reach-catalogs.test.ts",
+      "sha256": "60e28eaab4592a965a9bba0257b9120d58fad070adb115190b9be1faeed7549b"
+    },
+    {
+      "path": "docs/API.md",
+      "sha256": "f75403329eb7c83f1d2c24e62411c8c84d3c4ea0f02136ecfb825d8e1a409935"
+    },
+    {
+      "path": "scripts/display-labels.json",
+      "sha256": "687aedbb751a39ebdb2264d07d0f562b0f1efd458510a6fac7cc86d0c7bbbba3"
+    },
+    {
+      "path": "src/locales/ar.json",
+      "sha256": "0b74b287bc6f0ebb910bad7d6d97529e1dba7178c5bd03dd50b7f5132f8102cf"
+    },
+    {
+      "path": "src/locales/de.json",
+      "sha256": "6e55137bde3e190e25abcfc06d9efeabb74ea6177057b4872b1994f447701b1f"
+    },
+    {
+      "path": "src/locales/en.json",
+      "sha256": "33c32cc0babbd1b9e1c584ea657925fcf7ef8813555d126cd6ce28b4785d78bc"
+    },
+    {
+      "path": "src/locales/es.json",
+      "sha256": "0d9ef5389e1854014f0bcc91d4d570fec4bd8e6f5a3a43bbe60c076a2c5386f5"
+    },
+    {
+      "path": "src/locales/fr.json",
+      "sha256": "7863cb9b5ba72ec6848aa9dcd469537f3872e47b91213779f1ae4b2f24d9257a"
+    },
+    {
+      "path": "src/locales/hi.json",
+      "sha256": "daf798d36f542e58f4e2464feb786d896c3ce5e30fd63fb958b41aaa673e0023"
+    },
+    {
+      "path": "src/locales/it.json",
+      "sha256": "566deaa4a249eb2db434f062551d19b8f332bbe6a441191f8094d327f0b2b57d"
+    },
+    {
+      "path": "src/locales/ja.json",
+      "sha256": "e576655d81e2bab4b2986d51efe530c57538afd0ca36571d02a8086d80a8dfa7"
+    },
+    {
+      "path": "src/locales/ko.json",
+      "sha256": "b94a4a00435402ddba3fe6aa9ac3ee145364afc1b2d3003aa39a50f96b7d0e97"
+    },
+    {
+      "path": "src/locales/pt.json",
+      "sha256": "5632efd239f61510835550a89070f5fc24aa7c8ca82316d23aedf578a89377ef"
+    },
+    {
+      "path": "src/locales/ru.json",
+      "sha256": "0f96ea2a94cd2d78de448c64c6340cceb6677031a560814298b3d3d5fc916a9c"
+    },
+    {
+      "path": "src/locales/zh.json",
+      "sha256": "7db269a14c3af4df8cd566d9ddaa8d9a6cace5f5cd1fcf53afd4f820feee9499"
+    }
+  ],
+  "artifact_paths_delegated": 92,
+  "artifact_review": "Manual narrative consistency and evidence inventory review; representative screenshot inspection, not textual scanning of binary contents. No additional High/Critical/Medium finding."
+}

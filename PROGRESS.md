@@ -1,3 +1,40 @@
+# User-like verification follow-up
+
+The standing user requirement is recorded in `AGENTS.md`: open and exercise the actual UI, verify meaningful outcomes and persistence, inspect representative screenshots, fix defects and retest; build/unit counts alone are insufficient.
+
+- Full crawl completed **187 states / 1,089 distinct enabled controls**, with **2 original replay failures preserved**. Corrected affected states: **88 controls / 0 failures**. The compact-only search control additionally passes an explicit real-app regression; the full 1,089 were not all rerun after fixes.
+- Full responsive matrix: **561/561 cases / 0 findings** at desktop, tablet and phone widths.
+- Functional browsers: **58/58 / 0 retries** in one run, plus **1 separately passing compact-control test**; not a single 59-test run.
+- **229 units / 49 files**, **37 offline contracts**, compiler/web build, desktop bundle and formatting pass.
+- Actual fixes: CRM exported-CSV reimport/tag preservation, embedded-browser real reload, native disclosure target sizes, readable phone customer actions. New journeys verify error/draft/retry, cancel/focus, every optional customer column, actual downloads, delete/import/reload and disabled boundaries; authenticated Team now sends through the UI and verifies recipient/persistence.
+
+Authoritative receipts, failed attempts, source manifests, limitations and commands: [`artifacts/user-walkthrough/README.md`](artifacts/user-walkthrough/README.md). Local fixtures only; no real external-account, interactive native-GUI, complete translation or private-value clearance claim. Existing draft PR3 retained; no merge.
+
+## Previous verification record (historical)
+
+# Round 14 — local verification follow-up
+
+Fresh local fixture checks replace the initial blocked-dependency receipt. **Not full behaviour-parity or external-service acceptance.**
+
+| Gate / scope                 | Actual result                                                                                        |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------- |
+| Dependencies                 | Locked npm ci succeeded,445 packages; install scripts skipped                                        |
+| Full units/integration       | PASS226 tests/48 files; plus37 dependency-free contracts                                             |
+| Web / desktop compilation    | PASS production web build/typecheck and desktop bundle; no native installer/GUI certification        |
+| Format                       | PASS; final receipt in artifacts/round14/format.txt                                                  |
+| Depth / Team browser         | PASS2tests/0retries, including authenticated three-member privacy/read-only/UI behavior              |
+| Trace / quiet / limits / RTL | Explicit fixture test and additional screenshots; current final browser receipt in artifacts/round14 |
+| Targeted geometry            | PASS21states/viewports,0findings                                                                     |
+| Before / after               | 21/21 captures; baseline separately built from639f9b9; not reused prior-round images                 |
+| Broader browser coverage     | PASS51tests/0retries in one final stable-source run; global crawl/smoke matrix excluded              |
+| Locales                      | Twelve-choice/persistence/RTL mechanics verified; eight prose translations remain incomplete         |
+| Private audit                | Exit1/no actual local private value; no clearance                                                    |
+| Delivery                     | Existing draft PR3 on fixed session branch; no merge                                                 |
+
+Actual JSX/localization bugs and test-harness/fixture mistakes were fixed, not hidden by skipped assertions. Failed-attempt provenance: artifacts/round14/README.md. Source map: docs/MECHANISM.md; remaining scope: GAPS R14 rows.
+
+## Earlier progress (historical)
+
 # Round 13 — targeted UI delivery and offline runner hardening
 
 | Area             | Actual current result                                                                                                                              | Evidence / rerun                                                              |

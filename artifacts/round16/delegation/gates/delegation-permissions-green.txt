@@ -1,0 +1,10 @@
+RUN  v5.1.2 /home/user/Agentdesk
+
+(node:128033) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/delegation.test.ts (11 tests) 527ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  04:12:27
+   Duration  908ms (tests 66%, transform 17%, import 16%, worker 1%)

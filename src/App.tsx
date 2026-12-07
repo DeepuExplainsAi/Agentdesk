@@ -1,3 +1,5 @@
+import { remainingShare } from '../shared/provider-limits';
+import { sidebarPreview } from '../shared/quiet-run';
 import { appearance } from './appearance';
 import { label as displayLabel } from './i18n';
 import { t as tr, label } from './i18n';
@@ -36,6 +38,7 @@ export type Page =
   | 'Workflows'
   | 'Memories'
   | 'Library'
+  | 'Dashboard'
   | 'Providers'
   | 'Usage'
   | 'Marketplace'
@@ -54,6 +57,23 @@ export const pages: { name: Page; icon: IconName }[] = [
   { name: 'Providers', icon: 'market' },
 ];
 export default function App() {
+  const [limitNow, setLimitNow] = createSignal(Date.now());
+  onMount(() => {
+    const heartbeat = () => {
+      setLimitNow(Date.now());
+      if (identity() && identity()?.role !== 'read-only' && document.visibilityState === 'visible')
+        void command('team.heartbeat', {
+          status: localStorage.getItem('agentdesk:presence') === 'busy' ? 'busy' : 'online',
+        }).catch(() => {});
+    };
+    heartbeat();
+    const timer = setInterval(heartbeat, 15000);
+    document.addEventListener('visibilitychange', heartbeat);
+    onCleanup(() => {
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', heartbeat);
+    });
+  });
   const [channelEditor, setChannelEditor] = createSignal(false);
   const [conversationId, setConversationId] = createSignal('');
   const [page, setPage] = createSignal<Page>('Agents');
@@ -98,6 +118,14 @@ export default function App() {
     if (list?.length && !list.some((a) => a.id === selected()) && editor() !== null)
       setSelected(list[0].id);
   });
+  const pendingQuestions = (agentId?: string) =>
+    (snapshot()?.questions || []).filter(
+      (question) =>
+        question.status === 'pending' &&
+        (agentId
+          ? question.agentId === agentId
+          : snapshot()?.agents.some((agent) => agent.id === question.agentId && !agent.hidden)),
+    );
   const agents = createMemo(() => {
     let a = (snapshot()?.agents || []).filter(
       (a) =>
@@ -106,6 +134,7 @@ export default function App() {
         (!search() || `${a.name} ${a.title}`.toLowerCase().includes(search().toLowerCase())) &&
         (tab() === 'Unread' || filter() === 'Unread' ? a.unread : true),
     );
+    if (tab() === 'Needs you') a = a.filter((agent) => pendingQuestions(agent.id).length > 0);
     if (filter() === 'Working') a = a.filter((a) => a.status === 'working');
     if (sort() === 'Recent activity') a = [...a].sort((a, b) => b.updatedAt - a.updatedAt);
     if (sort() !== 'Recent activity')
@@ -211,7 +240,7 @@ export default function App() {
     for (const d of complete) {
       if (seenDeliveries.has(d.id)) continue;
       seenDeliveries.add(d.id);
-      if (d.suppressNotification) continue;
+      if (d.suppressNotification || d.quietPending || d.quiet) continue;
       const allowed = deliveryNotificationAllowed(
         state.agents.find((a) => a.id === d.agentId),
         state.settings.notificationLevel,
@@ -323,6 +352,7 @@ export default function App() {
                         'Schedule',
                         'Usage',
                         'Library',
+                        'Dashboard',
                         'Providers',
                         'CRM',
                         'Email',
@@ -340,15 +370,34 @@ export default function App() {
             </div>
           </div>
           <div class="rail-bottom">
-            <button
-              class="usage-ring"
-              aria-label={tr('ma5f5c2f55182')}
-              aria-current={page() === 'Usage' ? 'page' : undefined}
-              title={tr('m0cabe02810d5')}
-              onClick={() => navigate('Usage')}
+            <For
+              each={snapshot()?.providers.filter(
+                (p) => remainingShare(p.limits, limitNow()) !== undefined,
+              )}
             >
-              ∞
-            </button>
+              {(provider) => (
+                <button
+                  class="usage-ring reported-limit"
+                  style={{
+                    '--remaining-share':
+                      String((remainingShare(provider.limits, limitNow()) || 0) * 100) + '%',
+                  }}
+                  aria-label={
+                    provider.name +
+                    ': ' +
+                    Math.round((remainingShare(provider.limits, limitNow()) || 0) * 100) +
+                    '% ' +
+                    tr('r14Remaining')
+                  }
+                  title={provider.name}
+                  onClick={() => navigate('Usage')}
+                >
+                  <span>
+                    {Math.round((remainingShare(provider.limits, limitNow()) || 0) * 100)}%
+                  </span>
+                </button>
+              )}
+            </For>
             <IconButton
               icon="market"
               label={tr('mc608981d8d68')}
@@ -606,6 +655,13 @@ export default function App() {
                 {tr('mb4e02989ab26')}
                 <span>{snapshot()?.agents.filter((a) => a.unread).length || 0}</span>
               </button>
+              <button
+                classList={{ active: tab() === 'Needs you' }}
+                onClick={() => setTab('Needs you')}
+              >
+                {tr('r16NeedsYou')}
+                <span>{pendingQuestions().length}</span>
+              </button>
               <IconButton
                 icon="sliders"
                 label={tr('md9d9d70aa387')}
@@ -757,12 +813,18 @@ export default function App() {
                         <small>
                           {a.status === 'working'
                             ? tr('m6a7c277bdc6e')
-                            : snapshot()
-                                ?.messages.filter((m) => m.agentId === a.id)
-                                .at(-1)
-                                ?.text.slice(0, 70) || tr('mf42e0f66017d')}
+                            : sidebarPreview(
+                                snapshot()?.messages || [],
+                                snapshot()?.deliveries || [],
+                                a.id,
+                              ) || tr('mf42e0f66017d')}
                         </small>
                       </span>
+                      <Show when={pendingQuestions(a.id).length}>
+                        <span class="needs-you-badge" aria-label={tr('r16NeedsYou')}>
+                          {pendingQuestions(a.id).length}
+                        </span>
+                      </Show>
                       {a.unread && <i class="unread-dot" />}
                     </button>
                     <button
@@ -855,7 +917,12 @@ export default function App() {
                   </div>
                 )}
               </For>
-              <Show when={!['Agents', 'Working', 'Unread', 'Hidden'].includes(filter())}>
+              <Show
+                when={
+                  tab() !== 'Needs you' &&
+                  !['Agents', 'Working', 'Unread', 'Hidden'].includes(filter())
+                }
+              >
                 <div class="group-label channel-group">
                   <Icon name="down" size="var(--size-12px)" />
                   {tr('m4c8906cf76f5')}
@@ -895,13 +962,13 @@ export default function App() {
                 <div class="sidebar-empty">
                   <Icon name="chat" size="var(--size-24px)" />
                   <p>
-                    {search() || tab() === 'Unread' || filter() !== 'All chats'
+                    {search() || tab() !== 'All' || filter() !== 'All chats'
                       ? tr('m884e655a3eca')
                       : tr('md449e9d89832')}
                   </p>
                   <button
                     onClick={() => {
-                      if (search() || tab() === 'Unread' || filter() !== 'All chats') {
+                      if (search() || tab() !== 'All' || filter() !== 'All chats') {
                         setSearch('');
                         setFilter('All chats');
                         setTab('All');
@@ -911,7 +978,7 @@ export default function App() {
                       }
                     }}
                   >
-                    {search() || tab() === 'Unread' || filter() !== 'All chats'
+                    {search() || tab() !== 'All' || filter() !== 'All chats'
                       ? tr('m7179ea0035fc')
                       : tr('m88dcddea044f')}
                     <Icon name="arrow" size="var(--size-13px)" />
@@ -993,6 +1060,7 @@ export default function App() {
                   agent={agent()!}
                   conversationId={conversationId() || undefined}
                   title={channel()?.name}
+                  browserOpen={panel() === 'Browser'}
                   settingsOpen={panel() === 'Agent settings' && editor()?.id === agent()?.id}
                   onEdit={() => {
                     if (panel() === 'Agent settings' && editor()?.id === agent()?.id) {
@@ -1006,25 +1074,24 @@ export default function App() {
                   }}
                   onAgent={openAgent}
                 />
-                <Show when={['Agent settings', 'Skills'].includes(panel()) && editor()?.id}>
-                  <AgentEditor
-                    agent={editor()!}
-                    onClose={() => {
-                      setEditor(undefined);
-                      setPanel('');
-                    }}
-                    onCreated={openAgent}
-                    onPanel={(name) => {
-                      if (name === 'Usage') {
+                <Show
+                  when={['Agent settings', 'Skills'].includes(panel()) ? editor() : undefined}
+                  keyed
+                >
+                  {(editingAgent) => (
+                    <AgentEditor
+                      agent={editingAgent}
+                      onClose={() => {
                         setEditor(undefined);
                         setPanel('');
-                        navigate('Usage');
-                        return;
-                      }
-                      if (name !== 'Skills') setEditor(undefined);
-                      setPanel(name);
-                    }}
-                  />
+                      }}
+                      onCreated={openAgent}
+                      onPanel={(name) => {
+                        if (name !== 'Skills') setEditor(undefined);
+                        setPanel(name);
+                      }}
+                    />
+                  )}
                 </Show>
                 <Show when={panel() === 'Skills' && editor()?.id}>
                   <SkillsDialog agentId={agent()!.id} onClose={() => setPanel('Agent settings')} />
@@ -1037,6 +1104,7 @@ export default function App() {
                   }
                 >
                   <SidePanel
+                    conversationId={conversationId() || undefined}
                     agent={agent()!}
                     tab={panel()}
                     onTab={setPanel}

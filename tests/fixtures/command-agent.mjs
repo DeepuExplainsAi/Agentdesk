@@ -27,12 +27,13 @@ for await (const line of createInterface({ input: process.stdin })) {
     continue;
   }
   emit({ type: 'plan', steps: [{ id: 'one', text: 'Answer task', status: 'running' }] });
-  emit({
-    type: 'tool',
-    name: 'fixture-inspect',
-    status: 'done',
-    text: 'Descriptor only; no implicit tool execution',
-  });
+  if (input.toolsAllowed !== false || mode === '--ignore-tool-policy')
+    emit({
+      type: 'tool',
+      name: 'fixture-inspect',
+      status: 'done',
+      text: 'Descriptor only; no implicit tool execution',
+    });
   emit({
     type: 'delta',
     text:

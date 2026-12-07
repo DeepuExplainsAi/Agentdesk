@@ -1,0 +1,490 @@
+{
+  "mode": "host-applied delegated review; not independent",
+  "passes": 3,
+  "high": 0,
+  "critical": 0,
+  "medium": 0,
+  "scope": "Every changed path receives explicit delegation rules; manifest excludes its own recursive content hash.",
+  "files": [
+    {
+      "path": "DECISIONS.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "9129a5f649e9498d7fd8dc5bec00bbbb9d3189d4fda48bf48204040af34f363b"
+    },
+    {
+      "path": "GAPS.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "92904ddc8cf110cff5dc0d1587f43ae7aa2ca02e294f102d17a7635b24ee7642"
+    },
+    {
+      "path": "artifacts/round16/gap-matrix.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "dc1b41914cd950ca2c246b246d3d3213fe4392996ccba465ba0adda31066852e"
+    },
+    {
+      "path": "artifacts/round16/marketplace/README.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "5926752671bc9e5e3111c67554919e3f65452b287e2522357475c91aebb83186"
+    },
+    {
+      "path": "artifacts/round16/marketplace/REVIEW.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "a7096f70d075ebd9be0e88d54d5c4a489adbb0839c318edf8b0bacf138464a24"
+    },
+    {
+      "path": "artifacts/round16/marketplace/controls.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "78cd29e16f8095610d495052d0bf1d98e15d5329b9bc1642cccdacc754b32216"
+    },
+    {
+      "path": "artifacts/round16/marketplace/gates/browser.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "127d420aed8994b23f7c04abed6efcb85d89a5914b80463cb9c885705f5ae6b5"
+    },
+    {
+      "path": "artifacts/round16/marketplace/gates/concurrent-installs.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "1c8368b3a001bc5d4b97467baefa4ea4c5a9471a652168bc8816567dbdcbae4b"
+    },
+    {
+      "path": "artifacts/round16/marketplace/gates/connection-status.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "ebdcc8bfcf8f2d420e467bf33f11e58f9a3d572a84b5c9b972e811b770694af0"
+    },
+    {
+      "path": "artifacts/round16/marketplace/gates/desktop.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "4637a9eab13f5483447f7e00ba6d982f0867dc348b02506333026177924dce75"
+    },
+    {
+      "path": "artifacts/round16/marketplace/gates/focus-regression.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "e9265c59d83c9f66e9839fe03a966b4b49d6ed1df1a5625bd5d472c7f78251bb"
+    },
+    {
+      "path": "artifacts/round16/marketplace/gates/format.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "7af90d543748c5991cf333407cb7ef7d3efde04c8ffed1159f8c96d30e1471c6"
+    },
+    {
+      "path": "artifacts/round16/marketplace/gates/hygiene.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "bc50eeab0f512ada5400810df31f20bf48deabf4c71afc61ddbcfdbcf0f0e5f1"
+    },
+    {
+      "path": "artifacts/round16/marketplace/gates/offline.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "0abd2977e9c083ccd8b2d8cf35c6d1e814de282ee7667d6fc39efbcbcf350ba6"
+    },
+    {
+      "path": "artifacts/round16/marketplace/gates/units.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "2bb6e7401068e1e339aff3b020b3a297e9070a692fa0e8d952c7243ef9db8522"
+    },
+    {
+      "path": "artifacts/round16/marketplace/gates/web.txt",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "1fe932dbf5f9829335d979986366a46296a25b555232591066246b0923d2325d"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "80047cd85ef84644fb70e311d346eeb3d77c10849c2d07f04786cba41c00d802"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-empty-marketplace.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "7cdbd935cf43469152e025fbba47d7cb0ded6e64b6f5e239366356c68fe38707"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-agent-detail.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "46e274ee50948c355fceb40abdf1a8331384df80b97ca9c82d4b992fe57cb396"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-agents.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "0323f5f0e7650aa86db0af036256d323a965f6218e191ff9da68249c98f615e3"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-apps.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "089c360d50f4464ec373fa4a8076b84ecd348ad236c6b99fa7b60cd0e511b79d"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-category.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "7cd0354c5fd48b82bc72b6efebde85b410fa8fcf480098508d2202bae5e43413"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-custom-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "b8407928382e3692c396e114ab6488812eaa8127fee56c20c349a31b3e473966"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-install-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "2d0ef8591e80aa15e98dcd89e5bb2d10e079b4638aa2fc60bfdecfcfc7a8abcc"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-load-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "2158f2753f9bb3f58457b943782eda066b5bf82c68d6d4444c7ab03201a637ba"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-local-catalog.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "9508b4f24b881af00fa487ed5d8190b883666dd5558586924813823df0c454f2"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-search-empty.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "67edf4fc791b2d2617a648fe9d0d0d486acb3613c883e1d5fe3d195158d49fc0"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-skill-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "d6d9392f8f90a6e9ae63c436d72c39a3cccc737b4ecaaa1330d604d7e918f01b"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-skills-category.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "cbdc6390a3cda7a00c076230a8b50899d1e5e2a22a82def08a208cddf0e8be84"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-marketplace-skills.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "9ccd0857fbd53c34eee7bd000d8de9c285df28d78c45d3c0728eafa38f5b27c3"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1024x768-populated-marketplace.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "dff62d68d9e356af21ef0b36ef79e5c63af299c67bf7908ac016b22ab088882a"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-empty-marketplace.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "63e3a743d845894fc224bccf5a06533d3ce1c188ecc3cb082049cf4ec709babe"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-agent-detail.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "3ae850e6453b1773665fb0151492358382edce8d66a2a955b51595410e56a40e"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-agents.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "94de2f0f915d1a05d7eef0bbe7b417b94a20a1b5033c5515f6a6a20c923eb7e7"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-apps.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "a23c1981d3d07a3ecb705a53c77fd165ef0859486578db9a72f092246a7ee0c4"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-category.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "9b14ca4b61b97230cef0d8b6977ae1231f5013bdc9643cc7e41df7d306e5b125"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-custom-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "c131f353ea93a85bac80d08bfefa63ee63d310cb21a615f8ed83232387ee42b5"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-install-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "1356ec0149c8d366e4bbf4d79007dc400cf8b4fde56ff3f4e972f8385e44355f"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-load-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "b378ead7a9d56e8f3244d01f4938de7bba09495d07f2cf7fcb5fff1fea04015f"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-local-catalog.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "1c95f59c7a9e3ec194eb576cedd5922bf979e7d8675412f8c15388379f66aa22"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-search-empty.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "41f8ccda40f7d17f4479af64fbdce57db09091057e2799411406a653432d93ca"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-skill-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "2587672005d578e8a0063cdbd3f03e6e791ae4f301146fcbdb121842db4b199a"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-skills-category.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "7db3cf0d046fbed59f49b126d18ea9913703ffdad1817a9d2fff15c37bdcc09f"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-marketplace-skills.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "a0f102ef9f4dd69ef13f4d5c58efa0a0ac12cc29ff75e204c4df636622da7f0d"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/1440x900-populated-marketplace.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "baceefd02e45513c5c65e9de1fbe5034df1752a77b6bbdfefd9c471312dea64d"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-empty-marketplace.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "534f6606d5e659a7371fcf167c2ab420631f5296f17eac0a4402b835633915fe"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-agent-detail.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "c5f472921a1a123e0b5079457b9fb33fa00cf6f43809bf77565af617b426125b"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-agents.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "7fad656e47acbb2ae4457f7984e75756920c61732729e1f84d2176424b993ffd"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-apps.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "4762d1e263cf35656a5aba5e48daba2df0c8e817e37363da07e60194ef195b5f"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-category.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "61b4b943db15e09bcb429c4e3b5dbddd41c448566fc387fbe786c84efd628e43"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-custom-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "5130ec1f0a179e8c8f098c1770db2c785e8744189211774022bf5e092ea0a876"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-install-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "515513b9a389fdb1e9fa95c2db9009a1ba36fefa8aea324fdeb081267741616a"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-load-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "b9c57dc0432675fc545f306aa00bfc262becde66ea200b9b4834153adf4b6788"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-local-catalog.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "40ff4bdbdf671785b3766749d043bd900ae914e4dd98eeec740a19b61bac80b1"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-search-empty.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "65d9bcc746dab29f0ce27056eb05c9ef4c236c53312fdf3b77ea900f061f1fd3"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-skill-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "f626c2a1b38a7cef748931c5f22af2d068c36fdeb6e36dc7b877142e30c58b2e"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-skills-category.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "e70da45654c49aacd5aa3f2e4d01127f1c7e95f2a3c73f78789aba5ef4a693fc"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-marketplace-skills.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "1e9218ee7e6ce3de3c2b94212b24ecbc94d7bdacb2818d968c5cac7e5c417a8b"
+    },
+    {
+      "path": "artifacts/round16/marketplace/layouts/390x844-populated-marketplace.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "4762d1e263cf35656a5aba5e48daba2df0c8e817e37363da07e60194ef195b5f"
+    },
+    {
+      "path": "artifacts/round16/marketplace/ocr-final-rules.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "9ecf8732c56605e8750d07c1f689846e2bedfeae8d4172201a3443b51d51f45d"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/1024-connection.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "6d553383a632a1914a9ae6ba2555c85729effdca11e2a5c236890f219aaa0ef3"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/1024-load-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "a8522f70895ff60c6f496f80359f4294f0b4336a465b32fc699bf47beba45871"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/1024-skills.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "8b63c0d53b1a03afc5325ba41a77ce6ce171882a62aed15865f47cfbf95a462b"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/1024-versioned-catalog.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "91904909bf86ee56c3d3a70cf772abc55b8064177e26c6a5765eab1b35ea727a"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/1440-connection.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "1ae3761caf1e9a808be8d0aca82604547df45ad39318b7ba9276c295fbe9e94b"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/1440-load-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "0eccb7ae098ad0813395a4997a3fa5f80e998327b5752ce8cd2ea981ed8a7dc9"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/1440-skills.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "24f68e9588af33a1fe1a541eb45b9fd6acf9e55501c517124bece2be150347a7"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/1440-versioned-catalog.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "e3a31a081a7d8c0524ff1ad1ec9f756a8bdcd6674bebc3dfd9d2b4d705fb2313"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/390-connection.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "13dd2afbb44496d22b5b89d476326f3d3f9766506b5161ec19410ae96ba8803f"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/390-load-error.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "b9767edd9a10ff3a74f5d173da58074979dc9901454ec03c174ad8c621bcb881"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/390-skills.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "051960aad26c81f2f8be2d8aaa1de516f8d000c10dcd6000956f482d80111284"
+    },
+    {
+      "path": "artifacts/round16/marketplace/screenshots/390-versioned-catalog.png",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "241055b0ff382ac743eb64791c416c4b901343527fa798e4bda4c24bc508122f"
+    },
+    {
+      "path": "docs/FEATURE-MATRIX.md",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "f5dc3c8330b976d0a262b35cac0efd472b78706eeb074a75f9547b33b4854631"
+    },
+    {
+      "path": "scripts/audit/catalog.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "0e368de2a72d6bfabac94ebac3877c87bd83cd25a4c9f59df4148d359df88c46"
+    },
+    {
+      "path": "server/settings.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "c65d4da0dc3a38d8fab6bc306cbf062112a92c40641ccd29a1faaf2f2a346769"
+    },
+    {
+      "path": "shared/catalog.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "6a1c7da0f00f96ead64e9df20a07c22ec939a7f4bfcbf454796097937177d1f2"
+    },
+    {
+      "path": "src/components/Connections.tsx",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "feca0ddd2e3d212c008300f903b1bbbcef7c85282d118e06ac1e8b52ec01e0a4"
+    },
+    {
+      "path": "src/components/Marketplace.tsx",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "088f6b9619429bb740f7839245e1147ded1a6fe74931f7be7f1477b469e46ef6"
+    },
+    {
+      "path": "src/components/WebFeatures.tsx",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "05e80fbc1456c1e9b310c7b718c6551c6e4e5fe790c69789f397bd0774bc30a0"
+    },
+    {
+      "path": "src/layout-fixes.css",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "d7dfd8d82cfe2209e3abaa38e8131aa0e97df6ee6b195ab540f0cfd921c9108d"
+    },
+    {
+      "path": "src/locales/ar.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "a5d9980ae5367a7dcd41c2ad3bb3bb46dce84dc38a4a3f975eeaaff4ca24849e"
+    },
+    {
+      "path": "src/locales/de.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "3fd38ea0d0d3ec43710b61c7827cd863fdcc757bba17bf4844867ac2f15112a0"
+    },
+    {
+      "path": "src/locales/en.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "26c1aa5b85df96a80bad6cde1fb722c14f1aaead6abee7af9a57070db5667a63"
+    },
+    {
+      "path": "src/locales/es.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "f2f42e9bc85d478bc038b2a787d974caad48fc7a0c13f142a42b254f68c0c374"
+    },
+    {
+      "path": "src/locales/fr.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "47b469975124e5ecc83064a89c48ae355ea18087a655fffad784565b4d1c3aca"
+    },
+    {
+      "path": "src/locales/hi.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "544eb4f05fa626e83bf8397971afdadf80e4526d060fdeddaa5dfb648759cc64"
+    },
+    {
+      "path": "src/locales/it.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "a92de47a6000dc2d7d10a811867841dc8caecfd5fb2b2a8a65c730675efaaae2"
+    },
+    {
+      "path": "src/locales/ja.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "61e0a2a31872c5518ad1c59f1099423e5ef779f8839642f0f10a2291196a17c3"
+    },
+    {
+      "path": "src/locales/ko.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "7a94d57153bf1eb8ab0b8a09f2d84522b8c91257070e1e9c87fbebb5e6c15d47"
+    },
+    {
+      "path": "src/locales/pt.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "1b0938cef11f856d1fbe69ed086e4c0dc26834c8341afddf6de3d745bcb1590e"
+    },
+    {
+      "path": "src/locales/ru.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "77a584ea4a5e56754f1758ecabba48b6eb8fce0cbc3b2f97478d82779a262a3b"
+    },
+    {
+      "path": "src/locales/zh.json",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "474d7ac129ef4cf091e547f6acda23cbbaae8a823eedf8e73258b94a5c0e7a1d"
+    },
+    {
+      "path": "tests/e2e/live-templates.spec.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "e8262033490b9d3cac8a9fd2eb39e9eb5517656725bb310e0c3ad4b9db40afe9"
+    },
+    {
+      "path": "tests/e2e/marketplace.spec.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "1bd992c6e5bcba08e5faf82189b19de6ad76eef05bb9c9cd341fdd0b8472ecb7"
+    },
+    {
+      "path": "tests/marketplace.test.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "24433bbf43d3f3e9c672d67cb9108f5569d1fd1619b9e709f1c7f969e647462c"
+    },
+    {
+      "path": "tests/settings.test.ts",
+      "review": "explicit delegation rules and host inspection",
+      "sha256": "4fba844035bdc5efdcad44cda279de63f5c35930fc947ebf9d7ffed8f0bf776e"
+    }
+  ]
+}

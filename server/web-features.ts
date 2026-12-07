@@ -1,3 +1,4 @@
+import { libraryRecentWindowMs, unfiledFolder } from '../shared/library';
 import { createHash, randomBytes } from 'node:crypto';
 import { readdirSync, lstatSync, readFileSync, unlinkSync, mkdirSync } from 'node:fs';
 import { join, isAbsolute, relative, extname } from 'node:path';
@@ -172,27 +173,36 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
       })
       .filter((m) => !m.deletedAt && (!agentId || m.agentId === agentId))
       .flatMap((m) =>
-        (m.attachments || []).map((f, index) => ({
-          messageId: m.id,
-          index,
-          name: f.name,
-          size: f.size,
-          agentId: m.agentId,
-          createdAt: m.createdAt,
-          folder: s.get<any>('fileFolders', m.id + '-' + index)?.folder || '',
-          url: `/api/files/${m.id}/${index}`,
-        })),
+        (m.attachments || []).map((f, index) => {
+          const assignment = s.get<{ folder: string; updatedAt?: number }>(
+            'fileFolders',
+            m.id + '-' + index,
+          );
+          return {
+            messageId: m.id,
+            index,
+            name: f.name,
+            size: f.size,
+            agentId: m.agentId,
+            createdAt: m.createdAt,
+            updatedAt: assignment?.updatedAt || m.createdAt,
+            kind: /^data:([^;,]+)[;,]/.exec(f.content)?.[1] || 'application/octet-stream',
+            source: m.role,
+            folder: assignment?.folder || '',
+            url: `/api/files/${m.id}/${index}`,
+          };
+        }),
       )
       .filter(
         (f) =>
-          (!recent || Date.now() - f.createdAt < 7 * 86400000) &&
-          (!folder || (folder === '__unfiled__' ? !f.folder : f.folder === folder)),
+          (!recent || Date.now() - f.createdAt < libraryRecentWindowMs) &&
+          (!folder || (folder === unfiledFolder ? !f.folder : f.folder === folder)),
       )
       .sort((a, b) => b.createdAt - a.createdAt),
   );
   core.handlers.set('library.folder', ({ messageId, index, folder }) => {
     if (!core.getMessage(messageId).attachments?.[index]) throw new PublicError('File not found');
-    return s.put('fileFolders', { id: messageId + '-' + index, folder });
+    return s.put('fileFolders', { id: messageId + '-' + index, folder, updatedAt: Date.now() });
   });
   const inventory = () => {
     const files: { path: string; bytes: number; modified: number; cleanup: boolean }[] = [];
@@ -428,13 +438,17 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
   });
   const jobs = new Map<string, () => void>();
   const terminalEnabled = () => process.env.AGENTDESK_TERMINAL === '1' && !safeMode();
-  core.handlers.set('terminal.status', () => {
+  core.handlers.set('terminal.status', ({ agentId }) => {
     owner();
+    if (agentId) core.require('agents', agentId);
     return {
       enabled: terminalEnabled(),
       mode: process.env.AGENTDESK_TERMINAL_MODE === 'free' ? 'free' : 'allowlist',
       allowlist: JSON.parse(process.env.AGENTDESK_TERMINAL_ALLOWLIST || '[]'),
-      jobs: s.all<any>('terminalJobs').slice(-20),
+      jobs: s
+        .all<any>('terminalJobs')
+        .filter((job) => !agentId || job.agentId === agentId)
+        .slice(-20),
       audit: s
         .all<any>('featureAudit')
         .filter((e) => e.action.startsWith('terminal.'))
@@ -449,8 +463,9 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
     event('terminal.kill', id);
     return { ok: true };
   });
-  core.handlers.set('terminal.run', ({ command, args }) => {
+  core.handlers.set('terminal.run', ({ command, args, agentId }) => {
     owner();
+    if (agentId) core.require('agents', agentId);
     assertSpawnAllowed();
     if (!terminalEnabled()) throw new PublicError('Terminal is OFF; host must opt in');
     if (jobs.size >= 2) throw new PublicError('Two terminal jobs already running');
@@ -481,7 +496,7 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
     let output = '',
       ended = false;
     const save = (status: string) =>
-      s.put('terminalJobs', { id, command, args, output, status, at: Date.now() });
+      s.put('terminalJobs', { id, agentId, command, args, output, status, at: Date.now() });
     const stop = () => {
       try {
         if (child.pid && process.platform !== 'win32') process.kill(-child.pid, 'SIGKILL');

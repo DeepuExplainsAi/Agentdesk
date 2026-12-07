@@ -1,0 +1,158 @@
+{
+  "schema_version": "1",
+  "scope": "R16 G explicit changed paths including default-excluded assets/tests/documents; rules are applied by host agent",
+  "batches": [
+    {
+      "schema_version": "1",
+      "groups": [
+        {
+          "group_id": 1,
+          "source": "system",
+          "pattern": "**/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts}",
+          "files": ["server/backup.ts", "server/providers.ts"],
+          "rule": "#### Obvious Typos or Spelling Errors\n- Spelling errors in variable names, function names, component names, or Props property names\n- Strings in log or error messages containing spelling errors that affect readability\n\n#### Dead Code\n- Code blocks that will never be executed (e.g., branches where the condition is always false, code after a return statement)\n- Variables that are declared but never read or referenced\n- Large blocks of commented-out code (with no apparent intent to retain)\n\n#### Code Quality Checks\n- **Duplicate Code**: Check for common logic that can be extracted\n- **Code Comments**: Complex business logic should have clear explanatory comments (avoid commenting obvious code)\n- **Hardcoding**: Business-related hardcoded strings are prohibited, especially URL paths and business numbers; simple UI text may be relaxed\n- **Variable Declarations**: Using `var` is strictly prohibited; use `let` or `const`\n- **Equality Comparisons**: Using `==` and `!=` is prohibited; use strict equality `===` and `!==`\n- **TypeScript Types**: Avoid using `any` type; if necessary, provide a comment explaining the reason\n- **Null Checks**: Perform null checks when accessing values or destructuring to avoid null pointer exceptions\n- **Ternary Expressions**: Nested ternary expressions are not allowed\n\n#### React Best Practices\n- **Hooks Usage**: Verify compliance with Hooks rules (only call at the top level, only call in React functions)\n- **State Management**: Ensure state is placed at the appropriate level; avoid unnecessary state lifting\n- **Side Effect Handling**: Verify useEffect correctly handles dependencies and cleanup functions\n- **Performance Optimization**: Verify proper use of React.memo, useMemo, useCallback (based on performance analysis; avoid over-optimization)\n- **Render Side Effects**: Side effects in React component render methods are strictly prohibited (e.g., API calls, DOM manipulation)\n- **Inline Styles**: Avoid using inline `style` attributes, except for dynamic styles\n- **Inner Components**: Declaring new components inside a component is prohibited; use render methods instead (e.g., `renderItem`, not `<Item/>`)\n\n#### Async Handling Standards\n- **Error Handling**: Async functions must include proper error handling with user-friendly error messages\n- **Prefer async/await**: Prefer async/await over Promises; callback hell is prohibited\n- **Async in Loops**: Distinguish between independent async operations (use `Promise.all` for parallelism) and dependent async operations (use sequential execution); prefer `Promise.all` for performance\n\n#### Code Security Checks\n- **XSS Protection**: Verify that user input is properly escaped\n- **innerHTML Safety**: Using innerHTML to directly insert user input is prohibited; use textContent or apply XSS protection\n- **Code Injection Protection**: Using eval(), Function() constructor, and string argument forms of setTimeout/setInterval is strictly prohibited\n- **Dangerous Methods**: Using document.write() is prohibited as it causes page reflow and security issues\n- **Sensitive Information**: Check whether API keys or sensitive data are exposed\n- **Prototype Chain Safety**: Modifying native object prototypes (e.g., Array.prototype, Object.prototype) is prohibited"
+        }
+      ]
+    },
+    {
+      "schema_version": "1",
+      "groups": [
+        {
+          "group_id": 1,
+          "source": "system",
+          "pattern": "**/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts}",
+          "files": ["shared/types.ts", "shared/usage.ts"],
+          "rule": "#### Obvious Typos or Spelling Errors\n- Spelling errors in variable names, function names, component names, or Props property names\n- Strings in log or error messages containing spelling errors that affect readability\n\n#### Dead Code\n- Code blocks that will never be executed (e.g., branches where the condition is always false, code after a return statement)\n- Variables that are declared but never read or referenced\n- Large blocks of commented-out code (with no apparent intent to retain)\n\n#### Code Quality Checks\n- **Duplicate Code**: Check for common logic that can be extracted\n- **Code Comments**: Complex business logic should have clear explanatory comments (avoid commenting obvious code)\n- **Hardcoding**: Business-related hardcoded strings are prohibited, especially URL paths and business numbers; simple UI text may be relaxed\n- **Variable Declarations**: Using `var` is strictly prohibited; use `let` or `const`\n- **Equality Comparisons**: Using `==` and `!=` is prohibited; use strict equality `===` and `!==`\n- **TypeScript Types**: Avoid using `any` type; if necessary, provide a comment explaining the reason\n- **Null Checks**: Perform null checks when accessing values or destructuring to avoid null pointer exceptions\n- **Ternary Expressions**: Nested ternary expressions are not allowed\n\n#### React Best Practices\n- **Hooks Usage**: Verify compliance with Hooks rules (only call at the top level, only call in React functions)\n- **State Management**: Ensure state is placed at the appropriate level; avoid unnecessary state lifting\n- **Side Effect Handling**: Verify useEffect correctly handles dependencies and cleanup functions\n- **Performance Optimization**: Verify proper use of React.memo, useMemo, useCallback (based on performance analysis; avoid over-optimization)\n- **Render Side Effects**: Side effects in React component render methods are strictly prohibited (e.g., API calls, DOM manipulation)\n- **Inline Styles**: Avoid using inline `style` attributes, except for dynamic styles\n- **Inner Components**: Declaring new components inside a component is prohibited; use render methods instead (e.g., `renderItem`, not `<Item/>`)\n\n#### Async Handling Standards\n- **Error Handling**: Async functions must include proper error handling with user-friendly error messages\n- **Prefer async/await**: Prefer async/await over Promises; callback hell is prohibited\n- **Async in Loops**: Distinguish between independent async operations (use `Promise.all` for parallelism) and dependent async operations (use sequential execution); prefer `Promise.all` for performance\n\n#### Code Security Checks\n- **XSS Protection**: Verify that user input is properly escaped\n- **innerHTML Safety**: Using innerHTML to directly insert user input is prohibited; use textContent or apply XSS protection\n- **Code Injection Protection**: Using eval(), Function() constructor, and string argument forms of setTimeout/setInterval is strictly prohibited\n- **Dangerous Methods**: Using document.write() is prohibited as it causes page reflow and security issues\n- **Sensitive Information**: Check whether API keys or sensitive data are exposed\n- **Prototype Chain Safety**: Modifying native object prototypes (e.g., Array.prototype, Object.prototype) is prohibited"
+        }
+      ]
+    },
+    {
+      "schema_version": "1",
+      "groups": [
+        {
+          "group_id": 1,
+          "source": "system",
+          "pattern": "**/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts}",
+          "files": ["src/App.tsx", "src/components/Usage.tsx"],
+          "rule": "#### Obvious Typos or Spelling Errors\n- Spelling errors in variable names, function names, component names, or Props property names\n- Strings in log or error messages containing spelling errors that affect readability\n\n#### Dead Code\n- Code blocks that will never be executed (e.g., branches where the condition is always false, code after a return statement)\n- Variables that are declared but never read or referenced\n- Large blocks of commented-out code (with no apparent intent to retain)\n\n#### Code Quality Checks\n- **Duplicate Code**: Check for common logic that can be extracted\n- **Code Comments**: Complex business logic should have clear explanatory comments (avoid commenting obvious code)\n- **Hardcoding**: Business-related hardcoded strings are prohibited, especially URL paths and business numbers; simple UI text may be relaxed\n- **Variable Declarations**: Using `var` is strictly prohibited; use `let` or `const`\n- **Equality Comparisons**: Using `==` and `!=` is prohibited; use strict equality `===` and `!==`\n- **TypeScript Types**: Avoid using `any` type; if necessary, provide a comment explaining the reason\n- **Null Checks**: Perform null checks when accessing values or destructuring to avoid null pointer exceptions\n- **Ternary Expressions**: Nested ternary expressions are not allowed\n\n#### React Best Practices\n- **Hooks Usage**: Verify compliance with Hooks rules (only call at the top level, only call in React functions)\n- **State Management**: Ensure state is placed at the appropriate level; avoid unnecessary state lifting\n- **Side Effect Handling**: Verify useEffect correctly handles dependencies and cleanup functions\n- **Performance Optimization**: Verify proper use of React.memo, useMemo, useCallback (based on performance analysis; avoid over-optimization)\n- **Render Side Effects**: Side effects in React component render methods are strictly prohibited (e.g., API calls, DOM manipulation)\n- **Inline Styles**: Avoid using inline `style` attributes, except for dynamic styles\n- **Inner Components**: Declaring new components inside a component is prohibited; use render methods instead (e.g., `renderItem`, not `<Item/>`)\n\n#### Async Handling Standards\n- **Error Handling**: Async functions must include proper error handling with user-friendly error messages\n- **Prefer async/await**: Prefer async/await over Promises; callback hell is prohibited\n- **Async in Loops**: Distinguish between independent async operations (use `Promise.all` for parallelism) and dependent async operations (use sequential execution); prefer `Promise.all` for performance\n\n#### Code Security Checks\n- **XSS Protection**: Verify that user input is properly escaped\n- **innerHTML Safety**: Using innerHTML to directly insert user input is prohibited; use textContent or apply XSS protection\n- **Code Injection Protection**: Using eval(), Function() constructor, and string argument forms of setTimeout/setInterval is strictly prohibited\n- **Dangerous Methods**: Using document.write() is prohibited as it causes page reflow and security issues\n- **Sensitive Information**: Check whether API keys or sensitive data are exposed\n- **Prototype Chain Safety**: Modifying native object prototypes (e.g., Array.prototype, Object.prototype) is prohibited"
+        },
+        {
+          "group_id": 2,
+          "source": "system",
+          "pattern": "default",
+          "files": ["src/layout-fixes.css", "src/tokens.css"],
+          "rule": "#### Correctness\nIs the logic correct? Are there missing boundary conditions?\nAre exceptions handled properly?\nIs it thread-safe in concurrent scenarios?\n\n#### Security\nAre there security vulnerabilities such as SQL injection or XSS?\nIs sensitive information handled correctly?\nIs permission validation complete?\n\n#### Performance\nAre there obvious performance issues (e.g., N+1 queries, unnecessary loops)?\nAre resources properly released?\n\n#### Maintainability\nIs the code clear and easy to understand?\nDo names accurately express intent?\nDoes it follow the project\u2019s existing code style and architecture patterns?\n\n#### Test Coverage\nDo critical logic paths have corresponding test cases?\nDo test cases cover boundary conditions?"
+        }
+      ]
+    },
+    {
+      "schema_version": "1",
+      "groups": [
+        {
+          "group_id": 1,
+          "source": "system",
+          "pattern": "**/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts}",
+          "files": [
+            "tests/e2e/usage-accounting.spec.ts",
+            "tests/usage-accounting.test.ts",
+            "scripts/audit/catalog.ts",
+            "tests/model-context.test.ts"
+          ],
+          "rule": "#### Obvious Typos or Spelling Errors\n- Spelling errors in variable names, function names, component names, or Props property names\n- Strings in log or error messages containing spelling errors that affect readability\n\n#### Dead Code\n- Code blocks that will never be executed (e.g., branches where the condition is always false, code after a return statement)\n- Variables that are declared but never read or referenced\n- Large blocks of commented-out code (with no apparent intent to retain)\n\n#### Code Quality Checks\n- **Duplicate Code**: Check for common logic that can be extracted\n- **Code Comments**: Complex business logic should have clear explanatory comments (avoid commenting obvious code)\n- **Hardcoding**: Business-related hardcoded strings are prohibited, especially URL paths and business numbers; simple UI text may be relaxed\n- **Variable Declarations**: Using `var` is strictly prohibited; use `let` or `const`\n- **Equality Comparisons**: Using `==` and `!=` is prohibited; use strict equality `===` and `!==`\n- **TypeScript Types**: Avoid using `any` type; if necessary, provide a comment explaining the reason\n- **Null Checks**: Perform null checks when accessing values or destructuring to avoid null pointer exceptions\n- **Ternary Expressions**: Nested ternary expressions are not allowed\n\n#### React Best Practices\n- **Hooks Usage**: Verify compliance with Hooks rules (only call at the top level, only call in React functions)\n- **State Management**: Ensure state is placed at the appropriate level; avoid unnecessary state lifting\n- **Side Effect Handling**: Verify useEffect correctly handles dependencies and cleanup functions\n- **Performance Optimization**: Verify proper use of React.memo, useMemo, useCallback (based on performance analysis; avoid over-optimization)\n- **Render Side Effects**: Side effects in React component render methods are strictly prohibited (e.g., API calls, DOM manipulation)\n- **Inline Styles**: Avoid using inline `style` attributes, except for dynamic styles\n- **Inner Components**: Declaring new components inside a component is prohibited; use render methods instead (e.g., `renderItem`, not `<Item/>`)\n\n#### Async Handling Standards\n- **Error Handling**: Async functions must include proper error handling with user-friendly error messages\n- **Prefer async/await**: Prefer async/await over Promises; callback hell is prohibited\n- **Async in Loops**: Distinguish between independent async operations (use `Promise.all` for parallelism) and dependent async operations (use sequential execution); prefer `Promise.all` for performance\n\n#### Code Security Checks\n- **XSS Protection**: Verify that user input is properly escaped\n- **innerHTML Safety**: Using innerHTML to directly insert user input is prohibited; use textContent or apply XSS protection\n- **Code Injection Protection**: Using eval(), Function() constructor, and string argument forms of setTimeout/setInterval is strictly prohibited\n- **Dangerous Methods**: Using document.write() is prohibited as it causes page reflow and security issues\n- **Sensitive Information**: Check whether API keys or sensitive data are exposed\n- **Prototype Chain Safety**: Modifying native object prototypes (e.g., Array.prototype, Object.prototype) is prohibited"
+        }
+      ]
+    },
+    {
+      "schema_version": "1",
+      "groups": [
+        {
+          "group_id": 1,
+          "source": "system",
+          "pattern": "default",
+          "files": [
+            "artifacts/round16/usage/README.md",
+            "artifacts/round16/usage/REVIEW.md",
+            "artifacts/round16/usage/gates/accounting-regressions.txt",
+            "artifacts/round16/usage/gates/browser.txt",
+            "artifacts/round16/usage/gates/desktop.txt",
+            "artifacts/round16/usage/gates/format.txt",
+            "artifacts/round16/usage/gates/hygiene.txt",
+            "artifacts/round16/usage/gates/missing-tool-rounds.txt",
+            "artifacts/round16/usage/gates/offline.txt",
+            "artifacts/round16/usage/gates/tool-failover.txt",
+            "artifacts/round16/usage/gates/units.txt",
+            "artifacts/round16/usage/gates/web.txt",
+            "artifacts/round16/usage/layouts/1024x768-agent-usage.png",
+            "artifacts/round16/usage/layouts/1024x768-empty-usage.png",
+            "artifacts/round16/usage/layouts/1024x768-populated-usage.png",
+            "artifacts/round16/usage/layouts/1024x768-usage-about.png",
+            "artifacts/round16/usage/layouts/1024x768-usage-empty-range.png",
+            "artifacts/round16/usage/layouts/1024x768-usage-invalid-range.png",
+            "artifacts/round16/usage/layouts/1024x768-usage-refresh-error.png",
+            "artifacts/round16/usage/layouts/1024x768-usage-reported-shares.png",
+            "artifacts/round16/usage/layouts/1024x768-usage-tokens.png",
+            "artifacts/round16/usage/layouts/1440x900-agent-usage.png",
+            "artifacts/round16/usage/layouts/1440x900-empty-usage.png",
+            "artifacts/round16/usage/layouts/1440x900-populated-usage.png",
+            "artifacts/round16/usage/layouts/1440x900-usage-about.png",
+            "artifacts/round16/usage/layouts/1440x900-usage-empty-range.png",
+            "artifacts/round16/usage/layouts/1440x900-usage-invalid-range.png",
+            "artifacts/round16/usage/layouts/1440x900-usage-refresh-error.png",
+            "artifacts/round16/usage/layouts/1440x900-usage-reported-shares.png",
+            "artifacts/round16/usage/layouts/1440x900-usage-tokens.png",
+            "artifacts/round16/usage/layouts/390x844-agent-usage.png",
+            "artifacts/round16/usage/layouts/390x844-empty-usage.png",
+            "artifacts/round16/usage/layouts/390x844-populated-usage.png",
+            "artifacts/round16/usage/layouts/390x844-usage-about.png",
+            "artifacts/round16/usage/layouts/390x844-usage-empty-range.png",
+            "artifacts/round16/usage/layouts/390x844-usage-invalid-range.png",
+            "artifacts/round16/usage/layouts/390x844-usage-refresh-error.png",
+            "artifacts/round16/usage/layouts/390x844-usage-reported-shares.png",
+            "artifacts/round16/usage/layouts/390x844-usage-tokens.png",
+            "artifacts/round16/usage/screenshots/1024-refresh-error.png",
+            "artifacts/round16/usage/screenshots/1024-scoped-usage.png",
+            "artifacts/round16/usage/screenshots/1024-tool-interruption.png",
+            "artifacts/round16/usage/screenshots/1024-usage.png",
+            "artifacts/round16/usage/screenshots/1440-refresh-error.png",
+            "artifacts/round16/usage/screenshots/1440-scoped-usage.png",
+            "artifacts/round16/usage/screenshots/1440-tool-interruption.png",
+            "artifacts/round16/usage/screenshots/1440-usage.png",
+            "artifacts/round16/usage/screenshots/390-refresh-error.png",
+            "artifacts/round16/usage/screenshots/390-scoped-usage.png",
+            "artifacts/round16/usage/screenshots/390-tool-interruption.png",
+            "artifacts/round16/usage/screenshots/390-usage.png",
+            "GAPS.md",
+            "artifacts/round16/gap-matrix.md",
+            "docs/FEATURE-MATRIX.md",
+            "extension/theme.css"
+          ],
+          "rule": "#### Correctness\nIs the logic correct? Are there missing boundary conditions?\nAre exceptions handled properly?\nIs it thread-safe in concurrent scenarios?\n\n#### Security\nAre there security vulnerabilities such as SQL injection or XSS?\nIs sensitive information handled correctly?\nIs permission validation complete?\n\n#### Performance\nAre there obvious performance issues (e.g., N+1 queries, unnecessary loops)?\nAre resources properly released?\n\n#### Maintainability\nIs the code clear and easy to understand?\nDo names accurately express intent?\nDoes it follow the project\u2019s existing code style and architecture patterns?\n\n#### Test Coverage\nDo critical logic paths have corresponding test cases?\nDo test cases cover boundary conditions?"
+        },
+        {
+          "group_id": 2,
+          "source": "system",
+          "pattern": "**/*.{json,json5,jsonc}",
+          "files": [
+            "artifacts/round16/usage/controls.json",
+            "artifacts/round16/usage/layouts.json",
+            "artifacts/round16/usage/ocr-final-rules.json",
+            "artifacts/round16/usage/review-manifest.json",
+            "src/locales/ar.json",
+            "src/locales/de.json",
+            "src/locales/en.json",
+            "src/locales/es.json",
+            "src/locales/fr.json",
+            "src/locales/hi.json",
+            "src/locales/it.json",
+            "src/locales/ja.json",
+            "src/locales/ko.json",
+            "src/locales/pt.json",
+            "src/locales/ru.json",
+            "src/locales/zh.json"
+          ],
+          "rule": "Check JSON files for spelling errors in json-keys; ignore the content of json-values."
+        }
+      ]
+    }
+  ]
+}

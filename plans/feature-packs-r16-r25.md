@@ -1,6 +1,7 @@
 # AD feature packs — R16 se R25 tak (clean-room behaviour specs, paste-ready)
 
 ## Kaise use kare (Deepu ke liye)
+
 1. **Pehle R15 bhejo** (`round-15-prompt.md`) — PR #3 close-out. Jab builder "merge-ready: yes" de aur tum merge approval do, tab ye packs shuru.
 2. Har round = **STANDING RULES block + ek PACK** copy-paste karke bhejo. Ek round me ek hi pack.
 3. Har pack jaan-boojh ke lamba hai — builder poora implement kare, end-to-end real-UI testing + suite testing + OCR/review fixes usi round me kare.
@@ -29,6 +30,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 **Goal:** a compact floating pill that stays available over the whole app, giving one-glance status of the active agent and quick access back to the conversation.
 
 **Spec:**
+
 - Pill shows: active agent avatar (its face + color orb), a one-word status (idle / working / waiting / error), and an unread-event count badge.
 - States: idle (gentle greeting animation on first show), working (subtle progress shimmer), awaiting-user-input (pulsing outline), error (red dot + count), notification count for finished tasks/new messages.
 - Click expands into a small card: latest agent message preview, 2 quick actions (Open thread, Stop), then collapses.
@@ -48,6 +50,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 **Goal:** the app works against one local workspace by default and supports multiple workspaces (local or remote) with a switcher, exactly like switching accounts, with full data isolation.
 
 **Spec:**
+
 - Bottom-left avatar button opens the workspace menu:
   - "Workspaces" header; each workspace row: avatar, name, ✓ on the active one, chevron › submenu (Switch, Workspace settings, Rename, Remove…, Leave… for remote).
   - "Add remote workspace…" (dialog: label, URL, token; Connect button; spinner; invalid-URL and unreachable error states with Retry).
@@ -70,6 +73,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 **Goal:** the workspace-settings shell with its first pages. This creates the 19-section settings layout that later packs fill in.
 
 **Spec:**
+
 - Settings entry from the workspace menu opens a dedicated settings window/page with left nav, sections (only these are live now; others listed but coming): General | Providers | Agent defaults | Storage | …
 - **General:** workspace name (helper text: shown in invitations), logo upload with preview and reset, Save/Cancel with dirty-state guard (confirm on navigate-away), validation (length, file type/size).
 - **Providers:** page listing AI provider backends this machine can run: rows with name, status (not installed / checking / ready / sign-in required / error), version, Install / Update / Refresh buttons; installing shows progress and a verify step (run `--version` equivalent); "Default provider" selector at top; after 3 failed starts the auto-retry stops and the row shows "stopped starting this provider automatically — use Refresh"; every state transition persists.
@@ -85,6 +89,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 ## PACK 4 (R19) — Workspace settings B: Vault, Browser profiles, Sites, Memory, Personality, Permissions
 
 **Spec:**
+
 - **Vault:** "Save logins, cards, contact info and API keys for the agents" — items grouped by type; create/edit/delete with masked values; reveal-once with re-auth? (no: simple confirm); per-agent access grants (which agents may use which item, granted/revoked timestamps); encrypted at rest; read-audit log (agent, item, time).
 - **Browser profiles:** named profiles with isolated cookies/storage; create, rename, delete (confirm); assign a profile to an agent in agent settings; "clear this profile" action.
 - **Sites:** "Static sites that agents published" — list (name, URL, last updated, size), Open, Copy link, Delete (confirm); empty state when none.
@@ -101,6 +106,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 ## PACK 5 (R20) — Import, Transfer, People & Members, Remote desktop, Experimental
 
 **Spec:**
+
 - **Import:** "Move your agents from <foreign assistant A> or <foreign assistant B> to this workspace." Flow: detect local profiles of supported foreign formats → "Reading the profiles…" progress state → per-profile checklist (agents, chats, files counts) → Import selected → results summary (imported / skipped / failed per item, retry for failed). Empty state: "No <A> profiles on this computer." Importers implemented against documented on-disk formats, fully offline.
 - **Transfer:** export this workspace to a single bundle file (schema-versioned manifest) and import it on another machine; progress, checksum verify, conflict policy (skip/duplicate), round-trip test exported→imported→verify counts.
 - **People & Members:** People = directory of contacts agents interacted with (name, seen-in, last contact); Members = invited humans (invite by email → token link, roles owner/admin/member, revoke, pending state).
@@ -116,6 +122,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 ## PACK 6 (R21) — Marketplace: Apps / Agents / Skills
 
 **Spec:**
+
 - Marketplace page with tabs **Apps | Agents | Skills**; tagline "Connect the tools and services that your agents work with"; "Add custom" button.
 - **Apps:** category chips with counts (e.g., Productivity 84, Communication, Developer tools…); Connect cards (icon, name, one-liner, Connect button). Connect opens a config dialog (API key / webhook URL fields, offline-friendly), card flips to Connected state with Disconnect; installed apps appear in the agent tool picker.
 - **Agents:** installable agent templates — Install creates a pre-filled agent (face, color, description, starter tools); card shows "Installed ✓".
@@ -132,6 +139,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 ## PACK 7 (R22) — Schedule (calendar + routines)
 
 **Spec:**
+
 - **Schedule page:** month calendar grid (timezone shown, default UTC, user-toggleable), navigation (prev/next/today), day view list under the grid.
 - Scheduled runs render as cards: time, title, one-line preview (e.g., "3 meetings, one clash at 2"), status (done / running / missed / upcoming).
 - Create scheduled task: pick agent, what to do (prompt), when (specific time, or natural phrases like "every weekday 7:00 AM"), duration; edit/delete with confirm; conflicts on the same slot highlighted.
@@ -147,6 +155,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 ## PACK 8 (R23) — Usage gauges + Dashboard
 
 **Spec:**
+
 - **Usage page:** two prominent gauges (activity %, budget %) with legend; total cost line; range presets 7 / 30 / 90 days; per-agent breakdown table (agent, runs, tool calls, cost, trend arrow); "About these estimates" explainer dialog; footer "Collection started <date> · Updated <time>"; empty state "No usage recorded in this range."
 - **Dashboard page:** widget grid; widget types: chart, number (big stat), note. Agents can add widgets programmatically (a tool action: add_chart/add_number/add_note) and users can add manually; resize (small/wide), remove, reorder; persists per workspace; empty state "Ask an agent to add a chart, a number or a note to the Dashboard."
 - Live demo seeds: on first open, offer sample widgets (never fake data without a "sample" watermark).
@@ -160,6 +169,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 ## PACK 9 (R24) — Library + attachments pipeline
 
 **Spec:**
+
 - **Library page:** sidebar (All files / Recent / folders with counts) + main list (name, size, kind, updated, source: uploaded-by-you / made-by-agent <name>); search; sort.
 - Upload: native file-picker button and drag-drop; progress; duplicate-name policy (rename/replace dialog).
 - Files agents create (reports, exports, sites assets) land in Library automatically with source attribution.
@@ -175,6 +185,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 ## PACK 10 (R25) — Polish pack
 
 **Spec:**
+
 - **Notifications center:** feed of events (task done, schedule missed, member joined, error); per-surface toggles (in-app, pill badge, sound) on the existing Notifications settings page; mark read/all read.
 - **Keyboard shortcuts page:** every shortcut listed, editable where feasible, conflicts flagged, reset-to-default.
 - **Agent dock:** pinned favourite agents strip for one-click thread open; pin/unpin from agent card menu; persists.
@@ -189,6 +200,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 ---
 
 ## Order & dependency notes (Deepu ke liye, bhejne se pehle padh lo)
+
 - PACK 2 (workspaces) se pehle PACK 1 safe hai (pill independent). PACK 3 settings-shell PACK 4/5 ka base hai — order mat badalna.
 - PACK 7 pill-badge aur notifications ka use karta hai — 1 ke baad hi.
 - Har pack ke baad builder ka final table ye columns rakhe: area | PASS/FAIL/STUB | how to run it | OCR result.

@@ -4091,3 +4091,127 @@ html {
   min-width: 0;
   overflow-wrap: anywhere;
 }
+
+/* Local depth surfaces use logical sizing so the same controls support both directions. */
+.work-steps {
+  display: grid;
+  gap: 0.65rem;
+  padding-inline-start: 1.5rem;
+  max-inline-size: 100%;
+}
+.work-steps li {
+  display: grid;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+.work-steps code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.quiet-run {
+  border: 1px solid var(--surface-control);
+  padding: 0.75rem;
+  margin-block: 0.75rem;
+  border-radius: 0.6rem;
+}
+.quiet-run summary {
+  cursor: pointer;
+}
+.quiet-run p,
+.direct-thread p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-align: start;
+  unicode-bidi: plaintext;
+}
+.team-depth {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.5rem;
+  min-inline-size: 0;
+}
+.team-depth label,
+.team-depth form {
+  display: grid;
+  gap: 0.5rem;
+}
+.team-depth select,
+.team-depth textarea {
+  max-inline-size: 100%;
+  min-inline-size: 0;
+}
+.team-presence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.direct-thread {
+  max-block-size: 24rem;
+  overflow: auto;
+  display: grid;
+  gap: 0.75rem;
+}
+.direct-thread article {
+  padding: 0.75rem;
+  background: var(--surface-control);
+  border-radius: 0.6rem;
+}
+.usage-ring.reported-limit {
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--accent-primary) var(--remaining-share),
+    var(--surface-control) 0
+  );
+  padding: 3px;
+}
+.reported-limit span {
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  font-size: 0.6rem;
+  background: var(--surface-canvas);
+}
+[dir='rtl'] .message,
+[dir='rtl'] .setting-row {
+  text-align: start;
+}
+
+:root {
+  --question-1: 55vh;
+  --question-2: 1px solid var(--accent);
+  --question-3: 999px;
+  --question-4: 2px 6px;
+}
+
+:root {
+  --delegation-question-max: 30vh;
+  --delegation-progress-max: 20vh;
+}
+
+/* User-selected per-agent chat accents: one semantic palette, no arbitrary CSS input. */
+:root {
+  --agent-chat-mint: #b7e0d2;
+  --agent-chat-amber: #efbd85;
+  --agent-chat-rose: #e6b2c3;
+  --agent-chat-sky: #b0d4ed;
+  --agent-chat-violet: #c8b9ef;
+  --agent-chat-ink: #14231f;
+}
+
+:root {
+  --workflow-viewport-inset-width: calc(var(--size-100pct) - var(--size-48px));
+}
+
+:root {
+  --usage-breakdown-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+}
+
+:root {
+  --library-card-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}

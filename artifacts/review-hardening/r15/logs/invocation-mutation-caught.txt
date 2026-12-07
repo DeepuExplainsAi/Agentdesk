@@ -1,0 +1,42 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+ ❯ tests/runner-closure.test.ts (2 tests | 1 failed | 1 skipped) 91ms
+   × attributes overlapping same-name IDs, legacy-name collisions and unmatched terminal reports safely 89ms
+   ↓ drains actual Depth and workflow synthetic calls and releases counts on success, abort and failure
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  17:44:17
+   Duration  414ms (import 38%, transform 31%, tests 30%, worker 1%)
+
+(node:6344) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/runner-closure.test.ts > attributes overlapping same-name IDs, legacy-name collisions and unmatched terminal reports safely
+AssertionError: expected [ 'error', 'error', 'done', …(2) ] to deeply equal [ 'done', 'error', 'error', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "done",
+    "error",
+    "error",
++   "done",
+    "done",
+    "unknown",
+  ]
+
+ ❯ tests/runner-closure.test.ts:81:41
+     79|     await vi.waitFor(() => expect(core.getDelivery(delivery.id).status…
+     80|     const steps = core.getDelivery(delivery.id).workSteps!;
+     81|     expect(steps.map((s) => s.outcome)).toEqual(['done', 'error', 'err…
+       |                                         ^
+     82|     expect(new Set(steps.map((s) => s.id)).size).toBe(5);
+     83|     expect(steps.every((s) => s.tool === 'Runner tool')).toBe(true);
+ ❯ fixture tests/runner-closure.test.ts:55:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯

@@ -1,0 +1,1807 @@
+{
+  "generatedAt": "2026-12-06T19:39:50.987Z",
+  "states": 2,
+  "completedStates": 2,
+  "complete": true,
+  "stateIds": [
+    "populated-team",
+    "depth-chat"
+  ],
+  "status": "PASS",
+  "distinctControls": 70,
+  "disabledControls": 3,
+  "failures": 0,
+  "outcomes": [
+    {
+      "screen": "depth-chat",
+      "name": "AgentDesk home",
+      "key": "|Pages|BUTTON:submit|brand-mark|AgentDesk home|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:depth-chat:|Pages|BUTTON:submit|brand-mark|AgentDesk home|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Agents",
+      "key": "|Pages|BUTTON:submit|rail-button|Agents|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-d150a3a4-270c-4620-87b2-7a5bd7003796"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 41,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 42,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Pages|BUTTON:submit|rail-button|Agents|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Threads",
+      "key": "|Pages|BUTTON:submit|rail-button|Threads|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Pages|BUTTON:submit|rail-button|Threads|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Workflows",
+      "key": "|Pages|BUTTON:submit|rail-button|Workflows|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|Pages|BUTTON:submit|rail-button|Workflows|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Usage",
+      "key": "|Pages|BUTTON:submit|rail-button|Usage|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Pages|BUTTON:submit|rail-button|Usage|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Schedule",
+      "key": "|Pages|BUTTON:submit|rail-button|Schedule|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|Pages|BUTTON:submit|rail-button|Schedule|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Library",
+      "key": "|Pages|BUTTON:submit|rail-button|Library|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-a06e15cc-80e2-474c-9ef4-2a6ae2fe96a7-4a2616c7-94ef-4d3a-bde3-114fb932751d",
+          "audit_log:audit-71f1a123-eddf-4674-a285-c5849b9337ac"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 61,
+          "stage": "command.accepted",
+          "subject": "library.list"
+        },
+        {
+          "seq": 62,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command library.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Pages|BUTTON:submit|rail-button|Library|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Providers",
+      "key": "|Pages|BUTTON:submit|rail-button|Providers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|Pages|BUTTON:submit|rail-button|Providers|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "More pages",
+      "key": "|Pages|BUTTON:button|icon-button|More pages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 69,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 70,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Pages|BUTTON:button|icon-button|More pages|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Marketplace",
+      "key": "|Pages|BUTTON:button|icon-button|Marketplace|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-41199ce8-62b5-416b-b2a0-27189a52e463",
+          "audit_log:audit-04cce91a-0d23-4cbf-91a8-1813615e9e23"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 65,
+          "stage": "command.accepted",
+          "subject": "connection.list"
+        },
+        {
+          "seq": 66,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command connection.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|Pages|BUTTON:button|icon-button|Marketplace|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Settings",
+      "key": "|Pages|BUTTON:button|icon-button|Settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-60b64d3b-14ae-4d90-b6a4-496743bca14e",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-33580bf2-c455-4cb6-9506-b96558c80ff3",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-76f9a2a1-9944-4167-bcfa-c29111211e46",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-bfd194ec-cd38-4a6a-a012-668b3e9bf241",
+          "audit_log:audit-9e38f0ec-5211-4ce2-99b9-eafd5164a475",
+          "audit_log:audit-57f0f095-6aa5-44a1-8d33-8cdb3fbd1383",
+          "audit_log:audit-0b73998a-d1f7-4aff-bf99-3f0f769e5bd7",
+          "audit_log:audit-682562d5-ecbf-42cb-9f01-361355401ac8"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 73,
+          "stage": "command.accepted",
+          "subject": "operations.status"
+        },
+        {
+          "seq": 74,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 75,
+          "stage": "command.accepted",
+          "subject": "extension.devices"
+        },
+        {
+          "seq": 76,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 77,
+          "stage": "command.accepted",
+          "subject": "push.devices"
+        },
+        {
+          "seq": 78,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 79,
+          "stage": "command.accepted",
+          "subject": "messaging.list"
+        },
+        {
+          "seq": 80,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command operations.status",
+        "POST /api/command extension.devices",
+        "POST /api/command push.devices",
+        "POST /api/command messaging.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|Pages|BUTTON:button|icon-button|Settings|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Help and shortcuts",
+      "key": "|Pages|BUTTON:button|icon-button|Help and shortcuts|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-de3e0682-b57a-4f45-ae46-63a8e5933b8f"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 77,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 78,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Pages|BUTTON:button|icon-button|Help and shortcuts|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Workspace settings",
+      "key": "|Pages|BUTTON:submit|profile-square|Workspace settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|Pages|BUTTON:submit|profile-square|Workspace settings|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Toggle sidebar",
+      "key": "|topbar|BUTTON:button|icon-button|Toggle sidebar|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-ced90603-e8f5-4dbd-ad72-ec36b81d1c10"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 85,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 86,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:|topbar|BUTTON:button|icon-button|Toggle sidebar|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Sidebar filters",
+      "key": "|sidebar|BUTTON:button|icon-button|Sidebar filters|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|sidebar|BUTTON:button|icon-button|Sidebar filters|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Add a server · Coming soon",
+      "key": "page-content team-page||BUTTON:submit|subtle server-pricing-link|Add a server · Coming soon|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||BUTTON:submit|subtle server-pricing-link|Add a server · Coming soon|0"
+    },
+    {
+      "screen": "populated-team",
+      "key": "page-content team-page||BUTTON:submit|primary|Subscribe|0",
+      "name": "Subscribe",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "populated-team",
+      "key": "page-content team-page||INPUT:checkbox||Team billing and commercial licensing are not connected. No payment is collected.|0",
+      "name": "Team billing and commercial licensing are not connected. No payment is collected.",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "depth-chat",
+      "name": "New chat",
+      "key": "|sidebar|BUTTON:button|icon-button|New chat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|sidebar|BUTTON:button|icon-button|New chat|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Members",
+      "key": "page-content team-page||BUTTON:submit||Members|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-f9008c69-0ac6-414e-bd0c-9f5e3304b4d2"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 101,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 102,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": false,
+      "testId": "click:populated-team:page-content team-page||BUTTON:submit||Members|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Search chats",
+      "key": "|sidebar|INPUT:text||Search chats|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|sidebar|INPUT:text||Search chats|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Roles & access",
+      "key": "page-content team-page||BUTTON:submit||Roles & access|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||BUTTON:submit||Roles & access|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "All 5",
+      "key": "|sidebar|BUTTON:submit||All 5|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:depth-chat:|sidebar|BUTTON:submit||All 5|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Remote & mobile",
+      "key": "page-content team-page||BUTTON:submit||Remote & mobile|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||BUTTON:submit||Remote & mobile|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Refresh members",
+      "key": "page-content team-page||BUTTON:submit|subtle|Refresh members|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [
+        "POST /api/team/list "
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||BUTTON:submit|subtle|Refresh members|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Unread 0",
+      "key": "|sidebar|BUTTON:submit||Unread 0|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|sidebar|BUTTON:submit||Unread 0|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Invitation email",
+      "key": "page-content team-page||INPUT:email||Invitation email|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [
+        "POST /api/command team.state"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||INPUT:email||Invitation email|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Edit sidebar tabs",
+      "key": "|sidebar|BUTTON:button|icon-button|Edit sidebar tabs|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|sidebar|BUTTON:button|icon-button|Edit sidebar tabs|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Invitation roleadminmemberread-only",
+      "key": "page-content team-page||SELECT:select-one||Invitation roleadminmemberread-only|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-6ed49b54-c429-4afd-9a0f-90d03695ce21"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 135,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 136,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||SELECT:select-one||Invitation roleadminmemberread-only|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Open Nova",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-cbf1909f-1e7b-4653-8682-0e8de033bcf9",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-0b7c040b-0441-4ba7-9a37-2ace469cf090",
+          "audit_log:audit-6258c5f4-9102-4223-ab85-1ac3b27dad93"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 129,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 130,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|sidebar|BUTTON:submit|agent-hit|Open Nova|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Open Atlas",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-7cd719cb-eaa1-4c4e-93db-dd0a6d8295b9",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-42f43e70-36fa-442d-9fb0-ffd2ca0620b3",
+          "audit_log:audit-7bf2ca8c-b16b-4089-a6dc-c3c48ccaccf1"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 137,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 138,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|sidebar|BUTTON:submit|agent-hit|Open Atlas|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Nova",
+      "key": "page-content team-page||INPUT:checkbox||Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 143,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||INPUT:checkbox||Nova|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Open Pixel",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-9aefd46f-0bf7-4d06-9667-592a921cdfa1",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-1c52a2aa-f8fb-4e4b-a5b7-e6e05617cc92",
+          "audit_log:audit-dc27297f-b61e-40c4-aa1a-81411a5cdcf7"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 145,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 146,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|sidebar|BUTTON:submit|agent-hit|Open Pixel|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Atlas",
+      "key": "page-content team-page||INPUT:checkbox||Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-b0a8e632-929e-4359-8efc-56f08458fd02"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 151,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 152,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||INPUT:checkbox||Atlas|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Open Scout",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-9e507345-d5bc-4f7a-9bcb-70341350ed2c",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-89909cee-8baf-497e-a261-c41c834d8da8",
+          "audit_log:audit-3afa9700-85a5-4db8-a525-32f00b7871de"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 153,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 154,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|sidebar|BUTTON:submit|agent-hit|Open Scout|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Pixel",
+      "key": "page-content team-page||INPUT:checkbox||Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-4f04886c-e28a-4acd-abc9-8429cb416164"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 159,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 160,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||INPUT:checkbox||Pixel|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Open A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-5aa4a675-0ca6-4437-9a02-f69e7501758a",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-59d4210d-9974-4f12-81b4-79458b247fac",
+          "audit_log:audit-fde755d2-67e3-4f16-bfb5-590f213ae996"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 161,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 162,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|sidebar|BUTTON:submit|agent-hit|Open A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Scout",
+      "key": "page-content team-page||INPUT:checkbox||Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-fdc29043-dc24-436b-9360-5abc0793b752"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 167,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 168,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||INPUT:checkbox||Scout|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "the-idea-room3",
+      "key": "|sidebar|BUTTON:submit||the-idea-room3|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:|sidebar|BUTTON:submit||the-idea-room3|0"
+    },
+    {
+      "screen": "depth-chat",
+      "key": "|sidebar|BUTTON:submit||Download|0",
+      "name": "Download",
+      "outcome": "disabled: Unsigned builds require manual download; no signed update feed is configured",
+      "errors": []
+    },
+    {
+      "screen": "populated-team",
+      "name": "A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "page-content team-page||INPUT:checkbox||A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 175,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 176,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||INPUT:checkbox||A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "NovaProjects & planning",
+      "key": "conversation|conversation-header|BUTTON:submit|agent-title|NovaProjects & planning|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation|conversation-header|BUTTON:submit|agent-title|NovaProjects & planning|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Create invitation link",
+      "key": "page-content team-page||BUTTON:submit|primary|Create invitation link|0",
+      "outcome": "native-validation",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-5f845762-5b03-48aa-99ce-77e3c2d6ac04"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 183,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 184,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||BUTTON:submit|primary|Create invitation link|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Workspace tools",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Workspace tools|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-9adaacd6-fd2b-4b0d-885b-4b73b36c5621"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 181,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 182,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation|conversation-header|BUTTON:button|icon-button|Workspace tools|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "OnlineOnlineBusy",
+      "key": "page-content team-page||SELECT:select-one||OnlineOnlineBusy|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:teamPresence:user-a06e15cc-80e2-474c-9ef4-2a6ae2fe96a7-a61ff5586d45f98ebf79fe05cbf232ae4b16706fc53c4171823f8ff28e501530",
+          "documents:commandReceipts:user-a06e15cc-80e2-474c-9ef4-2a6ae2fe96a7-732ce781-2826-4cb0-a927-07a7de3a7a7d",
+          "audit_log:audit-74643efe-dcc2-4eb5-85c0-928d40c9e19e",
+          "audit_log:audit-be3bea07-fcea-4ed1-a6ea-c3ce3e2e6fa9",
+          "audit_log:audit-ae08abd4-92cf-4698-967e-51de50bee664"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 191,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 192,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 193,
+          "stage": "command.accepted",
+          "subject": "team.heartbeat"
+        },
+        {
+          "seq": 194,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 195,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 196,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command team.heartbeat",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:page-content team-page||SELECT:select-one||OnlineOnlineBusy|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Choose model",
+      "key": "conversation|conversation-header|BUTTON:submit|model-picker|Choose model|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation|conversation-header|BUTTON:submit|model-picker|Choose model|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "MemberChoose a member",
+      "key": "page-content team-page||SELECT:select-one||MemberChoose a member|0",
+      "outcome": "native select: only available option",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:populated-team:page-content team-page||SELECT:select-one||MemberChoose a member|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Pinned messages",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Pinned messages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation|conversation-header|BUTTON:button|icon-button|Pinned messages|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Switch to Nova",
+      "key": "|Agent dock|BUTTON:submit||Switch to Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-aa608e63-f440-4c20-ac0f-9260e9c3c7ed",
+          "documents:commandReceipts:user-a06e15cc-80e2-474c-9ef4-2a6ae2fe96a7-2dd3f7dd-f07b-4753-b9fb-f77498279dcc",
+          "audit_log:audit-c67d827c-3916-4906-a688-4b7a559b44fd",
+          "audit_log:audit-bbea4cb4-61d3-4dc5-b928-03565bf7d87e"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 209,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 210,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 211,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 212,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Agent dock|BUTTON:submit||Switch to Nova|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Search messages",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Search messages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation|conversation-header|BUTTON:button|icon-button|Search messages|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Switch to Atlas",
+      "key": "|Agent dock|BUTTON:submit||Switch to Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-e0c2d782-83f5-4cf6-8fc1-a1a464fe0656",
+          "documents:commandReceipts:user-a06e15cc-80e2-474c-9ef4-2a6ae2fe96a7-008e4330-f5c8-4944-8c58-5e99072853a8",
+          "audit_log:audit-6ea09cce-dbd0-4667-95f8-ddf59c22bb11",
+          "audit_log:audit-fa0ca8fd-4019-4edc-b353-9ee5eb42adf6",
+          "audit_log:audit-7aaa2ddf-d080-4f20-85aa-b8a799a5b82d"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 219,
+          "stage": "command.accepted",
+          "subject": "team.state"
+        },
+        {
+          "seq": 220,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 221,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 222,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 223,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 224,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command team.state",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Agent dock|BUTTON:submit||Switch to Atlas|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Open side panel",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Open side panel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation|conversation-header|BUTTON:button|icon-button|Open side panel|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Switch to Pixel",
+      "key": "|Agent dock|BUTTON:submit||Switch to Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-9cc3d15c-224c-4629-9882-53f12510470f",
+          "documents:commandReceipts:user-a06e15cc-80e2-474c-9ef4-2a6ae2fe96a7-09ded0ec-2c0a-4daa-b069-7513c36a42b6",
+          "audit_log:audit-b6640b43-1248-4193-93ee-fcc7333c0734",
+          "audit_log:audit-b6f15c3f-7ea8-4775-8a14-c43255b7a8df"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 231,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 232,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 233,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 234,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Agent dock|BUTTON:submit||Switch to Pixel|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Main chat",
+      "key": "conversation||BUTTON:submit||Main chat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-cbf1909f-1e7b-4653-8682-0e8de033bcf9",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-939ea8d3-856d-4350-8304-e54366b75b8c",
+          "audit_log:audit-2c733423-40a3-4ea1-a342-f15dd26c87a4"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 213,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 214,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:submit||Main chat|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Switch to Scout",
+      "key": "|Agent dock|BUTTON:submit||Switch to Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-6fde37ac-4297-4135-8ac6-c6e4124e9418",
+          "documents:commandReceipts:user-a06e15cc-80e2-474c-9ef4-2a6ae2fe96a7-f654cd14-32c2-4752-b69d-073e28c76fd8",
+          "audit_log:audit-abe29977-8ca8-4422-b65e-49c7b0dcb715",
+          "audit_log:audit-b8145836-584f-4ca6-b6f7-e8d812f721d1"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 241,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 242,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 243,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 244,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Agent dock|BUTTON:submit||Switch to Scout|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Audit thread with a long title that must wrap safely across narrow viewports",
+      "key": "conversation||BUTTON:submit||Audit thread with a long title that must wrap safely across narrow viewports|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:submit||Audit thread with a long title that must wrap safely across narrow viewports|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "New thread",
+      "key": "conversation||BUTTON:button|icon-button|New thread|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:threads:thread-97824a27-5d36-42b7-b68a-82a159acc735",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-6436b16f-50ce-4ba3-9269-d6b7759036fb",
+          "audit_log:audit-120a2886-3510-4624-b3e7-7d37cf7fc65e"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 227,
+          "stage": "command.accepted",
+          "subject": "thread.create"
+        },
+        {
+          "seq": 228,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command thread.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|New thread|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Switch to A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-10c36ca4-0b40-464a-a1f8-edb270eedd90",
+          "documents:commandReceipts:user-a06e15cc-80e2-474c-9ef4-2a6ae2fe96a7-131109bf-6034-4642-b424-e3475aa7cb59",
+          "audit_log:audit-c21a2ba5-1918-408d-ab25-aa92e2c88fff",
+          "audit_log:audit-17065ead-8830-4ae4-acad-792418f2e9b7"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 251,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 252,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 253,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 254,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "More message actions",
+      "key": "conversation||BUTTON:button|icon-button|More message actions|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|More message actions|0"
+    },
+    {
+      "screen": "populated-team",
+      "name": "Add agent",
+      "key": "|Agent dock|BUTTON:button|icon-button|Add agent|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "audit_log:audit-8c62c946-c2e4-449f-8602-2388ab1a5e07"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 261,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 262,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-team:|Agent dock|BUTTON:button|icon-button|Add agent|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Copy message",
+      "key": "conversation||BUTTON:button|icon-button|Copy message|0",
+      "outcome": "clipboard,notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|Copy message|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Reply to message",
+      "key": "conversation||BUTTON:button|icon-button|Reply to message|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|Reply to message|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Pin message",
+      "key": "conversation||BUTTON:button|icon-button|Pin message|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "messages:message-b0ad819b-5e2f-41a0-b1ec-4796602961e5",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-f74846e5-dc3d-4433-8ca2-58723bea1078",
+          "audit_log:audit-219baf7d-0509-46be-9b68-bd11cf5f7668"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 253,
+          "stage": "command.accepted",
+          "subject": "message.pin"
+        },
+        {
+          "seq": 254,
+          "stage": "message.persisted",
+          "subject": "message-b0ad819b-5e2f-41a0-b1ec-4796602961e5",
+          "status": "complete"
+        },
+        {
+          "seq": 255,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command message.pin",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|Pin message|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Branch from here",
+      "key": "conversation||BUTTON:button|icon-button|Branch from here|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:threads:thread-af5ca74d-4922-443f-a2d7-4d2969b4c0e4",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-760d029d-5d38-4fc4-960a-0ed7cfa1f6e9",
+          "messages:message-767bd52c-4452-40f8-b3ee-10137f4d80ce",
+          "audit_log:audit-41660546-1268-4909-916c-56cfb20439c1"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 262,
+          "stage": "command.accepted",
+          "subject": "thread.create"
+        },
+        {
+          "seq": 263,
+          "stage": "message.persisted",
+          "subject": "message-767bd52c-4452-40f8-b3ee-10137f4d80ce",
+          "status": "complete"
+        },
+        {
+          "seq": 264,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command thread.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|Branch from here|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "More message actions",
+      "key": "conversation||BUTTON:button|icon-button|More message actions|1",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|More message actions|1"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Copy message",
+      "key": "conversation||BUTTON:button|icon-button|Copy message|1",
+      "outcome": "clipboard,notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|Copy message|1"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Reply to message",
+      "key": "conversation||BUTTON:button|icon-button|Reply to message|1",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|Reply to message|1"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Pin message",
+      "key": "conversation||BUTTON:button|icon-button|Pin message|1",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "messages:message-85adad3f-cb11-4f70-bd6e-cde0db2ebc6f",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-f28b7e94-a28c-42a2-b52f-5e943342dda7",
+          "audit_log:audit-ac785f87-51b2-4724-b3f5-0a2906896ad0"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 289,
+          "stage": "command.accepted",
+          "subject": "message.pin"
+        },
+        {
+          "seq": 290,
+          "stage": "message.persisted",
+          "subject": "message-85adad3f-cb11-4f70-bd6e-cde0db2ebc6f",
+          "status": "complete"
+        },
+        {
+          "seq": 291,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command message.pin",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|Pin message|1"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Branch from here",
+      "key": "conversation||BUTTON:button|icon-button|Branch from here|1",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:threads:thread-45b8a8ec-2d51-48a5-9998-caf6bc561c90",
+          "documents:commandReceipts:user-20382b99-3800-483b-b54d-1c0a0e03a7a6-cbb5756d-eb72-40b2-8030-181b5583a4d0",
+          "messages:message-26ff7ca8-64b7-4615-ae4a-a5de938fadd4",
+          "messages:message-c7f476e1-214f-4c91-b736-d81df6d7434e",
+          "audit_log:audit-17d8d59e-07a1-494a-b051-3fbc8f6aed22"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 298,
+          "stage": "command.accepted",
+          "subject": "thread.create"
+        },
+        {
+          "seq": 299,
+          "stage": "message.persisted",
+          "subject": "message-26ff7ca8-64b7-4615-ae4a-a5de938fadd4",
+          "status": "complete"
+        },
+        {
+          "seq": 300,
+          "stage": "message.persisted",
+          "subject": "message-c7f476e1-214f-4c91-b736-d81df6d7434e",
+          "status": "complete"
+        },
+        {
+          "seq": 301,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command thread.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|Branch from here|1"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Message Nova",
+      "key": "conversation||TEXTAREA:textarea||Message Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||TEXTAREA:textarea||Message Nova|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Add to prompt",
+      "key": "conversation||BUTTON:button|icon-button|Add to prompt|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|Add to prompt|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Create prompt with voice (browser-based)",
+      "key": "conversation||BUTTON:button|icon-button|Create prompt with voice (browser-based)|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:button|icon-button|Create prompt with voice (browser-based)|0"
+    },
+    {
+      "screen": "depth-chat",
+      "name": "Voice conversation",
+      "key": "conversation||BUTTON:submit|send-button|Voice conversation|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:depth-chat:conversation||BUTTON:submit|send-button|Voice conversation|0"
+    }
+  ]
+}

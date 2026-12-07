@@ -11,6 +11,7 @@ import Workflows from './Workflows';
 import { Empty } from './UI';
 import Marketplace from './Marketplace';
 import { Usage, Credits } from './Usage';
+import Dashboard from './Dashboard';
 import Team from './Team';
 export default function WorkspacePages(props: {
   page: Page;
@@ -69,6 +70,9 @@ export default function WorkspacePages(props: {
       </Match>
       <Match when={props.page === 'Memories'}>
         <Memories />
+      </Match>
+      <Match when={props.page === 'Dashboard'}>
+        <Dashboard />
       </Match>
       <Match when={props.page === 'Library'}>
         <Library />

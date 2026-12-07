@@ -1,0 +1,228 @@
+{
+  "generatedAt": "2026-12-07T16:35:57.567Z",
+  "mode": "targeted",
+  "screens": 27,
+  "expectedScreens": 27,
+  "complete": true,
+  "status": "PASS",
+  "findings": 0,
+  "registryStates": 217,
+  "records": [
+    {
+      "screen": "empty-usage",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-empty-usage.png",
+      "controls": 23
+    },
+    {
+      "screen": "populated-usage",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-populated-usage.png",
+      "controls": 28
+    },
+    {
+      "screen": "agent-usage",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 2,
+      "screenshot": "layouts/1440x900-agent-usage.png",
+      "controls": 59
+    },
+    {
+      "screen": "usage-reported-shares",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-usage-reported-shares.png",
+      "controls": 30
+    },
+    {
+      "screen": "usage-tokens",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-usage-tokens.png",
+      "controls": 30
+    },
+    {
+      "screen": "usage-invalid-range",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-usage-invalid-range.png",
+      "controls": 30
+    },
+    {
+      "screen": "usage-empty-range",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-usage-empty-range.png",
+      "controls": 30
+    },
+    {
+      "screen": "usage-refresh-error",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-usage-refresh-error.png",
+      "controls": 31
+    },
+    {
+      "screen": "usage-about",
+      "size": "1440x900",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1440x900-usage-about.png",
+      "controls": 29
+    },
+    {
+      "screen": "empty-usage",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-empty-usage.png",
+      "controls": 17
+    },
+    {
+      "screen": "populated-usage",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-populated-usage.png",
+      "controls": 22
+    },
+    {
+      "screen": "agent-usage",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 3,
+      "screenshot": "layouts/1024x768-agent-usage.png",
+      "controls": 57
+    },
+    {
+      "screen": "usage-reported-shares",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-usage-reported-shares.png",
+      "controls": 25
+    },
+    {
+      "screen": "usage-tokens",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-usage-tokens.png",
+      "controls": 25
+    },
+    {
+      "screen": "usage-invalid-range",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-usage-invalid-range.png",
+      "controls": 24
+    },
+    {
+      "screen": "usage-empty-range",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-usage-empty-range.png",
+      "controls": 24
+    },
+    {
+      "screen": "usage-about",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-usage-about.png",
+      "controls": 29
+    },
+    {
+      "screen": "usage-refresh-error",
+      "size": "1024x768",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/1024x768-usage-refresh-error.png",
+      "controls": 26
+    },
+    {
+      "screen": "empty-usage",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-empty-usage.png",
+      "controls": 16
+    },
+    {
+      "screen": "populated-usage",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-populated-usage.png",
+      "controls": 16
+    },
+    {
+      "screen": "agent-usage",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-agent-usage.png",
+      "controls": 23
+    },
+    {
+      "screen": "usage-reported-shares",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-usage-reported-shares.png",
+      "controls": 17
+    },
+    {
+      "screen": "usage-tokens",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-usage-tokens.png",
+      "controls": 17
+    },
+    {
+      "screen": "usage-empty-range",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-usage-empty-range.png",
+      "controls": 16
+    },
+    {
+      "screen": "usage-invalid-range",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-usage-invalid-range.png",
+      "controls": 16
+    },
+    {
+      "screen": "usage-about",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-usage-about.png",
+      "controls": 21
+    },
+    {
+      "screen": "usage-refresh-error",
+      "size": "390x844",
+      "findings": [],
+      "acceptedTruncations": 0,
+      "screenshot": "layouts/390x844-usage-refresh-error.png",
+      "controls": 18
+    }
+  ]
+}

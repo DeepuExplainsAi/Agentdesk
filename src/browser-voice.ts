@@ -9,35 +9,47 @@ export function startBrowserDictation(
     return () => {};
   }
   const recognition = new Recognition();
+  let closed = false;
   recognition.continuous = false;
   recognition.interimResults = false;
   recognition.lang = navigator.language || 'en';
   recognition.onresult = (event: any) => {
+    if (closed) return;
     const text = Array.from(event.results as any[])
       .map((r: any) => r[0]?.transcript || '')
       .join(' ');
     if (text) onText(text);
   };
   recognition.onerror = (event: any) =>
+    !closed &&
     onStatus('Browser dictation stopped: ' + String(event.error || 'permission or service error'));
-  recognition.onend = () => onStatus('Browser dictation ended');
+  recognition.onend = () => {
+    if (!closed) onStatus('Browser dictation ended');
+  };
   try {
     recognition.start();
     onStatus('Listening with browser speech recognition. Your browser may use an online service.');
   } catch {
     onStatus('Browser microphone could not start. Check permissions.');
   }
-  return () => recognition.abort();
+  return () => {
+    closed = true;
+    recognition.abort();
+  };
 }
 
 /** Browser/system TTS may contact a vendor; never described as a local model. */
-export function speakBrowserText(text: string, onStatus: (text: string) => void): () => void {
+export function speakBrowserText(
+  text: string,
+  onStatus: (text: string) => void,
+  options: { interrupt?: boolean } = {},
+): () => void {
   if (!('speechSynthesis' in window) || !('SpeechSynthesisUtterance' in window)) {
     onStatus('Browser speech synthesis is unavailable in this browser.');
     return () => {};
   }
   const service = window.speechSynthesis;
-  service.cancel();
+  if (options.interrupt !== false) service.cancel();
   const utterance = new SpeechSynthesisUtterance(text.slice(0, 12000));
   utterance.lang = navigator.language || 'en';
   utterance.onerror = () =>

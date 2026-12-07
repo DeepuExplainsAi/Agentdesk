@@ -1,0 +1,25 @@
+[WebServer] (node:11669) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:11649) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 14 tests using 1 worker
+
+(node:11684) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/e2e/review-hardening.spec.ts:9:1 › quiet-only history, quiet search and status polling recover visibly across reload (10.2s)
+  ✓   2 tests/e2e/review-hardening.spec.ts:128:1 › workspace tools retain policies and review records across close and reload (9.8s)
+  ✓   3 tests/e2e/round11-sweep.spec.ts:21:1 › palette import/export/reset and persisted notification overrides/sound choices work with keyboard and geometry at three widths (26.6s)
+  ✓   4 tests/e2e/round11-sweep.spec.ts:144:1 › local mail rules and tags persist across actual mailbox sync, filter the page and remain usable at all three widths (19.1s)
+  ✓   5 tests/e2e/round11-sweep.spec.ts:253:1 › companion panel renders real persisted chat/tasks without HTML execution and revokes its real bearer at all widths (browser API prompt shim only) (6.8s)
+  ✓   6 tests/e2e/round11-sweep.spec.ts:345:1 › reported usage shares are percentages of known cost, not completed counts, at desktop/tablet/phone widths (8.2s)
+  ✓   7 tests/e2e/round11-sweep.spec.ts:382:1 › workspace export downloads even while an unrelated live snapshot refresh is blocked (6.1s)
+  ✓   8 tests/e2e/round13-surfaces.spec.ts:14:1 › four reviewed surfaces at three widths (29.0s)
+  ✓   9 tests/e2e/round14-details.spec.ts:11:1 › persisted trace details, quiet answer grouping, reported zero limits and Arabic RTL render at three widths (10.7s)
+  ✓  10 tests/e2e/round14-team.spec.ts:7:1 › authenticated direct threads isolate three members and enforce read-only access, typing, reads and reload persistence (6.7s)
+  ✓  11 tests/e2e/runner-closure.spec.ts:7:1 › real runner invocation outcomes render independently and survive reload (4.8s)
+  ✓  12 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1440px (16.8s)
+  ✓  13 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 1024px (12.8s)
+  ✓  14 tests/e2e/user-walkthrough.spec.ts:9:3 › user walkthrough: onboarding, chat and customer lifecycle at 390px (9.5s)
+
+  14 passed (3.0m)

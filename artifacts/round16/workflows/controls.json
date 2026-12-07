@@ -1,0 +1,2969 @@
+{
+  "generatedAt": "2026-12-07T15:55:43.761Z",
+  "states": 15,
+  "completedStates": 15,
+  "complete": true,
+  "stateIds": [
+    "empty-workflows",
+    "populated-workflows",
+    "workflow-create",
+    "workflow-versions",
+    "workflow-node-tools",
+    "workflow-isolated-output",
+    "workflow-conditional-join",
+    "workflow-output-notification",
+    "workflow-node-search",
+    "workflow-paused",
+    "workflow-add-node",
+    "workflow-triggers",
+    "workflow-private-webhook",
+    "agent-tools-routines-workflows",
+    "workflow-folder"
+  ],
+  "status": "PASS",
+  "distinctControls": 122,
+  "disabledControls": 15,
+  "failures": 0,
+  "outcomes": [
+    {
+      "screen": "empty-workflows",
+      "name": "AgentDesk home",
+      "key": "|Pages|BUTTON:submit|brand-mark|AgentDesk home|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:|Pages|BUTTON:submit|brand-mark|AgentDesk home|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Agents",
+      "key": "|Pages|BUTTON:submit|rail-button|Agents|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": ["audit_log:audit-4953a5ec-0da1-4aa2-a979-3d5ebc12e5e5"],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 42,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 43,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command depth.list", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|Pages|BUTTON:submit|rail-button|Agents|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Workflows",
+      "key": "|Pages|BUTTON:submit|rail-button|Workflows|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:empty-workflows:|Pages|BUTTON:submit|rail-button|Workflows|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Threads",
+      "key": "|Pages|BUTTON:submit|rail-button|Threads|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|Pages|BUTTON:submit|rail-button|Threads|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Usage",
+      "key": "|Pages|BUTTON:submit|rail-button|Usage|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:|Pages|BUTTON:submit|rail-button|Usage|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Schedule",
+      "key": "|Pages|BUTTON:submit|rail-button|Schedule|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|Pages|BUTTON:submit|rail-button|Schedule|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Providers",
+      "key": "|Pages|BUTTON:submit|rail-button|Providers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|Pages|BUTTON:submit|rail-button|Providers|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Library",
+      "key": "|Pages|BUTTON:submit|rail-button|Library|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-0ff90be3-0a1a-40cc-871d-0be7207764eb-ef655b3d-a2b3-42f1-881d-dd1c8bf3ebb9",
+          "audit_log:audit-0ed06a1d-4a04-462b-a5ef-b3f6646fb64c"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 11,
+          "stage": "command.accepted",
+          "subject": "library.list"
+        },
+        {
+          "seq": 12,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command library.list", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:|Pages|BUTTON:submit|rail-button|Library|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "More pages",
+      "key": "|Pages|BUTTON:button|icon-button|More pages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|Pages|BUTTON:button|icon-button|More pages|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Marketplace",
+      "key": "|Pages|BUTTON:button|icon-button|Marketplace|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-0ff90be3-0a1a-40cc-871d-0be7207764eb-da519fb3-d18a-46e0-ae40-253754cc3bac",
+          "audit_log:audit-54b4f1e6-c7ec-4283-b562-6a2a8a21544a"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 15,
+          "stage": "command.accepted",
+          "subject": "connection.list"
+        },
+        {
+          "seq": 16,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command connection.list", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:|Pages|BUTTON:button|icon-button|Marketplace|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Settings",
+      "key": "|Pages|BUTTON:button|icon-button|Settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-0ff90be3-0a1a-40cc-871d-0be7207764eb-6b3ea0de-5508-4b65-ac60-ea7f3af09300",
+          "documents:commandReceipts:user-0ff90be3-0a1a-40cc-871d-0be7207764eb-540d18da-3101-4280-a6d1-0ea102a45c56",
+          "documents:commandReceipts:user-0ff90be3-0a1a-40cc-871d-0be7207764eb-1d58fa5c-c311-4916-adc3-f56948c09ffd",
+          "documents:commandReceipts:user-0ff90be3-0a1a-40cc-871d-0be7207764eb-7baabc7e-4383-4e71-9f55-fec489f7279a",
+          "audit_log:audit-4146c6cb-d246-4e76-b4cf-da6beb509ddb",
+          "audit_log:audit-5e909dc1-6ae7-4587-8177-51816030cf49",
+          "audit_log:audit-73b4e5b0-eb06-4a26-b02e-8424e02760bd",
+          "audit_log:audit-8113430c-a38e-4429-a473-04f0e82ed542"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 19,
+          "stage": "command.accepted",
+          "subject": "operations.status"
+        },
+        {
+          "seq": 20,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 21,
+          "stage": "command.accepted",
+          "subject": "extension.devices"
+        },
+        {
+          "seq": 22,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 23,
+          "stage": "command.accepted",
+          "subject": "push.devices"
+        },
+        {
+          "seq": 24,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 25,
+          "stage": "command.accepted",
+          "subject": "messaging.list"
+        },
+        {
+          "seq": 26,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command operations.status",
+        "POST /api/command extension.devices",
+        "POST /api/command push.devices",
+        "POST /api/command messaging.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:|Pages|BUTTON:button|icon-button|Settings|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Help and shortcuts",
+      "key": "|Pages|BUTTON:button|icon-button|Help and shortcuts|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|Pages|BUTTON:button|icon-button|Help and shortcuts|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Workspace settings",
+      "key": "|Pages|BUTTON:submit|profile-square|Workspace settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:|Pages|BUTTON:submit|profile-square|Workspace settings|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Toggle sidebar",
+      "key": "|topbar|BUTTON:button|icon-button|Toggle sidebar|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": ["audit_log:audit-442dbe9f-4f45-4da7-9a17-0a85e71a9230"],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 68,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 69,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command depth.list", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|topbar|BUTTON:button|icon-button|Toggle sidebar|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Open workflow",
+      "key": "|workflow-header|SELECT:select-one||Open workflow|0",
+      "outcome": "native select: only available option",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:populated-workflows:|workflow-header|SELECT:select-one||Open workflow|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "New workflow",
+      "key": "|workflow-header|BUTTON:button|icon-button|New workflow|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:|workflow-header|BUTTON:button|icon-button|New workflow|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "key": "|workflow-header|BUTTON:button|icon-button|Export workflow|0",
+      "name": "Export workflow",
+      "outcome": "disabled: Export workflow",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Import workflow",
+      "key": "|workflow-header|BUTTON:button|icon-button|Import workflow|0",
+      "outcome": "filechooser",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:empty-workflows:|workflow-header|BUTTON:button|icon-button|Import workflow|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "key": "|workflow-header|BUTTON:button|icon-button|Version history|0",
+      "name": "Version history",
+      "outcome": "disabled: Version history",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Triggers",
+      "key": "|workflow-header|BUTTON:submit|subtle small|Triggers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-c3ae28c8-da99-4d71-8997-16c857c6dfd6",
+          "audit_log:audit-e2f3d0fb-866c-4b3e-9a48-3b3a7310eb41"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 78,
+          "stage": "command.accepted",
+          "subject": "workflow.triggers"
+        },
+        {
+          "seq": 79,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.triggers", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|workflow-header|BUTTON:submit|subtle small|Triggers|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Runs 0",
+      "key": "|workflow-header|BUTTON:submit|subtle small|Runs 0|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:|workflow-header|BUTTON:submit|subtle small|Runs 0|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "key": "|workflow-header|BUTTON:submit|primary small|Run workflow|0",
+      "name": "Run workflow",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Export workflow",
+      "key": "|workflow-header|BUTTON:button|icon-button|Export workflow|0",
+      "outcome": "download",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:populated-workflows:|workflow-header|BUTTON:button|icon-button|Export workflow|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Morning brief A manual local draft. Add your notes and run when ready.",
+      "key": "||BUTTON:submit|workflow-template-card|Morning brief A manual local draft. Add your notes and run when ready.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-af992292-4d01-4ceb-8476-f726573b2f21",
+          "documents:commandReceipts:user-0ff90be3-0a1a-40cc-871d-0be7207764eb-5ee43ff7-0713-46ba-9664-ae4e5a3168eb",
+          "audit_log:audit-d90249f2-6262-4846-af00-8d0527f71f2f"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 37,
+          "stage": "command.accepted",
+          "subject": "workflow.create"
+        },
+        {
+          "seq": 38,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:||BUTTON:submit|workflow-template-card|Morning brief A manual local draft. Add your notes and run when ready.|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "key": "||BUTTON:submit|workflow-template-card|Answer new issues External tools for this template are not connected.|0",
+      "name": "Answer new issues External tools for this template are not connected.",
+      "outcome": "disabled: Unavailable: template has no configured external tool and permission mapping",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Version history",
+      "key": "|workflow-header|BUTTON:button|icon-button|Version history|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": ["audit_log:audit-e47334ee-65c7-40b5-b13e-c38b7e9e5469"],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 88,
+          "stage": "command.accepted",
+          "subject": "workflow.versions"
+        }
+      ],
+      "requests": ["POST /api/command workflow.versions", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|workflow-header|BUTTON:button|icon-button|Version history|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Weekly report A manual local draft. Add your notes and run when ready.",
+      "key": "||BUTTON:submit|workflow-template-card|Weekly report A manual local draft. Add your notes and run when ready.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-9056420b-d635-48e6-a482-e636bef8ec9f",
+          "documents:commandReceipts:user-0ff90be3-0a1a-40cc-871d-0be7207764eb-8032fba2-52a7-4d1d-b2e1-eac475c345b9",
+          "audit_log:audit-2a64e4b5-eddc-4bf9-8aaf-139cd886b6da"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 41,
+          "stage": "command.accepted",
+          "subject": "workflow.create"
+        },
+        {
+          "seq": 42,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:||BUTTON:submit|workflow-template-card|Weekly report A manual local draft. Add your notes and run when ready.|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "key": "||BUTTON:submit|workflow-template-card|Price watch External tools for this template are not connected.|0",
+      "name": "Price watch External tools for this template are not connected.",
+      "outcome": "disabled: Unavailable: template has no configured external tool and permission mapping",
+      "errors": []
+    },
+    {
+      "screen": "empty-workflows",
+      "key": "||BUTTON:submit|workflow-template-card|Post with a picture External tools for this template are not connected.|0",
+      "name": "Post with a picture External tools for this template are not connected.",
+      "outcome": "disabled: Unavailable: template has no configured external tool and permission mapping",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Active \u00b7 automatic triggers on",
+      "key": "|workflow-header|BUTTON:submit|subtle small|Active \u00b7 automatic triggers on|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-be2c1a8c-ed9b-4f09-bd72-257b994ae5fc",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-1968a3bc-742b-402a-b5b1-150d8d5d3920",
+          "audit_log:audit-80df8c78-bfff-45c9-8d67-02ea0edefd6d"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 93,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 94,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.save",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|workflow-header|BUTTON:submit|subtle small|Active \u00b7 automatic triggers on|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Blank canvas Begin with a blank slate",
+      "key": "||BUTTON:submit|workflow-template-card|Blank canvas Begin with a blank slate|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-fda3fae3-3e27-4559-ae2d-c10b147707af",
+          "documents:commandReceipts:user-0ff90be3-0a1a-40cc-871d-0be7207764eb-7c6f5eb6-53ef-4878-adf3-247d585cd2dd",
+          "audit_log:audit-a4237da6-9a99-4e71-90d6-71fdb3c9b3f2"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 45,
+          "stage": "command.accepted",
+          "subject": "workflow.create"
+        },
+        {
+          "seq": 46,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:||BUTTON:submit|workflow-template-card|Blank canvas Begin with a blank slate|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Run workflow",
+      "key": "|workflow-header|BUTTON:submit|primary small|Run workflow|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:versions:version-92349086-7233-4ea8-b216-8f7724597912",
+          "documents:runs:run-17ad06b5-65f3-4a90-8aa5-024cb5bcc4ed",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-d2cf9114-21e6-45ca-87ce-4d14d861f619",
+          "audit_log:audit-7bc235da-2ae8-44c8-8990-eefce4a91700"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 99,
+          "stage": "command.accepted",
+          "subject": "workflow.run"
+        },
+        {
+          "seq": 100,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 101,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 102,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 103,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.run",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|workflow-header|BUTTON:submit|primary small|Run workflow|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Search canvas nodes",
+      "key": "||INPUT:search||Search canvas nodes|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||INPUT:search||Search canvas nodes|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Create a workflow",
+      "key": "||BUTTON:submit|subtle|Create a workflow|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-4aca303f-f9b6-463f-8959-fc333178e803",
+          "documents:commandReceipts:user-0ff90be3-0a1a-40cc-871d-0be7207764eb-a916aa15-9612-47cf-877a-a7b59968fd62",
+          "audit_log:audit-76299457-5c48-4100-b9a3-e2ff1f97249f"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 49,
+          "stage": "command.accepted",
+          "subject": "workflow.create"
+        },
+        {
+          "seq": 50,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:||BUTTON:submit|subtle|Create a workflow|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Step name",
+      "key": "|HEADER|INPUT:text||Step name|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-0a0e7b1d-2b2a-4c51-a586-720e620349e0",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-d08e9637-8388-4839-8e5a-6cb7a6f40c93",
+          "audit_log:audit-3f13afaa-44d9-4c11-bd42-3f74d778d8bd"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 112,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 113,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|HEADER|INPUT:text||Step name|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Import workflow JSON",
+      "key": "||BUTTON:submit|text-button|Import workflow JSON|0",
+      "outcome": "filechooser",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:empty-workflows:||BUTTON:submit|text-button|Import workflow JSON|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Prompt instructions",
+      "key": "||TEXTAREA:textarea||Prompt instructions|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": ["POST /api/command workflow.save"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||TEXTAREA:textarea||Prompt instructions|0"
+    },
+    {
+      "screen": "empty-workflows",
+      "name": "Add agent",
+      "key": "|Agent dock|BUTTON:button|icon-button|Add agent|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-workflows:|Agent dock|BUTTON:button|icon-button|Add agent|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "A spark of an idea text output",
+      "key": "||BUTTON:submit|node-port output|A spark of an idea text output|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||BUTTON:submit|node-port output|A spark of an idea text output|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Run step",
+      "key": "||BUTTON:submit|node-run-button|Run step|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:versions:version-fa8b189b-34e1-40bd-91c5-7be01ffdbf72",
+          "documents:runs:run-f8018970-1eaa-4089-957a-119ea29d25af",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-bf6495c8-b538-44e5-8e33-89cf246927fd",
+          "audit_log:audit-df4387d6-ac1e-42c5-a690-f7f56ce37758"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 128,
+          "stage": "command.accepted",
+          "subject": "workflow.run"
+        },
+        {
+          "seq": 129,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 130,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.run",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||BUTTON:submit|node-run-button|Run step|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Step name",
+      "key": "|HEADER|INPUT:text||Step name|1",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-4ca1c7df-7e27-4cb1-9670-6f34740f1356",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-f31fc882-619b-442a-b27d-0ba28aefcd90",
+          "audit_log:audit-0637bbe9-5b89-4b28-b7dd-f5b8bccea650"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 135,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 136,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|HEADER|INPUT:text||Step name|1"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Model instructions",
+      "key": "||TEXTAREA:textarea||Model instructions|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-46ccdd71-7b39-4866-9441-d805bc87e70f",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-6cddb27c-ff20-4be2-91fc-cdb0d295e309",
+          "audit_log:audit-0f0a229c-6e65-4671-bdd3-bf6567eae6e4"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 141,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 142,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||TEXTAREA:textarea||Model instructions|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Step agent",
+      "key": "||SELECT:select-one||Step agent|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-4c3c0a62-0ab2-4d9b-b99d-741c98019761",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-96585a81-b239-4654-b2e2-887d3ce9c495",
+          "audit_log:audit-166a305c-f816-475f-8e08-4c4ed3ec6ed2"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 147,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 148,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||SELECT:select-one||Step agent|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Think it through text input",
+      "key": "||BUTTON:submit|node-port input|Think it through text input|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||BUTTON:submit|node-port input|Think it through text input|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Think it through text output",
+      "key": "||BUTTON:submit|node-port output|Think it through text output|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||BUTTON:submit|node-port output|Think it through text output|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "key": "||BUTTON:submit|node-run-button|Run step|1",
+      "name": "Run step",
+      "outcome": "disabled: Run the preceding steps first. Saved-graph inputs are checked again when you run.",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Step name",
+      "key": "|HEADER|INPUT:text||Step name|2",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-24b70530-563c-4f6b-bc3c-46be57331050",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-962d8f7b-a111-4e40-bf07-131fe20af8b0",
+          "audit_log:audit-996eb430-c569-43d1-b326-490a587765a9"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 161,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 162,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|HEADER|INPUT:text||Step name|2"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Approval instructions",
+      "key": "||TEXTAREA:textarea||Approval instructions|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-f51b5408-9b6d-46a0-952e-1594d02ede64",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-c990a986-15f5-43f4-b200-73a27a9fdc09",
+          "audit_log:audit-77d8a743-c76e-457c-ad9f-1eeac14001ff"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 167,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 168,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||TEXTAREA:textarea||Approval instructions|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "A human perspective text input",
+      "key": "||BUTTON:submit|node-port input|A human perspective text input|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||BUTTON:submit|node-port input|A human perspective text input|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "A human perspective text output",
+      "key": "||BUTTON:submit|node-port output|A human perspective text output|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||BUTTON:submit|node-port output|A human perspective text output|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Step name",
+      "key": "|HEADER|INPUT:text||Step name|3",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-2106b0aa-22b8-458a-8b74-7f435e5882a0",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-6397e210-0c57-4ff1-ae9e-e33b51e5a881",
+          "audit_log:audit-89e501d1-b528-4fa5-9654-9017295e15a6"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 181,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 182,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|HEADER|INPUT:text||Step name|3"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Output destination",
+      "key": "||SELECT:select-one||Output destination|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-929cd1d5-231c-456b-bc29-23dcf598b3fe",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-cd0c66e0-267d-49d8-ae08-018e287d33b8",
+          "audit_log:audit-ad562aba-8b91-491d-8169-71c365da29e1"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 187,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 188,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||SELECT:select-one||Output destination|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Output title",
+      "key": "||INPUT:text||Output title|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-80bfaeb8-8af0-4e4b-ab84-75e9d91b4242",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-fdeb5819-eab5-4975-bd0b-c71e45c6753c",
+          "audit_log:audit-83fa3b16-8df6-44a4-8dc1-e80d1f23383b"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 193,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 194,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||INPUT:text||Output title|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Output instructions",
+      "key": "||TEXTAREA:textarea||Output instructions|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-76601ae2-3644-4ebd-bdf4-84145cb3628a",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-5998da5f-2b39-4824-aaba-fa6cda9f0855",
+          "audit_log:audit-1036bbf9-294d-49f7-b633-010b764dcb8f"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 199,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 200,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||TEXTAREA:textarea||Output instructions|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Ready for what\u2019s next text input",
+      "key": "||BUTTON:submit|node-port input|Ready for what\u2019s next text input|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:||BUTTON:submit|node-port input|Ready for what\u2019s next text input|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "key": "||BUTTON:submit|node-run-button|Run step|2",
+      "name": "Run step",
+      "outcome": "disabled: Run the preceding steps first. Saved-graph inputs are checked again when you run.",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Select tool",
+      "key": "|canvas-tools|BUTTON:button|icon-button|Select tool|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:populated-workflows:|canvas-tools|BUTTON:button|icon-button|Select tool|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Pan tool",
+      "key": "|canvas-tools|BUTTON:button|icon-button|Pan tool|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|canvas-tools|BUTTON:button|icon-button|Pan tool|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Add note",
+      "key": "|canvas-tools|BUTTON:submit||Add note|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-3ff71061-9468-4ef9-8183-fe15c11e519d",
+          "documents:versions:version-eb496dba-813f-4362-bcd6-dbf1d3b7b83f",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-9127c7f2-8120-4a99-9a19-c9095824d2f0",
+          "audit_log:audit-0eb6cff8-7709-41ba-95f2-57425744f314"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 217,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 218,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|canvas-tools|BUTTON:submit||Add note|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "key": "|canvas-tools|BUTTON:submit||Drawing \u00b7 Coming soon|0",
+      "name": "Drawing \u00b7 Coming soon",
+      "outcome": "disabled: Coming soon",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "key": "|canvas-tools|BUTTON:submit||Shapes \u00b7 Coming soon|0",
+      "name": "Shapes \u00b7 Coming soon",
+      "outcome": "disabled: Coming soon",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "key": "|canvas-tools|SELECT:select-one||Selected node color|0",
+      "name": "Selected node color",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "key": "|canvas-tools|BUTTON:button|icon-button|Undo|0",
+      "name": "Undo",
+      "outcome": "disabled: Undo",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "key": "|canvas-tools|BUTTON:button|icon-button|Redo|0",
+      "name": "Redo",
+      "outcome": "disabled: Redo",
+      "errors": []
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Add node",
+      "key": "|canvas-tools|BUTTON:submit|add-node-button|Add node|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|canvas-tools|BUTTON:submit|add-node-button|Add node|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Zoom out",
+      "key": "|canvas-zoom|BUTTON:button|icon-button|Zoom out|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|canvas-zoom|BUTTON:button|icon-button|Zoom out|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "85%",
+      "key": "|canvas-zoom|BUTTON:submit||85%|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|canvas-zoom|BUTTON:submit||85%|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Zoom in",
+      "key": "|canvas-zoom|BUTTON:button|icon-button|Zoom in|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|canvas-zoom|BUTTON:button|icon-button|Zoom in|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Fit workflow",
+      "key": "|canvas-zoom|BUTTON:button|icon-button|Fit workflow|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|canvas-zoom|BUTTON:button|icon-button|Fit workflow|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Switch to Nova",
+      "key": "|Agent dock|BUTTON:submit||Switch to Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-d731c2c7-fb47-4db1-ba88-d9bf1bdfb250",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-ba5675e1-42b6-470b-a3ed-aa9f1463ccaa",
+          "audit_log:audit-d7df794a-cfa2-4ec7-ba0d-a7a00e8c0921",
+          "audit_log:audit-342943e5-8082-43fa-be7a-8ad9907eeb29"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 243,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 244,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 245,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 246,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|Agent dock|BUTTON:submit||Switch to Nova|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Switch to Atlas",
+      "key": "|Agent dock|BUTTON:submit||Switch to Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-1c819afb-7984-4123-8785-3ae48d9c70cc",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-6465e1aa-af92-426d-b9db-e47bbc6b4fed",
+          "audit_log:audit-40a4d491-1392-4cf3-8c15-8dafa1458929",
+          "audit_log:audit-183a3801-ddba-4d80-af89-028d868ff321"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 251,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 252,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 253,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 254,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|Agent dock|BUTTON:submit||Switch to Atlas|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Switch to Pixel",
+      "key": "|Agent dock|BUTTON:submit||Switch to Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-f76dd514-c14e-4dde-b2fd-50f86da9f041",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-75649c23-e467-4c88-99d9-16e936304ea5",
+          "audit_log:audit-bb6d12e3-8653-4e8e-9402-5ad1d2e861eb",
+          "audit_log:audit-a42cf5a9-bd90-40d5-a266-ed5f1c45d0f6"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 259,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 260,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 261,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 262,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|Agent dock|BUTTON:submit||Switch to Pixel|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Switch to Scout",
+      "key": "|Agent dock|BUTTON:submit||Switch to Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-72e5679c-7a34-43d8-951a-626566f3808b",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-85cff7c7-0aaa-4199-a60f-dd61de24020a",
+          "audit_log:audit-065af164-a237-4fce-a1b3-a2219ce0f661",
+          "audit_log:audit-75f45052-e0c7-4b7a-b81e-17467453a1ee"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 267,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 268,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 269,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 270,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|Agent dock|BUTTON:submit||Switch to Scout|0"
+    },
+    {
+      "screen": "populated-workflows",
+      "name": "Switch to A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-907b4931-46c5-4040-a354-f681d7148d90",
+          "documents:commandReceipts:user-05d461a6-00e7-49bd-a0e1-1344f21726ba-ed0e5dbb-1d30-436b-8780-c30a7cbdc4d1",
+          "audit_log:audit-453f0bf7-309c-4fab-9f89-1d37fccf0007",
+          "audit_log:audit-efe2ace2-ee58-4a85-8314-c9e8c9eced15"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 275,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 276,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 277,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 278,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-workflows:|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "workflow-create",
+      "name": "Close dialog",
+      "key": "|HEADER|BUTTON:button|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-create:|HEADER|BUTTON:button|icon-button|Close dialog|0"
+    },
+    {
+      "screen": "workflow-create",
+      "name": "Workflow name",
+      "key": "|Make a little flow|INPUT:text||Workflow name|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-create:|Make a little flow|INPUT:text||Workflow name|0"
+    },
+    {
+      "screen": "workflow-create",
+      "name": "Cancel",
+      "key": "|modal-footer|BUTTON:button|subtle|Cancel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-create:|modal-footer|BUTTON:button|subtle|Cancel|0"
+    },
+    {
+      "screen": "workflow-create",
+      "name": "Create workflow",
+      "key": "|modal-footer|BUTTON:submit|primary|Create workflow|0",
+      "outcome": "native-validation",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:workflow-create:|modal-footer|BUTTON:submit|primary|Create workflow|0"
+    },
+    {
+      "screen": "workflow-isolated-output",
+      "name": "Runs 1",
+      "key": "|workflow-header|BUTTON:submit|subtle small|Runs 1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-isolated-output:|workflow-header|BUTTON:submit|subtle small|Runs 1|0"
+    },
+    {
+      "screen": "workflow-node-tools",
+      "name": "Duplicate Canvas note",
+      "key": "||BUTTON:button|icon-button|Duplicate Canvas note|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-52c95506-3e61-41cb-b2fc-c9b5e848d8a1",
+          "documents:commandReceipts:user-25876345-a40b-4173-9209-e241ebfb6cc2-78181017-5179-4fe2-8f2f-a303a5df9d2f",
+          "audit_log:audit-7b274a1c-36e0-44e6-8705-6da47b40d37b"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 54,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 55,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-node-tools:||BUTTON:button|icon-button|Duplicate Canvas note|0"
+    },
+    {
+      "screen": "workflow-isolated-output",
+      "name": "Duplicate Canvas output",
+      "key": "||BUTTON:button|icon-button|Duplicate Canvas output|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-c7e7bc5a-a936-4472-9955-24ec0e8ad0d7",
+          "documents:commandReceipts:user-5adf8b93-8e5f-4719-bec5-d9dc55c6097f-0eeafb99-4059-4089-a1b4-e5f222a89be5",
+          "audit_log:audit-7d0f6a32-19aa-4e1e-818e-00f182595990"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 73,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 74,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-isolated-output:||BUTTON:button|icon-button|Duplicate Canvas output|0"
+    },
+    {
+      "screen": "workflow-node-tools",
+      "name": "Copy node Canvas note",
+      "key": "||BUTTON:button|icon-button|Copy node Canvas note|0",
+      "outcome": "clipboard,notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-node-tools:||BUTTON:button|icon-button|Copy node Canvas note|0"
+    },
+    {
+      "screen": "workflow-isolated-output",
+      "name": "Copy node Canvas output",
+      "key": "||BUTTON:button|icon-button|Copy node Canvas output|0",
+      "outcome": "clipboard,notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-isolated-output:||BUTTON:button|icon-button|Copy node Canvas output|0"
+    },
+    {
+      "screen": "workflow-node-tools",
+      "name": "Lock node",
+      "key": "||BUTTON:button|icon-button|Lock node|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-52c95506-3e61-41cb-b2fc-c9b5e848d8a1",
+          "documents:commandReceipts:user-25876345-a40b-4173-9209-e241ebfb6cc2-20911a11-2e71-46a7-8700-b7d0df680abb",
+          "audit_log:audit-2c112fc5-c7c5-4955-886e-4693a46e41b7"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 76,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 77,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-node-tools:||BUTTON:button|icon-button|Lock node|0"
+    },
+    {
+      "screen": "workflow-isolated-output",
+      "name": "Delete Canvas output",
+      "key": "||BUTTON:button|icon-button|Delete Canvas output|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-c7e7bc5a-a936-4472-9955-24ec0e8ad0d7",
+          "documents:commandReceipts:user-5adf8b93-8e5f-4719-bec5-d9dc55c6097f-f397d1ff-f755-41e9-8db8-884f10e2f35d",
+          "audit_log:audit-9424c73d-6b39-47ed-b334-4692292477b9"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 101,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 102,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-isolated-output:||BUTTON:button|icon-button|Delete Canvas output|0"
+    },
+    {
+      "screen": "workflow-node-tools",
+      "name": "Delete Canvas note",
+      "key": "||BUTTON:button|icon-button|Delete Canvas note|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-52c95506-3e61-41cb-b2fc-c9b5e848d8a1",
+          "documents:commandReceipts:user-25876345-a40b-4173-9209-e241ebfb6cc2-df5996c0-c1cf-4427-a592-1660f19ff2c8",
+          "audit_log:audit-890c137c-2a6f-4525-9e3f-040c6041fd89"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 88,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 89,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-node-tools:||BUTTON:button|icon-button|Delete Canvas note|0"
+    },
+    {
+      "screen": "workflow-node-tools",
+      "name": "Note instructions",
+      "key": "||TEXTAREA:textarea||Note instructions|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-52c95506-3e61-41cb-b2fc-c9b5e848d8a1",
+          "documents:commandReceipts:user-25876345-a40b-4173-9209-e241ebfb6cc2-64170f61-23cc-4b52-8727-81bdcadb8e98",
+          "audit_log:audit-4419c3a0-1c15-43fd-bafa-dbe264ffa75b"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 100,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 101,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-node-tools:||TEXTAREA:textarea||Note instructions|0"
+    },
+    {
+      "screen": "workflow-isolated-output",
+      "name": "Canvas output text input",
+      "key": "||BUTTON:submit|node-port input|Canvas output text input|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-isolated-output:||BUTTON:submit|node-port input|Canvas output text input|0"
+    },
+    {
+      "screen": "workflow-node-tools",
+      "name": "Selected node color",
+      "key": "|canvas-tools|SELECT:select-one||Selected node color|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-52c95506-3e61-41cb-b2fc-c9b5e848d8a1",
+          "documents:commandReceipts:user-25876345-a40b-4173-9209-e241ebfb6cc2-ffb5bbfb-dc9b-4666-a3d0-4012089d5e37",
+          "audit_log:audit-41a705ea-6e7e-4c4b-b712-95a63f36db7b"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 112,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 113,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-node-tools:|canvas-tools|SELECT:select-one||Selected node color|0"
+    },
+    {
+      "screen": "workflow-isolated-output",
+      "name": "Result",
+      "key": "|node-result|SUMMARY:||Result|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-isolated-output:|node-result|SUMMARY:||Result|0"
+    },
+    {
+      "screen": "workflow-output-notification",
+      "name": "Undo",
+      "key": "|canvas-tools|BUTTON:button|icon-button|Undo|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-08ca0bb5-d3f1-407a-bf22-f7b9909b8bed",
+          "documents:commandReceipts:user-b7bbd1c9-363b-4ead-931e-f8ac8ca38501-49744a46-df82-4103-a084-537caf894188",
+          "audit_log:audit-341c8cae-143d-4080-97a2-e8fb60b83eb6"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 56,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 57,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-output-notification:|canvas-tools|BUTTON:button|icon-button|Undo|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Remove connection",
+      "key": "||path:|workflow-edge|Remove connection|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-b372e524-15e1-42d4-9eb6-faccf7a325a7",
+          "documents:commandReceipts:user-bc09a529-fbbc-4d14-94f8-8eb5490f32d7-f8146396-dcfc-453e-a493-8113900e893a",
+          "audit_log:audit-5b4e893f-06b1-41d7-a9d6-833f8e35710c"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 60,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 61,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||path:|workflow-edge|Remove connection|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Remove connection",
+      "key": "||path:|workflow-edge|Remove connection|1",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": ["POST /api/command workflow.save"],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||path:|workflow-edge|Remove connection|1"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Seed text output",
+      "key": "||BUTTON:submit|node-port output|Seed text output|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||BUTTON:submit|node-port output|Seed text output|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Condition instructions",
+      "key": "||TEXTAREA:textarea||Condition instructions|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": ["POST /api/command workflow.save"],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||TEXTAREA:textarea||Condition instructions|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Condition check",
+      "key": "||INPUT:text||Condition check|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": ["POST /api/command workflow.save"],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||INPUT:text||Condition check|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Choice text input",
+      "key": "||BUTTON:submit|node-port input|Choice text input|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||BUTTON:submit|node-port input|Choice text input|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Choice yes output",
+      "key": "||BUTTON:submit|node-port output yes|Choice yes output|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||BUTTON:submit|node-port output yes|Choice yes output|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Choice no output",
+      "key": "||BUTTON:submit|node-port output no|Choice no output|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||BUTTON:submit|node-port output no|Choice no output|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Result",
+      "key": "|node-result|SUMMARY:||Result|1",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:|node-result|SUMMARY:||Result|1"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Duplicate Branch join",
+      "key": "||BUTTON:button|icon-button|Duplicate Branch join|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": ["POST /api/command workflow.save"],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||BUTTON:button|icon-button|Duplicate Branch join|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Copy node Branch join",
+      "key": "||BUTTON:button|icon-button|Copy node Branch join|0",
+      "outcome": "clipboard,notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||BUTTON:button|icon-button|Copy node Branch join|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Delete Branch join",
+      "key": "||BUTTON:button|icon-button|Delete Branch join|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": ["POST /api/command workflow.save"],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||BUTTON:button|icon-button|Delete Branch join|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Branch join text input",
+      "key": "||BUTTON:submit|node-port input|Branch join text input|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||BUTTON:submit|node-port input|Branch join text input|0"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Run step",
+      "key": "||BUTTON:submit|node-run-button|Run step|1",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:versions:version-611bf52a-1c79-413b-af8d-980c0fe2486f",
+          "documents:runs:run-e9bc4efc-088a-433f-a8f6-33b9f54385f2",
+          "documents:commandReceipts:user-bc09a529-fbbc-4d14-94f8-8eb5490f32d7-94752800-f448-444c-b468-eec13bd0f486",
+          "audit_log:audit-8cccd948-cccd-4774-a96e-ae3317a2a305"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 241,
+          "stage": "command.accepted",
+          "subject": "workflow.run"
+        },
+        {
+          "seq": 242,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 243,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.run",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:||BUTTON:submit|node-run-button|Run step|1"
+    },
+    {
+      "screen": "workflow-conditional-join",
+      "name": "Result",
+      "key": "|node-result|SUMMARY:||Result|2",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-conditional-join:|node-result|SUMMARY:||Result|2"
+    },
+    {
+      "screen": "workflow-paused",
+      "name": "Paused \u00b7 automatic triggers off",
+      "key": "|workflow-header|BUTTON:submit|subtle small|Paused \u00b7 automatic triggers off|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-2f383a1f-f62e-4364-a2b3-2beb0f22c1d4",
+          "documents:commandReceipts:user-a803e03f-db21-45c0-8f2f-772cbbcce695-f3f1d746-6657-47ad-ba53-e0412da0ef99",
+          "audit_log:audit-802c0cb2-5b08-4b23-ba66-9ae0ed750f95"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 58,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 59,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.save",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:workflow-paused:|workflow-header|BUTTON:submit|subtle small|Paused \u00b7 automatic triggers off|0"
+    },
+    {
+      "screen": "workflow-node-search",
+      "name": "Canvas note",
+      "key": "||BUTTON:submit||Canvas note|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-node-search:||BUTTON:submit||Canvas note|0"
+    },
+    {
+      "screen": "workflow-add-node",
+      "key": "||BUTTON:submit|node-run-button|Run step|0",
+      "name": "Run step",
+      "outcome": "disabled: Run the preceding steps first. Saved-graph inputs are checked again when you run.",
+      "errors": []
+    },
+    {
+      "screen": "workflow-triggers",
+      "name": "Cron expression",
+      "key": "|Workflow triggers|INPUT:text||Cron expression|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-triggers:|Workflow triggers|INPUT:text||Cron expression|0"
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "Trigger Give your workflow a starting point",
+      "key": "|node-add-menu dropdown|BUTTON:submit||Trigger Give your workflow a starting point|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 42,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save"],
+      "uiChanged": true,
+      "testId": "click:workflow-add-node:|node-add-menu dropdown|BUTTON:submit||Trigger Give your workflow a starting point|0"
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "Prompt Set the scene with a little context",
+      "key": "|node-add-menu dropdown|BUTTON:submit||Prompt Set the scene with a little context|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": ["POST /api/command workflow.save"],
+      "uiChanged": true,
+      "testId": "click:workflow-add-node:|node-add-menu dropdown|BUTTON:submit||Prompt Set the scene with a little context|0"
+    },
+    {
+      "screen": "workflow-triggers",
+      "name": "IANA timezone",
+      "key": "|Workflow triggers|INPUT:text||IANA timezone|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:workflow-triggers:|Workflow triggers|INPUT:text||IANA timezone|0"
+    },
+    {
+      "screen": "workflow-triggers",
+      "name": "Enable schedule",
+      "key": "|Workflow triggers|BUTTON:submit|primary|Enable schedule|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflowTriggers:workflow-4f2718d7-7604-45b5-8095-e00ebd69c2bb-schedule",
+          "documents:commandReceipts:user-d158eccb-56e5-424b-9494-812c6fe8f835-99968626-e177-4d9f-be48-20d70db2dc4f",
+          "audit_log:audit-3d11c2f9-81fa-4b0c-b829-47e582506991",
+          "audit_log:audit-a70ca44a-a3c1-44b1-9026-c3c27df4a7d5"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 58,
+          "stage": "command.accepted",
+          "subject": "workflow.trigger"
+        },
+        {
+          "seq": 59,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 60,
+          "stage": "command.accepted",
+          "subject": "workflow.triggers"
+        },
+        {
+          "seq": 61,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.trigger",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workflow.triggers",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:workflow-triggers:|Workflow triggers|BUTTON:submit|primary|Enable schedule|0"
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "Agent Let a teammate take the next step",
+      "key": "|node-add-menu dropdown|BUTTON:submit||Agent Let a teammate take the next step|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-bf68a6da-0ba2-479f-bfc0-f89d6dd941dc",
+          "documents:versions:version-2a1f4386-e815-4f81-93be-78da50926726",
+          "documents:commandReceipts:user-e8d71516-7c62-4c8d-bd0f-c9b33b6bf55b-41477937-73d2-4768-b46a-03a8da758a64",
+          "audit_log:audit-c3d0659e-e3a8-4e26-8060-1dfe814e3803"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 54,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 55,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-add-node:|node-add-menu dropdown|BUTTON:submit||Agent Let a teammate take the next step|0"
+    },
+    {
+      "screen": "workflow-triggers",
+      "name": "Disable schedule",
+      "key": "|Workflow triggers|BUTTON:submit|subtle|Disable schedule|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflowTriggers:workflow-4f2718d7-7604-45b5-8095-e00ebd69c2bb-schedule",
+          "documents:commandReceipts:user-d158eccb-56e5-424b-9494-812c6fe8f835-d3a25ef6-0e00-42f6-be12-2a373b863698",
+          "audit_log:audit-5de20779-a96a-4308-b843-88ed3dc38e9a",
+          "audit_log:audit-27f741b1-629f-4a4b-9b8b-8c1fcc64c524"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 68,
+          "stage": "command.accepted",
+          "subject": "workflow.trigger"
+        },
+        {
+          "seq": 69,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 70,
+          "stage": "command.accepted",
+          "subject": "workflow.triggers"
+        },
+        {
+          "seq": 71,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.trigger",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workflow.triggers",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:workflow-triggers:|Workflow triggers|BUTTON:submit|subtle|Disable schedule|0"
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "Model Generate a reply without tools",
+      "key": "|node-add-menu dropdown|BUTTON:submit||Model Generate a reply without tools|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-bf68a6da-0ba2-479f-bfc0-f89d6dd941dc",
+          "documents:versions:version-16a53efe-52dc-43fd-8489-c554f507e237"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 60,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 61,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-add-node:|node-add-menu dropdown|BUTTON:submit||Model Generate a reply without tools|0"
+    },
+    {
+      "screen": "workflow-triggers",
+      "name": "Create or rotate webhook token",
+      "key": "|Workflow triggers|BUTTON:submit|primary|Create or rotate webhook token|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:secrets:workflow-hook-workflow-4f2718d7-7604-45b5-8095-e00ebd69c2bb-webhook",
+          "documents:workflowTriggers:workflow-4f2718d7-7604-45b5-8095-e00ebd69c2bb-webhook",
+          "documents:commandReceipts:user-d158eccb-56e5-424b-9494-812c6fe8f835-71bca8e2-2164-426d-81e1-43a81840720f",
+          "audit_log:audit-de68fcba-8a70-442b-a49d-a367ee12c276",
+          "audit_log:audit-2bec090e-4abc-4fad-ba06-f02ad6858860"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 78,
+          "stage": "command.accepted",
+          "subject": "workflow.trigger"
+        },
+        {
+          "seq": 79,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 80,
+          "stage": "command.accepted",
+          "subject": "workflow.triggers"
+        },
+        {
+          "seq": 81,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.trigger",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workflow.triggers",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:workflow-triggers:|Workflow triggers|BUTTON:submit|primary|Create or rotate webhook token|0"
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "Condition Choose a path based on the result",
+      "key": "|node-add-menu dropdown|BUTTON:submit||Condition Choose a path based on the result|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": ["POST /api/command workflow.save"],
+      "uiChanged": true,
+      "testId": "click:workflow-add-node:|node-add-menu dropdown|BUTTON:submit||Condition Choose a path based on the result|0"
+    },
+    {
+      "screen": "workflow-triggers",
+      "name": "Disable webhook",
+      "key": "|Workflow triggers|BUTTON:submit|subtle|Disable webhook|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflowTriggers:workflow-4f2718d7-7604-45b5-8095-e00ebd69c2bb-webhook",
+          "documents:commandReceipts:user-d158eccb-56e5-424b-9494-812c6fe8f835-13a41560-9415-4676-b2ac-a17dd01a1463",
+          "audit_log:audit-5762047d-6766-4744-b3da-ea435ec476d5",
+          "audit_log:audit-9dad6b92-bad5-4ff6-bccf-8a312ef0a026"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 88,
+          "stage": "command.accepted",
+          "subject": "workflow.trigger"
+        },
+        {
+          "seq": 89,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 90,
+          "stage": "command.accepted",
+          "subject": "workflow.triggers"
+        },
+        {
+          "seq": 91,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command workflow.trigger",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workflow.triggers",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:workflow-triggers:|Workflow triggers|BUTTON:submit|subtle|Disable webhook|0"
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "Approval Pause for a human perspective",
+      "key": "|node-add-menu dropdown|BUTTON:submit||Approval Pause for a human perspective|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": ["POST /api/command workflow.save"],
+      "uiChanged": true,
+      "testId": "click:workflow-add-node:|node-add-menu dropdown|BUTTON:submit||Approval Pause for a human perspective|0"
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "Output Bring it all together",
+      "key": "|node-add-menu dropdown|BUTTON:submit||Output Bring it all together|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-bf68a6da-0ba2-479f-bfc0-f89d6dd941dc",
+          "documents:versions:version-bfd11f17-ad66-4a85-a5b2-7c902e0c22a0",
+          "documents:commandReceipts:user-e8d71516-7c62-4c8d-bd0f-c9b33b6bf55b-bc28952d-9501-46ba-b932-61fdb586e642",
+          "audit_log:audit-81085238-dc78-411b-81ea-ae0746822dcd"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 78,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 79,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-add-node:|node-add-menu dropdown|BUTTON:submit||Output Bring it all together|0"
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "Loop Repeat a bounded body graph up to 10 times.",
+      "key": "|node-add-menu dropdown|BUTTON:submit||Loop Repeat a bounded body graph up to 10 times.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": ["POST /api/command workflow.save"],
+      "uiChanged": true,
+      "testId": "click:workflow-add-node:|node-add-menu dropdown|BUTTON:submit||Loop Repeat a bounded body graph up to 10 times.|0"
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "Group Run a nested body graph.",
+      "key": "|node-add-menu dropdown|BUTTON:submit||Group Run a nested body graph.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-bf68a6da-0ba2-479f-bfc0-f89d6dd941dc",
+          "documents:versions:version-7ee3810f-f1c4-4e92-889e-9a7921418a64",
+          "documents:commandReceipts:user-e8d71516-7c62-4c8d-bd0f-c9b33b6bf55b-07299c31-10c7-45c1-b957-9b71b844bf33",
+          "audit_log:audit-6b733a8e-b1d1-4f60-9ed3-4fab77e9e96c"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 90,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 91,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-add-node:|node-add-menu dropdown|BUTTON:submit||Group Run a nested body graph.|0"
+    },
+    {
+      "screen": "workflow-add-node",
+      "name": "Note Leave a thought on the canvas",
+      "key": "|node-add-menu dropdown|BUTTON:submit||Note Leave a thought on the canvas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:workflows:workflow-bf68a6da-0ba2-479f-bfc0-f89d6dd941dc",
+          "documents:versions:version-c212544a-4659-4fdf-a761-6d51364fa6bf",
+          "documents:commandReceipts:user-e8d71516-7c62-4c8d-bd0f-c9b33b6bf55b-56816c71-2125-4329-aff6-182d40ec07ce",
+          "audit_log:audit-dd40d09d-ef47-4692-82c8-2c61b88dd42b"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 96,
+          "stage": "command.accepted",
+          "subject": "workflow.save"
+        },
+        {
+          "seq": 97,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command workflow.save", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:workflow-add-node:|node-add-menu dropdown|BUTTON:submit||Note Leave a thought on the canvas|0"
+    },
+    {
+      "screen": "workflow-private-webhook",
+      "key": "|Workflow triggers|TEXTAREA:textarea||Private webhook credential (shown once)|0",
+      "name": "Private webhook credential (shown once)",
+      "outcome": "disabled: Read-only value; selection and copying only",
+      "errors": []
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Close dialog",
+      "key": "conversation|HEADER|BUTTON:button|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-routines-workflows:conversation|HEADER|BUTTON:button|icon-button|Close dialog|0"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Ask & helpers",
+      "key": "conversation|library-nav|BUTTON:submit||Ask & helpers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-636af271-9b5a-4dc0-bf0e-7719d031562f-0bc44b57-5340-454e-bac4-8f2867bfaa71",
+          "audit_log:audit-034a419a-10ad-4f59-80a3-7f6bed423294"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 61,
+          "stage": "command.accepted",
+          "subject": "agent.sideQuestions"
+        }
+      ],
+      "requests": ["POST /api/command agent.sideQuestions"],
+      "uiChanged": true,
+      "testId": "click:agent-tools-routines-workflows:conversation|library-nav|BUTTON:submit||Ask & helpers|0"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Create & transfer",
+      "key": "conversation|library-nav|BUTTON:submit||Create & transfer|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-routines-workflows:conversation|library-nav|BUTTON:submit||Create & transfer|0"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Memory review",
+      "key": "conversation|library-nav|BUTTON:submit||Memory review|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-routines-workflows:conversation|library-nav|BUTTON:submit||Memory review|0"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Policies & tasks",
+      "key": "conversation|library-nav|BUTTON:submit||Policies & tasks|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-routines-workflows:conversation|library-nav|BUTTON:submit||Policies & tasks|0"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Routines & workflows",
+      "key": "conversation|library-nav|BUTTON:submit||Routines & workflows|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:agent-tools-routines-workflows:conversation|library-nav|BUTTON:submit||Routines & workflows|0"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Quiet unless changed or failed",
+      "key": "conversation|Agent workspace tools|INPUT:checkbox||Quiet unless changed or failed|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:routineOptions:routine-6e5d2d8f-cc24-4010-929d-fff78331d05d",
+          "documents:commandReceipts:user-636af271-9b5a-4dc0-bf0e-7719d031562f-180da8b5-1d1f-423f-a350-11405674f877",
+          "audit_log:audit-28f7f4e2-c88d-4988-97a5-2143ef1c2f67",
+          "audit_log:audit-e5f7c0ae-e427-4570-b689-3493bf6ceda2"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 107,
+          "stage": "command.accepted",
+          "subject": "routine.options"
+        },
+        {
+          "seq": 108,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 109,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 110,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command routine.options",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-tools-routines-workflows:conversation|Agent workspace tools|INPUT:checkbox||Quiet unless changed or failed|0"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Rotate calendar/webhook token",
+      "key": "conversation|Agent workspace tools|BUTTON:submit||Rotate calendar/webhook token|0",
+      "outcome": "download",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:routineOptions:routine-6e5d2d8f-cc24-4010-929d-fff78331d05d",
+          "documents:commandReceipts:user-636af271-9b5a-4dc0-bf0e-7719d031562f-30dd1b94-651c-420d-af71-97dffe062d97",
+          "audit_log:audit-5a4c9b6e-6060-4445-801f-a76c3d587ad3",
+          "audit_log:audit-2e292156-a460-4dff-bb5a-311f4113e8a6"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 120,
+          "stage": "command.accepted",
+          "subject": "routine.options"
+        },
+        {
+          "seq": 121,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 122,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 123,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command routine.options",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-tools-routines-workflows:conversation|Agent workspace tools|BUTTON:submit||Rotate calendar/webhook token|0"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Workflow to organize",
+      "key": "conversation|Agent workspace tools|SELECT:select-one||Workflow to organize|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-routines-workflows:conversation|Agent workspace tools|SELECT:select-one||Workflow to organize|0"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Workflow folder",
+      "key": "conversation|Agent workspace tools|INPUT:text||Workflow folder|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-tools-routines-workflows:conversation|Agent workspace tools|INPUT:text||Workflow folder|0"
+    },
+    {
+      "screen": "agent-tools-routines-workflows",
+      "name": "Save workflow folder",
+      "key": "conversation|Agent workspace tools|BUTTON:submit||Save workflow folder|0",
+      "outcome": "native-validation",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:agent-tools-routines-workflows:conversation|Agent workspace tools|BUTTON:submit||Save workflow folder|0"
+    }
+  ]
+}

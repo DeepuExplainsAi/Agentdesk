@@ -1,0 +1,12 @@
+[WebServer] (node:1283189) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+  ✓  1 tests/e2e/live-templates.spec.ts:7:1 › both original prebuilt templates install and uninstall through the catalog at three widths without sending a model request (19.6s)
+  ✓  2 tests/e2e/marketplace.spec.ts:7:1 › custom marketplace connection focus uses its localized field rather than an English document query (6.8s)
+  ✓  3 tests/e2e/marketplace.spec.ts:43:3 › marketplace categories, saved connection and install recovery at 1440 (27.5s)
+  ✓  4 tests/e2e/marketplace.spec.ts:43:3 › marketplace categories, saved connection and install recovery at 1024 (18.1s)
+  ✓  5 tests/e2e/marketplace.spec.ts:43:3 › marketplace categories, saved connection and install recovery at 390 (12.7s)
+
+  5 passed (1.5m)

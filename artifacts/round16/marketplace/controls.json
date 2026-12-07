@@ -1,0 +1,2159 @@
+{
+  "generatedAt": "2026-12-07T19:19:44.508Z",
+  "states": 14,
+  "completedStates": 14,
+  "complete": true,
+  "stateIds": [
+    "empty-marketplace",
+    "populated-marketplace",
+    "marketplace-apps",
+    "marketplace-agents",
+    "marketplace-skills",
+    "marketplace-agent-detail",
+    "marketplace-local-catalog",
+    "marketplace-category",
+    "marketplace-search-empty",
+    "marketplace-load-error",
+    "marketplace-custom-error",
+    "marketplace-skills-category",
+    "marketplace-skill-error",
+    "marketplace-install-error"
+  ],
+  "status": "PASS",
+  "distinctControls": 88,
+  "disabledControls": 14,
+  "failures": 0,
+  "outcomes": [
+    {
+      "screen": "empty-marketplace",
+      "name": "AgentDesk home",
+      "key": "|Pages|BUTTON:submit|brand-mark|AgentDesk home|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:|Pages|BUTTON:submit|brand-mark|AgentDesk home|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Agents",
+      "key": "|Pages|BUTTON:submit|rail-button|Agents|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": ["audit_log:audit-c1477b80-fac1-4eac-8551-9247b068c3b0"],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 46,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 47,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command depth.list", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:|Pages|BUTTON:submit|rail-button|Agents|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Threads",
+      "key": "|Pages|BUTTON:submit|rail-button|Threads|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:|Pages|BUTTON:submit|rail-button|Threads|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Workflows",
+      "key": "|Pages|BUTTON:submit|rail-button|Workflows|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:|Pages|BUTTON:submit|rail-button|Workflows|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Usage",
+      "key": "|Pages|BUTTON:submit|rail-button|Usage|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": ["POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:|Pages|BUTTON:submit|rail-button|Usage|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Schedule",
+      "key": "|Pages|BUTTON:submit|rail-button|Schedule|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:|Pages|BUTTON:submit|rail-button|Schedule|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Providers",
+      "key": "|Pages|BUTTON:submit|rail-button|Providers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:|Pages|BUTTON:submit|rail-button|Providers|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Library",
+      "key": "|Pages|BUTTON:submit|rail-button|Library|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-da8bcbb0-930b-4eb3-b0d0-a4b267879fd5-ce74d6b8-3ba3-447e-9d7a-04ff14e8bf46",
+          "audit_log:audit-f085788d-0b26-49e5-ba46-e2809fec9125"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 66,
+          "stage": "command.accepted",
+          "subject": "library.list"
+        },
+        {
+          "seq": 67,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command library.list", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:|Pages|BUTTON:submit|rail-button|Library|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Marketplace",
+      "key": "|Pages|BUTTON:button|icon-button|Marketplace|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:populated-marketplace:|Pages|BUTTON:button|icon-button|Marketplace|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "More pages",
+      "key": "|Pages|BUTTON:button|icon-button|More pages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:|Pages|BUTTON:button|icon-button|More pages|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Help and shortcuts",
+      "key": "|Pages|BUTTON:button|icon-button|Help and shortcuts|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:|Pages|BUTTON:button|icon-button|Help and shortcuts|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Settings",
+      "key": "|Pages|BUTTON:button|icon-button|Settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-10a390d6-3d66-4ab4-abdb-a280a8e0ced3-9ed70226-f4ff-4f20-a971-dfbc0c3c4588",
+          "documents:commandReceipts:user-10a390d6-3d66-4ab4-abdb-a280a8e0ced3-8d9b9932-b192-40c4-aebd-257152de7d11",
+          "documents:commandReceipts:user-10a390d6-3d66-4ab4-abdb-a280a8e0ced3-3dd6ddde-b76d-44a4-a1ac-12aef41db7b2",
+          "documents:commandReceipts:user-10a390d6-3d66-4ab4-abdb-a280a8e0ced3-1df7a878-4664-4184-b428-f59881eb6923",
+          "audit_log:audit-f86e873d-c5c2-4702-82a7-268ec4f4422d",
+          "audit_log:audit-25f8d90a-3ef6-4242-a00b-e8d4deeb3d4c",
+          "audit_log:audit-4597c1dc-ea59-488f-8d02-4a98939e7200",
+          "audit_log:audit-1e3c0308-e6c0-4e17-875e-3e231d509289"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 29,
+          "stage": "command.accepted",
+          "subject": "operations.status"
+        },
+        {
+          "seq": 30,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 31,
+          "stage": "command.accepted",
+          "subject": "push.devices"
+        },
+        {
+          "seq": 32,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 33,
+          "stage": "command.accepted",
+          "subject": "extension.devices"
+        },
+        {
+          "seq": 34,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 35,
+          "stage": "command.accepted",
+          "subject": "messaging.list"
+        },
+        {
+          "seq": 36,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command operations.status",
+        "POST /api/command extension.devices",
+        "POST /api/command push.devices",
+        "POST /api/command messaging.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:|Pages|BUTTON:button|icon-button|Settings|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Toggle sidebar",
+      "key": "|topbar|BUTTON:button|icon-button|Toggle sidebar|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:|topbar|BUTTON:button|icon-button|Toggle sidebar|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Workspace settings",
+      "key": "|Pages|BUTTON:submit|profile-square|Workspace settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:|Pages|BUTTON:submit|profile-square|Workspace settings|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Versioned local catalog",
+      "key": "page-content marketplace-page||BUTTON:submit||Versioned local catalog|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-10a390d6-3d66-4ab4-abdb-a280a8e0ced3-bb5622d4-e0b4-427c-8c3d-ea6f0a0acb9f",
+          "audit_log:audit-dd6fedb1-ee4e-4464-8c68-24326c7e5b3a"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 45,
+          "stage": "command.accepted",
+          "subject": "catalog.list"
+        },
+        {
+          "seq": 46,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command catalog.list", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:page-content marketplace-page||BUTTON:submit||Versioned local catalog|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Apps",
+      "key": "page-content marketplace-page||BUTTON:submit||Apps|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:populated-marketplace:page-content marketplace-page||BUTTON:submit||Apps|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Agents",
+      "key": "page-content marketplace-page||BUTTON:submit||Agents|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:page-content marketplace-page||BUTTON:submit||Agents|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Skills",
+      "key": "page-content marketplace-page||BUTTON:submit||Skills|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:page-content marketplace-page||BUTTON:submit||Skills|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Search marketplace",
+      "key": "page-content marketplace-page||INPUT:text||Search marketplace|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:page-content marketplace-page||INPUT:text||Search marketplace|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Clear marketplace filters|0",
+      "name": "Clear marketplace filters",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||All categories|0",
+      "name": "All categories",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Add custom",
+      "key": "page-content marketplace-page||BUTTON:submit|primary market-add-custom|Add custom|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:page-content marketplace-page||BUTTON:submit|primary market-add-custom|Add custom|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "See all Local connections",
+      "key": "page-content marketplace-page|section-heading|BUTTON:submit||See all Local connections|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:page-content marketplace-page|section-heading|BUTTON:submit||See all Local connections|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Configure Custom HTTP connection",
+      "key": "page-content marketplace-page||BUTTON:submit||Configure Custom HTTP connection|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:page-content marketplace-page||BUTTON:submit||Configure Custom HTTP connection|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "See all Messaging",
+      "key": "page-content marketplace-page|section-heading|BUTTON:submit||See all Messaging|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:page-content marketplace-page|section-heading|BUTTON:submit||See all Messaging|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect Hosted messaging bridge|0",
+      "name": "Connect Hosted messaging bridge",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "populated-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect Team relay|0",
+      "name": "Connect Team relay",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "populated-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect Pocket messenger|0",
+      "name": "Connect Pocket messenger",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "populated-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect Community room|0",
+      "name": "Connect Community room",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Configure Custom command connection",
+      "key": "page-content marketplace-page||BUTTON:submit||Configure Custom command connection|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:page-content marketplace-page||BUTTON:submit||Configure Custom command connection|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect Personal vault bridge|0",
+      "name": "Connect Personal vault bridge",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect Team vault bridge|0",
+      "name": "Connect Team vault bridge",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect Device vault bridge|0",
+      "name": "Connect Device vault bridge",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "See all Password managers",
+      "key": "page-content marketplace-page|section-heading|BUTTON:submit||See all Password managers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:page-content marketplace-page|section-heading|BUTTON:submit||See all Password managers|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect File shelf|0",
+      "name": "Connect File shelf",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "populated-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect Cloud archive|0",
+      "name": "Connect Cloud archive",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "See all Storage",
+      "key": "page-content marketplace-page|section-heading|BUTTON:submit||See all Storage|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:page-content marketplace-page|section-heading|BUTTON:submit||See all Storage|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect Repository bridge|0",
+      "name": "Connect Repository bridge",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect Issue board|0",
+      "name": "Connect Issue board",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "See all Code",
+      "key": "page-content marketplace-page|section-heading|BUTTON:submit||See all Code|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:page-content marketplace-page|section-heading|BUTTON:submit||See all Code|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "key": "page-content marketplace-page||BUTTON:submit||Connect Design canvas|0",
+      "name": "Connect Design canvas",
+      "outcome": "disabled: External account service not connected",
+      "errors": []
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "See all Design",
+      "key": "page-content marketplace-page|section-heading|BUTTON:submit||See all Design|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:page-content marketplace-page|section-heading|BUTTON:submit||See all Design|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Connection name",
+      "key": "page-content marketplace-page||INPUT:text||Connection name|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:page-content marketplace-page||INPUT:text||Connection name|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Connection kind",
+      "key": "page-content marketplace-page||SELECT:select-one||Connection kind|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:page-content marketplace-page||SELECT:select-one||Connection kind|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Connection arguments JSON",
+      "key": "page-content marketplace-page||TEXTAREA:textarea||Connection arguments JSON|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:page-content marketplace-page||TEXTAREA:textarea||Connection arguments JSON|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Connection endpoint or absolute executable",
+      "key": "page-content marketplace-page||INPUT:text||Connection endpoint or absolute executable|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:page-content marketplace-page||INPUT:text||Connection endpoint or absolute executable|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Connection agent grant",
+      "key": "page-content marketplace-page||SELECT:select-one||Connection agent grant|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:page-content marketplace-page||SELECT:select-one||Connection agent grant|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Connection credential",
+      "key": "page-content marketplace-page||INPUT:password||Connection credential|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:page-content marketplace-page||INPUT:password||Connection credential|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Connection test input",
+      "key": "page-content marketplace-page||TEXTAREA:textarea||Connection test input|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:page-content marketplace-page||TEXTAREA:textarea||Connection test input|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Save custom connection",
+      "key": "page-content marketplace-page||BUTTON:submit||Save custom connection|0",
+      "outcome": "native-validation,native-validation,native-validation",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:populated-marketplace:page-content marketplace-page||BUTTON:submit||Save custom connection|0"
+    },
+    {
+      "screen": "empty-marketplace",
+      "name": "Add agent",
+      "key": "|Agent dock|BUTTON:button|icon-button|Add agent|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:empty-marketplace:|Agent dock|BUTTON:button|icon-button|Add agent|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Switch to Nova",
+      "key": "|Agent dock|BUTTON:submit||Switch to Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-7fd46108-6c2b-48d4-a855-c82169f41bf8",
+          "documents:commandReceipts:user-da8bcbb0-930b-4eb3-b0d0-a4b267879fd5-082eb2a8-38d8-4787-8f75-6c84af471fd0",
+          "audit_log:audit-2636d86a-cb12-4dd9-b00e-1b63e98eefd5",
+          "audit_log:audit-d0617504-c12c-4338-b19d-1629d273e996"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 158,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 159,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 160,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 161,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:|Agent dock|BUTTON:submit||Switch to Nova|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Switch to Atlas",
+      "key": "|Agent dock|BUTTON:submit||Switch to Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-e4ed490f-38ed-43ab-8530-8091e4ea5d99",
+          "documents:commandReceipts:user-da8bcbb0-930b-4eb3-b0d0-a4b267879fd5-0c674fbc-7d74-45d9-a76c-d473f07f2534",
+          "audit_log:audit-8ff31091-4238-4c28-b35b-7cf666bdb973",
+          "audit_log:audit-5aafd4ca-e7cb-41d5-8eaa-4b7628c36927"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 168,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 169,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 170,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 171,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:|Agent dock|BUTTON:submit||Switch to Atlas|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Switch to Pixel",
+      "key": "|Agent dock|BUTTON:submit||Switch to Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-23c6c9af-f50f-41c5-8558-6c8474019ffe",
+          "documents:commandReceipts:user-da8bcbb0-930b-4eb3-b0d0-a4b267879fd5-dda37d6e-83fb-4560-b6ea-5bb7477ab434",
+          "audit_log:audit-49402673-ea93-4e86-adca-6c55030f5565",
+          "audit_log:audit-192c943b-2ef0-471e-b72c-eb51105c4ce6"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 178,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 179,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 180,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 181,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:|Agent dock|BUTTON:submit||Switch to Pixel|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Switch to Scout",
+      "key": "|Agent dock|BUTTON:submit||Switch to Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-e4c3150f-2b9a-4c46-9ffe-255baa4d2eb2",
+          "documents:commandReceipts:user-da8bcbb0-930b-4eb3-b0d0-a4b267879fd5-71feeac5-a007-4371-9b67-f7d71e0425a1",
+          "audit_log:audit-7d17ede3-c8b3-45cb-b305-4cf839b8392d",
+          "audit_log:audit-8906176a-c1a5-4d93-ae4d-1b7d9e953785"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 188,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 189,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 190,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 191,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:|Agent dock|BUTTON:submit||Switch to Scout|0"
+    },
+    {
+      "screen": "populated-marketplace",
+      "name": "Switch to A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-fe26bbb3-9fd7-474a-af8b-90b71cd46ce6",
+          "documents:commandReceipts:user-da8bcbb0-930b-4eb3-b0d0-a4b267879fd5-1271636d-13af-41f1-851c-b93b667831e9",
+          "audit_log:audit-7dff647a-1dd0-4755-8fe9-f7f6ad9382fa",
+          "audit_log:audit-2733159b-31b2-4611-935f-4be713904780"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 198,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 199,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 200,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 201,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:populated-marketplace:|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "\u2726 Research \u00b7 FEATURED Research partner Find the signal in the noise Meet your teammate",
+      "key": "page-content marketplace-page||BUTTON:submit||\u2726 Research \u00b7 FEATURED Research partner Find the signal in the noise Meet your teammate|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit||\u2726 Research \u00b7 FEATURED Research partner Find the signal in the noise Meet your teammate|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "\u2726 Productivity \u00b7 FEATURED Project partner Small steps. Real momentum. Meet your teammate",
+      "key": "page-content marketplace-page||BUTTON:submit||\u2726 Productivity \u00b7 FEATURED Project partner Small steps. Real momentum. Meet your teammate|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit||\u2726 Productivity \u00b7 FEATURED Project partner Small steps. Real momentum. Meet your teammate|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "\u2726 Writing \u00b7 FEATURED Writing partner Sound a little more like yourself Meet your teammate",
+      "key": "page-content marketplace-page||BUTTON:submit||\u2726 Writing \u00b7 FEATURED Writing partner Sound a little more like yourself Meet your teammate|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit||\u2726 Writing \u00b7 FEATURED Writing partner Sound a little more like yourself Meet your teammate|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "All",
+      "key": "page-content marketplace-page||BUTTON:submit||All|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit||All|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Research",
+      "key": "page-content marketplace-page||BUTTON:submit||Research|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit||Research|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Productivity",
+      "key": "page-content marketplace-page||BUTTON:submit||Productivity|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit||Productivity|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Writing",
+      "key": "page-content marketplace-page||BUTTON:submit||Writing|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit||Writing|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Coding",
+      "key": "page-content marketplace-page||BUTTON:submit||Coding|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit||Coding|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Creative",
+      "key": "page-content marketplace-page||BUTTON:submit||Creative|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit||Creative|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Research partner LOCAL A curious second mind for the questions worth asking. Turn scattered information into a clear picture.",
+      "key": "page-content marketplace-page||BUTTON:submit|market-agent-hit|Research partner LOCAL A curious second mind for the questions worth asking. Turn scattered information into a clear picture.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|market-agent-hit|Research partner LOCAL A curious second mind for the questions worth asking. Turn scattered information into a clear picture.|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||BUTTON:submit|subtle small|Add agent|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-534a6bb8-7282-4349-9491-6e4219b28290",
+          "documents:questions:question-59fe074fa1f702fdf3f21fad6954e4baf106a85fcfd6f56d8fc9881512a90059",
+          "documents:installations:template-research",
+          "documents:commandReceipts:user-2ab9027d-cad3-43ac-843a-7d8631ec7890-170cd296-d225-4a72-98ce-7e8f04ea7561",
+          "audit_log:audit-3656c58b-5804-45c0-b77f-8d63afa5cda4"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 106,
+          "stage": "command.accepted",
+          "subject": "marketplace.install"
+        },
+        {
+          "seq": 107,
+          "stage": "command.accepted",
+          "subject": "agent.create"
+        },
+        {
+          "seq": 108,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 109,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 110,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command marketplace.install",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|subtle small|Add agent|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Project partner LOCAL From a half-formed idea to a thoughtful plan. Keep the big picture and the next step in view.",
+      "key": "page-content marketplace-page||BUTTON:submit|market-agent-hit|Project partner LOCAL From a half-formed idea to a thoughtful plan. Keep the big picture and the next step in view.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|market-agent-hit|Project partner LOCAL From a half-formed idea to a thoughtful plan. Keep the big picture and the next step in view.|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||BUTTON:submit|subtle small|Add agent|1",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-c0368578-a01b-4f35-bde3-9e407cba6aa9",
+          "documents:questions:question-45a8b7af33d1fe6e07406a470cb51ce1e67fb45a83483f684ccca1b5c0271915",
+          "documents:installations:template-project",
+          "documents:commandReceipts:user-2ab9027d-cad3-43ac-843a-7d8631ec7890-b1467ca3-168e-48f1-b018-e2fa9a36bb26",
+          "audit_log:audit-fd8f2305-4686-47a0-b389-694f25ec4c68"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 123,
+          "stage": "command.accepted",
+          "subject": "marketplace.install"
+        },
+        {
+          "seq": 124,
+          "stage": "command.accepted",
+          "subject": "agent.create"
+        },
+        {
+          "seq": 125,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 126,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 127,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command marketplace.install",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|subtle small|Add agent|1"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Writing partner LOCAL Find the words you were looking for. A careful editor who keeps your voice in the room.",
+      "key": "page-content marketplace-page||BUTTON:submit|market-agent-hit|Writing partner LOCAL Find the words you were looking for. A careful editor who keeps your voice in the room.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|market-agent-hit|Writing partner LOCAL Find the words you were looking for. A careful editor who keeps your voice in the room.|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||BUTTON:submit|subtle small|Add agent|2",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-1e11608c-5a16-405f-a154-44b789b9a50a",
+          "documents:questions:question-018ab4a5a985eaae08a019fec20ae8327eb8ab7c3925f70309d95b86b065cfcd",
+          "documents:installations:template-writing",
+          "documents:commandReceipts:user-2ab9027d-cad3-43ac-843a-7d8631ec7890-370ea32b-9c45-443c-981b-d8f865163848",
+          "audit_log:audit-5646136d-28f1-4382-a361-ddf85f2f5de1"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 140,
+          "stage": "command.accepted",
+          "subject": "marketplace.install"
+        },
+        {
+          "seq": 141,
+          "stage": "command.accepted",
+          "subject": "agent.create"
+        },
+        {
+          "seq": 142,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 143,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 144,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command marketplace.install",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|subtle small|Add agent|2"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Review partner LOCAL Spot the overlooked detail. Review ideas and code with a focus on what actually matters.",
+      "key": "page-content marketplace-page||BUTTON:submit|market-agent-hit|Review partner LOCAL Spot the overlooked detail. Review ideas and code with a focus on what actually matters.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|market-agent-hit|Review partner LOCAL Spot the overlooked detail. Review ideas and code with a focus on what actually matters.|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||BUTTON:submit|subtle small|Add agent|3",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-688d08ef-a9e3-40cd-a60e-fde718fc1377",
+          "documents:questions:question-cbb48eb2a78dfcf3a548199cb55a1838b15b3c4fda8849a28672df3fdc1f6fbc",
+          "documents:installations:template-review",
+          "documents:commandReceipts:user-2ab9027d-cad3-43ac-843a-7d8631ec7890-927dcd02-31e9-446b-8bdf-fd5ded7ffad0",
+          "audit_log:audit-c88b57c0-273f-4ef9-8d90-fa4dca42772c"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 157,
+          "stage": "command.accepted",
+          "subject": "marketplace.install"
+        },
+        {
+          "seq": 158,
+          "stage": "command.accepted",
+          "subject": "agent.create"
+        },
+        {
+          "seq": 159,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 160,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 161,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command marketplace.install",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|subtle small|Add agent|3"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Launch partner LOCAL Release notes, loose ends, and a little peace of mind. A steady partner for your next launch.",
+      "key": "page-content marketplace-page||BUTTON:submit|market-agent-hit|Launch partner LOCAL Release notes, loose ends, and a little peace of mind. A steady partner for your next launch.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|market-agent-hit|Launch partner LOCAL Release notes, loose ends, and a little peace of mind. A steady partner for your next launch.|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||BUTTON:submit|subtle small|Add agent|4",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-f936760a-3956-4243-83bc-674057ec66d7",
+          "documents:questions:question-8b388d30ab1baa66d5410fc7f282086734b8e220b35d78a89d65398947b2917b",
+          "documents:installations:template-launch",
+          "documents:commandReceipts:user-2ab9027d-cad3-43ac-843a-7d8631ec7890-95f98a5b-3c79-44b0-a610-39b0f262a1f3",
+          "audit_log:audit-d656c4ee-8391-4ede-9f26-e8b81362ccd4"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 174,
+          "stage": "command.accepted",
+          "subject": "marketplace.install"
+        },
+        {
+          "seq": 175,
+          "stage": "command.accepted",
+          "subject": "agent.create"
+        },
+        {
+          "seq": 176,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 177,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 178,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command marketplace.install",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|subtle small|Add agent|4"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Idea partner LOCAL A playful perspective when the obvious answer isn\u2019t quite enough. Explore, connect, and try again.",
+      "key": "page-content marketplace-page||BUTTON:submit|market-agent-hit|Idea partner LOCAL A playful perspective when the obvious answer isn\u2019t quite enough. Explore, connect, and try again.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|market-agent-hit|Idea partner LOCAL A playful perspective when the obvious answer isn\u2019t quite enough. Explore, connect, and try again.|0"
+    },
+    {
+      "screen": "marketplace-agents",
+      "name": "Add agent",
+      "key": "page-content marketplace-page||BUTTON:submit|subtle small|Add agent|5",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-64562245-593e-4516-aea4-c2f36c350eb4",
+          "documents:questions:question-3d7f96932411b7d6d85d7f6cfccc7de7f1f93a2b74c8c9eb59f9c7476473904e",
+          "documents:installations:template-ideas",
+          "documents:commandReceipts:user-2ab9027d-cad3-43ac-843a-7d8631ec7890-419016ca-98f3-47ee-8540-8825e3377362",
+          "audit_log:audit-c69c57b3-0a56-4e7f-bd30-3a3d60bc2ca0"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 191,
+          "stage": "command.accepted",
+          "subject": "marketplace.install"
+        },
+        {
+          "seq": 192,
+          "stage": "command.accepted",
+          "subject": "agent.create"
+        },
+        {
+          "seq": 193,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 194,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 195,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command marketplace.install",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-agents:page-content marketplace-page||BUTTON:submit|subtle small|Add agent|5"
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "All",
+      "key": "page-content marketplace-page|Skill categories|BUTTON:submit||All|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:marketplace-skills:page-content marketplace-page|Skill categories|BUTTON:submit||All|0"
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "name": "Close dialog",
+      "key": "page-content marketplace-page|HEADER|BUTTON:button|icon-button|Close dialog|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agent-detail:page-content marketplace-page|HEADER|BUTTON:button|icon-button|Close dialog|0"
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Writing",
+      "key": "page-content marketplace-page|Skill categories|BUTTON:submit||Writing|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skills:page-content marketplace-page|Skill categories|BUTTON:submit||Writing|0"
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "name": "Back to browsing",
+      "key": "page-content marketplace-page|modal-footer|BUTTON:submit|subtle|Back to browsing|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-agent-detail:page-content marketplace-page|modal-footer|BUTTON:submit|subtle|Back to browsing|0"
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Coding",
+      "key": "page-content marketplace-page|Skill categories|BUTTON:submit||Coding|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skills:page-content marketplace-page|Skill categories|BUTTON:submit||Coding|0"
+    },
+    {
+      "screen": "marketplace-agent-detail",
+      "name": "Add agent",
+      "key": "page-content marketplace-page|modal-footer|BUTTON:submit|primary|Add agent|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-f130b8ea-795b-420e-9811-a6deb6b0ee59",
+          "documents:questions:question-57b056cd3ab6d28c4c101977b155a314a18e174f3b5cdc64717cecc9e033a47b",
+          "documents:installations:template-research",
+          "documents:commandReceipts:user-5586625e-2042-42af-b056-8a96b95b90b4-76cebfcb-bd7f-4aa8-8cf9-7e8558c105ed",
+          "documents:commandReceipts:user-5586625e-2042-42af-b056-8a96b95b90b4-06ef85e7-c56e-4baa-8597-91a958043ea0",
+          "audit_log:audit-1d7ec5b1-214a-487b-919f-8b7b0aa29656",
+          "audit_log:audit-582ebc1a-723b-4a70-9c9b-759daca9c496",
+          "audit_log:audit-3a821caa-8a53-4238-a229-292f8845d02e"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 58,
+          "stage": "command.accepted",
+          "subject": "marketplace.install"
+        },
+        {
+          "seq": 59,
+          "stage": "command.accepted",
+          "subject": "agent.create"
+        },
+        {
+          "seq": 60,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 61,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 62,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 63,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 64,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 65,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 66,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command marketplace.install",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-agent-detail:page-content marketplace-page|modal-footer|BUTTON:submit|primary|Add agent|0"
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Productivity",
+      "key": "page-content marketplace-page|Skill categories|BUTTON:submit||Productivity|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skills:page-content marketplace-page|Skill categories|BUTTON:submit||Productivity|0"
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Research",
+      "key": "page-content marketplace-page|Skill categories|BUTTON:submit||Research|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skills:page-content marketplace-page|Skill categories|BUTTON:submit||Research|0"
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skills:page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|0"
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|1",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skills:page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|1"
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|2",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skills:page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|2"
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|3",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skills:page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|3"
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|4",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skills:page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|4"
+    },
+    {
+      "screen": "marketplace-skills",
+      "name": "Add to agents",
+      "key": "page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|5",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skills:page-content marketplace-page|FOOTER|BUTTON:submit||Add to agents|5"
+    },
+    {
+      "screen": "marketplace-category",
+      "name": "Clear marketplace filters",
+      "key": "page-content marketplace-page||BUTTON:submit||Clear marketplace filters|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-category:page-content marketplace-page||BUTTON:submit||Clear marketplace filters|0"
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "name": "Install Research companion",
+      "key": "page-content marketplace-page|Versioned local catalog|BUTTON:submit||Install Research companion|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-9acda315-7bfb-4960-a519-292733834bb9",
+          "documents:questions:question-0e68d7aabb477f85a48962e7f35243c51012759a706443375cee999a976b7558",
+          "documents:catalogInstalls:local-research",
+          "documents:commandReceipts:user-5ed923d0-4054-44f5-9533-4cbc1e761117-171610e8-d380-4c53-b3a3-2f6e90223863",
+          "documents:commandReceipts:user-5ed923d0-4054-44f5-9533-4cbc1e761117-3cd6028a-3467-45d6-9853-531c011475a2",
+          "audit_log:audit-b313d103-1094-4a8b-a75b-1d15e026d94d",
+          "audit_log:audit-5a2c9cb7-6af1-4d3b-ac1b-f8b4667dcc7c"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 50,
+          "stage": "command.accepted",
+          "subject": "catalog.install"
+        },
+        {
+          "seq": 51,
+          "stage": "command.accepted",
+          "subject": "agent.create"
+        },
+        {
+          "seq": 52,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 53,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 54,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 55,
+          "stage": "command.accepted",
+          "subject": "catalog.list"
+        },
+        {
+          "seq": 56,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command catalog.install",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command catalog.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-local-catalog:page-content marketplace-page|Versioned local catalog|BUTTON:submit||Install Research companion|0"
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "name": "Install evidence-review",
+      "key": "page-content marketplace-page|Versioned local catalog|BUTTON:submit||Install evidence-review|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:skills:skill-5d2c6cf8-c0e9-4435-8a71-8eb91ac8727b",
+          "documents:catalogInstalls:local-review",
+          "documents:commandReceipts:user-5ed923d0-4054-44f5-9533-4cbc1e761117-96dc09e4-6a29-4f33-b800-70246283c291",
+          "documents:commandReceipts:user-5ed923d0-4054-44f5-9533-4cbc1e761117-bb7cf4d8-1cec-44b0-81ce-f9d0536599e3",
+          "audit_log:audit-afc9d88d-af65-4650-a0df-faecfb3c60c1",
+          "audit_log:audit-7c133bf2-df00-4ebd-a0b7-6139221f4bc6"
+        ],
+        "files": ["local-skills/skill-5d2c6cf8-c0e9-4435-8a71-8eb91ac8727b/1/SKILL.md"]
+      },
+      "steps": [
+        {
+          "seq": 65,
+          "stage": "command.accepted",
+          "subject": "catalog.install"
+        },
+        {
+          "seq": 66,
+          "stage": "command.accepted",
+          "subject": "skill.save"
+        },
+        {
+          "seq": 67,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 68,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 69,
+          "stage": "command.accepted",
+          "subject": "catalog.list"
+        },
+        {
+          "seq": 70,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command catalog.install",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command catalog.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-local-catalog:page-content marketplace-page|Versioned local catalog|BUTTON:submit||Install evidence-review|0"
+    },
+    {
+      "screen": "marketplace-category",
+      "name": "All categories",
+      "key": "page-content marketplace-page||BUTTON:submit||All categories|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-category:page-content marketplace-page||BUTTON:submit||All categories|0"
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "name": "Install Chief of staff",
+      "key": "page-content marketplace-page|Versioned local catalog|BUTTON:submit||Install Chief of staff|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-5418e4d1-b2f3-44dc-85f6-9a2b005d103e",
+          "documents:questions:question-188124fd2295b65419c78037417c3c3524ae8d305fcef4e4a4eeeb30d249cf64",
+          "documents:catalogInstalls:chief-of-staff",
+          "documents:commandReceipts:user-5ed923d0-4054-44f5-9533-4cbc1e761117-6bbb05f3-145e-4e3c-8c01-44cffe3470d0",
+          "documents:commandReceipts:user-5ed923d0-4054-44f5-9533-4cbc1e761117-91e7d0d5-7fea-415b-b2e5-af7d15b1d67e",
+          "audit_log:audit-b476de10-f156-4b4a-bbc2-1145dd66d9e8",
+          "audit_log:audit-ed294e4e-1c81-406e-85de-2052b27aa575"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 79,
+          "stage": "command.accepted",
+          "subject": "catalog.install"
+        },
+        {
+          "seq": 80,
+          "stage": "command.accepted",
+          "subject": "agent.create"
+        },
+        {
+          "seq": 81,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 82,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 83,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 84,
+          "stage": "command.accepted",
+          "subject": "catalog.list"
+        },
+        {
+          "seq": 85,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command catalog.install",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command catalog.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-local-catalog:page-content marketplace-page|Versioned local catalog|BUTTON:submit||Install Chief of staff|0"
+    },
+    {
+      "screen": "marketplace-local-catalog",
+      "name": "Install Dr Eggbot",
+      "key": "page-content marketplace-page|Versioned local catalog|BUTTON:submit||Install Dr Eggbot|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-79376371-d21d-4bda-bf8e-e10f3b380a85",
+          "documents:questions:question-bd33187dde51f65ea09d83115cea00cb6f153efabb354fd037c3c7928690d9b5",
+          "documents:catalogInstalls:dr-eggbot",
+          "documents:commandReceipts:user-5ed923d0-4054-44f5-9533-4cbc1e761117-b17111da-fbcd-4e2c-91a3-f29f633f817e",
+          "documents:commandReceipts:user-5ed923d0-4054-44f5-9533-4cbc1e761117-63b18e31-11f7-42d0-8e22-040195d458c0",
+          "audit_log:audit-8dd0a5e6-6b02-4a8b-b950-f73411534cd7",
+          "audit_log:audit-391f916d-5f2d-4f41-838d-93319e1bffe8"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 94,
+          "stage": "command.accepted",
+          "subject": "catalog.install"
+        },
+        {
+          "seq": 95,
+          "stage": "command.accepted",
+          "subject": "agent.create"
+        },
+        {
+          "seq": 96,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 97,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 98,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 99,
+          "stage": "command.accepted",
+          "subject": "catalog.list"
+        },
+        {
+          "seq": 100,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command catalog.install",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command catalog.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-local-catalog:page-content marketplace-page|Versioned local catalog|BUTTON:submit||Install Dr Eggbot|0"
+    },
+    {
+      "screen": "marketplace-load-error",
+      "name": "Retry loading",
+      "key": "page-content marketplace-page||BUTTON:submit||Retry loading|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-ed1f1389-5a5a-4003-93ad-f370df34911d-533fab98-e29d-4b49-83e4-1835ce1c3923",
+          "audit_log:audit-5ea77d92-7f65-4c45-b233-30c72c88ea95"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 42,
+          "stage": "command.accepted",
+          "subject": "connection.list"
+        },
+        {
+          "seq": 43,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": ["POST /api/command connection.list", "POST /api/command workspace.snapshot"],
+      "uiChanged": true,
+      "testId": "click:marketplace-load-error:page-content marketplace-page||BUTTON:submit||Retry loading|0"
+    },
+    {
+      "screen": "marketplace-custom-error",
+      "name": "Dismiss notification",
+      "key": "||BUTTON:button|icon-button|Dismiss notification|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-custom-error:||BUTTON:button|icon-button|Dismiss notification|0"
+    },
+    {
+      "screen": "marketplace-skill-error",
+      "name": "Teammate",
+      "key": "page-content marketplace-page|A little more capable|SELECT:select-one||Teammate|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skill-error:page-content marketplace-page|A little more capable|SELECT:select-one||Teammate|0"
+    },
+    {
+      "screen": "marketplace-skill-error",
+      "name": "Cancel",
+      "key": "page-content marketplace-page|modal-footer|BUTTON:button|subtle|Cancel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:marketplace-skill-error:page-content marketplace-page|modal-footer|BUTTON:button|subtle|Cancel|0"
+    },
+    {
+      "screen": "marketplace-skill-error",
+      "name": "Add skill",
+      "key": "page-content marketplace-page|modal-footer|BUTTON:submit|primary|Add skill|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:skills:skill-c732fe91-c525-408c-9a16-a34b7a10bcb4",
+          "documents:commandReceipts:user-71cc749d-db2e-4848-ad21-c8c273079d73-b569d479-0f94-42a8-ade6-4ecfc5949b7f",
+          "audit_log:audit-b51d2d71-e1c0-49a7-a2e7-437c0c4b7c88"
+        ],
+        "files": [
+          "Agents/agent-b302c550-8928-45b0-b976-a849fcd57113/.agentdesk/skills-lock.json",
+          "Agents/agent-b302c550-8928-45b0-b976-a849fcd57113/.agents/skills/clear-brief/SKILL.md",
+          "Agents/agent-b302c550-8928-45b0-b976-a849fcd57113/.claude/skills/clear-brief/SKILL.md",
+          "local-skills/skill-c732fe91-c525-408c-9a16-a34b7a10bcb4/1/SKILL.md"
+        ]
+      },
+      "steps": [
+        {
+          "seq": 58,
+          "stage": "command.accepted",
+          "subject": "marketplace.skill"
+        },
+        {
+          "seq": 59,
+          "stage": "command.accepted",
+          "subject": "skill.save"
+        },
+        {
+          "seq": 60,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 61,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command marketplace.skill",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:marketplace-skill-error:page-content marketplace-page|modal-footer|BUTTON:submit|primary|Add skill|0"
+    }
+  ]
+}
