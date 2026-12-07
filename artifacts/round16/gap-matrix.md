@@ -224,3 +224,47 @@ have zero failures, 15 disabled excluded. See `artifacts/round16/workflows/`
 for exact reproduction and three-pass host-applied delegated review. No live
 provider/account, installed-extension, native GUI or native-speaker acceptance.
 G–N and packs remain unfinished. Exact-head hosted verification is separate.
+
+## G refinement before implementation
+
+Reuse the existing delivery-reported accounting ledger, filtering/grouping/CSV
+helpers and Usage route. Do not create a second billing database or invent a
+provider price list. Agent/date scope must apply to message counts as well as
+deliveries; scoped editor usage cannot leak workspace-wide message totals.
+
+Add metric/range/agent controls, real refresh with retained error/retry state,
+daily reported values with a day-to-breakdown action, cache-aware totals only
+when the provider actually reports enough compatible fields, and collection /
+snapshot timestamps with explicit provenance. Unknown price is not zero. Missing
+cache metadata cannot turn all prompt tokens into uncached input. Multi-request
+tool turns must not claim complete cache metrics after a missing reporting round.
+Skill-level causal cost attribution and non-delivery direct model calls remain
+explicit gaps; assigning a skill to an agent does not prove the skill caused an
+entire turn's cost. No G acceptance is claimed by this refinement.
+
+## G local acceptance checkpoint
+
+The existing delivery ledger now carries compatible reported cache fields and
+explicit prompt/output/cache completeness through duplicate events, tool rounds,
+restart and validated backups. Missing/invalid parts stay unknown in derived
+metrics; CSV preserves raw reports and flags. Agent/date filters scope both
+messages and deliveries. The agent editor opens a locked scoped panel rather
+than the global Usage page. Real refresh error/retry retains prior data and its
+last successful timestamp. Daily charts contain actual reported day groups,
+clearable day breakdown, provider values, truthful totals and provenance.
+
+A later provider transport failure after tool work now stops for review instead
+of automatically replaying tools on a backup and replacing their usage. Ordinary
+before-tool fallback remains available. Local HTTP/SSE and rendered regressions
+cover the distinction; no real provider or paid account was used.
+
+Local gates: 321 units / 60 files, 37 offline contracts, format/name hygiene,
+web/desktop, four rendered browser tests without retries (three expanded
+width-specific journeys and the earlier three-width reported-share/accessibility
+regression). Nine registered states, 27 layout combinations / zero findings,
+92 distinct enabled controls / zero failures; six disabled excluded.
+`artifacts/round16/usage/` retains own-app screenshots and three host-applied
+review passes, not independent/native/live acceptance. Skill causality,
+authoritative budgets/invoices, incompatible cache fields and non-delivery direct
+calls remain explicit gaps. H–N and packs are unfinished; exact-head hosted
+verification is separate.

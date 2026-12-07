@@ -1,3 +1,19 @@
+# R16 G — reported usage accounting (local checkpoint)
+
+| Area                | Implementation                                                                                                                                                | Evidence / boundary                                                                                                                         |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scope and refresh   | Persistent identity/agent preferences; agent/metric/range controls; scoped message counts; retained refresh error/retry and timestamp provenance              | Three expanded rendered journeys at 1440, 1024 and 390; agent settings opens scoped Usage rather than global totals                         |
+| Reported ledger     | Compatible cache metadata, duplicate-event replacement, multi-request addition, strict complete derived totals, CSV completeness markers and backup retention | Missing first/last requests, contradictory subsets, invalid final counters, restart and validated backup regressions                        |
+| Daily and breakdown | Actual reported day bars, clearable day breakdown, provider rows, cost/share/token/cache-hit columns and estimates explainer                                  | Known cost shares remain based on reported cost; no unknown-to-zero inference                                                               |
+| Safe interruption   | Before-tool fallback remains available; later transport failure retains partial reports and stops for review rather than replaying tools                      | Local actual HTTP/SSE regression plus rendered visible error at three widths                                                                |
+| Local verification  | 321 units / 60 files, 37 offline contracts, format/hygiene/web/desktop; four browser tests without retries                                                    | `artifacts/round16/usage/`; nine states, 27 layout combinations / zero findings; 92 enabled controls / zero failures; six disabled excluded |
+
+**H–N and later packs remain unfinished.** Skill attribution, incompatible or
+unreported cache fields, authoritative billing and non-delivery direct calls
+remain explicit gaps. Three host-applied delegated review passes are not an
+independent verdict. Exact-head hosted status is tracked on the same draft PR.
+Earlier checkpoints below retain their historical scope statements.
+
 # R16 F — isolated workflow steps and canvas (local checkpoint)
 
 | Area                  | Implementation                                                                                                                                                 | Evidence / boundary                                                                                                                                     |

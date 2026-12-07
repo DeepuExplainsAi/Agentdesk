@@ -2166,5 +2166,22 @@
   "r16WorkflowShapeSoon": "Formen · Demnächst",
   "r16WorkflowNodeColor": "Farbe des ausgewählten Knotens",
   "r16WorkflowSearchNodes": "Canvas-Knoten suchen",
-  "r16WorkflowInputsHint": "Zuerst die vorherigen Schritte ausführen. Die Eingaben des gespeicherten Graphen werden beim Start erneut geprüft."
+  "r16WorkflowInputsHint": "Zuerst die vorherigen Schritte ausführen. Die Eingaben des gespeicherten Graphen werden beim Start erneut geprüft.",
+  "r16UsageAgent": "Nutzungsagent",
+  "r16UsageMetric": "Messgröße",
+  "r16UsageRange": "Datumsbereich",
+  "r16UsageDays": "{days} Tage",
+  "r16UsageAllTime": "Gesamter Zeitraum",
+  "r16UsageCustom": "Eigene Daten",
+  "r16UsageInvalidRange": "Das Startdatum darf nicht nach dem Enddatum liegen.",
+  "r16UsageDailyTokens": "Tägliche Tokens",
+  "r16UsageCacheHint": "Abgeleitete Cache-Werte benötigen vollständige gemeldete Angaben für jeden ausgewählten Auftrag. Fehlende Werte sind nicht null.",
+  "r16UsageCacheHit": "Cache-Trefferquote",
+  "r16UsageClearDay": "Tagesfilter entfernen: {day}",
+  "r16UsageAbout": "Über diese Schätzungen",
+  "r16UsageAboutBody": "Es werden nur gemeldete Auftragsdaten einbezogen. Unvollständige Cache-Daten, Skill-Zuordnung und direkte Aufrufe ohne Auftrag werden nicht geschätzt. Kosten sind Teilmeldungen, kein Guthaben und keine Rechnung. Der Beginn ist das älteste aufbewahrte Ereignis; die Aktualisierung ist der letzte erfolgreiche Snapshot-Abruf.",
+  "r16UsageCollection": "Aufgezeichnet seit {time}",
+  "r16UsageUpdated": "Snapshot aktualisiert {time}",
+  "r16UsageCompletedMessages": "Abgeschlossene Assistentennachrichten",
+  "r16UsageDeliveries": "{count} erfasste Aufträge"
 }

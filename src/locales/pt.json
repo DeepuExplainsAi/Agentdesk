@@ -2166,5 +2166,22 @@
   "r16WorkflowShapeSoon": "Formas · Em breve",
   "r16WorkflowNodeColor": "Cor do nó selecionado",
   "r16WorkflowSearchNodes": "Buscar nós da tela",
-  "r16WorkflowInputsHint": "Execute primeiro as etapas anteriores. As entradas do grafo salvo são verificadas novamente ao executar."
+  "r16WorkflowInputsHint": "Execute primeiro as etapas anteriores. As entradas do grafo salvo são verificadas novamente ao executar.",
+  "r16UsageAgent": "Agente das estatísticas",
+  "r16UsageMetric": "Métrica de uso",
+  "r16UsageRange": "Intervalo de datas",
+  "r16UsageDays": "{days} dias",
+  "r16UsageAllTime": "Todo o período",
+  "r16UsageCustom": "Datas personalizadas",
+  "r16UsageInvalidRange": "A data inicial não pode ser posterior à final.",
+  "r16UsageDailyTokens": "Tokens diários",
+  "r16UsageCacheHint": "As métricas de cache derivadas exigem dados completos para cada tarefa selecionada. Valores ausentes não são zero.",
+  "r16UsageCacheHit": "Taxa de acertos do cache",
+  "r16UsageClearDay": "Limpar filtro de dia: {day}",
+  "r16UsageAbout": "Sobre estas estimativas",
+  "r16UsageAboutBody": "Somente registros de tarefas informados são incluídos. Cache incompleto, atribuição por habilidade e chamadas diretas sem tarefa não são estimados. Custos são dados parciais, não saldo nem fatura. O início é o evento retido mais antigo; a atualização é o último carregamento bem-sucedido do estado.",
+  "r16UsageCollection": "Registrado desde {time}",
+  "r16UsageUpdated": "Estado atualizado {time}",
+  "r16UsageCompletedMessages": "Mensagens concluídas do assistente",
+  "r16UsageDeliveries": "{count} tarefas registradas"
 }

@@ -1,0 +1,11 @@
+[WebServer] (node:939964) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+  ✓  1 tests/e2e/round11-sweep.spec.ts:345:1 › reported usage shares are percentages of known cost, not completed counts, at desktop/tablet/phone widths (11.1s)
+  ✓  2 tests/e2e/usage-accounting.spec.ts:10:3 › reported usage filters, cache accounting, refresh recovery and scoped messages at 1440 (20.0s)
+  ✓  3 tests/e2e/usage-accounting.spec.ts:10:3 › reported usage filters, cache accounting, refresh recovery and scoped messages at 1024 (14.4s)
+  ✓  4 tests/e2e/usage-accounting.spec.ts:10:3 › reported usage filters, cache accounting, refresh recovery and scoped messages at 390 (10.9s)
+
+  4 passed (1.0m)

@@ -2166,5 +2166,22 @@
   "r16WorkflowShapeSoon": "形状 · 即将推出",
   "r16WorkflowNodeColor": "所选节点颜色",
   "r16WorkflowSearchNodes": "搜索画布节点",
-  "r16WorkflowInputsHint": "请先运行前面的步骤。运行时会再次检查已保存图的输入。"
+  "r16WorkflowInputsHint": "请先运行前面的步骤。运行时会再次检查已保存图的输入。",
+  "r16UsageAgent": "用量智能体",
+  "r16UsageMetric": "统计指标",
+  "r16UsageRange": "日期范围",
+  "r16UsageDays": "{days} 天",
+  "r16UsageAllTime": "全部时间",
+  "r16UsageCustom": "自定义日期",
+  "r16UsageInvalidRange": "开始日期不能晚于结束日期。",
+  "r16UsageDailyTokens": "每日令牌",
+  "r16UsageCacheHint": "派生缓存指标要求每个所选任务都有完整报告。未报告的值不等于零。",
+  "r16UsageCacheHit": "缓存命中率",
+  "r16UsageClearDay": "清除日期筛选：{day}",
+  "r16UsageAbout": "关于这些估算",
+  "r16UsageAboutBody": "仅包含已报告的任务记录。不估算不完整的缓存数据、技能级归属或没有任务记录的直接调用。费用是部分报告，并非余额或账单。起始时间为保留的最早事件；更新时间为上次成功加载快照的时间。",
+  "r16UsageCollection": "记录始于 {time}",
+  "r16UsageUpdated": "快照更新于 {time}",
+  "r16UsageCompletedMessages": "已完成的助手消息",
+  "r16UsageDeliveries": "{count} 个已记录任务"
 }

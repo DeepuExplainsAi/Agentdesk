@@ -1296,7 +1296,12 @@ add(
         'data: ' +
           JSON.stringify({
             choices: [{ delta: { content: 'Local usage fixture result' } }],
-            usage: { prompt_tokens: 10, completion_tokens: 5, cost: calls === 1 ? 1 : 3 },
+            usage: {
+              prompt_tokens: 10,
+              completion_tokens: 5,
+              cost: calls === 1 ? 1 : 3,
+              prompt_tokens_details: { cached_tokens: 4, cache_creation_tokens: 1 },
+            },
           }) +
           '\n\ndata: [DONE]\n\n',
       );
@@ -1578,3 +1583,39 @@ add(
   'populated',
   true,
 );
+
+for (const variant of ['tokens', 'invalid-range', 'empty-range', 'refresh-error', 'about'] as const)
+  add(
+    'usage-' + variant,
+    async (c) => {
+      await states.find((state) => state.id === 'usage-reported-shares')!.open(c);
+      if (variant === 'tokens')
+        await c.page.getByRole('combobox', { name: 'Metric', exact: true }).selectOption('tokens');
+      if (variant === 'invalid-range' || variant === 'empty-range') {
+        const tomorrow = new Date(Date.parse(new Date().toISOString().slice(0, 10)) + 86400000)
+          .toISOString()
+          .slice(0, 10);
+        await c.page.getByLabel('Usage from', { exact: true }).fill(tomorrow);
+        if (variant === 'empty-range')
+          await c.page.getByLabel('Usage to', { exact: true }).fill(tomorrow);
+      }
+      if (variant === 'refresh-error') {
+        await c.page.route('**/api/command', async (route) => {
+          if (route.request().postDataJSON()?.command === 'workspace.snapshot') {
+            await route.fulfill({
+              status: 503,
+              contentType: 'application/json',
+              body: JSON.stringify({ error: 'Local refresh unavailable' }),
+            });
+            await c.page.unroute('**/api/command');
+          } else await route.continue();
+        });
+        await button(c.page, 'Refresh');
+        await c.page.getByRole('alert').waitFor();
+      }
+      if (variant === 'about')
+        await c.page.getByText('About these estimates', { exact: true }).click();
+    },
+    'populated',
+    true,
+  );

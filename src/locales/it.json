@@ -2166,5 +2166,22 @@
   "r16WorkflowShapeSoon": "Forme · Prossimamente",
   "r16WorkflowNodeColor": "Colore del nodo selezionato",
   "r16WorkflowSearchNodes": "Cerca nodi nell’area",
-  "r16WorkflowInputsHint": "Esegui prima i passaggi precedenti. Gli input del grafo salvato vengono ricontrollati all’avvio."
+  "r16WorkflowInputsHint": "Esegui prima i passaggi precedenti. Gli input del grafo salvato vengono ricontrollati all’avvio.",
+  "r16UsageAgent": "Agente delle statistiche",
+  "r16UsageMetric": "Misura",
+  "r16UsageRange": "Intervallo di date",
+  "r16UsageDays": "{days} giorni",
+  "r16UsageAllTime": "Tutto il periodo",
+  "r16UsageCustom": "Date personalizzate",
+  "r16UsageInvalidRange": "La data iniziale non può essere successiva a quella finale.",
+  "r16UsageDailyTokens": "Token giornalieri",
+  "r16UsageCacheHint": "Le metriche cache derivate richiedono dati completi per ogni attività selezionata. I valori mancanti non sono zero.",
+  "r16UsageCacheHit": "Percentuale di successi cache",
+  "r16UsageClearDay": "Rimuovi filtro giorno: {day}",
+  "r16UsageAbout": "Informazioni sulle stime",
+  "r16UsageAboutBody": "Sono inclusi solo i record di attività riportati. Non si stimano cache incompleta, attribuzione per competenza o chiamate dirette senza attività. I costi sono dati parziali, non saldo né fattura. L’inizio è l’evento conservato più vecchio; l’aggiornamento è l’ultimo caricamento riuscito dell’istantanea.",
+  "r16UsageCollection": "Registrato dal {time}",
+  "r16UsageUpdated": "Istantanea aggiornata {time}",
+  "r16UsageCompletedMessages": "Messaggi completati dell’assistente",
+  "r16UsageDeliveries": "{count} attività registrate"
 }

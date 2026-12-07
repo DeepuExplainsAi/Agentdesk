@@ -2166,5 +2166,22 @@
   "r16WorkflowShapeSoon": "Formes · Bientôt disponibles",
   "r16WorkflowNodeColor": "Couleur du nœud sélectionné",
   "r16WorkflowSearchNodes": "Rechercher des nœuds du canevas",
-  "r16WorkflowInputsHint": "Exécutez d’abord les étapes précédentes. Les entrées du graphe enregistré sont revérifiées au lancement."
+  "r16WorkflowInputsHint": "Exécutez d’abord les étapes précédentes. Les entrées du graphe enregistré sont revérifiées au lancement.",
+  "r16UsageAgent": "Agent des statistiques",
+  "r16UsageMetric": "Mesure",
+  "r16UsageRange": "Période",
+  "r16UsageDays": "{days} jours",
+  "r16UsageAllTime": "Toute la période",
+  "r16UsageCustom": "Dates personnalisées",
+  "r16UsageInvalidRange": "La date de début ne peut pas suivre la date de fin.",
+  "r16UsageDailyTokens": "Jetons quotidiens",
+  "r16UsageCacheHint": "Les mesures de cache calculées nécessitent des données complètes pour chaque tâche sélectionnée. Les valeurs absentes ne valent pas zéro.",
+  "r16UsageCacheHit": "Taux de succès du cache",
+  "r16UsageClearDay": "Retirer le filtre du jour : {day}",
+  "r16UsageAbout": "À propos de ces estimations",
+  "r16UsageAboutBody": "Seuls les enregistrements de tâches déclarés sont inclus. Le cache incomplet, l’attribution par compétence et les appels directs sans tâche ne sont pas estimés. Les coûts sont des déclarations partielles, ni un solde ni une facture. Le début correspond au plus ancien événement conservé ; la mise à jour au dernier chargement réussi de l’instantané.",
+  "r16UsageCollection": "Enregistré depuis {time}",
+  "r16UsageUpdated": "Instantané actualisé {time}",
+  "r16UsageCompletedMessages": "Messages terminés de l’assistant",
+  "r16UsageDeliveries": "{count} tâches enregistrées"
 }

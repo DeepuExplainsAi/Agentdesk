@@ -4207,3 +4207,7 @@ html {
 :root {
   --workflow-viewport-inset-width: calc(var(--size-100pct) - var(--size-48px));
 }
+
+:root {
+  --usage-breakdown-columns: minmax(0, 1.5fr) repeat(4, minmax(0, 1fr));
+}

@@ -1085,12 +1085,6 @@ export default function App() {
                       }}
                       onCreated={openAgent}
                       onPanel={(name) => {
-                        if (name === 'Usage') {
-                          setEditor(undefined);
-                          setPanel('');
-                          navigate('Usage');
-                          return;
-                        }
                         if (name !== 'Skills') setEditor(undefined);
                         setPanel(name);
                       }}

@@ -75,6 +75,18 @@ export type WorkStep = {
   durationMs: number;
   startedAt: number;
 };
+export type ReportedUsage = {
+  promptComplete?: boolean;
+  completionComplete?: boolean;
+  promptTokens?: number;
+  completionTokens?: number;
+  cost?: number;
+  currency: 'USD';
+  cachedInputTokens?: number;
+  cacheCreationTokens?: number;
+  cacheReadComplete?: boolean;
+  cacheCreationComplete?: boolean;
+};
 export type Delivery = {
   continuationOf?: string;
   repliesPaused?: boolean;
@@ -106,7 +118,7 @@ export type Delivery = {
   queueOrder: number;
   createdAt: number;
   error?: string;
-  usage?: { promptTokens?: number; completionTokens?: number; cost?: number; currency: 'USD' };
+  usage?: ReportedUsage;
   steering?: string;
   steeredInto?: string;
   lane: 'main' | 'task' | 'channel' | 'messaging';

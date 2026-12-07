@@ -1,0 +1,11 @@
+RUN  v5.1.2 /home/user/Agentdesk
+
+(node:919185) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/usage-accounting.test.ts (9 tests) 427ms
+   ✓ persists actual streamed cache accounting across duplicate events, tool rounds, restart and validated backup 412ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  16:28:19
+   Duration  1.33s (import 46%, tests 40%, transform 14%)

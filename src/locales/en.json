@@ -2166,5 +2166,22 @@
   "r16WorkflowShapeSoon": "Shapes · Coming soon",
   "r16WorkflowNodeColor": "Selected node color",
   "r16WorkflowSearchNodes": "Search canvas nodes",
-  "r16WorkflowInputsHint": "Run the preceding steps first. Saved-graph inputs are checked again when you run."
+  "r16WorkflowInputsHint": "Run the preceding steps first. Saved-graph inputs are checked again when you run.",
+  "r16UsageAgent": "Usage agent",
+  "r16UsageMetric": "Metric",
+  "r16UsageRange": "Date range",
+  "r16UsageDays": "{days} days",
+  "r16UsageAllTime": "All time",
+  "r16UsageCustom": "Custom dates",
+  "r16UsageInvalidRange": "Start date must not be after the end date.",
+  "r16UsageDailyTokens": "Daily tokens",
+  "r16UsageCacheHint": "Derived cache metrics require complete reported parts for every selected delivery. Missing values are not zero.",
+  "r16UsageCacheHit": "Cache hit rate",
+  "r16UsageClearDay": "Clear day filter: {day}",
+  "r16UsageAbout": "About these estimates",
+  "r16UsageAboutBody": "Only reported delivery records are included. Incomplete cache data, skill-level attribution and direct calls without a delivery are not estimated. Costs are partial reports, not a balance or invoice. The start time is the earliest retained event; the update time is the last successful snapshot load.",
+  "r16UsageCollection": "Recorded since {time}",
+  "r16UsageUpdated": "Snapshot updated {time}",
+  "r16UsageCompletedMessages": "Completed assistant messages",
+  "r16UsageDeliveries": "{count} recorded deliveries"
 }

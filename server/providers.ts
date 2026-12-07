@@ -1,3 +1,5 @@
+import { accumulateUsage } from '../shared/usage';
+import type { ReportedUsage } from '../shared/types';
 import { limitFromHeaders } from '../shared/provider-limits';
 import { agentToolDefinitions, executeAgentTool } from './agent-tools';
 import { QuestionPendingError } from './public-error';
@@ -309,31 +311,18 @@ export async function openAIStream(
   // A shortened packet must not consume IDs for wholly omitted peer replies.
   if (context.packet.length < (d.packet?.length || 0)) d.contextMessageIds = [];
   const history = compactHistory(core, d.conversationId, rawHistory, context.historyBudget);
-  let usageBase: { promptTokens?: number; completionTokens?: number; cost?: number } = {};
-  const recordUsage = (data: any) => {
-    const usage = data?.usage;
-    if (!usage || !core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)) return;
-    const finite = (n: unknown) =>
-      typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : undefined;
+  let usageBase: ReportedUsage | undefined;
+  const recordUsage = (data: unknown) => {
+    if (
+      !data ||
+      typeof data !== 'object' ||
+      !('usage' in data) ||
+      !core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)
+    )
+      return;
     const previous = core.getDelivery(d.id);
-    core.delivery({
-      ...previous,
-      usage: {
-        currency: 'USD',
-        promptTokens:
-          finite(usage.prompt_tokens) === undefined
-            ? previous.usage?.promptTokens
-            : (usageBase.promptTokens || 0) + usage.prompt_tokens,
-        completionTokens:
-          finite(usage.completion_tokens) === undefined
-            ? previous.usage?.completionTokens
-            : (usageBase.completionTokens || 0) + usage.completion_tokens,
-        cost:
-          finite(usage.cost) === undefined
-            ? previous.usage?.cost
-            : (usageBase.cost || 0) + usage.cost,
-      },
-    });
+    const usage = accumulateUsage(data.usage, usageBase, previous.usage, usageBase === undefined);
+    if (usage) core.delivery({ ...previous, usage });
   };
   const messages: any[] = [
     ...(context.quoted
@@ -370,6 +359,23 @@ export async function openAIStream(
   let callsMade = 0;
   for (let round = 0; round < 5; round++) {
     signal.throwIfAborted();
+    if (realTurn) {
+      const previous = core.getDelivery(d.id);
+      // A new request has not reported counters yet. Missing/error rounds
+      // must not leave an older request's completeness claim in the ledger.
+      if (previous.usage)
+        core.delivery({
+          ...previous,
+          usage: {
+            ...previous.usage,
+            promptComplete: false,
+            completionComplete: false,
+            cacheReadComplete: false,
+            cacheCreationComplete: false,
+          },
+        });
+    }
+
     const calls: { id: string; type: 'function'; function: { name: string; arguments: string } }[] =
       [];
     let answer = '';
@@ -431,12 +437,23 @@ export async function openAIStream(
           limits,
         });
     } catch {
+      if (callsMade)
+        throw new PublicError(
+          'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
+        );
       throw new PublicError('Provider could not be reached. Check endpoint and network access.');
     }
-    if (!response.ok)
+    if (!response.ok) {
+      // Restarting the whole turn would replay already executed tools and lose
+      // their reported accounting. Automatic failover is safe only before tools.
+      if (callsMade)
+        throw new PublicError(
+          'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
+        );
       throw new PublicError(
         `Provider returned HTTP ${response.status}. Check its key and model availability.`,
       );
+    }
     if (!response.headers.get('content-type')?.includes('text/event-stream')) {
       const data = await boundedJson(response);
       recordUsage(data);
@@ -486,7 +503,7 @@ export async function openAIStream(
         await reader.cancel();
       }
     }
-    if (realTurn) usageBase = { ...core.getDelivery(d.id).usage };
+    if (realTurn) usageBase = { currency: 'USD', ...core.getDelivery(d.id).usage };
     if (!calls.length) return;
     if (
       !realTurn ||

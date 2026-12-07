@@ -2166,5 +2166,22 @@
   "r16WorkflowShapeSoon": "図形 · 近日公開",
   "r16WorkflowNodeColor": "選択したノードの色",
   "r16WorkflowSearchNodes": "キャンバスのノードを検索",
-  "r16WorkflowInputsHint": "先に前のステップを実行してください。実行時に保存済みグラフの入力を再確認します。"
+  "r16WorkflowInputsHint": "先に前のステップを実行してください。実行時に保存済みグラフの入力を再確認します。",
+  "r16UsageAgent": "使用状況のエージェント",
+  "r16UsageMetric": "指標",
+  "r16UsageRange": "日付範囲",
+  "r16UsageDays": "{days} 日間",
+  "r16UsageAllTime": "全期間",
+  "r16UsageCustom": "日付を指定",
+  "r16UsageInvalidRange": "開始日は終了日以前にしてください。",
+  "r16UsageDailyTokens": "日別トークン",
+  "r16UsageCacheHint": "キャッシュの計算値には選択した全タスクの完全な報告値が必要です。未報告の値はゼロではありません。",
+  "r16UsageCacheHit": "キャッシュヒット率",
+  "r16UsageClearDay": "日付フィルターを解除: {day}",
+  "r16UsageAbout": "この見積もりについて",
+  "r16UsageAboutBody": "報告されたタスク記録のみを含みます。不完全なキャッシュ情報、スキル別の帰属、タスク記録のない直接呼び出しは推測しません。費用は部分的な報告であり、残高や請求書ではありません。開始は保持されている最古のイベント、更新は最後に成功したスナップショット取得の時刻です。",
+  "r16UsageCollection": "記録開始 {time}",
+  "r16UsageUpdated": "スナップショット更新 {time}",
+  "r16UsageCompletedMessages": "完了したアシスタントメッセージ",
+  "r16UsageDeliveries": "記録済みタスク {count} 件"
 }

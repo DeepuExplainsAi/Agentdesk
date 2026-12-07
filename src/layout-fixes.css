@@ -1140,3 +1140,65 @@ body .workflow-stage .node-result summary {
   min-width: var(--workflow-hit-size) !important;
   min-height: var(--workflow-hit-size) !important;
 }
+
+.usage-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--size-12px);
+}
+.usage-filters label {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 var(--size-140px);
+  min-width: var(--size-zero);
+  max-width: var(--size-240px);
+  gap: var(--size-4px);
+}
+.usage-filters select,
+.usage-filters input {
+  width: var(--size-100pct);
+  min-width: var(--size-zero);
+}
+.usage-chart {
+  display: flex;
+  overflow-x: auto;
+  max-width: var(--size-100pct);
+  gap: var(--size-8px);
+}
+.usage-day {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 var(--size-120px);
+  gap: var(--size-6px);
+  font-size: var(--size-11px);
+  overflow-wrap: anywhere;
+}
+.usage-bar-track {
+  display: flex;
+  align-items: end;
+  height: var(--size-120px);
+  width: var(--size-100pct);
+}
+.usage-bar-fill {
+  display: block;
+  width: var(--size-100pct);
+  background: var(--color-b99bd1);
+}
+.usage-page .usage-breakdown > div {
+  grid-template-columns: var(--usage-breakdown-columns);
+}
+.usage-page .usage-breakdown > div > span {
+  min-width: var(--size-zero);
+  overflow-wrap: anywhere;
+}
+.usage-collection {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-12px);
+  margin-top: var(--size-20px);
+  font-size: var(--size-11px);
+}
+.usage-estimates {
+  margin-top: var(--size-20px);
+}

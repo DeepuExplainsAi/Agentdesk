@@ -88,6 +88,12 @@ const deliverySchema = z.object({
       promptTokens: z.number().min(0).optional(),
       completionTokens: z.number().min(0).optional(),
       cost: z.number().min(0).optional(),
+      cachedInputTokens: z.number().min(0).optional(),
+      cacheCreationTokens: z.number().min(0).optional(),
+      promptComplete: z.boolean().optional(),
+      completionComplete: z.boolean().optional(),
+      cacheReadComplete: z.boolean().optional(),
+      cacheCreationComplete: z.boolean().optional(),
       currency: z.literal('USD'),
     })
     .optional(),

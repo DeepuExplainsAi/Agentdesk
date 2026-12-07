@@ -2166,5 +2166,22 @@
   "r16WorkflowShapeSoon": "도형 · 곧 제공",
   "r16WorkflowNodeColor": "선택한 노드 색상",
   "r16WorkflowSearchNodes": "캔버스 노드 검색",
-  "r16WorkflowInputsHint": "먼저 이전 단계를 실행하세요. 실행 시 저장된 그래프의 입력을 다시 확인합니다."
+  "r16WorkflowInputsHint": "먼저 이전 단계를 실행하세요. 실행 시 저장된 그래프의 입력을 다시 확인합니다.",
+  "r16UsageAgent": "사용량 에이전트",
+  "r16UsageMetric": "측정 항목",
+  "r16UsageRange": "날짜 범위",
+  "r16UsageDays": "{days}일",
+  "r16UsageAllTime": "전체 기간",
+  "r16UsageCustom": "날짜 지정",
+  "r16UsageInvalidRange": "시작 날짜는 종료 날짜보다 늦을 수 없습니다.",
+  "r16UsageDailyTokens": "일별 토큰",
+  "r16UsageCacheHint": "캐시 계산값에는 선택한 모든 작업의 완전한 보고가 필요합니다. 누락된 값은 0이 아닙니다.",
+  "r16UsageCacheHit": "캐시 적중률",
+  "r16UsageClearDay": "날짜 필터 지우기: {day}",
+  "r16UsageAbout": "이 추정치에 관하여",
+  "r16UsageAboutBody": "보고된 작업 기록만 포함됩니다. 불완전한 캐시 정보, 스킬별 귀속 및 작업 기록 없는 직접 호출은 추정하지 않습니다. 비용은 부분 보고이며 잔액이나 청구서가 아닙니다. 시작 시각은 보관된 가장 오래된 이벤트이며 업데이트 시각은 마지막으로 성공한 상태 로드입니다.",
+  "r16UsageCollection": "기록 시작 {time}",
+  "r16UsageUpdated": "상태 업데이트 {time}",
+  "r16UsageCompletedMessages": "완료된 도우미 메시지",
+  "r16UsageDeliveries": "기록된 작업 {count}개"
 }
