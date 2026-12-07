@@ -29,6 +29,12 @@ agent output ingestion, richer folder management/counts and three-kind preview
 remain pack-9 work; stored assistant attachments alone do not establish that
 pipeline. See `artifacts/round16/library/` for the H verification scope.
 
+Marketplace I now has real bundled categories/counts, See-all/search/reset,
+recoverable agent/skill installation and custom connection/grant flows. External
+account cards and signed remote marketplace/update services remain unavailable;
+local catalog or version-command success is not account-service acceptance.
+See `artifacts/round16/marketplace/` for the bounded local checkpoint.
+
 The new structured-question flow is being verified separately; no blanket A–N
 or packs-complete claim is made. Historical boundary records below are preserved.
 

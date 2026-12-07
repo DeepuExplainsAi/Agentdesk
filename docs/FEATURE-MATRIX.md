@@ -1,3 +1,18 @@
+# R16 I — Marketplace (local checkpoint)
+
+| Area                     | Implementation                                                                                                                                        | Evidence / boundary                                                                                                            |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| Discovery                | Real category counts/See-all, agent/skill filters, shared search, recoverable empty results and identity-scoped reload preferences                    | Existing authored/catalog entries reused; no fake third-party connection                                                       |
+| Custom connections       | Component-owned localized focus, explicit load/error/retry, retained failed drafts, busy guards and actual granted command invocation                 | Three-width browser journey saves, invokes version only, disables/enables and reloads                                          |
+| Agent/skill installation | Visible failure/retry; existing installations open; per-workspace/template concurrent install coalescing; retained skill target/pending-dialog guards | Backend five-request race regression; actual saved grants checked after reload                                                 |
+| Existing catalog         | Original versioned install/update/uninstall preserved                                                                                                 | Both bundles at three widths with accessibility/geometry and unchanged delivery count; historical screenshots not overwritten  |
+| Local verification       | 329 units / 62 files, 37 offline contracts, format/hygiene/web/desktop; five focused browser tests without retries                                    | `artifacts/round16/marketplace/`; 14 states, 42 layouts/zero findings; 88 enabled controls/zero failures, 14 disabled excluded |
+
+External account bridges and remote signed marketplace services remain unavailable.
+Three host-applied delegated passes are not independent/native/live acceptance.
+Exact-head hosted status is separate. J–N and subsequent packs remain unfinished.
+Historical scope statements below retain the scope of their earlier checkpoints.
+
 # R16 H — retained-attachment Library (local checkpoint)
 
 | Area               | Implementation                                                                                                               | Evidence / boundary                                                                                                        |

@@ -2205,5 +2205,16 @@
   "r16Dashboard": "Datenübersicht",
   "r16DashboardEmpty": "Noch nichts auf dem Dashboard",
   "r16DashboardBody": "Bitten Sie einen Agenten, ein Diagramm, eine Zahl oder eine Notiz zum Dashboard hinzuzufügen.",
-  "r16DashboardBoundary": "Widgets erstellen: Demnächst verfügbar. Es gibt noch kein Widget-Werkzeug für Agenten."
+  "r16DashboardBoundary": "Widgets erstellen: Demnächst verfügbar. Es gibt noch kein Widget-Werkzeug für Agenten.",
+  "r16MarketAllCategories": "Alle Kategorien",
+  "r16MarketLoading": "Marktplatz wird geladen",
+  "r16MarketRetry": "Erneut laden",
+  "r16MarketNoMatches": "Keine passenden Einträge",
+  "r16MarketResetHelp": "Ändere die Suche oder lösche die Marktplatzfilter.",
+  "r16MarketSeeCategory": "Alle in {name} anzeigen",
+  "r16MarketSeeAll": "Alle anzeigen",
+  "r16MarketCustomConnection": "Eigene Verbindung",
+  "r16MarketClear": "Marktplatzfilter löschen",
+  "r16MarketSearch": "Marktplatz durchsuchen",
+  "r16MarketCategories": "Kompetenzkategorien"
 }

@@ -71,3 +71,28 @@ it('seeds original demo content only explicitly and remains idempotent', async (
     runtime.close();
   }
 });
+
+it('coalesces concurrent marketplace installs into one persistent agent', async () => {
+  const results = await Promise.all(
+    Array.from({ length: 5 }, () =>
+      c.execute('marketplace.install', { templateId: 'template-research' }),
+    ),
+  );
+  expect(new Set(results.map((row) => row.id)).size).toBe(1);
+  expect(c.snapshot().agents).toHaveLength(1);
+  expect(c.store.all('installations')).toHaveLength(1);
+});
+
+it('allows a marketplace install retry after agent creation fails', async () => {
+  const create = c.handlers.get('agent.create')!;
+  c.handlers.set('agent.create', () => {
+    throw new Error('Local creation interrupted');
+  });
+  await expect(
+    c.execute('marketplace.install', { templateId: 'template-research' }),
+  ).rejects.toThrow('Local creation interrupted');
+  expect(c.store.all('installations')).toHaveLength(0);
+  c.handlers.set('agent.create', create);
+  const agent = await c.execute('marketplace.install', { templateId: 'template-research' });
+  expect(c.snapshot().agents.map((row) => row.id)).toEqual([agent.id]);
+});

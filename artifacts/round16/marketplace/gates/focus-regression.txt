@@ -1,0 +1,8 @@
+[WebServer] (node:1282211) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/e2e/marketplace.spec.ts:7:1 › custom marketplace connection focus uses its localized field rather than an English document query (5.2s)
+
+  1 passed (7.1s)

@@ -2205,5 +2205,16 @@
   "r16Dashboard": "डैशबोर्ड",
   "r16DashboardEmpty": "डैशबोर्ड पर अभी कुछ नहीं है",
   "r16DashboardBody": "एजेंट से डैशबोर्ड पर चार्ट, संख्या या नोट जोड़ने के लिए कहें।",
-  "r16DashboardBoundary": "विजेट बनाना जल्द आएगा। अभी कोई एजेंट विजेट उपकरण उपलब्ध नहीं है।"
+  "r16DashboardBoundary": "विजेट बनाना जल्द आएगा। अभी कोई एजेंट विजेट उपकरण उपलब्ध नहीं है।",
+  "r16MarketAllCategories": "सभी श्रेणियाँ",
+  "r16MarketLoading": "मार्केटप्लेस लोड हो रहा है",
+  "r16MarketRetry": "फिर से लोड करें",
+  "r16MarketNoMatches": "कोई मिलता-जुलता आइटम नहीं",
+  "r16MarketResetHelp": "खोज बदलें या मार्केटप्लेस फ़िल्टर हटाएँ।",
+  "r16MarketSeeCategory": "{name} के सभी आइटम देखें",
+  "r16MarketSeeAll": "सभी देखें",
+  "r16MarketCustomConnection": "कस्टम कनेक्शन",
+  "r16MarketClear": "मार्केटप्लेस फ़िल्टर हटाएँ",
+  "r16MarketSearch": "मार्केटप्लेस खोजें",
+  "r16MarketCategories": "कौशल श्रेणियाँ"
 }

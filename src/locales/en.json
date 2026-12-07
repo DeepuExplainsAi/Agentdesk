@@ -2205,5 +2205,16 @@
   "r16Dashboard": "Dashboard",
   "r16DashboardEmpty": "Nothing on the Dashboard yet",
   "r16DashboardBody": "Ask an agent to add a chart, a number or a note to the Dashboard.",
-  "r16DashboardBoundary": "Widget creation is Coming soon. No agent widget tool is available yet."
+  "r16DashboardBoundary": "Widget creation is Coming soon. No agent widget tool is available yet.",
+  "r16MarketAllCategories": "All categories",
+  "r16MarketLoading": "Loading marketplace",
+  "r16MarketRetry": "Retry loading",
+  "r16MarketNoMatches": "No matching items",
+  "r16MarketResetHelp": "Change your search or clear the marketplace filters.",
+  "r16MarketSeeCategory": "See all {name}",
+  "r16MarketSeeAll": "See all",
+  "r16MarketCustomConnection": "Custom connection",
+  "r16MarketClear": "Clear marketplace filters",
+  "r16MarketSearch": "Search marketplace",
+  "r16MarketCategories": "Skill categories"
 }

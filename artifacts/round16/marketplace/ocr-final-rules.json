@@ -1,0 +1,329 @@
+{
+  "mode": "explicit-path delegated rules; host applies, not independent verdict",
+  "batches": [
+    {
+      "batch": 1,
+      "paths": [
+        "DECISIONS.md",
+        "GAPS.md",
+        "artifacts/round16/gap-matrix.md",
+        "artifacts/round16/marketplace/README.md",
+        "artifacts/round16/marketplace/REVIEW.md",
+        "artifacts/round16/marketplace/controls.json",
+        "artifacts/round16/marketplace/gates/browser.txt",
+        "artifacts/round16/marketplace/gates/concurrent-installs.txt",
+        "artifacts/round16/marketplace/gates/connection-status.txt",
+        "artifacts/round16/marketplace/gates/desktop.txt",
+        "artifacts/round16/marketplace/gates/focus-regression.txt",
+        "artifacts/round16/marketplace/gates/format.txt",
+        "artifacts/round16/marketplace/gates/hygiene.txt",
+        "artifacts/round16/marketplace/gates/offline.txt",
+        "artifacts/round16/marketplace/gates/units.txt",
+        "artifacts/round16/marketplace/gates/web.txt",
+        "artifacts/round16/marketplace/layouts.json",
+        "artifacts/round16/marketplace/layouts/1024x768-empty-marketplace.png",
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-agent-detail.png",
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-agents.png",
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-apps.png",
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-category.png"
+      ],
+      "delegation": {
+        "schema_version": "1",
+        "groups": [
+          {
+            "group_id": 1,
+            "source": "system",
+            "pattern": "default",
+            "files": [
+              "DECISIONS.md",
+              "GAPS.md",
+              "artifacts/round16/gap-matrix.md",
+              "artifacts/round16/marketplace/README.md",
+              "artifacts/round16/marketplace/REVIEW.md",
+              "artifacts/round16/marketplace/gates/browser.txt",
+              "artifacts/round16/marketplace/gates/concurrent-installs.txt",
+              "artifacts/round16/marketplace/gates/connection-status.txt",
+              "artifacts/round16/marketplace/gates/desktop.txt",
+              "artifacts/round16/marketplace/gates/focus-regression.txt",
+              "artifacts/round16/marketplace/gates/format.txt",
+              "artifacts/round16/marketplace/gates/hygiene.txt",
+              "artifacts/round16/marketplace/gates/offline.txt",
+              "artifacts/round16/marketplace/gates/units.txt",
+              "artifacts/round16/marketplace/gates/web.txt",
+              "artifacts/round16/marketplace/layouts/1024x768-empty-marketplace.png",
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-agent-detail.png",
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-agents.png",
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-apps.png",
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-category.png"
+            ],
+            "rule": "#### Correctness\nIs the logic correct? Are there missing boundary conditions?\nAre exceptions handled properly?\nIs it thread-safe in concurrent scenarios?\n\n#### Security\nAre there security vulnerabilities such as SQL injection or XSS?\nIs sensitive information handled correctly?\nIs permission validation complete?\n\n#### Performance\nAre there obvious performance issues (e.g., N+1 queries, unnecessary loops)?\nAre resources properly released?\n\n#### Maintainability\nIs the code clear and easy to understand?\nDo names accurately express intent?\nDoes it follow the project\u2019s existing code style and architecture patterns?\n\n#### Test Coverage\nDo critical logic paths have corresponding test cases?\nDo test cases cover boundary conditions?"
+          },
+          {
+            "group_id": 2,
+            "source": "system",
+            "pattern": "**/*.{json,json5,jsonc}",
+            "files": [
+              "artifacts/round16/marketplace/controls.json",
+              "artifacts/round16/marketplace/layouts.json"
+            ],
+            "rule": "Check JSON files for spelling errors in json-keys; ignore the content of json-values."
+          }
+        ]
+      }
+    },
+    {
+      "batch": 2,
+      "paths": [
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-custom-error.png",
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-install-error.png",
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-load-error.png",
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-local-catalog.png",
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-search-empty.png",
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-skill-error.png",
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-skills-category.png",
+        "artifacts/round16/marketplace/layouts/1024x768-marketplace-skills.png",
+        "artifacts/round16/marketplace/layouts/1024x768-populated-marketplace.png",
+        "artifacts/round16/marketplace/layouts/1440x900-empty-marketplace.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-agent-detail.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-agents.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-apps.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-category.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-custom-error.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-install-error.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-load-error.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-local-catalog.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-search-empty.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-skill-error.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-skills-category.png",
+        "artifacts/round16/marketplace/layouts/1440x900-marketplace-skills.png"
+      ],
+      "delegation": {
+        "schema_version": "1",
+        "groups": [
+          {
+            "group_id": 1,
+            "source": "system",
+            "pattern": "default",
+            "files": [
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-custom-error.png",
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-install-error.png",
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-load-error.png",
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-local-catalog.png",
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-search-empty.png",
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-skill-error.png",
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-skills-category.png",
+              "artifacts/round16/marketplace/layouts/1024x768-marketplace-skills.png",
+              "artifacts/round16/marketplace/layouts/1024x768-populated-marketplace.png",
+              "artifacts/round16/marketplace/layouts/1440x900-empty-marketplace.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-agent-detail.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-agents.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-apps.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-category.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-custom-error.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-install-error.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-load-error.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-local-catalog.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-search-empty.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-skill-error.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-skills-category.png",
+              "artifacts/round16/marketplace/layouts/1440x900-marketplace-skills.png"
+            ],
+            "rule": "#### Correctness\nIs the logic correct? Are there missing boundary conditions?\nAre exceptions handled properly?\nIs it thread-safe in concurrent scenarios?\n\n#### Security\nAre there security vulnerabilities such as SQL injection or XSS?\nIs sensitive information handled correctly?\nIs permission validation complete?\n\n#### Performance\nAre there obvious performance issues (e.g., N+1 queries, unnecessary loops)?\nAre resources properly released?\n\n#### Maintainability\nIs the code clear and easy to understand?\nDo names accurately express intent?\nDoes it follow the project\u2019s existing code style and architecture patterns?\n\n#### Test Coverage\nDo critical logic paths have corresponding test cases?\nDo test cases cover boundary conditions?"
+          }
+        ]
+      }
+    },
+    {
+      "batch": 3,
+      "paths": [
+        "artifacts/round16/marketplace/layouts/1440x900-populated-marketplace.png",
+        "artifacts/round16/marketplace/layouts/390x844-empty-marketplace.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-agent-detail.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-agents.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-apps.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-category.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-custom-error.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-install-error.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-load-error.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-local-catalog.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-search-empty.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-skill-error.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-skills-category.png",
+        "artifacts/round16/marketplace/layouts/390x844-marketplace-skills.png",
+        "artifacts/round16/marketplace/layouts/390x844-populated-marketplace.png",
+        "artifacts/round16/marketplace/ocr-final-rules.json",
+        "artifacts/round16/marketplace/review-manifest.json",
+        "artifacts/round16/marketplace/screenshots/1024-connection.png",
+        "artifacts/round16/marketplace/screenshots/1024-load-error.png",
+        "artifacts/round16/marketplace/screenshots/1024-skills.png",
+        "artifacts/round16/marketplace/screenshots/1024-versioned-catalog.png",
+        "artifacts/round16/marketplace/screenshots/1440-connection.png"
+      ],
+      "delegation": {
+        "schema_version": "1",
+        "groups": [
+          {
+            "group_id": 1,
+            "source": "system",
+            "pattern": "default",
+            "files": [
+              "artifacts/round16/marketplace/layouts/1440x900-populated-marketplace.png",
+              "artifacts/round16/marketplace/layouts/390x844-empty-marketplace.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-agent-detail.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-agents.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-apps.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-category.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-custom-error.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-install-error.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-load-error.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-local-catalog.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-search-empty.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-skill-error.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-skills-category.png",
+              "artifacts/round16/marketplace/layouts/390x844-marketplace-skills.png",
+              "artifacts/round16/marketplace/layouts/390x844-populated-marketplace.png",
+              "artifacts/round16/marketplace/screenshots/1024-connection.png",
+              "artifacts/round16/marketplace/screenshots/1024-load-error.png",
+              "artifacts/round16/marketplace/screenshots/1024-skills.png",
+              "artifacts/round16/marketplace/screenshots/1024-versioned-catalog.png",
+              "artifacts/round16/marketplace/screenshots/1440-connection.png"
+            ],
+            "rule": "#### Correctness\nIs the logic correct? Are there missing boundary conditions?\nAre exceptions handled properly?\nIs it thread-safe in concurrent scenarios?\n\n#### Security\nAre there security vulnerabilities such as SQL injection or XSS?\nIs sensitive information handled correctly?\nIs permission validation complete?\n\n#### Performance\nAre there obvious performance issues (e.g., N+1 queries, unnecessary loops)?\nAre resources properly released?\n\n#### Maintainability\nIs the code clear and easy to understand?\nDo names accurately express intent?\nDoes it follow the project\u2019s existing code style and architecture patterns?\n\n#### Test Coverage\nDo critical logic paths have corresponding test cases?\nDo test cases cover boundary conditions?"
+          },
+          {
+            "group_id": 2,
+            "source": "system",
+            "pattern": "**/*.{json,json5,jsonc}",
+            "files": [
+              "artifacts/round16/marketplace/ocr-final-rules.json",
+              "artifacts/round16/marketplace/review-manifest.json"
+            ],
+            "rule": "Check JSON files for spelling errors in json-keys; ignore the content of json-values."
+          }
+        ]
+      }
+    },
+    {
+      "batch": 4,
+      "paths": [
+        "artifacts/round16/marketplace/screenshots/1440-load-error.png",
+        "artifacts/round16/marketplace/screenshots/1440-skills.png",
+        "artifacts/round16/marketplace/screenshots/1440-versioned-catalog.png",
+        "artifacts/round16/marketplace/screenshots/390-connection.png",
+        "artifacts/round16/marketplace/screenshots/390-load-error.png",
+        "artifacts/round16/marketplace/screenshots/390-skills.png",
+        "artifacts/round16/marketplace/screenshots/390-versioned-catalog.png",
+        "docs/FEATURE-MATRIX.md",
+        "scripts/audit/catalog.ts",
+        "server/settings.ts",
+        "shared/catalog.ts",
+        "src/components/Connections.tsx",
+        "src/components/Marketplace.tsx",
+        "src/components/WebFeatures.tsx",
+        "src/layout-fixes.css",
+        "src/locales/ar.json",
+        "src/locales/de.json",
+        "src/locales/en.json",
+        "src/locales/es.json",
+        "src/locales/fr.json",
+        "src/locales/hi.json",
+        "src/locales/it.json"
+      ],
+      "delegation": {
+        "schema_version": "1",
+        "groups": [
+          {
+            "group_id": 1,
+            "source": "system",
+            "pattern": "default",
+            "files": [
+              "artifacts/round16/marketplace/screenshots/1440-load-error.png",
+              "artifacts/round16/marketplace/screenshots/1440-skills.png",
+              "artifacts/round16/marketplace/screenshots/1440-versioned-catalog.png",
+              "artifacts/round16/marketplace/screenshots/390-connection.png",
+              "artifacts/round16/marketplace/screenshots/390-load-error.png",
+              "artifacts/round16/marketplace/screenshots/390-skills.png",
+              "artifacts/round16/marketplace/screenshots/390-versioned-catalog.png",
+              "docs/FEATURE-MATRIX.md",
+              "src/layout-fixes.css"
+            ],
+            "rule": "#### Correctness\nIs the logic correct? Are there missing boundary conditions?\nAre exceptions handled properly?\nIs it thread-safe in concurrent scenarios?\n\n#### Security\nAre there security vulnerabilities such as SQL injection or XSS?\nIs sensitive information handled correctly?\nIs permission validation complete?\n\n#### Performance\nAre there obvious performance issues (e.g., N+1 queries, unnecessary loops)?\nAre resources properly released?\n\n#### Maintainability\nIs the code clear and easy to understand?\nDo names accurately express intent?\nDoes it follow the project\u2019s existing code style and architecture patterns?\n\n#### Test Coverage\nDo critical logic paths have corresponding test cases?\nDo test cases cover boundary conditions?"
+          },
+          {
+            "group_id": 2,
+            "source": "system",
+            "pattern": "**/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts}",
+            "files": [
+              "scripts/audit/catalog.ts",
+              "server/settings.ts",
+              "shared/catalog.ts",
+              "src/components/Connections.tsx",
+              "src/components/Marketplace.tsx",
+              "src/components/WebFeatures.tsx"
+            ],
+            "rule": "#### Obvious Typos or Spelling Errors\n- Spelling errors in variable names, function names, component names, or Props property names\n- Strings in log or error messages containing spelling errors that affect readability\n\n#### Dead Code\n- Code blocks that will never be executed (e.g., branches where the condition is always false, code after a return statement)\n- Variables that are declared but never read or referenced\n- Large blocks of commented-out code (with no apparent intent to retain)\n\n#### Code Quality Checks\n- **Duplicate Code**: Check for common logic that can be extracted\n- **Code Comments**: Complex business logic should have clear explanatory comments (avoid commenting obvious code)\n- **Hardcoding**: Business-related hardcoded strings are prohibited, especially URL paths and business numbers; simple UI text may be relaxed\n- **Variable Declarations**: Using `var` is strictly prohibited; use `let` or `const`\n- **Equality Comparisons**: Using `==` and `!=` is prohibited; use strict equality `===` and `!==`\n- **TypeScript Types**: Avoid using `any` type; if necessary, provide a comment explaining the reason\n- **Null Checks**: Perform null checks when accessing values or destructuring to avoid null pointer exceptions\n- **Ternary Expressions**: Nested ternary expressions are not allowed\n\n#### React Best Practices\n- **Hooks Usage**: Verify compliance with Hooks rules (only call at the top level, only call in React functions)\n- **State Management**: Ensure state is placed at the appropriate level; avoid unnecessary state lifting\n- **Side Effect Handling**: Verify useEffect correctly handles dependencies and cleanup functions\n- **Performance Optimization**: Verify proper use of React.memo, useMemo, useCallback (based on performance analysis; avoid over-optimization)\n- **Render Side Effects**: Side effects in React component render methods are strictly prohibited (e.g., API calls, DOM manipulation)\n- **Inline Styles**: Avoid using inline `style` attributes, except for dynamic styles\n- **Inner Components**: Declaring new components inside a component is prohibited; use render methods instead (e.g., `renderItem`, not `<Item/>`)\n\n#### Async Handling Standards\n- **Error Handling**: Async functions must include proper error handling with user-friendly error messages\n- **Prefer async/await**: Prefer async/await over Promises; callback hell is prohibited\n- **Async in Loops**: Distinguish between independent async operations (use `Promise.all` for parallelism) and dependent async operations (use sequential execution); prefer `Promise.all` for performance\n\n#### Code Security Checks\n- **XSS Protection**: Verify that user input is properly escaped\n- **innerHTML Safety**: Using innerHTML to directly insert user input is prohibited; use textContent or apply XSS protection\n- **Code Injection Protection**: Using eval(), Function() constructor, and string argument forms of setTimeout/setInterval is strictly prohibited\n- **Dangerous Methods**: Using document.write() is prohibited as it causes page reflow and security issues\n- **Sensitive Information**: Check whether API keys or sensitive data are exposed\n- **Prototype Chain Safety**: Modifying native object prototypes (e.g., Array.prototype, Object.prototype) is prohibited"
+          },
+          {
+            "group_id": 3,
+            "source": "system",
+            "pattern": "**/*.{json,json5,jsonc}",
+            "files": [
+              "src/locales/ar.json",
+              "src/locales/de.json",
+              "src/locales/en.json",
+              "src/locales/es.json",
+              "src/locales/fr.json",
+              "src/locales/hi.json",
+              "src/locales/it.json"
+            ],
+            "rule": "Check JSON files for spelling errors in json-keys; ignore the content of json-values."
+          }
+        ]
+      }
+    },
+    {
+      "batch": 5,
+      "paths": [
+        "src/locales/ja.json",
+        "src/locales/ko.json",
+        "src/locales/pt.json",
+        "src/locales/ru.json",
+        "src/locales/zh.json",
+        "tests/e2e/live-templates.spec.ts",
+        "tests/e2e/marketplace.spec.ts",
+        "tests/marketplace.test.ts",
+        "tests/settings.test.ts"
+      ],
+      "delegation": {
+        "schema_version": "1",
+        "groups": [
+          {
+            "group_id": 1,
+            "source": "system",
+            "pattern": "**/*.{json,json5,jsonc}",
+            "files": [
+              "src/locales/ja.json",
+              "src/locales/ko.json",
+              "src/locales/pt.json",
+              "src/locales/ru.json",
+              "src/locales/zh.json"
+            ],
+            "rule": "Check JSON files for spelling errors in json-keys; ignore the content of json-values."
+          },
+          {
+            "group_id": 2,
+            "source": "system",
+            "pattern": "**/*.{ts,js,tsx,jsx,mjs,cjs,mts,cts}",
+            "files": [
+              "tests/e2e/live-templates.spec.ts",
+              "tests/e2e/marketplace.spec.ts",
+              "tests/marketplace.test.ts",
+              "tests/settings.test.ts"
+            ],
+            "rule": "#### Obvious Typos or Spelling Errors\n- Spelling errors in variable names, function names, component names, or Props property names\n- Strings in log or error messages containing spelling errors that affect readability\n\n#### Dead Code\n- Code blocks that will never be executed (e.g., branches where the condition is always false, code after a return statement)\n- Variables that are declared but never read or referenced\n- Large blocks of commented-out code (with no apparent intent to retain)\n\n#### Code Quality Checks\n- **Duplicate Code**: Check for common logic that can be extracted\n- **Code Comments**: Complex business logic should have clear explanatory comments (avoid commenting obvious code)\n- **Hardcoding**: Business-related hardcoded strings are prohibited, especially URL paths and business numbers; simple UI text may be relaxed\n- **Variable Declarations**: Using `var` is strictly prohibited; use `let` or `const`\n- **Equality Comparisons**: Using `==` and `!=` is prohibited; use strict equality `===` and `!==`\n- **TypeScript Types**: Avoid using `any` type; if necessary, provide a comment explaining the reason\n- **Null Checks**: Perform null checks when accessing values or destructuring to avoid null pointer exceptions\n- **Ternary Expressions**: Nested ternary expressions are not allowed\n\n#### React Best Practices\n- **Hooks Usage**: Verify compliance with Hooks rules (only call at the top level, only call in React functions)\n- **State Management**: Ensure state is placed at the appropriate level; avoid unnecessary state lifting\n- **Side Effect Handling**: Verify useEffect correctly handles dependencies and cleanup functions\n- **Performance Optimization**: Verify proper use of React.memo, useMemo, useCallback (based on performance analysis; avoid over-optimization)\n- **Render Side Effects**: Side effects in React component render methods are strictly prohibited (e.g., API calls, DOM manipulation)\n- **Inline Styles**: Avoid using inline `style` attributes, except for dynamic styles\n- **Inner Components**: Declaring new components inside a component is prohibited; use render methods instead (e.g., `renderItem`, not `<Item/>`)\n\n#### Async Handling Standards\n- **Error Handling**: Async functions must include proper error handling with user-friendly error messages\n- **Prefer async/await**: Prefer async/await over Promises; callback hell is prohibited\n- **Async in Loops**: Distinguish between independent async operations (use `Promise.all` for parallelism) and dependent async operations (use sequential execution); prefer `Promise.all` for performance\n\n#### Code Security Checks\n- **XSS Protection**: Verify that user input is properly escaped\n- **innerHTML Safety**: Using innerHTML to directly insert user input is prohibited; use textContent or apply XSS protection\n- **Code Injection Protection**: Using eval(), Function() constructor, and string argument forms of setTimeout/setInterval is strictly prohibited\n- **Dangerous Methods**: Using document.write() is prohibited as it causes page reflow and security issues\n- **Sensitive Information**: Check whether API keys or sensitive data are exposed\n- **Prototype Chain Safety**: Modifying native object prototypes (e.g., Array.prototype, Object.prototype) is prohibited"
+          }
+        ]
+      }
+    }
+  ]
+}

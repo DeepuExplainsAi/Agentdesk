@@ -75,6 +75,7 @@ export const agentTemplates = [
 export const skillTemplates = [
   {
     id: 'skill-clear-brief',
+    category: 'Writing',
     name: 'clear-brief',
     description: 'Turn a messy request into a short, actionable brief.',
     content:
@@ -82,6 +83,7 @@ export const skillTemplates = [
   },
   {
     id: 'skill-careful-review',
+    category: 'Coding',
     name: 'careful-review',
     description: 'Review work for concrete problems, not cosmetic preferences.',
     content:
@@ -89,6 +91,7 @@ export const skillTemplates = [
   },
   {
     id: 'skill-weekly-reflection',
+    category: 'Productivity',
     name: 'weekly-reflection',
     description: 'Close the week with a little clarity and a useful next step.',
     content:
@@ -96,6 +99,7 @@ export const skillTemplates = [
   },
   {
     id: 'skill-kind-edit',
+    category: 'Writing',
     name: 'kind-edit',
     description: 'Make the writing clearer without losing the person behind it.',
     content:
@@ -103,6 +107,7 @@ export const skillTemplates = [
   },
   {
     id: 'skill-decision-note',
+    category: 'Research',
     name: 'decision-note',
     description: 'Capture the why behind a decision while it is still fresh.',
     content:
@@ -110,6 +115,7 @@ export const skillTemplates = [
   },
   {
     id: 'skill-small-experiment',
+    category: 'Research',
     name: 'small-experiment',
     description: 'Turn a promising hunch into a small, honest test.',
     content:

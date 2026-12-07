@@ -2205,5 +2205,16 @@
   "r16Dashboard": "仪表板",
   "r16DashboardEmpty": "仪表板还没有内容",
   "r16DashboardBody": "请智能体向仪表板添加图表、数字或笔记。",
-  "r16DashboardBoundary": "小组件创建功能即将推出。目前还没有可用的智能体小组件工具。"
+  "r16DashboardBoundary": "小组件创建功能即将推出。目前还没有可用的智能体小组件工具。",
+  "r16MarketAllCategories": "所有类别",
+  "r16MarketLoading": "正在加载市场",
+  "r16MarketRetry": "重新加载",
+  "r16MarketNoMatches": "没有匹配的项目",
+  "r16MarketResetHelp": "请更改搜索条件或清除市场筛选。",
+  "r16MarketSeeCategory": "查看{name}的全部项目",
+  "r16MarketSeeAll": "查看全部",
+  "r16MarketCustomConnection": "自定义连接",
+  "r16MarketClear": "清除市场筛选",
+  "r16MarketSearch": "搜索市场",
+  "r16MarketCategories": "技能类别"
 }

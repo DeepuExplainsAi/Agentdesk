@@ -2205,5 +2205,16 @@
   "r16Dashboard": "Painel de dados",
   "r16DashboardEmpty": "O painel de dados ainda está vazio",
   "r16DashboardBody": "Peça a um agente para adicionar um gráfico, um número ou uma nota ao painel de dados.",
-  "r16DashboardBoundary": "A criação de widgets estará disponível em breve. Ainda não há ferramenta de widgets para agentes."
+  "r16DashboardBoundary": "A criação de widgets estará disponível em breve. Ainda não há ferramenta de widgets para agentes.",
+  "r16MarketAllCategories": "Todas as categorias",
+  "r16MarketLoading": "Carregando catálogo",
+  "r16MarketRetry": "Tentar carregar novamente",
+  "r16MarketNoMatches": "Nenhum item correspondente",
+  "r16MarketResetHelp": "Altere a busca ou limpe os filtros do catálogo.",
+  "r16MarketSeeCategory": "Ver tudo em {name}",
+  "r16MarketSeeAll": "Ver tudo",
+  "r16MarketCustomConnection": "Conexão personalizada",
+  "r16MarketClear": "Limpar filtros do catálogo",
+  "r16MarketSearch": "Buscar no catálogo",
+  "r16MarketCategories": "Categorias de habilidades"
 }

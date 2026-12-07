@@ -2205,5 +2205,16 @@
   "r16Dashboard": "Tableau de bord",
   "r16DashboardEmpty": "Le tableau de bord est encore vide",
   "r16DashboardBody": "Demandez à un agent d’ajouter un graphique, un nombre ou une note au tableau de bord.",
-  "r16DashboardBoundary": "La création de widgets sera bientôt disponible. Aucun outil de widget pour agent n’est encore disponible."
+  "r16DashboardBoundary": "La création de widgets sera bientôt disponible. Aucun outil de widget pour agent n’est encore disponible.",
+  "r16MarketAllCategories": "Toutes les catégories",
+  "r16MarketLoading": "Chargement du catalogue",
+  "r16MarketRetry": "Réessayer le chargement",
+  "r16MarketNoMatches": "Aucun élément correspondant",
+  "r16MarketResetHelp": "Modifiez la recherche ou effacez les filtres du catalogue.",
+  "r16MarketSeeCategory": "Tout voir dans {name}",
+  "r16MarketSeeAll": "Tout voir",
+  "r16MarketCustomConnection": "Connexion personnalisée",
+  "r16MarketClear": "Effacer les filtres du catalogue",
+  "r16MarketSearch": "Rechercher dans le catalogue",
+  "r16MarketCategories": "Catégories de compétences"
 }

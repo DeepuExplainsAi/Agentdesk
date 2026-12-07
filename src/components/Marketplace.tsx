@@ -1,10 +1,11 @@
+import type { Agent } from '../../shared/types';
 import connectorCatalog from '../../config/connections.json';
 import { t as tr, label } from '../i18n';
 import { Connections } from './WebFeatures';
 import { LocalCatalog } from './LocalData';
-import { createSignal, For, Show } from 'solid-js';
+import { createSignal, createEffect, on, onCleanup, For, Show } from 'solid-js';
 import { agentTemplates, skillTemplates } from '../../shared/catalog';
-import { snapshot, act, notify } from '../api';
+import { snapshot, command, notify, identity } from '../api';
 import Avatar from './Avatar';
 import Icon from './Icon';
 import { Badge, Field, Modal, Empty } from './UI';
@@ -17,11 +18,90 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
   const [target, setTarget] = createSignal('');
   const [busy, setBusy] = createSignal('');
   const [detail, setDetail] = createSignal('');
+  const [error, setError] = createSignal('');
+  const [customRequest, setCustomRequest] = createSignal(0);
+  let alive = true;
+  onCleanup(() => {
+    alive = false;
+  });
+  const preferenceKey = () => 'agentdesk:marketplace:' + (identity()?.id || 'anonymous');
+  const categoriesFor = (tab: string): string[] => [
+    'All',
+    ...new Set(
+      tab === 'Apps'
+        ? connectorCatalog.map((entry) => entry.group)
+        : tab === 'Skills'
+          ? skillTemplates.map((entry) => entry.category)
+          : agentTemplates.map((entry) => entry.category),
+    ),
+  ];
+  createEffect(
+    on(preferenceKey, (key) => {
+      let saved: Record<string, unknown> = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(key) || '{}') || {};
+      } catch {
+        /* safe defaults */
+      }
+      const nextTab = ['Apps', 'Agents', 'Skills'].includes(String(saved.tab))
+        ? String(saved.tab)
+        : 'Apps';
+      setTab(nextTab);
+      setCategory(
+        categoriesFor(nextTab).includes(String(saved.category)) ? String(saved.category) : 'All',
+      );
+      setQuery(typeof saved.query === 'string' ? saved.query : '');
+    }),
+  );
+  createEffect(() => {
+    try {
+      localStorage.setItem(
+        preferenceKey(),
+        JSON.stringify({ tab: tab(), query: query(), category: category() }),
+      );
+    } catch {
+      /* local preferences are optional */
+    }
+  });
+  const skillMatches = () =>
+    skillTemplates.filter((entry) =>
+      `${label(entry.name)} ${label(entry.description)}`
+        .toLocaleLowerCase()
+        .includes(query().trim().toLocaleLowerCase()),
+    );
+  const visibleSkills = () =>
+    skillMatches().filter((entry) => category() === 'All' || entry.category === category());
+  async function install(templateId: string, open = false) {
+    if (busy()) return;
+    const existing = installed(templateId);
+    if (existing) {
+      setDetail('');
+      props.onAgent(existing.agentId);
+      return;
+    }
+    setBusy(templateId);
+    setError('');
+    try {
+      const agent = await command<Agent>('marketplace.install', { templateId });
+      if (!alive) return;
+      if (open) {
+        setDetail('');
+        props.onAgent(agent.id);
+      } else notify(tr('mb3835acc5734', { v0: agent.name }));
+    } catch (reason) {
+      if (alive) setError(reason instanceof Error ? reason.message : String(reason));
+    } finally {
+      if (alive) setBusy('');
+    }
+  }
+
   const templates = () =>
     agentTemplates.filter(
       (t) =>
         (category() === 'All' || t.category === category()) &&
-        `${label(t.name)} ${label(t.description)}`.toLowerCase().includes(query().toLowerCase()),
+        `${label(t.name)} ${label(t.description)}`
+          .toLowerCase()
+          .includes(query().trim().toLowerCase()),
     );
   const installed = (id: string) =>
     snapshot()?.installations.find(
@@ -29,6 +109,9 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
     );
   return (
     <div class="page-content marketplace-page">
+      <Show when={error()}>
+        <p role="alert">{error()}</p>
+      </Show>
       <button onClick={() => setCatalogOpen(true)}>{tr('m9c9ea20db4b0')}</button>
       <Show when={catalogOpen()}>
         <Modal title={tr('m9c9ea20db4b0')} onClose={() => setCatalogOpen(false)} wide>
@@ -49,8 +132,11 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
           <For each={['Apps', 'Agents', 'Skills']}>
             {(t) => (
               <button
+                aria-pressed={tab() === t}
                 classList={{ active: tab() === t }}
                 onClick={() => {
+                  setCustomRequest(0);
+                  setError('');
                   setTab(t);
                   setCategory('All');
                 }}
@@ -78,6 +164,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
         <label class="page-search">
           <Icon name="search" size="var(--size-14px)" />
           <input
+            aria-label={tr('r16MarketSearch')}
             placeholder={tr('m49c266baaaa7')}
             value={query()}
             onInput={(e) => setQuery(e.currentTarget.value)}
@@ -87,7 +174,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
           <button
             class="primary market-add-custom"
             onClick={() => {
-              document.querySelector<HTMLInputElement>('[aria-label="Connection name"]')?.focus();
+              setCustomRequest((value) => value + 1);
               notify(tr('m509caa14d8fd'));
             }}
           >
@@ -95,6 +182,17 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
             {tr('m376b7b536bdd')}
           </button>
         </Show>
+      </div>
+      <div class="market-category-toolbar">
+        <button
+          disabled={!query() && category() === 'All'}
+          onClick={() => {
+            setQuery('');
+            setCategory('All');
+          }}
+        >
+          {tr('r16MarketClear')}
+        </button>
       </div>
       <Show when={tab() === 'Agents'}>
         <Show when={!query() && category() === 'All'}>
@@ -128,10 +226,25 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
         <div class="section-heading space">
           <h2>{tr('ma43854426b36')}</h2>
           <div class="segment">
-            <For each={['All', 'Research', 'Productivity', 'Writing', 'Coding', 'Creative']}>
+            <For each={categoriesFor('Agents')}>
               {(v) => (
-                <button classList={{ active: category() === v }} onClick={() => setCategory(v)}>
-                  {label(v)}
+                <button
+                  aria-label={label(v)}
+                  aria-pressed={category() === v}
+                  classList={{ active: category() === v }}
+                  onClick={() => setCategory(v)}
+                >
+                  {label(v)} (
+                  {
+                    agentTemplates.filter(
+                      (entry) =>
+                        (v === 'All' || entry.category === v) &&
+                        `${label(entry.name)} ${label(entry.description)}`
+                          .toLowerCase()
+                          .includes(query().trim().toLowerCase()),
+                    ).length
+                  }
+                  )
                 </button>
               )}
             </For>
@@ -151,21 +264,7 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                     <small>{label(t.description)}</small>
                   </span>
                 </button>
-                <button
-                  class="subtle small"
-                  disabled={busy() === t.id}
-                  onClick={async () => {
-                    const existing = installed(t.id);
-                    if (existing) {
-                      props.onAgent(existing.agentId);
-                      return;
-                    }
-                    setBusy(t.id);
-                    const a = await act('marketplace.install', { templateId: t.id });
-                    setBusy('');
-                    if (a) notify(tr('mb3835acc5734', { v0: a.name }));
-                  }}
-                >
+                <button class="subtle small" disabled={!!busy()} onClick={() => void install(t.id)}>
                   {busy() === t.id
                     ? tr('mc6de6f45c827')
                     : installed(t.id)
@@ -187,14 +286,33 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
           <h2>{tr('mf36e09d0defc')}</h2>
           <p>{tr('m0c013f0e5387')}</p>
         </div>
-        <div class="skill-grid">
-          <For
-            each={skillTemplates.filter((s) =>
-              `${label(s.name)} ${label(s.description)}`
-                .toLowerCase()
-                .includes(query().toLowerCase()),
+        <nav class="segment market-skill-categories" aria-label={tr('r16MarketCategories')}>
+          <For each={categoriesFor('Skills')}>
+            {(value) => (
+              <button
+                aria-label={label(value)}
+                aria-pressed={category() === value}
+                onClick={() => setCategory(value)}
+              >
+                {label(value)} (
+                {
+                  skillMatches().filter((entry) => value === 'All' || entry.category === value)
+                    .length
+                }
+                )
+              </button>
             )}
-          >
+          </For>
+        </nav>
+        <Show when={!visibleSkills().length}>
+          <Empty
+            icon="search"
+            title={tr('r16MarketNoMatches')}
+            description={tr('r16MarketResetHelp')}
+          />
+        </Show>
+        <div class="skill-grid">
+          <For each={visibleSkills()}>
             {(s) => (
               <div class="skill-card">
                 <header>
@@ -208,7 +326,9 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                 <footer>
                   <span>{tr('m70efd50878e9')}</span>
                   <button
+                    disabled={!!busy()}
                     onClick={() => {
+                      setError('');
                       if (!snapshot()?.agents.length) {
                         notify(tr('mffcf9c8d4c93'));
                         return;
@@ -227,33 +347,63 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
         </div>
       </Show>
       <Show when={tab() === 'Apps'}>
-        <Connections query={query()} />
+        <Connections
+          query={query()}
+          category={category()}
+          onCategoryChange={setCategory}
+          customRequest={customRequest()}
+        />
       </Show>
       <Show when={skill()}>
         <Modal
           title={tr('m95c39c8b3a1f')}
           description={tr('m7ea841c58397')}
-          onClose={() => setSkill('')}
+          onClose={() => {
+            if (!busy()) setSkill('');
+          }}
         >
           <form
             onSubmit={async (e) => {
               e.preventDefault();
-              if (await act('marketplace.skill', { templateId: skill(), agentId: target() })) {
-                notify(tr('m92432dcfaf65'));
-                setSkill('');
+              if (busy()) return;
+              setBusy(skill());
+              setError('');
+              try {
+                await command('marketplace.skill', { templateId: skill(), agentId: target() });
+                if (alive) {
+                  notify(tr('m92432dcfaf65'));
+                  setSkill('');
+                }
+              } catch (reason) {
+                if (alive) setError(reason instanceof Error ? reason.message : String(reason));
+              } finally {
+                if (alive) setBusy('');
               }
             }}
           >
+            <Show when={error()}>
+              <p role="alert">{error()}</p>
+            </Show>
             <Field label={tr('mab52c2138881')}>
-              <select value={target()} onChange={(e) => setTarget(e.currentTarget.value)}>
-                <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
+              <select
+                disabled={!!busy()}
+                value={target()}
+                onChange={(e) => setTarget(e.currentTarget.value)}
+              >
+                <For each={snapshot()?.agents}>
+                  {(a) => (
+                    <option value={a.id} selected={target() === a.id}>
+                      {a.name}
+                    </option>
+                  )}
+                </For>
               </select>
             </Field>
             <footer class="modal-footer">
-              <button class="subtle" type="button" onClick={() => setSkill('')}>
+              <button class="subtle" type="button" disabled={!!busy()} onClick={() => setSkill('')}>
                 {tr('m19766ed6ccb2')}
               </button>
-              <button class="primary">
+              <button class="primary" disabled={!!busy() || !target()}>
                 {tr('mbc4db5d33761')}
                 <Icon name="plus" size="var(--size-14px)" />
               </button>
@@ -268,7 +418,9 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
             <Modal
               title={label(t().name)}
               description={label(t().title)}
-              onClose={() => setDetail('')}
+              onClose={() => {
+                if (!busy()) setDetail('');
+              }}
             >
               <div class="agent-template-detail">
                 <Avatar id={t().id} hue={t().hue} shape={t().shape} size="var(--size-100px)" />
@@ -281,18 +433,16 @@ export default function Marketplace(props: { onAgent: (id: string) => void }) {
                 <p class="template-instructions">{t().instructions}</p>
               </div>
               <footer class="modal-footer">
-                <button class="subtle" onClick={() => setDetail('')}>
+                <button class="subtle" disabled={!!busy()} onClick={() => setDetail('')}>
                   {tr('m9edf76d8ee03')}
                 </button>
+                <Show when={error()}>
+                  <p role="alert">{error()}</p>
+                </Show>
                 <button
                   class="primary"
-                  onClick={async () => {
-                    const a = await act('marketplace.install', { templateId: t().id });
-                    if (a) {
-                      setDetail('');
-                      props.onAgent(a.id);
-                    }
-                  }}
+                  disabled={!!busy()}
+                  onClick={() => void install(t().id, true)}
                 >
                   {installed(t().id) ? tr('m0600175af842') : tr('md3e039d4537a')}
                   <Icon name="arrow" size="var(--size-14px)" />

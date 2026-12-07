@@ -2205,5 +2205,16 @@
   "r16Dashboard": "لوحة البيانات",
   "r16DashboardEmpty": "لوحة البيانات فارغة حاليًا",
   "r16DashboardBody": "اطلب من وكيل إضافة مخطط أو رقم أو ملاحظة إلى لوحة البيانات.",
-  "r16DashboardBoundary": "إنشاء الأدوات المصغّرة قريبًا. لا تتوفر أداة للوكيل لإنشائها بعد."
+  "r16DashboardBoundary": "إنشاء الأدوات المصغّرة قريبًا. لا تتوفر أداة للوكيل لإنشائها بعد.",
+  "r16MarketAllCategories": "كل الفئات",
+  "r16MarketLoading": "جارٍ تحميل السوق",
+  "r16MarketRetry": "إعادة التحميل",
+  "r16MarketNoMatches": "لا توجد عناصر مطابقة",
+  "r16MarketResetHelp": "غيّر البحث أو امسح عوامل تصفية السوق.",
+  "r16MarketSeeCategory": "عرض كل عناصر {name}",
+  "r16MarketSeeAll": "عرض الكل",
+  "r16MarketCustomConnection": "اتصال مخصص",
+  "r16MarketClear": "مسح عوامل تصفية السوق",
+  "r16MarketSearch": "البحث في السوق",
+  "r16MarketCategories": "فئات المهارات"
 }

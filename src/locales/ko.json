@@ -2205,5 +2205,16 @@
   "r16Dashboard": "대시보드",
   "r16DashboardEmpty": "대시보드가 아직 비어 있습니다",
   "r16DashboardBody": "에이전트에게 대시보드에 차트, 숫자 또는 메모를 추가해 달라고 요청하세요.",
-  "r16DashboardBoundary": "위젯 만들기는 곧 제공됩니다. 아직 에이전트 위젯 도구를 사용할 수 없습니다."
+  "r16DashboardBoundary": "위젯 만들기는 곧 제공됩니다. 아직 에이전트 위젯 도구를 사용할 수 없습니다.",
+  "r16MarketAllCategories": "모든 카테고리",
+  "r16MarketLoading": "마켓 불러오는 중",
+  "r16MarketRetry": "다시 불러오기",
+  "r16MarketNoMatches": "일치하는 항목 없음",
+  "r16MarketResetHelp": "검색어를 바꾸거나 마켓 필터를 초기화하세요.",
+  "r16MarketSeeCategory": "{name} 모두 보기",
+  "r16MarketSeeAll": "모두 보기",
+  "r16MarketCustomConnection": "사용자 지정 연결",
+  "r16MarketClear": "마켓 필터 초기화",
+  "r16MarketSearch": "마켓 검색",
+  "r16MarketCategories": "스킬 카테고리"
 }

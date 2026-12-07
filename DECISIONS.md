@@ -331,3 +331,15 @@ are test fixtures, not evidence of live autonomous provider or account quality.
   Notification means a foreground in-app notice, not background/native delivery.
 - Keep unsupported drawing and shape tools visibly disabled and listed in GAPS;
   notes, selected-node colours and node search have real persisted/navigation effects.
+
+## R16 I — Marketplace category and install scope
+
+Categories are derived from actual bundled app groups and agent/skill metadata,
+not populated with invented integrations to fill an example category list.
+Search/category counts reflect those entries; unsupported account bridges stay
+disabled. Preferences are local to the authenticated identity, not cloud sync.
+Concurrent requests for the same agent template share one in-flight install in
+the current Core/workspace; persisted installation records cover restarts.
+An explicit Add custom action focuses the connection form, while ordinary tab
+navigation must not replay that request. The local command acceptance fixture
+runs only the current test runtime's version command with a specific agent grant.

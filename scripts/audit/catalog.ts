@@ -396,20 +396,25 @@ add('provider-demo', async (c) => {
   await nav(c.page, 'Providers');
   await c.page.locator('.provider-list-row').filter({ hasText: 'Offline demo' }).click();
 });
-for (const tab of ['Apps', 'Agents', 'Skills'])
-  add('marketplace-' + slug(tab), async (c) => {
-    await nav(c.page, 'Marketplace');
-    await c.page
-      .locator('.marketplace-tabs')
-      .getByRole('button', { name: new RegExp('^' + tab) })
-      .click();
+async function marketplaceTab(c: AuditContext, tab: string) {
+  // Audit replay establishes a named initial state, not a previous saved search.
+  await c.page.evaluate(() => {
+    for (const key of Object.keys(localStorage))
+      if (key.startsWith('agentdesk:marketplace:')) localStorage.removeItem(key);
   });
-add('marketplace-agent-detail', async (c) => {
   await nav(c.page, 'Marketplace');
   await c.page
     .locator('.marketplace-tabs')
-    .getByRole('button', { name: /^Agents/ })
+    .getByRole('button', { name: new RegExp('^' + tab) })
     .click();
+}
+
+for (const tab of ['Apps', 'Agents', 'Skills'])
+  add('marketplace-' + slug(tab), async (c) => {
+    await marketplaceTab(c, tab);
+  });
+add('marketplace-agent-detail', async (c) => {
+  await marketplaceTab(c, 'Agents');
   await c.page.locator('.featured-agents>button').first().click();
 });
 for (const tab of ['Roles & access', 'Remote & mobile'])
@@ -1666,6 +1671,90 @@ for (const variant of [
         else await button(c.page, 'Refresh files');
         await c.page.locator('.file-library').getByRole('alert').waitFor();
       }
+    },
+    'populated',
+    true,
+  );
+
+for (const variant of [
+  'category',
+  'search-empty',
+  'load-error',
+  'custom-error',
+  'skills-category',
+  'skill-error',
+  'install-error',
+] as const)
+  add(
+    'marketplace-' + variant,
+    async (c) => {
+      const interrupted = async (command: string) => {
+        await c.page.route('**/api/command', async (route) => {
+          if (route.request().postDataJSON()?.command === command) {
+            await route.fulfill({
+              status: 503,
+              contentType: 'application/json',
+              body: JSON.stringify({ error: 'Local catalog operation interrupted' }),
+            });
+            await c.page.unroute('**/api/command');
+          } else await route.continue();
+        });
+      };
+      if (variant === 'load-error') await interrupted('connection.list');
+      const tab =
+        variant === 'install-error' ? 'Agents' : variant.startsWith('skill') ? 'Skills' : 'Apps';
+      await marketplaceTab(c, tab);
+      if (variant === 'load-error') {
+        await c.page.getByRole('alert').waitFor();
+        return;
+      }
+      if (variant === 'category') await button(c.page, 'See all Local connections');
+      if (variant === 'search-empty')
+        await c.page
+          .getByRole('textbox', { name: 'Search marketplace', exact: true })
+          .fill('No matching fixture');
+      if (variant === 'skills-category')
+        await c.page
+          .getByRole('navigation', { name: 'Skill categories', exact: true })
+          .getByRole('button', { name: 'Writing', exact: true })
+          .click();
+      if (variant === 'custom-error') {
+        await button(c.page, 'Add custom');
+        await c.page
+          .getByRole('textbox', { name: 'Connection name', exact: true })
+          .fill('Audit command');
+        await c.page
+          .getByRole('combobox', { name: 'Connection kind', exact: true })
+          .selectOption('command');
+        await c.page
+          .getByRole('textbox', { name: 'Connection endpoint or absolute executable', exact: true })
+          .fill(process.execPath);
+        await c.page
+          .getByRole('textbox', { name: 'Connection arguments JSON', exact: true })
+          .fill('["--version"]');
+        await c.page
+          .getByRole('combobox', { name: 'Connection agent grant', exact: true })
+          .selectOption(c.state.agents[0].id);
+        await interrupted('connection.save');
+        await button(c.page, 'Save custom connection');
+      }
+      if (variant === 'skill-error') {
+        await c.page.locator('.skill-card').first().getByRole('button').click();
+        await interrupted('marketplace.skill');
+        await c.page
+          .getByRole('dialog')
+          .getByRole('button', { name: 'Add skill', exact: true })
+          .click();
+      }
+      if (variant === 'install-error') {
+        await interrupted('marketplace.install');
+        await c.page
+          .locator('.market-agent-list > div')
+          .first()
+          .getByRole('button', { name: 'Add agent', exact: true })
+          .click();
+      }
+      if (variant.endsWith('error')) await c.page.getByRole('alert').first().waitFor();
     },
     'populated',
     true,

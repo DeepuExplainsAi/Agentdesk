@@ -2205,5 +2205,16 @@
   "r16Dashboard": "Панель данных",
   "r16DashboardEmpty": "На панели данных пока ничего нет",
   "r16DashboardBody": "Попросите агента добавить на панель график, число или заметку.",
-  "r16DashboardBoundary": "Создание виджетов скоро появится. Инструмента виджетов для агентов пока нет."
+  "r16DashboardBoundary": "Создание виджетов скоро появится. Инструмента виджетов для агентов пока нет.",
+  "r16MarketAllCategories": "Все категории",
+  "r16MarketLoading": "Загрузка каталога",
+  "r16MarketRetry": "Повторить загрузку",
+  "r16MarketNoMatches": "Нет подходящих элементов",
+  "r16MarketResetHelp": "Измените запрос или сбросьте фильтры каталога.",
+  "r16MarketSeeCategory": "Показать всё в {name}",
+  "r16MarketSeeAll": "Показать всё",
+  "r16MarketCustomConnection": "Своё подключение",
+  "r16MarketClear": "Сбросить фильтры каталога",
+  "r16MarketSearch": "Поиск в каталоге",
+  "r16MarketCategories": "Категории навыков"
 }

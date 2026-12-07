@@ -2205,5 +2205,16 @@
   "r16Dashboard": "Pannello dati",
   "r16DashboardEmpty": "Il pannello dati è ancora vuoto",
   "r16DashboardBody": "Chiedi a un agente di aggiungere un grafico, un numero o una nota al pannello dati.",
-  "r16DashboardBoundary": "La creazione di widget sarà disponibile prossimamente. Non è ancora disponibile uno strumento widget per agenti."
+  "r16DashboardBoundary": "La creazione di widget sarà disponibile prossimamente. Non è ancora disponibile uno strumento widget per agenti.",
+  "r16MarketAllCategories": "Tutte le categorie",
+  "r16MarketLoading": "Caricamento del catalogo",
+  "r16MarketRetry": "Riprova caricamento",
+  "r16MarketNoMatches": "Nessun elemento corrispondente",
+  "r16MarketResetHelp": "Modifica la ricerca o cancella i filtri del catalogo.",
+  "r16MarketSeeCategory": "Mostra tutto in {name}",
+  "r16MarketSeeAll": "Mostra tutto",
+  "r16MarketCustomConnection": "Connessione personalizzata",
+  "r16MarketClear": "Cancella filtri del catalogo",
+  "r16MarketSearch": "Cerca nel catalogo",
+  "r16MarketCategories": "Categorie di competenze"
 }

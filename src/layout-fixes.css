@@ -1319,3 +1319,38 @@ body .workflow-stage .node-result summary {
 .rail-button.selected:hover .rail-tooltip {
   display: none;
 }
+
+.market-category-toolbar,
+.market-skill-categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-8px);
+  margin-block: var(--size-12px);
+}
+.marketplace-connections .connector-group > header {
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+}
+.marketplace-connections .connector-group h3 {
+  min-width: var(--size-zero);
+  overflow-wrap: anywhere;
+}
+.marketplace-connections > form {
+  scroll-margin-top: var(--size-20px);
+}
+
+/* Keep the catalog as the main column's scroll area, not a full-height minimum
+   that pushes its sibling header out when a lower form receives focus. */
+.marketplace-page {
+  min-height: var(--size-zero);
+}
+.marketplace-page .section-heading,
+.marketplace-page .section-heading .segment {
+  flex-wrap: wrap;
+  max-width: var(--size-100pct);
+}
+.marketplace-page .section-heading .segment > button,
+.market-skill-categories > button {
+  flex: var(--size-zero) var(--size-zero) var(--design-21);
+}

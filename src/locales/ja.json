@@ -2205,5 +2205,16 @@
   "r16Dashboard": "ダッシュボード",
   "r16DashboardEmpty": "ダッシュボードはまだ空です",
   "r16DashboardBody": "エージェントにグラフ、数値、メモをダッシュボードへ追加するよう依頼してください。",
-  "r16DashboardBoundary": "ウィジェット作成は近日対応予定です。エージェント用のウィジェットツールはまだ利用できません。"
+  "r16DashboardBoundary": "ウィジェット作成は近日対応予定です。エージェント用のウィジェットツールはまだ利用できません。",
+  "r16MarketAllCategories": "すべてのカテゴリ",
+  "r16MarketLoading": "マーケットを読み込み中",
+  "r16MarketRetry": "再読み込み",
+  "r16MarketNoMatches": "一致する項目がありません",
+  "r16MarketResetHelp": "検索条件を変更するか、マーケットのフィルターを解除してください。",
+  "r16MarketSeeCategory": "{name}をすべて表示",
+  "r16MarketSeeAll": "すべて表示",
+  "r16MarketCustomConnection": "カスタム接続",
+  "r16MarketClear": "マーケットのフィルターを解除",
+  "r16MarketSearch": "マーケットを検索",
+  "r16MarketCategories": "スキルのカテゴリ"
 }

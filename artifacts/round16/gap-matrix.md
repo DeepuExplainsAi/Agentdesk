@@ -306,3 +306,44 @@ shortcut regression. Thirteen registered states, 39 layouts with zero findings;
 complete control totals and three host-applied delegated review passes are in
 `artifacts/round16/library/`. Hosted verification is separate; I–N and packs remain
 unfinished. Prior screenshots and failed/interrupted receipts are preserved.
+
+## I refinement before implementation
+
+Reuse the existing bundled agent/skill templates, connector catalog, installation
+commands and owner-granted connection runner. Add category counts and real
+category/See-all filtering, explicit search-empty recovery and stable tab/search
+preferences. Categories describe actual bundled entries rather than suggesting
+unavailable integrations work. Preserve disabled external connectors and all
+owner-only credential boundaries.
+
+The current Add custom action searches the document by an English label, which
+is fragile under localization. Replace that with a component-owned focus target.
+Guard repeat submissions and concurrent installs, retain failed drafts with
+visible retry, and verify installed agents/skills and custom connections after
+reload in the real UI. No new third-party account integration is implied. No I
+acceptance is claimed by this refinement.
+
+## I local acceptance checkpoint
+
+Marketplace now extends existing templates/catalog commands with real category
+counts and See-all scope, agent/skill category filtering, shared search, reset/
+empty recovery and identity-scoped local reload preferences. Component-owned
+refs make Add custom/Configure work in translated UI; returning to Apps does not
+replay an old focus request. Constrained inner scrolling preserves the header,
+and count buttons wrap at narrow widths.
+
+Custom connection failure retains drafts and selected grants. The real local
+version invocation, disable/enable and reload journey uses the existing runner,
+not a mocked Connect success. Agent installs coalesce concurrent requests into
+one agent/installation; failed creation remains retryable. Skill retry persists
+its chosen agent, and pending submission guards prevent dialog replacement.
+External account cards stay disabled; no signed remote catalog/account bridge is
+implied. Existing versioned local-catalog install/uninstall remains verified.
+
+Local gates: 329 units / 62 files, 37 offline contracts, format/hygiene/web/
+desktop, five focused browser tests without retries. Four Marketplace tests
+include German focus and three-width recovery; the fifth preserves both existing
+versioned bundles at three widths. Fourteen registered states, 42 layouts with
+zero findings; complete control totals and review are in
+`artifacts/round16/marketplace/`. Hosted verification is separate. J–N and later
+packs remain unfinished. Earlier screenshots and failed receipts are preserved.
