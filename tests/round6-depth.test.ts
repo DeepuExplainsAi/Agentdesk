@@ -516,14 +516,27 @@ it.skipIf(process.platform === 'win32')(
     const pidFile = join(dir, 'descendant.pid');
     const started = Date.now();
     try {
-      await runJsonLines(
-        { ...def, args: [resolve('tests/fixtures/runner-leaked-pipe.mjs'), pidFile] },
-        {},
-        () => {},
-        new AbortController().signal,
-        {},
-        500,
-      );
+      let watchdog: ReturnType<typeof setTimeout> | undefined;
+      try {
+        await Promise.race([
+          runJsonLines(
+            { ...def, args: [resolve('tests/fixtures/runner-leaked-pipe.mjs'), pidFile] },
+            {},
+            () => {},
+            new AbortController().signal,
+            {},
+            500,
+          ),
+          new Promise<never>((_, reject) => {
+            watchdog = setTimeout(
+              () => reject(new Error('Runner pipe cleanup did not settle')),
+              3500,
+            );
+          }),
+        ]);
+      } finally {
+        if (watchdog) clearTimeout(watchdog);
+      }
       expect(Date.now() - started).toBeLessThan(4000);
     } finally {
       try {

@@ -75,6 +75,7 @@ export async function runJsonLines(
   controls?: { ready: (steer: (text: string) => Promise<boolean>) => void },
 ) {
   assertSpawnAllowed();
+  if (signal.aborted) throw new PublicError('Runner stopped');
   if (!isAbsolute(def.command) || def.command.includes('\0'))
     throw new PublicError('Runner executable must be an absolute path');
   await new Promise<void>((resolve, reject) => {
@@ -664,6 +665,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       const history = (
         await compactTurn(core, d, historyRows, context.historyBudget, policy.mode !== 'model')
       ).map((m) => ({ role: m.role, content: modelContent(m) }));
+      if (signal.aborted) throw new PublicError('Runner stopped');
       const reportedTools = new Map<string, ReturnType<typeof beginWorkStep>>();
       const finishTrace = (
         finish: ReturnType<typeof beginWorkStep> | undefined,

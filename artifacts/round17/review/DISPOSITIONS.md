@@ -131,3 +131,16 @@ its partial browser inventory is not a pass. A fresh sweep is required for this
 follow-up patch. The focused review regressions pass 25 tests across three files;
 red and green receipts are retained. The test reproducing the pipe issue is
 skipped on Windows and the platform-specific behavior still requires hosted CI.
+
+## Automated review on 891e148 (owner-round loop 3 of 3)
+
+| comment                                         | file                       | disposition                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------- | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4841692286                                      | tests/round6-depth.test.ts | A separate, shorter watchdog makes the await settle before teardown removes the PID file, so `finally` can terminate the fixture descendant even on regression; existing elapsed assertion and overall timeout remain.                                                            |
+| Review architecture note: cancelled preparation | server/runner.ts           | Check the abort signal both after asynchronous compaction and at the subprocess entry point. A pre-aborted direct-call regression was red because `spawn` was invoked; it now passes without launching a child. A dedicated during-compaction integration test remains desirable. |
+
+Three automated review loops have completed; the last findings were addressed in
+the subsequent patch but an independent review of that patch is not established.
+No additional review request was made, and no no-new-findings claim is made.
+The prior browser sweep was stopped after the review returned and is partial,
+not a pass. Focused tests pass 26/26 after the fix; a new full run is required.

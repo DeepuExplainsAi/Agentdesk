@@ -735,3 +735,11 @@ first two before correction; focused tests pass after the fixes. The interrupted
 browser sweep is not a pass. A new full-source sweep and a third automated review
 remain pending; required scope gaps and the absent private-value audit still block
 readiness.
+
+The third automated review identified test-fixture cleanup on a hang and a
+cancellation window before command spawning. The subsequent patch adds bounded
+fixture cleanup and guards cancellation both after compaction and before spawn;
+a direct pre-abort regression reproduced the spawn and passes after correction.
+Independent review of the subsequent patch remains pending, as do the full
+browser, layout and control results. The review-loop limit is reached; this is
+not a readiness claim.
