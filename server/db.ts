@@ -8,29 +8,38 @@ export class Store {
     mkdirSync(dir, { recursive: true, mode: 0o700 });
     chmodSync(dir, 0o700);
     this.db = new DatabaseSync(join(dir, 'agentdesk.db'));
-    this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
-    if ((this.db.prepare('PRAGMA integrity_check').get() as any).integrity_check !== 'ok')
-      throw new Error('Database integrity check failed');
-    this.db.exec(
-      'CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)',
-    );
-    this.migrate(
-      1,
-      `CREATE TABLE documents (collection TEXT NOT NULL,id TEXT NOT NULL,data TEXT NOT NULL,PRIMARY KEY(collection,id));
+    try {
+      this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
+      if ((this.db.prepare('PRAGMA integrity_check').get() as any).integrity_check !== 'ok')
+        throw new Error('Database integrity check failed');
+      this.db.exec(
+        'CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)',
+      );
+      this.migrate(
+        1,
+        `CREATE TABLE documents (collection TEXT NOT NULL,id TEXT NOT NULL,data TEXT NOT NULL,PRIMARY KEY(collection,id));
    CREATE TABLE messages(id TEXT PRIMARY KEY,conversation_id TEXT NOT NULL,created_at INTEGER NOT NULL,data TEXT NOT NULL);
    CREATE INDEX messages_conversation ON messages(conversation_id,created_at,id);
    CREATE TABLE deliveries(id TEXT PRIMARY KEY,agent_id TEXT NOT NULL,client_message_id TEXT NOT NULL UNIQUE,queue_order INTEGER NOT NULL,created_at INTEGER NOT NULL,status TEXT NOT NULL,data TEXT NOT NULL);
    CREATE INDEX deliveries_queue ON deliveries(agent_id,status,queue_order,created_at,id);`,
-    );
-    this.migrate(
-      2,
-      `
+      );
+      this.migrate(
+        2,
+        `
       CREATE TABLE auth_users(id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE,data TEXT NOT NULL);
       CREATE TABLE auth_sessions(id TEXT PRIMARY KEY,expires_at INTEGER NOT NULL,data TEXT NOT NULL);
       CREATE TABLE audit_log(id TEXT PRIMARY KEY,created_at INTEGER NOT NULL,actor TEXT NOT NULL,action TEXT NOT NULL,target TEXT NOT NULL,outcome TEXT NOT NULL);
       CREATE INDEX audit_log_time ON audit_log(created_at);
     `,
-    );
+      );
+    } catch (error) {
+      try {
+        this.db.close();
+      } catch {
+        /* Keep the original initialization failure. */
+      }
+      throw error;
+    }
   }
   migrate(version: number, sql: string) {
     if (!Number.isSafeInteger(version) || version < 1)

@@ -10,3 +10,9 @@ The migration ordering regression is separately covered by
 intact, and a corrupt fixture is not replaced with an empty database. These
 focused results are not evidence of automatic backup or full migration recovery.
 Full gates, exact-head hosted checks and independent review are pending.
+
+A hosted Windows unit job on `f49a031` failed when the corrupt-database fixture
+tried to remove a still-open file (`EBUSY`). SQLite initialization previously
+left its connection open when a startup pragma failed. A direct close-on-failure
+regression was red before the change and green afterward; the original exception
+is preserved. Hosted Windows re-verification is required on the follow-up head.
