@@ -454,6 +454,7 @@ export default function SidePanel(props: {
 type BrowserMessageState = {
   draft?: { text: string; id: string };
   pendingId?: string;
+  failed?: { text: string; id: string };
   error?: string;
   sent?: boolean;
 };
@@ -493,6 +494,47 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
       (props.conversationId || props.agent.id),
   );
   const message = () => browserMessages()[messageIdentity()] || {};
+  const sendBrowserDraft = async (key: string, draft: { text: string; id: string }) => {
+    if (browserMessages()[key]?.pendingId || !draft.text.trim()) return;
+    updateBrowserMessage(key, (state) => ({
+      ...state,
+      pendingId: draft.id,
+      error: '',
+      sent: false,
+    }));
+    try {
+      await command('message.send', {
+        agentId: props.agent.id,
+        recipientId: props.agent.id,
+        conversationId: props.conversationId || props.agent.id,
+        clientMessageId: draft.id,
+        text: draft.text.trim(),
+      });
+      updateBrowserMessage(key, (state) => {
+        if (state.pendingId !== draft.id) return state;
+        const matches = state.draft?.id === draft.id;
+        return {
+          ...state,
+          draft: matches ? undefined : state.draft,
+          failed: state.failed?.id === draft.id ? undefined : state.failed,
+          pendingId: undefined,
+          sent: matches,
+          error: '',
+        };
+      });
+    } catch (cause) {
+      updateBrowserMessage(key, (state) =>
+        state.pendingId !== draft.id
+          ? state
+          : {
+              ...state,
+              failed: state.draft?.id === draft.id ? undefined : draft,
+              pendingId: undefined,
+              error: cause instanceof Error ? cause.message : String(cause),
+            },
+      );
+    }
+  };
   let currentGeneration = 0;
   const tabs = () => snapshot()?.browserTabs.filter((t) => t.agentId === props.agent.id) || [];
   const tab = () =>
@@ -659,44 +701,8 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
           event.preventDefault();
           const key = messageIdentity();
           const current = browserMessages()[key];
-          const draft = current?.draft;
-          if (current?.pendingId || !draft?.text.trim()) return;
-          updateBrowserMessage(key, (state) => ({
-            ...state,
-            pendingId: draft.id,
-            error: '',
-            sent: false,
-          }));
-          try {
-            await command('message.send', {
-              agentId: props.agent.id,
-              recipientId: props.agent.id,
-              conversationId: props.conversationId || props.agent.id,
-              clientMessageId: draft.id,
-              text: draft.text.trim(),
-            });
-            updateBrowserMessage(key, (state) => {
-              if (state.pendingId !== draft.id) return state;
-              const matches = state.draft?.id === draft.id;
-              return {
-                ...state,
-                draft: matches ? undefined : state.draft,
-                pendingId: undefined,
-                sent: matches,
-                error: '',
-              };
-            });
-          } catch (cause) {
-            updateBrowserMessage(key, (state) =>
-              state.pendingId !== draft.id
-                ? state
-                : {
-                    ...state,
-                    pendingId: undefined,
-                    error: cause instanceof Error ? cause.message : String(cause),
-                  },
-            );
-          }
+          if (current?.failed || !current?.draft) return;
+          await sendBrowserDraft(key, current.draft);
         }}
       >
         <label>
@@ -711,16 +717,45 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
                 ...state,
                 draft: text ? { text, id: crypto.randomUUID() } : undefined,
                 sent: false,
-                error: '',
+                error: state.failed ? state.error : '',
               }));
             }}
           />
         </label>
-        <button disabled={!!message().pendingId || !message().draft?.text.trim()}>
+        <button
+          disabled={!!message().pendingId || !!message().failed || !message().draft?.text.trim()}
+        >
           {tr('r16BrowserMessageSend')}
         </button>
         <Show when={message().error}>
           <p role="alert">{message().error}</p>
+        </Show>
+        <Show when={message().failed}>
+          {(failed) => (
+            <div>
+              <p>{failed().text}</p>
+              <button
+                type="button"
+                disabled={!!message().pendingId}
+                onClick={() => void sendBrowserDraft(messageIdentity(), failed())}
+              >
+                {tr('r16RetryPreviousMessage')}
+              </button>
+              <button
+                type="button"
+                disabled={!!message().pendingId}
+                onClick={() =>
+                  updateBrowserMessage(messageIdentity(), (state) => ({
+                    ...state,
+                    failed: undefined,
+                    error: '',
+                  }))
+                }
+              >
+                {tr('r16DiscardPreviousMessage')}
+              </button>
+            </div>
+          )}
         </Show>
         <Show when={message().sent}>
           <p role="status">{tr('r16BrowserMessageSent')}</p>

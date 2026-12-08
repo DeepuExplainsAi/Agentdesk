@@ -503,3 +503,85 @@ test('reopened browser pane observes send completion without losing newer edits'
     host.close();
   }
 });
+
+test('a failed pending send can be retried without replacing a newer browser-pane draft', async ({
+  browser,
+}) => {
+  const host = await auditServer('inline-message-failed-pending');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  let release: (() => void) | undefined;
+  try {
+    const session = await fixtureLogin(context.request, host.base);
+    const api = async (command: string, input: unknown = {}) => {
+      const response = await context.request.post(host.base + '/api/command', {
+        headers: { 'X-CSRF-Token': session.csrf },
+        data: { command, input },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return (await response.json()).result;
+    };
+    const agent = await api('agent.create', { name: 'Retry owner' });
+    await api('browser.open', { agentId: agent.id });
+    const page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await page.goto(host.base);
+    await page.getByRole('button', { name: 'Open Retry owner', exact: true }).click();
+    await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    let entered!: () => void;
+    const received = new Promise<void>((resolve) => {
+      entered = resolve;
+    });
+    const blocked = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    let loseAcknowledgment = true;
+    const ids: string[] = [];
+    await page.route('**/api/command', async (route) => {
+      const body = route.request().postDataJSON();
+      if (body.command === 'message.send') {
+        ids.push(body.input.clientMessageId);
+        if (loseAcknowledgment) {
+          loseAcknowledgment = false;
+          const accepted = await route.fetch();
+          expect(accepted.ok()).toBe(true);
+          entered();
+          await blocked;
+          await route.fulfill({
+            status: 503,
+            contentType: 'application/json',
+            body: JSON.stringify({ error: 'Fixture acknowledgment lost' }),
+          });
+          return;
+        }
+      }
+      await route.continue();
+    });
+    const panel = page.locator('.side-panel');
+    const input = panel.getByRole('textbox', { name: 'Message agent while browsing', exact: true });
+    await input.fill('Earlier accepted message');
+    await panel.getByRole('button', { name: 'Send message to agent', exact: true }).click();
+    await received;
+    await panel.getByRole('button', { name: 'Back to chat', exact: true }).click();
+    await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    await input.fill('New unsent draft');
+    release!();
+    await expect(panel.getByRole('alert')).toContainText('Fixture acknowledgment lost');
+    await expect(panel.getByText('Earlier accepted message', { exact: true })).toBeVisible();
+    await panel.getByRole('button', { name: 'Retry previous message', exact: true }).click();
+    await expect(input).toHaveValue('New unsent draft');
+    await expect(
+      panel.getByRole('button', { name: 'Send message to agent', exact: true }),
+    ).toBeEnabled();
+    expect(ids[1]).toBe(ids[0]);
+    await panel.getByRole('button', { name: 'Send message to agent', exact: true }).click();
+    await expect(input).toHaveValue('');
+    expect(ids[2]).not.toBe(ids[0]);
+    const deliveries = (await api('workspace.snapshot')).deliveries;
+    for (const text of ['Earlier accepted message', 'New unsent draft'])
+      expect(deliveries.filter((d: { text: string }) => d.text === text)).toHaveLength(1);
+  } finally {
+    release?.();
+    await context.close();
+    host.close();
+  }
+});

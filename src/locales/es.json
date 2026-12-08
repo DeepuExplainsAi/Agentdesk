@@ -2248,6 +2248,8 @@
   "r16BrowserMessageAgent": "Enviar mensaje al agente mientras navegas",
   "r16BrowserMessageSend": "Enviar mensaje al agente",
   "r16BrowserMessageSent": "Mensaje aceptado. El navegador sigue abierto.",
+  "r16RetryPreviousMessage": "Reintentar mensaje anterior",
+  "r16DiscardPreviousMessage": "Descartar mensaje anterior",
   "r16LessonThumbnailBoundary": "Próximamente: miniatura de actividad de esta habilidad",
   "r16RecordingIndicator": "GRAB",
   "r16VaultSavedRefresh": "Elemento guardado. Actualiza la lista para continuar; no se volverá a crear.",

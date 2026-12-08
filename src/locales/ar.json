@@ -2248,6 +2248,8 @@
   "r16BrowserMessageAgent": "Message agent while browsing",
   "r16BrowserMessageSend": "Send message to agent",
   "r16BrowserMessageSent": "Message accepted. Browser stays open.",
+  "r16RetryPreviousMessage": "إعادة إرسال الرسالة السابقة",
+  "r16DiscardPreviousMessage": "تجاهل الرسالة السابقة",
   "r16LessonThumbnailBoundary": "Coming soon — activity thumbnail for this skill",
   "r16RecordingIndicator": "REC",
   "r16VaultSavedRefresh": "Item saved. Refresh the list to continue; the item will not be created again.",

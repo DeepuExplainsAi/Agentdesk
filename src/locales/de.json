@@ -2248,6 +2248,8 @@
   "r16BrowserMessageAgent": "Agenten beim Browsen eine Nachricht senden",
   "r16BrowserMessageSend": "Nachricht an Agenten senden",
   "r16BrowserMessageSent": "Nachricht angenommen. Der Browser bleibt offen.",
+  "r16RetryPreviousMessage": "Vorherige Nachricht erneut senden",
+  "r16DiscardPreviousMessage": "Vorherige Nachricht verwerfen",
   "r16LessonThumbnailBoundary": "Demnächst — Aktivitätsvorschau für diese Fähigkeit",
   "r16RecordingIndicator": "AUFN",
   "r16VaultSavedRefresh": "Element gespeichert. Liste zum Fortfahren aktualisieren; es wird nicht erneut erstellt.",

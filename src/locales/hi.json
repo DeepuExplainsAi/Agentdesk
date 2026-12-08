@@ -2248,6 +2248,8 @@
   "r16BrowserMessageAgent": "ब्राउज़ करते समय एजेंट को संदेश",
   "r16BrowserMessageSend": "एजेंट को संदेश भेजें",
   "r16BrowserMessageSent": "संदेश स्वीकार हुआ। ब्राउज़र खुला रहता है।",
+  "r16RetryPreviousMessage": "पिछला संदेश फिर भेजें",
+  "r16DiscardPreviousMessage": "पिछला संदेश हटाएँ",
   "r16LessonThumbnailBoundary": "जल्द उपलब्ध — इस कौशल की गतिविधि का थंबनेल",
   "r16RecordingIndicator": "रिकॉर्ड",
   "r16VaultSavedRefresh": "आइटम सहेजा गया। सूची रीफ़्रेश करके जारी रखें; आइटम दोबारा नहीं बनाया जाएगा।",
