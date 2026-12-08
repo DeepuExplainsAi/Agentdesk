@@ -644,7 +644,8 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       if (signal.aborted) throw new PublicError('Runner stopped while queued');
       const def = definition(a.provider);
       // Snapshot the encrypted environment together with its definition before yielding.
-      const runnerEnvironment = JSON.parse(secrets.get('runner-' + def.id) || '{}');
+      const runnerEnvironmentJson = secrets.get('runner-' + def.id) || '{}';
+      const runnerEnvironment = JSON.parse(runnerEnvironmentJson);
       if (!def.enabled) throw new PublicError('Runner disabled');
       const key = `${a.id}-${d.conversationId}`,
         session = core.store.get<any>('runnerSessions', key);
@@ -720,6 +721,15 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       };
       let completed = false;
       try {
+        // No asynchronous handoff occurs between this paired check and spawn.
+        // A saved replacement must never inherit the old launch's history/session.
+        if (
+          JSON.stringify(definition(a.provider)) !== JSON.stringify(def) ||
+          (secrets.get('runner-' + def.id) || '{}') !== runnerEnvironmentJson
+        )
+          throw new PublicError(
+            'Runner configuration changed while preparing the turn. Please retry.',
+          );
         await runJsonLines(
           def,
           {
