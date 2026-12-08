@@ -450,9 +450,20 @@ export default function SidePanel(props: {
     </aside>
   );
 }
-// Retain only nonempty inline drafts for this renderer session. Actor/conversation
-// scoping keeps another pane from adopting an unresolved send's identity.
-const browserMessageDrafts = new Map<string, { text: string; id: string }>();
+// Shared by every mounted pane in this renderer, scoped to actor and conversation.
+type BrowserMessageState = {
+  draft?: { text: string; id: string };
+  pendingId?: string;
+  error?: string;
+  sent?: boolean;
+};
+const [browserMessages, setBrowserMessages] = createSignal<Record<string, BrowserMessageState>>({});
+function updateBrowserMessage(
+  key: string,
+  update: (current: BrowserMessageState) => BrowserMessageState,
+) {
+  setBrowserMessages((all) => ({ ...all, [key]: update(all[key] || {}) }));
+}
 function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [loginRequests, setLoginRequests] = createSignal<any[]>([]);
   const [privateInput, setPrivateInput] = createSignal('');
@@ -473,12 +484,6 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal('');
   const [text, setText] = createSignal('');
-  const [agentMessage, setAgentMessage] = createSignal('');
-  const [sendingMessage, setSendingMessage] = createSignal(false);
-  const [messageError, setMessageError] = createSignal('');
-  const [messageSent, setMessageSent] = createSignal(false);
-  let messageId: string = crypto.randomUUID();
-  let messageGeneration = 0;
   const messageIdentity = createMemo(
     () =>
       (identity()?.id || '') +
@@ -487,20 +492,7 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
       ':' +
       (props.conversationId || props.agent.id),
   );
-  createEffect(
-    on(messageIdentity, () => {
-      messageGeneration++;
-      const retained = browserMessageDrafts.get(messageIdentity());
-      messageId = retained?.id || crypto.randomUUID();
-      setAgentMessage(retained?.text || '');
-      setMessageError('');
-      setMessageSent(false);
-      setSendingMessage(false);
-    }),
-  );
-  onCleanup(() => {
-    messageGeneration++;
-  });
+  const message = () => browserMessages()[messageIdentity()] || {};
   let currentGeneration = 0;
   const tabs = () => snapshot()?.browserTabs.filter((t) => t.agentId === props.agent.id) || [];
   const tab = () =>
@@ -665,62 +657,72 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
         class="browser-agent-message"
         onSubmit={async (event) => {
           event.preventDefault();
-          if (sendingMessage() || !agentMessage().trim()) return;
-          setSendingMessage(true);
-          setMessageError('');
-          setMessageSent(false);
-          const generation = messageGeneration;
-          const draftIdentity = messageIdentity();
-          const sentId = messageId;
+          const key = messageIdentity();
+          const current = browserMessages()[key];
+          const draft = current?.draft;
+          if (current?.pendingId || !draft?.text.trim()) return;
+          updateBrowserMessage(key, (state) => ({
+            ...state,
+            pendingId: draft.id,
+            error: '',
+            sent: false,
+          }));
           try {
             await command('message.send', {
               agentId: props.agent.id,
               recipientId: props.agent.id,
               conversationId: props.conversationId || props.agent.id,
-              clientMessageId: sentId,
-              text: agentMessage().trim(),
+              clientMessageId: draft.id,
+              text: draft.text.trim(),
             });
-            if (browserMessageDrafts.get(draftIdentity)?.id === sentId)
-              browserMessageDrafts.delete(draftIdentity);
-            if (generation !== messageGeneration) return;
-            setAgentMessage('');
-            messageId = crypto.randomUUID();
-            setMessageSent(true);
+            updateBrowserMessage(key, (state) => {
+              if (state.pendingId !== draft.id) return state;
+              const matches = state.draft?.id === draft.id;
+              return {
+                ...state,
+                draft: matches ? undefined : state.draft,
+                pendingId: undefined,
+                sent: matches,
+                error: '',
+              };
+            });
           } catch (cause) {
-            if (generation === messageGeneration)
-              setMessageError(cause instanceof Error ? cause.message : String(cause));
-          } finally {
-            if (generation === messageGeneration) setSendingMessage(false);
+            updateBrowserMessage(key, (state) =>
+              state.pendingId !== draft.id
+                ? state
+                : {
+                    ...state,
+                    pendingId: undefined,
+                    error: cause instanceof Error ? cause.message : String(cause),
+                  },
+            );
           }
         }}
       >
         <label>
           {tr('r16BrowserMessageAgent')}
           <input
-            value={agentMessage()}
-            disabled={sendingMessage()}
+            value={message().draft?.text || ''}
             required
             maxlength={100000}
             onInput={(event) => {
-              setAgentMessage(event.currentTarget.value);
-              setMessageSent(false);
-              messageId = crypto.randomUUID();
-              if (agentMessage())
-                browserMessageDrafts.set(messageIdentity(), {
-                  text: agentMessage(),
-                  id: messageId,
-                });
-              else browserMessageDrafts.delete(messageIdentity());
+              const text = event.currentTarget.value;
+              updateBrowserMessage(messageIdentity(), (state) => ({
+                ...state,
+                draft: text ? { text, id: crypto.randomUUID() } : undefined,
+                sent: false,
+                error: '',
+              }));
             }}
           />
         </label>
-        <button disabled={sendingMessage() || !agentMessage().trim()}>
+        <button disabled={!!message().pendingId || !message().draft?.text.trim()}>
           {tr('r16BrowserMessageSend')}
         </button>
-        <Show when={messageError()}>
-          <p role="alert">{messageError()}</p>
+        <Show when={message().error}>
+          <p role="alert">{message().error}</p>
         </Show>
-        <Show when={messageSent()}>
+        <Show when={message().sent}>
           <p role="status">{tr('r16BrowserMessageSent')}</p>
         </Show>
       </form>

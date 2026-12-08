@@ -411,3 +411,95 @@ test('an unacknowledged inline message retains its identity across closing the b
     await context.close();
   }
 });
+
+test('reopened browser pane observes send completion without losing newer edits', async ({
+  browser,
+}) => {
+  const host = await auditServer('inline-message-pending');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  let release: (() => void) | undefined;
+  try {
+    const session = await fixtureLogin(context.request, host.base);
+    const api = async (command: string, input: unknown = {}) => {
+      const response = await context.request.post(host.base + '/api/command', {
+        headers: { 'X-CSRF-Token': session.csrf },
+        data: { command, input },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return (await response.json()).result;
+    };
+    const agent = await api('agent.create', { name: 'Pending owner' });
+    await api('browser.open', { agentId: agent.id });
+    const page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await page.goto(host.base);
+    await page.getByRole('button', { name: 'Open Pending owner', exact: true }).click();
+    await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    let hold = true;
+    let entered!: () => void;
+    let received = new Promise<void>((resolve) => {
+      entered = resolve;
+    });
+    let blocked = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    const ids: string[] = [];
+    await page.route('**/api/command', async (route) => {
+      const body = route.request().postDataJSON();
+      if (body.command === 'message.send') {
+        ids.push(body.input.clientMessageId);
+        if (hold) {
+          entered();
+          await blocked;
+        }
+      }
+      await route.continue();
+    });
+    const panel = page.locator('.side-panel');
+    const input = panel.getByRole('textbox', { name: 'Message agent while browsing', exact: true });
+    const send = panel.getByRole('button', { name: 'Send message to agent', exact: true });
+    const reopen = async () => {
+      await panel.getByRole('button', { name: 'Back to chat', exact: true }).click();
+      await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    };
+    await input.fill('First pending message');
+    await send.click();
+    await received;
+    await reopen();
+    await expect(input).toHaveValue('First pending message');
+    await expect(send).toBeDisabled();
+    release!();
+    await expect(input).toHaveValue('');
+    await expect(panel.getByRole('status')).toContainText('Message accepted. Browser stays open.');
+
+    received = new Promise<void>((resolve) => {
+      entered = resolve;
+    });
+    blocked = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await input.fill('Second pending message');
+    await send.click();
+    await received;
+    await reopen();
+    await input.fill('Newer edit while pending');
+    release!();
+    await expect(send).toBeEnabled();
+    await expect(input).toHaveValue('Newer edit while pending');
+    hold = false;
+    await send.click();
+    await expect(input).toHaveValue('');
+    expect(new Set(ids).size).toBe(3);
+    const deliveries = (await api('workspace.snapshot')).deliveries;
+    for (const text of [
+      'First pending message',
+      'Second pending message',
+      'Newer edit while pending',
+    ])
+      expect(deliveries.filter((d: { text: string }) => d.text === text)).toHaveLength(1);
+  } finally {
+    release?.();
+    await context.close();
+    host.close();
+  }
+});
