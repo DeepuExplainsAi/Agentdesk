@@ -335,9 +335,12 @@ export async function openAIStream(
   signal: AbortSignal,
   apiKey?: string,
   historyAttempts = 2,
+  snapshot?: { provider: Provider; credential: string | undefined },
 ) {
-  const provider = core.require<Provider>('providers', a.provider);
-  const credential = apiKey ?? secrets.get('provider-' + provider.id);
+  const provider = snapshot?.provider ?? core.require<Provider>('providers', a.provider);
+  const credential = snapshot
+    ? snapshot.credential
+    : (apiKey ?? secrets.get('provider-' + provider.id));
   if (provider.id === 'openrouter-env' && !apiKey)
     throw new PublicError(
       'OpenRouter key is missing. Add OPENROUTER_API_KEY to your private local .env file and restart. Choose Offline demo explicitly to work without a key.',
@@ -549,7 +552,10 @@ export async function openAIStream(
       if (error instanceof HistoryChangedBeforeDispatch) {
         const remaining = historyAttempts - historyAttemptsUsed;
         if (remaining > 0)
-          return openAIStream(core, secrets, a, d, delta, signal, apiKey, remaining);
+          return openAIStream(core, secrets, a, d, delta, signal, apiKey, remaining, {
+            provider,
+            credential,
+          });
         throw new PublicError(
           'Conversation history changed while preparing the turn. Please retry.',
         );

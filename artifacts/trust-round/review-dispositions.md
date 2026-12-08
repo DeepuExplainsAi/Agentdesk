@@ -40,3 +40,7 @@ is preserved. Hosted Windows re-verification is required on the follow-up head.
 | Public model-list transport        | The specific raw-body claim is rebutted: production imports the fetch API, which returns a response with a web-stream reader; both paths now use a typed bounded model-list response. | `tests/provider-public-response.test.ts` exercises production routing with a mocked public response; no live HTTPS vendor claim.                                         |
 | Deleted history during preparation | Fixed by fingerprinting persisted conversation rows, retrying one changed snapshot and checking again at dispatch after DNS.                                                          | `tests/history-revision.test.ts`, `tests/provider-history-send.test.ts`, `tests/provider-history-public.test.ts`.                                                        |
 | Detached descendant during handoff | Open and valid; no whole-process-tree containment is implemented.                                                                                                                     | `tests/round6-depth.test.ts` documents the bounded pipe-drain limitation, not a termination guarantee; native cross-platform containment and verification remain needed. |
+
+Automated follow-up review 6245541186: fixed endpoint/credential pairing on a
+history retry by retaining the original pair; `tests/provider-history-public.test.ts`
+reproduces the endpoint change and checks that the original pair is retained.

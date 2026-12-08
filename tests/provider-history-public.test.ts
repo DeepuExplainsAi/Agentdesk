@@ -9,7 +9,12 @@ import { Runtime } from '../server/runtime';
 import { registerProviders, openAIStream } from '../server/providers';
 import type { Delivery, Message } from '../shared/types';
 
-const gate = vi.hoisted(() => ({ onLookup: () => {}, sent: [] as string[] }));
+const gate = vi.hoisted(() => ({
+  onLookup: () => {},
+  sent: [] as string[],
+  urls: [] as string[],
+  authorizations: [] as (string | undefined)[],
+}));
 vi.mock('node:dns/promises', () => ({
   lookup: async () => {
     gate.onLookup();
@@ -20,7 +25,9 @@ vi.mock('undici', async (original) => {
   const actual = await original<typeof import('undici')>();
   return {
     ...actual,
-    fetch: async (_url: string, init: { body: string }) => {
+    fetch: async (url: string, init: { body: string; headers?: Record<string, string> }) => {
+      gate.urls.push(String(url));
+      gate.authorizations.push(init.headers?.Authorization);
       gate.sent.push(init.body);
       return new actual.Response(
         'data: {"choices":[{"delta":{"content":"ok"}}]}\n\ndata: [DONE]\n\n',
@@ -105,3 +112,67 @@ it.each([1, 2])(
     }
   },
 );
+
+it('keeps the selected endpoint and credential paired during a history retry', async () => {
+  vi.stubEnv('AGENTDESK_ALLOW_LOCAL_PROVIDERS', '0');
+  gate.sent = [];
+  gate.urls = [];
+  gate.authorizations = [];
+  const dir = mkdtempSync(join(tmpdir(), 'agentdesk-endpoint-history-'));
+  const core = new Core(new Store(dir)),
+    runtime = new Runtime(core),
+    secrets = new Secrets(core.store);
+  try {
+    registerProviders(core, secrets, runtime, {});
+    const p = await core.execute('provider.save', {
+      name: 'Fixture',
+      baseUrl: 'https://old.example/v1',
+      models: ['fixture'],
+    });
+    const a = await core.execute('agent.create', {
+      name: 'Agent',
+      provider: p.id,
+      model: 'fixture',
+    });
+    const d = {
+      id: 'turn',
+      agentId: a.id,
+      conversationId: a.id,
+      clientMessageId: 'turn',
+      text: 'Latest',
+      status: 'running',
+      queueOrder: 0,
+      createdAt: 9,
+      lane: 'main',
+    } as Delivery;
+    core.delivery(d);
+    core.message({
+      id: 'message',
+      conversationId: a.id,
+      agentId: a.id,
+      role: 'assistant',
+      text: 'old',
+      status: 'complete',
+      createdAt: 1,
+      pinned: false,
+    } as Message);
+    let once = true;
+    gate.onLookup = () => {
+      if (!once) return;
+      once = false;
+      const row = core.getMessage('message');
+      core.message({ ...row, deletedAt: Date.now(), text: '' });
+      core.store.put('providers', { ...p, baseUrl: 'https://new.example/v1' });
+      secrets.set('provider-' + p.id, 'new-key');
+    };
+    await openAIStream(core, secrets, a, d, () => {}, new AbortController().signal, 'old-key');
+    expect(gate.urls).toEqual(['https://old.example/v1/chat/completions']);
+    expect(gate.authorizations).toEqual(['Bearer old-key']);
+  } finally {
+    gate.onLookup = () => {};
+    runtime.close();
+    core.store.close();
+    rmSync(dir, { recursive: true, force: true });
+    vi.unstubAllEnvs();
+  }
+});
