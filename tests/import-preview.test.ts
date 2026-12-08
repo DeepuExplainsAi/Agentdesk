@@ -325,3 +325,60 @@ it('imports old backups with orphaned routine results after an agent is deleted'
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+it('restores a surviving reassigned routine result whose old delivery was deleted', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'agentdesk-reassigned-result-'));
+  const source = new Core(new Store(join(root, 'source')));
+  const destination = new Core(new Store(join(root, 'destination')));
+  for (const core of [source, destination]) registerBackup(core);
+  try {
+    const old = await source.execute('agent.create', { name: 'Old owner' });
+    const next = await source.execute('agent.create', { name: 'New owner' });
+    source.store.put('routines', {
+      id: 'routine-one',
+      name: 'Routine',
+      agentId: next.id,
+      prompt: 'Check',
+      kind: 'daily',
+      time: '09:00',
+      cron: '0 9 * * 1-5',
+      timezone: 'UTC',
+      nextRun: Date.now() + 60000,
+      enabled: true,
+      createdAt: 1,
+    });
+    source.delivery({
+      id: 'delivery-one',
+      agentId: old.id,
+      conversationId: old.id,
+      clientMessageId: 'client-one',
+      text: 'fixture',
+      status: 'complete',
+      queueOrder: 0,
+      createdAt: 1,
+      lane: 'main',
+      routineId: 'routine-one',
+    });
+    source.store.put('routineResults', {
+      id: 'routine-one',
+      deliveryId: 'delivery-one',
+      status: 'complete',
+      notice: 'done',
+      createdAt: 1,
+    });
+    await source.execute('agent.delete', { id: old.id });
+    const backup = await source.execute('workspace.backup');
+    const preview = await destination.execute('workspace.preview', { backup });
+    expect(preview.counts.routineResults).toBe(1);
+    await destination.execute('workspace.restore', { backup });
+    expect(destination.store.get<any>('routineResults', 'routine-one')).toMatchObject({
+      status: 'complete',
+      notice: 'done',
+    });
+    expect(destination.store.get<any>('routineResults', 'routine-one').deliveryId).toBeUndefined();
+  } finally {
+    source.store.close();
+    destination.store.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});

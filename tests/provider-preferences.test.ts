@@ -194,3 +194,30 @@ it('keeps a legacy agent context budget through backup preview and restore', asy
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+it('keeps per-agent windows when toggling an unset provider policy', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'agentdesk-policy-toggle-'));
+  const core = new Core(new Store(dir));
+  const runtime = new Runtime(core);
+  try {
+    registerProviders(core, new Secrets(core.store), runtime, {});
+    const first = await core.execute('agent.create', { name: 'Legacy' });
+    const { contextWindow: _, ...legacy } = first;
+    core.store.put('agents', legacy);
+    const explicit = await core.execute('agent.create', { name: 'Explicit' });
+    core.store.put('agents', { ...explicit, contextWindow: 64000 });
+    expect(
+      (await core.execute('provider.preferences', { id: first.provider })).context.tokens,
+    ).toBeUndefined();
+    await core.execute('provider.context', { id: first.provider, mode: 'model' });
+    await core.execute('provider.context', { id: first.provider, mode: 'size' });
+    expect(contextPolicy(core, core.require('agents', first.id)).tokens).toBe(16000);
+    expect(contextPolicy(core, core.require('agents', explicit.id)).tokens).toBe(64000);
+    await core.execute('provider.context', { id: first.provider, mode: 'size', tokens: 120000 });
+    expect(contextPolicy(core, core.require('agents', first.id)).tokens).toBe(120000);
+  } finally {
+    runtime.close();
+    core.store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

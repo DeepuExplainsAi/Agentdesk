@@ -94,7 +94,8 @@ export default function ProviderPreferences(props: { id: string; allowKeys: bool
                   min="4096"
                   max="1000000"
                   step="1"
-                  value={data().context.tokens}
+                  value={data().context.tokens ?? ''}
+                  placeholder="Per-agent window"
                   disabled={busy() || refreshNeeded() || data().context.mode === 'model'}
                 />
               </label>

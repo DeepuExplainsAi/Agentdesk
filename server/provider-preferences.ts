@@ -6,15 +6,14 @@ import { customProviderFetch } from './network-policy';
 import { PublicError } from './public-error';
 
 export type KeyAccount = { id: string; providerId: string; name: string; models: string[] };
-export type ContextPolicy = { id: string; mode: 'size' | 'model'; tokens: number };
-export function contextPolicy(core: Core, agent: Agent): ContextPolicy {
-  return (
-    core.store.get<ContextPolicy>('providerContexts', agent.provider) || {
-      id: agent.provider,
-      mode: 'size',
-      tokens: agent.contextWindow || 16000,
-    }
-  );
+export type ContextPolicy = { id: string; mode: 'size' | 'model'; tokens?: number };
+export function contextPolicy(core: Core, agent: Agent): ContextPolicy & { tokens: number } {
+  const policy = core.store.get<ContextPolicy>('providerContexts', agent.provider);
+  return {
+    id: agent.provider,
+    mode: policy?.mode ?? 'size',
+    tokens: policy?.tokens ?? agent.contextWindow ?? 16000,
+  };
 }
 export function selectedAccount(core: Core, agent: Agent) {
   const selection = core.store.get<{ id: string; providerId: string; accountId: string }>(
@@ -178,7 +177,6 @@ export function registerProviderPreferences(core: Core, secrets: Secrets) {
       context: core.store.get<ContextPolicy>('providerContexts', id) || {
         id,
         mode: 'size',
-        tokens: 200000,
       },
     };
   });
@@ -205,7 +203,7 @@ export function registerProviderPreferences(core: Core, secrets: Secrets) {
     return core.store.put('providerContexts', {
       id,
       mode,
-      tokens: tokens ?? prior?.tokens ?? 200000,
+      tokens: tokens ?? prior?.tokens,
     });
   });
 }

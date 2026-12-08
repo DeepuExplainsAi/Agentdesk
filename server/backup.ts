@@ -352,9 +352,9 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
   clean.routineResults = clean.routineResults.filter((row: { id: string }) =>
     routineIds.has(row.id),
   );
+  // Deleting a former routine owner can remove its delivery while retaining the result.
   for (const result of clean.routineResults)
-    if (result.deliveryId && !byDelivery.has(result.deliveryId))
-      throw new PublicError('Backup routine result delivery reference invalid');
+    if (result.deliveryId && !byDelivery.has(result.deliveryId)) delete result.deliveryId;
   for (const row of byDelivery.values()) {
     for (const linked of [
       row.parentDeliveryId,
@@ -572,6 +572,17 @@ export function registerBackup(core: Core) {
       if (item.collection === 'routineResults' && !chosen.has('routines:' + item.id))
         throw new PublicError('Choose the routine referenced by its result');
     const bundle = JSON.parse(JSON.stringify(backup));
+    const originalDeliveryIds = new Set(
+      bundle.data.deliveries.map((row: { id: string }) => row.id),
+    );
+    for (const result of bundle.data.routineResults)
+      if (
+        chosen.has('routineResults:' + result.id) &&
+        result.deliveryId &&
+        originalDeliveryIds.has(result.deliveryId) &&
+        !chosen.has('deliveries:' + result.deliveryId)
+      )
+        throw new PublicError('Backup routine result delivery reference invalid');
     for (const collection of [...collections, 'messages', 'deliveries'])
       bundle.data[collection] = (bundle.data[collection] || []).filter((row: { id: string }) =>
         chosen.has(collection + ':' + row.id),

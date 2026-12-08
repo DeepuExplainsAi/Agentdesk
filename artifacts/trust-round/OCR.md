@@ -3,7 +3,7 @@
 OCR 1.14.9 delegation rules were resolved and applied by the host to the local
 follow-up diff, tests and metadata listed below. This is not independent review,
 and it is not an assessment of every changed file on the overall pull request.
-No remaining High/Critical finding was identified in this limited inspection;
+The table records earlier inspection only: files have changed since it was recorded;
 the required full-PR current-hash OCR gate remains incomplete. The named
 unavailable product capabilities in the gap matrix remain blockers.
 
