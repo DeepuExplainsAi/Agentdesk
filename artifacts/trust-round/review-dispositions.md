@@ -57,3 +57,12 @@ the simultaneous edit and deletion. Reselection is manual, not automatic.
 - CLI runner configuration race: fixed by checking the definition and encrypted environment together immediately before spawning and failing closed for manual retry. `tests/runner-config.test.ts` fails on `4830f40` and verifies executable-only, environment-only and combined changes plus a successful retry after `bfbba77`.
 
 These fixes do not establish process-tree containment, supervision or the other open gates.
+
+## Follow-up review 6250827306 (head 2999fc9)
+
+- Failed browser message lost on reload: **fixed** in `82d21f5`. The unacknowledged send is stored in the browser under its actor, agent and conversation key with its original client message id, restored into the input on load, and removed when accepted or cleared. `tests/e2e/browser-teaching.spec.ts` (reload restore/retry, discard after reload) fails on `2999fc9` and passes on `82d21f5`. **Limit:** the text is plain in browser storage on that device and is not cleared on logout; a later encrypted or server-side store is not implemented.
+- Same-group stop after direct child exit: **fixed in part** in `2921465`. The runner snapshots the leader's process group when the direct child is reaped and signals only when a member observed then still belongs to the group with the same start time. `tests/runner-same-group.test.ts` shows the same-group worker survived handoff under the pre-fix stop logic (observed before the fix, with only a test seam added) and is stopped now. When ownership cannot be proven, the turn fails with the named limitation `GROUP_LIMITATION`, and the leftover is written to the audit log as `runner.leftover`; the lease is not released silently. **Limits:** a detached worker that holds the pipe is not in the group and cannot be identified, so it is recorded as `ownership-unknown` and not stopped. Windows has no group proof. The audit write is best effort. `scripts/verify-runner-containment.ts` still fails on the detached grandchild.
+
+## Follow-up review 6250442156 (code-only rollback)
+
+- Open. An operational rollback caution remains: a code-only rollback can change which assigned credential is used. No code path in this round changes that.

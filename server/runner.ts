@@ -147,7 +147,8 @@ function readProcessTable(): ProcessRow[] | undefined {
 }
 /** Live members of a process group. Zombies have exited and no longer run. */
 function groupMembers(rows: ProcessRow[] | undefined, pgid: number | undefined): ProcessRow[] {
-  return rows && pgid ? rows.filter((r) => r.pgid === pgid && r.state !== 'Z') : [];
+  // ps may print flags after the state letter (e.g. 'Z+'), so only the first letter decides.
+  return rows && pgid ? rows.filter((r) => r.pgid === pgid && !r.state.startsWith('Z')) : [];
 }
 /** Blocks briefly (bounded) so a just-signalled group can finish dying before it is judged. */
 function waitUntil(check: () => boolean, ms: number) {
