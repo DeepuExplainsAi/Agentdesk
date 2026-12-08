@@ -9,7 +9,13 @@ import { limitFromHeaders } from '../shared/provider-limits';
 import { agentToolDefinitions, executeAgentTool } from './agent-tools';
 import { QuestionPendingError } from './public-error';
 import { publicMessage } from './public-error';
-import { compactTurn, reservePeerContext } from './compaction';
+import {
+  compactTurn,
+  reservePeerContext,
+  prepareTurnHistory,
+  historyRevision,
+  finalizeTurnHistory,
+} from './compaction';
 import { memoryContext, modelContent } from './model-context';
 import { PublicError } from './public-error';
 import { customProviderFetch } from './network-policy';
@@ -318,6 +324,8 @@ async function boundedText(response: Response, limit: number) {
     await reader.cancel();
   }
 }
+class HistoryChangedBeforeDispatch extends Error {}
+
 export async function openAIStream(
   core: Core,
   secrets: Secrets,
@@ -326,6 +334,7 @@ export async function openAIStream(
   delta: (text: string) => void,
   signal: AbortSignal,
   apiKey?: string,
+  historyAttempts = 2,
 ) {
   const provider = core.require<Provider>('providers', a.provider);
   const credential = apiKey ?? secrets.get('provider-' + provider.id);
@@ -334,16 +343,17 @@ export async function openAIStream(
       'OpenRouter key is missing. Add OPENROUTER_API_KEY to your private local .env file and restart. Choose Offline demo explicitly to work without a key.',
     );
   if (!provider.enabled) throw new PublicError('Provider is disabled');
-  const rawHistory = core
-    .snapshot()
-    .messages.filter(
-      (m) =>
-        m.conversationId === d.conversationId &&
-        m.status === 'complete' &&
-        (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user') &&
-        (m.role === 'assistant' || m.id === d.id || m.createdAt < d.createdAt),
-    )
-    .filter((m) => !m.deletedAt);
+  const selectHistory = () =>
+    core
+      .snapshot()
+      .messages.filter(
+        (m) =>
+          m.conversationId === d.conversationId &&
+          m.status === 'complete' &&
+          (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user') &&
+          (m.role === 'assistant' || m.id === d.id || m.createdAt < d.createdAt),
+      )
+      .filter((m) => !m.deletedAt);
 
   const memories = memoryContext(core, a.id, d.text);
   const skills = core
@@ -374,13 +384,38 @@ export async function openAIStream(
   );
   // A shortened packet must not consume IDs for wholly omitted peer replies.
   if (context.packet.length < (d.packet?.length || 0)) d.contextMessageIds = [];
-  const history = await compactTurn(
+  let prepared = await prepareTurnHistory(
     core,
     d,
-    rawHistory,
+    selectHistory,
     context.historyBudget,
     policy.mode !== 'model',
+    historyAttempts,
+    compactTurn,
   );
+  let historyAttemptsUsed = prepared.attempts;
+  if (historyRevision(core, d.conversationId) !== prepared.revision) {
+    if (historyAttemptsUsed >= historyAttempts)
+      throw new PublicError('Conversation history changed while preparing the turn. Please retry.');
+    prepared = await prepareTurnHistory(
+      core,
+      d,
+      selectHistory,
+      context.historyBudget,
+      policy.mode !== 'model',
+      1,
+      compactTurn,
+    );
+    historyAttemptsUsed += prepared.attempts;
+    if (historyRevision(core, d.conversationId) !== prepared.revision)
+      throw new PublicError('Conversation history changed while preparing the turn. Please retry.');
+  }
+  const history = prepared.history;
+  const beforeDispatch = () => {
+    if (historyRevision(core, d.conversationId) !== prepared.revision)
+      throw new HistoryChangedBeforeDispatch();
+    finalizeTurnHistory(core, d, prepared, context.historyBudget, policy.mode !== 'model');
+  };
   let usageBase: ReportedUsage | undefined;
   const recordUsage = (data: unknown) => {
     if (
@@ -476,37 +511,49 @@ export async function openAIStream(
     };
     let response: Response;
     try {
-      response = await (provider.environmentManaged ? fetch : customProviderFetch)(
-        provider.baseUrl + '/chat/completions',
-        {
-          method: 'POST',
-          headers: auth(credential),
-          body: JSON.stringify({
-            model: a.model,
-            messages,
-            stream: true,
-            stream_options: { include_usage: true },
-            max_tokens: 2048,
-            ...(a.effort && a.effort !== 'default' ? { reasoning_effort: a.effort } : {}),
-            ...(realTurn && !d.noTools
-              ? {
-                  tools: agentToolDefinitions,
-                  tool_choice: callsMade >= 8 || round === 4 ? 'none' : 'auto',
-                  parallel_tool_calls: false,
-                }
-              : {}),
-          }),
-          signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
-          redirect: 'error',
-        },
-      );
+      const send = provider.environmentManaged
+        ? (url: string, init: RequestInit) => {
+            if (round === 0) beforeDispatch();
+            return fetch(url, init);
+          }
+        : (url: string, init: RequestInit) =>
+            customProviderFetch(url, init, round === 0 ? beforeDispatch : undefined);
+      response = await send(provider.baseUrl + '/chat/completions', {
+        method: 'POST',
+        headers: auth(credential),
+        body: JSON.stringify({
+          model: a.model,
+          messages,
+          stream: true,
+          stream_options: { include_usage: true },
+          max_tokens: 2048,
+          ...(a.effort && a.effort !== 'default' ? { reasoning_effort: a.effort } : {}),
+          ...(realTurn && !d.noTools
+            ? {
+                tools: agentToolDefinitions,
+                tool_choice: callsMade >= 8 || round === 4 ? 'none' : 'auto',
+                parallel_tool_calls: false,
+              }
+            : {}),
+        }),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
+        redirect: 'error',
+      });
       const limits = limitFromHeaders(response.headers);
       if (limits)
         core.store.put('providers', {
           ...core.require<Provider>('providers', provider.id),
           limits,
         });
-    } catch {
+    } catch (error) {
+      if (error instanceof HistoryChangedBeforeDispatch) {
+        const remaining = historyAttempts - historyAttemptsUsed;
+        if (remaining > 0)
+          return openAIStream(core, secrets, a, d, delta, signal, apiKey, remaining);
+        throw new PublicError(
+          'Conversation history changed while preparing the turn. Please retry.',
+        );
+      }
       if (callsMade)
         throw new PublicError(
           'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',

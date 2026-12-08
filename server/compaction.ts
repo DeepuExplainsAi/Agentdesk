@@ -1,5 +1,6 @@
 import type { Core } from './core';
 import { PublicError } from './public-error';
+import { createHash } from 'node:crypto';
 import type { Message } from '../shared/types';
 /** Deterministic extractive summary: no additional provider call or fabricated facts. Originals untouched. */
 export function compactHistory(
@@ -7,6 +8,8 @@ export function compactHistory(
   conversationId: string,
   history: Message[],
   budget = 16000,
+  persist = true,
+  notify = true,
 ) {
   const estimated = history.reduce((n, m) => n + Math.ceil(m.text.length / 4), 0);
   if (estimated < budget * 0.75 || history.length < 2) return history;
@@ -39,8 +42,10 @@ export function compactHistory(
     budget,
     createdAt: Date.now(),
   };
-  core.store.put('compactions', marker);
-  core.changed();
+  if (persist) {
+    core.store.put('compactions', marker);
+    if (notify) core.changed();
+  }
   return [
     {
       id: marker.id,
@@ -84,6 +89,8 @@ export async function compactTurn(
   history: Message[],
   budget: number,
   enabled = true,
+  validate: () => void = () => {},
+  persist = true,
 ) {
   if (!enabled) return history;
   const needed =
@@ -91,17 +98,74 @@ export async function compactTurn(
     history.reduce((n, m) => n + Math.ceil(m.text.length / 4), 0) >= budget * 0.75;
   const persisted = () =>
     !!core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(delivery.id);
-  if (!needed || !persisted())
-    return compactHistory(core, delivery.conversationId, history, budget);
+  if (!needed || !persisted()) {
+    validate();
+    return compactHistory(core, delivery.conversationId, history, budget, persist);
+  }
   core.delivery({ ...core.getDelivery(delivery.id), contextState: 'compacting' });
   core.changed();
   await new Promise<void>((resolve) => setImmediate(resolve));
   try {
-    return compactHistory(core, delivery.conversationId, history, budget);
+    validate();
+    return compactHistory(core, delivery.conversationId, history, budget, persist);
   } finally {
     if (persisted()) {
       core.delivery({ ...core.getDelivery(delivery.id), contextState: undefined });
       core.changed();
     }
   }
+}
+
+/** Fingerprint all persisted rows in the conversation, including soft and hard deletion. */
+export function historyRevision(core: Core, conversationId: string): string {
+  const rows = core.store.db
+    .prepare('SELECT id, data FROM messages WHERE conversation_id=? ORDER BY id')
+    .all(conversationId);
+  return createHash('sha256').update(JSON.stringify(rows)).digest('hex');
+}
+class HistoryChanged extends Error {}
+export async function prepareTurnHistory(
+  core: Core,
+  delivery: import('../shared/types').Delivery,
+  select: () => Message[],
+  budget: number,
+  enabled: boolean,
+  attempts = 2,
+  compact: typeof compactTurn = compactTurn,
+): Promise<{ history: Message[]; source: Message[]; revision: string; attempts: number }> {
+  for (let used = 1; used <= attempts; used++) {
+    const revision = historyRevision(core, delivery.conversationId);
+    const history = select();
+    const validate = () => {
+      if (historyRevision(core, delivery.conversationId) !== revision) throw new HistoryChanged();
+    };
+    try {
+      await compact(core, delivery, history, budget, enabled, validate, false);
+      validate();
+      // Produce a preview only; no summary is persisted across an async handoff.
+      const result = enabled
+        ? compactHistory(core, delivery.conversationId, history, budget, false)
+        : history;
+      return { history: result, source: history, revision, attempts: used };
+    } catch (error) {
+      if (!(error instanceof HistoryChanged)) throw error;
+    }
+  }
+  throw new PublicError('Conversation history changed while preparing the turn. Please retry.');
+}
+
+/** Called synchronously after the last await and before starting provider work. */
+export function finalizeTurnHistory(
+  core: Core,
+  delivery: import('../shared/types').Delivery,
+  prepared: { source: Message[]; revision: string },
+  budget: number,
+  enabled: boolean,
+) {
+  if (historyRevision(core, delivery.conversationId) !== prepared.revision)
+    throw new PublicError('Conversation history changed while preparing the turn. Please retry.');
+  // Do not emit a re-entrant notification between the revision check and request.
+  return enabled
+    ? compactHistory(core, delivery.conversationId, prepared.source, budget, true, false)
+    : prepared.source;
 }

@@ -9,7 +9,13 @@ import {
 } from './runtime-release';
 import { adapters, adapterArgs, adapterPrompt, parseAdapterEvent } from '../shared/adapters';
 import { safePath } from './safe-path';
-import { compactTurn, reservePeerContext } from './compaction';
+import {
+  compactTurn,
+  reservePeerContext,
+  prepareTurnHistory,
+  historyRevision,
+  finalizeTurnHistory,
+} from './compaction';
 import { memoryContext, modelContent } from './model-context';
 import { StringDecoder } from 'node:string_decoder';
 import { spawn } from 'node:child_process';
@@ -655,17 +661,50 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       );
       // A shortened packet must not consume IDs for wholly omitted peer replies.
       if (context.packet.length < (d.packet?.length || 0)) d.contextMessageIds = [];
-      const historyRows = core
-        .snapshot()
-        .messages.filter(
-          (m) =>
-            m.conversationId === d.conversationId &&
-            m.status === 'complete' &&
-            !m.deletedAt &&
-            (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
+      const selectHistory = () =>
+        core
+          .snapshot()
+          .messages.filter(
+            (m) =>
+              m.conversationId === d.conversationId &&
+              m.status === 'complete' &&
+              !m.deletedAt &&
+              (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
+          );
+      let prepared = await prepareTurnHistory(
+        core,
+        d,
+        selectHistory,
+        context.historyBudget,
+        policy.mode !== 'model',
+        2,
+        compactTurn,
+      );
+      if (historyRevision(core, d.conversationId) !== prepared.revision) {
+        if (prepared.attempts >= 2)
+          throw new PublicError(
+            'Conversation history changed while preparing the turn. Please retry.',
+          );
+        prepared = await prepareTurnHistory(
+          core,
+          d,
+          selectHistory,
+          context.historyBudget,
+          policy.mode !== 'model',
+          1,
+          compactTurn,
         );
-      const history = (
-        await compactTurn(core, d, historyRows, context.historyBudget, policy.mode !== 'model')
+        if (historyRevision(core, d.conversationId) !== prepared.revision)
+          throw new PublicError(
+            'Conversation history changed while preparing the turn. Please retry.',
+          );
+      }
+      const history = finalizeTurnHistory(
+        core,
+        d,
+        prepared,
+        context.historyBudget,
+        policy.mode !== 'model',
       ).map((m) => ({ role: m.role, content: modelContent(m) }));
       if (signal.aborted) throw new PublicError('Runner stopped');
       const reportedTools = new Map<string, ReturnType<typeof beginWorkStep>>();

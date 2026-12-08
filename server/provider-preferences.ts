@@ -2,7 +2,7 @@ import type { Core } from './core';
 import { uid } from './core';
 import type { Secrets } from './secrets';
 import type { Agent, Provider } from '../shared/types';
-import { customProviderFetch } from './network-policy';
+import { modelListFetch } from './network-policy';
 import { PublicError } from './public-error';
 
 export type KeyAccount = { id: string; providerId: string; name: string; models: string[] };
@@ -37,30 +37,13 @@ export function registerProviderPreferences(core: Core, secrets: Secrets) {
   };
   const discover = async (provider: Provider, key: string) => {
     try {
-      const response = await customProviderFetch(provider.baseUrl + '/models', {
+      const response = await modelListFetch(provider.baseUrl + '/models', {
         headers: { Authorization: 'Bearer ' + key },
         signal: AbortSignal.timeout(8000),
         redirect: 'error',
       });
-      if (!response.ok) throw new Error('Refused');
-      // Bound even chunked or dishonest responses; do not persist any raw provider text.
-      let text = '';
-      if (!response.body) throw new Error('Empty response');
-      const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-      let bytes = 0;
-      try {
-        for (;;) {
-          const { value, done } = await reader.read();
-          if (done) break;
-          bytes += value.length;
-          if (bytes > 1000000) throw new Error('Too large');
-          text += decoder.decode(value, { stream: true });
-        }
-        text += decoder.decode();
-      } finally {
-        await reader.cancel().catch(() => {});
-      }
+      if (response.status < 200 || response.status >= 300) throw new Error('Refused');
+      const text = await response.readText(1000000);
       const data = JSON.parse(text);
       const models = [
         ...new Set<string>(

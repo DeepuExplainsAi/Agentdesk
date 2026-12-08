@@ -747,3 +747,5 @@ not a readiness claim.
 ## Trust round
 
 The two inherited runner/context findings and migration-order regression are addressed with focused tests; required trust-round capabilities and full acceptance remain incomplete in `artifacts/trust-round/gap-matrix.md`.
+
+Runtime round: public model-list validation and history-revision races have focused regressions; process-tree containment, native runtime/browser surfaces and complete acceptance remain open.

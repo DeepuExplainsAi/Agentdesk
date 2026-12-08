@@ -405,3 +405,5 @@ runs only the current test runtime's version command with a specific agent grant
 ## Trust round assumptions
 
 - Preserve existing data and the legacy missing-window budget; do not introduce automatic database copies or remove the existing key fallback until secure backup and safe migration are established.
+
+Runtime-round assumption: owner-configured executables remain trusted, but direct-child cleanup is not evidence of whole-tree containment.
