@@ -19,6 +19,7 @@ import {
 import { memoryContext, modelContent } from './model-context';
 import { PublicError } from './public-error';
 import { customProviderFetch } from './network-policy';
+import { createHash } from 'node:crypto';
 import type { Core } from './core';
 import { uid } from './core';
 import type { Runtime } from './runtime';
@@ -325,6 +326,26 @@ async function boundedText(response: Response, limit: number) {
   }
 }
 class HistoryChangedBeforeDispatch extends Error {}
+function connectionRevision(core: Core, secrets: Secrets, agent: Agent): string {
+  const provider = core.store.get<Provider>('providers', agent.provider);
+  const assignment = core.store.get<{ providerId: string; accountId: string }>(
+    'agentAccounts',
+    agent.id,
+  );
+  const account = assignment?.providerId === agent.provider ? assignment.accountId : undefined;
+  return createHash('sha256')
+    .update(
+      JSON.stringify({
+        endpoint: provider?.baseUrl,
+        enabled: provider?.enabled,
+        defaultKey: secrets.get('provider-' + agent.provider),
+        pool: secrets.get('pool-' + agent.provider),
+        account,
+        accountKey: account ? secrets.get('account-' + account) : undefined,
+      }),
+    )
+    .digest('hex');
+}
 
 export async function openAIStream(
   core: Core,
@@ -335,12 +356,13 @@ export async function openAIStream(
   signal: AbortSignal,
   apiKey?: string,
   historyAttempts = 2,
-  snapshot?: { provider: Provider; credential: string | undefined },
+  snapshot?: { provider: Provider; credential: string | undefined; revision: string },
 ) {
   const provider = snapshot?.provider ?? core.require<Provider>('providers', a.provider);
   const credential = snapshot
     ? snapshot.credential
     : (apiKey ?? secrets.get('provider-' + provider.id));
+  const connection = snapshot?.revision ?? connectionRevision(core, secrets, a);
   if (provider.id === 'openrouter-env' && !apiKey)
     throw new PublicError(
       'OpenRouter key is missing. Add OPENROUTER_API_KEY to your private local .env file and restart. Choose Offline demo explicitly to work without a key.',
@@ -550,11 +572,16 @@ export async function openAIStream(
         });
     } catch (error) {
       if (error instanceof HistoryChangedBeforeDispatch) {
+        if (connectionRevision(core, secrets, a) !== connection)
+          throw new PublicError(
+            'Provider settings changed while preparing the turn. Please retry to select the current endpoint and credential.',
+          );
         const remaining = historyAttempts - historyAttemptsUsed;
         if (remaining > 0)
           return openAIStream(core, secrets, a, d, delta, signal, apiKey, remaining, {
             provider,
             credential,
+            revision: connection,
           });
         throw new PublicError(
           'Conversation history changed while preparing the turn. Please retry.',

@@ -44,3 +44,9 @@ is preserved. Hosted Windows re-verification is required on the follow-up head.
 Automated follow-up review 6245541186: fixed endpoint/credential pairing on a
 history retry by retaining the original pair; `tests/provider-history-public.test.ts`
 reproduces the endpoint change and checks that the original pair is retained.
+
+Automated follow-up review 6245755424: the pending history retry now fails
+closed if the endpoint or selected credential state changed, asking the owner to
+retry so endpoint and credentials are reselected together; unchanged selections
+retain one bounded history retry. `tests/provider-history-public.test.ts` covers
+the simultaneous edit and deletion. Reselection is manual, not automatic.

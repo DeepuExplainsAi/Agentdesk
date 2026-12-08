@@ -113,7 +113,7 @@ it.each([1, 2])(
   },
 );
 
-it('keeps the selected endpoint and credential paired during a history retry', async () => {
+it('fails closed if the provider is edited during a history retry', async () => {
   vi.stubEnv('AGENTDESK_ALLOW_LOCAL_PROVIDERS', '0');
   gate.sent = [];
   gate.urls = [];
@@ -165,9 +165,11 @@ it('keeps the selected endpoint and credential paired during a history retry', a
       core.store.put('providers', { ...p, baseUrl: 'https://new.example/v1' });
       secrets.set('provider-' + p.id, 'new-key');
     };
-    await openAIStream(core, secrets, a, d, () => {}, new AbortController().signal, 'old-key');
-    expect(gate.urls).toEqual(['https://old.example/v1/chat/completions']);
-    expect(gate.authorizations).toEqual(['Bearer old-key']);
+    await expect(
+      openAIStream(core, secrets, a, d, () => {}, new AbortController().signal, 'old-key'),
+    ).rejects.toThrow('Provider settings changed');
+    expect(gate.urls).toEqual([]);
+    expect(gate.authorizations).toEqual([]);
   } finally {
     gate.onLookup = () => {};
     runtime.close();
