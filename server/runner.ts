@@ -19,7 +19,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { type Core, uid } from './core';
 import type { Runtime } from './runtime';
-import type { Agent, Delivery } from '../shared/types';
+import type { Agent, Delivery, Provider } from '../shared/types';
 import type { Secrets } from './secrets';
 import { childEnvironment } from './child-environment';
 import { assertSpawnAllowed, trackProcess } from './safe-mode';
@@ -123,32 +123,42 @@ export async function runJsonLines(
         else child.kill('SIGKILL');
       } catch {}
     };
-    const done = (error?: Error) => {
+    let outcome: Error | undefined;
+    const finalize = () => {
+      untrack();
+      outcome ? reject(outcome) : resolve();
+    };
+    const done = (error?: Error, closed = false) => {
       if (settled) return;
       settled = true;
+      outcome = error;
       for (const row of steering.values()) {
         clearTimeout(row.timer);
         row.resolve(false);
       }
       steering.clear();
-      untrack();
       clearTimeout(timer);
       signal.removeEventListener('abort', abort);
       kill();
-      error ? reject(error) : resolve();
+      // A stop/finish request is not proof the child has exited. Keep the
+      // provider lease until close confirms termination and drained pipes.
+      if (closed) finalize();
     };
     const abort = () => done(new PublicError('Runner stopped'));
     const untrack = trackProcess(() => done(new PublicError('Server shutting down')));
     const timer = setTimeout(() => done(new PublicError('Runner timed out')), timeout);
     signal.addEventListener('abort', abort, { once: true });
     child.on('error', () => done(new PublicError('Runner could not start')));
-    child.on('close', (code) =>
-      done(
-        (finished || !!adapter) && code === 0
-          ? undefined
-          : new PublicError('Runner crashed before finish; resume or retry available'),
-      ),
-    );
+    child.on('close', (code) => {
+      if (settled) finalize();
+      else
+        done(
+          (finished || !!adapter) && code === 0
+            ? undefined
+            : new PublicError('Runner crashed before finish; resume or retry available'),
+          true,
+        );
+    });
     if (!adapter && def.liveSteer && controls)
       controls.ready(
         (text) =>
@@ -530,6 +540,9 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       kind: 'cli',
       baseUrl: '',
       models: input.models,
+      disabledModels: core.store
+        .get<Provider>('providers', id)
+        ?.disabledModels?.filter((m) => input.models.includes(m)),
       enabled: input.enabled,
       hasKey: false,
       hasSignIn: !!input.signInArgs,

@@ -1,0 +1,11 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+ ✓ tests/reach-catalogs.test.ts (7 tests) 2099ms
+   ✓ keeps every catalog key complete and every extracted static JSX message out of component text 467ms
+   ✓ registers every persisted tool outcome in every language before rendering traces 1036ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  13:10:35
+   Duration  2.73s (tests 81%, import 16%, transform 3%)

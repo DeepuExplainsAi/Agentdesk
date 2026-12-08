@@ -12,8 +12,9 @@ type ReviewClock = {
 export class MemoryReviews {
   constructor(readonly core: Core) {}
   tick(now = Date.now()) {
-    const core = this.core,
-      snapshot = core.snapshot(),
+    const core = this.core;
+    if (core.store.get<any>('settings', 'preferences')?.memoryReviewEnabled !== true) return;
+    const snapshot = core.snapshot(),
       preferences = snapshot.settings;
     for (const agent of snapshot.agents) {
       const enabled = preferences.memoryReviewEnabled === true;

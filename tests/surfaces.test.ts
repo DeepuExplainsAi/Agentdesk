@@ -1,4 +1,6 @@
 import { it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
+import postcss from 'postcss';
 import { SurfaceFeed, readSurface, surfacePreferences } from '../shared/surfaces';
 import type { Snapshot } from '../shared/types';
 it('projects questions, new messages and transition-only completions through one feed, with expiry and style gating', () => {
@@ -30,4 +32,18 @@ it('validates sliders and retains safe defaults without accepting malformed pref
     autoHide: true,
     edgeStrip: true,
   });
+});
+
+it('keeps the traveling question wash compositor-only instead of repainting viewport borders', () => {
+  const css = postcss.parse(readFileSync('src/layout-fixes.css', 'utf8'));
+  const properties: string[] = [];
+  css.walkAtRules('keyframes', (rule) => {
+    if (rule.params === 'surface-signal')
+      rule.walkDecls((d) => {
+        properties.push(d.prop);
+      });
+  });
+  expect(new Set(properties)).toEqual(new Set(['transform', 'opacity']));
+  expect(css.toString()).toContain('.surface-question::after');
+  expect(css.toString()).toContain('prefers-reduced-motion');
 });

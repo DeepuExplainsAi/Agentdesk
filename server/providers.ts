@@ -35,12 +35,16 @@ export function registerProviders(
     .snapshot()
     .agents.filter((a) => a.provider === 'openrouter-env')
     .map((a) => a.model);
+  const previousOpenRouter = core.store.get<Provider>('providers', 'openrouter-env');
   core.store.put('providers', {
     id: 'openrouter-env',
     name: 'OpenRouter',
     kind: 'openai',
     baseUrl: 'https://openrouter.ai/api/v1',
     models: [...new Set([configuredModel, ...assigned])],
+    disabledModels: previousOpenRouter?.disabledModels?.filter((m) =>
+      [configuredModel, ...assigned].includes(m),
+    ),
     enabled: !!openRouterKey,
     hasKey: !!openRouterKey,
     environmentManaged: true,
@@ -223,9 +227,16 @@ export function registerProviders(
       ...(core.store.get<any>('backupModels', a.id)?.models || []),
     ];
     let attempt = 0;
+    let lastError: unknown;
     for (const candidate of candidates) {
       const p = core.require<Provider>('providers', candidate.provider);
-      const account = selectedAccount(core, { ...a, ...candidate });
+      let account;
+      try {
+        account = selectedAccount(core, { ...a, ...candidate });
+      } catch (error) {
+        lastError = error;
+        continue;
+      }
       const accountKey = account ? secrets.get('account-' + account.id) : undefined;
       if (account && !accountKey)
         throw new PublicError('Selected account credential unavailable; reconnect the provider');
@@ -268,10 +279,12 @@ export function registerProviders(
             !/HTTP (429|5\d\d|401|403)|could not be reached/.test((e as Error).message)
           )
             throw e;
-          if (candidate === candidates.at(-1) && i === Math.max(1, keys.length) - 1) throw e;
+          lastError = e;
         }
       }
     }
+    if (lastError) throw lastError;
+    throw new PublicError('No usable provider candidate');
   };
 }
 const auth = (key?: string) => ({

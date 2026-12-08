@@ -184,6 +184,7 @@ export default function App() {
   };
   const openQuestion = (agentId: string, conversation: string) => {
     setSettings(false);
+    setSettingsTab('General');
     setPanel('');
     setEditor(undefined);
     openAgent(agentId);
@@ -1159,6 +1160,7 @@ export default function App() {
         </main>
         <aside
           class="agent-dock"
+          tabIndex={dock().autoHide ? 0 : undefined}
           hidden={!dock().show}
           style={{
             '--surface-dock-width': `${Math.max(42, dock().size + 12)}px`,
@@ -1167,7 +1169,8 @@ export default function App() {
           classList={{
             'dock-autohide': dock().autoHide,
             'dock-edge-strip': dock().edgeStrip,
-            'surface-question': surfaceEvents().some((e) => e.kind === 'question'),
+            'surface-question':
+              dock().edgeStrip && surfaceEvents().some((e) => e.kind === 'question'),
           }}
           aria-label={tr('m143ef7a6989f')}
         >

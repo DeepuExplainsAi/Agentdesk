@@ -158,7 +158,7 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
     throw new PublicError('Backup checksum mismatch or size limit exceeded');
   if (bundle.version === 2)
     for (const key of Object.keys(depthBackupSchemas)) bundle.data[key] ??= [];
-  // Additive v3 migration: older authenticated backups predate structured questions.
+  // Additive v3 migration: older checksummed backups predate structured questions.
   bundle.data.questions ??= [];
   bundle.data.browserLessons ??= [];
   bundle.data.sideQuestions ??= [];
@@ -342,6 +342,9 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
   const byDelivery = new Map<string, import('../shared/types').Delivery>(
     clean.deliveries.map((row: import('../shared/types').Delivery) => [row.id, row]),
   );
+  for (const result of clean.routineResults)
+    if (result.deliveryId && !byDelivery.has(result.deliveryId))
+      throw new PublicError('Backup routine result delivery reference invalid');
   for (const row of byDelivery.values()) {
     for (const linked of [
       row.parentDeliveryId,

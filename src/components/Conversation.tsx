@@ -1041,7 +1041,7 @@ export default function Conversation(props: {
               .reduce((n, m) => n + m.text.length, 0) || 0) / 4,
           )}{' '}
           / {props.agent.contextWindow || 16000}
-          {tr('m3b6df9eb9123')}
+          {tr('r17SavedContextHint')}
         </small>
         <Show when={exchanges().length}>
           <section class="agent-exchanges">

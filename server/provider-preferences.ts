@@ -80,7 +80,7 @@ export function registerProviderPreferences(core: Core, secrets: Secrets) {
       );
     }
   };
-  const add = async (id: string, keys: string[], legacyPool = false) => {
+  const add = async (id: string, keys: string[]) => {
     const provider = editable(id);
     if (
       core.store.all<KeyAccount>('providerAccounts').filter((a) => a.providerId === id).length +
@@ -99,6 +99,8 @@ export function registerProviderPreferences(core: Core, secrets: Secrets) {
         .filter((a) => a.providerId === id);
       if (existing.length + keys.length > 10)
         throw new PublicError('At most ten key accounts per provider');
+      const mergedModels = [...new Set([...current.models, ...discovered.flat()])];
+      if (mergedModels.length > 2000) throw new PublicError('Provider model catalog limit reached');
       const counter = core.store.get<{ id: string; next: number }>(
         'providerAccountSequence',
         id,
@@ -117,12 +119,8 @@ export function registerProviderPreferences(core: Core, secrets: Secrets) {
       core.store.put('providerAccountSequence', counter);
       core.store.put('providers', {
         ...current,
-        models: [...new Set([...current.models, ...discovered.flat()])],
+        models: mergedModels,
       });
-      if (legacyPool) {
-        secrets.set('pool-' + id, JSON.stringify(keys));
-        core.store.put('providerPools', { id, count: keys.length, next: 0 });
-      }
       return { accounts, count: accounts.length };
     });
   };
@@ -156,7 +154,20 @@ export function registerProviderPreferences(core: Core, secrets: Secrets) {
     });
   });
   core.handlers.set('provider.accountAdd', ({ id, apiKey }) => add(id, [apiKey]));
-  core.handlers.set('provider.accounts', ({ id, keys }) => add(id, keys, true));
+  // The legacy rotating pool is independent of individually assigned accounts.
+  // Validate all replacements before changing the active pool; empty clears it.
+  core.handlers.set('provider.accounts', async ({ id, keys }) => {
+    const provider = editable(id);
+    await Promise.all(keys.map((key: string) => discover(provider, key)));
+    const current = editable(id);
+    if (current.baseUrl !== provider.baseUrl)
+      throw new PublicError('Provider changed; validate again');
+    return core.store.transaction(() => {
+      secrets.set('pool-' + id, JSON.stringify(keys));
+      core.store.put('providerPools', { id, count: keys.length, next: 0 });
+      return { count: keys.length };
+    });
+  });
   core.handlers.set('provider.preferences', ({ id }) => {
     core.require('providers', id);
     return {

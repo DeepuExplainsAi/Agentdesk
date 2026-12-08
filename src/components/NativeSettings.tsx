@@ -166,7 +166,11 @@ export function hasNativeLayout(name: string) {
 }
 export default function NativeSettings(props: { name: string }) {
   if (props.name === 'Agent dock' || props.name === 'Dynamic Island')
-    return <SurfacePreferences island={props.name === 'Dynamic Island'} />;
+    return (
+      <Show when={snapshot()} fallback={<p role="status">{tr('r17WorkspaceLoading')}</p>}>
+        <SurfacePreferences island={props.name === 'Dynamic Island'} />
+      </Show>
+    );
   const soon = () => notify(tr('m3c536e99cb03'));
   return (
     <div class="native-settings">

@@ -60,6 +60,14 @@ it('background review resets on policy/memory changes, proposes after turns or i
     service.tick(100);
     complete('first');
     service.tick(200);
+    const revisionBeforeDepth = core.snapshot().settings.memoryPolicyRevision;
+    await core.execute('settings.update', {
+      memoryDepth: 8,
+      memoryReviewEnabled: true,
+      memoryReviewTurns: 2,
+      memoryReviewIdleMinutes: 1,
+    });
+    expect(core.snapshot().settings.memoryPolicyRevision).toBe(revisionBeforeDepth);
     expect(core.store.all('reviews')).toHaveLength(0);
     complete('second');
     service.tick(300);

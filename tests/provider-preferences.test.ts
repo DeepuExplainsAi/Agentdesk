@@ -46,6 +46,12 @@ it('validates named keys before saving, sequences names, assigns only exposed mo
     const second = await core.execute('provider.accountAdd', { id: p.id, apiKey: 'second-key' });
     expect(first.accounts[0].name).toBe('API key account 1');
     expect(second.accounts[0].name).toBe('API key account 2');
+    // Replacing or clearing the legacy pool must not consume named-account slots.
+    await core.execute('provider.accounts', { id: p.id, keys: Array(10).fill('first-key') });
+    await core.execute('provider.accounts', { id: p.id, keys: ['second-key'] });
+    expect(JSON.parse(secrets.get('pool-' + p.id)!)).toEqual(['second-key']);
+    await core.execute('provider.accounts', { id: p.id, keys: [] });
+    expect(JSON.parse(secrets.get('pool-' + p.id)!)).toEqual([]);
     const preferences = await core.execute('provider.preferences', { id: p.id });
     expect(preferences.accounts.map((a: any) => a.models)).toEqual([['one'], ['two']]);
     for (const text of [
@@ -87,6 +93,25 @@ it('validates named keys before saving, sequences names, assigns only exposed mo
       core.execute('provider.modelUse', { id: p.id, model: 'two', enabled: false }),
     ).rejects.toThrow('assignments');
     expect(selectedAccount(core, core.require('agents', a.id))?.id).toBe(second.accounts[0].id);
+    const other = await core.execute('provider.save', {
+      name: 'Other',
+      baseUrl: p.baseUrl,
+      models: ['one'],
+    });
+    await core.execute('agent.update', { id: a.id, provider: other.id, model: 'one' });
+    core.store.put('agents', { ...core.require<any>('agents', a.id), status: 'working' });
+    await core.execute('agent.update', { id: a.id, provider: p.id, model: 'two' });
+    await expect(core.execute('agent.update', { id: a.id, model: 'one' })).rejects.toThrow(
+      'selected account',
+    );
+    core.store.put('agents', {
+      ...core.require<any>('agents', a.id),
+      status: 'idle',
+      provider: p.id,
+      model: 'two',
+      pendingProvider: undefined,
+      pendingModel: undefined,
+    });
     expect(contextPolicy(core, a).tokens).toBe(200000);
     await core.execute('provider.context', { id: p.id, mode: 'size', tokens: 240000 });
     await core.execute('provider.context', { id: p.id, mode: 'model' });

@@ -155,7 +155,7 @@ export const commandSchemas = {
           !u.hash
         );
       }, 'Use an HTTP(S) URL without credentials, query, or fragment'),
-    models: z.array(z.string().trim().min(1).max(120)).min(1).max(100),
+    models: z.array(z.string().trim().min(1).max(120)).min(1).max(2000),
     apiKey: z.string().max(4000).optional(),
     enabled: z.boolean().default(true),
   }),
@@ -282,14 +282,14 @@ export const commandSchemas = {
     backup: z.unknown(),
     selection: z
       .array(z.object({ collection: z.string().max(120), id }))
-      .max(100000)
+      .max(1100000)
       .optional(),
   }),
   'workspace.preview': z.object({
     backup: z.unknown(),
     selection: z
       .array(z.object({ collection: z.string().max(120), id }))
-      .max(100000)
+      .max(1100000)
       .optional(),
   }),
   'marketplace.install': z.object({ templateId: id }),

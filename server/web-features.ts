@@ -274,7 +274,7 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
               row.bytes += Buffer.byteLength(JSON.stringify(message));
               return rows;
             },
-            {},
+            Object.create(null),
           ),
       )
         .sort((a, b) => b.bytes - a.bytes)

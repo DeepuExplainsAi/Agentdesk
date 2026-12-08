@@ -1,0 +1,110 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:299194) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/import-preview.test.ts (5 tests | 1 failed) 198ms
+   ✓ preflights every import record without writing and revalidates apply after the preview 50ms
+   ✓ previews and restores skills with duplicate agent assignments exactly once 37ms
+   ✓ refuses cross-record managed skill destination collisions during preview, before any write 23ms
+   ✓ preflights selected dependencies and restores only reviewed selected records 57ms
+   × rejects imported defaults with an invalid timezone or an agent limit below the reviewed count 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/import-preview.test.ts > rejects imported defaults with an invalid timezone or an agent limit below the reviewed count
+AssertionError: promise resolved "{ preview: true, …(3) }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "counts": {
++     "agents": 2,
++     "browserLessons": 0,
++     "catalogInstalls": 0,
++     "channelTasks": 0,
++     "channels": 0,
++     "communicationPolicies": 0,
++     "customers": 0,
++     "deliveries": 0,
++     "fileFolders": 0,
++     "folders": 0,
++     "helpers": 0,
++     "installations": 0,
++     "mailDrafts": 0,
++     "mailFolders": 0,
++     "mailMessages": 0,
++     "mailTemplates": 0,
++     "memories": 0,
++     "messages": 0,
++     "questions": 2,
++     "reviews": 0,
++     "routineOptions": 0,
++     "routineResults": 0,
++     "routines": 0,
++     "runs": 0,
++     "sideQuestions": 0,
++     "skills": 0,
++     "steering": 0,
++     "threads": 0,
++     "versions": 0,
++     "workflowTriggers": 0,
++     "workflows": 0,
++   },
++   "items": [
++     {
++       "collection": "agents",
++       "id": "agent-f2250b13-c1b7-4b6c-8cae-15a62411dc75",
++       "name": "First",
++     },
++     {
++       "collection": "agents",
++       "id": "agent-0cb181b9-7c87-4908-88a3-ecf411545e20",
++       "name": "Second",
++     },
++     {
++       "collection": "questions",
++       "id": "question-08cb26decdcfd3694eaedd4954b63235eb16b49da994666a741fd824857a2326",
++       "name": "question-08cb26decdcfd3694eaedd4954b63235eb16b49da994666a741fd824857a2326",
++     },
++     {
++       "collection": "questions",
++       "id": "question-1fbb6a614482cb3684eac7b82c335ebd009ebe309c2f05e87c05a8ec99beefae",
++       "name": "question-1fbb6a614482cb3684eac7b82c335ebd009ebe309c2f05e87c05a8ec99beefae",
++     },
++   ],
++   "preview": true,
++   "settings": {
++     "accent": "var(--accent-primary)",
++     "bubbleStyle": "Solid",
++     "compactActions": true,
++     "defaultTimezone": "Not/AZone",
++     "notifications": false,
++     "preview": true,
++     "profileName": "You",
++     "readAloud": false,
++     "sendShortcut": "enter",
++     "showSteps": false,
++     "speechSpeed": "1",
++     "workspaceName": "My workspace",
++   },
+  }
+
+ ❯ tests/import-preview.test.ts:186:73
+    184|       Object.assign(backup.data.settings, settings);
+    185|       backup.sha256 = createHash('sha256').update(JSON.stringify(backu…
+    186|       await expect(destination.execute('workspace.preview', { backup }…
+       |                                                                         ^
+    187|       await expect(destination.execute('workspace.restore', { backup }…
+    188|       expect(destination.snapshot().agents).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  12:23:41
+   Duration  637ms (import 39%, tests 39%, transform 21%, worker 1%)

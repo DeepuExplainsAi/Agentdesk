@@ -2338,5 +2338,9 @@
   "m14e29f25879f": "Benutzerdefinierte Verbindungen sind auf diesem Server deaktiviert. Gespeicherte Verbindungen bleiben erhalten.",
   "m52e91897b9fa": "Verbindungsadresse des Arbeitsbereichs",
   "m3f3f67d7fda4": "Verbindungsadresse kopieren",
-  "r17RefreshSavedPreferences": "Gespeicherte Einstellungen aktualisieren"
+  "r17RefreshSavedPreferences": "Gespeicherte Einstellungen aktualisieren",
+  "r17SavedContextHint": " geschätzte Verlaufstokens · gespeichertes Agentenfenster; die Anbieterrichtlinie kann diese Größe überschreiben oder frühe Komprimierung deaktivieren",
+  "r17WorkspaceLoading": "Arbeitsbereich wird geladen…",
+  "r17ProviderOwnerPreferences": "Nur der Arbeitsbereichseigentümer kann Anbietereinstellungen verwalten.",
+  "r17ProviderOwnerModels": "Nur der Arbeitsbereichseigentümer kann die Modellverfügbarkeit ändern."
 }

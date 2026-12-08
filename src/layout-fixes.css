@@ -1537,9 +1537,11 @@ body .workflow-stage .node-result summary {
   flex-wrap: wrap;
   gap: var(--size-12px);
   padding: var(--size-12px);
-  border-inline-end: var(--surface-border);
   min-height: var(--size-68px);
   max-width: var(--size-100pct);
+}
+.surface-preview.surface-edge-strip {
+  border-inline-end: var(--surface-border);
 }
 .surface-preview > span {
   display: flex;
@@ -1554,16 +1556,37 @@ body .workflow-stage .node-result summary {
   visibility: hidden;
 }
 .surface-question {
-  border-color: var(--accent-primary);
+  position: relative;
+  overflow: clip;
+}
+.surface-question::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  top: var(--size-zero);
+  right: var(--size-zero);
+  width: var(--size-3px);
+  height: var(--size-25pct);
+  background: var(--accent-primary);
+  will-change: transform, opacity;
   animation: surface-signal 2s ease-in-out infinite;
 }
 @keyframes surface-signal {
-  50% {
-    border-color: var(--surface-transparent);
+  from {
+    transform: translateY(400%);
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-100%);
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .surface-question {
+  .surface-question::after {
     animation: none;
   }
 }

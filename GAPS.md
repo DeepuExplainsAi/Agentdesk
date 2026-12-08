@@ -394,6 +394,15 @@ merge-ready claim.
 | Agent defaults    | Credit spending thresholds and permission to spend actual money | No application billing/metering authority exists. Disabled; numeric agent/concurrency limits, timezone, plan and steer defaults are separate working settings.                                                  |
 | Agent defaults    | Git commit attribution policy and automatic local-script grants | Runtime attribution policy is not configurable; unconstrained script access must not be enabled by a presentation-only preference. These remain disabled/separately host-controlled.                            |
 
+### Routine date timezone boundary
+
+The routine form uses browser-local time for its date input and defaults the
+schedule timezone to the browser timezone to avoid silently moving the selected
+day. Changing the timezone to a different zone can still change the calendar
+day used for recurring schedules, and the saved workspace default timezone is
+not applied to this form. A timezone-aware date editor and DST-boundary tests are
+needed; routine scheduling is PARTIAL rather than fully accepted.
+
 ### R17 vault and profiles
 
 | where            | unavailable element                                                        | reason / acceptance needed                                                                                                                                                                                                                                          |
@@ -413,7 +422,7 @@ merge-ready claim.
 
 | where            | unavailable element                                             | reason / acceptance needed                                                                                                                                                                                                                                                                                                                             |
 | ---------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Import           | Third-party local folders/ZIP and cloud archives                | No source/export schema was provided and no converters exist. Only this product's authenticated checksum-bearing JSON backup format is accepted. Per-item selection is dependency-validated before apply.                                                                                                                                              |
+| Import           | Third-party local folders/ZIP and cloud archives                | No source/export schema was provided and no converters exist. Only this product's checksummed but unauthenticated JSON backup format is accepted. Per-item selection is dependency-validated before apply.                                                                                                                                             |
 | Transfer         | Network discovery, authenticated target choice, actual transfer | Three navigable explanatory steps show current step and disabled network operations. No scan, handshake, destination approval or data transfer is simulated.                                                                                                                                                                                           |
 | Provider runtime | Long-lived multiplexed provider process reuse                   | Concurrent message/side/workflow triggers now share one provider execution lease and queued cancellation. This prevents overlapping turn children; single-shot command adapters still start a child for each sequential turn. A persistent multiplexed session protocol is not implemented. Do not describe serialization as long-lived process reuse. |
 

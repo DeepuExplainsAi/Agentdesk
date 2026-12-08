@@ -33,16 +33,16 @@ export function registerSettings(core: Core) {
       'Use Team → Members to create an authenticated invitation link. This legacy command sends no email. No invite was sent.',
   }));
   core.handlers.set('settings.update', (input) => {
+    const previous = { ...defaultSettings, ...core.store.get<any>('settings', 'preferences') };
     const next = {
-      ...defaultSettings,
-      ...core.store.get<any>('settings', 'preferences'),
+      ...previous,
       ...input,
       id: 'preferences',
       analytics: false,
     };
     if (
       ['memoryReviewEnabled', 'memoryReviewTurns', 'memoryReviewIdleMinutes'].some(
-        (key) => key in input,
+        (key) => key in input && input[key] !== previous[key],
       )
     )
       // Monotonic even when two edits share a millisecond or the wall clock moves back.
@@ -53,7 +53,10 @@ export function registerSettings(core: Core) {
       if (next.defaultProvider) core.validateProvider(next.defaultProvider, next.defaultModel);
       else if (next.defaultModel) throw new PublicError('Choose a default provider first');
     }
-    return core.store.put('settings', next);
+    const saved = core.store.put('settings', next);
+    if ('threadsAtSameTime' in input || 'parallelThreadsPerAgent' in input)
+      core.onEnqueue?.('', '');
+    return saved;
   });
   core.handlers.set('workspace.export', () => {
     const s = core.snapshot();

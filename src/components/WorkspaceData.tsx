@@ -269,7 +269,10 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
               setBusy(true);
               setError('');
               try {
-                await command('workspace.preview', { backup: backup(), selection: selection() });
+                await command('workspace.preview', {
+                  backup: backup(),
+                  selection: excluded().length ? selection() : undefined,
+                });
                 setSelectionReviewed(true);
               } catch (e) {
                 setError(
@@ -299,7 +302,10 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
               setBusy(true);
               setError('');
               try {
-                await command('workspace.restore', { backup: backup(), selection: selection() });
+                await command('workspace.restore', {
+                  backup: backup(),
+                  selection: excluded().length ? selection() : undefined,
+                });
                 setPreview(undefined);
                 setBackup(undefined);
                 setApplied(true);

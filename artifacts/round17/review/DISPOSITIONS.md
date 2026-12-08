@@ -47,3 +47,72 @@ the fix and retains only the two prior proposals afterward. Legacy explicitly
 requested per-turn provider reviews are a separate existing feature, not a free
 extractive scan; no sandbox external call was used. The new refresh-only label
 was extracted into all catalogs after the unchanged static-text gate caught it.
+
+## Compositing regression found by the full browser run
+
+The first broad browser attempt failed the unchanged 1440px agent-settings and
+browser-teaching journeys at their existing 45-second deadline. It is partial
+failed evidence, not a full-suite result. The same agent-settings journey passed
+against the prior source at 18.8s, then failed against the new source in an
+isolated rerun. Trace showed long screenshot/action stalls rather than an API
+error. The companion question wash animated the entire surface border palette.
+
+Changed the wash to a narrow, pointer-transparent pseudo-element animated only
+with transform/opacity, retaining reduced-motion support and the traveling signal.
+The same unchanged 1440px journey then passed at 18.5s. A source regression now
+restricts that keyframe to compositor properties; no timeout/assertion was relaxed.
+The edge-strip switch also gates the wash, and preview borders follow the same
+preference. Full fresh gates are required after this correction.
+
+Review commands on the current implementation: **2 / maximum 3** so far (both targeted `74d737b`); one automated review completed.
+The local/inherited host-disposition work called loop 1 above is not a separate
+independent automated review. A request acknowledgement is not a completed review.
+
+A related honesty finding: the conversation's legacy history estimate still
+implied 75% compaction at the saved agent size after a provider policy override.
+It now labels that number as the saved agent window and explicitly says provider
+policy can override it or disable early compaction. The account/context browser
+journey checks that model-limit mode no longer leaves the unconditional 75%
+claim in the composer. No provider-limit discovery is invented.
+
+## Automated review on 74d737b (owner-round loop 1)
+
+The automated review completed after the prior refresh request. The following
+are code changes in the follow-up patch, not claims about the
+previously reviewed commit. All fixes still require final-head gates/re-review.
+
+| comment                  | file                                                  | disposition                                                                                                                                                                                           |
+| ------------------------ | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4841045632               | GAPS.md                                               | Corrected unkeyed checksum description; not authentication.                                                                                                                                           |
+| 4841045651               | server/backup.ts                                      | Reject a selected routine result whose delivery is absent; regression covers preview and restore.                                                                                                     |
+| 4841045667               | server/core.ts                                        | Validate account against the resolved pending provider/model pair; regression covers queued switch.                                                                                                   |
+| 4841045681               | server/provider-preferences.ts; shared/contracts.ts   | Preserve catalog entries and accept bounded discovered catalog on edit.                                                                                                                               |
+| 4841045696               | server/core.ts; server/providers.ts; server/runner.ts | Preserve applicable disabled models on startup and command-provider edits.                                                                                                                            |
+| 4841045706               | server/provider-preferences.ts                        | Separate legacy pool replacement from named accounts, validate before replacement; ten-key/clear regression.                                                                                          |
+| 4841045716               | server/providers.ts                                   | Skip incompatible selected-account candidates, continue backups, retain error if none; local HTTP fixture regression.                                                                                 |
+| 4841045727               | server/settings.ts                                    | Wake the existing runtime scheduler on concurrency changes; queued two-agent regression.                                                                                                              |
+| 4841045738               | server/web-features.ts                                | Use a prototype-free accumulator.                                                                                                                                                                     |
+| 4841045750               | src/App.tsx                                           | Make hidden dock focusable as keyboard reveal target.                                                                                                                                                 |
+| 4841045766               | server/settings.ts                                    | Bump policy revision only when a review value changes; regression covers memory-depth-only save.                                                                                                      |
+| 4841045777               | src/components/NativeSettings.tsx                     | Mount preference editor only after workspace snapshot loads.                                                                                                                                          |
+| 4841045784               | src/components/ProviderPreferences.tsx                | Filter disabled or unavailable account models.                                                                                                                                                        |
+| 4841045799               | src/components/Providers.tsx                          | Hide owner-only preference editor from other roles with explanation.                                                                                                                                  |
+| 4841045811               | src/components/Providers.tsx                          | Disable owner-only model controls for other roles with explanation.                                                                                                                                   |
+| 4841045824               | src/components/Providers.tsx                          | Default-model choices exclude disabled models.                                                                                                                                                        |
+| 4841045832               | src/components/Schedule.tsx                           | Browser timezone used as default again, preventing the newly introduced default mismatch. Cross-zone manual selection/workspace default remains an explicit routine gap, not claimed fixed generally. |
+| 4841045840               | src/App.tsx                                           | Reset Settings tab when question navigation closes the overlay.                                                                                                                                       |
+| 4841045847               | src/components/SurfacePreferences.tsx                 | Include excluded agent with fresh completion in dock preview when enabled.                                                                                                                            |
+| 4841045863               | src/components/WorkspaceData.tsx; shared/contracts.ts | Omit selection for full imports; raise partial selection bound to cover supported collections.                                                                                                        |
+| Review architecture note | server/runner.ts                                      | Retain provider lease until subprocess close, including abort/finish; existing runner focused tests pass. Persistent single-process reuse is still unimplemented.                                     |
+| Review performance note  | server/memory-reviews.ts                              | Check review enable before building a full snapshot.                                                                                                                                                  |
+
+The broad unit run after these edits initially failed because three new labels
+were not extracted into catalogs. All catalogs now include them (hi/es/de
+authored, remaining entries explicit English fallback), and the catalog-focused
+regression passes. No assertion or timeout was relaxed.
+
+The earlier fresh companion screenshots were inspected: the provider account
+page showed account-specific models and retained context size, while the island
+settings showed responsive controls and the native-window unavailable message.
+The captured island preview had no displayed agent, so it does not establish a
+visual pass for a populated native or in-app companion.

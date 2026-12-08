@@ -124,6 +124,9 @@ test('named key accounts refuse bad keys, discover per-key models and persist ag
     expect((await auditPage(page)).findings).toEqual([]);
     expect(errors).toEqual([]);
     await page.screenshot({ path: info.outputPath('accounts-context.png') });
+    await page.getByRole('button', { name: 'Switch to Account owner', exact: true }).click();
+    await expect(page.locator('.composer-area')).toContainText('provider policy can override');
+    await expect(page.locator('.composer-area')).not.toContainText('extractive compaction at 75%');
   } finally {
     host.close();
     await context.close();

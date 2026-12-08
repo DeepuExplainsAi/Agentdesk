@@ -3,7 +3,7 @@ import { t as tr, label } from '../i18n';
 import { RunnerManager } from './Depth';
 import { createSignal, onCleanup, For, Show } from 'solid-js';
 import type { Provider, Snapshot } from '../../shared/types';
-import { command, setSnapshot, snapshot, notify } from '../api';
+import { command, setSnapshot, snapshot, notify, identity } from '../api';
 import Icon from './Icon';
 import { Badge, Field, Modal, Toggle } from './UI';
 const nativeProviders = [
@@ -187,10 +187,15 @@ export default function Providers() {
                 : tr('mdd1841d29502')}
           </Badge>
         </h1>
-        <ProviderPreferences
-          id={provider()!.id}
-          allowKeys={provider()?.kind === 'openai' && !provider()?.environmentManaged}
-        />
+        <Show
+          when={identity()?.role === 'owner'}
+          fallback={<p>{tr('r17ProviderOwnerPreferences')}</p>}
+        >
+          <ProviderPreferences
+            id={provider()!.id}
+            allowKeys={provider()?.kind === 'openai' && !provider()?.environmentManaged}
+          />
+        </Show>
         <h3 class="provider-other-heading">{tr('m5bbbe53187ad')}</h3>
         <div class="setting-row">
           <span>
@@ -264,6 +269,9 @@ export default function Providers() {
         >
           <p role="status">{tr('r16ProviderNoModels')}</p>
         </Show>
+        <Show when={identity()?.role !== 'owner'}>
+          <p>{tr('r17ProviderOwnerModels')}</p>
+        </Show>
         <For each={models().filter((m) => m.toLowerCase().includes(modelQuery().toLowerCase()))}>
           {(m) => (
             <div class="provider-model-row">
@@ -271,7 +279,7 @@ export default function Providers() {
               <Toggle
                 label={m}
                 value={!provider()?.disabledModels?.includes(m)}
-                disabled={busy() || !provider()?.models.includes(m)}
+                disabled={busy() || !provider()?.models.includes(m) || identity()?.role !== 'owner'}
                 onChange={(enabled) =>
                   void mutate('provider.modelUse', { id: provider()!.id, model: m, enabled })
                 }
@@ -474,7 +482,11 @@ function DefaultProvider() {
           onChange={(e) => {
             const id = e.currentTarget.value;
             setProvider(id);
-            setModel(choices().find((p) => p.id === id)?.models[0] || '');
+            const selectedProvider = choices().find((p) => p.id === id);
+            setModel(
+              selectedProvider?.models.find((m) => !selectedProvider.disabledModels?.includes(m)) ||
+                '',
+            );
           }}
         >
           <option value="">{tr('r16ProviderAutomatic')}</option>
@@ -494,7 +506,18 @@ function DefaultProvider() {
             value={model()}
             onChange={(e) => setModel(e.currentTarget.value)}
           >
-            <For each={choices().find((p) => p.id === provider())?.models || []}>
+            <For
+              each={
+                choices()
+                  .find((p) => p.id === provider())
+                  ?.models.filter(
+                    (m) =>
+                      !choices()
+                        .find((p) => p.id === provider())
+                        ?.disabledModels?.includes(m),
+                  ) || []
+              }
+            >
               {(m) => (
                 <option value={m} selected={model() === m}>
                   {m}

@@ -14,7 +14,13 @@ export default function SurfacePreferences(props: { island: boolean }) {
   const agents = () =>
     (snapshot()?.agents || [])
       .filter(
-        (a) => !a.hidden && (!draft().excluded.includes(a.id) || (draft().unread && a.unread)),
+        (a) =>
+          !a.hidden &&
+          (!draft().excluded.includes(a.id) ||
+            (draft().unread && a.unread) ||
+            (!props.island &&
+              draft().finished &&
+              surfaceEvents().some((e) => e.agentId === a.id && e.kind === 'finished'))),
       )
       .slice(0, props.island && !draft().multi ? 1 : undefined);
   return (
@@ -148,7 +154,9 @@ export default function SurfacePreferences(props: { island: boolean }) {
           class="surface-preview"
           classList={{
             'surface-autohide': draft().autoHide,
-            'surface-question': surfaceEvents().some((e) => e.kind === 'question'),
+            'surface-edge-strip': draft().edgeStrip,
+            'surface-question':
+              draft().edgeStrip && surfaceEvents().some((e) => e.kind === 'question'),
           }}
           data-edge={draft().edge}
           style={{

@@ -2338,5 +2338,9 @@
   "m14e29f25879f": "La ejecución de conexiones personalizadas está desactivada en este servidor. Las conexiones guardadas se conservan.",
   "m52e91897b9fa": "Dirección de conexión del espacio de trabajo",
   "m3f3f67d7fda4": "Copiar dirección de conexión",
-  "r17RefreshSavedPreferences": "Actualizar preferencias guardadas"
+  "r17RefreshSavedPreferences": "Actualizar preferencias guardadas",
+  "r17SavedContextHint": " tokens aproximados del historial · ventana guardada del agente; la política del proveedor puede cambiar este tamaño o desactivar la compactación anticipada",
+  "r17WorkspaceLoading": "Cargando espacio de trabajo…",
+  "r17ProviderOwnerPreferences": "Solo el propietario del espacio puede gestionar las preferencias del proveedor.",
+  "r17ProviderOwnerModels": "Solo el propietario del espacio puede cambiar la disponibilidad de modelos."
 }

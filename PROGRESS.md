@@ -716,3 +716,15 @@ agent-readable file grant. No merge-ready claim is made by this progress entry.
 Fresh full verification is running against the worktree; failed receipts are kept
 under ignored `.agentdesk/round17/`. Final head, hosted checks, complete layout/
 control results and fresh automated review dispositions remain pending.
+
+### R17 automated review follow-up — still incomplete
+
+The automated review on the previously pushed implementation returned twenty
+actionable inline findings and an execution-lease architecture issue. The
+follow-up patch contains targeted fixes and the dispositions table; one
+scheduling timezone boundary remains explicitly partial. Local format,
+351 unit tests, 37 offline contracts, web and desktop builds passed on the
+updated source; the full browser/layout/control sweep is still running. Earlier
+interrupted attempts are not passes. The existing OCR table describes older
+bytes, not the current worktree. Hosted checks and independent review of the
+follow-up head remain pending. No readiness claim.

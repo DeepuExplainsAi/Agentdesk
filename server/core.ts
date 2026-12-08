@@ -17,7 +17,15 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { EventEmitter } from 'node:events';
 import { commandSchemas, type CommandName } from '../shared/contracts';
-import type { Agent, Snapshot, Settings, Message, Delivery, Skill } from '../shared/types';
+import type {
+  Agent,
+  Snapshot,
+  Settings,
+  Message,
+  Delivery,
+  Skill,
+  Provider,
+} from '../shared/types';
 import { Store } from './db';
 export const uid = (prefix: string) => `${prefix}-${randomUUID()}`;
 export const defaultSettings: Settings = {
@@ -46,12 +54,14 @@ export class Core {
   readonly trace: ReturnType<typeof mechanismRecorder>;
   constructor(readonly store: Store) {
     this.trace = mechanismRecorder(store.dir, (step) => this.events.emit('mechanism', step));
+    const demo = store.get<Provider>('providers', 'demo');
     store.put('providers', {
       id: 'demo',
       name: 'Offline demo',
       kind: 'demo',
       baseUrl: '',
       models: ['demo-v1', 'demo-concise'],
+      disabledModels: demo?.disabledModels?.filter((m) => ['demo-v1', 'demo-concise'].includes(m)),
       enabled: true,
       hasKey: false,
     });
@@ -769,7 +779,6 @@ export class Core {
       }
       case 'agent.update': {
         const old = this.require<Agent>('agents', input.id);
-        selectedAccount(this, { ...old, ...input });
         if (
           old.status === 'working' &&
           ['provider', 'model', 'effort'].some((key) => input[key] !== undefined)
@@ -778,6 +787,7 @@ export class Core {
           const model = input.model ?? old.pendingModel ?? old.model;
           const effort = input.effort ?? old.pendingEffort ?? old.effort;
           this.validateProvider(provider, model);
+          selectedAccount(this, { ...old, ...input, provider, model });
           const pending = provider !== old.provider || model !== old.model || effort !== old.effort;
           result = this.store.put('agents', {
             ...old,
@@ -792,6 +802,7 @@ export class Core {
           });
         } else {
           this.validateProvider(input.provider ?? old.provider, input.model ?? old.model);
+          selectedAccount(this, { ...old, ...input });
           result = this.store.put('agents', { ...old, ...input, updatedAt: Date.now() });
         }
         break;

@@ -195,3 +195,47 @@ it('rejects imported defaults with an invalid timezone or an agent limit below t
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+it('rejects a selected routine result whose delivery was excluded, before writing', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'agentdesk-result-dependency-'));
+  const source = new Core(new Store(join(root, 'source')));
+  const destination = new Core(new Store(join(root, 'destination')));
+  for (const core of [source, destination]) registerBackup(core);
+  try {
+    const agent = await source.execute('agent.create', { name: 'Routine owner' });
+    source.delivery({
+      id: 'delivery-one',
+      agentId: agent.id,
+      conversationId: agent.id,
+      clientMessageId: 'client-one',
+      text: 'fixture',
+      status: 'error',
+      queueOrder: 0,
+      createdAt: 1,
+      lane: 'main',
+    });
+    source.store.put('routineResults', {
+      id: 'result-one',
+      deliveryId: 'delivery-one',
+      status: 'error',
+      notice: 'fixture',
+      createdAt: 1,
+    });
+    const backup = await source.execute('workspace.backup');
+    const selection = [
+      { collection: 'agents', id: agent.id },
+      { collection: 'routineResults', id: 'result-one' },
+    ];
+    await expect(destination.execute('workspace.preview', { backup, selection })).rejects.toThrow(
+      'routine result delivery',
+    );
+    expect(destination.snapshot().agents).toHaveLength(0);
+    selection.push({ collection: 'deliveries', id: 'delivery-one' });
+    await destination.execute('workspace.restore', { backup, selection });
+    expect(destination.store.get('routineResults', 'result-one')).toBeTruthy();
+  } finally {
+    source.store.close();
+    destination.store.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});

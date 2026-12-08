@@ -1,0 +1,9 @@
+[WebServer] (node:304889) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+  ✓  1 tests/e2e/round17-settings.spec.ts:8:1 › named key accounts refuse bad keys, discover per-key models and persist agent/context choices (14.4s)
+  ✓  2 tests/e2e/round17-settings.spec.ts:135:1 › dock/island preferences, promos and the update route survive real user interaction and reload (9.6s)
+
+  2 passed (25.9s)

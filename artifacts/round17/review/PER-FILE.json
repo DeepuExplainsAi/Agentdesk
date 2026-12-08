@@ -52,7 +52,7 @@
     },
     {
       "path": "artifacts/round17/review/DISPOSITIONS.md",
-      "sha256": "d6d863435058839fbb9c0547ba2990168ca2ffe9ac9ff69686aa04b6f4e59257",
+      "sha256": "68c7fc843b49b67301b90c13cefc72e074a5000d4f025b08049de6dfc8236e42",
       "high": 0,
       "critical": 0,
       "medium": 0,
@@ -268,7 +268,7 @@
     },
     {
       "path": "src/App.tsx",
-      "sha256": "388bb0110a0b502cbf95242727ca4cba317fff13aee0c96cd9a6ca4a662b6e19",
+      "sha256": "ba6f195ae55b163d6a663c3c119fcc86b4af86789432d7019753ec5be37d424c",
       "high": 0,
       "critical": 0,
       "medium": 0,
@@ -380,7 +380,7 @@
     },
     {
       "path": "src/components/SurfacePreferences.tsx",
-      "sha256": "6d7172ea603b5482a2b8a923823a404089691005e9f443b4620c6b5d28daa82b",
+      "sha256": "3f65016632a84b77a3f98e0c0ac2b179911687bd030eb8267da598f7c4db7c7d",
       "high": 0,
       "critical": 0,
       "medium": 0,
@@ -404,11 +404,11 @@
     },
     {
       "path": "src/layout-fixes.css",
-      "sha256": "64b1cf1e3dca552dd227755daed0ff4267292609691a1724059cc4dae8dc4304",
+      "sha256": "8f67b08b964d08ebd13dadabceb63e248b27d610dcd5d21d28b4b6bdc99a1832",
       "high": 0,
       "critical": 0,
       "medium": 0,
-      "inspection": "Announcement bounded without deleting accessible text; companion labels scoped and token-based; motion reduction retained."
+      "inspection": "Reinspected: bounded live text; compositor-only traveling wash with reduced motion avoids border-paint regression; scoped token-based controls."
     },
     {
       "path": "src/locales/ar.json",
@@ -612,11 +612,11 @@
     },
     {
       "path": "tests/surfaces.test.ts",
-      "sha256": "40f6278c42d2d259caeb1cf09ec4a3fbc448466808b2d65e4e24cbca80fdbd1b",
+      "sha256": "27abdbc418395046eb8f6451b71dbd458f80606aa58f427d5aac04a17f2d9eab",
       "high": 0,
       "critical": 0,
       "medium": 0,
-      "inspection": "Shared question/unread/working/completion projection, expiry/style gating and schema bounds."
+      "inspection": "Shared events/expiry/schema assertions retained; keyframes restricted to transform/opacity to prevent known screenshot/interaction stall."
     },
     {
       "path": "tests/workspace-defaults.test.ts",

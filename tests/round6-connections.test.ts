@@ -109,13 +109,21 @@ it('rotates encrypted account keys on rate limits and fails over to backup model
       if (req.method === 'GET' && req.url === '/v1/models') {
         res.setHeader('Content-Type', 'application/json');
         res.end(
-          JSON.stringify({ data: ['primary', 'unavailable', 'backup'].map((id) => ({ id })) }),
+          JSON.stringify({
+            data: (req.headers.authorization === 'Bearer restricted'
+              ? ['primary']
+              : ['primary', 'unavailable', 'backup']
+            ).map((id) => ({ id })),
+          }),
         );
         return;
       }
       const model = JSON.parse(data).model;
       seen.push(model + ':' + req.headers.authorization);
-      if (model === 'primary' && req.headers.authorization === 'Bearer limited') {
+      if (
+        model === 'primary' &&
+        ['Bearer limited', 'Bearer restricted'].includes(String(req.headers.authorization))
+      ) {
         res.writeHead(429);
         res.end();
       } else if (model === 'unavailable') {
@@ -169,6 +177,41 @@ it('rotates encrypted account keys on rate limits and fails over to backup model
     for (let i = 0; i < 200 && core.getDelivery(b.id).status !== 'complete'; i++) await wait();
     expect(core.getDelivery(b.id).status).toBe('complete');
     expect(seen.some((s) => s.startsWith('backup:'))).toBe(true);
+    const q = await core.execute('provider.save', {
+      name: 'Fallback',
+      baseUrl: p.baseUrl,
+      models: ['backup'],
+      enabled: true,
+    });
+    const restricted = (
+      await core.execute('provider.accountAdd', { id: p.id, apiKey: 'restricted' })
+    ).accounts[0];
+    await core.execute('agent.update', { id: a.id, provider: p.id, model: 'primary' });
+    await core.execute('provider.accountAssign', {
+      agentId: a.id,
+      accountId: restricted.id,
+      model: 'primary',
+    });
+    await core.execute('provider.backups', {
+      agentId: a.id,
+      models: [
+        { provider: p.id, model: 'backup' },
+        { provider: q.id, model: 'backup' },
+      ],
+    });
+    const fallback = await core.execute('message.send', {
+      agentId: a.id,
+      text: 'restricted',
+      clientMessageId: 'restricted-test',
+    });
+    for (let i = 0; i < 200 && core.getDelivery(fallback.id).status !== 'complete'; i++)
+      await wait();
+    expect(core.getDelivery(fallback.id)).toMatchObject({
+      status: 'complete',
+      provider: q.id,
+      model: 'backup',
+    });
+    expect(seen).not.toContain('backup:Bearer restricted');
     expect(JSON.stringify(core.snapshot())).not.toContain('limited');
   } finally {
     server.closeAllConnections();

@@ -78,6 +78,10 @@ it('validates and persists effective defaults, enforces live agent/concurrency l
     await new Promise<void>((r) => setImmediate(r));
     expect(entered).toEqual([a.id]);
     expect(core.getDelivery(second.id).status).toBe('queued');
+    await core.execute('settings.update', { threadsAtSameTime: 2 });
+    await new Promise<void>((r) => setImmediate(r));
+    expect(entered).toEqual([a.id, b.id]);
+    expect(core.getDelivery(second.id).status).toBe('running');
     release();
     await runtime.settle();
     expect(core.getDelivery(first.id).status).toBe('complete');

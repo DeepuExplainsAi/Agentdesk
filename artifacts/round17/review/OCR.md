@@ -1,5 +1,11 @@
 # R17 delegated file inspection
 
+> **Historical, not current-head clearance:** this table describes the bounded
+> host inspection before the automated review and follow-up changes. Several
+> recorded hashes are now stale, and the additional follow-up/evidence files
+> have not received a complete per-file inspection. Zero findings below is not
+> a current-head OCR result; current OCR and automated re-review remain pending.
+
 OCR 1.14.9 delegation rules were resolved in five batches and applied by the
 host agent to the changed code/diffs and their interacting paths. This is not an
 independent automated review or an acceptance verdict. Code uses Solid, so

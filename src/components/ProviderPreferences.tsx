@@ -160,7 +160,12 @@ export default function ProviderPreferences(props: { id: string; allowKeys: bool
                         <option value="">{tr('m60001968b88c')}</option>
                         <For each={data().accounts}>
                           {(a) => (
-                            <For each={a.models}>
+                            <For
+                              each={a.models.filter((m) => {
+                                const p = snapshot()?.providers.find((p) => p.id === props.id);
+                                return p?.models.includes(m) && !p.disabledModels?.includes(m);
+                              })}
+                            >
                               {(m) => (
                                 <option
                                   value={JSON.stringify([a.id, m])}
