@@ -144,3 +144,9 @@ the subsequent patch but an independent review of that patch is not established.
 No additional review request was made, and no no-new-findings claim is made.
 The prior browser sweep was stopped after the review returned and is partial,
 not a pass. Focused tests pass 26/26 after the fix; a new full run is required.
+
+The first full check after loop 3 passed 354 unit tests and 37 offline tests but
+failed TypeScript because the new pre-abort fixture omitted two required
+runner-definition arrays. The fixture now supplies both empty arrays, and the
+unchanged build passes; a fresh full sweep is running. This test-only correction
+does not alter runner behavior or the review-loop count.
