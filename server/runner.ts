@@ -123,8 +123,13 @@ export async function runJsonLines(
         else child.kill('SIGKILL');
       } catch {}
     };
-    let outcome: Error | undefined;
+    let outcome: Error | undefined,
+      finalized = false;
+    let drainTimer: ReturnType<typeof setTimeout> | undefined;
     const finalize = () => {
+      if (finalized) return;
+      finalized = true;
+      if (drainTimer) clearTimeout(drainTimer);
       untrack();
       outcome ? reject(outcome) : resolve();
     };
@@ -149,6 +154,24 @@ export async function runJsonLines(
     const timer = setTimeout(() => done(new PublicError('Runner timed out')), timeout);
     signal.addEventListener('abort', abort, { once: true });
     child.on('error', () => done(new PublicError('Runner could not start')));
+    child.on('exit', (code) => {
+      clearTimeout(timer);
+      // A detached descendant can inherit the pipes after the direct child has
+      // exited. Do not hold the provider lease forever waiting for its handles.
+      drainTimer = setTimeout(() => {
+        child.stdin.destroy();
+        child.stdout.destroy();
+        child.stderr.destroy();
+        if (!settled)
+          done(
+            (finished || !!adapter) && code === 0
+              ? undefined
+              : new PublicError('Runner crashed before finish; resume or retry available'),
+            true,
+          );
+        else finalize();
+      }, 1000);
+    });
     child.on('close', (code) => {
       if (settled) finalize();
       else

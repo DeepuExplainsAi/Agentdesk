@@ -509,3 +509,27 @@ it('single-agent import recreates validated skill workspace files on a clean des
     target.store.close();
   }
 });
+
+it.skipIf(process.platform === 'win32')(
+  'bounds a detached descendant holding runner pipes after the direct child exits',
+  async () => {
+    const pidFile = join(dir, 'descendant.pid');
+    const started = Date.now();
+    try {
+      await runJsonLines(
+        { ...def, args: [resolve('tests/fixtures/runner-leaked-pipe.mjs'), pidFile] },
+        {},
+        () => {},
+        new AbortController().signal,
+        {},
+        500,
+      );
+      expect(Date.now() - started).toBeLessThan(4000);
+    } finally {
+      try {
+        process.kill(Number(readFileSync(pidFile, 'utf8')), 'SIGKILL');
+      } catch {}
+    }
+  },
+  5000,
+);

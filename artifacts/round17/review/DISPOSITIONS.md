@@ -116,3 +116,18 @@ page showed account-specific models and retained context size, while the island
 settings showed responsive controls and the native-window unavailable message.
 The captured island preview had no displayed agent, so it does not establish a
 visual pass for a populated native or in-app companion.
+
+## Automated review on 4c01df1 (owner-round loop 2)
+
+| comment                                | file             | disposition                                                                                                                                                                                                                         |
+| -------------------------------------- | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 4841497007                             | server/backup.ts | Normalize results of deleted routines in export and legacy import; retain selected live-result dependency checks. The actual deleted-agent/old-backup regression was red before the fix.                                            |
+| 4841497017                             | server/runner.ts | Wait for direct-child exit, then bound inherited-pipe draining and finalize only after close or bounded cleanup. Detached-descendant fixture was red before the fix and passes after; fixture explicitly terminates its descendant. |
+| Review architecture note: skill parent | server/backup.ts | Use the native path implementation's `dirname` for exclusive managed-skill file creation. Existing preview/apply skill regressions pass on this host; Windows-host execution remains a separate hosted check.                       |
+| Review architecture note: pipe hang    | server/runner.ts | Same bounded post-exit drain fix as 4841497017; no lease is released before direct-child exit is observed.                                                                                                                          |
+
+The earlier broad sweep was deliberately stopped after this new review arrived;
+its partial browser inventory is not a pass. A fresh sweep is required for this
+follow-up patch. The focused review regressions pass 25 tests across three files;
+red and green receipts are retained. The test reproducing the pipe issue is
+skipped on Windows and the platform-specific behavior still requires hosted CI.

@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
 import { statSync } from 'node:fs';
+import { dirname } from 'node:path';
 import type { Core } from './core';
 import { PublicError } from './public-error';
 import { validateGraph } from './workflows';
@@ -122,6 +123,8 @@ export function workspaceBackup(core: Core) {
     enabled: false,
   }));
   data.routineOptions = data.routineOptions.map(({ secretHash, ...row }: any) => row);
+  const routineIds = new Set(data.routines.map((row: { id: string }) => row.id));
+  data.routineResults = data.routineResults.filter((row: { id: string }) => routineIds.has(row.id));
   const attachmentCounts = new Map(
     s.messages.map((message) => [message.id, message.attachments?.length || 0]),
   );
@@ -342,6 +345,11 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
   const byDelivery = new Map<string, import('../shared/types').Delivery>(
     clean.deliveries.map((row: import('../shared/types').Delivery) => [row.id, row]),
   );
+  const routineIds = new Set(clean.routines.map((row: { id: string }) => row.id));
+  // Historical exports may contain results for routines deleted with their agent.
+  clean.routineResults = clean.routineResults.filter((row: { id: string }) =>
+    routineIds.has(row.id),
+  );
   for (const result of clean.routineResults)
     if (result.deliveryId && !byDelivery.has(result.deliveryId))
       throw new PublicError('Backup routine result delivery reference invalid');
@@ -508,7 +516,7 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
   try {
     core.store.transaction(() => {
       for (const file of files) {
-        mkdirSync(file.path.slice(0, file.path.lastIndexOf('/')), { recursive: true, mode: 0o700 });
+        mkdirSync(dirname(file.path), { recursive: true, mode: 0o700 });
         writeFileSync(file.path, file.content, { mode: 0o600, flag: 'wx' });
         created.push(file.path);
       }
@@ -558,6 +566,9 @@ export function registerBackup(core: Core) {
       selection.some((item) => !available.has(item.collection + ':' + item.id))
     )
       throw new PublicError('Choose distinct items from the verified preview');
+    for (const item of selection)
+      if (item.collection === 'routineResults' && !chosen.has('routines:' + item.id))
+        throw new PublicError('Choose the routine referenced by its result');
     const bundle = JSON.parse(JSON.stringify(backup));
     for (const collection of [...collections, 'messages', 'deliveries'])
       bundle.data[collection] = (bundle.data[collection] || []).filter((row: { id: string }) =>

@@ -728,3 +728,10 @@ updated source; the full browser/layout/control sweep is still running. Earlier
 interrupted attempts are not passes. The existing OCR table describes older
 bytes, not the current worktree. Hosted checks and independent review of the
 follow-up head remain pending. No readiness claim.
+
+The second automated review found orphaned routine results and inherited runner
+pipes could block recovery, plus a portable path issue. Regressions reproduced the
+first two before correction; focused tests pass after the fixes. The interrupted
+browser sweep is not a pass. A new full-source sweep and a third automated review
+remain pending; required scope gaps and the absent private-value audit still block
+readiness.

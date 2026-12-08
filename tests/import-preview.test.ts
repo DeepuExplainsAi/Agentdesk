@@ -214,6 +214,19 @@ it('rejects a selected routine result whose delivery was excluded, before writin
       createdAt: 1,
       lane: 'main',
     });
+    source.store.put('routines', {
+      id: 'result-one',
+      name: 'Live routine',
+      agentId: agent.id,
+      prompt: 'Check',
+      kind: 'daily',
+      time: '09:00',
+      cron: '0 9 * * 1-5',
+      timezone: 'UTC',
+      nextRun: Date.now() + 60000,
+      enabled: true,
+      createdAt: 1,
+    });
     source.store.put('routineResults', {
       id: 'result-one',
       deliveryId: 'delivery-one',
@@ -222,8 +235,17 @@ it('rejects a selected routine result whose delivery was excluded, before writin
       createdAt: 1,
     });
     const backup = await source.execute('workspace.backup');
+    const missingRoutine = [
+      { collection: 'agents', id: agent.id },
+      { collection: 'routineResults', id: 'result-one' },
+      { collection: 'deliveries', id: 'delivery-one' },
+    ];
+    await expect(
+      destination.execute('workspace.preview', { backup, selection: missingRoutine }),
+    ).rejects.toThrow('routine referenced');
     const selection = [
       { collection: 'agents', id: agent.id },
+      { collection: 'routines', id: 'result-one' },
       { collection: 'routineResults', id: 'result-one' },
     ];
     await expect(destination.execute('workspace.preview', { backup, selection })).rejects.toThrow(
@@ -233,6 +255,70 @@ it('rejects a selected routine result whose delivery was excluded, before writin
     selection.push({ collection: 'deliveries', id: 'delivery-one' });
     await destination.execute('workspace.restore', { backup, selection });
     expect(destination.store.get('routineResults', 'result-one')).toBeTruthy();
+  } finally {
+    source.store.close();
+    destination.store.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it('imports old backups with orphaned routine results after an agent is deleted', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'agentdesk-result-orphan-'));
+  const source = new Core(new Store(join(root, 'source')));
+  const destination = new Core(new Store(join(root, 'destination')));
+  for (const core of [source, destination]) registerBackup(core);
+  try {
+    const agent = await source.execute('agent.create', { name: 'Deleted routine owner' });
+    source.store.put('routines', {
+      id: 'routine-one',
+      name: 'Routine',
+      agentId: agent.id,
+      prompt: 'Check',
+      kind: 'daily',
+      time: '09:00',
+      cron: '0 9 * * 1-5',
+      timezone: 'UTC',
+      nextRun: Date.now() + 60000,
+      enabled: true,
+      createdAt: 1,
+    });
+    source.delivery({
+      id: 'delivery-one',
+      agentId: agent.id,
+      conversationId: agent.id,
+      clientMessageId: 'client-one',
+      text: 'fixture',
+      status: 'complete',
+      queueOrder: 0,
+      createdAt: 1,
+      lane: 'main',
+      routineId: 'routine-one',
+    });
+    source.store.put('routineResults', {
+      id: 'routine-one',
+      deliveryId: 'delivery-one',
+      status: 'complete',
+      notice: 'done',
+      createdAt: 1,
+    });
+    await source.execute('agent.delete', { id: agent.id });
+    const backup = await source.execute('workspace.backup');
+    // Emulate a checksum-valid older export that retained the now-obsolete result.
+    backup.data.routineResults = [
+      {
+        id: 'routine-one',
+        deliveryId: 'delivery-one',
+        status: 'complete',
+        notice: 'done',
+        createdAt: 1,
+      },
+    ];
+    const { createHash } = await import('node:crypto');
+    backup.sha256 = createHash('sha256').update(JSON.stringify(backup.data)).digest('hex');
+    const preview = await destination.execute('workspace.preview', { backup });
+    expect(preview.counts.routineResults).toBe(0);
+    await destination.execute('workspace.restore', { backup });
+    expect(destination.store.all('routineResults')).toHaveLength(0);
   } finally {
     source.store.close();
     destination.store.close();
