@@ -1,3 +1,4 @@
+import MemoryPreferences from './MemoryPreferences';
 import { readPalette } from '../../shared/palette';
 import { downloadJson } from './Depth';
 import { appearance, setAppearance } from '../appearance';
@@ -68,11 +69,12 @@ export default function Settings(props: {
   onClose: () => void;
   onPage: (page: any) => void;
   initialLocal?: boolean;
+  initialTab?: string;
   questionTabs?: JSX.Element;
 }) {
   let dialog!: HTMLElement;
   manageDialog(() => dialog, props.onClose);
-  const [tab, setTab] = createSignal('General');
+  const [tab, setTab] = createSignal(props.initialTab || 'General');
   const [local, setLocal] = createSignal(props.initialLocal || false);
   const [query, setQuery] = createSignal('');
   const settings = () => snapshot()?.settings;
@@ -187,6 +189,7 @@ export default function Settings(props: {
                 <Providers />
               </Match>
               <Match when={tab() === 'Memory'}>
+                <MemoryPreferences />
                 <Memories />
               </Match>
               <Match when={tab() === 'Vault'}>
@@ -235,8 +238,11 @@ export default function Settings(props: {
                 </>
               }
             >
-              <Match when={local() && ['Personality', 'Agent defaults'].includes(tab())}>
-                <LocalPreferences name={tab()} />
+              <Match
+                when={local() && ['Personality', 'Agent defaults'].includes(tab()) && tab()}
+                keyed
+              >
+                {(name) => <LocalPreferences name={name} />}
               </Match>
               <Match when={local() && tab() === 'Browser profiles'}>
                 <BrowserProfiles />
@@ -257,14 +263,17 @@ export default function Settings(props: {
                   <StorageManager />
                 </Show>
               </Match>
-              <Match when={local() && hasLocalPreview(tab())}>
-                <LocalSettingsPreview name={tab()} />
+              <Match when={local() && hasLocalPreview(tab()) && tab()} keyed>
+                {(name) => <LocalSettingsPreview name={name} />}
               </Match>
               <Match when={!local() && tab() === 'Updates'}>
                 <DesktopUpdates />
               </Match>
-              <Match when={!local() && tab() !== 'Invitations' && hasNativeLayout(tab())}>
-                <NativeSettings name={tab()} />
+              <Match
+                when={!local() && tab() !== 'Invitations' && hasNativeLayout(tab()) && tab()}
+                keyed
+              >
+                {(name) => <NativeSettings name={name} />}
               </Match>
               <Match when={tab() === 'General' && !local()}>
                 <Show when={identity()?.role === 'owner'}>
@@ -547,7 +556,7 @@ export default function Settings(props: {
                       <strong>{tr('mad55b73eb9e0')}</strong>
                       <small>{tr('m5232d5815dc7')}</small>
                     </span>
-                    <Badge>{'Manrope'}</Badge>
+                    <Badge>{tr('mdfdf6039b8f0')}</Badge>
                   </div>
                 </div>
               </Match>

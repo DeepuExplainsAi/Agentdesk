@@ -4218,3 +4218,10 @@ html {
 :root {
   --library-card-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
 }
+
+:root {
+  --surface-border: 3px solid var(--accent-primary);
+  --surface-transparent: transparent;
+  --surface-promo-padding: 4px 8px;
+  --surface-finished-shadow: inset 0 0 0 2px var(--accent-primary);
+}

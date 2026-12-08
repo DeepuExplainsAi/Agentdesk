@@ -376,3 +376,28 @@ runs only the current test runtime's version command with a specific agent grant
 - Canvas commands occupy a separate layout row instead of floating over node
   run/result controls on reduced-height viewports. Pan/zoom stays on the actual
   canvas surface; command-bar scrolling is not used to hide a control overlap.
+
+## R17 combined sweep assumptions
+
+- Extend the existing provider/settings/import/companion mechanisms on draft PR #4;
+  do not introduce competing preference stores or another pull request.
+- API-key validation means an authenticated, bounded `/models` request to the
+  configured endpoint, not a paid inference or a promise about every vendor.
+  Environment-managed credentials are not editable through account forms.
+- Per-provider context policy retains the last numeric size when switching to
+  model-limit mode. Model-limit mode disables early compaction; the provider
+  enforces its real maximum. Legacy explicit agent budgets are not silently erased.
+- A provider execution lease prevents overlapping turn subprocesses. This is not
+  a promise of persistent protocol multiplexing for single-shot adapters.
+- Automatic memory review is local extractive proposal generation, off by default;
+  it makes no additional provider call and never learns before the existing owner
+  approval step. It does not verify the quoted assistant's assertions.
+- Item selection never silently imports dependencies. Review/apply revalidate the
+  subset; missing references require the user to select the dependencies explicitly.
+  The shown workspace settings remain included.
+- Companion preferences belong to a server workspace; promo dismissal belongs to
+  the current browser/server origin. Native capabilities and installed-shell
+  acceptance remain separate from the working preview.
+- No published-release dates or unprovided third-party export schemas are invented.
+  Unsupported converters, retention policy, native rendering and persistent process
+  reuse remain explicit gaps, not successful behavior checks.

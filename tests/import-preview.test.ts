@@ -92,3 +92,106 @@ it('previews and restores skills with duplicate agent assignments exactly once',
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+it('refuses cross-record managed skill destination collisions during preview, before any write', async () => {
+  const { createHash } = await import('node:crypto');
+  const root = mkdtempSync(join(tmpdir(), 'agentdesk-preview-collision-'));
+  const source = new Core(new Store(join(root, 'source')));
+  const destination = new Core(new Store(join(root, 'destination')));
+  for (const core of [source, destination]) {
+    registerBackup(core);
+    registerKnowledge(core, new Secrets(core.store));
+  }
+  try {
+    const agent = await source.execute('agent.create', { name: 'Skill owner' });
+    await source.execute('skill.save', {
+      name: 'same-path',
+      description: 'Original',
+      content: 'Original content',
+      agentIds: [agent.id],
+      enabled: true,
+    });
+    const backup = await source.execute('workspace.backup');
+    backup.data.skills.push({
+      ...backup.data.skills[0],
+      id: 'distinct-skill-record',
+      content: 'Conflicting content',
+    });
+    backup.sha256 = createHash('sha256').update(JSON.stringify(backup.data)).digest('hex');
+    const before = JSON.stringify(destination.snapshot());
+    await expect(destination.execute('workspace.preview', { backup })).rejects.toThrow(
+      'destination',
+    );
+    expect(JSON.stringify(destination.snapshot())).toBe(before);
+    expect(existsSync(join(root, 'destination', 'Agents'))).toBe(false);
+  } finally {
+    source.store.close();
+    destination.store.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it('preflights selected dependencies and restores only reviewed selected records', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'agentdesk-selection-'));
+  const source = new Core(new Store(join(root, 'source'))),
+    destination = new Core(new Store(join(root, 'destination')));
+  for (const core of [source, destination]) {
+    registerBackup(core);
+    registerKnowledge(core, new Secrets(core.store));
+  }
+  try {
+    const selected = await source.execute('agent.create', { name: 'Selected' });
+    await source.execute('agent.create', { name: 'Not selected' });
+    const skill = await source.execute('skill.save', {
+      name: 'needs-owner',
+      description: 'Requires selected owner',
+      content: 'Reviewed',
+      agentIds: [selected.id],
+      enabled: true,
+    });
+    const backup = await source.execute('workspace.backup');
+    const invalid = [{ collection: 'skills', id: skill.id }];
+    await expect(
+      destination.execute('workspace.preview', { backup, selection: invalid }),
+    ).rejects.toThrow('missing agent');
+    expect(destination.snapshot().agents).toHaveLength(0);
+    const selection = [{ collection: 'agents', id: selected.id }, ...invalid];
+    const preview = await destination.execute('workspace.preview', { backup, selection });
+    expect(preview.items.map((i: any) => i.id)).toEqual([selected.id, skill.id]);
+    expect(destination.snapshot().agents).toHaveLength(0);
+    await destination.execute('workspace.restore', { backup, selection });
+    expect(destination.snapshot().agents.map((a) => a.id)).toEqual([selected.id]);
+    expect(destination.snapshot().skills.map((s) => s.id)).toEqual([skill.id]);
+  } finally {
+    source.store.close();
+    destination.store.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});
+
+it('rejects imported defaults with an invalid timezone or an agent limit below the reviewed count', async () => {
+  const { createHash } = await import('node:crypto');
+  const root = mkdtempSync(join(tmpdir(), 'agentdesk-import-defaults-'));
+  const source = new Core(new Store(join(root, 'source')));
+  const destination = new Core(new Store(join(root, 'destination')));
+  for (const core of [source, destination]) registerBackup(core);
+  try {
+    await source.execute('agent.create', { name: 'First' });
+    await source.execute('agent.create', { name: 'Second' });
+    const original = await source.execute('workspace.backup');
+    for (const settings of [{ defaultTimezone: 'Not/AZone' }, { agentLimit: 1 }]) {
+      const backup = structuredClone(original);
+      Object.assign(backup.data.settings, settings);
+      backup.sha256 = createHash('sha256').update(JSON.stringify(backup.data)).digest('hex');
+      await expect(destination.execute('workspace.preview', { backup })).rejects.toThrow();
+      await expect(destination.execute('workspace.restore', { backup })).rejects.toThrow();
+      expect(destination.snapshot().agents).toHaveLength(0);
+    }
+    await destination.execute('workspace.restore', { backup: original });
+    expect(destination.snapshot().agents).toHaveLength(2);
+  } finally {
+    source.store.close();
+    destination.store.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});

@@ -275,7 +275,10 @@ export function RoutineForm(props: { routine?: Routine; agentId?: string; onClos
   const [time, setTime] = createSignal(r?.time || '09:00');
   const [cron, setCron] = createSignal(r?.cron || '0 9 * * 1-5');
   const [timezone, setTimezone] = createSignal(
-    r?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
+    r?.timezone ||
+      String(
+        snapshot()?.settings.defaultTimezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
+      ),
   );
   const [date, setDate] = createSignal(
     new Date((r?.nextRun || Date.now() + 3600000) - new Date().getTimezoneOffset() * 60000)

@@ -1,0 +1,130 @@
+import { it, expect, vi } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createServer } from 'node:http';
+import { Core } from '../server/core';
+import { Store } from '../server/db';
+import { Runtime } from '../server/runtime';
+import { Secrets } from '../server/secrets';
+import { registerProviders } from '../server/providers';
+import { selectedAccount, contextPolicy } from '../server/provider-preferences';
+
+it('validates named keys before saving, sequences names, assigns only exposed models and retains context size', async () => {
+  vi.stubEnv('AGENTDESK_ALLOW_LOCAL_PROVIDERS', '1');
+  const dir = mkdtempSync(join(tmpdir(), 'agentdesk-key-accounts-'));
+  const core = new Core(new Store(dir)),
+    runtime = new Runtime(core),
+    secrets = new Secrets(core.store);
+  const server = createServer((req, res) => {
+    const key = req.headers.authorization;
+    if (key === 'Bearer refused') {
+      res.writeHead(401);
+      res.end();
+      return;
+    }
+    res.setHeader('Content-Type', 'application/json');
+    res.end(JSON.stringify({ data: [{ id: key === 'Bearer first-key' ? 'one' : 'two' }] }));
+  });
+  await new Promise<void>((r) => server.listen(0, '127.0.0.1', r));
+  try {
+    registerProviders(core, secrets, runtime, {});
+    await core.execute('provider.modelUse', { id: 'demo', model: 'demo-v1', enabled: false });
+    expect((await core.execute('agent.create', { name: 'Available automatic model' })).model).toBe(
+      'demo-concise',
+    );
+    const p = await core.execute('provider.save', {
+      name: 'Accounts',
+      baseUrl: `http://127.0.0.1:${(server.address() as any).port}/v1`,
+      models: ['normal'],
+    });
+    await expect(
+      core.execute('provider.accountAdd', { id: p.id, apiKey: 'refused' }),
+    ).rejects.toThrow('Nothing saved');
+    expect(core.store.all('providerAccounts')).toEqual([]);
+    const first = await core.execute('provider.accountAdd', { id: p.id, apiKey: 'first-key' });
+    const second = await core.execute('provider.accountAdd', { id: p.id, apiKey: 'second-key' });
+    expect(first.accounts[0].name).toBe('API key account 1');
+    expect(second.accounts[0].name).toBe('API key account 2');
+    const preferences = await core.execute('provider.preferences', { id: p.id });
+    expect(preferences.accounts.map((a: any) => a.models)).toEqual([['one'], ['two']]);
+    for (const text of [
+      JSON.stringify(preferences),
+      JSON.stringify(core.snapshot()),
+      JSON.stringify(core.store.all('secrets')),
+    ]) {
+      expect(text).not.toContain('first-key');
+      expect(text).not.toContain('second-key');
+      expect(text).not.toContain('refused');
+    }
+    await core.execute('provider.modelUse', { id: p.id, model: 'normal', enabled: false });
+    expect(core.require<any>('providers', p.id).models).toContain('normal');
+    await expect(
+      core.execute('agent.create', { name: 'Unavailable', provider: p.id, model: 'normal' }),
+    ).rejects.toThrow('enabled provider');
+    await core.execute('provider.modelUse', { id: p.id, model: 'normal', enabled: true });
+    const a = await core.execute('agent.create', {
+      name: 'Assigned',
+      provider: p.id,
+      model: 'one',
+    });
+    await expect(
+      core.execute('provider.accountAssign', {
+        agentId: a.id,
+        accountId: second.accounts[0].id,
+        model: 'one',
+      }),
+    ).rejects.toThrow('exposed');
+    await core.execute('provider.accountAssign', {
+      agentId: a.id,
+      accountId: second.accounts[0].id,
+      model: 'two',
+    });
+    await expect(core.execute('agent.update', { id: a.id, model: 'one' })).rejects.toThrow(
+      'selected account',
+    );
+    await expect(
+      core.execute('provider.modelUse', { id: p.id, model: 'two', enabled: false }),
+    ).rejects.toThrow('assignments');
+    expect(selectedAccount(core, core.require('agents', a.id))?.id).toBe(second.accounts[0].id);
+    expect(contextPolicy(core, a).tokens).toBe(200000);
+    await core.execute('provider.context', { id: p.id, mode: 'size', tokens: 240000 });
+    await core.execute('provider.context', { id: p.id, mode: 'model' });
+    expect(contextPolicy(core, a)).toMatchObject({ mode: 'model', tokens: 240000 });
+    await core.execute('provider.context', { id: p.id, mode: 'size' });
+    expect(contextPolicy(core, a)).toMatchObject({ mode: 'size', tokens: 240000 });
+    await expect(
+      core.execute('provider.context', { id: p.id, mode: 'size', tokens: 12 }),
+    ).rejects.toThrow();
+    await expect(
+      core.execute('provider.save', { ...p, baseUrl: p.baseUrl + '/changed' }),
+    ).rejects.toThrow('separate provider');
+    const unused = await core.execute('provider.save', {
+      name: 'Unused',
+      baseUrl: p.baseUrl,
+      models: ['normal'],
+    });
+    const unusedAccount = (
+      await core.execute('provider.accountAdd', { id: unused.id, apiKey: 'first-key' })
+    ).accounts[0];
+    await core.execute('provider.delete', { id: unused.id });
+    expect(core.store.get('providerAccounts', unusedAccount.id)).toBeUndefined();
+    expect(secrets.get('account-' + unusedAccount.id)).toBeUndefined();
+    secrets.remove('account-' + second.accounts[0].id);
+    await expect(
+      runtime.external!(
+        core.require('agents', a.id),
+        { id: 'missing-key', text: 'Do not send' } as any,
+        () => {},
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow('credential unavailable');
+  } finally {
+    runtime.close();
+    core.store.close();
+    server.closeAllConnections();
+    await new Promise<void>((r) => server.close(() => r()));
+    rmSync(dir, { recursive: true, force: true });
+    vi.unstubAllEnvs();
+  }
+});

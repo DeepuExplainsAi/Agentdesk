@@ -508,17 +508,17 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const focusedTabId = createMemo(() => tab()?.id);
   createEffect(
     on(focusedTabId, (id) => {
-      currentGeneration++;
+      const generation = ++currentGeneration;
       setImage('');
       setError('');
       setBusy(!!id);
       if (id)
         void command('browser.focus', { id })
           .then(() => {
-            if (tab()?.id === id) return view(id);
+            if (generation === currentGeneration) return view(id);
           })
           .catch((e) => {
-            if (tab()?.id === id) {
+            if (generation === currentGeneration) {
               setError(e.message);
               setBusy(false);
             }
@@ -572,13 +572,13 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
                 disabled={busy()}
                 onClick={async () => {
                   if (busy()) return;
-                  const focused = tab()?.id;
+                  const generation = ++currentGeneration;
                   setBusy(true);
                   try {
                     await act('browser.close', { id: t.id });
                     if (active() === t.id) setActive('');
                   } finally {
-                    if (!tab() || tab()?.id === focused) setBusy(false);
+                    if (generation === currentGeneration) setBusy(false);
                   }
                 }}
               >

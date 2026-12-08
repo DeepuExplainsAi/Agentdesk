@@ -1,10 +1,15 @@
+import {
+  registerProviderPreferences,
+  selectedAccount,
+  contextPolicy,
+} from './provider-preferences';
 import { accumulateUsage } from '../shared/usage';
 import type { ReportedUsage } from '../shared/types';
 import { limitFromHeaders } from '../shared/provider-limits';
 import { agentToolDefinitions, executeAgentTool } from './agent-tools';
 import { QuestionPendingError } from './public-error';
 import { publicMessage } from './public-error';
-import { compactHistory, reservePeerContext } from './compaction';
+import { compactTurn, reservePeerContext } from './compaction';
 import { memoryContext, modelContent } from './model-context';
 import { PublicError } from './public-error';
 import { customProviderFetch } from './network-policy';
@@ -51,6 +56,14 @@ export function registerProviders(
       throw new PublicError(
         'OpenRouter is managed by the local .env file. Restart after changing it.',
       );
+    if (
+      existing &&
+      existing.baseUrl !== input.baseUrl.replace(/\/+$/, '') &&
+      core.store.all<any>('providerAccounts').some((a) => a.providerId === existing.id)
+    )
+      throw new PublicError(
+        'Create a separate provider to change an endpoint with validated accounts',
+      );
     if (existing?.kind === 'cli')
       throw new PublicError('Edit command providers through the command manager');
     if (existing?.kind === 'demo') throw new PublicError('The demo provider cannot be changed');
@@ -79,6 +92,7 @@ export function registerProviders(
     const { apiKey, ...fields } = input;
     const row: Provider = {
       ...fields,
+      disabledModels: existing?.disabledModels?.filter((m) => input.models.includes(m)),
       id,
       kind: 'openai',
       baseUrl: input.baseUrl.replace(/\/+$/, ''),
@@ -106,6 +120,18 @@ export function registerProviders(
       secrets.remove('provider-' + id);
       secrets.remove('runner-' + id);
       secrets.remove('pool-' + id);
+      for (const account of core.store
+        .all<any>('providerAccounts')
+        .filter((a) => a.providerId === id)) {
+        secrets.remove('account-' + account.id);
+        core.store.remove('providerAccounts', account.id);
+      }
+      for (const assignment of core.store
+        .all<any>('agentAccounts')
+        .filter((a) => a.providerId === id))
+        core.store.remove('agentAccounts', assignment.id);
+      core.store.remove('providerContexts', id);
+      core.store.remove('providerAccountSequence', id);
       core.store.remove('runners', id);
       core.store.remove('providerPools', id);
     });
@@ -140,16 +166,7 @@ export function registerProviders(
       );
     }
   });
-  core.handlers.set('provider.accounts', ({ id, keys }) => {
-    const p = core.require<Provider>('providers', id);
-    if (p.environmentManaged || p.kind !== 'openai')
-      throw new PublicError(
-        'Account pool requires a custom endpoint; environment-managed credentials stay unchanged',
-      );
-    secrets.set('pool-' + id, JSON.stringify(keys));
-    core.store.put('providerPools', { id, count: keys.length, next: 0 });
-    return { count: keys.length };
-  });
+  registerProviderPreferences(core, secrets);
   core.handlers.set('provider.agentBackups', ({ agentId }) => {
     core.require('agents', agentId);
     return (
@@ -163,7 +180,12 @@ export function registerProviders(
     core.require('agents', agentId);
     for (const m of models) {
       const p = core.require<Provider>('providers', m.provider);
-      if (!p.enabled || !p.models.includes(m.model) || p.kind !== 'openai')
+      if (
+        !p.enabled ||
+        !p.models.includes(m.model) ||
+        p.disabledModels?.includes(m.model) ||
+        p.kind !== 'openai'
+      )
         throw new PublicError('Choose an enabled compatible backup model');
     }
     return core.store.put('backupModels', { id: agentId, models });
@@ -203,9 +225,15 @@ export function registerProviders(
     let attempt = 0;
     for (const candidate of candidates) {
       const p = core.require<Provider>('providers', candidate.provider);
-      const keys: string[] = p.environmentManaged
-        ? []
-        : JSON.parse(secrets.get('pool-' + p.id) || '[]');
+      const account = selectedAccount(core, { ...a, ...candidate });
+      const accountKey = account ? secrets.get('account-' + account.id) : undefined;
+      if (account && !accountKey)
+        throw new PublicError('Selected account credential unavailable; reconnect the provider');
+      const keys: string[] = account
+        ? [accountKey!]
+        : p.environmentManaged
+          ? []
+          : JSON.parse(secrets.get('pool-' + p.id) || '[]');
       const state = core.store.get<any>('providerPools', p.id) || {
         id: p.id,
         next: 0,
@@ -317,14 +345,24 @@ export async function openAIStream(
   ]
     .filter(Boolean)
     .join('\n\n');
+  const policy = contextPolicy(core, a);
   const context = reservePeerContext(
     d.packet,
-    Math.max(512, (a.contextWindow || 16000) - Math.ceil(system.length / 4) - 2048),
+    Math.max(
+      512,
+      (policy.mode === 'model' ? 1000000 : policy.tokens) - Math.ceil(system.length / 4) - 2048,
+    ),
     d.text,
   );
   // A shortened packet must not consume IDs for wholly omitted peer replies.
   if (context.packet.length < (d.packet?.length || 0)) d.contextMessageIds = [];
-  const history = compactHistory(core, d.conversationId, rawHistory, context.historyBudget);
+  const history = await compactTurn(
+    core,
+    d,
+    rawHistory,
+    context.historyBudget,
+    policy.mode !== 'model',
+  );
   let usageBase: ReportedUsage | undefined;
   const recordUsage = (data: unknown) => {
     if (

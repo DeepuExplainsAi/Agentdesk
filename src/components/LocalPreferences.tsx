@@ -12,6 +12,14 @@ export default function LocalPreferences(props: { name: string }) {
     String(current()?.defaultInstructions || ''),
   );
   const [provider, setProvider] = createSignal(String(current()?.defaultProvider || ''));
+  const [timezone, setTimezone] = createSignal(String(current()?.defaultTimezone || 'UTC'));
+  const [threads, setThreads] = createSignal(Number(current()?.threadsAtSameTime || 4));
+  const [parallel, setParallel] = createSignal(Number(current()?.parallelThreadsPerAgent || 16));
+  const [limit, setLimit] = createSignal(
+    Number(current()?.agentLimit || Math.max(100, snapshot()?.agents.length || 0)),
+  );
+  const [plan, setPlan] = createSignal(!!current()?.defaultPreviewTasks);
+  const [steer, setSteer] = createSignal(current()?.defaultBusyMode === 'steer');
   const [model, setModel] = createSignal(String(current()?.defaultModel || ''));
   return (
     <form
@@ -26,6 +34,12 @@ export default function LocalPreferences(props: { name: string }) {
             props.name === 'Personality'
               ? { sharedInstructions: shared(), responseStyle: style() }
               : {
+                  defaultTimezone: timezone(),
+                  threadsAtSameTime: threads(),
+                  parallelThreadsPerAgent: parallel(),
+                  agentLimit: limit(),
+                  defaultPreviewTasks: plan(),
+                  defaultBusyMode: steer() ? 'steer' : 'queue',
                   defaultInstructions: instructions(),
                   defaultProvider: provider(),
                   defaultModel: model(),
@@ -93,6 +107,73 @@ export default function LocalPreferences(props: { name: string }) {
                     onInput={(e) => setInstructions(e.currentTarget.value)}
                   />
                 </label>
+                <label>
+                  {tr('m43bbe4ec9434')}
+                  <input
+                    required
+                    maxlength="100"
+                    value={timezone()}
+                    onInput={(e) => setTimezone(e.currentTarget.value)}
+                  />
+                </label>
+                <label>
+                  {tr('m6c3ed1e2e52f')}
+                  <input
+                    required
+                    type="number"
+                    min="1"
+                    max="64"
+                    value={threads()}
+                    onInput={(e) => setThreads(e.currentTarget.valueAsNumber)}
+                  />
+                </label>
+                <label>
+                  {tr('m3ade7db0204f')}
+                  <input
+                    required
+                    type="number"
+                    min="1"
+                    max="16"
+                    value={parallel()}
+                    onInput={(e) => setParallel(e.currentTarget.valueAsNumber)}
+                  />
+                </label>
+                <label>
+                  {tr('ma35c3d4e1715')}
+                  {snapshot()?.agents.length || 0}
+                  {tr('mafdbadc96a0a')}
+                  <input
+                    required
+                    type="number"
+                    min={Math.max(1, snapshot()?.agents.length || 0)}
+                    max="10000"
+                    value={limit()}
+                    onInput={(e) => setLimit(e.currentTarget.valueAsNumber)}
+                  />
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={plan()}
+                    onChange={(e) => setPlan(e.currentTarget.checked)}
+                  />
+                  {tr('mb0f9e9ed05d7')}
+                </label>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={steer()}
+                    onChange={(e) => setSteer(e.currentTarget.checked)}
+                  />
+                  {tr('ma014a45efe91')}
+                </label>
+                <p>{tr('m6458fef16b99')}</p>
+                <button type="button" disabled title={tr('mb05c585e46ca')}>
+                  {tr('mfdb298256939')}
+                </button>
+                <button type="button" disabled title={tr('mb77c4161cb43')}>
+                  {tr('md9b53d652a20')}
+                </button>
                 <p>{tr('m5e0f82ec0146')}</p>
               </>
             }

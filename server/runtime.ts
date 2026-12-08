@@ -79,7 +79,17 @@ export class Runtime {
     if (this.closed) return;
     advanceDelegations(this.core);
     for (const d of this.core.snapshot().deliveries) {
-      if (this.active.size >= this.maxActive) break;
+      const preferences = this.core.store.get<any>('settings', 'preferences');
+      if (
+        this.active.size >=
+        Math.min(this.maxActive, preferences?.threadsAtSameTime || this.maxActive)
+      )
+        break;
+      if (
+        [...this.active.values()].filter((run) => run.agentId === d.agentId).length >=
+        (preferences?.parallelThreadsPerAgent || 16)
+      )
+        continue;
       if (this.heldProviders.has(this.core.store.get<Agent>('agents', d.agentId)?.provider || ''))
         continue;
       if (d.status !== 'queued' || previewPending(d) || this.active.has(d.conversationId)) continue;

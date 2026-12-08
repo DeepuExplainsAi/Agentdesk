@@ -1,3 +1,5 @@
+import { ProviderQueue } from './provider-queue';
+import { contextPolicy } from './provider-preferences';
 import { beginWorkStep } from './work-steps';
 import {
   RuntimeReleaseManager,
@@ -7,7 +9,7 @@ import {
 } from './runtime-release';
 import { adapters, adapterArgs, adapterPrompt, parseAdapterEvent } from '../shared/adapters';
 import { safePath } from './safe-path';
-import { compactHistory, reservePeerContext } from './compaction';
+import { compactTurn, reservePeerContext } from './compaction';
 import { memoryContext, modelContent } from './model-context';
 import { StringDecoder } from 'node:string_decoder';
 import { spawn } from 'node:child_process';
@@ -393,6 +395,7 @@ export async function installPinned(root: string, id: string, lock: InstallLock)
 export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
   const previous = runtime.external;
   const activeCalls = new Map<string, number>();
+  const executionQueue = new ProviderQueue();
   const liveTurns = new Map<string, (text: string) => Promise<boolean>>();
   const previousSteer = runtime.steerRunning;
   runtime.steerRunning = (id, text) =>
@@ -592,31 +595,38 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
     if (runtime.heldProviders.has(a.provider))
       throw new PublicError('Runtime activation in progress');
     activeCalls.set(a.provider, (activeCalls.get(a.provider) || 0) + 1);
+    let release: (() => void) | undefined;
     try {
+      release = await executionQueue.acquire(a.provider, signal);
+      if (signal.aborted) throw new PublicError('Runner stopped while queued');
       const def = definition(a.provider);
       if (!def.enabled) throw new PublicError('Runner disabled');
       const key = `${a.id}-${d.conversationId}`,
         session = core.store.get<any>('runnerSessions', key);
+      const policy = contextPolicy(core, a);
       const context = reservePeerContext(
         d.packet,
-        Math.max(512, (a.contextWindow || 16000) - Math.ceil(a.instructions.length / 4) - 2048),
+        Math.max(
+          512,
+          (policy.mode === 'model' ? 1000000 : policy.tokens) -
+            Math.ceil(a.instructions.length / 4) -
+            2048,
+        ),
         d.text,
       );
       // A shortened packet must not consume IDs for wholly omitted peer replies.
       if (context.packet.length < (d.packet?.length || 0)) d.contextMessageIds = [];
-      const history = compactHistory(
-        core,
-        d.conversationId,
-        core
-          .snapshot()
-          .messages.filter(
-            (m) =>
-              m.conversationId === d.conversationId &&
-              m.status === 'complete' &&
-              !m.deletedAt &&
-              (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
-          ),
-        context.historyBudget,
+      const historyRows = core
+        .snapshot()
+        .messages.filter(
+          (m) =>
+            m.conversationId === d.conversationId &&
+            m.status === 'complete' &&
+            !m.deletedAt &&
+            (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
+        );
+      const history = (
+        await compactTurn(core, d, historyRows, context.historyBudget, policy.mode !== 'model')
       ).map((m) => ({ role: m.role, content: modelContent(m) }));
       const reportedTools = new Map<string, ReturnType<typeof beginWorkStep>>();
       const finishTrace = (
@@ -644,6 +654,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
             model: a.model,
             toolsAllowed: !d.noTools,
             instructions: [
+              core.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
               a.instructions,
               a.compactReplies ? 'Keep replies concise.' : '',
               a.replyFormat === 'json' ? 'Reply with valid JSON.' : '',
@@ -712,6 +723,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
         }
       }
     } finally {
+      release?.();
       const count = (activeCalls.get(a.provider) || 1) - 1;
       if (count) activeCalls.set(a.provider, count);
       else activeCalls.delete(a.provider);

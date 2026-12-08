@@ -38,6 +38,19 @@ export const depthSchemas = {
     conversationId: id.optional(),
     text: text.default('Resume the previous session.'),
   }),
+  'provider.modelUse': z.object({ id, model: z.string().min(1).max(120), enabled: z.boolean() }),
+  'provider.accountAdd': z.object({ id, apiKey: z.string().trim().min(1).max(4000) }),
+  'provider.preferences': z.object({ id }),
+  'provider.context': z.object({
+    id,
+    mode: z.enum(['size', 'model']),
+    tokens: z.number().int().min(4096).max(1000000).optional(),
+  }),
+  'provider.accountAssign': z.object({
+    agentId: id,
+    accountId: id,
+    model: z.string().min(1).max(120),
+  }),
   'provider.accounts': z.object({ id, keys: z.array(z.string().min(1).max(4000)).max(10) }),
   'provider.agentBackups': z.object({ agentId: id }),
   'provider.backups': z.object({

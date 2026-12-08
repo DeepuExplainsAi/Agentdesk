@@ -1,13 +1,13 @@
 {
   "scope": "Generated UI labels only; user content is unchanged. English fallback is explicit; full prose translation remains unaccepted.",
   "englishFallbackEntries": {
-    "fr": 2016,
-    "pt": 2013,
-    "it": 2013,
-    "ru": 2012,
-    "ar": 2012,
-    "ja": 2012,
-    "ko": 2012,
-    "zh": 2012
+    "ar": 2122,
+    "fr": 2129,
+    "it": 2124,
+    "ja": 2122,
+    "ko": 2122,
+    "pt": 2123,
+    "ru": 2122,
+    "zh": 2122
   }
 }

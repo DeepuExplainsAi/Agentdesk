@@ -1,3 +1,4 @@
+import { selectedAccount } from './provider-preferences';
 import type { SideQuestion } from '../shared/side-question';
 import { questionSchema } from '../shared/question-contracts';
 import type { AgentQuestion } from '../shared/types';
@@ -404,7 +405,7 @@ export class Core {
   }
   validateProvider(provider: string, model: string) {
     const p = this.require<any>('providers', provider);
-    if (!p.enabled || !p.models.includes(model))
+    if (!p.enabled || !p.models.includes(model) || p.disabledModels?.includes(model))
       throw new PublicError('Choose an enabled provider and a valid model');
   }
   changed() {
@@ -712,9 +713,24 @@ export class Core {
         const defaultProvider = this.store.get<any>('providers', 'openrouter-env');
         if (!(raw as any)?.provider && defaultProvider?.enabled) {
           input.provider = defaultProvider.id;
-          input.model = defaultProvider.models[0];
+          input.model =
+            defaultProvider.models.find(
+              (model: string) => !defaultProvider.disabledModels?.includes(model),
+            ) || '';
+        } else if (!(raw as any)?.provider && !(raw as any)?.model) {
+          const demo = this.require<any>('providers', 'demo');
+          input.model =
+            demo.models.find((model: string) => !demo.disabledModels?.includes(model)) || '';
         }
         const preferences = this.store.get<any>('settings', 'preferences');
+        if (preferences?.agentLimit && this.snapshot().agents.length >= preferences.agentLimit)
+          throw new PublicError(
+            'Server agent limit reached; increase the limit before creating another agent',
+          );
+        if ((raw as any)?.previewTasks === undefined)
+          input.previewTasks = preferences?.defaultPreviewTasks ?? false;
+        if ((raw as any)?.busyMode === undefined)
+          input.busyMode = preferences?.defaultBusyMode ?? 'queue';
         if (!input.instructions) input.instructions = preferences?.defaultInstructions || '';
         if (!(raw as any)?.provider && preferences?.defaultProvider) {
           input.provider = preferences.defaultProvider;
@@ -753,6 +769,7 @@ export class Core {
       }
       case 'agent.update': {
         const old = this.require<Agent>('agents', input.id);
+        selectedAccount(this, { ...old, ...input });
         if (
           old.status === 'working' &&
           ['provider', 'model', 'effort'].some((key) => input[key] !== undefined)

@@ -88,6 +88,7 @@ export type ReportedUsage = {
   cacheCreationComplete?: boolean;
 };
 export type Delivery = {
+  contextState?: 'compacting';
   continuationOf?: string;
   repliesPaused?: boolean;
   replyError?: string;
@@ -179,6 +180,7 @@ export type Skill = {
   revision: number;
 };
 export type Provider = {
+  disabledModels?: string[];
   limits?: { remaining: number; total: number; reportedAt: number; resetAt?: number };
   id: string;
   name: string;

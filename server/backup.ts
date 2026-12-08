@@ -1,3 +1,4 @@
+import { validateWorkspaceDefaults } from './settings';
 import { depthBackupSchemas } from './backup-depth';
 import { z } from 'zod';
 import { createHash } from 'node:crypto';
@@ -382,6 +383,7 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
     }
   }
   clean.settings = commands['settings.update'].strip().parse(bundle.data.settings);
+  validateWorkspaceDefaults(clean.settings, clean.agents.length);
   const clientIds = new Set<string>();
   for (const d of clean.deliveries) {
     if (clientIds.has(d.clientMessageId)) throw new PublicError('Duplicate delivery client id');
@@ -473,7 +475,10 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
           content: skillDocument(skill),
         });
   }
+  const destinations = new Set<string>();
   for (const file of files) {
+    if (destinations.has(file.path)) throw new PublicError('Backup skill destination collision');
+    destinations.add(file.path);
     safePath(core.store.dir, file.path);
     if (existsSync(file.path))
       throw new PublicError('Restore destination already has managed skill files');
@@ -535,6 +540,35 @@ export function registerBackup(core: Core) {
     messages: Number(core.store.db.prepare('SELECT COUNT(*) AS n FROM messages').get()?.n || 0),
   }));
   core.handlers.set('workspace.backup', () => workspaceBackup(core));
-  core.handlers.set('workspace.restore', ({ backup }) => restoreWorkspace(core, backup));
-  core.handlers.set('workspace.preview', ({ backup }) => restoreWorkspace(core, backup, true));
+  const selectedRestore = (
+    backup: unknown,
+    selection: { collection: string; id: string }[] | undefined,
+    preview: boolean,
+  ) => {
+    if (!selection) return restoreWorkspace(core, backup, preview);
+    const original = restoreWorkspace(core, backup, true);
+    if (!('items' in original)) throw new PublicError('Import preview unavailable');
+    const available = new Set(original.items!.map((item) => item.collection + ':' + item.id));
+    const chosen = new Set(selection.map((item) => item.collection + ':' + item.id));
+    if (
+      chosen.size !== selection.length ||
+      selection.some((item) => !available.has(item.collection + ':' + item.id))
+    )
+      throw new PublicError('Choose distinct items from the verified preview');
+    const bundle = JSON.parse(JSON.stringify(backup));
+    for (const collection of [...collections, 'messages', 'deliveries'])
+      bundle.data[collection] = (bundle.data[collection] || []).filter((row: { id: string }) =>
+        chosen.has(collection + ':' + row.id),
+      );
+    bundle.sha256 = checksum(bundle.data);
+    // Ordinary reference validation runs again on the subset, before any I/O.
+    // Missing dependencies are not silently imported or replaced with invented records.
+    return restoreWorkspace(core, bundle, preview);
+  };
+  core.handlers.set('workspace.restore', ({ backup, selection }) =>
+    selectedRestore(backup, selection, false),
+  );
+  core.handlers.set('workspace.preview', ({ backup, selection }) =>
+    selectedRestore(backup, selection, true),
+  );
 }

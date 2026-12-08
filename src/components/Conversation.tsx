@@ -829,7 +829,9 @@ export default function Conversation(props: {
                                   }
                                   size="var(--size-12px)"
                                 />
-                                {displayLabel(d.status)}
+                                {d.contextState === 'compacting'
+                                  ? tr('m67afcd229f27')
+                                  : displayLabel(d.status)}
                               </span>
                               <ol class="work-steps" aria-label={tr('r14WorkSteps')}>
                                 <For each={d.workSteps || []}>
@@ -994,6 +996,16 @@ export default function Conversation(props: {
               </article>
             )}
           </For>
+        </Show>
+        <Show
+          when={snapshot()?.deliveries.some(
+            (d) =>
+              d.conversationId === cid() &&
+              d.status === 'running' &&
+              d.contextState === 'compacting',
+          )}
+        >
+          <p role="status">{tr('m67afcd229f27')}</p>
         </Show>
         <Show when={working() && !messages().some((m) => m.status === 'streaming')}>
           <div class="thinking-line">

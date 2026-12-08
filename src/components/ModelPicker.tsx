@@ -22,8 +22,10 @@ export default function ModelPicker(props: {
     props.providers
       .map((provider) => ({
         provider,
-        models: provider.models.filter((model) =>
-          `${provider.name} ${model}`.toLowerCase().includes(query().trim().toLowerCase()),
+        models: provider.models.filter(
+          (model) =>
+            !provider.disabledModels?.includes(model) &&
+            `${provider.name} ${model}`.toLowerCase().includes(query().trim().toLowerCase()),
         ),
       }))
       .filter((group) => group.models.length),
@@ -33,7 +35,8 @@ export default function ModelPicker(props: {
       (provider) =>
         provider.enabled &&
         provider.id === choice().provider &&
-        provider.models.includes(choice().model),
+        provider.models.includes(choice().model) &&
+        !provider.disabledModels?.includes(choice().model),
     );
   return (
     <Portal>

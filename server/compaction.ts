@@ -76,3 +76,32 @@ export function reservePeerContext(
     historyBudget: Math.max(1, budget - Math.ceil(quoted.length / 4)),
   };
 }
+
+/** Yield a snapshot while the real turn stays running; never fabricate a timed spinner. */
+export async function compactTurn(
+  core: Core,
+  delivery: import('../shared/types').Delivery,
+  history: Message[],
+  budget: number,
+  enabled = true,
+) {
+  if (!enabled) return history;
+  const needed =
+    history.length >= 2 &&
+    history.reduce((n, m) => n + Math.ceil(m.text.length / 4), 0) >= budget * 0.75;
+  const persisted = () =>
+    !!core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(delivery.id);
+  if (!needed || !persisted())
+    return compactHistory(core, delivery.conversationId, history, budget);
+  core.delivery({ ...core.getDelivery(delivery.id), contextState: 'compacting' });
+  core.changed();
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  try {
+    return compactHistory(core, delivery.conversationId, history, budget);
+  } finally {
+    if (persisted()) {
+      core.delivery({ ...core.getDelivery(delivery.id), contextState: undefined });
+      core.changed();
+    }
+  }
+}

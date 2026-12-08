@@ -1,3 +1,4 @@
+import ProviderPreferences from './ProviderPreferences';
 import { t as tr, label } from '../i18n';
 import { RunnerManager } from './Depth';
 import { createSignal, onCleanup, For, Show } from 'solid-js';
@@ -186,6 +187,10 @@ export default function Providers() {
                 : tr('mdd1841d29502')}
           </Badge>
         </h1>
+        <ProviderPreferences
+          id={provider()!.id}
+          allowKeys={provider()?.kind === 'openai' && !provider()?.environmentManaged}
+        />
         <h3 class="provider-other-heading">{tr('m5bbbe53187ad')}</h3>
         <div class="setting-row">
           <span>
@@ -248,7 +253,7 @@ export default function Providers() {
           {models().length}
           {tr('m94c6223deb2f')}
         </p>
-        <button disabled>{tr('r16ProviderModelSwitchBoundary')}</button>
+
         <Field label={tr('r16ProviderModelSearch')}>
           <input value={modelQuery()} onInput={(e) => setModelQuery(e.currentTarget.value)} />
         </Field>
@@ -263,6 +268,14 @@ export default function Providers() {
           {(m) => (
             <div class="provider-model-row">
               <span>{m}</span>
+              <Toggle
+                label={m}
+                value={!provider()?.disabledModels?.includes(m)}
+                disabled={busy() || !provider()?.models.includes(m)}
+                onChange={(enabled) =>
+                  void mutate('provider.modelUse', { id: provider()!.id, model: m, enabled })
+                }
+              />
               <Badge>
                 {provider()?.kind === 'demo'
                   ? tr('me674447337e8')

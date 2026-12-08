@@ -347,3 +347,23 @@ versioned bundles at three widths. Fourteen registered states, 42 layouts with
 zero findings; complete control totals and review are in
 `artifacts/round16/marketplace/`. Hosted verification is separate. J–N and later
 packs remain unfinished. Earlier screenshots and failed receipts are preserved.
+
+## J–N local implementation checkpoint
+
+The earlier J–N planning rows are now dispositioned in
+[`phase-jn/review/README.md`](phase-jn/review/README.md), with explicit PASS (local)
+and anchored STUB rows. This does not supersede the scope of older checkpoints.
+The current phase extends existing provider/settings/vault/backup/browser stores;
+it does not add native runtime installers, OAuth protocols, billing, pairing,
+network transfer, native overlays or a signed update feed.
+
+Current local receipts: 339 units / 65 files, 37 offline contracts, web and desktop
+builds, 36 rendered browser journeys without retries. The complete earlier
+239-state control audit exposed two failures; both are preserved and dispositioned
+rather than relabelled PASS. The broad post-review layout/control reruns and
+exact-final-head hosted acceptance remain pending. PR #4 remains draft.
+
+See the current [feature matrix](../../docs/FEATURE-MATRIX.md),
+[review dispositions](phase-jn/review/DISPOSITIONS.md) and
+[delegated host inspection](phase-jn/review/OCR.md). Private behavior-reference
+frames/assets are not part of these receipts.

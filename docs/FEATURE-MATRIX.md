@@ -362,3 +362,27 @@ These rows are an evidence overlay, not additional entries in the93-contract inv
 | Signed trigger, agent, condition and approval     | STUB   | Same report/runner; actual pause/decision/resume required                                                           |
 | Both original prebuilt agent replies              | STUB   | Local install/reload/uninstall PASS; actual free-model replies unavailable                                          |
 | Exact-value filesystem/history/log scan           | PASS   | artifacts/round12/security.json;1private value actually compared,0matches outside.env; platform/remote/OCR excluded |
+
+## R17 delta (supersedes only the changed mechanisms above)
+
+- Provider catalog model availability now has retained switches with protection
+  for current, pending, default and backup assignments. Named encrypted key accounts
+  validate discovery before any save, expose account models and allow explicit
+  per-agent choice. Environment-managed accounts remain unchanged.
+- Context policy is provider-scoped and retains its numeric size across model-limit
+  mode. Early compaction is skipped in that mode. Running compaction state is
+  persisted and rendered. Per-provider queues prevent overlapping turn children;
+  persistent multiplexing remains a gap.
+- Workspace defaults now enforce numeric agent/concurrency limits and apply timezone,
+  plan and steering defaults. Memory depth is consumed by retrieval; background
+  review proposes quoted local output and requires owner approval.
+- Dock/island previews persist agent selection and applicable display preferences
+  and share question/message/completion projection. Native rendering/display
+  enumeration remain disabled, not accepted.
+- Import supports explicit record selection with a separate dependency preflight;
+  transfer is a three-step explainer with the real network boundary disabled.
+- Sidebar promos are dismissible per browser/server origin. The update chip opens
+  the real Updates page; absent published-release metadata is shown as an honest
+  empty changelog, not invented release entries.
+
+Final verification and unresolved required scope: `artifacts/round17/gap-matrix.md`.

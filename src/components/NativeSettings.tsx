@@ -1,3 +1,4 @@
+import SurfacePreferences from './SurfacePreferences';
 import { t as tr, label } from '../i18n';
 import { For, Show } from 'solid-js';
 import { snapshot, notify } from '../api';
@@ -164,6 +165,8 @@ export function hasNativeLayout(name: string) {
   return !!layouts[name];
 }
 export default function NativeSettings(props: { name: string }) {
+  if (props.name === 'Agent dock' || props.name === 'Dynamic Island')
+    return <SurfacePreferences island={props.name === 'Dynamic Island'} />;
   const soon = () => notify(tr('m3c536e99cb03'));
   return (
     <div class="native-settings">

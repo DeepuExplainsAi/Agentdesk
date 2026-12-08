@@ -106,6 +106,13 @@ it('rotates encrypted account keys on rate limits and fails over to backup model
     let data = '';
     req.on('data', (c) => (data += c));
     req.on('end', () => {
+      if (req.method === 'GET' && req.url === '/v1/models') {
+        res.setHeader('Content-Type', 'application/json');
+        res.end(
+          JSON.stringify({ data: ['primary', 'unavailable', 'backup'].map((id) => ({ id })) }),
+        );
+        return;
+      }
       const model = JSON.parse(data).model;
       seen.push(model + ':' + req.headers.authorization);
       if (model === 'primary' && req.headers.authorization === 'Bearer limited') {

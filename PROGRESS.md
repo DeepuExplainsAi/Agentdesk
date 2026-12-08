@@ -688,3 +688,31 @@ Source d29633c check **143tests/29filesPASS +format/type/build +138smoke0finding
 ### Final crawl/E2E totals correction (after actual suite exit)
 
 Source d29633c **33/33PASS52.2minutes**, no skips/retries. Final saved crawl report **172states/704enabled/142disabled/0failures41.8minutes**. Earlier699/140 was read while the report was still accumulating final state outcomes, NOT the final count. Use completed704/142 only. Full layout `/tmp/round8-layout-exact.log` now355lines through narrow viewport, all observed0. Desktop adapter/action-label and messaging screenshots reread fresh; corrected word boundaries visible, no new design. Exact source immutable since d29633c. Keep finalizing after matrix exit.
+
+## R17 combined settings/surfaces sweep — verification in progress
+
+The earlier counts above are historical, not this round's acceptance receipt.
+Work remains on the current session branch and draft PR #4. No merge or
+ready-for-review operation is authorized.
+
+Implemented locally in this pass: generation-authorized browser close completion;
+managed-skill destination collision preflight; bounded question announcements;
+validated encrypted named provider key accounts and per-agent exposed models;
+retained provider context policy and compaction lifecycle; per-provider execution
+serialization; retained model availability; effective timezone/agent/concurrency/
+plan/steer defaults; bounded memory retrieval and local background proposals with
+owner approval; shared dock/island event projection and persisted previews;
+promo dismissal and update-page route; dependency-validated import selection and
+separate three-step transfer explanation; storage attribution and real freed-byte
+reporting; experimental execution gating and remote address copy.
+
+Required work still incomplete is explicitly listed in
+[`GAPS.md`](GAPS.md#r17-remaining-acceptance-boundaries) and the
+[`R17 gap matrix`](artifacts/round17/gap-matrix.md). In particular, serialization
+is not persistent process reuse, a preview is not a native overlay, discarded-file
+cleanup is not active-log rotation, and encrypted key storage is not a plaintext
+agent-readable file grant. No merge-ready claim is made by this progress entry.
+
+Fresh full verification is running against the worktree; failed receipts are kept
+under ignored `.agentdesk/round17/`. Final head, hosted checks, complete layout/
+control results and fresh automated review dispositions remain pending.

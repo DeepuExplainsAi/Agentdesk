@@ -1,3 +1,6 @@
+import SidebarPromos from './components/SidebarPromos';
+import { readSurface } from '../shared/surfaces';
+import { surfaceEvents, tickSurfaces } from './surface-feed';
 import { workingSignal } from '../shared/response-style';
 import PendingQuestionTabs from './components/PendingQuestionTabs';
 import { remainingShare } from '../shared/provider-limits';
@@ -59,6 +62,12 @@ export const pages: { name: Page; icon: IconName }[] = [
   { name: 'Providers', icon: 'market' },
 ];
 export default function App() {
+  const dock = () => readSurface(snapshot()?.settings.dockPreferences);
+  const [settingsTab, setSettingsTab] = createSignal('General');
+  onMount(() => {
+    const timer = setInterval(tickSurfaces, 1000);
+    onCleanup(() => clearInterval(timer));
+  });
   const [limitNow, setLimitNow] = createSignal(Date.now());
   onMount(() => {
     const heartbeat = () => {
@@ -1000,9 +1009,16 @@ export default function App() {
               </Show>
             </div>
             <div class="sidebar-footer">
+              <SidebarPromos />
               <div class="update-strip">
                 <span>{tr('ma8781d9de573')}</span>
-                <button disabled title={tr('me606b00f81e7')}>
+                <button
+                  onClick={() => {
+                    setSettingsLocal(false);
+                    setSettingsTab('Updates');
+                    setSettings(true);
+                  }}
+                >
                   <Icon name="download" size="var(--size-12px)" />
                   {tr('md6eafe823591')}
                 </button>
@@ -1141,19 +1157,45 @@ export default function App() {
             </Show>
           </Show>
         </main>
-        <aside class="agent-dock" aria-label={tr('m143ef7a6989f')}>
+        <aside
+          class="agent-dock"
+          hidden={!dock().show}
+          style={{
+            '--surface-dock-width': `${Math.max(42, dock().size + 12)}px`,
+            order: dock().edge === 'left' ? '-1' : '0',
+          }}
+          classList={{
+            'dock-autohide': dock().autoHide,
+            'dock-edge-strip': dock().edgeStrip,
+            'surface-question': surfaceEvents().some((e) => e.kind === 'question'),
+          }}
+          aria-label={tr('m143ef7a6989f')}
+        >
           <div class="dock-top">
             <Icon name="panel" size="var(--size-17px)" />
           </div>
           <For
             each={snapshot()
-              ?.agents.filter((a) => !a.hidden)
+              ?.agents.filter(
+                (a) =>
+                  !a.hidden &&
+                  (!dock().excluded.includes(a.id) ||
+                    (dock().unread && a.unread) ||
+                    (dock().finished &&
+                      surfaceEvents().some((e) => e.agentId === a.id && e.kind === 'finished'))),
+              )
               .slice(0, 8)}
           >
             {(a) => (
               <button
                 data-working={workingSignal(snapshot()?.settings.responseStyle, a.status)}
-                data-needs-you={pendingQuestions(a.id).length > 0}
+                data-needs-you={surfaceEvents().some(
+                  (e) => e.agentId === a.id && e.kind === 'question',
+                )}
+                data-finished={
+                  dock().finished &&
+                  surfaceEvents().some((e) => e.agentId === a.id && e.kind === 'finished')
+                }
                 classList={{ selected: selected() === a.id }}
                 title={a.name}
                 aria-label={tr('m80e36294c8a0', { v0: a.name })}
@@ -1165,7 +1207,7 @@ export default function App() {
                   id={a.id}
                   hue={a.hue}
                   shape={a.shape}
-                  size="var(--size-30px)"
+                  size={`${dock().size}px`}
                 />
               </button>
             )}
@@ -1224,9 +1266,13 @@ export default function App() {
         </Show>
         <Show when={settings()}>
           <Settings
+            initialTab={settingsTab()}
             initialLocal={settingsLocal()}
             questionTabs={<PendingQuestionTabs onOpen={openQuestion} />}
-            onClose={() => setSettings(false)}
+            onClose={() => {
+              setSettings(false);
+              setSettingsTab('General');
+            }}
             onPage={navigate}
           />
         </Show>

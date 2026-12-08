@@ -1524,3 +1524,101 @@ body .workflow-stage .node-result summary {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.question-announcement > span {
+  text-overflow: ellipsis;
+  display: block;
+  width: var(--size-100pct);
+  overflow: hidden;
+}
+
+.surface-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-12px);
+  padding: var(--size-12px);
+  border-inline-end: var(--surface-border);
+  min-height: var(--size-68px);
+  max-width: var(--size-100pct);
+}
+.surface-preview > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--size-100pct);
+}
+.surface-preview small {
+  overflow-wrap: anywhere;
+}
+.surface-autohide:not(:hover):not(:focus-within) > span {
+  visibility: hidden;
+}
+.surface-question {
+  border-color: var(--accent-primary);
+  animation: surface-signal 2s ease-in-out infinite;
+}
+@keyframes surface-signal {
+  50% {
+    border-color: var(--surface-transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .surface-question {
+    animation: none;
+  }
+}
+.sidebar-promo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4px);
+  padding: var(--surface-promo-padding);
+  font-size: var(--size-11px);
+}
+.sidebar-promo > strong {
+  flex: 1;
+}
+.sidebar-promo > button {
+  font-size: inherit;
+}
+.agent-dock[hidden] {
+  display: none;
+}
+.agent-dock.dock-autohide:not(:hover):not(:focus-within) > * {
+  visibility: hidden;
+}
+.agent-dock.dock-edge-strip {
+  border-inline-end: var(--surface-border);
+}
+.agent-dock [data-finished='true'] {
+  box-shadow: var(--surface-finished-shadow);
+}
+.agent-dock {
+  width: var(--surface-dock-width);
+}
+.agent-dock.dock-autohide:not(:hover):not(:focus-within) {
+  width: var(--size-6px);
+  min-width: var(--size-6px);
+}
+
+.surface-preferences fieldset {
+  display: grid;
+  gap: var(--size-12px);
+  border: var(--design-2);
+  padding: var(--size-zero);
+  min-width: var(--size-zero);
+}
+.surface-preferences label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4px);
+}
+.surface-preferences label:has(input[type='checkbox']) {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--size-8px);
+}
+.surface-preferences input[type='checkbox'] {
+  width: var(--design-21);
+  min-height: var(--design-21);
+  margin: var(--size-zero);
+}

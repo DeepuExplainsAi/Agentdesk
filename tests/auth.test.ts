@@ -271,6 +271,11 @@ it('lists only own device sessions, revokes one device and signs out every remai
 
 it('keeps reach adapters, messaging, operations, extension management and push owner-only', () => {
   const restricted = [
+    'provider.accountAdd',
+    'provider.accountAssign',
+    'provider.preferences',
+    'provider.context',
+    'provider.modelUse',
     'adapter.list',
     'adapter.inspect',
     'adapter.test',

@@ -16,6 +16,13 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal('');
   const [applied, setApplied] = createSignal(false);
+  const [excluded, setExcluded] = createSignal<string[]>([]);
+  const [selectionReviewed, setSelectionReviewed] = createSignal(true);
+  const [transferStep, setTransferStep] = createSignal(0);
+  const selection = () =>
+    preview()
+      ?.items.filter((item) => !excluded().includes(item.collection + ':' + item.id))
+      .map(({ collection, id }) => ({ collection, id }));
   return (
     <Show
       when={props.mode !== 'transfer'}
@@ -23,7 +30,43 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
         <section>
           <h3>{tr('mdde8bef78cbb')}</h3>
           <p>{tr('r16TransferBoundary')}</p>
-          <button disabled>{tr('mdde8bef78cbb')}</button>
+          <ol aria-label={tr('m1aa405f19822')}>
+            <For each={['Scan', 'Choose target', 'Transfer']}>
+              {(step, index) => (
+                <li aria-current={transferStep() === index() ? 'step' : undefined}>
+                  <button type="button" onClick={() => setTransferStep(index())}>
+                    {index() + 1}. {step}
+                    {tr('m43783fcf770a')}
+                  </button>
+                </li>
+              )}
+            </For>
+          </ol>
+          <p role="status">
+            {tr('m474a987f3bbe')}
+            {transferStep() + 1}
+            {tr('m3338dbdc94e7')}
+          </p>
+          <Show when={transferStep() === 0}>
+            <p>{tr('m97e57a7cebfa')}</p>
+            <button disabled title={tr('mef48b872171b')}>
+              {tr('m3840c3bd00db')}
+            </button>
+          </Show>
+          <Show when={transferStep() === 1}>
+            <label>
+              {tr('m789e3f6c7cd1')}
+              <select disabled>
+                <option value="">{tr('mc738db89c363')}</option>
+              </select>
+            </label>
+          </Show>
+          <Show when={transferStep() === 2}>
+            <p>{tr('m2298aea0376e')}</p>
+            <button disabled title={tr('mc2d02427b87c')}>
+              {tr('m2c44e9562ba2')}
+            </button>
+          </Show>
         </section>
       }
     >
@@ -129,6 +172,8 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
                 const file = field.files?.[0];
                 if (!file) return;
                 setError('');
+                setExcluded([]);
+                setSelectionReviewed(true);
                 setPreview(undefined);
                 setBackup(undefined);
                 setApplied(false);
@@ -191,11 +236,53 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
             <For each={preview()!.items}>
               {(item) => (
                 <li>
-                  {item.collection}: {item.name} <small>{item.id}</small>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={!excluded().includes(item.collection + ':' + item.id)}
+                      disabled={busy()}
+                      onChange={(e) => {
+                        const key = item.collection + ':' + item.id;
+                        setExcluded(
+                          e.currentTarget.checked
+                            ? excluded().filter((id) => id !== key)
+                            : [...excluded(), key],
+                        );
+                        setSelectionReviewed(false);
+                      }}
+                    />
+                    {item.collection}: {item.name} <small>{item.id}</small>
+                  </label>
                 </li>
               )}
             </For>
           </ul>
+          <p>
+            {selection()?.length}
+            {tr('ma4282e4b2298')}
+            {preview()!.items.length}
+            {tr('m5b2a5c40916c')}
+          </p>
+          <button
+            disabled={busy()}
+            onClick={async () => {
+              setBusy(true);
+              setError('');
+              try {
+                await command('workspace.preview', { backup: backup(), selection: selection() });
+                setSelectionReviewed(true);
+              } catch (e) {
+                setError(
+                  (e instanceof Error ? e.message : String(e)) +
+                    ' — include referenced dependencies and review again.',
+                );
+              } finally {
+                setBusy(false);
+              }
+            }}
+          >
+            {tr('mf8fa8efc5203')}
+          </button>
           <button
             disabled={busy()}
             onClick={() => {
@@ -206,13 +293,13 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
             {tr('m19766ed6ccb2')}
           </button>
           <button
-            disabled={busy()}
+            disabled={busy() || !selectionReviewed()}
             onClick={async () => {
-              if (busy() || !backup()) return;
+              if (busy() || !backup() || !selectionReviewed()) return;
               setBusy(true);
               setError('');
               try {
-                await command('workspace.restore', { backup: backup() });
+                await command('workspace.restore', { backup: backup(), selection: selection() });
                 setPreview(undefined);
                 setBackup(undefined);
                 setApplied(true);

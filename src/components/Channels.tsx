@@ -1,5 +1,5 @@
 import { threadActivity, threadHasWork, type ThreadActivity } from '../../shared/thread-activity';
-import { t as tr, threadLabel } from '../i18n';
+import { t as tr, threadLabel, label as displayLabel } from '../i18n';
 import { createSignal, For, Show } from 'solid-js';
 import { act, snapshot, notify } from '../api';
 import { Modal, Field, Empty, IconButton, Badge } from './UI';
@@ -259,6 +259,22 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
                             {snapshot()?.agents.find((a) => a.id === t.agentId)?.name} ·{' '}
                             {new Date(t.createdAt).toLocaleDateString()}
                           </small>
+                          <For
+                            each={(snapshot()?.deliveries || [])
+                              .filter((d) => d.conversationId === t.id)
+                              .slice(-1)}
+                          >
+                            {(d) => (
+                              <small role={d.status === 'error' ? 'alert' : 'status'}>
+                                {d.error ||
+                                  (d.contextState === 'compacting'
+                                    ? tr('m67afcd229f27')
+                                    : d.workSteps?.filter((s) => s.outcome === 'running').at(-1)
+                                        ?.tool) ||
+                                  displayLabel(d.status)}
+                              </small>
+                            )}
+                          </For>
                         </button>
                         <IconButton
                           icon="edit"

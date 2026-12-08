@@ -1,0 +1,630 @@
+{
+  "scope": "R17 working patch against 22b4ff9644c9b7aedbb2a69260afad5864941242",
+  "mode": "OCR 1.14.9 delegation rules applied by host agent; not independent automated approval",
+  "files": [
+    {
+      "path": "DECISIONS.md",
+      "sha256": "39a7ef32a14f64302328790c3ab896552e149f39c117975927213075c01be244",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Assumptions distinguish local fixtures/native support, validation/payment, serialization/persistent reuse."
+    },
+    {
+      "path": "GAPS.md",
+      "sha256": "3a16f287fc942c3e71046fa6c9d760c2ef41bbeca326387ce4d2844dcd6a9b24",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Unfinished required and optional capabilities remain explicit blockers; earlier model-switch row reconciled."
+    },
+    {
+      "path": "PROGRESS.md",
+      "sha256": "c08ebcb4d4bb4faba7e90e7bf4d38a398adf69220e3a81dc8e20fa815972e1e6",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Historical acceptance separated from R17 incomplete gates; neutral narrative naming."
+    },
+    {
+      "path": "artifacts/round16/gap-matrix.md",
+      "sha256": "8da7d8e15474e47b921a84330ed0622a02f146eec86382d6f0ad51a200e14f89",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Historical checkpoint preserved and new-round acceptance explicitly distinguished."
+    },
+    {
+      "path": "artifacts/round16/phase-jn/review/README.md",
+      "sha256": "a3488d9bc0bbf91dbfdd4cf5da8bc6f354b0deb55f2c79f25059b41139843a04",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Links and historical gate counts inspected; no claim that old receipts accept current changes."
+    },
+    {
+      "path": "artifacts/round17/gap-matrix.md",
+      "sha256": "80563b4c792d8be46b08b05f40f28c50dada4a7ea277558a1cf7679902f3717a",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Initial inventory preserved; current classifications include required PARTIAL blockers and explicit subtotals."
+    },
+    {
+      "path": "artifacts/round17/review/DISPOSITIONS.md",
+      "sha256": "d6d863435058839fbb9c0547ba2990168ca2ffe9ac9ff69686aa04b6f4e59257",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Inherited/fresh host findings, red-green receipts and test changes distinguished from automated review clearance."
+    },
+    {
+      "path": "artifacts/round17/review/rules-docs-assets.json",
+      "sha256": "4abf86ee3d762a5efb52a76feee0aca3e92c3fedf0960c94662148dd1ee2a45b",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Actual local delegation-rule receipt; inspected as metadata, not an independent review verdict."
+    },
+    {
+      "path": "artifacts/round17/review/rules-server.json",
+      "sha256": "ce5c45296a5998ba0a529131c96be95e7807492cbec6d9e541de1412ec923dc9",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Actual local delegation-rule receipt; inspected as metadata, not an independent review verdict."
+    },
+    {
+      "path": "artifacts/round17/review/rules-shared.json",
+      "sha256": "3b816bccf3281fdf82576c083cdbf778f0fdc831c81aeae3845f32e1c96dd4c8",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Actual local delegation-rule receipt; inspected as metadata, not an independent review verdict."
+    },
+    {
+      "path": "artifacts/round17/review/rules-tests.json",
+      "sha256": "48274dca0af1aaa61353df92c0825c802e8385e89f1faaebdb6962298b90d19c",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Actual local delegation-rule receipt; inspected as metadata, not an independent review verdict."
+    },
+    {
+      "path": "artifacts/round17/review/rules-ui.json",
+      "sha256": "607a1830c460e431159527ec3c4763b1aee02071b385e95739c2a1adfa7a2434",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Actual local delegation-rule receipt; inspected as metadata, not an independent review verdict."
+    },
+    {
+      "path": "config/locale-coverage.json",
+      "sha256": "cddc37910cd1c2075a4909ae10dbab195777bad6631f8a6481b648efe8d591a3",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Fallback counts recomputed from actual catalog equality; no full prose translation claim."
+    },
+    {
+      "path": "docs/FEATURE-MATRIX.md",
+      "sha256": "57d78e41c9ba0ff8405ce666f47ef7fabef63cc6fce4ccbcc2d2811dc1e5c84c",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "R17 delta scoped to implemented mechanisms; unresolved scope points at current ledger."
+    },
+    {
+      "path": "extension/theme.css",
+      "sha256": "02021f2bfb708b6001dc775f7539c745d034ea1cf1066500358a1574c7ef5871",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Regenerated from the authored token source; equality assertion unchanged."
+    },
+    {
+      "path": "server/auth.ts",
+      "sha256": "7e956f05ace52b88541058d0e2c7f7c5df3be4681acc9db6504a867f51a104b5",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Owner-only authorization covers every new provider command; restricted-role regression retained."
+    },
+    {
+      "path": "server/backup.ts",
+      "sha256": "83868ca34f2cf53662f97f432ce2860bde3313ae45eae85047ddf67ceb97d1c4",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Subset checksum/dependencies and managed paths revalidated; destination collisions and semantic defaults reject before writes."
+    },
+    {
+      "path": "server/compaction.ts",
+      "sha256": "150b2082974e1dc748e8a42e890c6cd4dcb426ec793078124ced487c5ac2d831",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Running lifecycle published and cleared in finally; model-limit bypass retained; browser visibility remains a gap."
+    },
+    {
+      "path": "server/core.ts",
+      "sha256": "74a778640cdcc4f0ef61c9770f54ff4b82e36329be46174087f65407af097b9e",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Disabled models validated; implicit defaults choose enabled models; live agent limit and explicit preferences preserved."
+    },
+    {
+      "path": "server/depth.ts",
+      "sha256": "b19f5638b0df047a4e08d9c1307c70f207cfab4be297f84f178cad3ddf843b25",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Background timer unref/close cleanup; quoted local reviews require approval; side-call instruction context is bounded."
+    },
+    {
+      "path": "server/memory-reviews.ts",
+      "sha256": "6fe5207248643fff24416af7087d9c19134d8f62a3458c38397d3bd20de3cd59",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Own global gate, deterministic signature/reset, turn/idle threshold, pending deduplication and owner-only proposal lifecycle inspected."
+    },
+    {
+      "path": "server/model-context.ts",
+      "sha256": "ff8c1c98023be0cccd435d5e9631cc384d50c53c58e672aa424f3a9b550c57d0",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Memory depth consumed by bounded retrieval; quoted shared-table data remains marked untrusted."
+    },
+    {
+      "path": "server/provider-preferences.ts",
+      "sha256": "52daa27ba3429cb42dc6af0bb4cadb4be56c4554e5995fe7e8c9f2f00216d300",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Bounded discovery before transactional encrypted writes; endpoint/capacity rechecked after await; assignment/model/owner constraints."
+    },
+    {
+      "path": "server/provider-queue.ts",
+      "sha256": "7ea34a2b4a83afa06e8b93574f606fb92e2b2051ce2fd5c550b43d7412caaa43",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "FIFO lease with queued abort removal, idempotent release and independent-provider progress; not persistent process reuse."
+    },
+    {
+      "path": "server/providers.ts",
+      "sha256": "dd5df77f499ce7a7562d3aced633d9bc7fa7ff4fc490fa937573f96e739aed71",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Assigned-key failure closed; account secrets removed on deletion; disabled backups and endpoint changes guarded."
+    },
+    {
+      "path": "server/runner.ts",
+      "sha256": "7170e1e41ef63e01da7d065c57060c5195805bd3808bab15db118ef4a690bc7f",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "One lease wraps all CLI entry paths; finally releases counts and lane; cancellation/drain and shared instructions preserved."
+    },
+    {
+      "path": "server/runtime.ts",
+      "sha256": "cbfbe7be08536992c87790cd4b1f0b78fa886b61bd4f15547966ce28b4fccc89",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Effective host/global/per-agent concurrency gates; scheduling, held providers and completion cleanup retained."
+    },
+    {
+      "path": "server/settings.ts",
+      "sha256": "e377ab23bf9b44e1710163939e3bf4b2b4962b9ef82e20b1be1e33159df36c7e",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Shared semantic validation; monotonic policy revision; schemas validate finite integer bounds and provider defaults."
+    },
+    {
+      "path": "server/web-features.ts",
+      "sha256": "90bc34970659e312e49664fc975ef65c504a55ab58ab9910831ca3d1fdefec92",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Inventory labels match actual byte basis; cleanup authority unchanged; disabled connections rejected before any invocation."
+    },
+    {
+      "path": "shared/contracts.ts",
+      "sha256": "9d8a84ae0e2e04c7fc11c60f45166afcd4c33a69281b806460ed59f19c75db2c",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Validated bounded optional settings and selected-import shape; prior commands retained."
+    },
+    {
+      "path": "shared/depth-contracts.ts",
+      "sha256": "76ac12d68a1c2a1fd0099bf88acd99914c39c45e3e6e599eec98f4e0ff11f069",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "New commands use strict bounded IDs/models, trimmed key length, integer context bounds and enum policy."
+    },
+    {
+      "path": "shared/surfaces.ts",
+      "sha256": "d7c06fc4efe0295363e36358883bac205a2ccafad996e8045ac3e62afcf17209",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Schema defaults/bounds, shared projection, transition-only completion expiry and hidden-agent exclusion inspected."
+    },
+    {
+      "path": "shared/types.ts",
+      "sha256": "7ff0bd723b0d27c8b30c5ef55ff156b6131f0d394f1ec531d48e929b6d80b17c",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Additive optional delivery lifecycle/model availability fields preserve old snapshots."
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "388bb0110a0b502cbf95242727ca4cba317fff13aee0c96cd9a6ca4a662b6e19",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Single feed/timer with cleanup; actual dock visibility/selection/signals and Updates navigation; native behavior not claimed."
+    },
+    {
+      "path": "src/components/Channels.tsx",
+      "sha256": "7ee174dd5e4a60063e0106fd5488a88df871f4faf363eb7d6a0b029f46108ab2",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Last delivery tool/error/context label is escaped text; existing grouped landing/ask-bar behavior retained."
+    },
+    {
+      "path": "src/components/Conversation.tsx",
+      "sha256": "55bb16899576bad0fa4f4ba813b2506d60b2ef286679d7fd831e3b00c5eb067c",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Compacting indicator checks matching running conversation; persisted messages/errors and narration untouched."
+    },
+    {
+      "path": "src/components/LocalPreferences.tsx",
+      "sha256": "231ab9105aa000b9b5ed8411bb779f10a3842d9f9f0e2221c3bec83b81dbe625",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Bounded numeric/timezone defaults sent to validated command; busy/error handling and disabled spending/attribution reasons."
+    },
+    {
+      "path": "src/components/LocalSettingsPreview.tsx",
+      "sha256": "a65fdc4f625d74294465a1bcbcac4e93dff125b1d9f1f384d76903a9306d1249",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Actual connection command gate and persisted switches; address copy has manual fallback; streaming disabled."
+    },
+    {
+      "path": "src/components/MemoryPreferences.tsx",
+      "sha256": "ebea2bac5d3c902ed52aa0e2e3aa5af7a54b34c82ca76f7c736896737c2af0ab",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Numeric inputs, explicit local-proposal explanation, owner approval/reject and refresh/error controls inspected."
+    },
+    {
+      "path": "src/components/ModelPicker.tsx",
+      "sha256": "bc84c979f5d3947c2e81263c05935224158ecb9eae2548eb39d7a93ac03da331",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Disabled models excluded from visible choices and selected-pair validity check."
+    },
+    {
+      "path": "src/components/NativeSettings.tsx",
+      "sha256": "04da66cf7dcb0293d821ab1f905bb3b4a7df4bad8bf060ae95ec15fce4a95ed3",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Companion controls route to honest preview only; unsupported native sections retain disabled behavior."
+    },
+    {
+      "path": "src/components/ProviderPreferences.tsx",
+      "sha256": "a2daaddc5f2330f1c09ebaf9321138efbf66c6542880f07136aa6baf7464ed67",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Mutation success separated from refresh failure; refresh-only recovery prevents account-add replay; keys never read back."
+    },
+    {
+      "path": "src/components/Providers.tsx",
+      "sha256": "a4212eb2c3a5063d579f2e6f82b191aab69d2b295553ed815252de945de520d6",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Exactly one preference form in selected detail; retained catalog toggles use guarded server mutation."
+    },
+    {
+      "path": "src/components/Schedule.tsx",
+      "sha256": "bac313691ddd7682d1262c0f133b0fc746d15b2a4709277f508a4492a09c76d7",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Existing routine timezone wins; workspace default used only for a new routine."
+    },
+    {
+      "path": "src/components/Settings.tsx",
+      "sha256": "a1c460974259110ae3f7508513f4eb0412fcee43ccd2a6619f353351d0e30a99",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Keyed grouped tab branches remount imperative components; searches, pinned questions and shell routing retained."
+    },
+    {
+      "path": "src/components/SidePanel.tsx",
+      "sha256": "0fb8f42d73eb16532645e5e895666dccf53934c5275e6d49f8ba76bd37087ab4",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Focus and close completion require operation generation; A-C-A late completion regression."
+    },
+    {
+      "path": "src/components/SidebarPromos.tsx",
+      "sha256": "241beba86ae5645219bd80592653d65e04613c700f1dd5070eb16dc8cb810238",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Per-origin local dismissal persistence; no invented installation links; unavailable actions have concrete reasons."
+    },
+    {
+      "path": "src/components/SurfacePreferences.tsx",
+      "sha256": "6d7172ea603b5482a2b8a923823a404089691005e9f443b4620c6b5d28daa82b",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Validated persisted draft, busy/error handling, keyboard sliders, per-agent preview; unsupported native choices disabled."
+    },
+    {
+      "path": "src/components/WebFeatures.tsx",
+      "sha256": "c7efe2bf506f99f26a891ab35571c910153419c85ed118d81fa54e28a0ef8e7f",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Freed-byte result shown only after confirmed real cleanup; inventory basis and absent release feed explicit."
+    },
+    {
+      "path": "src/components/WorkspaceData.tsx",
+      "sha256": "1ae472b0ad2e0b73720b9d1d4a753e1e6029160456691fbc847cfd00057aa80c",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Selection review invalidated on edits; subset revalidated before apply; success recovery does not replay import; transport disabled."
+    },
+    {
+      "path": "src/layout-fixes.css",
+      "sha256": "64b1cf1e3dca552dd227755daed0ff4267292609691a1724059cc4dae8dc4304",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Announcement bounded without deleting accessible text; companion labels scoped and token-based; motion reduction retained."
+    },
+    {
+      "path": "src/locales/ar.json",
+      "sha256": "dbea7450e796e73987fa63d3b9a7a0cdfbd237e8c752675edd884f3fe7bf5375",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/locales/de.json",
+      "sha256": "dabc4c7c908787956f69959a559a4c20725f3fbbc1419bbb38b8157702d4811b",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/locales/en.json",
+      "sha256": "8f940ec46ba9a74ed3c48ef6ced4e199677c4a47bec32b46b272d2a74192b37d",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/locales/es.json",
+      "sha256": "fffdd13bf406333739cead2895171095e95932383f2245ff3d79aedd14da15e9",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/locales/fr.json",
+      "sha256": "d5a55e82ca8d8c1b78a7317ad7973e9e246c59a0674c1101f2caa426e8a5e2e9",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/locales/hi.json",
+      "sha256": "300498f303086d7c4889c6342cc3ec68798244b7b31dca91ce9b63a26916ee70",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/locales/it.json",
+      "sha256": "f5a8f90dd67bab9716378f56a906daa8fdbf84b0dbc7667580572922648682f8",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/locales/ja.json",
+      "sha256": "36879aff61312dd4322a0a25ea8c2e290a9b202633f11063a37d864150ea4556",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/locales/ko.json",
+      "sha256": "b0fcd2142b207327e44f55c39e0bd592865d083fcaa543ec8457d26815cb3927",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/locales/pt.json",
+      "sha256": "05ceeb2f6fb644073d77d5044c87f69176c31573b59ff157c7b2fe36e3b7ed39",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/locales/ru.json",
+      "sha256": "3895275257d4bd4c274a362d7ae59fc13fa17fc16ebe961e4070ebf8fce076cc",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/locales/zh.json",
+      "sha256": "b0596e17200dbe4bac296ee9f2b36ea357f87b03337ab3881484a62040aa2516",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Catalog key/placeholder parity and old values preserved; authored hi/es/de entries or explicit English fallback, not full translation."
+    },
+    {
+      "path": "src/surface-feed.ts",
+      "sha256": "a7749654be1cd42eed1d089d7d1143e4399798160652bbebeefdfba84bb64aa9",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Single module-root projection; app-owned clock interval has cleanup; no per-surface competing feed."
+    },
+    {
+      "path": "src/tokens.css",
+      "sha256": "02021f2bfb708b6001dc775f7539c745d034ea1cf1066500358a1574c7ef5871",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "New companion design declarations centralized; no separate palette."
+    },
+    {
+      "path": "tests/auth.test.ts",
+      "sha256": "e91cab3ff9fe63447605c56eceac386adfe61f6d53a51df6ef66bf43e48da7de",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Owner-only authorization includes new provider preferences/account/model commands."
+    },
+    {
+      "path": "tests/e2e/round17-recovery.spec.ts",
+      "sha256": "4fed9aafff27b56ee44306b7c7138021b68667ecd424513c381a7e57a0074173",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Real UI bounded live announcements/focus at 1024/390 and delayed close/new capture authority."
+    },
+    {
+      "path": "tests/e2e/round17-settings.spec.ts",
+      "sha256": "93826e228755dfba726195db74ca437c13f6b81efffaa22b033074699ee4b209",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Real UI refused-key/no-save, per-account model/context persistence, injected refresh failure/no replay, companion reload/tabs/update navigation."
+    },
+    {
+      "path": "tests/import-preview.test.ts",
+      "sha256": "90da4154cda85441b9653ecf3fe2dddeed4923b6cfc510707df6f70ece3ca46c",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Red-green skill collision, selection dependencies, no-write preflight and invalid-default restore regressions."
+    },
+    {
+      "path": "tests/memory-reviews.test.ts",
+      "sha256": "480caf04351542df6471f526772f8993eed6b2976c357c3c60b60b032ce688df",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Approval/idle/reset validation plus frozen-clock and global-off regressions; fixture output only."
+    },
+    {
+      "path": "tests/provider-compaction.test.ts",
+      "sha256": "8ad262c18e86dfc5ddc27c5adfbc15d594e62496a481850f8d6a71d461fb75db",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Observable running/compacting transition, finally cleanup, failure and model-limit bypass verified."
+    },
+    {
+      "path": "tests/provider-preferences.test.ts",
+      "sha256": "a2b8c45b25ef392d988153ee690fc6ece7e8a26d2cc531103aebb37060f211b6",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Refusal no-save, sequence/model assignment, no key exposure, deletion cleanup, enabled implicit model and fail-closed credentials."
+    },
+    {
+      "path": "tests/provider-queue.test.ts",
+      "sha256": "f117e85a4a7999a1bc32716833dc209fe20b3ad3101bc62e7320274458ad851c",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "FIFO non-overlap, independent provider, cancellation, double-release and lane reuse regression."
+    },
+    {
+      "path": "tests/round6-connections.test.ts",
+      "sha256": "d997cbfd7db39c521a94e2c89dff7d1a8a2318cd6cfef03bfc6ff845be6332fc",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Local fixture adds authenticated model discovery required before legacy key-pool save; failover assertions retained."
+    },
+    {
+      "path": "tests/round7-web.test.ts",
+      "sha256": "ade28a7524353a5632af6e23b0658db3116b059f43ebeef6abba066830ff96fd",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Experimental-off regression proves invocation refused without HTTP request; prior grants/encryption assertions retained."
+    },
+    {
+      "path": "tests/runner-closure.test.ts",
+      "sha256": "070d43a7850f6b313c010d40998d27db6ed4a434e5a7189b7d0f28c528b8e9dd",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Existing drain/start/cancel assertions preserved under requested same-provider serialization; no timeout relaxed."
+    },
+    {
+      "path": "tests/surfaces.test.ts",
+      "sha256": "40f6278c42d2d259caeb1cf09ec4a3fbc448466808b2d65e4e24cbca80fdbd1b",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Shared question/unread/working/completion projection, expiry/style gating and schema bounds."
+    },
+    {
+      "path": "tests/workspace-defaults.test.ts",
+      "sha256": "2d54b0092177aa72c9d3031d9c74f3038f64f14625f749f1f7ef505f7656f02f",
+      "high": 0,
+      "critical": 0,
+      "medium": 0,
+      "inspection": "Persisted defaults/validation, explicit overrides, live agent cap and actual runtime scheduling gate."
+    }
+  ]
+}
