@@ -50,3 +50,10 @@ closed if the endpoint or selected credential state changed, asking the owner to
 retry so endpoint and credentials are reselected together; unchanged selections
 retain one bounded history retry. `tests/provider-history-public.test.ts` covers
 the simultaneous edit and deletion. Reselection is manual, not automatic.
+
+## Follow-up review 6249839346
+
+- Reopened browser pane send completion: fixed by renderer-shared pending/draft state and matching send IDs. The browser regression in `tests/e2e/browser-teaching.spec.ts` fails on `4830f40` and passes after `e64dfc6`, including preservation of edits made while pending and lost-ack retry.
+- CLI runner configuration race: fixed by checking the definition and encrypted environment together immediately before spawning and failing closed for manual retry. `tests/runner-config.test.ts` fails on `4830f40` and verifies executable-only, environment-only and combined changes plus a successful retry after `bfbba77`.
+
+These fixes do not establish process-tree containment, supervision or the other open gates.
