@@ -87,6 +87,12 @@ for (const width of [1440, 1024, 390])
       });
       const page = await context.newPage();
       const errors: string[] = [];
+      const recipients: string[] = [];
+      page.on('request', (request) => {
+        if (request.method() !== 'POST' || !request.url().endsWith('/api/command')) return;
+        const body = request.postDataJSON();
+        if (body.command === 'message.send') recipients.push(body.input.recipientId);
+      });
       page.on('pageerror', (error) => errors.push(error.message));
       await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
       await page.goto(host.base);
@@ -163,6 +169,7 @@ for (const width of [1440, 1024, 390])
         'Message accepted. Browser stays open.',
       );
       await expect(panel).toBeVisible();
+      expect(recipients).toEqual([agent.id]);
       expect((await auditPage(page)).findings).toEqual([]);
       await page.screenshot({ path: testInfo.outputPath(`inline-browser-message-${width}.png`) });
       await panel.getByRole('button', { name: 'Back to chat', exact: true }).click();
@@ -284,3 +291,123 @@ for (const width of [1440, 1024, 390])
       await new Promise<void>((resolve) => fixture.close(() => resolve()));
     }
   });
+
+test('closing a tab waits for its in-flight screenshot', async ({ browser }) => {
+  const host = await auditServer('browser-close-capture');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  let releaseCapture = () => {};
+  const captureGate = new Promise<void>((resolve) => (releaseCapture = resolve));
+  let captureStarted = () => {};
+  const started = new Promise<void>((resolve) => (captureStarted = resolve));
+  try {
+    const session = await fixtureLogin(context.request, host.base);
+    const api = async (command: string, input: unknown = {}) => {
+      const response = await context.request.post(host.base + '/api/command', {
+        headers: { 'X-CSRF-Token': session.csrf },
+        data: { command, input },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return (await response.json()).result;
+    };
+    const agent = await api('agent.create', { name: 'Capture owner' });
+    await api('browser.open', { agentId: agent.id });
+    const page = await context.newPage();
+    const errors: string[] = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('response', (response) => {
+      if (response.status() >= 400) errors.push(`${response.status()} ${response.url()}`);
+    });
+    await page.route('**/api/command', async (route) => {
+      if (route.request().postDataJSON()?.command === 'browser.view') {
+        captureStarted();
+        await captureGate;
+      }
+      await route.continue();
+    });
+    await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await page.goto(host.base);
+    await page.getByRole('button', { name: 'Open Capture owner', exact: true }).click();
+    await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    await started;
+    const panel = page.locator('.side-panel');
+    const close = panel.locator('.browser-tab-strip').getByRole('button', { name: /^Close / });
+    await expect(close).toBeDisabled();
+    releaseCapture();
+    await expect(close).toBeEnabled();
+    await close.click();
+    await expect(panel.locator('.browser-tab-strip > div')).toHaveCount(0);
+    await expect(panel.locator('.notice.error')).toHaveCount(0);
+    expect((await api('workspace.snapshot')).browserTabs).toHaveLength(0);
+    expect(errors).toEqual([]);
+  } finally {
+    releaseCapture();
+    await context.close();
+    host.close();
+  }
+});
+
+test('an unacknowledged inline message retains its identity across closing the browser pane', async ({
+  browser,
+}) => {
+  const host = await auditServer('inline-message-recovery');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  try {
+    const session = await fixtureLogin(context.request, host.base);
+    const api = async (command: string, input: unknown = {}) => {
+      const response = await context.request.post(host.base + '/api/command', {
+        headers: { 'X-CSRF-Token': session.csrf },
+        data: { command, input },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return (await response.json()).result;
+    };
+    const agent = await api('agent.create', { name: 'Message owner' });
+    await api('browser.open', { agentId: agent.id });
+    const page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await page.goto(host.base);
+    await page.getByRole('button', { name: 'Open Message owner', exact: true }).click();
+    await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    let loseAcknowledgment = true;
+    const ids: string[] = [];
+    await page.route('**/api/command', async (route) => {
+      const body = route.request().postDataJSON();
+      if (body.command === 'message.send') {
+        ids.push(body.input.clientMessageId);
+        if (loseAcknowledgment) {
+          loseAcknowledgment = false;
+          const accepted = await route.fetch();
+          expect(accepted.ok()).toBe(true);
+          await route.fulfill({
+            status: 503,
+            contentType: 'application/json',
+            body: JSON.stringify({ error: 'Fixture acknowledgment lost' }),
+          });
+          return;
+        }
+      }
+      await route.continue();
+    });
+    const panel = page.locator('.side-panel');
+    const input = panel.getByRole('textbox', { name: 'Message agent while browsing', exact: true });
+    const send = panel.getByRole('button', { name: 'Send message to agent', exact: true });
+    await input.fill('Retain this exact accepted message');
+    await send.click();
+    await expect(panel.getByRole('alert')).toHaveText('Fixture acknowledgment lost');
+    await panel.getByRole('button', { name: 'Back to chat', exact: true }).click();
+    await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    await expect(input).toHaveValue('Retain this exact accepted message');
+    await send.click();
+    await expect(input).toHaveValue('');
+    expect(ids).toHaveLength(2);
+    expect(ids[1]).toBe(ids[0]);
+    expect(
+      (await api('workspace.snapshot')).deliveries.filter(
+        (d: { text: string }) => d.text === 'Retain this exact accepted message',
+      ),
+    ).toHaveLength(1);
+  } finally {
+    host.close();
+    await context.close();
+  }
+});

@@ -106,8 +106,15 @@ test('a committed vault creation retries refresh without duplicating or retainin
     await expect(dialog.getByRole('alert')).toContainText('Fixture vault refresh interrupted');
     await expect(dialog.locator('input[type=password]')).toHaveValue('');
     await expect(dialog.locator('footer button.primary')).toBeDisabled();
+    const close = dialog.locator('header button');
+    const retry = dialog.getByRole('button', { name: 'Refresh', exact: true });
+    await close.focus();
+    await page.keyboard.press('Shift+Tab');
+    await expect(retry).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(close).toBeFocused();
     fail = false;
-    await dialog.getByRole('button', { name: 'Refresh', exact: true }).click();
+    await retry.click();
     await expect(dialog).toHaveCount(0);
     expect(saves).toBe(1);
     await expect(

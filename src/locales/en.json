@@ -2089,7 +2089,7 @@
   "r16Skip": "Skip",
   "r16Done": "Done",
   "r16Saving": "Saving…",
-  "r16QuestionKeys": "In an empty message, press ↑ to cycle options or 1–4 to select one.",
+  "r16QuestionKeys": "In an empty message, ↑ cycles options and 1–4 selects an answer for the first pending question.",
   "r16Answered": "Answered: {answer}",
   "r16Skipped": "Skipped",
   "r16AnswerFailed": "Answer could not be saved. Please retry.",

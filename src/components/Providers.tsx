@@ -62,8 +62,10 @@ export default function Providers() {
     setError('');
     try {
       const result = await command(name, input);
-      const next = await command<Snapshot>('workspace.snapshot');
-      if (mounted) setSnapshot(next);
+      if (name !== 'provider.probe') {
+        const next = await command<Snapshot>('workspace.snapshot');
+        if (mounted) setSnapshot(next);
+      }
       return result;
     } catch (e) {
       if (mounted) setError(e instanceof Error ? e.message : String(e));

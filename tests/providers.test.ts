@@ -249,3 +249,39 @@ it('applies the same default and assigned-model protection to command providers 
     'assigned',
   );
 });
+
+it('protects deferred HTTP and command assignments, including model-only switches and deletion', async () => {
+  const { registerRunner } = await import('../server/runner');
+  registerRunner(c, s, r);
+  const http = await c.execute('provider.save', {
+    name: 'Deferred HTTP',
+    baseUrl: 'http://127.0.0.1:1/v1',
+    models: ['a', 'b'],
+  });
+  const runnerInput = {
+    name: 'Deferred command',
+    command: process.execPath,
+    args: ['--version'],
+    models: ['a', 'b'],
+    env: { TEST_SCOPE: 'retained' },
+  };
+  const runner = await c.execute('runner.save', runnerInput);
+  const agent = await c.execute('agent.create', { name: 'Working teammate' });
+  // Hold the current pair without starting a provider process/network turn.
+  c.store.put('agents', { ...agent, status: 'working' });
+  for (const provider of [http, runner]) {
+    await c.execute('agent.update', { id: agent.id, provider: provider.id, model: 'b' });
+    const save = (extra: Record<string, unknown>) =>
+      provider.id === http.id
+        ? c.execute('provider.save', { ...http, ...extra })
+        : c.execute('runner.save', { ...runnerInput, id: runner.id, ...extra });
+    await expect(save({ enabled: false })).rejects.toThrow('assigned');
+    await expect(save({ models: ['a'] })).rejects.toThrow('assigned');
+    await expect(c.execute('provider.delete', { id: provider.id })).rejects.toThrow('assigned');
+    await save({ models: ['a', 'b'] });
+  }
+  expect(JSON.parse(s.get('runner-' + runner.id)!)).toEqual({ TEST_SCOPE: 'retained' });
+  c.store.put('agents', { ...agent, provider: http.id, model: 'a', status: 'working' });
+  await c.execute('agent.update', { id: agent.id, model: 'b' });
+  await expect(c.execute('provider.save', { ...http, models: ['a'] })).rejects.toThrow('assigned');
+});

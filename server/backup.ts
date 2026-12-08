@@ -462,7 +462,8 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
       throw new PublicError('Backup conversation reference invalid');
   // Preflight every managed destination. No archive path or arbitrary host file is trusted.
   const files: { path: string; content: string }[] = [];
-  for (const skill of clean.skills)
+  for (const skill of clean.skills) {
+    skill.agentIds = [...new Set(skill.agentIds)];
     for (const agentId of skill.agentIds)
       for (const base of skill.enabled
         ? ['.agents/skills', '.claude/skills']
@@ -471,6 +472,7 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
           path: safePath(core.store.dir, 'Agents', agentId, base, skill.name, 'SKILL.md'),
           content: skillDocument(skill),
         });
+  }
   for (const file of files) {
     safePath(core.store.dir, file.path);
     if (existsSync(file.path))
@@ -480,6 +482,7 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
     const keys = [...collections, 'messages', 'deliveries'] as const;
     return {
       preview: true,
+      settings: clean.settings,
       counts: Object.fromEntries(keys.map((key) => [key, clean[key].length])),
       items: keys.flatMap((collection) =>
         clean[collection].map((row: { id: string; name?: string }) => ({

@@ -13,13 +13,16 @@ services and native capabilities below are not claimed as accepted.
 | Questions/threads            | Pinned accessible agent/Questions tabs over app and settings; empty-composer ArrowUp cycles; Needs-you/Working/Waiting/Ready thread groups use conversation-scoped persisted records                                                  | Agent-readable questions and terminal Skip/Done remain the existing command path, not a parallel store.                                                                                                                                        |
 | Browser/workflow refinements | Inline message while browser stays open; persisted recording clock; existing reviewed/parameterized replay and human-check pause journey retained; canvas command row no longer overlays node actions                                 | [Per-skill attributed thumbnails](../GAPS.md#jn-skill-thumbnails) remain disabled; chat live-tab thumbnail is separate. Foreground workflow notice is not an OS notification.                                                                  |
 
-Executed receipts are retained under `.agentdesk/phase-jn/`. Latest broad layout
-rerun: **717/717 screens, zero findings**. Local units: **336/336 in 65 files**;
-offline contracts: **37/37**. Web/desktop builds and the 18 current phase journeys
-passed; separate browser-teaching/workflow/sidebar journey set passed 7/7.
-The broad control rerun, final delegated review, new review regressions and
-exact-final-head hosted acceptance are still pending. These partial receipts
-must not be presented as final acceptance or a merge-ready result.
+Reviewer-accessible receipts and finding dispositions are in
+[`artifacts/round16/phase-jn/review/`](../artifacts/round16/phase-jn/review/).
+Latest complete source gates: **339 units in 65 files**, **37 offline contracts**,
+format and web/desktop builds. The pre-review full audit covered **239/239 states,
+1,285 enabled controls**, with two failures preserved in the report: a helper
+fixture's transient status and a real busy-tab-close race. Focused corrections
+are covered by red→green regressions; helper replay is 63 controls / zero failures.
+A fresh full layout/control run and the broader browser rerun are pending.
+Final delegated review and exact-final-head hosted acceptance are also pending;
+these partial receipts are not final acceptance or merge approval.
 
 Historical checkpoint sections below retain their original scope and totals.
 

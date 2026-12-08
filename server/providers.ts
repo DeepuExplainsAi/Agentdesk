@@ -59,7 +59,10 @@ export function registerProviders(
       core
         .snapshot()
         .agents.some(
-          (a) => a.provider === existing.id && (!input.enabled || !input.models.includes(a.model)),
+          (a) =>
+            (a.provider === existing.id && (!input.enabled || !input.models.includes(a.model))) ||
+            (a.pendingProvider === existing.id &&
+              (!input.enabled || !input.models.includes(a.pendingModel ?? a.model))),
         )
     )
       throw new PublicError('Move assigned agents to another provider or keep their models first');
@@ -96,7 +99,7 @@ export function registerProviders(
     if (id === 'demo') throw new PublicError('The offline demo provider is built in');
     if (core.store.get<any>('settings', 'preferences')?.defaultProvider === id)
       throw new PublicError('Choose another new-agent default before deleting this provider');
-    if (core.snapshot().agents.some((a) => a.provider === id))
+    if (core.snapshot().agents.some((a) => a.provider === id || a.pendingProvider === id))
       throw new PublicError('This provider is assigned to an agent');
     core.store.transaction(() => {
       core.store.remove('providers', id);

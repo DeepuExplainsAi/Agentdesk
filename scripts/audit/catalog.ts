@@ -809,7 +809,11 @@ add('agent-tools-memory-proposal', async (c) => {
 });
 add('agent-nested-helper', async (c) => {
   await c.api('agent.helper', { agentId: c.state.agents[0].id, text: 'Explicit audit sub-task' });
+  // The existing depth resource loaded before this out-of-band fixture command.
+  // Remount it from the completed helper before inventory/replay.
+  await c.page.reload();
   await chat(c);
+  await c.page.locator('summary').filter({ hasText: 'Nested helper · complete' }).waitFor();
 });
 add('agent-live-plan', async (c) => {
   await c.api('settings.update', { showSteps: true });

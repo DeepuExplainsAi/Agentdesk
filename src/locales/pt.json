@@ -2089,7 +2089,7 @@
   "r16Skip": "Pular",
   "r16Done": "Concluir",
   "r16Saving": "Salvando…",
-  "r16QuestionKeys": "Em uma mensagem vazia, ↑ percorre opções e 1–4 seleciona.",
+  "r16QuestionKeys": "Em uma mensagem vazia, ↑ percorre as opções e 1–4 escolhe uma resposta para a primeira pergunta pendente.",
   "r16Answered": "Resposta: {answer}",
   "r16Skipped": "Ignorada",
   "r16AnswerFailed": "Não foi possível salvar a resposta. Tente novamente.",

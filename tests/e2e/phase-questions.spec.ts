@@ -81,3 +81,32 @@ for (const width of [1440, 1024, 390])
       await context.close();
     }
   });
+
+test('new questions announce their agent and count without stealing settings focus', async ({
+  browser,
+}) => {
+  const host = await auditServer('question-announcement');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  try {
+    const session = await fixtureLogin(context.request, host.base);
+    const page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await page.goto(host.base);
+    await page.locator('.page-rail').getByRole('button', { name: 'Settings', exact: true }).click();
+    const search = page.getByRole('textbox', { name: 'Search settings', exact: true });
+    await search.focus();
+    const status = page.locator('.question-announcement[role=status]');
+    await expect(status).toHaveCount(1);
+    await expect(status).toBeEmpty();
+    const response = await context.request.post(host.base + '/api/command', {
+      headers: { 'X-CSRF-Token': session.csrf },
+      data: { command: 'agent.create', input: { name: 'Incoming teammate' } },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+    await expect(status).toHaveText('Incoming teammate: Questions 1');
+    await expect(search).toBeFocused();
+  } finally {
+    host.close();
+    await context.close();
+  }
+});

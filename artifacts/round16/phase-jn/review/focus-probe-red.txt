@@ -1,0 +1,90 @@
+[WebServer] (node:213472) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+  ✘  1 tests/e2e/providers-phase.spec.ts:9:3 › provider defaults, persisted custom configuration and recoverable operations at 1440 (15.2s)
+  ✘  2 tests/e2e/vault-phase.spec.ts:75:1 › a committed vault creation retries refresh without duplicating or retaining plaintext (14.9s)
+
+
+  1) tests/e2e/providers-phase.spec.ts:9:3 › provider defaults, persisted custom configuration and recoverable operations at 1440
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.provider-model-row')
+    Expected: 3
+    Received: 2
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('.provider-model-row') with timeout 10000ms
+      - waiting for locator('.provider-model-row')
+        20 × locator resolved to 2 elements
+           - unexpected value "2"
+
+
+      121 |       });
+      122 |       await page.getByRole('button', { name: 'Check', exact: true }).click();
+    > 123 |       await expect(page.locator('.provider-model-row')).toHaveCount(3);
+          |                                                         ^
+      124 |       failProbeRefresh = false;
+      125 |       await page.getByRole('textbox', { name: 'Search models', exact: true }).fill('no match');
+      126 |       await expect(
+        at /home/user/Agentdesk/tests/e2e/providers-phase.spec.ts:123:57
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/phase-jn/review-ui-red/providers-phase-provider-d-7b9f9-overable-operations-at-1440/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/phase-jn/review-ui-red/providers-phase-provider-d-7b9f9-overable-operations-at-1440/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/phase-jn/review-ui-red/providers-phase-provider-d-7b9f9-overable-operations-at-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/phase-jn/review-ui-red/providers-phase-provider-d-7b9f9-overable-operations-at-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests/e2e/vault-phase.spec.ts:75:1 › a committed vault creation retries refresh without duplicating or retaining plaintext
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('dialog').getByRole('button', { name: 'Refresh', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('dialog').getByRole('button', { name: 'Refresh', exact: true }) with timeout 10000ms
+      - waiting for getByRole('dialog').getByRole('button', { name: 'Refresh', exact: true })
+        24 × locator resolved to <button type="button">Refresh</button>
+           - unexpected value "inactive"
+
+
+      111 |     await close.focus();
+      112 |     await page.keyboard.press('Shift+Tab');
+    > 113 |     await expect(retry).toBeFocused();
+          |                         ^
+      114 |     await page.keyboard.press('Tab');
+      115 |     await expect(close).toBeFocused();
+      116 |     fail = false;
+        at /home/user/Agentdesk/tests/e2e/vault-phase.spec.ts:113:25
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    .agentdesk/phase-jn/review-ui-red/vault-phase-a-committed-va-14366-ting-or-retaining-plaintext/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: .agentdesk/phase-jn/review-ui-red/vault-phase-a-committed-va-14366-ting-or-retaining-plaintext/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/phase-jn/review-ui-red/vault-phase-a-committed-va-14366-ting-or-retaining-plaintext/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/phase-jn/review-ui-red/vault-phase-a-committed-va-14366-ting-or-retaining-plaintext/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    tests/e2e/providers-phase.spec.ts:9:3 › provider defaults, persisted custom configuration and recoverable operations at 1440
+    tests/e2e/vault-phase.spec.ts:75:1 › a committed vault creation retries refresh without duplicating or retaining plaintext

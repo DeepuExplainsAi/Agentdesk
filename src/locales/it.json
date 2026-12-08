@@ -2089,7 +2089,7 @@
   "r16Skip": "Salta",
   "r16Done": "Fatto",
   "r16Saving": "Salvataggio…",
-  "r16QuestionKeys": "In un messaggio vuoto, ↑ scorre le opzioni e 1–4 seleziona.",
+  "r16QuestionKeys": "In un messaggio vuoto, ↑ scorre le opzioni e 1–4 sceglie una risposta alla prima domanda in attesa.",
   "r16Answered": "Risposta: {answer}",
   "r16Skipped": "Saltata",
   "r16AnswerFailed": "Impossibile salvare la risposta. Riprova.",

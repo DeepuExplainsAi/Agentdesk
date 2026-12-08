@@ -2089,7 +2089,7 @@
   "r16Skip": "Überspringen",
   "r16Done": "Fertig",
   "r16Saving": "Wird gespeichert…",
-  "r16QuestionKeys": "In einer leeren Nachricht mit ↑ durch Optionen wechseln oder mit 1–4 auswählen.",
+  "r16QuestionKeys": "In einer leeren Nachricht wechselt ↑ die Optionen und 1–4 wählt eine Antwort auf die erste offene Frage.",
   "r16Answered": "Antwort: {answer}",
   "r16Skipped": "Übersprungen",
   "r16AnswerFailed": "Die Antwort konnte nicht gespeichert werden. Bitte erneut versuchen.",

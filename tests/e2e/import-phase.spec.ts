@@ -27,6 +27,10 @@ for (const width of [1440, 1024, 390])
           return (await r.json()).result;
         };
         await api('agent.create', { name: 'Imported teammate' });
+        await api('settings.update', {
+          responseStyle: 'final',
+          sharedInstructions: 'Review imported preferences',
+        });
         backup = await api('workspace.backup');
       } finally {
         await sourceContext.close();
@@ -69,6 +73,8 @@ for (const width of [1440, 1024, 390])
       await expect(preview).toBeVisible();
       await expect(preview.getByText('agents: Imported teammate', { exact: false })).toBeVisible();
       expect((await snapshot()).agents).toHaveLength(0);
+      await expect(preview).toContainText('Review imported preferences');
+      await expect(preview).toContainText('responseStyle');
       expect((await auditPage(page)).findings).toEqual([]);
       await page.screenshot({
         path: info.outputPath(`import-preview-${width}.png`),

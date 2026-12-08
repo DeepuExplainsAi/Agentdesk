@@ -510,7 +510,10 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
         .snapshot()
         .agents.some(
           (agent) =>
-            agent.provider === input.id && (!input.enabled || !input.models.includes(agent.model)),
+            (agent.provider === input.id &&
+              (!input.enabled || !input.models.includes(agent.model))) ||
+            (agent.pendingProvider === input.id &&
+              (!input.enabled || !input.models.includes(agent.pendingModel ?? agent.model))),
         )
     )
       throw new PublicError('Move assigned agents to another provider or keep their models first');

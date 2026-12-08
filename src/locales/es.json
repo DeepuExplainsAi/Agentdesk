@@ -2089,7 +2089,7 @@
   "r16Skip": "Omitir",
   "r16Done": "Listo",
   "r16Saving": "Guardando…",
-  "r16QuestionKeys": "En un mensaje vacío, pulsa ↑ para recorrer opciones o 1–4 para elegir.",
+  "r16QuestionKeys": "En un mensaje vacío, ↑ recorre las opciones y 1–4 elige una respuesta para la primera pregunta pendiente.",
   "r16Answered": "Respuesta: {answer}",
   "r16Skipped": "Omitida",
   "r16AnswerFailed": "No se pudo guardar la respuesta. Inténtalo de nuevo.",

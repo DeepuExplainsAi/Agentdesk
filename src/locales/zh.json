@@ -2089,7 +2089,7 @@
   "r16Skip": "跳过",
   "r16Done": "完成",
   "r16Saving": "正在保存…",
-  "r16QuestionKeys": "在空消息中按 ↑ 循环选项，或按 1–4 选择。",
+  "r16QuestionKeys": "在空消息中，按 ↑ 切换选项，或按 1–4 为第一个待回答的问题选择答案。",
   "r16Answered": "回答：{answer}",
   "r16Skipped": "已跳过",
   "r16AnswerFailed": "无法保存回答，请重试。",

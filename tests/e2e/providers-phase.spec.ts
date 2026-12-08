@@ -16,7 +16,11 @@ for (const width of [1440, 1024, 390])
         res.end('{}');
         return;
       }
-      res.end(JSON.stringify({ data: [{ id: 'fixture-alpha' }, { id: 'fixture-beta' }] }));
+      res.end(
+        JSON.stringify({
+          data: [{ id: 'fixture-alpha' }, { id: 'fixture-beta' }, { id: 'discovered-extra' }],
+        }),
+      );
     });
     await new Promise<void>((resolve) => fixture.listen(0, '127.0.0.1', resolve));
     const host = await auditServer('providers-phase', { AGENTDESK_ALLOW_LOCAL_PROVIDERS: '1' });
@@ -104,8 +108,20 @@ for (const width of [1440, 1024, 390])
       await toggle.click();
       await expect(page.getByRole('alert')).toContainText('assigned');
       await expect(toggle).toBeChecked();
+      // Discovery must not be discarded by an unrelated snapshot failure.
+      let failProbeRefresh = true;
+      await page.route('**/api/command', async (route) => {
+        if (failProbeRefresh && route.request().postDataJSON().command === 'workspace.snapshot')
+          await route.fulfill({
+            status: 503,
+            contentType: 'application/json',
+            body: JSON.stringify({ error: 'Fixture probe refresh interrupted' }),
+          });
+        else await route.continue();
+      });
       await page.getByRole('button', { name: 'Check', exact: true }).click();
-      await expect(page.locator('.provider-model-row')).toHaveCount(2);
+      await expect(page.locator('.provider-model-row')).toHaveCount(3);
+      failProbeRefresh = false;
       await page.getByRole('textbox', { name: 'Search models', exact: true }).fill('no match');
       await expect(
         page.getByRole('status').filter({ hasText: 'No matching models' }),

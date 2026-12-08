@@ -1514,3 +1514,13 @@ body .workflow-stage .node-result summary {
     padding: var(--size-8px);
   }
 }
+
+/* Keep question announcements mounted without adding a second visible tab row. */
+.question-announcement {
+  position: absolute;
+  width: var(--size-1px);
+  height: var(--size-1px);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

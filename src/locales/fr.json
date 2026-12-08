@@ -2089,7 +2089,7 @@
   "r16Skip": "Ignorer",
   "r16Done": "Terminer",
   "r16Saving": "Enregistrement…",
-  "r16QuestionKeys": "Dans un message vide, ↑ parcourt les options ; 1–4 sélectionne une option.",
+  "r16QuestionKeys": "Dans un message vide, ↑ parcourt les options et 1–4 choisit une réponse à la première question en attente.",
   "r16Answered": "Réponse : {answer}",
   "r16Skipped": "Ignorée",
   "r16AnswerFailed": "Impossible d’enregistrer la réponse. Réessayez.",

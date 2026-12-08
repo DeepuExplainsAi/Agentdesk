@@ -450,6 +450,9 @@ export default function SidePanel(props: {
     </aside>
   );
 }
+// Retain only nonempty inline drafts for this renderer session. Actor/conversation
+// scoping keeps another pane from adopting an unresolved send's identity.
+const browserMessageDrafts = new Map<string, { text: string; id: string }>();
 function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [loginRequests, setLoginRequests] = createSignal<any[]>([]);
   const [privateInput, setPrivateInput] = createSignal('');
@@ -474,16 +477,22 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [sendingMessage, setSendingMessage] = createSignal(false);
   const [messageError, setMessageError] = createSignal('');
   const [messageSent, setMessageSent] = createSignal(false);
-  let messageId = crypto.randomUUID();
+  let messageId: string = crypto.randomUUID();
   let messageGeneration = 0;
   const messageIdentity = createMemo(
-    () => props.agent.id + ':' + (props.conversationId || props.agent.id),
+    () =>
+      (identity()?.id || '') +
+      ':' +
+      props.agent.id +
+      ':' +
+      (props.conversationId || props.agent.id),
   );
   createEffect(
     on(messageIdentity, () => {
       messageGeneration++;
-      messageId = crypto.randomUUID();
-      setAgentMessage('');
+      const retained = browserMessageDrafts.get(messageIdentity());
+      messageId = retained?.id || crypto.randomUUID();
+      setAgentMessage(retained?.text || '');
       setMessageError('');
       setMessageSent(false);
       setSendingMessage(false);
@@ -499,11 +508,21 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const focusedTabId = createMemo(() => tab()?.id);
   createEffect(
     on(focusedTabId, (id) => {
+      currentGeneration++;
+      setImage('');
+      setError('');
+      setBusy(!!id);
       if (id)
         void command('browser.focus', { id })
-          .then(() => view(id))
-          .catch((e) => setError(e.message));
-      else setImage('');
+          .then(() => {
+            if (tab()?.id === id) return view(id);
+          })
+          .catch((e) => {
+            if (tab()?.id === id) {
+              setError(e.message);
+              setBusy(false);
+            }
+          });
     }),
   );
   createEffect(() => setAddress(tab()?.url || ''));
@@ -550,9 +569,17 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
               </button>
               <button
                 aria-label={tr('m85b9af5d0ea9', { v0: t.title })}
+                disabled={busy()}
                 onClick={async () => {
-                  await act('browser.close', { id: t.id });
-                  if (active() === t.id) setActive('');
+                  if (busy()) return;
+                  const focused = tab()?.id;
+                  setBusy(true);
+                  try {
+                    await act('browser.close', { id: t.id });
+                    if (active() === t.id) setActive('');
+                  } finally {
+                    if (!tab() || tab()?.id === focused) setBusy(false);
+                  }
                 }}
               >
                 <Icon name="close" size="var(--size-10px)" />
@@ -643,13 +670,18 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
           setMessageError('');
           setMessageSent(false);
           const generation = messageGeneration;
+          const draftIdentity = messageIdentity();
+          const sentId = messageId;
           try {
             await command('message.send', {
               agentId: props.agent.id,
+              recipientId: props.agent.id,
               conversationId: props.conversationId || props.agent.id,
-              clientMessageId: messageId,
+              clientMessageId: sentId,
               text: agentMessage().trim(),
             });
+            if (browserMessageDrafts.get(draftIdentity)?.id === sentId)
+              browserMessageDrafts.delete(draftIdentity);
             if (generation !== messageGeneration) return;
             setAgentMessage('');
             messageId = crypto.randomUUID();
@@ -673,6 +705,12 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
               setAgentMessage(event.currentTarget.value);
               setMessageSent(false);
               messageId = crypto.randomUUID();
+              if (agentMessage())
+                browserMessageDrafts.set(messageIdentity(), {
+                  text: agentMessage(),
+                  id: messageId,
+                });
+              else browserMessageDrafts.delete(messageIdentity());
             }}
           />
         </label>

@@ -5,6 +5,7 @@ import type { Snapshot } from '../../shared/types';
 import Icon from './Icon';
 import { downloadJSON } from './Workflows';
 type ImportPreview = {
+  settings: Record<string, unknown>;
   counts: Record<string, number>;
   items: { collection: string; id: string; name: string }[];
 };
@@ -163,6 +164,19 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
         <section class="import-preview" aria-label={tr('r16ImportReview')}>
           <h3>{tr('r16ImportReview')}</h3>
           <p>{tr('r16ImportReviewHelp')}</p>
+          <details open>
+            <summary>{tr('m5ebc59145b59')}</summary>
+            <dl>
+              <For each={Object.entries(preview()!.settings)}>
+                {([key, value]) => (
+                  <div>
+                    <dt>{key}</dt>
+                    <dd>{JSON.stringify(value)}</dd>
+                  </div>
+                )}
+              </For>
+            </dl>
+          </details>
           <dl>
             <For each={Object.entries(preview()!.counts).filter(([, count]) => count > 0)}>
               {([collection, count]) => (
