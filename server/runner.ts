@@ -18,9 +18,18 @@ import {
 } from './compaction';
 import { memoryContext, modelContent } from './model-context';
 import { StringDecoder } from 'node:string_decoder';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { isAbsolute, join } from 'node:path';
-import { mkdirSync, readFileSync, writeFileSync, renameSync, chmodSync, rmSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync,
+  renameSync,
+  chmodSync,
+  rmSync,
+} from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { type Core, uid } from './core';
@@ -70,6 +79,82 @@ const eventSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('error') }),
   z.object({ type: z.literal('finish') }),
 ]);
+/** A process as observed in the OS table. `start` identifies the process across pid reuse. */
+export type ProcessRow = { pid: number; pgid: number; state: string; start: string; name: string };
+/**
+ * A worker that may still run after its direct child exited, recorded as a named limitation.
+ * `ownership-unproven`: live group members exist but no member proves they belong to this turn.
+ * `ownership-unknown`: the pipe stayed open but the process group could not be enumerated.
+ * `signal-unconfirmed`: the group signal was sent but members were still present.
+ */
+export type LeftoverRecord = {
+  reason: 'ownership-unproven' | 'ownership-unknown' | 'signal-unconfirmed';
+  processes: ProcessRow[];
+};
+export const GROUP_LIMITATION =
+  'Runner stopped; a leftover process could not be proven stopped and is recorded in the audit log.';
+let processTable: () => ProcessRow[] | undefined = readProcessTable;
+/** Test seam: replaces process enumeration to exercise platforms without ownership proof. */
+export function setProcessTableForTests(read?: () => ProcessRow[] | undefined) {
+  processTable = read ?? readProcessTable;
+}
+function readProcessTable(): ProcessRow[] | undefined {
+  if (process.platform === 'win32') return undefined;
+  try {
+    if (existsSync('/proc/self/stat')) {
+      const rows: ProcessRow[] = [];
+      for (const entry of readdirSync('/proc')) {
+        if (!/^\d+$/.test(entry)) continue;
+        try {
+          const stat = readFileSync(`/proc/${entry}/stat`, 'utf8');
+          const close = stat.lastIndexOf(')');
+          // Fields after the command name: state, ppid, pgrp, ..., starttime (field 22).
+          const fields = stat.slice(close + 2).split(' ');
+          rows.push({
+            pid: Number(entry),
+            pgid: Number(fields[2]),
+            state: fields[0],
+            start: fields[19],
+            name: stat.slice(stat.indexOf('(') + 1, close),
+          });
+        } catch {
+          // The process exited while the table was read.
+        }
+      }
+      return rows;
+    }
+    const out = execFileSync('ps', ['-axo', 'pid=,pgid=,stat=,lstart='], {
+      encoding: 'utf8',
+      timeout: 2000,
+    });
+    return out.split('\n').flatMap((line) => {
+      const f = line.trim().split(/\s+/);
+      return f.length < 8
+        ? []
+        : [
+            {
+              pid: Number(f[0]),
+              pgid: Number(f[1]),
+              state: f[2],
+              start: f.slice(3).join(' '),
+              name: '',
+            },
+          ];
+    });
+  } catch {
+    return undefined;
+  }
+}
+/** Live members of a process group. Zombies have exited and no longer run. */
+function groupMembers(rows: ProcessRow[] | undefined, pgid: number | undefined): ProcessRow[] {
+  return rows && pgid ? rows.filter((r) => r.pgid === pgid && r.state !== 'Z') : [];
+}
+/** Blocks briefly (bounded) so a just-signalled group can finish dying before it is judged. */
+function waitUntil(check: () => boolean, ms: number) {
+  const cell = new Int32Array(new SharedArrayBuffer(4));
+  const end = Date.now() + ms;
+  while (!check() && Date.now() < end) Atomics.wait(cell, 0, 0, 10);
+}
 export async function runJsonLines(
   def: Definition,
   input: unknown,
@@ -78,7 +163,10 @@ export async function runJsonLines(
   env: NodeJS.ProcessEnv = {},
   timeout = 120000,
   cap = 1000000,
-  controls?: { ready: (steer: (text: string) => Promise<boolean>) => void },
+  controls?: {
+    ready?: (steer: (text: string) => Promise<boolean>) => void;
+    leftover?: (record: LeftoverRecord) => void;
+  },
 ) {
   assertSpawnAllowed();
   if (signal.aborted) throw new PublicError('Runner stopped');
@@ -124,22 +212,70 @@ export async function runJsonLines(
       buffer = '',
       bytes = 0,
       finished = false;
+    // The group ID of the direct child. Before it is reaped, the runner holds this pid.
+    const pgid = child.pid;
+    // Group members seen the moment the direct child was reaped; each is later re-checked by start time.
+    let adopted: ProcessRow[] | undefined;
+    let leftover: LeftoverRecord | undefined,
+      leftoverReported = false;
     const decoder = new StringDecoder('utf8');
-    const kill = () => {
+    const signalGroup = () => {
       try {
-        if (child.pid && process.platform !== 'win32') process.kill(-child.pid, 'SIGKILL');
+        if (pgid && process.platform !== 'win32') process.kill(-pgid, 'SIGKILL');
         else child.kill('SIGKILL');
       } catch {}
+    };
+    const noteLeftover = (record?: LeftoverRecord) => {
+      if (!record || leftover) return;
+      leftover = record;
+      if (leftoverReported) return;
+      leftoverReported = true;
+      try {
+        controls?.leftover?.(record);
+      } catch {
+        // The turn still fails with the named limitation even if the audit write fails.
+      }
+    };
+    // Stops the leader's group. Signals only when ownership is proven:
+    // - leader not yet reaped: its pid, and so its group ID, is still held by this runner;
+    // - leader reaped: a member observed at reap is still in the group with the same start time.
+    // A group ID alone is not proof after the leader is gone, because the number can be reused.
+    const stopGroup = (holdingPipes: boolean): LeftoverRecord | undefined => {
+      if (!childExited) {
+        signalGroup();
+        return undefined;
+      }
+      const table = processTable();
+      if (!table || !pgid)
+        return holdingPipes ? { reason: 'ownership-unknown', processes: [] } : undefined;
+      const live = groupMembers(table, pgid);
+      const proven = !!adopted?.some((a) =>
+        live.some((r) => r.pid === a.pid && r.start === a.start),
+      );
+      if (proven) {
+        signalGroup();
+        waitUntil(() => groupMembers(processTable(), pgid).length === 0, 1000);
+        const after = processTable();
+        if (!after) return { reason: 'signal-unconfirmed', processes: [] };
+        const remaining = groupMembers(after, pgid);
+        return remaining.length
+          ? { reason: 'signal-unconfirmed', processes: remaining }
+          : undefined;
+      }
+      if (live.length) return { reason: 'ownership-unproven', processes: live };
+      return holdingPipes ? { reason: 'ownership-unknown', processes: [] } : undefined;
     };
     let outcome: Error | undefined,
       finalized = false;
     let drainTimer: ReturnType<typeof setTimeout> | undefined;
     const finalize = () => {
       if (finalized) return;
+      noteLeftover(stopGroup(false));
       finalized = true;
       if (drainTimer) clearTimeout(drainTimer);
       untrack();
-      outcome ? reject(outcome) : resolve();
+      if (leftover) reject(new PublicError(GROUP_LIMITATION));
+      else outcome ? reject(outcome) : resolve();
     };
     const done = (error?: Error, closed = false) => {
       if (settled) return;
@@ -152,9 +288,7 @@ export async function runJsonLines(
       steering.clear();
       clearTimeout(timer);
       signal.removeEventListener('abort', abort);
-      // After exit the numeric group ID may be reused; it is no longer an
-      // ownership handle. Full tree containment needs a native lifetime handle.
-      if (!childExited) kill();
+      noteLeftover(stopGroup(false));
       // A stop/finish request is not proof the child has exited. Keep the
       // provider lease until close confirms termination and drained pipes.
       if (closed) finalize();
@@ -166,6 +300,7 @@ export async function runJsonLines(
     child.on('error', () => done(new PublicError('Runner could not start')));
     child.on('exit', (code) => {
       childExited = true;
+      adopted = groupMembers(processTable(), pgid);
       clearTimeout(timer);
       // A detached descendant can inherit the pipes after the direct child has
       // exited. Do not hold the provider lease forever waiting for its handles.
@@ -173,6 +308,8 @@ export async function runJsonLines(
         child.stdin.destroy();
         child.stdout.destroy();
         child.stderr.destroy();
+        // Pipes still open after exit: stop the group or record the named limitation.
+        noteLeftover(stopGroup(true));
         if (!settled)
           done(
             (finished || !!adapter) && code === 0
@@ -194,7 +331,7 @@ export async function runJsonLines(
         );
     });
     if (!adapter && def.liveSteer && controls)
-      controls.ready(
+      controls?.ready?.(
         (text) =>
           new Promise<boolean>((resolve) => {
             if (settled || child.stdin.destroyed || steering.size >= 4) return resolve(false);
@@ -435,6 +572,23 @@ export async function installPinned(root: string, id: string, lock: InstallLock)
       files: { [entry.file]: entry.sha256 },
     } satisfies RuntimePin,
   };
+}
+/** Records a leftover worker in the audit log. Only the executable name and identifiers, never arguments or environment. */
+function auditLeftover(core: Core, deliveryId: string, record: LeftoverRecord) {
+  const detail =
+    record.processes
+      .map((p) => `pid ${p.pid} pgid ${p.pgid} state ${p.state}${p.name ? ` name ${p.name}` : ''}`)
+      .join('; ') || 'no process group member; a pipe holder outside the group';
+  core.store.db
+    .prepare('INSERT INTO audit_log VALUES(?,?,?,?,?,?)')
+    .run(
+      uid('audit'),
+      Date.now(),
+      'runner',
+      'runner.leftover',
+      deliveryId,
+      `${record.reason}: ${detail}`.slice(0, 2000),
+    );
 }
 export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
   const previous = runtime.external;
@@ -804,7 +958,10 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
           runnerEnvironment,
           120000,
           1000000,
-          { ready: (steer) => liveTurns.set(d.id, steer) },
+          {
+            ready: (steer) => liveTurns.set(d.id, steer),
+            leftover: (record) => auditLeftover(core, d.id, record),
+          },
         );
         completed = true;
       } finally {

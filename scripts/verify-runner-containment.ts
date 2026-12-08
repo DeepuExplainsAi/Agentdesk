@@ -18,7 +18,10 @@ try {
     versionArgs: [],
     modelsArgs: [],
   };
-  await runJsonLines(fixture, {}, () => {}, new AbortController().signal, {}, 3000);
+  // The runner records a named limitation when it cannot stop the leftover; the liveness check still decides.
+  await runJsonLines(fixture, {}, () => {}, new AbortController().signal, {}, 3000).catch(
+    (error: Error) => console.log('Runner limitation:', error.message),
+  );
   pid = Number(readFileSync(pidFile, 'utf8'));
   if (!Number.isSafeInteger(pid) || pid <= 0) throw new Error('Invalid fixture process ID');
   let alive = false;

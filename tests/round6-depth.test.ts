@@ -9,7 +9,13 @@ import { Store } from '../server/db';
 import { Runtime } from '../server/runtime';
 import { Secrets } from '../server/secrets';
 import { registerProviders } from '../server/providers';
-import { registerRunner, runJsonLines, installPinned, type Definition } from '../server/runner';
+import {
+  GROUP_LIMITATION,
+  registerRunner,
+  runJsonLines,
+  installPinned,
+  type Definition,
+} from '../server/runner';
 import { Depth } from '../server/depth';
 import { registerKnowledge } from '../server/knowledge';
 import { registerCustomers, parseCsv } from '../server/customers';
@@ -517,6 +523,7 @@ it.skipIf(process.platform === 'win32')(
     const started = Date.now();
     try {
       let watchdog: ReturnType<typeof setTimeout> | undefined;
+      let failure = '';
       try {
         await Promise.race([
           runJsonLines(
@@ -534,9 +541,13 @@ it.skipIf(process.platform === 'win32')(
             );
           }),
         ]);
+      } catch (error) {
+        failure = error instanceof Error ? error.message : String(error);
       } finally {
         if (watchdog) clearTimeout(watchdog);
       }
+      // Bounded settlement with the named limitation, never a silent release or a hang.
+      expect(failure).toBe(GROUP_LIMITATION);
       expect(Date.now() - started).toBeLessThan(4000);
     } finally {
       try {
