@@ -120,6 +120,7 @@ export async function runJsonLines(
       { resolve: (value: boolean) => void; timer: ReturnType<typeof setTimeout> }
     >();
     let settled = false,
+      childExited = false,
       buffer = '',
       bytes = 0,
       finished = false;
@@ -151,7 +152,9 @@ export async function runJsonLines(
       steering.clear();
       clearTimeout(timer);
       signal.removeEventListener('abort', abort);
-      kill();
+      // After exit the numeric group ID may be reused; it is no longer an
+      // ownership handle. Full tree containment needs a native lifetime handle.
+      if (!childExited) kill();
       // A stop/finish request is not proof the child has exited. Keep the
       // provider lease until close confirms termination and drained pipes.
       if (closed) finalize();
@@ -162,6 +165,7 @@ export async function runJsonLines(
     signal.addEventListener('abort', abort, { once: true });
     child.on('error', () => done(new PublicError('Runner could not start')));
     child.on('exit', (code) => {
+      childExited = true;
       clearTimeout(timer);
       // A detached descendant can inherit the pipes after the direct child has
       // exited. Do not hold the provider lease forever waiting for its handles.
