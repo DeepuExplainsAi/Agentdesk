@@ -184,7 +184,13 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
                 }
                 setBusy(true);
                 try {
-                  const data = JSON.parse(await file.text());
+                  const contents = await file.text();
+                  let data: unknown;
+                  try {
+                    data = JSON.parse(contents);
+                  } catch {
+                    throw new Error(tr('m44ce6e5c345e'));
+                  }
                   const result = await command<ImportPreview>('workspace.preview', {
                     backup: data,
                   });

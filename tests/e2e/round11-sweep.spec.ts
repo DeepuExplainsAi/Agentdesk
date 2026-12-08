@@ -392,7 +392,7 @@ test('workspace export downloads even while an unrelated live snapshot refresh i
     await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
     await page.goto(host.base);
     await page.locator('.page-rail').waitFor();
-    await states.find((s) => s.id === 'local-transfer')!.open({ page, base: host.base, ...data });
+    await states.find((s) => s.id === 'local-import')!.open({ page, base: host.base, ...data });
     let hold = false;
     await page.route('**/api/command', async (route) => {
       if (hold && route.request().postDataJSON()?.command === 'workspace.snapshot') {
