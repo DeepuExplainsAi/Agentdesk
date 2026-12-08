@@ -153,11 +153,16 @@ export function registerProviderPreferences(core: Core, secrets: Secrets) {
     });
   });
   core.handlers.set('provider.accountAdd', ({ id, apiKey }) => add(id, [apiKey]));
+  const poolUpdates = new Map<string, number>();
   // The legacy rotating pool is independent of individually assigned accounts.
   // Validate all replacements before changing the active pool; empty clears it.
   core.handlers.set('provider.accounts', async ({ id, keys }) => {
     const provider = editable(id);
+    const update = (poolUpdates.get(id) ?? 0) + 1;
+    poolUpdates.set(id, update);
     await Promise.all(keys.map((key: string) => discover(provider, key)));
+    if (poolUpdates.get(id) !== update)
+      throw new PublicError('Pool update superseded; validate again');
     const current = editable(id);
     if (current.baseUrl !== provider.baseUrl)
       throw new PublicError('Provider changed; validate again');

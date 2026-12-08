@@ -27,3 +27,8 @@ is preserved. Hosted Windows re-verification is required on the follow-up head.
 
 - Fixed selected version-2 import when the optional legacy results collection is absent. `tests/import-preview.test.ts` tests nonempty selection, preview and restore; the excluded-delivery dependency check remains covered.
 - Fixed named-account requests advancing the separate rotating-pool cursor. `tests/provider-preferences.test.ts` proves a failed assigned call does not advance that cursor.
+
+## Follow-up review 6243745615
+
+- Fixed credential/endpoint mismatch: the HTTP credential is now captured alongside the provider before the compaction await. A controlled real HTTP regression in `tests/provider-races.test.ts` was red and now passes.
+- Fixed stale concurrent pool writes: a later request supersedes earlier in-flight validations. The same test file proves a later clear cannot be undone by a delayed validation. This is process-local ordering, not a distributed lock.

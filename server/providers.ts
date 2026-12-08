@@ -328,6 +328,7 @@ export async function openAIStream(
   apiKey?: string,
 ) {
   const provider = core.require<Provider>('providers', a.provider);
+  const credential = apiKey ?? secrets.get('provider-' + provider.id);
   if (provider.id === 'openrouter-env' && !apiKey)
     throw new PublicError(
       'OpenRouter key is missing. Add OPENROUTER_API_KEY to your private local .env file and restart. Choose Offline demo explicitly to work without a key.',
@@ -479,7 +480,7 @@ export async function openAIStream(
         provider.baseUrl + '/chat/completions',
         {
           method: 'POST',
-          headers: auth(apiKey ?? secrets.get('provider-' + provider.id)),
+          headers: auth(credential),
           body: JSON.stringify({
             model: a.model,
             messages,
