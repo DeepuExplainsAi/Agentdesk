@@ -445,3 +445,12 @@ needed; routine scheduling is PARTIAL rather than fully accepted.
 | where              | incomplete element                                | reason / acceptance needed                                                                                                                                                                                                                                                                                                                                |
 | ------------------ | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Long running chats | Real-browser observation of live compacting state | Retained provider policy and start/exit change events are implemented and unit-tested. The local extractive compaction may finish before the browser's snapshot request returns. A persisted lifecycle marker and a rendered branch alone do not prove visible progress during long work. No artificial spinner duration or live-browser PASS is claimed. |
+
+### Trust round — storage, security and runtime
+
+The current, named capability boundaries and the two inherited review
+fixes are tracked in [the trust-round matrix](artifacts/trust-round/gap-matrix.md).
+In particular, OS-store-only credentials, safe automatic database backups,
+legacy-state import, a persistent provider supervisor and comprehensive
+action permissions remain unavailable; SQLite/WAL and desktop key sealing do
+not satisfy those requirements by themselves.

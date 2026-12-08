@@ -401,3 +401,7 @@ runs only the current test runtime's version command with a specific agent grant
 - No published-release dates or unprovided third-party export schemas are invented.
   Unsupported converters, retention policy, native rendering and persistent process
   reuse remain explicit gaps, not successful behavior checks.
+
+## Trust round assumptions
+
+- Preserve existing data and the legacy missing-window budget; do not introduce automatic database copies or remove the existing key fallback until secure backup and safe migration are established.

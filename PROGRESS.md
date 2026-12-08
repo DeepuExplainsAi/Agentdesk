@@ -743,3 +743,7 @@ a direct pre-abort regression reproduced the spawn and passes after correction.
 Independent review of the subsequent patch remains pending, as do the full
 browser, layout and control results. The review-loop limit is reached; this is
 not a readiness claim.
+
+## Trust round
+
+The two inherited runner/context findings and migration-order regression are addressed with focused tests; required trust-round capabilities and full acceptance remain incomplete in `artifacts/trust-round/gap-matrix.md`.

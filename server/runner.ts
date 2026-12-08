@@ -637,6 +637,8 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       release = await executionQueue.acquire(a.provider, signal);
       if (signal.aborted) throw new PublicError('Runner stopped while queued');
       const def = definition(a.provider);
+      // Snapshot the encrypted environment together with its definition before yielding.
+      const runnerEnvironment = JSON.parse(secrets.get('runner-' + def.id) || '{}');
       if (!def.enabled) throw new PublicError('Runner disabled');
       const key = `${a.id}-${d.conversationId}`,
         session = core.store.get<any>('runnerSessions', key);
@@ -746,7 +748,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
             }
           },
           signal,
-          JSON.parse(secrets.get('runner-' + def.id) || '{}'),
+          runnerEnvironment,
           120000,
           1000000,
           { ready: (steer) => liveTurns.set(d.id, steer) },

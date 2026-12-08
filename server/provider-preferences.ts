@@ -12,7 +12,7 @@ export function contextPolicy(core: Core, agent: Agent): ContextPolicy {
     core.store.get<ContextPolicy>('providerContexts', agent.provider) || {
       id: agent.provider,
       mode: 'size',
-      tokens: agent.contextWindow || 200000,
+      tokens: agent.contextWindow || 16000,
     }
   );
 }

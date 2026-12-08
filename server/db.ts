@@ -33,8 +33,15 @@ export class Store {
     );
   }
   migrate(version: number, sql: string) {
-    if (this.db.prepare('SELECT version FROM migrations WHERE version=?').get(version)) return;
+    if (!Number.isSafeInteger(version) || version < 1)
+      throw new Error('Migration version must be a positive integer');
     this.transaction(() => {
+      if (this.db.prepare('SELECT version FROM migrations WHERE version=?').get(version)) return;
+      const state = this.db
+        .prepare('SELECT COALESCE(MAX(version),0) AS latest, COUNT(*) AS count FROM migrations')
+        .get() as { latest: number; count: number };
+      if (state.latest !== state.count || version !== state.latest + 1)
+        throw new Error('Migration sequence is invalid; existing data was not modified');
       this.db.exec(sql);
       this.db.prepare('INSERT INTO migrations VALUES(?,?)').run(version, Date.now());
     });

@@ -153,3 +153,44 @@ it('validates named keys before saving, sequences names, assigns only exposed mo
     vi.unstubAllEnvs();
   }
 });
+
+it('retains the legacy 16000-token fallback for an existing agent without a stored window or provider policy', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'agentdesk-legacy-window-'));
+  const core = new Core(new Store(dir));
+  try {
+    const created = await core.execute('agent.create', { name: 'Legacy agent' });
+    const { contextWindow: _, ...legacy } = created;
+    core.store.put('agents', legacy);
+    expect(contextPolicy(core, core.require('agents', legacy.id))).toMatchObject({
+      mode: 'size',
+      tokens: 16000,
+    });
+    await core.execute('agent.update', { id: legacy.id, name: 'Renamed legacy agent' });
+    expect(contextPolicy(core, core.require('agents', legacy.id)).tokens).toBe(16000);
+  } finally {
+    core.store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('keeps a legacy agent context budget through backup preview and restore', async () => {
+  const { registerBackup } = await import('../server/backup');
+  const root = mkdtempSync(join(tmpdir(), 'agentdesk-legacy-backup-'));
+  const source = new Core(new Store(join(root, 'source')));
+  const destination = new Core(new Store(join(root, 'destination')));
+  registerBackup(source);
+  registerBackup(destination);
+  try {
+    const created = await source.execute('agent.create', { name: 'Legacy backup' });
+    const { contextWindow: _, ...legacy } = created;
+    source.store.put('agents', legacy);
+    const backup = await source.execute('workspace.backup');
+    await destination.execute('workspace.preview', { backup });
+    await destination.execute('workspace.restore', { backup });
+    expect(contextPolicy(destination, destination.require('agents', legacy.id)).tokens).toBe(16000);
+  } finally {
+    source.store.close();
+    destination.store.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});

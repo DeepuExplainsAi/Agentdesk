@@ -293,6 +293,8 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
         return {
           ...parsed,
           ...meta,
+          // Older backups omitted this field; do not expand their history budget on restore.
+          contextWindow: raw.contextWindow === undefined ? 16000 : parsed.contextWindow,
           status: 'idle',
           order: z.number().finite().optional().parse(raw.order),
         };
