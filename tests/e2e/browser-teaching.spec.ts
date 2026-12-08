@@ -585,3 +585,128 @@ test('a failed pending send can be retried without replacing a newer browser-pan
     host.close();
   }
 });
+
+test('a failed browser send survives reload and retries with its original message id', async ({
+  browser,
+}) => {
+  const host = await auditServer('failed-pending-survives-reload');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  try {
+    const session = await fixtureLogin(context.request, host.base);
+    const api = async (command: string, input: unknown = {}) => {
+      const response = await context.request.post(host.base + '/api/command', {
+        headers: { 'X-CSRF-Token': session.csrf },
+        data: { command, input },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return (await response.json()).result;
+    };
+    const agent = await api('agent.create', { name: 'Reload owner' });
+    await api('browser.open', { agentId: agent.id });
+    const page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await page.goto(host.base);
+    const openPages = async () => {
+      await page.getByRole('button', { name: 'Open Reload owner', exact: true }).click();
+      await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    };
+    await openPages();
+    const ids: string[] = [];
+    let loseAcknowledgment = true;
+    await page.route('**/api/command', async (route) => {
+      const body = route.request().postDataJSON();
+      if (body.command === 'message.send') {
+        ids.push(body.input.clientMessageId);
+        if (loseAcknowledgment) {
+          loseAcknowledgment = false;
+          // The server accepts the message; only its acknowledgment is lost.
+          const accepted = await route.fetch();
+          expect(accepted.ok()).toBe(true);
+          await route.fulfill({
+            status: 503,
+            contentType: 'application/json',
+            body: JSON.stringify({ error: 'Fixture acknowledgment lost' }),
+          });
+          return;
+        }
+      }
+      await route.continue();
+    });
+    const panel = page.locator('.side-panel');
+    const input = panel.getByRole('textbox', { name: 'Message agent while browsing', exact: true });
+    const send = panel.getByRole('button', { name: 'Send message to agent', exact: true });
+    await input.fill('Survives a reload');
+    await send.click();
+    await expect(panel.getByRole('alert')).toHaveText('Fixture acknowledgment lost');
+    await page.reload();
+    await openPages();
+    // The unacknowledged text returns to the input, not as a new unsent draft.
+    await expect(input).toHaveValue('Survives a reload');
+    await send.click();
+    await expect(input).toHaveValue('');
+    expect(ids).toHaveLength(2);
+    expect(ids[1]).toBe(ids[0]);
+    const deliveries = (await api('workspace.snapshot')).deliveries;
+    expect(deliveries.filter((d: { text: string }) => d.text === 'Survives a reload')).toHaveLength(
+      1,
+    );
+    // An accepted retry clears the persisted record too.
+    await page.reload();
+    await openPages();
+    await expect(input).toHaveValue('');
+  } finally {
+    await context.close();
+    host.close();
+  }
+});
+
+test('a discarded failed browser send is not restored after reload', async ({ browser }) => {
+  const host = await auditServer('failed-pending-discard-reload');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  try {
+    const session = await fixtureLogin(context.request, host.base);
+    const api = async (command: string, input: unknown = {}) => {
+      const response = await context.request.post(host.base + '/api/command', {
+        headers: { 'X-CSRF-Token': session.csrf },
+        data: { command, input },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return (await response.json()).result;
+    };
+    const agent = await api('agent.create', { name: 'Discard owner' });
+    await api('browser.open', { agentId: agent.id });
+    const page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await page.goto(host.base);
+    const openPages = async () => {
+      await page.getByRole('button', { name: 'Open Discard owner', exact: true }).click();
+      await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    };
+    await openPages();
+    await page.route('**/api/command', async (route) => {
+      if (route.request().postDataJSON().command === 'message.send')
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ error: 'Fixture send refused' }),
+        });
+      else await route.continue();
+    });
+    const panel = page.locator('.side-panel');
+    const input = panel.getByRole('textbox', { name: 'Message agent while browsing', exact: true });
+    await input.fill('Discard me');
+    await panel.getByRole('button', { name: 'Send message to agent', exact: true }).click();
+    await expect(panel.getByRole('alert')).toHaveText('Fixture send refused');
+    await page.reload();
+    await openPages();
+    await expect(input).toHaveValue('Discard me');
+    // Discarding is clearing the unsent text; the persisted record goes with it.
+    await input.fill('');
+    await page.reload();
+    await openPages();
+    await expect(input).toHaveValue('');
+  } finally {
+    await context.close();
+    host.close();
+  }
+});

@@ -455,15 +455,60 @@ type BrowserMessageState = {
   draft?: { text: string; id: string };
   pendingId?: string;
   failed?: { text: string; id: string };
+  // The draft whose send failed without acknowledgment: it stays in the input with its id.
+  draftFailed?: boolean;
   error?: string;
   sent?: boolean;
 };
-const [browserMessages, setBrowserMessages] = createSignal<Record<string, BrowserMessageState>>({});
+// Only an unresolved failed send is persisted: it must survive a reload with its original
+// client message id. It is restored into the input, so Send retries with that same id.
+// Other drafts and pending sends stay in memory, as before.
+const FAILED_BROWSER_MESSAGES_KEY = 'agentdesk:browser-failed-messages:v1';
+function loadFailedBrowserMessages(): Record<string, BrowserMessageState> {
+  try {
+    const saved = JSON.parse(localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY) || '{}');
+    const restored: Record<string, BrowserMessageState> = {};
+    for (const [key, value] of Object.entries(saved || {})) {
+      const failed = value as { text?: unknown; id?: unknown };
+      if (
+        typeof failed?.text === 'string' &&
+        failed.text.trim() &&
+        typeof failed.id === 'string' &&
+        failed.id
+      )
+        restored[key] = { draft: { text: failed.text, id: failed.id }, draftFailed: true };
+    }
+    return restored;
+  } catch {
+    return {};
+  }
+}
+function persistFailedBrowserMessages(all: Record<string, BrowserMessageState>) {
+  const failed: Record<string, { text: string; id: string }> = {};
+  for (const [key, state] of Object.entries(all)) {
+    const unresolved = state.failed || (state.draftFailed ? state.draft : undefined);
+    if (unresolved) failed[key] = unresolved;
+  }
+  try {
+    if (Object.keys(failed).length)
+      localStorage.setItem(FAILED_BROWSER_MESSAGES_KEY, JSON.stringify(failed));
+    else localStorage.removeItem(FAILED_BROWSER_MESSAGES_KEY);
+  } catch {
+    /* Storage can be unavailable; the in-memory retry remains available for this session. */
+  }
+}
+const [browserMessages, setBrowserMessages] = createSignal<Record<string, BrowserMessageState>>(
+  loadFailedBrowserMessages(),
+);
 function updateBrowserMessage(
   key: string,
   update: (current: BrowserMessageState) => BrowserMessageState,
 ) {
-  setBrowserMessages((all) => ({ ...all, [key]: update(all[key] || {}) }));
+  setBrowserMessages((all) => {
+    const next = { ...all, [key]: update(all[key] || {}) };
+    persistFailedBrowserMessages(next);
+    return next;
+  });
 }
 function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [loginRequests, setLoginRequests] = createSignal<any[]>([]);
@@ -516,6 +561,7 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
         return {
           ...state,
           draft: matches ? undefined : state.draft,
+          draftFailed: matches ? false : state.draftFailed,
           failed: state.failed?.id === draft.id ? undefined : state.failed,
           pendingId: undefined,
           sent: matches,
@@ -529,6 +575,7 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
           : {
               ...state,
               failed: state.draft?.id === draft.id ? undefined : draft,
+              draftFailed: state.draft?.id === draft.id ? true : state.draftFailed,
               pendingId: undefined,
               error: cause instanceof Error ? cause.message : String(cause),
             },
@@ -716,6 +763,7 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
               updateBrowserMessage(messageIdentity(), (state) => ({
                 ...state,
                 draft: text ? { text, id: crypto.randomUUID() } : undefined,
+                draftFailed: false,
                 sent: false,
                 error: state.failed ? state.error : '',
               }));
