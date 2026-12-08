@@ -343,3 +343,36 @@ the current Core/workspace; persisted installation records cover restarts.
 An explicit Add custom action focuses the connection form, while ordinary tab
 navigation must not replay that request. The local command acceptance fixture
 runs only the current test runtime's version command with a specific agent grant.
+
+## R16 J–N — persisted local capabilities and explicit boundaries
+
+- Extend existing provider, settings, vault, backup and browser services; do not create
+  parallel stores or replace Electron/TypeScript. Registry discovery is not an
+  installed runtime. Native/account/release/network integrations remain disabled
+  and link to the J–N capability boundaries in `GAPS.md`.
+- Validate the merged new-agent provider/model pair at save and protect that pair
+  against provider disable/delete/model removal, including command providers.
+  Assigned-agent checks precede any encrypted command-environment mutation.
+- Response style is a workspace preference: absent means live. Final mode hides
+  only unfinished assistant deltas and the in-app dock's working stripe. It does
+  not discard data, hide errors/stopped/final output, suppress questions, or claim
+  to control a separate native dock.
+- Questions remain reachable from both app and settings focus scopes. On narrow
+  screens retain the avatar/Questions count and accessible agent name, rather
+  than allowing long visible names to displace controls. Empty-composer ArrowUp
+  cycles only the first pending question; ordinary text editing and IME remain intact.
+- Reuse the backup validator for a read-only import preflight. Apply revalidates
+  the uploaded data against the current empty destination; no preview grants a
+  later bypass or overwrites work added meanwhile. A committed import/provider
+  mutation survives a refresh failure; refresh retry must not replay creation.
+- Vault type counts describe saved metadata, not search matches or plaintext.
+  Exact-origin owner-approved login fill and future agent-readable key files
+  are distinct capabilities; saving a key never grants model/file access.
+- Thread activity is conversation-scoped, with pending questions taking priority
+  over running work, then held/queued work. Completed/stopped work stays ready.
+- Browser recording clocks use a persisted start timestamp. Inline messages use
+  the active conversation and stable per-draft message identity on retry. A late
+  response cannot replace another agent/conversation's draft or feedback.
+- Canvas commands occupy a separate layout row instead of floating over node
+  run/result controls on reduced-height viewports. Pan/zoom stays on the actual
+  canvas surface; command-bar scrolling is not used to hide a control overlap.

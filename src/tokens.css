@@ -1,5 +1,8 @@
 /* SINGLE DESIGN TOKEN SOURCE. Palette first; compatibility values preserve the audited layouts. */
 :root {
+  --recording-numerals: tabular-nums;
+  --pending-tabs-max-width: calc(100% - 32px);
+  --dock-working-shadow: inset -3px 0 0 var(--accent);
   --color-ededf0: #ededf0;
   --color-101011: #101011;
   --color-7771f6: #7771f6;

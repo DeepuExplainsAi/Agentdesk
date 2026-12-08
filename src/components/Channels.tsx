@@ -1,3 +1,4 @@
+import { threadActivity, threadHasWork, type ThreadActivity } from '../../shared/thread-activity';
 import { t as tr, threadLabel } from '../i18n';
 import { createSignal, For, Show } from 'solid-js';
 import { act, snapshot, notify } from '../api';
@@ -128,6 +129,14 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
   const [query, setQuery] = createSignal('');
   const [archived, setArchived] = createSignal(false);
   const [rename, setRename] = createSignal('');
+  const groups: [ThreadActivity, string][] = [
+    ['needs-you', 'r16NeedsYou'],
+    ['working', 'ma92f0449a9f7'],
+    ['waiting', 'r16ThreadWaiting'],
+    ['ready', 'm5fa7aac5375c'],
+  ];
+  const activity = (thread: { id: string }) =>
+    threadActivity(thread, snapshot()?.deliveries || [], snapshot()?.questions || []);
   const threads = () =>
     snapshot()?.threads.filter(
       (t) =>
@@ -221,45 +230,62 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
           </button>
         </div>
       </div>
+      <Show when={threads().some((t) => threadHasWork(t, snapshot()?.deliveries || []))}>
+        <p class="notice">{tr('r16ThreadBusyDelete')}</p>
+      </Show>
       <Show
         when={threads().length}
         fallback={
           <Empty icon="branch" title={tr('m67b293f225e4')} description={tr('m5d8a3490a3ee')} />
         }
       >
-        <div class="record-list">
-          <For each={threads()}>
-            {(t) => (
-              <div>
-                <span class="list-icon">
-                  <Icon name="branch" size="var(--size-19px)" />
-                </span>
-                <button class="record-title" onClick={() => props.onOpen(t.agentId, t.id)}>
-                  <strong>{threadLabel(t)}</strong>
-                  <small>
-                    {snapshot()?.agents.find((a) => a.id === t.agentId)?.name} ·{' '}
-                    {new Date(t.createdAt).toLocaleDateString()}
-                  </small>
-                </button>
-                <IconButton
-                  icon="edit"
-                  label={tr('m9ce44b301f71', { v0: threadLabel(t) })}
-                  onClick={() => setRename(t.id)}
-                />
-                <IconButton
-                  icon={archived() ? 'undo' : 'folder'}
-                  label={archived() ? tr('m59af039e5c71') : tr('mf3d74c1a1b86')}
-                  onClick={() => void act('thread.update', { id: t.id, archived: !archived() })}
-                />
-                <IconButton
-                  icon="trash"
-                  label={tr('m3468c78743f0', { v0: threadLabel(t) })}
-                  onClick={() => void act('thread.delete', { id: t.id })}
-                />
-              </div>
-            )}
-          </For>
-        </div>
+        <For each={groups}>
+          {([group, label]) => (
+            <Show when={threads().some((t) => activity(t) === group)}>
+              <section class="thread-activity-group" aria-label={tr(label)}>
+                <h2>
+                  {tr(label)} <Badge>{threads().filter((t) => activity(t) === group).length}</Badge>
+                </h2>
+                <div class="record-list">
+                  <For each={threads().filter((t) => activity(t) === group)}>
+                    {(t) => (
+                      <div>
+                        <span class="list-icon">
+                          <Icon name="branch" size="var(--size-19px)" />
+                        </span>
+                        <button class="record-title" onClick={() => props.onOpen(t.agentId, t.id)}>
+                          <strong>{threadLabel(t)}</strong>
+                          <small>
+                            {snapshot()?.agents.find((a) => a.id === t.agentId)?.name} ·{' '}
+                            {new Date(t.createdAt).toLocaleDateString()}
+                          </small>
+                        </button>
+                        <IconButton
+                          icon="edit"
+                          label={tr('m9ce44b301f71', { v0: threadLabel(t) })}
+                          onClick={() => setRename(t.id)}
+                        />
+                        <IconButton
+                          icon={archived() ? 'undo' : 'folder'}
+                          label={archived() ? tr('m59af039e5c71') : tr('mf3d74c1a1b86')}
+                          onClick={() =>
+                            void act('thread.update', { id: t.id, archived: !archived() })
+                          }
+                        />
+                        <IconButton
+                          icon="trash"
+                          label={tr('m3468c78743f0', { v0: threadLabel(t) })}
+                          disabled={threadHasWork(t, snapshot()?.deliveries || [])}
+                          onClick={() => void act('thread.delete', { id: t.id })}
+                        />
+                      </div>
+                    )}
+                  </For>
+                </div>
+              </section>
+            </Show>
+          )}
+        </For>
       </Show>
       <Show when={rename()}>
         <Rename id={rename()} onClose={() => setRename('')} />

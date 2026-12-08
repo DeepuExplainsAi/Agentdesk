@@ -142,7 +142,7 @@ export function workspaceBackup(core: Core) {
       'Contains prompts, messages and embedded attachments. Treat as sensitive. Excludes provider credentials/configuration, vault, authentication, sessions, invitations, browser profiles, MCP commands/accounts, child-runner definitions/sessions, mail connection credentials and arbitrary host files. Includes local customer records and mail content. Queued work restores stopped; timers restore disabled.',
   };
 }
-export function restoreWorkspace(core: Core, raw: unknown) {
+export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) {
   const bundle = z
     .object({
       format: z.literal('agentdesk-backup'),
@@ -476,6 +476,20 @@ export function restoreWorkspace(core: Core, raw: unknown) {
     if (existsSync(file.path))
       throw new PublicError('Restore destination already has managed skill files');
   }
+  if (previewOnly) {
+    const keys = [...collections, 'messages', 'deliveries'] as const;
+    return {
+      preview: true,
+      counts: Object.fromEntries(keys.map((key) => [key, clean[key].length])),
+      items: keys.flatMap((collection) =>
+        clean[collection].map((row: { id: string; name?: string }) => ({
+          collection,
+          id: row.id,
+          name: row.name || row.id,
+        })),
+      ),
+    };
+  }
   // Files are created exclusively inside the SQLite transaction. Ordinary I/O/DB failure
   // rolls back the database and removes only files created by this restore. A process/OS
   // crash can leave orphan files: restore into a fresh directory after investigating.
@@ -519,4 +533,5 @@ export function registerBackup(core: Core) {
   }));
   core.handlers.set('workspace.backup', () => workspaceBackup(core));
   core.handlers.set('workspace.restore', ({ backup }) => restoreWorkspace(core, backup));
+  core.handlers.set('workspace.preview', ({ backup }) => restoreWorkspace(core, backup, true));
 }

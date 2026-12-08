@@ -1,3 +1,5 @@
+import { workingSignal } from '../shared/response-style';
+import PendingQuestionTabs from './components/PendingQuestionTabs';
 import { remainingShare } from '../shared/provider-limits';
 import { sidebarPreview } from '../shared/quiet-run';
 import { appearance } from './appearance';
@@ -171,6 +173,13 @@ export default function App() {
     setPage('Agents');
     void act('agent.update', { id, unread: false });
   };
+  const openQuestion = (agentId: string, conversation: string) => {
+    setSettings(false);
+    setPanel('');
+    setEditor(undefined);
+    openAgent(agentId);
+    setConversationId(conversation === agentId ? '' : conversation);
+  };
   onMount(() => {
     let disconnect: (() => void) | undefined;
     void connect().then((fn) => (disconnect = fn));
@@ -306,6 +315,9 @@ export default function App() {
             appearance().palette?.accent || snapshot()?.settings.accent || 'var(--accent-primary)',
         }}
       >
+        <Show when={!settings()}>
+          <PendingQuestionTabs onOpen={openQuestion} />
+        </Show>
         <nav class="page-rail" aria-label={tr('m9046da16aea9')}>
           <button
             class="brand-mark"
@@ -817,6 +829,7 @@ export default function App() {
                                 snapshot()?.messages || [],
                                 snapshot()?.deliveries || [],
                                 a.id,
+                                snapshot()?.settings.responseStyle,
                               ) || tr('mf42e0f66017d')}
                         </small>
                       </span>
@@ -995,6 +1008,17 @@ export default function App() {
                 </button>
               </div>
             </div>
+            <button
+              class="sidebar-mobile-close"
+              aria-label={tr('m041aefc44394')}
+              onClick={() => {
+                setSidebar(false);
+                setMenu('');
+              }}
+            >
+              <Icon name="close" size="var(--size-14px)" />
+              {tr('m041aefc44394')}
+            </button>
           </aside>
         </Show>
         <main class="main">
@@ -1128,6 +1152,8 @@ export default function App() {
           >
             {(a) => (
               <button
+                data-working={workingSignal(snapshot()?.settings.responseStyle, a.status)}
+                data-needs-you={pendingQuestions(a.id).length > 0}
                 classList={{ selected: selected() === a.id }}
                 title={a.name}
                 aria-label={tr('m80e36294c8a0', { v0: a.name })}
@@ -1199,6 +1225,7 @@ export default function App() {
         <Show when={settings()}>
           <Settings
             initialLocal={settingsLocal()}
+            questionTabs={<PendingQuestionTabs onOpen={openQuestion} />}
             onClose={() => setSettings(false)}
             onPage={navigate}
           />

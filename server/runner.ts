@@ -495,6 +495,25 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
           core.store.get<any>('providers', input.id)?.kind !== 'cli'))
     )
       throw new PublicError('Reserved provider identity');
+    const defaults = core.store.get<any>('settings', 'preferences');
+    if (
+      input.id &&
+      defaults?.defaultProvider === input.id &&
+      (!input.enabled || !input.models.includes(defaults.defaultModel))
+    )
+      throw new PublicError(
+        'Choose another new-agent default before disabling this provider or removing its default model',
+      );
+    if (
+      input.id &&
+      core
+        .snapshot()
+        .agents.some(
+          (agent) =>
+            agent.provider === input.id && (!input.enabled || !input.models.includes(agent.model)),
+        )
+    )
+      throw new PublicError('Move assigned agents to another provider or keep their models first');
     const id = input.id || uid('runner');
     const { env, ...fields } = input;
     secrets.set('runner-' + id, JSON.stringify(env));

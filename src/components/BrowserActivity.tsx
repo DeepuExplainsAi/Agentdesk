@@ -1,4 +1,4 @@
-import { createEffect, createMemo, createSignal, on, Show } from 'solid-js';
+import { createEffect, createMemo, createSignal, on, onCleanup, Show } from 'solid-js';
 import { command, snapshot } from '../api';
 import { t as tr } from '../i18n';
 export default function BrowserActivity(props: {
@@ -85,5 +85,25 @@ export function BrowserThumbnail(props: { agentId: string; onOpen: () => void })
         </Show>
       </section>
     </Show>
+  );
+}
+
+/** Uses the persisted recording start so reload does not reset the clock. */
+export function RecordingClock(props: { startedAt?: number }) {
+  const [now, setNow] = createSignal(Date.now());
+  const timer = setInterval(() => setNow(Date.now()), 1000);
+  onCleanup(() => clearInterval(timer));
+  const elapsed = () =>
+    props.startedAt === undefined
+      ? undefined
+      : Math.max(0, Math.floor((now() - props.startedAt) / 1000));
+  const time = () =>
+    elapsed() === undefined
+      ? '—'
+      : `${Math.floor(elapsed()! / 60)}:${String(elapsed()! % 60).padStart(2, '0')}`;
+  return (
+    <span class="recording-clock" role="timer" aria-label={tr('r16RecordingDuration')}>
+      {tr('r16RecordingIndicator')} {time()}
+    </span>
   );
 }

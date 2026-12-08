@@ -1354,3 +1354,163 @@ body .workflow-stage .node-result summary {
 .market-skill-categories > button {
   flex: var(--size-zero) var(--size-zero) var(--design-21);
 }
+
+/* Provider defaults and retained forms must remain usable inside either settings shell. */
+.provider-default-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--size-12px);
+  min-width: var(--size-zero);
+}
+.provider-default-form label {
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+.provider-default-form select {
+  max-width: var(--size-100pct);
+}
+.provider-form-fields {
+  border: var(--size-zero);
+  margin: var(--size-zero);
+  padding: var(--size-zero);
+  min-width: var(--size-zero);
+}
+
+.pending-question-tabs {
+  display: flex;
+  gap: var(--size-8px);
+  overflow-x: auto;
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+.pending-question-tabs button {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8px);
+  flex-shrink: 0;
+}
+.app > .pending-question-tabs {
+  position: fixed;
+  top: var(--size-8px);
+  left: var(--size-50pct);
+  transform: translateX(-50%);
+  max-width: var(--pending-tabs-max-width);
+  z-index: 30;
+}
+.app:has(> .pending-question-tabs) {
+  padding-top: var(--size-52px);
+}
+.settings-titlebar > .pending-question-tabs {
+  flex: 1;
+  justify-content: safe center;
+}
+
+.pending-question-tabs {
+  padding: var(--size-4px);
+  border-radius: var(--size-8px);
+  background: var(--panel);
+}
+
+.agent-dock button[data-working='true'] {
+  box-shadow: var(--dock-working-shadow);
+}
+.agent-dock button[data-needs-you='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+@media (max-width: 600px) {
+  .pending-question-tabs .pending-question-name {
+    display: none;
+  }
+}
+
+.import-sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--size-12px);
+}
+.import-sources article,
+.import-preview {
+  min-width: var(--size-zero);
+  overflow-wrap: anywhere;
+}
+.import-preview ul {
+  max-height: var(--size-300px);
+  overflow-y: auto;
+}
+.import-preview dl > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.vault-new,
+.vault-type-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+}
+.vault-type-options {
+  margin-bottom: var(--size-12px);
+}
+
+.browser-agent-message {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+  padding: var(--size-8px);
+}
+.browser-agent-message label {
+  flex: 1;
+  min-width: var(--size-zero);
+}
+.browser-agent-message input {
+  width: var(--size-100pct);
+}
+.recording-clock {
+  font-variant-numeric: var(--recording-numerals);
+  color: var(--accent);
+}
+
+/* Reserve real layout space for canvas commands instead of covering node actions. */
+.workflow-canvas-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: var(--size-zero);
+  min-height: var(--size-zero);
+}
+.workflow-controlbar {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-8px);
+  padding: var(--size-8px);
+  background: var(--panel);
+}
+.workflow-page .workflow-controlbar .canvas-tools,
+.workflow-page .workflow-controlbar .canvas-zoom {
+  position: static;
+  max-width: var(--size-100pct);
+}
+
+.sidebar-mobile-close {
+  display: none;
+}
+@media (max-width: 700px) {
+  .app:has(> .sidebar) .main > .topbar {
+    visibility: hidden;
+  }
+  .sidebar-mobile-close {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--size-8px);
+    padding: var(--size-8px);
+  }
+}

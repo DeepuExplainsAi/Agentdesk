@@ -4,8 +4,8 @@ import { t as tr } from '../i18n';
 import { FileLibrary } from './WebFeatures';
 import { McpSettings } from './Integrations';
 import { createSignal, createMemo, createEffect, on, For, Show } from 'solid-js';
-import type { Memory, Skill, VaultItem } from '../../shared/types';
-import { snapshot, act, notify, command, identity } from '../api';
+import type { Memory, Skill, VaultItem, Snapshot } from '../../shared/types';
+import { snapshot, setSnapshot, act, notify, command, identity } from '../api';
 import Icon from './Icon';
 import Avatar from './Avatar';
 import { Badge, Empty, Field, Modal, IconButton, Toggle } from './UI';
@@ -670,6 +670,19 @@ export function Vault() {
   const [editor, setEditor] = createSignal<VaultItem | null | undefined>();
   const [query, setQuery] = createSignal('');
   const [kind, setKind] = createSignal('All');
+  const [newKind, setNewKind] = createSignal<VaultItem['kind']>('login');
+  const [showTypes, setShowTypes] = createSignal(false);
+  const types = [
+    ['login', 'Logins'],
+    ['apiKey', 'API keys'],
+    ['contact', 'Contacts'],
+    ['card', 'Cards'],
+  ] as const;
+  const openNew = (value: VaultItem['kind']) => {
+    setNewKind(value);
+    setShowTypes(false);
+    setEditor(null);
+  };
   const items = () =>
     snapshot()?.vault.filter(
       (v) =>
@@ -684,11 +697,32 @@ export function Vault() {
           <h1>{tr('m17491ebb9181')}</h1>
           <p>{tr('m7364bfefed5e')}</p>
         </div>
-        <button class="primary" onClick={() => setEditor(null)}>
-          <Icon name="plus" size="var(--size-14px)" />
-          {tr('md1a0b329a72b')}
-        </button>
+        <div class="vault-new">
+          <button
+            class="primary"
+            onClick={() => openNew(kind() === 'All' ? 'login' : (kind() as VaultItem['kind']))}
+          >
+            <Icon name="plus" size="var(--size-14px)" />
+            {tr('md1a0b329a72b')}
+          </button>
+          <button
+            aria-label={tr('r16VaultChooseType')}
+            aria-expanded={showTypes()}
+            onClick={() => setShowTypes(!showTypes())}
+          >
+            ▾
+          </button>
+        </div>
       </div>
+      <Show when={showTypes()}>
+        <div class="vault-type-options" role="group" aria-label={tr('r16VaultChooseType')}>
+          <For each={types}>
+            {([value, name]) => (
+              <button onClick={() => openNew(value)}>{displayLabel(name)}</button>
+            )}
+          </For>
+        </div>
+      </Show>
       <div class="vault-banner">
         <span>
           <Icon name="shield" size="var(--size-27px)" />
@@ -711,8 +745,18 @@ export function Vault() {
             ]}
           >
             {([v, label]) => (
-              <button classList={{ active: kind() === v }} onClick={() => setKind(v)}>
-                {displayLabel(label)}
+              <button
+                aria-pressed={kind() === v}
+                classList={{ active: kind() === v }}
+                onClick={() => setKind(v)}
+              >
+                {displayLabel(label)}{' '}
+                <Badge>
+                  {
+                    (snapshot()?.vault || []).filter((item) => v === 'All' || item.kind === v)
+                      .length
+                  }
+                </Badge>
               </button>
             )}
           </For>
@@ -775,113 +819,164 @@ export function Vault() {
         {tr('mf1790d9a217b')}
       </div>
       <Show when={editor() !== undefined}>
-        <VaultForm item={editor() || undefined} onClose={() => setEditor(undefined)} />
+        <VaultForm
+          item={editor() || undefined}
+          initialKind={newKind()}
+          onClose={() => setEditor(undefined)}
+        />
       </Show>
     </div>
   );
 }
-function VaultForm(props: { item?: VaultItem; onClose: () => void }) {
+function VaultForm(props: {
+  item?: VaultItem;
+  initialKind?: VaultItem['kind'];
+  onClose: () => void;
+}) {
   const v = props.item;
   const [name, setName] = createSignal(v?.name || '');
-  const [kind, setKind] = createSignal(v?.kind || 'login');
+  const [kind, setKind] = createSignal(v?.kind || props.initialKind || 'login');
   const [username, setUsername] = createSignal(v?.username || '');
   const [website, setWebsite] = createSignal(v?.website || '');
   const [secret, setSecret] = createSignal('');
   const [notes, setNotes] = createSignal('');
+  const [saving, setSaving] = createSignal(false);
+  const [applied, setApplied] = createSignal(false);
+  const [error, setError] = createSignal('');
+  const close = () => {
+    if (!saving()) props.onClose();
+  };
+  const save = async () => {
+    if (saving()) return;
+    setSaving(true);
+    setError('');
+    try {
+      if (!applied()) {
+        await command('vault.save', {
+          id: v?.id,
+          name: name(),
+          kind: kind(),
+          username: username(),
+          website: website(),
+          ...(secret() ? { secret: secret() } : {}),
+          ...(notes() ? { notes: notes() } : {}),
+        });
+        setApplied(true);
+        setSecret('');
+        setNotes('');
+      }
+      setSnapshot(await command<Snapshot>('workspace.snapshot'));
+      props.onClose();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setSaving(false);
+    }
+  };
   return (
     <Modal
       title={v ? tr('mdbd2965da2ce') : tr('ma6202093a250')}
       description={tr('mb8adab15ef04')}
-      onClose={props.onClose}
+      onClose={close}
     >
       <form
         onSubmit={async (e) => {
           e.preventDefault();
-          if (
-            await act('vault.save', {
-              id: v?.id,
-              name: name(),
-              kind: kind(),
-              username: username(),
-              website: website(),
-              ...(secret() ? { secret: secret() } : {}),
-              ...(notes() ? { notes: notes() } : {}),
-            })
-          )
-            props.onClose();
+          await save();
         }}
       >
-        <div class="form-grid">
-          <Field label={tr('mdcd1d5223f73')}>
+        <Show when={error()}>
+          <p role="alert">{error()}</p>
+        </Show>
+        <Show when={applied()}>
+          <p role="status">{tr('r16VaultSavedRefresh')}</p>
+          <button type="button" disabled={saving()} onClick={() => void save()}>
+            {tr('m0e9161011702')}
+          </button>
+        </Show>
+        <fieldset class="provider-form-fields" disabled={saving() || applied()}>
+          <div class="form-grid">
+            <Field label={tr('mdcd1d5223f73')}>
+              <input
+                required
+                value={name()}
+                onInput={(e) => setName(e.currentTarget.value)}
+                placeholder={tr('md8771adbe909')}
+              />
+            </Field>
+            <Field label={tr('mbaaddf70fb5d')}>
+              <select
+                value={kind()}
+                onChange={(e) => setKind(e.currentTarget.value as VaultItem['kind'])}
+              >
+                <option value="login">{tr('m9d6322c1f4d9')}</option>
+                <option value="apiKey">{tr('m16f0ee47f993')}</option>
+                <option value="contact">{tr('m2b5c3d26721a')}</option>
+                <option value="card">{tr('mbe3702e3f1af')}</option>
+              </select>
+            </Field>
+          </div>
+          <p class="notice">
+            {tr(kind() === 'login' ? 'r16VaultLoginBoundary' : 'r16VaultKeyBoundary')}
+          </p>
+          <Show when={kind() === 'apiKey'}>
+            <button type="button" disabled>
+              {tr('r16VaultKeyFile')}
+            </button>
+          </Show>
+          <Field label={tr('m12143faa8b88')}>
             <input
-              required
-              value={name()}
-              onInput={(e) => setName(e.currentTarget.value)}
-              placeholder={tr('md8771adbe909')}
+              value={website()}
+              onInput={(e) => setWebsite(e.currentTarget.value)}
+              placeholder={tr('m100680ad546c')}
             />
           </Field>
-          <Field label={tr('mbaaddf70fb5d')}>
-            <select
-              value={kind()}
-              onChange={(e) => setKind(e.currentTarget.value as VaultItem['kind'])}
-            >
-              <option value="login">{tr('m9d6322c1f4d9')}</option>
-              <option value="apiKey">{tr('m16f0ee47f993')}</option>
-              <option value="contact">{tr('m2b5c3d26721a')}</option>
-              <option value="card">{tr('mbe3702e3f1af')}</option>
-            </select>
+          <Field label={tr('mead98e712930')}>
+            <input
+              autocomplete="off"
+              value={username()}
+              onInput={(e) => setUsername(e.currentTarget.value)}
+            />
           </Field>
-        </div>
-        <Field label={tr('m12143faa8b88')}>
-          <input
-            value={website()}
-            onInput={(e) => setWebsite(e.currentTarget.value)}
-            placeholder={tr('m100680ad546c')}
-          />
-        </Field>
-        <Field label={tr('mead98e712930')}>
-          <input
-            autocomplete="off"
-            value={username()}
-            onInput={(e) => setUsername(e.currentTarget.value)}
-          />
-        </Field>
-        <Field
-          label={
-            kind() === 'login'
-              ? tr('me7cf3ef4f17c')
-              : kind() === 'apiKey'
-                ? tr('m16f0ee47f993')
-                : tr('m9bfa4072cf6c')
-          }
-          hint={v ? 'Leave blank to keep the saved value.' : 'Only encrypted ciphertext is saved.'}
-        >
-          <input
-            required={!v}
-            type="password"
-            autocomplete="new-password"
-            value={secret()}
-            onInput={(e) => setSecret(e.currentTarget.value)}
-            placeholder={v ? tr('m6becb7727529') : tr('m60a9a2df8de3')}
-          />
-        </Field>
-        <Field label={tr('mcb2c981a9512')}>
-          <textarea
-            value={notes()}
-            onInput={(e) => setNotes(e.currentTarget.value)}
-            rows={2}
-            placeholder={v ? tr('m0ab1cb0e9f19') : ''}
-          />
-        </Field>
-        <footer class="modal-footer">
-          <button type="button" class="subtle" onClick={props.onClose}>
-            {tr('m19766ed6ccb2')}
-          </button>
-          <button class="primary">
-            <Icon name="lock" size="var(--size-14px)" />
-            {tr('mad3d9699142e')}
-          </button>
-        </footer>
+          <Field
+            label={
+              kind() === 'login'
+                ? tr('me7cf3ef4f17c')
+                : kind() === 'apiKey'
+                  ? tr('m16f0ee47f993')
+                  : tr('m9bfa4072cf6c')
+            }
+            hint={
+              v ? 'Leave blank to keep the saved value.' : 'Only encrypted ciphertext is saved.'
+            }
+          >
+            <input
+              required={!v}
+              type="password"
+              autocomplete="new-password"
+              value={secret()}
+              onInput={(e) => setSecret(e.currentTarget.value)}
+              placeholder={v ? tr('m6becb7727529') : tr('m60a9a2df8de3')}
+            />
+          </Field>
+          <Field label={tr('mcb2c981a9512')}>
+            <textarea
+              value={notes()}
+              onInput={(e) => setNotes(e.currentTarget.value)}
+              rows={2}
+              placeholder={v ? tr('m0ab1cb0e9f19') : ''}
+            />
+          </Field>
+          <footer class="modal-footer">
+            <button type="button" class="subtle" onClick={close}>
+              {tr('m19766ed6ccb2')}
+            </button>
+            <button class="primary">
+              <Icon name="lock" size="var(--size-14px)" />
+              {tr('mad3d9699142e')}
+            </button>
+          </footer>
+        </fieldset>
       </form>
     </Modal>
   );

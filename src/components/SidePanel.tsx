@@ -1,6 +1,6 @@
 import BackupModels from './BackupModels';
 import ChatInsight from './ChatInsight';
-import { BrowserThumbnail } from './BrowserActivity';
+import { BrowserThumbnail, RecordingClock } from './BrowserActivity';
 import { label as displayLabel } from '../i18n';
 import { t as tr, threadLabel } from '../i18n';
 import { AgentDepth } from './Depth';
@@ -470,6 +470,28 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal('');
   const [text, setText] = createSignal('');
+  const [agentMessage, setAgentMessage] = createSignal('');
+  const [sendingMessage, setSendingMessage] = createSignal(false);
+  const [messageError, setMessageError] = createSignal('');
+  const [messageSent, setMessageSent] = createSignal(false);
+  let messageId = crypto.randomUUID();
+  let messageGeneration = 0;
+  const messageIdentity = createMemo(
+    () => props.agent.id + ':' + (props.conversationId || props.agent.id),
+  );
+  createEffect(
+    on(messageIdentity, () => {
+      messageGeneration++;
+      messageId = crypto.randomUUID();
+      setAgentMessage('');
+      setMessageError('');
+      setMessageSent(false);
+      setSendingMessage(false);
+    }),
+  );
+  onCleanup(() => {
+    messageGeneration++;
+  });
   let currentGeneration = 0;
   const tabs = () => snapshot()?.browserTabs.filter((t) => t.agentId === props.agent.id) || [];
   const tab = () =>
@@ -592,6 +614,9 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
       </form>
       <Show when={tab()}>
         <div class="browser-status">
+          <Show when={tab()!.recording}>
+            <RecordingClock startedAt={tab()!.recordingStartedAt} />
+          </Show>
           <span class="status-dot" />
           <span>
             {tab()!.recording
@@ -609,6 +634,58 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
           </button>
         </div>
       </Show>
+      <form
+        class="browser-agent-message"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          if (sendingMessage() || !agentMessage().trim()) return;
+          setSendingMessage(true);
+          setMessageError('');
+          setMessageSent(false);
+          const generation = messageGeneration;
+          try {
+            await command('message.send', {
+              agentId: props.agent.id,
+              conversationId: props.conversationId || props.agent.id,
+              clientMessageId: messageId,
+              text: agentMessage().trim(),
+            });
+            if (generation !== messageGeneration) return;
+            setAgentMessage('');
+            messageId = crypto.randomUUID();
+            setMessageSent(true);
+          } catch (cause) {
+            if (generation === messageGeneration)
+              setMessageError(cause instanceof Error ? cause.message : String(cause));
+          } finally {
+            if (generation === messageGeneration) setSendingMessage(false);
+          }
+        }}
+      >
+        <label>
+          {tr('r16BrowserMessageAgent')}
+          <input
+            value={agentMessage()}
+            disabled={sendingMessage()}
+            required
+            maxlength={100000}
+            onInput={(event) => {
+              setAgentMessage(event.currentTarget.value);
+              setMessageSent(false);
+              messageId = crypto.randomUUID();
+            }}
+          />
+        </label>
+        <button disabled={sendingMessage() || !agentMessage().trim()}>
+          {tr('r16BrowserMessageSend')}
+        </button>
+        <Show when={messageError()}>
+          <p role="alert">{messageError()}</p>
+        </Show>
+        <Show when={messageSent()}>
+          <p role="status">{tr('r16BrowserMessageSent')}</p>
+        </Show>
+      </form>
       <Show when={error()}>
         <div class="notice error">
           {error()}

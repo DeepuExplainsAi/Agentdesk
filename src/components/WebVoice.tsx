@@ -291,6 +291,7 @@ export function TeachControls(props: {
               {(lesson) => (
                 <article class="reviewed-browser-lesson">
                   <strong>{lesson.name}</strong>
+                  <button disabled>{tr('r16LessonThumbnailBoundary')}</button>
                   <button
                     disabled={busy()}
                     onClick={() => {

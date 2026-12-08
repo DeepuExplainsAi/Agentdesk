@@ -1,6 +1,5 @@
 import { test, expect } from '@playwright/test';
 import { createServer } from 'node:http';
-import { mkdirSync } from 'node:fs';
 import { auditServer } from '../../scripts/audit/server';
 import { fixtureLogin } from '../../scripts/audit/auth';
 import { auditPage } from '../../scripts/audit/geometry';
@@ -8,7 +7,7 @@ import { auditPage } from '../../scripts/audit/geometry';
 for (const width of [1440, 1024, 390])
   test(`owner records, reviews, teaches in chat and replays with new input at ${width}`, async ({
     browser,
-  }) => {
+  }, testInfo) => {
     let lessonId = '',
       tabId = '',
       skillId = '',
@@ -115,6 +114,9 @@ for (const width of [1440, 1024, 390])
       await page.keyboard.press('Enter');
       await expect(modal).toHaveCount(0);
       await expect(panel).toContainText('Teacher records your steps');
+      await expect(
+        panel.getByRole('timer', { name: 'Recording duration', exact: true }),
+      ).toHaveText(/REC 0:0[1-9]/);
       const screen = panel.getByAltText('Live Chromium page screenshot. Click to interact.');
       await expect(screen).toBeVisible();
       const bounds = (await screen.boundingBox())!;
@@ -129,6 +131,9 @@ for (const width of [1440, 1024, 390])
       await panel.getByRole('button', { name: 'Teach a task', exact: true }).click();
       modal = page.getByRole('dialog');
       await modal.getByRole('button', { name: 'Stop recording', exact: true }).click();
+      await expect(
+        panel.getByRole('timer', { name: 'Recording duration', exact: true }),
+      ).toHaveCount(0);
       const steps = modal.getByRole('textbox', {
         name: 'Reviewed browser steps JSON',
         exact: true,
@@ -148,13 +153,23 @@ for (const width of [1440, 1024, 390])
       lessonId = (await api('browser.lessons', { agentId: agent.id }))[0].id;
       await page.keyboard.press('Escape');
       await panel.getByRole('button', { name: 'Return to agent', exact: true }).click();
+      const inlineMessage = panel.getByRole('textbox', {
+        name: 'Message agent while browsing',
+        exact: true,
+      });
+      await inlineMessage.fill('Learn this as a skill');
+      await panel.getByRole('button', { name: 'Send message to agent', exact: true }).click();
+      await expect(panel.getByRole('status')).toContainText(
+        'Message accepted. Browser stays open.',
+      );
+      await expect(panel).toBeVisible();
+      expect((await auditPage(page)).findings).toEqual([]);
+      await page.screenshot({ path: testInfo.outputPath(`inline-browser-message-${width}.png`) });
       await panel.getByRole('button', { name: 'Back to chat', exact: true }).click();
       await expect(
         page.getByRole('link', { name: /browser-recording-summary.json/ }),
       ).toBeVisible();
       const composer = page.getByRole('textbox', { name: 'Message Teacher', exact: true });
-      await composer.fill('Learn this as a skill');
-      await composer.press('Enter');
       await expect(
         page
           .locator('.message-text')
@@ -204,7 +219,7 @@ for (const width of [1440, 1024, 390])
           (row: any) => row.text === 'Actual result: manual new keywords',
         ),
       ).toBe(true);
-      mkdirSync('artifacts/round16/teaching/journeys', { recursive: true });
+
       const modalBounds = (await modal.boundingBox())!;
       expect(modalBounds.x, 'Teach dialog must remain inside the viewport').toBeGreaterThanOrEqual(
         0,
@@ -218,7 +233,7 @@ for (const width of [1440, 1024, 390])
         'The app rail must not cover the teach dialog',
       ).toBe(true);
       expect((await auditPage(page)).findings).toEqual([]);
-      await page.screenshot({ path: `artifacts/round16/teaching/journeys/reviewed-${width}.png` });
+      await page.screenshot({ path: testInfo.outputPath(`reviewed-${width}.png`) });
       await page.keyboard.press('Escape');
       challenge = true;
       await panel.getByRole('button', { name: 'Back to chat', exact: true }).click();
@@ -230,7 +245,7 @@ for (const width of [1440, 1024, 390])
       await page.getByRole('button', { name: 'Open pages', exact: true }).click();
       await panel.getByRole('button', { name: 'Take over', exact: true }).click();
       await page.screenshot({
-        path: `artifacts/round16/teaching/journeys/human-check-${width}.png`,
+        path: testInfo.outputPath(`human-check-${width}.png`),
       });
       const checkBounds = (await screen.boundingBox())!;
       await screen.click({
@@ -254,7 +269,7 @@ for (const width of [1440, 1024, 390])
       ).toBeVisible();
       await page.getByRole('button', { name: 'Refresh page thumbnail', exact: true }).click();
       await expect(page.getByAltText('Current browser page thumbnail')).toBeVisible();
-      await page.screenshot({ path: `artifacts/round16/teaching/journeys/thumbnail-${width}.png` });
+      await page.screenshot({ path: testInfo.outputPath(`thumbnail-${width}.png`) });
       expect(calls).toEqual([
         'browser_learn_skill',
         'browser_replay_skill',

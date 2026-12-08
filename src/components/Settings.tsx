@@ -18,7 +18,7 @@ import { AccountSettings, Ownership } from './Account';
 import LocalSettingsPreview, { hasLocalPreview } from './LocalSettingsPreview';
 import { BillingPreview, InviteFriendsPreview } from './AccountPreviews';
 import { paletteColor } from '../theme';
-import { createSignal, For, Show, Switch, Match } from 'solid-js';
+import { createSignal, For, Show, Switch, Match, type JSX } from 'solid-js';
 import { act, snapshot, notify, command, identity } from '../api';
 import Icon, { type IconName } from './Icon';
 import { Toggle, Field, Badge, IconButton, manageDialog } from './UI';
@@ -68,6 +68,7 @@ export default function Settings(props: {
   onClose: () => void;
   onPage: (page: any) => void;
   initialLocal?: boolean;
+  questionTabs?: JSX.Element;
 }) {
   let dialog!: HTMLElement;
   manageDialog(() => dialog, props.onClose);
@@ -113,6 +114,7 @@ export default function Settings(props: {
     >
       <div class="settings-titlebar">
         <IconButton icon="back" label={tr('m0f0c0c6e215e')} onClick={props.onClose} />
+        {props.questionTabs}
         <IconButton icon="close" label={tr('mc8df66c5fe3f')} onClick={props.onClose} />
       </div>
       <div class="settings-layout">
@@ -247,7 +249,10 @@ export default function Settings(props: {
               </Match>
               <Match when={local() && ['Import', 'Transfer', 'Storage'].includes(tab())}>
                 <div class="notice">{tr('mc75243c39fd7')}</div>
-                <WorkspaceData />
+                <WorkspaceData
+                  mode={tab() === 'Transfer' ? 'transfer' : undefined}
+                  onTransfer={() => setTab('Transfer')}
+                />
                 <Show when={tab() === 'Storage'}>
                   <StorageManager />
                 </Show>

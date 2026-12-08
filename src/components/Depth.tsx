@@ -28,6 +28,7 @@ function owner() {
 }
 export function RunnerManager() {
   const [statusError, setStatusError] = createSignal(false);
+  const [refreshCount, setRefreshCount] = createSignal(0);
   let lastStatus: any;
   const [rows, { refetch }] = createResource(async () => {
     try {
@@ -69,7 +70,18 @@ export function RunnerManager() {
       </Show>
       <h2>{tr('mfff342ae5834')}</h2>
       <p>{tr('m86dd27d89747')}</p>
-      <button onClick={() => void refetch()}>{tr('mf4123fbad150')}</button>
+      <button
+        disabled={rows.loading}
+        onClick={async () => {
+          await refetch();
+          if (!statusError()) setRefreshCount((count) => count + 1);
+        }}
+      >
+        {tr('mf4123fbad150')}
+      </button>
+      <Show when={refreshCount()}>
+        <p role="status">{tr('r16CommandRefreshed', { count: refreshCount() })}</p>
+      </Show>
       <Show when={owner()} fallback={<p>{tr('m9ca047ba9278')}</p>}>
         <form
           class="form-stack"

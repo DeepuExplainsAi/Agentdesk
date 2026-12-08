@@ -231,6 +231,7 @@ export const commandSchemas = {
   'team.invite': z.object({ email: z.email().max(254), role: z.enum(['admin', 'member']) }),
   'settings.update': z
     .object({
+      responseStyle: z.enum(['live', 'final']).optional(),
       sharedInstructions: z.string().max(16000).optional(),
       defaultInstructions: z.string().max(16000).optional(),
       defaultProvider: z.string().max(120).optional(),
@@ -264,6 +265,7 @@ export const commandSchemas = {
   'workspace.storage': z.object({}),
   'workspace.backup': z.object({}),
   'workspace.restore': z.object({ backup: z.unknown() }),
+  'workspace.preview': z.object({ backup: z.unknown() }),
   'marketplace.install': z.object({ templateId: id }),
   'marketplace.skill': z.object({ templateId: id, agentId: id }),
   'workflow.trigger': z.object({

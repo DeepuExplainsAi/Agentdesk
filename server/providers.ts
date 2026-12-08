@@ -63,6 +63,15 @@ export function registerProviders(
         )
     )
       throw new PublicError('Move assigned agents to another provider or keep their models first');
+    const defaults = core.store.get<any>('settings', 'preferences');
+    if (
+      existing &&
+      defaults?.defaultProvider === existing.id &&
+      (!input.enabled || !input.models.includes(defaults.defaultModel))
+    )
+      throw new PublicError(
+        'Choose another new-agent default before disabling this provider or removing its default model',
+      );
     const id = existing?.id || uid('provider');
     const { apiKey, ...fields } = input;
     const row: Provider = {
@@ -85,6 +94,8 @@ export function registerProviders(
     if (id === 'openrouter-env')
       throw new PublicError('OpenRouter is managed by the local .env file.');
     if (id === 'demo') throw new PublicError('The offline demo provider is built in');
+    if (core.store.get<any>('settings', 'preferences')?.defaultProvider === id)
+      throw new PublicError('Choose another new-agent default before deleting this provider');
     if (core.snapshot().agents.some((a) => a.provider === id))
       throw new PublicError('This provider is assigned to an agent');
     core.store.transaction(() => {

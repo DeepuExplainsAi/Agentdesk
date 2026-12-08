@@ -1,3 +1,4 @@
+import { narrationVisible } from '../../shared/response-style';
 import BrowserActivity from './BrowserActivity';
 import Delegations from './Delegations';
 import Questions, { canAnswerQuestions } from './Questions';
@@ -193,6 +194,7 @@ export default function Conversation(props: {
       )?.filter(
         (m) =>
           m.conversationId === cid() &&
+          narrationVisible(m, snapshot()?.settings.responseStyle) &&
           (!hiddenQuietMessage(m, snapshot()?.deliveries || []) ||
             (query() &&
               !snapshot()?.deliveries.find((d) => d.id === (m.deliveryId || m.id))
@@ -1215,6 +1217,31 @@ export default function Conversation(props: {
             }}
             onKeyDown={(e) => {
               const first = pendingQuestions()[0];
+              if (
+                e.key === 'ArrowUp' &&
+                !e.isComposing &&
+                !e.shiftKey &&
+                !e.ctrlKey &&
+                !e.metaKey &&
+                !e.altKey &&
+                !draft() &&
+                first &&
+                canAnswerQuestions(props.agent.id)
+              ) {
+                const card = document.querySelector(`[data-question-id="${first.id}"]`);
+                const options = [
+                  ...(card?.querySelectorAll<HTMLInputElement>(
+                    'input[type="radio"]:not(:disabled)',
+                  ) || []),
+                ];
+                if (options.length) {
+                  e.preventDefault();
+                  const index = options.findIndex((option) => option.checked);
+                  options[(index + 1) % options.length].click();
+                  e.currentTarget.focus();
+                }
+                return;
+              }
               if (
                 !e.isComposing &&
                 !e.ctrlKey &&

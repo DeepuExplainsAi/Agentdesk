@@ -17,15 +17,21 @@ export function registerSettings(core: Core) {
     message:
       'Use Team → Members to create an authenticated invitation link. This legacy command sends no email. No invite was sent.',
   }));
-  core.handlers.set('settings.update', (input) =>
-    core.store.put('settings', {
+  core.handlers.set('settings.update', (input) => {
+    const next = {
       ...defaultSettings,
       ...core.store.get<any>('settings', 'preferences'),
       ...input,
       id: 'preferences',
       analytics: false,
-    }),
-  );
+    };
+    // Validate the merged pair: either field can be changed independently.
+    if ('defaultProvider' in input || 'defaultModel' in input) {
+      if (next.defaultProvider) core.validateProvider(next.defaultProvider, next.defaultModel);
+      else if (next.defaultModel) throw new PublicError('Choose a default provider first');
+    }
+    return core.store.put('settings', next);
+  });
   core.handlers.set('workspace.export', () => {
     const s = core.snapshot();
     return {
