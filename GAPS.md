@@ -454,3 +454,16 @@ In particular, OS-store-only credentials, safe automatic database backups,
 legacy-state import, a persistent provider supervisor and comprehensive
 action permissions remain unavailable; SQLite/WAL and desktop key sealing do
 not satisfy those requirements by themselves.
+
+### Outstanding trust and control-audit failures
+
+| Where             | Element                                      | Status / dependency                                                                                                                              |
+| ----------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Command providers | Detached process-tree handoff                | Unavailable: needs race-free native containment across supported platforms and platform tests; process groups alone do not contain new sessions. |
+| Provider settings | Managed runtime lifecycle and health         | Unavailable: needs reviewed vendor artifacts/protocols and a persistent multiplexed supervisor with recovery.                                    |
+| Recovery          | Crash recovery, diagnostics and cancellation | Unavailable: needs crash-triggered recovery, retained rotating logs, unified redacted diagnostics and all requested cancellation paths.          |
+| Personal settings | Dynamic island opacity                       | Unavailable pending reproducible control behavior and audit fix.                                                                                 |
+| Local settings    | Parallel threads per agent                   | Unavailable pending reproducible control behavior and audit fix.                                                                                 |
+| Transfer          | Scan preview                                 | Unavailable pending reproducible control behavior and audit fix.                                                                                 |
+| Provider demo     | Model selection                              | Unavailable pending investigation of HTTP 422 in the audit.                                                                                      |
+| Import            | Review selected items                        | Unavailable pending reproducible control behavior and audit fix.                                                                                 |

@@ -786,7 +786,7 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
           </form>
         )}
       </For>
-      <div class="browser-viewport">
+      <div class="browser-viewport" role="region" aria-label={tr('m005774922b93')} tabIndex={0}>
         <Show
           when={image()}
           fallback={

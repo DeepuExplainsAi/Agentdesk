@@ -105,7 +105,10 @@ test('Round 5 real file inputs import ZIP skills and restore a secret-free bundl
       .getByRole('navigation', { name: 'Pages' })
       .getByRole('button', { name: 'Library', exact: true })
       .click();
-    await page.getByRole('button', { name: 'Skills', exact: true }).click();
+    await page
+      .getByRole('navigation', { name: 'Library sections' })
+      .getByRole('button', { name: 'Skills', exact: true })
+      .click();
     await page.getByLabel('Import skill ZIP', { exact: true }).setInputFiles({
       name: 'fixture.zip',
       mimeType: 'application/zip',
