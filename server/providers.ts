@@ -251,8 +251,12 @@ export function registerProviders(
         count: keys.length,
       };
       for (let i = 0; i < Math.max(1, keys.length); i++) {
-        const key = keys.length ? keys[state.next++ % keys.length] : keyFor(p);
-        if (keys.length) core.store.put('providerPools', state);
+        const key = account
+          ? accountKey
+          : keys.length
+            ? keys[state.next++ % keys.length]
+            : keyFor(p);
+        if (!account && keys.length) core.store.put('providerPools', state);
         let emitted = false;
         if (attempt++)
           delta(`\n[Failover: retrying ${p.name} / ${candidate.model}, account slot ${i + 1}]\n`);

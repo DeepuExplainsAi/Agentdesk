@@ -93,6 +93,24 @@ it('validates named keys before saving, sequences names, assigns only exposed mo
       core.execute('provider.modelUse', { id: p.id, model: 'two', enabled: false }),
     ).rejects.toThrow('assignments');
     expect(selectedAccount(core, core.require('agents', a.id))?.id).toBe(second.accounts[0].id);
+    // An assigned request (even a failed one) must not rotate the independent legacy pool.
+    await core.execute('provider.accounts', { id: p.id, keys: ['first-key', 'second-key'] });
+    const cursor = core.store.get<any>('providerPools', p.id).next;
+    await expect(
+      runtime.external!(
+        core.require('agents', a.id),
+        {
+          id: 'failed-assigned',
+          conversationId: a.id,
+          text: 'fixture',
+          createdAt: Date.now(),
+        } as any,
+        () => {},
+        new AbortController().signal,
+      ),
+    ).rejects.toThrow();
+    expect(core.store.get<any>('providerPools', p.id).next).toBe(cursor);
+
     const other = await core.execute('provider.save', {
       name: 'Other',
       baseUrl: p.baseUrl,

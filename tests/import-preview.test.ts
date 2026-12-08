@@ -382,3 +382,28 @@ it('restores a surviving reassigned routine result whose old delivery was delete
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+it('selectively previews and restores version-2 backups without routine results', async () => {
+  const { createHash } = await import('node:crypto');
+  const root = mkdtempSync(join(tmpdir(), 'agentdesk-v2-select-'));
+  const source = new Core(new Store(join(root, 'source')));
+  const destination = new Core(new Store(join(root, 'destination')));
+  for (const core of [source, destination]) registerBackup(core);
+  try {
+    const agent = await source.execute('agent.create', { name: 'Legacy selection' });
+    const backup = await source.execute('workspace.backup');
+    backup.version = 2;
+    delete backup.data.routineResults;
+    backup.sha256 = createHash('sha256').update(JSON.stringify(backup.data)).digest('hex');
+    const selection = [{ collection: 'agents', id: agent.id }];
+    expect(
+      (await destination.execute('workspace.preview', { backup, selection })).counts.agents,
+    ).toBe(1);
+    await destination.execute('workspace.restore', { backup, selection });
+    expect(destination.snapshot().agents.map((a) => a.id)).toEqual([agent.id]);
+  } finally {
+    source.store.close();
+    destination.store.close();
+    rmSync(root, { recursive: true, force: true });
+  }
+});

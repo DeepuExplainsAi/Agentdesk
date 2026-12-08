@@ -575,7 +575,7 @@ export function registerBackup(core: Core) {
     const originalDeliveryIds = new Set(
       bundle.data.deliveries.map((row: { id: string }) => row.id),
     );
-    for (const result of bundle.data.routineResults)
+    for (const result of bundle.data.routineResults || [])
       if (
         chosen.has('routineResults:' + result.id) &&
         result.deliveryId &&

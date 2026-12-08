@@ -22,3 +22,8 @@ is preserved. Hosted Windows re-verification is required on the follow-up head.
 - Fixed context display and mode switches retaining each agent's window until an explicit provider-wide size is saved. `tests/provider-preferences.test.ts` proves both legacy and explicit agent fallbacks.
 - Fixed restore of an obsolete delivery reference after routine reassignment and agent deletion. `tests/import-preview.test.ts` proves preservation; the existing excluded-delivery test still rejects omitted dependencies.
 - The process-handoff architecture concern is valid and **unresolved**: a detached descendant can survive the bounded drain; direct-child serialization is not a process-tree exclusivity guarantee. The existing `tests/round6-depth.test.ts` exercises the detached-pipe limitation (POSIX only). An OS process containment implementation and cross-platform validation remain needed.
+
+## Follow-up review 6243447514
+
+- Fixed selected version-2 import when the optional legacy results collection is absent. `tests/import-preview.test.ts` tests nonempty selection, preview and restore; the excluded-delivery dependency check remains covered.
+- Fixed named-account requests advancing the separate rotating-pool cursor. `tests/provider-preferences.test.ts` proves a failed assigned call does not advance that cursor.
