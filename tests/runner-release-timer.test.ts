@@ -10,10 +10,12 @@ import { registerProviders } from '../server/providers';
 import { registerRunner, setProcessTableForTests, type ProcessRow } from '../server/runner';
 import { actors } from '../server/request-context';
 import type { Identity } from '../server/auth';
+import { procfsAvailable } from './support/procfs';
 
 // An operator releases a lease held on an unproven stop. The release is one command, refused for
 // members, and recorded in the audit log with the actor who released it.
-const posix = process.platform !== 'win32';
+// realRows() reads procfs; the test runs only where it exists. The ps fallback is covered elsewhere.
+const posix = procfsAvailable();
 
 function realRows(): ProcessRow[] {
   return readdirSync('/proc')
