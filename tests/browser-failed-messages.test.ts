@@ -99,3 +99,10 @@ it('startup cleanup removes only expired records and keeps every other row exact
   loadFailedBrowserMessages(now);
   expect(stored()).toEqual({ other, blank, untimed });
 });
+
+it('a save merges into the stored map: another window malformed row and unknown fields survive', () => {
+  const other = { text: '  ', id: 'x', savedAt: now, generation: 4, extra: 'kept' };
+  localStorage.setItem(FAILED_BROWSER_MESSAGES_KEY, JSON.stringify({ other }));
+  saveFailedBrowserMessage('mine', { text: 'Mine', id: 'm-1', savedAt: now }, now);
+  expect(stored()).toEqual({ other, mine: { text: 'Mine', id: 'm-1', savedAt: now } });
+});
