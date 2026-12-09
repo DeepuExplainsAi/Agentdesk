@@ -148,6 +148,15 @@ export class Core {
       });
     });
   }
+  /** A stopped turn: every open permission prompt of that turn ends with 'stopped', and nothing is granted. */
+  cancelPermissionWaits(deliveryId: string) {
+    for (const q of this.store.all<AgentQuestion>('questions')) {
+      const waiter = this.permissionWaiters.get(q.id);
+      if (!waiter || q.deliveryId !== deliveryId || q.status !== 'pending') continue;
+      this.store.put('questions', { ...q, status: 'skipped', answer: '', resolvedAt: Date.now() });
+      waiter('stopped');
+    }
+  }
   enqueue(input: any): Delivery {
     let a = this.require<Agent>('agents', input.agentId);
     const conversationId = input.conversationId || a.id;
@@ -1371,8 +1380,10 @@ export class Core {
             d.agentId === input.id &&
             d.status === 'running' &&
             (!input.conversationId || d.conversationId === input.conversationId),
-        ))
+        )) {
           this.delivery({ ...d, status: 'stopped' });
+          this.cancelPermissionWaits(d.id);
+        }
         result = { ok: true };
         break;
       }

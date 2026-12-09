@@ -200,6 +200,12 @@ async function permit(
       /* The audit writer must not change the permission outcome. */
     }
   };
+  // The turn's authority is rechecked before a grant or an action: a stopped turn runs nothing.
+  const stillRunning = () => core.getDelivery(delivery.id).status === 'running';
+  if (!stillRunning()) {
+    audit('denied', 'stopped', 'turn stopped');
+    throw new PublicError('stopped by user');
+  }
   if (core.sessionAllowances.has(key)) {
     audit('allowed', 'ran', 'Always allow for this session');
     return;
@@ -214,6 +220,10 @@ async function permit(
     },
     permissionRequestId(delivery.id, callId),
   );
+  if (label === 'stopped' || !stillRunning()) {
+    audit('denied', 'stopped', 'turn stopped');
+    throw new PublicError('stopped by user');
+  }
   if (label === 'Allow once') {
     audit('allowed', 'ran', label);
     return;
