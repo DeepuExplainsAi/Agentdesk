@@ -982,3 +982,80 @@ test('a 401 from the send itself clears the stored copy and does not store it ag
     host.close();
   }
 });
+
+async function unsentPaneWithStoredCopy(browser: import('@playwright/test').Browser, name: string) {
+  const host = await auditServer(name);
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  const session = await fixtureLogin(context.request, host.base);
+  const api = async (command: string, input: unknown = {}) => {
+    const response = await context.request.post(host.base + '/api/command', {
+      headers: { 'X-CSRF-Token': session.csrf },
+      data: { command, input },
+    });
+    expect(response.ok(), await response.text()).toBe(true);
+    return (await response.json()).result;
+  };
+  const agent = await api('agent.create', { name: 'Stored owner' });
+  await api('browser.open', { agentId: agent.id });
+  const page = await context.newPage();
+  await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+  await page.goto(host.base);
+  await page.getByRole('button', { name: 'Open Stored owner', exact: true }).click();
+  await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+  await page.route('**/api/command', async (route) => {
+    if (route.request().postDataJSON().command === 'message.send')
+      await route.fulfill({
+        status: 503,
+        contentType: 'application/json',
+        body: JSON.stringify({ error: 'Fixture send unavailable' }),
+      });
+    else await route.continue();
+  });
+  const panel = page.locator('.side-panel');
+  await panel
+    .getByRole('textbox', { name: 'Message agent while browsing', exact: true })
+    .fill('Kept for sign-out');
+  await panel.getByRole('button', { name: 'Send message to agent', exact: true }).click();
+  await expect(panel.getByRole('alert')).toHaveText('Fixture send unavailable');
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem('agentdesk:browser-failed-messages:v1')))
+    .not.toBeNull();
+  return { host, context, page, panel };
+}
+
+test('sign-out clears every stored unsent browser message', async ({ browser }) => {
+  test.setTimeout(90000);
+  const { host, context, page } = await unsentPaneWithStoredCopy(browser, 'failed-signout');
+  try {
+    await page.locator('button[aria-label="Settings"]').click();
+    await page
+      .getByRole('navigation', { name: 'Settings sections' })
+      .getByRole('button', { name: 'Profile', exact: true })
+      .click();
+    await page.getByRole('button', { name: 'Sign out', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Sign in to AgentDesk' })).toBeVisible();
+    expect(
+      await page.evaluate(() => localStorage.getItem('agentdesk:browser-failed-messages:v1')),
+    ).toBeNull();
+  } finally {
+    await context.close();
+    host.close();
+  }
+});
+
+test('the unsent pane states the protection limitation beside a stored copy', async ({
+  browser,
+}) => {
+  const { host, context, panel } = await unsentPaneWithStoredCopy(browser, 'failed-limitation');
+  try {
+    await expect(
+      panel.getByText(
+        'Limitation: unsent text is stored unencrypted in this browser and is cleared on sign-out or after 7 days.',
+        { exact: true },
+      ),
+    ).toBeVisible();
+  } finally {
+    await context.close();
+    host.close();
+  }
+});
