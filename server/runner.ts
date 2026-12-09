@@ -174,6 +174,13 @@ let lifetimeAnchor = true;
 export function setLifetimeAnchorForTests(enabled = true) {
   lifetimeAnchor = enabled;
 }
+/** Shown to the person when a turn is refused. Windows has no lifetime-bound group target yet. */
+export const LIFETIME_UNSUPPORTED =
+  'Provider turns are unavailable on this platform: the runner cannot yet prove that a stopped worker and its children are gone, so the turn was not started.';
+/** Checked before any turn does work, so an unsupported platform never starts a worker it would reject. */
+export function assertTurnSupported() {
+  if (process.platform === 'win32' || !lifetimeAnchor) throw new PublicError(LIFETIME_UNSUPPORTED);
+}
 export async function runJsonLines(
   def: Definition,
   input: unknown,
@@ -187,6 +194,7 @@ export async function runJsonLines(
     leftover?: (record: LeftoverRecord) => void;
   },
 ) {
+  assertTurnSupported();
   assertSpawnAllowed();
   if (signal.aborted) throw new PublicError('Runner stopped');
   if (!isAbsolute(def.command) || def.command.includes('\0'))
@@ -201,7 +209,6 @@ export async function runJsonLines(
       throw new PublicError(
         'ACP non-default model selection needs a reviewed session model protocol mapping',
       );
-    const anchored = process.platform !== 'win32' && lifetimeAnchor;
     const exitMark = 'AGENTDESK_EXIT ' + randomUUID();
     const argv = adapter
       ? [
@@ -215,23 +222,16 @@ export async function runJsonLines(
           ),
         ]
       : def.args;
-    const child = anchored
-      ? spawn(
-          '/bin/sh',
-          ['-c', ANCHOR_SCRIPT, 'agentdesk-anchor', exitMark, def.command, ...argv],
-          {
-            shell: false,
-            env: { ...childEnvironment(), ...env },
-            stdio: ['pipe', 'pipe', 'pipe', 'pipe'],
-            detached: true,
-          },
-        )
-      : spawn(def.command, argv, {
-          shell: false,
-          env: { ...childEnvironment(), ...env },
-          stdio: ['pipe', 'pipe', 'pipe'],
-          detached: process.platform !== 'win32',
-        });
+    const child = spawn(
+      '/bin/sh',
+      ['-c', ANCHOR_SCRIPT, 'agentdesk-anchor', exitMark, def.command, ...argv],
+      {
+        shell: false,
+        env: { ...childEnvironment(), ...env },
+        stdio: ['pipe', 'pipe', 'pipe', 'pipe'],
+        detached: true,
+      },
+    );
     const steering = new Map<
       string,
       { resolve: (value: boolean) => void; timer: ReturnType<typeof setTimeout> }
@@ -277,7 +277,6 @@ export async function runJsonLines(
     // table, no anchor) is the named limitation whether or not pipes are held: success needs a
     // readable, empty group and closed pipes.
     const stopVerdict = (): LeftoverRecord | undefined => {
-      if (!anchored) return { reason: 'ownership-unknown', processes: members() || [] };
       if (signalled) {
         waitUntil(provenEmpty, 1000);
         const remaining = members();
@@ -396,7 +395,7 @@ export async function runJsonLines(
       while (!settled && (n = buffer.indexOf('\n')) >= 0) {
         const line = buffer.slice(0, n);
         buffer = buffer.slice(n + 1);
-        if (anchored && line.startsWith(exitMark + ' ')) {
+        if (line.startsWith(exitMark + ' ')) {
           workerExited(Number(line.slice(exitMark.length + 1)));
           continue;
         }
@@ -823,6 +822,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
     core.enqueue({ agentId, conversationId, text, clientMessageId: uid('resume') }),
   );
   runtime.external = async (a: Agent, d: Delivery, delta, signal) => {
+    assertTurnSupported();
     if (!core.store.get('runners', a.provider)) {
       if (previous) return previous(a, d, delta, signal);
       throw new PublicError('Provider unavailable');
