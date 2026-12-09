@@ -72,6 +72,21 @@ try {
     `after reload, still open: ${afterOpenReload ? 'yes' : 'no'}; answer visible: ${(await answerVisible()) ? 'yes' : 'no'}`,
   );
   await page.locator('.thinking-section').last().locator('summary').click();
+  // The toggle event saves the state; wait for the saved value before the reload.
+  await page
+    .waitForFunction(
+      `Object.keys(localStorage).filter((k) => k.startsWith('agentdesk.thinkingOpen.')).every((k) => localStorage.getItem(k) !== '1')`,
+      undefined,
+      { timeout: 5000 },
+    )
+    .catch(() => {});
+  const savedKeys = (await page.evaluate(
+    `Object.keys(localStorage).filter((k) => k.startsWith('agentdesk.thinkingOpen.')).map((k) => k + '=' + localStorage.getItem(k))`,
+  )) as string[];
+  say(
+    'saved thinking state after collapse: ' +
+      (savedKeys.length ? savedKeys.join(', ') : 'none (collapsed)'),
+  );
   await page.reload();
   await page
     .getByRole('button', { name: new RegExp('^Lead\\b') })

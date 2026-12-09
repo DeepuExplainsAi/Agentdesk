@@ -1657,7 +1657,6 @@ body .workflow-stage .node-result summary {
 /* Thinking section on an assistant turn: collapsed by default; the answer sits outside it. */
 .thinking-section {
   margin-bottom: var(--size-8px);
-  font-size: 0.9em;
   opacity: 0.85;
 }
 .thinking-section > summary {
@@ -1665,7 +1664,7 @@ body .workflow-stage .node-result summary {
 }
 .thinking-section > .thinking-text {
   white-space: pre-wrap;
-  max-height: 40vh;
+  max-height: var(--size-290px);
   overflow: auto;
   margin-top: var(--size-6px);
 }
