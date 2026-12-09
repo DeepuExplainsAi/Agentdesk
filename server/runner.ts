@@ -157,15 +157,30 @@ function groupMembers(
   return rows.filter((r) => r.pgid === pgid && !r.state.startsWith('Z'));
 }
 /**
- * Live processes that carry this turn's environment marker. The marker is inherited through fork,
- * exec, setsid and reparenting, so it finds a process that has left the turn's group. Linux reads
- * /proc; elsewhere the group remains the only ownership proof.
+ * Parses `ps -axwwE` output (environment printed after each command). Matches the marker only as
+ * a whole token, and never reports a zombie: it has exited.
  */
-function turnMarked(mark: string): ProcessRow[] {
-  if (process.platform === 'win32' || !existsSync('/proc/self/environ')) return [];
+export function parseMarkedProcesses(psText: string, mark: string): ProcessRow[] {
+  const token = `AGENTDESK_TURN_ID=${mark}`;
+  return psText.split('\n').flatMap((line) => {
+    const match = /^\s*(\d+)\s+(\d+)\s+(\S+)\s+(.*)$/.exec(line);
+    if (!match) return [];
+    const [, pid, pgid, state, command] = match;
+    const words = command.split(/\s+/);
+    if (state.startsWith('Z') || !words.includes(token)) return [];
+    return [{ pid: Number(pid), pgid: Number(pgid), state, start: '', name: words[0] ?? '' }];
+  });
+}
+function linuxMarked(mark: string): ProcessRow[] | undefined {
   const needle = `\0AGENTDESK_TURN_ID=${mark}\0`;
+  let entries: string[];
+  try {
+    entries = readdirSync('/proc');
+  } catch {
+    return undefined;
+  }
   const rows: ProcessRow[] = [];
-  for (const entry of readdirSync('/proc')) {
+  for (const entry of entries) {
     if (!/^\d+$/.test(entry)) continue;
     try {
       if (!`\0${readFileSync(`/proc/${entry}/environ`, 'utf8')}`.includes(needle)) continue;
@@ -185,6 +200,28 @@ function turnMarked(mark: string): ProcessRow[] {
     }
   }
   return rows;
+}
+/**
+ * Live processes that carry this turn's environment marker. The marker is inherited through fork,
+ * exec, setsid and reparenting, so it finds a process that has left the turn's group.
+ * Linux reads /proc; macOS reads `ps -E` for the caller's own processes. Windows and other
+ * platforms have no environment scan here: undefined is a failed ownership proof, never success.
+ */
+export function turnMarkedProcesses(mark: string): ProcessRow[] | undefined {
+  if (process.platform === 'win32') return undefined;
+  if (existsSync('/proc/self/environ')) return linuxMarked(mark);
+  if (process.platform === 'darwin') {
+    try {
+      const out = execFileSync('ps', ['-axwwE', '-o', 'pid=,pgid=,stat=,command='], {
+        encoding: 'utf8',
+        timeout: 2000,
+      });
+      return parseMarkedProcesses(out, mark);
+    } catch {
+      return undefined;
+    }
+  }
+  return undefined;
 }
 /** Blocks briefly (bounded) so a just-signalled group can finish dying before it is judged. */
 function waitUntil(check: () => boolean, ms: number) {
@@ -284,7 +321,7 @@ export async function runJsonLines(
       leftoverReported = false;
     const signalGroup = () => {
       // A process that carries this turn's marker is this turn's, even after it left the group.
-      for (const row of turnMarked(turnMark)) {
+      for (const row of turnMarkedProcesses(turnMark) ?? []) {
         if (row.pid === pgid) continue; // the leader is signalled through its group below
         try {
           signalled = true;
@@ -324,9 +361,11 @@ export async function runJsonLines(
       });
     const members = () => {
       const group = groupMembers(processTable(), pgid);
-      if (!group) return undefined;
+      const marked = turnMarkedProcesses(turnMark);
+      // An unreadable table or an unavailable marker scan is a failed proof, never an empty group.
+      if (!group || !marked) return undefined;
       const seen = new Set(group.map((row) => row.pid));
-      return [...group, ...turnMarked(turnMark).filter((row) => !seen.has(row.pid))];
+      return [...group, ...marked.filter((row) => !seen.has(row.pid))];
     };
     const provenEmpty = () => members()?.length === 0;
     // Judges the stop. A group is stopped only when this runner signalled it while the anchor
