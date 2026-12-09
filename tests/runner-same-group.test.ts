@@ -6,6 +6,7 @@ import {
   GROUP_LIMITATION,
   runJsonLines,
   setLifetimeAnchorForTests,
+  setProcessTableForTests,
   type Definition,
 } from '../server/runner';
 
@@ -97,6 +98,27 @@ it.skipIf(!posix)(
       ).rejects.toThrow(GROUP_LIMITATION);
     } finally {
       setLifetimeAnchorForTests(true);
+      cleanup(path, dir);
+    }
+  },
+);
+
+it.skipIf(!posix)(
+  'an unreadable process table is a failed ownership proof: a clean exit with no pipes held is the named limitation, audited, never success',
+  async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'agentdesk-proof-failed-'));
+    const { def, path } = fixture(dir, 'alone');
+    const audited: string[] = [];
+    setProcessTableForTests(() => undefined);
+    try {
+      await expect(
+        runJsonLines(def, {}, () => {}, new AbortController().signal, {}, 5000, 1000000, {
+          leftover: (record) => void audited.push(record.reason),
+        }),
+      ).rejects.toThrow(GROUP_LIMITATION);
+      expect(audited).toEqual(['ownership-unknown']);
+    } finally {
+      setProcessTableForTests();
       cleanup(path, dir);
     }
   },

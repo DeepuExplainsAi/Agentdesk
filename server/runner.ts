@@ -147,9 +147,14 @@ function readProcessTable(): ProcessRow[] | undefined {
   }
 }
 /** Live members of a process group. Zombies have exited and no longer run. */
-function groupMembers(rows: ProcessRow[] | undefined, pgid: number | undefined): ProcessRow[] {
+function groupMembers(
+  rows: ProcessRow[] | undefined,
+  pgid: number | undefined,
+): ProcessRow[] | undefined {
+  // An unreadable table is not an empty group: it is a failed proof, reported as undefined.
+  if (!rows || !pgid) return undefined;
   // ps may print flags after the state letter (e.g. 'Z+'), so only the first letter decides.
-  return rows && pgid ? rows.filter((r) => r.pgid === pgid && !r.state.startsWith('Z')) : [];
+  return rows.filter((r) => r.pgid === pgid && !r.state.startsWith('Z'));
 }
 /** Blocks briefly (bounded) so a just-signalled group can finish dying before it is judged. */
 function waitUntil(check: () => boolean, ms: number) {
@@ -266,19 +271,24 @@ export async function runJsonLines(
       }
     };
     const members = () => groupMembers(processTable(), pgid);
+    const provenEmpty = () => members()?.length === 0;
     // Judges the stop. A group is stopped only when this runner signalled it while the anchor
-    // was the unreaped leader and the inherited pipes then closed. Every other exit is a limitation.
+    // was the unreaped leader and the inherited pipes then closed. A failed proof (unreadable
+    // table, no anchor) is the named limitation whether or not pipes are held: success needs a
+    // readable, empty group and closed pipes.
     const stopVerdict = (): LeftoverRecord | undefined => {
-      if (anchored && signalled) {
-        waitUntil(() => members().length === 0, 1000);
-        if (!pipesClosed) return { reason: 'pipe-open-after-stop', processes: members() };
+      if (!anchored) return { reason: 'ownership-unknown', processes: members() || [] };
+      if (signalled) {
+        waitUntil(provenEmpty, 1000);
         const remaining = members();
+        if (remaining === undefined) return { reason: 'ownership-unknown', processes: [] };
+        if (!pipesClosed) return { reason: 'pipe-open-after-stop', processes: remaining };
         return remaining.length
           ? { reason: 'signal-unconfirmed', processes: remaining }
           : undefined;
       }
-      if (!anchored) return { reason: 'ownership-unknown', processes: members() };
       const remaining = members();
+      if (remaining === undefined) return { reason: 'ownership-unknown', processes: [] };
       if (remaining.length) return { reason: 'ownership-unproven', processes: remaining };
       return pipesClosed ? undefined : { reason: 'ownership-unknown', processes: [] };
     };
@@ -327,6 +337,8 @@ export async function runJsonLines(
         child.stdin.destroy();
         child.stdout.destroy();
         child.stderr.destroy();
+        // Closing fd 3 lets the anchor exit, so the leader is reaped and 'close' can fire.
+        child.stdio[3]?.destroy();
         if (!settled) done(failure(), true);
         else finalize();
       }, 1000);
