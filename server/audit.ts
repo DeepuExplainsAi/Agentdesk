@@ -1,5 +1,6 @@
 import type { DatabaseSync } from 'node:sqlite';
-import { uid } from './core';
+import { randomUUID } from 'node:crypto';
+import { currentActor } from './request-context';
 
 /** Keys whose values are never written to the audit log. */
 const SECRET_KEY =
@@ -38,7 +39,7 @@ export function recordAudit(db: DatabaseSync, entry: AuditEntry) {
   db.prepare(
     'INSERT INTO audit_log(id,created_at,actor,action,target,outcome,surface,agent,decision,args) VALUES(?,?,?,?,?,?,?,?,?,?)',
   ).run(
-    uid('audit'),
+    randomUUID(),
     Date.now(),
     entry.actor || 'anonymous',
     entry.action,
@@ -49,4 +50,29 @@ export function recordAudit(db: DatabaseSync, entry: AuditEntry) {
     entry.decision,
     args,
   );
+}
+
+// The store used by outbound requests, which have no store of their own. Each Core binds its database
+// when it is created. Recording without a bound store throws, so a request is never sent unrecorded.
+let boundDb: DatabaseSync | undefined;
+export function bindAuditStore(db: DatabaseSync) {
+  boundDb = db;
+}
+
+/** One record per outbound request: the host and method only. Headers and bodies are never recorded. */
+export function recordOutbound(input: {
+  host: string;
+  method: string;
+  decision: 'allowed' | 'denied';
+}) {
+  if (!boundDb) throw new Error('Audit store is not bound');
+  recordAudit(boundDb, {
+    actor: currentActor()?.id || 'system',
+    surface: 'network',
+    action: 'network.request',
+    target: input.host,
+    decision: input.decision,
+    outcome: input.decision === 'allowed' ? 'sent' : 'refused',
+    args: { method: input.method },
+  });
 }

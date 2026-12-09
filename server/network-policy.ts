@@ -1,4 +1,13 @@
 import { PublicError } from './public-error';
+import { recordOutbound } from './audit';
+
+function hostOf(url: string) {
+  try {
+    return new URL(url).host;
+  } catch {
+    return '';
+  }
+}
 import { lookup } from 'node:dns/promises';
 import { BlockList, isIP, type LookupFunction } from 'node:net';
 import { Agent, fetch as request } from 'undici';
@@ -105,12 +114,16 @@ export async function customProviderFetch(
   init: RequestInit = {},
   beforeDispatch?: () => void,
 ): Promise<Response> {
+  const method = init.method || 'GET';
   if (process.env.AGENTDESK_ALLOW_LOCAL_PROVIDERS === '1') {
     beforeDispatch?.();
+    recordOutbound({ host: hostOf(url), method, decision: 'allowed' });
     return fetch(url, { ...init, redirect: 'error' });
   }
-  if (new URL(url).protocol !== 'https:')
+  if (new URL(url).protocol !== 'https:') {
+    recordOutbound({ host: hostOf(url), method, decision: 'denied' });
     throw new PublicError('Custom providers require HTTPS. Local HTTP requires a host opt-in.');
+  }
   return publicFetch(url, init, false, beforeDispatch);
 }
 export async function publicFetch(
@@ -119,8 +132,16 @@ export async function publicFetch(
   allowQuery = false,
   beforeDispatch?: () => void,
 ): Promise<Response> {
-  const target = await resolvePublicUrl(url, lookup, allowQuery);
+  const method = init.method || 'GET';
+  let target: Awaited<ReturnType<typeof resolvePublicUrl>>;
+  try {
+    target = await resolvePublicUrl(url, lookup, allowQuery);
+  } catch (error) {
+    recordOutbound({ host: hostOf(url), method, decision: 'denied' });
+    throw error;
+  }
   beforeDispatch?.();
+  recordOutbound({ host: hostOf(url), method, decision: 'allowed' });
   const chosen = target.addresses[0];
   const agent = new Agent({
     headersTimeout: 15000,

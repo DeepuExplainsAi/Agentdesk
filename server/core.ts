@@ -3,6 +3,7 @@ import type { SideQuestion } from '../shared/side-question';
 import { questionSchema } from '../shared/question-contracts';
 import type { AgentQuestion } from '../shared/types';
 import { currentActor } from './request-context';
+import { bindAuditStore } from './audit';
 import type { Identity } from './auth';
 import { memberPacket } from '../shared/channel-packet';
 import { deterministicRoute, resumeRoot } from '../shared/channel-routing';
@@ -53,6 +54,7 @@ export class Core {
   onInterrupt: ((agentId: string, conversationId?: string) => void) | undefined;
   readonly trace: ReturnType<typeof mechanismRecorder>;
   constructor(readonly store: Store) {
+    bindAuditStore(store.db);
     this.trace = mechanismRecorder(store.dir, (step) => this.events.emit('mechanism', step));
     const demo = store.get<Provider>('providers', 'demo');
     store.put('providers', {
