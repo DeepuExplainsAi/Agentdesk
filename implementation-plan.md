@@ -53,7 +53,7 @@ Gap closed: messages, drafts and long chats lose state or land in the wrong plac
 - R20-8h: an unchanged backup model survives delisting.
   - Tests: backup-model test.
   - Gate: vitest, tsc, containment, init.
-- R20-9: click-through on a fresh profile; every visible control pressed and recorded.
+- R20-9: click-through on a fresh profile; every visible control pressed and recorded. Status: run, not passing (161 no-op controls to classify).
   - Tests: click-audit run with counts.
   - Gate: vitest, tsc, containment, init, click-audit record.
 
@@ -78,7 +78,7 @@ Order rule: Phase 3 starts after Phase 2 closes.
 
 ### Phase 4: Install, release and measurement
 Gap closed: installs and releases need host access, and analytics must stay opt-in.
-- R19-4: browser tabs as separate views with their own profile.
+- R19-4: browser tabs as separate views with their own profile. Open: clean-profile teach replay (needs a separate page path through browser.action and browser.navigate).
   - Tests: browser-partition test; clean-profile replay test (open).
   - Gate: vitest, tsc, containment, init.
 - R19-6: anonymous analytics, opt-in, one install id.
