@@ -23,6 +23,21 @@ it('parses ps output with environments and matches only the whole marker token',
   expect(rows[0]).toMatchObject({ pid: 101, pgid: 101, state: 'Ss' });
 });
 
+// Platform variants run only on their own platform. The reason is printed when a variant is skipped,
+// so a Linux run shows exactly what still needs a real machine (see GAPS.md and the platform notes).
+const SKIP_NOTE = {
+  darwin:
+    'SKIPPED here (platform ' +
+    process.platform +
+    '): the macOS ps scan runs only on darwin. Run on a Mac: npx vitest run tests/runner-leftover-scan.test.ts --reporter=verbose. Notes: artifacts/r19-21/notes/c1-platform-runs.md',
+  win32:
+    'SKIPPED here (platform ' +
+    process.platform +
+    '): the Windows refusal runs only on win32. Run on Windows: npx vitest run tests/runner-leftover-scan.test.ts --reporter=verbose. Notes: artifacts/r19-21/notes/c1-platform-runs.md',
+} as const;
+for (const platform of ['darwin', 'win32'] as const)
+  if (process.platform !== platform) console.log(SKIP_NOTE[platform]);
+
 async function startMarked(mark: string) {
   const child = spawn('sleep', ['30'], {
     detached: true,

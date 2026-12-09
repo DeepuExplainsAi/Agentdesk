@@ -17,7 +17,7 @@
         "Windows: state the way leftovers are found, or refuse CLI turns with the reason (test runs only on win32)"
       ],
       "passes": false,
-      "evidence": "Linux: tests/runner-leftover-scan.test.ts parser and Linux scan PASS (12 passed on the batch run). macOS ps scan test written, runs only on darwin: NOT executed here. Windows refusal test written, runs only on win32: NOT executed here. Windows has no environment scan, recorded in GAPS.md."
+      "evidence": "Linux: parser and Linux scan pass (2 passed, 2 skipped). macOS and Windows variants are kept in tests/runner-leftover-scan.test.ts and are NOT executed on this host; each prints its exact SKIPPED reason. Exact per-platform commands and expected output: artifacts/r19-21/notes/c1-platform-runs.md. GAPS.md now has one row per platform (macOS, Windows). Open: run the command on a Mac and on Windows; confirm a clean finish on win32 does not raise GROUP_LIMITATION."
     },
     {
       "id": "C2",
