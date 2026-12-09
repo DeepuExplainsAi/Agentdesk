@@ -7,6 +7,7 @@ import { z } from 'zod';
 import type { Core } from './core';
 import type { Agent, BrowserTab, Delivery } from '../shared/types';
 import { PublicError } from './public-error';
+import { recordAudit } from './audit';
 import { agentAccessLevel, currentActor } from './request-context';
 const id = z.string().regex(/^[a-zA-Z0-9-]{1,120}$/);
 const tools = {
@@ -139,6 +140,87 @@ export const agentToolDefinitions = Object.entries(tools).map(([name, row]) => (
   type: 'function',
   function: { name, description: row.description, parameters: z.toJSONSchema(row.schema) },
 }));
+/** Tools that act on the owner's browser or schedules. Each one asks first. */
+const PERMISSION_TOOLS = new Set(['browser_open', 'browser_act', 'schedule_task']);
+const PERMISSION_CHOICES = [
+  { label: 'Allow once', hint: 'Run this one action now.' },
+  {
+    label: 'Always allow for this session',
+    hint: 'Run this tool without asking again until the app restarts.',
+  },
+  { label: 'Deny', hint: 'Do not run it. The agent is told the action was cancelled.' },
+];
+/** The exact action in one line: what the tool is about to do. */
+export function permissionAction(name: string, input: any): string | undefined {
+  if (!PERMISSION_TOOLS.has(name)) return undefined;
+  const one = (text: string) => text.replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (name === 'browser_open') return one(`open ${input.url}`);
+  if (name === 'browser_act')
+    return one(
+      [
+        input.kind,
+        input.ref,
+        input.key,
+        input.text ? `"${input.text}"` : '',
+        input.y !== undefined ? `y=${input.y}` : '',
+      ]
+        .filter(Boolean)
+        .join(' '),
+    );
+  return one(`create schedule "${input.name}" at cron ${input.cron} (${input.timezone})`);
+}
+/** Allow once, Always allow for this session, or Deny. Deny ends the call; the tool does not run. */
+async function permit(
+  core: Core,
+  agent: Agent,
+  delivery: Delivery,
+  name: string,
+  action: string,
+  callId: string,
+) {
+  const key = agent.id + ':' + name;
+  const audit = (decision: 'allowed' | 'asked' | 'denied', outcome: string, choice?: string) => {
+    try {
+      recordAudit(core.store.db, {
+        actor: agent.id,
+        surface: 'agent-tool',
+        agent: agent.id,
+        action: 'tool.permission',
+        target: name,
+        decision,
+        outcome,
+        args: { action, choice },
+      });
+    } catch {
+      /* The audit writer must not change the permission outcome. */
+    }
+  };
+  if (core.sessionAllowances.has(key)) {
+    audit('allowed', 'ran', 'Always allow for this session');
+    return;
+  }
+  const label = await core.awaitPermission(
+    {
+      agentId: agent.id,
+      conversationId: delivery.conversationId,
+      deliveryId: delivery.id,
+      text: `${agent.name} wants to run ${name}: ${action}`,
+      options: PERMISSION_CHOICES,
+    },
+    delivery.id + '-permission-' + callId,
+  );
+  if (label === 'Allow once') {
+    audit('allowed', 'ran', label);
+    return;
+  }
+  if (label === 'Always allow for this session') {
+    core.sessionAllowances.add(key);
+    audit('allowed', 'ran', label);
+    return;
+  }
+  audit('denied', 'cancelled', 'Deny');
+  throw new PublicError('cancelled by user');
+}
 /** Identity and conversation come from a persisted running delivery, never model arguments. No arbitrary command/vault/terminal tool. */
 async function executeTool(
   core: Core,
@@ -159,6 +241,8 @@ async function executeTool(
   if (actual.noTools) throw new PublicError('This continuation cannot use tools');
   const input: any = tools[name as keyof typeof tools].schema.parse(raw);
   const actor = currentActor();
+  const action = permissionAction(name, input);
+  if (action) await permit(core, agent, actual, name, action, callId);
   const permitted = (target: string) => {
     const policy = core.store.get<any>('communicationPolicies', agent.id);
     return (

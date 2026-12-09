@@ -118,6 +118,36 @@ export class Core {
     if (!r) throw new PublicError('Message not found');
     return JSON.parse(r.data as string);
   }
+  /** Permission prompts: the paused tool call waits here, and answering resolves it. No continuation turn is made. */
+  readonly permissionWaiters = new Map<string, (label: string | undefined) => void>();
+  /** "Always allow for this session": agent and tool pairs, held for this process only. */
+  readonly sessionAllowances = new Set<string>();
+  /** Asks the owner and waits for the answer. Fails closed when nobody answers in time. */
+  awaitPermission(
+    input: {
+      agentId: string;
+      conversationId: string;
+      deliveryId: string;
+      text: string;
+      options: { label: string; hint: string }[];
+    },
+    requestId: string,
+    timeoutMs = 600000,
+  ): Promise<string | undefined> {
+    const question = this.askQuestion(input as any, requestId);
+    if (question.status !== 'pending') return Promise.resolve(question.answer);
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.permissionWaiters.delete(question.id);
+        reject(new PublicError('No answer to the permission prompt. The action was not run.'));
+      }, timeoutMs);
+      this.permissionWaiters.set(question.id, (label) => {
+        clearTimeout(timer);
+        this.permissionWaiters.delete(question.id);
+        resolve(label);
+      });
+    });
+  }
   enqueue(input: any): Delivery {
     let a = this.require<Agent>('agents', input.agentId);
     const conversationId = input.conversationId || a.id;
@@ -687,6 +717,18 @@ export class Core {
           if (question.status !== status || question.answer !== answer)
             throw new PublicError('Question already answered differently');
           return question;
+        }
+        const waiter = this.permissionWaiters.get(question.id);
+        if (waiter) {
+          // A permission prompt: the paused tool call is the only consumer. No continuation turn.
+          result = this.store.put('questions', {
+            ...question,
+            status,
+            answer,
+            resolvedAt: Date.now(),
+          });
+          waiter(input.skip ? undefined : answer);
+          break;
         }
         const source = question.deliveryId ? this.getDelivery(question.deliveryId) : undefined;
         if (source && !['held', 'stopped', 'error'].includes(source.status))

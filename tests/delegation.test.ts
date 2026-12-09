@@ -336,6 +336,8 @@ it('creates an exact timezone cron routine and one real run-now delivery idempot
   const core = workspace();
   try {
     const lead = await core.execute('agent.create', { name: 'Lead' });
+    // Schedule semantics are under test here; the prompt itself is covered by tests/r21-11-permission.test.ts.
+    core.sessionAllowances.add(lead.id + ':schedule_task');
     const source = await core.execute('message.send', {
       agentId: lead.id,
       text: 'Schedule weekday review',
@@ -603,6 +605,8 @@ it('does not let a chat-only tool caller bypass schedule management grants', asy
   const core = workspace();
   try {
     const lead = await core.execute('agent.create', { name: 'Lead' });
+    // Schedule semantics are under test here; the prompt itself is covered by tests/r21-11-permission.test.ts.
+    core.sessionAllowances.add(lead.id + ':schedule_task');
     const source = await core.execute('message.send', {
       agentId: lead.id,
       text: 'Schedule task',
