@@ -17,7 +17,7 @@
         "Windows: state the way leftovers are found, or refuse CLI turns with the reason (test runs only on win32)"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Linux: tests/runner-leftover-scan.test.ts parser and Linux scan PASS (12 passed on the batch run). macOS ps scan test written, runs only on darwin: NOT executed here. Windows refusal test written, runs only on win32: NOT executed here. Windows has no environment scan, recorded in GAPS.md."
     },
     {
       "id": "C2",

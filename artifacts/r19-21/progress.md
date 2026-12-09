@@ -14,3 +14,11 @@ Appended once per session and per item. Newest block last.
 - Green: src/browserFailedMessages.ts saveFailedBrowserMessage merges; 19/19 with send-state tests; tsc clean.
 - Not yet: no UI check was needed for this item; it is storage-level behaviour.
 - Next: C1 (leftover scan on macOS and Windows).
+- Order note: C3 was done before C1 by mistake (the smaller cycle was picked). Recorded here; the order from here is C1, C2, then R19 onward.
+
+## Item C1 — leftover scan on macOS and Windows — PARTIAL
+- Red: tests/runner-leftover-scan.test.ts (parser, Linux scan, darwin and win32 variants); failed as expected.
+- Green: server/runner.ts turnMarkedProcesses dispatches: /proc on Linux, `ps -axwwE` on macOS, undefined elsewhere (failed proof).
+- Result here (Linux): parser and Linux scan pass; the darwin and win32 variants are skipped on this host and have NOT run.
+- Open: run the darwin test on a Mac and the win32 test on Windows; Windows has no environment scan (GAPS.md row). passes stays false.
+- Next: C2 (manual lease release with audit record).
