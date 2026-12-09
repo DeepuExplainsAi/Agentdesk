@@ -1782,3 +1782,11 @@
   gap: var(--size-8px);
   margin-top: var(--size-8px);
 }
+
+/* R21-13: the one vault line says what is exposed and what is not. It stays on one line. */
+.vault-exposure {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: var(--size-4px);
+}

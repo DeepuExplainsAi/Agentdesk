@@ -730,6 +730,9 @@ export function Vault() {
         <div>
           <h3>{tr('m65614b9325db')}</h3>
           <p>{tr('m6940787c1fbe')}</p>
+          <p class="vault-exposure" data-testid="vault-exposure">
+            {tr('vaultExposure')}
+          </p>
         </div>
         <Badge tone="green">{tr('mb2d3a9f25ad1')}</Badge>
       </div>

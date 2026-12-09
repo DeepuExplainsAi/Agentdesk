@@ -2380,5 +2380,6 @@
   "diagExport": "Diagnose exportieren",
   "diagExportHint": "Eine ZIP-Datei: App-Version, Plattform, Schema-Version, Nutzung pro Agent der letzten 7 Tage, die letzten 20 Audit-Zeilen mit geschwärzten Geheimnissen und Runner-Zustand. Sie enthält keine Prompts, Dateiinhalte oder Schlüssel.",
   "diagTurnTitle": "Schritte des letzten Durchlaufs",
-  "diagNoTurn": "Auf diesem Install wurde noch kein Durchlauf ausgeführt."
+  "diagNoTurn": "Auf diesem Install wurde noch kein Durchlauf ausgeführt.",
+  "vaultExposure": "Offengelegt: Ein gespeichertes Login wird nur nach deiner Freigabe in genau diese Seite eingefügt. Nicht offengelegt: Geheimwerte gelangen nie in Chat, Modell oder Exporte."
 }

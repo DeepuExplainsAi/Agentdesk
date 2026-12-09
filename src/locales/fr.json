@@ -2380,5 +2380,6 @@
   "diagExport": "Exporter le diagnostic",
   "diagExportHint": "Un ZIP : version de l'app, plateforme, version du schéma, usage sur 7 jours par agent, les 20 dernières lignes d'audit avec secrets masqués et l'état des runners. Aucun prompt, contenu de fichier ni clé.",
   "diagTurnTitle": "Étapes du dernier tour",
-  "diagNoTurn": "Aucun tour n'a encore été exécuté sur cette installation."
+  "diagNoTurn": "Aucun tour n'a encore été exécuté sur cette installation.",
+  "vaultExposure": "Exposé : un identifiant enregistré ne se remplit que sur son site exact, après ton accord. Non exposé : les secrets n'atteignent jamais le chat, un modèle ni les exports."
 }

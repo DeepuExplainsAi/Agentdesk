@@ -2380,5 +2380,6 @@
   "diagExport": "Esporta diagnostica",
   "diagExportHint": "Un ZIP con versione app, piattaforma, versione dello schema, utilizzo di 7 giorni per agente, le ultime 20 righe di audit con segreti oscurati e lo stato dei runner. Non contiene prompt, contenuti di file né chiavi.",
   "diagTurnTitle": "Passaggi dell'ultimo turno",
-  "diagNoTurn": "Nessun turno è stato ancora eseguito su questa installazione."
+  "diagNoTurn": "Nessun turno è stato ancora eseguito su questa installazione.",
+  "vaultExposure": "Esposto: un accesso salvato viene compilato solo nel sito esatto, dopo la tua approvazione. Non esposto: i segreti non arrivano mai alla chat, a un modello o alle esportazioni."
 }
