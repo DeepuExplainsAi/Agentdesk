@@ -513,6 +513,8 @@ export async function runJsonLines(
           }),
       );
     child.stdin.on('error', () => done(new PublicError('Runner input closed')));
+    // ACP: a saved session the provider has lost is resumed once; a second refusal is final.
+    let resumed = false;
     child.stderr.on('data', (b) => {
       bytes += b.length;
       if (bytes > cap) done(new PublicError('Runner output limit exceeded'));
@@ -545,6 +547,25 @@ export async function runJsonLines(
             }
             const send = (data: any) =>
               child.stdin.write(JSON.stringify({ jsonrpc: '2.0', ...data }) + '\n');
+            if (
+              rpc.error &&
+              rpc.id === 2 &&
+              request.sessionId &&
+              !resumed &&
+              /session.*not (loaded|found)/i.test(String(rpc.error.message || ''))
+            ) {
+              resumed = true;
+              send({
+                id: 4,
+                method: 'session/load',
+                params: { cwd: process.cwd(), mcpServers: [], sessionId: request.sessionId },
+              });
+              continue;
+            }
+            if (rpc.error && rpc.id === 4)
+              throw new PublicError(
+                'The saved session could not be reopened. Start a new conversation or try again.',
+              );
             if (rpc.error) throw new PublicError('ACP request refused');
             if (rpc.id === 1) {
               send({
@@ -558,7 +579,7 @@ export async function runJsonLines(
               });
               continue;
             }
-            if (rpc.id === 2) {
+            if (rpc.id === 2 || rpc.id === 4) {
               const sessionId = rpc.result?.sessionId || request.sessionId;
               if (!sessionId) throw new PublicError('ACP session missing');
               onEvent({ type: 'session', id: sessionId });
@@ -608,8 +629,9 @@ export async function runJsonLines(
               return;
             }
           }
-        } catch {
-          done(new PublicError('Invalid runner event'));
+        } catch (error) {
+          // Server-authored messages stay visible; anything else is a malformed line.
+          done(error instanceof PublicError ? error : new PublicError('Invalid runner event'));
         }
       }
     });
