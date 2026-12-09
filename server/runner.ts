@@ -88,7 +88,8 @@ export type ProcessRow = { pid: number; pgid: number; state: string; start: stri
  * `signal-unconfirmed`: the group signal was sent but members were still present.
  */
 export type LeftoverRecord = {
-  reason: 'ownership-unproven' | 'ownership-unknown' | 'signal-unconfirmed';
+  reason:
+    'ownership-unproven' | 'ownership-unknown' | 'signal-unconfirmed' | 'pipe-open-after-stop';
   processes: ProcessRow[];
 };
 export const GROUP_LIMITATION =
@@ -156,6 +157,13 @@ function waitUntil(check: () => boolean, ms: number) {
   const end = Date.now() + ms;
   while (!check() && Date.now() < end) Atomics.wait(cell, 0, 0, 10);
 }
+/**
+ * Lifetime-bound target. The anchor is the group leader: it runs the worker in the foreground,
+ * reports the worker's status through the ordered stdout pipe, then blocks on fd 3. It stays
+ * unreaped until the runner stops the group, so its pid and group ID cannot be reused meanwhile.
+ */
+const ANCHOR_SCRIPT =
+  'mark=$1; shift; "$@" 3>&-; rc=$?; printf "\\n%s %s\\n" "$mark" "$rc"; read _ <&3';
 /** Test seam: `false` simulates a platform without a lifetime-bound group target. */
 let lifetimeAnchor = true;
 export function setLifetimeAnchorForTests(enabled = true) {
@@ -188,47 +196,62 @@ export async function runJsonLines(
       throw new PublicError(
         'ACP non-default model selection needs a reviewed session model protocol mapping',
       );
-    const child = spawn(
-      def.command,
-      adapter
-        ? [
-            ...def.args,
-            ...adapterArgs(
-              adapter,
-              adapterPrompt(request),
-              request.sessionId,
-              request.model,
-              def.modelArgs,
-            ),
-          ]
-        : def.args,
-      {
-        shell: false,
-        env: { ...childEnvironment(), ...env },
-        stdio: ['pipe', 'pipe', 'pipe'],
-        detached: process.platform !== 'win32',
-      },
-    );
+    const anchored = process.platform !== 'win32' && lifetimeAnchor;
+    const exitMark = 'AGENTDESK_EXIT ' + randomUUID();
+    const argv = adapter
+      ? [
+          ...def.args,
+          ...adapterArgs(
+            adapter,
+            adapterPrompt(request),
+            request.sessionId,
+            request.model,
+            def.modelArgs,
+          ),
+        ]
+      : def.args;
+    const child = anchored
+      ? spawn(
+          '/bin/sh',
+          ['-c', ANCHOR_SCRIPT, 'agentdesk-anchor', exitMark, def.command, ...argv],
+          {
+            shell: false,
+            env: { ...childEnvironment(), ...env },
+            stdio: ['pipe', 'pipe', 'pipe', 'pipe'],
+            detached: true,
+          },
+        )
+      : spawn(def.command, argv, {
+          shell: false,
+          env: { ...childEnvironment(), ...env },
+          stdio: ['pipe', 'pipe', 'pipe'],
+          detached: process.platform !== 'win32',
+        });
     const steering = new Map<
       string,
       { resolve: (value: boolean) => void; timer: ReturnType<typeof setTimeout> }
     >();
     let settled = false,
-      childExited = false,
       buffer = '',
       bytes = 0,
       finished = false;
-    // The group ID of the direct child. Before it is reaped, the runner holds this pid.
+    const decoder = new StringDecoder('utf8');
     const pgid = child.pid;
-    // Group members seen the moment the direct child was reaped; each is later re-checked by start time.
-    let adopted: ProcessRow[] | undefined;
+    let leaderAlive = true; // false once the leader itself has been reaped
+    let signalled = false; // a group signal was sent while the leader was still unreaped
+    let exitCode: number | null = null;
+    let workerRc: number | undefined; // worker status reported by the anchor
+    let pipesClosed = false;
     let leftover: LeftoverRecord | undefined,
       leftoverReported = false;
-    const decoder = new StringDecoder('utf8');
     const signalGroup = () => {
+      // After the leader is reaped its group ID may belong to another process: never signal then.
+      if (!leaderAlive) return;
       try {
-        if (pgid && process.platform !== 'win32') process.kill(-pgid, 'SIGKILL');
-        else child.kill('SIGKILL');
+        if (pgid && process.platform !== 'win32') {
+          signalled = true;
+          process.kill(-pgid, 'SIGKILL');
+        } else child.kill('SIGKILL');
       } catch {}
     };
     const noteLeftover = (record?: LeftoverRecord) => {
@@ -242,47 +265,40 @@ export async function runJsonLines(
         // The turn still fails with the named limitation even if the audit write fails.
       }
     };
-    // Stops the leader's group. Signals only when ownership is proven:
-    // - leader not yet reaped: its pid, and so its group ID, is still held by this runner;
-    // - leader reaped: a member observed at reap is still in the group with the same start time.
-    // A group ID alone is not proof after the leader is gone, because the number can be reused.
-    const stopGroup = (holdingPipes: boolean): LeftoverRecord | undefined => {
-      if (!childExited) {
-        signalGroup();
-        return undefined;
-      }
-      const table = processTable();
-      if (!table || !pgid)
-        return holdingPipes ? { reason: 'ownership-unknown', processes: [] } : undefined;
-      const live = groupMembers(table, pgid);
-      const proven = !!adopted?.some((a) =>
-        live.some((r) => r.pid === a.pid && r.start === a.start),
-      );
-      if (proven) {
-        signalGroup();
-        waitUntil(() => groupMembers(processTable(), pgid).length === 0, 1000);
-        const after = processTable();
-        if (!after) return { reason: 'signal-unconfirmed', processes: [] };
-        const remaining = groupMembers(after, pgid);
+    const members = () => groupMembers(processTable(), pgid);
+    // Judges the stop. A group is stopped only when this runner signalled it while the anchor
+    // was the unreaped leader and the inherited pipes then closed. Every other exit is a limitation.
+    const stopVerdict = (): LeftoverRecord | undefined => {
+      if (anchored && signalled) {
+        waitUntil(() => members().length === 0, 1000);
+        if (!pipesClosed) return { reason: 'pipe-open-after-stop', processes: members() };
+        const remaining = members();
         return remaining.length
           ? { reason: 'signal-unconfirmed', processes: remaining }
           : undefined;
       }
-      if (live.length) return { reason: 'ownership-unproven', processes: live };
-      return holdingPipes ? { reason: 'ownership-unknown', processes: [] } : undefined;
+      if (!anchored) return { reason: 'ownership-unknown', processes: members() };
+      const remaining = members();
+      if (remaining.length) return { reason: 'ownership-unproven', processes: remaining };
+      return pipesClosed ? undefined : { reason: 'ownership-unknown', processes: [] };
     };
     let outcome: Error | undefined,
       finalized = false;
     let drainTimer: ReturnType<typeof setTimeout> | undefined;
     const finalize = () => {
       if (finalized) return;
-      noteLeftover(stopGroup(false));
       finalized = true;
       if (drainTimer) clearTimeout(drainTimer);
+      noteLeftover(stopVerdict());
       untrack();
       if (leftover) reject(new PublicError(GROUP_LIMITATION));
       else outcome ? reject(outcome) : resolve();
     };
+    const resultCode = () => (workerRc !== undefined ? workerRc : exitCode);
+    const failure = () =>
+      (finished || !!adapter) && resultCode() === 0
+        ? undefined
+        : new PublicError('Runner crashed before finish; resume or retry available');
     const done = (error?: Error, closed = false) => {
       if (settled) return;
       settled = true;
@@ -294,7 +310,7 @@ export async function runJsonLines(
       steering.clear();
       clearTimeout(timer);
       signal.removeEventListener('abort', abort);
-      noteLeftover(stopGroup(false));
+      signalGroup();
       // A stop/finish request is not proof the child has exited. Keep the
       // provider lease until close confirms termination and drained pipes.
       if (closed) finalize();
@@ -304,37 +320,33 @@ export async function runJsonLines(
     const timer = setTimeout(() => done(new PublicError('Runner timed out')), timeout);
     signal.addEventListener('abort', abort, { once: true });
     child.on('error', () => done(new PublicError('Runner could not start')));
-    child.on('exit', (code) => {
-      childExited = true;
-      adopted = groupMembers(processTable(), pgid);
-      clearTimeout(timer);
-      // A detached descendant can inherit the pipes after the direct child has
-      // exited. Do not hold the provider lease forever waiting for its handles.
+    // Inherited pipes get a bounded window to close once the group is stopped or the leader ended.
+    const boundPipes = () => {
+      if (drainTimer) return;
       drainTimer = setTimeout(() => {
         child.stdin.destroy();
         child.stdout.destroy();
         child.stderr.destroy();
-        // Pipes still open after exit: stop the group or record the named limitation.
-        noteLeftover(stopGroup(true));
-        if (!settled)
-          done(
-            (finished || !!adapter) && code === 0
-              ? undefined
-              : new PublicError('Runner crashed before finish; resume or retry available'),
-            true,
-          );
+        if (!settled) done(failure(), true);
         else finalize();
       }, 1000);
+    };
+    const workerExited = (rc: number) => {
+      workerRc = rc;
+      // Stdout is ordered, so the worker's last events were handled before this marker.
+      signalGroup();
+      boundPipes();
+    };
+    child.on('exit', (code) => {
+      leaderAlive = false;
+      exitCode = code;
+      clearTimeout(timer);
+      boundPipes();
     });
-    child.on('close', (code) => {
+    child.on('close', () => {
+      pipesClosed = true;
       if (settled) finalize();
-      else
-        done(
-          (finished || !!adapter) && code === 0
-            ? undefined
-            : new PublicError('Runner crashed before finish; resume or retry available'),
-          true,
-        );
+      else done(failure(), true);
     });
     if (!adapter && def.liveSteer && controls)
       controls?.ready?.(
@@ -372,6 +384,10 @@ export async function runJsonLines(
       while (!settled && (n = buffer.indexOf('\n')) >= 0) {
         const line = buffer.slice(0, n);
         buffer = buffer.slice(n + 1);
+        if (anchored && line.startsWith(exitMark + ' ')) {
+          workerExited(Number(line.slice(exitMark.length + 1)));
+          continue;
+        }
         if (!line.trim()) continue;
         try {
           if (adapter?.format === 'acp') {
@@ -584,7 +600,7 @@ function auditLeftover(core: Core, deliveryId: string, record: LeftoverRecord) {
   const detail =
     record.processes
       .map((p) => `pid ${p.pid} pgid ${p.pgid} state ${p.state}${p.name ? ` name ${p.name}` : ''}`)
-      .join('; ') || 'no process group member; a pipe holder outside the group';
+      .join('; ') || 'no group member listed; see reason';
   core.store.db
     .prepare('INSERT INTO audit_log VALUES(?,?,?,?,?,?)')
     .run(
