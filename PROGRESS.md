@@ -752,8 +752,8 @@ Runtime round: public model-list validation and history-revision races have focu
 
 ## R19 + R20 + R21 batch — plan (2026-12-03)
 
-Scope source: the batch message in this session. Naming: plans/feature-packs-r16-r25.md
-also labels R19–R21 as PACK 4–6; those packs are not part of this batch. Feature list:
+Scope source: the batch message in this session. Naming: resolved. plans/feature-packs-r16-r25.md
+now calls its old PACK 4–6 "Plan PACK 4–6" and says they carry no R19–R21 ID. Feature list:
 artifacts/r19-21/feature-list.json. Each item: red test, green fix, commit, push, then its
 feature item is updated with passes and evidence.
 

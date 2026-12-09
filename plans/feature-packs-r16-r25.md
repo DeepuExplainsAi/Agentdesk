@@ -1,5 +1,7 @@
 # AD feature packs — R16 se R25 tak (clean-room behaviour specs, paste-ready)
 
+> Numbering rule: R19, R20 and R21 IDs name the batch items in `PROGRESS.md` ("R19 + R20 + R21 batch") and `artifacts/r19-21/feature-list.json`. The "Plan PACK 4–6" headings below are older workspace, import and marketplace specs. They are not part of that batch and carry no R19–R21 ID.
+
 ## Kaise use kare (Deepu ke liye)
 
 1. **Pehle R15 bhejo** (`round-15-prompt.md`) — PR #3 close-out. Jab builder "merge-ready: yes" de aur tum merge approval do, tab ye packs shuru.
@@ -86,7 +88,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 
 ---
 
-## PACK 4 (R19) — Workspace settings B: Vault, Browser profiles, Sites, Memory, Personality, Permissions
+## Plan PACK 4 — Workspace settings B: Vault, Browser profiles, Sites, Memory, Personality, Permissions (not in the R19–R21 batch)
 
 **Spec:**
 
@@ -103,7 +105,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 
 ---
 
-## PACK 5 (R20) — Import, Transfer, People & Members, Remote desktop, Experimental
+## Plan PACK 5 — Import, Transfer, People & Members, Remote desktop, Experimental (not in the R19–R21 batch)
 
 **Spec:**
 
@@ -119,7 +121,7 @@ Follow every standing rule below, plus the standing rule in `plans/round-14-revi
 
 ---
 
-## PACK 6 (R21) — Marketplace: Apps / Agents / Skills
+## Plan PACK 6 — Marketplace: Apps / Agents / Skills (not in the R19–R21 batch)
 
 **Spec:**
 
