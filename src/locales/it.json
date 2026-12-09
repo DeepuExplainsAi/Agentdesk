@@ -2347,5 +2347,6 @@
   "r17ProviderOwnerModels": "Only the workspace owner can change model availability.",
   "r17FailedRetryKeepsId": "Riprova invia questo messaggio con il suo ID originale. Per cambiare il testo, scartalo e scrivi un nuovo messaggio.",
   "r17FailedSaveUnavailable": "Questo messaggio non inviato non è stato salvato in questo browser, quindi il ripristino dopo il ricaricamento non è disponibile.",
-  "r17FailedStorageLimitation": "Limitazione: il testo non inviato è archiviato senza crittografia in questo browser e viene cancellato al logout o dopo 7 giorni."
+  "r17FailedStorageLimitation": "Limitazione: il testo non inviato è archiviato senza crittografia in questo browser e viene cancellato al logout o dopo 7 giorni.",
+  "r17FailedClearRetrying": "Impossibile cancellare la copia salvata di un messaggio inviato. Nuovo tentativo in corso. Non inviare di nuovo questo messaggio."
 }

@@ -40,6 +40,8 @@ export function notify(message: string) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => setToast(''), 4500);
 }
+/** The session ended while the command was in flight: nothing it did is retried or kept. */
+export class SessionExpiredError extends Error {}
 export async function command<T = any>(name: string, input: unknown = {}): Promise<T> {
   const response = await fetch('/api/command', {
     method: 'POST',
@@ -52,6 +54,7 @@ export async function command<T = any>(name: string, input: unknown = {}): Promi
     setIdentity(null);
     setSnapshot(undefined);
     eventStream?.close();
+    throw new SessionExpiredError(body.error || 'Session expired');
   }
   if (!response.ok) throw new Error(body.error || 'Something went wrong');
   return body.result;

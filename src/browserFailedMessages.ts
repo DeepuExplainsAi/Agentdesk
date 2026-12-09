@@ -28,9 +28,23 @@ function readStored(now: number): Record<string, FailedBrowserMessage> {
   }
 }
 
-/** Unexpired stored records, keyed by identity. Expired and malformed rows are dropped. */
+/**
+ * Unexpired stored records, keyed by identity. Expired and malformed rows are dropped from storage
+ * as well as from the returned map, so they do not wait for the next save to disappear.
+ */
 export function loadFailedBrowserMessages(now = Date.now()) {
-  return readStored(now);
+  const rows = readStored(now);
+  try {
+    const raw = localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY);
+    const next = Object.keys(rows).length ? JSON.stringify(rows) : null;
+    if (raw !== null && raw !== next) {
+      if (next) localStorage.setItem(FAILED_BROWSER_MESSAGES_KEY, next);
+      else localStorage.removeItem(FAILED_BROWSER_MESSAGES_KEY);
+    }
+  } catch {
+    /* Storage can be unavailable; the unexpired rows are still returned. */
+  }
+  return rows;
 }
 
 /**

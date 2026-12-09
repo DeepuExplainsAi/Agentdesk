@@ -2347,5 +2347,6 @@
   "r17ProviderOwnerModels": "Only the workspace owner can change model availability.",
   "r17FailedRetryKeepsId": "Retry sends this message with its original id. To change the text, discard it and write a new message.",
   "r17FailedSaveUnavailable": "This unsent message could not be saved in this browser, so reload recovery is unavailable.",
-  "r17FailedStorageLimitation": "Limitation: unsent text is stored unencrypted in this browser and is cleared on sign-out or after 7 days."
+  "r17FailedStorageLimitation": "Limitation: unsent text is stored unencrypted in this browser and is cleared on sign-out or after 7 days.",
+  "r17FailedClearRetrying": "The saved copy of a sent message could not be cleared. Retrying now. Do not send this message again."
 }

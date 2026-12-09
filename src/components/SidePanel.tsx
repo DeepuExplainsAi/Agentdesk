@@ -6,8 +6,8 @@ import {
   FAILED_MESSAGES_CLEARED_EVENT,
   loadFailedBrowserMessages,
   saveFailedBrowserMessage,
-  type FailedBrowserMessage,
 } from '../browserFailedMessages';
+import { settleSend, type BrowserMessageState, type SendOutcome } from '../browserSendState';
 import { t as tr, threadLabel } from '../i18n';
 import { AgentDepth } from './Depth';
 import { RoutineForm } from './Schedule';
@@ -31,7 +31,7 @@ import {
   For,
   Show,
 } from 'solid-js';
-import { snapshot, act, command, notify, identity } from '../api';
+import { snapshot, act, command, notify, identity, SessionExpiredError } from '../api';
 import type { Agent } from '../../shared/types';
 import Avatar from './Avatar';
 import Icon from './Icon';
@@ -457,23 +457,14 @@ export default function SidePanel(props: {
   );
 }
 // Shared by every mounted pane in this renderer, scoped to actor and conversation.
-type BrowserMessageState = {
-  // The editable input only. Editing it never changes the id of an unresolved send.
-  draft?: { text: string; id: string };
-  pendingId?: string;
-  // The unresolved send, kept apart from the input. Its id is fixed until it is retried or discarded.
-  failed?: FailedBrowserMessage;
-  // The unresolved send could not be written to storage, so reload recovery is unavailable.
-  storageError?: boolean;
-  error?: string;
-  sent?: boolean;
-};
 const [browserMessages, setBrowserMessages] = createSignal<Record<string, BrowserMessageState>>(
   Object.fromEntries(
     Object.entries(loadFailedBrowserMessages()).map(([key, failed]) => [key, { failed }]),
   ),
 );
 // Storage is written per record, and only when that record's unresolved send changes.
+// A refused write is shown: a refused save means reload recovery is unavailable; a refused clear
+// means an accepted send's stored copy is still present and is retried, never sent again.
 function updateBrowserMessage(
   key: string,
   update: (current: BrowserMessageState) => BrowserMessageState,
@@ -483,10 +474,38 @@ function updateBrowserMessage(
     let next = update(all[key] || {});
     if (next.failed !== before) {
       const saved = saveFailedBrowserMessage(key, next.failed);
-      next = { ...next, storageError: !saved && !!next.failed };
+      next = saved
+        ? { ...next, storageNotice: undefined, clearPending: false }
+        : {
+            ...next,
+            storageNotice: next.failed ? 'save' : 'clear',
+            clearPending: !next.failed,
+          };
     }
     return { ...all, [key]: next };
   });
+}
+// One retry loop per record. The loop writes the current state, so it never removes a newer send.
+const clearRetries = new Set<string>();
+function retryFailedClear(key: string) {
+  if (clearRetries.has(key)) return;
+  clearRetries.add(key);
+  const attempt = () =>
+    setTimeout(() => {
+      if (!browserMessages()[key]?.clearPending) {
+        clearRetries.delete(key);
+        return;
+      }
+      const saved = saveFailedBrowserMessage(key, browserMessages()[key]?.failed);
+      if (saved) {
+        clearRetries.delete(key);
+        setBrowserMessages((all) => ({
+          ...all,
+          [key]: { ...all[key], storageNotice: undefined, clearPending: false },
+        }));
+      } else attempt();
+    }, 1000);
+  attempt();
 }
 // Sign-out and expired sessions clear stored sends; open panes drop theirs too.
 if (typeof window !== 'undefined')
@@ -495,7 +514,7 @@ if (typeof window !== 'undefined')
       Object.fromEntries(
         Object.entries(all).map(([key, state]) => [
           key,
-          { ...state, failed: undefined, storageError: false },
+          { ...state, failed: undefined, storageNotice: undefined, clearPending: false },
         ]),
       ),
     ),
@@ -537,6 +556,8 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
       error: '',
       sent: false,
     }));
+    let outcome: SendOutcome = 'accepted';
+    let error = '';
     try {
       await command('message.send', {
         agentId: props.agent.id,
@@ -545,36 +566,12 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
         clientMessageId: draft.id,
         text: draft.text.trim(),
       });
-      updateBrowserMessage(key, (state) => {
-        if (state.pendingId !== draft.id) return state;
-        const fromInput = state.draft?.id === draft.id;
-        const retried = state.failed?.id === draft.id;
-        return {
-          ...state,
-          draft: fromInput ? undefined : state.draft,
-          failed: retried ? undefined : state.failed,
-          pendingId: undefined,
-          sent: fromInput || retried,
-          error: '',
-        };
-      });
     } catch (cause) {
-      updateBrowserMessage(key, (state) => {
-        if (state.pendingId !== draft.id) return state;
-        const fromInput = state.draft?.id === draft.id;
-        return {
-          ...state,
-          // A retry keeps the record it already has, with its original id and first-failure time.
-          failed:
-            state.failed?.id === draft.id
-              ? state.failed
-              : { text: draft.text, id: draft.id, savedAt: Date.now() },
-          draft: fromInput ? undefined : state.draft,
-          pendingId: undefined,
-          error: cause instanceof Error ? cause.message : String(cause),
-        };
-      });
+      outcome = cause instanceof SessionExpiredError ? 'expired' : 'unacknowledged';
+      error = cause instanceof Error ? cause.message : String(cause);
     }
+    updateBrowserMessage(key, (state) => settleSend(state, draft, outcome, error));
+    if (browserMessages()[key]?.clearPending) retryFailedClear(key);
   };
   let currentGeneration = 0;
   const tabs = () => snapshot()?.browserTabs.filter((t) => t.agentId === props.agent.id) || [];
@@ -776,7 +773,7 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
             <div class="browser-failed-message">
               <p>{failed().text}</p>
               <p>{tr('r17FailedRetryKeepsId')}</p>
-              <Show when={message().storageError}>
+              <Show when={message().storageNotice === 'save'}>
                 <p role="alert">{tr('r17FailedSaveUnavailable')}</p>
               </Show>
               <p>{tr('r17FailedStorageLimitation')}</p>
@@ -802,6 +799,9 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
               </button>
             </div>
           )}
+        </Show>
+        <Show when={message().storageNotice === 'clear'}>
+          <p role="alert">{tr('r17FailedClearRetrying')}</p>
         </Show>
         <Show when={message().sent}>
           <p role="status">{tr('r16BrowserMessageSent')}</p>

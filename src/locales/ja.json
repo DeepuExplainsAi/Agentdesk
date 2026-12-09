@@ -2347,5 +2347,6 @@
   "r17ProviderOwnerModels": "Only the workspace owner can change model availability.",
   "r17FailedRetryKeepsId": "再試行では、このメッセージを元のIDのまま送信します。文面を変更するには、破棄して新しいメッセージを書いてください。",
   "r17FailedSaveUnavailable": "この未送信メッセージはこのブラウザーに保存できなかったため、再読み込み後の復元は利用できません。",
-  "r17FailedStorageLimitation": "制限事項: 未送信のテキストはこのブラウザーに暗号化されずに保存され、サインアウト時または7日後に削除されます。"
+  "r17FailedStorageLimitation": "制限事項: 未送信のテキストはこのブラウザーに暗号化されずに保存され、サインアウト時または7日後に削除されます。",
+  "r17FailedClearRetrying": "送信済みメッセージの保存コピーを削除できませんでした。今すぐ再試行します。このメッセージを再送しないでください。"
 }
