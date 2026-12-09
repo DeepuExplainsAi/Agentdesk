@@ -1,3 +1,4 @@
+import { clearQuestionDraftsInTab } from '../question-drafts';
 import { version as appVersion } from '../../package.json';
 import Icon from './Icon';
 import { label as displayLabel } from '../i18n';
@@ -705,6 +706,7 @@ export function Sessions() {
       <button
         onClick={async () => {
           await authRequest('logout-everywhere');
+          clearQuestionDraftsInTab();
           setIdentity(null);
           location.reload();
         }}

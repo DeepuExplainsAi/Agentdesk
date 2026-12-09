@@ -1,3 +1,4 @@
+import { clearQuestionDraftsInTab } from './question-drafts';
 import { clearFailedBrowserMessages, currentSessionEpoch } from './browserFailedMessages';
 import { createSignal } from 'solid-js';
 import type { Snapshot } from '../shared/types';
@@ -53,6 +54,7 @@ export async function command<T = any>(name: string, input: unknown = {}): Promi
   const body = await response.json();
   if (response.status === 401) {
     clearFailedBrowserMessages(generation);
+    clearQuestionDraftsInTab();
     setIdentity(null);
     setSnapshot(undefined);
     eventStream?.close();

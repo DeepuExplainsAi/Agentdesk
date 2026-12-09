@@ -1,6 +1,7 @@
 import { createSignal, For, onCleanup, onMount, Show } from 'solid-js';
 import type { AgentQuestion } from '../../shared/types';
 import { command, identity, refresh } from '../api';
+import { draftKey } from '../question-drafts';
 import { t as tr } from '../i18n';
 
 export function canAnswerQuestions(agentId: string) {
@@ -36,25 +37,26 @@ export default function Questions(props: { questions: AgentQuestion[]; agentName
     </section>
   );
 }
-// A draft typed into the card is kept per question for this tab, so a reload does not lose it.
-const draftKey = (id: string) => 'agentdesk.questionDraft.' + id;
-function readDraft(id: string) {
+// A draft typed into the card is kept per question, per signed-in user, for this tab.
+function readDraft(userId: string, id: string) {
+  if (!userId) return '';
   try {
-    return sessionStorage.getItem(draftKey(id)) ?? '';
+    return sessionStorage.getItem(draftKey(userId, id)) ?? '';
   } catch {
     return '';
   }
 }
-function writeDraft(id: string, value: string) {
+function writeDraft(userId: string, id: string, value: string) {
+  if (!userId) return;
   try {
-    if (value) sessionStorage.setItem(draftKey(id), value);
-    else sessionStorage.removeItem(draftKey(id));
+    if (value) sessionStorage.setItem(draftKey(userId, id), value);
+    else sessionStorage.removeItem(draftKey(userId, id));
   } catch {}
 }
 
 function QuestionCard(props: { question: AgentQuestion; agentName: string; now: number }) {
   const [option, setOption] = createSignal<number>();
-  const [text, setText] = createSignal(readDraft(props.question.id));
+  const [text, setText] = createSignal(readDraft(identity()?.id ?? '', props.question.id));
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal('');
   const readonly = () => !canAnswerQuestions(props.question.agentId);
@@ -71,7 +73,7 @@ function QuestionCard(props: { question: AgentQuestion; agentName: string; now: 
             ? { option: option() }
             : { text: text() }),
       });
-      writeDraft(props.question.id, '');
+      writeDraft(identity()?.id ?? '', props.question.id, '');
       await refresh();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : tr('r16AnswerFailed'));
@@ -136,7 +138,7 @@ function QuestionCard(props: { question: AgentQuestion; agentName: string; now: 
                 value={text()}
                 onInput={(event) => {
                   setText(event.currentTarget.value);
-                  writeDraft(props.question.id, event.currentTarget.value);
+                  writeDraft(identity()?.id ?? '', props.question.id, event.currentTarget.value);
                   setOption(undefined);
                 }}
               />

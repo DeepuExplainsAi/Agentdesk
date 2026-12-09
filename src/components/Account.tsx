@@ -1,4 +1,5 @@
 import { endSessionAfter } from '../browserFailedMessages';
+import { clearQuestionDraftsInTab } from '../question-drafts';
 import { t as tr } from '../i18n';
 import { createSignal, Show, For, type JSX } from 'solid-js';
 import { identity, authState, authRequest, connect, notify, snapshot, setSnapshot } from '../api';
@@ -143,6 +144,7 @@ export function AccountSettings() {
         class="subtle"
         onClick={async () => {
           await endSessionAfter(() => authRequest('logout'));
+          clearQuestionDraftsInTab();
           setSnapshot(undefined);
           await connect();
         }}
