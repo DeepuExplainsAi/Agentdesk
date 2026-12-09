@@ -164,11 +164,7 @@ export function registerProviders(
           redirect: 'error',
         },
       );
-      if (!response.ok)
-        throw new ProviderError(
-          providerHttpMessage(response.status),
-          providerErrorReason(response.status),
-        );
+      if (!response.ok) throw providerFailure(response.status, '');
       const data = await boundedJson(response);
       const models = (data.data || [])
         .map((m: any) => m.id)
@@ -303,6 +299,10 @@ export function registerProviders(
   };
 }
 /** The one sentence a user sees for a failed provider response: what happened and the next step. */
+/** The one way a provider HTTP refusal becomes an error. The body is deliberately unused: it can echo keys or paths. */
+export function providerFailure(status: number, _body: string): ProviderError {
+  return new ProviderError(providerHttpMessage(status), providerErrorReason(status));
+}
 export function providerErrorReason(
   status: number,
 ): 'rate_limited' | 'auth' | 'unavailable' | 'other' {
@@ -626,10 +626,7 @@ export async function openAIStream(
         throw new PublicError(
           'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
         );
-      throw new ProviderError(
-        providerHttpMessage(response.status),
-        providerErrorReason(response.status),
-      );
+      throw providerFailure(response.status, '');
     }
     if (!response.headers.get('content-type')?.includes('text/event-stream')) {
       const data = await boundedJson(response);
