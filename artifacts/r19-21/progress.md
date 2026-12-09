@@ -36,3 +36,10 @@ Appended once per session and per item. Newest block last.
 - Wired: account, runner leftover, runner lease release.
 - Not wired: file, network and secret actions. Those must write before this item can pass.
 - Out of plan order: R21-10 was started before R19-1 and before C2's screen check. Recorded here. Plan order from here: finish C2's gate, then R19-1.
+
+## Item C2 — manual release of a held lease — PASS (session 2)
+- Test hook: dev.forceLeaseHold, registered only with AGENTDESK_DEV_TEST_HOOKS=1 and not in --production. Same held-lease state as the runner. Red 'Red: dev-only hook…' commit, then green. Refused without the flag and in production (tests/runner-dev-hook.test.ts 3/3).
+- On-screen: scripts/r19-21/c2-check.mts (dev build, fresh data dir, fresh browser profile). Four screenshots in artifacts/r19-21/screens/ (ignored). Text evidence: artifacts/r19-21/notes/c2-onscreen.md.
+- Restart: the API was stopped and restarted while the lease was held; the row then reads Not checked with no held line.
+- Process fault from session 1 stands: the UI commit (4b961d0) came before its test. Not rewritten.
+- verify-runner-containment: exit 0, 'PASS: detached grandchild is gone after handoff'. Re-run on the final head at batch end.

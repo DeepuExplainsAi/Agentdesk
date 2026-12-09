@@ -28,8 +28,8 @@
         "The release button calls the release command as the signed-in owner",
         "The audit log records actor, target, decision and time"
       ],
-      "passes": false,
-      "evidence": "Partial. Runner layer: tests/runner-lease-release.test.ts + tests/runner-held-lease.test.ts 4/4; tests/runner-release-button.test.ts 3/3 (source contract: button shown only while leaseHeld, confirm then runner.releaseLease, labels in all 12 catalogues). tsc 0. Button in src/components/Depth.tsx RunnerManager (rendered from Providers page). Audit row via recordAudit (action runner.lease.released, actor, target). NOT done: on-screen check (no real held lease is reachable in the running app without a test hook), fresh-profile and mid-session-restart check, full verify-runner-containment on head. Process fault: button committed (4b961d0) before its UI test; test added after (commit below)."
+      "passes": true,
+      "evidence": "Dev-only hook dev.forceLeaseHold (AGENTDESK_DEV_TEST_HOOKS=1, refused in --production; tests/runner-dev-hook.test.ts 3/3). On-screen check scripts/r19-21/c2-check.mts run on a dev build with a fresh data dir and fresh browser profile: owner created, held line and Release held lease shown (c2-1-held.png), release clears it and writes runner.lease.released with actor (c2-2-released.png), held again then API restarted mid-hold: row reads Not checked, no held line (c2-4-after-restart.png). Text evidence: artifacts/r19-21/notes/c2-onscreen.md. Gate: tsc 0; 16 files / 49 tests passed, 2 skipped (C1 darwin, win32). verify-runner-containment exit 0: 'PASS: detached grandchild is gone after handoff'. Screenshots in artifacts/r19-21/screens/ (git-ignored)."
     },
     {
       "id": "C3",
