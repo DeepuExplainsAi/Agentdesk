@@ -3,6 +3,8 @@ import { randomBytes, createCipheriv, createDecipheriv } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync, chmodSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Store } from './db';
+import { recordAudit } from './audit';
+import { currentActor } from './request-context';
 export class Secrets {
   private key: Buffer;
   constructor(readonly store: Store) {
@@ -37,6 +39,15 @@ export class Secrets {
       tag: cipher.getAuthTag().toString('base64'),
       data: data.toString('base64'),
     });
+    // The record names the secret and the actor. The value is never written.
+    recordAudit(this.store.db, {
+      actor: currentActor()?.id || 'system',
+      surface: 'secrets',
+      action: 'secret.set',
+      target: id,
+      decision: 'allowed',
+      outcome: 'stored encrypted',
+    });
   }
   get(id: string): string | undefined {
     const row = this.store.get<any>('secrets', id);
@@ -50,5 +61,13 @@ export class Secrets {
   }
   remove(id: string) {
     this.store.remove('secrets', id);
+    recordAudit(this.store.db, {
+      actor: currentActor()?.id || 'system',
+      surface: 'secrets',
+      action: 'secret.remove',
+      target: id,
+      decision: 'allowed',
+      outcome: 'removed',
+    });
   }
 }
