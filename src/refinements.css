@@ -1734,3 +1734,15 @@
 .profile-heatmap > span {
   background: var(--activity-background);
 }
+
+/* A checkbox and its label share one line: the box is not stacked above the text. */
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.check-row input[type='checkbox'] {
+  width: auto;
+  margin: 0;
+  flex: none;
+}

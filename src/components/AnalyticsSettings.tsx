@@ -28,7 +28,7 @@ export default function AnalyticsSettings() {
             <small>{tr('r19AnalyticsNoTransport')}</small>
           </Show>
         </span>
-        <label class="inline-check">
+        <label class="check-row">
           <input
             type="checkbox"
             checked={!!status()?.optIn}

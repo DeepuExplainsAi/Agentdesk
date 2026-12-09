@@ -147,7 +147,7 @@ export function RunnerManager() {
           <Field label={tr('m049eaafa4ea9')}>
             <input type="password" value={env()} onInput={(e) => setEnv(e.currentTarget.value)} />
           </Field>
-          <label>
+          <label class="check-row">
             <input
               type="checkbox"
               checked={persistent()}
