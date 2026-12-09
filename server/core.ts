@@ -153,7 +153,13 @@ export class Core {
     for (const q of this.store.all<AgentQuestion>('questions')) {
       const waiter = this.permissionWaiters.get(q.id);
       if (!waiter || q.deliveryId !== deliveryId || q.status !== 'pending') continue;
-      this.store.put('questions', { ...q, status: 'skipped', answer: '', resolvedAt: Date.now() });
+      this.store.put('questions', {
+        ...q,
+        status: 'skipped',
+        answer: '',
+        resolvedAt: Date.now(),
+        resolution: 'permission',
+      });
       waiter('stopped');
     }
   }
@@ -735,6 +741,7 @@ export class Core {
             status,
             answer,
             resolvedAt: Date.now(),
+            resolution: 'permission',
           });
           waiter(input.skip ? undefined : answer);
           break;

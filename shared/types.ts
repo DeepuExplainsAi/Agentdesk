@@ -47,6 +47,8 @@ export type AgentQuestion = {
   resolvedAt?: number;
   answer?: string;
   answerDeliveryId?: string;
+  /** Set on a permission prompt resolved by the owner: no continuation turn exists for it. */
+  resolution?: 'permission';
 };
 /** Why a provider turn failed, for the reason line on screen. */
 export type ProviderErrorReason = 'rate_limited' | 'auth' | 'unavailable' | 'other';
