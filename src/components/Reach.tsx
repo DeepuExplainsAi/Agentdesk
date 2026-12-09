@@ -57,7 +57,7 @@ export function AppearanceControls() {
           onInput={(e) => setAppearance({ font: +e.currentTarget.value })}
         />
       </Field>
-      <label>
+      <label class="check-row">
         <input
           type="checkbox"
           checked={appearance().motion}
@@ -65,7 +65,7 @@ export function AppearanceControls() {
         />
         {tr('m1fd516a54881')}
       </label>
-      <label>
+      <label class="check-row">
         <input
           type="checkbox"
           checked={appearance().contrast}

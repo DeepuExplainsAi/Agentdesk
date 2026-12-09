@@ -598,7 +598,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
             <option value="error">{tr('m54a0e8c17ebb')}</option>
           </select>
         </Field>
-        <label>
+        <label class="check-row">
           <input
             type="checkbox"
             checked={enabled()}
