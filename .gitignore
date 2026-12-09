@@ -25,3 +25,6 @@ desktop-installers/
 *.mkv
 *.avi
 artifacts/r19-21/logs/
+
+# R19–R21 screenshots: kept on disk for review, never committed
+artifacts/r19-21/screens/
