@@ -25,7 +25,7 @@ Gap closed: provider processes crash, leak, or reuse dead children.
   - Tests: download-failure test.
   - Gate: vitest, tsc, containment, init.
 - R20-8g: a rate limit shows as a turn status.
-  - Tests: unit test (done); on-screen test (open).
+  - Tests: unit test (done, 3/3); on-screen check done (ba1749f, screenshot seen by eye).
   - Gate: vitest, tsc, containment, init, on-screen check.
 - C2: release a held provider lease with one button.
   - Tests: on-screen check.
@@ -94,7 +94,7 @@ Order rule: Phase 4 items that are blocked do not hold up Phase 5.
 ### Phase 5: Interface quality
 Gap closed: density, type and button edges need a by-eye check at 100% and 125%.
 - R20-7: visual pass at 100% and 125%.
-  - Tests: Updates measure check; Settings sweep; by-eye review of each section.
+  - Tests: Updates measure check; Settings sweep (400 controls, 0 failures at 8e85962, both scopes); by-eye review: not done for every section.
   - Gate: vitest, tsc, containment, init, sweep, by-eye record.
 
 ## Gates for every phase

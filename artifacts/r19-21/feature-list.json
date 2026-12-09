@@ -184,8 +184,8 @@
       "steps": [
         "429 shows as a turn status (behaviour test)"
       ],
-      "passes": false,
-      "evidence": "Engine: tests/r20-8g-rate-limit.test.ts 3/3 (429 says the rate limit was reached and to try again; 401/403 point at the key; 5xx says unavailable). On screen: scripts/r19-21/rate-limit-check.mts. First run showed the 429 sentence in the error bubble (artifacts/r19-21/screens/r20-8g-rate-limit-status.png, looked at by eye). But the turn notice under it still says 'Check your provider settings', which is wrong for a 429. The check now also asserts the notice says to wait; it FAILS until the notice is changed. passes stays false."
+      "passes": true,
+      "evidence": "Red then green. Engine: tests/r20-8g-rate-limit.test.ts 3/3 (429 maps to the rate-limit reason). On screen: scripts/r19-21/rate-limit-check.mts red exit 1 (/tmp/a1red.log), fix ba1749f, green exit 0. Bubble 'Rate limited · Wait a minute, then retry'; screenshot artifacts/r19-21/screens/r20-8g-rate-limit-status.png seen by eye."
     },
     {
       "id": "R20-8h",
@@ -238,7 +238,7 @@
         "The what-did-it-do screen lists one turn's records"
       ],
       "passes": false,
-      "evidence": "Engine and commands: tests/r21-12-diagnostics.test.ts 2/2 (red db18458, green 9b51059), tests/r21-12-command.test.ts 1/1 (4b7c77a). On screen, export button and empty one-turn view: scripts/r19-21/diagnostics-check.mts PASS (b6dc697). Real-turn view: scripts/r19-21/diagnostics-turn-check.mts is written (a schedule_task turn, Allow once, then Last turn steps must list that step with no prompt text or cron value on screen), NOT RUN YET. passes stays false until it runs and its screenshot is looked at by eye."
+      "evidence": "Engine and commands: tests/r21-12-diagnostics.test.ts 2/2 (red db18458, green 9b51059), tests/r21-12-command.test.ts 1/1 (4b7c77a). On screen, export button and empty one-turn view: scripts/r19-21/diagnostics-check.mts PASS (b6dc697). Real-turn view: scripts/r19-21/diagnostics-turn-check.mts is written (a schedule_task turn, Allow once, then Last turn steps must list that step with no prompt text or cron value on screen), NOT RUN YET. passes stays false until it runs and its screenshot is looked at by eye. | Batch 22 A2 (d7beaa0, red 71bc4f3): one-turn view on a real schedule_task turn, step shapes and outcome, no values; screenshot artifacts/r19-21/screens/r21-12-one-turn-real.png seen by eye. Still open for passes: the one-zip export (fflate zipSync level 0) is not re-verified in this batch, so passes stays false."
     },
     {
       "id": "R21-13",

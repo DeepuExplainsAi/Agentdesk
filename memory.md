@@ -1,57 +1,66 @@
 # Memory: current state
 
 Last updated: 2026-12-03 (UTC)
-Branch: the session branch (see `git branch --show-current`); PR #4, pr_open
-Head commit: 03a5ccd (code: cb8320a; checks and notes: 03a5ccd)
+Branch: the session branch (see `git branch --show-current`); PR #4, pr_open. Do not merge.
+Code head for gates: 26ebd5b. This file and feature-tracker.md are committed with the feature table in the next commit.
 
-## Current batch: "Next batch" (25 items)
+## Batch status (25 items)
 
-- 1–7 provider pool: done (6d6563d, tests/provider-pool.test.ts 7/7).
-- 8–12 runner wiring: done (32d7676, tests/runner-wiring.test.ts 5/5).
-- 13–14 containment script: done (2cba032).
-- 15 desktop Origin: done (21cd412).
-- 16–18 test hygiene: done (4c0e0b3, not red first).
-- 19 R21-12 export and empty one-turn view on screen: done (b6dc697). Step shapes NOT shown: the view was checked with no turns only.
-- 20 R21-11 permission gate on screen, three choices: done (e17b83a).
-- 21 R20-8b queued message on screen: done (d079096).
-- 22a R20-8c draft survives reload: done (4a1c3cf red, 13f82a8 green).
-- 22b R20-8e long chat opens at newest: done, characterisation (45a7af0).
-- 22c R20-9 click-through on a fresh profile: NOT PASSING. Run on 03a5ccd's code: 1405 controls recorded, 1204 acted, 40 disabled with reason, 0 disabled without reason, 0 errors, 161 no-op, 0 skipped. Results: artifacts/r19-21/notes/r20-9-click-through.md and .json. Fixed in cb8320a: current-page rail button and avatar default reason now visible. Still open: the 161 no-op controls (already-selected options, New agent editor avatar and select controls that change nothing in the DOM in the tested state, filter tabs on an empty list). Each needs a per-control decision.
-- 23 R21-13 vault line on screen: done (b807ddf red, b5cb4be green).
-- 24 by-eye Settings pass at 125%: PARTIAL. Looked at: Agent dock, App behavior, Appearance, Billing, General, Updates, Notifications. Fixed: three checkboxes not on their label line (c176865). Not yet looked at: Computer Use, Dynamic Island, Invitations, Keyboard, Local server settings, Mobile Connect, Profile, Voice, provider manager.
-- 25 feature table: updated in this commit. 14 of 23 features have passes true.
+- 1–18 (CodeRabbit majors, pool, runner, containment, desktop Origin, hygiene): done, pushed earlier (last: 4c0e0b3).
+- 19 R21-12 empty one-turn view on screen: done (b6dc697).
+- 20 R21-11 permission prompt on screen: done (e17b83a).
+- 21 R20-8b queued message: done (d079096).
+- 22 on-screen checks: R20-8c done (4a1c3cf red, 13f82a8 green); R20-8e done (45a7af0). R20-9 click-through: NOT PASSING (see below).
+- 23 R21-13 vault line: done (b807ddf red, b5cb4be green).
+- 24 by-eye Settings pass: PARTIAL. Sweep rule and coverage now walk both scopes (927760f red, 5f3f85b green). Last sweep at 8e85962: 400 controls, 0 failures, 32 sections opened at 100% and 125% (64 rows). By eye this batch: General (logo swatch fixed, 8e85962), Memory (learning checkbox on its label line, be41166 red, 60a1f41 green), Vault (search field; sweep edge rule, fc46fbc). Earlier batches looked at: Agent dock, App behavior, Appearance, Billing, General, Updates, Notifications, Reach keep-one. Not yet looked at by eye: every other section in the local scope at 125%, and the provider manager.
+- 25 feature table: PARTIAL. 15 of 23 `passes` true (R20-8g added in this batch).
 
-Part B and C status:
-- R20-8g rate limit as a turn status: the 429 sentence reaches the screen (screenshot seen by eye). The turn notice still says "Check your provider settings"; the check asserts it should say to wait and FAILS until changed. Not done.
-- C2 held-lease release on screen: already passing (evidence in feature list, c2-check.mts PASS).
-- C3 save merges into stored map: already passing (tests/browser-failed-messages.test.ts).
-- R20-8h backup model survives delisting: already passing (characterisation).
-- R19-4 clean-profile replay: NOT done. Replay steps go through browser.action and browser.navigate on the tab's own page, in the agent's saved context. A clean run needs a separate page path through those commands, with tests. Not started.
-- R19-6 analytics opt-in on screen, one install id: already passing (evidence in feature list).
-- R21-12 real-turn view: scripts/r19-21/diagnostics-turn-check.mts is written, NOT RUN. Pass needs the run and a screenshot looked at by eye.
+Part A (batch 22):
+- A1 R20-8g turn notice: done (ba1749f green; red exit 1 in /tmp/a1red.log). Screenshot seen by eye.
+- A2 R21-12 one-turn view with real turn data: done (71bc4f3 red, d7beaa0 green). Screenshot seen by eye. The zip export is not re-verified in this batch, so R21-12 `passes` stays false.
+- A3 R19-4 clean-profile replay: NOT STARTED.
+- A4 classify no-op rows: NOT DONE. Latest click-through run ec6c40d3 (exit 0): 1405 controls, 1135 acted, 40 disabled with reason, 0 without reason, 230 no-op, 0 error. Classification in artifacts/r19-21/notes/r20-9-click-through.md is not done.
+- A5 settings by eye at 100% and 125%: sweep part done (see 24); by-eye part partial.
+- A6 one numbering for R19–R21: done (16a2c19).
+- A7 gates on the final head: see Gates below.
 
-## Last gate results
+Part B:
+- B1 audit credential scrubbing: done (e07edca red, f794bff green).
+- B2 permission request id per call and round: done (c72e179 red, 5d293a5 green).
+- B3 provider error body not public: done (3decc1c red, d4379b0 green).
+- B4 question drafts per signed-in user: NOT STARTED.
+- B5 permission waits cancelled on turn stop: NOT STARTED.
+- B6 backup restore and import preview accept the resolved-permission shape: NOT STARTED.
+- B7 persistent turn timeout cancels the queued request: NOT STARTED.
+- B8 retire a child after a provider error event: NOT STARTED.
+- B9 POSIX-only skip marker: done (8a14ddf red, dfa98cd green).
+- B10 long-chat fixture pins demo provider and model: done (ad33b2f red, e2f8481 green).
+- B11 settings sweep fails a section that does not open; coverage and scale per pass: done (f2fa507 red, 4e692dd green); scope coverage added (927760f, 5f3f85b).
+- B12 r21-12 command test uses a temp dir; B13 persistent-runner tests gated on POSIX: done (371d3d6 red, 32dc398 green).
 
-Not rerun on this head. The last full gates ran on 5028369 (code unchanged through 927d1c6):
-- npx vitest run: 125 files passed; 494 tests passed, 2 skipped; exit 0.
-- npx tsc --noEmit -p .: exit 0 (run again on 03a5ccd: clean).
-- npm run verify-runner-containment: exit 0. PASS runner containment: 11 passed, 0 failed, 2 skipped.
-- bash scripts/r19-21/init.sh: exit 0. PASS basic-check; status=200.
-- Leftover processes after the gates: 0.
-- Settings sweep (settings-sweep.mts) was last run before the notification and avatar fixes; it must be rerun at 100% and 125%.
+Other fixes this batch: name-hygiene test (memory.md branch name, c2bfbb3); memory checkbox and swatch (60a1f41, 8e85962, 26ebd5b); sweep edge rule (fc46fbc).
+
+## Gates (code head 26ebd5b)
+
+- `npx vitest run`: 132 files passed; 506 tests passed, 2 skipped; exit 0.
+- `npx tsc --noEmit -p .`: exit 0.
+- `npm run verify-runner-containment`: exit 0. PASS runner containment: 11 passed, 0 failed, 2 skipped.
+- `bash scripts/r19-21/init.sh`: exit 0. PASS basic-check; app renders on a fresh profile.
+- Settings sweep at 100% and 125%: last run at 8e85962 (before the token-only CSS change in 26ebd5b): 400 controls, 0 failures, 64/64 section-scales opened. It must be rerun on the final head.
+- Leftover processes after the gates: checked in the final report.
 
 ## Known gaps
 
-- scripts/r19-21/visual-check.mts still hardcodes a secret (visual-check-pass-1234). Replace with a generated one before its next commit.
+- R20-9 click-through: not passing; 230 no-op controls not yet classified (see A4).
 - R19-3 stays in Coming soon (needs a person with a real provider account).
 - R19-5 Windows and macOS installers: host work, skipped.
-- Naming collision: plans/feature-packs-r16-r25.md labels R19–R21 as PACK 4–6 with different scope (see PROGRESS.md around line 756).
+- R20-7 stays `passes: false` by rule.
+- scripts/r19-21/visual-check.mts still hardcodes a secret (visual-check-pass-1234). Replace with a generated one before its next commit.
+- Naming collision (resolved in plans/feature-packs-r16-r25.md and PROGRESS.md): the plan's PACK 4–6 are older specs; R19–R21 IDs name the batch items.
 
 ## Next steps, in order
 
-1. R20-9: classify each of the 161 no-op rows (already selected, no DOM change, covered). Fix any real dead control. Rerun until every row is acted, disabled with a visible reason, or skipped with a stated reason.
-2. R20-8g: change the turn notice for a 429 to say to wait and retry (red check exists: rate-limit-check.mts). Look at the screenshot by eye. Then set passes true.
-3. R21-12: run scripts/r19-21/diagnostics-turn-check.mts; look at the screenshot by eye; set passes true only if it passes.
-4. Item 24: by-eye pass for the unseen sections and the provider manager at 125%; fix what is seen; rerun settings-sweep.mts at 100% and 125%.
-5. R19-4 clean-profile replay: separate page path through the replay commands, with tests.
-6. Rerun all four gates and the settings sweep on the final head. Update memory.md, implementation-plan.md and feature-tracker.md in the same commit as the feature table.
+1. B4–B8 (red test first each), then A3 (R19-4 clean-profile replay in an ephemeral context keeping the route guard).
+2. A4: run click-through one stack at a time; classify each of the 230 no-op rows in r20-9-click-through.md; fix real defects.
+3. Rerun the settings sweep on the final head; by-eye pass for the remaining local-scope sections and the provider manager at 125%.
+4. Rerun the four gates on the final head; update memory.md, implementation-plan.md and feature-tracker.md in the same commit as the feature table.
