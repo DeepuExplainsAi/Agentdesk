@@ -2,7 +2,12 @@ import { it, expect } from 'vitest';
 import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { runJsonLines, setProcessTableForTests, type Definition } from '../server/runner';
+import {
+  GROUP_LIMITATION,
+  runJsonLines,
+  setLifetimeAnchorForTests,
+  type Definition,
+} from '../server/runner';
 
 const posix = process.platform !== 'win32';
 
@@ -21,7 +26,7 @@ function running(pid: number) {
   }
 }
 
-function fixture(dir: string, mode = 'finish') {
+function fixture(dir: string, mode: string) {
   const path = join(dir, 'pids.json');
   const def: Definition = {
     id: 'fixture',
@@ -36,13 +41,16 @@ function fixture(dir: string, mode = 'finish') {
   return { def, path };
 }
 
+type Pids = { parent: number; holder?: number; detached?: number };
+
+function readPids(path: string): Pids | undefined {
+  return existsSync(path) ? (JSON.parse(readFileSync(path, 'utf8')) as Pids) : undefined;
+}
+
 function cleanup(path: string, dir: string) {
-  try {
-    const pids = JSON.parse(readFileSync(path, 'utf8')) as { holder: number };
-    if (running(pids.holder)) process.kill(pids.holder, 'SIGKILL');
-  } catch {
-    // The fixture may not have started.
-  }
+  const pids = readPids(path);
+  for (const pid of [pids?.holder, pids?.detached])
+    if (pid && running(pid)) process.kill(pid, 'SIGKILL');
   rmSync(dir, { recursive: true, force: true });
 }
 
@@ -50,12 +58,10 @@ it.skipIf(!posix)(
   'a same-group worker that holds the pipe is stopped before the lease is released',
   async () => {
     const dir = mkdtempSync(join(tmpdir(), 'agentdesk-same-group-'));
-    const { def, path } = fixture(dir);
+    const { def, path } = fixture(dir, 'finish');
     try {
       await runJsonLines(def, {}, () => {}, new AbortController().signal, {}, 5000);
-      const pids = JSON.parse(readFileSync(path, 'utf8')) as { holder: number };
-      // Current head releases the lease while this worker keeps running with host permissions.
-      expect(running(pids.holder)).toBe(false);
+      expect(running(readPids(path)!.holder!)).toBe(false);
     } finally {
       cleanup(path, dir);
     }
@@ -63,23 +69,34 @@ it.skipIf(!posix)(
 );
 
 it.skipIf(!posix)(
-  'an unprovable leftover process is a named limitation in the audit log, not a silent release',
+  'a same-group worker is stopped and a detached inherited pipe is reported, not dropped',
   async () => {
-    const dir = mkdtempSync(join(tmpdir(), 'agentdesk-unproven-'));
-    const { def, path } = fixture(dir);
-    const records: unknown[] = [];
-    // Simulates a platform where the runner cannot enumerate process groups.
-    setProcessTableForTests(() => undefined);
+    const dir = mkdtempSync(join(tmpdir(), 'agentdesk-mixed-group-'));
+    const { def, path } = fixture(dir, 'both');
     try {
       await expect(
-        runJsonLines(def, {}, () => {}, new AbortController().signal, {}, 5000, 1000000, {
-          ready: () => {},
-          leftover: (record) => records.push(record),
-        }),
-      ).rejects.toThrow(/leftover process could not be proven stopped.*audit log/);
-      expect(records).toEqual([expect.objectContaining({ reason: 'ownership-unknown' })]);
+        runJsonLines(def, {}, () => {}, new AbortController().signal, {}, 5000),
+      ).rejects.toThrow(GROUP_LIMITATION);
+      // Current head resolves here: the stopped group is treated as complete while the detached holder stays.
+      expect(running(readPids(path)!.holder!)).toBe(false);
     } finally {
-      setProcessTableForTests();
+      cleanup(path, dir);
+    }
+  },
+);
+
+it.skipIf(!posix)(
+  'without a lifetime-bound group target, a clean exit is a named limitation, never a silent success',
+  async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'agentdesk-no-anchor-'));
+    const { def, path } = fixture(dir, 'alone');
+    setLifetimeAnchorForTests(false);
+    try {
+      await expect(
+        runJsonLines(def, {}, () => {}, new AbortController().signal, {}, 5000),
+      ).rejects.toThrow(GROUP_LIMITATION);
+    } finally {
+      setLifetimeAnchorForTests(true);
       cleanup(path, dir);
     }
   },
@@ -94,8 +111,7 @@ it.skipIf(!posix)('a user stop while the leader runs stops its whole process gro
     await waitFor(() => existsSync(path));
     controller.abort();
     await expect(run).rejects.toThrow('Runner stopped');
-    const pids = JSON.parse(readFileSync(path, 'utf8')) as { holder: number };
-    expect(running(pids.holder)).toBe(false);
+    expect(running(readPids(path)!.holder!)).toBe(false);
   } finally {
     cleanup(path, dir);
   }

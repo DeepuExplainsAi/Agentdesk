@@ -156,6 +156,11 @@ function waitUntil(check: () => boolean, ms: number) {
   const end = Date.now() + ms;
   while (!check() && Date.now() < end) Atomics.wait(cell, 0, 0, 10);
 }
+/** Test seam: `false` simulates a platform without a lifetime-bound group target. */
+let lifetimeAnchor = true;
+export function setLifetimeAnchorForTests(enabled = true) {
+  lifetimeAnchor = enabled;
+}
 export async function runJsonLines(
   def: Definition,
   input: unknown,
