@@ -254,7 +254,11 @@ export class Runtime {
       const stopped = signal.aborted;
       message.status = stopped ? 'stopped' : 'error';
       if (!stopped) message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);
-      if (!stopped && e instanceof ProviderError) message.errorReason = e.reason;
+      if (!stopped && e instanceof ProviderError) {
+        message.errorReason = e.reason;
+        message.errorProvider = e.provider;
+        message.errorLimit = e.limit;
+      }
       if (c.store.get('agents', a.id)) {
         c.store.transaction(() => {
           c.message(message);

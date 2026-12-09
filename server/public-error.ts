@@ -5,6 +5,10 @@ export class ProviderError extends PublicError {
   constructor(
     message: string,
     readonly reason: 'rate_limited' | 'auth' | 'unavailable' | 'other',
+    /** The provider's display name, for the one plain sentence the screen shows. */
+    readonly provider?: string,
+    /** A limit refusal: 'rate' (too many requests) or 'usage' (quota or plan exhausted). */
+    readonly limit?: 'rate' | 'usage',
   ) {
     super(message);
   }

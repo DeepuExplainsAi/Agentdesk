@@ -164,7 +164,8 @@ export function registerProviders(
           redirect: 'error',
         },
       );
-      if (!response.ok) throw providerFailure(response.status, '');
+      if (!response.ok)
+        throw providerFailure(response.status, await bodyForLimit(response), p.name);
       const data = await boundedJson(response);
       const models = (data.data || [])
         .map((m: any) => m.id)
@@ -287,7 +288,10 @@ export function registerProviders(
           if (
             signal.aborted ||
             emitted ||
-            !/HTTP (429|5\d\d|401|403)|could not be reached/.test((e as Error).message)
+            !(
+              (e instanceof ProviderError && e.reason !== 'other') ||
+              /HTTP (429|5\d\d|401|403)|could not be reached/.test((e as Error).message)
+            )
           )
             throw e;
           lastError = e;
@@ -300,8 +304,32 @@ export function registerProviders(
 }
 /** The one sentence a user sees for a failed provider response: what happened and the next step. */
 /** The one way a provider HTTP refusal becomes an error. The body is deliberately unused: it can echo keys or paths. */
-export function providerFailure(status: number, _body: string): ProviderError {
-  return new ProviderError(providerHttpMessage(status), providerErrorReason(status));
+export function providerFailure(
+  status: number,
+  body: string,
+  provider = 'The provider',
+): ProviderError {
+  const limit = limitKind(status, body);
+  const reason = limit ? 'rate_limited' : providerErrorReason(status);
+  return new ProviderError(providerHttpMessage(status, provider, limit), reason, provider, limit);
+}
+/**
+ * Reads only the limit kind from a refusal body: a quota or rate code in its error object. Free text
+ * is never matched, and the body is never stored or echoed (it can carry keys, paths or stacks).
+ */
+export function limitKind(status: number, body: string): 'rate' | 'usage' | undefined {
+  let code = '';
+  try {
+    const parsed = JSON.parse(body);
+    code = String(parsed?.error?.code || parsed?.error?.type || parsed?.code || '');
+  } catch {
+    /* not JSON: judged by status and wording only */
+  }
+  if (['insufficient_quota', 'quota_exceeded', 'usage_limit_exceeded'].includes(code))
+    return 'usage';
+  if (['rate_limit_exceeded', 'requests_limit_exceeded'].includes(code)) return 'rate';
+  if (status === 429) return 'rate';
+  return undefined;
 }
 export function providerErrorReason(
   status: number,
@@ -311,9 +339,18 @@ export function providerErrorReason(
   if (status >= 500) return 'unavailable';
   return 'other';
 }
-export function providerHttpMessage(status: number): string {
-  if (status === 429)
-    return 'The provider rate limit was reached for this account (HTTP 429). Wait a minute, then try again.';
+/** One plain sentence: the provider's name, what happened, and the next step. No status code. */
+export function providerHttpMessage(
+  status: number,
+  provider = 'The provider',
+  limit?: 'rate' | 'usage',
+): string {
+  if (limit === 'usage')
+    return (
+      provider + " usage limit reached. Check this account's plan and usage limits, then try again."
+    );
+  if (limit === 'rate' || status === 429)
+    return provider + ' rate limit reached. Wait a minute, then try again.';
   if (status === 401 || status === 403)
     return (
       'The provider refused this key (HTTP ' +
@@ -328,6 +365,14 @@ const auth = (key?: string) => ({
   'Content-Type': 'application/json',
   ...(key ? { Authorization: `Bearer ${key}` } : {}),
 });
+/** Up to 4 KB of a refusal body, read only to tell a limit apart. Never stored. */
+async function bodyForLimit(response: Response): Promise<string> {
+  try {
+    return await boundedText(response, 4000);
+  } catch {
+    return '';
+  }
+}
 async function boundedJson(response: Response) {
   const text = await boundedText(response, 1000000);
   return JSON.parse(text);
@@ -626,7 +671,7 @@ export async function openAIStream(
         throw new PublicError(
           'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
         );
-      throw providerFailure(response.status, '');
+      throw providerFailure(response.status, await bodyForLimit(response), provider.name);
     }
     if (!response.headers.get('content-type')?.includes('text/event-stream')) {
       const data = await boundedJson(response);

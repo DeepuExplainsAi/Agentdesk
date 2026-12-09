@@ -55,6 +55,9 @@ export type ProviderErrorReason = 'rate_limited' | 'auth' | 'unavailable' | 'oth
 
 export type Message = {
   errorReason?: ProviderErrorReason;
+  /** Provider display name and limit kind, for the plain limit sentence on screen. */
+  errorProvider?: string;
+  errorLimit?: 'rate' | 'usage';
   fromAgentId?: string;
   id: string;
   conversationId: string;

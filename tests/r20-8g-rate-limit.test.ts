@@ -1,13 +1,14 @@
 import { it, expect } from 'vitest';
-import { providerHttpMessage } from '../server/providers';
+import { providerFailure, providerHttpMessage } from '../server/providers';
 
 it('a 429 names a rate limit and the next step, not a key problem', () => {
   const message = providerHttpMessage(429);
   expect(message).toMatch(/rate limit/i);
   expect(message).toMatch(/try again/i);
   expect(message).not.toMatch(/check its key/i);
-  // The failover path in server/providers.ts matches this status text to rotate accounts.
-  expect(message).toMatch(/HTTP 429/);
+  // The message no longer carries the status code; failover matches the reason code instead.
+  expect(message).not.toMatch(/HTTP/);
+  expect(providerFailure(429, '').reason).toBe('rate_limited');
 });
 
 it('an authorisation failure still points at the key', () => {

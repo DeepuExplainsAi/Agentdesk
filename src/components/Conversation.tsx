@@ -764,7 +764,7 @@ export default function Conversation(props: {
                     <Show when={m.status === 'error'}>
                       <small class="stopped-label">
                         {m.errorReason === 'rate_limited'
-                          ? tr('rateLimitBubble')
+                          ? limitLine(m, 'bubble')
                           : tr('maeeb3d7e9216')}
                       </small>
                       <Show when={m.deliveryId}>
@@ -1198,9 +1198,12 @@ export default function Conversation(props: {
         <Show when={props.agent.status === 'error'}>
           <div class="notice error">
             <Icon name="circle" size="var(--size-14px)" />
-            {messages().some((m) => m.status === 'error' && m.errorReason === 'rate_limited')
-              ? tr('rateLimitNotice')
-              : tr('m57d960736983')}
+            {(() => {
+              const limited = messages().find(
+                (m) => m.status === 'error' && m.errorReason === 'rate_limited',
+              );
+              return limited ? limitLine(limited, 'notice') : tr('m57d960736983');
+            })()}
           </div>
         </Show>
         <form class="composer" onSubmit={send}>
@@ -1493,6 +1496,14 @@ export default function Conversation(props: {
       </div>
     </div>
   );
+}
+/** The plain limit sentence with the provider's name; older messages without a name keep the generic line. */
+function limitLine(m: Message, part: 'bubble' | 'notice') {
+  if (!m.errorProvider) return tr(part === 'bubble' ? 'rateLimitBubble' : 'rateLimitNotice');
+  const values = { provider: m.errorProvider };
+  if (m.errorLimit === 'usage')
+    return tr(part === 'bubble' ? 'limitUsageBubble' : 'limitUsageNotice', values);
+  return tr(part === 'bubble' ? 'limitRateBubble' : 'limitRateNotice', values);
 }
 function MessageText(props: { text: string }) {
   return (
