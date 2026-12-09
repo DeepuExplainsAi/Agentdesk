@@ -19,6 +19,7 @@ import {
 import { memoryContext, modelContent } from './model-context';
 import { StringDecoder } from 'node:string_decoder';
 import { execFileSync, spawn } from 'node:child_process';
+import { currentActor } from './request-context';
 import { isAbsolute, join } from 'node:path';
 import {
   existsSync,
@@ -259,8 +260,9 @@ export async function runJsonLines(
   controls?: {
     ready?: (steer: (text: string) => Promise<boolean>) => void;
     leftover?: (record: LeftoverRecord) => void;
-    // A leftover was not proven stopped: the provider lease stays with this turn until this resolves.
-    holdLease?: (until: Promise<void>) => void;
+    // A leftover was not proven stopped: the provider lease stays with this turn until `until`
+    // resolves (recovery, or an operator release through `release`).
+    holdLease?: (hold: LeaseHold) => void;
   },
 ) {
   assertTurnSupported();
@@ -397,7 +399,18 @@ export async function runJsonLines(
       noteLeftover(stopVerdict());
       untrack();
       if (leftover) {
-        controls?.holdLease?.(recoverUntilStopped());
+        let forceRecovery: () => void = () => {};
+        const forced = new Promise<void>((resolve) => (forceRecovery = resolve));
+        controls?.holdLease?.({
+          until: Promise.race([recoverUntilStopped(), forced]),
+          release: () => {
+            // One more stop attempt, then the hold ends. Returns how many processes are still listed.
+            signalGroup();
+            const remaining = members()?.length;
+            forceRecovery();
+            return remaining;
+          },
+        });
         reject(new PublicError(GROUP_LIMITATION));
       } else outcome ? reject(outcome) : resolve();
     };
@@ -721,10 +734,21 @@ function auditLeftover(core: Core, deliveryId: string, record: LeftoverRecord) {
       `${record.reason}: ${detail}`.slice(0, 2000),
     );
 }
+/** A lease kept by an unproven stop. `release` ends the hold for an operator. */
+export type LeaseHold = { until: Promise<void>; release: () => number | undefined };
 export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
   const previous = runtime.external;
   const activeCalls = new Map<string, number>();
   const executionQueue = new ProviderQueue();
+  const leaseHolds = new Map<
+    string,
+    { agentId: string; since: number; release: LeaseHold['release'] }
+  >();
+  // A hold lives only in this process: a flag left by a previous run is cleared at startup.
+  for (const status of core.store.all<{ id: string; leaseHeld?: boolean }>('runnerStatus'))
+    if (status.leaseHeld) core.store.put('runnerStatus', { ...status, leaseHeld: false });
+  const setLeaseHeld = (id: string, leaseHeld: boolean) =>
+    core.store.put('runnerStatus', { ...core.store.get<any>('runnerStatus', id), id, leaseHeld });
   const liveTurns = new Map<string, (text: string) => Promise<boolean>>();
   const previousSteer = runtime.steerRunning;
   runtime.steerRunning = (id, text) =>
@@ -814,6 +838,27 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
         checkedAt: Date.now(),
       });
   }
+  // Operator release of a lease held on an unproven stop. One attempt to stop the leftover first; the
+  // release is recorded in the audit log with the actor who released it.
+  core.handlers.set('runner.releaseLease', (input) => {
+    const actor = currentActor();
+    if (actor && !['owner', 'admin'].includes(actor.role))
+      throw new PublicError('Administrator role required');
+    const hold = leaseHolds.get(input.id);
+    if (!hold) throw new PublicError('No held lease for this provider');
+    const processesStillListed = hold.release();
+    core.store.db
+      .prepare('INSERT INTO audit_log VALUES(?,?,?,?,?,?)')
+      .run(
+        uid('audit'),
+        Date.now(),
+        actor?.id || 'local',
+        'runner.lease.released',
+        input.id,
+        `released by operator; processes still listed: ${processesStillListed ?? 'unknown'}`,
+      );
+    return { released: true, processesStillListed: processesStillListed ?? null };
+  });
   core.handlers.set('runner.save', (input) => {
     if (!isAbsolute(input.command) || input.command.includes('\0'))
       throw new PublicError('Use an absolute executable path');
@@ -932,6 +977,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
     activeCalls.set(a.provider, (activeCalls.get(a.provider) || 0) + 1);
     let release: (() => void) | undefined;
     let held: Promise<void> | undefined;
+    let holding = false;
     try {
       release = await executionQueue.acquire(a.provider, signal);
       if (signal.aborted) throw new PublicError('Runner stopped while queued');
@@ -1096,8 +1142,15 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
           {
             ready: (steer) => liveTurns.set(d.id, steer),
             leftover: (record) => auditLeftover(core, d.id, record),
-            holdLease: (until) => {
-              held = until;
+            holdLease: (hold) => {
+              held = hold.until;
+              holding = true;
+              leaseHolds.set(a.provider, {
+                agentId: a.id,
+                since: Date.now(),
+                release: hold.release,
+              });
+              setLeaseHeld(a.provider, true);
             },
           },
         );
@@ -1112,6 +1165,10 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       }
     } finally {
       const finish = () => {
+        if (holding) {
+          leaseHolds.delete(a.provider);
+          setLeaseHeld(a.provider, false);
+        }
         release?.();
         const count = (activeCalls.get(a.provider) || 1) - 1;
         if (count) activeCalls.set(a.provider, count);

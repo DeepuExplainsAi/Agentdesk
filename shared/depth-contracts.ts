@@ -15,6 +15,7 @@ export const depthSchemas = {
   'team.send': z.object({ peerId: id, text: z.string().trim().min(1).max(12000), clientId: id }),
   'team.typing': z.object({ peerId: id, typing: z.boolean() }),
   'team.read': z.object({ peerId: id, sequence: z.number().int().nonnegative() }),
+  'runner.releaseLease': z.object({ id: id }),
   'runner.save': z.object({
     adapterId: z.string().max(60).optional(),
     modelArgs: args.optional(),
