@@ -197,8 +197,9 @@ export class ProviderPool {
       }
       if (slot.cleanup) return slot.cleanup.then(() => this.turn(key, slot, request, onLine));
       this.start(key, slot);
-      if (slot.child && slot.child.pid === undefined) {
-        this.failedStart(key, slot, slot.child);
+      const started = slot.child as ChildProcess | undefined;
+      if (started && started.pid === undefined) {
+        this.failedStart(key, slot, started);
         return Promise.reject(new PublicError('Provider could not start'));
       }
     }

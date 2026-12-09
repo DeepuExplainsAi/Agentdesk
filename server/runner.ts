@@ -274,7 +274,43 @@ export async function runJsonLines(
   if (signal.aborted) throw new PublicError('Runner stopped');
   if (!isAbsolute(def.command) || def.command.includes('\0'))
     throw new PublicError('Runner executable must be an absolute path');
-  if (def.persistent) return runPersistentTurn(def, input, onEvent, signal, timeout);
+  if (def.persistent) return runPersistentTurn(def, input, onEvent, signal, timeout, env, cap);
+  // A one-shot turn is registered under its definition, so uninstall can stop it and wait for it.
+  const local = new AbortController();
+  const forward = () => local.abort();
+  if (signal.aborted) local.abort();
+  else signal.addEventListener('abort', forward, { once: true });
+  let markSettled!: () => void;
+  const entry = { stop: () => local.abort(), settled: new Promise<void>((r) => (markSettled = r)) };
+  const turns = oneShotTurns.get(def.id) ?? new Set<typeof entry>();
+  oneShotTurns.set(def.id, turns);
+  turns.add(entry);
+  try {
+    return await runOneShot(def, input, onEvent, local.signal, env, timeout, cap, controls);
+  } finally {
+    turns.delete(entry);
+    if (turns.size === 0) oneShotTurns.delete(def.id);
+    signal.removeEventListener('abort', forward);
+    markSettled();
+  }
+}
+const oneShotTurns = new Map<string, Set<{ stop: () => void; settled: Promise<void> }>>();
+/** Stops every running one-shot turn of a runtime and resolves once they have ended. */
+export async function stopOneShotTurns(id: string) {
+  const entries = [...(oneShotTurns.get(id) ?? [])];
+  for (const entry of entries) entry.stop();
+  await Promise.all(entries.map((entry) => entry.settled));
+}
+async function runOneShot(
+  def: Definition,
+  input: unknown,
+  onEvent: (e: any) => void,
+  signal: AbortSignal,
+  env: NodeJS.ProcessEnv = {},
+  timeout = 120000,
+  cap = 1000000,
+  controls?: Parameters<typeof runJsonLines>[7],
+) {
   await new Promise<void>((resolve, reject) => {
     const adapter = adapters.find((a) => a.id === def.adapterId);
     if (def.adapterId && !adapter) throw new PublicError('Unknown adapter');
@@ -659,8 +695,10 @@ export async function runJsonLines(
 }
 // Persistent providers: one child per definition serves many turns. A stopped or timed-out turn
 // stops the child (an operator stop is not a crash and does not back off).
-const persistentDefs = new Map<string, Definition>();
+type PersistentEntry = { def: Definition; env: NodeJS.ProcessEnv; fingerprint: string };
+const persistentDefs = new Map<string, PersistentEntry>();
 let persistentPool: ProviderPool | undefined;
+let untrackPool: (() => void) | undefined;
 let healthSink: ((health: PoolHealth) => void) | undefined;
 /** Every health change is written to the runner's status row (the store), not only kept in memory. */
 export function setProcessHealthSink(sink?: (health: PoolHealth) => void) {
@@ -671,17 +709,20 @@ function providerPool(): ProviderPool {
     persistentPool = new ProviderPool({
       onHealth: (health) => healthSink?.(health),
       spawn: (key) => {
-        const def = persistentDefs.get(key);
-        if (!def) throw new PublicError('Unknown provider');
+        const entry = persistentDefs.get(key);
+        if (!entry) throw new PublicError('Unknown provider');
+        const { def, env } = entry;
         return spawn(def.command, def.args, {
           shell: false,
-          env: { ...childEnvironment(), AGENTDESK_PERSISTENT: '1' },
+          env: { ...childEnvironment(), ...env, AGENTDESK_PERSISTENT: '1' },
           stdio: ['pipe', 'pipe', 'pipe'],
           detached: process.platform !== 'win32',
         });
       },
       group: process.platform !== 'win32',
     });
+  // Production shutdown (stopProcesses) closes the pool, so no persistent child outlives the app.
+  untrackPool = trackProcess(() => persistentPool?.close());
   return persistentPool;
 }
 /** Health of every persistent provider process, for the provider manager. */
@@ -695,6 +736,8 @@ export function stopPersistentProvider(id: string) {
 export function stopPersistentProviders() {
   persistentPool?.close();
   persistentPool = undefined;
+  untrackPool?.();
+  untrackPool = undefined;
 }
 async function runPersistentTurn(
   def: Definition,
@@ -702,9 +745,17 @@ async function runPersistentTurn(
   onEvent: (e: any) => void,
   signal: AbortSignal,
   timeout: number,
+  env: NodeJS.ProcessEnv = {},
+  _cap?: number,
 ) {
-  persistentDefs.set(def.id, def);
+  const fingerprint = createHash('sha256')
+    .update(JSON.stringify([def.command, def.args, env]))
+    .digest('hex');
   const pool = providerPool();
+  const previous = persistentDefs.get(def.id);
+  persistentDefs.set(def.id, { def, env, fingerprint });
+  // A changed launch configuration retires the pooled child; the next turn starts a fresh one.
+  if (previous && previous.fingerprint !== fingerprint) await pool.stop(def.id);
   let timer: ReturnType<typeof setTimeout> | undefined;
   let onAbort: (() => void) | undefined;
   const stopped = new Promise<never>((_, reject) => {
@@ -721,6 +772,9 @@ async function runPersistentTurn(
   try {
     await Promise.race([
       pool.run(def.id, input, (event) => {
+        // An explicit provider error event rejects the turn; the consumer's throw fails it.
+        if (event?.type === 'error')
+          throw new PublicError(String(event.message || 'Provider reported an error'));
         const parsed = eventSchema.safeParse(event);
         if (parsed.success) onEvent(parsed.data);
       }),
@@ -1117,6 +1171,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       throw new PublicError('Administrator role required');
     core.require<Definition>('runners', id);
     await stopPersistentProvider(id);
+    await stopOneShotTurns(id);
     const installed = core.store.get<any>('managedRuntimes', id);
     if (installed?.root) {
       const runtimes = resolve(core.store.dir, 'runtimes');
