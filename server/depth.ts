@@ -10,6 +10,7 @@ import type { Runtime } from './runtime';
 import { demoStream } from './runtime';
 import type { Agent, Delivery, Thread, Channel } from '../shared/types';
 import { PublicError, ToollessUnsupportedError } from './public-error';
+import { providerHealth } from './runner';
 import { depthSchemas } from '../shared/depth-contracts';
 import { commandSchemas } from '../shared/contracts';
 export class Depth {
@@ -63,6 +64,7 @@ export class Depth {
     };
     core.handlers.set('runner.status', () => ({
       runnerStatus: s.all('runnerStatus'),
+      processHealth: providerHealth(),
       capabilities: {
         pinnedRunners: Object.keys(
           JSON.parse(

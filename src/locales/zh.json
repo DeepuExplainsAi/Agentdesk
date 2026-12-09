@@ -2352,5 +2352,10 @@
   "r17SendSessionEnded": "此发送属于已结束的会话，因此未保存在此浏览器中。",
   "r19LeaseHeld": "无法确认某个回合的进程已停止，因此该提供方将保留给下一个回合。",
   "r19ReleaseLease": "释放保留",
-  "r19ReleaseLeaseConfirm": "现在释放被保留的提供方？仍在运行的进程可能继续运行。此次释放将以您的名义记录。"
+  "r19ReleaseLeaseConfirm": "现在释放被保留的提供方？仍在运行的进程可能继续运行。此次释放将以您的名义记录。",
+  "r19Persistent": "多个回合共用一个进程",
+  "r19ProcessReady": "进程运行中",
+  "r19ProcessRestarting": "进程已停止；退避后重启，剩余",
+  "r19ProcessFailed": "进程多次失败；在应用重启前不会再次启动",
+  "r19ProcessIdle": "没有运行中的进程；下一回合时启动"
 }

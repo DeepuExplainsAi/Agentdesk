@@ -2352,5 +2352,10 @@
   "r17SendSessionEnded": "Cet envoi appartenait à une session terminée, il n'a donc pas été conservé dans ce navigateur.",
   "r19LeaseHeld": "L'arrêt du processus d'un tour n'a pas pu être vérifié ; ce fournisseur reste réservé au tour suivant.",
   "r19ReleaseLease": "Libérer la réservation",
-  "r19ReleaseLeaseConfirm": "Libérer maintenant le fournisseur réservé ? Un processus encore actif peut continuer de tourner. La libération est enregistrée à votre nom."
+  "r19ReleaseLeaseConfirm": "Libérer maintenant le fournisseur réservé ? Un processus encore actif peut continuer de tourner. La libération est enregistrée à votre nom.",
+  "r19Persistent": "Garder un seul processus pour plusieurs tours",
+  "r19ProcessReady": "Processus en cours",
+  "r19ProcessRestarting": "Processus arrêté ; redémarrage après une attente dans",
+  "r19ProcessFailed": "Processus en échec répété ; pas de redémarrage avant le redémarrage de l'app",
+  "r19ProcessIdle": "Aucun processus ; il démarre avec le prochain tour"
 }

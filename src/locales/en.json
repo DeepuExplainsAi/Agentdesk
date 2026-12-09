@@ -2352,5 +2352,10 @@
   "r17SendSessionEnded": "This send belonged to a session that has ended, so it was not kept in this browser.",
   "r19LeaseHeld": "A turn's process could not be proven stopped, so this provider is held for the next turn.",
   "r19ReleaseLease": "Release held lease",
-  "r19ReleaseLeaseConfirm": "Release the held provider now? Any process that is still running may keep running. The release is recorded with your name."
+  "r19ReleaseLeaseConfirm": "Release the held provider now? Any process that is still running may keep running. The release is recorded with your name.",
+  "r19Persistent": "Keep one process for many turns",
+  "r19ProcessReady": "Process running",
+  "r19ProcessRestarting": "Process stopped; restarting after a backoff in",
+  "r19ProcessFailed": "Process failed repeatedly; it will not restart until the app restarts",
+  "r19ProcessIdle": "No process running; it starts with the next turn"
 }

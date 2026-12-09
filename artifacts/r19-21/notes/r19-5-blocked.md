@@ -15,4 +15,5 @@ Not built here:
 - Signed release feed: a person runs
     AGENTDESK_RELEASE_PRIVATE_KEY_FILE=<release key outside the repo> npx tsx scripts/release-feed.mts <artifact> <version> <platform> <https-url>
   The key file is never in the repository.
-- The desktop app does not yet pass a real count of waiting questions. Until it does, launch() refuses every time, and the error text is shown.
+- Re-checked at 2d656d4: release-assets.githubusercontent.com still returns 000 from this sandbox, so the Electron binary is not in node_modules and the AppImage cannot be built here.
+- The desktop app now passes the real count of waiting questions (659456e; tests/desktop-question-count.test.ts 3/3). Live Electron run not done here: the binary is not downloadable.

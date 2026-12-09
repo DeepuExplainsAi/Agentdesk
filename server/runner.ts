@@ -1,3 +1,4 @@
+import { ProviderPool, type PoolHealth } from './provider-pool';
 import { ProviderQueue } from './provider-queue';
 import { contextPolicy } from './provider-preferences';
 import { beginWorkStep } from './work-steps';
@@ -45,6 +46,8 @@ export type Definition = {
   adapterId?: string;
   modelArgs?: string[];
   liveSteer?: boolean;
+  /** One long-lived process serves many turns (server/provider-pool.ts). */
+  persistent?: boolean;
   id: string;
   name: string;
   command: string;
@@ -271,6 +274,7 @@ export async function runJsonLines(
   if (signal.aborted) throw new PublicError('Runner stopped');
   if (!isAbsolute(def.command) || def.command.includes('\0'))
     throw new PublicError('Runner executable must be an absolute path');
+  if (def.persistent) return runPersistentTurn(def, input, onEvent, signal, timeout);
   await new Promise<void>((resolve, reject) => {
     const adapter = adapters.find((a) => a.id === def.adapterId);
     if (def.adapterId && !adapter) throw new PublicError('Unknown adapter');
@@ -627,6 +631,74 @@ export async function runJsonLines(
     else child.stdin.end(adapter ? '' : JSON.stringify(input) + '\n');
   });
 }
+// Persistent providers: one child per definition serves many turns. A stopped or timed-out turn
+// stops the child (an operator stop is not a crash and does not back off).
+const persistentDefs = new Map<string, Definition>();
+let persistentPool: ProviderPool | undefined;
+let healthSink: ((health: PoolHealth) => void) | undefined;
+/** Every health change is written to the runner's status row (the store), not only kept in memory. */
+export function setProcessHealthSink(sink?: (health: PoolHealth) => void) {
+  healthSink = sink;
+}
+function providerPool(): ProviderPool {
+  if (!persistentPool)
+    persistentPool = new ProviderPool({
+      onHealth: (health) => healthSink?.(health),
+      spawn: (key) => {
+        const def = persistentDefs.get(key);
+        if (!def) throw new PublicError('Unknown provider');
+        return spawn(def.command, def.args, {
+          shell: false,
+          env: { ...childEnvironment(), AGENTDESK_PERSISTENT: '1' },
+          stdio: ['pipe', 'pipe', 'pipe'],
+        });
+      },
+    });
+  return persistentPool;
+}
+/** Health of every persistent provider process, for the provider manager. */
+export function providerHealth(): PoolHealth[] {
+  return persistentPool?.health() ?? [];
+}
+export function stopPersistentProviders() {
+  persistentPool?.close();
+  persistentPool = undefined;
+}
+async function runPersistentTurn(
+  def: Definition,
+  input: unknown,
+  onEvent: (e: any) => void,
+  signal: AbortSignal,
+  timeout: number,
+) {
+  persistentDefs.set(def.id, def);
+  const pool = providerPool();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let onAbort: (() => void) | undefined;
+  const stopped = new Promise<never>((_, reject) => {
+    const halt = (error: PublicError) => {
+      pool.stop(def.id);
+      reject(error);
+    };
+    timer = setTimeout(() => halt(new PublicError('Runner timed out')), timeout);
+    onAbort = () => halt(new PublicError('Runner stopped'));
+    if (signal.aborted) onAbort();
+    else signal.addEventListener('abort', onAbort, { once: true });
+  });
+  stopped.catch(() => {});
+  try {
+    await Promise.race([
+      pool.run(def.id, input, (event) => {
+        const parsed = eventSchema.safeParse(event);
+        if (parsed.success) onEvent(parsed.data);
+      }),
+      stopped,
+    ]);
+  } finally {
+    clearTimeout(timer);
+    if (onAbort) signal.removeEventListener('abort', onAbort);
+  }
+}
 /** Bounded inspection also supports conventional plain-text --version/model commands. */
 export async function inspectCommand(def: Definition, args: string[], env: NodeJS.ProcessEnv = {}) {
   assertSpawnAllowed();
@@ -895,6 +967,13 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       return { held: true };
     });
   }
+  setProcessHealthSink((health) =>
+    core.store.put('runnerStatus', {
+      ...core.store.get<any>('runnerStatus', health.key),
+      id: health.key,
+      processHealth: health,
+    }),
+  );
   core.handlers.set('runner.save', (input) => {
     if (!isAbsolute(input.command) || input.command.includes('\0'))
       throw new PublicError('Use an absolute executable path');
@@ -946,6 +1025,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       enabled: input.enabled,
       hasKey: false,
       hasSignIn: !!input.signInArgs,
+      persistent: !!input.persistent,
     });
   });
   const inspect = async (id: string, args: string[]) => {

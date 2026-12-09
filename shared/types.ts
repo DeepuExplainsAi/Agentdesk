@@ -191,6 +191,8 @@ export type Provider = {
   enabled: boolean;
   hasKey: boolean;
   hasSignIn?: boolean;
+  /** One long-lived process serves many turns. */
+  persistent?: boolean;
 };
 export type WorkflowNode = {
   /** Host-generated origin shared by expanded loop passes, never accepted from graph input. */

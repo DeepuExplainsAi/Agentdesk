@@ -2352,5 +2352,10 @@
   "r17SendSessionEnded": "Este envío pertenecía a una sesión que ya terminó, por lo que no se guardó en este navegador.",
   "r19LeaseHeld": "No se pudo comprobar que el proceso de un turno se detuvo, así que este proveedor queda retenido para el siguiente turno.",
   "r19ReleaseLease": "Liberar la reserva",
-  "r19ReleaseLeaseConfirm": "¿Liberar ahora el proveedor retenido? Cualquier proceso que siga en marcha podría seguir ejecutándose. La liberación queda registrada con tu nombre."
+  "r19ReleaseLeaseConfirm": "¿Liberar ahora el proveedor retenido? Cualquier proceso que siga en marcha podría seguir ejecutándose. La liberación queda registrada con tu nombre.",
+  "r19Persistent": "Mantener un proceso para muchos turnos",
+  "r19ProcessReady": "Proceso en ejecución",
+  "r19ProcessRestarting": "Proceso detenido; se reinicia tras una espera en",
+  "r19ProcessFailed": "El proceso falló repetidamente; no se reiniciará hasta reiniciar la app",
+  "r19ProcessIdle": "Ningún proceso en ejecución; inicia con el siguiente turno"
 }

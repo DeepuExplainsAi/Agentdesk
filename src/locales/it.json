@@ -2352,5 +2352,10 @@
   "r17SendSessionEnded": "Questo invio apparteneva a una sessione terminata, quindi non è stato salvato in questo browser.",
   "r19LeaseHeld": "Non è stato possibile verificare che il processo di un turno sia stato arrestato; questo provider resta trattenuto per il turno successivo.",
   "r19ReleaseLease": "Rilascia la prenotazione",
-  "r19ReleaseLeaseConfirm": "Rilasciare ora il provider trattenuto? Un processo ancora in esecuzione potrebbe continuare. Il rilascio viene registrato con il tuo nome."
+  "r19ReleaseLeaseConfirm": "Rilasciare ora il provider trattenuto? Un processo ancora in esecuzione potrebbe continuare. Il rilascio viene registrato con il tuo nome.",
+  "r19Persistent": "Mantieni un processo per più turni",
+  "r19ProcessReady": "Processo in esecuzione",
+  "r19ProcessRestarting": "Processo fermato; riavvio dopo un'attesa tra",
+  "r19ProcessFailed": "Processo fallito più volte; non riparte finché l'app non si riavvia",
+  "r19ProcessIdle": "Nessun processo attivo; parte con il turno successivo"
 }
