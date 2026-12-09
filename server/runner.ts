@@ -41,7 +41,7 @@ import type { Agent, Delivery, Provider } from '../shared/types';
 import type { Secrets } from './secrets';
 import { childEnvironment } from './child-environment';
 import { assertSpawnAllowed, trackProcess } from './safe-mode';
-import { PublicError, ToollessUnsupportedError } from './public-error';
+import { PublicError, SessionUnavailableError, ToollessUnsupportedError } from './public-error';
 export type Definition = {
   adapterId?: string;
   modelArgs?: string[];
@@ -563,7 +563,7 @@ export async function runJsonLines(
               continue;
             }
             if (rpc.error && rpc.id === 4)
-              throw new PublicError(
+              throw new SessionUnavailableError(
                 'The saved session could not be reopened. Start a new conversation or try again.',
               );
             if (rpc.error) throw new PublicError('ACP request refused');
@@ -631,7 +631,11 @@ export async function runJsonLines(
           }
         } catch (error) {
           // Server-authored messages stay visible; anything else is a malformed line.
-          done(error instanceof PublicError ? error : new PublicError('Invalid runner event'));
+          done(
+            error instanceof SessionUnavailableError
+              ? error
+              : new PublicError('Invalid runner event'),
+          );
         }
       }
     });
