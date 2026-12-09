@@ -75,3 +75,23 @@ Appended once per session and per item. Newest block last.
 - R19-3: blocked by a person (real provider account). Exact step in its evidence.
 - Not started: R19-1, R19-2, R19-4, R19-6, R20-7, R20-8a–h, R20-9, R21-11, R21-12, R21-13.
 - Coming-soon one-line reasons: not yet done across the app; the provider rows already show theirs.
+
+## Session 4 (branch arena/bd385eda-agentdesk, head 89a33c7)
+
+Fixes and closures (each red first, then green):
+- Finding 1, init script: own free port and own child's ready line (5ea82d8, 36a452a).
+- Finding 2, operator release cancels the recovery timer: zero process-table reads after release (557c747, deec23f, ba2b3f5).
+- Fix 1, update question count: real waiting count passed from the attached server; zero allows, one blocks (8e5a9f2, 659456e). Updater fixture now passes an explicit zero-question reader (005d992, 046001c).
+- Fix 2, audit store: every open store gets outbound records; a second Core does not replace the first (d295ef1, cc726b8).
+- Fix 3, c2-check: disposable ports, own ready lines, cleanup scope, release-row assertion before PASS (c0064fe, 8c05072, 2d656d4). C2 re-run on screen: PASS.
+
+Items:
+- R19-1 passes: persistent provider pool, same pid for two turns, crash restart after backoff, health written to runnerStatus and shown (5a55439).
+- R19-2 open: remove (runner.uninstall) built and tested (f1e22e4); in-app install needs a verified installer pinned in config/provider-lock.json (none pinned).
+- R19-4 open: per-agent partition test passes; clean-profile replay not built.
+- R19-6 open: server contract passes (6899510); no visible opt-in control in Settings.
+- R20-8f passes: failed download names reason and next step (89a33c7).
+- Not started: R20-7, R20-8a/b/c/d/e/g/h, R20-9, R21-11, R21-12, R21-13.
+- Blocked by a person: R19-3 (device-code sign-in with a real provider account); R19-5 AppImage (electron binary host unreachable here) and Windows/macOS installers (need those hosts); commands in artifacts/r19-21/notes/r19-5-blocked.md.
+
+Gates at head 89a33c7: full `npx vitest run` 108 files, 453 passed, 2 skipped (run at 6899510; no test-affecting change after except the attachment message, covered by the 4 targeted files); `tsc --noEmit` clean; `verify-runner-containment` exit 0 (artifacts/r19-21/logs/containment-89a33c7.log).

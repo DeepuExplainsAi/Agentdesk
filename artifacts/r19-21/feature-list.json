@@ -29,7 +29,7 @@
         "The audit log records actor, target, decision and time"
       ],
       "passes": true,
-      "evidence": "Dev-only hook dev.forceLeaseHold (AGENTDESK_DEV_TEST_HOOKS=1, refused in --production; tests/runner-dev-hook.test.ts 3/3). On-screen check scripts/r19-21/c2-check.mts run on a dev build with a fresh data dir and fresh browser profile: owner created, held line and Release held lease shown (c2-1-held.png), release clears it and writes runner.lease.released with actor (c2-2-released.png), held again then API restarted mid-hold: row reads Not checked, no held line (c2-4-after-restart.png). Text evidence: artifacts/r19-21/notes/c2-onscreen.md. Gate: tsc 0; 16 files / 49 tests passed, 2 skipped (C1 darwin, win32). verify-runner-containment exit 0: 'PASS: detached grandchild is gone after handoff'. Screenshots in artifacts/r19-21/screens/ (git-ignored)."
+      "evidence": "PASS on 2d656d4 and again on the final code: scripts/r19-21/c2-check.mts on a fresh profile with disposable API and web ports (each from its own child's ready line), cleanup scope stops every child (0 leftover). Held line and Release held lease on screen (artifacts/r19-21/screens/c2-1-held.png); release audit row checked by releaseRowProblems (owner actor, provider target, decision allowed, inside this run) before PASS; after API restart mid-hold the button count is 0. Note: artifacts/r19-21/notes/c2-onscreen.md. Earlier tests: runner-dev-hook 3/3, runner-release-button 3/3, release-audit 2/2."
     },
     {
       "id": "C3",
@@ -49,8 +49,8 @@
         "Two turns reuse the same provider process (pid unchanged)",
         "A crash restarts it after backoff; a health state is written and shown"
       ],
-      "passes": false,
-      "evidence": "Not started. GAPS.md says long-lived multiplexed provider process reuse is not built; each turn starts a child. Needs a persistent-process design. Next: red test with a fixture provider that reports its pid across two turns."
+      "passes": true,
+      "evidence": "Two turns through message.send use the same provider process (pid 42088 both times): scripts/r19-21/r19-1-check.mts on a fresh profile, screenshot artifacts/r19-21/screens/r19-1-process-running.png shows 'Process running' on the provider row (fresh profile; note artifacts/r19-21/notes/r19-1-onscreen.md). Crash then backoff restart: tests/provider-pool.test.ts 3/3 (backoff 20,40,80ms; restarted pid differs) and tests/runner-persistent.test.ts 2/2 (crash turn fails, next turn answers from a new process). Health is written to the runnerStatus row (setProcessHealthSink) and shown. Not seen on screen: the restarting countdown line; the stop path has no test yet."
     },
     {
       "id": "R19-2",
@@ -61,7 +61,7 @@
         "Remove kills the process group and keeps provider accounts"
       ],
       "passes": false,
-      "evidence": "Not started. Install/update/remove needs a verified artefact source. Only github, npm and pypi hosts are reachable here, and Windows/macOS installs cannot be exercised on this host. Next: fixture artefacts with checksums in a temp dir, red test first."
+      "evidence": "Remove: runner.uninstall (server/runner.ts) stops the persistent process group, deletes only the runtime directory under runtimes/ and its managedRuntimes record; provider row, providerAccounts and account secret are kept. tests/runner-uninstall.test.ts 1/1 (red first, 'Unknown command'). Install: installPinned checksum/temp/placement tested in tests/round6-depth.test.ts, but config/provider-lock.json has no pinned entry, so the in-app Install shows 'No verified installer' for every provider. Not done: a pinned, verified installer for at least one real provider and an on-screen install and remove on a fresh profile. Blocker needing a person: the owner pins a real provider binary URL and sha256 in the lock."
     },
     {
       "id": "R19-3",
@@ -83,7 +83,7 @@
         "A teach recording replays from a clean profile"
       ],
       "passes": false,
-      "evidence": "Not started. Separate per-tab cookie partitions and take-over input routing are not built; browser tabs are one Chromium context. Next: red test for two tabs keeping separate cookies."
+      "evidence": "Partly. tests/browser-partition.test.ts 1/1 (passes on existing code): two agents' tabs have separate Chromium contexts; a cookie set in one is absent in the other. Take-over blocking is already in tests/browser.test.ts. Not done: teach replay from a clean profile (replayProcedure runs in the tab's agent context, which may hold saved state), and take-over routing of real owner input is not shown on screen."
     },
     {
       "id": "R19-5",
@@ -105,7 +105,7 @@
         "The product number counts accounts with at least one successful turn"
       ],
       "passes": false,
-      "evidence": "Not started. Analytics flag defaults to false and nothing reads it. Needs sender attribution on deliveries, a turn.complete record, and a gated sender. Next: red test that nothing is sent before opt-in."
+      "evidence": "Server contract passes: tests/analytics.test.ts 5/5 (red first, 'Cannot find module'): nothing stored or sent before opt-in; install id random and kept; payload is only {installId, event, day}; product number counts each account once; opt-out stops records. Core.message counts a completed assistant reply after opt-in (core wiring). Not done: no visible opt-in control in Settings (only the analytics.optIn command), so an owner cannot opt in from the app yet; no send transport configured, so nothing leaves the machine; background replies count as 'local'. Open: Settings control and on-screen check."
     },
     {
       "id": "R20-7",
@@ -174,8 +174,8 @@
       "steps": [
         "Failed download shows reason and next step (behaviour test)"
       ],
-      "passes": false,
-      "evidence": "Not started. Behaviour test for a failed download naming reason and next step is not written."
+      "passes": true,
+      "evidence": "Behaviour test tests/download-failure.test.ts 2/2 (red first, 'expected message to match no longer available'): a missing or deleted attachment names the reason and 'Ask the sender to attach it again'. Route /api/files now returns that public message (server/index.ts). Existing audit-file 2/2 and round9-permissions 5/5 unchanged. Full suite at 6899510: 108 files, 453 passed, 2 skipped."
     },
     {
       "id": "R20-8g",
