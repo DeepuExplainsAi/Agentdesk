@@ -53,7 +53,7 @@ Gap closed: messages, drafts and long chats lose state or land in the wrong plac
 - R20-8h: an unchanged backup model survives delisting.
   - Tests: backup-model test.
   - Gate: vitest, tsc, containment, init.
-- R20-9: click-through on a fresh profile; every visible control pressed and recorded. Status: run, not passing (161 no-op controls to classify).
+- R20-9: click-through on a fresh profile; every visible control pressed and recorded. Status: done (batch 23 A1, 8e92bf9). Real no-ops 0; 69 controls were already selected before the press (classified), and the 92 select rows were never changed by the old press; the click-through now picks another option for a select.
   - Tests: click-audit run with counts.
   - Gate: vitest, tsc, containment, init, click-audit record.
 
