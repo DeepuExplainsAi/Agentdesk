@@ -1,8 +1,8 @@
 # Memory: current state
 
-Last updated: 2026-12-09 13:55 UTC
+Last updated: 2026-12-09 13:58 UTC
 Branch: arena/bd385eda-agentdesk (PR #4, pr_open)
-Head commit: 5028369 (code unchanged by the commit that adds this file)
+Head commit: 927d1c6 (adds the three root files; no code change since 5028369)
 
 ## Current batch: "Next batch" (25 items)
 
@@ -31,6 +31,7 @@ Run on head c4b78ed, with the notes file regenerated and committed as 5028369 (n
 - bash scripts/r19-21/init.sh: exit 0. PASS basic-check; status=200.
 - Settings sweep (settings-sweep.mts) run before the notification checkbox fix: 208 controls, 0 failures at 100% and 125%.
 - Leftover processes after the gates: 0.
+- scripts/r19-21/keep-one-check.mts on 927d1c6: PASS keep-one checkbox layout (125% screenshot r20-7-keep-one-125.png seen by eye: checkbox on its label line).
 
 ## Next three steps, in order
 

@@ -8,7 +8,7 @@ Done needs a passing test and a commit. UI items also need a screenshot seen by 
 | C1 | Leftover scan on macOS and Windows | 4 | open | ef13f87 | tests/runner-leftover-scan.test.ts (Linux 2 passed, 2 skipped) | artifacts/r19-21/notes/c1-platform-runs.md | macOS and Windows runs have not been executed on this host |
 | C2 | Release a held provider lease with one button | 1 | done | 2d656d4 | scripts/r19-21/c2-check.mts PASS | artifacts/r19-21/screens/c2-1-held.png seen by eye | — |
 | C3 | A save merges into the stored map | 1 | done | 0249d35 | tests/browser-failed-messages.test.ts | — | — |
-| R19-1 | One provider process serves many turns | 1 | done | 5e59eab | scripts/r19-21/r19-1-check.mts PASS | artifacts/r19-21/screens/r19-1-process-running.png seen by eye | — |
+| R19-1 | One provider process serves many turns | 1 | done | 5e59eab | scripts/r19-21/r19-1-check.mts PASS | artifacts/r19-21/screens/r19-1-process-running.png seen by eye (its keep-one checkbox predates the layout fix; the keep-one check passes at 125%) | — |
 | R19-2 | Provider install, update and remove in the app | 1 | in progress | 1aaa985 | tests/runner-uninstall.test.ts 1/1 | — | Install and remove are built and tested; the full on-screen step is not done |
 | R19-3 | Sign-in by device code | 4 | blocked | 70ded9c | none yet | — | A person must sign in once with a real provider account |
 | R19-4 | Browser tabs as separate views with their own profile | 4 | in progress | 5e59eab | tests/browser-partition.test.ts 1/1 | — | Separate profiles pass; teaching a replay from a clean profile is not done |
