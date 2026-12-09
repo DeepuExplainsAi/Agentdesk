@@ -352,16 +352,31 @@ export async function runJsonLines(
       }
     };
     // Resolves once the group and every turn-marked process are gone. Retries the stop meanwhile.
-    const recoverUntilStopped = () =>
-      new Promise<void>((resolve) => {
+    // Recovery retries every 250 ms until the group is empty. stop() cancels the pending retry, so an
+    // operator release leaves no timer running and no further process-table reads.
+    const recoverUntilStopped = () => {
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      let finish: () => void = () => {};
+      const promise = new Promise<void>((resolve) => {
+        finish = resolve;
         const check = () => {
+          timer = undefined;
           signalGroup();
           const remaining = members();
           if (remaining?.length === 0) resolve();
-          else setTimeout(check, 250);
+          else timer = setTimeout(check, 250);
         };
         check();
       });
+      return {
+        promise,
+        stop: () => {
+          if (timer) clearTimeout(timer);
+          timer = undefined;
+          finish();
+        },
+      };
+    };
     const members = () => {
       const group = groupMembers(processTable(), pgid);
       const marked = turnMarkedProcesses(turnMark);
@@ -402,10 +417,12 @@ export async function runJsonLines(
       if (leftover) {
         let forceRecovery: () => void = () => {};
         const forced = new Promise<void>((resolve) => (forceRecovery = resolve));
+        const recovery = recoverUntilStopped();
         controls?.holdLease?.({
-          until: Promise.race([recoverUntilStopped(), forced]),
+          until: Promise.race([recovery.promise, forced]),
           release: () => {
             // One more stop attempt, then the hold ends. Returns how many processes are still listed.
+            recovery.stop();
             signalGroup();
             const remaining = members()?.length;
             forceRecovery();
