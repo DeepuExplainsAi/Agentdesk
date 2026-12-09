@@ -32,6 +32,19 @@ export class Store {
       CREATE INDEX audit_log_time ON audit_log(created_at);
     `,
       );
+      this.migrate(
+        3,
+        `
+      ALTER TABLE audit_log ADD COLUMN surface TEXT NOT NULL DEFAULT '';
+      ALTER TABLE audit_log ADD COLUMN agent TEXT NOT NULL DEFAULT '';
+      ALTER TABLE audit_log ADD COLUMN decision TEXT NOT NULL DEFAULT '';
+      ALTER TABLE audit_log ADD COLUMN args TEXT NOT NULL DEFAULT '{}';
+      CREATE TRIGGER audit_log_no_update BEFORE UPDATE ON audit_log
+        BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
+      CREATE TRIGGER audit_log_no_delete BEFORE DELETE ON audit_log
+        BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
+    `,
+      );
     } catch (error) {
       try {
         this.db.close();

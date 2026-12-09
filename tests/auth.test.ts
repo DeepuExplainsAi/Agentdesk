@@ -240,15 +240,20 @@ it('upgrades a previous version-one database transactionally and idempotently', 
       .prepare('SELECT version FROM migrations ORDER BY version')
       .all()
       .map((v) => v.version),
-  ).toEqual([1, 2]);
+  ).toEqual([1, 2, 3]);
   core.store.db.exec(
-    'DROP TABLE auth_users; DROP TABLE auth_sessions; DROP TABLE audit_log; DELETE FROM migrations WHERE version=2;',
+    'DROP TABLE auth_users; DROP TABLE auth_sessions; DROP TABLE audit_log; DELETE FROM migrations WHERE version IN (2,3);',
   );
   core.store.put('agents', { id: 'preserved', name: 'Before migration' });
   core.store.close();
   const upgraded = new Store(dir);
   expect(upgraded.get<any>('agents', 'preserved').name).toBe('Before migration');
   expect(upgraded.db.prepare('SELECT COUNT(*) as n FROM auth_users').get()!.n).toBe(0);
+  const columns = upgraded.db
+    .prepare('PRAGMA table_info(audit_log)')
+    .all()
+    .map((c) => c.name);
+  expect(columns).toEqual(expect.arrayContaining(['surface', 'agent', 'decision', 'args']));
   upgraded.close();
   core = new Core(new Store(dir));
 });

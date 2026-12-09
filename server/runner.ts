@@ -20,6 +20,7 @@ import { memoryContext, modelContent } from './model-context';
 import { StringDecoder } from 'node:string_decoder';
 import { execFileSync, spawn } from 'node:child_process';
 import { currentActor } from './request-context';
+import { recordAudit } from './audit';
 import { isAbsolute, join } from 'node:path';
 import {
   existsSync,
@@ -723,16 +724,14 @@ function auditLeftover(core: Core, deliveryId: string, record: LeftoverRecord) {
     record.processes
       .map((p) => `pid ${p.pid} pgid ${p.pgid} state ${p.state}${p.name ? ` name ${p.name}` : ''}`)
       .join('; ') || 'no group member listed; see reason';
-  core.store.db
-    .prepare('INSERT INTO audit_log VALUES(?,?,?,?,?,?)')
-    .run(
-      uid('audit'),
-      Date.now(),
-      'runner',
-      'runner.leftover',
-      deliveryId,
-      `${record.reason}: ${detail}`.slice(0, 2000),
-    );
+  recordAudit(core.store.db, {
+    actor: 'runner',
+    surface: 'runner',
+    action: 'runner.leftover',
+    target: deliveryId,
+    decision: 'none',
+    outcome: `${record.reason}: ${detail}`,
+  });
 }
 /** A lease kept by an unproven stop. `release` ends the hold for an operator. */
 export type LeaseHold = { until: Promise<void>; release: () => number | undefined };
@@ -847,16 +846,15 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
     const hold = leaseHolds.get(input.id);
     if (!hold) throw new PublicError('No held lease for this provider');
     const processesStillListed = hold.release();
-    core.store.db
-      .prepare('INSERT INTO audit_log VALUES(?,?,?,?,?,?)')
-      .run(
-        uid('audit'),
-        Date.now(),
-        actor?.id || 'local',
-        'runner.lease.released',
-        input.id,
-        `released by operator; processes still listed: ${processesStillListed ?? 'unknown'}`,
-      );
+    recordAudit(core.store.db, {
+      actor: actor?.id || 'local',
+      surface: 'runner',
+      action: 'runner.lease.released',
+      target: input.id,
+      decision: 'allowed',
+      outcome: 'released by operator',
+      args: { processesStillListed: processesStillListed ?? null },
+    });
     return { released: true, processesStillListed: processesStillListed ?? null };
   });
   core.handlers.set('runner.save', (input) => {

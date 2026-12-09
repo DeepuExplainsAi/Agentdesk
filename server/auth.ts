@@ -1,4 +1,5 @@
 import { agentAccessLevel } from './request-context';
+import { recordAudit } from './audit';
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { z } from 'zod';
@@ -123,9 +124,14 @@ export class Auth {
       .run(user.id, user.email, JSON.stringify(user));
   }
   audit(actor: Identity | undefined, action: string, target = '', outcome = 'ok') {
-    this.store.db
-      .prepare('INSERT INTO audit_log VALUES(?,?,?,?,?,?)')
-      .run(uid('audit'), Date.now(), actor?.id || 'anonymous', action, target, outcome);
+    recordAudit(this.store.db, {
+      actor: actor?.id || 'anonymous',
+      surface: 'account',
+      action,
+      target,
+      decision: 'none',
+      outcome,
+    });
   }
   resolve(req: Request): Identity | undefined {
     const bearer = req.get('authorization')?.replace(/^Bearer /, '');
