@@ -58,9 +58,21 @@ async function measureMain(page: Page, section: string, scale: number): Promise<
       return controls.map((el) => {
         const cs = getComputedStyle(el);
         const disabled = (el as HTMLButtonElement).disabled === true;
-        const edge =
+        // No named inner helper: the transpiler's __name wrapper does not exist inside the page.
+        // A native checkbox draws its own box, so its box size is its edge. A text input's field is
+        // often drawn by its wrapper, so the wrapper counts.
+        const box = el.getBoundingClientRect();
+        const wrapEl = el.parentElement;
+        const isNativeBox = el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'checkbox';
+        const wc = wrapEl ? getComputedStyle(wrapEl) : cs;
+        const ownEdge =
           (cs.borderTopStyle !== 'none' && parseFloat(cs.borderTopWidth) > 0) ||
           (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent');
+        const wrapEdge =
+          el.tagName === 'INPUT' &&
+          ((wc.borderTopStyle !== 'none' && parseFloat(wc.borderTopWidth) > 0) ||
+            (wc.backgroundColor !== 'rgba(0, 0, 0, 0)' && wc.backgroundColor !== 'transparent'));
+        const edge = isNativeBox ? box.width >= 12 && box.height >= 12 : ownEdge || wrapEdge;
         const scope =
           el.closest('.setting-row, .setting-group, section, li, fieldset') ?? el.parentElement;
         const reasonEl = scope?.querySelector('.soon-reason');
