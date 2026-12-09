@@ -94,6 +94,9 @@ export function StorageManager() {
       <button disabled={!data()?.candidates.length} onClick={() => setConfirm(true)}>
         {tr('m76d18127c343')}
       </button>
+      <Show when={!data()?.candidates.length}>
+        <p class="soon-reason">{tr('soonNoCandidates')}</p>
+      </Show>
       <Show when={confirm()}>
         <Modal title={tr('m94e13c62f2ca')} onClose={() => setConfirm(false)}>
           <p>
@@ -313,6 +316,9 @@ export function Sites() {
           {tr('mc85e4f48082d')}
         </p>
         <button disabled={!files().length}>{tr('m5e2edc8c9314')}</button>
+        <Show when={!files().length}>
+          <p class="soon-reason">{tr('soonChooseFiles')}</p>
+        </Show>
       </form>
       <For each={data()?.sites}>
         {(site) => (
@@ -763,6 +769,9 @@ export function BrowserProfiles(props: { agentId?: string }) {
       >
         {tr('m347ba385f868')}
       </button>
+      <Show when={!agent() || (mode() === 'named' && !profileName())}>
+        <p class="soon-reason">{tr('soonProfileNeeds')}</p>
+      </Show>
       <p>{saved() ? tr('m72a7cc8a11a3') : tr('m1f64c1e0d671')}</p>
       <For each={['status', 'save', 'restore', 'delete']}>
         {(action) => (
@@ -772,6 +781,9 @@ export function BrowserProfiles(props: { agentId?: string }) {
           </button>
         )}
       </For>
+      <Show when={!agent()}>
+        <p class="soon-reason">{tr('soonProfileNeeds')}</p>
+      </Show>
     </section>
   );
 }

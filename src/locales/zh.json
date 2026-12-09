@@ -2385,5 +2385,10 @@
   "navHere": "您已在此页面",
   "rateLimitBubble": "已达到速率限制 · 等待一分钟后重试",
   "rateLimitNotice": "服务商正在限制请求。请等待一分钟后重试。",
-  "diagNoSteps": "此轮未进行工具调用。"
+  "diagNoSteps": "此轮未进行工具调用。",
+  "soonProfileNeeds": "Choose an agent first. A named profile also needs a name.",
+  "soonChooseFiles": "Choose at least one file first. Nothing is published until you do.",
+  "soonNoCandidates": "No cleanup candidates were found, so there is nothing to review.",
+  "soonConverter": "Coming with a validated converter. This build ships none, so import stays off here.",
+  "soonAllShown": "All categories is already showing."
 }

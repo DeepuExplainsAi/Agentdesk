@@ -2385,5 +2385,10 @@
   "navHere": "Sie sind bereits auf dieser Seite",
   "rateLimitBubble": "Rate-Limit erreicht · Eine Minute warten, dann erneut versuchen",
   "rateLimitNotice": "Der Anbieter begrenzt die Anfragen. Warte eine Minute und versuche es dann erneut.",
-  "diagNoSteps": "Dieser Durchlauf hat keine Werkzeugaufrufe gemacht."
+  "diagNoSteps": "Dieser Durchlauf hat keine Werkzeugaufrufe gemacht.",
+  "soonProfileNeeds": "Wählen Sie zuerst einen Agenten. Ein benanntes Profil braucht außerdem einen Namen.",
+  "soonChooseFiles": "Wählen Sie zuerst mindestens eine Datei. Vorher wird nichts veröffentlicht.",
+  "soonNoCandidates": "Es wurden keine Bereinigungskandidaten gefunden, daher gibt es nichts zu prüfen.",
+  "soonConverter": "Kommt mit einem geprüften Konverter. Dieser Build enthält keinen, daher bleibt der Import hier aus.",
+  "soonAllShown": "Alle Kategorien werden bereits angezeigt."
 }

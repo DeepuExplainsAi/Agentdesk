@@ -2385,5 +2385,10 @@
   "navHere": "Вы уже на этой странице",
   "rateLimitBubble": "Достигнут лимит запросов · Подождите минуту и повторите",
   "rateLimitNotice": "Провайдер ограничивает запросы. Подождите минуту и повторите попытку.",
-  "diagNoSteps": "В этом ходе не было вызовов инструментов."
+  "diagNoSteps": "В этом ходе не было вызовов инструментов.",
+  "soonProfileNeeds": "Choose an agent first. A named profile also needs a name.",
+  "soonChooseFiles": "Choose at least one file first. Nothing is published until you do.",
+  "soonNoCandidates": "No cleanup candidates were found, so there is nothing to review.",
+  "soonConverter": "Coming with a validated converter. This build ships none, so import stays off here.",
+  "soonAllShown": "All categories is already showing."
 }

@@ -55,7 +55,7 @@ export default function MemoryPreferences() {
               onInput={(e) => setDepth(e.currentTarget.valueAsNumber)}
             />
           </label>
-          <label>
+          <label class="check-row">
             <input
               type="checkbox"
               checked={enabled()}

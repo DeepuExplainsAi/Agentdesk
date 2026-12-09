@@ -52,6 +52,7 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
             <button disabled title={tr('mef48b872171b')}>
               {tr('m3840c3bd00db')}
             </button>
+            <p class="soon-reason">{tr('mef48b872171b')}</p>
           </Show>
           <Show when={transferStep() === 1}>
             <label>
@@ -100,6 +101,7 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
         <article>
           <h3>{tr('r16ImportCloud')}</h3>
           <button disabled>{tr('r16ImportUnavailable')}</button>
+          <p class="soon-reason">{tr('soonConverter')}</p>
         </article>
         <article>
           <h3>{tr('r16ImportInstallation')}</h3>

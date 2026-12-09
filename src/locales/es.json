@@ -2385,5 +2385,10 @@
   "navHere": "Ya estás en esta página",
   "rateLimitBubble": "Límite de uso alcanzado · Espera un minuto y vuelve a intentarlo",
   "rateLimitNotice": "El proveedor limita las solicitudes. Espera un minuto y vuelve a intentarlo.",
-  "diagNoSteps": "Este turno no hizo llamadas a herramientas."
+  "diagNoSteps": "Este turno no hizo llamadas a herramientas.",
+  "soonProfileNeeds": "Elige primero un agente. Un perfil con nombre también necesita un nombre.",
+  "soonChooseFiles": "Elige primero al menos un archivo. No se publica nada hasta que lo hagas.",
+  "soonNoCandidates": "No se encontraron candidatos de limpieza, así que no hay nada que revisar.",
+  "soonConverter": "Llegará con un convertidor validado. Esta versión no incluye ninguno, así que la importación queda desactivada aquí.",
+  "soonAllShown": "Todas las categorías ya se muestran."
 }

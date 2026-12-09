@@ -171,9 +171,11 @@ export default function LocalPreferences(props: { name: string }) {
                 <button type="button" disabled title={tr('mb05c585e46ca')}>
                   {tr('mfdb298256939')}
                 </button>
+                <p class="soon-reason">{tr('mb05c585e46ca')}</p>
                 <button type="button" disabled title={tr('mb77c4161cb43')}>
                   {tr('md9b53d652a20')}
                 </button>
+                <p class="soon-reason">{tr('mb77c4161cb43')}</p>
                 <p>{tr('m5e0f82ec0146')}</p>
               </>
             }

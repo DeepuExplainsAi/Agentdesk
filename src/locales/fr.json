@@ -2385,5 +2385,10 @@
   "navHere": "Vous êtes déjà sur cette page",
   "rateLimitBubble": "Limite de débit atteinte · Attendez une minute, puis réessayez",
   "rateLimitNotice": "Le fournisseur limite les requêtes. Attendez une minute, puis réessayez.",
-  "diagNoSteps": "Ce tour n'a fait aucun appel d'outil."
+  "diagNoSteps": "Ce tour n'a fait aucun appel d'outil.",
+  "soonProfileNeeds": "Choose an agent first. A named profile also needs a name.",
+  "soonChooseFiles": "Choose at least one file first. Nothing is published until you do.",
+  "soonNoCandidates": "No cleanup candidates were found, so there is nothing to review.",
+  "soonConverter": "Coming with a validated converter. This build ships none, so import stays off here.",
+  "soonAllShown": "All categories is already showing."
 }

@@ -446,7 +446,7 @@ body .workflow-stage .node-port {
   }
 }
 .setting-row > .server-square {
-  flex: var(--audit-17);
+  flex: none;
   width: var(--size-36px);
   height: var(--size-36px);
 }

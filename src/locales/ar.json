@@ -2385,5 +2385,10 @@
   "navHere": "أنت بالفعل في هذه الصفحة",
   "rateLimitBubble": "تم بلوغ حد المعدل · انتظر دقيقة ثم أعد المحاولة",
   "rateLimitNotice": "المزوّد يقيّد الطلبات. انتظر دقيقة ثم أعد المحاولة.",
-  "diagNoSteps": "لم تُنفَّذ أي استدعاءات أدوات في هذه الجولة."
+  "diagNoSteps": "لم تُنفَّذ أي استدعاءات أدوات في هذه الجولة.",
+  "soonProfileNeeds": "Choose an agent first. A named profile also needs a name.",
+  "soonChooseFiles": "Choose at least one file first. Nothing is published until you do.",
+  "soonNoCandidates": "No cleanup candidates were found, so there is nothing to review.",
+  "soonConverter": "Coming with a validated converter. This build ships none, so import stays off here.",
+  "soonAllShown": "All categories is already showing."
 }

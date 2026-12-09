@@ -2385,5 +2385,10 @@
   "navHere": "Você já está nesta página",
   "rateLimitBubble": "Limite de taxa atingido · Aguarde um minuto e tente de novo",
   "rateLimitNotice": "O provedor limitou as solicitações. Aguarde um minuto e tente novamente.",
-  "diagNoSteps": "Este turno não fez chamadas de ferramentas."
+  "diagNoSteps": "Este turno não fez chamadas de ferramentas.",
+  "soonProfileNeeds": "Choose an agent first. A named profile also needs a name.",
+  "soonChooseFiles": "Choose at least one file first. Nothing is published until you do.",
+  "soonNoCandidates": "No cleanup candidates were found, so there is nothing to review.",
+  "soonConverter": "Coming with a validated converter. This build ships none, so import stays off here.",
+  "soonAllShown": "All categories is already showing."
 }

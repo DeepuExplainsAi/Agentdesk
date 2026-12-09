@@ -83,6 +83,7 @@ export default function LocalSettingsPreview(props: { name: string }) {
       <button disabled title={tr('m8e9ca6551434')}>
         {tr('mdd800c48d1dc')}
       </button>
+      <p class="soon-reason">{tr('m8e9ca6551434')}</p>
     </section>
   );
 }
