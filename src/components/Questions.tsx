@@ -36,9 +36,25 @@ export default function Questions(props: { questions: AgentQuestion[]; agentName
     </section>
   );
 }
+// A draft typed into the card is kept per question for this tab, so a reload does not lose it.
+const draftKey = (id: string) => 'agentdesk.questionDraft.' + id;
+function readDraft(id: string) {
+  try {
+    return sessionStorage.getItem(draftKey(id)) ?? '';
+  } catch {
+    return '';
+  }
+}
+function writeDraft(id: string, value: string) {
+  try {
+    if (value) sessionStorage.setItem(draftKey(id), value);
+    else sessionStorage.removeItem(draftKey(id));
+  } catch {}
+}
+
 function QuestionCard(props: { question: AgentQuestion; agentName: string; now: number }) {
   const [option, setOption] = createSignal<number>();
-  const [text, setText] = createSignal('');
+  const [text, setText] = createSignal(readDraft(props.question.id));
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal('');
   const readonly = () => !canAnswerQuestions(props.question.agentId);
@@ -55,6 +71,7 @@ function QuestionCard(props: { question: AgentQuestion; agentName: string; now: 
             ? { option: option() }
             : { text: text() }),
       });
+      writeDraft(props.question.id, '');
       await refresh();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : tr('r16AnswerFailed'));
@@ -119,6 +136,7 @@ function QuestionCard(props: { question: AgentQuestion; agentName: string; now: 
                 value={text()}
                 onInput={(event) => {
                   setText(event.currentTarget.value);
+                  writeDraft(props.question.id, event.currentTarget.value);
                   setOption(undefined);
                 }}
               />

@@ -63,15 +63,7 @@ try {
 
   await prompt.getByText('Allow once', { exact: false }).click();
   await prompt.getByRole('button', { name: 'Done' }).click();
-  await until(
-    () =>
-      page
-        .getByText('Reply to: second question')
-        .count()
-        .then((n) => n > 0),
-    60000,
-    'queued reply',
-  ).catch(() => {});
+  await page.getByText('Reply to: second question').first().waitFor({ timeout: 60000 });
   await page.waitForTimeout(800);
   await page.screenshot({ path: `${shots}/r20-8b-both-replies.png` });
 
