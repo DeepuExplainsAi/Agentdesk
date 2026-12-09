@@ -1,7 +1,7 @@
 # Memory (always loaded) — R19 + R20 + R21 batch
 
 - Goal: the batch in the user's last message; closures C1–C3 first; then R19, R20, R21.
-- Branch: arena/bd385eda-agentdesk (PR #4 draft). Push only to this branch.
+- Branch: the branch named in the session note (PR #4 draft). Push only to that branch.
 - Current item: see artifacts/r19-21/progress.md (last block).
 - Run command: `bash scripts/r19-21/init.sh` (build, start app on fresh data dir, basic check).
 - Feature list: artifacts/r19-21/feature-list.json (passes/evidence only change).

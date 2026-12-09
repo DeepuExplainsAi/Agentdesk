@@ -10,11 +10,11 @@ it('applies migrations only in sequence and rolls back failed migrations without
   try {
     store = new Store(dir);
     store.put('agents', { id: 'saved-agent', name: 'Preserved' });
-    expect(() => store!.migrate(4, 'CREATE TABLE skipped_version(id TEXT)')).toThrow('sequence');
+    expect(() => store!.migrate(5, 'CREATE TABLE skipped_version(id TEXT)')).toThrow('sequence');
     expect(
       store.db.prepare("SELECT name FROM sqlite_master WHERE name='skipped_version'").get(),
     ).toBeUndefined();
-    expect(() => store!.migrate(3, 'CREATE TABLE failed_version(id TEXT); INVALID SQL')).toThrow();
+    expect(() => store!.migrate(4, 'CREATE TABLE failed_version(id TEXT); INVALID SQL')).toThrow();
     expect(
       store.db.prepare("SELECT name FROM sqlite_master WHERE name='failed_version'").get(),
     ).toBeUndefined();
@@ -23,17 +23,17 @@ it('applies migrations only in sequence and rolls back failed migrations without
         .prepare('SELECT version FROM migrations ORDER BY version')
         .all()
         .map((r) => r.version),
-    ).toEqual([1, 2]);
+    ).toEqual([1, 2, 3]);
     store.close();
     store = new Store(dir);
     expect(store.get('agents', 'saved-agent')).toMatchObject({ name: 'Preserved' });
-    store.migrate(3, 'CREATE TABLE correct_version(id TEXT)');
+    store.migrate(4, 'CREATE TABLE correct_version(id TEXT)');
     expect(
       store.db
         .prepare('SELECT version FROM migrations ORDER BY version')
         .all()
         .map((r) => r.version),
-    ).toEqual([1, 2, 3]);
+    ).toEqual([1, 2, 3, 4]);
   } finally {
     store?.close();
     rmSync(dir, { recursive: true, force: true });
