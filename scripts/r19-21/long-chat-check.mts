@@ -25,7 +25,8 @@ try {
   browser = await chromium.launch(await chromiumOptions());
   const { page } = await freshOwner(browser, stack.webUrl);
   const call = commandCaller(page);
-  const made = await call('agent.create', { name: 'Lead' });
+  // Pinned to the offline demo provider: an inherited provider with a saved key must never get these messages.
+  const made = await call('agent.create', { name: 'Lead', provider: 'demo', model: 'demo-v1' });
   const agentId = made.body?.id as string;
   if (!agentId) throw new Error('agent.create did not return an id');
   for (let i = 1; i <= EXCHANGES; i++) {
