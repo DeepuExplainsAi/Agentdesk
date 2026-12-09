@@ -36,7 +36,8 @@ const agentFields = {
   reviewAfterTurns: z.boolean().default(false),
   autoRotateContext: z.boolean().default(false),
   previewTasks: z.boolean().default(false),
-  contextWindow: z.number().int().min(1024).max(1000000).default(200000),
+  // Unset means the 16000-token effective budget that agents had before. A larger one is an explicit choice.
+  contextWindow: z.number().int().min(1024).max(1000000).default(16000),
   busyMode: z.enum(['queue', 'steer']).default('queue'),
   folder: z.string().max(80).default(''),
 };

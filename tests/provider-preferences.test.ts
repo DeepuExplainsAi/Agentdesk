@@ -130,7 +130,7 @@ it('validates named keys before saving, sequences names, assigns only exposed mo
       pendingProvider: undefined,
       pendingModel: undefined,
     });
-    expect(contextPolicy(core, a).tokens).toBe(200000);
+    expect(contextPolicy(core, a).tokens).toBe(16000);
     await core.execute('provider.context', { id: p.id, mode: 'size', tokens: 240000 });
     await core.execute('provider.context', { id: p.id, mode: 'model' });
     expect(contextPolicy(core, a)).toMatchObject({ mode: 'model', tokens: 240000 });

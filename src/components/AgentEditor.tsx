@@ -34,6 +34,7 @@ export default function AgentEditor(props: {
   );
   const [modelPicker, setModelPicker] = createSignal(false);
   const [chatColor, setChatColor] = createSignal<ChatColor>(props.agent?.chatColor || 'inherit');
+  const [windowTokens, setWindowTokens] = createSignal(props.agent?.contextWindow ?? 16000);
   const [voiceEnabled, setVoiceEnabled] = createSignal(props.agent?.voiceEnabled !== false);
   const [spokenReplies, setSpokenReplies] = createSignal(!!props.agent?.spokenReplies);
   const [saveState, setSaveState] = createSignal<'saved' | 'saving' | 'error'>('saved');
@@ -95,6 +96,10 @@ export default function AgentEditor(props: {
       chatColor: chatColor(),
       voiceEnabled: voiceEnabled(),
       spokenReplies: spokenReplies(),
+      // Sent only when changed, so an agent that never set a budget keeps the effective default.
+      ...(windowTokens() !== (props.agent?.contextWindow ?? 16000)
+        ? { contextWindow: windowTokens() }
+        : {}),
     };
   };
   const persist = (): Promise<boolean> => {
@@ -139,6 +144,7 @@ export default function AgentEditor(props: {
         chatColor,
         voiceEnabled,
         spokenReplies,
+        windowTokens,
       ],
       () => {
         if (!editing) return;
@@ -408,6 +414,15 @@ export default function AgentEditor(props: {
               {tr('r16RetrySave')}
             </button>
           </Show>
+          <Field label={tr('m818aab536221')}>
+            <input
+              type="number"
+              min="1024"
+              max="1000000"
+              value={windowTokens()}
+              onInput={(e) => setWindowTokens(+e.currentTarget.value)}
+            />
+          </Field>
           <Field label={displayLabel('Chat color')}>
             <select
               value={chatColor()}
