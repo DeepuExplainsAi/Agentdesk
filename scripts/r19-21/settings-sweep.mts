@@ -2,10 +2,13 @@
 // background at 100% and 125%, and every disabled control needs a visible one-line Coming-soon reason.
 // Sidebar, window chrome and the app rail are excluded by geometry. Writes notes/settings-sweep.json.
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { execSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import { chromium, type Page } from 'playwright-core';
 import { chromiumOptions } from '../../server/chromium';
 import { startStack, openSettings } from './harness.mts';
+// @ts-expect-error plain .mjs helper
+import { coverageFailures, missingCoverage } from '../settings-coverage.mjs';
 
 const shots = 'artifacts/r19-21/screens';
 mkdirSync(shots, { recursive: true });
@@ -53,10 +56,14 @@ async function measureMain(page: Page, section: string, scale: number): Promise<
         const edge =
           (cs.borderTopStyle !== 'none' && parseFloat(cs.borderTopWidth) > 0) ||
           (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent');
-        const scope = el.closest('.setting-row, .setting-group, section, li, fieldset') ?? el.parentElement;
+        const scope =
+          el.closest('.setting-row, .setting-group, section, li, fieldset') ?? el.parentElement;
         const reasonEl = scope?.querySelector('.soon-reason');
         const reason = !!reasonEl && (reasonEl.textContent?.trim().length ?? 0) > 0;
-        const label = (el.textContent?.trim() || el.getAttribute('aria-label') || el.tagName).slice(0, 60);
+        const label = (el.textContent?.trim() || el.getAttribute('aria-label') || el.tagName).slice(
+          0,
+          60,
+        );
         return { section, scale, label, disabled, edge, reason };
       });
     },
@@ -65,6 +72,15 @@ async function measureMain(page: Page, section: string, scale: number): Promise<
 }
 
 const rows: Row[] = [];
+const coverage: {
+  section: string;
+  scale: number;
+  opened: boolean;
+  controls: number;
+  screenshot: string;
+}[] = [];
+let sectionList: string[] = [];
+const revision = execSync('git rev-parse --short HEAD').toString().trim();
 let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
 let error = '';
 try {
@@ -84,9 +100,13 @@ try {
       await page.getByLabel('Email').fill('owner@example.test');
       await page.getByLabel('Password').fill(password);
       await page.getByRole('button', { name: 'Create owner' }).click();
-      await page.waitForFunction(() => !document.body.innerText.includes('Create owner account'), null, {
-        timeout: 60000,
-      });
+      await page.waitForFunction(
+        () => !document.body.innerText.includes('Create owner account'),
+        null,
+        {
+          timeout: 60000,
+        },
+      );
       const welcome = page.getByRole('button', { name: 'Use my AI subscription' });
       await welcome.waitFor({ timeout: 15000 }).then(
         () => welcome.click(),
@@ -94,18 +114,34 @@ try {
       );
       await openSettings(page);
       const sections = await sidebarSections(page);
+      sectionList = sections;
       for (const section of sections) {
         await page.goto(stack.webUrl, { waitUntil: 'domcontentloaded' });
         await openSettings(page);
-        await page
+        const clicked = await page
           .getByRole('button', { name: section, exact: true })
           .first()
           .click({ timeout: 15000 })
-          .catch(() => {});
+          .then(
+            () => true,
+            () => false,
+          );
         await page.waitForTimeout(400);
-        rows.push(...(await measureMain(page, section, scale)));
+        // Opened means the section heading is shown, not just that the button was clicked.
+        const headings = clicked ? await page.locator('h1, h2').allInnerTexts() : [];
+        const opened = headings.some((h) => h.trim().toLowerCase() === section.toLowerCase());
+        const measured = opened ? await measureMain(page, section, scale) : [];
+        rows.push(...measured);
         const slug = section.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-        await page.screenshot({ path: `${shots}/settings-sweep-${slug}-${scale === 1 ? 100 : 125}.png` });
+        const shot = `${shots}/settings-sweep-${slug}-${scale === 1 ? 100 : 125}.png`;
+        await page.screenshot({ path: shot });
+        coverage.push({
+          section,
+          scale,
+          opened,
+          controls: measured.length,
+          screenshot: shot,
+        });
       }
       await context.close();
     } finally {
@@ -118,13 +154,43 @@ try {
   if (browser) await browser.close().catch(() => {});
 }
 const failures = rows.filter((r) => !r.edge || (r.disabled && !r.reason));
+const coverageProblems = coverageFailures(coverage);
+const missing = missingCoverage(coverage, sectionList, [1, 1.25]);
 writeFileSync(
   'artifacts/r19-21/notes/settings-sweep.json',
-  JSON.stringify({ error, controls: rows.length, failures }, null, 2) + '\n',
+  JSON.stringify(
+    {
+      revision,
+      scales: [1, 1.25],
+      error,
+      controls: rows.length,
+      failures,
+      coverage,
+      coverageProblems,
+      missing,
+    },
+    null,
+    2,
+  ) + '\n',
 );
-console.log(`controls measured: ${rows.length}; failures: ${failures.length}${error ? '; error: ' + error : ''}`);
+console.log(
+  `controls measured: ${rows.length}; failures: ${failures.length}${error ? '; error: ' + error : ''}`,
+);
 for (const f of failures.slice(0, 60))
-  console.log(`  ${f.scale * 100}% ${f.section} | ${f.label} | edge=${f.edge} disabled=${f.disabled} reason=${f.reason}`);
-const ok = !error && failures.length === 0 && rows.length > 0;
-console.log(ok ? 'PASS settings sweep: every button has an edge and every disabled control has a reason at 100% and 125%' : 'FAIL settings sweep');
+  console.log(
+    `  ${f.scale * 100}% ${f.section} | ${f.label} | edge=${f.edge} disabled=${f.disabled} reason=${f.reason}`,
+  );
+const ok =
+  !error &&
+  failures.length === 0 &&
+  rows.length > 0 &&
+  coverageProblems.length === 0 &&
+  missing.length === 0;
+for (const p of [...coverageProblems, ...missing.map((m: string) => m + ': not covered')])
+  console.log('  coverage: ' + p);
+console.log(
+  ok
+    ? 'PASS settings sweep: every button has an edge and every disabled control has a reason at 100% and 125%'
+    : 'FAIL settings sweep',
+);
 process.exitCode = ok ? 0 : 1;
