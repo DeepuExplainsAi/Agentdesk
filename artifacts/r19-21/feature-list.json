@@ -1,0 +1,256 @@
+{
+  "batch": "R19 + R20 + R21 with closures C1–C3",
+  "started": "2026-12-03",
+  "rules": [
+    "Never delete or rewrite a feature item; only passes and evidence change.",
+    "passes becomes true only with a passing check and, for UI items, a screenshot seen by eye.",
+    "Each item: red test, green fix, refactor, commit, push, then passes and evidence updated."
+  ],
+  "features": [
+    {
+      "id": "C1",
+      "priority": 1,
+      "title": "Turn leftover scan works on macOS and Windows as well as Linux",
+      "steps": [
+        "Linux: /proc scan finds a marked grandchild (test: tests/runner-reparented-grandchild.test.ts)",
+        "macOS: ps-based marker scan finds a marked process (test runs only on darwin)",
+        "Windows: state the way leftovers are found, or refuse CLI turns with the reason (test runs only on win32)"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "C2",
+      "priority": 2,
+      "title": "Manual release of a held provider lease: one button, one command, release recorded with who released it",
+      "steps": [
+        "A turn with an unproven stop holds the lease; the runner status shows it held",
+        "The release button calls the release command as the signed-in owner",
+        "The audit log records actor, target, decision and time"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "C3",
+      "priority": 3,
+      "title": "Save merges into the stored map instead of rebuilding it",
+      "steps": [
+        "Another window's malformed row survives a save from this window (test in tests/browser-failed-messages.test.ts)"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R19-1",
+      "priority": 4,
+      "title": "One provider process serves many turns; restarts with backoff after a crash; health state shown in UI",
+      "steps": [
+        "Two turns reuse the same provider process (pid unchanged)",
+        "A crash restarts it after backoff; a health state is written and shown"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R19-2",
+      "priority": 5,
+      "title": "Provider install, update and remove from inside the app: version, checksum, temp dir, group kill; removing keeps accounts",
+      "steps": [
+        "Install verifies checksum from a temp dir and places the binary",
+        "Remove kills the process group and keeps provider accounts"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R19-3",
+      "priority": 6,
+      "title": "Sign-in by device code: app shows the code, polls, stores the account; log line redacted",
+      "steps": [
+        "The code is shown; polling stops on success; the account is stored",
+        "No token appears in any log or error string"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R19-4",
+      "priority": 7,
+      "title": "Browser tabs are views with their own profile and partition; take-over routes real input; teach replays from a clean profile",
+      "steps": [
+        "Two tabs keep separate cookies",
+        "A teach recording replays from a clean profile"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R19-5",
+      "priority": 8,
+      "title": "Build artefacts for Windows, macOS, Linux; own release feed; update never restarts while a question waits",
+      "steps": [
+        "electron-builder produces an artefact per OS (Windows and macOS need their own host)",
+        "The update check defers restart while a question is pending"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R19-6",
+      "priority": 9,
+      "title": "Analytics: anonymous install id, opt-in, no personal data, one product number",
+      "steps": [
+        "Nothing is sent before opt-in",
+        "The product number counts accounts with at least one successful turn"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R20-7",
+      "priority": 10,
+      "title": "Visual pass at 100% and 125%: density, type scale, question card geometry, live waiting timer, floating notice",
+      "steps": [
+        "Screenshot per surface at 100% and at 125%, inspected by eye"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R20-8a",
+      "priority": 11,
+      "title": "Session not loaded reopens",
+      "steps": [
+        "Session-not-loaded state reopens the session (behaviour test)"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R20-8b",
+      "priority": 11,
+      "title": "A message that arrives during a tool call is kept",
+      "steps": [
+        "Mid-tool-call message is retained and delivered (behaviour test)"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R20-8c",
+      "priority": 11,
+      "title": "Typed text in a question card survives",
+      "steps": [
+        "Typed text survives a re-render/reload in the question card (behaviour test)"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R20-8d",
+      "priority": 11,
+      "title": "A delisted model stays saved",
+      "steps": [
+        "Delisting a model keeps the saved agent model (behaviour test)"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R20-8e",
+      "priority": 11,
+      "title": "A long chat first paint stays at the newest message",
+      "steps": [
+        "Long chat opens at the newest message (behaviour test)"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R20-8f",
+      "priority": 11,
+      "title": "A failed download names the reason and next step",
+      "steps": [
+        "Failed download shows reason and next step (behaviour test)"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R20-8g",
+      "priority": 11,
+      "title": "A rate limit shows as a turn status",
+      "steps": [
+        "429 shows as a turn status (behaviour test)"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R20-8h",
+      "priority": 11,
+      "title": "An unchanged backup model survives delisting",
+      "steps": [
+        "Backup restore keeps unchanged model after delisting (behaviour test)"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R20-9",
+      "priority": 12,
+      "title": "Click-through on a fresh profile: every visible control pressed, result recorded, count reported",
+      "steps": [
+        "Each visible control is pressed; each one does something visible, persists, or is an honest Coming soon"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R21-10",
+      "priority": 13,
+      "title": "One append-only audit log with time, agent, surface, action, target, decision, outcome, redacted arguments",
+      "steps": [
+        "One record per risky action (file, network, secret, lease release, leftover)",
+        "Records cannot be updated or deleted"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R21-11",
+      "priority": 14,
+      "title": "One permission gate in the main process: allow, ask, deny per agent and folder scope; ask shows a real prompt",
+      "steps": [
+        "A denied action is blocked and recorded as denied",
+        "An ask shows a prompt and records the decision"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R21-12",
+      "priority": 15,
+      "title": "Audit log feeds diagnostics export with redaction, per-agent usage view, and a what-did-it-do screen for one turn",
+      "steps": [
+        "Export contains audit records with arguments redacted",
+        "The what-did-it-do screen lists one turn's records"
+      ],
+      "passes": false,
+      "evidence": ""
+    },
+    {
+      "id": "R21-13",
+      "priority": 16,
+      "title": "Secrets in the OS secure store, no secret in logs or errors, one vault line saying what is exposed",
+      "steps": [
+        "Desktop uses safeStorage for the master key; Linux basic_text is rejected",
+        "A secret string never appears in logs or error text (test)",
+        "The vault screen shows one line on what is exposed and what is not"
+      ],
+      "passes": false,
+      "evidence": ""
+    }
+  ]
+}
