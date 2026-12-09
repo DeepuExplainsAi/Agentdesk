@@ -29,6 +29,15 @@ lines.on('line', (line) => {
     out({ type: 'turn.end' });
     return;
   }
+  if (req.mode === 'error-no-end') {
+    // An error event, then the rest of this turn arrives late: stale output for the next request.
+    out({ type: 'error', message: 'provider said no' });
+    setTimeout(() => {
+      out({ type: 'delta', text: 'stale' });
+      out({ type: 'turn.end' });
+    }, 150);
+    return;
+  }
   if (req.mode === 'hang') {
     // Never ends the turn: only a cancel or a kill frees the pool slot.
     out({ type: 'delta', text: 'hanging' });
