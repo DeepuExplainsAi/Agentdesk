@@ -38,8 +38,8 @@
       "steps": [
         "Another window's malformed row survives a save from this window (test in tests/browser-failed-messages.test.ts)"
       ],
-      "passes": false,
-      "evidence": ""
+      "passes": true,
+      "evidence": "tests/browser-failed-messages.test.ts: 'a save merges into the stored map' red at the previous commit, green here; 19/19 with send-state tests; tsc clean"
     },
     {
       "id": "R19-1",
