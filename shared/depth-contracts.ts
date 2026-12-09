@@ -16,6 +16,8 @@ export const depthSchemas = {
   'team.typing': z.object({ peerId: id, typing: z.boolean() }),
   'team.read': z.object({ peerId: id, sequence: z.number().int().nonnegative() }),
   'runner.releaseLease': z.object({ id: id }),
+  // Registered only with AGENTDESK_DEV_TEST_HOOKS=1 outside --production; otherwise 'Unknown command'.
+  'dev.forceLeaseHold': z.object({ id: id }),
   'runner.save': z.object({
     adapterId: z.string().max(60).optional(),
     modelArgs: args.optional(),

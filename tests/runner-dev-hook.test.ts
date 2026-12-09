@@ -42,17 +42,23 @@ afterEach(() => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-it('is not registered without the dev flag', () => {
+it('is refused without the dev flag', async () => {
   vi.stubEnv('AGENTDESK_DEV_TEST_HOOKS', '');
   boot();
   expect(core.handlers.has('dev.forceLeaseHold')).toBe(false);
+  await expect(core.execute('dev.forceLeaseHold', { id: 'x' })).rejects.toThrow(
+    /not available in this runtime/,
+  );
 });
 
-it('is not registered in a production run, even with the flag set', () => {
+it('is refused in a production run, even with the flag set', async () => {
   vi.stubEnv('AGENTDESK_DEV_TEST_HOOKS', '1');
   process.argv = [...argv, '--production'];
   boot();
   expect(core.handlers.has('dev.forceLeaseHold')).toBe(false);
+  await expect(core.execute('dev.forceLeaseHold', { id: 'x' })).rejects.toThrow(
+    /not available in this runtime/,
+  );
 });
 
 it('forces a held lease that the real release command clears and records with the actor', async () => {

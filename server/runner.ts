@@ -857,6 +857,27 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
     });
     return { released: true, processesStillListed: processesStillListed ?? null };
   });
+  // Dev-only test hook (AGENTDESK_DEV_TEST_HOOKS=1, never in a --production run). It sets the same
+  // held-lease state the runner sets on an unproven stop; release still goes through runner.releaseLease.
+  if (process.env.AGENTDESK_DEV_TEST_HOOKS === '1' && !process.argv.includes('--production')) {
+    core.handlers.set('dev.forceLeaseHold', (input) => {
+      const actor = currentActor();
+      if (actor && actor.role !== 'owner') throw new PublicError('Owner role required');
+      const id = String(input.id || '');
+      if (!id) throw new PublicError('Provider id required');
+      leaseHolds.set(id, {
+        agentId: 'dev-hook',
+        since: Date.now(),
+        release: () => {
+          leaseHolds.delete(id);
+          setLeaseHeld(id, false);
+          return 0;
+        },
+      });
+      setLeaseHeld(id, true);
+      return { held: true };
+    });
+  }
   core.handlers.set('runner.save', (input) => {
     if (!isAbsolute(input.command) || input.command.includes('\0'))
       throw new PublicError('Use an absolute executable path');
