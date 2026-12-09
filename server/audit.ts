@@ -21,10 +21,27 @@ export type AuditEntry = {
   args?: unknown;
 };
 
+const CREDENTIAL_PARAM = /token|key|secret|pass|pwd|sig|auth|code|session|credential|cookie/i;
+/** Removes userinfo and credential-named query values from every URL inside a string. */
+export function scrubUrls(text: string): string {
+  return text.replace(/https?:\/\/[^\s"'<>]+/gi, (raw) => {
+    try {
+      const url = new URL(raw);
+      url.username = '';
+      url.password = '';
+      for (const key of [...url.searchParams.keys()])
+        if (CREDENTIAL_PARAM.test(key)) url.searchParams.set(key, '[redacted]');
+      return url.toString().replace(/%5Bredacted%5D/g, '[redacted]');
+    } catch {
+      return raw;
+    }
+  });
+}
+
 /** Returns a copy with secret keys and secret-looking strings replaced. Other values are kept. */
 export function redactArguments(value: unknown, key = ''): unknown {
   if (SECRET_KEY.test(key)) return '[redacted]';
-  if (typeof value === 'string') return SECRET_VALUE.test(value) ? '[redacted]' : value;
+  if (typeof value === 'string') return SECRET_VALUE.test(value) ? '[redacted]' : scrubUrls(value);
   if (Array.isArray(value)) return value.map((item) => redactArguments(item));
   if (value && typeof value === 'object')
     return Object.fromEntries(
