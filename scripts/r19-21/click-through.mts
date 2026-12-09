@@ -12,7 +12,14 @@ const notes = 'artifacts/r19-21/notes';
 mkdirSync(notes, { recursive: true });
 const SKIP =
   /sign out|log out|logout|quit|uninstall|rollback|^install|install workspace|enable device push|check integrity|update|restart|delete account/i;
-type Row = { surface: string; control: string; expected: string; actual: string; result: string };
+type Row = {
+  surface: string;
+  control: string;
+  expected: string;
+  actual: string;
+  result: string;
+  classification?: string;
+};
 const rows: Row[] = [];
 const started = Date.now();
 const MAX_MS = 150 * 60 * 1000;
@@ -160,8 +167,26 @@ async function pressSurface(page: Page, surface: string, reopen: () => Promise<v
     page.on('pageerror', onErr);
     dialogs = [];
     popups = 0;
+    // A press on a select only opens it, so a select is exercised by choosing an option other than
+    // the current one. A button already pressed (or the active tab) is recorded as already selected.
+    const wasSelected = await el
+      .evaluate(
+        `(e) => e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true' || e.getAttribute('aria-checked') === 'true' || e.classList.contains('active')`,
+      )
+      .catch(() => false);
     try {
-      await el.click({ timeout: 4000 });
+      if (c.tag === 'select') {
+        const current = await el.inputValue();
+        const next = (
+          await el
+            .locator('option')
+            .evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value))
+        ).find((v) => v !== current);
+        if (next !== undefined) await el.selectOption(next, { timeout: 4000 });
+        else await el.click({ timeout: 4000 });
+      } else {
+        await el.click({ timeout: 4000 });
+      }
     } catch (error) {
       page.off('pageerror', onErr);
       rows.push({
@@ -213,6 +238,16 @@ async function pressSurface(page: Page, surface: string, reopen: () => Promise<v
         expected: 'a visible change',
         actual: changed.join('; '),
         result: 'acted',
+        classification: 'a-works',
+      });
+    } else if (wasSelected) {
+      rows.push({
+        surface,
+        control: name,
+        expected: 'a visible change, or the state it asks for already in place',
+        actual: 'already selected before the press; nothing needed to change',
+        result: 'already-selected',
+        classification: 'a-already-selected',
       });
     } else {
       rows.push({
@@ -221,6 +256,7 @@ async function pressSurface(page: Page, surface: string, reopen: () => Promise<v
         expected: 'a visible change',
         actual: 'nothing changed',
         result: 'no-op',
+        classification: 'c-real-noop',
       });
     }
     await page.keyboard.press('Escape').catch(() => {});
@@ -315,15 +351,27 @@ try {
     });
   }
   const count = (r: string) => rows.filter((x) => x.result === r).length;
+  const classify = (r: any) =>
+    r.classification ??
+    (r.result === 'disabled-with-reason'
+      ? 'b-disabled-with-reason'
+      : r.result === 'disabled-no-reason'
+        ? 'b-disabled-no-reason'
+        : r.result);
+  for (const r of rows) r.classification = classify(r);
+  const classes: Record<string, number> = {};
+  for (const r of rows) classes[r.classification] = (classes[r.classification] ?? 0) + 1;
   const summary = {
     controls: rows.length,
     acted: count('acted'),
+    alreadySelected: count('already-selected'),
     disabledWithReason: count('disabled-with-reason'),
     disabledNoReason: count('disabled-no-reason'),
     noOp: count('no-op'),
     covered: count('covered'),
     error: count('error'),
     skipped: count('skipped'),
+    classes,
   };
   writeFileSync(
     `${notes}/r20-9-click-through.json`,
@@ -336,7 +384,8 @@ try {
     `acted: ${summary.acted}`,
     `disabled with reason: ${summary.disabledWithReason}`,
     `disabled, no reason: ${summary.disabledNoReason}`,
-    `no-op (silent): ${summary.noOp}`,
+    `already selected before the press (nothing to change): ${summary.alreadySelected}`,
+    `no-op (silent, real): ${summary.noOp}`,
     `covered by another layer (listed, not pressed): ${summary.covered}`,
     `error: ${summary.error}`,
     `skipped (reason in table): ${summary.skipped}`,
