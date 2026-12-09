@@ -84,11 +84,17 @@ export function saveFailedBrowserMessage(
   // Nothing is pending for it, so there is nothing to retry.
   if (record?.generation !== undefined && record.generation !== currentSessionEpoch()) return true;
   try {
-    const rows = readStored(now);
-    if (record) rows[key] = record;
-    else delete rows[key];
-    if (Object.keys(rows).length)
-      localStorage.setItem(FAILED_BROWSER_MESSAGES_KEY, JSON.stringify(rows));
+    // Merge into the stored map: other windows' entries stay exactly as written. Only records past
+    // the age cap are dropped here, the same rule as startup.
+    const raw = localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY);
+    const saved = (raw === null ? null : JSON.parse(raw)) || {};
+    const merged: Record<string, unknown> = Object.fromEntries(
+      Object.entries(saved).filter(([, value]) => !isExpiredRecord(value, now)),
+    );
+    if (record) merged[key] = record;
+    else delete merged[key];
+    if (Object.keys(merged).length)
+      localStorage.setItem(FAILED_BROWSER_MESSAGES_KEY, JSON.stringify(merged));
     else localStorage.removeItem(FAILED_BROWSER_MESSAGES_KEY);
     return true;
   } catch {
