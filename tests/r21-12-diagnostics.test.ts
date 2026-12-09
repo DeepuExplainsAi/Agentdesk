@@ -36,6 +36,7 @@ it('the diagnostics zip has the required parts, per-agent totals for 7 days, and
     core.delivery({
       ...delivery,
       id: delivery.id + '-old',
+      clientMessageId: 'diag-old',
       status: 'complete',
       createdAt: now - 8 * DAY,
       usage: { promptTokens: 9999, completionTokens: 9999, cost: 9.99 },
