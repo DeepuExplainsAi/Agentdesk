@@ -640,10 +640,14 @@ test('a failed browser send survives reload and retries with its original messag
     await expect(panel.getByRole('alert')).toHaveText('Fixture acknowledgment lost');
     await page.reload();
     await openPages();
-    // The unacknowledged text returns to the input, not as a new unsent draft.
-    await expect(input).toHaveValue('Survives a reload');
-    await send.click();
+    // The unacknowledged send is kept apart from the input, with its original id.
     await expect(input).toHaveValue('');
+    await expect(panel.getByText('Survives a reload', { exact: true })).toBeVisible();
+    // Typing a new message does not change the failed send's id.
+    await input.fill('A newer message');
+    await panel.getByRole('button', { name: 'Retry previous message', exact: true }).click();
+    await expect(panel.getByText('Survives a reload', { exact: true })).toHaveCount(0);
+    await expect(input).toHaveValue('A newer message');
     expect(ids).toHaveLength(2);
     expect(ids[1]).toBe(ids[0]);
     const deliveries = (await api('workspace.snapshot')).deliveries;
@@ -653,7 +657,7 @@ test('a failed browser send survives reload and retries with its original messag
     // An accepted retry clears the persisted record too.
     await page.reload();
     await openPages();
-    await expect(input).toHaveValue('');
+    await expect(panel.getByText('Survives a reload', { exact: true })).toHaveCount(0);
   } finally {
     await context.close();
     host.close();
@@ -699,12 +703,136 @@ test('a discarded failed browser send is not restored after reload', async ({ br
     await expect(panel.getByRole('alert')).toHaveText('Fixture send refused');
     await page.reload();
     await openPages();
-    await expect(input).toHaveValue('Discard me');
-    // Discarding is clearing the unsent text; the persisted record goes with it.
-    await input.fill('');
+    await expect(panel.getByText('Discard me', { exact: true })).toBeVisible();
+    // Discarding removes the failed send; editing the input does not.
+    await panel.getByRole('button', { name: 'Discard previous message', exact: true }).click();
+    await expect(panel.getByText('Discard me', { exact: true })).toHaveCount(0);
     await page.reload();
     await openPages();
+    await expect(panel.getByText('Discard me', { exact: true })).toHaveCount(0);
     await expect(input).toHaveValue('');
+  } finally {
+    await context.close();
+    host.close();
+  }
+});
+
+test('a failed send whose save is refused says reload recovery is unavailable', async ({
+  browser,
+}) => {
+  const host = await auditServer('failed-save-refused');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  try {
+    const session = await fixtureLogin(context.request, host.base);
+    const api = async (command: string, input: unknown = {}) => {
+      const response = await context.request.post(host.base + '/api/command', {
+        headers: { 'X-CSRF-Token': session.csrf },
+        data: { command, input },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return (await response.json()).result;
+    };
+    const agent = await api('agent.create', { name: 'Save owner' });
+    await api('browser.open', { agentId: agent.id });
+    const page = await context.newPage();
+    await page.addInitScript(() => {
+      localStorage.setItem('agentdesk:started', 'yes');
+      const write = Storage.prototype.setItem;
+      Storage.prototype.setItem = function (key: string, value: string) {
+        if (key === 'agentdesk:browser-failed-messages:v1')
+          throw new DOMException('Quota exceeded', 'QuotaExceededError');
+        return write.call(this, key, value);
+      };
+    });
+    await page.goto(host.base);
+    await page.getByRole('button', { name: 'Open Save owner', exact: true }).click();
+    await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    await page.route('**/api/command', async (route) => {
+      if (route.request().postDataJSON().command === 'message.send')
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ error: 'Fixture send refused' }),
+        });
+      else await route.continue();
+    });
+    const panel = page.locator('.side-panel');
+    await panel
+      .getByRole('textbox', { name: 'Message agent while browsing', exact: true })
+      .fill('Not persisted');
+    await panel.getByRole('button', { name: 'Send message to agent', exact: true }).click();
+    await expect(panel.getByText('Not persisted', { exact: true })).toBeVisible();
+    await expect(
+      panel.getByText(
+        'This unsent message could not be saved in this browser, so reload recovery is unavailable.',
+        { exact: true },
+      ),
+    ).toBeVisible();
+    // The retry id is stated once, and the storage limitation is named on the pane.
+    await expect(
+      panel.getByText(
+        'Retry sends this message with its original id. To change the text, discard it and write a new message.',
+        { exact: true },
+      ),
+    ).toBeVisible();
+    await expect(panel.getByText(/^Limitation: unsent text is stored unencrypted/)).toBeVisible();
+  } finally {
+    await context.close();
+    host.close();
+  }
+});
+
+test('a 401 response clears stored failed browser sends', async ({ browser }) => {
+  const host = await auditServer('failed-401-clears');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  try {
+    const session = await fixtureLogin(context.request, host.base);
+    const api = async (command: string, input: unknown = {}) => {
+      const response = await context.request.post(host.base + '/api/command', {
+        headers: { 'X-CSRF-Token': session.csrf },
+        data: { command, input },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return (await response.json()).result;
+    };
+    const agent = await api('agent.create', { name: 'Expiry owner' });
+    await api('browser.open', { agentId: agent.id });
+    const page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await page.goto(host.base);
+    await page.getByRole('button', { name: 'Open Expiry owner', exact: true }).click();
+    await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    let expired = false;
+    await page.route('**/api/command', async (route) => {
+      const body = route.request().postDataJSON();
+      if (expired) {
+        await route.fulfill({
+          status: 401,
+          contentType: 'application/json',
+          body: JSON.stringify({ error: 'Session expired' }),
+        });
+      } else if (body.command === 'message.send') {
+        await route.fulfill({
+          status: 503,
+          contentType: 'application/json',
+          body: JSON.stringify({ error: 'Fixture send refused' }),
+        });
+      } else await route.continue();
+    });
+    const panel = page.locator('.side-panel');
+    await panel
+      .getByRole('textbox', { name: 'Message agent while browsing', exact: true })
+      .fill('Expires with session');
+    await panel.getByRole('button', { name: 'Send message to agent', exact: true }).click();
+    await expect(panel.getByRole('alert')).toHaveText('Fixture send refused');
+    expect(
+      await page.evaluate(() => localStorage.getItem('agentdesk:browser-failed-messages:v1')),
+    ).not.toBeNull();
+    expired = true;
+    // The owner's login-request poll runs every two seconds and now receives 401.
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem('agentdesk:browser-failed-messages:v1')))
+      .toBeNull();
   } finally {
     await context.close();
     host.close();
