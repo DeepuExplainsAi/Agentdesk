@@ -50,7 +50,7 @@
         "A crash restarts it after backoff; a health state is written and shown"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. GAPS.md says long-lived multiplexed provider process reuse is not built; each turn starts a child. Needs a persistent-process design. Next: red test with a fixture provider that reports its pid across two turns."
     },
     {
       "id": "R19-2",
@@ -61,7 +61,7 @@
         "Remove kills the process group and keeps provider accounts"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Install/update/remove needs a verified artefact source. Only github, npm and pypi hosts are reachable here, and Windows/macOS installs cannot be exercised on this host. Next: fixture artefacts with checksums in a temp dir, red test first."
     },
     {
       "id": "R19-3",
@@ -72,7 +72,7 @@
         "No token appears in any log or error string"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Blocked by a person: device-code sign-in needs a real provider account and its device-code endpoint. Exact step: sign in once through the app with a real account and report the result; the redaction check can be written before that."
     },
     {
       "id": "R19-4",
@@ -83,7 +83,7 @@
         "A teach recording replays from a clean profile"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Separate per-tab cookie partitions and take-over input routing are not built; browser tabs are one Chromium context. Next: red test for two tabs keeping separate cookies."
     },
     {
       "id": "R19-5",
@@ -94,7 +94,7 @@
         "The update check defers restart while a question is pending"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Partly blocked: Windows and macOS artefacts need those hosts (a person or CI with those machines). Linux artefact and the restart-defers-while-a-question-waits test are not started."
     },
     {
       "id": "R19-6",
@@ -105,7 +105,7 @@
         "The product number counts accounts with at least one successful turn"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Analytics flag defaults to false and nothing reads it. Needs sender attribution on deliveries, a turn.complete record, and a gated sender. Next: red test that nothing is sent before opt-in."
     },
     {
       "id": "R20-7",
@@ -115,7 +115,7 @@
         "Screenshot per surface at 100% and at 125%, inspected by eye"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Needs a visual pass at 100% and 125% with screenshots inspected by eye; no change made yet."
     },
     {
       "id": "R20-8a",
@@ -125,7 +125,7 @@
         "Session-not-loaded state reopens the session (behaviour test)"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Behaviour test for session-not-loaded reopening is not written."
     },
     {
       "id": "R20-8b",
@@ -135,7 +135,7 @@
         "Mid-tool-call message is retained and delivered (behaviour test)"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Behaviour test for a message arriving during a tool call is not written."
     },
     {
       "id": "R20-8c",
@@ -145,7 +145,7 @@
         "Typed text survives a re-render/reload in the question card (behaviour test)"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Behaviour test for typed text in a question card surviving re-render is not written."
     },
     {
       "id": "R20-8d",
@@ -155,7 +155,7 @@
         "Delisting a model keeps the saved agent model (behaviour test)"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Behaviour test for a delisted model staying saved is not written."
     },
     {
       "id": "R20-8e",
@@ -165,7 +165,7 @@
         "Long chat opens at the newest message (behaviour test)"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Behaviour test for a long chat opening at the newest message is not written."
     },
     {
       "id": "R20-8f",
@@ -175,7 +175,7 @@
         "Failed download shows reason and next step (behaviour test)"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Behaviour test for a failed download naming reason and next step is not written."
     },
     {
       "id": "R20-8g",
@@ -185,7 +185,7 @@
         "429 shows as a turn status (behaviour test)"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Behaviour test for a 429 shown as a turn status is not written."
     },
     {
       "id": "R20-8h",
@@ -195,7 +195,7 @@
         "Backup restore keeps unchanged model after delisting (behaviour test)"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Behaviour test for backup restore keeping an unchanged model after delisting is not written."
     },
     {
       "id": "R20-9",
@@ -205,7 +205,7 @@
         "Each visible control is pressed; each one does something visible, persists, or is an honest Coming soon"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. scripts/click-audit.ts exists; the split-by-state runs with their own servers under 20 minutes each have not been done."
     },
     {
       "id": "R21-10",
@@ -227,7 +227,7 @@
         "An ask shows a prompt and records the decision"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. agentAccessLevel exists; a folder-scope allow/ask/deny gate in the main process and a real ask prompt are not built."
     },
     {
       "id": "R21-12",
@@ -238,7 +238,7 @@
         "The what-did-it-do screen lists one turn's records"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. Export with redaction, per-agent usage view and the one-turn screen are not built."
     },
     {
       "id": "R21-13",
@@ -250,7 +250,7 @@
         "The vault screen shows one line on what is exposed and what is not"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Not started. safeStorage is used for the desktop master key and docs say Linux basic_text is rejected, but no test covers the rejection. Log-redaction test and vault line not built."
     }
   ]
 }

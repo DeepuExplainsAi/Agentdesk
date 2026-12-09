@@ -54,3 +54,16 @@ Appended once per session and per item. Newest block last.
 - Migration version expectations fixed in 6c4583e (core, storage-trust, round5). That fix was missed when migration 3 landed in 7cd68bc, and it was caught by the full unit run, not by the focused gate. Recorded as a process fault.
 - MEMORY.md now names the branch without the forbidden word from scripts/forbidden-words.txt (name-hygiene test).
 - Full unit suite on this head: 96 files, 426 passed, 2 skipped.
+
+## Session 2 — summary at head ef13f87 (+ this commit)
+- Init script: PASS on a fresh data dir (production build; no test hook in that build).
+- verify-runner-containment: exit 0, `PASS: detached grandchild is gone after handoff`.
+- Full unit suite on ef13f87: 96 files, 426 passed, 2 skipped (C1 platform variants).
+- Passing: C2, C3, R21-10. Not passing: C1 (needs a Mac and Windows run), and the 16 items listed below.
+- Remaining items, with reason and next step, are in each item's evidence in feature-list.json. Summary:
+  - R19-3 is blocked by a person (real provider account for device-code sign-in).
+  - R19-5 is partly blocked (Windows and macOS hosts).
+  - Not started: R19-1, R19-2, R19-4, R19-6, R20-7, R20-8a–h, R20-9, R21-11, R21-12, R21-13.
+- Coming-soon controls: not reviewed in this session. Still owed: one line each with the reason.
+- Out of this batch, still open from before: context-archive 429 dispositions, OCR review of the 81 files, click-everything split, gap-matrix "Direct read" correction.
+- Process faults this session: the C2 button was committed before its test (session 1, not rewritten); the migration-3 test breakage was caught only by the full unit run.
