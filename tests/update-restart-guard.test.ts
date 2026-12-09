@@ -2,26 +2,33 @@ import { it, expect, beforeEach, afterEach } from 'vitest';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createHash } from 'node:crypto';
+import { createHash, generateKeyPairSync, sign } from 'node:crypto';
+import { unsignedManifest } from '../desktop/updates';
 import { UpdateManager, type UpdateConfig } from '../desktop/update-manager';
 
 // The update never starts an installer, and so never restarts the app, while a question waits for an
 // answer. If the waiting count cannot be read, the launch is refused too.
 let dir: string;
-const config: UpdateConfig = {
-  manifestUrl: 'https://updates.example.test/feed.json',
-  publicKey: 'unused-in-launch',
-  platform: 'linux-x64',
-  current: 1,
-};
+// A throwaway key pair for this test only; the release key is never in the repository.
+const pair = generateKeyPairSync('ed25519');
+const publicKey = pair.publicKey.export({ type: 'spki', format: 'pem' }).toString();
 const bytes = Buffer.from('signed installer bytes');
-const manifest = {
+const body = {
   version: 2,
   platform: 'linux-x64',
   url: 'https://updates.example.test/agentdesk-2.AppImage',
   sha256: createHash('sha256').update(bytes).digest('hex'),
   size: bytes.length,
-  signature: 'unused-in-launch',
+};
+const manifest = {
+  ...body,
+  signature: sign(null, Buffer.from(unsignedManifest(body)), pair.privateKey).toString('base64'),
+};
+const config: UpdateConfig = {
+  manifestUrl: 'https://updates.example.test/feed.json',
+  publicKey,
+  platform: 'linux-x64',
+  current: 1,
 };
 
 beforeEach(() => {
