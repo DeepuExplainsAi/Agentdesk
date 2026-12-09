@@ -274,9 +274,9 @@ export function registerProviders(
             secrets,
             { ...a, ...candidate },
             d,
-            (t) => {
+            (t, channel) => {
               emitted = true;
-              delta(t);
+              delta(t, channel);
             },
             signal,
             key,
@@ -423,7 +423,7 @@ export async function openAIStream(
   secrets: Secrets,
   a: Agent,
   d: Delivery,
-  delta: (text: string) => void,
+  delta: (text: string, channel?: 'thinking') => void,
   signal: AbortSignal,
   apiKey?: string,
   historyAttempts = 2,
@@ -581,6 +581,9 @@ export async function openAIStream(
       [];
     let answer = '';
     const consume = (value: any, complete = false) => {
+      // Reasoning text is shown in its own section; it never joins the answer.
+      const reasoning = value?.reasoning_content ?? value?.reasoning;
+      if (typeof reasoning === 'string' && reasoning) delta(reasoning, 'thinking');
       if (typeof value?.content === 'string') {
         answer += value.content;
         delta(value.content);

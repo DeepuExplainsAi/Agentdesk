@@ -1,6 +1,7 @@
 // Fake OpenAI-compatible provider for the on-screen checks. It answers in plain JSON (the parser's
 // non-stream branch). A user message that contains "schedule" makes it ask for schedule_task, once per
 // request chain. After a tool result it answers "Result received."; otherwise "Reply to: <message>".
+// A user message containing "think" gets a reply with reasoning_content and an answer.
 // `log` records every request in order, so a check can see what the model received.
 import { createServer, type Server } from 'node:http';
 import { freePort } from './ready.mts';
@@ -60,6 +61,14 @@ export async function startFakeProvider(): Promise<FakeProvider> {
               },
             },
           ],
+        };
+      } else if (/think/i.test(lastUser)) {
+        // Reasoning travels in its own field, apart from the answer.
+        log.push('reasoning:' + lastUser);
+        message = {
+          role: 'assistant',
+          content: 'Answer: 42.',
+          reasoning_content: 'Working out the units first.',
         };
       } else {
         log.push('reply:' + lastUser);

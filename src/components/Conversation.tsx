@@ -8,6 +8,7 @@ import { t as tr, threadLabel } from '../i18n';
 import { VoiceLoop } from './WebVoice';
 import { AgentDepth, ActivityCards } from './Depth';
 import { identity } from '../api';
+import { thinkingOpen, setThinkingOpen } from '../thinking-state';
 import { startBrowserDictation, speakBrowserText } from '../browser-voice';
 import {
   createSignal,
@@ -754,6 +755,9 @@ export default function Conversation(props: {
                       setMessageMenu(m.id);
                     }}
                   >
+                    <Show when={m.role === 'assistant' && m.reasoning}>
+                      <ThinkingSection id={m.id} text={m.reasoning || ''} />
+                    </Show>
                     <MessageText text={m.text} />
                     <Show when={m.status === 'streaming'}>
                       <span class="stream-cursor" />
@@ -1495,6 +1499,24 @@ export default function Conversation(props: {
         </div>
       </div>
     </div>
+  );
+}
+/** Reasoning text, collapsed by default and kept open or shut per turn. The answer is outside it. */
+function ThinkingSection(props: { id: string; text: string }) {
+  const [open, setOpen] = createSignal(thinkingOpen(props.id));
+  return (
+    <details
+      class="thinking-section"
+      open={open()}
+      onToggle={(e) => {
+        const next = e.currentTarget.open;
+        setOpen(next);
+        setThinkingOpen(props.id, next);
+      }}
+    >
+      <summary>{tr('thinkingSection')}</summary>
+      <div class="thinking-text">{props.text}</div>
+    </details>
   );
 }
 /** The plain limit sentence with the provider's name; older messages without a name keep the generic line. */

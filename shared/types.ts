@@ -55,6 +55,8 @@ export type ProviderErrorReason = 'rate_limited' | 'auth' | 'unavailable' | 'oth
 
 export type Message = {
   errorReason?: ProviderErrorReason;
+  /** The model's reasoning text for this turn, shown in the Thinking section, never in the answer. */
+  reasoning?: string;
   /** Provider display name and limit kind, for the plain limit sentence on screen. */
   errorProvider?: string;
   errorLimit?: 'rate' | 'usage';

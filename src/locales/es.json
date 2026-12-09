@@ -2389,6 +2389,7 @@
   "limitUsageBubble": "Límite de uso de {provider} alcanzado · Revisa el plan y los límites de uso, luego vuelve a intentarlo",
   "limitRateNotice": "{provider} limita las solicitudes. Espera un minuto y vuelve a intentarlo.",
   "limitUsageNotice": "Se alcanzó el límite de uso de {provider}. Revisa el plan y los límites de uso de esta cuenta y vuelve a intentarlo.",
+  "thinkingSection": "Razonamiento",
   "diagNoSteps": "Este turno no hizo llamadas a herramientas.",
   "soonProfileNeeds": "Elige primero un agente. Un perfil con nombre también necesita un nombre.",
   "soonChooseFiles": "Elige primero al menos un archivo. No se publica nada hasta que lo hagas.",

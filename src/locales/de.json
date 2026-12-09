@@ -2389,6 +2389,7 @@
   "limitUsageBubble": "Nutzungslimit von {provider} erreicht · Tarif und Nutzungslimits prüfen, dann erneut versuchen",
   "limitRateNotice": "{provider} begrenzt die Anfragen. Warte eine Minute und versuche es dann erneut.",
   "limitUsageNotice": "Das Nutzungslimit von {provider} ist erreicht. Prüfe Tarif und Nutzungslimits dieses Kontos und versuche es dann erneut.",
+  "thinkingSection": "Denken",
   "diagNoSteps": "Dieser Durchlauf hat keine Werkzeugaufrufe gemacht.",
   "soonProfileNeeds": "Wählen Sie zuerst einen Agenten. Ein benanntes Profil braucht außerdem einen Namen.",
   "soonChooseFiles": "Wählen Sie zuerst mindestens eine Datei. Vorher wird nichts veröffentlicht.",

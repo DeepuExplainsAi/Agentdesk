@@ -2389,6 +2389,7 @@
   "limitUsageBubble": "{provider} usage limit reached · Check the plan and usage limits, then retry",
   "limitRateNotice": "{provider} is rate limiting requests. Wait a minute, then try again.",
   "limitUsageNotice": "{provider} usage limit reached. Check this account's plan and usage limits, then try again.",
+  "thinkingSection": "Thinking",
   "diagNoSteps": "此轮未进行工具调用。",
   "soonProfileNeeds": "Choose an agent first. A named profile also needs a name.",
   "soonChooseFiles": "Choose at least one file first. Nothing is published until you do.",

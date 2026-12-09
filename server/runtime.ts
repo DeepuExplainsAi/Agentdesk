@@ -173,20 +173,24 @@ export class Runtime {
     });
     c.changed();
     let pending = '',
+      pendingThinking = '',
       lastFlush = 0;
     const flush = () => {
-      if (!pending) return;
+      if (!pending && !pendingThinking) return;
       message.text += pending;
+      if (pendingThinking) message.reasoning = (message.reasoning || '') + pendingThinking;
       pending = '';
+      pendingThinking = '';
       if (c.store.get('agents', a.id)) {
         c.message(message);
         c.changed();
       }
       lastFlush = Date.now();
     };
-    const delta = (text: string) => {
-      pending += text;
-      if (pending.length >= 8192 || Date.now() - lastFlush >= 45) flush();
+    const delta = (text: string, channel?: 'thinking') => {
+      if (channel === 'thinking') pendingThinking += text;
+      else pending += text;
+      if (pending.length + pendingThinking.length >= 8192 || Date.now() - lastFlush >= 45) flush();
     };
     try {
       if (a.provider === 'demo')
@@ -305,7 +309,7 @@ export class Runtime {
   external?: (
     a: Agent,
     d: Delivery,
-    delta: (text: string) => void,
+    delta: (text: string, channel?: 'thinking') => void,
     signal: AbortSignal,
   ) => Promise<void>;
   async settle(timeout = 3000) {
