@@ -8,8 +8,12 @@ export function DiagnosticsPanel() {
   const [error, setError] = createSignal('');
   const [turn, setTurn] = createSignal<any>();
   const [noTurn, setNoTurn] = createSignal(false);
-  const latest = () =>
-    [...(snapshot()?.deliveries ?? [])].sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0))[0];
+  const [noSteps, setNoSteps] = createSignal(false);
+  const sorted = () =>
+    [...(snapshot()?.deliveries ?? [])].sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
+  // The newest turn that made tool calls. A later routine run may have no steps, and an
+  // empty list would hide the step that was asked about.
+  const latest = () => sorted().find((d) => (d.workSteps?.length ?? 0) > 0) ?? sorted()[0];
 
   async function exportZip() {
     setBusy(true);
@@ -33,10 +37,13 @@ export function DiagnosticsPanel() {
   async function loadTurn() {
     const delivery = latest();
     setNoTurn(!delivery);
+    setNoSteps(false);
     setTurn(undefined);
     if (!delivery) return;
     try {
-      setTurn(await command('turn.steps', { deliveryId: delivery.id }));
+      const out = await command<any>('turn.steps', { deliveryId: delivery.id });
+      setTurn(out);
+      setNoSteps(!out.steps?.length);
     } catch (e) {
       setError((e as Error).message);
     }
@@ -63,6 +70,9 @@ export function DiagnosticsPanel() {
       </Show>
       <Show when={noTurn()}>
         <p>{tr('diagNoTurn')}</p>
+      </Show>
+      <Show when={noSteps()}>
+        <p>{tr('diagNoSteps')}</p>
       </Show>
       <Show when={turn()}>
         <ol class="turn-steps">

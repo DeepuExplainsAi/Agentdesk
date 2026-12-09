@@ -2384,5 +2384,6 @@
   "vaultExposure": "Expuesto: un inicio de sesión guardado solo se completa en su sitio exacto, tras tu aprobación. No expuesto: los secretos nunca llegan al chat, a un modelo ni a las exportaciones.",
   "navHere": "Ya estás en esta página",
   "rateLimitBubble": "Límite de uso alcanzado · Espera un minuto y vuelve a intentarlo",
-  "rateLimitNotice": "El proveedor limita las solicitudes. Espera un minuto y vuelve a intentarlo."
+  "rateLimitNotice": "El proveedor limita las solicitudes. Espera un minuto y vuelve a intentarlo.",
+  "diagNoSteps": "Este turno no hizo llamadas a herramientas."
 }

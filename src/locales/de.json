@@ -2384,5 +2384,6 @@
   "vaultExposure": "Offengelegt: Ein gespeichertes Login wird nur nach deiner Freigabe in genau diese Seite eingefügt. Nicht offengelegt: Geheimwerte gelangen nie in Chat, Modell oder Exporte.",
   "navHere": "Sie sind bereits auf dieser Seite",
   "rateLimitBubble": "Rate-Limit erreicht · Eine Minute warten, dann erneut versuchen",
-  "rateLimitNotice": "Der Anbieter begrenzt die Anfragen. Warte eine Minute und versuche es dann erneut."
+  "rateLimitNotice": "Der Anbieter begrenzt die Anfragen. Warte eine Minute und versuche es dann erneut.",
+  "diagNoSteps": "Dieser Durchlauf hat keine Werkzeugaufrufe gemacht."
 }
