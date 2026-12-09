@@ -76,7 +76,7 @@ Appended once per session and per item. Newest block last.
 - Not started: R19-1, R19-2, R19-4, R19-6, R20-7, R20-8a–h, R20-9, R21-11, R21-12, R21-13.
 - Coming-soon one-line reasons: not yet done across the app; the provider rows already show theirs.
 
-## Session 4 (branch arena/bd385eda-agentdesk, head 89a33c7)
+## Session 4 (session branch, head 89a33c7)
 
 Fixes and closures (each red first, then green):
 - Finding 1, init script: own free port and own child's ready line (5ea82d8, 36a452a).

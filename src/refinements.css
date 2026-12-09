@@ -1739,10 +1739,10 @@
 .check-row {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: var(--size-8px);
 }
 .check-row input[type='checkbox'] {
-  width: auto;
-  margin: 0;
+  width: initial;
+  margin: initial;
   flex: none;
 }
