@@ -250,7 +250,7 @@
         "The vault screen shows one line on what is exposed and what is not"
       ],
       "passes": true,
-      "evidence": "Three steps evidenced: safeStorage refusal and Linux basic_text refusal (tests/r21-13-secure-store.test.ts 2/2); no secret in logs or errors (tests/r21-13-no-secret-in-errors.test.ts 3/3); vault line on screen: scripts/r19-21/vault-line-check.mts PASS (red b5cb4be-preceding commit, green b5cb4be) shows one line 'Exposed: ... Not exposed: ...' on the Vault banner, in all 12 locales. Screenshot r21-13-vault-screen.png seen by eye."
+      "evidence": "Three steps evidenced: safeStorage refusal and Linux basic_text refusal (tests/r21-13-secure-store.test.ts 2/2); no secret in logs or errors (tests/r21-13-no-secret-in-errors.test.ts 3/3); vault line on screen: scripts/r19-21/vault-line-check.mts PASS (red: commit 'Red: R21-13 on-screen check', green: b5cb4be) shows one line 'Exposed: ... Not exposed: ...' on the Vault banner, in all 12 locales. Screenshot r21-13-vault-screen.png seen by eye."
     }
   ]
 }
