@@ -1645,3 +1645,11 @@ body .workflow-stage .node-result summary {
   min-height: var(--design-21);
   margin: var(--size-zero);
 }
+
+/* The logo swatch is a span, so the general-settings row rule (flex 1 1 180px) stretched it. Keep its 36px square. */
+.general-settings .setting-row > span.server-square {
+  flex: none;
+  width: var(--size-36px);
+  height: var(--size-36px);
+  min-width: 0;
+}
