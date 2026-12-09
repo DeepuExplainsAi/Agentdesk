@@ -1,6 +1,7 @@
 import { readWindowState, writeWindowState } from './window-state';
 import { readFileSync } from 'node:fs';
 import { UpdateManager, numericVersion } from './update-manager';
+import { waitingQuestionCount } from './questions-count';
 import {
   app,
   BrowserWindow,
@@ -136,7 +137,12 @@ else {
             return { available: true, version: (await updater.check()).version };
           if (action === 'stage') return await updater.stage();
           if (action === 'install' || action === 'rollback') {
-            const result = await updater.launch(action === 'rollback');
+            // The true number of waiting questions from the attached server; any failure refuses the launch.
+            const result = await updater.launch(action === 'rollback', undefined, () =>
+              waitingQuestionCount(base, (url, init) =>
+                window!.webContents.session.fetch(url, init as any),
+              ),
+            );
             app.quit();
             return result;
           }
