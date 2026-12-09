@@ -1,0 +1,26 @@
+[
+  {
+    "surface": "providers",
+    "scale": 1,
+    "pageOverflowPx": 0,
+    "clipped": []
+  },
+  {
+    "surface": "settings-general",
+    "scale": 1,
+    "pageOverflowPx": 0,
+    "clipped": []
+  },
+  {
+    "surface": "providers",
+    "scale": 1.25,
+    "pageOverflowPx": 0,
+    "clipped": []
+  },
+  {
+    "surface": "settings-general",
+    "scale": 1.25,
+    "pageOverflowPx": 0,
+    "clipped": []
+  }
+]

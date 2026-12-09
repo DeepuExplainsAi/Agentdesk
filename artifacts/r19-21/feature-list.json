@@ -115,7 +115,7 @@
         "Screenshot per surface at 100% and at 125%, inspected by eye"
       ],
       "passes": false,
-      "evidence": "Not started. Needs a visual pass at 100% and 125% with screenshots inspected by eye; no change made yet."
+      "evidence": "Partly. scripts/r19-21/visual-check.mts runs on a fresh profile at 100% (scale 1) and 125% (device scale 1.25), one fresh stack per scale. Measured: no page horizontal overflow and no clipped text on providers or Settings > General (artifacts/r19-21/notes/r20-7-measure.json). Seen by eye at 125%: artifacts/r19-21/screens/r20-7-providers-125.png (Coming-soon lines fit on one line) and r20-7-settings-general-125.png (analytics row fits). Not done: the question card, the live waiting timer and the floating notice are not reachable on a fresh profile without a running agent, so they have no screenshot; the 100% screenshots are captured but not yet inspected by eye; the remaining Settings tabs and side-panel tabs are not captured."
     },
     {
       "id": "R20-8a",
