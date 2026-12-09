@@ -29,6 +29,11 @@ lines.on('line', (line) => {
     out({ type: 'turn.end' });
     return;
   }
+  if (req.mode === 'hang') {
+    // Never ends the turn: only a cancel or a kill frees the pool slot.
+    out({ type: 'delta', text: 'hanging' });
+    return;
+  }
   if (req.mode === 'error-event') {
     out({ type: 'error', message: 'provider said no' });
     out({ type: 'turn.end' });
