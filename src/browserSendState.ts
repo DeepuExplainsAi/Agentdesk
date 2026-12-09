@@ -79,24 +79,30 @@ export function settleSend(
 /**
  * A session ended (`generation` is the ended session). Cancels only what that session owned: its
  * failed records and its pending cleanup. A newer session's pending cleanup and notice stay.
- * Red form: mirrors the previous listener, which cancelled every pending cleanup.
  */
 export function endSessionState(
   all: Record<string, BrowserMessageState>,
   generation: number | undefined,
 ): Record<string, BrowserMessageState> {
+  const ended = Number.isSafeInteger(generation) ? generation : undefined;
   return Object.fromEntries(
     Object.entries(all).map(([key, state]) => {
-      const ended =
-        !state.failed ||
-        state.failed.generation === undefined ||
-        generation === undefined ||
-        state.failed.generation === generation;
+      const ownsCleanup =
+        !!state.clearPending && ended !== undefined && state.clearGeneration === ended;
+      const ownsFailed =
+        !!state.failed &&
+        ended !== undefined &&
+        (state.failed.generation === undefined || state.failed.generation === ended);
+      if (!ownsCleanup && !ownsFailed) return [key, state];
       return [
         key,
-        ended
-          ? { ...state, failed: undefined, storageNotice: undefined, clearPending: false }
-          : state,
+        {
+          ...state,
+          failed: ownsFailed ? undefined : state.failed,
+          storageNotice: undefined,
+          clearPending: ownsCleanup ? false : state.clearPending,
+          clearGeneration: ownsCleanup ? undefined : state.clearGeneration,
+        },
       ];
     }),
   );

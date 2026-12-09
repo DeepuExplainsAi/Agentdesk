@@ -9,7 +9,12 @@ import {
   loadFailedBrowserMessages,
   saveFailedBrowserMessage,
 } from '../browserFailedMessages';
-import { settleSend, type BrowserMessageState, type SendOutcome } from '../browserSendState';
+import {
+  endSessionState,
+  settleSend,
+  type BrowserMessageState,
+  type SendOutcome,
+} from '../browserSendState';
 import { t as tr, threadLabel } from '../i18n';
 import { AgentDepth } from './Depth';
 import { RoutineForm } from './Schedule';
@@ -477,11 +482,13 @@ function updateBrowserMessage(
     if (next.failed !== before) {
       const saved = saveFailedBrowserMessage(key, next.failed);
       next = saved
-        ? { ...next, storageNotice: undefined, clearPending: false }
+        ? { ...next, storageNotice: undefined, clearPending: false, clearGeneration: undefined }
         : {
             ...next,
             storageNotice: next.failed ? 'save' : 'clear',
             clearPending: !next.failed,
+            // The cleanup belongs to the session that is current now; only its end cancels it.
+            clearGeneration: next.failed ? undefined : currentSessionEpoch(),
           };
     }
     return { ...all, [key]: next };
@@ -503,7 +510,12 @@ function retryFailedClear(key: string) {
         clearRetries.delete(key);
         setBrowserMessages((all) => ({
           ...all,
-          [key]: { ...all[key], storageNotice: undefined, clearPending: false },
+          [key]: {
+            ...all[key],
+            storageNotice: undefined,
+            clearPending: false,
+            clearGeneration: undefined,
+          },
         }));
       } else attempt();
     }, 1000);
@@ -522,25 +534,9 @@ if (typeof window !== 'undefined')
 // Sign-out and expired sessions clear stored sends; open panes drop theirs too.
 if (typeof window !== 'undefined')
   window.addEventListener(FAILED_MESSAGES_CLEARED_EVENT, (event) => {
-    // Only this session's records leave memory; a newer session's records stay.
+    // Only the ended session's records and pending cleanup are cancelled; a newer session's stay.
     const scope = (event as CustomEvent<{ generation?: number }>).detail?.generation;
-    setBrowserMessages((all) =>
-      Object.fromEntries(
-        Object.entries(all).map(([key, state]) => {
-          const ended =
-            !state.failed ||
-            state.failed.generation === undefined ||
-            scope === undefined ||
-            state.failed.generation === scope;
-          return [
-            key,
-            ended
-              ? { ...state, failed: undefined, storageNotice: undefined, clearPending: false }
-              : state,
-          ];
-        }),
-      ),
-    );
+    setBrowserMessages((all) => endSessionState(all, scope));
   });
 function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [loginRequests, setLoginRequests] = createSignal<any[]>([]);
