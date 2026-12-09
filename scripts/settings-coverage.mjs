@@ -18,3 +18,14 @@ export function missingCoverage(coverage, sections, scales) {
         out.push(`${section} at ${Math.round(scale * 100)}%`);
   return out;
 }
+
+// Coverage key: the scope is part of the name, because the same tab name can appear in each scope.
+export function sectionName(scope, section) {
+  return `${scope} › ${section}`;
+}
+
+// A scope button opens when it flips the scope; any other section opens when its heading matches.
+export const SCOPE_LABELS = ['Your settings', 'Local server settings'];
+export function scopeSwitchOpened(section, scopeButtonText) {
+  return SCOPE_LABELS.includes(section) && !scopeButtonText.includes(section);
+}

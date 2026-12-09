@@ -7,8 +7,13 @@ import { randomBytes } from 'node:crypto';
 import { chromium, type Page } from 'playwright-core';
 import { chromiumOptions } from '../../server/chromium';
 import { startStack, openSettings } from './harness.mts';
-// @ts-expect-error plain .mjs helper
-import { coverageFailures, missingCoverage } from '../settings-coverage.mjs';
+import {
+  coverageFailures,
+  missingCoverage,
+  sectionName,
+  scopeSwitchOpened,
+  SCOPE_LABELS,
+} from '../settings-coverage.mjs';
 
 const shots = 'artifacts/r19-21/screens';
 mkdirSync(shots, { recursive: true });
@@ -113,11 +118,32 @@ try {
         () => {},
       );
       await openSettings(page);
-      const sections = await sidebarSections(page);
-      sectionList = sections;
-      for (const section of sections) {
+      // Plan: the default scope's sections (the scope button flips to the local scope), then every
+      // section of the local scope. Each entry is opened from a fresh page, in its own scope.
+      const localScope = SCOPE_LABELS[1];
+      const defaultSections = await sidebarSections(page);
+      await page
+        .getByRole('button', { name: localScope, exact: true })
+        .first()
+        .click({ timeout: 15000 });
+      await page.waitForTimeout(400);
+      const localSections = (await sidebarSections(page)).filter((n) => !SCOPE_LABELS.includes(n));
+      const plan: { scope: string; section: string }[] = [
+        ...defaultSections.map((section) => ({ scope: SCOPE_LABELS[0], section })),
+        ...localSections.map((section) => ({ scope: localScope, section })),
+      ];
+      sectionList = plan.map((p) => sectionName(p.scope, p.section));
+      for (const { scope, section } of plan) {
+        const name = sectionName(scope, section);
         await page.goto(stack.webUrl, { waitUntil: 'domcontentloaded' });
         await openSettings(page);
+        if (scope === localScope) {
+          await page
+            .getByRole('button', { name: localScope, exact: true })
+            .first()
+            .click({ timeout: 15000 });
+          await page.waitForTimeout(300);
+        }
         const clicked = await page
           .getByRole('button', { name: section, exact: true })
           .first()
@@ -127,16 +153,24 @@ try {
             () => false,
           );
         await page.waitForTimeout(400);
-        // Opened means the section heading is shown, not just that the button was clicked.
+        // Opened means the heading shows the section, or a scope button flipped the scope.
         const headings = clicked ? await page.locator('h1, h2').allInnerTexts() : [];
-        const opened = headings.some((h) => h.trim().toLowerCase() === section.toLowerCase());
-        const measured = opened ? await measureMain(page, section, scale) : [];
+        const scopeText = await page
+          .locator('.settings-scope')
+          .first()
+          .innerText()
+          .catch(() => '');
+        const opened =
+          clicked &&
+          (headings.some((h) => h.trim().toLowerCase() === section.toLowerCase()) ||
+            scopeSwitchOpened(section, scopeText));
+        const measured = opened ? await measureMain(page, name, scale) : [];
         rows.push(...measured);
-        const slug = section.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
         const shot = `${shots}/settings-sweep-${slug}-${scale === 1 ? 100 : 125}.png`;
         await page.screenshot({ path: shot });
         coverage.push({
-          section,
+          section: name,
           scale,
           opened,
           controls: measured.length,
