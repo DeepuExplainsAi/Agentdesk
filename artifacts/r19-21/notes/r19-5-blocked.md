@@ -6,12 +6,13 @@ Built here:
 
 Not built here:
 - Linux AppImage. The desktop build step runs; electron-builder then needs the Electron binary from a GitHub release asset host (release-assets.githubusercontent.com). That host returns 000 from this sandbox, so the download cannot complete.
-  Step a person runs on a machine with internet access:
-    npm ci
+  Once, before the steps: `npm ci` (installs dependencies; needs registry access).
+  Step a person runs on a machine with internet access (in this order; the web build puts dist/ in place before packaging):
+    npm run build
     npm run desktop:build
     npx electron-builder --linux AppImage --config desktop/electron-builder.yml --publish never
-- Windows installer (nsis): needs a Windows host with the same commands and `--win nsis`.
-- macOS installer (dmg): needs a Mac with `--mac dmg`. Signing and notarisation need the owner's certificates.
+- Windows installer (nsis): needs a Windows host. Same steps, starting with `npm run build`, then `npm run desktop:build`, then `npx electron-builder --win nsis --config desktop/electron-builder.yml --publish never`.
+- macOS installer (dmg): needs a Mac. Same steps, starting with `npm run build`, then `npm run desktop:build`, then `npx electron-builder --mac dmg --config desktop/electron-builder.yml --publish never`. Signing and notarisation need the owner's certificates.
 - Signed release feed: a person runs
     AGENTDESK_RELEASE_PRIVATE_KEY_FILE=<release key outside the repo> npx tsx scripts/release-feed.mts <artifact> <version> <platform> <https-url>
   The key file is never in the repository.
