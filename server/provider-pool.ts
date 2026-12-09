@@ -39,6 +39,8 @@ type Slot = {
   startedAt: number;
   timer?: ReturnType<typeof setTimeout>;
   stopping?: boolean;
+  /** Resolves when a retired child has exited; the next turn waits for it. */
+  exited?: Promise<void>;
   queue: Promise<unknown>;
   stderr: string;
   /** Pending while a crashed child's process group is being cleared; no replacement starts before it. */
@@ -227,6 +229,9 @@ export class ProviderPool {
         return Promise.reject(new PublicError('Provider could not start'));
       }
     }
+    // A retired child is still closing: its input is gone, so the next turn waits for its exit.
+    if (slot.child && slot.stopping && slot.exited)
+      return slot.exited.then(() => this.turn(key, slot, request, onLine, signal));
     const child = slot.child!;
     const pid = child.pid!;
     return new Promise((resolve, reject) => {
@@ -248,12 +253,16 @@ export class ProviderPool {
             ? new PublicError('Turn cancelled')
             : new PublicError('Provider exited during the turn'),
         );
+      // This child carries only this request; an intentional end is not a crash, so no backoff.
+      const retire = () => {
+        slot.stopping = true;
+        slot.exited = new Promise<void>((resolve) => child.once('exit', () => resolve()));
+        this.kill(child);
+      };
       const onCancel = () => {
         if (done) return;
         cancelling = true;
-        // This child carries only this request; an intentional end is not a crash, so no backoff.
-        slot.stopping = true;
-        this.kill(child);
+        retire();
       };
       signal?.addEventListener('abort', onCancel, { once: true });
       const handle = (line: string) => {
@@ -267,7 +276,9 @@ export class ProviderPool {
         try {
           onLine(event);
         } catch (error) {
-          // The consumer's failure fails this turn; it is not swallowed.
+          // The consumer's failure fails this turn, and the rest of the failed turn may still be
+          // in the stream. Retire this child (an intentional end, no backoff); the next turn starts fresh.
+          retire();
           finish(
             error instanceof Error ? error : new PublicError('Provider event could not be handled'),
           );
