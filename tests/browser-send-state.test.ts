@@ -1,5 +1,5 @@
 import { it, expect, beforeEach, vi } from 'vitest';
-import { settleSend, type BrowserMessageState } from '../src/browserSendState';
+import { endSessionState, settleSend, type BrowserMessageState } from '../src/browserSendState';
 import {
   FAILED_BROWSER_MESSAGES_KEY,
   clearFailedBrowserMessages,
@@ -156,4 +156,18 @@ it('a save made with the old generation after cleanup leaves the store clean', (
     now,
   );
   expect(localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY)).toBeNull();
+});
+
+it('a late clear for an old session leaves a newer session pending cleanup and its notice', () => {
+  const pending: Record<string, BrowserMessageState> = {
+    agent: { storageNotice: 'clear', clearPending: true, clearGeneration: 1 },
+  };
+  const after = endSessionState(pending, 0);
+  expect(after.agent).toMatchObject({
+    clearPending: true,
+    storageNotice: 'clear',
+    clearGeneration: 1,
+  });
+  const own = endSessionState(pending, 1);
+  expect(own.agent).toMatchObject({ clearPending: false, storageNotice: undefined });
 });

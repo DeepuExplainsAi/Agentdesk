@@ -11,6 +11,8 @@ export type BrowserMessageState = {
   storageNotice?: 'save' | 'clear';
   // An accepted send's stored copy is still present. The clear is retried; the message is never sent again.
   clearPending?: boolean;
+  // The session generation whose cleanup is pending. Only an end of that session cancels it.
+  clearGeneration?: number;
   error?: string;
   sent?: boolean;
   // The send was started in a session that has since ended (sign-out or 401). Nothing it did is kept.
@@ -72,4 +74,30 @@ export function settleSend(
     pendingId: undefined,
     error,
   };
+}
+
+/**
+ * A session ended (`generation` is the ended session). Cancels only what that session owned: its
+ * failed records and its pending cleanup. A newer session's pending cleanup and notice stay.
+ * Red form: mirrors the previous listener, which cancelled every pending cleanup.
+ */
+export function endSessionState(
+  all: Record<string, BrowserMessageState>,
+  generation: number | undefined,
+): Record<string, BrowserMessageState> {
+  return Object.fromEntries(
+    Object.entries(all).map(([key, state]) => {
+      const ended =
+        !state.failed ||
+        state.failed.generation === undefined ||
+        generation === undefined ||
+        state.failed.generation === generation;
+      return [
+        key,
+        ended
+          ? { ...state, failed: undefined, storageNotice: undefined, clearPending: false }
+          : state,
+      ];
+    }),
+  );
 }
