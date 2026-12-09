@@ -4,6 +4,7 @@ import {
   FAILED_BROWSER_MESSAGES_KEY,
   clearFailedBrowserMessages,
   currentSessionEpoch,
+  endSessionAfter,
   saveFailedBrowserMessage,
   type FailedBrowserMessage,
 } from '../src/browserFailedMessages';
@@ -110,4 +111,37 @@ it('a late 401 from an ended session leaves a newer session record in place', ()
   const stored = JSON.parse(localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY) || '{}');
   expect(stored['session-b']).toMatchObject({ text: 'Kept', id: 'b-1' });
   expect(currentSessionEpoch()).toBe(sessionB);
+});
+
+it('logout in flight: a record saved by a newer session survives the logout clear', async () => {
+  const now = Date.now();
+  saveFailedBrowserMessage(
+    'session-a',
+    {
+      text: 'Old',
+      id: 'a-1',
+      savedAt: now,
+      generation: currentSessionEpoch(),
+    } as FailedBrowserMessage,
+    now,
+  );
+  let finish!: () => void;
+  const logout = endSessionAfter(() => new Promise<void>((resolve) => (finish = resolve)));
+  // Another tab ends this session and starts a new one, which saves a send.
+  clearFailedBrowserMessages(currentSessionEpoch());
+  saveFailedBrowserMessage(
+    'session-b',
+    {
+      text: 'Kept',
+      id: 'b-1',
+      savedAt: now,
+      generation: currentSessionEpoch(),
+    } as FailedBrowserMessage,
+    now,
+  );
+  finish();
+  await logout;
+  const stored = JSON.parse(localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY) || '{}');
+  expect(stored['session-a']).toBeUndefined();
+  expect(stored['session-b']).toMatchObject({ text: 'Kept', id: 'b-1' });
 });

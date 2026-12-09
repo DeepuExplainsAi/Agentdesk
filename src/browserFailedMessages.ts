@@ -125,3 +125,9 @@ export function clearFailedBrowserMessages(scope = currentSessionEpoch()) {
     new CustomEvent(FAILED_MESSAGES_CLEARED_EVENT, { detail: { generation: scope } }),
   );
 }
+
+/** Runs a sign-out request, then ends the session it belonged to. */
+export async function endSessionAfter(request: () => Promise<unknown>): Promise<void> {
+  await request();
+  clearFailedBrowserMessages();
+}

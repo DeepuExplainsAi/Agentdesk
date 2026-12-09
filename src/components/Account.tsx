@@ -1,4 +1,4 @@
-import { clearFailedBrowserMessages } from '../browserFailedMessages';
+import { endSessionAfter } from '../browserFailedMessages';
 import { t as tr } from '../i18n';
 import { createSignal, Show, For, type JSX } from 'solid-js';
 import { identity, authState, authRequest, connect, notify, snapshot, setSnapshot } from '../api';
@@ -142,8 +142,7 @@ export function AccountSettings() {
       <button
         class="subtle"
         onClick={async () => {
-          await authRequest('logout');
-          clearFailedBrowserMessages();
+          await endSessionAfter(() => authRequest('logout'));
           setSnapshot(undefined);
           await connect();
         }}
