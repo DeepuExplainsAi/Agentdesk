@@ -124,8 +124,8 @@
       "steps": [
         "Session-not-loaded state reopens the session (behaviour test)"
       ],
-      "passes": false,
-      "evidence": "Not started. Behaviour test for session-not-loaded reopening is not written."
+      "passes": true,
+      "evidence": "tests/r20-8a-session-resume.test.ts 2/2 at engine level (red d27a5ed, green 4f529c8). A fake ACP provider refuses the first session/load with 'Session not loaded' and accepts the resume; the turn finishes with session, delta, finish and no error event; a second refusal gives one honest error after exactly one resume. Implemented in server/runner.ts (one resume, SessionUnavailableError crosses the runner boundary)."
     },
     {
       "id": "R20-8b",
