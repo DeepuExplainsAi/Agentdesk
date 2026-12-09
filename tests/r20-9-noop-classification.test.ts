@@ -16,7 +16,8 @@ it('every row carries one of the classes', () => {
 it('real no-ops are zero, and the summary reports the classes', () => {
   const count = (c: string) => json.rows.filter((r: any) => r.classification === c).length;
   expect(json.summary.classes).toBeTypeOf('object');
-  expect(json.summary.classes['c-real-noop']).toBe(0);
+  // A class with no rows is absent from the summary; absent means zero.
+  expect(json.summary.classes['c-real-noop'] ?? 0).toBe(0);
   expect(count('c-real-noop')).toBe(0);
   expect(json.summary.noOp).toBe(0);
 });

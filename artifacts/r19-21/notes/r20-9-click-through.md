@@ -1,10 +1,11 @@
 # R20-9 click-through, fresh profile
 
 Controls recorded: 1405
-acted: 1204
+acted: 1296
 disabled with reason: 40
 disabled, no reason: 0
-no-op (silent): 161
+already selected before the press (nothing to change): 69
+no-op (silent, real): 0
 covered by another layer (listed, not pressed): 0
 error: 0
 skipped (reason in table): 0
@@ -27,7 +28,7 @@ skipped (reason in table): 0
 | top: Agents | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Agents | button "Sidebar filters" | a visible change | visible text changed | acted |
 | top: Agents | button "New chat" | a visible change | visible text changed | acted |
-| top: Agents | button "All" | a visible change | nothing changed | no-op |
+| top: Agents | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Agents | button "Unread" | a visible change | visible text changed | acted |
 | top: Agents | button "Needs you" | a visible change | page markup changed | acted |
 | top: Agents | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -37,7 +38,7 @@ skipped (reason in table): 0
 | top: Agents | button "Dismiss Browser extension" | a visible change | visible text changed | acted |
 | top: Agents | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Agents | button "Cancel" | a visible change | page markup changed | acted |
-| top: Agents | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| top: Agents | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Agents | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | top: Agents | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | top: Agents | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -55,11 +56,11 @@ skipped (reason in table): 0
 | top: Agents | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | top: Agents | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | top: Agents | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| top: Agents | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| top: Agents | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| top: Agents | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| top: Agents | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | top: Agents | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | top: Agents | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| top: Agents | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| top: Agents | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Agents | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | top: Agents | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | top: Agents | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -71,8 +72,8 @@ skipped (reason in table): 0
 | top: Agents | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | top: Agents | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | top: Agents | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| top: Agents | select "default low medium high" | a visible change | nothing changed | no-op |
-| top: Agents | select "Model" | a visible change | nothing changed | no-op |
+| top: Agents | select "default low medium high" | a visible change | field value changed | acted |
+| top: Agents | select "Model" | a visible change | field value changed | acted |
 | top: Agents | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Workflows | button "AgentDesk home" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Workflows | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -90,7 +91,7 @@ skipped (reason in table): 0
 | top: Workflows | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Workflows | button "Sidebar filters" | a visible change | visible text changed | acted |
 | top: Workflows | button "New chat" | a visible change | visible text changed | acted |
-| top: Workflows | button "All" | a visible change | nothing changed | no-op |
+| top: Workflows | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Workflows | button "Unread" | a visible change | visible text changed | acted |
 | top: Workflows | button "Needs you" | a visible change | page markup changed | acted |
 | top: Workflows | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -98,7 +99,7 @@ skipped (reason in table): 0
 | top: Workflows | button "Create your first agent" | a visible change | page markup changed | acted |
 | top: Workflows | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Workflows | button "Cancel" | a visible change | page markup changed | acted |
-| top: Workflows | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| top: Workflows | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Workflows | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | top: Workflows | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | top: Workflows | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -116,11 +117,11 @@ skipped (reason in table): 0
 | top: Workflows | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | top: Workflows | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | top: Workflows | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| top: Workflows | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| top: Workflows | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| top: Workflows | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| top: Workflows | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | top: Workflows | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | top: Workflows | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| top: Workflows | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| top: Workflows | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Workflows | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | top: Workflows | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | top: Workflows | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -132,8 +133,8 @@ skipped (reason in table): 0
 | top: Workflows | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | top: Workflows | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | top: Workflows | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| top: Workflows | select "default low medium high" | a visible change | nothing changed | no-op |
-| top: Workflows | select "Model" | a visible change | nothing changed | no-op |
+| top: Workflows | select "default low medium high" | a visible change | field value changed | acted |
+| top: Workflows | select "Model" | a visible change | field value changed | acted |
 | top: Workflows | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Threads | button "AgentDesk home" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Threads | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -151,7 +152,7 @@ skipped (reason in table): 0
 | top: Threads | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Threads | button "Sidebar filters" | a visible change | visible text changed | acted |
 | top: Threads | button "New chat" | a visible change | visible text changed | acted |
-| top: Threads | button "All" | a visible change | nothing changed | no-op |
+| top: Threads | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Threads | button "Unread" | a visible change | visible text changed | acted |
 | top: Threads | button "Needs you" | a visible change | page markup changed | acted |
 | top: Threads | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -159,7 +160,7 @@ skipped (reason in table): 0
 | top: Threads | button "Create your first agent" | a visible change | page markup changed | acted |
 | top: Threads | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Threads | button "Cancel" | a visible change | page markup changed | acted |
-| top: Threads | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| top: Threads | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Threads | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | top: Threads | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | top: Threads | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -177,11 +178,11 @@ skipped (reason in table): 0
 | top: Threads | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | top: Threads | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | top: Threads | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| top: Threads | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| top: Threads | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| top: Threads | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| top: Threads | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | top: Threads | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | top: Threads | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| top: Threads | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| top: Threads | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Threads | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | top: Threads | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | top: Threads | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -193,8 +194,8 @@ skipped (reason in table): 0
 | top: Threads | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | top: Threads | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | top: Threads | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| top: Threads | select "default low medium high" | a visible change | nothing changed | no-op |
-| top: Threads | select "Model" | a visible change | nothing changed | no-op |
+| top: Threads | select "default low medium high" | a visible change | field value changed | acted |
+| top: Threads | select "Model" | a visible change | field value changed | acted |
 | top: Threads | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Usage | button "AgentDesk home" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Usage | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -212,7 +213,7 @@ skipped (reason in table): 0
 | top: Usage | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Usage | button "Sidebar filters" | a visible change | visible text changed | acted |
 | top: Usage | button "New chat" | a visible change | visible text changed | acted |
-| top: Usage | button "All" | a visible change | nothing changed | no-op |
+| top: Usage | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Usage | button "Unread" | a visible change | visible text changed | acted |
 | top: Usage | button "Needs you" | a visible change | page markup changed | acted |
 | top: Usage | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -220,7 +221,7 @@ skipped (reason in table): 0
 | top: Usage | button "Create your first agent" | a visible change | page markup changed | acted |
 | top: Usage | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Usage | button "Cancel" | a visible change | page markup changed | acted |
-| top: Usage | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| top: Usage | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Usage | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | top: Usage | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | top: Usage | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -238,11 +239,11 @@ skipped (reason in table): 0
 | top: Usage | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | top: Usage | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | top: Usage | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| top: Usage | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| top: Usage | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| top: Usage | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| top: Usage | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | top: Usage | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | top: Usage | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| top: Usage | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| top: Usage | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Usage | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | top: Usage | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | top: Usage | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -254,8 +255,8 @@ skipped (reason in table): 0
 | top: Usage | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | top: Usage | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | top: Usage | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| top: Usage | select "default low medium high" | a visible change | nothing changed | no-op |
-| top: Usage | select "Model" | a visible change | nothing changed | no-op |
+| top: Usage | select "default low medium high" | a visible change | field value changed | acted |
+| top: Usage | select "Model" | a visible change | field value changed | acted |
 | top: Usage | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Schedule | button "AgentDesk home" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Schedule | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -273,7 +274,7 @@ skipped (reason in table): 0
 | top: Schedule | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Schedule | button "Sidebar filters" | a visible change | visible text changed | acted |
 | top: Schedule | button "New chat" | a visible change | visible text changed | acted |
-| top: Schedule | button "All" | a visible change | nothing changed | no-op |
+| top: Schedule | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Schedule | button "Unread" | a visible change | visible text changed | acted |
 | top: Schedule | button "Needs you" | a visible change | page markup changed | acted |
 | top: Schedule | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -281,7 +282,7 @@ skipped (reason in table): 0
 | top: Schedule | button "Create your first agent" | a visible change | page markup changed | acted |
 | top: Schedule | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Schedule | button "Cancel" | a visible change | page markup changed | acted |
-| top: Schedule | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| top: Schedule | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Schedule | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | top: Schedule | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | top: Schedule | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -299,11 +300,11 @@ skipped (reason in table): 0
 | top: Schedule | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | top: Schedule | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | top: Schedule | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| top: Schedule | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| top: Schedule | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| top: Schedule | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| top: Schedule | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | top: Schedule | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | top: Schedule | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| top: Schedule | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| top: Schedule | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Schedule | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | top: Schedule | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | top: Schedule | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -315,8 +316,8 @@ skipped (reason in table): 0
 | top: Schedule | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | top: Schedule | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | top: Schedule | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| top: Schedule | select "default low medium high" | a visible change | nothing changed | no-op |
-| top: Schedule | select "Model" | a visible change | nothing changed | no-op |
+| top: Schedule | select "default low medium high" | a visible change | field value changed | acted |
+| top: Schedule | select "Model" | a visible change | field value changed | acted |
 | top: Schedule | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Library | button "AgentDesk home" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Library | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -334,7 +335,7 @@ skipped (reason in table): 0
 | top: Library | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Library | button "Sidebar filters" | a visible change | visible text changed | acted |
 | top: Library | button "New chat" | a visible change | visible text changed | acted |
-| top: Library | button "All" | a visible change | nothing changed | no-op |
+| top: Library | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Library | button "Unread" | a visible change | visible text changed | acted |
 | top: Library | button "Needs you" | a visible change | page markup changed | acted |
 | top: Library | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -342,7 +343,7 @@ skipped (reason in table): 0
 | top: Library | button "Create your first agent" | a visible change | page markup changed | acted |
 | top: Library | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Library | button "Cancel" | a visible change | page markup changed | acted |
-| top: Library | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| top: Library | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Library | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | top: Library | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | top: Library | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -360,11 +361,11 @@ skipped (reason in table): 0
 | top: Library | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | top: Library | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | top: Library | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| top: Library | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| top: Library | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| top: Library | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| top: Library | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | top: Library | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | top: Library | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| top: Library | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| top: Library | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Library | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | top: Library | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | top: Library | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -376,8 +377,8 @@ skipped (reason in table): 0
 | top: Library | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | top: Library | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | top: Library | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| top: Library | select "default low medium high" | a visible change | nothing changed | no-op |
-| top: Library | select "Model" | a visible change | nothing changed | no-op |
+| top: Library | select "default low medium high" | a visible change | field value changed | acted |
+| top: Library | select "Model" | a visible change | field value changed | acted |
 | top: Library | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Providers | button "AgentDesk home" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Providers | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -395,7 +396,7 @@ skipped (reason in table): 0
 | top: Providers | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Providers | button "Sidebar filters" | a visible change | visible text changed | acted |
 | top: Providers | button "New chat" | a visible change | visible text changed | acted |
-| top: Providers | button "All" | a visible change | nothing changed | no-op |
+| top: Providers | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Providers | button "Unread" | a visible change | visible text changed | acted |
 | top: Providers | button "Needs you" | a visible change | page markup changed | acted |
 | top: Providers | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -403,7 +404,7 @@ skipped (reason in table): 0
 | top: Providers | button "Create your first agent" | a visible change | page markup changed | acted |
 | top: Providers | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Providers | button "Cancel" | a visible change | page markup changed | acted |
-| top: Providers | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| top: Providers | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Providers | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | top: Providers | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | top: Providers | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -421,11 +422,11 @@ skipped (reason in table): 0
 | top: Providers | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | top: Providers | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | top: Providers | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| top: Providers | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| top: Providers | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| top: Providers | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| top: Providers | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | top: Providers | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | top: Providers | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| top: Providers | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| top: Providers | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Providers | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | top: Providers | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | top: Providers | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -437,8 +438,8 @@ skipped (reason in table): 0
 | top: Providers | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | top: Providers | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | top: Providers | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| top: Providers | select "default low medium high" | a visible change | nothing changed | no-op |
-| top: Providers | select "Model" | a visible change | nothing changed | no-op |
+| top: Providers | select "default low medium high" | a visible change | field value changed | acted |
+| top: Providers | select "Model" | a visible change | field value changed | acted |
 | top: Providers | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: More pages | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | top: More pages | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -456,7 +457,7 @@ skipped (reason in table): 0
 | top: More pages | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: More pages | button "Sidebar filters" | a visible change | visible text changed | acted |
 | top: More pages | button "New chat" | a visible change | visible text changed | acted |
-| top: More pages | button "All" | a visible change | nothing changed | no-op |
+| top: More pages | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: More pages | button "Unread" | a visible change | visible text changed | acted |
 | top: More pages | button "Needs you" | a visible change | page markup changed | acted |
 | top: More pages | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -464,7 +465,7 @@ skipped (reason in table): 0
 | top: More pages | button "Create your first agent" | a visible change | page markup changed | acted |
 | top: More pages | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: More pages | button "Cancel" | a visible change | page markup changed | acted |
-| top: More pages | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| top: More pages | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: More pages | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | top: More pages | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | top: More pages | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -482,11 +483,11 @@ skipped (reason in table): 0
 | top: More pages | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | top: More pages | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | top: More pages | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| top: More pages | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| top: More pages | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| top: More pages | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| top: More pages | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | top: More pages | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | top: More pages | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| top: More pages | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| top: More pages | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: More pages | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | top: More pages | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | top: More pages | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -498,8 +499,8 @@ skipped (reason in table): 0
 | top: More pages | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | top: More pages | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | top: More pages | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| top: More pages | select "default low medium high" | a visible change | nothing changed | no-op |
-| top: More pages | select "Model" | a visible change | nothing changed | no-op |
+| top: More pages | select "default low medium high" | a visible change | field value changed | acted |
+| top: More pages | select "Model" | a visible change | field value changed | acted |
 | top: More pages | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: open | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: open | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -517,7 +518,7 @@ skipped (reason in table): 0
 | settings: open | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: open | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: open | button "New chat" | a visible change | visible text changed | acted |
-| settings: open | button "All" | a visible change | nothing changed | no-op |
+| settings: open | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: open | button "Unread" | a visible change | visible text changed | acted |
 | settings: open | button "Needs you" | a visible change | page markup changed | acted |
 | settings: open | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -525,7 +526,7 @@ skipped (reason in table): 0
 | settings: open | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: open | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: open | button "Cancel" | a visible change | page markup changed | acted |
-| settings: open | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: open | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: open | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: open | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: open | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -543,11 +544,11 @@ skipped (reason in table): 0
 | settings: open | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: open | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: open | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: open | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: open | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| settings: open | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: open | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | settings: open | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | settings: open | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: open | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: open | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: open | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: open | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: open | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -559,8 +560,8 @@ skipped (reason in table): 0
 | settings: open | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: open | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: open | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: open | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: open | select "Model" | a visible change | nothing changed | no-op |
+| settings: open | select "default low medium high" | a visible change | field value changed | acted |
+| settings: open | select "Model" | a visible change | field value changed | acted |
 | settings: open | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: General | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: General | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -578,7 +579,7 @@ skipped (reason in table): 0
 | settings: General | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: General | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: General | button "New chat" | a visible change | visible text changed | acted |
-| settings: General | button "All" | a visible change | nothing changed | no-op |
+| settings: General | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: General | button "Unread" | a visible change | visible text changed | acted |
 | settings: General | button "Needs you" | a visible change | page markup changed | acted |
 | settings: General | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -586,7 +587,7 @@ skipped (reason in table): 0
 | settings: General | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: General | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: General | button "Cancel" | a visible change | page markup changed | acted |
-| settings: General | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: General | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: General | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: General | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: General | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -604,11 +605,11 @@ skipped (reason in table): 0
 | settings: General | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: General | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: General | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: General | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: General | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| settings: General | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: General | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | settings: General | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | settings: General | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: General | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: General | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: General | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: General | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: General | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -620,8 +621,8 @@ skipped (reason in table): 0
 | settings: General | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: General | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: General | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: General | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: General | select "Model" | a visible change | nothing changed | no-op |
+| settings: General | select "default low medium high" | a visible change | field value changed | acted |
+| settings: General | select "Model" | a visible change | field value changed | acted |
 | settings: General | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Appearance | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Appearance | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -639,7 +640,7 @@ skipped (reason in table): 0
 | settings: Appearance | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Appearance | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Appearance | button "New chat" | a visible change | visible text changed | acted |
-| settings: Appearance | button "All" | a visible change | nothing changed | no-op |
+| settings: Appearance | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Appearance | button "Unread" | a visible change | visible text changed | acted |
 | settings: Appearance | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Appearance | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -647,7 +648,7 @@ skipped (reason in table): 0
 | settings: Appearance | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Appearance | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Appearance | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Appearance | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Appearance | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Appearance | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Appearance | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Appearance | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -665,11 +666,11 @@ skipped (reason in table): 0
 | settings: Appearance | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Appearance | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Appearance | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Appearance | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Appearance | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| settings: Appearance | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Appearance | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | settings: Appearance | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | settings: Appearance | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Appearance | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Appearance | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Appearance | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Appearance | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Appearance | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -681,8 +682,8 @@ skipped (reason in table): 0
 | settings: Appearance | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Appearance | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Appearance | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Appearance | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Appearance | select "Model" | a visible change | nothing changed | no-op |
+| settings: Appearance | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Appearance | select "Model" | a visible change | field value changed | acted |
 | settings: Appearance | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Notifications | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Notifications | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -700,7 +701,7 @@ skipped (reason in table): 0
 | settings: Notifications | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Notifications | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Notifications | button "New chat" | a visible change | visible text changed | acted |
-| settings: Notifications | button "All" | a visible change | nothing changed | no-op |
+| settings: Notifications | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Notifications | button "Unread" | a visible change | visible text changed | acted |
 | settings: Notifications | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Notifications | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -708,7 +709,7 @@ skipped (reason in table): 0
 | settings: Notifications | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Notifications | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Notifications | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Notifications | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Notifications | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Notifications | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Notifications | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Notifications | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -726,11 +727,11 @@ skipped (reason in table): 0
 | settings: Notifications | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Notifications | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Notifications | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Notifications | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Notifications | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
-| settings: Notifications | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
+| settings: Notifications | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Notifications | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
+| settings: Notifications | button "Randomize avatar" | a visible change | pressed state changed | acted |
 | settings: Notifications | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Notifications | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Notifications | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Notifications | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Notifications | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Notifications | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -742,8 +743,8 @@ skipped (reason in table): 0
 | settings: Notifications | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Notifications | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Notifications | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Notifications | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Notifications | select "Model" | a visible change | nothing changed | no-op |
+| settings: Notifications | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Notifications | select "Model" | a visible change | field value changed | acted |
 | settings: Notifications | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Voice | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Voice | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -761,7 +762,7 @@ skipped (reason in table): 0
 | settings: Voice | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Voice | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Voice | button "New chat" | a visible change | visible text changed | acted |
-| settings: Voice | button "All" | a visible change | nothing changed | no-op |
+| settings: Voice | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Voice | button "Unread" | a visible change | visible text changed | acted |
 | settings: Voice | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Voice | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -769,7 +770,7 @@ skipped (reason in table): 0
 | settings: Voice | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Voice | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Voice | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Voice | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Voice | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Voice | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Voice | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Voice | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -787,11 +788,11 @@ skipped (reason in table): 0
 | settings: Voice | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Voice | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Voice | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Voice | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Voice | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| settings: Voice | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Voice | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | settings: Voice | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | settings: Voice | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Voice | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Voice | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Voice | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Voice | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Voice | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -803,8 +804,8 @@ skipped (reason in table): 0
 | settings: Voice | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Voice | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Voice | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Voice | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Voice | select "Model" | a visible change | nothing changed | no-op |
+| settings: Voice | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Voice | select "Model" | a visible change | field value changed | acted |
 | settings: Voice | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Keyboard | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Keyboard | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -822,7 +823,7 @@ skipped (reason in table): 0
 | settings: Keyboard | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Keyboard | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Keyboard | button "New chat" | a visible change | visible text changed | acted |
-| settings: Keyboard | button "All" | a visible change | nothing changed | no-op |
+| settings: Keyboard | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Keyboard | button "Unread" | a visible change | visible text changed | acted |
 | settings: Keyboard | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Keyboard | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -830,7 +831,7 @@ skipped (reason in table): 0
 | settings: Keyboard | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Keyboard | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Keyboard | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Keyboard | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Keyboard | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Keyboard | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Keyboard | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Keyboard | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -848,11 +849,11 @@ skipped (reason in table): 0
 | settings: Keyboard | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Keyboard | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Keyboard | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Keyboard | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Keyboard | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| settings: Keyboard | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Keyboard | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | settings: Keyboard | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | settings: Keyboard | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Keyboard | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Keyboard | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Keyboard | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Keyboard | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Keyboard | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -864,8 +865,8 @@ skipped (reason in table): 0
 | settings: Keyboard | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Keyboard | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Keyboard | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Keyboard | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Keyboard | select "Model" | a visible change | nothing changed | no-op |
+| settings: Keyboard | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Keyboard | select "Model" | a visible change | field value changed | acted |
 | settings: Keyboard | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Profile | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Profile | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -883,7 +884,7 @@ skipped (reason in table): 0
 | settings: Profile | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Profile | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Profile | button "New chat" | a visible change | visible text changed | acted |
-| settings: Profile | button "All" | a visible change | nothing changed | no-op |
+| settings: Profile | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Profile | button "Unread" | a visible change | visible text changed | acted |
 | settings: Profile | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Profile | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -891,7 +892,7 @@ skipped (reason in table): 0
 | settings: Profile | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Profile | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Profile | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Profile | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Profile | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Profile | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Profile | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Profile | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -909,11 +910,11 @@ skipped (reason in table): 0
 | settings: Profile | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Profile | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Profile | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Profile | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Profile | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| settings: Profile | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Profile | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | settings: Profile | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | settings: Profile | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Profile | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Profile | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Profile | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Profile | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Profile | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -925,8 +926,8 @@ skipped (reason in table): 0
 | settings: Profile | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Profile | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Profile | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Profile | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Profile | select "Model" | a visible change | nothing changed | no-op |
+| settings: Profile | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Profile | select "Model" | a visible change | field value changed | acted |
 | settings: Profile | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Billing | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Billing | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -944,7 +945,7 @@ skipped (reason in table): 0
 | settings: Billing | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Billing | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Billing | button "New chat" | a visible change | visible text changed | acted |
-| settings: Billing | button "All" | a visible change | nothing changed | no-op |
+| settings: Billing | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Billing | button "Unread" | a visible change | visible text changed | acted |
 | settings: Billing | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Billing | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -952,7 +953,7 @@ skipped (reason in table): 0
 | settings: Billing | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Billing | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Billing | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Billing | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Billing | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Billing | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Billing | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Billing | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -970,11 +971,11 @@ skipped (reason in table): 0
 | settings: Billing | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Billing | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Billing | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Billing | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Billing | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| settings: Billing | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Billing | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | settings: Billing | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | settings: Billing | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Billing | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Billing | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Billing | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Billing | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Billing | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -986,8 +987,8 @@ skipped (reason in table): 0
 | settings: Billing | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Billing | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Billing | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Billing | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Billing | select "Model" | a visible change | nothing changed | no-op |
+| settings: Billing | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Billing | select "Model" | a visible change | field value changed | acted |
 | settings: Billing | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Invitations | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Invitations | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -1005,7 +1006,7 @@ skipped (reason in table): 0
 | settings: Invitations | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Invitations | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Invitations | button "New chat" | a visible change | visible text changed | acted |
-| settings: Invitations | button "All" | a visible change | nothing changed | no-op |
+| settings: Invitations | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Invitations | button "Unread" | a visible change | visible text changed | acted |
 | settings: Invitations | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Invitations | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -1013,7 +1014,7 @@ skipped (reason in table): 0
 | settings: Invitations | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Invitations | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Invitations | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Invitations | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Invitations | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Invitations | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Invitations | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Invitations | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -1031,11 +1032,11 @@ skipped (reason in table): 0
 | settings: Invitations | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Invitations | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Invitations | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Invitations | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Invitations | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| settings: Invitations | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Invitations | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | settings: Invitations | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | settings: Invitations | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Invitations | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Invitations | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Invitations | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Invitations | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Invitations | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -1047,8 +1048,8 @@ skipped (reason in table): 0
 | settings: Invitations | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Invitations | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Invitations | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Invitations | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Invitations | select "Model" | a visible change | nothing changed | no-op |
+| settings: Invitations | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Invitations | select "Model" | a visible change | field value changed | acted |
 | settings: Invitations | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Mobile Connect | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Mobile Connect | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -1066,7 +1067,7 @@ skipped (reason in table): 0
 | settings: Mobile Connect | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Mobile Connect | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Mobile Connect | button "New chat" | a visible change | visible text changed | acted |
-| settings: Mobile Connect | button "All" | a visible change | nothing changed | no-op |
+| settings: Mobile Connect | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Mobile Connect | button "Unread" | a visible change | visible text changed | acted |
 | settings: Mobile Connect | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Mobile Connect | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -1074,7 +1075,7 @@ skipped (reason in table): 0
 | settings: Mobile Connect | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Mobile Connect | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Mobile Connect | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Mobile Connect | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Mobile Connect | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Mobile Connect | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Mobile Connect | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Mobile Connect | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -1092,11 +1093,11 @@ skipped (reason in table): 0
 | settings: Mobile Connect | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Mobile Connect | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Mobile Connect | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Mobile Connect | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Mobile Connect | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| settings: Mobile Connect | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Mobile Connect | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | settings: Mobile Connect | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | settings: Mobile Connect | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Mobile Connect | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Mobile Connect | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Mobile Connect | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Mobile Connect | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Mobile Connect | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -1108,8 +1109,8 @@ skipped (reason in table): 0
 | settings: Mobile Connect | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Mobile Connect | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Mobile Connect | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Mobile Connect | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Mobile Connect | select "Model" | a visible change | nothing changed | no-op |
+| settings: Mobile Connect | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Mobile Connect | select "Model" | a visible change | field value changed | acted |
 | settings: Mobile Connect | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: App behavior | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: App behavior | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -1127,7 +1128,7 @@ skipped (reason in table): 0
 | settings: App behavior | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: App behavior | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: App behavior | button "New chat" | a visible change | visible text changed | acted |
-| settings: App behavior | button "All" | a visible change | nothing changed | no-op |
+| settings: App behavior | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: App behavior | button "Unread" | a visible change | visible text changed | acted |
 | settings: App behavior | button "Needs you" | a visible change | page markup changed | acted |
 | settings: App behavior | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -1135,7 +1136,7 @@ skipped (reason in table): 0
 | settings: App behavior | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: App behavior | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: App behavior | button "Cancel" | a visible change | page markup changed | acted |
-| settings: App behavior | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: App behavior | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: App behavior | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: App behavior | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: App behavior | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -1153,11 +1154,11 @@ skipped (reason in table): 0
 | settings: App behavior | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: App behavior | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: App behavior | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: App behavior | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: App behavior | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| settings: App behavior | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: App behavior | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | settings: App behavior | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | settings: App behavior | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: App behavior | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: App behavior | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: App behavior | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: App behavior | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: App behavior | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -1169,8 +1170,8 @@ skipped (reason in table): 0
 | settings: App behavior | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: App behavior | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: App behavior | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: App behavior | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: App behavior | select "Model" | a visible change | nothing changed | no-op |
+| settings: App behavior | select "default low medium high" | a visible change | field value changed | acted |
+| settings: App behavior | select "Model" | a visible change | field value changed | acted |
 | settings: App behavior | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Dynamic Island | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Dynamic Island | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -1188,7 +1189,7 @@ skipped (reason in table): 0
 | settings: Dynamic Island | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Dynamic Island | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Dynamic Island | button "New chat" | a visible change | visible text changed | acted |
-| settings: Dynamic Island | button "All" | a visible change | nothing changed | no-op |
+| settings: Dynamic Island | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Dynamic Island | button "Unread" | a visible change | visible text changed | acted |
 | settings: Dynamic Island | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Dynamic Island | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -1196,7 +1197,7 @@ skipped (reason in table): 0
 | settings: Dynamic Island | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Dynamic Island | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Dynamic Island | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Dynamic Island | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Dynamic Island | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Dynamic Island | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Dynamic Island | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Dynamic Island | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -1214,11 +1215,11 @@ skipped (reason in table): 0
 | settings: Dynamic Island | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Dynamic Island | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Dynamic Island | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Dynamic Island | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Dynamic Island | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
+| settings: Dynamic Island | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Dynamic Island | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
 | settings: Dynamic Island | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
 | settings: Dynamic Island | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Dynamic Island | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Dynamic Island | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Dynamic Island | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Dynamic Island | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Dynamic Island | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -1230,8 +1231,8 @@ skipped (reason in table): 0
 | settings: Dynamic Island | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Dynamic Island | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Dynamic Island | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Dynamic Island | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Dynamic Island | select "Model" | a visible change | nothing changed | no-op |
+| settings: Dynamic Island | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Dynamic Island | select "Model" | a visible change | field value changed | acted |
 | settings: Dynamic Island | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Agent dock | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Agent dock | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -1249,7 +1250,7 @@ skipped (reason in table): 0
 | settings: Agent dock | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Agent dock | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Agent dock | button "New chat" | a visible change | visible text changed | acted |
-| settings: Agent dock | button "All" | a visible change | nothing changed | no-op |
+| settings: Agent dock | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Agent dock | button "Unread" | a visible change | visible text changed | acted |
 | settings: Agent dock | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Agent dock | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -1257,7 +1258,7 @@ skipped (reason in table): 0
 | settings: Agent dock | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Agent dock | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Agent dock | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Agent dock | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Agent dock | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Agent dock | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Agent dock | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Agent dock | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -1275,11 +1276,11 @@ skipped (reason in table): 0
 | settings: Agent dock | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Agent dock | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Agent dock | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Agent dock | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Agent dock | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
-| settings: Agent dock | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
+| settings: Agent dock | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Agent dock | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
+| settings: Agent dock | button "Randomize avatar" | a visible change | pressed state changed | acted |
 | settings: Agent dock | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Agent dock | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Agent dock | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Agent dock | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Agent dock | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Agent dock | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -1291,8 +1292,8 @@ skipped (reason in table): 0
 | settings: Agent dock | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Agent dock | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Agent dock | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Agent dock | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Agent dock | select "Model" | a visible change | nothing changed | no-op |
+| settings: Agent dock | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Agent dock | select "Model" | a visible change | field value changed | acted |
 | settings: Agent dock | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Computer Use | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Computer Use | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -1310,7 +1311,7 @@ skipped (reason in table): 0
 | settings: Computer Use | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Computer Use | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Computer Use | button "New chat" | a visible change | visible text changed | acted |
-| settings: Computer Use | button "All" | a visible change | nothing changed | no-op |
+| settings: Computer Use | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Computer Use | button "Unread" | a visible change | visible text changed | acted |
 | settings: Computer Use | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Computer Use | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -1318,7 +1319,7 @@ skipped (reason in table): 0
 | settings: Computer Use | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Computer Use | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Computer Use | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Computer Use | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Computer Use | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Computer Use | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Computer Use | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Computer Use | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -1336,11 +1337,11 @@ skipped (reason in table): 0
 | settings: Computer Use | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Computer Use | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Computer Use | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Computer Use | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Computer Use | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
-| settings: Computer Use | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
+| settings: Computer Use | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Computer Use | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
+| settings: Computer Use | button "Randomize avatar" | a visible change | pressed state changed | acted |
 | settings: Computer Use | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Computer Use | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Computer Use | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Computer Use | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Computer Use | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Computer Use | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -1352,8 +1353,8 @@ skipped (reason in table): 0
 | settings: Computer Use | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Computer Use | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Computer Use | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Computer Use | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Computer Use | select "Model" | a visible change | nothing changed | no-op |
+| settings: Computer Use | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Computer Use | select "Model" | a visible change | field value changed | acted |
 | settings: Computer Use | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Updates | button "AgentDesk home" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Updates | button "Agents" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -1371,7 +1372,7 @@ skipped (reason in table): 0
 | settings: Updates | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Updates | button "Sidebar filters" | a visible change | visible text changed | acted |
 | settings: Updates | button "New chat" | a visible change | visible text changed | acted |
-| settings: Updates | button "All" | a visible change | nothing changed | no-op |
+| settings: Updates | button "All" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Updates | button "Unread" | a visible change | visible text changed | acted |
 | settings: Updates | button "Needs you" | a visible change | page markup changed | acted |
 | settings: Updates | button "Edit sidebar tabs" | a visible change | visible text changed | acted |
@@ -1379,7 +1380,7 @@ skipped (reason in table): 0
 | settings: Updates | button "Create your first agent" | a visible change | page markup changed | acted |
 | settings: Updates | button "Download" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | settings: Updates | button "Cancel" | a visible change | page markup changed | acted |
-| settings: Updates | button "Avatar hue 260 option 0" | a visible change | nothing changed | no-op |
+| settings: Updates | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Updates | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Updates | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
 | settings: Updates | button "Avatar hue 45 option 3" | a visible change | pressed state changed | acted |
@@ -1397,11 +1398,11 @@ skipped (reason in table): 0
 | settings: Updates | button "Avatar hue 48 option 15" | a visible change | pressed state changed | acted |
 | settings: Updates | button "Avatar hue 210 option 16" | a visible change | pressed state changed | acted |
 | settings: Updates | button "Avatar hue 0 option 17" | a visible change | pressed state changed | acted |
-| settings: Updates | select "Enamel Outline Soft" | a visible change | nothing changed | no-op |
-| settings: Updates | select "From identity Diamonds Windows Peaks" | a visible change | nothing changed | no-op |
-| settings: Updates | button "Randomize avatar" | a visible change | pressed state changed; field value changed | acted |
+| settings: Updates | select "Enamel Outline Soft" | a visible change | field value changed | acted |
+| settings: Updates | select "From identity Diamonds Windows Peaks" | a visible change | field value changed | acted |
+| settings: Updates | button "Randomize avatar" | a visible change | pressed state changed | acted |
 | settings: Updates | button "Reset avatar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| settings: Updates | button "Avatar shape 1" | a visible change | nothing changed | no-op |
+| settings: Updates | button "Avatar shape 1" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: Updates | button "Avatar shape 2" | a visible change | visible text changed; pressed state changed | acted |
 | settings: Updates | button "Avatar shape 3" | a visible change | pressed state changed | acted |
 | settings: Updates | button "Avatar shape 4" | a visible change | pressed state changed | acted |
@@ -1413,6 +1414,6 @@ skipped (reason in table): 0
 | settings: Updates | button "Avatar shape 10" | a visible change | pressed state changed | acted |
 | settings: Updates | button "Avatar shape 11" | a visible change | pressed state changed | acted |
 | settings: Updates | button "Avatar shape 12" | a visible change | pressed state changed | acted |
-| settings: Updates | select "default low medium high" | a visible change | nothing changed | no-op |
-| settings: Updates | select "Model" | a visible change | nothing changed | no-op |
+| settings: Updates | select "default low medium high" | a visible change | field value changed | acted |
+| settings: Updates | select "Model" | a visible change | field value changed | acted |
 | settings: Updates | button "Browse models" | a visible change | visible text changed; pressed state changed; field value changed | acted |

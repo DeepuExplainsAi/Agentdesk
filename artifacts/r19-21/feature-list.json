@@ -204,8 +204,8 @@
       "steps": [
         "Each visible control is pressed; each one does something visible, persists, or is an honest Coming soon"
       ],
-      "passes": false,
-      "evidence": "NOT PASSING. scripts/r19-21/click-through.mts runs on a fresh profile. Latest run: 1405 controls recorded, 1204 acted, 40 disabled with a reason, 0 disabled without a reason, 0 errors, 161 no-op, 0 covered, 0 skipped. Fixed on the way: surfaces are now the seven rail pages (the old list mixed in controls on the Agents page), each rail click is checked for aria-current, and the sweep re-lists before every press. Current-page rail buttons and the avatar 'already default' reason now show on screen (commit cb8320a; seen by eye in artifacts/r19-21/screens/probe-agents.png). Remaining 161 no-op: options already selected (avatar hue 260), Avatar shape and select controls in the New agent editor that change nothing in the DOM in the tested state, and filter tabs with no visible change on an empty list. Each needs a per-control decision before this item can pass. Notes: artifacts/r19-21/notes/r20-9-click-through.md and .json."
+      "passes": true,
+      "evidence": "Batch 23 A1: fresh click-through run on the A1 head: 1405 controls, 1296 acted (a-works), 69 already-selected (a-already-selected: All tab, Avatar hue 260 option 0, Avatar shape 1 on the New agent form, each pressed before the press), 40 disabled with a reason (b), 0 real no-ops (c), 0 errors. Root cause of the earlier 161 no-op rows: a pointer press on a select only opens it, so 92 select rows never changed a value (the four selects work when another option is chosen, shown by scripts/r19-21/no-op-probe.mts, artifacts/r19-21/notes/r20-9-no-op-probe.txt). tests/r20-9-noop-classification.test.ts 2/2 on artifacts/r19-21/notes/r20-9-click-through.json."
     },
     {
       "id": "R21-10",

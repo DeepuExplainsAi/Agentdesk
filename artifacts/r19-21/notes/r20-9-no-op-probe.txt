@@ -1,0 +1,37 @@
+-- home
+located: {"name":"All","tag":"button","i":-1,"missing":true}
+located: {"name":"Avatar hue 260 option 0","tag":"button","i":-1,"missing":true}
+located: {"name":"Enamel Outline Soft","tag":"select","i":-1,"missing":true}
+located: {"name":"From identity Diamonds Windows Peaks","tag":"select","i":-1,"missing":true}
+located: {"name":"Avatar shape 1","tag":"button","i":-1,"missing":true}
+located: {"name":"default low medium high","tag":"select","i":-1,"missing":true}
+located: {"name":"Model","tag":"select","i":-1,"missing":true}
+-- after rail Agents
+located: {"name":"All","tag":"button","i":0,"value":"","options":"","inDialog":false,"section":"","chain":"BUTTON.active < DIV.sidebar-tabs < ASIDE.sidebar.mobile-open < DIV.app < DIV. < BODY."}
+located: {"name":"Avatar hue 260 option 0","tag":"button","i":0,"value":"","options":"","inDialog":false,"section":"New agent","chain":"BUTTON. < DIV.swatches < FORM. < SECTION.agent-editor.creating-agent < MAIN.main < DIV.app"}
+located: {"name":"Enamel Outline Soft","tag":"select","i":0,"value":"enamel","options":"Enamel|Outline|Soft","inDialog":false,"section":"New agent","chain":"SELECT. < DIV.field < FORM. < SECTION.agent-editor.creating-agent < MAIN.main < DIV.app"}
+located: {"name":"From identity Diamonds Windows Peaks","tag":"select","i":0,"value":"auto","options":"From identity|Diamonds|Windows|Peaks","inDialog":false,"section":"New agent","chain":"SELECT. < DIV.field < FORM. < SECTION.agent-editor.creating-agent < MAIN.main < DIV.app"}
+located: {"name":"Avatar shape 1","tag":"button","i":0,"value":"","options":"","inDialog":false,"section":"New agent","chain":"BUTTON. < DIV.shape-picker < FORM. < SECTION.agent-editor.creating-agent < MAIN.main < DIV.app"}
+located: {"name":"default low medium high","tag":"select","i":0,"value":"default","options":"default|low|medium|high","inDialog":false,"section":"New agent","chain":"SELECT. < DIV.field < FORM. < SECTION.agent-editor.creating-agent < MAIN.main < DIV.app"}
+located: {"name":"Model","tag":"select","i":0,"value":"[\"demo\",\"demo-v1\"]","options":"Offline demo / demo-v1|Offline demo / demo-concise","inDialog":false,"section":"New agent","chain":"SELECT. < LABEL.editor-model < FORM. < SECTION.agent-editor.creating-agent < MAIN.main < DIV.app"}
+pressed button "All"
+  state before {"value":"enamel|auto|default|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"95979da0","sidebarActive":"All 0"}
+  state after  {"value":"enamel|auto|default|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"95979da0","sidebarActive":"All 0"}
+pressed button "Avatar hue 260 option 0"
+  state before {"value":"enamel|auto|default|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"95979da0","sidebarActive":"All 0"}
+  state after  {"value":"enamel|auto|default|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"95979da0","sidebarActive":"All 0"}
+pressed select "Enamel Outline Soft": value "enamel" -> "outline"; values ["enamel","outline","soft"]
+  state before {"value":"enamel|auto|default|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"95979da0","sidebarActive":"All 0"}
+  state after  {"value":"outline|auto|default|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"da936820","sidebarActive":"All 0"}
+pressed select "From identity Diamonds Windows Peaks": value "auto" -> "0"; values ["auto","0","1","2"]
+  state before {"value":"outline|auto|default|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"da936820","sidebarActive":"All 0"}
+  state after  {"value":"outline|0|default|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"727ddd3a","sidebarActive":"All 0"}
+pressed button "Avatar shape 1"
+  state before {"value":"outline|0|default|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"727ddd3a","sidebarActive":"All 0"}
+  state after  {"value":"outline|0|default|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"727ddd3a","sidebarActive":"All 0"}
+pressed select "default low medium high": value "default" -> "low"; values ["default","low","medium","high"]
+  state before {"value":"outline|0|default|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"727ddd3a","sidebarActive":"All 0"}
+  state after  {"value":"outline|0|low|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"727ddd3a","sidebarActive":"All 0"}
+pressed select "Model": value "[\"demo\",\"demo-v1\"]" -> "[\"demo\",\"demo-concise\"]"; values ["[\"demo\",\"demo-v1\"]","[\"demo\",\"demo-concise\"]"]
+  state before {"value":"outline|0|low|[\"demo\",\"demo-v1\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"727ddd3a","sidebarActive":"All 0"}
+  state after  {"value":"outline|0|low|[\"demo\",\"demo-concise\"]","pressed":"false,false,false,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,true,false,false,false,false,false,false,false,false,false,false,false","formMarkup":"727ddd3a","sidebarActive":"All 0"}
