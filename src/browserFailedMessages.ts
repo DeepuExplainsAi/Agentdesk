@@ -67,6 +67,9 @@ export function saveFailedBrowserMessage(
   record: FailedBrowserMessage | undefined,
   now = Date.now(),
 ): boolean {
+  // The check and the write are one step: a record captured under an ended session is never written.
+  // Nothing is pending for it, so there is nothing to retry.
+  if (record?.generation !== undefined && record.generation !== currentSessionEpoch()) return true;
   try {
     const rows = readStored(now);
     if (record) rows[key] = record;
