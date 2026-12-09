@@ -72,7 +72,7 @@
         "No token appears in any log or error string"
       ],
       "passes": false,
-      "evidence": "Blocked by a person: device-code sign-in needs a real provider account and its device-code endpoint. Exact step: sign in once through the app with a real account and report the result; the redaction check can be written before that."
+      "evidence": "Blocked by a person. Device-code sign-in needs a real provider account and its device-code endpoint. Exact step: a person signs in once through the app with a real account, then reports the result. The provider rows keep their Coming soon state with the reason 'no verified runtime installer or sign-in mapping is configured' (src/components/Providers, shown in the app)."
     },
     {
       "id": "R19-4",
@@ -94,7 +94,7 @@
         "The update check defers restart while a question is pending"
       ],
       "passes": false,
-      "evidence": "Partly blocked: Windows and macOS artefacts need those hosts (a person or CI with those machines). Linux artefact and the restart-defers-while-a-question-waits test are not started."
+      "evidence": "Partly done. Built and tested here: update launch refuses while a question waits or the count is unreadable (tests/update-restart-guard.test.ts 3/3); release-feed tool signs and the app verifier accepts it (tests/release-feed.test.ts 2/2). Not done: Linux AppImage (electron-builder needs release-assets.githubusercontent.com, unreachable from this sandbox; commands in artifacts/r19-21/notes/r19-5-blocked.md). Windows and macOS installers: blocked, need those hosts; commands in the same note. Desktop app does not yet pass a real waiting-question count, so launch refuses every time."
     },
     {
       "id": "R19-6",

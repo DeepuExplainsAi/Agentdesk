@@ -67,3 +67,11 @@ Appended once per session and per item. Newest block last.
 - Coming-soon controls: not reviewed in this session. Still owed: one line each with the reason.
 - Out of this batch, still open from before: context-archive 429 dispositions, OCR review of the 81 files, click-everything split, gap-matrix "Direct read" correction.
 - Process faults this session: the C2 button was committed before its test (session 1, not rewritten); the migration-3 test breakage was caught only by the full unit run.
+
+## Session 3
+- Review finding 1 (init script): fixed. Free port at run time; readiness only from this child's ready line for that port (red 'Red: init script…', green 36a452a). Init run PASS on port chosen at run time; the log holds one ready line for it.
+- Review finding 2 (release cancels recovery timer): fixed. Red deec23f (refined), red-before-fix verified: 4 process-table reads after release on the committed code; green ba2b3f5: 0.
+- R19-5: partly built and tested (update launch guard 3d25bfa; release-feed tool). Linux AppImage blocked by sandbox egress (release-assets host unreachable); Windows and macOS need their hosts. See artifacts/r19-21/notes/r19-5-blocked.md.
+- R19-3: blocked by a person (real provider account). Exact step in its evidence.
+- Not started: R19-1, R19-2, R19-4, R19-6, R20-7, R20-8a–h, R20-9, R21-11, R21-12, R21-13.
+- Coming-soon one-line reasons: not yet done across the app; the provider rows already show theirs.
