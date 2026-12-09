@@ -2375,5 +2375,10 @@
   "soonComputerUse": "Llegará con el flujo de permiso de accesibilidad del sistema. Esta compilación no puede solicitar ese permiso, así que aquí permanece desactivado.",
   "soonRelay": "Llegará con el relay móvil y de extensiones. Esta compilación no ejecuta ninguno, así que la vinculación permanece desactivada aquí.",
   "soonAccount": "Llegará con el servicio de cuentas. Esta instalación no tiene una cuenta a la que vincularse, así que aquí permanece desactivado.",
-  "soonConnector": "Llegará con el sondeo de mensajería. Este conector aún no está activado, así que el sondeo permanece desactivado aquí."
+  "soonConnector": "Llegará con el sondeo de mensajería. Este conector aún no está activado, así que el sondeo permanece desactivado aquí.",
+  "diagTitle": "Diagnóstico",
+  "diagExport": "Exportar diagnóstico",
+  "diagExportHint": "Un ZIP con la versión de la app, la plataforma, la versión del esquema, el uso de 7 días por agente, las últimas 20 filas de auditoría con secretos ocultos y el estado de los runners. No incluye prompts, contenido de archivos ni claves.",
+  "diagTurnTitle": "Pasos del último turno",
+  "diagNoTurn": "Todavía no se ha ejecutado ningún turno en esta instalación."
 }

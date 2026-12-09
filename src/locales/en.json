@@ -2375,5 +2375,10 @@
   "soonComputerUse": "Coming with the OS accessibility permission flow. This build cannot request that grant, so it stays off here.",
   "soonRelay": "Coming with the mobile and extension relay. This build runs none, so pairing stays off here.",
   "soonAccount": "Coming with the account service. This install has no account to link, so it stays off here.",
-  "soonConnector": "Coming with messaging polling. This connector is not enabled yet, so polling stays off here."
+  "soonConnector": "Coming with messaging polling. This connector is not enabled yet, so polling stays off here.",
+  "diagTitle": "Diagnostics",
+  "diagExport": "Export diagnostics",
+  "diagExportHint": "One zip: app version, platform, schema version, 7-day usage per agent, the last 20 audit rows with secrets redacted, and runner health. It holds no prompts, file contents or keys.",
+  "diagTurnTitle": "Last turn steps",
+  "diagNoTurn": "No turn has run on this install yet."
 }

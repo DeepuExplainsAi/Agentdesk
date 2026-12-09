@@ -1774,3 +1774,11 @@
   color: var(--text-muted);
   margin-top: var(--size-4px);
 }
+
+/* R21-12: the two diagnostics buttons sit side by side with a gap, not flush. */
+.diagnostics-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+  margin-top: var(--size-8px);
+}

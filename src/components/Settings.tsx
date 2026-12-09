@@ -22,6 +22,7 @@ import { BillingPreview, InviteFriendsPreview } from './AccountPreviews';
 import { paletteColor } from '../theme';
 import { createSignal, For, Show, Switch, Match, type JSX } from 'solid-js';
 import { act, snapshot, notify, command, identity } from '../api';
+import { DiagnosticsPanel } from './Diagnostics';
 import Icon, { type IconName } from './Icon';
 import { Toggle, Field, Badge, IconButton, manageDialog } from './UI';
 import Providers from './Providers';
@@ -280,6 +281,7 @@ export default function Settings(props: {
                 <AnalyticsSettings />
                 <Show when={identity()?.role === 'owner'}>
                   <OperationsPanel />
+                  <DiagnosticsPanel />
                   <CompanionPanel />
                   <MessagingPanel />
                 </Show>

@@ -2375,5 +2375,10 @@
   "soonComputerUse": "Arriverà con il flusso di permesso di accessibilità del sistema. Questa build non può richiedere quel permesso, quindi resta disattivato qui.",
   "soonRelay": "Arriverà con il relay mobile ed estensioni. Questa build non ne esegue alcuno, quindi l'abbinamento resta disattivato qui.",
   "soonAccount": "Arriverà con il servizio account. Questa installazione non ha un account a cui collegarsi, quindi resta disattivato qui.",
-  "soonConnector": "Arriverà con il polling dei messaggi. Questo connettore non è ancora attivo, quindi il polling resta disattivato qui."
+  "soonConnector": "Arriverà con il polling dei messaggi. Questo connettore non è ancora attivo, quindi il polling resta disattivato qui.",
+  "diagTitle": "Diagnostica",
+  "diagExport": "Esporta diagnostica",
+  "diagExportHint": "Un ZIP con versione app, piattaforma, versione dello schema, utilizzo di 7 giorni per agente, le ultime 20 righe di audit con segreti oscurati e lo stato dei runner. Non contiene prompt, contenuti di file né chiavi.",
+  "diagTurnTitle": "Passaggi dell'ultimo turno",
+  "diagNoTurn": "Nessun turno è stato ancora eseguito su questa installazione."
 }

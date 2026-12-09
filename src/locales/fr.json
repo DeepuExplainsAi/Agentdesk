@@ -2375,5 +2375,10 @@
   "soonComputerUse": "Disponible avec le flux d'autorisation d'accessibilité du système. Cette version ne peut pas demander cette autorisation, donc cela reste désactivé ici.",
   "soonRelay": "Disponible avec le relais mobile et d'extension. Cette version n'en exécute aucun, donc l'appairage reste désactivé ici.",
   "soonAccount": "Disponible avec le service de comptes. Cette installation n'a pas de compte à lier, donc cela reste désactivé ici.",
-  "soonConnector": "Disponible avec l'interrogation de messagerie. Ce connecteur n'est pas encore activé, donc l'interrogation reste désactivée ici."
+  "soonConnector": "Disponible avec l'interrogation de messagerie. Ce connecteur n'est pas encore activé, donc l'interrogation reste désactivée ici.",
+  "diagTitle": "Diagnostic",
+  "diagExport": "Exporter le diagnostic",
+  "diagExportHint": "Un ZIP : version de l'app, plateforme, version du schéma, usage sur 7 jours par agent, les 20 dernières lignes d'audit avec secrets masqués et l'état des runners. Aucun prompt, contenu de fichier ni clé.",
+  "diagTurnTitle": "Étapes du dernier tour",
+  "diagNoTurn": "Aucun tour n'a encore été exécuté sur cette installation."
 }

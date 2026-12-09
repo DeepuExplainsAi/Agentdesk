@@ -2375,5 +2375,10 @@
   "soonComputerUse": "Virá com o fluxo de permissão de acessibilidade do sistema. Esta versão não pode solicitar essa permissão, então fica desativado aqui.",
   "soonRelay": "Virá com o relay móvel e de extensão. Esta versão não executa nenhum, então o pareamento fica desativado aqui.",
   "soonAccount": "Virá com o serviço de contas. Esta instalação não tem conta para vincular, então fica desativado aqui.",
-  "soonConnector": "Virá com a consulta de mensagens. Este conector ainda não está ativado, então a consulta fica desativada aqui."
+  "soonConnector": "Virá com a consulta de mensagens. Este conector ainda não está ativado, então a consulta fica desativada aqui.",
+  "diagTitle": "Diagnóstico",
+  "diagExport": "Exportar diagnóstico",
+  "diagExportHint": "Um ZIP com versão do app, plataforma, versão do esquema, uso de 7 dias por agente, as últimas 20 linhas de auditoria com segredos ocultados e o estado dos runners. Não inclui prompts, conteúdo de arquivos nem chaves.",
+  "diagTurnTitle": "Etapas do último turno",
+  "diagNoTurn": "Nenhum turno foi executado nesta instalação ainda."
 }
