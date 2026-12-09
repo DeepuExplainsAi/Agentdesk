@@ -13,6 +13,8 @@ export type BrowserMessageState = {
   clearPending?: boolean;
   error?: string;
   sent?: boolean;
+  // The send was started in a session that has since ended (sign-out or 401). Nothing it did is kept.
+  sessionEnded?: boolean;
 };
 
 export type SendOutcome = 'accepted' | 'unacknowledged' | 'expired';
@@ -22,6 +24,8 @@ export type SendOutcome = 'accepted' | 'unacknowledged' | 'expired';
  * - accepted: the input or the retried record is cleared; nothing is sent again.
  * - unacknowledged: the text becomes the unresolved send with the same id; the input is cleared.
  * - expired: the session ended. Nothing is kept as unresolved; typed text stays in the input.
+ * - sessionEnded: the session ended while the send was in flight, whatever the outcome. The
+ *   settle is dropped: nothing is written, typed text stays in the input, and the pane says why.
  */
 export function settleSend(
   state: BrowserMessageState,
@@ -29,10 +33,20 @@ export function settleSend(
   outcome: SendOutcome,
   error = '',
   now = Date.now(),
+  sessionEnded = false,
 ): BrowserMessageState {
   if (state.pendingId !== draft.id) return state;
   const fromInput = state.draft?.id === draft.id;
   const retried = state.failed?.id === draft.id;
+  if (sessionEnded)
+    return {
+      ...state,
+      failed: retried ? undefined : state.failed,
+      pendingId: undefined,
+      sent: false,
+      error: '',
+      sessionEnded: true,
+    };
   if (outcome === 'accepted')
     return {
       ...state,

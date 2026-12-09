@@ -2348,5 +2348,6 @@
   "r17FailedRetryKeepsId": "Reintentar envía este mensaje con su identificador original. Para cambiar el texto, descártelo y escriba un mensaje nuevo.",
   "r17FailedSaveUnavailable": "No se pudo guardar este mensaje no enviado en este navegador, por lo que la recuperación tras recargar no está disponible.",
   "r17FailedStorageLimitation": "Limitación: el texto no enviado se guarda sin cifrar en este navegador y se borra al cerrar sesión o después de 7 días.",
-  "r17FailedClearRetrying": "No se pudo borrar la copia guardada de un mensaje enviado. Reintentando ahora. No envíes este mensaje de nuevo."
+  "r17FailedClearRetrying": "No se pudo borrar la copia guardada de un mensaje enviado. Reintentando ahora. No envíes este mensaje de nuevo.",
+  "r17SendSessionEnded": "Este envío pertenecía a una sesión que ya terminó, por lo que no se guardó en este navegador."
 }

@@ -4,6 +4,7 @@ import { BrowserThumbnail, RecordingClock } from './BrowserActivity';
 import { label as displayLabel } from '../i18n';
 import {
   FAILED_MESSAGES_CLEARED_EVENT,
+  currentSessionEpoch,
   loadFailedBrowserMessages,
   saveFailedBrowserMessage,
 } from '../browserFailedMessages';
@@ -550,11 +551,13 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const message = () => browserMessages()[messageIdentity()] || {};
   const sendBrowserDraft = async (key: string, draft: { text: string; id: string }) => {
     if (browserMessages()[key]?.pendingId || !draft.text.trim()) return;
+    const epoch = currentSessionEpoch();
     updateBrowserMessage(key, (state) => ({
       ...state,
       pendingId: draft.id,
       error: '',
       sent: false,
+      sessionEnded: false,
     }));
     let outcome: SendOutcome = 'accepted';
     let error = '';
@@ -570,7 +573,10 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
       outcome = cause instanceof SessionExpiredError ? 'expired' : 'unacknowledged';
       error = cause instanceof Error ? cause.message : String(cause);
     }
-    updateBrowserMessage(key, (state) => settleSend(state, draft, outcome, error));
+    const ended = currentSessionEpoch() !== epoch;
+    updateBrowserMessage(key, (state) =>
+      settleSend(state, draft, outcome, error, Date.now(), ended),
+    );
     if (browserMessages()[key]?.clearPending) retryFailedClear(key);
   };
   let currentGeneration = 0;
@@ -805,6 +811,9 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
         </Show>
         <Show when={message().sent}>
           <p role="status">{tr('r16BrowserMessageSent')}</p>
+        </Show>
+        <Show when={message().sessionEnded}>
+          <p role="alert">{tr('r17SendSessionEnded')}</p>
         </Show>
       </form>
       <Show when={error()}>
