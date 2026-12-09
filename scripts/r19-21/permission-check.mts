@@ -4,11 +4,10 @@
 //   Allow once            -> the tool runs; the next call prompts again
 //   Always allow session  -> the next call runs with no prompt
 //   Deny (a second agent) -> the tool never runs; the model gets "cancelled by user"
-import { createServer } from 'node:http';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { chromiumOptions } from '../../server/chromium';
-import { freePort } from './ready.mts';
+import { startFakeProvider } from './fake-provider.mts';
 import { startStack, freshOwner, commandCaller, openSettings, until } from './harness.mts';
 
 const shots = 'artifacts/r19-21/screens';
@@ -20,52 +19,8 @@ const say = (line: string) => {
   console.log(line);
 };
 
-// Fake provider. Records every tool message it is sent, so the check can see what the model got back.
-const seen: { tool: string; content: string }[] = [];
-let calls = 0;
-const fakePort = await freePort();
-const fake = createServer((req, res) => {
-  let body = '';
-  req.on('data', (c) => (body += c));
-  req.on('end', () => {
-    const data = JSON.parse(body || '{}');
-    const messages: any[] = data.messages || [];
-    for (const m of messages)
-      if (m.role === 'tool') seen.push({ tool: m.tool_call_id, content: String(m.content) });
-    const lastUser = [...messages].reverse().find((m) => m.role === 'user')?.content ?? '';
-    const answered = messages[messages.length - 1]?.role === 'tool';
-    let message: any = { role: 'assistant', content: 'Done.' };
-    if (!answered && /schedule/i.test(String(lastUser))) {
-      calls++;
-      message = {
-        role: 'assistant',
-        content: null,
-        tool_calls: [
-          {
-            id: 'call' + calls,
-            type: 'function',
-            function: {
-              name: 'schedule_task',
-              arguments: JSON.stringify({
-                name: String(lastUser).replace(/\s+/g, ' ').slice(0, 30),
-                prompt: 'Review the open items',
-                cron: '0 9 * * 1-5',
-                timezone: 'Asia/Kolkata',
-              }),
-            },
-          },
-        ],
-      };
-    }
-    res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(
-      JSON.stringify({
-        choices: [{ index: 0, message, finish_reason: message.tool_calls ? 'tool_calls' : 'stop' }],
-      }),
-    );
-  });
-});
-await new Promise<void>((r) => fake.listen(fakePort, '127.0.0.1', () => r()));
+const fake = await startFakeProvider();
+const fakePort = fake.port;
 
 let ok = false;
 const stack = await startStack();
@@ -122,12 +77,13 @@ try {
   await c1.getByText('Allow once', { exact: false }).click();
   await c1.getByRole('button', { name: 'Done' }).click();
   await until(
-    () => seen.some((s) => s.content.includes('"id"') || s.content.includes('routine')),
+    () =>
+      fake.toolMessages.some((s) => s.content.includes('"id"') || s.content.includes('routine')),
     60000,
     'allow-once result',
   ).catch(() => {});
   say(
-    `after Allow once: model got ${seen.length} tool message(s); last: ${seen.at(-1)?.content.slice(0, 80) ?? ''}`,
+    `after Allow once: model got ${fake.toolMessages.length} tool message(s); last: ${fake.toolMessages.at(-1)?.content.slice(0, 80) ?? ''}`,
   );
 
   // 2. Always allow for this session
@@ -153,11 +109,11 @@ try {
   await card('Other').getByText('Deny', { exact: false }).click();
   await card('Other').getByRole('button', { name: 'Done' }).click();
   await until(
-    () => seen.some((s) => /cancelled by user/.test(s.content)),
+    () => fake.toolMessages.some((s) => /cancelled by user/.test(s.content)),
     60000,
     'deny result',
   ).catch(() => {});
-  const denied = seen.find((s) => /cancelled by user/.test(s.content));
+  const denied = fake.toolMessages.find((s) => /cancelled by user/.test(s.content));
   say(`after Deny: model got "${denied?.content ?? '(none)'}"`);
   await page.screenshot({ path: `${shots}/r21-11-after-deny.png` });
 
@@ -167,7 +123,7 @@ try {
     labels[1].includes('Always allow for this session') &&
     labels[2].includes('Deny') &&
     /schedule_task/.test(sentence) &&
-    seen.some((s) => /"id"|routine/.test(s.content)) &&
+    fake.toolMessages.some((s) => /"id"|routine/.test(s.content)) &&
     promptedAgain === 0 &&
     !!denied;
 } catch (error) {
