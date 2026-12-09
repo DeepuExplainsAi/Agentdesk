@@ -367,3 +367,10 @@ See the current [feature matrix](../../docs/FEATURE-MATRIX.md),
 [review dispositions](phase-jn/review/DISPOSITIONS.md) and
 [delegated host inspection](phase-jn/review/OCR.md). Private behavior-reference
 frames/assets are not part of these receipts.
+
+## OCR review status at head 144d06d (PR #4 update)
+
+| Item | Status | Reason |
+| --- | --- | --- |
+| Delegated OCR review of the 80-file reviewable set | **Unavailable for this head (not cleared)** | The reviewing tool named in `artifacts/review-hardening/ocr-manifest.json` (`open-code-review` v1.14.9) is not installed in this sandbox and is not published on the npm or PyPI registries reachable from it. Its reviewable set cannot be regenerated here, and the earlier sets were for earlier heads. Host review is required to clear this. |
+| Direct read of the code changed in this update | Done, no High or Critical found | `src/browserSendState.ts`, `src/browserFailedMessages.ts`, the 401 path in `src/api.ts`, the browser pane in `src/components/SidePanel.tsx`, `assertTurnSupported()` in `server/runner.ts`, and the `r17FailedClearRetrying` entries in the 12 locale catalogues. This does not clear the rest of the changed files. |
