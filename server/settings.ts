@@ -1,3 +1,4 @@
+import { currentActor } from './request-context';
 import { PublicError } from './public-error';
 import type { Core } from './core';
 import { defaultSettings } from './core';
@@ -32,6 +33,18 @@ export function registerSettings(core: Core) {
     message:
       'Use Team → Members to create an authenticated invitation link. This legacy command sends no email. No invite was sent.',
   }));
+  core.handlers.set('analytics.status', () => ({
+    optIn: core.analytics.optedIn(),
+    installId: core.analytics.optedIn() ? core.analytics.installId() : undefined,
+    productNumber: core.analytics.productNumber(),
+  }));
+  core.handlers.set('analytics.optIn', ({ optIn }) => {
+    const actor = currentActor();
+    if (actor && !['owner', 'admin'].includes(actor.role))
+      throw new PublicError('Administrator role required');
+    core.analytics.setOptIn(optIn);
+    return { optIn };
+  });
   core.handlers.set('settings.update', (input) => {
     const previous = { ...defaultSettings, ...core.store.get<any>('settings', 'preferences') };
     const next = {

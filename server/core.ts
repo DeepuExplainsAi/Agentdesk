@@ -4,6 +4,7 @@ import { questionSchema } from '../shared/question-contracts';
 import type { AgentQuestion } from '../shared/types';
 import { currentActor } from './request-context';
 import { bindAuditStore } from './audit';
+import { Analytics } from './analytics';
 import type { Identity } from './auth';
 import { memberPacket } from '../shared/channel-packet';
 import { deterministicRoute, resumeRoot } from '../shared/channel-routing';
@@ -53,8 +54,11 @@ export class Core {
   onEnqueue: ((agentId: string, conversationId: string) => void) | undefined;
   onInterrupt: ((agentId: string, conversationId?: string) => void) | undefined;
   readonly trace: ReturnType<typeof mechanismRecorder>;
+  /** Anonymous product numbers; nothing is recorded before the owner opts in. */
+  readonly analytics: Analytics;
   constructor(readonly store: Store) {
     bindAuditStore(store.db);
+    this.analytics = new Analytics(store);
     this.trace = mechanismRecorder(store.dir, (step) => this.events.emit('mechanism', step));
     const demo = store.get<Provider>('providers', 'demo');
     store.put('providers', {
@@ -75,6 +79,8 @@ export class Core {
       )
       .run(value.id, value.conversationId, value.createdAt, JSON.stringify(value));
     this.trace('message.persisted', value.id, value.status);
+    if (value.role === 'assistant' && value.status === 'complete')
+      this.analytics.turnSucceeded(currentActor()?.id || 'local');
     return value;
   }
   delivery(value: Delivery) {

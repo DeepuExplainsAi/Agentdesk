@@ -37,6 +37,8 @@ export const depthSchemas = {
   'runner.detect': z.object({ id }),
   'runner.install': z.object({ id }),
   'runner.uninstall': z.object({ id }),
+  'analytics.status': z.object({}),
+  'analytics.optIn': z.object({ optIn: z.boolean() }),
   'runner.signin': z.object({ id }),
   'runner.resume': z.object({
     agentId: id,

@@ -60,3 +60,24 @@ it('opting out stops new records and sending; the stored install id is kept', ()
   expect(sent).toHaveLength(0);
   expect(analytics.installId()).toBe(id);
 });
+
+it('a completed assistant reply counts as a successful turn only after opt-in', async () => {
+  const { Core } = await import('../server/core');
+  const core = new Core(store);
+  const reply = (id: string) =>
+    core.message({
+      id,
+      agentId: 'agent-x',
+      conversationId: 'conversation-x',
+      role: 'assistant',
+      text: 'done',
+      status: 'complete',
+      createdAt: Date.now(),
+      pinned: false,
+    } as any);
+  reply('before-optin');
+  expect(core.analytics.productNumber()).toBe(0);
+  core.analytics.setOptIn(true);
+  reply('after-optin');
+  expect(core.analytics.productNumber()).toBe(1);
+});
