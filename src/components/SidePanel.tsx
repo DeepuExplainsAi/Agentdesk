@@ -4,6 +4,7 @@ import { BrowserThumbnail, RecordingClock } from './BrowserActivity';
 import { label as displayLabel } from '../i18n';
 import {
   FAILED_MESSAGES_CLEARED_EVENT,
+  SESSION_GENERATION_KEY,
   currentSessionEpoch,
   loadFailedBrowserMessages,
   saveFailedBrowserMessage,
@@ -508,6 +509,12 @@ function retryFailedClear(key: string) {
     }, 1000);
   attempt();
 }
+// Another tab ended the session: drop this tab's memory of it too.
+if (typeof window !== 'undefined')
+  window.addEventListener('storage', (event) => {
+    if (event.key === SESSION_GENERATION_KEY)
+      window.dispatchEvent(new Event(FAILED_MESSAGES_CLEARED_EVENT));
+  });
 // Sign-out and expired sessions clear stored sends; open panes drop theirs too.
 if (typeof window !== 'undefined')
   window.addEventListener(FAILED_MESSAGES_CLEARED_EVENT, () =>

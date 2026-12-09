@@ -69,15 +69,32 @@ export function saveFailedBrowserMessage(
   }
 }
 
-let sessionEpoch = 0;
-/** Counts session boundaries. A send started under an older epoch belongs to an ended session. */
-export function currentSessionEpoch() {
-  return sessionEpoch;
+// The session generation is shared through storage, so every tab reads the same one. A send
+// captures it when it starts; if it differs when the send settles, the session ended meanwhile.
+export const SESSION_GENERATION_KEY = 'agentdesk:session-generation:v1';
+let localGeneration = 0;
+/** The shared session generation. Falls back to this tab's memory only when storage is refused. */
+export function currentSessionEpoch(): number {
+  try {
+    const stored = Number(localStorage.getItem(SESSION_GENERATION_KEY));
+    if (Number.isSafeInteger(stored) && stored >= 0) return stored;
+  } catch {
+    /* Storage can be unavailable; this tab's own count is used. */
+  }
+  return localGeneration;
 }
 
-/** Removes every stored failed send, then tells open panes to drop theirs too. */
+/**
+ * Ends the session for every tab: advances the shared generation (other tabs see it through the
+ * storage event), removes stored failed sends, then tells open panes in this tab to drop theirs.
+ */
 export function clearFailedBrowserMessages() {
-  sessionEpoch++;
+  localGeneration = currentSessionEpoch() + 1;
+  try {
+    localStorage.setItem(SESSION_GENERATION_KEY, String(localGeneration));
+  } catch {
+    /* Storage refused the generation; this tab still ends its own session. */
+  }
   try {
     localStorage.removeItem(FAILED_BROWSER_MESSAGES_KEY);
   } catch {
