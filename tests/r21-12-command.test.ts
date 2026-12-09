@@ -1,13 +1,14 @@
 import { it, expect } from 'vitest';
 import { mkdtempSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { unzipSync, strFromU8 } from 'fflate';
 import { Core } from '../server/core';
 import { Store } from '../server/db';
 import { registerDiagnostics } from '../server/diagnostics';
 
 it('the export and the one-turn view are reachable as owner commands', async () => {
-  const core = new Core(new Store(mkdtempSync(resolve('.agentdesk/diag-cmd-'))));
+  const core = new Core(new Store(mkdtempSync(join(tmpdir(), 'agentdesk-diag-cmd-'))));
   registerDiagnostics(core);
   try {
     const out: any = await core.execute('diagnostics.export', {});
