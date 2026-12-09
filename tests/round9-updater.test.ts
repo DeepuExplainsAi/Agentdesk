@@ -62,7 +62,7 @@ it('installs signed fixture releases and reinstalls a previously confirmed relea
     await updater.launch(false, launchFixture, noQuestions);
     expect(readFileSync(installed, 'utf8')).toBe('3');
     expect(updater.confirm(3)).toBe(true);
-    await updater.launch(true, launchFixture);
+    await updater.launch(true, launchFixture, noQuestions);
     expect(readFileSync(installed, 'utf8')).toBe('2');
     expect(updater.confirm(2)).toBe(true);
     expect(updater.status().previous).toBe(3);
