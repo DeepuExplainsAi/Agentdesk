@@ -20,6 +20,9 @@ function fakeServer(questions: { status: string }[]) {
       return new Response(JSON.stringify({ user: { role: 'owner' }, csrf }), { status: 200 });
     if (url === base + '/api/command') {
       const headers = init.headers as Record<string, string>;
+      // The server accepts a POST only when its Origin matches the origin it expects for this host.
+      if (headers.Origin !== new URL(base).origin)
+        return new Response(JSON.stringify({ error: 'Origin not allowed' }), { status: 403 });
       if (headers['X-CSRF-Token'] !== csrf)
         return new Response(JSON.stringify({ error: 'Same-origin JSON required' }), {
           status: 403,
