@@ -29,7 +29,7 @@
         "The audit log records actor, target, decision and time"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Partial. Runner layer: tests/runner-lease-release.test.ts + tests/runner-held-lease.test.ts 4/4; tests/runner-release-button.test.ts 3/3 (source contract: button shown only while leaseHeld, confirm then runner.releaseLease, labels in all 12 catalogues). tsc 0. Button in src/components/Depth.tsx RunnerManager (rendered from Providers page). Audit row via recordAudit (action runner.lease.released, actor, target). NOT done: on-screen check (no real held lease is reachable in the running app without a test hook), fresh-profile and mid-session-restart check, full verify-runner-containment on head. Process fault: button committed (4b961d0) before its UI test; test added after (commit below)."
     },
     {
       "id": "C3",
@@ -216,7 +216,7 @@
         "Records cannot be updated or deleted"
       ],
       "passes": false,
-      "evidence": ""
+      "evidence": "Partial. Migration 3 adds surface, agent, decision, args; triggers refuse UPDATE and DELETE (tests/audit-log.test.ts 3/3). recordAudit in server/audit.ts redacts secret keys and secret-looking values. Writers wired: account (server/auth.ts audit), runner leftover, runner lease release. NOT wired: file, network and secret actions, so 'one record per risky action' is not met. tests/auth.test.ts updated for migration version 3 and column check; 15/15 suites passed."
     },
     {
       "id": "R21-11",

@@ -22,3 +22,17 @@ Appended once per session and per item. Newest block last.
 - Result here (Linux): parser and Linux scan pass; the darwin and win32 variants are skipped on this host and have NOT run.
 - Open: run the darwin test on a Mac and the win32 test on Windows; Windows has no environment scan (GAPS.md row). passes stays false.
 - Next: C2 (manual lease release with audit record).
+
+## Item C2 — manual release of a held lease — PARTIAL (runner and button in code; not seen on screen)
+- Red: tests/runner-lease-release.test.ts (earlier commit 952e6e9); green 6bb3024 (runner.releaseLease, one stop attempt, audit row with actor).
+- UI: 4b961d0 adds the held-lease line and one release button in RunnerManager (src/components/Depth.tsx), with confirm, and keys r19LeaseHeld, r19ReleaseLease, r19ReleaseLeaseConfirm in all 12 catalogues (hi, es, de translated, not English).
+- Process fault: the UI was committed before its test. The protocol requires red first. Not rewritten (no history rewrite). Contract test added afterwards: tests/runner-release-button.test.ts, 3/3. Recorded here so it is not counted as red-first.
+- Gate on this head: tsc 0; 15 files / 46 tests passed, 2 skipped (darwin and win32 variants of C1); reach-catalogs and placeholder-policy pass.
+- Not done, so passes stays false: on-screen check (no real held lease can be produced in the running app without a test hook; a seeded status would not be a real check), fresh-profile check, mid-session restart check, verify-runner-containment on this head.
+- Order: C2 was started before C1's darwin and win32 tests ran. C1 is still partial.
+
+## Item R21-10 — one append-only audit log — PARTIAL
+- Red: tests/audit-log.test.ts (cf430ca). Green: 7cd68bc (migration 3, triggers, recordAudit, redaction).
+- Wired: account, runner leftover, runner lease release.
+- Not wired: file, network and secret actions. Those must write before this item can pass.
+- Out of plan order: R21-10 was started before R19-1 and before C2's screen check. Recorded here. Plan order from here: finish C2's gate, then R19-1.
