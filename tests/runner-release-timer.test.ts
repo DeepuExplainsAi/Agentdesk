@@ -130,8 +130,30 @@ async function holdProvider() {
 it.skipIf(!posix)(
   'a release cancels the recovery timer: no process-table reads after the release returns',
   async () => {
-    const runner = await holdProvider();
-    expect(core.store.get<any>('runnerStatus', runner.id).leaseHeld).toBe(true);
+    // One agent only: no queued turn starts after the release, so every read counted is the recovery loop's.
+    const runner = await core.execute('runner.save', {
+      name: 'Lease probe',
+      command: process.execPath,
+      args: [resolve('tests/fixtures/runner-lease-probe.mjs'), join(dir, 'launches.log')],
+      models: ['fixture'],
+      enabled: true,
+    });
+    const only = await core.execute('agent.create', {
+      name: 'Only',
+      provider: runner.id,
+      model: 'fixture',
+    });
+    await core.execute('message.send', {
+      agentId: only.id,
+      clientMessageId: 'hold-only',
+      text: 'Only',
+    });
+    expect(
+      await waitFor(
+        () => core.store.get<any>('runnerStatus', runner.id)?.leaseHeld === true,
+        15000,
+      ),
+    ).toBe(true);
     await actors.run(owner, () => core.execute('runner.releaseLease', { id: runner.id }));
     const afterRelease = reads;
     await new Promise((r) => setTimeout(r, 1200));
