@@ -749,3 +749,40 @@ not a readiness claim.
 The two inherited runner/context findings and migration-order regression are addressed with focused tests; required trust-round capabilities and full acceptance remain incomplete in `artifacts/trust-round/gap-matrix.md`.
 
 Runtime round: public model-list validation and history-revision races have focused regressions; process-tree containment, native runtime/browser surfaces and complete acceptance remain open.
+
+## R19 + R20 + R21 batch — plan (2026-12-03)
+
+Scope source: the batch message in this session. Naming: plans/feature-packs-r16-r25.md
+also labels R19–R21 as PACK 4–6; those packs are not part of this batch. Feature list:
+artifacts/r19-21/feature-list.json. Each item: red test, green fix, commit, push, then its
+feature item is updated with passes and evidence.
+
+Closures first:
+
+- [ ] C1 Leftover scan on macOS and Windows. Test: a darwin-only test for the `ps` marker scan; a win32-only test for the stated Windows behaviour; the Linux test stays.
+- [ ] C2 Manual release of a held lease: one button, one command, actor recorded in the audit log. Test: command test for the record and the refusal to release for non-owners; a UI check in the browser.
+- [ ] C3 Save merges into the stored map. Test: a malformed row from another window survives a save (tests/browser-failed-messages.test.ts).
+
+R19 — runtime, browser, packaging:
+
+- [ ] R19-1 One provider process serves many turns; backoff restart; health state. Test: a fixture process reused across two turns, then killed to see the restart delay and the health value.
+- [ ] R19-2 Provider install, update, remove: checksum, temp dir, group kill, accounts kept. Test: a local fixture archive with a known checksum; a wrong checksum is refused; remove keeps accounts.
+- [ ] R19-3 Device-code sign-in with redacted logs. Test: a local fake device-code server; the code shows, polling stops, no token in logs. No real provider is called.
+- [ ] R19-4 Browser tabs as views with separate profiles; take-over; teach replay from a clean profile. Test: two-tab cookie separation and replay in a browser run.
+- [ ] R19-5 Build artefacts per OS, release feed, update defers restart while a question waits. Test: Linux artefact built here; Windows and macOS artefacts need their own hosts and are reported open.
+- [ ] R19-6 Analytics: anonymous install id, opt-in, one product number. Test: nothing is sent before opt-in; the number counts accounts with a successful turn. No external endpoint is contacted.
+
+R20 — parity and failure polish:
+
+- [ ] R20-7 Visual pass at 100% and 125%, screenshot per surface, viewed by eye.
+- [ ] R20-8 Failure behaviours a–h, one behaviour test each.
+- [ ] R20-9 Click-through on a fresh profile: every visible control pressed and recorded; each one fixed or made an honest Coming soon.
+
+R21 — trust spine:
+
+- [ ] R21-10 One append-only audit log: time, agent, surface, action, target, decision, outcome, redacted arguments. Test: a record for each risky action; UPDATE and DELETE refused.
+- [ ] R21-11 Permission gate in the main process: allow, ask, deny per agent and folder. Test: deny blocks and records; ask shows a prompt and records the answer.
+- [ ] R21-12 Diagnostics export with redaction, per-agent usage, what-did-it-do screen. Test: export contains no secret; the screen lists one turn.
+- [ ] R21-13 OS secure store, no secret in logs or errors, one vault line. Test: a secret-string scan of log and error output.
+
+Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx tsc --noEmit`, `npx prettier --check`, the init script basic check, the containment script.
