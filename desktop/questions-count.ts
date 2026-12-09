@@ -15,7 +15,12 @@ export async function waitingQuestionCount(base: string, fetcher: FetchLike): Pr
   if (!session?.csrf) throw Error('Waiting-question count unavailable: no signed-in session');
   const response = await fetcher(base + '/api/command', {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': session.csrf },
+    // The origin the server computes for its own host (the attached server's address), never a fixed string.
+    headers: {
+      'Content-Type': 'application/json',
+      'X-CSRF-Token': session.csrf,
+      Origin: new URL(base).origin,
+    },
     body: JSON.stringify({
       command: 'workspace.snapshot',
       input: {},
