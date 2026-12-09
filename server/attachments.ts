@@ -28,7 +28,9 @@ export function downloadAttachment(input: {
       decision: 'denied',
       outcome: 'File unavailable',
     });
-    throw new PublicError('File unavailable');
+    throw new PublicError(
+      'File unavailable: this file is no longer available (it was deleted or its upload did not finish). Ask the sender to attach it again.',
+    );
   }
   const bytes = Buffer.from(match[1], 'base64');
   recordAudit(input.db, {
