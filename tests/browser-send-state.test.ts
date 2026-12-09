@@ -145,3 +145,15 @@ it('logout in flight: a record saved by a newer session survives the logout clea
   expect(stored['session-a']).toBeUndefined();
   expect(stored['session-b']).toMatchObject({ text: 'Kept', id: 'b-1' });
 });
+
+it('a save made with the old generation after cleanup leaves the store clean', () => {
+  const now = Date.now();
+  const generation = currentSessionEpoch();
+  clearFailedBrowserMessages(generation); // cleanup runs and moves the generation on
+  saveFailedBrowserMessage(
+    'session-a',
+    { text: 'Late', id: 'a-2', savedAt: now, generation } as FailedBrowserMessage,
+    now,
+  );
+  expect(localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY)).toBeNull();
+});
