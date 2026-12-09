@@ -331,8 +331,16 @@ export default function App() {
         <nav class="page-rail" aria-label={tr('m9046da16aea9')}>
           <button
             class="brand-mark"
-            title={tr('m5b6a58f5aedb')}
+            aria-disabled={
+              page() === 'Agents' && editor() === undefined && !panel() ? 'true' : undefined
+            }
+            title={
+              page() === 'Agents' && editor() === undefined && !panel()
+                ? tr('navHere')
+                : tr('m5b6a58f5aedb')
+            }
             onClick={() => {
+              if (page() === 'Agents' && editor() === undefined && !panel()) return;
               navigate('Agents');
               setEditor(undefined);
               setPanel('');
@@ -349,8 +357,11 @@ export default function App() {
                   class={`rail-button ${page() === p.name ? 'selected' : ''}`}
                   aria-label={label(p.name)}
                   aria-current={page() === p.name ? 'page' : undefined}
-                  title={label(p.name)}
-                  onClick={() => navigate(p.name)}
+                  aria-disabled={page() === p.name ? 'true' : undefined}
+                  title={page() === p.name ? `${label(p.name)}. ${tr('navHere')}` : label(p.name)}
+                  onClick={() => {
+                    if (page() !== p.name) navigate(p.name);
+                  }}
                 >
                   <Icon name={p.icon} size="var(--size-20px)" />
                   <span class="rail-tooltip">{label(p.name)}</span>

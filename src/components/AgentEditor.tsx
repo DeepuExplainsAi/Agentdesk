@@ -279,14 +279,6 @@ export default function AgentEditor(props: {
                 avatarEyes() === null &&
                 avatarStyle() === 'enamel'
               }
-              title={
-                hue() === 260 &&
-                shape() === 0 &&
-                avatarEyes() === null &&
-                avatarStyle() === 'enamel'
-                  ? tr('me7a2f2d9cef9')
-                  : undefined
-              }
               onClick={() => {
                 setHue(260);
                 setShape(0);
@@ -296,6 +288,16 @@ export default function AgentEditor(props: {
             >
               {tr('m6cc9c5fc2881')}
             </button>
+            <Show
+              when={
+                hue() === 260 &&
+                shape() === 0 &&
+                avatarEyes() === null &&
+                avatarStyle() === 'enamel'
+              }
+            >
+              <span class="soon-reason">{tr('me7a2f2d9cef9')}</span>
+            </Show>
           </div>
           <div class="shape-picker">
             <For each={Array.from({ length: 12 }, (_, i) => i)}>
