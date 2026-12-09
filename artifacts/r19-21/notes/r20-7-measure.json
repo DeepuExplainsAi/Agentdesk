@@ -6,7 +6,31 @@
     "clipped": []
   },
   {
+    "surface": "provider-manager",
+    "scale": 1,
+    "pageOverflowPx": 0,
+    "clipped": []
+  },
+  {
     "surface": "settings-general",
+    "scale": 1,
+    "pageOverflowPx": 0,
+    "clipped": []
+  },
+  {
+    "surface": "settings-appearance",
+    "scale": 1,
+    "pageOverflowPx": 0,
+    "clipped": []
+  },
+  {
+    "surface": "settings-notifications",
+    "scale": 1,
+    "pageOverflowPx": 0,
+    "clipped": []
+  },
+  {
+    "surface": "settings-updates",
     "scale": 1,
     "pageOverflowPx": 0,
     "clipped": []
@@ -18,7 +42,31 @@
     "clipped": []
   },
   {
+    "surface": "provider-manager",
+    "scale": 1.25,
+    "pageOverflowPx": 0,
+    "clipped": []
+  },
+  {
     "surface": "settings-general",
+    "scale": 1.25,
+    "pageOverflowPx": 0,
+    "clipped": []
+  },
+  {
+    "surface": "settings-appearance",
+    "scale": 1.25,
+    "pageOverflowPx": 0,
+    "clipped": []
+  },
+  {
+    "surface": "settings-notifications",
+    "scale": 1.25,
+    "pageOverflowPx": 0,
+    "clipped": []
+  },
+  {
+    "surface": "settings-updates",
     "scale": 1.25,
     "pageOverflowPx": 0,
     "clipped": []

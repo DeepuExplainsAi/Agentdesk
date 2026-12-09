@@ -66,9 +66,47 @@ try {
       await page.waitForTimeout(1500);
       const surfaces: [string, () => Promise<void>][] = [
         ['providers', async () => {}],
+        [
+          'provider-manager',
+          async () => {
+            await page
+              .getByRole('button', { name: 'Command providers & accounts' })
+              .first()
+              .click();
+            await page
+              .getByRole('dialog', { name: 'Command provider manager' })
+              .waitFor({ timeout: 30000 });
+          },
+        ],
         ['settings-general', () => openSettings(page)],
+        [
+          'settings-appearance',
+          async () => {
+            await openSettings(page);
+            await page.getByRole('button', { name: 'Appearance' }).first().click();
+          },
+        ],
+        [
+          'settings-notifications',
+          async () => {
+            await openSettings(page);
+            await page.getByRole('button', { name: 'Notifications' }).first().click();
+          },
+        ],
+        [
+          'settings-updates',
+          async () => {
+            await openSettings(page);
+            await page.getByRole('button', { name: 'Updates' }).first().click();
+          },
+        ],
       ];
       for (const [name, open] of surfaces) {
+        // Each surface starts from a fresh load, so an open overlay from the last one cannot cover it.
+        if (!['providers', 'provider-manager'].includes(name)) {
+          await page.goto(stack.webUrl, { waitUntil: 'domcontentloaded' });
+          await page.waitForTimeout(2500);
+        }
         await open();
         await page.waitForTimeout(800);
         await page.screenshot({ path: `${shots}/r20-7-${name}-${tag}.png` });
