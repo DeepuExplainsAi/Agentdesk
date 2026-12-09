@@ -6,6 +6,8 @@ it('a 429 names a rate limit and the next step, not a key problem', () => {
   expect(message).toMatch(/rate limit/i);
   expect(message).toMatch(/try again/i);
   expect(message).not.toMatch(/check its key/i);
+  // The failover path in server/providers.ts matches this status text to rotate accounts.
+  expect(message).toMatch(/HTTP 429/);
 });
 
 it('an authorisation failure still points at the key', () => {

@@ -301,7 +301,7 @@ export function registerProviders(
 /** The one sentence a user sees for a failed provider response: what happened and the next step. */
 export function providerHttpMessage(status: number): string {
   if (status === 429)
-    return 'The provider rate limit was reached for this account. Wait a minute, then try again.';
+    return 'The provider rate limit was reached for this account (HTTP 429). Wait a minute, then try again.';
   if (status === 401 || status === 403)
     return 'The provider refused this key (HTTP ' + status + '). Check the key and its access to this model.';
   if (status >= 500)
