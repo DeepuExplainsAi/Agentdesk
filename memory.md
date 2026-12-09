@@ -1,7 +1,7 @@
 # Memory: current state
 
 Last updated: 2026-12-03 (UTC)
-Branch: arena/bd385eda-agentdesk (PR #4, pr_open)
+Branch: the session branch (see `git branch --show-current`); PR #4, pr_open
 Head commit: 03a5ccd (code: cb8320a; checks and notes: 03a5ccd)
 
 ## Current batch: "Next batch" (25 items)
