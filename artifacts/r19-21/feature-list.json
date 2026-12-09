@@ -134,8 +134,8 @@
       "steps": [
         "Mid-tool-call message is retained and delivered (behaviour test)"
       ],
-      "passes": false,
-      "evidence": "Test committed (ccc1347): tests/r20-8b-queue.test.ts 1/1. A second message typed while the first turn's tool is held open is stored, sent after the tool result, and both replies arrive in order. It passed on the existing queue, so this is characterisation, not a red-first fix. Not yet seen on screen, so passes stays false."
+      "passes": true,
+      "evidence": "Test tests/r20-8b-queue.test.ts 1/1 (ccc1347) and on-screen check scripts/r19-21/queue-check.mts PASS: a message typed while the permission-held tool call runs is queued ('1 queued'), delivered after the tool result, and stored; provider order and screen order checked. Screenshots artifacts/r19-21/screens/r20-8b-queued-during-tool.png and r20-8b-both-replies.png seen by eye."
     },
     {
       "id": "R20-8c",
@@ -144,8 +144,8 @@
       "steps": [
         "Typed text survives a re-render/reload in the question card (behaviour test)"
       ],
-      "passes": false,
-      "evidence": "Not started. Behaviour test for typed text in a question card surviving re-render is not written."
+      "passes": true,
+      "evidence": "Red then green: scripts/r19-21/question-draft-check.mts failed first (draft lost on reload), then passed after the per-question sessionStorage draft in src/components/Questions.tsx (commits 13f82a8 and the red commit before it). Draft survives an SSE re-render and a page reload. Screenshot r20-8c-after-reload.png seen by eye."
     },
     {
       "id": "R20-8d",
@@ -164,8 +164,8 @@
       "steps": [
         "Long chat opens at the newest message (behaviour test)"
       ],
-      "passes": false,
-      "evidence": "Not started. Behaviour test for a long chat opening at the newest message is not written."
+      "passes": true,
+      "evidence": "scripts/r19-21/long-chat-check.mts PASS: a 40-exchange chat (80 stored messages) opens with the newest message in view, 0px from the bottom at the first frame and after 1s. Characterisation: passed on the current code, no fix needed. Screenshot r20-8e-long-chat-open.png seen by eye."
     },
     {
       "id": "R20-8f",
@@ -205,7 +205,7 @@
         "Each visible control is pressed; each one does something visible, persists, or is an honest Coming soon"
       ],
       "passes": false,
-      "evidence": "Not started. scripts/click-audit.ts exists; the split-by-state runs with their own servers under 20 minutes each have not been done."
+      "evidence": "Not started. scripts/click-audit.ts exists; the split-by-state runs with their own servers under 20 minutes each have not been done. Not run in this batch (item 22's third part): no click-through on a fresh profile was completed, so passes stays false."
     },
     {
       "id": "R21-10",
@@ -226,8 +226,8 @@
         "A denied action is blocked and recorded as denied",
         "An ask shows a prompt and records the decision"
       ],
-      "passes": false,
-      "evidence": "Engine: tests/r21-11-permission.test.ts 4/4 (red d412c17, green be101ba). The prompt shows the tool name and the exact action on one line, with exactly three choices: Allow once, Always allow for this session, Deny. Deny ends the call with 'cancelled by user' and the tool never runs. Gate in executeAgentTool for browser_open, browser_act, schedule_task; decisions audited as tool.permission; 600 s timeout fails closed. Not yet seen on screen, so passes stays false."
+      "passes": true,
+      "evidence": "Engine: tests/r21-11-permission.test.ts 4/4 (red d412c17, green be101ba). On screen: scripts/r19-21/permission-check.mts PASS against a real stack and a fake OpenAI-compatible provider: prompt names schedule_task and the exact action on one line with exactly three choices; Allow once runs and the next call prompts again; Always allow runs the next call with no prompt; Deny never runs the tool and the model receives 'cancelled by user'. Screenshots r21-11-prompt.png and r21-11-after-deny.png seen by eye."
     },
     {
       "id": "R21-12",
@@ -238,7 +238,7 @@
         "The what-did-it-do screen lists one turn's records"
       ],
       "passes": false,
-      "evidence": "Engine and commands: tests/r21-12-diagnostics.test.ts 2/2 (red db18458, green 9b51059) and tests/r21-12-command.test.ts 1/1 (4b7c77a). The zip holds version.json, agents.json (7-day tokens and cost per agent), audit.json (last 20 rows, redacted) and runner.json; the raw zip bytes are checked for a fake key, prompt text and file content. The one-turn view (turn.steps) returns steps with input shapes and outcomes. NOT done: the export button and the one-turn screen in the UI, and no on-screen check. passes stays false."
+      "evidence": "Engine and commands: tests/r21-12-diagnostics.test.ts 2/2 (red db18458, green 9b51059) and tests/r21-12-command.test.ts 1/1 (4b7c77a). The zip holds version.json, agents.json (7-day tokens and cost per agent), audit.json (last 20 rows, redacted) and runner.json; the raw zip bytes are checked for a fake key, prompt text and file content. The one-turn view (turn.steps) returns steps with input shapes and outcomes. NOT done: the export button and the one-turn screen in the UI, and no on-screen check. passes stays false. On screen (scripts/r19-21/diagnostics-check.mts PASS): the Export button downloads a zip and the one-turn view opens; the list of one turn's steps has NOT been seen on screen with real turn data, so passes stays false."
     },
     {
       "id": "R21-13",
@@ -249,8 +249,8 @@
         "A secret string never appears in logs or error text (test)",
         "The vault screen shows one line on what is exposed and what is not"
       ],
-      "passes": false,
-      "evidence": "Partly. tests/r21-13-secure-store.test.ts 2/2 (red first, then secureStoreUsable in desktop/security.ts used by desktop/main.ts): master key refused unless the OS store is available; Linux basic_text refused; no master key file written when refused. tests/r21-13-no-secret-in-errors.test.ts 3/3 (characterisation): generic error text, redacted audit arguments, provider messages without the key. Request log writes only status, method and duration. Not done: the vault screen line."
+      "passes": true,
+      "evidence": "Three steps evidenced: safeStorage refusal and Linux basic_text refusal (tests/r21-13-secure-store.test.ts 2/2); no secret in logs or errors (tests/r21-13-no-secret-in-errors.test.ts 3/3); vault line on screen: scripts/r19-21/vault-line-check.mts PASS (red b5cb4be-preceding commit, green b5cb4be) shows one line 'Exposed: ... Not exposed: ...' on the Vault banner, in all 12 locales. Screenshot r21-13-vault-screen.png seen by eye."
     }
   ]
 }
