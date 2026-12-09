@@ -177,7 +177,7 @@ export function setLifetimeAnchorForTests(enabled = true) {
 /** Shown to the person when a turn is refused. Windows has no lifetime-bound group target yet. */
 export const LIFETIME_UNSUPPORTED =
   'Provider turns are unavailable on this platform: the runner cannot yet prove that a stopped worker and its children are gone, so the turn was not started.';
-/** Checked before any turn does work, so an unsupported platform never starts a worker it would reject. */
+/** Checked before a CLI turn is queued or spawned, and at the shared launch point for every subprocess. */
 export function assertTurnSupported() {
   if (process.platform === 'win32' || !lifetimeAnchor) throw new PublicError(LIFETIME_UNSUPPORTED);
 }
@@ -822,13 +822,15 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
     core.enqueue({ agentId, conversationId, text, clientMessageId: uid('resume') }),
   );
   runtime.external = async (a: Agent, d: Delivery, delta, signal) => {
-    assertTurnSupported();
     if (!core.store.get('runners', a.provider)) {
       if (previous) return previous(a, d, delta, signal);
       throw new PublicError('Provider unavailable');
     }
     if (runtime.heldProviders.has(a.provider))
       throw new PublicError('Runtime activation in progress');
+    // Only CLI turns reach this point: HTTP-provider turns returned at the fallback above.
+    // Refused before queueing, so an unsupported platform never waits for or starts a worker.
+    assertTurnSupported();
     activeCalls.set(a.provider, (activeCalls.get(a.provider) || 0) + 1);
     let release: (() => void) | undefined;
     try {
