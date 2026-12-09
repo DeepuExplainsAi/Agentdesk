@@ -154,8 +154,8 @@
       "steps": [
         "Delisting a model keeps the saved agent model (behaviour test)"
       ],
-      "passes": false,
-      "evidence": "Not started. Behaviour test for a delisted model staying saved is not written."
+      "passes": true,
+      "evidence": "Characterisation, passes on existing code: tests/r20-8d-delist-keeps-model.test.ts 1/1. Disabling a model an agent, the default or a backup uses is refused with 'Move current, pending, default and backup assignments'; the agent keeps its model."
     },
     {
       "id": "R20-8e",
@@ -185,7 +185,7 @@
         "429 shows as a turn status (behaviour test)"
       ],
       "passes": false,
-      "evidence": "Not started. Behaviour test for a 429 shown as a turn status is not written."
+      "evidence": "Unit level, not yet end-to-end. tests/r20-8g-rate-limit.test.ts 3/3 (red first: providerHttpMessage missing). A 429 now says the rate limit was reached and to try again; 401/403 point at the key; 5xx says unavailable. Not yet shown: that this sentence reaches the turn status on screen."
     },
     {
       "id": "R20-8h",
@@ -194,8 +194,8 @@
       "steps": [
         "Backup restore keeps unchanged model after delisting (behaviour test)"
       ],
-      "passes": false,
-      "evidence": "Not started. Behaviour test for backup restore keeping an unchanged model after delisting is not written."
+      "passes": true,
+      "evidence": "Characterisation, passes on existing code: tests/r20-8h-backup-model.test.ts 1/1. A backup taken with model demo-v1 restores with demo-v1 after that model is delisted."
     },
     {
       "id": "R20-9",
@@ -250,7 +250,7 @@
         "The vault screen shows one line on what is exposed and what is not"
       ],
       "passes": false,
-      "evidence": "Not started. safeStorage is used for the desktop master key and docs say Linux basic_text is rejected, but no test covers the rejection. Log-redaction test and vault line not built."
+      "evidence": "Partly. tests/r21-13-secure-store.test.ts 2/2 (red first, then secureStoreUsable in desktop/security.ts used by desktop/main.ts): master key refused unless the OS store is available; Linux basic_text refused; no master key file written when refused. tests/r21-13-no-secret-in-errors.test.ts 3/3 (characterisation): generic error text, redacted audit arguments, provider messages without the key. Request log writes only status, method and duration. Not done: the vault screen line."
     }
   ]
 }
