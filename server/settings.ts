@@ -37,6 +37,7 @@ export function registerSettings(core: Core) {
     optIn: core.analytics.optedIn(),
     installId: core.analytics.optedIn() ? core.analytics.installId() : undefined,
     productNumber: core.analytics.productNumber(),
+    transport: core.analytics.transportConfigured() ? 'configured' : 'not configured',
   }));
   core.handlers.set('analytics.optIn', ({ optIn }) => {
     const actor = currentActor();

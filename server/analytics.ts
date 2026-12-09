@@ -12,6 +12,10 @@ export class Analytics {
     private store: Store,
     private send?: (payload: AnalyticsPayload) => void,
   ) {}
+  /** Whether any send transport exists. Without one, nothing can leave this install. */
+  transportConfigured(): boolean {
+    return !!this.send;
+  }
   optedIn(): boolean {
     return this.store.get<any>('analytics', 'consent')?.optIn === true;
   }
