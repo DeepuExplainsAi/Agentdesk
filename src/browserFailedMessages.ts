@@ -128,6 +128,8 @@ export function clearFailedBrowserMessages(scope = currentSessionEpoch()) {
 
 /** Runs a sign-out request, then ends the session it belonged to. */
 export async function endSessionAfter(request: () => Promise<unknown>): Promise<void> {
+  // Read before the request is sent: the session that owns the sign-out is the one cleared.
+  const generation = currentSessionEpoch();
   await request();
-  clearFailedBrowserMessages();
+  clearFailedBrowserMessages(generation);
 }
