@@ -360,7 +360,10 @@ try {
         : r.result);
   for (const r of rows) r.classification = classify(r);
   const classes: Record<string, number> = {};
-  for (const r of rows) classes[r.classification] = (classes[r.classification] ?? 0) + 1;
+  for (const r of rows) {
+    const key = r.classification ?? 'unclassified';
+    classes[key] = (classes[key] ?? 0) + 1;
+  }
   const summary = {
     controls: rows.length,
     acted: count('acted'),
