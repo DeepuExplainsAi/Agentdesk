@@ -47,15 +47,28 @@ export function loadFailedBrowserMessages(now = Date.now()) {
   const rows = readStored(now);
   try {
     const raw = localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY);
-    const next = Object.keys(rows).length ? JSON.stringify(rows) : null;
-    if (raw !== null && raw !== next) {
-      if (next) localStorage.setItem(FAILED_BROWSER_MESSAGES_KEY, next);
-      else localStorage.removeItem(FAILED_BROWSER_MESSAGES_KEY);
+    if (raw !== null) {
+      const saved = JSON.parse(raw) || {};
+      // Startup removes only records past the age cap. Every other entry is kept exactly as written,
+      // including rows another window wrote that this version does not recognise.
+      const kept = Object.fromEntries(
+        Object.entries(saved).filter(([, value]) => !isExpiredRecord(value, now)),
+      );
+      if (Object.keys(kept).length !== Object.keys(saved).length) {
+        if (Object.keys(kept).length)
+          localStorage.setItem(FAILED_BROWSER_MESSAGES_KEY, JSON.stringify(kept));
+        else localStorage.removeItem(FAILED_BROWSER_MESSAGES_KEY);
+      }
     }
   } catch {
     /* Storage can be unavailable; the unexpired rows are still returned. */
   }
   return rows;
+}
+
+function isExpiredRecord(value: unknown, now: number): boolean {
+  const savedAt = (value as { savedAt?: unknown } | null)?.savedAt;
+  return typeof savedAt === 'number' && now - savedAt >= FAILED_MESSAGE_MAX_AGE_MS;
 }
 
 /**
