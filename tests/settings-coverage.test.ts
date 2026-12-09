@@ -19,3 +19,23 @@ it('every section must be covered at every scale', () => {
     'Voice at 125%',
   ]);
 });
+
+// Both scopes are swept. The same tab name (General) appears in each, so coverage keys include the scope.
+// A scope button opens when it flips the scope; a section opens when its heading matches.
+import { sectionName, scopeSwitchOpened } from '../scripts/settings-coverage.mjs';
+
+it('local-scope sections are covered separately from the same names in the default scope', () => {
+  expect(sectionName('Your settings', 'General')).not.toBe(sectionName('Local server settings', 'General'));
+  const coverage = [
+    { section: sectionName('Your settings', 'General'), scale: 1, opened: true, controls: 4, screenshot: 'a.png' },
+  ];
+  expect(
+    missingCoverage(coverage, [sectionName('Local server settings', 'General')], [1]),
+  ).toEqual([`${sectionName('Local server settings', 'General')} at 100%`]);
+});
+
+it('a scope button counts as opened only when it flips the scope', () => {
+  expect(scopeSwitchOpened('Local server settings', 'Your settings')).toBe(true);
+  expect(scopeSwitchOpened('Local server settings', 'Local server settings')).toBe(false);
+  expect(scopeSwitchOpened('Providers', 'Your settings')).toBe(false);
+});
