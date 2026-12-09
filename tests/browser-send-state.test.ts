@@ -1,4 +1,4 @@
-import { it, expect, beforeEach } from 'vitest';
+import { it, expect, beforeEach, vi } from 'vitest';
 import { settleSend, type BrowserMessageState } from '../src/browserSendState';
 import {
   FAILED_BROWSER_MESSAGES_KEY,
@@ -75,5 +75,20 @@ it('a send that fails after its session ended stores nothing and says the sessio
   expect(next.failed).toBeUndefined();
   expect(next.sessionEnded).toBe(true);
   expect(next.pendingId).toBeUndefined();
+  expect(localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY)).toBeNull();
+});
+
+it('a send that fails in one tab after another tab ended the session stores nothing', async () => {
+  // Tab A: the send starts here and captures the session generation.
+  const captured = currentSessionEpoch();
+  // Tab B: a separate module instance (its own memory) ends the session.
+  vi.resetModules();
+  const tabB = await import('../src/browserFailedMessages');
+  tabB.clearFailedBrowserMessages(); // sign-out or a 401 in the other window
+  // Tab A: the send fails and compares its captured generation with the shared one.
+  const ended = currentSessionEpoch() !== captured;
+  const next = settleSend(base, draft, 'unacknowledged', 'Network lost', 1000, ended);
+  expect(next.failed).toBeUndefined();
+  expect(next.sessionEnded).toBe(true);
   expect(localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY)).toBeNull();
 });
