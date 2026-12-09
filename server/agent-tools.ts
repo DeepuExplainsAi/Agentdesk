@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { parseProcedure, procedureValues } from '../shared/browser-teaching';
 import { scheduleAgentTask } from './routines';
 import { questionOptions } from '../shared/question-contracts';
@@ -170,6 +171,10 @@ export function permissionAction(name: string, input: any): string | undefined {
   return one(`create schedule "${input.name}" at cron ${input.cron} (${input.timezone})`);
 }
 /** Allow once, Always allow for this session, or Deny. Deny ends the call; the tool does not run. */
+/** Unique per call and round: provider call ids can repeat, and a reused id would return an old answer. */
+export function permissionRequestId(deliveryId: string, callId: string) {
+  return `${deliveryId}-permission-${callId}-${randomUUID()}`;
+}
 async function permit(
   core: Core,
   agent: Agent,
@@ -207,7 +212,7 @@ async function permit(
       text: `${agent.name} wants to run ${name}: ${action}`,
       options: PERMISSION_CHOICES,
     },
-    delivery.id + '-permission-' + callId,
+    permissionRequestId(delivery.id, callId),
   );
   if (label === 'Allow once') {
     audit('allowed', 'ran', label);
