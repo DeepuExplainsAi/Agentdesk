@@ -1651,5 +1651,5 @@ body .workflow-stage .node-result summary {
   flex: none;
   width: var(--size-36px);
   height: var(--size-36px);
-  min-width: 0;
+  min-width: var(--size-zero);
 }
