@@ -23,7 +23,7 @@ Done needs a passing test and a commit. UI items also need a screenshot seen by 
 | R20-8f | A failed download names the reason | 1 | done | 5e59eab | tests/download-failure.test.ts 2/2 | — | — |
 | R20-8g | A rate limit shows as a turn status | 1 | in progress | db1b56b | tests/r20-8g-rate-limit.test.ts 3/3 | — | Unit level passes; the message is not yet seen on screen |
 | R20-8h | An unchanged backup model survives delisting | 2 | done | da7f760 | tests/r20-8h-backup-model.test.ts 1/1 | — | — |
-| R20-9 | Click-through on a fresh profile | 2 | open | 589b63f | scripts/click-audit.ts exists; no run recorded | — | The full click-through on a fresh profile has not been run |
+| R20-9 | Click-through on a fresh profile | 2 | open | — | scripts/click-audit.ts exists; no run recorded | — | The full click-through on a fresh profile has not been run |
 | R21-10 | One append-only audit log | 3 | done | 8e6a86c | tests/audit-file.test.ts 2/2 and per-writer tests | — | — |
 | R21-11 | One permission gate: allow, ask, deny | 3 | done | be101ba | tests/r21-11-permission.test.ts 4/4; scripts/r19-21/permission-check.mts PASS | r21-11-prompt.png and r21-11-after-deny.png seen by eye | — |
 | R21-12 | Diagnostics export with redaction and one-turn view | 3 | in progress | b6dc697 | tests/r21-12-diagnostics.test.ts 2/2; tests/r21-12-command.test.ts 1/1; scripts/r19-21/diagnostics-check.mts PASS | r21-12-diagnostics-panel.png seen by eye; one-turn view seen with no turns only | The one-turn list has not been seen with real turn data |
