@@ -222,6 +222,8 @@ export async function runJsonLines(
   controls?: {
     ready?: (steer: (text: string) => Promise<boolean>) => void;
     leftover?: (record: LeftoverRecord) => void;
+    // A leftover was not proven stopped: the provider lease stays with this turn until this resolves.
+    holdLease?: (until: Promise<void>) => void;
   },
 ) {
   assertTurnSupported();
@@ -309,6 +311,17 @@ export async function runJsonLines(
         // The turn still fails with the named limitation even if the audit write fails.
       }
     };
+    // Resolves once the group and every turn-marked process are gone. Retries the stop meanwhile.
+    const recoverUntilStopped = () =>
+      new Promise<void>((resolve) => {
+        const check = () => {
+          signalGroup();
+          const remaining = members();
+          if (remaining?.length === 0) resolve();
+          else setTimeout(check, 250);
+        };
+        check();
+      });
     const members = () => {
       const group = groupMembers(processTable(), pgid);
       if (!group) return undefined;
@@ -344,8 +357,10 @@ export async function runJsonLines(
       if (drainTimer) clearTimeout(drainTimer);
       noteLeftover(stopVerdict());
       untrack();
-      if (leftover) reject(new PublicError(GROUP_LIMITATION));
-      else outcome ? reject(outcome) : resolve();
+      if (leftover) {
+        controls?.holdLease?.(recoverUntilStopped());
+        reject(new PublicError(GROUP_LIMITATION));
+      } else outcome ? reject(outcome) : resolve();
     };
     const resultCode = () => (workerRc !== undefined ? workerRc : exitCode);
     const failure = () =>
@@ -877,6 +892,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
     assertTurnSupported();
     activeCalls.set(a.provider, (activeCalls.get(a.provider) || 0) + 1);
     let release: (() => void) | undefined;
+    let held: Promise<void> | undefined;
     try {
       release = await executionQueue.acquire(a.provider, signal);
       if (signal.aborted) throw new PublicError('Runner stopped while queued');
@@ -1041,6 +1057,9 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
           {
             ready: (steer) => liveTurns.set(d.id, steer),
             leftover: (record) => auditLeftover(core, d.id, record),
+            holdLease: (until) => {
+              held = until;
+            },
           },
         );
         completed = true;
@@ -1053,10 +1072,15 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
         }
       }
     } finally {
-      release?.();
-      const count = (activeCalls.get(a.provider) || 1) - 1;
-      if (count) activeCalls.set(a.provider, count);
-      else activeCalls.delete(a.provider);
+      const finish = () => {
+        release?.();
+        const count = (activeCalls.get(a.provider) || 1) - 1;
+        if (count) activeCalls.set(a.provider, count);
+        else activeCalls.delete(a.provider);
+      };
+      // An unproven stop keeps the place: the next queued turn starts only after recovery.
+      if (held) void held.then(finish);
+      else finish();
     }
   };
 }
