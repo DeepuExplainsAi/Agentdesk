@@ -3,9 +3,10 @@
 // grandchild test must actually run, because it proves the detached grandchild is gone after handoff.
 // A test whose title names another platform (macOS, Windows) may skip on this host.
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { unexpectedSkips } from './containment-skip-rule.mjs';
 
 const files = [
   'tests/runner-reparented-grandchild.test.ts',
@@ -16,9 +17,16 @@ const files = [
 ];
 const dir = mkdtempSync(join(tmpdir(), 'containment-'));
 const outFile = join(dir, 'result.json');
+// The entry comes from the locked vitest package's own bin field, run through the current Node binary,
+// so it works where node_modules/.bin shims are not executable (Windows).
+const vitestPkgDir = join('node_modules', 'vitest');
+const vitestPkg = JSON.parse(readFileSync(join(vitestPkgDir, 'package.json'), 'utf8'));
+const vitestBin = typeof vitestPkg.bin === 'string' ? vitestPkg.bin : vitestPkg.bin?.vitest;
+if (!vitestBin || !existsSync(join(vitestPkgDir, vitestBin)))
+  throw new Error('vitest package bin entry not found');
 const run = spawnSync(
-  'node_modules/.bin/vitest',
-  ['run', ...files, '--reporter=json', `--outputFile=${outFile}`],
+  process.execPath,
+  [join(vitestPkgDir, vitestBin), 'run', ...files, '--reporter=json', `--outputFile=${outFile}`],
   { encoding: 'utf8', timeout: 600000 },
 );
 let report = null;
@@ -28,14 +36,14 @@ try {
 rmSync(dir, { recursive: true, force: true });
 
 const posix = process.platform !== 'win32';
+const host = process.platform;
 const passed = report?.numPassedTests ?? 0;
 const failed = report?.numFailedTests ?? 0;
 const skippedTitles = (report?.testResults ?? [])
   .flatMap((f) => f.assertionResults ?? [])
   .filter((a) => a.status === 'pending' || a.status === 'skipped' || a.status === 'todo')
   .map((a) => a.title);
-const otherPlatform = /macos|windows|darwin|win32/i;
-const unexpected = posix ? skippedTitles.filter((t) => !otherPlatform.test(t)) : [];
+const unexpected = unexpectedSkips(skippedTitles, host);
 const ran = (report?.testResults ?? []).map((f) => f.name);
 const missing = files.filter((f) => !ran.some((name) => name.endsWith(f)));
 const ok =
