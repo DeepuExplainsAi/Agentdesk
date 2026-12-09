@@ -1770,9 +1770,7 @@
 /* Coming-soon reason: one muted line under the control's label. */
 .soon-reason {
   display: block;
-  font-style: normal;
-  font-size: 0.8125rem;
-  line-height: 1.4;
+  font-size: var(--size-13px);
   color: var(--text-muted);
-  margin-top: 4px;
+  margin-top: var(--size-4px);
 }
