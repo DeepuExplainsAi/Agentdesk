@@ -169,11 +169,9 @@ async function pressSurface(page: Page, surface: string, reopen: () => Promise<v
     popups = 0;
     // A press on a select only opens it, so a select is exercised by choosing an option other than
     // the current one. A button already pressed (or the active tab) is recorded as already selected.
-    const wasSelected = await el
-      .evaluate(
-        `(e) => e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true' || e.getAttribute('aria-checked') === 'true' || e.classList.contains('active')`,
-      )
-      .catch(() => false);
+    const wasSelected = (await page.evaluate(
+      `(() => { const e = document.querySelector('[data-audit="${c.id}"]'); return !!e && (e.getAttribute('aria-pressed') === 'true' || e.getAttribute('aria-selected') === 'true' || e.getAttribute('aria-checked') === 'true' || e.classList.contains('active')); })()`,
+    )) as boolean;
     try {
       if (c.tag === 'select') {
         const current = await el.inputValue();
