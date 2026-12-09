@@ -156,6 +156,36 @@ function groupMembers(
   // ps may print flags after the state letter (e.g. 'Z+'), so only the first letter decides.
   return rows.filter((r) => r.pgid === pgid && !r.state.startsWith('Z'));
 }
+/**
+ * Live processes that carry this turn's environment marker. The marker is inherited through fork,
+ * exec, setsid and reparenting, so it finds a process that has left the turn's group. Linux reads
+ * /proc; elsewhere the group remains the only ownership proof.
+ */
+function turnMarked(mark: string): ProcessRow[] {
+  if (process.platform === 'win32' || !existsSync('/proc/self/environ')) return [];
+  const needle = `\0AGENTDESK_TURN_ID=${mark}\0`;
+  const rows: ProcessRow[] = [];
+  for (const entry of readdirSync('/proc')) {
+    if (!/^\d+$/.test(entry)) continue;
+    try {
+      if (!`\0${readFileSync(`/proc/${entry}/environ`, 'utf8')}`.includes(needle)) continue;
+      const stat = readFileSync(`/proc/${entry}/stat`, 'utf8');
+      const close = stat.lastIndexOf(')');
+      const fields = stat.slice(close + 2).split(' ');
+      if (fields[0].startsWith('Z')) continue;
+      rows.push({
+        pid: Number(entry),
+        pgid: Number(fields[2]),
+        state: fields[0],
+        start: fields[19],
+        name: stat.slice(stat.indexOf('(') + 1, close),
+      });
+    } catch {
+      // The process exited while it was read.
+    }
+  }
+  return rows;
+}
 /** Blocks briefly (bounded) so a just-signalled group can finish dying before it is judged. */
 function waitUntil(check: () => boolean, ms: number) {
   const cell = new Int32Array(new SharedArrayBuffer(4));
@@ -210,6 +240,7 @@ export async function runJsonLines(
         'ACP non-default model selection needs a reviewed session model protocol mapping',
       );
     const exitMark = 'AGENTDESK_EXIT ' + randomUUID();
+    const turnMark = randomUUID();
     const argv = adapter
       ? [
           ...def.args,
@@ -227,7 +258,7 @@ export async function runJsonLines(
       ['-c', ANCHOR_SCRIPT, 'agentdesk-anchor', exitMark, def.command, ...argv],
       {
         shell: false,
-        env: { ...childEnvironment(), ...env },
+        env: { ...childEnvironment(), ...env, AGENTDESK_TURN_ID: turnMark },
         stdio: ['pipe', 'pipe', 'pipe', 'pipe'],
         detached: true,
       },
@@ -250,6 +281,14 @@ export async function runJsonLines(
     let leftover: LeftoverRecord | undefined,
       leftoverReported = false;
     const signalGroup = () => {
+      // A process that carries this turn's marker is this turn's, even after it left the group.
+      for (const row of turnMarked(turnMark)) {
+        if (row.pid === pgid) continue; // the leader is signalled through its group below
+        try {
+          signalled = true;
+          process.kill(row.pid, 'SIGKILL');
+        } catch {}
+      }
       // After the leader is reaped its group ID may belong to another process: never signal then.
       if (!leaderAlive) return;
       try {
@@ -270,7 +309,12 @@ export async function runJsonLines(
         // The turn still fails with the named limitation even if the audit write fails.
       }
     };
-    const members = () => groupMembers(processTable(), pgid);
+    const members = () => {
+      const group = groupMembers(processTable(), pgid);
+      if (!group) return undefined;
+      const seen = new Set(group.map((row) => row.pid));
+      return [...group, ...turnMarked(turnMark).filter((row) => !seen.has(row.pid))];
+    };
     const provenEmpty = () => members()?.length === 0;
     // Judges the stop. A group is stopped only when this runner signalled it while the anchor
     // was the unreaped leader and the inherited pipes then closed. A failed proof (unreadable

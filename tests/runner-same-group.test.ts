@@ -70,16 +70,15 @@ it.skipIf(!posix)(
 );
 
 it.skipIf(!posix)(
-  'a same-group worker is stopped and a detached inherited pipe is reported, not dropped',
+  'a same-group worker and a detached inherited-pipe holder of this turn are both stopped',
   async () => {
     const dir = mkdtempSync(join(tmpdir(), 'agentdesk-mixed-group-'));
     const { def, path } = fixture(dir, 'both');
     try {
-      await expect(
-        runJsonLines(def, {}, () => {}, new AbortController().signal, {}, 5000),
-      ).rejects.toThrow(GROUP_LIMITATION);
-      // Current head resolves here: the stopped group is treated as complete while the detached holder stays.
+      // The detached holder was started by this turn, so its turn marker finds it after it left the group.
+      await runJsonLines(def, {}, () => {}, new AbortController().signal, {}, 5000);
       expect(running(readPids(path)!.holder!)).toBe(false);
+      expect(running(readPids(path)!.detached!)).toBe(false);
     } finally {
       cleanup(path, dir);
     }
