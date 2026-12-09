@@ -1,3 +1,4 @@
+import { unbindAuditStore } from './audit';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, chmodSync } from 'node:fs';
 import { join } from 'node:path';
@@ -109,6 +110,7 @@ export class Store {
     this.db.prepare('DELETE FROM documents WHERE collection=? AND id=?').run(collection, id);
   }
   close() {
+    unbindAuditStore(this.db);
     this.db.close();
   }
 }

@@ -52,11 +52,15 @@ export function recordAudit(db: DatabaseSync, entry: AuditEntry) {
   );
 }
 
-// The store used by outbound requests, which have no store of their own. Each Core binds its database
-// when it is created. Recording without a bound store throws, so a request is never sent unrecorded.
-let boundDb: DatabaseSync | undefined;
+// Outbound requests have no store of their own, so they write to every open store. A store registers
+// when its Core is created and leaves when it closes. A second Core adds its own store and never
+// replaces the first one's. With no open store, recording throws, so no request goes unrecorded.
+const openStores = new Set<DatabaseSync>();
 export function bindAuditStore(db: DatabaseSync) {
-  boundDb = db;
+  openStores.add(db);
+}
+export function unbindAuditStore(db: DatabaseSync) {
+  openStores.delete(db);
 }
 
 /** One record per outbound request: the host and method only. Headers and bodies are never recorded. */
@@ -65,14 +69,15 @@ export function recordOutbound(input: {
   method: string;
   decision: 'allowed' | 'denied';
 }) {
-  if (!boundDb) throw new Error('Audit store is not bound');
-  recordAudit(boundDb, {
-    actor: currentActor()?.id || 'system',
-    surface: 'network',
-    action: 'network.request',
-    target: input.host,
-    decision: input.decision,
-    outcome: input.decision === 'allowed' ? 'sent' : 'refused',
-    args: { method: input.method },
-  });
+  if (openStores.size === 0) throw new Error('Audit store is not bound');
+  for (const db of openStores)
+    recordAudit(db, {
+      actor: currentActor()?.id || 'system',
+      surface: 'network',
+      action: 'network.request',
+      target: input.host,
+      decision: input.decision,
+      outcome: input.decision === 'allowed' ? 'sent' : 'refused',
+      args: { method: input.method },
+    });
 }
