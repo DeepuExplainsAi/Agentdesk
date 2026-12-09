@@ -191,6 +191,22 @@ it('retains the legacy 16000-token fallback for an existing agent without a stor
   }
 });
 
+it('a new agent without a budget keeps the 16000-token effective value; an explicit budget wins', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'agentdesk-default-window-'));
+  const core = new Core(new Store(dir));
+  try {
+    const plain = await core.execute('agent.create', { name: 'No budget' });
+    expect(plain.contextWindow).toBe(16000);
+    expect(contextPolicy(core, core.require('agents', plain.id)).tokens).toBe(16000);
+    const explicit = await core.execute('agent.create', { name: 'Explicit', contextWindow: 64000 });
+    expect(explicit.contextWindow).toBe(64000);
+    expect(contextPolicy(core, core.require('agents', explicit.id)).tokens).toBe(64000);
+  } finally {
+    core.store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 it('keeps a legacy agent context budget through backup preview and restore', async () => {
   const { registerBackup } = await import('../server/backup');
   const root = mkdtempSync(join(tmpdir(), 'agentdesk-legacy-backup-'));
