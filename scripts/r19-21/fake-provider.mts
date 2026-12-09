@@ -29,6 +29,12 @@ export async function startFakeProvider(): Promise<FakeProvider> {
         [...messages].reverse().find((m) => m.role === 'user')?.content ?? '',
       );
       const answered = messages[messages.length - 1]?.role === 'tool';
+      if (/ratelimit/i.test(lastUser)) {
+        log.push('rate-limit');
+        res.writeHead(429, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: { message: 'rate limited' } }));
+        return;
+      }
       let message: any;
       if (answered) {
         log.push('tool-result');
