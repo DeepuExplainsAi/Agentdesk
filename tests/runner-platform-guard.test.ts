@@ -1,5 +1,5 @@
 import { it, expect, vi, afterEach, beforeEach } from 'vitest';
-import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { createServer, type Server } from 'node:http';
@@ -8,7 +8,14 @@ import { Store } from '../server/db';
 import { Runtime } from '../server/runtime';
 import { Secrets } from '../server/secrets';
 import { registerProviders } from '../server/providers';
+import { spawn } from 'node:child_process';
 import { registerRunner, LIFETIME_UNSUPPORTED } from '../server/runner';
+
+// Spy on process creation so the refusal is proven at the point of spawn, not by a marker file.
+vi.mock('node:child_process', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('node:child_process')>();
+  return { ...actual, spawn: vi.fn(actual.spawn) };
+});
 
 // The guard must refuse CLI turns on platforms without a lifetime anchor, and must not
 // refuse HTTP-provider turns, which never spawn a process group.
@@ -86,11 +93,10 @@ it('completes an HTTP-provider turn on win32', async () => {
 });
 
 it('refuses a CLI turn on win32 before any process is spawned', async () => {
-  const marker = join(dir, 'spawned.marker');
   const runner = await core.execute('runner.save', {
     name: 'Win32 CLI fixture',
     command: process.execPath,
-    args: [resolve('tests/fixtures/runner-spawn-marker.mjs'), marker],
+    args: [resolve('tests/fixtures/runner-spawn-marker.mjs'), join(dir, 'unused.marker')],
     models: ['fixture'],
     enabled: true,
   });
@@ -99,9 +105,10 @@ it('refuses a CLI turn on win32 before any process is spawned', async () => {
     provider: runner.id,
     model: 'fixture',
   });
+  vi.mocked(spawn).mockClear();
   asPlatform('win32');
   await expect(
     runtime.external!(agent, {} as any, () => {}, new AbortController().signal),
   ).rejects.toThrow(LIFETIME_UNSUPPORTED);
-  expect(existsSync(marker)).toBe(false);
+  expect(spawn).not.toHaveBeenCalled();
 });
