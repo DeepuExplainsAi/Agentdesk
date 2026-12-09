@@ -1,0 +1,39 @@
+// Fixture for the provider pool tests. One JSON request per line; the request says what to do.
+import { createInterface } from 'node:readline';
+import { spawn } from 'node:child_process';
+import { writeFileSync, writeSync } from 'node:fs';
+const lines = createInterface({ input: process.stdin });
+lines.on('line', (line) => {
+  const req = JSON.parse(line);
+  const out = (o) => process.stdout.write(JSON.stringify(o) + '\n');
+  if (req.mode === 'crash') process.exit(3);
+  if (req.mode === 'stderr-flood') {
+    // Synchronous writes block on a full pipe, so an undrained stderr stalls this child.
+    const chunk = Buffer.alloc(64 * 1024, 120);
+    for (let i = 0; i < 64; i++) writeSync(2, chunk);
+    out({ type: 'delta', text: 'flooded' });
+    out({ type: 'turn.end' });
+    return;
+  }
+  if (req.mode === 'huge-line') {
+    process.stdout.write('y'.repeat(3 * 1024 * 1024));
+    process.stdout.write('\n');
+    out({ type: 'turn.end' });
+    return;
+  }
+  if (req.mode === 'grandchild') {
+    // A child of this process that outlives a crash unless the pool clears the group.
+    const sleeper = spawn(process.execPath, ['-e', 'setInterval(() => {}, 1000)'], { stdio: 'ignore' });
+    writeFileSync(req.pidFile, String(sleeper.pid));
+    out({ type: 'delta', text: String(process.pid) });
+    out({ type: 'turn.end' });
+    return;
+  }
+  if (req.mode === 'error-event') {
+    out({ type: 'error', message: 'provider said no' });
+    out({ type: 'turn.end' });
+    return;
+  }
+  out({ type: 'delta', text: String(process.pid) });
+  out({ type: 'turn.end' });
+});
