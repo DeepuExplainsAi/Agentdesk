@@ -17,3 +17,12 @@ it('a skip whose title names another platform is expected', () => {
 it('a skip with no platform in the title is unexpected', () => {
   expect(unexpectedSkips(['generic containment check'], 'linux')).toEqual(['generic containment check']);
 });
+
+// Explicit platform metadata: a title marked "(POSIX only)" is an intentional skip on Windows,
+// and still an unexpected skip on a POSIX host.
+it('a POSIX-only skip is expected on Windows and unexpected on a POSIX host', () => {
+  const title = 'a persistent definition runs two turns (POSIX only)';
+  expect(unexpectedSkips([title], 'win32')).toEqual([]);
+  expect(unexpectedSkips([title], 'linux')).toEqual([title]);
+  expect(unexpectedSkips([title], 'darwin')).toEqual([title]);
+});
