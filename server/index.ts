@@ -27,6 +27,7 @@ import { registerSkillBundles } from './skill-bundle';
 import { registerBackup } from './backup';
 import { CommandGateway } from './api-security';
 import { Auth, AccessError, type Identity } from './auth';
+import { downloadAttachment } from './attachments';
 import { publicMessage } from './public-error';
 import { safePath } from './safe-path';
 import './environment';
@@ -232,12 +233,14 @@ app.get('/api/schema', (_req, res) =>
 app.get('/api/files/:messageId/:index', (req, res) => {
   try {
     const actor = res.locals.identity as Identity;
-    const m = auth.snapshot(actor).messages.find((m) => m.id === req.params.messageId);
-    const f = m?.attachments?.[Number(req.params.index)];
-    if (!f || m?.deletedAt) throw new Error();
-    const match = /^data:[^;]*;base64,(.*)$/.exec(f.content);
-    if (!match) throw new Error();
-    res.type('application/octet-stream').attachment(f.name).send(Buffer.from(match[1], 'base64'));
+    const file = downloadAttachment({
+      db: core.store.db,
+      actor,
+      find: (id) => auth.snapshot(actor).messages.find((m) => m.id === id),
+      messageId: String(req.params.messageId),
+      index: Number(req.params.index),
+    });
+    res.type('application/octet-stream').attachment(file.name).send(file.bytes);
   } catch {
     res.status(404).json({ error: 'File unavailable' });
   }
