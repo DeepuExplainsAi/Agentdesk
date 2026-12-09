@@ -61,6 +61,7 @@ try {
   const API = await freePort();
   const WEB = await freePort();
   const api = spawnChild('node_modules/.bin/tsx', ['server/index.ts'], {
+    AGENTDESK_BIND_HOST: '127.0.0.1',
     AGENTDESK_ENV_FILE: 'none',
     AGENTDESK_ALLOW_LOCAL_PROVIDERS: '1',
     AGENTDESK_ADAPTERS_DISABLE_DETECTION: '1',

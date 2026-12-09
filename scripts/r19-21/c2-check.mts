@@ -68,6 +68,7 @@ try {
   const WEB = await freePort();
   const apiEnv = {
     AGENTDESK_DEV_TEST_HOOKS: '1',
+    AGENTDESK_BIND_HOST: '127.0.0.1',
     AGENTDESK_ENV_FILE: 'none',
     AGENTDESK_ALLOW_LOCAL_PROVIDERS: '1',
     AGENTDESK_ADAPTERS_DISABLE_DETECTION: '1',

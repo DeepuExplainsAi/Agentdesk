@@ -9,7 +9,7 @@ mkdir -p "$LOG"
 npm run build >"$LOG/build.log" 2>&1
 DATA="$(mktemp -d)"
 AGENTDESK_ENV_FILE=none AGENTDESK_ALLOW_LOCAL_PROVIDERS=1 AGENTDESK_ADAPTERS_DISABLE_DETECTION=1 \
-  AGENTDESK_DATA_DIR="$DATA" PORT="$PORT" npx tsx server/index.ts --production >"$LOG/server.log" 2>&1 &
+  AGENTDESK_BIND_HOST=127.0.0.1 AGENTDESK_DATA_DIR="$DATA" PORT="$PORT" npx tsx server/index.ts --production >"$LOG/server.log" 2>&1 &
 SERVER=$!
 trap 'kill "$SERVER" 2>/dev/null || true; rm -rf "$DATA"' EXIT
 # Ready means this child printed its own ready line for this port. Any other server is ignored.
