@@ -29,26 +29,34 @@ async function turn(input: unknown) {
   return deltas.join('');
 }
 
-it('a persistent definition runs two turns in one process (the same pid answers both)', async () => {
-  const first = await turn({ prompt: 'one' });
-  const second = await turn({ prompt: 'two' });
-  expect(first).toMatch(/^\d+$/);
-  expect(second).toBe(first);
-});
+// Skipped on Windows: persistent children are process-group based, which this suite does not cover there.
+const posix = process.platform !== 'win32';
+it.skipIf(!posix)(
+  'a persistent definition runs two turns in one process (the same pid answers both)',
+  async () => {
+    const first = await turn({ prompt: 'one' });
+    const second = await turn({ prompt: 'two' });
+    expect(first).toMatch(/^\d+$/);
+    expect(second).toBe(first);
+  },
+);
 
-it('a persistent definition restarts after a crash and the next turn answers from a new process', async () => {
-  const before = await turn({ prompt: 'warm' });
-  await expect(turn({ crash: true })).rejects.toThrow('Provider exited during the turn');
-  const deadline = Date.now() + 8000;
-  let after = '';
-  while (Date.now() < deadline) {
-    try {
-      after = await turn({ prompt: 'again' });
-      break;
-    } catch {
-      await new Promise((r) => setTimeout(r, 100));
+it.skipIf(!posix)(
+  'a persistent definition restarts after a crash and the next turn answers from a new process',
+  async () => {
+    const before = await turn({ prompt: 'warm' });
+    await expect(turn({ crash: true })).rejects.toThrow('Provider exited during the turn');
+    const deadline = Date.now() + 8000;
+    let after = '';
+    while (Date.now() < deadline) {
+      try {
+        after = await turn({ prompt: 'again' });
+        break;
+      } catch {
+        await new Promise((r) => setTimeout(r, 100));
+      }
     }
-  }
-  expect(after).toMatch(/^\d+$/);
-  expect(after).not.toBe(before);
-});
+    expect(after).toMatch(/^\d+$/);
+    expect(after).not.toBe(before);
+  },
+);

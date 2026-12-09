@@ -48,45 +48,52 @@ const def = (script: string) => ({
   modelsArgs: [],
 });
 
-it('a session-not-loaded answer resumes the same session once and the turn finishes with no error', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'ad-r20-8a-'));
-  try {
-    const fake = fakeProvider(dir, 1);
-    const events: any[] = [];
-    await runJsonLines(
-      def(fake.script) as any,
-      { prompt: 'hello', sessionId: 'saved-session' } as any,
-      (e) => events.push(e),
-      new AbortController().signal,
-    );
-    expect(readFileSync(fake.log, 'utf8').trim().split('\n')).toEqual(['load 1', 'load 2']);
-    expect(events.map((e) => e.type)).toEqual(['session', 'delta', 'finish']);
-    expect(events.some((e) => e.type === 'error')).toBe(false);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
-
-it('when the resume also fails the turn ends with one honest error, after exactly one resume', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'ad-r20-8a-fail-'));
-  try {
-    const fake = fakeProvider(dir, 5);
-    let message = '';
+// POSIX only: the one-shot runner path starts the provider through /bin/sh (the anchor).
+it.skipIf(process.platform === 'win32')(
+  'a session-not-loaded answer resumes the same session once and the turn finishes with no error',
+  async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ad-r20-8a-'));
     try {
+      const fake = fakeProvider(dir, 1);
+      const events: any[] = [];
       await runJsonLines(
         def(fake.script) as any,
         { prompt: 'hello', sessionId: 'saved-session' } as any,
-        () => {},
+        (e) => events.push(e),
         new AbortController().signal,
       );
-    } catch (error) {
-      message = (error as Error).message;
+      expect(readFileSync(fake.log, 'utf8').trim().split('\n')).toEqual(['load 1', 'load 2']);
+      expect(events.map((e) => e.type)).toEqual(['session', 'delta', 'finish']);
+      expect(events.some((e) => e.type === 'error')).toBe(false);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
     }
-    expect(readFileSync(fake.log, 'utf8').trim().split('\n')).toEqual(['load 1', 'load 2']);
-    expect(message).toMatch(/saved session could not be reopened/i);
-    expect(message).not.toMatch(/Session not loaded/);
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-});
+  },
+);
+
+it.skipIf(process.platform === 'win32')(
+  'when the resume also fails the turn ends with one honest error, after exactly one resume',
+  async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'ad-r20-8a-fail-'));
+    try {
+      const fake = fakeProvider(dir, 5);
+      let message = '';
+      try {
+        await runJsonLines(
+          def(fake.script) as any,
+          { prompt: 'hello', sessionId: 'saved-session' } as any,
+          () => {},
+          new AbortController().signal,
+        );
+      } catch (error) {
+        message = (error as Error).message;
+      }
+      expect(readFileSync(fake.log, 'utf8').trim().split('\n')).toEqual(['load 1', 'load 2']);
+      expect(message).toMatch(/saved session could not be reopened/i);
+      expect(message).not.toMatch(/Session not loaded/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  },
+);
 void existsSync;
