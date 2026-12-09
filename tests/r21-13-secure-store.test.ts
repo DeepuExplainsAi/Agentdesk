@@ -16,8 +16,8 @@ it('no master key is written when the secure store is refused', () => {
   const root = mkdtempSync(join(tmpdir(), 'ad-r21-13-'));
   const key = desktopKey(root, {
     available: () => secureStoreUsable({ platform: 'linux', encryptionAvailable: true, backend: 'basic_text' }),
-    encrypt: (s) => s,
-    decrypt: (b) => b,
+    encrypt: (s) => Buffer.from(s),
+    decrypt: (b) => b.toString(),
   });
   expect(key).toBeUndefined();
   expect(existsSync(join(root, 'master-key.sealed'))).toBe(false);

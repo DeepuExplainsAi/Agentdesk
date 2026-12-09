@@ -15,7 +15,7 @@ import {
   Notification,
 } from 'electron';
 import { join } from 'node:path';
-import { desktopKey, allowedNavigation, linuxAutoStart } from './security';
+import { desktopKey, allowedNavigation, linuxAutoStart, secureStoreUsable } from './security';
 let window: BrowserWindow | undefined,
   tray: Tray | undefined,
   child: ReturnType<typeof utilityProcess.fork> | undefined,
@@ -39,9 +39,11 @@ else {
       const root = join(app.getPath('userData'), 'data');
       const key = desktopKey(root, {
         available: () =>
-          safeStorage.isEncryptionAvailable() &&
-          (process.platform !== 'linux' ||
-            safeStorage.getSelectedStorageBackend() !== 'basic_text'),
+          secureStoreUsable({
+            platform: process.platform,
+            encryptionAvailable: safeStorage.isEncryptionAvailable(),
+            backend: process.platform === 'linux' ? safeStorage.getSelectedStorageBackend() : '',
+          }),
         encrypt: (s) => safeStorage.encryptString(s),
         decrypt: (b) => safeStorage.decryptString(b),
       });
