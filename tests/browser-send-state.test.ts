@@ -1,5 +1,26 @@
-import { it, expect } from 'vitest';
+import { it, expect, beforeEach } from 'vitest';
 import { settleSend, type BrowserMessageState } from '../src/browserSendState';
+import {
+  FAILED_BROWSER_MESSAGES_KEY,
+  clearFailedBrowserMessages,
+  currentSessionEpoch,
+} from '../src/browserFailedMessages';
+
+class MemoryStorage {
+  private rows = new Map<string, string>();
+  getItem(key: string) {
+    return this.rows.has(key) ? this.rows.get(key)! : null;
+  }
+  setItem(key: string, value: string) {
+    this.rows.set(key, value);
+  }
+  removeItem(key: string) {
+    this.rows.delete(key);
+  }
+}
+beforeEach(() => {
+  (globalThis as any).localStorage = new MemoryStorage();
+});
 
 const draft = { text: 'Hello agent', id: 'id-1' };
 const base: BrowserMessageState = { draft, pendingId: 'id-1' };
@@ -44,4 +65,15 @@ it('a 401 from the send clears the pending id, stores nothing, and keeps the typ
 
 it('a state whose pending id does not match is left untouched', () => {
   expect(settleSend({ pendingId: 'other' }, draft, 'accepted')).toEqual({ pendingId: 'other' });
+});
+
+it('a send that fails after its session ended stores nothing and says the session ended', () => {
+  const started = currentSessionEpoch();
+  clearFailedBrowserMessages(); // sign-out or a 401 ends the session while the send is in flight
+  const ended = currentSessionEpoch() !== started;
+  const next = settleSend(base, draft, 'unacknowledged', 'Network lost', 1000, ended);
+  expect(next.failed).toBeUndefined();
+  expect(next.sessionEnded).toBe(true);
+  expect(next.pendingId).toBeUndefined();
+  expect(localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY)).toBeNull();
 });

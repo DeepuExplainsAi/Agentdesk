@@ -69,8 +69,15 @@ export function saveFailedBrowserMessage(
   }
 }
 
+let sessionEpoch = 0;
+/** Counts session boundaries. A send started under an older epoch belongs to an ended session. */
+export function currentSessionEpoch() {
+  return sessionEpoch;
+}
+
 /** Removes every stored failed send, then tells open panes to drop theirs too. */
 export function clearFailedBrowserMessages() {
+  sessionEpoch++;
   try {
     localStorage.removeItem(FAILED_BROWSER_MESSAGES_KEY);
   } catch {
