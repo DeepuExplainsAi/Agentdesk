@@ -334,6 +334,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m323774b41116')}</strong>
                       <small>{tr('m26a04ed90fdd')}</small>
+                      <em class="soon-reason">{tr('soonNativeService')}</em>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('m2b61c9019b37')}
@@ -346,6 +347,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('mde15bf40b7cf')}</strong>
                       <small>{tr('ma954e9d43473')}</small>
+                      <em class="soon-reason">{tr('soonAccount')}</em>
                     </span>
                     <Toggle
                       label={tr('m94c116ee118a')}
@@ -375,6 +377,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('mc1a83fb0805f')}</strong>
                       <small>{tr('m755c60b33ce8')}</small>
+                      <em class="soon-reason">{tr('soonServerAdmin')}</em>
                     </span>
                     <span class="server-square orange" />
                     <button disabled class="subtle small" aria-label={tr('m262571edc77a')}>
@@ -388,6 +391,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m2bc6f202e79f')}</strong>
                       <small>{tr('mc7741987fc57')}</small>
+                      <em class="soon-reason">{tr('soonServerAdmin')}</em>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('md461a493a375')}
@@ -400,6 +404,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m52e307d4f7ff')}</strong>
                       <small>{tr('m9a4eba86af20')}</small>
+                      <em class="soon-reason">{tr('soonServerAdmin')}</em>
                     </span>
                     <Toggle label={tr('md43ffca501d7')} value={false} disabled onChange={soon} />
                   </div>
@@ -410,6 +415,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m6881aadb9167')}</strong>
                       <small>{tr('mb1f6c18dc491')}</small>
+                      <em class="soon-reason">{tr('soonServerAdmin')}</em>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('m1bc0f4da5f82')}
@@ -464,6 +470,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('md5ca3b5f1115')}</strong>
                       <small>{tr('m995edc735ed2')}</small>
+                      <em class="soon-reason">{tr('soonNativeShell')}</em>
                     </span>
                     <Toggle label={tr('md5ca3b5f1115')} disabled value={false} onChange={soon} />
                   </div>
@@ -471,6 +478,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('mcecae35b7903')}</strong>
                       <small>{tr('m6e9ed6ed1edf')}</small>
+                      <em class="soon-reason">{tr('soonNativeService')}</em>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('m58d192c8e88e')}
@@ -522,6 +530,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m7ca06395651e')}</strong>
                       <small>{tr('mac8a0bdd04c4')}</small>
+                      <em class="soon-reason">{tr('soonNativeService')}</em>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('m21b111cbfe6e')}
@@ -531,6 +540,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m79ecdd79912a')}</strong>
                       <small>{tr('mf62d45192f66')}</small>
+                      <em class="soon-reason">{tr('soonNativeService')}</em>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('ma7ab858dc2c7')}
@@ -692,6 +702,7 @@ export default function Settings(props: {
                   <button disabled title={tr('r11SystemSettingsReason')}>
                     {tr('r11SystemSettings')}
                   </button>
+                  <em class="soon-reason">{tr('r11SystemSettingsReason')}</em>
                   <p>{tr('r11SystemSettingsReason')}</p>
                   <button
                     onClick={() => {
@@ -711,6 +722,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m5e2c614c23f0')}</strong>
                       <small>{tr('m41b8838f7f98')}</small>
+                      <em class="soon-reason">{tr('soonVoice')}</em>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('m500034103f6a')}
@@ -720,6 +732,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('ma4fe65264ef7')}</strong>
                       <small>{tr('m80f113eac257')}</small>
+                      <em class="soon-reason">{tr('soonVoice')}</em>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('md461a493a375')}
@@ -729,6 +742,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m58e742025cdb')}</strong>
                       <small>{tr('mc0f61bcd432e')}</small>
+                      <em class="soon-reason">{tr('soonVoice')}</em>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('mb5ddb2fda74d')}
@@ -744,6 +758,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m5e2c614c23f0')}</strong>
                       <small>{tr('m43575fd2381e')}</small>
+                      <em class="soon-reason">{tr('soonVoice')}</em>
                     </span>
                     <select disabled aria-label={tr('m5b6c09233aae')}>
                       <option value={'Browser system voice'}>{tr('m19f9636a595c')}</option>
@@ -810,6 +825,7 @@ export default function Settings(props: {
                   <span>
                     <strong>{tr('m5c54f6de0497')}</strong>
                     <small>{tr('m0a87f5aa17c7')}</small>
+                    <em class="soon-reason">{tr('soonVoice')}</em>
                   </span>
                   <button class="subtle small" disabled>
                     {tr('m13075c233611')}
@@ -820,6 +836,7 @@ export default function Settings(props: {
                   <span>
                     <strong>{tr('me11f6e5531a4')}</strong>
                     <small>{tr('mf1e0e274daa5')}</small>
+                    <em class="soon-reason">{tr('soonVoice')}</em>
                   </span>
                   <Toggle label={tr('me11f6e5531a4')} value={false} disabled onChange={() => {}} />
                 </div>

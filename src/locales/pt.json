@@ -2366,5 +2366,14 @@
   "r19AnalyticsCount": "Contas com um turno bem-sucedido:",
   "r19AnalyticsToggle": "Compartilhar números anônimos",
   "r19AnalyticsNoTransport": "Nenhum canal de envio está configurado nesta instalação, então nada sai deste app.",
-  "r19AnalyticsFailed": "Não foi possível salvar a configuração. Nada mudou."
+  "r19AnalyticsFailed": "Não foi possível salvar a configuração. Nada mudou.",
+  "soonNativeShell": "Virá com o shell nativo do app de desktop. Esta versão do servidor não tem shell para isso, então fica desativado aqui.",
+  "soonNativeService": "Virá com um serviço nativo revisado. Esta versão não inclui um para esta ação, então fica desativado aqui.",
+  "soonServerAdmin": "Virá com o console de administração do servidor. A instalação do host define a identidade deste servidor, então fica desativado aqui.",
+  "soonVoice": "Virá com um motor de voz revisado. Esta versão não tem modelo de voz nem voz do sistema para escolher, então fica desativado aqui.",
+  "soonPurchase": "Virá com a loja de créditos e licenças. Esta instalação não tem conexão com a loja, então compras e histórico ficam desativados aqui.",
+  "soonComputerUse": "Virá com o fluxo de permissão de acessibilidade do sistema. Esta versão não pode solicitar essa permissão, então fica desativado aqui.",
+  "soonRelay": "Virá com o relay móvel e de extensão. Esta versão não executa nenhum, então o pareamento fica desativado aqui.",
+  "soonAccount": "Virá com o serviço de contas. Esta instalação não tem conta para vincular, então fica desativado aqui.",
+  "soonConnector": "Virá com a consulta de mensagens. Este conector ainda não está ativado, então a consulta fica desativada aqui."
 }

@@ -224,6 +224,9 @@ export function CompanionPanel() {
     <section aria-label={tr('m3bb6a1786f8c')}>
       <h3>{tr('m3bb6a1786f8c')}</h3>
       <p>{tr('m9fbc9b4da2fe')}</p>
+      <Show when={!install()}>
+        <em class="soon-reason">{tr('soonNativeService')}</em>
+      </Show>
       <button disabled={!install()} onClick={() => void install()?.prompt()}>
         {tr('m6ef786b6f4ee')}
       </button>
@@ -287,6 +290,9 @@ export function CompanionPanel() {
           </article>
         )}
       </For>
+      <Show when={!('serviceWorker' in navigator) || !('PushManager' in window)}>
+        <em class="soon-reason">{tr('soonNativeService')}</em>
+      </Show>
       <button
         disabled={!('serviceWorker' in navigator) || !('PushManager' in window)}
         onClick={async () => {

@@ -42,6 +42,7 @@ export default function SurfacePreferences(props: { island: boolean }) {
     >
       <h3>{props.island ? tr('ma84bc859f8e3') : tr('m143ef7a6989f')}</h3>
       <p>{tr('m4432e85ad167')}</p>
+      <em class="soon-reason">{tr('soonNativeShell')}</em>
       <button type="button" disabled title={tr('m23ed8bfe90a3')}>
         {tr('mb16e00133a46')}
       </button>

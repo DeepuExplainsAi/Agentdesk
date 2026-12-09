@@ -1,0 +1,130 @@
+// Settings sweep: every button in each Settings section's main pane needs a visible edge or a filled
+// background at 100% and 125%, and every disabled control needs a visible one-line Coming-soon reason.
+// Sidebar, window chrome and the app rail are excluded by geometry. Writes notes/settings-sweep.json.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
+import { chromium, type Page } from 'playwright-core';
+import { chromiumOptions } from '../../server/chromium';
+import { startStack, openSettings } from './harness.mts';
+
+const shots = 'artifacts/r19-21/screens';
+mkdirSync(shots, { recursive: true });
+const password = randomBytes(18).toString('base64url');
+
+type Row = {
+  section: string;
+  scale: number;
+  label: string;
+  disabled: boolean;
+  edge: boolean;
+  reason: boolean;
+};
+
+async function sidebarSections(page: Page): Promise<string[]> {
+  return page.evaluate(() => {
+    const search = document.querySelector('input[placeholder^="Search settings"]');
+    if (!search) return [];
+    const right = search.getBoundingClientRect().right;
+    return Array.from(document.querySelectorAll('button'))
+      .filter((b) => {
+        const r = b.getBoundingClientRect();
+        return r.width > 0 && r.top > 60 && r.left > 60 && r.left < 100;
+      })
+      .map((b) => b.textContent?.trim() ?? '')
+      .filter((t) => t.length > 0);
+  });
+}
+
+async function measureMain(page: Page, section: string, scale: number): Promise<Row[]> {
+  return page.evaluate(
+    ({ section, scale }) => {
+      const left = 350; // the Settings sidebar ends before this x at 100% and 125%
+      const controls = Array.from(
+        document.querySelectorAll<HTMLElement>('button, input, select, [role="switch"]'),
+      ).filter((el) => {
+        const r = el.getBoundingClientRect();
+        if (!(r.width > 0 && r.height > 0 && r.top > 60 && r.left >= left)) return false;
+        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        return !!hit && (hit === el || el.contains(hit));
+      });
+      return controls.map((el) => {
+        const cs = getComputedStyle(el);
+        const disabled = (el as HTMLButtonElement).disabled === true;
+        const edge =
+          (cs.borderTopStyle !== 'none' && parseFloat(cs.borderTopWidth) > 0) ||
+          (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent');
+        const scope = el.closest('.setting-row, .setting-group, section, li, fieldset') ?? el.parentElement;
+        const reasonEl = scope?.querySelector('.soon-reason');
+        const reason = !!reasonEl && (reasonEl.textContent?.trim().length ?? 0) > 0;
+        const label = (el.textContent?.trim() || el.getAttribute('aria-label') || el.tagName).slice(0, 60);
+        return { section, scale, label, disabled, edge, reason };
+      });
+    },
+    { section, scale },
+  );
+}
+
+const rows: Row[] = [];
+let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
+let error = '';
+try {
+  browser = await chromium.launch(await chromiumOptions());
+  for (const scale of [1, 1.25]) {
+    const stack = await startStack();
+    try {
+      const context = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+        deviceScaleFactor: scale,
+        extraHTTPHeaders: { Origin: stack.webUrl },
+      });
+      const page = await context.newPage();
+      page.on('dialog', (d) => void d.accept());
+      await page.goto(stack.webUrl, { waitUntil: 'domcontentloaded' });
+      await page.getByLabel('Email').waitFor({ timeout: 90000 });
+      await page.getByLabel('Email').fill('owner@example.test');
+      await page.getByLabel('Password').fill(password);
+      await page.getByRole('button', { name: 'Create owner' }).click();
+      await page.waitForFunction(() => !document.body.innerText.includes('Create owner account'), null, {
+        timeout: 60000,
+      });
+      const welcome = page.getByRole('button', { name: 'Use my AI subscription' });
+      await welcome.waitFor({ timeout: 15000 }).then(
+        () => welcome.click(),
+        () => {},
+      );
+      await openSettings(page);
+      const sections = await sidebarSections(page);
+      for (const section of sections) {
+        await page.goto(stack.webUrl, { waitUntil: 'domcontentloaded' });
+        await openSettings(page);
+        await page
+          .getByRole('button', { name: section, exact: true })
+          .first()
+          .click({ timeout: 15000 })
+          .catch(() => {});
+        await page.waitForTimeout(400);
+        rows.push(...(await measureMain(page, section, scale)));
+        const slug = section.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        await page.screenshot({ path: `${shots}/settings-sweep-${slug}-${scale === 1 ? 100 : 125}.png` });
+      }
+      await context.close();
+    } finally {
+      await stack.stop();
+    }
+  }
+} catch (e) {
+  error = (e as Error).message;
+} finally {
+  if (browser) await browser.close().catch(() => {});
+}
+const failures = rows.filter((r) => !r.edge || (r.disabled && !r.reason));
+writeFileSync(
+  'artifacts/r19-21/notes/settings-sweep.json',
+  JSON.stringify({ error, controls: rows.length, failures }, null, 2) + '\n',
+);
+console.log(`controls measured: ${rows.length}; failures: ${failures.length}${error ? '; error: ' + error : ''}`);
+for (const f of failures.slice(0, 60))
+  console.log(`  ${f.scale * 100}% ${f.section} | ${f.label} | edge=${f.edge} disabled=${f.disabled} reason=${f.reason}`);
+const ok = !error && failures.length === 0 && rows.length > 0;
+console.log(ok ? 'PASS settings sweep: every button has an edge and every disabled control has a reason at 100% and 125%' : 'FAIL settings sweep');
+process.exitCode = ok ? 0 : 1;

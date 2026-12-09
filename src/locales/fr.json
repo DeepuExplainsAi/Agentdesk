@@ -2366,5 +2366,14 @@
   "r19AnalyticsCount": "Comptes ayant un tour réussi :",
   "r19AnalyticsToggle": "Partager les chiffres anonymes",
   "r19AnalyticsNoTransport": "Aucun canal d'envoi n'est configuré sur cette installation : rien ne quitte cette application.",
-  "r19AnalyticsFailed": "Le réglage n'a pas pu être enregistré. Rien n'a changé."
+  "r19AnalyticsFailed": "Le réglage n'a pas pu être enregistré. Rien n'a changé.",
+  "soonNativeShell": "Disponible avec le shell natif de l'app de bureau. Cette version serveur n'en a pas, donc cela reste désactivé ici.",
+  "soonNativeService": "Disponible avec un service natif validé. Cette version n'en inclut pas pour cette action, donc cela reste désactivé ici.",
+  "soonServerAdmin": "Disponible avec la console d'administration du serveur. L'installation hôte définit l'identité de ce serveur, donc cela reste désactivé ici.",
+  "soonVoice": "Disponible avec un moteur vocal validé. Cette version n'a ni modèle vocal ni voix système à choisir, donc cela reste désactivé ici.",
+  "soonPurchase": "Disponible avec la boutique de crédits et de licences. Cette installation n'est pas reliée à la boutique, donc les achats et l'historique restent désactivés ici.",
+  "soonComputerUse": "Disponible avec le flux d'autorisation d'accessibilité du système. Cette version ne peut pas demander cette autorisation, donc cela reste désactivé ici.",
+  "soonRelay": "Disponible avec le relais mobile et d'extension. Cette version n'en exécute aucun, donc l'appairage reste désactivé ici.",
+  "soonAccount": "Disponible avec le service de comptes. Cette installation n'a pas de compte à lier, donc cela reste désactivé ici.",
+  "soonConnector": "Disponible avec l'interrogation de messagerie. Ce connecteur n'est pas encore activé, donc l'interrogation reste désactivée ici."
 }

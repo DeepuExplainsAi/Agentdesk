@@ -2366,5 +2366,14 @@
   "r19AnalyticsCount": "Cuentas con un turno exitoso:",
   "r19AnalyticsToggle": "Compartir cifras anónimas",
   "r19AnalyticsNoTransport": "No hay ningún medio de envío configurado en esta instalación, así que nada sale de esta app.",
-  "r19AnalyticsFailed": "No se pudo guardar el ajuste. No cambió nada."
+  "r19AnalyticsFailed": "No se pudo guardar el ajuste. No cambió nada.",
+  "soonNativeShell": "Llegará con el shell nativo de la app de escritorio. Esta compilación del servidor no tiene shell donde conectarlo, así que aquí permanece desactivado.",
+  "soonNativeService": "Llegará con un servicio nativo revisado. Esta compilación no incluye uno para esta acción, así que aquí permanece desactivado.",
+  "soonServerAdmin": "Llegará con la consola de administración del servidor. La instalación del host define la identidad de este servidor, así que aquí permanece desactivado.",
+  "soonVoice": "Llegará con un motor de voz revisado. Esta compilación no tiene modelo de voz ni voz del sistema para elegir, así que aquí permanece desactivado.",
+  "soonPurchase": "Llegará con la tienda de créditos y licencias. Esta instalación no tiene conexión con la tienda, así que las compras y el historial permanecen desactivados aquí.",
+  "soonComputerUse": "Llegará con el flujo de permiso de accesibilidad del sistema. Esta compilación no puede solicitar ese permiso, así que aquí permanece desactivado.",
+  "soonRelay": "Llegará con el relay móvil y de extensiones. Esta compilación no ejecuta ninguno, así que la vinculación permanece desactivada aquí.",
+  "soonAccount": "Llegará con el servicio de cuentas. Esta instalación no tiene una cuenta a la que vincularse, así que aquí permanece desactivado.",
+  "soonConnector": "Llegará con el sondeo de mensajería. Este conector aún no está activado, así que el sondeo permanece desactivado aquí."
 }

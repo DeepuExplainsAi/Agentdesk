@@ -1760,3 +1760,19 @@
   color: var(--text-muted);
   cursor: default;
 }
+
+/* Settings sweep: every button in a Settings pane reads as a control (visible edge and fill), like Updates. */
+.settings-content button:not([role='switch']) {
+  border: var(--update-action-border);
+  border-radius: var(--size-6px);
+  background: var(--surface-control);
+}
+/* Coming-soon reason: one muted line under the control's label. */
+.soon-reason {
+  display: block;
+  font-style: normal;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--text-muted);
+  margin-top: 4px;
+}

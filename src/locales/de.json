@@ -2366,5 +2366,14 @@
   "r19AnalyticsCount": "Konten mit erfolgreichem Zug:",
   "r19AnalyticsToggle": "Anonyme Zahlen teilen",
   "r19AnalyticsNoTransport": "Auf dieser Installation ist kein Übertragungsweg eingerichtet, daher verlässt nichts diese App.",
-  "r19AnalyticsFailed": "Die Einstellung konnte nicht gespeichert werden. Nichts wurde geändert."
+  "r19AnalyticsFailed": "Die Einstellung konnte nicht gespeichert werden. Nichts wurde geändert.",
+  "soonNativeShell": "Kommt mit der nativen Shell der Desktop-App. Dieser Server-Build hat keine Shell dafür, daher bleibt es hier aus.",
+  "soonNativeService": "Kommt mit einem geprüften nativen Dienst. Dieser Build enthält dafür keinen, daher bleibt es hier aus.",
+  "soonServerAdmin": "Kommt mit der Server-Admin-Konsole. Die Host-Installation legt die Identität dieses Servers fest, daher bleibt es hier aus.",
+  "soonVoice": "Kommt mit einer geprüften Sprachengine. Dieser Build hat kein Sprachmodell und keine Systemstimme zur Auswahl, daher bleibt es hier aus.",
+  "soonPurchase": "Kommt mit dem Guthaben- und Lizenzshop. Diese Installation hat keine Shop-Verbindung, daher bleiben Käufe und Verlauf hier aus.",
+  "soonComputerUse": "Kommt mit dem Ablauf für die Bedienungshilfe-Berechtigung des Betriebssystems. Dieser Build kann diese Freigabe nicht anfordern, daher bleibt es hier aus.",
+  "soonRelay": "Kommt mit dem Mobil- und Erweiterungs-Relay. Dieser Build betreibt keines, daher bleibt die Kopplung hier aus.",
+  "soonAccount": "Kommt mit dem Kontodienst. Diese Installation hat kein Konto zum Verknüpfen, daher bleibt es hier aus.",
+  "soonConnector": "Kommt mit der Messaging-Abfrage. Dieser Connector ist noch nicht aktiviert, daher bleibt die Abfrage hier aus."
 }

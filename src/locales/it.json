@@ -2366,5 +2366,14 @@
   "r19AnalyticsCount": "Account con un turno riuscito:",
   "r19AnalyticsToggle": "Condividi numeri anonimi",
   "r19AnalyticsNoTransport": "Nessun canale di invio è configurato su questa installazione, quindi nulla lascia questa app.",
-  "r19AnalyticsFailed": "Impossibile salvare l'impostazione. Nulla è cambiato."
+  "r19AnalyticsFailed": "Impossibile salvare l'impostazione. Nulla è cambiato.",
+  "soonNativeShell": "Arriverà con la shell nativa dell'app desktop. Questa build del server non ha una shell a cui collegarlo, quindi resta disattivato qui.",
+  "soonNativeService": "Arriverà con un servizio nativo verificato. Questa build non ne include uno per questa azione, quindi resta disattivato qui.",
+  "soonServerAdmin": "Arriverà con la console di amministrazione del server. L'installazione host definisce l'identità di questo server, quindi resta disattivato qui.",
+  "soonVoice": "Arriverà con un motore vocale verificato. Questa build non ha modelli vocali né voci di sistema da scegliere, quindi resta disattivato qui.",
+  "soonPurchase": "Arriverà con lo shop di crediti e licenze. Questa installazione non è collegata allo shop, quindi acquisti e cronologia restano disattivati qui.",
+  "soonComputerUse": "Arriverà con il flusso di permesso di accessibilità del sistema. Questa build non può richiedere quel permesso, quindi resta disattivato qui.",
+  "soonRelay": "Arriverà con il relay mobile ed estensioni. Questa build non ne esegue alcuno, quindi l'abbinamento resta disattivato qui.",
+  "soonAccount": "Arriverà con il servizio account. Questa installazione non ha un account a cui collegarsi, quindi resta disattivato qui.",
+  "soonConnector": "Arriverà con il polling dei messaggi. Questo connettore non è ancora attivo, quindi il polling resta disattivato qui."
 }

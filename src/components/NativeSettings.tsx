@@ -187,6 +187,11 @@ export default function NativeSettings(props: { name: string }) {
                       <strong>{label(r.name)}</strong>
                       <small>{label(r.hint)}</small>
                     </span>
+                    <Show when={!r.plain || r.action || r.choice}>
+                      <em class="soon-reason">
+                        {tr(r.action === 'Grant' ? 'soonComputerUse' : 'soonNativeShell')}
+                      </em>
+                    </Show>
                     <Show
                       when={r.action || r.choice}
                       fallback={
@@ -225,6 +230,7 @@ export default function NativeSettings(props: { name: string }) {
                 />
                 {a.name}
               </span>
+              <em class="soon-reason">{tr('soonNativeShell')}</em>
               <Toggle
                 label={tr('m4f1b58c67587', { v0: a.name })}
                 disabled

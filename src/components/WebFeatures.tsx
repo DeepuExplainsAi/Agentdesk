@@ -871,7 +871,7 @@ export function DesktopUpdates() {
       </p>
       <h3>{tr('mead07c84baac')}</h3>
       <p>{tr('mf83917a7741c')}</p>
-      <p>{status().reason || tr('me8c8846b1ea8')}</p>
+      <p class="soon-reason">{status().reason || tr('me8c8846b1ea8')}</p>
       <For each={['check', 'stage', 'install', 'rollback']}>
         {(action) => (
           <button

@@ -2366,5 +2366,14 @@
   "r19AnalyticsCount": "Accounts with a successful turn:",
   "r19AnalyticsToggle": "Share anonymous numbers",
   "r19AnalyticsNoTransport": "No transport is configured on this install, so nothing leaves this app.",
-  "r19AnalyticsFailed": "The setting could not be saved. Nothing changed."
+  "r19AnalyticsFailed": "The setting could not be saved. Nothing changed.",
+  "soonNativeShell": "Coming with the desktop app's native shell. This server build has no shell to attach it to, so it stays off here.",
+  "soonNativeService": "Coming with a reviewed native service. This build does not include one for this action, so it stays off here.",
+  "soonServerAdmin": "Coming with the server admin console. The host install sets this server's identity, so it stays off here.",
+  "soonVoice": "Coming with a reviewed speech engine. This build has no voice model or system voice to choose, so it stays off here.",
+  "soonPurchase": "Coming with the credit and licence store. This install has no store connection, so purchases and history stay off here.",
+  "soonComputerUse": "Coming with the OS accessibility permission flow. This build cannot request that grant, so it stays off here.",
+  "soonRelay": "Coming with the mobile and extension relay. This build runs none, so pairing stays off here.",
+  "soonAccount": "Coming with the account service. This install has no account to link, so it stays off here.",
+  "soonConnector": "Coming with messaging polling. This connector is not enabled yet, so polling stays off here."
 }
