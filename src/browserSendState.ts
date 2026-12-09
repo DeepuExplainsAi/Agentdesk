@@ -34,6 +34,7 @@ export function settleSend(
   error = '',
   now = Date.now(),
   sessionEnded = false,
+  generation?: number,
 ): BrowserMessageState {
   if (state.pendingId !== draft.id) return state;
   const fromInput = state.draft?.id === draft.id;
@@ -66,7 +67,7 @@ export function settleSend(
   return {
     ...state,
     // A retry keeps the record it already has: its id and first-failure time.
-    failed: retried ? state.failed : { text: draft.text, id: draft.id, savedAt: now },
+    failed: retried ? state.failed : { text: draft.text, id: draft.id, savedAt: now, generation },
     draft: fromInput ? undefined : state.draft,
     pendingId: undefined,
     error,

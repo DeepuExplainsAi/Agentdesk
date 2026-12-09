@@ -513,20 +513,35 @@ function retryFailedClear(key: string) {
 if (typeof window !== 'undefined')
   window.addEventListener('storage', (event) => {
     if (event.key === SESSION_GENERATION_KEY)
-      window.dispatchEvent(new Event(FAILED_MESSAGES_CLEARED_EVENT));
+      window.dispatchEvent(
+        new CustomEvent(FAILED_MESSAGES_CLEARED_EVENT, {
+          detail: { generation: Number(event.newValue) - 1 },
+        }),
+      );
   });
 // Sign-out and expired sessions clear stored sends; open panes drop theirs too.
 if (typeof window !== 'undefined')
-  window.addEventListener(FAILED_MESSAGES_CLEARED_EVENT, () =>
+  window.addEventListener(FAILED_MESSAGES_CLEARED_EVENT, (event) => {
+    // Only this session's records leave memory; a newer session's records stay.
+    const scope = (event as CustomEvent<{ generation?: number }>).detail?.generation;
     setBrowserMessages((all) =>
       Object.fromEntries(
-        Object.entries(all).map(([key, state]) => [
-          key,
-          { ...state, failed: undefined, storageNotice: undefined, clearPending: false },
-        ]),
+        Object.entries(all).map(([key, state]) => {
+          const ended =
+            !state.failed ||
+            state.failed.generation === undefined ||
+            scope === undefined ||
+            state.failed.generation === scope;
+          return [
+            key,
+            ended
+              ? { ...state, failed: undefined, storageNotice: undefined, clearPending: false }
+              : state,
+          ];
+        }),
       ),
-    ),
-  );
+    );
+  });
 function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [loginRequests, setLoginRequests] = createSignal<any[]>([]);
   const [privateInput, setPrivateInput] = createSignal('');
@@ -582,7 +597,7 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
     }
     const ended = currentSessionEpoch() !== epoch;
     updateBrowserMessage(key, (state) =>
-      settleSend(state, draft, outcome, error, Date.now(), ended),
+      settleSend(state, draft, outcome, error, Date.now(), ended, epoch),
     );
     if (browserMessages()[key]?.clearPending) retryFailedClear(key);
   };

@@ -1,4 +1,4 @@
-import { clearFailedBrowserMessages } from './browserFailedMessages';
+import { clearFailedBrowserMessages, currentSessionEpoch } from './browserFailedMessages';
 import { createSignal } from 'solid-js';
 import type { Snapshot } from '../shared/types';
 export const [userPreferences, setUserPreferences] = createSignal<any>();
@@ -43,6 +43,8 @@ export function notify(message: string) {
 /** The session ended while the command was in flight: nothing it did is retried or kept. */
 export class SessionExpiredError extends Error {}
 export async function command<T = any>(name: string, input: unknown = {}): Promise<T> {
+  // The session this request belongs to. A late 401 can end only this session.
+  const generation = currentSessionEpoch();
   const response = await fetch('/api/command', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': authState().csrf || '' },
@@ -50,7 +52,7 @@ export async function command<T = any>(name: string, input: unknown = {}): Promi
   });
   const body = await response.json();
   if (response.status === 401) {
-    clearFailedBrowserMessages();
+    clearFailedBrowserMessages(generation);
     setIdentity(null);
     setSnapshot(undefined);
     eventStream?.close();

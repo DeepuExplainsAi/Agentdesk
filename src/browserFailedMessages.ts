@@ -4,7 +4,13 @@ export const FAILED_BROWSER_MESSAGES_KEY = 'agentdesk:browser-failed-messages:v1
 export const FAILED_MESSAGE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 export const FAILED_MESSAGES_CLEARED_EVENT = 'agentdesk:failed-messages-cleared';
 
-export type FailedBrowserMessage = { text: string; id: string; savedAt: number };
+// The generation a record was written under. A record of an ended session is removed only by that session.
+export type FailedBrowserMessage = {
+  text: string;
+  id: string;
+  savedAt: number;
+  generation?: number;
+};
 
 function readStored(now: number): Record<string, FailedBrowserMessage> {
   try {
@@ -20,7 +26,12 @@ function readStored(now: number): Record<string, FailedBrowserMessage> {
         typeof row.savedAt === 'number' &&
         now - row.savedAt < FAILED_MESSAGE_MAX_AGE_MS
       )
-        rows[key] = { text: row.text, id: row.id, savedAt: row.savedAt };
+        rows[key] = {
+          text: row.text,
+          id: row.id,
+          savedAt: row.savedAt,
+          ...(typeof row.generation === 'number' ? { generation: row.generation } : {}),
+        };
     }
     return rows;
   } catch {
@@ -85,20 +96,32 @@ export function currentSessionEpoch(): number {
 }
 
 /**
- * Ends the session for every tab: advances the shared generation (other tabs see it through the
- * storage event), removes stored failed sends, then tells open panes in this tab to drop theirs.
+ * Ends the session `scope` (default: the current one). Removes only the stored sends that this
+ * session wrote; a newer session's records stay. Advances the shared generation only while it
+ * still holds `scope`, so a late 401 from an ended session cannot end a newer one.
  */
-export function clearFailedBrowserMessages() {
-  localGeneration = currentSessionEpoch() + 1;
+export function clearFailedBrowserMessages(scope = currentSessionEpoch()) {
   try {
-    localStorage.setItem(SESSION_GENERATION_KEY, String(localGeneration));
-  } catch {
-    /* Storage refused the generation; this tab still ends its own session. */
-  }
-  try {
-    localStorage.removeItem(FAILED_BROWSER_MESSAGES_KEY);
+    const kept = Object.fromEntries(
+      Object.entries(readStored(Date.now())).filter(
+        ([, row]) => row.generation !== undefined && row.generation !== scope,
+      ),
+    );
+    if (Object.keys(kept).length)
+      localStorage.setItem(FAILED_BROWSER_MESSAGES_KEY, JSON.stringify(kept));
+    else localStorage.removeItem(FAILED_BROWSER_MESSAGES_KEY);
   } catch {
     /* Storage can be unavailable; nothing was stored to remove. */
   }
-  globalThis.dispatchEvent?.(new Event(FAILED_MESSAGES_CLEARED_EVENT));
+  if (currentSessionEpoch() === scope) {
+    localGeneration = scope + 1;
+    try {
+      localStorage.setItem(SESSION_GENERATION_KEY, String(localGeneration));
+    } catch {
+      /* Storage refused the generation; this tab still ends its own session. */
+    }
+  }
+  globalThis.dispatchEvent?.(
+    new CustomEvent(FAILED_MESSAGES_CLEARED_EVENT, { detail: { generation: scope } }),
+  );
 }
