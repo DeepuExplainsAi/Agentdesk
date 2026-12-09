@@ -2344,5 +2344,8 @@
   "r17SavedContextHint": " tokens aproximados del historial · ventana guardada del agente; la política del proveedor puede cambiar este tamaño o desactivar la compactación anticipada",
   "r17WorkspaceLoading": "Cargando espacio de trabajo…",
   "r17ProviderOwnerPreferences": "Solo el propietario del espacio puede gestionar las preferencias del proveedor.",
-  "r17ProviderOwnerModels": "Solo el propietario del espacio puede cambiar la disponibilidad de modelos."
+  "r17ProviderOwnerModels": "Solo el propietario del espacio puede cambiar la disponibilidad de modelos.",
+  "r17FailedRetryKeepsId": "Reintentar envía este mensaje con su identificador original. Para cambiar el texto, descártelo y escriba un mensaje nuevo.",
+  "r17FailedSaveUnavailable": "No se pudo guardar este mensaje no enviado en este navegador, por lo que la recuperación tras recargar no está disponible.",
+  "r17FailedStorageLimitation": "Limitación: el texto no enviado se guarda sin cifrar en este navegador y se borra al cerrar sesión o después de 7 días."
 }

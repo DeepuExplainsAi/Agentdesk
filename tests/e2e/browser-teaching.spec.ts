@@ -396,9 +396,15 @@ test('an unacknowledged inline message retains its identity across closing the b
     await expect(panel.getByRole('alert')).toHaveText('Fixture acknowledgment lost');
     await panel.getByRole('button', { name: 'Back to chat', exact: true }).click();
     await page.getByRole('button', { name: 'Open pages', exact: true }).click();
-    await expect(input).toHaveValue('Retain this exact accepted message');
-    await send.click();
+    // The unacknowledged send is kept apart from the input, and Retry reuses its id.
     await expect(input).toHaveValue('');
+    await expect(
+      panel.getByText('Retain this exact accepted message', { exact: true }),
+    ).toBeVisible();
+    await panel.getByRole('button', { name: 'Retry previous message', exact: true }).click();
+    await expect(
+      panel.getByText('Retain this exact accepted message', { exact: true }),
+    ).toHaveCount(0);
     expect(ids).toHaveLength(2);
     expect(ids[1]).toBe(ids[0]);
     expect(

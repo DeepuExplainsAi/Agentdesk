@@ -2344,5 +2344,8 @@
   "r17SavedContextHint": " approximate history tokens · saved agent window; provider policy can override this size or disable early compaction",
   "r17WorkspaceLoading": "Loading workspace…",
   "r17ProviderOwnerPreferences": "Only the workspace owner can manage provider preferences.",
-  "r17ProviderOwnerModels": "Only the workspace owner can change model availability."
+  "r17ProviderOwnerModels": "Only the workspace owner can change model availability.",
+  "r17FailedRetryKeepsId": "Retry sends this message with its original id. To change the text, discard it and write a new message.",
+  "r17FailedSaveUnavailable": "This unsent message could not be saved in this browser, so reload recovery is unavailable.",
+  "r17FailedStorageLimitation": "Limitation: unsent text is stored unencrypted in this browser and is cleared on sign-out or after 7 days."
 }

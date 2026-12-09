@@ -2344,5 +2344,8 @@
   "r17SavedContextHint": " approximate history tokens · saved agent window; provider policy can override this size or disable early compaction",
   "r17WorkspaceLoading": "Loading workspace…",
   "r17ProviderOwnerPreferences": "Only the workspace owner can manage provider preferences.",
-  "r17ProviderOwnerModels": "Only the workspace owner can change model availability."
+  "r17ProviderOwnerModels": "Only the workspace owner can change model availability.",
+  "r17FailedRetryKeepsId": "Повторная отправка отправляет это сообщение с исходным идентификатором. Чтобы изменить текст, отмените его и напишите новое сообщение.",
+  "r17FailedSaveUnavailable": "Это неотправленное сообщение не удалось сохранить в этом браузере, поэтому восстановление после перезагрузки недоступно.",
+  "r17FailedStorageLimitation": "Ограничение: неотправленный текст хранится в этом браузере без шифрования и удаляется при выходе или через 7 дней."
 }

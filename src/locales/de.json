@@ -2344,5 +2344,8 @@
   "r17SavedContextHint": " geschätzte Verlaufstokens · gespeichertes Agentenfenster; die Anbieterrichtlinie kann diese Größe überschreiben oder frühe Komprimierung deaktivieren",
   "r17WorkspaceLoading": "Arbeitsbereich wird geladen…",
   "r17ProviderOwnerPreferences": "Nur der Arbeitsbereichseigentümer kann Anbietereinstellungen verwalten.",
-  "r17ProviderOwnerModels": "Nur der Arbeitsbereichseigentümer kann die Modellverfügbarkeit ändern."
+  "r17ProviderOwnerModels": "Nur der Arbeitsbereichseigentümer kann die Modellverfügbarkeit ändern.",
+  "r17FailedRetryKeepsId": "Erneut senden verwendet die ursprüngliche Nachricht-ID. Um den Text zu ändern, verwerfen Sie sie und schreiben Sie eine neue Nachricht.",
+  "r17FailedSaveUnavailable": "Diese ungesendete Nachricht konnte in diesem Browser nicht gespeichert werden, daher ist die Wiederherstellung nach einem Neuladen nicht verfügbar.",
+  "r17FailedStorageLimitation": "Einschränkung: Ungesendeter Text wird unverschlüsselt in diesem Browser gespeichert und beim Abmelden oder nach 7 Tagen gelöscht."
 }

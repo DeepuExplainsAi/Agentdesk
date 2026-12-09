@@ -2344,5 +2344,8 @@
   "r17SavedContextHint": " approximate history tokens · saved agent window; provider policy can override this size or disable early compaction",
   "r17WorkspaceLoading": "Loading workspace…",
   "r17ProviderOwnerPreferences": "Only the workspace owner can manage provider preferences.",
-  "r17ProviderOwnerModels": "Only the workspace owner can change model availability."
+  "r17ProviderOwnerModels": "Only the workspace owner can change model availability.",
+  "r17FailedRetryKeepsId": "Réessayer envoie ce message avec son identifiant d'origine. Pour modifier le texte, ignorez-le et rédigez un nouveau message.",
+  "r17FailedSaveUnavailable": "Ce message non envoyé n'a pas pu être enregistré dans ce navigateur ; la récupération après rechargement n'est donc pas disponible.",
+  "r17FailedStorageLimitation": "Limitation : le texte non envoyé est stocké sans chiffrement dans ce navigateur et effacé à la déconnexion ou après 7 jours."
 }

@@ -2344,5 +2344,8 @@
   "r17SavedContextHint": " approximate history tokens · saved agent window; provider policy can override this size or disable early compaction",
   "r17WorkspaceLoading": "Loading workspace…",
   "r17ProviderOwnerPreferences": "Only the workspace owner can manage provider preferences.",
-  "r17ProviderOwnerModels": "Only the workspace owner can change model availability."
+  "r17ProviderOwnerModels": "Only the workspace owner can change model availability.",
+  "r17FailedRetryKeepsId": "تُرسل إعادة المحاولة هذه الرسالة بمعرّفها الأصلي. لتغيير النص، تجاهلها واكتب رسالة جديدة.",
+  "r17FailedSaveUnavailable": "تعذّر حفظ هذه الرسالة غير المرسلة في هذا المتصفح، لذلك لا تتوفر استعادتها بعد إعادة التحميل.",
+  "r17FailedStorageLimitation": "قيد: يُخزَّن النص غير المرسل بدون تشفير في هذا المتصفح، ويُمسح عند تسجيل الخروج أو بعد 7 أيام."
 }

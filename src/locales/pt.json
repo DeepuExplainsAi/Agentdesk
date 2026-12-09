@@ -2344,5 +2344,8 @@
   "r17SavedContextHint": " approximate history tokens · saved agent window; provider policy can override this size or disable early compaction",
   "r17WorkspaceLoading": "Loading workspace…",
   "r17ProviderOwnerPreferences": "Only the workspace owner can manage provider preferences.",
-  "r17ProviderOwnerModels": "Only the workspace owner can change model availability."
+  "r17ProviderOwnerModels": "Only the workspace owner can change model availability.",
+  "r17FailedRetryKeepsId": "Tentar novamente envia esta mensagem com o ID original. Para mudar o texto, descarte-a e escreva uma nova mensagem.",
+  "r17FailedSaveUnavailable": "Esta mensagem não enviada não pôde ser salva neste navegador, portanto a recuperação ao recarregar não está disponível.",
+  "r17FailedStorageLimitation": "Limitação: o texto não enviado é armazenado sem criptografia neste navegador e é apagado ao sair ou após 7 dias."
 }

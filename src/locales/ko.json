@@ -2344,5 +2344,8 @@
   "r17SavedContextHint": " approximate history tokens · saved agent window; provider policy can override this size or disable early compaction",
   "r17WorkspaceLoading": "Loading workspace…",
   "r17ProviderOwnerPreferences": "Only the workspace owner can manage provider preferences.",
-  "r17ProviderOwnerModels": "Only the workspace owner can change model availability."
+  "r17ProviderOwnerModels": "Only the workspace owner can change model availability.",
+  "r17FailedRetryKeepsId": "다시 시도하면 원래 ID로 이 메시지를 보냅니다. 내용을 바꾸려면 버리고 새 메시지를 작성하세요.",
+  "r17FailedSaveUnavailable": "이 미전송 메시지를 이 브라우저에 저장하지 못해 새로고침 후 복구를 사용할 수 없습니다.",
+  "r17FailedStorageLimitation": "제한 사항: 미전송 텍스트는 이 브라우저에 암호화되지 않은 상태로 저장되며, 로그아웃하거나 7일이 지나면 삭제됩니다."
 }

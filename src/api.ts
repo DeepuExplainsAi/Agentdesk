@@ -1,3 +1,4 @@
+import { clearFailedBrowserMessages } from './browserFailedMessages';
 import { createSignal } from 'solid-js';
 import type { Snapshot } from '../shared/types';
 export const [userPreferences, setUserPreferences] = createSignal<any>();
@@ -47,6 +48,7 @@ export async function command<T = any>(name: string, input: unknown = {}): Promi
   });
   const body = await response.json();
   if (response.status === 401) {
+    clearFailedBrowserMessages();
     setIdentity(null);
     setSnapshot(undefined);
     eventStream?.close();
