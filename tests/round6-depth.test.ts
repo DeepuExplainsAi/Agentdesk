@@ -9,13 +9,7 @@ import { Store } from '../server/db';
 import { Runtime } from '../server/runtime';
 import { Secrets } from '../server/secrets';
 import { registerProviders } from '../server/providers';
-import {
-  GROUP_LIMITATION,
-  registerRunner,
-  runJsonLines,
-  installPinned,
-  type Definition,
-} from '../server/runner';
+import { registerRunner, runJsonLines, installPinned, type Definition } from '../server/runner';
 import { Depth } from '../server/depth';
 import { registerKnowledge } from '../server/knowledge';
 import { registerCustomers, parseCsv } from '../server/customers';
@@ -546,9 +540,19 @@ it.skipIf(process.platform === 'win32')(
       } finally {
         if (watchdog) clearTimeout(watchdog);
       }
-      // Bounded settlement with the named limitation, never a silent release or a hang.
-      expect(failure).toBe(GROUP_LIMITATION);
+      // The descendant carries this turn's marker, so it is found and stopped: settlement is bounded,
+      // and the turn does not hang or silently release while it runs.
+      expect(failure).toBe('');
       expect(Date.now() - started).toBeLessThan(4000);
+      const pid = Number(readFileSync(pidFile, 'utf8'));
+      const stat = (() => {
+        try {
+          return readFileSync(`/proc/${pid}/stat`, 'utf8').split(') ')[1] || '';
+        } catch {
+          return 'Z'; // gone
+        }
+      })();
+      expect(stat.startsWith('Z')).toBe(true);
     } finally {
       try {
         process.kill(Number(readFileSync(pidFile, 'utf8')), 'SIGKILL');
