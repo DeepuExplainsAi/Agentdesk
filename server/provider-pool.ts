@@ -2,9 +2,13 @@
 // A turn is one JSON line on stdin and the child's lines until a {"type":"turn.end"} line.
 // A child that exits restarts after an exponential backoff (capped). Health is reported on every
 // state change so the owner can record it and the UI can show it.
+// Both output streams are read for the child's whole life: stdout lines outside a turn are dropped,
+// stderr keeps only its last bytes, so neither pipe can fill and block the child.
 import { spawn, type ChildProcess } from 'node:child_process';
-import { createInterface } from 'node:readline';
 import { PublicError } from './public-error';
+
+export const STDERR_KEEP = 8192;
+export const LINE_CAP = 1_000_000;
 
 export type PoolState = 'starting' | 'ready' | 'restarting' | 'failed';
 export type PoolHealth = {
@@ -36,6 +40,11 @@ type Slot = {
   timer?: ReturnType<typeof setTimeout>;
   stopping?: boolean;
   queue: Promise<unknown>;
+  stderr: string;
+  /** Pending while a crashed child's process group is being cleared; no replacement starts before it. */
+  cleanup?: Promise<void>;
+  /** The running turn's stdout consumer; undefined between turns. */
+  sink?: (chunk: string) => void;
 };
 
 export class ProviderPool {
@@ -66,6 +75,7 @@ export class ProviderPool {
         failures: 0,
         startedAt: 0,
         queue: Promise.resolve(),
+        stderr: '',
       };
       this.slots.set(key, slot);
     }
@@ -75,39 +85,89 @@ export class ProviderPool {
     const child = this.opts.spawn(key);
     slot.child = child;
     slot.startedAt = this.now();
+    slot.stderr = '';
+    // Drain both streams for the child's life, and keep a write after exit from crashing the process.
+    child.stdin?.on('error', () => {});
+    child.stderr?.on('data', (chunk) => {
+      slot.stderr = (slot.stderr + String(chunk)).slice(-STDERR_KEEP);
+    });
+    child.stdout?.setEncoding('utf8');
+    child.stdout?.on('data', (chunk: string) => slot.sink?.(chunk));
     this.set(slot, key, { state: 'ready', pid: child.pid, retryAt: undefined });
-    child.on('error', () => {});
-    child.on('exit', (code) => {
-      if (slot.child !== child) return;
-      slot.child = undefined;
+    child.on('error', () => {
+      // A failed spawn has no pid and will never run: it is replaced by the next turn.
+      if (child.pid === undefined) this.failedStart(key, slot, child);
+    });
+    child.on('exit', (code) => this.gone(key, slot, child, code));
+  }
+  /** A spawn that never ran: the child is dropped at once so the next turn starts a fresh one. */
+  private failedStart(key: string, slot: Slot, child: ChildProcess) {
+    if (slot.child !== child) return;
+    slot.child = undefined;
+    this.set(slot, key, { state: 'starting', pid: undefined });
+  }
+  /** A child has ended. An operator stop is not a crash; any other end backs off and restarts. */
+  private gone(key: string, slot: Slot, child: ChildProcess, code: number | null) {
+    if (slot.child !== child) return;
+    slot.child = undefined;
+    if (this.closed) return;
+    if (slot.stopping) {
+      // An operator stop: not a crash, no backoff; the next turn starts a fresh process.
+      slot.stopping = false;
+      this.set(slot, key, { state: 'starting', pid: undefined });
+      return;
+    }
+    // Clear the crashed child's process group (grandchildren included) before any replacement.
+    const cleanup: Promise<void> = this.clearGroup(child.pid).then(() => {
+      if (slot.cleanup === cleanup) slot.cleanup = undefined;
+    });
+    slot.cleanup = cleanup;
+    // A child that stayed up long enough resets the backoff.
+    if (this.now() - slot.startedAt >= (this.opts.healthyAfterMs ?? 60_000)) slot.failures = 0;
+    slot.failures += 1;
+    const restarts = slot.health.restarts + 1;
+    if (slot.failures > this.maxRestarts) {
+      this.set(slot, key, { state: 'failed', pid: undefined, lastExit: code, restarts });
+      return;
+    }
+    const backoffMs = Math.min(this.maxMs, this.baseMs * 2 ** (slot.failures - 1));
+    this.set(slot, key, {
+      state: 'restarting',
+      pid: undefined,
+      lastExit: code,
+      restarts,
+      backoffMs,
+      retryAt: this.now() + backoffMs,
+    });
+    slot.timer = setTimeout(() => {
+      slot.timer = undefined;
       if (this.closed) return;
-      if (slot.stopping) {
-        // An operator stop: not a crash, no backoff; the next turn starts a fresh process.
-        slot.stopping = false;
-        this.set(slot, key, { state: 'starting', pid: undefined });
-        return;
-      }
-      // A child that stayed up long enough resets the backoff.
-      if (this.now() - slot.startedAt >= (this.opts.healthyAfterMs ?? 60_000)) slot.failures = 0;
-      slot.failures += 1;
-      const restarts = slot.health.restarts + 1;
-      if (slot.failures > this.maxRestarts) {
-        this.set(slot, key, { state: 'failed', pid: undefined, lastExit: code, restarts });
-        return;
-      }
-      const backoffMs = Math.min(this.maxMs, this.baseMs * 2 ** (slot.failures - 1));
-      this.set(slot, key, {
-        state: 'restarting',
-        pid: undefined,
-        lastExit: code,
-        restarts,
-        backoffMs,
-        retryAt: this.now() + backoffMs,
+      void cleanup.then(() => {
+        if (!this.closed && !slot.child && !slot.timer) this.start(key, slot);
       });
-      slot.timer = setTimeout(() => {
-        slot.timer = undefined;
-        if (!this.closed) this.start(key, slot);
-      }, backoffMs);
+    }, backoffMs);
+  }
+  /** Signals the group and waits until no member is left (POSIX). Resolves at once elsewhere. */
+  private clearGroup(pid: number | undefined): Promise<void> {
+    if (!this.opts.group || !pid || process.platform === 'win32') return Promise.resolve();
+    try {
+      process.kill(-pid, 'SIGKILL');
+    } catch {
+      return Promise.resolve();
+    }
+    return new Promise<void>((resolve) => {
+      const deadline = Date.now() + 3000;
+      const poll = () => {
+        let alive = true;
+        try {
+          process.kill(-pid, 0);
+        } catch {
+          alive = false;
+        }
+        if (!alive || Date.now() >= deadline) resolve();
+        else setTimeout(poll, 25);
+      };
+      poll();
     });
   }
   /** Runs one turn on the key's process, starting or restarting it when needed. */
@@ -135,23 +195,27 @@ export class ProviderPool {
           new PublicError(`Provider is restarting; next attempt in ${Math.ceil(wait / 1000)}s`),
         );
       }
+      if (slot.cleanup) return slot.cleanup.then(() => this.turn(key, slot, request, onLine));
       this.start(key, slot);
+      if (slot.child && slot.child.pid === undefined) {
+        this.failedStart(key, slot, slot.child);
+        return Promise.reject(new PublicError('Provider could not start'));
+      }
     }
     const child = slot.child!;
     const pid = child.pid!;
     return new Promise((resolve, reject) => {
-      const reader = createInterface({ input: child.stdout! });
       let done = false;
+      let pending = '';
       const finish = (error?: Error) => {
         if (done) return;
         done = true;
-        reader.close();
+        slot.sink = undefined;
         child.removeListener('exit', onExit);
         error ? reject(error) : resolve({ pid });
       };
       const onExit = () => finish(new PublicError('Provider exited during the turn'));
-      child.once('exit', onExit);
-      reader.on('line', (line) => {
+      const handle = (line: string) => {
         let event: any;
         try {
           event = JSON.parse(line);
@@ -161,18 +225,51 @@ export class ProviderPool {
         if (event?.type === 'turn.end') return finish();
         try {
           onLine(event);
-        } catch {}
-      });
+        } catch (error) {
+          // The consumer's failure fails this turn; it is not swallowed.
+          finish(
+            error instanceof Error ? error : new PublicError('Provider event could not be handled'),
+          );
+        }
+      };
+      // Only the capped part of a line is ever buffered: the cap is checked before a chunk is appended.
+      slot.sink = (chunk: string) => {
+        if (done) return;
+        let start = 0;
+        for (;;) {
+          const newline = chunk.indexOf('\n', start);
+          const end = newline < 0 ? chunk.length : newline;
+          if (pending.length + (end - start) > LINE_CAP) {
+            this.kill(child);
+            return finish(new PublicError('Provider output line exceeded the cap'));
+          }
+          pending += chunk.slice(start, end);
+          if (newline < 0) return;
+          const line = pending;
+          pending = '';
+          handle(line);
+          if (done) return;
+          start = newline + 1;
+        }
+      };
+      child.once('exit', onExit);
       child.stdin!.write(JSON.stringify(request) + '\n', (error) => {
         if (error) finish(new PublicError('Provider input closed'));
       });
     });
   }
-  /** Ends the key's process on purpose (turn stopped or timed out). The next turn starts a new one. */
+  /** Ends the key's process on purpose (turn stopped, timed out, or config changed). The next turn starts a new one. */
   stop(key: string): Promise<void> {
     const slot = this.slots.get(key);
-    const child = slot?.child;
-    if (!slot || !child) return Promise.resolve();
+    if (!slot) return Promise.resolve();
+    // A pending restart is cancelled: its timer is cleared and no process is spawned later.
+    if (slot.timer) {
+      clearTimeout(slot.timer);
+      slot.timer = undefined;
+      this.set(slot, key, { state: 'starting', pid: undefined, retryAt: undefined });
+    }
+    const child = slot.child;
+    if (!child) return Promise.resolve();
     slot.stopping = true;
     return new Promise<void>((resolve) => {
       child.once('exit', () => resolve());
