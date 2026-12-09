@@ -758,28 +758,36 @@ async function runPersistentTurn(
   if (previous && previous.fingerprint !== fingerprint) await pool.stop(def.id);
   let timer: ReturnType<typeof setTimeout> | undefined;
   let onAbort: (() => void) | undefined;
-  const stopped = new Promise<never>((_, reject) => {
-    const halt = (error: PublicError) => {
-      pool.stop(def.id);
-      reject(error);
-    };
-    timer = setTimeout(() => halt(new PublicError('Runner timed out')), timeout);
-    onAbort = () => halt(new PublicError('Runner stopped'));
-    if (signal.aborted) onAbort();
-    else signal.addEventListener('abort', onAbort, { once: true });
-  });
-  stopped.catch(() => {});
+  // A timeout or stop cancels this turn's own request. It never stops the provider key, so other
+  // queued requests are untouched. The failure is reported once the request has reached its
+  // terminal state (its child has exited, or it was removed from the queue).
+  const cancel = new AbortController();
+  let failure: PublicError | undefined;
+  const halt = (error: PublicError) => {
+    failure ??= error;
+    cancel.abort();
+  };
+  timer = setTimeout(() => halt(new PublicError('Runner timed out')), timeout);
+  onAbort = () => halt(new PublicError('Runner stopped'));
+  if (signal.aborted) onAbort();
+  else signal.addEventListener('abort', onAbort, { once: true });
   try {
-    await Promise.race([
-      pool.run(def.id, input, (event) => {
-        // An explicit provider error event rejects the turn; the consumer's throw fails it.
-        if (event?.type === 'error')
-          throw new PublicError(String(event.message || 'Provider reported an error'));
-        const parsed = eventSchema.safeParse(event);
-        if (parsed.success) onEvent(parsed.data);
-      }),
-      stopped,
-    ]);
+    await pool
+      .run(
+        def.id,
+        input,
+        (event) => {
+          // An explicit provider error event rejects the turn; the consumer's throw fails it.
+          if (event?.type === 'error')
+            throw new PublicError(String(event.message || 'Provider reported an error'));
+          const parsed = eventSchema.safeParse(event);
+          if (parsed.success) onEvent(parsed.data);
+        },
+        cancel.signal,
+      )
+      .catch((error: unknown) => {
+        throw failure ?? error;
+      });
   } finally {
     clearTimeout(timer);
     if (onAbort) signal.removeEventListener('abort', onAbort);

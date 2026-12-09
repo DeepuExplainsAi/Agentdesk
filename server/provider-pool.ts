@@ -171,17 +171,41 @@ export class ProviderPool {
     });
   }
   /** Runs one turn on the key's process, starting or restarting it when needed. */
-  run(key: string, request: unknown, onLine: (event: any) => void): Promise<{ pid: number }> {
+  /**
+   * Runs one turn. The optional signal cancels this request only: a queued request is removed and
+   * never reaches the child; an in-flight request ends its own child and rejects once it has exited.
+   */
+  run(
+    key: string,
+    request: unknown,
+    onLine: (event: any) => void,
+    signal?: AbortSignal,
+  ): Promise<{ pid: number }> {
     const slot = this.slot(key);
-    const turn = slot.queue.then(() => this.turn(key, slot, request, onLine));
-    slot.queue = turn.catch(() => {});
-    return turn;
+    return new Promise((resolve, reject) => {
+      let started = false;
+      const cancelled = new PublicError('Turn cancelled');
+      const onAbort = () => {
+        if (!started) reject(cancelled);
+      };
+      if (signal?.aborted) return reject(cancelled);
+      signal?.addEventListener('abort', onAbort, { once: true });
+      const turn = slot.queue.then(() => {
+        signal?.removeEventListener('abort', onAbort);
+        if (signal?.aborted) return Promise.reject(cancelled);
+        started = true;
+        return this.turn(key, slot, request, onLine, signal);
+      });
+      slot.queue = turn.catch(() => {});
+      turn.then(resolve, reject);
+    });
   }
   private turn(
     key: string,
     slot: Slot,
     request: unknown,
     onLine: (event: any) => void,
+    signal?: AbortSignal,
   ): Promise<{ pid: number }> {
     if (this.closed) return Promise.reject(new PublicError('Provider pool closed'));
     if (!slot.child) {
@@ -208,14 +232,30 @@ export class ProviderPool {
     return new Promise((resolve, reject) => {
       let done = false;
       let pending = '';
+      let cancelling = false;
       const finish = (error?: Error) => {
         if (done) return;
         done = true;
         slot.sink = undefined;
         child.removeListener('exit', onExit);
+        signal?.removeEventListener('abort', onCancel);
         error ? reject(error) : resolve({ pid });
       };
-      const onExit = () => finish(new PublicError('Provider exited during the turn'));
+      // The rejection waits for the child's exit: the cancelled request's terminal state.
+      const onExit = () =>
+        finish(
+          cancelling
+            ? new PublicError('Turn cancelled')
+            : new PublicError('Provider exited during the turn'),
+        );
+      const onCancel = () => {
+        if (done) return;
+        cancelling = true;
+        // This child carries only this request; an intentional end is not a crash, so no backoff.
+        slot.stopping = true;
+        this.kill(child);
+      };
+      signal?.addEventListener('abort', onCancel, { once: true });
       const handle = (line: string) => {
         let event: any;
         try {
