@@ -4,6 +4,8 @@ import {
   FAILED_BROWSER_MESSAGES_KEY,
   clearFailedBrowserMessages,
   currentSessionEpoch,
+  saveFailedBrowserMessage,
+  type FailedBrowserMessage,
 } from '../src/browserFailedMessages';
 
 class MemoryStorage {
@@ -91,4 +93,21 @@ it('a send that fails in one tab after another tab ended the session stores noth
   expect(next.failed).toBeUndefined();
   expect(next.sessionEnded).toBe(true);
   expect(localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY)).toBeNull();
+});
+
+it('a late 401 from an ended session leaves a newer session record in place', () => {
+  const sessionA = currentSessionEpoch(); // session A's request is in flight
+  clearFailedBrowserMessages(); // session A ends
+  const sessionB = currentSessionEpoch();
+  // Session B, in another tab, saves a failed send under its own generation.
+  const now = Date.now();
+  saveFailedBrowserMessage(
+    'session-b',
+    { text: 'Kept', id: 'b-1', savedAt: now, generation: sessionB } as FailedBrowserMessage,
+    now,
+  );
+  clearFailedBrowserMessages(sessionA); // A's delayed 401 arrives
+  const stored = JSON.parse(localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY) || '{}');
+  expect(stored['session-b']).toMatchObject({ text: 'Kept', id: 'b-1' });
+  expect(currentSessionEpoch()).toBe(sessionB);
 });
