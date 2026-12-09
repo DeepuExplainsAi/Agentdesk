@@ -237,8 +237,8 @@
         "Export contains audit records with arguments redacted",
         "The what-did-it-do screen lists one turn's records"
       ],
-      "passes": false,
-      "evidence": "Engine and commands: tests/r21-12-diagnostics.test.ts 2/2 (red db18458, green 9b51059), tests/r21-12-command.test.ts 1/1 (4b7c77a). On screen, export button and empty one-turn view: scripts/r19-21/diagnostics-check.mts PASS (b6dc697). Real-turn view: scripts/r19-21/diagnostics-turn-check.mts is written (a schedule_task turn, Allow once, then Last turn steps must list that step with no prompt text or cron value on screen), NOT RUN YET. passes stays false until it runs and its screenshot is looked at by eye. | Batch 22 A2 (d7beaa0, red 71bc4f3): one-turn view on a real schedule_task turn, step shapes and outcome, no values; screenshot artifacts/r19-21/screens/r21-12-one-turn-real.png seen by eye. Still open for passes: the one-zip export (fflate zipSync level 0) is not re-verified in this batch, so passes stays false."
+      "passes": true,
+      "evidence": "Batch 23 A4: tests/r21-12-zip-roundtrip.test.ts 1/1 writes the zip, reads it back, re-zips at level 0 and compares each part; agents match the store, 20 audit rows are real rows, the secret is absent from every part. Earlier: tests/r21-12-diagnostics.test.ts 2/2, tests/r21-12-command.test.ts 1/1; one-turn view on a real schedule_task turn (d7beaa0, red 71bc4f3), screenshot artifacts/r19-21/screens/r21-12-one-turn-real.png seen by eye."
     },
     {
       "id": "R21-13",

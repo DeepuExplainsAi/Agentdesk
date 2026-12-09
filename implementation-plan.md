@@ -68,8 +68,8 @@ Gap closed: risky tools run without an owner decision, and secrets can leak into
   - Tests: engine permission test; on-screen permission check.
   - Gate: vitest, tsc, containment, init, on-screen check.
 - R21-12: diagnostics export with redaction and a one-turn view.
-  - Tests: diagnostics and command tests; on-screen export check; one-turn view with real turn data.
-  - Gate: vitest, tsc, containment, init, on-screen check.
+  - Tests: diagnostics and command tests; zip round trip (tests/r21-12-zip-roundtrip.test.ts); on-screen one-turn view with real turn data.
+  - Gate: vitest, tsc, containment, init, on-screen check. Done: passes true (batch 23).
 - R21-13: secrets in the OS store, one vault line on what is exposed.
   - Tests: secure-store test; secret-in-errors test; on-screen vault check.
   - Gate: vitest, tsc, containment, init, on-screen check.
