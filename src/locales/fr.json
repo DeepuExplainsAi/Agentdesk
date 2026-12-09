@@ -2349,5 +2349,8 @@
   "r17FailedSaveUnavailable": "Ce message non envoyé n'a pas pu être enregistré dans ce navigateur ; la récupération après rechargement n'est donc pas disponible.",
   "r17FailedStorageLimitation": "Limitation : le texte non envoyé est stocké sans chiffrement dans ce navigateur et effacé à la déconnexion ou après 7 jours.",
   "r17FailedClearRetrying": "La copie enregistrée d'un message envoyé n'a pas pu être effacée. Nouvelle tentative en cours. N'envoyez pas ce message à nouveau.",
-  "r17SendSessionEnded": "Cet envoi appartenait à une session terminée, il n'a donc pas été conservé dans ce navigateur."
+  "r17SendSessionEnded": "Cet envoi appartenait à une session terminée, il n'a donc pas été conservé dans ce navigateur.",
+  "r19LeaseHeld": "L'arrêt du processus d'un tour n'a pas pu être vérifié ; ce fournisseur reste réservé au tour suivant.",
+  "r19ReleaseLease": "Libérer la réservation",
+  "r19ReleaseLeaseConfirm": "Libérer maintenant le fournisseur réservé ? Un processus encore actif peut continuer de tourner. La libération est enregistrée à votre nom."
 }

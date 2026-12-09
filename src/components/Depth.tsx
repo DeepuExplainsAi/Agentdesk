@@ -174,6 +174,17 @@ export function RunnerManager() {
                   {p.name}
                 </button>
               </Show>
+              <Show when={rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.leaseHeld}>
+                <span role="status">{tr('r19LeaseHeld')}</span>
+                <button
+                  onClick={() => {
+                    if (window.confirm(tr('r19ReleaseLeaseConfirm')))
+                      void run('runner.releaseLease', { id: p.id });
+                  }}
+                >
+                  {tr('r19ReleaseLease')}
+                </button>
+              </Show>
               <button
                 disabled={
                   !rows()?.capabilities?.pinnedRunners?.includes(p.id) ||

@@ -2349,5 +2349,8 @@
   "r17FailedSaveUnavailable": "This unsent message could not be saved in this browser, so reload recovery is unavailable.",
   "r17FailedStorageLimitation": "Limitation: unsent text is stored unencrypted in this browser and is cleared on sign-out or after 7 days.",
   "r17FailedClearRetrying": "The saved copy of a sent message could not be cleared. Retrying now. Do not send this message again.",
-  "r17SendSessionEnded": "This send belonged to a session that has ended, so it was not kept in this browser."
+  "r17SendSessionEnded": "This send belonged to a session that has ended, so it was not kept in this browser.",
+  "r19LeaseHeld": "A turn's process could not be proven stopped, so this provider is held for the next turn.",
+  "r19ReleaseLease": "Release held lease",
+  "r19ReleaseLeaseConfirm": "Release the held provider now? Any process that is still running may keep running. The release is recorded with your name."
 }

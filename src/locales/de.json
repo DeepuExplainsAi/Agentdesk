@@ -2349,5 +2349,8 @@
   "r17FailedSaveUnavailable": "Diese ungesendete Nachricht konnte in diesem Browser nicht gespeichert werden, daher ist die Wiederherstellung nach einem Neuladen nicht verfügbar.",
   "r17FailedStorageLimitation": "Einschränkung: Ungesendeter Text wird unverschlüsselt in diesem Browser gespeichert und beim Abmelden oder nach 7 Tagen gelöscht.",
   "r17FailedClearRetrying": "Die gespeicherte Kopie einer gesendeten Nachricht konnte nicht gelöscht werden. Es wird jetzt erneut versucht. Diese Nachricht nicht noch einmal senden.",
-  "r17SendSessionEnded": "Diese Nachricht gehörte zu einer beendeten Sitzung und wurde daher in diesem Browser nicht gespeichert."
+  "r17SendSessionEnded": "Diese Nachricht gehörte zu einer beendeten Sitzung und wurde daher in diesem Browser nicht gespeichert.",
+  "r19LeaseHeld": "Der Prozess eines Zugs konnte nicht als beendet nachgewiesen werden, daher bleibt dieser Anbieter für den nächsten Zug gesperrt.",
+  "r19ReleaseLease": "Gehaltene Sperre freigeben",
+  "r19ReleaseLeaseConfirm": "Den gehaltenen Anbieter jetzt freigeben? Ein noch laufender Prozess kann weiterlaufen. Die Freigabe wird mit deinem Namen protokolliert."
 }

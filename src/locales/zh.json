@@ -2349,5 +2349,8 @@
   "r17FailedSaveUnavailable": "此未发送消息无法保存在此浏览器中，因此无法在重新加载后恢复。",
   "r17FailedStorageLimitation": "限制：未发送的文本以未加密形式保存在此浏览器中，并会在退出登录时或 7 天后清除。",
   "r17FailedClearRetrying": "无法清除已发送消息的保存副本。正在立即重试。请勿再次发送此消息。",
-  "r17SendSessionEnded": "此发送属于已结束的会话，因此未保存在此浏览器中。"
+  "r17SendSessionEnded": "此发送属于已结束的会话，因此未保存在此浏览器中。",
+  "r19LeaseHeld": "无法确认某个回合的进程已停止，因此该提供方将保留给下一个回合。",
+  "r19ReleaseLease": "释放保留",
+  "r19ReleaseLeaseConfirm": "现在释放被保留的提供方？仍在运行的进程可能继续运行。此次释放将以您的名义记录。"
 }

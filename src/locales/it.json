@@ -2349,5 +2349,8 @@
   "r17FailedSaveUnavailable": "Questo messaggio non inviato non è stato salvato in questo browser, quindi il ripristino dopo il ricaricamento non è disponibile.",
   "r17FailedStorageLimitation": "Limitazione: il testo non inviato è archiviato senza crittografia in questo browser e viene cancellato al logout o dopo 7 giorni.",
   "r17FailedClearRetrying": "Impossibile cancellare la copia salvata di un messaggio inviato. Nuovo tentativo in corso. Non inviare di nuovo questo messaggio.",
-  "r17SendSessionEnded": "Questo invio apparteneva a una sessione terminata, quindi non è stato salvato in questo browser."
+  "r17SendSessionEnded": "Questo invio apparteneva a una sessione terminata, quindi non è stato salvato in questo browser.",
+  "r19LeaseHeld": "Non è stato possibile verificare che il processo di un turno sia stato arrestato; questo provider resta trattenuto per il turno successivo.",
+  "r19ReleaseLease": "Rilascia la prenotazione",
+  "r19ReleaseLeaseConfirm": "Rilasciare ora il provider trattenuto? Un processo ancora in esecuzione potrebbe continuare. Il rilascio viene registrato con il tuo nome."
 }
