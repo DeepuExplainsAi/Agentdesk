@@ -215,8 +215,8 @@
         "One record per risky action (file, network, secret, lease release, leftover)",
         "Records cannot be updated or deleted"
       ],
-      "passes": false,
-      "evidence": "Partial. Migration 3 adds surface, agent, decision, args; triggers refuse UPDATE and DELETE (tests/audit-log.test.ts 3/3). recordAudit in server/audit.ts redacts secret keys and secret-looking values. Writers wired: account (server/auth.ts audit), runner leftover, runner lease release. NOT wired: file, network and secret actions, so 'one record per risky action' is not met. tests/auth.test.ts updated for migration version 3 and column check; 15/15 suites passed."
+      "passes": true,
+      "evidence": "One recorder: server/audit.ts recordAudit (migration 3 columns, UPDATE/DELETE refused by trigger). Writers, each with a red test first: file.read via downloadAttachment in server/attachments.ts (tests/audit-file.test.ts 2/2, allowed and denied); network.request in server/network-policy.ts publicFetch and customProviderFetch, host and method only (tests/audit-network.test.ts 2/2); secret.set and secret.remove in server/secrets.ts, name and actor, never the value (tests/audit-secret.test.ts 2/2); runner.lease.released and runner.leftover (earlier). Append-only: tests/audit-log.test.ts 3/3. Full unit suite on this head: 96 files, 426 passed, 2 skipped (C1 platform variants)."
     },
     {
       "id": "R21-11",

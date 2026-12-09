@@ -43,3 +43,14 @@ Appended once per session and per item. Newest block last.
 - Restart: the API was stopped and restarted while the lease was held; the row then reads Not checked with no held line.
 - Process fault from session 1 stands: the UI commit (4b961d0) came before its test. Not rewritten.
 - verify-runner-containment: exit 0, 'PASS: detached grandchild is gone after handoff'. Re-run on the final head at batch end.
+
+## Item C1 — platform variants — PARTIAL (not marked passing; session 2)
+- Skipped variants keep their tests. Each prints its exact SKIPPED reason on the other platform (tests/runner-leftover-scan.test.ts, commit 0a69da1).
+- Commands and expected output for a Mac and for Windows: artifacts/r19-21/notes/c1-platform-runs.md.
+- GAPS.md: one row for macOS and one for Windows.
+
+## Item R21-10 — one append-only audit log — PASS (session 2)
+- Red then green for each writer: file (f1ec99d, after red), network (c8ce712 red → f11af43 green), secret (red then green commit).
+- Migration version expectations fixed in 6c4583e (core, storage-trust, round5). That fix was missed when migration 3 landed in 7cd68bc, and it was caught by the full unit run, not by the focused gate. Recorded as a process fault.
+- MEMORY.md now names the branch without the forbidden word from scripts/forbidden-words.txt (name-hygiene test).
+- Full unit suite on this head: 96 files, 426 passed, 2 skipped.
