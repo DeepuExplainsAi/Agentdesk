@@ -15,6 +15,7 @@ import {
   DesktopUpdates,
 } from './WebFeatures';
 import LocalPreferences from './LocalPreferences';
+import AnalyticsSettings from './AnalyticsSettings';
 import { AccountSettings, Ownership } from './Account';
 import LocalSettingsPreview, { hasLocalPreview } from './LocalSettingsPreview';
 import { BillingPreview, InviteFriendsPreview } from './AccountPreviews';
@@ -276,6 +277,7 @@ export default function Settings(props: {
                 {(name) => <NativeSettings name={name} />}
               </Match>
               <Match when={tab() === 'General' && !local()}>
+                <AnalyticsSettings />
                 <Show when={identity()?.role === 'owner'}>
                   <OperationsPanel />
                   <CompanionPanel />

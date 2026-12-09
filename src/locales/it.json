@@ -2359,5 +2359,12 @@
   "r19ProcessFailed": "Processo fallito più volte; non riparte finché l'app non si riavvia",
   "r19ProcessIdle": "Nessun processo attivo; parte con il turno successivo",
   "r19Remove": "Rimuovi programma installato",
-  "r19RemoveConfirm": "Rimuovere il programma installato? Il suo processo si ferma. Account e provider restano."
+  "r19RemoveConfirm": "Rimuovere il programma installato? Il suo processo si ferma. Account e provider restano.",
+  "r19AnalyticsTitle": "Numeri d'uso anonimi",
+  "r19AnalyticsOff": "Disattivato. Non viene salvato né inviato nulla.",
+  "r19AnalyticsOn": "Attivo. Un id di installazione casuale e il numero di account con un turno riuscito.",
+  "r19AnalyticsCount": "Account con un turno riuscito:",
+  "r19AnalyticsToggle": "Condividi numeri anonimi",
+  "r19AnalyticsNoTransport": "Nessun canale di invio è configurato su questa installazione, quindi nulla lascia questa app.",
+  "r19AnalyticsFailed": "Impossibile salvare l'impostazione. Nulla è cambiato."
 }

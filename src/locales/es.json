@@ -2359,5 +2359,12 @@
   "r19ProcessFailed": "El proceso falló repetidamente; no se reiniciará hasta reiniciar la app",
   "r19ProcessIdle": "Ningún proceso en ejecución; inicia con el siguiente turno",
   "r19Remove": "Quitar programa instalado",
-  "r19RemoveConfirm": "¿Quitar el programa instalado? Su proceso se detiene. Las cuentas y el proveedor se mantienen."
+  "r19RemoveConfirm": "¿Quitar el programa instalado? Su proceso se detiene. Las cuentas y el proveedor se mantienen.",
+  "r19AnalyticsTitle": "Cifras de uso anónimas",
+  "r19AnalyticsOff": "Desactivado. No se guarda ni se envía nada.",
+  "r19AnalyticsOn": "Activado. Un id de instalación aleatorio y el número de cuentas con un turno exitoso.",
+  "r19AnalyticsCount": "Cuentas con un turno exitoso:",
+  "r19AnalyticsToggle": "Compartir cifras anónimas",
+  "r19AnalyticsNoTransport": "No hay ningún medio de envío configurado en esta instalación, así que nada sale de esta app.",
+  "r19AnalyticsFailed": "No se pudo guardar el ajuste. No cambió nada."
 }

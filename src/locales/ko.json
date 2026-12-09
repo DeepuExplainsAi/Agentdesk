@@ -2359,5 +2359,12 @@
   "r19ProcessFailed": "프로세스가 반복 실패함; 앱을 다시 시작할 때까지 재시작하지 않음",
   "r19ProcessIdle": "실행 중인 프로세스 없음; 다음 턴에 시작",
   "r19Remove": "설치된 프로그램 제거",
-  "r19RemoveConfirm": "설치된 프로그램을 제거할까요? 프로세스가 중지됩니다. 제공자 계정과 제공자는 유지됩니다."
+  "r19RemoveConfirm": "설치된 프로그램을 제거할까요? 프로세스가 중지됩니다. 제공자 계정과 제공자는 유지됩니다.",
+  "r19AnalyticsTitle": "익명 사용 수치",
+  "r19AnalyticsOff": "꺼짐. 저장되거나 전송되는 것이 없습니다.",
+  "r19AnalyticsOn": "켜짐. 임의의 설치 ID 하나와 성공한 턴이 있는 계정 수.",
+  "r19AnalyticsCount": "성공한 턴이 있는 계정:",
+  "r19AnalyticsToggle": "익명 수치 공유",
+  "r19AnalyticsNoTransport": "이 설치에는 전송 경로가 설정되어 있지 않아 이 앱에서 아무것도 나가지 않습니다.",
+  "r19AnalyticsFailed": "설정을 저장하지 못했습니다. 아무것도 바뀌지 않았습니다."
 }

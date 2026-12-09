@@ -2359,5 +2359,12 @@
   "r19ProcessFailed": "Processo falhou repetidamente; não reinicia até o app reiniciar",
   "r19ProcessIdle": "Nenhum processo em execução; inicia no próximo turno",
   "r19Remove": "Remover programa instalado",
-  "r19RemoveConfirm": "Remover o programa instalado? O processo para. As contas e o provedor são mantidos."
+  "r19RemoveConfirm": "Remover o programa instalado? O processo para. As contas e o provedor são mantidos.",
+  "r19AnalyticsTitle": "Números de uso anônimos",
+  "r19AnalyticsOff": "Desligado. Nada é guardado nem enviado.",
+  "r19AnalyticsOn": "Ligado. Um id de instalação aleatório e o número de contas com um turno bem-sucedido.",
+  "r19AnalyticsCount": "Contas com um turno bem-sucedido:",
+  "r19AnalyticsToggle": "Compartilhar números anônimos",
+  "r19AnalyticsNoTransport": "Nenhum canal de envio está configurado nesta instalação, então nada sai deste app.",
+  "r19AnalyticsFailed": "Não foi possível salvar a configuração. Nada mudou."
 }

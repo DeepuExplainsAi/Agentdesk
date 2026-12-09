@@ -2359,5 +2359,12 @@
   "r19ProcessFailed": "Processus en échec répété ; pas de redémarrage avant le redémarrage de l'app",
   "r19ProcessIdle": "Aucun processus ; il démarre avec le prochain tour",
   "r19Remove": "Supprimer le programme installé",
-  "r19RemoveConfirm": "Supprimer le programme installé ? Son processus s'arrête. Les comptes et le fournisseur sont conservés."
+  "r19RemoveConfirm": "Supprimer le programme installé ? Son processus s'arrête. Les comptes et le fournisseur sont conservés.",
+  "r19AnalyticsTitle": "Chiffres d'usage anonymes",
+  "r19AnalyticsOff": "Désactivé. Rien n'est enregistré ni envoyé.",
+  "r19AnalyticsOn": "Activé. Un identifiant d'installation aléatoire et le nombre de comptes ayant un tour réussi.",
+  "r19AnalyticsCount": "Comptes ayant un tour réussi :",
+  "r19AnalyticsToggle": "Partager les chiffres anonymes",
+  "r19AnalyticsNoTransport": "Aucun canal d'envoi n'est configuré sur cette installation : rien ne quitte cette application.",
+  "r19AnalyticsFailed": "Le réglage n'a pas pu être enregistré. Rien n'a changé."
 }

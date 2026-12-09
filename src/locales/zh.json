@@ -2359,5 +2359,12 @@
   "r19ProcessFailed": "进程多次失败；在应用重启前不会再次启动",
   "r19ProcessIdle": "没有运行中的进程；下一回合时启动",
   "r19Remove": "移除已安装的程序",
-  "r19RemoveConfirm": "移除已安装的程序？其进程将停止。提供方账户和提供方会保留。"
+  "r19RemoveConfirm": "移除已安装的程序？其进程将停止。提供方账户和提供方会保留。",
+  "r19AnalyticsTitle": "匿名使用数据",
+  "r19AnalyticsOff": "关闭。不保存也不发送任何内容。",
+  "r19AnalyticsOn": "开启。一个随机安装 ID，以及完成过成功回合的账户数。",
+  "r19AnalyticsCount": "完成过成功回合的账户：",
+  "r19AnalyticsToggle": "分享匿名数据",
+  "r19AnalyticsNoTransport": "此安装未配置任何传输通道，因此没有任何内容离开本应用。",
+  "r19AnalyticsFailed": "无法保存该设置。没有任何改变。"
 }

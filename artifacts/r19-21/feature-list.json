@@ -104,8 +104,8 @@
         "Nothing is sent before opt-in",
         "The product number counts accounts with at least one successful turn"
       ],
-      "passes": false,
-      "evidence": "Server contract passes: tests/analytics.test.ts 5/5 (red first, 'Cannot find module'): nothing stored or sent before opt-in; install id random and kept; payload is only {installId, event, day}; product number counts each account once; opt-out stops records. Core.message counts a completed assistant reply after opt-in (core wiring). Not done: no visible opt-in control in Settings (only the analytics.optIn command), so an owner cannot opt in from the app yet; no send transport configured, so nothing leaves the machine; background replies count as 'local'. Open: Settings control and on-screen check."
+      "passes": true,
+      "evidence": "Server: tests/analytics.test.ts and tests/analytics-settings.test.ts 7/7 (red first). Payload is only {installId, event, day}; installId is returned by analytics.status only after opt-in; productNumber counts each account once on its first successful turn. Settings > General shows the opt-in row (src/components/AnalyticsSettings.tsx). On screen: scripts/r19-21/r19-6-check.mts on a fresh profile and fresh data dir, PASS. Before opt-in the screen says Off and the server returns optIn=false, productNumber=0, no installId. After opt-in it says On, shows the count, and one line: no transport is configured, so nothing leaves this app. Screenshots seen by eye: artifacts/r19-21/screens/r19-6-before-optin.png and r19-6-after-optin.png. Notes: artifacts/r19-21/notes/r19-6-onscreen.md. Limit: no transport exists in this build, so nothing can be sent at all; a real sender is a later decision."
     },
     {
       "id": "R20-7",

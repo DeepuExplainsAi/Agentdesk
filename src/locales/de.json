@@ -2359,5 +2359,12 @@
   "r19ProcessFailed": "Prozess wiederholt fehlgeschlagen; kein Neustart bis zum Neustart der App",
   "r19ProcessIdle": "Kein Prozess aktiv; er startet mit dem nächsten Zug",
   "r19Remove": "Installiertes Programm entfernen",
-  "r19RemoveConfirm": "Installiertes Programm entfernen? Der Prozess wird beendet. Anbieterkonten und Anbieter bleiben erhalten."
+  "r19RemoveConfirm": "Installiertes Programm entfernen? Der Prozess wird beendet. Anbieterkonten und Anbieter bleiben erhalten.",
+  "r19AnalyticsTitle": "Anonyme Nutzungszahlen",
+  "r19AnalyticsOff": "Aus. Nichts wird gespeichert oder gesendet.",
+  "r19AnalyticsOn": "An. Eine zufällige Installations-ID und eine Zahl der Konten mit erfolgreichem Zug.",
+  "r19AnalyticsCount": "Konten mit erfolgreichem Zug:",
+  "r19AnalyticsToggle": "Anonyme Zahlen teilen",
+  "r19AnalyticsNoTransport": "Auf dieser Installation ist kein Übertragungsweg eingerichtet, daher verlässt nichts diese App.",
+  "r19AnalyticsFailed": "Die Einstellung konnte nicht gespeichert werden. Nichts wurde geändert."
 }
