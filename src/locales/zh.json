@@ -2357,5 +2357,7 @@
   "r19ProcessReady": "进程运行中",
   "r19ProcessRestarting": "进程已停止；退避后重启，剩余",
   "r19ProcessFailed": "进程多次失败；在应用重启前不会再次启动",
-  "r19ProcessIdle": "没有运行中的进程；下一回合时启动"
+  "r19ProcessIdle": "没有运行中的进程；下一回合时启动",
+  "r19Remove": "移除已安装的程序",
+  "r19RemoveConfirm": "移除已安装的程序？其进程将停止。提供方账户和提供方会保留。"
 }

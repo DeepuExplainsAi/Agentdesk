@@ -2357,5 +2357,7 @@
   "r19ProcessReady": "Process running",
   "r19ProcessRestarting": "Process stopped; restarting after a backoff in",
   "r19ProcessFailed": "Process failed repeatedly; it will not restart until the app restarts",
-  "r19ProcessIdle": "No process running; it starts with the next turn"
+  "r19ProcessIdle": "No process running; it starts with the next turn",
+  "r19Remove": "Remove installed program",
+  "r19RemoveConfirm": "Remove the installed program? Its process stops. Provider accounts and the provider stay."
 }

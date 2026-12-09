@@ -19,6 +19,8 @@ export type PoolHealth = {
 };
 export type PoolOptions = {
   spawn: (key: string) => ChildProcess;
+  /** The child leads its own process group; a stop signals the whole group. */
+  group?: boolean;
   baseMs?: number;
   maxMs?: number;
   maxRestarts?: number;
@@ -167,11 +169,23 @@ export class ProviderPool {
     });
   }
   /** Ends the key's process on purpose (turn stopped or timed out). The next turn starts a new one. */
-  stop(key: string) {
+  stop(key: string): Promise<void> {
     const slot = this.slots.get(key);
-    if (!slot?.child) return;
+    const child = slot?.child;
+    if (!slot || !child) return Promise.resolve();
     slot.stopping = true;
-    slot.child.kill('SIGKILL');
+    return new Promise<void>((resolve) => {
+      child.once('exit', () => resolve());
+      this.kill(child);
+    });
+  }
+  private kill(child: ChildProcess) {
+    try {
+      if (this.opts.group && child.pid) process.kill(-child.pid, 'SIGKILL');
+      else child.kill('SIGKILL');
+    } catch {
+      /* already gone */
+    }
   }
   health(): PoolHealth[] {
     return [...this.slots.values()].map((s) => ({ ...s.health }));
@@ -180,7 +194,7 @@ export class ProviderPool {
     this.closed = true;
     for (const slot of this.slots.values()) {
       if (slot.timer) clearTimeout(slot.timer);
-      slot.child?.kill('SIGKILL');
+      if (slot.child) this.kill(slot.child);
     }
   }
 }

@@ -2357,5 +2357,7 @@
   "r19ProcessReady": "Prozess läuft",
   "r19ProcessRestarting": "Prozess gestoppt; Neustart nach Wartezeit in",
   "r19ProcessFailed": "Prozess wiederholt fehlgeschlagen; kein Neustart bis zum Neustart der App",
-  "r19ProcessIdle": "Kein Prozess aktiv; er startet mit dem nächsten Zug"
+  "r19ProcessIdle": "Kein Prozess aktiv; er startet mit dem nächsten Zug",
+  "r19Remove": "Installiertes Programm entfernen",
+  "r19RemoveConfirm": "Installiertes Programm entfernen? Der Prozess wird beendet. Anbieterkonten und Anbieter bleiben erhalten."
 }

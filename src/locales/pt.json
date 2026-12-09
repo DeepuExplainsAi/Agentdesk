@@ -2357,5 +2357,7 @@
   "r19ProcessReady": "Processo em execução",
   "r19ProcessRestarting": "Processo parado; reinício após uma espera em",
   "r19ProcessFailed": "Processo falhou repetidamente; não reinicia até o app reiniciar",
-  "r19ProcessIdle": "Nenhum processo em execução; inicia no próximo turno"
+  "r19ProcessIdle": "Nenhum processo em execução; inicia no próximo turno",
+  "r19Remove": "Remover programa instalado",
+  "r19RemoveConfirm": "Remover o programa instalado? O processo para. As contas e o provedor são mantidos."
 }

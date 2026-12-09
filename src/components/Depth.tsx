@@ -214,6 +214,16 @@ export function RunnerManager() {
                   {tr('r19ReleaseLease')}
                 </button>
               </Show>
+              <Show when={rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.installed}>
+                <button
+                  onClick={() => {
+                    if (window.confirm(tr('r19RemoveConfirm')))
+                      void run('runner.uninstall', { id: p.id });
+                  }}
+                >
+                  {tr('r19Remove')}
+                </button>
+              </Show>
               <button
                 disabled={
                   !rows()?.capabilities?.pinnedRunners?.includes(p.id) ||

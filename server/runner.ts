@@ -22,7 +22,7 @@ import { StringDecoder } from 'node:string_decoder';
 import { execFileSync, spawn } from 'node:child_process';
 import { currentActor } from './request-context';
 import { recordAudit } from './audit';
-import { isAbsolute, join } from 'node:path';
+import { isAbsolute, join, resolve, sep } from 'node:path';
 import {
   existsSync,
   mkdirSync,
@@ -651,14 +651,20 @@ function providerPool(): ProviderPool {
           shell: false,
           env: { ...childEnvironment(), AGENTDESK_PERSISTENT: '1' },
           stdio: ['pipe', 'pipe', 'pipe'],
+          detached: process.platform !== 'win32',
         });
       },
+      group: process.platform !== 'win32',
     });
   return persistentPool;
 }
 /** Health of every persistent provider process, for the provider manager. */
 export function providerHealth(): PoolHealth[] {
   return persistentPool?.health() ?? [];
+}
+/** Stops a provider's persistent process group now; the account and provider records are untouched. */
+export function stopPersistentProvider(id: string) {
+  return persistentPool?.stop(id) ?? Promise.resolve();
 }
 export function stopPersistentProviders() {
   persistentPool?.close();
@@ -1076,6 +1082,33 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
         await inspectCommand({ ...definition, command }, definition.versionArgs, {});
       },
     );
+  });
+  // Removes only the installed runtime: its process group, the verified files, and the runtime record.
+  // Provider rows, accounts and their secrets are kept, so the provider can be installed again.
+  core.handlers.set('runner.uninstall', async ({ id }) => {
+    const actor = currentActor();
+    if (actor && !['owner', 'admin'].includes(actor.role))
+      throw new PublicError('Administrator role required');
+    core.require<Definition>('runners', id);
+    await stopPersistentProvider(id);
+    const installed = core.store.get<any>('managedRuntimes', id);
+    if (installed?.root) {
+      const runtimes = resolve(core.store.dir, 'runtimes');
+      const root = resolve(installed.root);
+      if (root.startsWith(runtimes + sep) && root !== runtimes)
+        rmSync(root, { recursive: true, force: true });
+    }
+    core.store.remove('managedRuntimes', id);
+    core.store.put('runnerStatus', {
+      ...core.store.get<any>('runnerStatus', id),
+      id,
+      state: 'removed',
+      installed: false,
+      version: undefined,
+      checkedAt: Date.now(),
+    });
+    core.changed();
+    return { removed: true, providerKept: true };
   });
   core.handlers.set('runner.resume', ({ agentId, conversationId, text }) =>
     core.enqueue({ agentId, conversationId, text, clientMessageId: uid('resume') }),

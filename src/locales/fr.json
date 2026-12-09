@@ -2357,5 +2357,7 @@
   "r19ProcessReady": "Processus en cours",
   "r19ProcessRestarting": "Processus arrêté ; redémarrage après une attente dans",
   "r19ProcessFailed": "Processus en échec répété ; pas de redémarrage avant le redémarrage de l'app",
-  "r19ProcessIdle": "Aucun processus ; il démarre avec le prochain tour"
+  "r19ProcessIdle": "Aucun processus ; il démarre avec le prochain tour",
+  "r19Remove": "Supprimer le programme installé",
+  "r19RemoveConfirm": "Supprimer le programme installé ? Son processus s'arrête. Les comptes et le fournisseur sont conservés."
 }
