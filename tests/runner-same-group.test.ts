@@ -87,7 +87,7 @@ it.skipIf(!posix)(
 );
 
 it.skipIf(!posix)(
-  'without a lifetime-bound group target, a clean exit is a named limitation, never a silent success',
+  'without a lifetime-bound group target the turn is refused before any process starts, with the reason shown',
   async () => {
     const dir = mkdtempSync(join(tmpdir(), 'agentdesk-no-anchor-'));
     const { def, path } = fixture(dir, 'alone');
@@ -95,7 +95,8 @@ it.skipIf(!posix)(
     try {
       await expect(
         runJsonLines(def, {}, () => {}, new AbortController().signal, {}, 5000),
-      ).rejects.toThrow(GROUP_LIMITATION);
+      ).rejects.toThrow('the turn was not started');
+      expect(existsSync(path)).toBe(false);
     } finally {
       setLifetimeAnchorForTests(true);
       cleanup(path, dir);
