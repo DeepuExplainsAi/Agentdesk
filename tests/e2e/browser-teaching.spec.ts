@@ -844,3 +844,141 @@ test('a 401 response clears stored failed browser sends', async ({ browser }) =>
     host.close();
   }
 });
+
+test('a refused clear of a sent message stored copy is reported, retried, and never resent', async ({
+  browser,
+}) => {
+  const host = await auditServer('failed-clear-refused');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  try {
+    const session = await fixtureLogin(context.request, host.base);
+    const api = async (command: string, input: unknown = {}) => {
+      const response = await context.request.post(host.base + '/api/command', {
+        headers: { 'X-CSRF-Token': session.csrf },
+        data: { command, input },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return (await response.json()).result;
+    };
+    const agent = await api('agent.create', { name: 'Clear owner' });
+    await api('browser.open', { agentId: agent.id });
+    const page = await context.newPage();
+    await page.addInitScript(() => {
+      localStorage.setItem('agentdesk:started', 'yes');
+      const key = 'agentdesk:browser-failed-messages:v1';
+      const write = Storage.prototype.setItem;
+      const remove = Storage.prototype.removeItem;
+      (window as any).__refuseStore = false;
+      Storage.prototype.setItem = function (k: string, value: string) {
+        if (k === key && (window as any).__refuseStore)
+          throw new DOMException('Quota exceeded', 'QuotaExceededError');
+        return write.call(this, k, value);
+      };
+      Storage.prototype.removeItem = function (k: string) {
+        if (k === key && (window as any).__refuseStore)
+          throw new DOMException('Access denied', 'SecurityError');
+        return remove.call(this, k);
+      };
+    });
+    await page.goto(host.base);
+    await page.getByRole('button', { name: 'Open Clear owner', exact: true }).click();
+    await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    const ids: string[] = [];
+    let loseAcknowledgment = true;
+    await page.route('**/api/command', async (route) => {
+      const body = route.request().postDataJSON();
+      if (body.command === 'message.send') {
+        ids.push(body.input.clientMessageId);
+        if (loseAcknowledgment) {
+          loseAcknowledgment = false;
+          const accepted = await route.fetch();
+          expect(accepted.ok()).toBe(true);
+          await route.fulfill({
+            status: 503,
+            contentType: 'application/json',
+            body: JSON.stringify({ error: 'Fixture acknowledgment lost' }),
+          });
+          return;
+        }
+      }
+      await route.continue();
+    });
+    const panel = page.locator('.side-panel');
+    await panel
+      .getByRole('textbox', { name: 'Message agent while browsing', exact: true })
+      .fill('Clear me once');
+    await panel.getByRole('button', { name: 'Send message to agent', exact: true }).click();
+    await expect(panel.getByRole('alert')).toHaveText('Fixture acknowledgment lost');
+    // The stored copy can no longer be cleared after the retry is accepted.
+    await page.evaluate(() => {
+      (window as any).__refuseStore = true;
+    });
+    await panel.getByRole('button', { name: 'Retry previous message', exact: true }).click();
+    const clearNotice =
+      'The saved copy of a sent message could not be cleared. Retrying now. Do not send this message again.';
+    await expect(panel.getByText(clearNotice, { exact: true })).toBeVisible();
+    expect(ids).toHaveLength(2);
+    expect(ids[1]).toBe(ids[0]);
+    await page.evaluate(() => {
+      (window as any).__refuseStore = false;
+    });
+    // The retry clears the copy without sending the message again.
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem('agentdesk:browser-failed-messages:v1')))
+      .toBeNull();
+    await expect(panel.getByText(clearNotice, { exact: true })).toHaveCount(0);
+    expect(ids).toHaveLength(2);
+    const deliveries = (await api('workspace.snapshot')).deliveries;
+    expect(deliveries.filter((d: { text: string }) => d.text === 'Clear me once')).toHaveLength(1);
+  } finally {
+    await context.close();
+    host.close();
+  }
+});
+
+test('a 401 from the send itself clears the stored copy and does not store it again', async ({
+  browser,
+}) => {
+  const host = await auditServer('failed-send-401');
+  const context = await browser.newContext({ extraHTTPHeaders: { Origin: host.base } });
+  try {
+    const session = await fixtureLogin(context.request, host.base);
+    const api = async (command: string, input: unknown = {}) => {
+      const response = await context.request.post(host.base + '/api/command', {
+        headers: { 'X-CSRF-Token': session.csrf },
+        data: { command, input },
+      });
+      expect(response.ok(), await response.text()).toBe(true);
+      return (await response.json()).result;
+    };
+    const agent = await api('agent.create', { name: 'Session owner' });
+    await api('browser.open', { agentId: agent.id });
+    const page = await context.newPage();
+    await page.addInitScript(() => localStorage.setItem('agentdesk:started', 'yes'));
+    await page.goto(host.base);
+    await page.getByRole('button', { name: 'Open Session owner', exact: true }).click();
+    await page.getByRole('button', { name: 'Open pages', exact: true }).click();
+    await page.route('**/api/command', async (route) => {
+      if (route.request().postDataJSON().command === 'message.send')
+        await route.fulfill({
+          status: 401,
+          contentType: 'application/json',
+          body: JSON.stringify({ error: 'Session expired' }),
+        });
+      else await route.continue();
+    });
+    const panel = page.locator('.side-panel');
+    await panel
+      .getByRole('textbox', { name: 'Message agent while browsing', exact: true })
+      .fill('Sent while expired');
+    await panel.getByRole('button', { name: 'Send message to agent', exact: true }).click();
+    // The 401 signs the person out, so the pane goes away.
+    await expect(panel).toHaveCount(0);
+    expect(
+      await page.evaluate(() => localStorage.getItem('agentdesk:browser-failed-messages:v1')),
+    ).toBeNull();
+  } finally {
+    await context.close();
+    host.close();
+  }
+});

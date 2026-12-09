@@ -64,3 +64,15 @@ it('clear removes every stored record', () => {
   clearFailedBrowserMessages();
   expect(localStorage.getItem(FAILED_BROWSER_MESSAGES_KEY)).toBeNull();
 });
+
+it('load removes expired records from storage, not only from memory', () => {
+  localStorage.setItem(
+    FAILED_BROWSER_MESSAGES_KEY,
+    JSON.stringify({
+      fresh: { text: 'fresh', id: 'a', savedAt: now },
+      old: { text: 'old', id: 'b', savedAt: now - FAILED_MESSAGE_MAX_AGE_MS - 1 },
+    }),
+  );
+  loadFailedBrowserMessages(now);
+  expect(Object.keys(stored())).toEqual(['fresh']);
+});
