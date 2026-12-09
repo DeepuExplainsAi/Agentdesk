@@ -36,11 +36,23 @@ const skippedTitles = (report?.testResults ?? [])
   .map((a) => a.title);
 const otherPlatform = /macos|windows|darwin|win32/i;
 const unexpected = posix ? skippedTitles.filter((t) => !otherPlatform.test(t)) : [];
-const ok = run.status === 0 && report && failed === 0 && passed > 0 && unexpected.length === 0;
+const ran = (report?.testResults ?? []).map((f) => f.name);
+const missing = files.filter((f) => !ran.some((name) => name.endsWith(f)));
+const ok =
+  run.status === 0 &&
+  report &&
+  failed === 0 &&
+  passed > 0 &&
+  unexpected.length === 0 &&
+  missing.length === 0;
 const reason = !report
   ? 'no test report'
-  : `${passed} passed, ${failed} failed, ${skippedTitles.length} skipped` +
-    (unexpected.length ? ` (not platform-bound: ${unexpected.join('; ')})` : ' (skips are for other platforms)');
+  : missing.length
+    ? `missing containment file(s): ${missing.join(', ')}`
+    : `${passed} passed, ${failed} failed, ${skippedTitles.length} skipped` +
+      (unexpected.length
+        ? ` (not platform-bound: ${unexpected.join('; ')})`
+        : ' (skips are for other platforms)');
 console.log(
   ok
     ? `PASS runner containment: ${reason} (${files.length} files)`
