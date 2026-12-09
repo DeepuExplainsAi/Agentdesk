@@ -30,7 +30,7 @@ const run = (
 ) => runJsonLines(d, input, onEvent, new AbortController().signal, env, 10000);
 
 it.skipIf(!posix)(
-  'persistent children receive the saved provider environment, as one-shot children do',
+  'persistent children receive the saved provider environment, as one-shot children do (POSIX only)',
   async () => {
     const d = { ...def('env-persistent', { args: [envFixture] }) };
     let answer = '';
@@ -66,13 +66,16 @@ it('an explicit provider error event rejects the turn', async () => {
   await expect(run(d, { mode: 'error-event' })).rejects.toThrow('provider said no');
 });
 
-it.skipIf(!posix)('the persistent pool is part of the production shutdown path', async () => {
-  let pid = '';
-  await run(def('shutdown'), { prompt: 'x' }, {}, (e) => e.type === 'delta' && (pid = e.text));
-  stopProcesses();
-  await new Promise((r) => setTimeout(r, 300));
-  expect(() => process.kill(Number(pid), 0)).toThrow();
-});
+it.skipIf(!posix)(
+  'the persistent pool is part of the production shutdown path (POSIX only)',
+  async () => {
+    let pid = '';
+    await run(def('shutdown'), { prompt: 'x' }, {}, (e) => e.type === 'delta' && (pid = e.text));
+    stopProcesses();
+    await new Promise((r) => setTimeout(r, 300));
+    expect(() => process.kill(Number(pid), 0)).toThrow();
+  },
+);
 
 it.skipIf(!posix)(
   'uninstall stops a running one-shot turn that uses the runtime, and waits for it',
