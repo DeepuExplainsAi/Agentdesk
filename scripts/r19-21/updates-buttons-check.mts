@@ -1,6 +1,7 @@
 // Updates surface: check, stage, install and rollback must look like buttons (a visible edge or a
 // filled background) at 100% and 125%. Measured from computed style on a fresh profile.
 import { mkdirSync, writeFileSync } from 'node:fs';
+import { randomBytes } from 'node:crypto';
 import { chromium, type Page } from 'playwright-core';
 import { chromiumOptions } from '../../server/chromium';
 import { startStack, freshOwner, openSettings } from './harness.mts';
@@ -8,6 +9,7 @@ import { startStack, freshOwner, openSettings } from './harness.mts';
 const shots = 'artifacts/r19-21/screens';
 mkdirSync(shots, { recursive: true });
 const labels = ['check', 'stage', 'install', 'rollback'];
+const password = randomBytes(18).toString('base64url');
 
 async function measure(page: Page) {
   return page.evaluate((names) => {
@@ -43,7 +45,7 @@ try {
       await page.goto(stack.webUrl, { waitUntil: 'domcontentloaded' });
       await page.getByLabel('Email').waitFor({ timeout: 90000 });
       await page.getByLabel('Email').fill('owner@example.test');
-      await page.getByLabel('Password').fill('updates-check-pass-1234');
+      await page.getByLabel('Password').fill(password);
       await page.getByRole('button', { name: 'Create owner' }).click();
       await page.waitForFunction(
         () => !document.body.innerText.includes('Create owner account'),
