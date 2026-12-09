@@ -55,6 +55,7 @@ const messageSchema = z.object({
   reaction: z.enum(['', 'like', 'heart', 'idea']).optional(),
   replyTo: id.optional(),
   deliveryId: id.optional(),
+  errorReason: z.enum(['rate_limited', 'auth', 'unavailable', 'other']).optional(),
   provider: z.string().max(120).optional(),
   model: z.string().max(120).optional(),
   attachments: commands['message.send'].shape.attachments,

@@ -48,7 +48,11 @@ export type AgentQuestion = {
   answer?: string;
   answerDeliveryId?: string;
 };
+/** Why a provider turn failed, for the reason line on screen. */
+export type ProviderErrorReason = 'rate_limited' | 'auth' | 'unavailable' | 'other';
+
 export type Message = {
+  errorReason?: ProviderErrorReason;
   fromAgentId?: string;
   id: string;
   conversationId: string;

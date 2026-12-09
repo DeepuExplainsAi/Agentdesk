@@ -2382,5 +2382,7 @@
   "diagTurnTitle": "Schritte des letzten Durchlaufs",
   "diagNoTurn": "Auf diesem Install wurde noch kein Durchlauf ausgeführt.",
   "vaultExposure": "Offengelegt: Ein gespeichertes Login wird nur nach deiner Freigabe in genau diese Seite eingefügt. Nicht offengelegt: Geheimwerte gelangen nie in Chat, Modell oder Exporte.",
-  "navHere": "Sie sind bereits auf dieser Seite"
+  "navHere": "Sie sind bereits auf dieser Seite",
+  "rateLimitBubble": "Rate-Limit erreicht · Eine Minute warten, dann erneut versuchen",
+  "rateLimitNotice": "Der Anbieter begrenzt die Anfragen. Warte eine Minute und versuche es dann erneut."
 }

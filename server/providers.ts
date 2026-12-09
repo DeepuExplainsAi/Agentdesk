@@ -17,7 +17,7 @@ import {
   finalizeTurnHistory,
 } from './compaction';
 import { memoryContext, modelContent } from './model-context';
-import { PublicError } from './public-error';
+import { PublicError, ProviderError } from './public-error';
 import { customProviderFetch } from './network-policy';
 import { createHash } from 'node:crypto';
 import type { Core } from './core';
@@ -164,7 +164,11 @@ export function registerProviders(
           redirect: 'error',
         },
       );
-      if (!response.ok) throw new PublicError(providerHttpMessage(response.status));
+      if (!response.ok)
+        throw new ProviderError(
+          providerHttpMessage(response.status),
+          providerErrorReason(response.status),
+        );
       const data = await boundedJson(response);
       const models = (data.data || [])
         .map((m: any) => m.id)
@@ -299,11 +303,23 @@ export function registerProviders(
   };
 }
 /** The one sentence a user sees for a failed provider response: what happened and the next step. */
+export function providerErrorReason(
+  status: number,
+): 'rate_limited' | 'auth' | 'unavailable' | 'other' {
+  if (status === 429) return 'rate_limited';
+  if (status === 401 || status === 403) return 'auth';
+  if (status >= 500) return 'unavailable';
+  return 'other';
+}
 export function providerHttpMessage(status: number): string {
   if (status === 429)
     return 'The provider rate limit was reached for this account (HTTP 429). Wait a minute, then try again.';
   if (status === 401 || status === 403)
-    return 'The provider refused this key (HTTP ' + status + '). Check the key and its access to this model.';
+    return (
+      'The provider refused this key (HTTP ' +
+      status +
+      '). Check the key and its access to this model.'
+    );
   if (status >= 500)
     return 'The provider is unavailable right now (HTTP ' + status + '). Try again shortly.';
   return 'Provider returned HTTP ' + status + '. Check the model is still available for this key.';
@@ -610,7 +626,10 @@ export async function openAIStream(
         throw new PublicError(
           'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
         );
-      throw new PublicError(providerHttpMessage(response.status));
+      throw new ProviderError(
+        providerHttpMessage(response.status),
+        providerErrorReason(response.status),
+      );
     }
     if (!response.headers.get('content-type')?.includes('text/event-stream')) {
       const data = await boundedJson(response);

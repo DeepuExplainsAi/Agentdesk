@@ -2382,5 +2382,7 @@
   "diagTurnTitle": "Last turn steps",
   "diagNoTurn": "No turn has run on this install yet.",
   "vaultExposure": "Exposed: a saved login fills only into its exact site, after you approve. Not exposed: secret values never reach chat, a model, or exports.",
-  "navHere": "You are already on this page"
+  "navHere": "You are already on this page",
+  "rateLimitBubble": "Rate limited · Wait a minute, then retry",
+  "rateLimitNotice": "The provider is rate limited. Wait a minute, then try again."
 }

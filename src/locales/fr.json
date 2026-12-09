@@ -2382,5 +2382,7 @@
   "diagTurnTitle": "Étapes du dernier tour",
   "diagNoTurn": "Aucun tour n'a encore été exécuté sur cette installation.",
   "vaultExposure": "Exposé : un identifiant enregistré ne se remplit que sur son site exact, après ton accord. Non exposé : les secrets n'atteignent jamais le chat, un modèle ni les exports.",
-  "navHere": "Vous êtes déjà sur cette page"
+  "navHere": "Vous êtes déjà sur cette page",
+  "rateLimitBubble": "Limite de débit atteinte · Attendez une minute, puis réessayez",
+  "rateLimitNotice": "Le fournisseur limite les requêtes. Attendez une minute, puis réessayez."
 }

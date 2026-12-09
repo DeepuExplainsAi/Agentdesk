@@ -2382,5 +2382,7 @@
   "diagTurnTitle": "Passaggi dell'ultimo turno",
   "diagNoTurn": "Nessun turno è stato ancora eseguito su questa installazione.",
   "vaultExposure": "Esposto: un accesso salvato viene compilato solo nel sito esatto, dopo la tua approvazione. Non esposto: i segreti non arrivano mai alla chat, a un modello o alle esportazioni.",
-  "navHere": "Sei già in questa pagina"
+  "navHere": "Sei già in questa pagina",
+  "rateLimitBubble": "Limite di frequenza raggiunto · Attendi un minuto, poi riprova",
+  "rateLimitNotice": "Il fornitore sta limitando le richieste. Attendi un minuto, poi riprova."
 }

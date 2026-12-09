@@ -3,7 +3,7 @@ import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
 import { assertSpawnAllowed } from './safe-mode';
 import { memoryContext, consumeSteering } from './model-context';
-import { PublicError, publicMessage } from './public-error';
+import { ProviderError, PublicError, publicMessage } from './public-error';
 import { childEnvironment } from './child-environment';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -254,6 +254,7 @@ export class Runtime {
       const stopped = signal.aborted;
       message.status = stopped ? 'stopped' : 'error';
       if (!stopped) message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);
+      if (!stopped && e instanceof ProviderError) message.errorReason = e.reason;
       if (c.store.get('agents', a.id)) {
         c.store.transaction(() => {
           c.message(message);

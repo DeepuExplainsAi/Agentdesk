@@ -2382,5 +2382,7 @@
   "diagTurnTitle": "Etapas do último turno",
   "diagNoTurn": "Nenhum turno foi executado nesta instalação ainda.",
   "vaultExposure": "Exposto: um login salvo só é preenchido no site exato, após sua aprovação. Não exposto: os segredos nunca chegam ao chat, a um modelo ou às exportações.",
-  "navHere": "Você já está nesta página"
+  "navHere": "Você já está nesta página",
+  "rateLimitBubble": "Limite de taxa atingido · Aguarde um minuto e tente de novo",
+  "rateLimitNotice": "O provedor limitou as solicitações. Aguarde um minuto e tente novamente."
 }

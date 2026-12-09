@@ -762,7 +762,11 @@ export default function Conversation(props: {
                       <small class="stopped-label">{tr('m349182551dbb')}</small>
                     </Show>
                     <Show when={m.status === 'error'}>
-                      <small class="stopped-label">{tr('maeeb3d7e9216')}</small>
+                      <small class="stopped-label">
+                        {m.errorReason === 'rate_limited'
+                          ? tr('rateLimitBubble')
+                          : tr('maeeb3d7e9216')}
+                      </small>
                       <Show when={m.deliveryId}>
                         <button
                           class="subtle small"
@@ -1194,7 +1198,9 @@ export default function Conversation(props: {
         <Show when={props.agent.status === 'error'}>
           <div class="notice error">
             <Icon name="circle" size="var(--size-14px)" />
-            {tr('m57d960736983')}
+            {messages().some((m) => m.status === 'error' && m.errorReason === 'rate_limited')
+              ? tr('rateLimitNotice')
+              : tr('m57d960736983')}
           </div>
         </Show>
         <form class="composer" onSubmit={send}>
