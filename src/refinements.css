@@ -1746,3 +1746,17 @@
   margin: initial;
   flex: none;
 }
+
+/* Updates actions read as buttons: a visible edge and a filled control background. */
+.update-action {
+  border: var(--update-action-border);
+  border-radius: var(--size-6px);
+  background: var(--surface-control);
+  color: var(--text-primary);
+  padding: var(--size-6px);
+  cursor: pointer;
+}
+.update-action:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}

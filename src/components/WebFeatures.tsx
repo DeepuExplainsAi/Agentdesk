@@ -875,6 +875,7 @@ export function DesktopUpdates() {
       <For each={['check', 'stage', 'install', 'rollback']}>
         {(action) => (
           <button
+            class="update-action"
             disabled={
               busy() ||
               !status().configured ||
