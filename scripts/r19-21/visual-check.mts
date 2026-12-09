@@ -6,6 +6,15 @@ import { chromium, type Page } from 'playwright-core';
 import { chromiumOptions } from '../../server/chromium';
 import { startStack, freshOwner, openSettings } from './harness.mts';
 
+// The owner password comes from the environment, never from the file. Unset: skip with one message.
+const visualPassword = process.env.VISUAL_CHECK_PASSWORD ?? '';
+if (!visualPassword) {
+  console.log(
+    'SKIP visual check: VISUAL_CHECK_PASSWORD is not set. Set it to a local test password and rerun.',
+  );
+  process.exit(0);
+}
+
 const shots = 'artifacts/r19-21/screens';
 mkdirSync(shots, { recursive: true });
 type Row = { surface: string; scale: number; pageOverflowPx: number; clipped: string[] };
@@ -51,7 +60,7 @@ try {
       await page.goto(stack.webUrl, { waitUntil: 'domcontentloaded' });
       await page.getByLabel('Email').waitFor({ timeout: 90000 });
       await page.getByLabel('Email').fill('owner@example.test');
-      await page.getByLabel('Password').fill('visual-check-pass-1234');
+      await page.getByLabel('Password').fill(visualPassword);
       await page.getByRole('button', { name: 'Create owner' }).click();
       await page.waitForFunction(
         () => !document.body.innerText.includes('Create owner account'),
