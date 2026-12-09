@@ -95,3 +95,17 @@ export function turnSteps(core: Core, deliveryId: string) {
     })),
   };
 }
+
+/** Registers the export and the one-turn view as commands. */
+export function registerDiagnostics(core: Core) {
+  core.handlers.set('diagnostics.export', () => {
+    const date = new Date().toISOString().slice(0, 10);
+    return {
+      filename: `agentdesk-diagnostics-${date}.zip`,
+      base64: Buffer.from(buildDiagnostics(core)).toString('base64'),
+    };
+  });
+  core.handlers.set('turn.steps', ({ deliveryId }: { deliveryId: string }) =>
+    turnSteps(core, deliveryId),
+  );
+}
