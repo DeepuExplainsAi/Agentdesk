@@ -164,7 +164,7 @@ export function registerProviders(
           redirect: 'error',
         },
       );
-      if (!response.ok) throw new PublicError('Provider returned HTTP ' + response.status);
+      if (!response.ok) throw new PublicError(providerHttpMessage(response.status));
       const data = await boundedJson(response);
       const models = (data.data || [])
         .map((m: any) => m.id)
@@ -297,6 +297,16 @@ export function registerProviders(
     if (lastError) throw lastError;
     throw new PublicError('No usable provider candidate');
   };
+}
+/** The one sentence a user sees for a failed provider response: what happened and the next step. */
+export function providerHttpMessage(status: number): string {
+  if (status === 429)
+    return 'The provider rate limit was reached for this account. Wait a minute, then try again.';
+  if (status === 401 || status === 403)
+    return 'The provider refused this key (HTTP ' + status + '). Check the key and its access to this model.';
+  if (status >= 500)
+    return 'The provider is unavailable right now (HTTP ' + status + '). Try again shortly.';
+  return 'Provider returned HTTP ' + status + '. Check the model is still available for this key.';
 }
 const auth = (key?: string) => ({
   'Content-Type': 'application/json',
@@ -600,9 +610,7 @@ export async function openAIStream(
         throw new PublicError(
           'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
         );
-      throw new PublicError(
-        `Provider returned HTTP ${response.status}. Check its key and model availability.`,
-      );
+      throw new PublicError(providerHttpMessage(response.status));
     }
     if (!response.headers.get('content-type')?.includes('text/event-stream')) {
       const data = await boundedJson(response);
