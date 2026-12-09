@@ -76,3 +76,26 @@ it('load removes expired records from storage, not only from memory', () => {
   loadFailedBrowserMessages(now);
   expect(Object.keys(stored())).toEqual(['fresh']);
 });
+
+it('startup cleanup removes only expired records and keeps every other row exactly as written', () => {
+  const other = {
+    text: 'Written by another window',
+    id: 'w-1',
+    savedAt: now,
+    generation: 2,
+    extra: 'kept',
+  };
+  const blank = { text: '  ', id: 'c', savedAt: now };
+  const untimed = { text: 'no time', id: 'd' };
+  localStorage.setItem(
+    FAILED_BROWSER_MESSAGES_KEY,
+    JSON.stringify({
+      other,
+      blank,
+      untimed,
+      old: { text: 'old', id: 'b', savedAt: now - FAILED_MESSAGE_MAX_AGE_MS - 1 },
+    }),
+  );
+  loadFailedBrowserMessages(now);
+  expect(stored()).toEqual({ other, blank, untimed });
+});
