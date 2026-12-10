@@ -821,6 +821,24 @@ export default function Conversation(props: {
                     <Show when={m.status === 'stopped'}>
                       <small class="stopped-label">{tr('m349182551dbb')}</small>
                     </Show>
+                    <Show
+                      when={
+                        m.status === 'stopped' &&
+                        snapshot()?.deliveries.find((d) => d.id === m.deliveryId)?.resumable
+                      }
+                    >
+                      <button
+                        class="subtle small"
+                        onClick={() =>
+                          void act('delivery.resume', {
+                            id: m.deliveryId,
+                            clientMessageId: crypto.randomUUID(),
+                          })
+                        }
+                      >
+                        {tr('m2a5c33b0d3c2')}
+                      </button>
+                    </Show>
                     <Show when={m.status === 'error'}>
                       <small class="stopped-label">
                         {m.errorReason === 'rate_limited'

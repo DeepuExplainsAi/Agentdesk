@@ -37,8 +37,15 @@ lines.once('line', async (line) => {
       process.exitCode = 1;
       return;
     }
-    const stopAfter = hooksOn ? Number((prompt.match(/\[\[demo-stop-after:(\d+)\]\]/) || [])[1]) : NaN;
-    const chunks = response.match(/.{1,22}(?:\s|$)|.{1,22}/gs) || [];
+    // A resumed turn replays the same answer and skips the characters already shown.
+    const resumeSkip = Math.max(0, Math.min(response.length, Number(input.context?.resumeSkip) || 0));
+    const body = response.slice(resumeSkip);
+    // A stream break is injected only on a fresh turn, so a resumed turn can run to completion.
+    const stopAfter =
+      hooksOn && resumeSkip === 0
+        ? Number((prompt.match(/\[\[demo-stop-after:(\d+)\]\]/) || [])[1])
+        : NaN;
+    const chunks = body.match(/.{1,22}(?:\s|$)|.{1,22}/gs) || [];
     let sent = 0;
     for (const chunk of chunks) {
       if (Number.isFinite(stopAfter) && sent + chunk.length >= stopAfter) {

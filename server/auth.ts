@@ -565,7 +565,7 @@ export class Auth {
       if (
         input.id &&
         (command.startsWith('queue.') ||
-          ['delivery.retry', 'delivery.resumeReplies'].includes(command))
+          ['delivery.retry', 'delivery.resume', 'delivery.resumeReplies'].includes(command))
       ) {
         const delivery = this.core.getDelivery(input.id);
         ids.add(delivery.agentId);
@@ -701,6 +701,7 @@ export class Auth {
       'message.send',
       'message.search',
       'delivery.retry',
+      'delivery.resume',
       'delivery.resumeReplies',
       'channel.summarize',
       'message.steer',
@@ -742,7 +743,7 @@ export class Auth {
         this.conversation(actor, m.conversationId);
       } else if (
         command.startsWith('queue.') ||
-        ['delivery.retry', 'delivery.resumeReplies'].includes(command)
+        ['delivery.retry', 'delivery.resume', 'delivery.resumeReplies'].includes(command)
       ) {
         const d = this.core.getDelivery(input.id);
         agentIds.push(d.agentId);

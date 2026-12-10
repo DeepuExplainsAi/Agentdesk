@@ -283,3 +283,11 @@ Gates on code head `ded080a` (the last code change in this batch, a probe file; 
 - Green: batch24m-edit 2 passed; vitest full 148 files, 535 passed, 2 skipped (537), exit 0; tsc exit 0; theming 3 of 3.
 - Seeded check `scripts/r19-21/batch24m-edit-check.mts`: 1440 and 390, before, after edit, after API restart, all PASS (counts of user bubbles, replaced label, one thread tab, one Edit button). Screens on disk only (`artifacts/r19-21/screens/batch24m-a2-*`).
 - Known: "Save and resend" renders as plain text on the orange bubble; not restyled in this item.
+
+## Batch 24m B (stream break, Resume)
+- Red `7ed6466`: `tests/batch24m-stream-break.test.ts` 1 failed: stream break ended as `error` (expected `stopped`).
+- Fix: `server/demo-provider.mjs` reads `context.resumeSkip`, skips the shown characters, and applies `[[demo-stop-after:N]]` only to a fresh turn. `server/runtime.ts` marks a stream break (`streamBreak` on the close error) as a `stopped` message with the partial text kept, no "Provider error" append, and `delivery.resumable = true`; a resumed run keeps the partial text and passes `resumeSkip`. `server/core.ts` `delivery.resume` requeues the same delivery with `resumed: true`; retry now sets `resumed: false`. Contract, auth lists and `Delivery` fields updated.
+- UI: "Response stopped" (existing plain line) plus one "Resume response" button when resumable; key `m2a5c33b0d3c2` in all 12 catalogs and the TSV.
+- Green: batch24m-stream-break 1 passed; vitest full 149 files, 536 passed, 2 skipped (538), exit 0; tsc exit 0.
+- Seeded check `scripts/r19-21/batch24m-stream-check.mts`: 1440 and 390 PASS. Before Resume: 40 answer characters, one stopped line, one Resume, zero Retry. After Resume: 492 characters, first 40 kept, the 40 shown once, no stopped line, no Resume. Screens on disk only.
+- Scope limit: Resume replays the answer only for the offline demo provider (deterministic). A live provider's break is not made resumable in this item and still ends as an error.

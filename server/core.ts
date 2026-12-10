@@ -1255,7 +1255,14 @@ export class Core {
         // A plain turn retries in place: the same user message and delivery run again, and the runner
         // writes the new answer over the failed one. A turn that continues another stays a new delivery.
         if (!d.parentDeliveryId && !d.summaryFor && !d.routineId && !d.channelRequestId) {
-          const queued: Delivery = { ...d, status: 'queued', error: undefined, queueOrder: Date.now() };
+          const queued: Delivery = {
+          ...d,
+          status: 'queued',
+          error: undefined,
+          queueOrder: Date.now(),
+          resumed: false,
+          resumable: false,
+        };
           this.delivery(queued);
           this.onEnqueue?.(d.agentId, d.conversationId);
           result = queued;
@@ -1284,6 +1291,24 @@ export class Core {
         });
         if (d.parentDeliveryId || d.summaryFor) this.delivery({ ...d, resumedBy: retried.id });
         result = retried;
+        break;
+      }
+      case 'delivery.resume': {
+        const d = this.getDelivery(input.id);
+        if (d.status !== 'stopped' || !d.resumable)
+          throw new PublicError('Only a stopped response can be resumed');
+        // The same turn runs again and keeps the shown text; the provider skips what was already shown.
+        const queued: Delivery = {
+          ...d,
+          status: 'queued',
+          error: undefined,
+          queueOrder: Date.now(),
+          resumed: true,
+          resumable: false,
+        };
+        this.delivery(queued);
+        this.onEnqueue?.(d.agentId, d.conversationId);
+        result = queued;
         break;
       }
       case 'message.search': {

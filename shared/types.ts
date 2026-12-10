@@ -102,6 +102,10 @@ export type ReportedUsage = {
 };
 export type Delivery = {
   contextState?: 'compacting';
+  /** A stream break left a partial answer that the user can resume. */
+  resumable?: boolean;
+  /** This run continues the partial answer already shown on the same message. */
+  resumed?: boolean;
   /** Set when the user edited this turn: the id of the edited turn that replaced it. */
   replacedBy?: string;
   continuationOf?: string;

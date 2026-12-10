@@ -136,6 +136,7 @@ export const commandSchemas = {
   }),
   'delivery.resumeReplies': z.object({ id }),
   'delivery.retry': z.object({ id, clientMessageId: id }),
+  'delivery.resume': z.object({ id, clientMessageId: id }),
   'channel.summarize': z.object({ id, clientMessageId: id }),
   'workspace.snapshot': z.object({}),
   'workspace.demo': z.object({}),

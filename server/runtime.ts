@@ -153,6 +153,8 @@ export class Runtime {
     const failedReply = c.snapshot().messages.find(
       (m) => m.deliveryId === d.id && m.role === 'assistant',
     );
+    // A resumed turn keeps the partial answer already shown and appends to it.
+    const resumedText = d.resumed && failedReply ? failedReply.text : '';
     const message: Message = {
       id: failedReply?.id ?? uid('message'),
       conversationId: d.conversationId,
@@ -161,7 +163,7 @@ export class Runtime {
       deliveryId: d.id,
       provider: a.provider,
       model: a.model,
-      text: '',
+      text: resumedText,
       status: 'streaming',
       createdAt: failedReply?.createdAt ?? Date.now() + 1,
       pinned: false,
@@ -205,6 +207,7 @@ export class Runtime {
           signal,
           {
             peerReplies: d.packet,
+            resumeSkip: resumedText.length,
             memories: [
               c.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
               a.instructions,
@@ -260,9 +263,12 @@ export class Runtime {
         return;
       }
       const stopped = signal.aborted;
-      message.status = stopped ? 'stopped' : 'error';
-      if (!stopped) message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);
-      if (!stopped && e instanceof ProviderError) {
+      // A stream break keeps the partial answer as a stopped turn that can be resumed.
+      const streamBreak = !stopped && !!(e as any)?.streamBreak;
+      message.status = stopped || streamBreak ? 'stopped' : 'error';
+      if (!stopped && !streamBreak)
+        message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);
+      if (!stopped && !streamBreak && e instanceof ProviderError) {
         message.errorReason = e.reason;
         message.errorProvider = e.provider;
         message.errorLimit = e.limit;
@@ -272,10 +278,11 @@ export class Runtime {
           c.message(message);
           c.delivery({
             ...c.getDelivery(d.id),
-            status: stopped ? 'stopped' : 'error',
-            error: stopped ? undefined : message.text,
+            status: stopped || streamBreak ? 'stopped' : 'error',
+            error: stopped || streamBreak ? undefined : message.text,
+            resumable: streamBreak,
           });
-          if (!stopped)
+          if (!stopped && !streamBreak)
             c.store.put('agents', { ...c.require<Agent>('agents', a.id), status: 'error' });
         });
       }
@@ -332,6 +339,7 @@ export function demoStream(
   signal: AbortSignal,
   context?: {
     peerReplies?: string;
+    resumeSkip?: number;
     memories: string[];
     skills: { name: string; content: string }[];
   },
@@ -375,7 +383,9 @@ export function demoStream(
       finish(
         completed && code === 0
           ? undefined
-          : new PublicError('Provider process ended before completing'),
+          : Object.assign(new PublicError('Provider process ended before completing'), {
+              streamBreak: true,
+            }),
       ),
     );
     lines.on('line', (line) => {
