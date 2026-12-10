@@ -99,14 +99,6 @@ export default function Schedule() {
           </button>
         </div>
         <div class="calendar-options">
-          <button
-            class="primary small"
-            onClick={() =>
-              snapshot()?.agents.length ? setEditing(null) : notify(tr('mbcdc1892bdd9'))
-            }
-          >
-            {tr('md5e520f554b1')}
-          </button>
           <select
             aria-label={tr('md6b17f7473f5')}
             value={agent()}
