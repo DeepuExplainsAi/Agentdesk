@@ -3,6 +3,12 @@
 Last updated: 2026-12-03 (UTC)
 Branch: the session branch, PR #4, pr_open. Do not merge.
 
+## Batch 24h status (checkpoint)
+
+- Item 1 (Vault banner seam): DONE. Red 707a21a: `vault-seam-probe.mts before` FAIL, largest band step 7.7 at y 255 (max 2); above/below exposure line 40.1 and 33.3. Green 73dfb9b: `.vault-banner` background is one flat tint `rgba(77, 95, 93, 0.06)` instead of the 100deg gradient token. PASS: largest band step 0 at y 235; above/below 28.9 and 28.9. Screens: artifacts/r19-21/screens/vault-seam-before.png, vault-seam-after.png. Measured at 1440 only.
+- Item 2 (Schedule empty state over the grid): DONE. Red 8047641: `schedule-probes.mts before` FAIL. Desk: intro over grid 96140px2, 12 cells under intro. Phone: 73360px2, 28 cells. The visible empty state is `.schedule-intro` (absolute, over `.calendar-grid`); the routines `.empty-state` is hidden by a rule in refinements.css. Green dba4f3b: grid renders only when a routine exists; `.schedule-intro` is in normal flow. PASS desk: intro 170..423, grid absent, 0px2; PASS phone: intro 213..475, grid absent, 0px2. Screens: sched-desk-before/after.png, sched-phone-before/after.png.
+- Item 3 (390 fresh owner toggle): NOT PRESENT at this head. Probe 7a10abd: `fresh-390-probes.mts before` PASS. No agent: toggle 3..31 of 844. Agent picked: thread open, composer 792..836, toggle 59..87. Screens: fresh390-noagent-before.png, fresh390-agent-before.png.
+
 ## Batch 24g status (checkpoint)
 
 - Item 1 (waiting question card vs long answer): DONE. Red b259a4d (`question-probes.mts before`: q-desk FAIL card 120..561 above transcript, 239px of answer visible; q-phone FAIL card 120..584, 126px visible, transcript 154px). Green ad37ed2: question block moved from above the transcript to directly above the composer; `.question-list` max-height `min(var(--question-1), 40vh)`. Run: PASS q-desk (card 470..830, 320px visible), PASS q-phone (card 400..738, 252px visible), PASS question probes. Screens: artifacts/r19-21/screens/q-desk-after.png, q-phone-after.png (before: q-desk-before.png, q-phone-before.png). Note: the card's Skip/Done row sits at its scroll edge at 1440; the card scrolls to reach it.
