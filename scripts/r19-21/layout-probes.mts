@@ -19,6 +19,8 @@ type Probe = {
   id: string;
   scope: string;
   section: string;
+  // Extra sections the probe visits, in the same scope as its own section unless given a scope.
+  more?: [string, string][];
   scale: number;
   // Returns null when the probe passes, or the failure detail.
   check: (page: Page) => Promise<string | null>;
@@ -42,6 +44,59 @@ async function openSection(page: Page, url: string, scope: string, section: stri
     .click({ timeout: 15000 });
   await page.waitForTimeout(500);
 }
+
+const CONTRAST_JS = String.raw`(() => {
+  // Effective label contrast of each visible labelled button in the pane: its text colour blended with
+  // every ancestor opacity, against the nearest opaque background behind it.
+  const parse = (c) => {
+    const m = c.match(/[\d.]+/g) || [0, 0, 0, 1];
+    const n = m.map(Number);
+    return { r: n[0], g: n[1], b: n[2], a: n.length > 3 ? n[3] : 1 };
+  };
+  const lum = (c) => {
+    const f = (v) => {
+      const x = v / 255;
+      return x <= 0.03928 ? x / 12.92 : Math.pow((x + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
+  };
+  const pane = document.querySelector('.settings-content');
+  if (!pane) return 'settings content not found';
+  const disabled = Array.from(pane.querySelectorAll('button')).filter(
+    (b) => b.getBoundingClientRect().width > 0 && (b.textContent || '').trim().length > 0,
+  );
+  if (disabled.length === 0) return null;
+  let worst = { ratio: 99, label: '' };
+  for (const b of disabled) {
+    let opacity = 1;
+    let el = b;
+    while (el) {
+      opacity *= parseFloat(getComputedStyle(el).opacity) || 1;
+      el = el.parentElement;
+    }
+    const fg = parse(getComputedStyle(b).color);
+    let bgEl = b;
+    let bg = { r: 0, g: 0, b: 0, a: 0 };
+    while (bgEl) {
+      const c = parse(getComputedStyle(bgEl).backgroundColor);
+      if (c.a > 0) {
+        bg = c;
+        break;
+      }
+      bgEl = bgEl.parentElement;
+    }
+    const a = fg.a * opacity;
+    const mix = (f, u) => a * f + (1 - a) * u;
+    const text = { r: mix(fg.r, bg.r), g: mix(fg.g, bg.g), b: mix(fg.b, bg.b) };
+    const l1 = lum(text);
+    const l2 = lum(bg);
+    const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    if (ratio < worst.ratio) worst = { ratio, label: (b.textContent || '').trim().slice(0, 40) };
+  }
+  return worst.ratio >= 3
+    ? null
+    : 'faintest disabled label "' + worst.label + '" ratio ' + worst.ratio.toFixed(2) + ', need 3.00';
+})()`;
 
 const probes: Probe[] = [
   {
@@ -122,6 +177,20 @@ const probes: Probe[] = [
         return problems.length ? problems.join('; ') : null;
       }),
   },
+  {
+    id: 'settings-label-contrast',
+    scope: SCOPE_LABELS[0],
+    section: 'Invitations',
+    more: [
+      [SCOPE_LABELS[1], 'Personality'],
+      [SCOPE_LABELS[1], 'Agent defaults'],
+      [SCOPE_LABELS[1], 'Memory'],
+      [SCOPE_LABELS[1], 'Routines'],
+      [SCOPE_LABELS[1], 'Members'],
+    ],
+    scale: 1,
+    check: async (page) => page.evaluate(CONTRAST_JS),
+  },
 ];
 
 const selected = probes.filter((p) => only.length === 0 || only.includes(p.id));
@@ -154,9 +223,20 @@ try {
       () => {},
     );
     for (const probe of list) {
-      await openSection(page, stack.webUrl, probe.scope, probe.section);
-      const detail = await probe.check(page).catch((e) => `probe error: ${String(e).slice(0, 200)}`);
-      await page.screenshot({ path: `${shots}/layout-${probe.id}-${tag}.png` });
+      const visits: [string, string][] = [
+        [probe.scope, probe.section],
+        ...(probe.more ?? []),
+      ];
+      const problems: string[] = [];
+      for (const [scope, section] of visits) {
+        await openSection(page, stack.webUrl, scope, section);
+        const detail = await probe.check(page).catch((e) => `probe error: ${String(e).slice(0, 200)}`);
+        if (detail) problems.push(`${section}: ${detail}`);
+        await page.screenshot({
+          path: `${shots}/layout-${probe.id}-${section.toLowerCase().replace(/\s+/g, '-')}-${tag}.png`,
+        });
+      }
+      const detail = problems.join(' | ');
       if (detail) {
         failures++;
         console.log(`FAIL ${probe.id} (${Math.round(probe.scale * 100)}%): ${detail}`);
