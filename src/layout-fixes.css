@@ -1680,6 +1680,7 @@ body .workflow-stage .node-result summary {
 }
 .billing-preview .preview-heading .soon-reason {
   flex-basis: var(--size-100pct);
+  margin-top: var(--size-12px);
 }
 
 /* Batch 24b A2: the vault exposure line takes the full banner width on its own row, so the whole
