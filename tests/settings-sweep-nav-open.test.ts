@@ -14,5 +14,5 @@ it('a section is opened only when its settings-nav button is the active one', ()
 it('the sweep clicks section buttons inside the settings nav, never an unscoped name match', () => {
   const src = readFileSync('scripts/r19-21/settings-sweep.mts', 'utf8');
   expect(src).toMatch(/Settings sections/);
-  expect(src).not.toMatch(/getByRole\('button', \{ name: section, exact: true \}\)\s*\.first\(\)/);
+  expect(src).not.toMatch(/page\s*\.getByRole\('button', \{ name: section, exact: true \}\)/);
 });
