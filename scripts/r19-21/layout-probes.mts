@@ -98,6 +98,21 @@ const CONTRAST_JS = String.raw`(() => {
     : 'faintest disabled label "' + worst.label + '" ratio ' + worst.ratio.toFixed(2) + ', need 3.00';
 })()`;
 
+const HEADING_GAP_JS = String.raw`(() => {
+  // Each heading inside the ownership panel needs at least 8px between it and the element above.
+  const pane = document.querySelector('.settings-content');
+  if (!pane) return 'settings content not found';
+  const heads = Array.from(pane.querySelectorAll('.ownership h2, .ownership h3'));
+  const tight = [];
+  for (const h of heads) {
+    const prev = h.previousElementSibling;
+    if (!prev) continue;
+    const gap = h.getBoundingClientRect().top - prev.getBoundingClientRect().bottom;
+    if (gap < 8) tight.push((h.textContent || '').trim().slice(0, 30) + ' gap ' + Math.round(gap) + 'px');
+  }
+  return tight.length ? tight.join('; ') : null;
+})()`;
+
 const probes: Probe[] = [
   {
     id: 'billing-activity-header',
@@ -190,6 +205,17 @@ const probes: Probe[] = [
     ],
     scale: 1,
     check: async (page) => page.evaluate(CONTRAST_JS),
+  },
+  {
+    id: 'ownership-heading-gap',
+    scope: SCOPE_LABELS[0],
+    section: 'Invitations',
+    more: [
+      [SCOPE_LABELS[1], 'Members'],
+      [SCOPE_LABELS[1], 'Audit log'],
+    ],
+    scale: 1,
+    check: async (page) => page.evaluate(HEADING_GAP_JS),
   },
 ];
 
