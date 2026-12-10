@@ -61,7 +61,7 @@ export default function LocalPreferences(props: { name: string }) {
         <h3 class="settings-section-label">
           {props.name === 'Personality' ? tr('m1ec4baa68605') : tr('md489c2d2ee19')}
         </h3>
-        <div class="settings-group">
+        <div class={props.name === 'Personality' ? 'settings-group personality-group' : 'settings-group'}>
           <Show
             when={props.name === 'Personality'}
             fallback={

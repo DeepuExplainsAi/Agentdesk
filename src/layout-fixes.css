@@ -1752,3 +1752,14 @@ body .workflow-stage .node-result summary {
 .preview-group + p {
   margin-top: var(--size-16px);
 }
+
+/* Personality: the first label clears the card edge and the style select is separated from the next label. */
+.personality-group {
+  padding-top: var(--size-16px);
+}
+.personality-group > label {
+  display: block;
+}
+.personality-group > label + label {
+  margin-top: var(--size-16px);
+}
