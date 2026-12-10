@@ -106,7 +106,14 @@ Gap closed: density, type and button edges need a by-eye check at 100% and 125%.
 - The on-screen checks for the phase, with screenshots seen by eye.
 - No leftover processes after the run.
 
-Gate counts on the batch 24c head (bace2a9):
+Gate counts on the batch 24d head (42f9f16; code unchanged since the sweep on 28ea653):
+- npx vitest run: 145 files passed; 528 tests passed, 2 skipped; exit 0.
+- npx tsc --noEmit -p .: exit 0.
+- npm run verify-runner-containment: exit 0; 11 passed, 0 failed, 2 skipped (5 files).
+- bash scripts/r19-21/init.sh: exit 0; basic-check PASS.
+- Settings sweep (scripts/r19-21/settings-sweep.mts) on 28ea653: 538 controls (below-fold controls now measured), 0 failures, 0 coverage problems, 0 missing.
+
+Earlier batch 24c counts (bace2a9):
 - npx vitest run: 144 files passed; 527 tests passed, 2 skipped; exit 0.
 - npx tsc --noEmit -p .: exit 0.
 - npm run verify-runner-containment: exit 0; 11 passed, 0 failed, 2 skipped (5 files).

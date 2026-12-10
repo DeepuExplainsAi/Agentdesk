@@ -5,6 +5,8 @@ Branch: the session branch, PR #4, pr_open. Do not merge.
 
 ## Batch 24d status (checkpoint; the last pushed commit is the head of the session branch, see git log)
 
+Gates on 42f9f16 (code unchanged since the sweep on 28ea653): vitest 145 files, 528 passed, 2 skipped, exit 0; tsc exit 0; containment 11 passed, 0 failed, 2 skipped; init.sh exit 0; settings sweep on 28ea653: 538 controls, 0 failures, 0 coverage problems.
+
 Part C (sweep count change 412 to 408), DONE:
 - Measured by comparing the per-section `coverage` counts of 3766b12 (412, revision 7ee5b2b) and bace2a9 (408, revision 2e296b5). The only changes: "Local server settings > Storage" 7 to 5 at 100% and 125% (four controls in total), all other sections unchanged.
 - The four controls are the Storage buttons "Inspect storage" and "Review cleanup" (both at 100% and 125%). Nothing was removed from the page. The Storage heading spacing (24b A6, `settings-section-label space`) pushed them to y=894, below the 900px viewport. The sweep only measured controls it could hit inside the viewport, so they dropped out. That side effect was NOT intended.
@@ -36,7 +38,7 @@ Still open from A6 (measured or seen in the by-eye notes):
 Part F (checked on the built app at this head): F1 to F6 NOT CHECKED in this batch. F7 done (def1368).
 Part G (head bace2a9): tsc exit 0; containment 11 passed, 0 failed, 2 skipped; init.sh exit 0; vitest 144 files passed, 527 tests passed, 2 skipped; settings sweep on 2e296b5: 408 controls, 0 failures. Counts are also in implementation-plan.md and feature-tracker.md (a450c73).
 - The name-hygiene gate failed on memory.md (the branch word was in five lines). Fixed in 57f86b2; the test passes.
-- The sweep control count moved from 412 (7ee5b2b) to 408 (2e296b5). Cause not investigated; 0 failures and 0 coverage problems.
+- The sweep control count moved from 412 (7ee5b2b) to 408 (2e296b5). Explained in batch 24d (Part C): two Storage buttons per scale fell below the fold; fixed by 28ea653.
 
 ## Batch 24b status (in progress; head is the last pushed commit on the session branch on origin, see git log)
 
