@@ -3137,7 +3137,7 @@ kbd {
 }
 .vault-banner {
   /* Batch 24h: one flat tint instead of the gradient, which drew a visible band edge across the banner. */
-  background: rgba(77, 95, 93, 0.06);
+  background: var(--vault-banner-tint);
   border-color: var(--color-89b4a21a);
 }
 .vault-banner > span:first-child {
@@ -5448,7 +5448,7 @@ details:not([open]) > :not(summary) {
   overflow: auto;
   flex: 0 1 auto;
   /* Batch 24g: keep the transcript above it readable; the card scrolls inside this cap. */
-  max-height: min(var(--question-1), 40vh);
+  max-height: var(--question-list-max);
   padding: var(--r4-20);
 }
 .question-card {

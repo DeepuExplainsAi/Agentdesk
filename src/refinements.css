@@ -1217,7 +1217,7 @@
 /* Batch 24h: the empty state sits in normal flow, in its own row, not over a grid. */
 .schedule-intro {
   position: static;
-  margin: var(--size-24px) auto;
+  margin: var(--schedule-intro-margin);
   width: var(--size-380px);
   text-align: center;
   padding: var(--size-24px);
@@ -1771,7 +1771,7 @@
   font-size: var(--size-13px);
   color: var(--text-muted);
   /* Batch 24f item 3: one step toward the primary text colour, so the reason line under a disabled control reads clearly. */
-  color: color-mix(in srgb, var(--text-muted), var(--text-primary) 50%);
+  color: var(--soon-reason-color);
   margin-top: var(--size-4px);
 }
 

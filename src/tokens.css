@@ -4226,3 +4226,12 @@ html {
   --surface-promo-padding: 4px 8px;
   --surface-finished-shadow: inset 0 0 0 2px var(--accent-primary);
 }
+
+/* Batch 24i: tokens for the rules added in batches 24f to 24h, so component CSS holds no literal
+   colour, colour function, or non-token value (see tests/theming.test.ts). */
+:root {
+  --soon-reason-color: color-mix(in srgb, var(--text-muted), var(--text-primary) 50%);
+  --vault-banner-tint: rgba(77, 95, 93, 0.06);
+  --schedule-intro-margin: var(--size-24px) auto;
+  --question-list-max: min(var(--question-1), 40vh);
+}
