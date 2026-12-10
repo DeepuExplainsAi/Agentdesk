@@ -105,6 +105,23 @@ const probes: Probe[] = [
         return buttons.length === 1 ? null : `${buttons.length} "New routine" buttons, expected 1`;
       }),
   },
+  {
+    id: 'permissions-not-members',
+    scope: SCOPE_LABELS[1],
+    section: 'Permissions',
+    scale: 1,
+    check: async (page) =>
+      page.evaluate(() => {
+        const own = document.querySelector('.settings-content .ownership');
+        if (!own) return 'ownership panel not found';
+        const heading = own.querySelector('h2')?.textContent?.trim() ?? '';
+        const forms = own.querySelectorAll('form').length;
+        const problems: string[] = [];
+        if (heading !== 'Permissions') problems.push(`heading "${heading}", expected "Permissions"`);
+        if (forms > 0) problems.push(`${forms} invite form(s) shown on Permissions`);
+        return problems.length ? problems.join('; ') : null;
+      }),
+  },
 ];
 
 const selected = probes.filter((p) => only.length === 0 || only.includes(p.id));
