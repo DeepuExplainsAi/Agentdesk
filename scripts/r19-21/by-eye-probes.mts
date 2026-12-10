@@ -101,6 +101,29 @@ const MEASURE = {
       refreshBottomToCardBottomPx: Math.round((cb.b - rb.b) * 10) / 10,
     };
   })()`,
+  bact: String.raw`(() => {
+    ${HELPERS}
+    const main = (e) => e.getBoundingClientRect().left >= 340;
+    const used = Array.from(document.querySelectorAll('button')).find((b) => main(b) && b.textContent.trim() === 'Used');
+    const added = Array.from(document.querySelectorAll('button')).find((b) => main(b) && b.textContent.trim() === 'Added');
+    const empty = Array.from(document.querySelectorAll('*')).find((e) => main(e) && e.children.length === 0 && e.textContent.trim() === 'Coming soon · No billing activity is available.');
+    if (!used || !added || !empty) return { ok: false, why: 'filter buttons or empty line absent' };
+    const filterRow = used.parentElement;
+    let scrollerEl = filterRow; while (scrollerEl && !/(auto|scroll)/.test(getComputedStyle(scrollerEl).overflowY)) scrollerEl = scrollerEl.parentElement;
+    if (scrollerEl) scrollerEl.scrollTop = scrollerEl.scrollHeight;
+    const fb = box(filterRow);
+    const reasons = Array.from(document.querySelectorAll('p, span, div')).filter((e) => main(e) && e.children.length === 0 && e.textContent.trim().startsWith('Coming with the credit and licence store') && box(e).t > fb.b - 1);
+    const reason = reasons[0];
+    if (!reason) return { ok: false, why: 'reason line absent' };
+    const card = empty.closest('div');
+    const visBottom = scrollerEl ? box(scrollerEl).b : window.innerHeight;
+    const cardb = box(card);
+    return {
+      ok: true,
+      filterRowToReasonPx: Math.round((box(reason).t - fb.b) * 10) / 10,
+      cardBottomToVisibleBottomPx: Math.round((visBottom - cardb.b) * 10) / 10,
+    };
+  })()`,
   prov: String.raw`(() => {
     ${HELPERS}
     const main = (e) => e.getBoundingClientRect().left >= 340;
@@ -188,6 +211,12 @@ try {
       const m = (await page.evaluate(MEASURE.mem)) as any;
       await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-mem-${tag}.png` });
       report('mem', m.ok && Math.abs(m.fieldsetLeftMinusHeadingLeftPx) <= 1 && m.refreshBottomToCardBottomPx >= 12, JSON.stringify(m) + ' (need fieldset left within 1px of the heading column, and Refresh bottom >= 12px above the card bottom)');
+    }
+    if (ids.includes('bact')) {
+      await go('Billing');
+      const m = (await page.evaluate(MEASURE.bact)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-bact-${tag}.png` });
+      report('bact', m.ok && m.filterRowToReasonPx >= 12 && m.cardBottomToVisibleBottomPx >= 0, JSON.stringify(m) + ' (need filter row to reason line >= 12px and card bottom inside the visible area)');
     }
     if (ids.includes('bill')) {
       await go('Billing');
