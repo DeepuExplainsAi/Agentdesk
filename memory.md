@@ -3,6 +3,28 @@
 Last updated: 2026-12-03 (UTC)
 Branch: arena/bd385eda-agentdesk, PR #4, pr_open. Do not merge.
 
+## Batch 24c status (in progress; the last pushed commit is the head of origin/arena/bd385eda-agentdesk, see git log)
+
+Done in 24c (red probe commit first, then the green fix; probes in scripts/r19-21/layout-probes.mts):
+- A5 coverage: contrast probe now visits all 31 Settings pages (14 Your settings + 17 Local). Red b53511d (FAIL on 10 pages, faintest 1.32:1 Computer Use). Green 83c8855: button:disabled opacity 0.4 to 0.6 (styles.css); disabled blue Grant takes the control fill and primary label; disabled update action label is the primary colour. PASS at 100% on all 31 pages and at 125% (settings-label-contrast-125).
+- A5 wording: the failure message no longer says "disabled" (in b53511d).
+- A1 and A2 at 125%: billing-activity-header-125 and vault-exposure-line-125 PASS. They were not red at 125% (the defects were already fixed when the 125% variants were added), so no red commit exists for those two scales.
+- A6 Storage headings: red in the heading-gap probe commit (FAIL: Storage x2, Routines x1), green in the Storage commit (settings-section-label space on both h3). PASS for both.
+- A6 Routines "Make a little routine" gap 0px: NOT fixed. The heading is the list-view empty state, which overlaps the grid. Belongs with F6. A CSS guess was tried and reverted (no effect).
+- F7 reason line: red (probe soon-reason-contrast at 4.5:1, FAIL Providers 2.76:1); green def1368 (disabled provider row keeps full opacity; the letter, name and arrow are dimmed instead). PASS on Billing, Voice, Providers, Routines.
+
+Still open from A6 (measured or seen in the by-eye notes):
+- Providers: the "Command providers & accounts" chip flush against the heading; "Save provider" at the card edge (seen in screenshot after def1368).
+- General: "Share anonymous numbers" label above its checkbox line.
+- Appearance: "High contrast" row sits on the "Palette files" heading.
+- Profile: labels flush under the email line; "Sign out" wraps to its own row.
+- Billing: "Server credits" caption flush under its card.
+- Personality, Agent defaults, Memory, Audit log, Remote desktop, Experimental: as listed in the 24b section above.
+- Routines: the "Make a little routine" gap (with F6).
+
+Part F (checked on the built app at this head): F1 to F6 NOT CHECKED in this batch. F7 done (def1368).
+Part G: the settings sweep and tsc run on this head. vitest, containment and init.sh are not yet run on the final head.
+
 ## Batch 24b status (in progress; head is the last pushed commit on origin/arena/bd385eda-agentdesk, see git log)
 
 Probes: scripts/r19-21/layout-probes.mts measures the built app (fresh owner, real layout) and prints PASS or FAIL with numbers. Usage: `npx tsx scripts/r19-21/layout-probes.mts <before|after> [probe-id ...]`. Screenshots: artifacts/r19-21/screens/layout-<probe>-<section>-<tag>.png (git-ignored). Red commit = probe committed before its fix.
