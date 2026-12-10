@@ -3136,7 +3136,8 @@ kbd {
   color: var(--color-b192c7);
 }
 .vault-banner {
-  background: var(--local-design-240);
+  /* Batch 24h: one flat tint instead of the gradient, which drew a visible band edge across the banner. */
+  background: rgba(77, 95, 93, 0.06);
   border-color: var(--color-89b4a21a);
 }
 .vault-banner > span:first-child {
