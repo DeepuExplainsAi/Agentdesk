@@ -1,11 +1,11 @@
 {
-  "revision": "3375c19",
+  "revision": "37a1cfb",
   "scales": [
     1,
     1.25
   ],
   "error": "",
-  "controls": 400,
+  "controls": 414,
   "failures": [],
   "coverage": [
     {
@@ -124,7 +124,7 @@
       "section": "Local server settings › Providers",
       "scale": 1,
       "opened": true,
-      "controls": 5,
+      "controls": 12,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-providers-100.png"
     },
     {
@@ -348,7 +348,7 @@
       "section": "Local server settings › Providers",
       "scale": 1.25,
       "opened": true,
-      "controls": 5,
+      "controls": 12,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-providers-125.png"
     },
     {
