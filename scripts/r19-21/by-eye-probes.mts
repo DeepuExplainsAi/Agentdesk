@@ -180,6 +180,36 @@ const MEASURE = {
       emptyLineUnderRecent: emptyLine,
     };
   })()`,
+  rdp: String.raw`(() => {
+    ${HELPERS}
+    const sec = document.querySelector('.local-settings-preview');
+    if (!sec) return { ok: false, why: 'remote desktop section absent' };
+    const label = sec.querySelector('label');
+    const input = sec.querySelector('input');
+    const buttons = Array.from(sec.querySelectorAll('button'));
+    if (!label || !input || buttons.length < 1) return { ok: false, why: 'label, input or buttons absent' };
+    const rowTop = Math.min(...buttons.map((b) => box(b).t));
+    const tn = Array.from(label.childNodes).find((n) => n.nodeType === 3 && n.textContent.trim());
+    const r = document.createRange(); r.selectNodeContents(tn);
+    return {
+      ok: true,
+      labelToFieldPx: Math.round((box(input).t - r.getBoundingClientRect().bottom) * 10) / 10,
+      fieldToButtonRowPx: Math.round((rowTop - box(input).b) * 10) / 10,
+    };
+  })()`,
+  exp: String.raw`(() => {
+    ${HELPERS}
+    const cbs = Array.from(document.querySelectorAll('input[type=checkbox]')).filter((c) => c.getBoundingClientRect().left >= 340);
+    if (cbs.length < 2) return { ok: false, why: 'checkboxes absent' };
+    const offsets = cbs.map((cb) => {
+      const label = cb.closest('label');
+      const tn = Array.from(label.childNodes).find((n) => n.nodeType === 3 && n.textContent.trim());
+      const r = document.createRange(); r.selectNodeContents(tn);
+      const rb = r.getBoundingClientRect(), cbb = box(cb);
+      return Math.round(Math.abs(cbb.cy - (rb.top + rb.bottom) / 2) * 10) / 10;
+    });
+    return { ok: true, checkboxTextOffsetsPx: offsets };
+  })()`,
   prov: String.raw`(() => {
     ${HELPERS}
     const main = (e) => e.getBoundingClientRect().left >= 340;
@@ -303,6 +333,27 @@ try {
       const m = (await page.evaluate(MEASURE.audit)) as any;
       await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-audit-${tag}.png` });
       report('audit', m.ok && m.headingToRefreshPx >= 12 && !!m.emptyLineUnderRecent, JSON.stringify(m) + ' (need Refresh 12px below the Audit log heading, and an empty-state line under Recent audit records)');
+    }
+    const goOpt = async (name: string) => {
+      const present = await page.evaluate((label) => Array.from(document.querySelectorAll('button')).some((b) => {
+        const r = b.getBoundingClientRect();
+        return b.textContent.trim() === label && r.left >= 60 && r.right <= 340 && r.width > 0;
+      }), name);
+      if (present) await go(name);
+    };
+    if (ids.includes('rdp')) {
+      await goOpt('Local server settings');
+      await go('Remote desktop');
+      const m = (await page.evaluate(MEASURE.rdp)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-rdp-${tag}.png` });
+      report('rdp', m.ok && m.labelToFieldPx >= 12 && m.fieldToButtonRowPx >= 12, JSON.stringify(m) + ' (need label to field >= 12px and field to the button row >= 12px)');
+    }
+    if (ids.includes('exp')) {
+      await goOpt('Local server settings');
+      await go('Experimental');
+      const m = (await page.evaluate(MEASURE.exp)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-exp-${tag}.png` });
+      report('exp', m.ok && m.checkboxTextOffsetsPx.every((o: number) => o <= 2), JSON.stringify(m) + ' (need each checkbox centre within 2px of its text centre)');
     }
     if (ids.includes('bill')) {
       await go('Billing');
