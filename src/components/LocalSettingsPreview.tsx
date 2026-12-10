@@ -24,7 +24,7 @@ export default function LocalSettingsPreview(props: { name: string }) {
   };
   return props.name === 'Experimental' ? (
     <section>
-      <label>
+      <label class="check-row">
         <input
           type="checkbox"
           disabled={busy()}
@@ -36,7 +36,7 @@ export default function LocalSettingsPreview(props: { name: string }) {
           ? tr('m130011756125')
           : tr('mca7981b46ecf')}
       </label>
-      <label>
+      <label class="check-row">
         <input
           type="checkbox"
           disabled={busy()}
