@@ -29,3 +29,9 @@ export const SCOPE_LABELS = ['Your settings', 'Local server settings'];
 export function scopeSwitchOpened(section, scopeButtonText) {
   return SCOPE_LABELS.includes(section) && !scopeButtonText.includes(section);
 }
+
+// A section counts as opened only when its settings-nav button is the active one. The app rail
+// has a button with the same name, and a heading behind the settings overlay can match too.
+export function openedFromNav(section, activeNavText) {
+  return activeNavText.trim() === section;
+}

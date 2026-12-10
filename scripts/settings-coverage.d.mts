@@ -4,3 +4,4 @@ export function missingCoverage(coverage: Coverage[], sections: string[], scales
 export function sectionName(scope: string, section: string): string;
 export function scopeSwitchOpened(section: string, scopeButtonText: string): boolean;
 export const SCOPE_LABELS: string[];
+export function openedFromNav(section: string, activeNavText: string): boolean;

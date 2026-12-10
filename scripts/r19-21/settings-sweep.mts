@@ -11,6 +11,7 @@ import {
   coverageFailures,
   missingCoverage,
   sectionName,
+  openedFromNav,
   scopeSwitchOpened,
   SCOPE_LABELS,
 } from '../settings-coverage.mjs';
@@ -156,7 +157,9 @@ try {
             .click({ timeout: 15000 });
           await page.waitForTimeout(300);
         }
-        const clicked = await page
+        // Section buttons live in the settings nav only; the app rail has same-named buttons.
+        const settingsNav = page.locator('nav[aria-label="Settings sections"]');
+        const clicked = await settingsNav
           .getByRole('button', { name: section, exact: true })
           .first()
           .click({ timeout: 15000 })
@@ -165,17 +168,17 @@ try {
             () => false,
           );
         await page.waitForTimeout(400);
-        // Opened means the heading shows the section, or a scope button flipped the scope.
-        const headings = clicked ? await page.locator('h1, h2').allInnerTexts() : [];
+        // Opened means the settings nav marks this section active, or a scope button flipped the scope.
+        const activeNav = clicked
+          ? await settingsNav.locator('button.active').first().innerText().catch(() => '')
+          : '';
         const scopeText = await page
           .locator('.settings-scope')
           .first()
           .innerText()
           .catch(() => '');
         const opened =
-          clicked &&
-          (headings.some((h) => h.trim().toLowerCase() === section.toLowerCase()) ||
-            scopeSwitchOpened(section, scopeText));
+          clicked && (openedFromNav(section, activeNav) || scopeSwitchOpened(section, scopeText));
         const measured = opened ? await measureMain(page, name, scale) : [];
         rows.push(...measured);
         const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
