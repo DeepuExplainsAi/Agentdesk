@@ -3,6 +3,17 @@
 Last updated: 2026-12-03 (UTC)
 Branch: the session branch, PR #4, pr_open. Do not merge.
 
+## Batch 24d status (checkpoint; the last pushed commit is the head of the session branch, see git log)
+
+Part C (sweep count change 412 to 408), DONE:
+- Measured by comparing the per-section `coverage` counts of 3766b12 (412, revision 7ee5b2b) and bace2a9 (408, revision 2e296b5). The only changes: "Local server settings > Storage" 7 to 5 at 100% and 125% (four controls in total), all other sections unchanged.
+- The four controls are the Storage buttons "Inspect storage" and "Review cleanup" (both at 100% and 125%). Nothing was removed from the page. The Storage heading spacing (24b A6, `settings-section-label space`) pushed them to y=894, below the 900px viewport. The sweep only measured controls it could hit inside the viewport, so they dropped out. That side effect was NOT intended.
+- Red c4f354f: tests/settings-sweep-scroll-measure.test.ts (FAIL: no scrollIntoView in measureMain). Green 28ea653: the sweep scrolls each control inside .settings-content into view before measuring it.
+- Sweep on 28ea653: 538 controls, 0 failures, 0 coverage problems, 0 missing. Storage is back to 7 per scale. The total is now 538, not 412, because below-fold controls are measured on every page now (a wider count, not a restored one).
+
+Part A (A1 to A7 from the 24d list): NOT DONE. A1 to A7 were not fixed. Screenshots of the first screen were taken (artifacts/r19-21/screens/b24d-desk-before.png; b24d-phone-before.png) but a fresh owner lands on the Providers page, so no thread, question card, composer or context line is on screen. Checking A1, A3 and A4 needs an agent with a thread (the fake provider and the question-draft-check flow can reach one).
+Part B (remaining by-eye lines): NOT DONE. The list is in the 24c section below.
+
 ## Batch 24c status (in progress; the last pushed commit is the head of the session branch on origin, see git log)
 
 Done in 24c (red probe commit first, then the green fix; probes in scripts/r19-21/layout-probes.mts):
