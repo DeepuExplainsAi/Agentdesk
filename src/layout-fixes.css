@@ -1677,3 +1677,12 @@ body .workflow-stage .node-result summary {
 .billing-preview .preview-heading .soon-reason {
   flex-basis: var(--size-100pct);
 }
+
+/* Batch 24b A2: the vault exposure line takes the full banner width on its own row, so the whole
+   sentence shows on one line instead of being cut mid-word beside the badge. */
+.vault-banner {
+  flex-wrap: var(--audit-5);
+}
+.vault-banner > .vault-exposure {
+  flex-basis: var(--size-100pct);
+}
