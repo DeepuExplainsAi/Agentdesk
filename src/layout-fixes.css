@@ -1710,3 +1710,14 @@ body .workflow-stage .node-result summary {
 .update-action:disabled {
   color: var(--text-primary);
 }
+
+/* Batch 24c F7: a disabled provider row keeps full opacity so its reason line is not dimmed with
+   the row. The disabled look is carried by the letter, name and arrow only. */
+.provider-list-row:disabled {
+  opacity: 1;
+}
+.provider-list-row:disabled > .provider-letter,
+.provider-list-row:disabled > span > strong,
+.provider-list-row:disabled > svg {
+  opacity: 0.6;
+}
