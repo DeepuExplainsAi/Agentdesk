@@ -203,7 +203,7 @@ Part D
 2. A3: a clean browser context for teach replay (server/browser.ts), with its own tests; then the replay run.
 3. B4: rerun scripts/r19-21/question-draft-check.mts on the final head.
 
-## Batch 24j (branch arena/bd385eda-agentdesk)
+## Batch 24j
 
 Part A (red with no fix before this batch, one commit each):
 - A1 Providers Save: red `ff81a1e` (Save bottom 18px below select bottom); fix `22ec9e2` (`.provider-default-form > .field { margin-bottom: 0 }`); green Save bottom 0px. Screens: `artifacts/r19-21/screens/by-eye-prov-red3.png`, `by-eye-prov-green-prov.png`.
