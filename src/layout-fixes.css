@@ -1668,3 +1668,12 @@ body .workflow-stage .node-result summary {
   overflow: auto;
   margin-top: var(--size-6px);
 }
+
+/* Batch 24b A1: the Billing activity header wraps at every width. The reason line takes its own
+   full row under the filter buttons instead of sitting beside them and running off the edge. */
+.billing-preview .preview-heading {
+  flex-wrap: var(--audit-5);
+}
+.billing-preview .preview-heading .soon-reason {
+  flex-basis: var(--size-100pct);
+}

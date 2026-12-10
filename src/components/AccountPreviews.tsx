@@ -72,8 +72,8 @@ export function BillingPreview(props: { onCredits: () => void }) {
           <For each={['All', 'Used', 'Added']}>
             {(label) => <button disabled>{displayLabel(label)}</button>}
           </For>
-          <span class="soon-reason">{tr('soonPurchase')}</span>
         </div>
+        <span class="soon-reason">{tr('soonPurchase')}</span>
       </header>
       <section class="preview-group preview-empty">{tr('md40bce8e2246')}</section>
     </div>
