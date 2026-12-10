@@ -15,6 +15,30 @@ const HELPERS = String.raw`
   const deepest = (text, minLeft) => Array.from(document.querySelectorAll('*')).filter((e) => e.getBoundingClientRect().left >= minLeft && e.textContent.trim() === text && !Array.from(e.children).some((c) => c.textContent.trim() === text)).pop();
 `;
 
+// Contrast of a button's text against the colour it actually sits on (opacity and translucent backgrounds composited).
+const ctrScript = (text: string) => String.raw`(() => {
+  const parse = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(/[ ,\/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  const over = (f, b) => ({ r: f.r * f.a + b.r * (1 - f.a), g: f.g * f.a + b.g * (1 - f.a), b: f.b * f.a + b.b * (1 - f.a), a: 1 });
+  const lum = (c) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+  const btn = Array.from(document.querySelectorAll('button')).find((b) => b.getBoundingClientRect().left >= 340 && b.textContent.trim() === ${JSON.stringify(text)});
+  if (!btn) return { ok: false, why: 'button absent: ' + ${JSON.stringify(text)} };
+  const measure = () => {
+    let opacity = 1; const layers = []; let e = btn;
+    while (e) { const cs = getComputedStyle(e); opacity *= parseFloat(cs.opacity); const c = parse(cs.backgroundColor); if (c && c.a > 0) layers.push(c); if (c && c.a >= 1) break; e = e.parentElement; }
+    let bg = { r: 255, g: 255, b: 255, a: 1 };
+    for (let i = layers.length - 1; i >= 0; i--) bg = over(layers[i], bg);
+    const fg0 = parse(getComputedStyle(btn).color);
+    const fg = over({ r: fg0.r, g: fg0.g, b: fg0.b, a: fg0.a * opacity }, bg);
+    const l1 = lum(fg), l2 = lum(bg);
+    return { ratio: Math.round(((Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)) * 100) / 100, fg: [Math.round(fg.r), Math.round(fg.g), Math.round(fg.b)], bg: [Math.round(bg.r), Math.round(bg.g), Math.round(bg.b)], opacity: Math.round(opacity * 100) / 100 };
+  };
+  const actualDisabled = btn.disabled;
+  const actual = measure();
+  btn.disabled = true;
+  const forced = measure();
+  btn.disabled = actualDisabled;
+  return { ok: true, actualDisabled, actualRatio: actual.ratio, disabledRatio: forced.ratio, fg: forced.fg, bg: forced.bg, opacity: forced.opacity };
+})()`;
 const MEASURE = {
   gen: String.raw`(() => {
     ${HELPERS}
@@ -218,6 +242,16 @@ try {
       await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-bact-${tag}.png` });
       report('bact', m.ok && m.filterRowToReasonPx >= 12 && m.cardBottomToVisibleBottomPx >= 0, JSON.stringify(m) + ' (need filter row to reason line >= 12px and card bottom inside the visible area)');
     }
+    const ctrMode = async (id: string, nav: string[], text: string) => {
+      if (!ids.includes(id)) return;
+      for (const n of nav) await go(n);
+      const m = (await page.evaluate(ctrScript(text))) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-${id}-${tag}.png` });
+      report(id, m.ok && m.disabledRatio >= 4.5 && (m.actualDisabled || m.actualRatio >= 4.5), JSON.stringify(m) + ' (need disabled-state text contrast >= 4.5:1; the enabled state too when enabled)');
+    };
+    await ctrMode('sp', ['Local server settings', 'Personality'], 'Save Personality');
+    await ctrMode('sad', ['Agent defaults'], 'Save Agent defaults');
+    await ctrMode('am', ['Memory'], 'Add memory');
     if (ids.includes('bill')) {
       await go('Billing');
       const m = (await page.evaluate(MEASURE.bill)) as any;
