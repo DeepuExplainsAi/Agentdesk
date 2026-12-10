@@ -23,7 +23,9 @@ Still open from A6 (measured or seen in the by-eye notes):
 - Routines: the "Make a little routine" gap (with F6).
 
 Part F (checked on the built app at this head): F1 to F6 NOT CHECKED in this batch. F7 done (def1368).
-Part G: the settings sweep and tsc run on this head. vitest, containment and init.sh are not yet run on the final head.
+Part G (head bace2a9): tsc exit 0; containment 11 passed, 0 failed, 2 skipped; init.sh exit 0; vitest 144 files passed, 527 tests passed, 2 skipped; settings sweep on 2e296b5: 408 controls, 0 failures. Counts are also in implementation-plan.md and feature-tracker.md (a450c73).
+- The name-hygiene gate failed on memory.md (the branch word was in five lines). Fixed in 57f86b2; the test passes.
+- The sweep control count moved from 412 (7ee5b2b) to 408 (2e296b5). Cause not investigated; 0 failures and 0 coverage problems.
 
 ## Batch 24b status (in progress; head is the last pushed commit on the session branch on origin, see git log)
 
