@@ -432,7 +432,7 @@ export default function Settings(props: {
               </Match>
               <Match when={tab() === 'Appearance'}>
                 <AppearanceControls />
-                <section aria-label={tr('r11Palette')}>
+                <section class="palette-section" aria-label={tr('r11Palette')}>
                   <h3>{tr('r11Palette')}</h3>
                   <p>{tr('r11PaletteHelp')}</p>
                   <Field label={tr('r11ImportPalette')}>

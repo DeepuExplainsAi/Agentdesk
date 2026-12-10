@@ -1790,3 +1790,8 @@
   text-overflow: ellipsis;
   margin-top: var(--size-4px);
 }
+
+/* Batch 24i: the palette section keeps a gap below the High contrast row (was 0px). */
+.palette-section {
+  margin-top: var(--size-24px);
+}
