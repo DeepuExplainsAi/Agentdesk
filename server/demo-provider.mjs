@@ -29,9 +29,28 @@ lines.once('line', async (line) => {
     }
     if (input.model === 'demo-concise')
       response = 'Offline demo · Concise mode\n' + response.slice(0, 900);
+    // Test hooks: honoured only when the server passes AGENTDESK_TEST_HOOKS=1. Off in user builds.
+    const hooksOn = process.env.AGENTDESK_TEST_HOOKS === '1';
+    if (hooksOn && /\[\[demo-fail\]\]/.test(prompt)) {
+      await out({ type: 'error', message: 'Demo turn failed on request' });
+      lines.close();
+      process.exitCode = 1;
+      return;
+    }
+    const stopAfter = hooksOn ? Number((prompt.match(/\[\[demo-stop-after:(\d+)\]\]/) || [])[1]) : NaN;
     const chunks = response.match(/.{1,22}(?:\s|$)|.{1,22}/gs) || [];
+    let sent = 0;
     for (const chunk of chunks) {
+      if (Number.isFinite(stopAfter) && sent + chunk.length >= stopAfter) {
+        const cut = chunk.slice(0, stopAfter - sent);
+        if (cut) await out({ type: 'delta', text: cut });
+        // A stream break: the process ends before the provider reports completion.
+        lines.close();
+        process.exitCode = 1;
+        return;
+      }
       await out({ type: 'delta', text: chunk });
+      sent += chunk.length;
       await new Promise((r) => setTimeout(r, delay));
     }
     await out({ type: 'complete' });
