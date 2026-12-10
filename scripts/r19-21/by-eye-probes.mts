@@ -314,6 +314,7 @@ try {
     await ctrMode('sp', ['Local server settings', 'Personality'], 'Save Personality');
     await ctrMode('sad', ['Agent defaults'], 'Save Agent defaults');
     await ctrMode('am', ['Memory'], 'Add memory');
+    await ctrMode('cr', ['Local server settings', 'Routines'], 'Create Routine');
     if (ids.includes('agb')) {
       await go('Local server settings');
       await go('Agent defaults');
