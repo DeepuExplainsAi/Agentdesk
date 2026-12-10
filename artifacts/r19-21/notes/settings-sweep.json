@@ -1,11 +1,11 @@
 {
-  "revision": "7ee5b2b",
+  "revision": "2e296b5",
   "scales": [
     1,
     1.25
   ],
   "error": "",
-  "controls": 412,
+  "controls": 408,
   "failures": [],
   "coverage": [
     {
@@ -201,7 +201,7 @@
       "section": "Local server settings › Storage",
       "scale": 1,
       "opened": true,
-      "controls": 7,
+      "controls": 5,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-storage-100.png"
     },
     {
@@ -425,7 +425,7 @@
       "section": "Local server settings › Storage",
       "scale": 1.25,
       "opened": true,
-      "controls": 7,
+      "controls": 5,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-storage-125.png"
     },
     {
