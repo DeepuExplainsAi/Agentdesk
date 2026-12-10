@@ -28,3 +28,7 @@ Done needs a passing test and a commit. UI items also need a screenshot seen by 
 | R21-11 | One permission gate: allow, ask, deny | 3 | done | be101ba | tests/r21-11-permission.test.ts 4/4; scripts/r19-21/permission-check.mts PASS | r21-11-prompt.png and r21-11-after-deny.png seen by eye | — |
 | R21-12 | Diagnostics export with redaction and one-turn view | 3 | done | cb68182 | tests/r21-12-zip-roundtrip.test.ts 1/1; tests/r21-12-diagnostics.test.ts 2/2; tests/r21-12-command.test.ts 1/1 | artifacts/r19-21/screens/r21-12-one-turn-real.png seen by eye | — |
 | R21-13 | Secrets in the OS store; one vault line | 3 | done | b5cb4be | tests/r21-13-secure-store.test.ts 2/2; tests/r21-13-no-secret-in-errors.test.ts 3/3; scripts/r19-21/vault-line-check.mts PASS | r21-13-vault-screen.png seen by eye | — |
+
+| B24L-C | Retry and edit of the last turn, across restart, at 1440 and 390 | 2 | open | — | — | — | Retry exists for failed assistant messages; editing a sent message is missing; no on-screen proof yet |
+| B24L-D | Provider stream break keeps the partial answer; resume does not repeat it | 2 | open | — | — | — | No break path in the demo provider; no resume command |
+| B24L-E | Kill during a turn, reopen, interrupted marker and one Continue action | 1 | open | — | — | — | Startup recovery marks running deliveries as errors; no interrupted label, Continue action or kill-and-reopen check |

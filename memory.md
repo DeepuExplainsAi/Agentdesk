@@ -245,3 +245,25 @@ Other
 - `994b74a`: memory header no longer names the branch (name-hygiene test flagged the word).
 
 Gates on `994b74a` (code head for batch 24k): vitest 145 files passed, 528 tests passed, 2 skipped (530), exit 0; `npx tsc --noEmit -p .` exit 0; `npm run verify-runner-containment` 11 passed, 0 failed, 2 skipped (5 files), exit 0; `bash scripts/r19-21/init.sh` exit 0 (PASS basic-check); settings sweep 546 controls, 0 failures, exit 0 (`settings-sweep.json` regenerated).
+
+## Batch 24l
+
+Part A (closed as passing, 4.5:1 standard kept; no code change)
+- Save Personality: disabled 5.43:1, enabled 12.56:1. Probe `sp`, PASS line in the run that wrote `by-eye-sp-red-ctr.png`. Closed.
+- Save Agent defaults: disabled 5.43:1, enabled 12.56:1. Probe `sad`, PASS line in the same run; screen `by-eye-sad-red-ctr.png`. Closed.
+- Add memory: disabled 5.43:1, enabled 12.56:1. Probe `am`, PASS line in the same run; screen `by-eye-am-red-ctr.png`. Closed.
+
+Part B (Routines "Create Routine")
+- Measured in `ded080a` (probe `cr`, PASS): enabled 12.56:1, disabled with the style forced 5.43:1. Both are above 4.5:1, so no raise was made. Before and after are the same number. Screen `by-eye-cr-red-cr.png`.
+
+Parts C, D, E: OPEN (not started in code this batch).
+- C (retry and edit on a turn, 1440 and 390, across restart): a Retry button exists for failed assistant messages (`delivery.retry` in server/core.ts; web in src/components/Conversation.tsx). Edit of a sent message does not exist (queue edit applies only to queued deliveries). No failing fixture exists in server/demo-provider.mjs, so no on-screen proof yet.
+- D (provider stream break keeps the partial answer and resumes without repeating text): not built. The demo provider has no break path; no resume command exists.
+- E (kill during a turn, reopen, interrupted marker, one Continue): startup recovery exists (server/runtime.ts: running deliveries become `error` with "Interrupted by server restart"; streaming messages become `stopped`). Missing: an interrupted label, a Continue action, and a kill-and-reopen check.
+
+Gates on code head `ded080a` (the last code change in this batch, a probe file; later commits are docs and the sweep file):
+- vitest: 145 files passed; 528 tests passed, 2 skipped (530); exit 0.
+- `npx tsc --noEmit -p .`: exit 0.
+- `npm run verify-runner-containment`: 11 passed, 0 failed, 2 skipped (5 files); exit 0.
+- `bash scripts/r19-21/init.sh`: exit 0; PASS basic-check.
+- Settings sweep: 546 controls, 0 failures; exit 0; `settings-sweep.json` regenerated.

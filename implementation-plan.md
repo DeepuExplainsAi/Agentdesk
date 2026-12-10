@@ -127,3 +127,13 @@ Earlier batch 24c counts (bace2a9):
 - Device-code sign-in to a real provider account: needs a person and a real account.
 - External password-manager connectors.
 - Hosted team servers and paid credits.
+
+## Batch 24l open work (chat turns)
+
+Status at the batch 24l head. Parts A and B closed as passing (contrast at 4.5:1). Parts C to E are open:
+
+- Retry and edit on a turn (1440 and 390, across restart). Open. Retry exists for failed assistant messages. Edit of a sent message is missing. A failing demo fixture and an on-screen proof are needed.
+- Provider stream break keeps the partial answer and resumes without repeating text. Open. No break path in the demo provider and no resume command.
+- Crash-safe interrupted turn with one Continue action. Open. Startup recovery already marks running deliveries as errors ("Interrupted by server restart"). Missing: an interrupted label, a Continue action, and a kill-and-reopen check.
+
+Gate for this work: vitest, tsc, containment, init, settings sweep, plus the on-screen checks above.
