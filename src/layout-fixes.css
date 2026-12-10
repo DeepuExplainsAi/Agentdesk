@@ -1725,3 +1725,11 @@ body .workflow-stage .node-result summary {
 .provider-list-row:disabled > svg {
   opacity: 0.6;
 }
+
+/* General: a checkbox row centres its box on the label text (the box was 2px low and the text sat 4px above it). */
+.general-settings label:has(input[type='checkbox']) {
+  align-items: center;
+}
+.general-settings label input[type='checkbox'] {
+  margin: 0;
+}
