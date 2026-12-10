@@ -204,7 +204,7 @@ export default function Settings(props: {
                 <Ownership auditOnly />
               </Match>
               <Match when={tab() === 'Permissions'}>
-                <Ownership />
+                <Ownership view="permissions" />
               </Match>
               <Match when={tab() === 'Members'}>
                 <Ownership />

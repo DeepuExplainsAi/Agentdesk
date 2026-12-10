@@ -1,6 +1,6 @@
 import { endSessionAfter } from '../browserFailedMessages';
 import { clearQuestionDraftsInTab } from '../question-drafts';
-import { t as tr } from '../i18n';
+import { t as tr, label as displayLabel } from '../i18n';
 import { createSignal, Show, For, type JSX } from 'solid-js';
 import { identity, authState, authRequest, connect, notify, snapshot, setSnapshot } from '../api';
 import Logo from '../assets/Logo';
@@ -154,7 +154,7 @@ export function AccountSettings() {
     </section>
   );
 }
-export function Ownership(props: { auditOnly?: boolean }) {
+export function Ownership(props: { auditOnly?: boolean; view?: 'members' | 'permissions' }) {
   const [data, setData] = createSignal<any>();
   const [email, setEmail] = createSignal('');
   const [role, setRole] = createSignal('member');
@@ -180,7 +180,13 @@ export function Ownership(props: { auditOnly?: boolean }) {
   };
   return (
     <section class="ownership">
-      <h2>{props.auditOnly ? tr('me4d36f9a4e22') : tr('m5982e4a152c9')}</h2>
+      <h2>
+        {props.auditOnly
+          ? tr('me4d36f9a4e22')
+          : props.view === 'permissions'
+            ? displayLabel('Permissions')
+            : tr('m5982e4a152c9')}
+      </h2>
       <Show
         when={admin()}
         fallback={
@@ -196,84 +202,86 @@ export function Ownership(props: { auditOnly?: boolean }) {
           {props.auditOnly ? tr('m83825da33d61') : tr('m17373ca1c763')}
         </button>
         <Show when={!props.auditOnly}>
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              try {
-                const result = await team('invite', {
-                  email: email(),
-                  role: role(),
-                  agentIds: grants(),
-                });
-                setLink(location.origin + '/?invite=' + result.token);
-                await load();
-              } catch (e: any) {
-                notify(e.message);
-              }
-            }}
-          >
-            <h3>{tr('mfd0c1f55fb90')}</h3>
-            <p>{tr('mbe2d1f3d0425')}</p>
-            <label>
-              {tr('m6dd1f32b413f')}
-              <input
-                type="email"
-                required
-                value={email()}
-                onInput={(e) => setEmail(e.currentTarget.value)}
-              />
-            </label>
-            <label>
-              {tr('m6e2f67157a27')}
-              <select value={role()} onChange={(e) => setRole(e.currentTarget.value)}>
-                <Show when={identity()?.role === 'owner'}>
-                  <option value="admin">{tr('m8c6976e5b541')}</option>
-                </Show>
-                <option value={'member'}>{tr('me31ab643c44f')}</option>
-                <option value={'read-only'}>{tr('m4fed3970dcc0')}</option>
-              </select>
-            </label>
-            <fieldset>
-              <legend>{tr('mab33e0e83e79')}</legend>
-              <For each={snapshot()?.agents}>
-                {(a) => (
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={grants().includes(a.id)}
-                      onChange={(e) =>
-                        setGrants(
-                          e.currentTarget.checked
-                            ? [...grants(), a.id]
-                            : grants().filter((id) => id !== a.id),
-                        )
-                      }
-                    />
-                    {a.name}
-                  </label>
-                )}
-              </For>
-            </fieldset>
-            <button class="primary">{tr('m7ca8e79a8334')}</button>
-          </form>
-          <Show when={link()}>
-            <label>
-              {tr('m589119aeae8a')}
-              <input readonly value={link()} />
-            </label>
-            <button
-              class="subtle"
-              onClick={async () => {
+          <Show when={props.view !== 'permissions'}>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
                 try {
-                  await navigator.clipboard.writeText(link());
-                  notify(tr('ma4c64c220f74'));
-                } catch {
-                  notify(tr('m6e64a0541b31'));
+                  const result = await team('invite', {
+                    email: email(),
+                    role: role(),
+                    agentIds: grants(),
+                  });
+                  setLink(location.origin + '/?invite=' + result.token);
+                  await load();
+                } catch (e: any) {
+                  notify(e.message);
                 }
               }}
             >
-              {tr('m74554e40cdde')}
-            </button>
+              <h3>{tr('mfd0c1f55fb90')}</h3>
+              <p>{tr('mbe2d1f3d0425')}</p>
+              <label>
+                {tr('m6dd1f32b413f')}
+                <input
+                  type="email"
+                  required
+                  value={email()}
+                  onInput={(e) => setEmail(e.currentTarget.value)}
+                />
+              </label>
+              <label>
+                {tr('m6e2f67157a27')}
+                <select value={role()} onChange={(e) => setRole(e.currentTarget.value)}>
+                  <Show when={identity()?.role === 'owner'}>
+                    <option value="admin">{tr('m8c6976e5b541')}</option>
+                  </Show>
+                  <option value={'member'}>{tr('me31ab643c44f')}</option>
+                  <option value={'read-only'}>{tr('m4fed3970dcc0')}</option>
+                </select>
+              </label>
+              <fieldset>
+                <legend>{tr('mab33e0e83e79')}</legend>
+                <For each={snapshot()?.agents}>
+                  {(a) => (
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={grants().includes(a.id)}
+                        onChange={(e) =>
+                          setGrants(
+                            e.currentTarget.checked
+                              ? [...grants(), a.id]
+                              : grants().filter((id) => id !== a.id),
+                          )
+                        }
+                      />
+                      {a.name}
+                    </label>
+                  )}
+                </For>
+              </fieldset>
+              <button class="primary">{tr('m7ca8e79a8334')}</button>
+            </form>
+            <Show when={link()}>
+              <label>
+                {tr('m589119aeae8a')}
+                <input readonly value={link()} />
+              </label>
+              <button
+                class="subtle"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(link());
+                    notify(tr('ma4c64c220f74'));
+                  } catch {
+                    notify(tr('m6e64a0541b31'));
+                  }
+                }}
+              >
+                {tr('m74554e40cdde')}
+              </button>
+            </Show>
           </Show>
           <For each={data()?.users}>
             {(u: any) => (
@@ -422,17 +430,19 @@ export function Ownership(props: { auditOnly?: boolean }) {
             )}
           </For>
         </Show>
-        <h3>{tr('m694d0d902369')}</h3>
-        <For each={data()?.audit}>
-          {(r: any) => (
-            <div class="settings-group">
-              <strong>{r.action}</strong>
-              <p>
-                {new Date(r.created_at).toLocaleString()} · {r.actor} · {r.target} · {r.outcome}
-              </p>
-            </div>
-          )}
-        </For>
+        <Show when={props.view !== 'permissions'}>
+          <h3>{tr('m694d0d902369')}</h3>
+          <For each={data()?.audit}>
+            {(r: any) => (
+              <div class="settings-group">
+                <strong>{r.action}</strong>
+                <p>
+                  {new Date(r.created_at).toLocaleString()} · {r.actor} · {r.target} · {r.outcome}
+                </p>
+              </div>
+            )}
+          </For>
+        </Show>
       </Show>
     </section>
   );
