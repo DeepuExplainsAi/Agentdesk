@@ -224,3 +224,24 @@ Sub-defects on the Part B lines NOT fixed in this batch (still open on the by-ey
 - Profile: "Your devices and sessions" heading tight under the card (not in A3 scope).
 
 Gates on code head `80a1814`: vitest 145 files passed, 528 tests passed, 2 skipped (530), exit 0; `npx tsc --noEmit -p .` exit 0; `npm run verify-runner-containment` 11 passed, 0 failed, 2 skipped (5 files), exit 0; `bash scripts/r19-21/init.sh` exit 0 (PASS basic-check); settings sweep 546 controls, 0 failures, exit 0 (`settings-sweep.json` regenerated).
+
+## Batch 24k
+
+Part A
+- A1 Billing Activity: red `6125f3e` (filter row to reason line 4px vs 12px; clearance to scroll edge 39.6px after scrolling). Fix `7c74938` (`.billing-preview .preview-heading .soon-reason` margin-top 12px). Green 12px. Screens: `by-eye-bact-red-bact.png`, `by-eye-bact-green-bact.png`.
+- A2 Personality disabled Save: measured (`bdf4c48`, `sp` probe). Disabled 5.43:1, enabled 12.56:1, against the 4.5:1 standard. No red, so no fix. OPEN: the threshold is a decision (7:1 would fail).
+- A3 Agent defaults card bottom: red `b63b188` (last note to card border 1px vs 12px). Fix `8ad2c98` (`.agent-defaults-note` margin-bottom 12px). Green 13px. Screens: `by-eye-agb-red-agb.png`, `by-eye-agb-green-agb.png`.
+- A3 Agent defaults disabled Save contrast: measured in `bdf4c48` (`sad`), 5.43:1 disabled. Same status as A2: OPEN, threshold decision.
+- A4 Memory disabled Add memory contrast: measured in `bdf4c48` (`am`), 5.43:1 disabled. Same status as A2: OPEN, threshold decision.
+- A5 Profile devices heading: red `99da4c5` (Account card bottom to heading 9px vs 16px). Fix `7f9be94` (`.account-group + section` margin-top 16px). Green 16px. Screens: `by-eye-pdev-red-pdev.png`, `by-eye-pdev-green-pdev.png`.
+
+Part B
+- Audit log: red `8b0d24e` (Refresh 0px below heading; no empty-state line). Spacing `323ad10` (`.ownership.audit-only > h2` margin-bottom 12px; Refresh 12px). Empty state `e001198` (`r24kAuditEmpty`, "No audit records yet.", added to all 12 locales; line present). Screens: `by-eye-audit-red-audit.png`, `by-eye-audit-green-audit.png`.
+- Remote desktop: red `6ab477c` (label to field 0px; field to button row 0px vs 12px). Fix `f959481` (label flex column gap 12px; button row margin-top 12px). Green 12px / 12px. Screens: `by-eye-rdp-red-rdp.png`, `by-eye-rdp-green-rdp.png`.
+- Experimental: red `6ab477c` (checkbox offsets 25px each vs 2px). Fix `013f35d` (`check-row` on both labels). Green 0px each. Screens: `by-eye-exp-red-rdp.png`, `by-eye-exp-green-exp.png`. Copy note "All categories is already showing." (reason line in Connections) is not changed; not a defect in the note.
+- Routines: NOT DONE. The note's Routines line has no heading-gap defect. It lists a duplicate "New routine" control and faint "Create Routine". Needs the user to say which defect is meant.
+
+Other
+- `994b74a`: memory header no longer names the branch (name-hygiene test flagged the word).
+
+Gates on `994b74a` (code head for batch 24k): vitest 145 files passed, 528 tests passed, 2 skipped (530), exit 0; `npx tsc --noEmit -p .` exit 0; `npm run verify-runner-containment` 11 passed, 0 failed, 2 skipped (5 files), exit 0; `bash scripts/r19-21/init.sh` exit 0 (PASS basic-check); settings sweep 546 controls, 0 failures, exit 0 (`settings-sweep.json` regenerated).
