@@ -157,6 +157,13 @@ const MEASURE = {
     if (!card) return { ok: false, why: 'bordered card absent' };
     return { ok: true, lastLineToCardBottomPx: Math.round((box(card).b - box(last).b) * 10) / 10, cardBorderBottomPx: parseFloat(getComputedStyle(card).borderBottomWidth) };
   })()`,
+  pdev: String.raw`(() => {
+    ${HELPERS}
+    const heading = Array.from(document.querySelectorAll('h2, h3, h4')).find((h) => h.getBoundingClientRect().left >= 340 && h.textContent.trim() === 'Your devices and sessions');
+    const card = document.querySelector('.account-group');
+    if (!heading || !card) return { ok: false, why: 'heading or account card absent' };
+    return { ok: true, cardBottomToHeadingPx: Math.round((box(heading).t - box(card).b) * 10) / 10 };
+  })()`,
   prov: String.raw`(() => {
     ${HELPERS}
     const main = (e) => e.getBoundingClientRect().left >= 340;
@@ -267,6 +274,12 @@ try {
       const m = (await page.evaluate(MEASURE.agb)) as any;
       await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-agb-${tag}.png` });
       report('agb', m.ok && m.lastLineToCardBottomPx >= 12, JSON.stringify(m) + ' (need last line to card bottom >= 12px)');
+    }
+    if (ids.includes('pdev')) {
+      await go('Profile');
+      const m = (await page.evaluate(MEASURE.pdev)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-pdev-${tag}.png` });
+      report('pdev', m.ok && m.cardBottomToHeadingPx >= 16, JSON.stringify(m) + ' (need Account card bottom to devices heading >= 16px)');
     }
     if (ids.includes('bill')) {
       await go('Billing');
