@@ -56,6 +56,8 @@ export type ProviderErrorReason = 'rate_limited' | 'auth' | 'unavailable' | 'oth
 export type Message = {
   /** Set when the user edited this turn: the id of the edited turn that replaced it. */
   replacedBy?: string;
+  /** The app stopped while this answer was streaming; it can continue from the text shown. */
+  interrupted?: boolean;
   errorReason?: ProviderErrorReason;
   /** The model's reasoning text for this turn, shown in the Thinking section, never in the answer. */
   reasoning?: string;

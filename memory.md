@@ -291,3 +291,11 @@ Gates on code head `ded080a` (the last code change in this batch, a probe file; 
 - Green: batch24m-stream-break 1 passed; vitest full 149 files, 536 passed, 2 skipped (538), exit 0; tsc exit 0.
 - Seeded check `scripts/r19-21/batch24m-stream-check.mts`: 1440 and 390 PASS. Before Resume: 40 answer characters, one stopped line, one Resume, zero Retry. After Resume: 492 characters, first 40 kept, the 40 shown once, no stopped line, no Resume. Screens on disk only.
 - Scope limit: Resume replays the answer only for the offline demo provider (deterministic). A live provider's break is not made resumable in this item and still ends as an error.
+
+## Batch 24m C (crash-safe thread)
+- Red `645ab25`: `tests/batch24m-crash.test.ts` 1 failed: recovery set no `resumable` after reopen.
+- Fix: `server/runtime.ts` startup recovery sets `resumable` for interrupted demo turns and marks streaming messages `interrupted: true`. `shared/types.ts` `Message.interrupted`. `Conversation.tsx`: the stopped line reads "Interrupted by a restart" for interrupted messages, and the action reads "Continue" (existing key). Key `m8d94a07ad797` added to all 12 catalogs and the TSV.
+- Green: batch24m-crash 1 passed; vitest full 150 files, 537 passed, 2 skipped (539), exit 0; tsc exit 0.
+- Seeded kill check `scripts/r19-21/batch24m-crash-check.mts`: the API is SIGKILLed while the answer streams (61 characters stored, slow demo pacing 150 ms). 1440 and 390 PASS: after reopen, interrupted label 1, Continue 1, Retry 0, one user message, 61 characters kept. After Continue: stored answer 681 characters, the 61 shown once, label and Continue gone. Screens on disk only.
+- Check note: prefix checks use the stored raw text, because the rendered text strips markdown markers.
+- Scope limit: Continue is offered only for the offline demo provider. A live provider turn interrupted by a restart shows the interrupted label with no action.

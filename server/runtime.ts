@@ -52,6 +52,8 @@ export class Runtime {
         core.delivery({
           ...d,
           status: 'stopped',
+          // The offline demo replays the same answer, so the interrupted turn can continue.
+          resumable: d.provider === 'demo',
           quietPending: false,
           error: 'Interrupted by server restart',
           workSteps: d.workSteps?.map((s) =>
@@ -61,7 +63,7 @@ export class Runtime {
           ),
         });
     for (const m of core.snapshot().messages)
-      if (m.status === 'streaming') core.message({ ...m, status: 'stopped' });
+      if (m.status === 'streaming') core.message({ ...m, status: 'stopped', interrupted: true });
     for (const a of core.snapshot().agents)
       if (a.status === 'working') core.store.put('agents', { ...a, status: 'idle' });
     this.schedule();

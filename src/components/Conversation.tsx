@@ -819,7 +819,9 @@ export default function Conversation(props: {
                       <span class="stream-cursor" />
                     </Show>
                     <Show when={m.status === 'stopped'}>
-                      <small class="stopped-label">{tr('m349182551dbb')}</small>
+                      <small class="stopped-label">
+                        {m.interrupted ? tr('m8d94a07ad797') : tr('m349182551dbb')}
+                      </small>
                     </Show>
                     <Show
                       when={
@@ -836,7 +838,7 @@ export default function Conversation(props: {
                           })
                         }
                       >
-                        {tr('m2a5c33b0d3c2')}
+                        {tr(m.interrupted ? 'm31fbef162594' : 'm2a5c33b0d3c2')}
                       </button>
                     </Show>
                     <Show when={m.status === 'error'}>
