@@ -1,53 +1,53 @@
 {
-  "revision": "2e296b5",
+  "revision": "28ea653",
   "scales": [
     1,
     1.25
   ],
   "error": "",
-  "controls": 408,
+  "controls": 538,
   "failures": [],
   "coverage": [
     {
       "section": "Your settings › General",
       "scale": 1,
       "opened": true,
-      "controls": 12,
+      "controls": 32,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-general-100.png"
     },
     {
       "section": "Your settings › Appearance",
       "scale": 1,
       "opened": true,
-      "controls": 9,
+      "controls": 19,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-appearance-100.png"
     },
     {
       "section": "Your settings › Notifications",
       "scale": 1,
       "opened": true,
-      "controls": 12,
+      "controls": 18,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-notifications-100.png"
     },
     {
       "section": "Your settings › Voice",
       "scale": 1,
       "opened": true,
-      "controls": 9,
+      "controls": 11,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-voice-100.png"
     },
     {
       "section": "Your settings › Keyboard",
       "scale": 1,
       "opened": true,
-      "controls": 8,
+      "controls": 10,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-keyboard-100.png"
     },
     {
       "section": "Your settings › Profile",
       "scale": 1,
       "opened": true,
-      "controls": 7,
+      "controls": 10,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-profile-100.png"
     },
     {
@@ -124,7 +124,7 @@
       "section": "Local server settings › Providers",
       "scale": 1,
       "opened": true,
-      "controls": 12,
+      "controls": 13,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-providers-100.png"
     },
     {
@@ -201,7 +201,7 @@
       "section": "Local server settings › Storage",
       "scale": 1,
       "opened": true,
-      "controls": 5,
+      "controls": 7,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-storage-100.png"
     },
     {
@@ -229,49 +229,49 @@
       "section": "Local server settings › Experimental",
       "scale": 1,
       "opened": true,
-      "controls": 10,
+      "controls": 29,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-experimental-100.png"
     },
     {
       "section": "Your settings › General",
       "scale": 1.25,
       "opened": true,
-      "controls": 12,
+      "controls": 32,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-general-125.png"
     },
     {
       "section": "Your settings › Appearance",
       "scale": 1.25,
       "opened": true,
-      "controls": 9,
+      "controls": 19,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-appearance-125.png"
     },
     {
       "section": "Your settings › Notifications",
       "scale": 1.25,
       "opened": true,
-      "controls": 12,
+      "controls": 18,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-notifications-125.png"
     },
     {
       "section": "Your settings › Voice",
       "scale": 1.25,
       "opened": true,
-      "controls": 9,
+      "controls": 11,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-voice-125.png"
     },
     {
       "section": "Your settings › Keyboard",
       "scale": 1.25,
       "opened": true,
-      "controls": 8,
+      "controls": 10,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-keyboard-125.png"
     },
     {
       "section": "Your settings › Profile",
       "scale": 1.25,
       "opened": true,
-      "controls": 7,
+      "controls": 10,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-profile-125.png"
     },
     {
@@ -348,7 +348,7 @@
       "section": "Local server settings › Providers",
       "scale": 1.25,
       "opened": true,
-      "controls": 12,
+      "controls": 13,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-providers-125.png"
     },
     {
@@ -425,7 +425,7 @@
       "section": "Local server settings › Storage",
       "scale": 1.25,
       "opened": true,
-      "controls": 5,
+      "controls": 7,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-storage-125.png"
     },
     {
@@ -453,7 +453,7 @@
       "section": "Local server settings › Experimental",
       "scale": 1.25,
       "opened": true,
-      "controls": 10,
+      "controls": 29,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-experimental-125.png"
     }
   ],
