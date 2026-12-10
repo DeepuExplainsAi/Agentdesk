@@ -1,11 +1,11 @@
 {
-  "revision": "28ea653",
+  "revision": "009f3e0",
   "scales": [
     1,
     1.25
   ],
   "error": "",
-  "controls": 538,
+  "controls": 546,
   "failures": [],
   "coverage": [
     {
@@ -75,7 +75,7 @@
       "section": "Your settings › App behavior",
       "scale": 1,
       "opened": true,
-      "controls": 7,
+      "controls": 11,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-app-behavior-100.png"
     },
     {
@@ -299,7 +299,7 @@
       "section": "Your settings › App behavior",
       "scale": 1.25,
       "opened": true,
-      "controls": 7,
+      "controls": 11,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-app-behavior-125.png"
     },
     {
