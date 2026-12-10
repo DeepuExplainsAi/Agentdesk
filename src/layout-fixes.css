@@ -1698,3 +1698,15 @@ body .workflow-stage .node-result summary {
 .ownership h3 {
   margin-top: var(--size-16px);
 }
+
+/* Batch 24c A5: a disabled blue action (Computer Use Grant) takes the ordinary control fill and the
+   primary label colour, so its label is not a dark label on blue at reduced opacity. The disabled
+   look still comes from the button's reduced opacity. A disabled update action (Updates check)
+   keeps its label in the primary colour instead of the muted one, which fell under 3:1. */
+.blue-action:disabled {
+  background: var(--surface-control) !important;
+  color: var(--text-primary) !important;
+}
+.update-action:disabled {
+  color: var(--text-primary);
+}
