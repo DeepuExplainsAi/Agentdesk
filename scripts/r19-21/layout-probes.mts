@@ -124,6 +124,20 @@ const SETTINGS_PAGES: [string, string][] = [
   ...LOCAL_PAGES.map((n): [string, string] => [LOCAL, n]),
 ];
 
+const SETTINGS_HEADING_GAP_JS = String.raw`(() => {
+  // Every heading in a Settings pane needs at least 8px between it and the element above it.
+  const pane = document.querySelector('.settings-content');
+  if (!pane) return 'settings content not found';
+  const tight = [];
+  for (const h of Array.from(pane.querySelectorAll('h2, h3'))) {
+    const prev = h.previousElementSibling;
+    if (!prev) continue;
+    const gap = h.getBoundingClientRect().top - prev.getBoundingClientRect().bottom;
+    if (gap < 8) tight.push((h.textContent || '').trim().slice(0, 30) + ' gap ' + Math.round(gap) + 'px');
+  }
+  return tight.length ? tight.join('; ') : null;
+})()`;
+
 const probes: Probe[] = [
   {
     id: 'billing-activity-header',
@@ -210,6 +224,14 @@ const probes: Probe[] = [
     all: true,
     scale: 1,
     check: async (page) => page.evaluate(CONTRAST_JS),
+  },
+  {
+    id: 'settings-heading-gap',
+    scope: SCOPE_LABELS[0],
+    section: 'General',
+    all: true,
+    scale: 1,
+    check: async (page) => page.evaluate(SETTINGS_HEADING_GAP_JS),
   },
   {
     id: 'ownership-heading-gap',
