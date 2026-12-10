@@ -18,9 +18,8 @@ const HELPERS = String.raw`
 const MEASURE = {
   gen: String.raw`(() => {
     ${HELPERS}
-    const label = findText('label, span, p, div', 'Share anonymous numbers');
-    const box0 = label && label.closest('section, div, label');
     const cb = document.querySelector('input[type=checkbox]');
+    const label = cb && cb.closest('label') ? Array.from(cb.closest('label').querySelectorAll('span')).find((e) => e.textContent.trim() === 'Share anonymous numbers') : null;
     if (!label || !cb) return { ok: false, why: 'label or checkbox absent' };
     const lb = box(label), cbox = box(cb);
     return { ok: true, labelCy: Math.round(lb.cy), checkboxCy: Math.round(cbox.cy), offsetPx: Math.round(Math.abs(lb.cy - cbox.cy) * 10) / 10 };
