@@ -578,12 +578,6 @@ export default function Conversation(props: {
           }}
         />
       </div>
-      <Show when={questionsOpen() || pendingQuestions().length}>
-        <Questions
-          agentName={props.agent.name}
-          questions={questionsOpen() ? questions() : pendingQuestions()}
-        />
-      </Show>
       <BrowserActivity
         open={props.browserOpen}
         agentId={props.agent.id}
@@ -1037,6 +1031,13 @@ export default function Conversation(props: {
           agentId={props.agent.id}
           conversationId={cid()}
           onClose={() => setVoiceOpen(false)}
+        />
+      </Show>
+      {/* Batch 24g: the waiting question sits in the flow directly above the composer, below the transcript. */}
+      <Show when={questionsOpen() || pendingQuestions().length}>
+        <Questions
+          agentName={props.agent.name}
+          questions={questionsOpen() ? questions() : pendingQuestions()}
         />
       </Show>
       <div class="composer-area">

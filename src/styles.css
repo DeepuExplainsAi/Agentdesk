@@ -5446,7 +5446,8 @@ details:not([open]) > :not(summary) {
 .question-list {
   overflow: auto;
   flex: 0 1 auto;
-  max-height: var(--question-1);
+  /* Batch 24g: keep the transcript above it readable; the card scrolls inside this cap. */
+  max-height: min(var(--question-1), 40vh);
   padding: var(--r4-20);
 }
 .question-card {
