@@ -18,7 +18,7 @@ export type Seeded = {
 export async function openSeededThread(
   browser: Browser,
   viewport: { width: number; height: number },
-  opts: { userText?: string; replyWait?: number } = {},
+  opts: { userText?: string; replyWait?: number; conversation?: 'thread' | 'main' } = {},
 ): Promise<Seeded> {
   const stack = await startStack();
   try {
@@ -52,7 +52,7 @@ export async function openSeededThread(
     const text = opts.userText ?? 'Hello. Summarise what you can do here, in two sentences.';
     const sent = await call('message.send', {
       agentId,
-      conversationId: threadId,
+      conversationId: opts.conversation === 'main' ? agentId : threadId,
       clientMessageId: randomUUID(),
       text,
     });
@@ -68,7 +68,7 @@ export async function openSeededThread(
     await page.waitForTimeout(opts.replyWait ?? 4000);
     // The message was sent into the seeded thread, so open that thread's tab.
     await page
-      .getByRole('button', { name: 'Seeded thread' })
+      .getByRole('button', { name: opts.conversation === 'main' ? 'Main chat' : 'Seeded thread' })
       .first()
       .click()
       .catch(() => {});
