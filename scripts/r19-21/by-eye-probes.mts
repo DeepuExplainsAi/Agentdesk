@@ -164,6 +164,22 @@ const MEASURE = {
     if (!heading || !card) return { ok: false, why: 'heading or account card absent' };
     return { ok: true, cardBottomToHeadingPx: Math.round((box(heading).t - box(card).b) * 10) / 10 };
   })()`,
+  audit: String.raw`(() => {
+    ${HELPERS}
+    const sec = document.querySelector('section.ownership');
+    if (!sec) return { ok: false, why: 'audit section absent' };
+    const h2 = sec.querySelector('h2');
+    const refresh = Array.from(sec.querySelectorAll('button')).find((b) => b.textContent.trim().startsWith('Refresh'));
+    const recent = Array.from(sec.querySelectorAll('h3')).find((h) => h.textContent.trim() === 'Recent audit records');
+    if (!h2 || !refresh || !recent) return { ok: false, why: 'heading, refresh or recent heading absent' };
+    const next = recent.nextElementSibling;
+    const emptyLine = next && next.tagName === 'P' ? next.textContent.trim() : null;
+    return {
+      ok: true,
+      headingToRefreshPx: Math.round((box(refresh).t - box(h2).b) * 10) / 10,
+      emptyLineUnderRecent: emptyLine,
+    };
+  })()`,
   prov: String.raw`(() => {
     ${HELPERS}
     const main = (e) => e.getBoundingClientRect().left >= 340;
@@ -280,6 +296,13 @@ try {
       const m = (await page.evaluate(MEASURE.pdev)) as any;
       await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-pdev-${tag}.png` });
       report('pdev', m.ok && m.cardBottomToHeadingPx >= 16, JSON.stringify(m) + ' (need Account card bottom to devices heading >= 16px)');
+    }
+    if (ids.includes('audit')) {
+      await go('Local server settings');
+      await go('Audit log');
+      const m = (await page.evaluate(MEASURE.audit)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-audit-${tag}.png` });
+      report('audit', m.ok && m.headingToRefreshPx >= 12 && !!m.emptyLineUnderRecent, JSON.stringify(m) + ' (need Refresh 12px below the Audit log heading, and an empty-state line under Recent audit records)');
     }
     if (ids.includes('bill')) {
       await go('Billing');
