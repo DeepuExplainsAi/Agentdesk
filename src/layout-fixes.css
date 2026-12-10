@@ -1787,3 +1787,8 @@ body .workflow-stage .node-result summary {
 .account-group + section {
   margin-top: var(--size-16px);
 }
+
+/* Audit log: the Refresh button sits 12px below the heading instead of flush under it. */
+.ownership.audit-only > h2 {
+  margin-bottom: var(--size-12px);
+}

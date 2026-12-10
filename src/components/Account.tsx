@@ -180,7 +180,7 @@ export function Ownership(props: { auditOnly?: boolean; view?: 'members' | 'perm
     }
   };
   return (
-    <section class="ownership">
+    <section class={props.auditOnly ? 'ownership audit-only' : 'ownership'}>
       <h2>
         {props.auditOnly
           ? tr('me4d36f9a4e22')
