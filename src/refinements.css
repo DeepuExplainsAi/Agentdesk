@@ -1772,6 +1772,8 @@
   display: block;
   font-size: var(--size-13px);
   color: var(--text-muted);
+  /* Batch 24f item 3: one step toward the primary text colour, so the reason line under a disabled control reads clearly. */
+  color: color-mix(in srgb, var(--text-muted), var(--text-primary) 50%);
   margin-top: var(--size-4px);
 }
 

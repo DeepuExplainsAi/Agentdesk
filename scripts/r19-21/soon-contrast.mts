@@ -7,7 +7,8 @@ import { openSeededThread } from './thread-seed.mts';
 const tag = process.argv[2] || 'run';
 const JS = String.raw`(() => {
   const lum = (c) => {
-    const m = c.match(/[\d.]+/g).map(Number);
+    const srgb = c.startsWith('color(srgb');
+    const m = c.match(/[\d.]+/g).map((v, i) => (srgb && i < 3 ? Number(v) * 255 : Number(v)));
     const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
     return 0.2126 * f(m[0]) + 0.7152 * f(m[1]) + 0.0722 * f(m[2]);
   };
