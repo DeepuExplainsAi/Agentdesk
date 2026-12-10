@@ -59,7 +59,7 @@ export function StorageManager() {
           </p>
         )}
       </For>
-      <h3>{tr('m89fcf4ed6781')}</h3>
+      <h3 class="settings-section-label space">{tr('m89fcf4ed6781')}</h3>
       <For each={data()?.agents || []}>
         {(a) => (
           <p>
@@ -68,7 +68,7 @@ export function StorageManager() {
           </p>
         )}
       </For>
-      <h3>{tr('m1eabc90aa4b9')}</h3>
+      <h3 class="settings-section-label space">{tr('m1eabc90aa4b9')}</h3>
       <For each={data()?.conversations || []}>
         {(c) => (
           <p>
