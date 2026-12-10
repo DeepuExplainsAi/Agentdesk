@@ -1731,5 +1731,5 @@ body .workflow-stage .node-result summary {
   align-items: center;
 }
 .general-settings label input[type='checkbox'] {
-  margin: 0;
+  margin: var(--size-zero);
 }
