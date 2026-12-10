@@ -3,7 +3,7 @@
 Last updated: 2026-12-03 (UTC)
 Branch: arena/bd385eda-agentdesk, PR #4, pr_open. Do not merge.
 
-## Batch 24 status (in progress, last pushed commit d66ac47)
+## Batch 24 status (in progress, last pushed commit 0192e0a)
 
 Session note: at the start of batch 24 the local clone was at a stale index on 1659170 with 241 phantom changes. Reset with `git reset --mixed origin/arena/bd385eda-agentdesk` (no working-tree content lost; backup patch in /tmp). Head is now origin's 45a9bb3 plus batch 24 commits. The sandbox also lost git-ignored screenshots and node_modules; npm ci was re-run and the sweep regenerated all 64 screenshots.
 
