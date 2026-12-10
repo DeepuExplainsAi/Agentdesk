@@ -47,6 +47,13 @@ const MEASURE = {
       emailToLabelGapPx: Math.round((cur.t - em.b) * 10) / 10,
     };
   })()`,
+  bill: String.raw`(() => {
+    ${HELPERS}
+    const caption = Array.from(document.querySelectorAll('p')).find((e) => e.getBoundingClientRect().left >= 340 && e.textContent.trim() === 'Server credits');
+    if (!caption || !caption.previousElementSibling) return { ok: false, why: 'caption or card absent' };
+    const cardb = box(caption.previousElementSibling), capb = box(caption);
+    return { ok: true, cardBottomToCaptionPx: Math.round((capb.t - cardb.b) * 10) / 10 };
+  })()`,
   prov: String.raw`(() => {
     ${HELPERS}
     const main = (e) => e.getBoundingClientRect().left >= 340;
@@ -113,6 +120,12 @@ try {
       const m = (await page.evaluate(MEASURE.prof)) as any;
       await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-prof-${tag}.png` });
       report('prof', m.ok && Math.abs(m.signOutTopMinusChangeTopPx) <= 2 && m.emailToLabelGapPx >= 8, JSON.stringify(m) + ' (need Sign out on the Change password row (<= 2px) and label gap >= 8px)');
+    }
+    if (ids.includes('bill')) {
+      await go('Billing');
+      const m = (await page.evaluate(MEASURE.bill)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-bill-${tag}.png` });
+      report('bill', m.ok && m.cardBottomToCaptionPx >= 12, JSON.stringify(m) + ' (need card-to-caption gap >= 12px)');
     }
     if (ids.length === 0 || ids.includes('prov')) {
       await go('Local server settings');
