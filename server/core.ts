@@ -1317,6 +1317,34 @@ export class Core {
         result = { ok: true };
         break;
       }
+      case 'message.edit': {
+        const original = this.getMessage(input.id);
+        const d = this.getDelivery(original.id);
+        if (original.role !== 'user' || original.replacedBy || original.deletedAt)
+          throw new PublicError('Only a sent message can be edited');
+        if (d.routineId || d.channelRequestId || d.parentDeliveryId || d.summaryFor)
+          throw new PublicError('This message cannot be edited');
+        if (['running', 'queued', 'held'].includes(d.status))
+          throw new PublicError('Wait for this turn to finish before editing');
+        const latest = this.store.db
+          .prepare('SELECT data FROM messages WHERE conversation_id=? ORDER BY created_at DESC, id DESC')
+          .all(d.conversationId)
+          .map((row: any) => JSON.parse(row.data as string) as Message)
+          .find((m) => m.role === 'user' && !m.replacedBy && !m.deletedAt);
+        if (latest?.id !== original.id) throw new PublicError('Only the last message can be edited');
+        const edited = this.enqueue({
+          agentId: d.agentId,
+          conversationId: d.conversationId,
+          clientMessageId: input.clientMessageId,
+          text: input.text,
+          replyTo: original.replyTo,
+          attachments: original.attachments,
+        });
+        this.message({ ...original, replacedBy: edited.id } as Message);
+        this.delivery({ ...d, replacedBy: edited.id });
+        result = edited;
+        break;
+      }
       case 'queue.update': {
         const d = this.getDelivery(input.id);
         if (

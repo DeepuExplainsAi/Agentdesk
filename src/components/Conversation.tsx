@@ -132,6 +132,9 @@ export default function Conversation(props: {
   const [sending, setSending] = createSignal(false);
   const [editing, setEditing] = createSignal('');
   const [editText, setEditText] = createSignal('');
+  /** The user turn being edited in place, and its draft text. */
+  const [editingTurn, setEditingTurn] = createSignal('');
+  const [editTurnText, setEditTurnText] = createSignal('');
   const [messageMenu, setMessageMenu] = createSignal('');
   const [exchangeOpen, setExchangeOpen] = createSignal(false);
   const exchanges = () =>
@@ -181,6 +184,16 @@ export default function Conversation(props: {
   const searchAgentId = createMemo(() => props.agent.id);
   const cid = createMemo(() => props.conversationId || props.agent.id);
   createEffect(on(cid, () => setExpandedDetails(new Set<string>())));
+  /** Only the newest user turn that is not already replaced can be edited. */
+  const editableTurnId = createMemo(
+    () =>
+      (snapshot()?.messages || [])
+        .filter(
+          (m) =>
+            m.role === 'user' && m.conversationId === cid() && !m.replacedBy && !m.deletedAt,
+        )
+        .at(-1)?.id || '',
+  );
   const messages = createMemo(
     () =>
       (query()
@@ -317,6 +330,20 @@ export default function Conversation(props: {
       setAttachments((v) => [...v, { name: f.name, size: f.size, content }]);
     }
     file.value = '';
+  }
+  /** Sends the edited turn as a new turn; the old turn is marked replaced by the server. */
+  async function saveTurnEdit(id: string) {
+    const text = editTurnText().trim();
+    if (!text) return;
+    const edited = await act('message.edit', {
+      id,
+      text,
+      clientMessageId: crypto.randomUUID(),
+    });
+    if (edited) {
+      setEditingTurn('');
+      setEditTurnText('');
+    }
   }
   async function editQueue(id: string, text: string) {
     if (editing()) await act('queue.update', { id: editing(), hold: false });
@@ -752,7 +779,42 @@ export default function Conversation(props: {
                     <Show when={m.role === 'assistant' && m.reasoning}>
                       <ThinkingSection id={m.id} text={m.reasoning || ''} />
                     </Show>
-                    <MessageText text={m.text} />
+                    <Show
+                      when={editingTurn() === m.id}
+                      fallback={<MessageText text={m.text} />}
+                    >
+                      <form
+                        class="turn-edit"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          void saveTurnEdit(m.id);
+                        }}
+                      >
+                        <textarea
+                          aria-label={tr('m464c4ffd019e')}
+                          value={editTurnText()}
+                          rows={3}
+                          onInput={(e) => setEditTurnText(e.currentTarget.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Escape') {
+                              setEditingTurn('');
+                              setEditTurnText('');
+                            }
+                          }}
+                        />
+                        <div class="turn-edit-actions">
+                          <button class="subtle small" type="button" onClick={() => setEditingTurn('')}>
+                            {tr('m19766ed6ccb2')}
+                          </button>
+                          <button class="small" type="submit" disabled={!editTurnText().trim()}>
+                            {tr('mfc33054ab79c')}
+                          </button>
+                        </div>
+                      </form>
+                    </Show>
+                    <Show when={m.replacedBy}>
+                      <small class="stopped-label">{tr('mbf7d0f28429a')}</small>
+                    </Show>
                     <Show when={m.status === 'streaming'}>
                       <span class="stream-cursor" />
                     </Show>
@@ -956,6 +1018,24 @@ export default function Conversation(props: {
                           {tr('m54b4e3f28dc5')}
                         </button>
                       </div>
+                    </Show>
+                    <Show
+                      when={
+                        m.role === 'user' &&
+                        m.id === editableTurnId() &&
+                        !['running', 'queued', 'held'].includes(
+                          snapshot()?.deliveries.find((d) => d.id === m.id)?.status || '',
+                        )
+                      }
+                    >
+                      <IconButton
+                        icon="edit"
+                        label={tr('m464c4ffd019e')}
+                        onClick={() => {
+                          setEditTurnText(m.text);
+                          setEditingTurn(m.id);
+                        }}
+                      />
                     </Show>
                     <IconButton
                       icon="copy"

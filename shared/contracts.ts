@@ -438,6 +438,7 @@ export const commandSchemas = {
   }),
   'message.pin': z.object({ id, pinned: z.boolean() }),
   'message.delete': z.object({ id }),
+  'message.edit': z.object({ id, text, clientMessageId: id }),
   'queue.update': z.object({
     id,
     approvePreview: z

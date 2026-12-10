@@ -2396,5 +2396,7 @@
   "soonNoCandidates": "No se encontraron candidatos de limpieza, así que no hay nada que revisar.",
   "soonConverter": "Llegará con un convertidor validado. Esta versión no incluye ninguno, así que la importación queda desactivada aquí.",
   "soonAllShown": "Todas las categorías ya se muestran.",
-  "r24kAuditEmpty": "Todavía no hay registros de auditoría."
+  "r24kAuditEmpty": "Todavía no hay registros de auditoría.",
+  "mbf7d0f28429a": "Reemplazado por una edición",
+  "mfc33054ab79c": "Guardar y reenviar"
 }

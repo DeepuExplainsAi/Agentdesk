@@ -2396,5 +2396,7 @@
   "soonNoCandidates": "Es wurden keine Bereinigungskandidaten gefunden, daher gibt es nichts zu prüfen.",
   "soonConverter": "Kommt mit einem geprüften Konverter. Dieser Build enthält keinen, daher bleibt der Import hier aus.",
   "soonAllShown": "Alle Kategorien werden bereits angezeigt.",
-  "r24kAuditEmpty": "Noch keine Prüfprotokolleinträge."
+  "r24kAuditEmpty": "Noch keine Prüfprotokolleinträge.",
+  "mbf7d0f28429a": "Durch eine Bearbeitung ersetzt",
+  "mfc33054ab79c": "Speichern und erneut senden"
 }

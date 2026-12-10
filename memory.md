@@ -275,3 +275,11 @@ Gates on code head `ded080a` (the last code change in this batch, a probe file; 
 - Green: batch24m-retry 1 passed; vitest full 147 files, 533 passed, 2 skipped (535), exit 0; tsc exit 0.
 - Screens 1440 and 390 on disk only, not committed per .gitignore (`artifacts/r19-21/screens/batch24m-a1-*-run.png`, check `scripts/r19-21/batch24m-retry-check.mts`): 1 user message, 1 failed answer, 1 Retry before, after retry, after API restart; all PASS.
 - Limit: the demo hook `[[demo-fail]]` fails every attempt, so the on-screen retry shows the error again. The successful replacement is proven by the unit test, not by the screenshot.
+
+## Batch 24m A2 (edit last message and resend)
+- Red `a1d4dc5`: `tests/batch24m-edit.test.ts` 2 failed: Unknown command for `message.edit`.
+- Fix: contract `message.edit` in `shared/contracts.ts`; `replacedBy` on Message and Delivery in `shared/types.ts`; `message.edit` in the allowed set in `server/auth.ts`; case in `server/core.ts` (only the latest unreplaced user turn, not in flight, not routine/channel/continuation) enqueues the edited text as a new turn and marks the old message and delivery `replacedBy`.
+- UI: Edit icon on the latest user turn only; inline editor with Cancel and "Save and resend"; "Replaced by an edit" label on the old turn. Keys `mbf7d0f28429a` and `mfc33054ab79c` added to all 12 catalogs; hi, es, de rows added to `scripts/locale-translations.tsv`.
+- Green: batch24m-edit 2 passed; vitest full 148 files, 535 passed, 2 skipped (537), exit 0; tsc exit 0; theming 3 of 3.
+- Seeded check `scripts/r19-21/batch24m-edit-check.mts`: 1440 and 390, before, after edit, after API restart, all PASS (counts of user bubbles, replaced label, one thread tab, one Edit button). Screens on disk only (`artifacts/r19-21/screens/batch24m-a2-*`).
+- Known: "Save and resend" renders as plain text on the orange bubble; not restyled in this item.

@@ -54,6 +54,8 @@ export type AgentQuestion = {
 export type ProviderErrorReason = 'rate_limited' | 'auth' | 'unavailable' | 'other';
 
 export type Message = {
+  /** Set when the user edited this turn: the id of the edited turn that replaced it. */
+  replacedBy?: string;
   errorReason?: ProviderErrorReason;
   /** The model's reasoning text for this turn, shown in the Thinking section, never in the answer. */
   reasoning?: string;
@@ -100,6 +102,8 @@ export type ReportedUsage = {
 };
 export type Delivery = {
   contextState?: 'compacting';
+  /** Set when the user edited this turn: the id of the edited turn that replaced it. */
+  replacedBy?: string;
   continuationOf?: string;
   repliesPaused?: boolean;
   replyError?: string;

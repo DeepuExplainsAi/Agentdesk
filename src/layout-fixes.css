@@ -1802,3 +1802,20 @@ body .workflow-stage .node-result summary {
 .local-settings-preview > label + button {
   margin-top: var(--size-12px);
 }
+
+/* Batch 24m A2: inline editor for the last user turn */
+.turn-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-8px);
+  min-width: var(--size-240px);
+}
+.turn-edit textarea {
+  width: var(--size-100pct);
+  resize: vertical;
+}
+.turn-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-8px);
+}

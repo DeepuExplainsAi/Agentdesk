@@ -2396,5 +2396,7 @@
   "soonNoCandidates": "No cleanup candidates were found, so there is nothing to review.",
   "soonConverter": "Coming with a validated converter. This build ships none, so import stays off here.",
   "soonAllShown": "All categories is already showing.",
-  "r24kAuditEmpty": "監査記録はまだありません。"
+  "r24kAuditEmpty": "監査記録はまだありません。",
+  "mbf7d0f28429a": "編集により置き換えられました",
+  "mfc33054ab79c": "保存して再送信"
 }

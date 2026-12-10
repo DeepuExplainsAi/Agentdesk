@@ -2396,5 +2396,7 @@
   "soonNoCandidates": "No cleanup candidates were found, so there is nothing to review.",
   "soonConverter": "Coming with a validated converter. This build ships none, so import stays off here.",
   "soonAllShown": "All categories is already showing.",
-  "r24kAuditEmpty": "لا توجد سجلات تدقيق بعد."
+  "r24kAuditEmpty": "لا توجد سجلات تدقيق بعد.",
+  "mbf7d0f28429a": "استُبدل بتعديل",
+  "mfc33054ab79c": "حفظ وإعادة الإرسال"
 }

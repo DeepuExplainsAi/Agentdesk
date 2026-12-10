@@ -707,6 +707,7 @@ export class Auth {
       'message.react',
       'message.pin',
       'message.delete',
+      'message.edit',
       'queue.update',
       'queue.delete',
       'agent.interrupt',
