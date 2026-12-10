@@ -1777,3 +1777,8 @@ body .workflow-stage .node-result summary {
 .memory-refresh {
   margin-bottom: var(--size-16px);
 }
+
+/* Agent defaults: the last note keeps 12px clear of the card's bottom border. */
+.agent-defaults-note {
+  margin-bottom: var(--size-12px);
+}

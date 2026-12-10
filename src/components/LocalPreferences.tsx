@@ -176,7 +176,7 @@ export default function LocalPreferences(props: { name: string }) {
                   {tr('md9b53d652a20')}
                 </button>
                 <p class="soon-reason">{tr('mb77c4161cb43')}</p>
-                <p>{tr('m5e0f82ec0146')}</p>
+                <p class="agent-defaults-note">{tr('m5e0f82ec0146')}</p>
               </>
             }
           >
