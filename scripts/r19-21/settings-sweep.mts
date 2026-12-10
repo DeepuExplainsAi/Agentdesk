@@ -51,6 +51,10 @@ async function measureMain(page: Page, section: string, scale: number): Promise<
       const controls = Array.from(
         document.querySelectorAll<HTMLElement>('button, input, select, [role="switch"]'),
       ).filter((el) => {
+        // A control below the fold is brought into view first, so the viewport test still applies
+        // to it. Only controls inside the settings pane are scrolled; the sidebar and rail stay put.
+        if (el.closest('.settings-content'))
+          el.scrollIntoView({ block: 'center', inline: 'nearest' });
         const r = el.getBoundingClientRect();
         if (!(r.width > 0 && r.height > 0 && r.top > 60 && r.left >= left)) return false;
         const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
@@ -170,7 +174,11 @@ try {
         await page.waitForTimeout(400);
         // Opened means the settings nav marks this section active, or a scope button flipped the scope.
         const activeNav = clicked
-          ? await settingsNav.locator('button.active').first().innerText().catch(() => '')
+          ? await settingsNav
+              .locator('button.active')
+              .first()
+              .innerText()
+              .catch(() => '')
           : '';
         const scopeText = await page
           .locator('.settings-scope')
