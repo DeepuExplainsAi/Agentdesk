@@ -202,3 +202,25 @@ Part D
 1. A2: review the remaining 28 sections at 100% and all 32 at 125%; one line per section plus screenshot name; write to artifacts/r19-21/notes/settings-by-eye.md.
 2. A3: a clean browser context for teach replay (server/browser.ts), with its own tests; then the replay run.
 3. B4: rerun scripts/r19-21/question-draft-check.mts on the final head.
+
+## Batch 24j (branch arena/bd385eda-agentdesk)
+
+Part A (red with no fix before this batch, one commit each):
+- A1 Providers Save: red `ff81a1e` (Save bottom 18px below select bottom); fix `22ec9e2` (`.provider-default-form > .field { margin-bottom: 0 }`); green Save bottom 0px. Screens: `artifacts/r19-21/screens/by-eye-prov-red3.png`, `by-eye-prov-green-prov.png`.
+- A2 General alignment: red `b428480` (probe now measures the label text span, not the wrapper; FAIL 4.3px vs 1px). Cause: `.general-settings label:has(input[type='checkbox'])` in `src/tokens.css` sets `align-items: flex-start` and the checkbox has `margin-top: 2px`. Fix `c357930` (`align-items: center`, checkbox margin) failed `theming.test.ts` (`margin: 0` shorthand is a non-token declaration); fixed forward in `4bc3f3c` (`margin: var(--size-zero)`). Green 0px. Screens: `by-eye-gen-red4.png`, `by-eye-gen-green-gen.png`.
+- A3 Profile: red re-run at head `4bc3f3c`: Sign out 35px below Change password, email-to-label gap 0px (earlier red commit `edb2261`). Fix `5160d50`: Sign out moved into the password form as `type="button"`, `.account-group` flex row, email margin 16px. Green 0px / 16px. Screens: `by-eye-prof-red-prof.png`, `by-eye-prof-green-prof.png`.
+
+Part B (red probe, fix, screens, one commit each):
+- B1 Billing caption: red `3afd603` (card-to-caption 0px vs 12px); fix `95c9688` (`.preview-group + p { margin-top: 16px }`); green 16px. Screens: `by-eye-bill-red-bill.png`, `by-eye-bill-green-bill.png`.
+- B2 Personality: red `f6fa794` (card-top 1px, select-to-label 0px vs 12px); fix `999a3f9` (`personality-group` class on the card, labels block-level, 16px spacing). Green 17px / 16px. Screens: `by-eye-pers-red-pers.png`, `by-eye-pers-green-pers.png`.
+- B3 Agent defaults: red `a0f2667` (checkbox centre 25px from text centre each; steering label to next element 0px); fix `69c9831` (`check-row agent-check` on both labels, 16px below). Green 0px / 16px. Screens: `by-eye-agent-red-agent.png`, `by-eye-agent-green-agent.png`.
+- B4 Memory: red `8319e9a` (fieldset 2px vs 1px; Refresh 0px vs 12px); fix `80a1814` (`memory-policy` margin 0, `memory-refresh` margin-bottom 16px). Green 0px / 16px. Screens: `by-eye-mem-red-mem.png`, `by-eye-mem-green-mem.png`.
+
+Sub-defects on the Part B lines NOT fixed in this batch (still open on the by-eye lines):
+- Billing: Activity filter row clipping at the bottom edge (not in B1 scope).
+- Personality: disabled "Save Personality" contrast (not measured).
+- Agent defaults: last line sits close to the card's bottom edge; disabled "Save Agent defaults" contrast.
+- Memory: disabled "Add memory" contrast.
+- Profile: "Your devices and sessions" heading tight under the card (not in A3 scope).
+
+Gates on code head `80a1814`: vitest 145 files passed, 528 tests passed, 2 skipped (530), exit 0; `npx tsc --noEmit -p .` exit 0; `npm run verify-runner-containment` 11 passed, 0 failed, 2 skipped (5 files), exit 0; `bash scripts/r19-21/init.sh` exit 0 (PASS basic-check); settings sweep 546 controls, 0 failures, exit 0 (`settings-sweep.json` regenerated).
