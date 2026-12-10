@@ -1782,3 +1782,8 @@ body .workflow-stage .node-result summary {
 .agent-defaults-note {
   margin-bottom: var(--size-12px);
 }
+
+/* Profile: the devices and sessions block starts 16px below the Account card. */
+.account-group + section {
+  margin-top: var(--size-16px);
+}
