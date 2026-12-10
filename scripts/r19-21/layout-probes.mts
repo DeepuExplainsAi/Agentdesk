@@ -21,6 +21,8 @@ type Probe = {
   section: string;
   // Extra sections the probe visits, in the same scope as its own section unless given a scope.
   more?: [string, string][];
+  // Visit every Settings page in both scopes (the 31 distinct pages of the sweep plan).
+  all?: boolean;
   scale: number;
   // Returns null when the probe passes, or the failure detail.
   check: (page: Page) => Promise<string | null>;
@@ -95,7 +97,7 @@ const CONTRAST_JS = String.raw`(() => {
   }
   return worst.ratio >= 3
     ? null
-    : 'faintest disabled label "' + worst.label + '" ratio ' + worst.ratio.toFixed(2) + ', need 3.00';
+    : 'faintest label "' + worst.label + '" ratio ' + worst.ratio.toFixed(2) + ', need 3.00';
 })()`;
 
 const HEADING_GAP_JS = String.raw`(() => {
@@ -112,6 +114,15 @@ const HEADING_GAP_JS = String.raw`(() => {
   }
   return tight.length ? tight.join('; ') : null;
 })()`;
+
+const YOUR = SCOPE_LABELS[0];
+const LOCAL = SCOPE_LABELS[1];
+const YOUR_PAGES = ['General', 'Appearance', 'Notifications', 'Voice', 'Keyboard', 'Profile', 'Billing', 'Invitations', 'Mobile Connect', 'App behavior', 'Dynamic Island', 'Agent dock', 'Computer Use', 'Updates'];
+const LOCAL_PAGES = ['General', 'Providers', 'Personality', 'Agent defaults', 'Memory', 'Vault', 'Browser profiles', 'Routines', 'Sites', 'Members', 'Permissions', 'Audit log', 'Storage', 'Remote desktop', 'Import', 'Transfer', 'Experimental'];
+const SETTINGS_PAGES: [string, string][] = [
+  ...YOUR_PAGES.map((n): [string, string] => [YOUR, n]),
+  ...LOCAL_PAGES.map((n): [string, string] => [LOCAL, n]),
+];
 
 const probes: Probe[] = [
   {
@@ -196,13 +207,7 @@ const probes: Probe[] = [
     id: 'settings-label-contrast',
     scope: SCOPE_LABELS[0],
     section: 'Invitations',
-    more: [
-      [SCOPE_LABELS[1], 'Personality'],
-      [SCOPE_LABELS[1], 'Agent defaults'],
-      [SCOPE_LABELS[1], 'Memory'],
-      [SCOPE_LABELS[1], 'Routines'],
-      [SCOPE_LABELS[1], 'Members'],
-    ],
+    all: true,
     scale: 1,
     check: async (page) => page.evaluate(CONTRAST_JS),
   },
@@ -218,6 +223,12 @@ const probes: Probe[] = [
     check: async (page) => page.evaluate(HEADING_GAP_JS),
   },
 ];
+
+// Batch 24c: the same checks at 125% as well as 100%.
+for (const base of probes.slice()) {
+  if (['billing-activity-header', 'vault-exposure-line', 'settings-label-contrast'].includes(base.id))
+    probes.push({ ...base, id: base.id + '-125', scale: 1.25 });
+}
 
 const selected = probes.filter((p) => only.length === 0 || only.includes(p.id));
 const stack = await startStack();
@@ -249,10 +260,9 @@ try {
       () => {},
     );
     for (const probe of list) {
-      const visits: [string, string][] = [
-        [probe.scope, probe.section],
-        ...(probe.more ?? []),
-      ];
+      const visits: [string, string][] = probe.all
+        ? SETTINGS_PAGES
+        : [[probe.scope, probe.section], ...(probe.more ?? [])];
       const problems: string[] = [];
       for (const [scope, section] of visits) {
         await openSection(page, stack.webUrl, scope, section);
