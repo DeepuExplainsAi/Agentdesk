@@ -3,6 +3,19 @@
 Last updated: 2026-12-03 (UTC)
 Branch: the session branch, PR #4, pr_open. Do not merge.
 
+## Batch 24i status (checkpoint)
+
+Part A (gates, gate fixes first):
+- Gate fix ec976ff: vitest theming and round11 failed on literals from batches 24f to 24h. Moved to tokens (tokens.css end block), extension/theme.css copied from tokens.css (scripts/reach-assets.ts source).
+- Gate fix dd099f2: settings sweep failed 4 controls (promo Coming soon buttons had reason in title only). Added visible .soon-reason line.
+
+Part B (by-eye lines, probe: scripts/r19-21/by-eye-probes.mts):
+- Red record edb2261: gen 2px label/checkbox offset (limit 1px); app gap 0px; prof Sign out 35px below Change password and label gap 0px; prov chip gap 0px and Save 6px below the select band (after criterion change, b336fef).
+- Appearance DONE: 7118f60. Palette section margin-top 24px. PASS app gap 24px. Screens: by-eye-app-red.png, by-eye-app-green-app.png.
+- Providers PARTIAL: 960934b. Chip fixed (gap 12px). Save still 6px below the select band; row OPEN.
+- General OPEN: red only, no fix. Share anonymous numbers label centre 166 vs checkbox 164.
+- Profile OPEN: red only, no fix. Sign out 35px below Change password; email to Current password label 0px.
+
 ## Batch 24h status (checkpoint)
 
 - Item 1 (Vault banner seam): DONE. Red 707a21a: `vault-seam-probe.mts before` FAIL, largest band step 7.7 at y 255 (max 2); above/below exposure line 40.1 and 33.3. Green 73dfb9b: `.vault-banner` background is one flat tint `rgba(77, 95, 93, 0.06)` instead of the 100deg gradient token. PASS: largest band step 0 at y 235; above/below 28.9 and 28.9. Screens: artifacts/r19-21/screens/vault-seam-before.png, vault-seam-after.png. Measured at 1440 only.
