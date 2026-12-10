@@ -39,6 +39,7 @@ export default function SidebarPromos() {
             <button disabled title={promo.reason}>
               {tr('m6e9a36c65f6e')}
             </button>
+            <small class="soon-reason">{promo.reason}</small>
           </section>
         </Show>
       )}
