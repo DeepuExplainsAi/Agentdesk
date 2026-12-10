@@ -3,6 +3,14 @@
 Last updated: 2026-12-03 (UTC)
 Branch: the session branch, PR #4, pr_open. Do not merge.
 
+## Batch 24f status (checkpoint, 2026-12-03 UTC)
+
+- Item 1 (install panel): DONE. Red 259b595 (desk 2 promos in sidebar; phone 259x16 px footer over composer, both FAIL). Green 0d89f6a: promos moved to Settings > App behavior; sidebar footer (update strip) hidden at phone widths so it no longer sits over the composer; Settings > Updates stays reachable. Probe `thread-probes.mts after`: footer-desk PASS 0, footer-phone PASS 0 px, PASS thread probes. Screenshots: artifacts/r19-21/screens/thread-desk-after.png, thread-phone-after.png, tp-footer-phone-before.png.
+- Item 2 (390 toggle half cut, open on thread): OPEN. Does not reproduce at head: seeded 390 thread shows the toggle top-left; fresh 390 owner lands on Providers, toggle at y 3. No red probe exists. Needs a new repro before any probe.
+- Item 3 (reason line contrast): DONE. Red 5344b01: `soon-contrast.mts` FAIL min 5.75:1 over 4 lines, expected >= 7:1. Green a79afae: `.soon-reason` = 50% --text-primary mixed into --text-muted (fallback --text-muted). PASS min 9.3:1 over 4 lines (default dark theme only; light theme not measured). Screenshots: artifacts/r19-21/screens/soon-reason-before.png, soon-reason-after.png.
+- Batch 24e Parts A, B, C: still open (see below).
+- Gate counts: last full gate run remains on 42f9f16 (see Batch 24e block). Not re-run for this batch.
+
 ## Batch 24e status (checkpoint; the last pushed commit is the head of the session branch, see git log)
 
 Part 0 (seeded-thread check path): DONE. Commit 489db9f. scripts/r19-21/thread-seed.mts (openSeededThread: fresh stack, owner, agent.create, thread.create, message.send with the offline demo, clicks the Seeded thread tab) and scripts/r19-21/thread-screens.mts (screenshots at 1440x900 and 390x844). Pass line: the run completed with exit 0 and both screenshots exist: artifacts/r19-21/screens/thread-desk-before.png (seen: user message and DEMO reply on screen) and thread-phone-before.png (exists; not yet viewed in this batch).
