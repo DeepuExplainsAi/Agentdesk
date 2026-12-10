@@ -98,7 +98,7 @@ export function AccountSettings() {
   const [current, setCurrent] = createSignal(''),
     [password, setPassword] = createSignal('');
   return (
-    <section class="settings-group">
+    <section class="settings-group account-group">
       <h3>{tr('m7e1b0d5641f2')}</h3>
       <p>
         {identity()?.email} · {identity()?.role}
@@ -139,18 +139,19 @@ export function AccountSettings() {
           />
         </label>
         <button class="subtle">{tr('m3f9c991f63a9')}</button>
+        <button
+          type="button"
+          class="subtle"
+          onClick={async () => {
+            await endSessionAfter(() => authRequest('logout'));
+            clearQuestionDraftsInTab();
+            setSnapshot(undefined);
+            await connect();
+          }}
+        >
+          {tr('m48f0d3d397d4')}
+        </button>
       </form>
-      <button
-        class="subtle"
-        onClick={async () => {
-          await endSessionAfter(() => authRequest('logout'));
-          clearQuestionDraftsInTab();
-          setSnapshot(undefined);
-          await connect();
-        }}
-      >
-        {tr('m48f0d3d397d4')}
-      </button>
     </section>
   );
 }

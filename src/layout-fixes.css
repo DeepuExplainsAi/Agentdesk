@@ -1733,3 +1733,17 @@ body .workflow-stage .node-result summary {
 .general-settings label input[type='checkbox'] {
   margin: var(--size-zero);
 }
+
+/* Profile: the email line is set off from the password fields, and Sign out sits on the Change password row. */
+.account-group > p {
+  margin-bottom: var(--size-16px);
+}
+.account-group form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-12px);
+}
+.account-group form > label {
+  flex: 1 1 100%;
+}
