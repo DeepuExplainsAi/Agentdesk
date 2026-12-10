@@ -149,7 +149,7 @@ export default function Providers() {
                   </span>
                   <span>
                     <strong>{p.name}</strong>
-                    <small>{tr('r16ProviderUnavailable')}</small>
+                    <small class="soon-reason">{tr('r16ProviderUnavailable')}</small>
                   </span>
                   <Icon name="right" size="var(--size-14px)" />
                 </button>
