@@ -54,6 +54,22 @@ const MEASURE = {
     const cardb = box(caption.previousElementSibling), capb = box(caption);
     return { ok: true, cardBottomToCaptionPx: Math.round((capb.t - cardb.b) * 10) / 10 };
   })()`,
+  pers: String.raw`(() => {
+    ${HELPERS}
+    const labelStarting = (t) => Array.from(document.querySelectorAll('label')).find((e) => e.getBoundingClientRect().left >= 340 && e.textContent.trim().startsWith(t));
+    const rs = labelStarting('Response style');
+    const shared = labelStarting('Shared server instructions');
+    if (!rs || !shared) return { ok: false, why: 'labels absent' };
+    const card = rs.closest('.settings-group');
+    const sel = rs.querySelector('select');
+    if (!card || !sel) return { ok: false, why: 'card or select absent' };
+    const cardb = box(card), rsb = box(rs), selb = box(sel), shb = box(shared);
+    return {
+      ok: true,
+      cardTopToFirstLabelPx: Math.round((rsb.t - cardb.t) * 10) / 10,
+      selectToSharedLabelPx: Math.round((shb.t - selb.b) * 10) / 10,
+    };
+  })()`,
   prov: String.raw`(() => {
     ${HELPERS}
     const main = (e) => e.getBoundingClientRect().left >= 340;
@@ -120,6 +136,13 @@ try {
       const m = (await page.evaluate(MEASURE.prof)) as any;
       await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-prof-${tag}.png` });
       report('prof', m.ok && Math.abs(m.signOutTopMinusChangeTopPx) <= 2 && m.emailToLabelGapPx >= 8, JSON.stringify(m) + ' (need Sign out on the Change password row (<= 2px) and label gap >= 8px)');
+    }
+    if (ids.includes('pers')) {
+      await go('Local server settings');
+      await go('Personality');
+      const m = (await page.evaluate(MEASURE.pers)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-pers-${tag}.png` });
+      report('pers', m.ok && m.cardTopToFirstLabelPx >= 12 && m.selectToSharedLabelPx >= 12, JSON.stringify(m) + ' (need card-top to first label >= 12px and select to next label >= 12px)');
     }
     if (ids.includes('bill')) {
       await go('Billing');
