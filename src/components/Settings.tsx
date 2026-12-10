@@ -31,6 +31,7 @@ import { Memories, Vault } from './Knowledge';
 import Schedule from './Schedule';
 import Team from './Team';
 import NativeSettings, { hasNativeLayout } from './NativeSettings';
+import SidebarPromos from './SidebarPromos';
 import WorkspaceData from './WorkspaceData';
 const sections: { name: string; icon: IconName; group: string }[] = [
   { name: 'General', icon: 'sliders', group: 'Preferences' },
@@ -270,6 +271,10 @@ export default function Settings(props: {
               </Match>
               <Match when={!local() && tab() === 'Updates'}>
                 <DesktopUpdates />
+              </Match>
+              <Match when={!local() && tab() === 'App behavior'}>
+                <NativeSettings name="App behavior" />
+                <SidebarPromos />
               </Match>
               <Match
                 when={!local() && tab() !== 'Invitations' && hasNativeLayout(tab()) && tab()}

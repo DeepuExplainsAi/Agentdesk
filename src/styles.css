@@ -1534,7 +1534,9 @@ kbd {
     min-width: var(--size-215px);
   }
   .sidebar-footer {
-    padding: var(--size-8px);
+    /* Phone: the update strip sat over the composer with the sidebar open.
+       Updates stay reachable from Settings > Updates. */
+    display: none;
   }
   .topbar {
     padding-right: var(--size-15px);

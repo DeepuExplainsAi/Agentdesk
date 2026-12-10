@@ -1,4 +1,3 @@
-import SidebarPromos from './components/SidebarPromos';
 import { readSurface } from '../shared/surfaces';
 import { surfaceEvents, tickSurfaces } from './surface-feed';
 import { workingSignal } from '../shared/response-style';
@@ -1021,7 +1020,6 @@ export default function App() {
               </Show>
             </div>
             <div class="sidebar-footer">
-              <SidebarPromos />
               <div class="update-strip">
                 <span>{tr('ma8781d9de573')}</span>
                 <button
