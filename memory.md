@@ -1,9 +1,9 @@
 # Memory: current state
 
 Last updated: 2026-12-03 (UTC)
-Branch: arena/bd385eda-agentdesk, PR #4, pr_open. Do not merge.
+Branch: the session branch, PR #4, pr_open. Do not merge.
 
-## Batch 24c status (in progress; the last pushed commit is the head of origin/arena/bd385eda-agentdesk, see git log)
+## Batch 24c status (in progress; the last pushed commit is the head of the session branch on origin, see git log)
 
 Done in 24c (red probe commit first, then the green fix; probes in scripts/r19-21/layout-probes.mts):
 - A5 coverage: contrast probe now visits all 31 Settings pages (14 Your settings + 17 Local). Red b53511d (FAIL on 10 pages, faintest 1.32:1 Computer Use). Green 83c8855: button:disabled opacity 0.4 to 0.6 (styles.css); disabled blue Grant takes the control fill and primary label; disabled update action label is the primary colour. PASS at 100% on all 31 pages and at 125% (settings-label-contrast-125).
@@ -25,7 +25,7 @@ Still open from A6 (measured or seen in the by-eye notes):
 Part F (checked on the built app at this head): F1 to F6 NOT CHECKED in this batch. F7 done (def1368).
 Part G: the settings sweep and tsc run on this head. vitest, containment and init.sh are not yet run on the final head.
 
-## Batch 24b status (in progress; head is the last pushed commit on origin/arena/bd385eda-agentdesk, see git log)
+## Batch 24b status (in progress; head is the last pushed commit on the session branch on origin, see git log)
 
 Probes: scripts/r19-21/layout-probes.mts measures the built app (fresh owner, real layout) and prints PASS or FAIL with numbers. Usage: `npx tsx scripts/r19-21/layout-probes.mts <before|after> [probe-id ...]`. Screenshots: artifacts/r19-21/screens/layout-<probe>-<section>-<tag>.png (git-ignored). Red commit = probe committed before its fix.
 
@@ -59,9 +59,9 @@ Part D (limit and quota messages on screen, en/de/es/hi): NOT STARTED.
 Part E (E1 retry/edit, E2 mid-answer stream break, E3 kill and reopen): NOT STARTED.
 Part G (gates on the final head): NOT RUN on the final head. Settings sweep run on 7ee5b2b: PASS, 412 controls (was 414: the duplicate Routines button and the Permissions invite form are gone), 0 failures, 0 coverage problems, 0 missing (artifacts/r19-21/notes/settings-sweep.json). vitest, tsc (tsc ran clean after A4 and A5), containment and init.sh not run on this head.
 
-## Batch 24 status (in progress; the last pushed commit is the head of origin/arena/bd385eda-agentdesk, see git log)
+## Batch 24 status (in progress; the last pushed commit is the head of the session branch on origin, see git log)
 
-Session note: at the start of batch 24 the local clone was at a stale index on 1659170 with 241 phantom changes. Reset with `git reset --mixed origin/arena/bd385eda-agentdesk` (no working-tree content lost; backup patch in /tmp). Head is now origin's 45a9bb3 plus batch 24 commits. The sandbox also lost git-ignored screenshots and node_modules; npm ci was re-run and the sweep regenerated all 64 screenshots.
+Session note: at the start of batch 24 the local clone was at a stale index on 1659170 with 241 phantom changes. Reset with `git reset --mixed the session branch on origin` (no working-tree content lost; backup patch in /tmp). Head is now origin's 45a9bb3 plus batch 24 commits. The sandbox also lost git-ignored screenshots and node_modules; npm ci was re-run and the sweep regenerated all 64 screenshots.
 
 Done in batch 24:
 - A1 part 1 (settings sweep fix): 8a3d189 red, a971391 green. The sweep opened "Providers" by clicking the app-rail button, so the real page was never measured. The sweep now clicks inside the settings nav and counts a section as open only when its nav button is active.
