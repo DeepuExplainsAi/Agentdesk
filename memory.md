@@ -267,3 +267,11 @@ Gates on code head `ded080a` (the last code change in this batch, a probe file; 
 - `npm run verify-runner-containment`: 11 passed, 0 failed, 2 skipped (5 files); exit 0.
 - `bash scripts/r19-21/init.sh`: exit 0; PASS basic-check.
 - Settings sweep: 546 controls, 0 failures; exit 0; `settings-sweep.json` regenerated.
+
+## Batch 24m A1 (failed-turn Retry, in place)
+- Red `1a15b4c`: `tests/batch24m-retry.test.ts` 1 failed: retry returned a new delivery id.
+- Fix: `server/core.ts` `delivery.retry` requeues a plain turn (no parent, summary, routine or channel request) on the same delivery; `server/runtime.ts` reuses the failed assistant message id and createdAt.
+- `tests/model-context.test.ts` assertion updated from "new delivery" to "same delivery".
+- Green: batch24m-retry 1 passed; vitest full 147 files, 533 passed, 2 skipped (535), exit 0; tsc exit 0.
+- Screens 1440 and 390 on disk only, not committed per .gitignore (`artifacts/r19-21/screens/batch24m-a1-*-run.png`, check `scripts/r19-21/batch24m-retry-check.mts`): 1 user message, 1 failed answer, 1 Retry before, after retry, after API restart; all PASS.
+- Limit: the demo hook `[[demo-fail]]` fails every attempt, so the on-screen retry shows the error again. The successful replacement is proven by the unit test, not by the screenshot.

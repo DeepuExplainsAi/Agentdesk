@@ -149,8 +149,12 @@ export class Runtime {
     a = this.resolveAgent?.(a) || a;
     const c = this.core;
     d.steering = consumeSteering(c, a.id, d.conversationId);
+    // A retried turn writes over its failed answer: the reply keeps the same message id and position.
+    const failedReply = c.snapshot().messages.find(
+      (m) => m.deliveryId === d.id && m.role === 'assistant',
+    );
     const message: Message = {
-      id: uid('message'),
+      id: failedReply?.id ?? uid('message'),
       conversationId: d.conversationId,
       agentId: a.id,
       role: 'assistant',
@@ -159,7 +163,7 @@ export class Runtime {
       model: a.model,
       text: '',
       status: 'streaming',
-      createdAt: Date.now() + 1,
+      createdAt: failedReply?.createdAt ?? Date.now() + 1,
       pinned: false,
     };
     c.store.transaction(() => {

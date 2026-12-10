@@ -142,3 +142,46 @@ export async function openSettings(page: Page) {
     .click()
     .catch(() => {});
 }
+
+/** Like startStack, but the API process can be killed and started again on the same data directory. */
+export async function startRestartableStack(extraEnv: Record<string, string> = {}) {
+  const children: Child[] = [];
+  const dataDir = mkdtempSync(join(tmpdir(), 'r24m-check-'));
+  const api = await freePort();
+  const web = await freePort();
+  const apiEnv = {
+    AGENTDESK_ENV_FILE: 'none',
+    AGENTDESK_ALLOW_LOCAL_PROVIDERS: '1',
+    AGENTDESK_ADAPTERS_DISABLE_DETECTION: '1',
+    AGENTDESK_BIND_HOST: '127.0.0.1',
+    AGENTDESK_DATA_DIR: dataDir,
+    PORT: String(api),
+    ...extraEnv,
+  };
+  let apiChild = spawnChild(children, 'node_modules/.bin/tsx', ['server/index.ts'], apiEnv);
+  await until(() => childReady(apiChild.out(), api), 60000, 'api ready line');
+  const viteChild = spawnChild(
+    children,
+    'node_modules/.bin/vite',
+    ['--host', '127.0.0.1', '--port', String(web), '--strictPort'],
+    { AGENTDESK_API_PORT: String(api), AGENTDESK_WEB_PORT: String(web) },
+  );
+  await until(() => viteChild.out().includes(`:${web}/`), 90000, 'web ready line');
+  return {
+    dataDir,
+    webUrl: `http://127.0.0.1:${web}`,
+    /** Kills the API process only (SIGKILL, as a crash would) and starts it again on the same data. */
+    restartApi: async () => {
+      if (apiChild.child.pid) killGroup(apiChild.child.pid, 'SIGKILL');
+      await new Promise((r) => setTimeout(r, 1500));
+      apiChild = spawnChild(children, 'node_modules/.bin/tsx', ['server/index.ts'], apiEnv);
+      await until(() => childReady(apiChild.out(), api), 60000, 'api ready line after restart');
+    },
+    stop: async () => {
+      for (const { child } of children) if (child.pid) killGroup(child.pid, 'SIGTERM');
+      await new Promise((r) => setTimeout(r, 1500));
+      for (const { child } of children) if (child.pid) killGroup(child.pid, 'SIGKILL');
+      rmSync(dataDir, { recursive: true, force: true });
+    },
+  };
+}

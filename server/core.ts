@@ -1252,6 +1252,15 @@ export class Core {
         const d = this.getDelivery(input.id);
         if (!['error', 'stopped'].includes(d.status))
           throw new PublicError('Only failed or stopped deliveries can be retried');
+        // A plain turn retries in place: the same user message and delivery run again, and the runner
+        // writes the new answer over the failed one. A turn that continues another stays a new delivery.
+        if (!d.parentDeliveryId && !d.summaryFor && !d.routineId && !d.channelRequestId) {
+          const queued: Delivery = { ...d, status: 'queued', error: undefined, queueOrder: Date.now() };
+          this.delivery(queued);
+          this.onEnqueue?.(d.agentId, d.conversationId);
+          result = queued;
+          break;
+        }
         const m = this.getMessage(d.id);
         const retried = this.enqueue({
           agentId: d.agentId,
