@@ -1747,3 +1747,8 @@ body .workflow-stage .node-result summary {
 .account-group form > label {
   flex: 1 1 100%;
 }
+
+/* Billing: the "Server credits" caption sits 16px below the credits card instead of flush against it. */
+.preview-group + p {
+  margin-top: var(--size-16px);
+}
