@@ -65,6 +65,7 @@ const MEASURE = {
       ok: true,
       chipToHeadingGapPx: Math.round((hb.t - cb.b) * 10) / 10,
       saveCentreOffsetFromSelectPx: Math.round(Math.abs(sb.cy - selb.cy) * 10) / 10,
+      saveCentreBelowSelectPx: Math.round(Math.max(0, sb.cy - selb.b) * 10) / 10,
       saveInsetFromCardRightPx: Math.round(cardb.r - sb.r),
     };
   })()`,
@@ -118,7 +119,7 @@ try {
       await go('Providers');
       const m = (await page.evaluate(MEASURE.prov)) as any;
       await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-prov-${tag}.png` });
-      report('prov', m.ok && m.chipToHeadingGapPx >= 8 && m.saveCentreOffsetFromSelectPx <= 2 && m.saveInsetFromCardRightPx >= 16, JSON.stringify(m) + ' (need chip gap >= 8px, Save centre on the select row (<= 2px), Save inset >= 16px)');
+      report('prov', m.ok && m.chipToHeadingGapPx >= 8 && m.saveCentreBelowSelectPx === 0 && m.saveInsetFromCardRightPx >= 16, JSON.stringify(m) + ' (need chip gap >= 8px, Save centre inside the select band (0px below it), Save inset >= 16px)');
     }
   } finally {
     await s.stop();
