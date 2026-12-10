@@ -1,8 +1,23 @@
 # Memory: current state
 
 Last updated: 2026-12-03 (UTC)
-Branch: the session branch (see `git branch --show-current`); PR #4, pr_open. Do not merge.
-Code head for the final gates: 3375c19. This docs commit changes only root files and the feature list.
+Branch: arena/bd385eda-agentdesk, PR #4, pr_open. Do not merge.
+
+## Batch 24 status (in progress, last pushed commit d66ac47)
+
+Session note: at the start of batch 24 the local clone was at a stale index on 1659170 with 241 phantom changes. Reset with `git reset --mixed origin/arena/bd385eda-agentdesk` (no working-tree content lost; backup patch in /tmp). Head is now origin's 45a9bb3 plus batch 24 commits. The sandbox also lost git-ignored screenshots and node_modules; npm ci was re-run and the sweep regenerated all 64 screenshots.
+
+Done in batch 24:
+- A1 part 1 (settings sweep fix): 8a3d189 red, a971391 green. The sweep opened "Providers" by clicking the app-rail button, so the real page was never measured. The sweep now clicks inside the settings nav and counts a section as open only when its nav button is active.
+- A1 part 2 (disabled reason hook): 435beeb red, 37a1cfb green. Disabled provider rows now carry the shared `soon-reason` class. The sweep found 12 disabled provider cards with no visible reason hook; the reason was on screen.
+- 281bbb0: sweep source test tightened (test-only).
+- A1 review: d66ac47 writes artifacts/r19-21/notes/settings-by-eye.md with 32 section lines at 100% and 32 at 125%, each with its screenshot name. Re-run sweep on 37a1cfb: 414 controls, 0 failures, 64 of 64 opened.
+
+A1 is NOT done. The review found about 20 spacing, clipping, alignment, contrast and content defects (listed in the notes file). None is fixed yet. A1 stays open until each fix has a red test, a green commit and a re-captured screenshot seen by eye.
+
+Not started in batch 24: A1 fixes, A2 R19-4 clean-profile replay, Part B (B1 question drafts, B2 limit messages on screen), Part C (C1 retry/edit, C2 mid-answer stream break, C3 crash-safe thread index), Part D gates on the final head.
+
+Open rows carried from batch 23: A2 (settings by eye) is now reviewed at 100% and 125% but defects are unfixed; A3 (R19-4 clean replay) not built.
 
 ## Batch 23 status
 
