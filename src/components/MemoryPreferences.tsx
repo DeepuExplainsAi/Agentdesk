@@ -43,7 +43,7 @@ export default function MemoryPreferences() {
       >
         <h3>{tr('mcf86aa3a2ab9')}</h3>
         <p>{tr('mf5df4c2b0ed9')}</p>
-        <fieldset disabled={busy()}>
+        <fieldset class="memory-policy" disabled={busy()}>
           <label>
             {tr('mf79f62ed1243')}
             <input
@@ -88,7 +88,7 @@ export default function MemoryPreferences() {
           <button>{tr('m94c131455a3a')}</button>
         </fieldset>
       </form>
-      <button disabled={busy()} onClick={() => void refresh()}>
+      <button class="memory-refresh" disabled={busy()} onClick={() => void refresh()}>
         {tr('me84370841207')}
       </button>
       <For each={reviews()}>

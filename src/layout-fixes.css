@@ -1768,3 +1768,11 @@ body .workflow-stage .node-result summary {
 .agent-check {
   margin-bottom: var(--size-16px);
 }
+
+/* Memory: the policy fieldset lines up with the heading column, and Refresh sits clear of the card's bottom edge. */
+.memory-policy {
+  margin: var(--size-zero);
+}
+.memory-refresh {
+  margin-bottom: var(--size-16px);
+}
