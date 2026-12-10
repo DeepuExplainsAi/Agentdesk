@@ -90,6 +90,21 @@ const probes: Probe[] = [
         return problems.length ? problems.join('; ') : null;
       }),
   },
+  {
+    id: 'routines-one-new-button',
+    scope: SCOPE_LABELS[1],
+    section: 'Routines',
+    scale: 1,
+    check: async (page) =>
+      page.evaluate(() => {
+        const pane = document.querySelector('.settings-content');
+        if (!pane) return 'settings content not found';
+        const buttons = Array.from(pane.querySelectorAll('button')).filter(
+          (b) => b.textContent?.trim() === 'New routine',
+        );
+        return buttons.length === 1 ? null : `${buttons.length} "New routine" buttons, expected 1`;
+      }),
+  },
 ];
 
 const selected = probes.filter((p) => only.length === 0 || only.includes(p.id));
