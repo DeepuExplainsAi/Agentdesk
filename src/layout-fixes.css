@@ -1763,3 +1763,8 @@ body .workflow-stage .node-result summary {
 .personality-group > label + label {
   margin-top: var(--size-16px);
 }
+
+/* Agent defaults: each checkbox shares a line with its label, and the steering row is separated from the paragraph after it. */
+.agent-check {
+  margin-bottom: var(--size-16px);
+}

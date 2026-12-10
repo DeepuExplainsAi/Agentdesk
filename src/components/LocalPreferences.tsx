@@ -151,7 +151,7 @@ export default function LocalPreferences(props: { name: string }) {
                     onInput={(e) => setLimit(e.currentTarget.valueAsNumber)}
                   />
                 </label>
-                <label>
+                <label class="check-row agent-check">
                   <input
                     type="checkbox"
                     checked={plan()}
@@ -159,7 +159,7 @@ export default function LocalPreferences(props: { name: string }) {
                   />
                   {tr('mb0f9e9ed05d7')}
                 </label>
-                <label>
+                <label class="check-row agent-check">
                   <input
                     type="checkbox"
                     checked={steer()}
