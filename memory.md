@@ -3,6 +3,40 @@
 Last updated: 2026-12-03 (UTC)
 Branch: arena/bd385eda-agentdesk, PR #4, pr_open. Do not merge.
 
+## Batch 24b status (in progress; head is the last pushed commit on origin/arena/bd385eda-agentdesk, see git log)
+
+Probes: scripts/r19-21/layout-probes.mts measures the built app (fresh owner, real layout) and prints PASS or FAIL with numbers. Usage: `npx tsx scripts/r19-21/layout-probes.mts <before|after> [probe-id ...]`. Screenshots: artifacts/r19-21/screens/layout-<probe>-<section>-<tag>.png (git-ignored). Red commit = probe committed before its fix.
+
+Part A (layout defects from the by-eye pass)
+- A1 Billing activity row clipped: red 7459cb1 (FAIL: reason top 740 beside segment bottom 783); green f868774 (reason line takes its own row; the segment and reason were moved apart in AccountPreviews.tsx). Before/after screenshots: layout-billing-activity-header-{before,after}.png. DONE for that defect.
+- A2 Vault "Exposed" sentence cut mid-word: red 3350cb3 (FAIL: clipped by 26px); green 122900f (the sentence moved out of the text column to its own full-width row; one line, not cut; R21-13's one-line rule holds). DONE.
+- A3 Routines two "New routine" buttons: red (probe committed with A4 red batch, see git log "24b A3 red"); green 5f3f447 (calendar-toolbar copy removed; the page-heading button stays). DONE.
+- A4 Permissions repeats Members panel: red (git log "24b A4 red", FAIL: heading Members and access, 1 invite form); green 0a5e32b (Ownership view="permissions": no invite form, no invite link, no audit list). DONE. Note: the Permissions page still shows the page title and the panel heading both "Permissions" (same pattern as Members; not in the by-eye list).
+- A5 faint labels: red fa19edd (FAIL: faintest 1.16:1 across 6 sections; message still says "disabled", wording to fix); green 2c344b5 (settings primary buttons take --text-primary; 3:1 PASS). Root cause: the dark .primary label on the settings control fill, not opacity. Coverage: 6 sections only (Invitations, Personality, Agent defaults, Memory, Routines, Members). Other sections not yet measured.
+- A6 remaining by-eye defects: ownership heading gap red b04cb08, green 7ee5b2b (DONE for Recent audit records). OPEN, from notes/settings-by-eye.md:
+  - General: "Share anonymous numbers" label above its checkbox line (alignment).
+  - Appearance: "High contrast" row sits on the "Palette files" heading (spacing).
+  - Profile: labels flush under email line; "Sign out" wraps to its own row; "Your devices and sessions" heading tight.
+  - Billing: "Server credits" caption flush under its card (spacing).
+  - Invitations: headings stack with no gap (Members and access; partly fixed by 7ee5b2b).
+  - Local Providers: "Command providers & accounts" chip flush against the heading; "Save provider" at card edge.
+  - Personality: "Response style" and "Shared server instructions" labels flush to card and field above.
+  - Agent defaults: two checkboxes centred on their own lines with labels detached (alignment); "Try steering" paragraph runs into its reason pill; last line on card bottom border.
+  - Memory: policy fieldset border not aligned with column; "Refresh pending proposals" on its bottom edge.
+  - Audit log: Refresh button flush under heading; no empty-state line under "Recent audit records".
+  - Storage: maintenance block and below unpadded.
+  - Remote desktop: address label, field and buttons stacked with no gap.
+  - Experimental: two checkboxes about 450px right of their labels (alignment).
+  - Members: headings stack (partly fixed by 7ee5b2b).
+  Each line needs a red probe, a green fix, and the on-screen check before A6 closes.
+
+Part F (seven defects in the built app): NOT CHECKED in this batch. Each still needs a check at this head before a fix.
+Part B (R19-4 clean-profile replay): NOT STARTED.
+Part C (question drafts on screen across users): NOT STARTED.
+Part D (limit and quota messages on screen, en/de/es/hi): NOT STARTED.
+Part E (E1 retry/edit, E2 mid-answer stream break, E3 kill and reopen): NOT STARTED.
+Part G (gates on the final head): NOT RUN on the final head. Settings sweep run on 7ee5b2b: PASS, 412 controls (was 414: the duplicate Routines button and the Permissions invite form are gone), 0 failures, 0 coverage problems, 0 missing (artifacts/r19-21/notes/settings-sweep.json). vitest, tsc (tsc ran clean after A4 and A5), containment and init.sh not run on this head.
+
 ## Batch 24 status (in progress; the last pushed commit is the head of origin/arena/bd385eda-agentdesk, see git log)
 
 Session note: at the start of batch 24 the local clone was at a stale index on 1659170 with 241 phantom changes. Reset with `git reset --mixed origin/arena/bd385eda-agentdesk` (no working-tree content lost; backup patch in /tmp). Head is now origin's 45a9bb3 plus batch 24 commits. The sandbox also lost git-ignored screenshots and node_modules; npm ci was re-run and the sweep regenerated all 64 screenshots.

@@ -1,11 +1,11 @@
 {
-  "revision": "37a1cfb",
+  "revision": "7ee5b2b",
   "scales": [
     1,
     1.25
   ],
   "error": "",
-  "controls": 414,
+  "controls": 412,
   "failures": [],
   "coverage": [
     {
@@ -54,7 +54,7 @@
       "section": "Your settings › Billing",
       "scale": 1,
       "opened": true,
-      "controls": 5,
+      "controls": 8,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-billing-100.png"
     },
     {
@@ -166,7 +166,7 @@
       "section": "Local server settings › Routines",
       "scale": 1,
       "opened": true,
-      "controls": 9,
+      "controls": 8,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-routines-100.png"
     },
     {
@@ -187,7 +187,7 @@
       "section": "Local server settings › Permissions",
       "scale": 1,
       "opened": true,
-      "controls": 4,
+      "controls": 1,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-permissions-100.png"
     },
     {
@@ -278,7 +278,7 @@
       "section": "Your settings › Billing",
       "scale": 1.25,
       "opened": true,
-      "controls": 5,
+      "controls": 8,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-billing-125.png"
     },
     {
@@ -390,7 +390,7 @@
       "section": "Local server settings › Routines",
       "scale": 1.25,
       "opened": true,
-      "controls": 9,
+      "controls": 8,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-routines-125.png"
     },
     {
@@ -411,7 +411,7 @@
       "section": "Local server settings › Permissions",
       "scale": 1.25,
       "opened": true,
-      "controls": 4,
+      "controls": 1,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-permissions-125.png"
     },
     {
