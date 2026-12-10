@@ -141,7 +141,8 @@ export default function Schedule() {
           </button>
         </div>
       </Show>
-      <Show when={view() === 'Calendar'}>
+      {/* Batch 24h: the month grid shows once a routine exists; the empty state takes its row instead. */}
+      <Show when={view() === 'Calendar' && routines().length}>
         <div class="calendar">
           <div class="calendar-weekdays">
             <For each={['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']}>

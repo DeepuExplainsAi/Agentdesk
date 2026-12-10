@@ -1214,12 +1214,10 @@
   background: var(--color-ececec);
   color: var(--color-161616);
 }
+/* Batch 24h: the empty state sits in normal flow, in its own row, not over a grid. */
 .schedule-intro {
-  position: absolute;
-  z-index: 3;
-  top: var(--size-38pct);
-  left: var(--size-50pct);
-  transform: var(--layout-formula-96);
+  position: static;
+  margin: var(--size-24px) auto;
   width: var(--size-380px);
   text-align: center;
   padding: var(--size-24px);
