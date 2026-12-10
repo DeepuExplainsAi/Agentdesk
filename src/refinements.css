@@ -1795,3 +1795,8 @@
 .palette-section {
   margin-top: var(--size-24px);
 }
+
+/* Batch 24i: the manager chip keeps a gap above the Providers heading (was 0px). */
+.provider-manager-chip {
+  margin-bottom: var(--size-12px);
+}

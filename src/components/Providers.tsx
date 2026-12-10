@@ -77,7 +77,7 @@ export default function Providers() {
   const provider = () => snapshot()?.providers.find((p) => p.id === selected());
   return (
     <div class="provider-settings">
-      <button onClick={() => setManager(true)}>{tr('mfff342ae5834')}</button>
+      <button class="provider-manager-chip" onClick={() => setManager(true)}>{tr('mfff342ae5834')}</button>
       <Show when={manager()}>
         <Modal title={tr('md724b5914c82')} onClose={() => setManager(false)} wide>
           <RunnerManager />
