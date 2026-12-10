@@ -1363,6 +1363,10 @@ body .workflow-stage .node-result summary {
   gap: var(--size-12px);
   min-width: var(--size-zero);
 }
+/* Batch 24j: the select's field has no bottom margin here, so Save provider aligns to the select's bottom edge. */
+.provider-default-form > .field {
+  margin-bottom: var(--size-zero);
+}
 .provider-default-form label {
   min-width: var(--size-zero);
   max-width: var(--size-100pct);
