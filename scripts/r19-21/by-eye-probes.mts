@@ -70,6 +70,22 @@ const MEASURE = {
       selectToSharedLabelPx: Math.round((shb.t - selb.b) * 10) / 10,
     };
   })()`,
+  agent: String.raw`(() => {
+    ${HELPERS}
+    const cbs = Array.from(document.querySelectorAll('input[type=checkbox]')).filter((c) => c.getBoundingClientRect().left >= 340);
+    if (cbs.length < 2) return { ok: false, why: 'checkboxes absent' };
+    const align = cbs.map((cb) => {
+      const label = cb.closest('label');
+      const tn = Array.from(label.childNodes).find((n) => n.nodeType === 3 && n.textContent.trim());
+      const r = document.createRange(); r.selectNodeContents(tn);
+      const rb = r.getBoundingClientRect(), cbb = box(cb);
+      return Math.round(Math.abs(cbb.cy - (rb.top + rb.bottom) / 2) * 10) / 10;
+    });
+    const steer = cbs[1].closest('label');
+    const next = steer.nextElementSibling;
+    if (!next) return { ok: false, why: 'element after steering label absent' };
+    return { ok: true, checkboxTextOffsetsPx: align, steerToNextPx: Math.round((box(next).t - box(steer).b) * 10) / 10 };
+  })()`,
   prov: String.raw`(() => {
     ${HELPERS}
     const main = (e) => e.getBoundingClientRect().left >= 340;
@@ -143,6 +159,13 @@ try {
       const m = (await page.evaluate(MEASURE.pers)) as any;
       await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-pers-${tag}.png` });
       report('pers', m.ok && m.cardTopToFirstLabelPx >= 12 && m.selectToSharedLabelPx >= 12, JSON.stringify(m) + ' (need card-top to first label >= 12px and select to next label >= 12px)');
+    }
+    if (ids.includes('agent')) {
+      await go('Local server settings');
+      await go('Agent defaults');
+      const m = (await page.evaluate(MEASURE.agent)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-agent-${tag}.png` });
+      report('agent', m.ok && m.checkboxTextOffsetsPx.every((o: number) => o <= 2) && m.steerToNextPx >= 12, JSON.stringify(m) + ' (need each checkbox centre within 2px of its text centre, and steering label to next element >= 12px)');
     }
     if (ids.includes('bill')) {
       await go('Billing');
