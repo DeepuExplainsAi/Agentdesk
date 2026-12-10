@@ -3,6 +3,13 @@
 Last updated: 2026-12-03 (UTC)
 Branch: the session branch, PR #4, pr_open. Do not merge.
 
+## Batch 24g status (checkpoint)
+
+- Item 1 (waiting question card vs long answer): DONE. Red b259a4d (`question-probes.mts before`: q-desk FAIL card 120..561 above transcript, 239px of answer visible; q-phone FAIL card 120..584, 126px visible, transcript 154px). Green ad37ed2: question block moved from above the transcript to directly above the composer; `.question-list` max-height `min(var(--question-1), 40vh)`. Run: PASS q-desk (card 470..830, 320px visible), PASS q-phone (card 400..738, 252px visible), PASS question probes. Screens: artifacts/r19-21/screens/q-desk-after.png, q-phone-after.png (before: q-desk-before.png, q-phone-before.png). Note: the card's Skip/Done row sits at its scroll edge at 1440; the card scrolls to reach it.
+  Path note: the offline demo has no tool path that creates a question inside a thread, so the probe uses the agent's intro question in Main chat (seed option `conversation: 'main'`).
+- Item 2 (context line vs composer growth): OPEN. No red reproduced. `context-probes.mts` (commit 1c5a68a, guard only) PASS on both widths: 0px overlap after a 14-line draft and after 8 attachments. The textarea is pinned at 42px by parity.css and scrolls, so typing does not grow the composer. The overlap the user saw has not been reproduced on these paths; the growth source is still unknown.
+- Item 3 (Vault two pale panels): OPEN. No committed red probe. Pixel evidence (screenshot, PIL): at x=700 the banner is (43,52,51) for y 182 to 254 and (39,48,41) for y 255 to 316, a seam at the exposure line. Removing the banner background gives page colour; a solid banner background gives one uniform colour (42,54,52). The seam is therefore in the gradient layer `.vault-banner` (styles.css ~L3138, `--local-design-240`), not a second element. Next: a red probe that samples the banner's top and bottom rows from the screenshot and expects one tone, then a fix to the gradient.
+
 ## Batch 24f status (checkpoint, 2026-12-03 UTC)
 
 - Item 1 (install panel): DONE. Red 259b595 (desk 2 promos in sidebar; phone 259x16 px footer over composer, both FAIL). Green 0d89f6a: promos moved to Settings > App behavior; sidebar footer (update strip) hidden at phone widths so it no longer sits over the composer; Settings > Updates stays reachable. Probe `thread-probes.mts after`: footer-desk PASS 0, footer-phone PASS 0 px, PASS thread probes. Screenshots: artifacts/r19-21/screens/thread-desk-after.png, thread-phone-after.png, tp-footer-phone-before.png.
