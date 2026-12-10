@@ -2395,5 +2395,6 @@
   "soonChooseFiles": "Elige primero al menos un archivo. No se publica nada hasta que lo hagas.",
   "soonNoCandidates": "No se encontraron candidatos de limpieza, así que no hay nada que revisar.",
   "soonConverter": "Llegará con un convertidor validado. Esta versión no incluye ninguno, así que la importación queda desactivada aquí.",
-  "soonAllShown": "Todas las categorías ya se muestran."
+  "soonAllShown": "Todas las categorías ya se muestran.",
+  "r24kAuditEmpty": "Todavía no hay registros de auditoría."
 }

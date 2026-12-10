@@ -433,6 +433,9 @@ export function Ownership(props: { auditOnly?: boolean; view?: 'members' | 'perm
         </Show>
         <Show when={props.view !== 'permissions'}>
           <h3>{tr('m694d0d902369')}</h3>
+          <Show when={!data()?.audit?.length}>
+            <p>{tr('r24kAuditEmpty')}</p>
+          </Show>
           <For each={data()?.audit}>
             {(r: any) => (
               <div class="settings-group">

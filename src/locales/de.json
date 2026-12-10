@@ -2395,5 +2395,6 @@
   "soonChooseFiles": "Wählen Sie zuerst mindestens eine Datei. Vorher wird nichts veröffentlicht.",
   "soonNoCandidates": "Es wurden keine Bereinigungskandidaten gefunden, daher gibt es nichts zu prüfen.",
   "soonConverter": "Kommt mit einem geprüften Konverter. Dieser Build enthält keinen, daher bleibt der Import hier aus.",
-  "soonAllShown": "Alle Kategorien werden bereits angezeigt."
+  "soonAllShown": "Alle Kategorien werden bereits angezeigt.",
+  "r24kAuditEmpty": "Noch keine Prüfprotokolleinträge."
 }
