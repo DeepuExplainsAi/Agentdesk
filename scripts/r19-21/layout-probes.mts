@@ -72,6 +72,24 @@ const probes: Probe[] = [
         return problems.length ? problems.join('; ') : null;
       }),
   },
+  {
+    id: 'vault-exposure-line',
+    scope: SCOPE_LABELS[1],
+    section: 'Vault',
+    scale: 1,
+    check: async (page) =>
+      page.evaluate(() => {
+        const line = document.querySelector<HTMLElement>('[data-testid="vault-exposure"]');
+        if (!line) return 'exposure line not found';
+        const cut = line.scrollWidth - line.clientWidth;
+        const lh = parseFloat(getComputedStyle(line).lineHeight) || 1;
+        const rows = Math.round(line.getBoundingClientRect().height / lh);
+        const problems: string[] = [];
+        if (cut > 1) problems.push(`text clipped by ${Math.round(cut)}px`);
+        if (rows !== 1) problems.push(`rendered ${rows} lines, expected 1`);
+        return problems.length ? problems.join('; ') : null;
+      }),
+  },
 ];
 
 const selected = probes.filter((p) => only.length === 0 || only.includes(p.id));
