@@ -3,6 +3,20 @@
 Last updated: 2026-12-03 (UTC)
 Branch: the session branch, PR #4, pr_open. Do not merge.
 
+## Batch 24e status (checkpoint; the last pushed commit is the head of the session branch, see git log)
+
+Part 0 (seeded-thread check path): DONE. Commit 489db9f. scripts/r19-21/thread-seed.mts (openSeededThread: fresh stack, owner, agent.create, thread.create, message.send with the offline demo, clicks the Seeded thread tab) and scripts/r19-21/thread-screens.mts (screenshots at 1440x900 and 390x844). Pass line: the run completed with exit 0 and both screenshots exist: artifacts/r19-21/screens/thread-desk-before.png (seen: user message and DEMO reply on screen) and thread-phone-before.png (exists; not yet viewed in this batch).
+Seed facts: the demo reply lands in the thread tab, not in Main chat. The intro question card is only on Main chat. The seed clicks the Seeded thread tab before any measurement.
+
+Observations on the 1440 screenshots (not yet measured; no fix made):
+- A2: the install panel (Phone app, Browser extension, Web preview with Download) sits over the bottom of the sidebar at 1440.
+- A1: on Main chat the question card occupies the top of the main column (about y 132 to 537 at 1440), above the composer. Not yet tested with a long answer.
+- A4: at 1440 with a short thread the context-estimate line sits above the composer and does not overlap it. Not yet tested in a long thread.
+
+Part A (A1 to A7): NOT DONE. No red probe, fix, or before/after pair committed yet except the 1440 and 390 "before" screenshots from Part 0.
+Part B (13 by-eye lines): NOT DONE.
+Part C (gates on the final head): NOT RUN in this batch.
+
 ## Batch 24d status (checkpoint; the last pushed commit is the head of the session branch, see git log)
 
 Gates on 42f9f16 (code unchanged since the sweep on 28ea653): vitest 145 files, 528 passed, 2 skipped, exit 0; tsc exit 0; containment 11 passed, 0 failed, 2 skipped; init.sh exit 0; settings sweep on 28ea653: 538 controls, 0 failures, 0 coverage problems.
