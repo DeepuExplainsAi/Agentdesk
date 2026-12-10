@@ -138,6 +138,8 @@ const SETTINGS_HEADING_GAP_JS = String.raw`(() => {
   return tight.length ? tight.join('; ') : null;
 })()`;
 
+const REASON_CONTRAST_JS = CONTRAST_JS.replace("pane.querySelectorAll('button')", "pane.querySelectorAll('.soon-reason')");
+
 const probes: Probe[] = [
   {
     id: 'billing-activity-header',
@@ -224,6 +226,24 @@ const probes: Probe[] = [
     all: true,
     scale: 1,
     check: async (page) => page.evaluate(CONTRAST_JS),
+  },
+  {
+    id: 'soon-reason-contrast',
+    scope: SCOPE_LABELS[0],
+    section: 'Billing',
+    more: [
+      [SCOPE_LABELS[0], 'Voice'],
+      [SCOPE_LABELS[1], 'Providers'],
+      [SCOPE_LABELS[1], 'Routines'],
+    ],
+    scale: 1,
+    check: async (page) =>
+      page.evaluate(
+        REASON_CONTRAST_JS.replace('worst.ratio >= 3', 'worst.ratio >= 4.5').replace(
+          'need 3.00',
+          'need 4.50',
+        ),
+      ),
   },
   {
     id: 'settings-heading-gap',
