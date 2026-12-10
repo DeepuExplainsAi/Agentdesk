@@ -299,3 +299,11 @@ Gates on code head `ded080a` (the last code change in this batch, a probe file; 
 - Seeded kill check `scripts/r19-21/batch24m-crash-check.mts`: the API is SIGKILLed while the answer streams (61 characters stored, slow demo pacing 150 ms). 1440 and 390 PASS: after reopen, interrupted label 1, Continue 1, Retry 0, one user message, 61 characters kept. After Continue: stored answer 681 characters, the 61 shown once, label and Continue gone. Screens on disk only.
 - Check note: prefix checks use the stored raw text, because the rendered text strips markdown markers.
 - Scope limit: Continue is offered only for the offline demo provider. A live provider turn interrupted by a restart shows the interrupted label with no action.
+
+## Batch 24m gates (Part D) on 0cbdb0d
+- npx vitest run: 150 files passed; 537 tests passed, 2 skipped (539); exit 0.
+- npx tsc --noEmit -p .: exit 0.
+- npm run verify-runner-containment: exit 0; 11 passed, 0 failed, 2 skipped (5 files).
+- bash scripts/r19-21/init.sh: exit 0; basic-check PASS.
+- Settings sweep: 546 controls, 0 failures, exit 0 (notes/settings-sweep.json, revision 0cbdb0d).
+- Docs updated: feature-tracker.md (B24L-D and B24L-E done; B24L-C open; B24M rows; B24M-L1 open), implementation-plan.md (batch 24m section).

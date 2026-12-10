@@ -120,6 +120,24 @@ Earlier batch 24c counts (bace2a9):
 - bash scripts/r19-21/init.sh: exit 0; basic-check PASS.
 - Settings sweep (scripts/r19-21/settings-sweep.mts) on 2e296b5: 408 controls, 0 failures, 0 coverage problems, 0 missing.
 
+## Batch 24m (chat turns, closes the 24l open work)
+
+Status at the batch 24m head 0cbdb0d. Test hooks, retry, edit, stream break and interrupted turn are done. Open items are listed in feature-tracker.md (B24L-C remainder and B24M-L1).
+
+- Part 0 (dev-only test hooks in the offline demo provider): done, 0657fd3 (red 5c6e4b8).
+- A1 Failed turn Retry replaces the failed answer in place, across restart, no duplicate thread: done, 2ad3b86 (red 1a15b4c).
+- A2 Edit the last message and resend; the old turn is marked replaced: done, db8b629 (red a1d4dc5).
+- B Stream break keeps the partial answer with one plain line and one Resume; Resume does not repeat text: done, 00291d5 (red 7ed6466). Demo provider only.
+- C Kill during a turn, reopen with an interrupted label and one Continue; no message lost: done, 0cbdb0d (red 645ab25). Demo provider only.
+- Live providers: a stream break or an interrupted live turn still has no Resume or Continue action (B24M-L1, open).
+
+Gates on 0cbdb0d:
+- npx vitest run: 150 files passed; 537 tests passed, 2 skipped (539); exit 0.
+- npx tsc --noEmit -p .: exit 0.
+- npm run verify-runner-containment: exit 0; 11 passed, 0 failed, 2 skipped (5 files).
+- bash scripts/r19-21/init.sh: exit 0; basic-check PASS.
+- Settings sweep (scripts/r19-21/settings-sweep.mts): 546 controls, 0 failures, exit 0; notes/settings-sweep.json revision 0cbdb0d.
+
 ## Out of scope for now
 
 - Windows and macOS installers and their signing: a person must run these.
