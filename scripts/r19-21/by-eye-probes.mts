@@ -148,6 +148,15 @@ const MEASURE = {
       cardBottomToVisibleBottomPx: Math.round((visBottom - cardb.b) * 10) / 10,
     };
   })()`,
+  agb: String.raw`(() => {
+    ${HELPERS}
+    const main = (e) => e.getBoundingClientRect().left >= 340;
+    const last = Array.from(document.querySelectorAll('*')).filter((e) => main(e) && e.children.length === 0 && e.textContent.trim().startsWith('Applied only to newly created agents')).pop();
+    if (!last) return { ok: false, why: 'last line absent' };
+    let card = last; while (card && !(parseFloat(getComputedStyle(card).borderBottomWidth) > 0 && card.getBoundingClientRect().width >= 800)) card = card.parentElement;
+    if (!card) return { ok: false, why: 'bordered card absent' };
+    return { ok: true, lastLineToCardBottomPx: Math.round((box(card).b - box(last).b) * 10) / 10, cardBorderBottomPx: parseFloat(getComputedStyle(card).borderBottomWidth) };
+  })()`,
   prov: String.raw`(() => {
     ${HELPERS}
     const main = (e) => e.getBoundingClientRect().left >= 340;
@@ -252,6 +261,13 @@ try {
     await ctrMode('sp', ['Local server settings', 'Personality'], 'Save Personality');
     await ctrMode('sad', ['Agent defaults'], 'Save Agent defaults');
     await ctrMode('am', ['Memory'], 'Add memory');
+    if (ids.includes('agb')) {
+      await go('Local server settings');
+      await go('Agent defaults');
+      const m = (await page.evaluate(MEASURE.agb)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-agb-${tag}.png` });
+      report('agb', m.ok && m.lastLineToCardBottomPx >= 12, JSON.stringify(m) + ' (need last line to card bottom >= 12px)');
+    }
     if (ids.includes('bill')) {
       await go('Billing');
       const m = (await page.evaluate(MEASURE.bill)) as any;
