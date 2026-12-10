@@ -1686,3 +1686,9 @@ body .workflow-stage .node-result summary {
 .vault-banner > .vault-exposure {
   flex-basis: var(--size-100pct);
 }
+
+/* Batch 24b A5: a primary button in a Settings pane sits on the pane's own control fill, so its
+   label takes the pane's primary text colour. The dark label on the dark fill was nearly invisible. */
+.settings-content button.primary {
+  color: var(--text-primary);
+}
