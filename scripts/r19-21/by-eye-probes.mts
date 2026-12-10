@@ -86,6 +86,21 @@ const MEASURE = {
     if (!next) return { ok: false, why: 'element after steering label absent' };
     return { ok: true, checkboxTextOffsetsPx: align, steerToNextPx: Math.round((box(next).t - box(steer).b) * 10) / 10 };
   })()`,
+  mem: String.raw`(() => {
+    ${HELPERS}
+    const main = (e) => e.getBoundingClientRect().left >= 340;
+    const refresh = Array.from(document.querySelectorAll('button')).find((b) => main(b) && b.textContent.trim() === 'Refresh pending proposals');
+    const fieldset = Array.from(document.querySelectorAll('fieldset')).find((f) => main(f));
+    const h3 = Array.from(document.querySelectorAll('h3')).find((h) => main(h) && h.textContent.trim().length > 0 && fieldset && (h.parentElement === fieldset.parentElement));
+    if (!refresh || !fieldset || !h3) return { ok: false, why: 'refresh, fieldset or heading absent' };
+    const card = refresh.closest('section') || refresh.parentElement;
+    const rb = box(refresh), fb = box(fieldset), hb = box(h3), cb = box(card);
+    return {
+      ok: true,
+      fieldsetLeftMinusHeadingLeftPx: Math.round((fb.l - hb.l) * 10) / 10,
+      refreshBottomToCardBottomPx: Math.round((cb.b - rb.b) * 10) / 10,
+    };
+  })()`,
   prov: String.raw`(() => {
     ${HELPERS}
     const main = (e) => e.getBoundingClientRect().left >= 340;
@@ -166,6 +181,13 @@ try {
       const m = (await page.evaluate(MEASURE.agent)) as any;
       await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-agent-${tag}.png` });
       report('agent', m.ok && m.checkboxTextOffsetsPx.every((o: number) => o <= 2) && m.steerToNextPx >= 12, JSON.stringify(m) + ' (need each checkbox centre within 2px of its text centre, and steering label to next element >= 12px)');
+    }
+    if (ids.includes('mem')) {
+      await go('Local server settings');
+      await go('Memory');
+      const m = (await page.evaluate(MEASURE.mem)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-mem-${tag}.png` });
+      report('mem', m.ok && Math.abs(m.fieldsetLeftMinusHeadingLeftPx) <= 1 && m.refreshBottomToCardBottomPx >= 12, JSON.stringify(m) + ' (need fieldset left within 1px of the heading column, and Refresh bottom >= 12px above the card bottom)');
     }
     if (ids.includes('bill')) {
       await go('Billing');
