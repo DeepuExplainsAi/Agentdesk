@@ -1,0 +1,130 @@
+// Batch 24i part B: measured probes for four by-eye lines in settings-by-eye.md (100% scale, 1440x900).
+// Usage: npx tsx scripts/r19-21/by-eye-probes.mts <tag> [gen|app|prof|prov]
+import { chromium, type Page } from 'playwright-core';
+import { chromiumOptions } from '../../server/chromium';
+import { openSeededThread } from './thread-seed.mts';
+
+const tag = process.argv[2] || 'run';
+const ids = process.argv.slice(3);
+
+// Element helpers run in the page as strings (the __name note in memory.md applies to named inner functions).
+const HELPERS = String.raw`
+  const box = (e) => { const b = e.getBoundingClientRect(); return { t: b.top, b: b.bottom, l: b.left, r: b.right, cy: (b.top + b.bottom) / 2 }; };
+  const findText = (sel, text) => Array.from(document.querySelectorAll(sel)).find((e) => e.textContent.trim() === text || e.textContent.trim().startsWith(text));
+  // Deepest element whose own text is the given text (no child carries the same text).
+  const deepest = (text, minLeft) => Array.from(document.querySelectorAll('*')).filter((e) => e.getBoundingClientRect().left >= minLeft && e.textContent.trim() === text && !Array.from(e.children).some((c) => c.textContent.trim() === text)).pop();
+`;
+
+const MEASURE = {
+  gen: String.raw`(() => {
+    ${HELPERS}
+    const label = findText('label, span, p, div', 'Share anonymous numbers');
+    const box0 = label && label.closest('section, div, label');
+    const cb = document.querySelector('input[type=checkbox]');
+    if (!label || !cb) return { ok: false, why: 'label or checkbox absent' };
+    const lb = box(label), cbox = box(cb);
+    return { ok: true, labelCy: Math.round(lb.cy), checkboxCy: Math.round(cbox.cy), offsetPx: Math.round(Math.abs(lb.cy - cbox.cy) * 10) / 10 };
+  })()`,
+  app: String.raw`(() => {
+    ${HELPERS}
+    const row = findText('label, span, div', 'High contrast');
+    const heading = findText('h2, h3, h4, strong, span, div', 'Palette files');
+    if (!row || !heading) return { ok: false, why: 'row or heading absent' };
+    const rowEl = row.closest('label, .setting-row, div') || row;
+    const rb = box(rowEl), hb = box(heading);
+    return { ok: true, gapPx: Math.round((hb.t - rb.b) * 10) / 10, rowBottom: Math.round(rb.b), headingTop: Math.round(hb.t) };
+  })()`,
+  prof: String.raw`(() => {
+    ${HELPERS}
+    const signOut = Array.from(document.querySelectorAll('button')).find((b) => b.textContent.trim() === 'Sign out' && b.getBoundingClientRect().left >= 340);
+    const change = Array.from(document.querySelectorAll('button')).find((b) => b.textContent.trim() === 'Change password' && b.getBoundingClientRect().left >= 340);
+    const current = deepest('Current password', 340);
+    const email = Array.from(document.querySelectorAll('*')).filter((e) => e.getBoundingClientRect().left >= 340 && e.children.length === 0 && e.textContent.includes('owner@example.test')).pop();
+    if (!signOut || !change || !current || !email) return { ok: false, why: 'sign out, change password, label or email absent' };
+    const so = box(signOut), cp = box(change), cur = box(current), em = box(email);
+    return {
+      ok: true,
+      signOutTopMinusChangeTopPx: Math.round(so.t - cp.t),
+      emailToLabelGapPx: Math.round((cur.t - em.b) * 10) / 10,
+    };
+  })()`,
+  prov: String.raw`(() => {
+    ${HELPERS}
+    const main = (e) => e.getBoundingClientRect().left >= 340;
+    const chip = deepest('Command providers & accounts', 340);
+    const heading = deepest('Providers', 340);
+    const save = Array.from(document.querySelectorAll('button')).find((b) => main(b) && b.textContent.trim() === 'Save provider');
+    const note = deepest('New agents start with this provider.', 340);
+    if (!chip || !heading || !save || !note) return { ok: false, why: 'chip, heading, save or note absent' };
+    let card = note;
+    while (card && card.getBoundingClientRect().width < 800) card = card.parentElement;
+    const select = Array.from(document.querySelectorAll('select')).find((s) => main(s));
+    if (!select) return { ok: false, why: 'default provider select absent' };
+    const sb = box(save), selb = box(select), cardb = box(card), hb = box(heading), cb = box(chip);
+    return {
+      ok: true,
+      chipToHeadingGapPx: Math.round((hb.t - cb.b) * 10) / 10,
+      saveCentreOffsetFromSelectPx: Math.round(Math.abs(sb.cy - selb.cy) * 10) / 10,
+      saveInsetFromCardRightPx: Math.round(cardb.r - sb.r),
+    };
+  })()`,
+};
+
+const browser = await chromium.launch(await chromiumOptions());
+let failures = 0;
+const report = (id: string, pass: boolean, detail: string) => {
+  if (!pass) failures++;
+  console.log(`${pass ? 'PASS' : 'FAIL'} ${id}: ${detail}`);
+};
+try {
+  const s = await openSeededThread(browser, { width: 1440, height: 900 }, { replyWait: 4000 });
+  const page: Page = s.page;
+  try {
+    await page.getByRole('button', { name: /^Settings$/ }).first().click();
+    await page.waitForTimeout(800);
+    // Clicks a settings-nav item (the column left of the content, not the app rail or the content pane).
+    const go = async (name: string) => {
+      const clicked = await page.evaluate((label) => {
+        const hit = Array.from(document.querySelectorAll('button')).find((b) => {
+          const r = b.getBoundingClientRect();
+          return b.textContent.trim() === label && r.left >= 60 && r.right <= 340 && r.width > 0;
+        });
+        if (!hit) return false;
+        hit.click();
+        return true;
+      }, name);
+      if (!clicked) throw new Error('settings nav item not found: ' + name);
+      await page.waitForTimeout(700);
+    };
+    if (ids.length === 0 || ids.includes('gen')) {
+      const m = (await page.evaluate(MEASURE.gen)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-gen-${tag}.png` });
+      report('gen', m.ok && m.offsetPx <= 1, JSON.stringify(m) + ' (limit 1px centre offset)');
+    }
+    if (ids.length === 0 || ids.includes('app')) {
+      await go('Appearance');
+      const m = (await page.evaluate(MEASURE.app)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-app-${tag}.png` });
+      report('app', m.ok && m.gapPx >= 16, JSON.stringify(m) + ' (need gap >= 16px)');
+    }
+    if (ids.length === 0 || ids.includes('prof')) {
+      await go('Profile');
+      const m = (await page.evaluate(MEASURE.prof)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-prof-${tag}.png` });
+      report('prof', m.ok && Math.abs(m.signOutTopMinusChangeTopPx) <= 2 && m.emailToLabelGapPx >= 8, JSON.stringify(m) + ' (need Sign out on the Change password row (<= 2px) and label gap >= 8px)');
+    }
+    if (ids.length === 0 || ids.includes('prov')) {
+      await go('Local server settings');
+      await go('Providers');
+      const m = (await page.evaluate(MEASURE.prov)) as any;
+      await page.screenshot({ path: `artifacts/r19-21/screens/by-eye-prov-${tag}.png` });
+      report('prov', m.ok && m.chipToHeadingGapPx >= 8 && m.saveCentreOffsetFromSelectPx <= 2 && m.saveInsetFromCardRightPx >= 16, JSON.stringify(m) + ' (need chip gap >= 8px, Save centre on the select row (<= 2px), Save inset >= 16px)');
+    }
+  } finally {
+    await s.stop();
+  }
+} finally {
+  await browser.close();
+}
+console.log(failures ? `FAIL by-eye probes: ${failures}` : 'PASS by-eye probes');
+process.exitCode = failures ? 1 : 0;
