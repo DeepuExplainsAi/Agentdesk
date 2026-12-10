@@ -1692,3 +1692,9 @@ body .workflow-stage .node-result summary {
 .settings-content button.primary {
   color: var(--text-primary);
 }
+
+/* Batch 24b A6: headings inside the shared ownership panel (Members, Permissions, Invitations,
+   Audit log) keep a gap above them instead of sitting flush on the element before. */
+.ownership h3 {
+  margin-top: var(--size-16px);
+}
