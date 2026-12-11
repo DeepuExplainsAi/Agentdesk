@@ -275,6 +275,8 @@ export class ProviderPool {
         } catch {
           return;
         }
+        // After a cancel, a buffered turn end is not this turn's boundary: the exit rejects the turn.
+        if (cancelling) return;
         if (event?.type === 'turn.end') return finish();
         try {
           onLine(event);

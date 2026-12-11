@@ -38,6 +38,11 @@ lines.on('line', (line) => {
     }, 150);
     return;
   }
+  if (req.mode === 'burst') {
+    // A delta and its turn end in one write: the turn end sits in the same chunk as the delta.
+    process.stdout.write(JSON.stringify({ type: 'delta', text: 'first' }) + '\n' + JSON.stringify({ type: 'turn.end' }) + '\n');
+    return;
+  }
   if (req.mode === 'hang') {
     // Never ends the turn: only a cancel or a kill frees the pool slot.
     out({ type: 'delta', text: 'hanging' });
