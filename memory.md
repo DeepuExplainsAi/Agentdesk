@@ -330,3 +330,19 @@ Gates on code head `ded080a` (the last code change in this batch, a probe file; 
   - B6 (B24M-L1): open. Resume is only offered for the demo provider after a restart, and a live-provider Resume would repeat the answer.
 - Part C gates on dbe7713: vitest 161 files, 561 passed, 2 skipped, exit 0. tsc 0. Containment 11 passed, 0 failed, 2 skipped, exit 0. init.sh 0. Settings sweep 544 controls, 0 failures.
 - Open rows: B6 (B24M-L1).
+
+
+## Batch 24o (carried B6 and contrast, MCP, analytics) on ccf844d
+
+- 0A B6 live-provider continuation: OPEN, not built. Needs a continuation contract and a fake live provider for the screen check.
+- 0B contrast rows re-checked with by-eye-probes ids sp, sad, am, cr: all PASS. Enabled 12.56:1, disabled 5.43:1, against 4.5:1. No code change, no commit.
+- 0C run 48731841279 artifacts: could not open. Zip downloads are on productionresultssa17.blob.core.windows.net, not an allowed host. README unchanged.
+- Item 1 (MCP test lists names before adding): e2c9b45 red, 3722034 fix (mcp.probe). Screens at 1440 and 390 PASS.
+- Item 2 (MCP failure log line): 9b22dea red, c4f14a7 fix. App log is API stdout. 1440 PASS.
+- Item 3 (failed tool step, one action): 15b4315 red UI (its script had a tsc error fixed in 2c77cd3), 26f4cac fix (run() reloads after errors). 1440 PASS.
+- Item 4 (restart and retry once, trace line): 76658ec red, b20a677 fix. 1440 PASS.
+- Item 5 (crash-cut turn, one Resume or Close): OPEN, not built.
+- Item 6 (network page and polling switch): OPEN, not built.
+- Item 7 (analytics interval and sent record): 173bd06 red, ccf844d fix. Record is its own command (analytics.record). 1440 PASS.
+- Gates on ccf844d: vitest 165 files, 567 passed, 2 skipped (569), exit 0. tsc 0. Containment 11 passed, 0 failed, 2 skipped, exit 0. init.sh 0. Settings sweep 544 controls, 0 failures.
+- Open rows: 24O-0A (B6), 24O-0C (installer names), 24O-5, 24O-6.

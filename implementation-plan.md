@@ -164,3 +164,11 @@ Gate for this work: vitest, tsc, containment, init, settings sweep, plus the on-
 - Part B: B1 closes B24L-C; B2, B3, B4 done with red and green probes; B5 not reproduced; B6 open.
 - Gates on dbe7713: vitest 161 files, 561 passed, 2 skipped, exit 0; tsc 0; containment 11 passed, 0 failed, 2 skipped; init.sh 0; settings sweep 544 controls, 0 failures.
 - Open: B6 (B24M-L1). Needs a live-provider continuation contract before it can close.
+
+
+## Batch 24o (carried B6 and contrast, MCP, analytics)
+
+- Done: items 1, 2, 3, 4, 7, each with red and fix commits and a screen check (see feature-tracker.md 24O rows).
+- Green by measurement, no commit: 0B contrast rows (enabled 12.56:1, disabled 5.43:1).
+- Open: 0A B6 live continuation contract; 0C installer file names (artifacts blocked); item 5 crash-cut Resume or Close; item 6 network page and polling switch.
+- Gates on ccf844d: vitest 165 files, 567 passed, 2 skipped (569), exit 0; tsc 0; containment 11 passed, 0 failed, 2 skipped, exit 0; init.sh 0; settings sweep 544 controls, 0 failures.
