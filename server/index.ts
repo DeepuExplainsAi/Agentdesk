@@ -1,4 +1,5 @@
 import { currentActor } from './request-context';
+import { openEventStream } from './event-stream';
 import { registerTeamDepth } from './team-depth';
 import { remoteAccessAllowed } from './remote-access';
 import { Messaging } from './messaging';
@@ -305,28 +306,10 @@ app.get('/api/events', (req, res) => {
   }
   streams++;
   core.events.setMaxListeners(12);
-  res.writeHead(200, {
-    'Content-Type': 'text/event-stream',
-    Connection: 'keep-alive',
-    'Cache-Control': 'no-cache',
-    'X-Accel-Buffering': 'no',
-  });
-  res.write('event: ready\ndata: {}\n\n');
-  // No protected payloads in SSE. Every event/heartbeat revalidates session and grants.
-  const changed = (event = 'change') => {
-    if (!auth.resolve(req)) {
-      res.end();
-      return;
-    }
-    res.write(`event: ${event}\ndata: {}\n\n`);
-  };
-  // A keep-alive is a ping, not a change: the client refetches only on real changes.
-  core.events.on('change', changed);
-  const timer = setInterval(() => changed('ping'), 20000);
+  // The keep-alive is a `ping` the client ignores (Batch 25 K3); only `change` refetches.
+  openEventStream(req, res, { events: core.events, resolve: () => auth.resolve(req) });
   req.on('close', () => {
     streams--;
-    clearInterval(timer);
-    core.events.off('change', changed);
   });
 });
 app.use('/api', (_req, res) => {
