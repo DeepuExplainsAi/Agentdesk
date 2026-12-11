@@ -2379,6 +2379,7 @@
   "diagTitle": "Diagnóstico",
   "diagExport": "Exportar diagnóstico",
   "diagExportHint": "Um ZIP com versão do app, plataforma, versão do esquema, uso de 7 dias por agente, as últimas 20 linhas de auditoria com segredos ocultados e o estado dos runners. Não inclui prompts, conteúdo de arquivos nem chaves.",
+  "diagOlderTurn": "Mostrando um turno anterior: {agent}, {time}. O turno mais recente não fez chamadas de ferramentas.",
   "diagTurnTitle": "Etapas do último turno",
   "diagNoTurn": "Nenhum turno foi executado nesta instalação ainda.",
   "vaultExposure": "Exposto: um login salvo só é preenchido no site exato, após sua aprovação. Não exposto: os segredos nunca chegam ao chat, a um modelo ou às exportações.",

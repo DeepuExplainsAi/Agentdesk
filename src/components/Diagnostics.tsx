@@ -1,6 +1,7 @@
 import { createSignal, Show, For } from 'solid-js';
 import { t as tr } from '../i18n';
 import { command, snapshot } from '../api';
+import { pickTurn } from '../turn-pick';
 
 /** Owner-only: exports the diagnostics zip and shows the steps of the most recent turn. */
 export function DiagnosticsPanel() {
@@ -9,11 +10,7 @@ export function DiagnosticsPanel() {
   const [turn, setTurn] = createSignal<any>();
   const [noTurn, setNoTurn] = createSignal(false);
   const [noSteps, setNoSteps] = createSignal(false);
-  const sorted = () =>
-    [...(snapshot()?.deliveries ?? [])].sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
-  // The newest turn that made tool calls. A later routine run may have no steps, and an
-  // empty list would hide the step that was asked about.
-  const latest = () => sorted().find((d) => (d.workSteps?.length ?? 0) > 0) ?? sorted()[0];
+  const [olderTurn, setOlderTurn] = createSignal<any>();
 
   async function exportZip() {
     setBusy(true);
@@ -35,14 +32,22 @@ export function DiagnosticsPanel() {
   }
 
   async function loadTurn() {
-    const delivery = latest();
-    setNoTurn(!delivery);
+    const pick = pickTurn(snapshot()?.deliveries ?? []);
+    setNoTurn(!pick);
     setNoSteps(false);
     setTurn(undefined);
-    if (!delivery) return;
+    setOlderTurn(undefined);
+    if (!pick) return;
     try {
-      const out = await command<any>('turn.steps', { deliveryId: delivery.id });
+      const out = await command<any>('turn.steps', { deliveryId: pick.delivery.id });
       setTurn(out);
+      // The pick is an older turn when the newest one made no tool calls: name it, so the steps are not
+      // read as the latest turn's.
+      if (!pick.newest)
+        setOlderTurn({
+          agent: out.agent || '',
+          time: new Date(pick.delivery.createdAt ?? 0).toLocaleString(),
+        });
       setNoSteps(!out.steps?.length);
     } catch (e) {
       setError((e as Error).message);
@@ -73,6 +78,9 @@ export function DiagnosticsPanel() {
       </Show>
       <Show when={noSteps()}>
         <p>{tr('diagNoSteps')}</p>
+      </Show>
+      <Show when={olderTurn()}>
+        <p role="status">{tr('diagOlderTurn', olderTurn())}</p>
       </Show>
       <Show when={turn()}>
         <ol class="turn-steps">

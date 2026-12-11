@@ -2379,6 +2379,7 @@
   "diagTitle": "Diagnostics",
   "diagExport": "Export diagnostics",
   "diagExportHint": "One zip: app version, platform, schema version, 7-day usage per agent, the last 20 audit rows with secrets redacted, and runner health. It holds no prompts, file contents or keys.",
+  "diagOlderTurn": "Showing an earlier turn: {agent}, {time}. The newest turn made no tool calls.",
   "diagTurnTitle": "Last turn steps",
   "diagNoTurn": "No turn has run on this install yet.",
   "vaultExposure": "Exposed: a saved login fills only into its exact site, after you approve. Not exposed: secret values never reach chat, a model, or exports.",

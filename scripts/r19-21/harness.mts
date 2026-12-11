@@ -95,9 +95,13 @@ function spawnChild(children: Child[], command: string, args: string[], env: Nod
 }
 
 /** A fresh browser profile at the app, owner created through the first-run form. */
-export async function freshOwner(browser: Browser, webUrl: string) {
+export async function freshOwner(
+  browser: Browser,
+  webUrl: string,
+  viewport = { width: 1440, height: 900 },
+) {
   const context = await browser.newContext({
-    viewport: { width: 1440, height: 900 },
+    viewport,
     extraHTTPHeaders: { Origin: webUrl },
   });
   const page = await context.newPage();
