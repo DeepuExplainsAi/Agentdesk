@@ -1,4 +1,5 @@
 import { ProviderPool, type PoolHealth } from './provider-pool';
+import { turnHistory } from './turn-history';
 import { ProviderQueue } from './provider-queue';
 import { contextPolicy } from './provider-preferences';
 import { beginWorkStep } from './work-steps';
@@ -1240,15 +1241,15 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       // A shortened packet must not consume IDs for wholly omitted peer replies.
       if (context.packet.length < (d.packet?.length || 0)) d.contextMessageIds = [];
       const selectHistory = () =>
-        core
-          .snapshot()
-          .messages.filter(
-            (m) =>
-              m.conversationId === d.conversationId &&
-              m.status === 'complete' &&
-              !m.deletedAt &&
-              (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
-          );
+        turnHistory(
+          core.snapshot().messages.filter((m) => m.conversationId === d.conversationId),
+          d,
+        ).filter(
+          (m) =>
+            m.status === 'complete' &&
+            !m.deletedAt &&
+            (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
+        );
       let prepared = await prepareTurnHistory(
         core,
         d,

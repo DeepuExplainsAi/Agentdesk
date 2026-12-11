@@ -3,6 +3,7 @@ import {
   selectedAccount,
   contextPolicy,
 } from './provider-preferences';
+import { turnHistory } from './turn-history';
 import { accumulateUsage } from '../shared/usage';
 import type { ReportedUsage } from '../shared/types';
 import { limitFromHeaders } from '../shared/provider-limits';
@@ -440,16 +441,15 @@ export async function openAIStream(
     );
   if (!provider.enabled) throw new PublicError('Provider is disabled');
   const selectHistory = () =>
-    core
-      .snapshot()
-      .messages.filter(
-        (m) =>
-          m.conversationId === d.conversationId &&
-          m.status === 'complete' &&
-          (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user') &&
-          (m.role === 'assistant' || m.id === d.id || m.createdAt < d.createdAt),
-      )
-      .filter((m) => !m.deletedAt);
+    turnHistory(
+      core.snapshot().messages.filter((m) => m.conversationId === d.conversationId),
+      d,
+    ).filter(
+      (m) =>
+        m.status === 'complete' &&
+        !m.deletedAt &&
+        (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
+    );
 
   const memories = memoryContext(core, a.id, d.text);
   const skills = core
