@@ -6,6 +6,8 @@ import { chromium } from 'playwright-core';
 import { chromiumOptions } from '../../server/chromium';
 import { startStack, freshOwner, commandCaller } from './harness.mts';
 import { startFakeProvider } from './fake-provider.mts';
+// @ts-expect-error plain .mjs helper
+import { thinkingVerdict } from './thinking-verdict.mjs';
 
 const shots = 'artifacts/r19-21/screens';
 const notes = 'artifacts/r19-21/notes/c1-thinking-onscreen.md';
@@ -54,8 +56,9 @@ try {
   );
   await section.locator('summary').click();
   const reasonVisible = await section.locator('.thinking-text').isVisible();
+  const reasonMatches = (await section.locator('.thinking-text').innerText()).includes(REASON);
   say(
-    `opened: ${(await openNow()) ? 'yes' : 'no'}; reasoning visible: ${reasonVisible ? 'yes' : 'no'}; reasoning text matches: ${(await section.locator('.thinking-text').innerText()).includes(REASON) ? 'yes' : 'no'}`,
+    `opened: ${(await openNow()) ? 'yes' : 'no'}; reasoning visible: ${reasonVisible ? 'yes' : 'no'}; reasoning text matches: ${reasonMatches ? 'yes' : 'no'}`,
   );
   await page.screenshot({ path: `${shots}/c1-thinking-open.png` });
   await page.reload();
@@ -87,6 +90,8 @@ try {
     'saved thinking state after collapse: ' +
       (savedKeys.length ? savedKeys.join(', ') : 'none (collapsed)'),
   );
+  // Collapsed means no saved key says open.
+  const savedCollapsed = !savedKeys.some((k) => k.endsWith('=1'));
   await page.reload();
   await page
     .getByRole('button', { name: new RegExp('^Lead\\b') })
@@ -101,12 +106,16 @@ try {
     `after collapse and reload, still collapsed: ${afterClosedReload ? 'no' : 'yes'}; answer visible: ${(await answerVisible()) ? 'yes' : 'no'}`,
   );
   await page.screenshot({ path: `${shots}/c1-thinking-collapsed-after-reload.png` });
-  ok =
-    !first &&
-    reasonVisible &&
-    afterOpenReload === true &&
-    afterClosedReload === false &&
-    (await answerVisible());
+  // Every recorded check is in the pass condition (Batch 25 D5).
+  ok = thinkingVerdict({
+    openedFirst: first,
+    reasonVisible,
+    reasonMatches,
+    afterOpenReload,
+    afterClosedReload,
+    answerVisible: await answerVisible(),
+    savedCollapsed,
+  });
 } catch (error) {
   say(`error: ${(error as Error).message}`);
 } finally {
