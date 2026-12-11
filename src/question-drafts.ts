@@ -26,3 +26,15 @@ export function clearQuestionDraftsInTab(): void {
     clearQuestionDrafts(sessionStorage);
   } catch {}
 }
+
+// A 401 ends only the session its request belonged to. A request sent before a newer sign-in must not clear
+// the newer session's drafts in this tab (Batch 25 D3). Returns whether the drafts were cleared.
+export function clearDraftsForExpiredSession(
+  storage: Parameters<typeof clearQuestionDrafts>[0],
+  requestEpoch: number,
+  currentEpoch: number,
+): boolean {
+  if (requestEpoch !== currentEpoch) return false;
+  clearQuestionDrafts(storage);
+  return true;
+}

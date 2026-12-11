@@ -1,4 +1,4 @@
-import { clearQuestionDraftsInTab } from './question-drafts';
+import { clearDraftsForExpiredSession } from './question-drafts';
 import { clearFailedBrowserMessages, currentSessionEpoch } from './browserFailedMessages';
 import { createSignal } from 'solid-js';
 import type { Snapshot } from '../shared/types';
@@ -70,7 +70,10 @@ async function send<T>(kind: 'command' | 'timer', name: string, input: unknown):
   const body = await response.json();
   if (response.status === 401) {
     clearFailedBrowserMessages(generation);
-    clearQuestionDraftsInTab();
+    // Drafts go only when this request's session is still the current one (Batch 25 D3).
+    try {
+      clearDraftsForExpiredSession(sessionStorage, generation, currentSessionEpoch());
+    } catch {}
     setIdentity(null);
     setSnapshot(undefined);
     eventStream?.close();
