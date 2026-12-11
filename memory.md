@@ -346,3 +346,20 @@ Gates on code head `ded080a` (the last code change in this batch, a probe file; 
 - Item 7 (analytics interval and sent record): 173bd06 red, ccf844d fix. Record is its own command (analytics.record). 1440 PASS.
 - Gates on ccf844d: vitest 165 files, 567 passed, 2 skipped (569), exit 0. tsc 0. Containment 11 passed, 0 failed, 2 skipped, exit 0. init.sh 0. Settings sweep 544 controls, 0 failures.
 - Open rows: 24O-0A (B6), 24O-0C (installer names), 24O-5, 24O-6.
+
+
+## Batch 25 (audit apostrophe, live continuation, crash-cut turn) on a5bd26d
+
+Done, each as red, fix, commit, push:
+- 25-A1 audit redaction through apostrophes: red 2895144 (1 failed, stored outcome not scrubbed), fix ef66370. `scrubUrls` matches through apostrophes; `recordAudit` and export scrub target and outcome. Tests: batch25 audit test plus 11 audit and diagnostics tests passed. No screen (server only).
+- K1 (0A, live continuation): red recorded in b6dcd97's test file: a dropped HTTP stream threw `TypeError: terminated`, which was not a stream break. Fix b6dcd97: a drop after shown text is a resumable `streamBreak`; `reader.cancel()` in `finally` no longer replaces the error; resume sends the stored partial as the assistant turn with a continue instruction and skips repeated shown text. Tests: batch25-live-continuation 1 passed; 43 related files 200 passed. Screen `scripts/r19-21/batch25-k1-live-check.mts` (run k1b): 10 PASS at 1440 and 390 (120 chars kept, one Resume response, 322/322 chars, 1 visible copy, continue request got 120 partial chars). The 1440 stopped line ends at "sta" because the kept partial ends there, not because of clipping.
+- K2 (item 5, crash-cut turn): red in a5bd26d's test file: a live turn cut by a crash reopened with `resumable` false. Fix a5bd26d: restart recovery sets `resumable` for demo turns or for live turns that ran no tools (`workSteps`). Tests: batch25-crash-live, batch24m-crash, K1 test: 4 passed. Screen `scripts/r19-21/batch25-k2-live-crash-check.mts` (run k2a): 4 PASS at 1440 and 390 (SIGKILL mid-stream, 80 chars kept, one Continue, 366/366 chars, 1 visible copy).
+
+Open, not started:
+- K3 (item 6, network page and polling switch): the candidate `src/components/Reach.tsx` L120–147 is the Operations backup interval, not a network page. Real surfaces: `src/api.ts` `command` (single client request path; also `fetch` in `authRequest`, `connect`, `Account.tsx`), `EventSource('/api/events')` in `connect`, polling in `src/App.tsx` heartbeat (15 s, `team.heartbeat`), `src/components/Depth.tsx` refetch (2 s), `src/components/ChatInsight.tsx` refetch while a row runs. Needs a client request log, a polling switch gating those timers, a new page with 12-locale keys, and screens at 1440 and 390. Not built.
+- K4 (0C, installer names of run 48731841279): retry not yet made in this batch. Earlier attempt failed on the blob host. Leave the README install line alone unless the names are read.
+- B1, B2, B3, C1–C3, D1–D5, E1–E7: not started.
+- Part F gates: not run on the final head.
+- Batch 24n carry-over still open: B4 screenshot (Marketplace toolbar, `soonAllShown`, category All) at 1440 and 390; tracker rows for B1–B5, A2, A3 and P0; the 24n section in this file (this section does not cover it).
+
+Open rows at a5bd26d: K3, K4, B1–B3, C1–C3, D1–D5, E1–E7, F, and the 24n carry-over.
