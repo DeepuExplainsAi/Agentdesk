@@ -132,6 +132,10 @@ export async function mcpExchange(
     });
   });
 }
+const STOPPED_BEFORE_ANSWER = 'MCP process ended before responding';
+const RESTARTED_TRACE =
+  'The server stopped during the call. AgentDesk restarted it and retried once.';
+
 const toolList = z.object({
   tools: z
     .array(
@@ -258,6 +262,7 @@ export function registerMcp(core: Core, secrets?: Secrets) {
       throw new PublicError('Always allow requires an explicit agent');
     core.store.put('mcpApprovals', { ...request, status: approved ? 'running' : 'refused' });
     if (!approved) return { ok: true, status: 'refused' };
+    let trace: string | undefined;
     try {
       const currentTarget = request.agentId
         ? core.store.get<any>('mcpTargets', request.serverId + '-' + request.agentId)
@@ -298,21 +303,41 @@ export function registerMcp(core: Core, secrets?: Secrets) {
           tools: [...new Set([...grant.tools, request.tool])],
         });
       }
-      const result = await mcpExchange(
-        config,
-        'tools/call',
-        { name: request.tool, arguments: request.args },
-        cwd(config.id),
-        10000,
-        262144,
-        request.accountId
-          ? { MCP_ACCESS_TOKEN: secrets?.get('mcp-account-' + request.accountId) || '' }
-          : {},
-      );
-      core.store.put('mcpApprovals', { ...request, status: 'done', result });
+      const exchange = () =>
+        mcpExchange(
+          config,
+          'tools/call',
+          { name: request.tool, arguments: request.args },
+          cwd(config.id),
+          10000,
+          262144,
+          request.accountId
+            ? { MCP_ACCESS_TOKEN: secrets?.get('mcp-account-' + request.accountId) || '' }
+            : {},
+        );
+      let result: unknown;
+      try {
+        result = await exchange();
+      } catch (e) {
+        // Batch 24o item 4: only a server that stopped before answering is restarted, and only once.
+        if (publicMessage(e) !== STOPPED_BEFORE_ANSWER) throw e;
+        trace = RESTARTED_TRACE;
+        result = await exchange();
+      }
+      core.store.put('mcpApprovals', {
+        ...request,
+        status: 'done',
+        result,
+        ...(trace ? { trace } : {}),
+      });
       return result;
     } catch (e) {
-      core.store.put('mcpApprovals', { ...request, status: 'failed', error: publicMessage(e) });
+      core.store.put('mcpApprovals', {
+        ...request,
+        status: 'failed',
+        error: publicMessage(e),
+        ...(trace ? { trace } : {}),
+      });
       throw e;
     }
   });
