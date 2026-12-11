@@ -52,8 +52,9 @@ export class Runtime {
         core.delivery({
           ...d,
           status: 'stopped',
-          // The offline demo replays the same answer, so the interrupted turn can continue.
-          resumable: d.provider === 'demo',
+          // The offline demo replays the same answer. A live turn continues from its partial answer, and only
+          // when it ran no tools: a resume must not repeat tool side effects.
+          resumable: d.provider === 'demo' || !d.workSteps?.length,
           quietPending: false,
           error: 'Interrupted by server restart',
           workSteps: d.workSteps?.map((s) =>
@@ -152,9 +153,9 @@ export class Runtime {
     const c = this.core;
     d.steering = consumeSteering(c, a.id, d.conversationId);
     // A retried turn writes over its failed answer: the reply keeps the same message id and position.
-    const failedReply = c.snapshot().messages.find(
-      (m) => m.deliveryId === d.id && m.role === 'assistant',
-    );
+    const failedReply = c
+      .snapshot()
+      .messages.find((m) => m.deliveryId === d.id && m.role === 'assistant');
     // A resumed turn keeps the partial answer already shown and appends to it.
     const resumedText = d.resumed && failedReply ? failedReply.text : '';
     const message: Message = {
