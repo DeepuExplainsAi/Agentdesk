@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { zipSync, strToU8 } from 'fflate';
 import type { Core } from './core';
-import { redactArguments } from './audit';
+import { redactArguments, scrubUrls } from './audit';
 import { providerHealth } from './runner';
 
 const DAY = 86400000;
@@ -45,6 +45,8 @@ export function buildDiagnostics(core: Core, now = Date.now()): Uint8Array {
       .all() as any[]
   ).map((row) => ({
     ...row,
+    target: scrubUrls(row.target ?? ''),
+    outcome: scrubUrls(row.outcome ?? ''),
     args: row.args ? JSON.stringify(redactArguments(JSON.parse(row.args))).slice(0, 300) : null,
   }));
   return zipSync(

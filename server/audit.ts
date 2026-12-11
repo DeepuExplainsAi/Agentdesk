@@ -24,16 +24,20 @@ export type AuditEntry = {
 const CREDENTIAL_PARAM = /token|key|secret|pass|pwd|sig|auth|code|session|credential|cookie/i;
 /** Removes userinfo and credential-named query values from every URL inside a string. */
 export function scrubUrls(text: string): string {
-  return text.replace(/https?:\/\/[^\s"'<>]+/gi, (raw) => {
+  // An apostrophe can sit inside a URL value, so the match runs through it. A quote that closes the
+  // URL in running text is kept outside the match.
+  return text.replace(/https?:\/\/[^\s"<>]+/gi, (match) => {
+    const trailing = match.endsWith("'") ? "'" : '';
+    const raw = trailing ? match.slice(0, -1) : match;
     try {
       const url = new URL(raw);
       url.username = '';
       url.password = '';
       for (const key of [...url.searchParams.keys()])
         if (CREDENTIAL_PARAM.test(key)) url.searchParams.set(key, '[redacted]');
-      return url.toString().replace(/%5Bredacted%5D/g, '[redacted]');
+      return url.toString().replace(/%5Bredacted%5D/g, '[redacted]') + trailing;
     } catch {
-      return raw;
+      return match;
     }
   });
 }
@@ -60,8 +64,8 @@ export function recordAudit(db: DatabaseSync, entry: AuditEntry) {
     Date.now(),
     entry.actor || 'anonymous',
     entry.action,
-    entry.target ?? '',
-    entry.outcome.slice(0, 2000),
+    scrubUrls(entry.target ?? ''),
+    scrubUrls(entry.outcome).slice(0, 2000),
     entry.surface,
     entry.agent ?? '',
     entry.decision,
