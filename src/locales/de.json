@@ -2403,5 +2403,6 @@
   "m8d94a07ad797": "Durch einen Neustart unterbrochen",
   "r24oProbeAction": "Vor dem Hinzufügen testen",
   "r24oProbeFound": "Diese Werkzeuge meldet der Server:",
-  "r24oProbeNone": "Dieser Server meldet keine Werkzeuge."
+  "r24oProbeNone": "Dieser Server meldet keine Werkzeuge.",
+  "r24oTestServer": "Diesen Server testen"
 }

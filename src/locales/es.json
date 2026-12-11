@@ -2403,5 +2403,6 @@
   "m8d94a07ad797": "Interrumpido por un reinicio",
   "r24oProbeAction": "Probar antes de añadir",
   "r24oProbeFound": "Herramientas que informa este servidor:",
-  "r24oProbeNone": "Este servidor no informa herramientas."
+  "r24oProbeNone": "Este servidor no informa herramientas.",
+  "r24oTestServer": "Probar este servidor"
 }

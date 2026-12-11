@@ -2403,5 +2403,6 @@
   "m8d94a07ad797": "Interrupted by a restart",
   "r24oProbeAction": "Test before adding",
   "r24oProbeFound": "Tools this server reports:",
-  "r24oProbeNone": "This server reports no tools."
+  "r24oProbeNone": "This server reports no tools.",
+  "r24oTestServer": "Test this server"
 }

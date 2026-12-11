@@ -9,6 +9,8 @@ export function McpSettings() {
     [accountId, setAccountId] = createSignal('');
   const [data, setData] = createSignal<any>({ servers: [], approvals: [] });
   const [probe, setProbe] = createSignal<any[] | undefined>();
+  // Batch 24o item 3: the names a failed call's server reports, shown on that call's row.
+  const [rowTest, setRowTest] = createSignal<{ id: string; tools?: any[] } | undefined>();
   const [name, setName] = createSignal(''),
     [executable, setExecutable] = createSignal(''),
     [args, setArgs] = createSignal('[]');
@@ -238,6 +240,36 @@ export function McpSettings() {
               </Show>
               <Show when={request.result || request.error}>
                 <pre>{request.error || JSON.stringify(request.result, null, 2)}</pre>
+              </Show>
+              <Show when={request.trace}>
+                <p role="status">{request.trace}</p>
+              </Show>
+              <Show when={request.status === 'failed'}>
+                <button
+                  class="subtle"
+                  onClick={async () => {
+                    const result = await run('mcp.tools', { id: request.serverId });
+                    if (result) setRowTest({ id: request.id, tools: result.tools });
+                  }}
+                >
+                  {tr('r24oTestServer')}
+                </button>
+                <Show when={rowTest()?.id === request.id}>
+                  <div role="status">
+                    <Show when={rowTest()!.tools?.length} fallback={<p>{tr('r24oProbeNone')}</p>}>
+                      <p>{tr('r24oProbeFound')}</p>
+                      <ul>
+                        <For each={rowTest()!.tools}>
+                          {(t: any) => (
+                            <li>
+                              <strong>{t.name}</strong>
+                            </li>
+                          )}
+                        </For>
+                      </ul>
+                    </Show>
+                  </div>
+                </Show>
               </Show>
             </div>
           )}
