@@ -30,6 +30,13 @@ export async function startFakeProvider(): Promise<FakeProvider> {
         [...messages].reverse().find((m) => m.role === 'user')?.content ?? '',
       );
       const answered = messages[messages.length - 1]?.role === 'tool';
+      // Batch 25 D2: a plain server error, not a rate limit, so the turn's notice is the generic one.
+      if (/boom/i.test(lastUser)) {
+        log.push('server-error');
+        res.writeHead(500, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: { message: 'internal' } }));
+        return;
+      }
       if (/ratelimit/i.test(lastUser)) {
         log.push('rate-limit');
         res.writeHead(429, { 'Content-Type': 'application/json' });

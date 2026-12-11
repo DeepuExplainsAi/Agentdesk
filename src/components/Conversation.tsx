@@ -1,4 +1,5 @@
 import { narrationVisible } from '../../shared/response-style';
+import { latestFailure } from '../turn-notice';
 import BrowserActivity from './BrowserActivity';
 import Delegations from './Delegations';
 import Questions, { canAnswerQuestions } from './Questions';
@@ -189,8 +190,7 @@ export default function Conversation(props: {
     () =>
       (snapshot()?.messages || [])
         .filter(
-          (m) =>
-            m.role === 'user' && m.conversationId === cid() && !m.replacedBy && !m.deletedAt,
+          (m) => m.role === 'user' && m.conversationId === cid() && !m.replacedBy && !m.deletedAt,
         )
         .at(-1)?.id || '',
   );
@@ -779,10 +779,7 @@ export default function Conversation(props: {
                     <Show when={m.role === 'assistant' && m.reasoning}>
                       <ThinkingSection id={m.id} text={m.reasoning || ''} />
                     </Show>
-                    <Show
-                      when={editingTurn() === m.id}
-                      fallback={<MessageText text={m.text} />}
-                    >
+                    <Show when={editingTurn() === m.id} fallback={<MessageText text={m.text} />}>
                       <form
                         class="turn-edit"
                         onSubmit={(e) => {
@@ -803,7 +800,11 @@ export default function Conversation(props: {
                           }}
                         />
                         <div class="turn-edit-actions">
-                          <button class="subtle small" type="button" onClick={() => setEditingTurn('')}>
+                          <button
+                            class="subtle small"
+                            type="button"
+                            onClick={() => setEditingTurn('')}
+                          >
                             {tr('m19766ed6ccb2')}
                           </button>
                           <button class="small" type="submit" disabled={!editTurnText().trim()}>
@@ -1304,10 +1305,11 @@ export default function Conversation(props: {
           <div class="notice error">
             <Icon name="circle" size="var(--size-14px)" />
             {(() => {
-              const limited = messages().find(
-                (m) => m.status === 'error' && m.errorReason === 'rate_limited',
-              );
-              return limited ? limitLine(limited, 'notice') : tr('m57d960736983');
+              // The notice describes the latest failed turn; an older rate limit does not decide it (Batch 25 D2).
+              const failed = latestFailure(messages());
+              return failed?.errorReason === 'rate_limited'
+                ? limitLine(failed, 'notice')
+                : tr('m57d960736983');
             })()}
           </div>
         </Show>
