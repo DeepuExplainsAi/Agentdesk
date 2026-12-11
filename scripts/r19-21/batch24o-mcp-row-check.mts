@@ -47,7 +47,7 @@ try {
   // Item 3
   await addServer('Refuses', [FIXTURE, '--refuse-call']);
   await requestEcho('Refuses');
-  const testBtn: Page['locator'] = page.getByRole('button', {
+  const testBtn = page.getByRole('button', {
     name: 'Test this server',
     exact: true,
   });
