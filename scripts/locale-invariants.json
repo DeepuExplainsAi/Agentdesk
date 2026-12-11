@@ -129,6 +129,9 @@
     "⇧⌘A",
     "⌘ K",
     "100%",
-    "{count} ms"
+    "{count} ms",
+    "Polling",
+    "Status",
+    "Timer"
   ]
 }

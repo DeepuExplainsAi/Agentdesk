@@ -2407,5 +2407,21 @@
   "r24oTestServer": "Test this server",
   "r24oAnalyticsInterval": "Sends at most once per day per install, and only after a successful turn.",
   "r24oAnalyticsSentHeading": "What was sent",
-  "r24oAnalyticsNone": "Nothing has been sent."
+  "r24oAnalyticsNone": "Nothing has been sent.",
+  "m98e7e8609025": "Réseau",
+  "m4a2256229501": "Requêtes envoyées par cette application depuis ce navigateur. Avec l'interrogation désactivée, rien n'est envoyé par minuterie.",
+  "mbf72526d8f3f": "Interrogation",
+  "mcf0a871e2180": "Activé. L'application vérifie et actualise l'état par minuterie.",
+  "me61a2e14fba5": "Désactivé. L'application n'envoie rien par minuterie. Vos actions envoient toujours des requêtes.",
+  "m130012fd57ca": "Requêtes de la dernière minute",
+  "m37d24b024a77": "Aucune requête dans la dernière minute.",
+  "mef2a30d7c93a": "Heure",
+  "m47932d5f8a1a": "Type",
+  "md1fb8c136dbf": "Requête",
+  "m507e9e1c3aa6": "Statut",
+  "m6ba6b52ef01d": "Commande",
+  "m0866d648739e": "Requête web",
+  "m463f0e5e3b13": "Flux d'événements",
+  "mcffed223daee": "Minuterie",
+  "mb1cafd6e0dc4": "Seules les {seconds} dernières secondes sont affichées. Les lignes sortent seules de la liste."
 }

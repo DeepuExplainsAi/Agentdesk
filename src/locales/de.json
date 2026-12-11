@@ -2407,5 +2407,21 @@
   "r24oTestServer": "Diesen Server testen",
   "r24oAnalyticsInterval": "Höchstens einmal pro Tag und Installation, nur nach einem erfolgreichen Durchlauf.",
   "r24oAnalyticsSentHeading": "Was gesendet wurde",
-  "r24oAnalyticsNone": "Noch nichts gesendet."
+  "r24oAnalyticsNone": "Noch nichts gesendet.",
+  "m98e7e8609025": "Netzwerk",
+  "m4a2256229501": "Anfragen, die diese App aus diesem Browser sendet. Bei ausgeschaltetem Polling wird nichts per Timer gesendet.",
+  "mbf72526d8f3f": "Polling",
+  "mcf0a871e2180": "Ein. Die App meldet sich an und aktualisiert den Status per Timer.",
+  "me61a2e14fba5": "Aus. Die App sendet nichts per Timer. Deine eigenen Aktionen senden weiterhin Anfragen.",
+  "m130012fd57ca": "Anfragen der letzten Minute",
+  "m37d24b024a77": "In der letzten Minute keine Anfragen.",
+  "mef2a30d7c93a": "Zeit",
+  "m47932d5f8a1a": "Art",
+  "md1fb8c136dbf": "Anfrage",
+  "m507e9e1c3aa6": "Status",
+  "m6ba6b52ef01d": "Befehl",
+  "m0866d648739e": "Webanfrage",
+  "m463f0e5e3b13": "Ereignisstrom",
+  "mcffed223daee": "Timer",
+  "mb1cafd6e0dc4": "Es werden nur die letzten {seconds} Sekunden angezeigt. Einträge verschwinden automatisch aus der Liste."
 }

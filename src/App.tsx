@@ -20,7 +20,18 @@ import { Organization } from './components/Organization';
 import Logo from './assets/Logo';
 import { AuthGate } from './components/Account';
 import { createSignal, createMemo, createEffect, For, Show, onMount, onCleanup } from 'solid-js';
-import { snapshot, connect, act, notify, toast, setToast, connection, command } from './api';
+import {
+  snapshot,
+  connect,
+  act,
+  notify,
+  toast,
+  setToast,
+  connection,
+  command,
+  pollCommand,
+} from './api';
+import { pollingEnabled } from './net-log';
 import type { Agent } from '../shared/types';
 import Icon, { type IconName } from './components/Icon';
 import Avatar from './components/Avatar';
@@ -50,7 +61,8 @@ export type Page =
   | 'Team'
   | 'Credits'
   | 'Email'
-  | 'CRM';
+  | 'CRM'
+  | 'Network';
 export const pages: { name: Page; icon: IconName }[] = [
   { name: 'Agents', icon: 'bot' },
   { name: 'Workflows', icon: 'workflow' },
@@ -71,8 +83,13 @@ export default function App() {
   onMount(() => {
     const heartbeat = () => {
       setLimitNow(Date.now());
-      if (identity() && identity()?.role !== 'read-only' && document.visibilityState === 'visible')
-        void command('team.heartbeat', {
+      if (
+        pollingEnabled() &&
+        identity() &&
+        identity()?.role !== 'read-only' &&
+        document.visibilityState === 'visible'
+      )
+        void pollCommand('team.heartbeat', {
           status: localStorage.getItem('agentdesk:presence') === 'busy' ? 'busy' : 'online',
         }).catch(() => {});
     };
@@ -392,6 +409,7 @@ export default function App() {
                         'Vault',
                         'Team',
                         'Credits',
+                        'Network',
                       ] as Page[]
                     }
                   >

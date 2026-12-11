@@ -3,6 +3,7 @@ import { clearQuestionDraftsInTab } from '../question-drafts';
 import { t as tr, label as displayLabel } from '../i18n';
 import { createSignal, Show, For, type JSX } from 'solid-js';
 import { identity, authState, authRequest, connect, notify, snapshot, setSnapshot } from '../api';
+import { logRequest } from '../net-log';
 import Logo from '../assets/Logo';
 export function AuthGate(props: { children: JSX.Element }) {
   const [email, setEmail] = createSignal('');
@@ -168,6 +169,7 @@ export function Ownership(props: { auditOnly?: boolean; view?: 'members' | 'perm
       headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': authState().csrf || '' },
       body: JSON.stringify(input),
     });
+    logRequest('request', 'team.' + action, String(r.status));
     const body = await r.json();
     if (!r.ok) throw new Error(body.error);
     return body.result;

@@ -2,6 +2,7 @@ import { clearQuestionDraftsInTab } from './question-drafts';
 import { clearFailedBrowserMessages, currentSessionEpoch } from './browserFailedMessages';
 import { createSignal } from 'solid-js';
 import type { Snapshot } from '../shared/types';
+import { logRequest, pollingEnabled } from './net-log';
 export const [userPreferences, setUserPreferences] = createSignal<any>();
 export const [identity, setIdentity] = createSignal<{
   id: string;
@@ -22,6 +23,7 @@ export async function authRequest(action: string, input: unknown = {}) {
     headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': authState().csrf || '' },
     body: JSON.stringify(input),
   });
+  logRequest('request', 'auth.' + action, String(r.status));
   const body = await r.json();
   if (!r.ok) throw new Error(body.error || 'Account request failed');
   if (body.user) {
@@ -44,6 +46,19 @@ export function notify(message: string) {
 /** The session ended while the command was in flight: nothing it did is retried or kept. */
 export class SessionExpiredError extends Error {}
 export async function command<T = any>(name: string, input: unknown = {}): Promise<T> {
+  return send('command', name, input);
+}
+
+/** A request the app sends on its own timer. Nothing is sent while polling is off. */
+export async function pollCommand<T = any>(
+  name: string,
+  input: unknown = {},
+): Promise<T | undefined> {
+  if (!pollingEnabled()) return undefined;
+  return send('timer', name, input);
+}
+
+async function send<T>(kind: 'command' | 'timer', name: string, input: unknown): Promise<T> {
   // The session this request belongs to. A late 401 can end only this session.
   const generation = currentSessionEpoch();
   const response = await fetch('/api/command', {
@@ -51,6 +66,7 @@ export async function command<T = any>(name: string, input: unknown = {}): Promi
     headers: { 'Content-Type': 'application/json', 'X-CSRF-Token': authState().csrf || '' },
     body: JSON.stringify({ command: name, input, requestId: crypto.randomUUID() }),
   });
+  logRequest(kind, name, String(response.status));
   const body = await response.json();
   if (response.status === 401) {
     clearFailedBrowserMessages(generation);
@@ -97,18 +113,24 @@ export async function act<T = any>(name: string, input: unknown = {}): Promise<T
 export async function connect() {
   try {
     eventStream?.close();
-    const session = await (await fetch('/api/session')).json();
+    const sessionResponse = await fetch('/api/session');
+    logRequest('request', 'session', String(sessionResponse.status));
+    const session = await sessionResponse.json();
     setIdentity(session.user);
     setAuthState({ ...session, loading: false });
     if (!session.user) return;
     setUserPreferences(await command('user.preferences'));
     await refresh();
     const events = new EventSource('/api/events');
+    logRequest('stream', 'events', 'open');
     eventStream = events;
     events.addEventListener('ready', () => setConnection('connected'));
     events.addEventListener('change', refresh);
     events.onopen = () => setConnection('connected');
-    events.onerror = () => setConnection('offline');
+    events.onerror = () => {
+      logRequest('stream', 'events', 'error');
+      setConnection('offline');
+    };
     return () => events.close();
   } catch {
     setConnection('offline');

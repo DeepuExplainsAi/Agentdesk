@@ -2407,5 +2407,21 @@
   "r24oTestServer": "Test this server",
   "r24oAnalyticsInterval": "Sends at most once per day per install, and only after a successful turn.",
   "r24oAnalyticsSentHeading": "What was sent",
-  "r24oAnalyticsNone": "Nothing has been sent."
+  "r24oAnalyticsNone": "Nothing has been sent.",
+  "m98e7e8609025": "Rede",
+  "m4a2256229501": "Pedidos que este app envia deste navegador. Com a consulta desativada, nada é enviado por temporizador.",
+  "mbf72526d8f3f": "Consulta",
+  "mcf0a871e2180": "Ligado. O app verifica e atualiza o status por temporizador.",
+  "me61a2e14fba5": "Desligado. O app não envia nada por temporizador. Suas ações continuam enviando pedidos.",
+  "m130012fd57ca": "Pedidos do último minuto",
+  "m37d24b024a77": "Nenhum pedido no último minuto.",
+  "mef2a30d7c93a": "Hora",
+  "m47932d5f8a1a": "Tipo",
+  "md1fb8c136dbf": "Pedido",
+  "m507e9e1c3aa6": "Status",
+  "m6ba6b52ef01d": "Comando",
+  "m0866d648739e": "Pedido web",
+  "m463f0e5e3b13": "Fluxo de eventos",
+  "mcffed223daee": "Temporizador",
+  "mb1cafd6e0dc4": "Só os últimos {seconds} segundos são mostrados. As linhas saem da lista sozinhas."
 }

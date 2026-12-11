@@ -2407,5 +2407,21 @@
   "r24oTestServer": "Probar este servidor",
   "r24oAnalyticsInterval": "Como máximo una vez al día por instalación, solo tras un turno correcto.",
   "r24oAnalyticsSentHeading": "Lo que se envió",
-  "r24oAnalyticsNone": "Todavía no se ha enviado nada."
+  "r24oAnalyticsNone": "Todavía no se ha enviado nada.",
+  "m98e7e8609025": "Red",
+  "m4a2256229501": "Solicitudes que esta aplicación envía desde este navegador. Con el sondeo desactivado, no se envía nada por temporizador.",
+  "mbf72526d8f3f": "Sondeo",
+  "mcf0a871e2180": "Activado. La aplicación se comprueba y actualiza el estado por temporizador.",
+  "me61a2e14fba5": "Desactivado. La aplicación no envía nada por temporizador. Tus acciones siguen enviando solicitudes.",
+  "m130012fd57ca": "Solicitudes del último minuto",
+  "m37d24b024a77": "No hay solicitudes en el último minuto.",
+  "mef2a30d7c93a": "Hora",
+  "m47932d5f8a1a": "Tipo",
+  "md1fb8c136dbf": "Solicitud",
+  "m507e9e1c3aa6": "Estado",
+  "m6ba6b52ef01d": "Comando",
+  "m0866d648739e": "Solicitud web",
+  "m463f0e5e3b13": "Flujo de eventos",
+  "mcffed223daee": "Temporizador",
+  "mb1cafd6e0dc4": "Solo se muestran los últimos {seconds} segundos. Las filas salen de la lista solas."
 }

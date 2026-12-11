@@ -313,15 +313,16 @@ app.get('/api/events', (req, res) => {
   });
   res.write('event: ready\ndata: {}\n\n');
   // No protected payloads in SSE. Every event/heartbeat revalidates session and grants.
-  const changed = () => {
+  const changed = (event = 'change') => {
     if (!auth.resolve(req)) {
       res.end();
       return;
     }
-    res.write('event: change\ndata: {}\n\n');
+    res.write(`event: ${event}\ndata: {}\n\n`);
   };
+  // A keep-alive is a ping, not a change: the client refetches only on real changes.
   core.events.on('change', changed);
-  const timer = setInterval(changed, 20000);
+  const timer = setInterval(() => changed('ping'), 20000);
   req.on('close', () => {
     streams--;
     clearInterval(timer);

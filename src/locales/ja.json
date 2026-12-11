@@ -2407,5 +2407,21 @@
   "r24oTestServer": "Test this server",
   "r24oAnalyticsInterval": "Sends at most once per day per install, and only after a successful turn.",
   "r24oAnalyticsSentHeading": "What was sent",
-  "r24oAnalyticsNone": "Nothing has been sent."
+  "r24oAnalyticsNone": "Nothing has been sent.",
+  "m98e7e8609025": "ネットワーク",
+  "m4a2256229501": "このブラウザからこのアプリが送信するリクエストです。ポーリングがオフの間は、タイマーによる送信は行われません。",
+  "mbf72526d8f3f": "ポーリング",
+  "mcf0a871e2180": "オン。アプリはタイマーで状態を確認・更新します。",
+  "me61a2e14fba5": "オフ。アプリはタイマーで何も送信しません。ご自身の操作によるリクエストは送信されます。",
+  "m130012fd57ca": "直近 1 分間のリクエスト",
+  "m37d24b024a77": "直近 1 分間のリクエストはありません。",
+  "mef2a30d7c93a": "時刻",
+  "m47932d5f8a1a": "種類",
+  "md1fb8c136dbf": "リクエスト",
+  "m507e9e1c3aa6": "ステータス",
+  "m6ba6b52ef01d": "コマンド",
+  "m0866d648739e": "Web リクエスト",
+  "m463f0e5e3b13": "イベントストリーム",
+  "mcffed223daee": "タイマー",
+  "mb1cafd6e0dc4": "直近 {seconds} 秒分のみ表示します。行は自動的にこの一覧から消えます。"
 }

@@ -12,6 +12,7 @@ import {
   onCleanup,
 } from 'solid-js';
 import { act, command, snapshot, identity, notify } from '../api';
+import { pollingEnabled } from '../net-log';
 import { Modal, Field } from './UI';
 export const downloadJson = (name: string, data: unknown) =>
   downloadText(name, JSON.stringify(data, null, 2), 'application/json');
@@ -40,7 +41,9 @@ export function RunnerManager() {
     return lastStatus;
   });
   onMount(() => {
-    const timer = setInterval(() => void refetch(), 2000);
+    const timer = setInterval(() => {
+      if (pollingEnabled()) void refetch();
+    }, 2000);
     onCleanup(() => clearInterval(timer));
   });
   const [name, setName] = createSignal(''),
