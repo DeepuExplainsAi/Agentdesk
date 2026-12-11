@@ -1,6 +1,5 @@
 name: Unsigned desktop installers
 on:
-  pull_request:
   workflow_dispatch:
   push:
     tags: ['desktop-v*']
