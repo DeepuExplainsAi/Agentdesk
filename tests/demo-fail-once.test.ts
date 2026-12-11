@@ -16,7 +16,13 @@ function run(prompt: string, context: Record<string, unknown>, env: Record<strin
     child.stdout.on('data', (d) => (out += d));
     child.on('error', reject);
     child.on('close', (code) =>
-      resolve({ events: out.split('\n').filter(Boolean).map((l) => JSON.parse(l)), code }),
+      resolve({
+        events: out
+          .split('\n')
+          .filter(Boolean)
+          .map((l) => JSON.parse(l)),
+        code,
+      }),
     );
     child.stdin.end(
       JSON.stringify({ prompt, name: 'Lead', title: 'Helper', model: 'demo', context }) + '\n',

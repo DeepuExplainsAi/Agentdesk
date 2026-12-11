@@ -210,6 +210,8 @@ export class Runtime {
           {
             peerReplies: d.packet,
             resumeSkip: resumedText.length,
+            // A turn that already has an answer on this delivery is a retry of it.
+            retry: !!failedReply,
             memories: [
               c.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
               a.instructions,
@@ -342,6 +344,7 @@ export function demoStream(
   context?: {
     peerReplies?: string;
     resumeSkip?: number;
+    retry?: boolean;
     memories: string[];
     skills: { name: string; content: string }[];
   },

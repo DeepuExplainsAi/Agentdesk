@@ -31,7 +31,9 @@ lines.once('line', async (line) => {
       response = 'Offline demo · Concise mode\n' + response.slice(0, 900);
     // Test hooks: honoured only when the server passes AGENTDESK_TEST_HOOKS=1. Off in user builds.
     const hooksOn = process.env.AGENTDESK_TEST_HOOKS === '1';
-    if (hooksOn && /\[\[demo-fail\]\]/.test(prompt)) {
+    // The fail-once marker fails only the first attempt; a retry of the same turn completes.
+    const failOnce = /\[\[demo-fail-once\]\]/.test(prompt) && !input.context?.retry;
+    if (hooksOn && (/\[\[demo-fail\]\]/.test(prompt) || failOnce)) {
       await out({ type: 'error', message: 'Demo turn failed on request' });
       lines.close();
       process.exitCode = 1;
