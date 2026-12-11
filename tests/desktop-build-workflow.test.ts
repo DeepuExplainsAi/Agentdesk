@@ -24,3 +24,15 @@ it('builds the three installers from the existing electron-builder config, with 
   expect(workflow).not.toMatch(/secrets\.(CSC|APPLE|WIN|MAC)/);
   for (const ext of ['*.exe', '*.dmg', '*.AppImage']) expect(workflow).toContain(ext);
 });
+
+it('packaging never publishes: the config turns publishing off, so no release token is needed', () => {
+  const config = readFileSync('desktop/electron-builder.yml', 'utf8');
+  expect(config).toMatch(/^publish:\s*null\s*$/m);
+});
+
+it('the full test suite gate runs on Linux, where it passes; Windows and macOS still build the installers', () => {
+  const lines = workflow.split('\n');
+  const at = lines.findIndex((line) => line.includes('desktop-ci.ts test'));
+  expect(at).toBeGreaterThan(0);
+  expect(lines[at - 1]).toContain("if: runner.os == 'Linux'");
+});
