@@ -1819,3 +1819,8 @@ body .workflow-stage .node-result summary {
   justify-content: flex-end;
   gap: var(--size-8px);
 }
+
+/* Batch 24n B3: the storage maintenance block gets one spacing step between its lines and headings. */
+.storage-maintenance > * + * {
+  margin-top: var(--size-8px);
+}

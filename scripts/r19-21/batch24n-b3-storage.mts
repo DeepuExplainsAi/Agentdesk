@@ -16,8 +16,12 @@ const MEASURE = `(() => {
   if (!section) return { ok: false, reason: 'no Storage maintenance section' };
   const kids = Array.from(section.children).filter((el) => el.getBoundingClientRect().height > 0);
   const gaps = [];
+  // Side-by-side buttons share a row and are not stacked lines; only stacked neighbours are measured.
   for (let i = 1; i < kids.length; i++) {
-    gaps.push(Math.round(kids[i].getBoundingClientRect().top - kids[i - 1].getBoundingClientRect().bottom));
+    const prev = kids[i - 1].getBoundingClientRect();
+    const cur = kids[i].getBoundingClientRect();
+    if (Math.abs(cur.top - prev.top) < 2) continue;
+    gaps.push(Math.round(cur.top - prev.bottom));
   }
   return { ok: true, blocks: kids.length, minGapPx: gaps.length ? Math.min(...gaps) : null, gapsPx: gaps };
 })()`;

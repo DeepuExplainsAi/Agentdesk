@@ -41,7 +41,7 @@ export function StorageManager() {
   const [confirm, setConfirm] = createSignal(false);
   const [freed, setFreed] = createSignal<number>();
   return (
-    <section>
+    <section class="storage-maintenance">
       <h2>{tr('ma91750f1b5ee')}</h2>
       <Show when={freed() !== undefined}>
         <p role="status">
