@@ -525,6 +525,11 @@ export async function openAIStream(
     const usage = accumulateUsage(data.usage, usageBase, previous.usage, usageBase === undefined);
     if (usage) core.delivery({ ...previous, usage });
   };
+  // The partial answer shown before a dropped stream. The history builder leaves out the current turn's reply.
+  const resumedPartial = d.resumed
+    ? (core.snapshot().messages.find((m) => m.deliveryId === d.id && m.role === 'assistant')
+        ?.text ?? '')
+    : '';
   const messages: any[] = [
     ...(context.quoted
       ? [
@@ -550,6 +555,13 @@ export async function openAIStream(
         ]
       : []),
   ];
+  if (resumedPartial) messages.push({ role: 'assistant', content: resumedPartial });
+  if (d.resumed)
+    messages.push({
+      role: 'user',
+      content:
+        'Continue your previous answer from exactly where it stopped. Do not repeat text you already wrote.',
+    });
   const realTurn = core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id);
   if (realTurn) {
     const guidance =
@@ -580,13 +592,25 @@ export async function openAIStream(
     const calls: { id: string; type: 'function'; function: { name: string; arguments: string } }[] =
       [];
     let answer = '';
+    // A resumed turn already shows its partial answer. If the provider repeats that text, it is not shown again.
+    let toSkip = resumedPartial;
     const consume = (value: any, complete = false) => {
       // Reasoning text is shown in its own section; it never joins the answer.
       const reasoning = value?.reasoning_content ?? value?.reasoning;
       if (typeof reasoning === 'string' && reasoning) delta(reasoning, 'thinking');
       if (typeof value?.content === 'string') {
-        answer += value.content;
-        delta(value.content);
+        let text = value.content;
+        if (toSkip) {
+          const n = Math.min(toSkip.length, text.length);
+          if (text.slice(0, n) === toSkip.slice(0, n)) {
+            toSkip = toSkip.slice(n);
+            text = text.slice(n);
+          } else toSkip = '';
+        }
+        if (text) {
+          answer += text;
+          delta(text);
+        }
       }
       for (const call of value?.tool_calls || []) {
         const index = complete ? calls.length : call.index;
@@ -721,8 +745,22 @@ export async function openAIStream(
           }
         }
         if (!finished) throw new PublicError('Provider stream ended before completion');
+      } catch (e) {
+        // A dropped connection after text was shown keeps the partial answer and can be resumed.
+        const dropped =
+          !(e instanceof PublicError) ||
+          (e as Error).message === 'Provider stream ended before completion';
+        if (!signal.aborted && answer && dropped)
+          throw Object.assign(
+            new PublicError(
+              'Provider stream was interrupted. The shown answer is kept; resume to continue.',
+            ),
+            { streamBreak: true },
+          );
+        throw e;
       } finally {
-        await reader.cancel();
+        // Cancelling an errored stream rejects with its stored error; that must not replace the one thrown above.
+        await reader.cancel().catch(() => undefined);
       }
     }
     if (realTurn) usageBase = { currency: 'USD', ...core.getDelivery(d.id).usage };
