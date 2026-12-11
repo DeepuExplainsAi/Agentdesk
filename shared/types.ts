@@ -108,6 +108,8 @@ export type Delivery = {
   resumable?: boolean;
   /** This run continues the partial answer already shown on the same message. */
   resumed?: boolean;
+  /** The request id of the Retry that re-ran this plain turn; a repeated request with the same id is a no-op. */
+  retryRequestId?: string;
   /** Set when the user edited this turn: the id of the edited turn that replaced it. */
   replacedBy?: string;
   continuationOf?: string;
