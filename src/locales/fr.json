@@ -2395,7 +2395,7 @@
   "soonChooseFiles": "Choose at least one file first. Nothing is published until you do.",
   "soonNoCandidates": "No cleanup candidates were found, so there is nothing to review.",
   "soonConverter": "Coming with a validated converter. This build ships none, so import stays off here.",
-  "soonAllShown": "All categories is already showing.",
+  "soonAllShown": "All categories are already showing.",
   "r24kAuditEmpty": "Aucun enregistrement d'audit pour l'instant.",
   "mbf7d0f28429a": "Remplacé par une modification",
   "mfc33054ab79c": "Enregistrer et renvoyer",
