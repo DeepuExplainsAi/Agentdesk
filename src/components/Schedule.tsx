@@ -35,15 +35,18 @@ export default function Schedule() {
           <h1>{tr('mabd7e652880f')}</h1>
           <p>{tr('meac07f1493e4')}</p>
         </div>
-        <button
-          class="primary"
-          onClick={() =>
-            snapshot()?.agents.length ? setEditing(null) : notify(tr('m0025217c725a'))
-          }
-        >
-          <Icon name="plus" size="var(--size-15px)" />
-          {tr('md5e520f554b1')}
-        </button>
+        {/* Batch 24n B2: the empty calendar offers its own create control, so the header one waits. */}
+        <Show when={!(view() === 'Calendar' && !routines().length)}>
+          <button
+            class="primary"
+            onClick={() =>
+              snapshot()?.agents.length ? setEditing(null) : notify(tr('m0025217c725a'))
+            }
+          >
+            <Icon name="plus" size="var(--size-15px)" />
+            {tr('md5e520f554b1')}
+          </button>
+        </Show>
       </div>
       <div class="schedule-stats">
         <div>
