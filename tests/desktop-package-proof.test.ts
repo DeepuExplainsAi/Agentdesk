@@ -1,10 +1,14 @@
 import { it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
   filePatterns,
   packageEntries,
   inspectPackage,
   walkFiles,
+  repositoryPackageFiles,
 } from '../scripts/desktop-package-proof.mts';
 
 // The installer ships the files listed in desktop/electron-builder.yml. Audit screenshots under
@@ -49,4 +53,22 @@ it('the workflow checks the packaged Linux app for artifacts images after the bu
   const workflow = readFileSync('.github/workflows/desktop-build.yml', 'utf8');
   expect(workflow).toContain('desktop-package-proof');
   expect(workflow).toContain('--appimage-extract');
+});
+
+it('a packaged app walk keeps its node_modules: electron-builder ships the production dependencies there', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-package-walk-'));
+  try {
+    mkdirSync(join(dir, 'node_modules', 'dep'), { recursive: true });
+    writeFileSync(join(dir, 'node_modules', 'dep', 'index.js'), 'x');
+    writeFileSync(join(dir, 'main.cjs'), 'y');
+    expect(walkFiles(dir, ['.git']).sort()).toEqual(['main.cjs', 'node_modules/dep/index.js']);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('the repository stage includes the production dependencies, so the largest asset is found', () => {
+  const entries = repositoryPackageFiles();
+  expect(entries.some((e) => e.path.startsWith('node_modules/'))).toBe(true);
+  expect(inspectPackage(entries).largest?.path.startsWith('node_modules/')).toBe(true);
 });
