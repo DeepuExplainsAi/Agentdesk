@@ -750,7 +750,8 @@ export async function openAIStream(
         const dropped =
           !(e instanceof PublicError) ||
           (e as Error).message === 'Provider stream ended before completion';
-        if (!signal.aborted && answer && dropped)
+        // After tool activity a resume would leave the tool calls out, so a tool could run twice: not resumable.
+        if (!signal.aborted && answer && dropped && callsMade === 0)
           throw Object.assign(
             new PublicError(
               'Provider stream was interrupted. The shown answer is kept; resume to continue.',
