@@ -36,3 +36,12 @@ it('the full test suite gate runs on Linux, where it passes; Windows and macOS s
   expect(at).toBeGreaterThan(0);
   expect(lines[at - 1]).toContain("if: runner.os == 'Linux'");
 });
+
+it('the README says how to install the desktop app from a build run', () => {
+  const readme = readFileSync('README.md', 'utf8');
+  const line = readme.split('\n').find((l) => /^Install:/.test(l)) ?? '';
+  expect(line).toContain('AppImage');
+  expect(line).toContain('.exe');
+  expect(line).toContain('.dmg');
+  expect(line).toContain('desktop-build');
+});
