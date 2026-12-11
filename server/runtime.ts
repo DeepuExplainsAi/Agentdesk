@@ -54,7 +54,11 @@ export class Runtime {
           status: 'stopped',
           // The offline demo replays the same answer. A live turn continues from its partial answer, and only
           // when it ran no tools: a resume must not repeat tool side effects.
-          resumable: d.provider === 'demo' || !d.workSteps?.length,
+          // A stateless CLI runner starts a fresh process on resume, so its full answer would be added on top of
+          // the saved part (review finding, Batch 25). Live HTTP text-only turns stay resumable.
+          resumable:
+            d.provider === 'demo' ||
+            (core.store.get<any>('providers', d.provider)?.kind !== 'cli' && !d.workSteps?.length),
           quietPending: false,
           error: 'Interrupted by server restart',
           workSteps: d.workSteps?.map((s) =>
