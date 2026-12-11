@@ -40,7 +40,9 @@ export async function mcpExchange(
     let ended = false,
       buffer = '',
       bytes = 0,
-      stage = 'initialize';
+      stage = 'initialize',
+      // Set once tools/call is written. A stop after that may already have run the tool, so it is not retried.
+      dispatched = false;
     const stop = () => {
       try {
         if (process.platform !== 'win32' && child.pid) process.kill(-child.pid, 'SIGKILL');
@@ -62,7 +64,9 @@ export async function mcpExchange(
       if (!ended) child.stdin.write(JSON.stringify(data) + '\n');
     };
     child.on('error', () => finish(new PublicError('MCP executable could not start')));
-    child.on('exit', () => finish(new PublicError('MCP process ended before responding')));
+    child.on('exit', () =>
+      finish(Object.assign(new PublicError('MCP process ended before responding'), { dispatched })),
+    );
     child.stdin.on('error', () => finish(new PublicError('MCP input pipe closed')));
     child.stderr.on('data', (data) => {
       bytes += data.length;
@@ -113,6 +117,7 @@ export async function mcpExchange(
           }
           stage = 'call';
           send({ jsonrpc: '2.0', method: 'notifications/initialized' });
+          dispatched = true;
           send({ jsonrpc: '2.0', id: 2, method, params });
         } else {
           finish(undefined, event.result);
@@ -320,7 +325,8 @@ export function registerMcp(core: Core, secrets?: Secrets) {
         result = await exchange();
       } catch (e) {
         // Batch 24o item 4: only a server that stopped before answering is restarted, and only once.
-        if (publicMessage(e) !== STOPPED_BEFORE_ANSWER) throw e;
+        // Only a stop before the call was dispatched is retried; a retry after dispatch could run it twice.
+        if (publicMessage(e) !== STOPPED_BEFORE_ANSWER || (e as any).dispatched !== false) throw e;
         trace = RESTARTED_TRACE;
         result = await exchange();
       }
