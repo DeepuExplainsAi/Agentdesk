@@ -11,6 +11,9 @@ import { fileURLToPath } from 'node:url';
 import type { Core } from './core';
 import { uid } from './core';
 import type { Agent, Delivery, Message } from '../shared/types';
+// Reasoning text kept per turn, across all of its rounds (Batch 25 D4).
+const THINKING_CAP = 65536;
+
 export class Runtime {
   active = new Map<string, { abort: AbortController; agentId: string; deliveryId: string }>();
   readonly maxActive = Math.max(
@@ -201,9 +204,16 @@ export class Runtime {
       }
       lastFlush = Date.now();
     };
+    // Reasoning is capped across every round of this turn, so a long chain of tool rounds cannot grow it past the cap.
+    let thinkingTotal = 0;
     const delta = (text: string, channel?: 'thinking') => {
-      if (channel === 'thinking') pendingThinking += text;
-      else pending += text;
+      if (channel === 'thinking') {
+        const room = THINKING_CAP - thinkingTotal;
+        if (room <= 0) return;
+        text = text.slice(0, room);
+        thinkingTotal += text.length;
+        pendingThinking += text;
+      } else pending += text;
       if (pending.length + pendingThinking.length >= 8192 || Date.now() - lastFlush >= 45) flush();
     };
     try {
