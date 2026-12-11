@@ -363,3 +363,31 @@ Open, not started:
 - Batch 24n carry-over still open: B4 screenshot (Marketplace toolbar, `soonAllShown`, category All) at 1440 and 390; tracker rows for B1–B5, A2, A3 and P0; the 24n section in this file (this section does not cover it).
 
 Open rows at a5bd26d: K3, K4, B1–B3, C1–C3, D1–D5, E1–E7, F, and the 24n carry-over.
+
+## Batch 25 status at 4d58b77 (supersedes the a5bd26d section above for current state)
+
+Commits, each red then green, pushed in order:
+- 25-A1 audit apostrophe: red 2895144, fix ef66370.
+- K1 live continuation: b6dcd97 (test and screen script). Full-file rerun and `k1a` visual check still open.
+- K2 crash-cut turn: a5bd26d. Screen `k2a` PASS at 1440 and 390.
+- K3 network page and polling switch: 3331117. The keep-alive changed to `event: ping` every 20 s (the earlier commit message wrongly called it "a ping, not a change"). Open: the `ping` test on `server/index.ts`, `npm run build`, full vitest. Screens `k3d` PASS at 1440 and 390.
+- B1 cancel passes through crash cleanup: d6c63ac (red resolved `{ pid }`).
+- B2 stale turn boundary after child exit: test f091507; its fix is the B1 commit d6c63ac (red on d6c63ac~1).
+- B3 buffered turn end after cancel: test and fixture 1617d25 (red resolved `{ pid }`).
+- C1 gate reads the persistent flag: 8e93f99 (red: ungated persistent test with a plain title returned []; green 5 passed), follow-up 1a1c1c3 (tsc type error in the gate test; 8e93f99 went out with it).
+- C2 rate-limit check matches the exact `limitRateBubble` sentence from en.json: a1ac9aa (red FAIL with the old sentence; green PASS).
+- C3 click-through surface guard: 7791094. Red: every surface listed the same 61 rows, settings sections never opened. Green: guard unit 3 passed; the run has 0 navigation failures and 295 settings controls. The row stays FAIL: 24 real no-op presses, 4 select timeouts (Dynamic Island, Agent dock), 3 disabled controls with no reason. "Revoke session current" was added to the skip list (it signs the owner out). "Change password" records as a no-op and is open.
+- D1 diagnostics names the older turn: 4d58b77. Red before (1440 and 390): 0 notices, FAIL. Green after: 1 notice, PASS; unit 4 passed. Key `diagOlderTurn` in 12 catalogs.
+
+Harness notes:
+- `freshOwner` takes an optional viewport (default 1440x900).
+- The click-through resets `agentdesk:language` to `en` before each surface. The Appearance language select otherwise changes the UI language.
+
+Open at 4d58b77:
+- K1: full-file rerun of `tests/batch25-live-continuation.test.ts`; visual check of `k1a` clip.
+- K3: `ping` test, `npm run build`, full vitest.
+- K4 (0C): artifact names unreadable (blob host unreachable). README untouched.
+- C3: no-op row stays false (24 no-ops listed in the notes).
+- D2–D5, E1–E7, F: not started.
+- 24n carry-over: B4 screenshot; tracker rows for B1–B5, A2, A3, P0; 24n section in this file.
+- 390 screens for 24o items 2, 3–4, 7.
