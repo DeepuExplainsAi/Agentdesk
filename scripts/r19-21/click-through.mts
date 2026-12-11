@@ -7,11 +7,13 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium, type Page } from 'playwright-core';
 import { chromiumOptions } from '../../server/chromium';
 import { startStack, freshOwner } from './harness.mts';
+// @ts-expect-error plain .mjs helper
+import { surfaceOpened, scopeSelector } from './surface-guard.mjs';
 
 const notes = 'artifacts/r19-21/notes';
 mkdirSync(notes, { recursive: true });
 const SKIP =
-  /sign out|log out|logout|quit|uninstall|rollback|^install|install workspace|enable device push|check integrity|update|restart|delete account/i;
+  /sign out|log out|logout|quit|uninstall|rollback|^install|install workspace|enable device push|check integrity|update|restart|delete account|revoke session current|revoke current/i;
 type Row = {
   surface: string;
   control: string;
@@ -29,7 +31,7 @@ let dialogs: string[] = [];
 let popups = 0;
 
 // Lists the visible controls and tags each one with a stable id for this surface.
-const LIST = `(() => {
+const LIST = (scope: string) => `(() => {
   document.querySelectorAll('[data-audit]').forEach((e) => e.removeAttribute('data-audit'));
   const visible = (el) => {
     const r = el.getBoundingClientRect();
@@ -37,7 +39,9 @@ const LIST = `(() => {
     return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
   };
   const text = (el) => (el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.value || '').trim().replace(/\\s+/g, ' ').slice(0, 60);
-  const els = Array.from(document.querySelectorAll('button, a[href], input[type=checkbox], input[type=radio], select, [role=tab], [role=menuitem]'));
+  const root = document.querySelector(${JSON.stringify(scope)});
+  if (!root) return { scoped: false, controls: [] };
+  const els = Array.from(root.querySelectorAll('button, a[href], input[type=checkbox], input[type=radio], select, [role=tab], [role=menuitem]'));
   const out = [];
   els.filter(visible).forEach((el, i) => {
     const id = 'a' + i;
@@ -49,7 +53,19 @@ const LIST = `(() => {
     const covered = !(hit && (hit === el || el.contains(hit)));
     out.push({ id, tag: el.tagName.toLowerCase(), label: text(el) || el.tagName, disabled: !!dis, covered, reasonVisible: /coming soon|unavailable|not connected|not configured|stays off|requires|needs|only|not available|already/i.test(near) || (dis && !!el.getAttribute('title')) });
   });
-  return out;
+  return { scoped: true, controls: out };
+})()`;
+
+// Which surface is open right now: the rail's current page, the More menu, and Settings with its active section.
+const STATE = `(() => {
+  const rail = document.querySelector('.page-rail .rail-button[aria-current]:not([aria-current="false"])');
+  const section = document.querySelector('.settings-layout nav button.active');
+  return {
+    railCurrent: rail ? rail.getAttribute('aria-label') : null,
+    moreOpen: !!document.querySelector('.rail-dropdown'),
+    settingsOpen: !!document.querySelector('.settings-layout'),
+    sectionCurrent: section ? (section.innerText || '').trim() : null,
+  };
 })()`;
 
 const SNAP = `(() => {
@@ -78,9 +94,44 @@ async function pressSurface(page: Page, surface: string, reopen: () => Promise<v
   let announced = false;
   // Re-list before every press: the DOM re-renders after each click, so ids from an
   // earlier listing point at nothing. Duplicate labels are counted by occurrence.
+  let lastState: Record<string, unknown> = {};
+  const openNow = async () => {
+    lastState = (await page.evaluate(STATE)) as Record<string, unknown>;
+    return surfaceOpened(surface, lastState as any);
+  };
   for (;;) {
     if (Date.now() - started > MAX_MS) break;
-    const controls = (await page.evaluate(LIST)) as Ctl[];
+    // Verify the surface before every press; restore it once if it is not the surface being tested.
+    if (!(await openNow())) {
+      await reopen();
+      if (!(await openNow())) {
+        rows.push({
+          surface,
+          control: '(surface)',
+          expected: 'the requested page open',
+          actual:
+            'the requested page did not open; no press recorded under this surface. state: ' +
+            JSON.stringify(lastState),
+          result: 'navigation-failed',
+        });
+        break;
+      }
+    }
+    const listing = (await page.evaluate(LIST(scopeSelector(surface)))) as {
+      scoped: boolean;
+      controls: Ctl[];
+    };
+    if (!listing.scoped) {
+      rows.push({
+        surface,
+        control: '(surface)',
+        expected: 'the surface root present',
+        actual: 'surface root not found; nothing recorded',
+        result: 'navigation-failed',
+      });
+      break;
+    }
+    const controls = listing.controls;
     if (!announced) {
       progress(`surface ${surface}: ${controls.length} visible`);
       announced = true;
@@ -276,6 +327,9 @@ try {
   });
   const root = page.url();
   const reloadRoot = async () => {
+    // The Appearance section's language select changes the UI language, and the Settings label is
+    // then no longer English. Every surface starts from English so its reopen step can find controls.
+    await page.evaluate(() => localStorage.setItem('agentdesk:language', 'en'));
     await page.goto(root, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(800);
   };
@@ -309,7 +363,7 @@ try {
   await pressSurface(page, 'settings: open', async () => {
     await reloadRoot();
     await page
-      .getByRole('button', { name: 'Settings' })
+      .getByRole('button', { name: 'Settings', exact: true })
       .first()
       .click({ timeout: 4000 })
       .catch(() => {});
@@ -335,13 +389,15 @@ try {
     await pressSurface(page, 'settings: ' + section, async () => {
       await reloadRoot();
       await page
-        .getByRole('button', { name: 'Settings' })
+        .getByRole('button', { name: 'Settings', exact: true })
         .first()
         .click({ timeout: 4000 })
         .catch(() => {});
       await page.waitForTimeout(400);
+      // Scoped to the settings nav, so a same-named control elsewhere cannot be pressed instead.
       await page
-        .getByRole('button', { name: section, exact: true })
+        .locator('.settings-layout nav button')
+        .filter({ hasText: new RegExp('^' + section.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$') })
         .first()
         .click({ timeout: 4000 })
         .catch(() => {});
@@ -372,8 +428,17 @@ try {
     covered: count('covered'),
     error: count('error'),
     skipped: count('skipped'),
+    navigationFailed: count('navigation-failed'),
+    settingsControls: rows.filter(
+      (r) =>
+        r.surface.startsWith('settings: ') &&
+        r.surface !== 'settings: open' &&
+        r.result !== 'navigation-failed',
+    ).length,
     classes,
   };
+  // The no-op row is cleared only when the settings controls are in the record.
+  const noOpRowCleared = summary.noOp === 0 && summary.settingsControls > 0;
   writeFileSync(
     `${notes}/r20-9-click-through.json`,
     JSON.stringify({ summary, rows }, null, 2) + '\n',
@@ -390,6 +455,9 @@ try {
     `covered by another layer (listed, not pressed): ${summary.covered}`,
     `error: ${summary.error}`,
     `skipped (reason in table): ${summary.skipped}`,
+    `navigation failed (page did not open, nothing recorded under it): ${summary.navigationFailed}`,
+    `settings controls recorded: ${summary.settingsControls}`,
+    `no-op row cleared (needs settings controls recorded and zero no-op): ${noOpRowCleared ? 'yes' : 'no'}`,
     '',
     '| surface | control | expected | actual | result |',
     '|---|---|---|---|---|',
@@ -399,7 +467,11 @@ try {
   ];
   writeFileSync(`${notes}/r20-9-click-through.md`, md.join('\n') + '\n');
   console.log(JSON.stringify(summary));
-  ok = summary.noOp === 0 && summary.error === 0 && summary.disabledNoReason === 0;
+  ok =
+    noOpRowCleared &&
+    summary.error === 0 &&
+    summary.disabledNoReason === 0 &&
+    summary.navigationFailed === 0;
 } catch (error) {
   console.log('error: ' + (error as Error).message);
 } finally {
