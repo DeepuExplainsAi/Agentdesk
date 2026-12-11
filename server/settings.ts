@@ -34,11 +34,12 @@ export function registerSettings(core: Core) {
       'Use Team → Members to create an authenticated invitation link. This legacy command sends no email. No invite was sent.',
   }));
   core.handlers.set('analytics.status', () => ({
+    ...core.analytics.status(),
     optIn: core.analytics.optedIn(),
     installId: core.analytics.optedIn() ? core.analytics.installId() : undefined,
     productNumber: core.analytics.productNumber(),
-    transport: core.analytics.transportConfigured() ? 'configured' : 'not configured',
   }));
+  core.handlers.set('analytics.record', () => ({ sent: core.analytics.sentRecord() }));
   core.handlers.set('analytics.optIn', ({ optIn }) => {
     const actor = currentActor();
     if (actor && !['owner', 'admin'].includes(actor.role))

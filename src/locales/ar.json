@@ -2404,5 +2404,8 @@
   "r24oProbeAction": "Test before adding",
   "r24oProbeFound": "Tools this server reports:",
   "r24oProbeNone": "This server reports no tools.",
-  "r24oTestServer": "Test this server"
+  "r24oTestServer": "Test this server",
+  "r24oAnalyticsInterval": "Sends at most once per day per install, and only after a successful turn.",
+  "r24oAnalyticsSentHeading": "What was sent",
+  "r24oAnalyticsNone": "Nothing has been sent."
 }

@@ -2404,5 +2404,8 @@
   "r24oProbeAction": "Vor dem Hinzufügen testen",
   "r24oProbeFound": "Diese Werkzeuge meldet der Server:",
   "r24oProbeNone": "Dieser Server meldet keine Werkzeuge.",
-  "r24oTestServer": "Diesen Server testen"
+  "r24oTestServer": "Diesen Server testen",
+  "r24oAnalyticsInterval": "Höchstens einmal pro Tag und Installation, nur nach einem erfolgreichen Durchlauf.",
+  "r24oAnalyticsSentHeading": "Was gesendet wurde",
+  "r24oAnalyticsNone": "Noch nichts gesendet."
 }

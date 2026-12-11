@@ -2404,5 +2404,8 @@
   "r24oProbeAction": "Probar antes de añadir",
   "r24oProbeFound": "Herramientas que informa este servidor:",
   "r24oProbeNone": "Este servidor no informa herramientas.",
-  "r24oTestServer": "Probar este servidor"
+  "r24oTestServer": "Probar este servidor",
+  "r24oAnalyticsInterval": "Como máximo una vez al día por instalación, solo tras un turno correcto.",
+  "r24oAnalyticsSentHeading": "Lo que se envió",
+  "r24oAnalyticsNone": "Todavía no se ha enviado nada."
 }

@@ -5,6 +5,9 @@
 import { createHash, randomUUID } from 'node:crypto';
 import type { Store } from './db';
 
+/** The stated send interval, shown in settings. */
+export const SEND_INTERVAL = 'once per day per install';
+
 export type AnalyticsPayload = { installId: string; event: 'turn.success'; day: string };
 
 export class Analytics {
@@ -37,12 +40,32 @@ export class Analytics {
       .update(installId + '\n' + accountId)
       .digest('hex');
     this.store.put('analyticsAccounts', { id: hashed, firstAt: Date.now() });
+    // Without a transport nothing leaves and nothing is recorded as sent.
+    if (!this.send) return;
     const payload: AnalyticsPayload = {
       installId,
       event: 'turn.success',
       day: new Date().toISOString().slice(0, 10),
     };
-    this.send?.(payload);
+    // Stated interval: one send per install, event and day.
+    const key = payload.day + ':' + payload.event;
+    if (this.store.get('analyticsSent', key)) return;
+    this.send(payload);
+    this.store.put('analyticsSent', { id: key, ...payload, sentAt: Date.now() });
+  }
+  /** What was actually sent, newest first. */
+  sentRecord(): Array<AnalyticsPayload & { sentAt: number }> {
+    return (this.store.all('analyticsSent') as any[])
+      .map(({ installId, event, day, sentAt }) => ({ installId, event, day, sentAt }))
+      .sort((a, b) => b.sentAt - a.sentAt)
+      .slice(0, 50);
+  }
+  /** The stated interval and whether a transport exists. Never claims a send by itself. */
+  status() {
+    return {
+      interval: SEND_INTERVAL,
+      transport: this.transportConfigured() ? 'configured' : 'not configured',
+    };
   }
   /** Accounts with at least one successful turn, each counted once. */
   productNumber(): number {

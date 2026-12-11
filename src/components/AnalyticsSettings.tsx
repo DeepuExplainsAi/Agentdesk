@@ -1,10 +1,11 @@
-import { Show, createResource } from 'solid-js';
+import { For, Show, createResource } from 'solid-js';
 import { command, notify } from '../api';
 import { t as tr } from '../i18n';
 
 /** Anonymous usage numbers. The state comes from the server; nothing is shown as sent. */
 export default function AnalyticsSettings() {
   const [status, { refetch }] = createResource(() => command('analytics.status'));
+  const [record, { refetch: refetchRecord }] = createResource(() => command('analytics.record'));
   const set = async (optIn: boolean) => {
     try {
       await command('analytics.optIn', { optIn });
@@ -12,6 +13,7 @@ export default function AnalyticsSettings() {
       notify(tr('r19AnalyticsFailed'));
     }
     void refetch();
+    void refetchRecord();
   };
   return (
     <div class="settings-group" data-testid="analytics-settings">
@@ -37,6 +39,21 @@ export default function AnalyticsSettings() {
           />
           <span>{tr('r19AnalyticsToggle')}</span>
         </label>
+      </div>
+      <div class="setting-row" data-testid="analytics-record">
+        <small>{tr('r24oAnalyticsInterval')}</small>
+        <Show when={status()?.sent?.length} fallback={<small>{tr('r24oAnalyticsNone')}</small>}>
+          <strong>{tr('r24oAnalyticsSentHeading')}</strong>
+          <ul>
+            <For each={record()?.sent}>
+              {(r: any) => (
+                <li>
+                  {r.day} · {r.event} · {r.installId}
+                </li>
+              )}
+            </For>
+          </ul>
+        </Show>
       </div>
     </div>
   );

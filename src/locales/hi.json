@@ -2404,5 +2404,8 @@
   "r24oProbeAction": "जोड़ने से पहले जाँचें",
   "r24oProbeFound": "यह सर्वर ये टूल बताता है:",
   "r24oProbeNone": "यह सर्वर कोई टूल नहीं बताता।",
-  "r24oTestServer": "इस सर्वर की जाँच करें"
+  "r24oTestServer": "इस सर्वर की जाँच करें",
+  "r24oAnalyticsInterval": "प्रति इंस्टॉल दिन में अधिकतम एक बार, केवल सफल टर्न के बाद।",
+  "r24oAnalyticsSentHeading": "क्या भेजा गया",
+  "r24oAnalyticsNone": "अभी तक कुछ नहीं भेजा गया।"
 }

@@ -38,6 +38,7 @@ export const depthSchemas = {
   'runner.install': z.object({ id }),
   'runner.uninstall': z.object({ id }),
   'analytics.status': z.object({}),
+  'analytics.record': z.object({}),
   'diagnostics.export': z.object({}),
   'turn.steps': z.object({ deliveryId: id }),
   'analytics.optIn': z.object({ optIn: z.boolean() }),
