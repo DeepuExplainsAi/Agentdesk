@@ -14,7 +14,7 @@ it('every persistent-runner test is gated on the POSIX platform', () => {
   for (const file of files) {
     const scan = scanPersistent(readFileSync(file, 'utf8'));
     checked += scan.persistent.length;
-    ungated.push(...scan.ungated.map((line) => `${file}:${line}`));
+    ungated.push(...scan.ungated.map((line: string) => `${file}:${line}`));
   }
   expect(checked).toBe(4);
   expect(ungated).toEqual([]);
