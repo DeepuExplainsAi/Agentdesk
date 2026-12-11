@@ -1,9 +1,10 @@
 // Proves what an installer carries: the file count, the largest included asset, and whether any
 // audit screenshot under artifacts/ is included. Exit 1 when an artifacts image is found.
-//   --stage   the repository file set that desktop/electron-builder.yml selects
+//   --stage   the repository file set that desktop/electron-builder.yml selects, with production dependencies
 //   --app     a packaged app directory (for example the extracted AppImage resources/app)
+import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { minimatch } from 'minimatch';
 
@@ -41,19 +42,43 @@ export function packageEntries(patterns: string[], files: string[]): string[] {
   });
 }
 
-/** Relative file paths under root, with forward slashes. node_modules and .git are skipped. */
-export function walkFiles(root: string): string[] {
+/** Relative file paths under root, with forward slashes. `skip` names directories not to enter. */
+export function walkFiles(root: string, skip = ['node_modules', '.git']): string[] {
   const out: string[] = [];
   const visit = (dir: string) => {
     for (const entry of readdirSync(join(root, dir), { withFileTypes: true })) {
       const rel = dir ? `${dir}/${entry.name}` : entry.name;
       if (entry.isDirectory()) {
-        if (entry.name !== 'node_modules' && entry.name !== '.git') visit(rel);
+        if (!skip.includes(entry.name)) visit(rel);
       } else if (entry.isFile()) out.push(rel);
     }
   };
   visit('');
   return out;
+}
+
+/** The installed production dependency folders (electron-builder ships them under node_modules). */
+function productionDependencyDirs(): string[] {
+  const out = execFileSync('npm', ['ls', '--omit=dev', '--all', '--parseable'], {
+    encoding: 'utf8',
+    maxBuffer: 64 * 1024 * 1024,
+    shell: process.platform === 'win32',
+  });
+  return out
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .map((path) => relative(process.cwd(), path).split('\\').join('/'))
+    .filter((path) => path.startsWith('node_modules/'));
+}
+
+/** The repository file set the installer selects: the config's files plus production dependencies. */
+export function repositoryPackageFiles(): Entry[] {
+  const config = readFileSync('desktop/electron-builder.yml', 'utf8');
+  const own = packageEntries(filePatterns(config), walkFiles('.'));
+  const deps = new Set<string>();
+  for (const dir of productionDependencyDirs())
+    for (const file of walkFiles(dir, [])) deps.add(`${dir}/${file}`);
+  return sized('.', [...own, ...deps]);
 }
 
 export function inspectPackage(entries: Entry[]) {
@@ -81,10 +106,9 @@ function main(args: string[]) {
   const [mode, dir] = args;
   let entries: Entry[];
   if (mode === '--stage') {
-    const config = readFileSync('desktop/electron-builder.yml', 'utf8');
-    entries = sized('.', packageEntries(filePatterns(config), walkFiles('.')));
+    entries = repositoryPackageFiles();
   } else if (mode === '--app' && dir) {
-    entries = sized(dir, walkFiles(dir));
+    entries = sized(dir, walkFiles(dir, ['.git']));
   } else {
     console.error('usage: desktop-package-proof.mts --stage | --app <dir>');
     return 2;
