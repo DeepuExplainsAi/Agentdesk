@@ -1,7 +1,7 @@
 // R20-8g on-screen check: a provider rate limit (HTTP 429) shows as the turn's status on screen.
 // A fake provider answers the owner's message with 429. The check waits for the turn status and
 // requires the rate-limit sentence to be visible on the chat screen, not only in the logs.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { chromiumOptions } from '../../server/chromium';
 import { startStack, freshOwner, commandCaller } from './harness.mts';
@@ -15,7 +15,10 @@ const say = (line: string) => {
   log.push(line);
   console.log(line);
 };
-const SENTENCE = 'The provider rate limit was reached for this account';
+// The exact bubble sentence for a named provider's rate limit, read from the English catalog (Batch 25 C2).
+const PROVIDER_NAME = 'Fixture provider';
+const catalog = JSON.parse(readFileSync('src/locales/en.json', 'utf8')) as Record<string, string>;
+const SENTENCE = catalog.limitRateBubble.replace('{provider}', PROVIDER_NAME);
 const fake = await startFakeProvider();
 let ok = false;
 const stack = await startStack();
@@ -25,7 +28,7 @@ try {
   const { page } = await freshOwner(browser, stack.webUrl);
   const call = commandCaller(page);
   const saved = await call('provider.save', {
-    name: 'Fixture provider',
+    name: PROVIDER_NAME,
     baseUrl: `http://127.0.0.1:${fake.port}/v1`,
     enabled: true,
     models: ['fixture-model'],
