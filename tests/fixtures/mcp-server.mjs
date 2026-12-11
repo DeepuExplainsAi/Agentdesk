@@ -4,6 +4,8 @@ for await (const line of createInterface({ input: process.stdin })) {
   const message = JSON.parse(line);
   if (!message.id) continue;
   if (process.argv.includes('--hang')) continue;
+  // Batch 24o item 2: the server stops after it has answered initialize, before the tool call.
+  if (process.argv.includes('--exit-mid') && message.method !== 'initialize') process.exit(3);
   if (process.argv.includes('--oversize')) {
     process.stdout.write('x'.repeat(300000));
     continue;
