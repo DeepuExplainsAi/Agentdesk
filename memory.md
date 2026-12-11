@@ -391,3 +391,42 @@ Open at 4d58b77:
 - D2–D5, E1–E7, F: not started.
 - 24n carry-over: B4 screenshot; tracker rows for B1–B5, A2, A3, P0; 24n section in this file.
 - 390 screens for 24o items 2, 3–4, 7.
+
+## Batch 25 status at 426b3db (supersedes the 4d58b77 section above)
+
+Commits, each red then green, pushed in order:
+- 25-A1 audit apostrophe: red 2895144, fix ef66370.
+- K1 live continuation: b6dcd97. Full-file rerun 1 passed. Screen `k1b` PASS at 1440 and 390. Open: `k1a` defect (stopped partial runs on one line and is cut at the bubble edge).
+- K2 crash-cut turn: a5bd26d. Screen `k2a` PASS at 1440 and 390.
+- K3 network page and polling switch: 3331117; ping split 36a0d8a (keep-alive is `event: ping` every 20 s; the 3331117 message wrongly called it "a ping, not a change"). Build exit 0; 15-file set 65 passed. Screens `k3d` PASS at 1440 and 390.
+- B1 cancel passes through crash cleanup: d6c63ac. B2 stale turn boundary: test f091507 (red on d6c63ac~1). B3 buffered turn end after cancel: 1617d25.
+- C1 gate reads the persistent flag: 8e93f99, follow-up 1a1c1c3 (tsc fix).
+- C2 rate-limit check matches the `limitRateBubble` sentence: a1ac9aa.
+- C3 click-through surface guard: 7791094. The row stays false: 24 real no-ops (`tests/r20-9-noop-classification.test.ts` red, assertion unchanged).
+- D1 diagnostics names the older turn: 4d58b77. Before 0 notices FAIL; after 1 notice PASS at 1440 and 390.
+- CodeRabbit F1 96dd3b7 (typed provider lookup; the 66620b7 tsc failure is not amended). F2 57add10. F3 08a3c06 (the retry-after-dispatch expectation in Batch 24o item 4 is withdrawn; test revised). F4 27b2028.
+- D2 latest failure wins the notice: b47012b. Before FAIL, after PASS at 1440 and 390.
+- D3 draft scope on expired session: fe122a7. Unit 2 passed.
+- D4 reasoning cap 65536: a5c67de. Red 80000 stored, green 3 passed.
+- D5 thinking verdict judges every check: 47c7ffd. Verdict 4 passed; thinking-check PASS.
+- E1 measurement (row open): 426b3db. The question card does not cover the answer at either size: the timeline ends where the question list starts (1440: 120-439 vs 439-799; 390: 120-369 vs 369-707). The card takes about 40 percent of the viewport. An attempted scroll change measured the same and was reverted; no fix committed.
+
+Gates at 426b3db:
+- tsc -p . exit 0.
+- vitest: 183 files, 182 passed, 1 failed (`tests/r20-9-noop-classification.test.ts`, the C3 assertion), 606 tests passed, 1 failed, 2 skipped.
+- containment: 11 passed, 0 failed, 2 skipped, exit 0.
+- `init.sh` exit 0.
+- settings sweep: 544 controls, 0 failures.
+
+Open at 426b3db (each needs its own red/green and 1440 and 390 screens where a screen exists):
+- E1: card takes about 40% of the viewport; the thread is 249-319 px tall while the card is up at 390; the card's actions clip inside the list.
+- E2–E7: not started.
+- K1 `k1a` line/clip defect.
+- K3 full vitest rerun: done above (1 failure is C3 only).
+- K4: artifact names unreadable (blob host unreachable); README untouched; one-line report only.
+- C3: no-op row stays false.
+- 24n B4 screenshot (Marketplace category toolbar, `soonAllShown`, category All) at 1440 and 390.
+- 390 screens for Batch 24o items 2, 3–4, 7.
+- Tracker rows for B1–B5, A2, A3, P0; 24n section in this file.
+- F1 loose end: a related path was flagged as "noted below" in an earlier reply but never described. Unresolved.
+- Part F: root files `implementation-plan.md` and `feature-tracker.md` still lack K3 ping, B1–B3, C1–C3, D1–D5, F1–F4 and D2–D5 rows.
