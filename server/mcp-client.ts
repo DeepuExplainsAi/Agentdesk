@@ -7,6 +7,7 @@ import { z } from 'zod';
 import { uid, type Core } from './core';
 import { safePath } from './safe-path';
 import { childEnvironment } from './child-environment';
+import { mcpFailureRecord } from './structured-log';
 import { PublicError, publicMessage } from './public-error';
 type ServerConfig = {
   id: string;
@@ -52,6 +53,7 @@ export async function mcpExchange(
       untrack();
       clearTimeout(timer);
       stop();
+      if (error) console.log(mcpFailureRecord(error.message));
       error ? reject(error) : resolve(result);
     };
     const untrack = trackProcess(() => finish(new PublicError('Server shutting down')));

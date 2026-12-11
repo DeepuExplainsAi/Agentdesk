@@ -15,6 +15,8 @@ export type Stack = {
   web: number;
   webUrl: string;
   stop: () => Promise<void>;
+  /** Everything the API process has written to stdout and stderr so far (the app log). */
+  apiLog: () => string;
 };
 
 type Child = { child: ChildProcess; out: () => string };
@@ -58,7 +60,14 @@ export async function startStack(extraEnv: Record<string, string> = {}): Promise
       { AGENTDESK_API_PORT: String(api), AGENTDESK_WEB_PORT: String(web) },
     );
     await until(() => viteChild.out().includes(`:${web}/`), 90000, 'web ready line');
-    return { dataDir, api, web, webUrl: `http://127.0.0.1:${web}`, stop };
+    return {
+      dataDir,
+      api,
+      web,
+      webUrl: `http://127.0.0.1:${web}`,
+      stop,
+      apiLog: () => apiChild.out(),
+    };
   } catch (error) {
     await stop();
     throw error;
