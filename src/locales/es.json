@@ -2400,5 +2400,8 @@
   "mbf7d0f28429a": "Reemplazado por una edición",
   "mfc33054ab79c": "Guardar y reenviar",
   "m2a5c33b0d3c2": "Reanudar respuesta",
-  "m8d94a07ad797": "Interrumpido por un reinicio"
+  "m8d94a07ad797": "Interrumpido por un reinicio",
+  "r24oProbeAction": "Probar antes de añadir",
+  "r24oProbeFound": "Herramientas que informa este servidor:",
+  "r24oProbeNone": "Este servidor no informa herramientas."
 }

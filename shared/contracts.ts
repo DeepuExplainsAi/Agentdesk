@@ -111,6 +111,21 @@ export const commandSchemas = {
   }),
   'mcp.delete': z.object({ id }),
   'mcp.tools': z.object({ id }),
+  'mcp.probe': z.object({
+    executable: z
+      .string()
+      .min(1)
+      .max(2000)
+      .refine((s) => !s.includes('\0')),
+    args: z
+      .array(
+        z
+          .string()
+          .max(2000)
+          .refine((s) => !s.includes('\0')),
+      )
+      .max(50),
+  }),
   'mcp.request': z.object({
     id,
     agentId: id.optional(),

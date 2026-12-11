@@ -2400,5 +2400,8 @@
   "mbf7d0f28429a": "Replaced by an edit",
   "mfc33054ab79c": "Save and resend",
   "m2a5c33b0d3c2": "Resume response",
-  "m8d94a07ad797": "Interrupted by a restart"
+  "m8d94a07ad797": "Interrupted by a restart",
+  "r24oProbeAction": "Test before adding",
+  "r24oProbeFound": "Tools this server reports:",
+  "r24oProbeNone": "This server reports no tools."
 }

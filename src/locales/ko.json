@@ -2400,5 +2400,8 @@
   "mbf7d0f28429a": "편집으로 대체됨",
   "mfc33054ab79c": "저장 후 다시 보내기",
   "m2a5c33b0d3c2": "응답 이어서 받기",
-  "m8d94a07ad797": "다시 시작하면서 중단됨"
+  "m8d94a07ad797": "다시 시작하면서 중단됨",
+  "r24oProbeAction": "Test before adding",
+  "r24oProbeFound": "Tools this server reports:",
+  "r24oProbeNone": "This server reports no tools."
 }

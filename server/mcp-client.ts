@@ -130,6 +130,18 @@ export async function mcpExchange(
     });
   });
 }
+const toolList = z.object({
+  tools: z
+    .array(
+      z.object({
+        name: z.string().max(200),
+        description: z.string().max(4000).optional(),
+        inputSchema: z.unknown(),
+      }),
+    )
+    .max(100),
+});
+
 export function registerMcp(core: Core, secrets?: Secrets) {
   const cwd = (id: string) => {
     const path = safePath(core.store.dir, 'mcp-working', id);
@@ -179,19 +191,13 @@ export function registerMcp(core: Core, secrets?: Secrets) {
     const config = core.require<ServerConfig>('mcpServers', id);
     if (!config.enabled) throw new PublicError('MCP server disabled');
     const data = await mcpExchange(config, 'tools/list', {}, cwd(id));
-    return z
-      .object({
-        tools: z
-          .array(
-            z.object({
-              name: z.string().max(200),
-              description: z.string().max(4000).optional(),
-              inputSchema: z.unknown(),
-            }),
-          )
-          .max(100),
-      })
-      .parse(data);
+    return toolList.parse(data);
+  });
+  // Batch 24o item 1: test a server before it is saved. Nothing is stored; the tool names come back.
+  core.handlers.set('mcp.probe', async ({ executable, args }) => {
+    const config: ServerConfig = { id: 'probe', name: 'probe', executable, args, enabled: true };
+    const data = await mcpExchange(config, 'tools/list', {}, cwd('probe'));
+    return toolList.parse(data);
   });
   core.handlers.set('mcp.request', async ({ id, tool, args, agentId, accountId }) => {
     if (agentId) {

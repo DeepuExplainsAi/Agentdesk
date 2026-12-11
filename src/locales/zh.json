@@ -2400,5 +2400,8 @@
   "mbf7d0f28429a": "已被编辑替换",
   "mfc33054ab79c": "保存并重新发送",
   "m2a5c33b0d3c2": "继续回复",
-  "m8d94a07ad797": "因重启而中断"
+  "m8d94a07ad797": "因重启而中断",
+  "r24oProbeAction": "Test before adding",
+  "r24oProbeFound": "Tools this server reports:",
+  "r24oProbeNone": "This server reports no tools."
 }

@@ -2400,5 +2400,8 @@
   "mbf7d0f28429a": "Durch eine Bearbeitung ersetzt",
   "mfc33054ab79c": "Speichern und erneut senden",
   "m2a5c33b0d3c2": "Antwort fortsetzen",
-  "m8d94a07ad797": "Durch einen Neustart unterbrochen"
+  "m8d94a07ad797": "Durch einen Neustart unterbrochen",
+  "r24oProbeAction": "Vor dem Hinzufügen testen",
+  "r24oProbeFound": "Diese Werkzeuge meldet der Server:",
+  "r24oProbeNone": "Dieser Server meldet keine Werkzeuge."
 }

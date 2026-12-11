@@ -2400,5 +2400,8 @@
   "mbf7d0f28429a": "Sostituito da una modifica",
   "mfc33054ab79c": "Salva e reinvia",
   "m2a5c33b0d3c2": "Riprendi risposta",
-  "m8d94a07ad797": "Interrotto da un riavvio"
+  "m8d94a07ad797": "Interrotto da un riavvio",
+  "r24oProbeAction": "Test before adding",
+  "r24oProbeFound": "Tools this server reports:",
+  "r24oProbeNone": "This server reports no tools."
 }

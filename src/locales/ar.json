@@ -2400,5 +2400,8 @@
   "mbf7d0f28429a": "استُبدل بتعديل",
   "mfc33054ab79c": "حفظ وإعادة الإرسال",
   "m2a5c33b0d3c2": "متابعة الرد",
-  "m8d94a07ad797": "انقطع بسبب إعادة التشغيل"
+  "m8d94a07ad797": "انقطع بسبب إعادة التشغيل",
+  "r24oProbeAction": "Test before adding",
+  "r24oProbeFound": "Tools this server reports:",
+  "r24oProbeNone": "This server reports no tools."
 }

@@ -8,6 +8,7 @@ export function McpSettings() {
     [agentId, setAgentId] = createSignal(''),
     [accountId, setAccountId] = createSignal('');
   const [data, setData] = createSignal<any>({ servers: [], approvals: [] });
+  const [probe, setProbe] = createSignal<any[] | undefined>();
   const [name, setName] = createSignal(''),
     [executable, setExecutable] = createSignal(''),
     [args, setArgs] = createSignal('[]');
@@ -79,6 +80,41 @@ export function McpSettings() {
             {tr('m9ae6402c53e1')}
             <textarea value={args()} onInput={(e) => setArgs(e.currentTarget.value)} />
           </label>
+          <button
+            type="button"
+            class="subtle"
+            onClick={async () => {
+              setProbe(undefined);
+              let parsed: unknown;
+              try {
+                parsed = JSON.parse(args());
+              } catch {
+                notify(tr('ma333d1b98d7c'));
+                return;
+              }
+              const result = await run('mcp.probe', { executable: executable(), args: parsed });
+              if (result) setProbe(result.tools);
+            }}
+          >
+            {tr('r24oProbeAction')}
+          </button>
+          <Show when={probe()}>
+            <div class="settings-group" role="status">
+              <Show when={probe()!.length} fallback={<p>{tr('r24oProbeNone')}</p>}>
+                <p>{tr('r24oProbeFound')}</p>
+                <ul>
+                  <For each={probe()}>
+                    {(t: any) => (
+                      <li>
+                        <strong>{t.name}</strong>
+                        {t.description ? ' · ' + t.description : ''}
+                      </li>
+                    )}
+                  </For>
+                </ul>
+              </Show>
+            </div>
+          </Show>
           <button class="primary">{tr('m0e3e58f90d67')}</button>
         </form>
         <For each={data().servers}>
