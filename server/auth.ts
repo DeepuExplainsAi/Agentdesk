@@ -579,6 +579,10 @@ export class Auth {
       ) {
         const row = this.core.getMessage(input.id);
         if (row.agentId) ids.add(row.agentId);
+        // An edit re-enters routing, so every member of the message's channel is checked, as a send is.
+        if (command === 'message.edit')
+          for (const id of this.store.get<any>('channels', row.conversationId)?.agentIds || [])
+            ids.add(id);
       }
       for (const cid of [
         input.conversationId,
