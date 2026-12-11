@@ -37,6 +37,16 @@ jobs:
           AGENTDESK_SAFE_MODE: '1'
           AGENTDESK_ENV_FILE: none
       - run: node --import tsx scripts/desktop-ci.ts desktop:package
+      - name: Prove the packaged app has no audit screenshots
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p "$RUNNER_TEMP/appimage-proof"
+          cp desktop-installers/*.AppImage "$RUNNER_TEMP/appimage-proof/app.AppImage"
+          cd "$RUNNER_TEMP/appimage-proof"
+          chmod +x app.AppImage
+          ./app.AppImage --appimage-extract > extract.log
+          cd "$GITHUB_WORKSPACE"
+          node --import tsx scripts/desktop-package-proof.mts --app "$RUNNER_TEMP/appimage-proof/squashfs-root/resources/app"
       - uses: actions/upload-artifact@v4
         with:
           name: AgentDesk-${{ matrix.os }}-unsigned

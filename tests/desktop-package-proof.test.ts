@@ -32,7 +32,10 @@ it('reports an artifacts image as a leak, with the file count and the largest as
     { path: 'resources/app/artifacts/r19-21/screens/01.png', bytes: 2_000_000 },
   ]);
   expect(report.count).toBe(3);
-  expect(report.largest).toEqual({ path: 'resources/app/artifacts/r19-21/screens/01.png', bytes: 2_000_000 });
+  expect(report.largest).toEqual({
+    path: 'resources/app/artifacts/r19-21/screens/01.png',
+    bytes: 2_000_000,
+  });
   expect(report.artifactImages).toEqual(['resources/app/artifacts/r19-21/screens/01.png']);
 });
 
