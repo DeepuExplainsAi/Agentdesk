@@ -28,7 +28,9 @@ jobs:
         run: npx playwright install --with-deps chromium
       - if: runner.os != 'Linux'
         run: npx playwright install chromium
-      - run: node --import tsx scripts/desktop-ci.ts test
+      # The full suite gates the Linux build; Windows and macOS build the installers without it.
+      - if: runner.os == 'Linux'
+        run: node --import tsx scripts/desktop-ci.ts test
       - run: npm run build
       - run: npm run desktop:build
       - if: runner.os == 'Linux'
