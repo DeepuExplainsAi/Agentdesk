@@ -16,14 +16,20 @@ export function McpSettings() {
     [args, setArgs] = createSignal('[]');
   const [tools, setTools] = createSignal<any>();
   const [argumentsJson, setArgumentsJson] = createSignal('{}');
+  // Batch 24o item 3: a failed call still changes the approval (to failed), so the list reloads on error too.
   const run = async (name: string, input: any = {}) => {
+    let result: any;
     try {
-      const result = await command(name, input);
-      setData(await command('mcp.servers'));
-      return result;
+      result = await command(name, input);
     } catch (e: any) {
       notify(e.message);
     }
+    try {
+      setData(await command('mcp.servers'));
+    } catch {
+      /* The list keeps its last state if the reload itself fails. */
+    }
+    return result;
   };
   onMount(() => {
     if (identity()?.role === 'owner') void run('mcp.servers');

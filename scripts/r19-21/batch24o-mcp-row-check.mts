@@ -31,8 +31,12 @@ try {
   };
   const requestEcho = async (name: string) => {
     await page.getByRole('button', { name: `List tools for ${name}` }).click();
+    // The previous server's tool group can still be on screen; let this server's list replace it.
+    await page.waitForTimeout(1500);
+    // Only the tool list shows the fixture description; failed rows do not, so this picks the listed tool.
     const group = page
       .locator('.settings-group')
+      .filter({ hasText: 'Fixture echo only' })
       .filter({ has: page.locator('strong', { hasText: /^echo$/ }) })
       .first();
     await group.waitFor({ timeout: 30000 });
