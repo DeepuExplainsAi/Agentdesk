@@ -210,6 +210,8 @@ export class ProviderPool {
     signal?: AbortSignal,
   ): Promise<{ pid: number }> {
     if (this.closed) return Promise.reject(new PublicError('Provider pool closed'));
+    // A continuation (after cleanup or a retired child's exit) can arrive after its request was cancelled.
+    if (signal?.aborted) return Promise.reject(new PublicError('Turn cancelled'));
     if (!slot.child) {
       if (slot.health.state === 'failed')
         return Promise.reject(
@@ -221,7 +223,8 @@ export class ProviderPool {
           new PublicError(`Provider is restarting; next attempt in ${Math.ceil(wait / 1000)}s`),
         );
       }
-      if (slot.cleanup) return slot.cleanup.then(() => this.turn(key, slot, request, onLine));
+      if (slot.cleanup)
+        return slot.cleanup.then(() => this.turn(key, slot, request, onLine, signal));
       this.start(key, slot);
       const started = slot.child as ChildProcess | undefined;
       if (started && started.pid === undefined) {
