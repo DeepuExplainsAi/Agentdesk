@@ -307,3 +307,26 @@ Gates on code head `ded080a` (the last code change in this batch, a probe file; 
 - bash scripts/r19-21/init.sh: exit 0; basic-check PASS.
 - Settings sweep: 546 controls, 0 failures, exit 0 (notes/settings-sweep.json, revision 0cbdb0d).
 - Docs updated: feature-tracker.md (B24L-D and B24L-E done; B24L-C open; B24M rows; B24M-L1 open), implementation-plan.md (batch 24m section).
+
+
+## Batch 24n (CodeRabbit findings, installers, open rows) on dbe7713
+
+- Part 0 (five CodeRabbit findings on 2efcbe3), one red and one fix commit each:
+  - P0-1 layout probes: 9514d17 red, 8e1b6b8 fix. Separate stack per scale. 125% probes ran 3 of 3, all PASS.
+  - P0-2 message.edit checks channel members: 5d92c3e red, 743d046 fix.
+  - P0-3 Retry dedupe restored: 095cd17 red, 556e151 fix.
+  - P0-4 one history boundary for both roles: 3dbac60 red, 1e07966 fix.
+  - P0-5 replaced messages skipped in history: 03d2232 red, 5cd1853 fix. Full vitest on 5cd1853: 156 files, 544 passed, 2 skipped, exit 0.
+- Part A (installers): one commit per item.
+  - A1 workflow on desktop-v* tags and workflow_dispatch: 0addc59 red, a8bd730, 3a9fde1 red, 4a7667e. Run 48730971506 on 4a7667e: all three jobs passed.
+  - A2 package excludes artifacts/ images: f9ddb03 red, 0e2ac65, 62593b3 red, 6b058a1. Stage proof: 13,825 files, 160,636,965 bytes, largest 74,892,054 bytes (node_modules/@sparticuz/chromium/bin/chromium.br), 0 artifacts images.
+  - A3 README install line: 0cfb4ce red, a0a8e32. Run 48731841279 on a0a8e32: all three jobs passed.
+- Part B (open rows):
+  - B1 fail-once hook and in-place Retry: 37ae6c8 red, 0529beb fix, f68f66a proof. On screen at 1440 and 390: before 1 error, 1 Retry, 0 answers; after 0 error, 0 Retry, 1 answer. B24L-C closed.
+  - B2 Routines one create control: e55526d red (2 controls, 12.56:1 each), 9a59923 fix (1 control, PASS).
+  - B3 Storage maintenance padding: 844e42c red (min gap -24px), e2d5655 fix (min gap 9px). The red probe counted two side-by-side buttons as stacked; the fix commit corrects that measurement.
+  - B4 Marketplace note copy: 18f8fe0 red, d8a9c7f fix, screen check PASS at 1440.
+  - B5 composer growth: dbe7713. Not reproduced: 14-line draft keeps the textarea at 42px (scroll height 328px); the context line stays at 832px.
+  - B6 (B24M-L1): open. Resume is only offered for the demo provider after a restart, and a live-provider Resume would repeat the answer.
+- Part C gates on dbe7713: vitest 161 files, 561 passed, 2 skipped, exit 0. tsc 0. Containment 11 passed, 0 failed, 2 skipped, exit 0. init.sh 0. Settings sweep 544 controls, 0 failures.
+- Open rows: B6 (B24M-L1).

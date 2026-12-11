@@ -1,11 +1,11 @@
 {
-  "revision": "0cbdb0d",
+  "revision": "dbe7713",
   "scales": [
     1,
     1.25
   ],
   "error": "",
-  "controls": 546,
+  "controls": 544,
   "failures": [],
   "coverage": [
     {
@@ -166,7 +166,7 @@
       "section": "Local server settings › Routines",
       "scale": 1,
       "opened": true,
-      "controls": 8,
+      "controls": 7,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-routines-100.png"
     },
     {
@@ -390,7 +390,7 @@
       "section": "Local server settings › Routines",
       "scale": 1.25,
       "opened": true,
-      "controls": 8,
+      "controls": 7,
       "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-routines-125.png"
     },
     {

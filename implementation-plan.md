@@ -155,3 +155,12 @@ Status at the batch 24l head. Parts A and B closed as passing (contrast at 4.5:1
 - Crash-safe interrupted turn with one Continue action. Open. Startup recovery already marks running deliveries as errors ("Interrupted by server restart"). Missing: an interrupted label, a Continue action, and a kill-and-reopen check.
 
 Gate for this work: vitest, tsc, containment, init, settings sweep, plus the on-screen checks above.
+
+
+## Batch 24n (CodeRabbit findings, installers, open rows)
+
+- Part 0: five findings fixed, one red and one fix commit each (see memory.md for hashes).
+- Part A: A1 workflow green on run 48730971506; A2 stage proof 13,825 files, 0 artifacts images; A3 README line, green run 48731841279.
+- Part B: B1 closes B24L-C; B2, B3, B4 done with red and green probes; B5 not reproduced; B6 open.
+- Gates on dbe7713: vitest 161 files, 561 passed, 2 skipped, exit 0; tsc 0; containment 11 passed, 0 failed, 2 skipped; init.sh 0; settings sweep 544 controls, 0 failures.
+- Open: B6 (B24M-L1). Needs a live-provider continuation contract before it can close.
