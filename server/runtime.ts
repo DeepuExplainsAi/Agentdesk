@@ -58,7 +58,8 @@ export class Runtime {
           // the saved part (review finding, Batch 25). Live HTTP text-only turns stay resumable.
           resumable:
             d.provider === 'demo' ||
-            (core.store.get<any>('providers', d.provider)?.kind !== 'cli' && !d.workSteps?.length),
+            (core.store.get<any>('providers', d.provider ?? '')?.kind !== 'cli' &&
+              !d.workSteps?.length),
           quietPending: false,
           error: 'Interrupted by server restart',
           workSteps: d.workSteps?.map((s) =>
