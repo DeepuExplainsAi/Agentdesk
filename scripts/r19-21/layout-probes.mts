@@ -8,6 +8,7 @@ import { randomBytes } from 'node:crypto';
 import { chromium, type Page } from 'playwright-core';
 import { chromiumOptions } from '../../server/chromium';
 import { startStack, openSettings } from './harness.mts';
+import { planStacks } from './probe-plan.mts';
 import { SCOPE_LABELS } from '../settings-coverage.mjs';
 
 const tag = process.argv[2] || 'run';
@@ -273,60 +274,66 @@ for (const base of probes.slice()) {
 }
 
 const selected = probes.filter((p) => only.length === 0 || only.includes(p.id));
-const stack = await startStack();
-const password = randomBytes(18).toString('base64url');
 let failures = 0;
+const ran: Record<string, number> = { '100': 0, '125': 0 };
 const browser = await chromium.launch(await chromiumOptions());
 try {
-  for (const scale of [1, 1.25]) {
-    const list = selected.filter((p) => p.scale === scale);
-    if (list.length === 0) continue;
-    const context = await browser.newContext({
-      viewport: { width: 1440, height: 900 },
-      deviceScaleFactor: scale,
-      extraHTTPHeaders: { Origin: stack.webUrl },
-    });
-    const page = await context.newPage();
-    page.on('dialog', (d) => void d.accept());
-    await page.goto(stack.webUrl, { waitUntil: 'domcontentloaded' });
-    await page.getByLabel('Email').waitFor({ timeout: 90000 });
-    await page.getByLabel('Email').fill('owner@example.test');
-    await page.getByLabel('Password').fill(password);
-    await page.getByRole('button', { name: 'Create owner' }).click();
-    await page.waitForFunction(() => !document.body.innerText.includes('Create owner account'), null, {
-      timeout: 60000,
-    });
-    const welcome = page.getByRole('button', { name: 'Use my AI subscription' });
-    await welcome.waitFor({ timeout: 15000 }).then(
-      () => welcome.click(),
-      () => {},
-    );
-    for (const probe of list) {
-      const visits: [string, string][] = probe.all
-        ? SETTINGS_PAGES
-        : [[probe.scope, probe.section], ...(probe.more ?? [])];
-      const problems: string[] = [];
-      for (const [scope, section] of visits) {
-        await openSection(page, stack.webUrl, scope, section);
-        const detail = await probe.check(page).catch((e) => `probe error: ${String(e).slice(0, 200)}`);
-        if (detail) problems.push(`${section}: ${detail}`);
-        await page.screenshot({
-          path: `${shots}/layout-${probe.id}-${section.toLowerCase().replace(/\s+/g, '-')}-${tag}.png`,
-        });
+  // One app stack per device scale: the owner is created once per stack (see probe-plan.mts).
+  for (const group of planStacks(selected)) {
+    const stack = await startStack();
+    const password = randomBytes(18).toString('base64url');
+    try {
+      const context = await browser.newContext({
+        viewport: { width: 1440, height: 900 },
+        deviceScaleFactor: group.scale,
+        extraHTTPHeaders: { Origin: stack.webUrl },
+      });
+      const page = await context.newPage();
+      page.on('dialog', (d) => void d.accept());
+      await page.goto(stack.webUrl, { waitUntil: 'domcontentloaded' });
+      await page.getByLabel('Email').waitFor({ timeout: 90000 });
+      await page.getByLabel('Email').fill('owner@example.test');
+      await page.getByLabel('Password').fill(password);
+      await page.getByRole('button', { name: 'Create owner' }).click();
+      await page.waitForFunction(() => !document.body.innerText.includes('Create owner account'), null, {
+        timeout: 60000,
+      });
+      const welcome = page.getByRole('button', { name: 'Use my AI subscription' });
+      await welcome.waitFor({ timeout: 15000 }).then(
+        () => welcome.click(),
+        () => {},
+      );
+      for (const probe of group.probes) {
+        const visits: [string, string][] = probe.all
+          ? SETTINGS_PAGES
+          : [[probe.scope, probe.section], ...(probe.more ?? [])];
+        const problems: string[] = [];
+        for (const [scope, section] of visits) {
+          await openSection(page, stack.webUrl, scope, section);
+          const detail = await probe.check(page).catch((e) => `probe error: ${String(e).slice(0, 200)}`);
+          if (detail) problems.push(`${section}: ${detail}`);
+          await page.screenshot({
+            path: `${shots}/layout-${probe.id}-${section.toLowerCase().replace(/\s+/g, '-')}-${tag}.png`,
+          });
+        }
+        const pct = String(Math.round(probe.scale * 100));
+        ran[pct] = (ran[pct] ?? 0) + 1;
+        const detail = problems.join(' | ');
+        if (detail) {
+          failures++;
+          console.log(`FAIL ${probe.id} (${pct}%): ${detail}`);
+        } else {
+          console.log(`PASS ${probe.id} (${pct}%)`);
+        }
       }
-      const detail = problems.join(' | ');
-      if (detail) {
-        failures++;
-        console.log(`FAIL ${probe.id} (${Math.round(probe.scale * 100)}%): ${detail}`);
-      } else {
-        console.log(`PASS ${probe.id} (${Math.round(probe.scale * 100)}%)`);
-      }
+      await context.close();
+    } finally {
+      await stack.stop();
     }
-    await context.close();
   }
 } finally {
   await browser.close();
-  await stack.stop();
 }
+console.log(`probes run: 100%: ${ran['100'] ?? 0}, 125%: ${ran['125'] ?? 0}`);
 console.log(failures ? `FAIL layout probes: ${failures}` : 'PASS layout probes');
 process.exitCode = failures ? 1 : 0;
