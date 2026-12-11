@@ -7,10 +7,7 @@ import type { Delivery, Message } from '../shared/types';
  * being sent, and that turn is always included. So a later turn's answer is excluded together with its
  * question, whatever time the answer was written.
  */
-export function turnHistory(
-  messages: Message[],
-  d: Pick<Delivery, 'id' | 'createdAt'>,
-): Message[] {
+export function turnHistory(messages: Message[], d: Pick<Delivery, 'id' | 'createdAt'>): Message[] {
   const questionAt = new Map<string, number>();
   for (const m of messages) if (m.role === 'user') questionAt.set(m.id, m.createdAt);
   return messages.filter((m) => {

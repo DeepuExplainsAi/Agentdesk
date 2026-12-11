@@ -71,7 +71,9 @@ it('a double Retry with the same request id sends one request and both calls ret
 
   expect((await settled(d.id)).status).toBe('complete');
   expect(providerCalls).toBe(2);
-  const replies = core.snapshot().messages.filter((m) => m.deliveryId === d.id && m.role === 'assistant');
+  const replies = core
+    .snapshot()
+    .messages.filter((m) => m.deliveryId === d.id && m.role === 'assistant');
   expect(replies).toHaveLength(1);
   expect(replies[0].text).toBe('Second answer');
 });
