@@ -12,6 +12,8 @@ export type Seeded = {
   stop: () => Promise<void>;
   agentId: string;
   threadId: string;
+  /** Data directory of this stack; a probe may open agentdesk.db in it to seed rows. */
+  dataDir: string;
 };
 
 /** Starts a stack, makes an owner at the given viewport, and seeds one agent, thread and reply. */
@@ -78,6 +80,7 @@ export async function openSeededThread(
       page,
       agentId,
       threadId,
+      dataDir: stack.dataDir,
       stop: async () => {
         await context.close().catch(() => {});
         await stack.stop();

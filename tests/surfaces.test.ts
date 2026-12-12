@@ -34,16 +34,20 @@ it('validates sliders and retains safe defaults without accepting malformed pref
   });
 });
 
-it('keeps the traveling question wash compositor-only instead of repainting viewport borders', () => {
+it('has no traveling question streak, and the question surface keeps its overflow clip', () => {
   const css = postcss.parse(readFileSync('src/layout-fixes.css', 'utf8'));
-  const properties: string[] = [];
+  const keyframes: string[] = [];
   css.walkAtRules('keyframes', (rule) => {
-    if (rule.params === 'surface-signal')
-      rule.walkDecls((d) => {
-        properties.push(d.prop);
+    keyframes.push(rule.params);
+  });
+  expect(keyframes).not.toContain('surface-signal');
+  expect(css.toString()).not.toContain('.surface-question::after');
+  const clip: string[] = [];
+  css.walkRules((rule) => {
+    if (rule.selector === '.surface-question')
+      rule.walkDecls('overflow', (d) => {
+        clip.push(d.value);
       });
   });
-  expect(new Set(properties)).toEqual(new Set(['transform', 'opacity']));
-  expect(css.toString()).toContain('.surface-question::after');
-  expect(css.toString()).toContain('prefers-reduced-motion');
+  expect(clip).toEqual(['clip']);
 });
