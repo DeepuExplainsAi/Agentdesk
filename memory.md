@@ -487,3 +487,25 @@ Still open at 48168da (one reason each):
 - 24n B4 screenshot: pending.
 
 Notes for the next turn: the e2e server serves dist, so run `npm run build` before Playwright runs. `tests/e2e/round8.spec.ts` now opens the companion block before the device push click. A `.provider-list-row small` rule sits in src/parity.css L2394; the E7 rule in src/refinements.css is its override for reason lines.
+
+## Batch 25 status at fb5614a (this turn; supersedes the 48168da section above)
+
+Gates before any change this turn (at 48168da): vitest 189 files, 186 passed, 3 failed (name-hygiene: branch name in memory.md; theming: E1/E2 CSS literals; C3 no-op test); tests 619 passed, 3 failed, 2 skipped. tsc exit 0.
+
+Gate fixes (committed): cb2d76f theming (custom properties for calc, padding-block/inline, --design-29); 2e21352 name-hygiene (branch name removed from memory); 29c78d8 E1 regression (E4 margins 8px to 4px; E1 thread at 390 was 174px after E4, now 184px; E1 PASS at 1440 245px).
+
+Final gates at fb5614a: vitest 189 files, 188 passed, 1 failed (tests/r20-9-noop-classification.test.ts, C3); tests 621 passed, 1 failed, 2 skipped. tsc exit 0. verify-runner-containment 11 passed, 0 failed, 2 skipped. init.sh exit 0. Settings sweep 536 controls, 0 failures (was 544; the E2 collapse hides some controls).
+
+Rows this turn:
+- E3: closed as guard. Deep link (?agent=id) PASS at 1440 and 390; Marketplace > Agents > Add agent PASS at 1440 and 390 (95ed8ff). Composer @-mention inserts a name, does not open an agent. Exchange and Delegation rows not probed.
+- Part C: finding 1 verified (red captured 50d8f69; fix 3aff7a9 green). Findings 2 (08e7884), 3 (15e2a80), 4 (5dafa78), 6 (a6a2614) were already in history from an earlier turn; their tests pass at head (11 passed, 5 files). Finding 5 094ff45. Finding 7 dbec5f3 probe (no code change). Findings 8 and 9 rebutted earlier. Memory previously said these were not started; that was stale.
+- Part D: k1a not reproduced (fb5614a notes batch25-k1a.md). B4 toolbar screens at 1440 and 390 PASS (f39beb1). 24o item 2 and item 7 PASS at 390; item 3 screen at 390; item 4 FAIL at 390 (restart sentence not visible; open) (fb5614a notes batch24o-390.md).
+- C3: 24 real no-ops (r20-9-click-through.json, classification c-real-noop, 24 distinct controls). Not started; each needs a red test and fix.
+
+Still open at fb5614a:
+- Part D 24o item 4 at 390 (reason above).
+- Part C C3 product defects (24 controls; one commit each not started).
+- Part E nine review comments: not started this turn.
+- Part F root docs (implementation-plan.md, feature-tracker.md, K3/B/C/D/F rows, 24n section): not started this turn.
+- E3 exchange and Delegation entries: not probed.
+- K4: artifact names unreadable; report only.
