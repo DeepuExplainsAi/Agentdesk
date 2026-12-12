@@ -170,6 +170,27 @@ export function permissionAction(name: string, input: any): string | undefined {
     );
   return one(`create schedule "${input.name}" at cron ${input.cron} (${input.timezone})`);
 }
+/** The durable question keeps only a short action and target: the full action can hold a credential-bearing URL or typed text. */
+export function permissionQuestionText(agentName: string, name: string, input: any): string {
+  return `${agentName} wants to run ${name}: ${permissionTarget(name, input)}`;
+}
+function permissionTarget(name: string, input: any): string {
+  if (name === 'browser_open') {
+    try {
+      const url = new URL(String(input.url));
+      if (url.protocol === 'http:' || url.protocol === 'https:') return url.host;
+    } catch {
+      /* Not a parseable address: name no target. */
+    }
+    return 'a web address';
+  }
+  if (name === 'browser_act')
+    return (
+      [input.kind, input.ref].filter(Boolean).map(String).join(' ').slice(0, 120) ||
+      'browser action'
+    );
+  return `schedule "${String(input.name ?? '').slice(0, 80)}"`;
+}
 /** Allow once, Always allow for this session, or Deny. Deny ends the call; the tool does not run. */
 /** Unique per call and round: provider call ids can repeat, and a reused id would return an old answer. */
 export function permissionRequestId(deliveryId: string, callId: string) {
@@ -182,6 +203,7 @@ async function permit(
   name: string,
   action: string,
   callId: string,
+  input: any,
 ) {
   const key = agent.id + ':' + name;
   const audit = (decision: 'allowed' | 'asked' | 'denied', outcome: string, choice?: string) => {
@@ -215,7 +237,7 @@ async function permit(
       agentId: agent.id,
       conversationId: delivery.conversationId,
       deliveryId: delivery.id,
-      text: `${agent.name} wants to run ${name}: ${action}`,
+      text: permissionQuestionText(agent.name, name, input),
       options: PERMISSION_CHOICES,
     },
     permissionRequestId(delivery.id, callId),
@@ -257,7 +279,7 @@ async function executeTool(
   const input: any = tools[name as keyof typeof tools].schema.parse(raw);
   const actor = currentActor();
   const action = permissionAction(name, input);
-  if (action) await permit(core, agent, actual, name, action, callId);
+  if (action) await permit(core, agent, actual, name, action, callId, input);
   const permitted = (target: string) => {
     const policy = core.store.get<any>('communicationPolicies', agent.id);
     return (
