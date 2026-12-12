@@ -1,3 +1,7 @@
+:root {
+  /* Batch 26 3.3: the question list is not a scroller and has no height cap. */
+  --question-list-max-free: none;
+}
 /* SINGLE DESIGN TOKEN SOURCE. Palette first; compatibility values preserve the audited layouts. */
 :root {
   --update-action-border: 1px solid var(--text-muted);

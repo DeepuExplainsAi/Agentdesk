@@ -16,6 +16,12 @@ export function canAnswerQuestions(agentId: string) {
 
 export default function Questions(props: { questions: AgentQuestion[]; agentName: string }) {
   const [now, setNow] = createSignal(Date.now());
+  const current = () => {
+    const pending = props.questions
+      .filter((question) => question.status === 'pending')
+      .sort((a, b) => a.createdAt - b.createdAt);
+    return pending[0] ?? [...props.questions].sort((a, b) => b.createdAt - a.createdAt)[0];
+  };
   onMount(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000);
     onCleanup(() => clearInterval(timer));
@@ -25,7 +31,9 @@ export default function Questions(props: { questions: AgentQuestion[]; agentName
       <Show when={!props.questions.length}>
         <p>{tr('r16NoQuestions')}</p>
       </Show>
-      <For each={props.questions.map((question) => question.id)}>
+      {/* One card owns the space above the composer: the oldest pending question, or the most recent
+          one when nothing is pending. Answering shows the next; the count shows how many remain. */}
+      <For each={current() ? [current()!.id] : []}>
         {(id) => (
           <QuestionCard
             question={props.questions.find((question) => question.id === id)!}

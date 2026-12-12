@@ -1800,3 +1800,11 @@ body .workflow-stage .node-result summary {
 .storage-maintenance > * + * {
   margin-top: var(--size-8px);
 }
+
+/* Batch 26 3.3: the question card is the one owner above the composer. It is in flow, never over the
+   composer, and the list around it does not scroll. The option list (styles.css) is the only scroller. */
+.question-list,
+.conversation:has(.delegation-card) .question-list {
+  max-height: var(--question-list-max-free);
+  overflow: visible;
+}
