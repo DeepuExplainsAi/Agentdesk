@@ -2428,5 +2428,8 @@
   "c3Saved": "Salvo",
   "c3UpToDate": "Atualizado",
   "c3DownloadStarted": "Download iniciado",
-  "c3NoVoices": "Este dispositivo não tem vozes de fala instaladas."
+  "c3NoVoices": "Este dispositivo não tem vozes de fala instaladas.",
+  "c3NeedPasswords": "Digite primeiro a senha atual e a nova.",
+  "c3NeedEmail": "Digite primeiro um endereço de e-mail.",
+  "c3NeedMcpFields": "Digite primeiro um nome e um caminho executável."
 }

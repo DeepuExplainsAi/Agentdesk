@@ -125,7 +125,12 @@ export function McpSettings() {
               </Show>
             </div>
           </Show>
-          <button class="primary">{tr('m0e3e58f90d67')}</button>
+          <button class="primary" disabled={!name().trim() || !executable().trim()}>
+            {tr('m0e3e58f90d67')}
+          </button>
+          <Show when={!name().trim() || !executable().trim()}>
+            <span class="soon-reason">{tr('c3NeedMcpFields')}</span>
+          </Show>
         </form>
         <For each={data().servers}>
           {(server: any) => (

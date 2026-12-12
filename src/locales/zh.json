@@ -2428,5 +2428,8 @@
   "c3Saved": "已保存",
   "c3UpToDate": "已是最新",
   "c3DownloadStarted": "已开始下载",
-  "c3NoVoices": "此设备未安装语音朗读声音。"
+  "c3NoVoices": "此设备未安装语音朗读声音。",
+  "c3NeedPasswords": "请先输入当前密码和新密码。",
+  "c3NeedEmail": "请先输入电子邮件地址。",
+  "c3NeedMcpFields": "请先输入名称和可执行文件路径。"
 }

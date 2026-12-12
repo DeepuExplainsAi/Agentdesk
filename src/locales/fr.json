@@ -2428,5 +2428,8 @@
   "c3Saved": "Enregistré",
   "c3UpToDate": "À jour",
   "c3DownloadStarted": "Téléchargement lancé",
-  "c3NoVoices": "Aucune voix de synthèse n'est installée sur cet appareil."
+  "c3NoVoices": "Aucune voix de synthèse n'est installée sur cet appareil.",
+  "c3NeedPasswords": "Saisissez d'abord le mot de passe actuel et le nouveau.",
+  "c3NeedEmail": "Saisissez d'abord une adresse e-mail.",
+  "c3NeedMcpFields": "Saisissez d'abord un nom et un chemin d'exécutable."
 }

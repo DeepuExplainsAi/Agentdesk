@@ -2428,5 +2428,8 @@
   "c3Saved": "저장됨",
   "c3UpToDate": "최신 상태",
   "c3DownloadStarted": "다운로드를 시작했습니다",
-  "c3NoVoices": "이 기기에는 음성 목소리가 설치되어 있지 않습니다."
+  "c3NoVoices": "이 기기에는 음성 목소리가 설치되어 있지 않습니다.",
+  "c3NeedPasswords": "먼저 현재 비밀번호와 새 비밀번호를 입력하세요.",
+  "c3NeedEmail": "먼저 이메일 주소를 입력하세요.",
+  "c3NeedMcpFields": "먼저 이름과 실행 파일 경로를 입력하세요."
 }

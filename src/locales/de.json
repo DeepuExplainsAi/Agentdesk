@@ -2428,5 +2428,8 @@
   "c3Saved": "Gespeichert",
   "c3UpToDate": "Aktuell",
   "c3DownloadStarted": "Download gestartet",
-  "c3NoVoices": "Auf diesem Gerät sind keine Sprachstimmen installiert."
+  "c3NoVoices": "Auf diesem Gerät sind keine Sprachstimmen installiert.",
+  "c3NeedPasswords": "Geben Sie zuerst das aktuelle und das neue Passwort ein.",
+  "c3NeedEmail": "Geben Sie zuerst eine E-Mail-Adresse ein.",
+  "c3NeedMcpFields": "Geben Sie zuerst einen Namen und einen Programmpfad ein."
 }

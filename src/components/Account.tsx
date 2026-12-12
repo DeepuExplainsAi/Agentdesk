@@ -139,7 +139,12 @@ export function AccountSettings() {
             onInput={(e) => setPassword(e.currentTarget.value)}
           />
         </label>
-        <button class="subtle">{tr('m3f9c991f63a9')}</button>
+        <button class="subtle" disabled={!current() || !password()}>
+          {tr('m3f9c991f63a9')}
+        </button>
+        <Show when={!current() || !password()}>
+          <span class="soon-reason">{tr('c3NeedPasswords')}</span>
+        </Show>
         <button
           type="button"
           class="subtle"
@@ -264,7 +269,12 @@ export function Ownership(props: { auditOnly?: boolean; view?: 'members' | 'perm
                   )}
                 </For>
               </fieldset>
-              <button class="primary">{tr('m7ca8e79a8334')}</button>
+              <button class="primary" disabled={!email().trim()}>
+                {tr('m7ca8e79a8334')}
+              </button>
+              <Show when={!email().trim()}>
+                <span class="soon-reason">{tr('c3NeedEmail')}</span>
+              </Show>
             </form>
             <Show when={link()}>
               <label>
