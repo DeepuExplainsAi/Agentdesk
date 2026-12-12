@@ -1119,7 +1119,20 @@ export default function App() {
                     />
                   }
                 >
-                  <AgentEditor onClose={() => setEditor(undefined)} onCreated={openAgent} />
+                  <AgentEditor
+                    onClose={() => {
+                      // Batch 25 C3: with no agent selected this editor is the page, so Cancel
+                      // leaves it: open the first agent, or return to onboarding when there is none.
+                      const first = snapshot()?.agents[0];
+                      if (first) {
+                        openAgent(first.id);
+                        return;
+                      }
+                      localStorage.removeItem('agentdesk:started');
+                      setStarted(false);
+                    }}
+                    onCreated={openAgent}
+                  />
                 </Show>
               }
             >
