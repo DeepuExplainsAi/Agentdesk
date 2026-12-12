@@ -1,0 +1,2 @@
+1440 red change-password-empty=FAIL ({"found":true,"disabled":false,"reason":false}) ; change-password-filled=PASS ({"found":true,"disabled":false,"reason":false}) ; invite-empty=FAIL ({"found":true,"disabled":false,"reason":false}) ; invite-filled=PASS ({"found":true,"disabled":false,"reason":false}) ; invite-link-shown=PASS (link=true) ; mcp-empty=FAIL ({"found":true,"disabled":false,"reason":false}) ; mcp-filled=PASS ({"found":true,"disabled":false,"reason":false})
+1440 red result: FAIL
