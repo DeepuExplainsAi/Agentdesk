@@ -1,4 +1,5 @@
 import { clearQuestionDraftsInTab } from '../question-drafts';
+import { logoutEverywhere, revokeCurrentSession } from '../session-end';
 import { version as appVersion } from '../../package.json';
 import Icon from './Icon';
 import { label as displayLabel } from '../i18n';
@@ -692,9 +693,13 @@ export function Sessions() {
             </span>
             <button
               onClick={async () => {
-                await authRequest('revoke-session', { id: s.id });
-                if (s.current) location.reload();
-                else await refetch();
+                if (s.current) {
+                  await revokeCurrentSession(s.id);
+                  location.reload();
+                } else {
+                  await authRequest('revoke-session', { id: s.id });
+                  await refetch();
+                }
               }}
             >
               {tr('mb7c46dbc5097')}
@@ -705,7 +710,7 @@ export function Sessions() {
       </For>
       <button
         onClick={async () => {
-          await authRequest('logout-everywhere');
+          await logoutEverywhere();
           clearQuestionDraftsInTab();
           setIdentity(null);
           location.reload();
