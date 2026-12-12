@@ -5,6 +5,8 @@
 import { chromium } from 'playwright-core';
 import { chromiumOptions } from '../../server/chromium';
 import { openSeededThread } from './thread-seed.mts';
+// @ts-expect-error plain .mjs helper
+import { b5Verdict } from './b5-verdict.mjs';
 
 const tag = process.argv[2] || 'run';
 const DRAFT = Array.from({ length: 14 }, (_, i) => `draft line ${i + 1}`).join('\n');
@@ -34,12 +36,11 @@ try {
     await page.waitForTimeout(600);
     const after = (await page.evaluate(MEASURE)) as any;
     await page.screenshot({ path: `artifacts/r19-21/screens/batch24n-b5-composer-${tag}.png` });
-    const grew = after.textareaHeightPx > before.textareaHeightPx;
-    const moved = after.contextLineTopPx !== before.contextLineTopPx;
-    const reproduced = grew || moved;
+    const verdict = b5Verdict(before, after);
     console.log(
-      `${reproduced ? 'REPRODUCED' : 'NOT REPRODUCED'} b5-composer: before=${JSON.stringify(before)} after=${JSON.stringify(after)} (growth ${after.textareaHeightPx - before.textareaHeightPx}px, context line moved ${after.contextLineTopPx - before.contextLineTopPx}px)`,
+      `${verdict.label} b5-composer: before=${JSON.stringify(before)} after=${JSON.stringify(after)}`,
     );
+    process.exitCode = verdict.exitCode;
   } finally {
     await s.stop();
   }
