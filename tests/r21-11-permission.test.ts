@@ -59,7 +59,8 @@ it('the prompt names the tool and the exact action on one line, with exactly thr
     expect(question.options.map((o: any) => o.label)).toEqual(LABELS);
     expect(question.text).toMatch(/schedule_task/);
     expect(question.text).toMatch(/Weekly review/);
-    expect(question.text).toMatch(/0 9 \* \* 1-5/);
+    // Review 2: the durable question keeps only the action name and target. The cron stays in the audit trail.
+    expect(question.text).not.toMatch(/0 9 \* \* 1-5/);
     expect(question.text.includes('\n')).toBe(false);
     await core.execute('question.answer', { id: question.id, option: 2 }).catch(() => {});
     await call.catch(() => {});

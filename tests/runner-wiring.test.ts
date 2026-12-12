@@ -63,7 +63,8 @@ it('a changed launch configuration retires the pooled child and starts a fresh o
 
 it('an explicit provider error event rejects the turn', async () => {
   const d = def('error-event', { args: [join(process.cwd(), 'tests/fixtures/pool-provider.mjs')] });
-  await expect(run(d, { mode: 'error-event' })).rejects.toThrow('provider said no');
+  // Review 1: the worker's own error text is never shown; the turn fails with the neutral message.
+  await expect(run(d, { mode: 'error-event' })).rejects.toThrow('Runner reported an error');
 });
 
 it.skipIf(!posix)(
