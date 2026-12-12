@@ -735,6 +735,7 @@ export function Vault() {
         <p class="vault-exposure" data-testid="vault-exposure">
           {tr('vaultExposure')}
         </p>
+        <p class="vault-exposure">{tr('mf1790d9a217b')}</p>
       </div>
       <div class="list-toolbar">
         <div class="segment">
@@ -817,10 +818,6 @@ export function Vault() {
           </For>
         </div>
       </Show>
-      <div class="notice">
-        <Icon name="circle" size="var(--size-14px)" />
-        {tr('mf1790d9a217b')}
-      </div>
       <Show when={editor() !== undefined}>
         <VaultForm
           item={editor() || undefined}
