@@ -2427,5 +2427,6 @@
   "mb1cafd6e0dc4": "Só os últimos {seconds} segundos são mostrados. As linhas saem da lista sozinhas.",
   "c3Saved": "Salvo",
   "c3UpToDate": "Atualizado",
-  "c3DownloadStarted": "Download iniciado"
+  "c3DownloadStarted": "Download iniciado",
+  "c3NoVoices": "Este dispositivo não tem vozes de fala instaladas."
 }

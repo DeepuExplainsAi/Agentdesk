@@ -2427,5 +2427,6 @@
   "mb1cafd6e0dc4": "Seules les {seconds} dernières secondes sont affichées. Les lignes sortent seules de la liste.",
   "c3Saved": "Enregistré",
   "c3UpToDate": "À jour",
-  "c3DownloadStarted": "Téléchargement lancé"
+  "c3DownloadStarted": "Téléchargement lancé",
+  "c3NoVoices": "Aucune voix de synthèse n'est installée sur cet appareil."
 }

@@ -2427,5 +2427,6 @@
   "mb1cafd6e0dc4": "仅显示最近 {seconds} 秒。条目会自动从列表中移出。",
   "c3Saved": "已保存",
   "c3UpToDate": "已是最新",
-  "c3DownloadStarted": "已开始下载"
+  "c3DownloadStarted": "已开始下载",
+  "c3NoVoices": "此设备未安装语音朗读声音。"
 }

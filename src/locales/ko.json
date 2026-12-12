@@ -2427,5 +2427,6 @@
   "mb1cafd6e0dc4": "최근 {seconds}초만 표시됩니다. 행은 자동으로 목록에서 사라집니다.",
   "c3Saved": "저장됨",
   "c3UpToDate": "최신 상태",
-  "c3DownloadStarted": "다운로드를 시작했습니다"
+  "c3DownloadStarted": "다운로드를 시작했습니다",
+  "c3NoVoices": "이 기기에는 음성 목소리가 설치되어 있지 않습니다."
 }

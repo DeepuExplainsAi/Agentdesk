@@ -20,7 +20,7 @@ import { AccountSettings, Ownership } from './Account';
 import LocalSettingsPreview, { hasLocalPreview } from './LocalSettingsPreview';
 import { BillingPreview, InviteFriendsPreview } from './AccountPreviews';
 import { paletteColor } from '../theme';
-import { createSignal, For, Show, Switch, Match, type JSX } from 'solid-js';
+import { createSignal, For, Show, Switch, Match, onMount, onCleanup, type JSX } from 'solid-js';
 import { act, snapshot, notify, command, identity } from '../api';
 import { DiagnosticsPanel } from './Diagnostics';
 import Icon, { type IconName } from './Icon';
@@ -80,6 +80,16 @@ export default function Settings(props: {
   const [tab, setTab] = createSignal(props.initialTab || 'General');
   const [local, setLocal] = createSignal(props.initialLocal || false);
   const [query, setQuery] = createSignal('');
+  // Batch 25 C3: speech voices load asynchronously; the voice controls follow the installed list.
+  const [voices, setVoices] = createSignal<SpeechSynthesisVoice[]>(
+      window.speechSynthesis?.getVoices() || [],
+    ),
+    noVoices = () => voices().length === 0;
+  onMount(() => {
+    const update = () => setVoices(window.speechSynthesis?.getVoices() || []);
+    window.speechSynthesis?.addEventListener('voiceschanged', update);
+    onCleanup(() => window.speechSynthesis?.removeEventListener('voiceschanged', update));
+  });
   const settings = () => snapshot()?.settings;
   const save = (value: Record<string, unknown>) => void act('settings.update', value);
   const soon = () => notify(tr('m088df83cbdd6'));
@@ -98,6 +108,7 @@ export default function Settings(props: {
     </div>
   );
   function listen() {
+    if (noVoices()) return;
     if (!('speechSynthesis' in window)) {
       notify(tr('m4377c440a5da'));
       return;
@@ -784,13 +795,17 @@ export default function Settings(props: {
                     <select
                       aria-label={tr('m01475e7d2930')}
                       value={String(settings()?.speechVoice || '')}
+                      disabled={noVoices()}
                       onChange={(e) => save({ speechVoice: e.currentTarget.value })}
                     >
                       <option value="">{tr('mb0459211f9f7')}</option>
-                      <For each={window.speechSynthesis?.getVoices() || []}>
+                      <For each={voices()}>
                         {(v) => <option value={v.voiceURI}>{v.name}</option>}
                       </For>
                     </select>
+                    <Show when={noVoices()}>
+                      <span class="soon-reason">{tr('c3NoVoices')}</span>
+                    </Show>
                   </div>
                   <div class="setting-row">
                     <span>
@@ -813,14 +828,21 @@ export default function Settings(props: {
                       <small>{tr('m69e51bb7c4c4')}</small>
                     </span>
                     <div class="button-pair">
-                      <button class="subtle small" onClick={listen}>
+                      <button class="subtle small" disabled={noVoices()} onClick={listen}>
                         <Icon name="volume" size="var(--size-12px)" />
                         {tr('m225d29f6201e')}
                       </button>
-                      <button class="subtle small" onClick={() => window.speechSynthesis?.cancel()}>
+                      <button
+                        class="subtle small"
+                        disabled={noVoices()}
+                        onClick={() => window.speechSynthesis?.cancel()}
+                      >
                         {tr('mcae7d57bc067')}
                       </button>
                     </div>
+                    <Show when={noVoices()}>
+                      <span class="soon-reason">{tr('c3NoVoices')}</span>
+                    </Show>
                   </div>
                   <div class="notice">
                     <Icon name="circle" size="var(--size-14px)" />

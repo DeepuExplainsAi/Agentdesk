@@ -2427,5 +2427,6 @@
   "mb1cafd6e0dc4": "直近 {seconds} 秒分のみ表示します。行は自動的にこの一覧から消えます。",
   "c3Saved": "保存しました",
   "c3UpToDate": "最新です",
-  "c3DownloadStarted": "ダウンロードを開始しました"
+  "c3DownloadStarted": "ダウンロードを開始しました",
+  "c3NoVoices": "このデバイスには音声の声がインストールされていません。"
 }

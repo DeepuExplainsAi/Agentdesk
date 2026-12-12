@@ -2427,5 +2427,6 @@
   "mb1cafd6e0dc4": "Es werden nur die letzten {seconds} Sekunden angezeigt. Einträge verschwinden automatisch aus der Liste.",
   "c3Saved": "Gespeichert",
   "c3UpToDate": "Aktuell",
-  "c3DownloadStarted": "Download gestartet"
+  "c3DownloadStarted": "Download gestartet",
+  "c3NoVoices": "Auf diesem Gerät sind keine Sprachstimmen installiert."
 }
