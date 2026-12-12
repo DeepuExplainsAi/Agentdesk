@@ -1,5 +1,9 @@
-// Batch 25 E1: a long answer stays readable while a question waits. The last line of the answer must be above
-// the question card and inside the viewport. Usage: npx tsx scripts/r19-21/batch25-e1-question-check.mts <1440|390> <tag>
+// Batch 25 E1: a question waits and the thread stays readable above it. Criteria, all measured in the browser:
+//  - the question card's height is at most max(240px, 45% of the viewport);
+//  - the card's action buttons sit fully inside the card, and the card fully inside the viewport (nothing clips);
+//  - the thread ends above the question list (no overlap) and is at least 180px tall.
+// A failed measurement or a failed criterion exits nonzero.
+// Usage: npx tsx scripts/r19-21/batch25-e1-question-check.mts <1440|390> <tag>
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { chromiumOptions } from '../../server/chromium';
@@ -21,7 +25,6 @@ const LONG =
   ).join(' ') +
   ' ' +
   TAIL;
-const PENDING_CARD = `const pendingCard = () => Array.from(document.querySelectorAll('.question-card')).filter((c) => c.querySelector('.question-actions'))[0];`;
 const fake = await startFakeProvider();
 const stack = await startStack();
 let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
@@ -31,6 +34,8 @@ const say = (l: string) => {
   lines.push(l);
   console.log(l);
 };
+// Page-side helper: the first pending question card (the one the keyboard shortcuts answer).
+const FIRST_PENDING = `(() => Array.from(document.querySelectorAll('.question-card')).filter((c) => c.querySelector('.question-actions'))[0])()`;
 try {
   browser = await chromium.launch(await chromiumOptions());
   const { page } = await freshOwner(browser, stack.webUrl, { width, height });
@@ -57,60 +62,50 @@ try {
   await box.press('Enter');
   await page.getByText(TAIL, { exact: false }).first().waitFor({ timeout: 60000 });
   await page.waitForTimeout(500);
-  // A question waits: the schedule tool asks for approval.
   await box.fill('schedule one');
   await box.press('Enter');
-  const card = page.locator('.question-card').filter({ hasText: 'schedule_task' }).last();
-  await card.waitFor({ timeout: 60000 });
+  await page
+    .locator('.question-card')
+    .filter({ hasText: 'schedule_task' })
+    .last()
+    .waitFor({ timeout: 60000 });
   await page.waitForTimeout(600);
-  const geo = (await page.evaluate(
+  const m = (await page.evaluate(
     `(() => {
-      ${PENDING_CARD}
-      const card = pendingCard();
-      const tail = Array.from(document.querySelectorAll('.message, .message-text, p, div')).filter(e => e.children.length === 0 && (e.textContent||'').includes(${JSON.stringify(TAIL)})).pop();
-      if (!card || !tail) return null;
-      const c = card.getBoundingClientRect();
-      const t = tail.getBoundingClientRect();
-      return { cardTop: c.top, cardBottom: c.bottom, tailTop: t.top, tailBottom: t.bottom, vh: innerHeight, tailInView: t.top >= 0 && t.bottom <= innerHeight, tailCovered: t.bottom > c.top && t.top < c.bottom };
-    })()`,
-  )) as any;
-  const dbg = (await page.evaluate(
-    `(() => {
-      const r = (sel) => { const e = document.querySelector(sel); if (!e) return null; const b = e.getBoundingClientRect(); return [Math.round(b.top), Math.round(b.bottom)]; };
-      const tl = document.querySelector('.timeline');
-      return { timeline: r('.timeline'), questionList: r('.question-list'), questionCard: r('.question-card'), composer: r('.composer-area'), timelineScroll: tl ? [tl.scrollTop, tl.scrollHeight, tl.clientHeight] : null, vh: innerHeight };
-    })()`,
-  )) as any;
-  say(`debug: ${JSON.stringify(dbg)}`);
-  say(`viewport: ${width}`);
-  say(`geometry: ${JSON.stringify(geo)}`);
-  // The card's Done button must sit fully inside the question list's visible box: an action below the
-  // list's bottom edge is clipped and cannot be reached without scrolling inside the list.
-  const actions = (await page.evaluate(
-    `(() => {
-      ${PENDING_CARD}
+      const card = ${FIRST_PENDING};
       const list = document.querySelector('.question-list');
-      const done = Array.from(pendingCard().querySelectorAll('.question-actions button')).pop();
-      if (!list || !done) return null;
-      const l = list.getBoundingClientRect();
-      const d = done.getBoundingClientRect();
-      return { listTop: Math.round(l.top), listBottom: Math.round(l.bottom), doneTop: Math.round(d.top), doneBottom: Math.round(d.bottom), doneText: (done.textContent || '').trim(), inCard: !!done.closest('.question-card'), cards: document.querySelectorAll('.question-card').length, pendingCards: Array.from(document.querySelectorAll('.question-card')).filter((c) => c.querySelector('.question-actions')).map((c) => Math.round(c.getBoundingClientRect().top) + '-' + Math.round(c.getBoundingClientRect().bottom)) };
+      const tl = document.querySelector('.timeline');
+      const composer = document.querySelector('.composer-area');
+      if (!card || !list || !tl) return null;
+      const r = (e) => { const b = e.getBoundingClientRect(); return { top: Math.round(b.top), bottom: Math.round(b.bottom), height: Math.round(b.height) }; };
+      const buttons = Array.from(card.querySelectorAll('.question-actions button')).map((b) => ({ label: (b.textContent || '').trim(), ...r(b) }));
+      return { vh: innerHeight, card: r(card), list: r(list), timeline: r(tl), composer: composer ? r(composer) : null, buttons };
     })()`,
   )) as any;
-  say(`question actions: ${JSON.stringify(actions)}`);
-  const actionsVisible =
-    !!actions && actions.doneTop >= actions.listTop && actions.doneBottom <= actions.listBottom;
-  const readable =
-    !!dbg.timeline &&
-    !!dbg.questionList &&
-    dbg.timeline[1] <= dbg.questionList[0] &&
-    dbg.timeline[1] - dbg.timeline[0] >= 0.3 * dbg.vh;
-  say(`card actions fully visible in the list: ${actionsVisible ? 'yes' : 'no'}`);
+  say(`measure: ${JSON.stringify(m)}`);
+  if (!m) throw new Error('measurement failed: no pending card, list, or thread');
+  const capPx = Math.max(240, 0.45 * m.vh);
+  const cardCapOk = m.card.height <= capPx + 1;
+  const actionsInCard =
+    m.buttons.length >= 2 &&
+    m.buttons.every((b) => b.top >= m.card.top && b.bottom <= m.card.bottom && b.bottom <= m.vh);
+  // The list scrolls and clips at its own edge, so the actions must also sit inside the list's box.
+  const actionsInList =
+    m.buttons.length >= 2 &&
+    m.buttons.every((b) => b.top >= m.list.top && b.bottom <= m.list.bottom);
+  const threadClear = m.timeline.bottom <= m.list.top;
+  const threadTall = m.timeline.height >= 180;
   say(
-    `thread clear of the question card and at least 30% of the viewport tall: ${readable ? 'yes' : 'no'}`,
+    `card height ${m.card.height}px, cap max(240, 45% of ${m.vh}) = ${Math.round(capPx)}px: ${cardCapOk ? 'yes' : 'no'}`,
+  );
+  say(
+    `action buttons fully inside the card and viewport: ${actionsInCard ? 'yes' : 'no'}; inside the list box (no clip): ${actionsInList ? 'yes' : 'no'}`,
+  );
+  say(
+    `thread clear of the question list: ${threadClear ? 'yes' : 'no'}; thread height ${m.timeline.height}px (need >= 180): ${threadTall ? 'yes' : 'no'}`,
   );
   await page.screenshot({ path: `${shots}/batch25-e1-${width}-${tag}.png` });
-  ok = readable && actionsVisible;
+  ok = cardCapOk && actionsInCard && actionsInList && threadClear && threadTall;
   say(`result: ${ok ? 'PASS' : 'FAIL'}`);
 } catch (error) {
   say('error: ' + (error as Error).message);

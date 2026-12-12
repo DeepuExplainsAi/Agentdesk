@@ -113,3 +113,23 @@ question actions: {"listTop":420,"listBottom":707,"doneTop":772,"doneBottom":805
 card actions fully visible in the list: no
 thread clear of the question card and at least 30% of the viewport tall: yes
 result: FAIL
+measure: {"vh":900,"card":{"top":451,"bottom":856,"height":405},"list":{"top":439,"bottom":799,"height":360},"timeline":{"top":120,"bottom":439,"height":319},"composer":{"top":799,"bottom":900,"height":101},"buttons":[{"label":"Skip","top":776,"bottom":809,"height":33},{"label":"Done","top":776,"bottom":809,"height":33}]}
+card height 405px, cap max(240, 45% of 900) = 405px: yes
+action buttons fully inside the card and viewport: yes
+thread clear of the question list: yes; thread height 319px (need >= 180): yes
+result: PASS
+measure: {"vh":844,"card":{"top":381,"bottom":819,"height":438},"list":{"top":369,"bottom":707,"height":338},"timeline":{"top":120,"bottom":369,"height":249},"composer":{"top":707,"bottom":844,"height":137},"buttons":[{"label":"Skip","top":721,"bottom":754,"height":33},{"label":"Done","top":721,"bottom":754,"height":33}]}
+card height 438px, cap max(240, 45% of 844) = 380px: no
+action buttons fully inside the card and viewport: yes
+thread clear of the question list: yes; thread height 249px (need >= 180): yes
+result: FAIL
+measure: {"vh":900,"card":{"top":451,"bottom":856,"height":405},"list":{"top":439,"bottom":799,"height":360},"timeline":{"top":120,"bottom":439,"height":319},"composer":{"top":799,"bottom":900,"height":101},"buttons":[{"label":"Skip","top":776,"bottom":809,"height":33},{"label":"Done","top":776,"bottom":809,"height":33}]}
+card height 405px, cap max(240, 45% of 900) = 405px: yes
+action buttons fully inside the card and viewport: yes; inside the list box (no clip): no
+thread clear of the question list: yes; thread height 319px (need >= 180): yes
+result: FAIL
+measure: {"vh":844,"card":{"top":381,"bottom":819,"height":438},"list":{"top":369,"bottom":707,"height":338},"timeline":{"top":120,"bottom":369,"height":249},"composer":{"top":707,"bottom":844,"height":137},"buttons":[{"label":"Skip","top":721,"bottom":754,"height":33},{"label":"Done","top":721,"bottom":754,"height":33}]}
+card height 438px, cap max(240, 45% of 844) = 380px: no
+action buttons fully inside the card and viewport: yes; inside the list box (no clip): no
+thread clear of the question list: yes; thread height 249px (need >= 180): yes
+result: FAIL
