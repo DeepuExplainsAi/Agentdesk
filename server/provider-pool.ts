@@ -297,7 +297,8 @@ export class ProviderPool {
           const newline = chunk.indexOf('\n', start);
           const end = newline < 0 ? chunk.length : newline;
           if (pending.length + (end - start) > LINE_CAP) {
-            this.kill(child);
+            // Retire the child first: a successor waits for its exit, never writes to it.
+            retire();
             return finish(new PublicError('Provider output line exceeded the cap'));
           }
           pending += chunk.slice(start, end);
@@ -311,7 +312,11 @@ export class ProviderPool {
       };
       child.once('exit', onExit);
       child.stdin!.write(JSON.stringify(request) + '\n', (error) => {
-        if (error) finish(new PublicError('Provider input closed'));
+        // A late write error after the turn ended must not retire a child that already exited.
+        if (!error || done) return;
+        // A child whose input failed cannot take a turn: retire it before the request fails.
+        retire();
+        finish(new PublicError('Provider input closed'));
       });
     });
   }
