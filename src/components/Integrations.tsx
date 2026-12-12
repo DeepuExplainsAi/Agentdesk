@@ -8,19 +8,30 @@ export function McpSettings() {
     [agentId, setAgentId] = createSignal(''),
     [accountId, setAccountId] = createSignal('');
   const [data, setData] = createSignal<any>({ servers: [], approvals: [] });
+  const [probe, setProbe] = createSignal<any[] | undefined>();
+  // Batch 24o item 3: the names a failed call's server reports, shown on that call's row.
+  const [rowTest, setRowTest] = createSignal<{ id: string; tools?: any[] } | undefined>();
   const [name, setName] = createSignal(''),
     [executable, setExecutable] = createSignal(''),
     [args, setArgs] = createSignal('[]');
   const [tools, setTools] = createSignal<any>();
+  const scrolledTo = new Set<string>();
+  const [refreshNote, setRefreshNote] = createSignal('');
   const [argumentsJson, setArgumentsJson] = createSignal('{}');
+  // Batch 24o item 3: a failed call still changes the approval (to failed), so the list reloads on error too.
   const run = async (name: string, input: any = {}) => {
+    let result: any;
     try {
-      const result = await command(name, input);
-      setData(await command('mcp.servers'));
-      return result;
+      result = await command(name, input);
     } catch (e: any) {
       notify(e.message);
     }
+    try {
+      setData(await command('mcp.servers'));
+    } catch {
+      /* The list keeps its last state if the reload itself fails. */
+    }
+    return result;
   };
   onMount(() => {
     if (identity()?.role === 'owner') void run('mcp.servers');
@@ -79,7 +90,47 @@ export function McpSettings() {
             {tr('m9ae6402c53e1')}
             <textarea value={args()} onInput={(e) => setArgs(e.currentTarget.value)} />
           </label>
-          <button class="primary">{tr('m0e3e58f90d67')}</button>
+          <button
+            type="button"
+            class="subtle"
+            onClick={async () => {
+              setProbe(undefined);
+              let parsed: unknown;
+              try {
+                parsed = JSON.parse(args());
+              } catch {
+                notify(tr('ma333d1b98d7c'));
+                return;
+              }
+              const result = await run('mcp.probe', { executable: executable(), args: parsed });
+              if (result) setProbe(result.tools);
+            }}
+          >
+            {tr('r24oProbeAction')}
+          </button>
+          <Show when={probe()}>
+            <div class="settings-group" role="status">
+              <Show when={probe()!.length} fallback={<p>{tr('r24oProbeNone')}</p>}>
+                <p>{tr('r24oProbeFound')}</p>
+                <ul>
+                  <For each={probe()}>
+                    {(t: any) => (
+                      <li>
+                        <strong>{t.name}</strong>
+                        {t.description ? ' · ' + t.description : ''}
+                      </li>
+                    )}
+                  </For>
+                </ul>
+              </Show>
+            </div>
+          </Show>
+          <button class="primary" disabled={!name().trim() || !executable().trim()}>
+            {tr('m0e3e58f90d67')}
+          </button>
+          <Show when={!name().trim() || !executable().trim()}>
+            <span class="soon-reason">{tr('c3NeedMcpFields')}</span>
+          </Show>
         </form>
         <For each={data().servers}>
           {(server: any) => (
@@ -163,12 +214,27 @@ export function McpSettings() {
           </For>
         </Show>
         <h3>{tr('m6b6b1a3c31c0')}</h3>
-        <button class="subtle" onClick={() => void run('mcp.servers')}>
+        <button
+          class="subtle"
+          onClick={async () => {
+            if (await run('mcp.servers')) setRefreshNote(tr('c3UpToDate'));
+          }}
+        >
           {tr('md66482e26660')}
         </button>
+        <span role="status">{refreshNote()}</span>
         <For each={data().approvals}>
           {(request: any) => (
-            <div class="settings-group">
+            <div
+              class="settings-group"
+              ref={(el) => {
+                // Batch 25 Part A: a failed row is scrolled into view once on arrival, so its sentence and
+                // action sit clear of the bottom toast. The row stays in the list; nothing hides it.
+                if (request.status !== 'failed' || scrolledTo.has(request.id)) return;
+                scrolledTo.add(request.id);
+                requestAnimationFrame(() => el.scrollIntoView({ block: 'end', behavior: 'auto' }));
+              }}
+            >
               <strong>
                 {request.tool} · {displayLabel(request.status)}
               </strong>
@@ -202,6 +268,36 @@ export function McpSettings() {
               </Show>
               <Show when={request.result || request.error}>
                 <pre>{request.error || JSON.stringify(request.result, null, 2)}</pre>
+              </Show>
+              <Show when={request.trace}>
+                <p role="status">{request.trace}</p>
+              </Show>
+              <Show when={request.status === 'failed'}>
+                <button
+                  class="subtle"
+                  onClick={async () => {
+                    const result = await run('mcp.tools', { id: request.serverId });
+                    if (result) setRowTest({ id: request.id, tools: result.tools });
+                  }}
+                >
+                  {tr('r24oTestServer')}
+                </button>
+                <Show when={rowTest()?.id === request.id}>
+                  <div role="status">
+                    <Show when={rowTest()!.tools?.length} fallback={<p>{tr('r24oProbeNone')}</p>}>
+                      <p>{tr('r24oProbeFound')}</p>
+                      <ul>
+                        <For each={rowTest()!.tools}>
+                          {(t: any) => (
+                            <li>
+                              <strong>{t.name}</strong>
+                            </li>
+                          )}
+                        </For>
+                      </ul>
+                    </Show>
+                  </div>
+                </Show>
               </Show>
             </div>
           )}

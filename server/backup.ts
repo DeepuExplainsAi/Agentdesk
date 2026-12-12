@@ -1,8 +1,10 @@
+import { validateWorkspaceDefaults } from './settings';
 import { depthBackupSchemas } from './backup-depth';
 import { z } from 'zod';
 import { createHash } from 'node:crypto';
 import { mkdirSync, writeFileSync, existsSync, unlinkSync } from 'node:fs';
 import { statSync } from 'node:fs';
+import { dirname } from 'node:path';
 import type { Core } from './core';
 import { PublicError } from './public-error';
 import { validateGraph } from './workflows';
@@ -53,6 +55,10 @@ const messageSchema = z.object({
   reaction: z.enum(['', 'like', 'heart', 'idea']).optional(),
   replyTo: id.optional(),
   deliveryId: id.optional(),
+  errorReason: z.enum(['rate_limited', 'auth', 'unavailable', 'other']).optional(),
+  errorProvider: z.string().max(200).optional(),
+  reasoning: z.string().max(4000000).optional(),
+  errorLimit: z.enum(['rate', 'usage']).optional(),
   provider: z.string().max(120).optional(),
   model: z.string().max(120).optional(),
   attachments: commands['message.send'].shape.attachments,
@@ -121,6 +127,8 @@ export function workspaceBackup(core: Core) {
     enabled: false,
   }));
   data.routineOptions = data.routineOptions.map(({ secretHash, ...row }: any) => row);
+  const routineIds = new Set(data.routines.map((row: { id: string }) => row.id));
+  data.routineResults = data.routineResults.filter((row: { id: string }) => routineIds.has(row.id));
   const attachmentCounts = new Map(
     s.messages.map((message) => [message.id, message.attachments?.length || 0]),
   );
@@ -142,7 +150,7 @@ export function workspaceBackup(core: Core) {
       'Contains prompts, messages and embedded attachments. Treat as sensitive. Excludes provider credentials/configuration, vault, authentication, sessions, invitations, browser profiles, MCP commands/accounts, child-runner definitions/sessions, mail connection credentials and arbitrary host files. Includes local customer records and mail content. Queued work restores stopped; timers restore disabled.',
   };
 }
-export function restoreWorkspace(core: Core, raw: unknown) {
+export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) {
   const bundle = z
     .object({
       format: z.literal('agentdesk-backup'),
@@ -157,7 +165,7 @@ export function restoreWorkspace(core: Core, raw: unknown) {
     throw new PublicError('Backup checksum mismatch or size limit exceeded');
   if (bundle.version === 2)
     for (const key of Object.keys(depthBackupSchemas)) bundle.data[key] ??= [];
-  // Additive v3 migration: older authenticated backups predate structured questions.
+  // Additive v3 migration: older checksummed backups predate structured questions.
   bundle.data.questions ??= [];
   bundle.data.browserLessons ??= [];
   bundle.data.sideQuestions ??= [];
@@ -289,6 +297,8 @@ export function restoreWorkspace(core: Core, raw: unknown) {
         return {
           ...parsed,
           ...meta,
+          // Older backups omitted this field; do not expand their history budget on restore.
+          contextWindow: raw.contextWindow === undefined ? 16000 : parsed.contextWindow,
           status: 'idle',
           order: z.number().finite().optional().parse(raw.order),
         };
@@ -341,6 +351,14 @@ export function restoreWorkspace(core: Core, raw: unknown) {
   const byDelivery = new Map<string, import('../shared/types').Delivery>(
     clean.deliveries.map((row: import('../shared/types').Delivery) => [row.id, row]),
   );
+  const routineIds = new Set(clean.routines.map((row: { id: string }) => row.id));
+  // Historical exports may contain results for routines deleted with their agent.
+  clean.routineResults = clean.routineResults.filter((row: { id: string }) =>
+    routineIds.has(row.id),
+  );
+  // Deleting a former routine owner can remove its delivery while retaining the result.
+  for (const result of clean.routineResults)
+    if (result.deliveryId && !byDelivery.has(result.deliveryId)) delete result.deliveryId;
   for (const row of byDelivery.values()) {
     for (const linked of [
       row.parentDeliveryId,
@@ -382,6 +400,7 @@ export function restoreWorkspace(core: Core, raw: unknown) {
     }
   }
   clean.settings = commands['settings.update'].strip().parse(bundle.data.settings);
+  validateWorkspaceDefaults(clean.settings, clean.agents.length);
   const clientIds = new Set<string>();
   for (const d of clean.deliveries) {
     if (clientIds.has(d.clientMessageId)) throw new PublicError('Duplicate delivery client id');
@@ -462,7 +481,8 @@ export function restoreWorkspace(core: Core, raw: unknown) {
       throw new PublicError('Backup conversation reference invalid');
   // Preflight every managed destination. No archive path or arbitrary host file is trusted.
   const files: { path: string; content: string }[] = [];
-  for (const skill of clean.skills)
+  for (const skill of clean.skills) {
+    skill.agentIds = [...new Set(skill.agentIds)];
     for (const agentId of skill.agentIds)
       for (const base of skill.enabled
         ? ['.agents/skills', '.claude/skills']
@@ -471,10 +491,29 @@ export function restoreWorkspace(core: Core, raw: unknown) {
           path: safePath(core.store.dir, 'Agents', agentId, base, skill.name, 'SKILL.md'),
           content: skillDocument(skill),
         });
+  }
+  const destinations = new Set<string>();
   for (const file of files) {
+    if (destinations.has(file.path)) throw new PublicError('Backup skill destination collision');
+    destinations.add(file.path);
     safePath(core.store.dir, file.path);
     if (existsSync(file.path))
       throw new PublicError('Restore destination already has managed skill files');
+  }
+  if (previewOnly) {
+    const keys = [...collections, 'messages', 'deliveries'] as const;
+    return {
+      preview: true,
+      settings: clean.settings,
+      counts: Object.fromEntries(keys.map((key) => [key, clean[key].length])),
+      items: keys.flatMap((collection) =>
+        clean[collection].map((row: { id: string; name?: string }) => ({
+          collection,
+          id: row.id,
+          name: row.name || row.id,
+        })),
+      ),
+    };
   }
   // Files are created exclusively inside the SQLite transaction. Ordinary I/O/DB failure
   // rolls back the database and removes only files created by this restore. A process/OS
@@ -483,7 +522,7 @@ export function restoreWorkspace(core: Core, raw: unknown) {
   try {
     core.store.transaction(() => {
       for (const file of files) {
-        mkdirSync(file.path.slice(0, file.path.lastIndexOf('/')), { recursive: true, mode: 0o700 });
+        mkdirSync(dirname(file.path), { recursive: true, mode: 0o700 });
         writeFileSync(file.path, file.content, { mode: 0o600, flag: 'wx' });
         created.push(file.path);
       }
@@ -518,5 +557,49 @@ export function registerBackup(core: Core) {
     messages: Number(core.store.db.prepare('SELECT COUNT(*) AS n FROM messages').get()?.n || 0),
   }));
   core.handlers.set('workspace.backup', () => workspaceBackup(core));
-  core.handlers.set('workspace.restore', ({ backup }) => restoreWorkspace(core, backup));
+  const selectedRestore = (
+    backup: unknown,
+    selection: { collection: string; id: string }[] | undefined,
+    preview: boolean,
+  ) => {
+    if (!selection) return restoreWorkspace(core, backup, preview);
+    const original = restoreWorkspace(core, backup, true);
+    if (!('items' in original)) throw new PublicError('Import preview unavailable');
+    const available = new Set(original.items!.map((item) => item.collection + ':' + item.id));
+    const chosen = new Set(selection.map((item) => item.collection + ':' + item.id));
+    if (
+      chosen.size !== selection.length ||
+      selection.some((item) => !available.has(item.collection + ':' + item.id))
+    )
+      throw new PublicError('Choose distinct items from the verified preview');
+    for (const item of selection)
+      if (item.collection === 'routineResults' && !chosen.has('routines:' + item.id))
+        throw new PublicError('Choose the routine referenced by its result');
+    const bundle = JSON.parse(JSON.stringify(backup));
+    const originalDeliveryIds = new Set(
+      bundle.data.deliveries.map((row: { id: string }) => row.id),
+    );
+    for (const result of bundle.data.routineResults || [])
+      if (
+        chosen.has('routineResults:' + result.id) &&
+        result.deliveryId &&
+        originalDeliveryIds.has(result.deliveryId) &&
+        !chosen.has('deliveries:' + result.deliveryId)
+      )
+        throw new PublicError('Backup routine result delivery reference invalid');
+    for (const collection of [...collections, 'messages', 'deliveries'])
+      bundle.data[collection] = (bundle.data[collection] || []).filter((row: { id: string }) =>
+        chosen.has(collection + ':' + row.id),
+      );
+    bundle.sha256 = checksum(bundle.data);
+    // Ordinary reference validation runs again on the subset, before any I/O.
+    // Missing dependencies are not silently imported or replaced with invented records.
+    return restoreWorkspace(core, bundle, preview);
+  };
+  core.handlers.set('workspace.restore', ({ backup, selection }) =>
+    selectedRestore(backup, selection, false),
+  );
+  core.handlers.set('workspace.preview', ({ backup, selection }) =>
+    selectedRestore(backup, selection, true),
+  );
 }

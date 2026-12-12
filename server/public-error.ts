@@ -1,5 +1,20 @@
 /** Only server-authored, non-secret validation messages may cross the API/runtime boundary. */
 export class PublicError extends Error {}
+/** A provider HTTP refusal: the public text plus a reason code the screen can act on. */
+export class ProviderError extends PublicError {
+  constructor(
+    message: string,
+    readonly reason: 'rate_limited' | 'auth' | 'unavailable' | 'other',
+    /** The provider's display name, for the one plain sentence the screen shows. */
+    readonly provider?: string,
+    /** A limit refusal: 'rate' (too many requests) or 'usage' (quota or plan exhausted). */
+    readonly limit?: 'rate' | 'usage',
+  ) {
+    super(message);
+  }
+}
+/** The saved provider session could not be reopened even after one resume. Shown to the owner as is. */
+export class SessionUnavailableError extends PublicError {}
 /** A capability refusal, not a transient provider failure. */
 export class ToollessUnsupportedError extends PublicError {}
 export function publicMessage(error: unknown) {

@@ -1,10 +1,11 @@
+import ProviderPreferences from './ProviderPreferences';
 import { t as tr, label } from '../i18n';
 import { RunnerManager } from './Depth';
-import { createSignal, For, Show } from 'solid-js';
-import type { Provider } from '../../shared/types';
-import { act, snapshot, notify } from '../api';
+import { createSignal, onCleanup, For, Show } from 'solid-js';
+import type { Provider, Snapshot } from '../../shared/types';
+import { command, setSnapshot, snapshot, notify, identity } from '../api';
 import Icon from './Icon';
-import { Badge, Field, Modal, IconButton } from './UI';
+import { Badge, Field, Modal, Toggle } from './UI';
 const nativeProviders = [
   {
     name: 'Codex',
@@ -50,11 +51,33 @@ export default function Providers() {
   const [query, setQuery] = createSignal('');
   const [busy, setBusy] = createSignal(false);
   const [models, setModels] = createSignal<string[]>([]);
+  const [modelQuery, setModelQuery] = createSignal('');
+  const [error, setError] = createSignal('');
+  let mounted = true;
+  onCleanup(() => {
+    mounted = false;
+  });
+  const mutate = async (name: string, input: unknown) => {
+    if (busy()) return;
+    setBusy(true);
+    setError('');
+    try {
+      const result = await command(name, input);
+      if (name !== 'provider.probe') {
+        const next = await command<Snapshot>('workspace.snapshot');
+        if (mounted) setSnapshot(next);
+      }
+      return result;
+    } catch (e) {
+      if (mounted) setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      if (mounted) setBusy(false);
+    }
+  };
   const provider = () => snapshot()?.providers.find((p) => p.id === selected());
-  const soon = () => setManager(true);
   return (
     <div class="provider-settings">
-      <button onClick={() => setManager(true)}>{tr('mfff342ae5834')}</button>
+      <button class="provider-manager-chip" onClick={() => setManager(true)}>{tr('mfff342ae5834')}</button>
       <Show when={manager()}>
         <Modal title={tr('md724b5914c82')} onClose={() => setManager(false)} wide>
           <RunnerManager />
@@ -70,11 +93,7 @@ export default function Providers() {
                 <strong>{tr('mcf5461dc690f')}</strong>
                 <small>{tr('m3f97a80cd23e')}</small>
               </span>
-              <span class="provider-default">
-                {snapshot()?.providers.some((p) => p.environmentManaged && p.enabled)
-                  ? tr('meb70c3bc14fa')
-                  : tr('mba46a37abfeb')}
-              </span>
+              <DefaultProvider />
             </div>
             <div class="provider-list-heading">
               <h3>{tr('m22965568d22a')}</h3>
@@ -96,6 +115,8 @@ export default function Providers() {
                   onClick={() => {
                     setSelected(p.id);
                     setModels(p.models);
+                    setModelQuery('');
+                    setError('');
                   }}
                 >
                   <Icon name={p.kind === 'demo' ? 'sparkles' : 'globe'} size="var(--size-20px)" />
@@ -122,13 +143,13 @@ export default function Providers() {
               )}
             >
               {(p) => (
-                <button class="provider-list-row" onClick={soon}>
+                <button class="provider-list-row" disabled title={tr('r16ProviderUnavailable')}>
                   <span class="provider-letter" style={{ color: p.color }}>
                     {p.letter}
                   </span>
                   <span>
                     <strong>{p.name}</strong>
-                    <small>{tr('m00922fd0efc2')}</small>
+                    <small class="soon-reason">{tr('r16ProviderUnavailable')}</small>
                   </span>
                   <Icon name="right" size="var(--size-14px)" />
                 </button>
@@ -145,7 +166,14 @@ export default function Providers() {
           </>
         }
       >
-        <button class="provider-back" onClick={() => setSelected('')}>
+        <button
+          class="provider-back"
+          disabled={busy()}
+          onClick={() => {
+            setSelected('');
+            setError('');
+          }}
+        >
           <Icon name="back" size="var(--size-14px)" />
           {tr('m996c32b35f21')}
         </button>
@@ -159,6 +187,15 @@ export default function Providers() {
                 : tr('mdd1841d29502')}
           </Badge>
         </h1>
+        <Show
+          when={identity()?.role === 'owner'}
+          fallback={<p>{tr('r17ProviderOwnerPreferences')}</p>}
+        >
+          <ProviderPreferences
+            id={provider()!.id}
+            allowKeys={provider()?.kind === 'openai' && !provider()?.environmentManaged}
+          />
+        </Show>
         <h3 class="provider-other-heading">{tr('m5bbbe53187ad')}</h3>
         <div class="setting-row">
           <span>
@@ -171,33 +208,48 @@ export default function Providers() {
             </strong>
             <small>{provider()?.kind === 'demo' ? tr('m1bc457d5791d') : tr('me1844c7594d1')}</small>
           </span>
-          <Show when={provider()?.kind !== 'demo' && !provider()?.environmentManaged}>
-            <button class="subtle small" onClick={() => setEditing(provider())}>
+          <Show when={provider()?.kind === 'openai' && !provider()?.environmentManaged}>
+            <button class="subtle small" disabled={busy()} onClick={() => setEditing(provider())}>
               {tr('m464c4ffd019e')}
             </button>
           </Show>
         </div>
-        <div class="setting-row">
-          <span>
-            <strong>{tr('m5bcf311b19d8')}</strong>
-            <small>{tr('m5b1746c445ba')}</small>
-          </span>
-          <button
-            class="subtle small"
-            disabled={busy()}
-            onClick={async () => {
-              setBusy(true);
-              const r = await act('provider.probe', { id: provider()!.id });
-              setBusy(false);
-              if (r) {
-                setModels(r.models);
-                notify(tr('mf2aa5334e584', { v0: r.models.length }));
-              }
-            }}
-          >
-            {busy() ? tr('mec963ffc911b') : tr('m9d60841e0a78')}
-          </button>
-        </div>
+        <Show when={provider()?.kind === 'cli'}>
+          <button onClick={() => setManager(true)}>{tr('mfff342ae5834')}</button>
+        </Show>
+        <Show when={provider()?.kind === 'openai' && !provider()?.environmentManaged}>
+          <div class="setting-row">
+            <strong>{tr('m92c1cdfdf4cb')}</strong>
+            <Toggle
+              label={tr('m92c1cdfdf4cb')}
+              value={!!provider()?.enabled}
+              disabled={busy()}
+              onChange={(enabled) => void mutate('provider.save', { ...provider()!, enabled })}
+            />
+          </div>
+        </Show>
+        <Show when={provider()?.kind !== 'cli'}>
+          <div class="setting-row">
+            <span>
+              <strong>{tr('m5bcf311b19d8')}</strong>
+              <small>{tr('m5b1746c445ba')}</small>
+            </span>
+            <button
+              class="subtle small"
+              disabled={busy()}
+              onClick={async () => {
+                const id = provider()!.id;
+                const r = await mutate('provider.probe', { id });
+                if (r && mounted && selected() === id) {
+                  setModels(r.models);
+                  notify(tr('mf2aa5334e584', { v0: r.models.length }));
+                }
+              }}
+            >
+              {busy() ? tr('mec963ffc911b') : tr('m9d60841e0a78')}
+            </button>
+          </div>
+        </Show>
         <Show when={provider()?.environmentManaged}>
           <div class="notice">{tr('m0a71ec1f6c2e')}</div>
         </Show>
@@ -206,10 +258,32 @@ export default function Providers() {
           {models().length}
           {tr('m94c6223deb2f')}
         </p>
-        <For each={models()}>
+
+        <Field label={tr('r16ProviderModelSearch')}>
+          <input value={modelQuery()} onInput={(e) => setModelQuery(e.currentTarget.value)} />
+        </Field>
+        <Show
+          when={
+            !models().filter((m) => m.toLowerCase().includes(modelQuery().toLowerCase())).length
+          }
+        >
+          <p role="status">{tr('r16ProviderNoModels')}</p>
+        </Show>
+        <Show when={identity()?.role !== 'owner'}>
+          <p>{tr('r17ProviderOwnerModels')}</p>
+        </Show>
+        <For each={models().filter((m) => m.toLowerCase().includes(modelQuery().toLowerCase()))}>
           {(m) => (
             <div class="provider-model-row">
               <span>{m}</span>
+              <Toggle
+                label={m}
+                value={!provider()?.disabledModels?.includes(m)}
+                disabled={busy() || !provider()?.models.includes(m) || identity()?.role !== 'owner'}
+                onChange={(enabled) =>
+                  void mutate('provider.modelUse', { id: provider()!.id, model: m, enabled })
+                }
+              />
               <Badge>
                 {provider()?.kind === 'demo'
                   ? tr('me674447337e8')
@@ -220,6 +294,9 @@ export default function Providers() {
             </div>
           )}
         </For>
+      </Show>
+      <Show when={error()}>
+        <p role="alert">{error()}</p>
       </Show>
       <Show when={editing() !== undefined}>
         <ProviderForm provider={editing() || undefined} onClose={() => setEditing(undefined)} />
@@ -233,17 +310,39 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
   const [models, setModels] = createSignal(props.provider?.models.join(', ') || '');
   const [key, setKey] = createSignal('');
   const [saving, setSaving] = createSignal(false);
+  const [applied, setApplied] = createSignal(false);
+  const [error, setError] = createSignal('');
+  const close = () => {
+    if (!saving()) props.onClose();
+  };
+  const mutate = async (name: string, input: unknown) => {
+    if (saving()) return;
+    setSaving(true);
+    setError('');
+    try {
+      if (!applied()) {
+        await command(name, input);
+        setApplied(true);
+        setKey('');
+      }
+      setSnapshot(await command<Snapshot>('workspace.snapshot'));
+      props.onClose();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : String(e));
+    } finally {
+      setSaving(false);
+    }
+  };
   return (
     <Modal
       title={props.provider ? tr('m5d09c4b4f821') : tr('ma002b3f35f99')}
       description={tr('m3efc8a186758')}
-      onClose={props.onClose}
+      onClose={close}
     >
       <form
         onSubmit={async (e) => {
           e.preventDefault();
-          setSaving(true);
-          const p = await act('provider.save', {
+          await mutate('provider.save', {
             id: props.provider?.id,
             name: name(),
             baseUrl: baseUrl(),
@@ -252,94 +351,188 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
               .map((m) => m.trim())
               .filter(Boolean),
             ...(key() ? { apiKey: key() } : {}),
-            enabled: true,
+            enabled: props.provider?.enabled ?? true,
           });
-          setSaving(false);
-          if (p) props.onClose();
         }}
       >
-        <Field label={tr('m2b7f6a84de91')}>
-          <input
-            required
-            placeholder={tr('m3be87498294f')}
-            value={name()}
-            onInput={(e) => setName(e.currentTarget.value)}
-          />
-        </Field>
-        <Field
-          label={tr('m70589413a3c9')}
-          hint="Include /v1 if your server requires it. No credentials in the URL."
-        >
-          <input
-            required
-            type="url"
-            placeholder={tr('m152b744e2b16')}
-            value={baseUrl()}
-            onInput={(e) => setBaseUrl(e.currentTarget.value)}
-          />
-        </Field>
-        <Field
-          label={tr('mc52dc612ce3a')}
-          hint={
-            props.provider?.hasKey
-              ? 'A key is saved. Leave blank to keep it.'
-              : 'Leave blank for local providers that do not need a key.'
-          }
-        >
-          <input
-            type="password"
-            autocomplete="new-password"
-            placeholder={props.provider?.hasKey ? tr('m6becb7727529') : tr('me3c28a4d426d')}
-            value={key()}
-            onInput={(e) => setKey(e.currentTarget.value)}
-          />
-        </Field>
-        <Field
-          label={tr('mce297ebe7f8a')}
-          hint="Separate model IDs with commas. You can test model discovery after saving."
-        >
-          <input
-            required
-            placeholder={tr('m0e581d7fbdae')}
-            value={models()}
-            onInput={(e) => setModels(e.currentTarget.value)}
-          />
-        </Field>
-        <footer class="modal-footer">
-          <Show when={props.provider}>
-            <button
-              type="button"
-              class="danger"
-              style={{ 'margin-right': 'auto' }}
-              onClick={async () => {
-                const r = await act('provider.delete', { id: props.provider!.id });
-                if (r) props.onClose();
-              }}
-            >
-              {tr('mc3812fc4acb8')}
-            </button>
-            <Show when={props.provider?.hasKey}>
+        <Show when={error()}>
+          <p role="alert">{error()}</p>
+        </Show>
+        <Show when={applied()}>
+          <p role="status">{tr('r16ProviderSavedRefresh')}</p>
+          <button type="button" disabled={saving()} onClick={() => void mutate('', {})}>
+            {tr('m0e9161011702')}
+          </button>
+        </Show>
+        <fieldset class="provider-form-fields" disabled={saving() || applied()}>
+          <Field label={tr('m2b7f6a84de91')}>
+            <input
+              required
+              placeholder={tr('m3be87498294f')}
+              value={name()}
+              onInput={(e) => setName(e.currentTarget.value)}
+            />
+          </Field>
+          <Field
+            label={tr('m70589413a3c9')}
+            hint="Include /v1 if your server requires it. No credentials in the URL."
+          >
+            <input
+              required
+              type="url"
+              placeholder={tr('m152b744e2b16')}
+              value={baseUrl()}
+              onInput={(e) => setBaseUrl(e.currentTarget.value)}
+            />
+          </Field>
+          <Field
+            label={tr('mc52dc612ce3a')}
+            hint={
+              props.provider?.hasKey
+                ? 'A key is saved. Leave blank to keep it.'
+                : 'Leave blank for local providers that do not need a key.'
+            }
+          >
+            <input
+              type="password"
+              autocomplete="new-password"
+              placeholder={props.provider?.hasKey ? tr('m6becb7727529') : tr('me3c28a4d426d')}
+              value={key()}
+              onInput={(e) => setKey(e.currentTarget.value)}
+            />
+          </Field>
+          <Field
+            label={tr('mce297ebe7f8a')}
+            hint="Separate model IDs with commas. You can test model discovery after saving."
+          >
+            <input
+              required
+              placeholder={tr('m0e581d7fbdae')}
+              value={models()}
+              onInput={(e) => setModels(e.currentTarget.value)}
+            />
+          </Field>
+          <footer class="modal-footer">
+            <Show when={props.provider}>
               <button
                 type="button"
-                class="subtle"
+                class="danger"
+                style={{ 'margin-right': 'auto' }}
                 onClick={async () => {
-                  const p = props.provider!;
-                  const r = await act('provider.save', { ...p, apiKey: '' });
-                  if (r) props.onClose();
+                  await mutate('provider.delete', { id: props.provider!.id });
                 }}
               >
-                {tr('m81c45fd9b904')}
+                {tr('mc3812fc4acb8')}
               </button>
+              <Show when={props.provider?.hasKey}>
+                <button
+                  type="button"
+                  class="subtle"
+                  onClick={async () => {
+                    const p = props.provider!;
+                    await mutate('provider.save', { ...p, apiKey: '' });
+                  }}
+                >
+                  {tr('m81c45fd9b904')}
+                </button>
+              </Show>
             </Show>
-          </Show>
-          <button type="button" class="subtle" onClick={props.onClose}>
-            {tr('m19766ed6ccb2')}
-          </button>
-          <button class="primary" disabled={saving()}>
-            {saving() ? tr('m23e39291d613') : tr('m4986554fbf65')}
-          </button>
-        </footer>
+            <button type="button" class="subtle" onClick={close}>
+              {tr('m19766ed6ccb2')}
+            </button>
+            <button class="primary" disabled={saving()}>
+              {saving() ? tr('m23e39291d613') : tr('m4986554fbf65')}
+            </button>
+          </footer>
+        </fieldset>
       </form>
     </Modal>
+  );
+}
+
+function DefaultProvider() {
+  const [provider, setProvider] = createSignal(String(snapshot()?.settings.defaultProvider || ''));
+  const [model, setModel] = createSignal(String(snapshot()?.settings.defaultModel || ''));
+  const [saving, setSaving] = createSignal(false);
+  const [error, setError] = createSignal('');
+  const choices = () => snapshot()?.providers.filter((p) => p.enabled) || [];
+  return (
+    <form
+      class="provider-default-form"
+      onSubmit={async (e) => {
+        e.preventDefault();
+        if (saving()) return;
+        setSaving(true);
+        setError('');
+        try {
+          await command('settings.update', { defaultProvider: provider(), defaultModel: model() });
+          setSnapshot(await command<Snapshot>('workspace.snapshot'));
+          notify(tr('r16ProviderDefaultSaved'));
+        } catch (e) {
+          setError(e instanceof Error ? e.message : String(e));
+        } finally {
+          setSaving(false);
+        }
+      }}
+    >
+      <Field label={tr('mcf5461dc690f')}>
+        <select
+          disabled={saving()}
+          value={provider()}
+          onChange={(e) => {
+            const id = e.currentTarget.value;
+            setProvider(id);
+            const selectedProvider = choices().find((p) => p.id === id);
+            setModel(
+              selectedProvider?.models.find((m) => !selectedProvider.disabledModels?.includes(m)) ||
+                '',
+            );
+          }}
+        >
+          <option value="">{tr('r16ProviderAutomatic')}</option>
+          <For each={choices()}>
+            {(p) => (
+              <option value={p.id} selected={provider() === p.id}>
+                {p.name}
+              </option>
+            )}
+          </For>
+        </select>
+      </Field>
+      <Show when={provider()}>
+        <Field label={tr('m3840d9d29421')}>
+          <select
+            disabled={saving()}
+            value={model()}
+            onChange={(e) => setModel(e.currentTarget.value)}
+          >
+            <For
+              each={
+                choices()
+                  .find((p) => p.id === provider())
+                  ?.models.filter(
+                    (m) =>
+                      !choices()
+                        .find((p) => p.id === provider())
+                        ?.disabledModels?.includes(m),
+                  ) || []
+              }
+            >
+              {(m) => (
+                <option value={m} selected={model() === m}>
+                  {m}
+                </option>
+              )}
+            </For>
+          </select>
+        </Field>
+      </Show>
+      <button disabled={saving()} type="submit">
+        {tr('m4986554fbf65')}
+      </button>
+      <Show when={error()}>
+        <p role="alert">{error()}</p>
+      </Show>
+    </form>
   );
 }

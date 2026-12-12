@@ -147,10 +147,15 @@ export class BrowserService {
           url: recording ? tab.url : old?.url || tab.url,
           conversationId: recording ? cid : old?.conversationId || cid,
           recording,
+          startedAt: recording ? Date.now() : old?.startedAt,
           sessionId: recording ? uid('recording') : old?.sessionId,
           steps: recording ? [] : old?.steps || [],
         });
-        core.store.put('browserTabs', { ...tab, recording });
+        core.store.put('browserTabs', {
+          ...tab,
+          recording,
+          recordingStartedAt: recording ? row.startedAt : undefined,
+        });
         if (old?.recording && !recording && validScope) recordingAttachment(this, tab, row);
         return row;
       });

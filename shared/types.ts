@@ -47,8 +47,23 @@ export type AgentQuestion = {
   resolvedAt?: number;
   answer?: string;
   answerDeliveryId?: string;
+  /** Set on a permission prompt resolved by the owner: no continuation turn exists for it. */
+  resolution?: 'permission';
 };
+/** Why a provider turn failed, for the reason line on screen. */
+export type ProviderErrorReason = 'rate_limited' | 'auth' | 'unavailable' | 'other';
+
 export type Message = {
+  /** Set when the user edited this turn: the id of the edited turn that replaced it. */
+  replacedBy?: string;
+  /** The app stopped while this answer was streaming; it can continue from the text shown. */
+  interrupted?: boolean;
+  errorReason?: ProviderErrorReason;
+  /** The model's reasoning text for this turn, shown in the Thinking section, never in the answer. */
+  reasoning?: string;
+  /** Provider display name and limit kind, for the plain limit sentence on screen. */
+  errorProvider?: string;
+  errorLimit?: 'rate' | 'usage';
   fromAgentId?: string;
   id: string;
   conversationId: string;
@@ -88,6 +103,15 @@ export type ReportedUsage = {
   cacheCreationComplete?: boolean;
 };
 export type Delivery = {
+  contextState?: 'compacting';
+  /** A stream break left a partial answer that the user can resume. */
+  resumable?: boolean;
+  /** This run continues the partial answer already shown on the same message. */
+  resumed?: boolean;
+  /** The request id of the Retry that re-ran this plain turn; a repeated request with the same id is a no-op. */
+  retryRequestId?: string;
+  /** Set when the user edited this turn: the id of the edited turn that replaced it. */
+  replacedBy?: string;
   continuationOf?: string;
   repliesPaused?: boolean;
   replyError?: string;
@@ -179,6 +203,7 @@ export type Skill = {
   revision: number;
 };
 export type Provider = {
+  disabledModels?: string[];
   limits?: { remaining: number; total: number; reportedAt: number; resetAt?: number };
   id: string;
   name: string;
@@ -189,6 +214,8 @@ export type Provider = {
   enabled: boolean;
   hasKey: boolean;
   hasSignIn?: boolean;
+  /** One long-lived process serves many turns. */
+  persistent?: boolean;
 };
 export type WorkflowNode = {
   /** Host-generated origin shared by expanded loop passes, never accepted from graph input. */
@@ -268,6 +295,7 @@ export type VaultItem = {
 export type BrowserTab = {
   focused?: boolean;
   recording?: boolean;
+  recordingStartedAt?: number;
   openerId?: string;
   ephemeral?: boolean;
   id: string;

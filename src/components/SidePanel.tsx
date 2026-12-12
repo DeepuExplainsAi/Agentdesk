@@ -1,7 +1,20 @@
 import BackupModels from './BackupModels';
 import ChatInsight from './ChatInsight';
-import { BrowserThumbnail } from './BrowserActivity';
+import { BrowserThumbnail, RecordingClock } from './BrowserActivity';
 import { label as displayLabel } from '../i18n';
+import {
+  FAILED_MESSAGES_CLEARED_EVENT,
+  SESSION_GENERATION_KEY,
+  currentSessionEpoch,
+  loadFailedBrowserMessages,
+  saveFailedBrowserMessage,
+} from '../browserFailedMessages';
+import {
+  endSessionState,
+  settleSend,
+  type BrowserMessageState,
+  type SendOutcome,
+} from '../browserSendState';
 import { t as tr, threadLabel } from '../i18n';
 import { AgentDepth } from './Depth';
 import { RoutineForm } from './Schedule';
@@ -25,12 +38,22 @@ import {
   For,
   Show,
 } from 'solid-js';
-import { snapshot, act, command, notify, identity } from '../api';
+import { snapshot, act, command, notify, identity, SessionExpiredError } from '../api';
 import type { Agent } from '../../shared/types';
 import Avatar from './Avatar';
 import Icon from './Icon';
 import { IconButton, Empty, Badge, Modal, Toggle } from './UI';
 import { SkillsDialog, Memories } from './Knowledge';
+// The control that opened the side panel for this open session. Escape closes the panel and returns
+// focus here. The app records it when the panel opens from closed and forgets it when the panel closes,
+// so moves between the panel's own tabs keep the same opener.
+let panelOpener: HTMLElement | null = null;
+export function rememberPanelOpener() {
+  panelOpener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+}
+export function forgetPanelOpener() {
+  panelOpener = null;
+}
 export default function SidePanel(props: {
   agent: Agent;
   conversationId?: string;
@@ -42,8 +65,33 @@ export default function SidePanel(props: {
 }) {
   const [newRoutine, setNewRoutine] = createSignal(false);
   const [expanded, setExpanded] = createSignal(false);
+  let root!: HTMLElement;
+  onMount(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      // A dialog above the panel owns Escape; typing in a field keeps its own Escape.
+      if (
+        [...document.querySelectorAll<HTMLElement>('.modal-overlay, [role="dialog"]')].some(
+          (el) => el !== root,
+        )
+      )
+        return;
+      const target = e.target instanceof HTMLElement ? e.target : null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault();
+      const opener = panelOpener;
+      panelOpener = null;
+      props.onClose();
+      queueMicrotask(() => {
+        if (opener?.isConnected) opener.focus();
+      });
+    };
+    document.addEventListener('keydown', key);
+    onCleanup(() => document.removeEventListener('keydown', key));
+  });
   return (
     <aside
+      ref={root}
       role={expanded() ? 'dialog' : undefined}
       aria-modal={expanded() ? true : undefined}
       aria-label={expanded() ? tr('m4f2c8c4e4644') : undefined}
@@ -224,7 +272,7 @@ export default function SidePanel(props: {
         <AgentDepth
           agentId={props.agent.id}
           conversationId={props.conversationId || props.agent.id}
-          onClose={props.onClose}
+          onClose={() => props.onTab('Launcher')}
         />
       </Show>
       <Show when={props.tab === 'Routines'}>
@@ -450,6 +498,81 @@ export default function SidePanel(props: {
     </aside>
   );
 }
+// Shared by every mounted pane in this renderer, scoped to actor and conversation.
+const [browserMessages, setBrowserMessages] = createSignal<Record<string, BrowserMessageState>>(
+  Object.fromEntries(
+    Object.entries(loadFailedBrowserMessages()).map(([key, failed]) => [key, { failed }]),
+  ),
+);
+// Storage is written per record, and only when that record's unresolved send changes.
+// A refused write is shown: a refused save means reload recovery is unavailable; a refused clear
+// means an accepted send's stored copy is still present and is retried, never sent again.
+function updateBrowserMessage(
+  key: string,
+  update: (current: BrowserMessageState) => BrowserMessageState,
+) {
+  setBrowserMessages((all) => {
+    const before = all[key]?.failed;
+    let next = update(all[key] || {});
+    if (next.failed !== before) {
+      const saved = saveFailedBrowserMessage(key, next.failed);
+      next = saved
+        ? { ...next, storageNotice: undefined, clearPending: false, clearGeneration: undefined }
+        : {
+            ...next,
+            storageNotice: next.failed ? 'save' : 'clear',
+            clearPending: !next.failed,
+            // The cleanup belongs to the session that is current now; only its end cancels it.
+            clearGeneration: next.failed ? undefined : currentSessionEpoch(),
+          };
+    }
+    return { ...all, [key]: next };
+  });
+}
+// One retry loop per record. The loop writes the current state, so it never removes a newer send.
+const clearRetries = new Set<string>();
+function retryFailedClear(key: string) {
+  if (clearRetries.has(key)) return;
+  clearRetries.add(key);
+  const attempt = () =>
+    setTimeout(() => {
+      if (!browserMessages()[key]?.clearPending) {
+        clearRetries.delete(key);
+        return;
+      }
+      const saved = saveFailedBrowserMessage(key, browserMessages()[key]?.failed);
+      if (saved) {
+        clearRetries.delete(key);
+        setBrowserMessages((all) => ({
+          ...all,
+          [key]: {
+            ...all[key],
+            storageNotice: undefined,
+            clearPending: false,
+            clearGeneration: undefined,
+          },
+        }));
+      } else attempt();
+    }, 1000);
+  attempt();
+}
+// Another tab ended the session: drop this tab's memory of it too.
+if (typeof window !== 'undefined')
+  window.addEventListener('storage', (event) => {
+    if (event.key === SESSION_GENERATION_KEY)
+      window.dispatchEvent(
+        new CustomEvent(FAILED_MESSAGES_CLEARED_EVENT, {
+          detail: { generation: Number(event.newValue) - 1 },
+        }),
+      );
+  });
+// Sign-out and expired sessions clear stored sends; open panes drop theirs too.
+if (typeof window !== 'undefined')
+  window.addEventListener(FAILED_MESSAGES_CLEARED_EVENT, (event) => {
+    // Only the ended session's records and pending cleanup are cancelled; a newer session's stay.
+    const scope = (event as CustomEvent<{ generation?: number }>).detail?.generation;
+    setBrowserMessages((all) => endSessionState(all, scope));
+  });
 function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [loginRequests, setLoginRequests] = createSignal<any[]>([]);
   const [privateInput, setPrivateInput] = createSignal('');
@@ -470,6 +593,45 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const [busy, setBusy] = createSignal(false);
   const [error, setError] = createSignal('');
   const [text, setText] = createSignal('');
+  const messageIdentity = createMemo(
+    () =>
+      (identity()?.id || '') +
+      ':' +
+      props.agent.id +
+      ':' +
+      (props.conversationId || props.agent.id),
+  );
+  const message = () => browserMessages()[messageIdentity()] || {};
+  const sendBrowserDraft = async (key: string, draft: { text: string; id: string }) => {
+    if (browserMessages()[key]?.pendingId || !draft.text.trim()) return;
+    const epoch = currentSessionEpoch();
+    updateBrowserMessage(key, (state) => ({
+      ...state,
+      pendingId: draft.id,
+      error: '',
+      sent: false,
+      sessionEnded: false,
+    }));
+    let outcome: SendOutcome = 'accepted';
+    let error = '';
+    try {
+      await command('message.send', {
+        agentId: props.agent.id,
+        recipientId: props.agent.id,
+        conversationId: props.conversationId || props.agent.id,
+        clientMessageId: draft.id,
+        text: draft.text.trim(),
+      });
+    } catch (cause) {
+      outcome = cause instanceof SessionExpiredError ? 'expired' : 'unacknowledged';
+      error = cause instanceof Error ? cause.message : String(cause);
+    }
+    const ended = currentSessionEpoch() !== epoch;
+    updateBrowserMessage(key, (state) =>
+      settleSend(state, draft, outcome, error, Date.now(), ended, epoch),
+    );
+    if (browserMessages()[key]?.clearPending) retryFailedClear(key);
+  };
   let currentGeneration = 0;
   const tabs = () => snapshot()?.browserTabs.filter((t) => t.agentId === props.agent.id) || [];
   const tab = () =>
@@ -477,11 +639,21 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
   const focusedTabId = createMemo(() => tab()?.id);
   createEffect(
     on(focusedTabId, (id) => {
+      const generation = ++currentGeneration;
+      setImage('');
+      setError('');
+      setBusy(!!id);
       if (id)
         void command('browser.focus', { id })
-          .then(() => view(id))
-          .catch((e) => setError(e.message));
-      else setImage('');
+          .then(() => {
+            if (generation === currentGeneration) return view(id);
+          })
+          .catch((e) => {
+            if (generation === currentGeneration) {
+              setError(e.message);
+              setBusy(false);
+            }
+          });
     }),
   );
   createEffect(() => setAddress(tab()?.url || ''));
@@ -528,9 +700,17 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
               </button>
               <button
                 aria-label={tr('m85b9af5d0ea9', { v0: t.title })}
+                disabled={busy()}
                 onClick={async () => {
-                  await act('browser.close', { id: t.id });
-                  if (active() === t.id) setActive('');
+                  if (busy()) return;
+                  const generation = ++currentGeneration;
+                  setBusy(true);
+                  try {
+                    await act('browser.close', { id: t.id });
+                    if (active() === t.id) setActive('');
+                  } finally {
+                    if (generation === currentGeneration) setBusy(false);
+                  }
                 }}
               >
                 <Icon name="close" size="var(--size-10px)" />
@@ -592,6 +772,9 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
       </form>
       <Show when={tab()}>
         <div class="browser-status">
+          <Show when={tab()!.recording}>
+            <RecordingClock startedAt={tab()!.recordingStartedAt} />
+          </Show>
           <span class="status-dot" />
           <span>
             {tab()!.recording
@@ -609,6 +792,83 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
           </button>
         </div>
       </Show>
+      <form
+        class="browser-agent-message"
+        onSubmit={async (event) => {
+          event.preventDefault();
+          const key = messageIdentity();
+          const current = browserMessages()[key];
+          if (current?.failed || !current?.draft) return;
+          await sendBrowserDraft(key, current.draft);
+        }}
+      >
+        <label>
+          {tr('r16BrowserMessageAgent')}
+          <input
+            value={message().draft?.text || ''}
+            required
+            maxlength={100000}
+            onInput={(event) => {
+              const text = event.currentTarget.value;
+              updateBrowserMessage(messageIdentity(), (state) => ({
+                ...state,
+                draft: text ? { text, id: crypto.randomUUID() } : undefined,
+                sent: false,
+                error: state.failed ? state.error : '',
+              }));
+            }}
+          />
+        </label>
+        <button
+          disabled={!!message().pendingId || !!message().failed || !message().draft?.text.trim()}
+        >
+          {tr('r16BrowserMessageSend')}
+        </button>
+        <Show when={message().error}>
+          <p role="alert">{message().error}</p>
+        </Show>
+        <Show when={message().failed}>
+          {(failed) => (
+            <div class="browser-failed-message">
+              <p>{failed().text}</p>
+              <p>{tr('r17FailedRetryKeepsId')}</p>
+              <Show when={message().storageNotice === 'save'}>
+                <p role="alert">{tr('r17FailedSaveUnavailable')}</p>
+              </Show>
+              <p>{tr('r17FailedStorageLimitation')}</p>
+              <button
+                type="button"
+                disabled={!!message().pendingId}
+                onClick={() => void sendBrowserDraft(messageIdentity(), failed())}
+              >
+                {tr('r16RetryPreviousMessage')}
+              </button>
+              <button
+                type="button"
+                disabled={!!message().pendingId}
+                onClick={() =>
+                  updateBrowserMessage(messageIdentity(), (state) => ({
+                    ...state,
+                    failed: undefined,
+                    error: '',
+                  }))
+                }
+              >
+                {tr('r16DiscardPreviousMessage')}
+              </button>
+            </div>
+          )}
+        </Show>
+        <Show when={message().storageNotice === 'clear'}>
+          <p role="alert">{tr('r17FailedClearRetrying')}</p>
+        </Show>
+        <Show when={message().sent}>
+          <p role="status">{tr('r16BrowserMessageSent')}</p>
+        </Show>
+        <Show when={message().sessionEnded}>
+          <p role="alert">{tr('r17SendSessionEnded')}</p>
+        </Show>
+      </form>
       <Show when={error()}>
         <div class="notice error">
           {error()}
@@ -671,7 +931,7 @@ function BrowserPane(props: { agent: Agent; conversationId?: string }) {
           </form>
         )}
       </For>
-      <div class="browser-viewport">
+      <div class="browser-viewport" role="region" aria-label={tr('m005774922b93')} tabIndex={0}>
         <Show
           when={image()}
           fallback={

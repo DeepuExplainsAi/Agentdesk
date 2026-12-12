@@ -1,6 +1,7 @@
 import { readWindowState, writeWindowState } from './window-state';
 import { readFileSync } from 'node:fs';
 import { UpdateManager, numericVersion } from './update-manager';
+import { waitingQuestionCount } from './questions-count';
 import {
   app,
   BrowserWindow,
@@ -14,7 +15,7 @@ import {
   Notification,
 } from 'electron';
 import { join } from 'node:path';
-import { desktopKey, allowedNavigation, linuxAutoStart } from './security';
+import { desktopKey, allowedNavigation, linuxAutoStart, secureStoreUsable } from './security';
 let window: BrowserWindow | undefined,
   tray: Tray | undefined,
   child: ReturnType<typeof utilityProcess.fork> | undefined,
@@ -38,9 +39,11 @@ else {
       const root = join(app.getPath('userData'), 'data');
       const key = desktopKey(root, {
         available: () =>
-          safeStorage.isEncryptionAvailable() &&
-          (process.platform !== 'linux' ||
-            safeStorage.getSelectedStorageBackend() !== 'basic_text'),
+          secureStoreUsable({
+            platform: process.platform,
+            encryptionAvailable: safeStorage.isEncryptionAvailable(),
+            backend: process.platform === 'linux' ? safeStorage.getSelectedStorageBackend() : '',
+          }),
         encrypt: (s) => safeStorage.encryptString(s),
         decrypt: (b) => safeStorage.decryptString(b),
       });
@@ -136,7 +139,12 @@ else {
             return { available: true, version: (await updater.check()).version };
           if (action === 'stage') return await updater.stage();
           if (action === 'install' || action === 'rollback') {
-            const result = await updater.launch(action === 'rollback');
+            // The true number of waiting questions from the attached server; any failure refuses the launch.
+            const result = await updater.launch(action === 'rollback', undefined, () =>
+              waitingQuestionCount(base, (url, init) =>
+                window!.webContents.session.fetch(url, init as any),
+              ),
+            );
             app.quit();
             return result;
           }

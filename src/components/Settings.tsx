@@ -1,3 +1,4 @@
+import MemoryPreferences from './MemoryPreferences';
 import { readPalette } from '../../shared/palette';
 import { downloadJson } from './Depth';
 import { appearance, setAppearance } from '../appearance';
@@ -14,12 +15,14 @@ import {
   DesktopUpdates,
 } from './WebFeatures';
 import LocalPreferences from './LocalPreferences';
+import AnalyticsSettings from './AnalyticsSettings';
 import { AccountSettings, Ownership } from './Account';
 import LocalSettingsPreview, { hasLocalPreview } from './LocalSettingsPreview';
 import { BillingPreview, InviteFriendsPreview } from './AccountPreviews';
 import { paletteColor } from '../theme';
-import { createSignal, For, Show, Switch, Match } from 'solid-js';
+import { createSignal, For, Show, Switch, Match, onMount, onCleanup, type JSX } from 'solid-js';
 import { act, snapshot, notify, command, identity } from '../api';
+import { DiagnosticsPanel } from './Diagnostics';
 import Icon, { type IconName } from './Icon';
 import { Toggle, Field, Badge, IconButton, manageDialog } from './UI';
 import Providers from './Providers';
@@ -28,6 +31,7 @@ import { Memories, Vault } from './Knowledge';
 import Schedule from './Schedule';
 import Team from './Team';
 import NativeSettings, { hasNativeLayout } from './NativeSettings';
+import SidebarPromos from './SidebarPromos';
 import WorkspaceData from './WorkspaceData';
 const sections: { name: string; icon: IconName; group: string }[] = [
   { name: 'General', icon: 'sliders', group: 'Preferences' },
@@ -68,12 +72,24 @@ export default function Settings(props: {
   onClose: () => void;
   onPage: (page: any) => void;
   initialLocal?: boolean;
+  initialTab?: string;
+  questionTabs?: JSX.Element;
 }) {
   let dialog!: HTMLElement;
   manageDialog(() => dialog, props.onClose);
-  const [tab, setTab] = createSignal('General');
+  const [tab, setTab] = createSignal(props.initialTab || 'General');
   const [local, setLocal] = createSignal(props.initialLocal || false);
   const [query, setQuery] = createSignal('');
+  // Batch 25 C3: speech voices load asynchronously; the voice controls follow the installed list.
+  const [voices, setVoices] = createSignal<SpeechSynthesisVoice[]>(
+      window.speechSynthesis?.getVoices() || [],
+    ),
+    noVoices = () => voices().length === 0;
+  onMount(() => {
+    const update = () => setVoices(window.speechSynthesis?.getVoices() || []);
+    window.speechSynthesis?.addEventListener('voiceschanged', update);
+    onCleanup(() => window.speechSynthesis?.removeEventListener('voiceschanged', update));
+  });
   const settings = () => snapshot()?.settings;
   const save = (value: Record<string, unknown>) => void act('settings.update', value);
   const soon = () => notify(tr('m088df83cbdd6'));
@@ -92,6 +108,7 @@ export default function Settings(props: {
     </div>
   );
   function listen() {
+    if (noVoices()) return;
     if (!('speechSynthesis' in window)) {
       notify(tr('m4377c440a5da'));
       return;
@@ -113,6 +130,7 @@ export default function Settings(props: {
     >
       <div class="settings-titlebar">
         <IconButton icon="back" label={tr('m0f0c0c6e215e')} onClick={props.onClose} />
+        {props.questionTabs}
         <IconButton icon="close" label={tr('mc8df66c5fe3f')} onClick={props.onClose} />
       </div>
       <div class="settings-layout">
@@ -185,6 +203,7 @@ export default function Settings(props: {
                 <Providers />
               </Match>
               <Match when={tab() === 'Memory'}>
+                <MemoryPreferences />
                 <Memories />
               </Match>
               <Match when={tab() === 'Vault'}>
@@ -197,7 +216,7 @@ export default function Settings(props: {
                 <Ownership auditOnly />
               </Match>
               <Match when={tab() === 'Permissions'}>
-                <Ownership />
+                <Ownership view="permissions" />
               </Match>
               <Match when={tab() === 'Members'}>
                 <Ownership />
@@ -233,8 +252,11 @@ export default function Settings(props: {
                 </>
               }
             >
-              <Match when={local() && ['Personality', 'Agent defaults'].includes(tab())}>
-                <LocalPreferences name={tab()} />
+              <Match
+                when={local() && ['Personality', 'Agent defaults'].includes(tab()) && tab()}
+                keyed
+              >
+                {(name) => <LocalPreferences name={name} />}
               </Match>
               <Match when={local() && tab() === 'Browser profiles'}>
                 <BrowserProfiles />
@@ -247,23 +269,35 @@ export default function Settings(props: {
               </Match>
               <Match when={local() && ['Import', 'Transfer', 'Storage'].includes(tab())}>
                 <div class="notice">{tr('mc75243c39fd7')}</div>
-                <WorkspaceData />
+                <WorkspaceData
+                  mode={tab() === 'Transfer' ? 'transfer' : undefined}
+                  onTransfer={() => setTab('Transfer')}
+                />
                 <Show when={tab() === 'Storage'}>
                   <StorageManager />
                 </Show>
               </Match>
-              <Match when={local() && hasLocalPreview(tab())}>
-                <LocalSettingsPreview name={tab()} />
+              <Match when={local() && hasLocalPreview(tab()) && tab()} keyed>
+                {(name) => <LocalSettingsPreview name={name} />}
               </Match>
               <Match when={!local() && tab() === 'Updates'}>
                 <DesktopUpdates />
               </Match>
-              <Match when={!local() && tab() !== 'Invitations' && hasNativeLayout(tab())}>
-                <NativeSettings name={tab()} />
+              <Match when={!local() && tab() === 'App behavior'}>
+                <NativeSettings name="App behavior" />
+                <SidebarPromos />
+              </Match>
+              <Match
+                when={!local() && tab() !== 'Invitations' && hasNativeLayout(tab()) && tab()}
+                keyed
+              >
+                {(name) => <NativeSettings name={name} />}
               </Match>
               <Match when={tab() === 'General' && !local()}>
+                <AnalyticsSettings />
                 <Show when={identity()?.role === 'owner'}>
                   <OperationsPanel />
+                  <DiagnosticsPanel />
                   <CompanionPanel />
                   <MessagingPanel />
                 </Show>
@@ -318,6 +352,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m323774b41116')}</strong>
                       <small>{tr('m26a04ed90fdd')}</small>
+                      <span class="soon-reason">{tr('soonNativeService')}</span>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('m2b61c9019b37')}
@@ -330,6 +365,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('mde15bf40b7cf')}</strong>
                       <small>{tr('ma954e9d43473')}</small>
+                      <span class="soon-reason">{tr('soonAccount')}</span>
                     </span>
                     <Toggle
                       label={tr('m94c116ee118a')}
@@ -359,6 +395,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('mc1a83fb0805f')}</strong>
                       <small>{tr('m755c60b33ce8')}</small>
+                      <span class="soon-reason">{tr('soonServerAdmin')}</span>
                     </span>
                     <span class="server-square orange" />
                     <button disabled class="subtle small" aria-label={tr('m262571edc77a')}>
@@ -372,6 +409,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m2bc6f202e79f')}</strong>
                       <small>{tr('mc7741987fc57')}</small>
+                      <span class="soon-reason">{tr('soonServerAdmin')}</span>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('md461a493a375')}
@@ -384,6 +422,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m52e307d4f7ff')}</strong>
                       <small>{tr('m9a4eba86af20')}</small>
+                      <span class="soon-reason">{tr('soonServerAdmin')}</span>
                     </span>
                     <Toggle label={tr('md43ffca501d7')} value={false} disabled onChange={soon} />
                   </div>
@@ -394,6 +433,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m6881aadb9167')}</strong>
                       <small>{tr('mb1f6c18dc491')}</small>
+                      <span class="soon-reason">{tr('soonServerAdmin')}</span>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('m1bc0f4da5f82')}
@@ -403,7 +443,7 @@ export default function Settings(props: {
               </Match>
               <Match when={tab() === 'Appearance'}>
                 <AppearanceControls />
-                <section aria-label={tr('r11Palette')}>
+                <section class="palette-section" aria-label={tr('r11Palette')}>
                   <h3>{tr('r11Palette')}</h3>
                   <p>{tr('r11PaletteHelp')}</p>
                   <Field label={tr('r11ImportPalette')}>
@@ -448,6 +488,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('md5ca3b5f1115')}</strong>
                       <small>{tr('m995edc735ed2')}</small>
+                      <span class="soon-reason">{tr('soonNativeShell')}</span>
                     </span>
                     <Toggle label={tr('md5ca3b5f1115')} disabled value={false} onChange={soon} />
                   </div>
@@ -455,6 +496,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('mcecae35b7903')}</strong>
                       <small>{tr('m6e9ed6ed1edf')}</small>
+                      <span class="soon-reason">{tr('soonNativeService')}</span>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('m58d192c8e88e')}
@@ -506,6 +548,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m7ca06395651e')}</strong>
                       <small>{tr('mac8a0bdd04c4')}</small>
+                      <span class="soon-reason">{tr('soonNativeService')}</span>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('m21b111cbfe6e')}
@@ -515,6 +558,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m79ecdd79912a')}</strong>
                       <small>{tr('mf62d45192f66')}</small>
+                      <span class="soon-reason">{tr('soonNativeService')}</span>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('ma7ab858dc2c7')}
@@ -542,7 +586,7 @@ export default function Settings(props: {
                       <strong>{tr('mad55b73eb9e0')}</strong>
                       <small>{tr('m5232d5815dc7')}</small>
                     </span>
-                    <Badge>{'Manrope'}</Badge>
+                    <Badge>{tr('mdfdf6039b8f0')}</Badge>
                   </div>
                 </div>
               </Match>
@@ -676,6 +720,7 @@ export default function Settings(props: {
                   <button disabled title={tr('r11SystemSettingsReason')}>
                     {tr('r11SystemSettings')}
                   </button>
+                  <span class="soon-reason">{tr('r11SystemSettingsReason')}</span>
                   <p>{tr('r11SystemSettingsReason')}</p>
                   <button
                     onClick={() => {
@@ -695,6 +740,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m5e2c614c23f0')}</strong>
                       <small>{tr('m41b8838f7f98')}</small>
+                      <span class="soon-reason">{tr('soonVoice')}</span>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('m500034103f6a')}
@@ -704,6 +750,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('ma4fe65264ef7')}</strong>
                       <small>{tr('m80f113eac257')}</small>
+                      <span class="soon-reason">{tr('soonVoice')}</span>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('md461a493a375')}
@@ -713,6 +760,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m58e742025cdb')}</strong>
                       <small>{tr('mc0f61bcd432e')}</small>
+                      <span class="soon-reason">{tr('soonVoice')}</span>
                     </span>
                     <button class="subtle small" disabled title={tr('m197575b99d3a')}>
                       {tr('mb5ddb2fda74d')}
@@ -728,6 +776,7 @@ export default function Settings(props: {
                     <span>
                       <strong>{tr('m5e2c614c23f0')}</strong>
                       <small>{tr('m43575fd2381e')}</small>
+                      <span class="soon-reason">{tr('soonVoice')}</span>
                     </span>
                     <select disabled aria-label={tr('m5b6c09233aae')}>
                       <option value={'Browser system voice'}>{tr('m19f9636a595c')}</option>
@@ -746,13 +795,17 @@ export default function Settings(props: {
                     <select
                       aria-label={tr('m01475e7d2930')}
                       value={String(settings()?.speechVoice || '')}
+                      disabled={noVoices()}
                       onChange={(e) => save({ speechVoice: e.currentTarget.value })}
                     >
                       <option value="">{tr('mb0459211f9f7')}</option>
-                      <For each={window.speechSynthesis?.getVoices() || []}>
+                      <For each={voices()}>
                         {(v) => <option value={v.voiceURI}>{v.name}</option>}
                       </For>
                     </select>
+                    <Show when={noVoices()}>
+                      <span class="soon-reason">{tr('c3NoVoices')}</span>
+                    </Show>
                   </div>
                   <div class="setting-row">
                     <span>
@@ -775,14 +828,21 @@ export default function Settings(props: {
                       <small>{tr('m69e51bb7c4c4')}</small>
                     </span>
                     <div class="button-pair">
-                      <button class="subtle small" onClick={listen}>
+                      <button class="subtle small" disabled={noVoices()} onClick={listen}>
                         <Icon name="volume" size="var(--size-12px)" />
                         {tr('m225d29f6201e')}
                       </button>
-                      <button class="subtle small" onClick={() => window.speechSynthesis?.cancel()}>
+                      <button
+                        class="subtle small"
+                        disabled={noVoices()}
+                        onClick={() => window.speechSynthesis?.cancel()}
+                      >
                         {tr('mcae7d57bc067')}
                       </button>
                     </div>
+                    <Show when={noVoices()}>
+                      <span class="soon-reason">{tr('c3NoVoices')}</span>
+                    </Show>
                   </div>
                   <div class="notice">
                     <Icon name="circle" size="var(--size-14px)" />
@@ -794,6 +854,7 @@ export default function Settings(props: {
                   <span>
                     <strong>{tr('m5c54f6de0497')}</strong>
                     <small>{tr('m0a87f5aa17c7')}</small>
+                    <span class="soon-reason">{tr('soonVoice')}</span>
                   </span>
                   <button class="subtle small" disabled>
                     {tr('m13075c233611')}
@@ -804,6 +865,7 @@ export default function Settings(props: {
                   <span>
                     <strong>{tr('me11f6e5531a4')}</strong>
                     <small>{tr('mf1e0e274daa5')}</small>
+                    <span class="soon-reason">{tr('soonVoice')}</span>
                   </span>
                   <Toggle label={tr('me11f6e5531a4')} value={false} disabled onChange={() => {}} />
                 </div>

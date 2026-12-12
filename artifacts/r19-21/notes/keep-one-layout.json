@@ -1,0 +1,16 @@
+[
+  {
+    "scale": 1,
+    "checkboxY": 1596,
+    "textY": 1596,
+    "gapPx": 0,
+    "pass": true
+  },
+  {
+    "scale": 1.25,
+    "checkboxY": 1596,
+    "textY": 1596,
+    "gapPx": 0,
+    "pass": true
+  }
+]

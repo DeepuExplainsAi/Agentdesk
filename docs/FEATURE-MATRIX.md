@@ -1,3 +1,31 @@
+# R16 J–N — local implementation, acceptance in progress
+
+This section describes scope, not merge approval. PR #4 stays draft. External
+services and native capabilities below are not claimed as accepted.
+
+| Area                         | Working local behavior                                                                                                                                                                                                                | Explicit boundary                                                                                                                                                                                                                              |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| J Providers                  | Validated new-agent provider/model pair; protection on disable/delete/model removal; command-provider environment protected before rejected edits; custom provider recovery, model search, discovered status refresh                  | [Runtime installers/OAuth/device-code mapping](../GAPS.md#jn-provider-runtime) require verified vendor integration. Model-level availability is currently edited through the custom provider's model-ID form, not independent toggle switches. |
+| K User settings              | Existing searchable personal/workspace shells retained; real local settings and browser grants preserved; phone sidebar close/focus recovery                                                                                          | [Billing/rewards/native pairing](../GAPS.md#jn-commercial), [native settings](../GAPS.md#jn-native-dock), [release feeds](../GAPS.md#jn-updates) are disabled.                                                                                 |
+| L Workspace settings         | Persisted live/final response style changes actual streamed narration, sidebar preview and in-app dock stripe; vault typed counts/new-item type choices; read-only validated JSON import preview, cancel/apply, refresh-only recovery | [Folder/ZIP/cloud converters](../GAPS.md#jn-import-converters), [network transfer](../GAPS.md#jn-network-transfer) and [agent-readable API-key files](../GAPS.md#jn-key-files) are not implemented.                                            |
+| M Agent dock                 | Existing in-app navigation strip gains actual working/needs-you indicators; final mode suppresses only the working stripe                                                                                                             | [Independent native overlay, size/opacity/display targeting/per-agent toggles](../GAPS.md#jn-native-dock) remain disabled. No native overlay acceptance.                                                                                       |
+| N Extras                     | Existing local/browser surfaces retain honest disabled distribution/account controls                                                                                                                                                  | [Signed updates, native store/extension distribution](../GAPS.md#jn-updates) and [mobile pairing](../GAPS.md#jn-commercial) remain disabled.                                                                                                   |
+| Questions/threads            | Pinned accessible agent/Questions tabs over app and settings; empty-composer ArrowUp cycles; Needs-you/Working/Waiting/Ready thread groups use conversation-scoped persisted records                                                  | Agent-readable questions and terminal Skip/Done remain the existing command path, not a parallel store.                                                                                                                                        |
+| Browser/workflow refinements | Inline message while browser stays open; persisted recording clock; existing reviewed/parameterized replay and human-check pause journey retained; canvas command row no longer overlays node actions                                 | [Per-skill attributed thumbnails](../GAPS.md#jn-skill-thumbnails) remain disabled; chat live-tab thumbnail is separate. Foreground workflow notice is not an OS notification.                                                                  |
+
+Reviewer-accessible receipts and finding dispositions are in
+[`artifacts/round16/phase-jn/review/`](../artifacts/round16/phase-jn/review/).
+Latest complete source gates: **339 units in 65 files**, **37 offline contracts**,
+format and web/desktop builds. The pre-review full audit covered **239/239 states,
+1,285 enabled controls**, with two failures preserved in the report: a helper
+fixture's transient status and a real busy-tab-close race. Focused corrections
+are covered by red→green regressions; helper replay is 63 controls / zero failures.
+A fresh full layout/control run and the broader browser rerun are pending.
+Final delegated review and exact-final-head hosted acceptance are also pending;
+these partial receipts are not final acceptance or merge approval.
+
+Historical checkpoint sections below retain their original scope and totals.
+
 # R16 I — Marketplace (local checkpoint)
 
 | Area                     | Implementation                                                                                                                                        | Evidence / boundary                                                                                                            |
@@ -334,3 +362,27 @@ These rows are an evidence overlay, not additional entries in the93-contract inv
 | Signed trigger, agent, condition and approval     | STUB   | Same report/runner; actual pause/decision/resume required                                                           |
 | Both original prebuilt agent replies              | STUB   | Local install/reload/uninstall PASS; actual free-model replies unavailable                                          |
 | Exact-value filesystem/history/log scan           | PASS   | artifacts/round12/security.json;1private value actually compared,0matches outside.env; platform/remote/OCR excluded |
+
+## R17 delta (supersedes only the changed mechanisms above)
+
+- Provider catalog model availability now has retained switches with protection
+  for current, pending, default and backup assignments. Named encrypted key accounts
+  validate discovery before any save, expose account models and allow explicit
+  per-agent choice. Environment-managed accounts remain unchanged.
+- Context policy is provider-scoped and retains its numeric size across model-limit
+  mode. Early compaction is skipped in that mode. Running compaction state is
+  persisted and rendered. Per-provider queues prevent overlapping turn children;
+  persistent multiplexing remains a gap.
+- Workspace defaults now enforce numeric agent/concurrency limits and apply timezone,
+  plan and steering defaults. Memory depth is consumed by retrieval; background
+  review proposes quoted local output and requires owner approval.
+- Dock/island previews persist agent selection and applicable display preferences
+  and share question/message/completion projection. Native rendering/display
+  enumeration remain disabled, not accepted.
+- Import supports explicit record selection with a separate dependency preflight;
+  transfer is a three-step explainer with the real network boundary disabled.
+- Sidebar promos are dismissible per browser/server origin. The update chip opens
+  the real Updates page; absent published-release metadata is shown as an honest
+  empty changelog, not invented release entries.
+
+Final verification and unresolved required scope: `artifacts/round17/gap-matrix.md`.

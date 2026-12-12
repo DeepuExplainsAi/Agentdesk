@@ -1,0 +1,256 @@
+{
+  "batch": "R19 + R20 + R21 with closures C1–C3",
+  "started": "2026-12-03",
+  "rules": [
+    "Never delete or rewrite a feature item; only passes and evidence change.",
+    "passes becomes true only with a passing check and, for UI items, a screenshot seen by eye.",
+    "Each item: red test, green fix, refactor, commit, push, then passes and evidence updated."
+  ],
+  "features": [
+    {
+      "id": "C1",
+      "priority": 1,
+      "title": "Turn leftover scan works on macOS and Windows as well as Linux",
+      "steps": [
+        "Linux: /proc scan finds a marked grandchild (test: tests/runner-reparented-grandchild.test.ts)",
+        "macOS: ps-based marker scan finds a marked process (test runs only on darwin)",
+        "Windows: state the way leftovers are found, or refuse CLI turns with the reason (test runs only on win32)"
+      ],
+      "passes": false,
+      "evidence": "Linux: parser and Linux scan pass (2 passed, 2 skipped). macOS and Windows variants are kept in tests/runner-leftover-scan.test.ts and are NOT executed on this host; each prints its exact SKIPPED reason. Exact per-platform commands and expected output: artifacts/r19-21/notes/c1-platform-runs.md. GAPS.md now has one row per platform (macOS, Windows). Open: run the command on a Mac and on Windows; confirm a clean finish on win32 does not raise GROUP_LIMITATION."
+    },
+    {
+      "id": "C2",
+      "priority": 2,
+      "title": "Manual release of a held provider lease: one button, one command, release recorded with who released it",
+      "steps": [
+        "A turn with an unproven stop holds the lease; the runner status shows it held",
+        "The release button calls the release command as the signed-in owner",
+        "The audit log records actor, target, decision and time"
+      ],
+      "passes": true,
+      "evidence": "PASS on 2d656d4 and again on the final code: scripts/r19-21/c2-check.mts on a fresh profile with disposable API and web ports (each from its own child's ready line), cleanup scope stops every child (0 leftover). Held line and Release held lease on screen (artifacts/r19-21/screens/c2-1-held.png); release audit row checked by releaseRowProblems (owner actor, provider target, decision allowed, inside this run) before PASS; after API restart mid-hold the button count is 0. Note: artifacts/r19-21/notes/c2-onscreen.md. Earlier tests: runner-dev-hook 3/3, runner-release-button 3/3, release-audit 2/2."
+    },
+    {
+      "id": "C3",
+      "priority": 3,
+      "title": "Save merges into the stored map instead of rebuilding it",
+      "steps": [
+        "Another window's malformed row survives a save from this window (test in tests/browser-failed-messages.test.ts)"
+      ],
+      "passes": true,
+      "evidence": "tests/browser-failed-messages.test.ts: 'a save merges into the stored map' red at the previous commit, green here; 19/19 with send-state tests; tsc clean"
+    },
+    {
+      "id": "R19-1",
+      "priority": 4,
+      "title": "One provider process serves many turns; restarts with backoff after a crash; health state shown in UI",
+      "steps": [
+        "Two turns reuse the same provider process (pid unchanged)",
+        "A crash restarts it after backoff; a health state is written and shown"
+      ],
+      "passes": true,
+      "evidence": "Two turns through message.send use the same provider process (pid 42088 both times): scripts/r19-21/r19-1-check.mts on a fresh profile, screenshot artifacts/r19-21/screens/r19-1-process-running.png shows 'Process running' on the provider row (fresh profile; note artifacts/r19-21/notes/r19-1-onscreen.md). Crash then backoff restart: tests/provider-pool.test.ts 3/3 (backoff 20,40,80ms; restarted pid differs) and tests/runner-persistent.test.ts 2/2 (crash turn fails, next turn answers from a new process). Health is written to the runnerStatus row (setProcessHealthSink) and shown. Not seen on screen: the restarting countdown line; the stop path has no test yet."
+    },
+    {
+      "id": "R19-2",
+      "priority": 5,
+      "title": "Provider install, update and remove from inside the app: version, checksum, temp dir, group kill; removing keeps accounts",
+      "steps": [
+        "Install verifies checksum from a temp dir and places the binary",
+        "Remove kills the process group and keeps provider accounts"
+      ],
+      "passes": false,
+      "evidence": "Remove: runner.uninstall (server/runner.ts) stops the persistent process group, deletes only the runtime directory under runtimes/ and its managedRuntimes record; provider row, providerAccounts and account secret are kept. tests/runner-uninstall.test.ts 1/1 (red first, 'Unknown command'). Install: installPinned checksum/temp/placement tested in tests/round6-depth.test.ts, but config/provider-lock.json has no pinned entry, so the in-app Install shows 'No verified installer' for every provider. Not done: a pinned, verified installer for at least one real provider and an on-screen install and remove on a fresh profile. Blocker needing a person: the owner pins a real provider binary URL and sha256 in the lock."
+    },
+    {
+      "id": "R19-3",
+      "priority": 6,
+      "title": "Sign-in by device code: app shows the code, polls, stores the account; log line redacted",
+      "steps": [
+        "The code is shown; polling stops on success; the account is stored",
+        "No token appears in any log or error string"
+      ],
+      "passes": false,
+      "evidence": "Blocked by a person. Device-code sign-in needs a real provider account and its device-code endpoint. Exact step: a person signs in once through the app with a real account, then reports the result. The provider rows keep their Coming soon state with the reason 'no verified runtime installer or sign-in mapping is configured' (src/components/Providers, shown in the app)."
+    },
+    {
+      "id": "R19-4",
+      "priority": 7,
+      "title": "Browser tabs are views with their own profile and partition; take-over routes real input; teach replays from a clean profile",
+      "steps": [
+        "Two tabs keep separate cookies",
+        "A teach recording replays from a clean profile"
+      ],
+      "passes": false,
+      "evidence": "Partly, passes stays false. tests/browser-partition.test.ts 1/1 (separate Chromium contexts per agent). Take-over blocking: tests/browser.test.ts. NOT done: teach replay from a clean profile. Not a small change: every replay step goes through the tab's browser.action and browser.navigate, which use the tab's page in the agent's saved context. A clean run needs a separate page path through those commands, with its own tests. Owner-input takeover on screen is not shown."
+    },
+    {
+      "id": "R19-5",
+      "priority": 8,
+      "title": "Build artefacts for Windows, macOS, Linux; own release feed; update never restarts while a question waits",
+      "steps": [
+        "electron-builder produces an artefact per OS (Windows and macOS need their own host)",
+        "The update check defers restart while a question is pending"
+      ],
+      "passes": false,
+      "evidence": "Partly done. Built and tested here: update launch refuses while a question waits or the count is unreadable (tests/update-restart-guard.test.ts 3/3); release-feed tool signs and the app verifier accepts it (tests/release-feed.test.ts 2/2). Not done: Linux AppImage (electron-builder needs release-assets.githubusercontent.com, unreachable from this sandbox; commands in artifacts/r19-21/notes/r19-5-blocked.md). Windows and macOS installers: blocked, need those hosts; commands in the same note. Desktop app does not yet pass a real waiting-question count, so launch refuses every time."
+    },
+    {
+      "id": "R19-6",
+      "priority": 9,
+      "title": "Analytics: anonymous install id, opt-in, no personal data, one product number",
+      "steps": [
+        "Nothing is sent before opt-in",
+        "The product number counts accounts with at least one successful turn"
+      ],
+      "passes": true,
+      "evidence": "Server: tests/analytics.test.ts and tests/analytics-settings.test.ts 7/7 (red first). Payload is only {installId, event, day}; installId is returned by analytics.status only after opt-in; productNumber counts each account once on its first successful turn. Settings > General shows the opt-in row (src/components/AnalyticsSettings.tsx). On screen: scripts/r19-21/r19-6-check.mts on a fresh profile and fresh data dir, PASS. Before opt-in the screen says Off and the server returns optIn=false, productNumber=0, no installId. After opt-in it says On, shows the count, and one line: no transport is configured, so nothing leaves this app. Screenshots seen by eye: artifacts/r19-21/screens/r19-6-before-optin.png and r19-6-after-optin.png. Notes: artifacts/r19-21/notes/r19-6-onscreen.md. Limit: no transport exists in this build, so nothing can be sent at all; a real sender is a later decision."
+    },
+    {
+      "id": "R20-7",
+      "priority": 10,
+      "title": "Visual pass at 100% and 125%: density, type scale, question card geometry, live waiting timer, floating notice",
+      "steps": [
+        "Screenshot per surface at 100% and at 125%, inspected by eye"
+      ],
+      "passes": false,
+      "evidence": "Partly, passes stays false. Updates buttons: scripts/r19-21/updates-buttons-check.mts PASS at 100% and 125% (edge on check, stage, install, rollback; screenshots r20-7-updates-buttons-100/125.png seen by eye). Settings sweep (14af7eb, reason-line span 'fix' on this head): scripts/r19-21/settings-sweep.mts PASS, 208 controls, 0 failures at 100% and 125%; every disabled control has a one-line reason. By eye: General, App behavior, Billing (after fix), Voice, Updates at 125%; the other sections are measured but not all inspected by eye. Still open: the by-eye pass over every Settings section and the provider manager at 125%."
+    },
+    {
+      "id": "R20-8a",
+      "priority": 11,
+      "title": "Session not loaded reopens",
+      "steps": [
+        "Session-not-loaded state reopens the session (behaviour test)"
+      ],
+      "passes": true,
+      "evidence": "tests/r20-8a-session-resume.test.ts 2/2 at engine level (red d27a5ed, green 4f529c8). A fake ACP provider refuses the first session/load with 'Session not loaded' and accepts the resume; the turn finishes with session, delta, finish and no error event; a second refusal gives one honest error after exactly one resume. Implemented in server/runner.ts (one resume, SessionUnavailableError crosses the runner boundary)."
+    },
+    {
+      "id": "R20-8b",
+      "priority": 11,
+      "title": "A message that arrives during a tool call is kept",
+      "steps": [
+        "Mid-tool-call message is retained and delivered (behaviour test)"
+      ],
+      "passes": true,
+      "evidence": "Test tests/r20-8b-queue.test.ts 1/1 (ccc1347) and on-screen check scripts/r19-21/queue-check.mts PASS: a message typed while the permission-held tool call runs is queued ('1 queued'), delivered after the tool result, and stored; provider order and screen order checked. Screenshots artifacts/r19-21/screens/r20-8b-queued-during-tool.png and r20-8b-both-replies.png seen by eye."
+    },
+    {
+      "id": "R20-8c",
+      "priority": 11,
+      "title": "Typed text in a question card survives",
+      "steps": [
+        "Typed text survives a re-render/reload in the question card (behaviour test)"
+      ],
+      "passes": true,
+      "evidence": "Red then green: scripts/r19-21/question-draft-check.mts failed first (draft lost on reload), then passed after the per-question sessionStorage draft in src/components/Questions.tsx (commits 13f82a8 and the red commit before it). Draft survives an SSE re-render and a page reload. Screenshot r20-8c-after-reload.png seen by eye."
+    },
+    {
+      "id": "R20-8d",
+      "priority": 11,
+      "title": "A delisted model stays saved",
+      "steps": [
+        "Delisting a model keeps the saved agent model (behaviour test)"
+      ],
+      "passes": true,
+      "evidence": "Characterisation, passes on existing code: tests/r20-8d-delist-keeps-model.test.ts 1/1. Disabling a model an agent, the default or a backup uses is refused with 'Move current, pending, default and backup assignments'; the agent keeps its model."
+    },
+    {
+      "id": "R20-8e",
+      "priority": 11,
+      "title": "A long chat first paint stays at the newest message",
+      "steps": [
+        "Long chat opens at the newest message (behaviour test)"
+      ],
+      "passes": true,
+      "evidence": "scripts/r19-21/long-chat-check.mts PASS: a 40-exchange chat (80 stored messages) opens with the newest message in view, 0px from the bottom at the first frame and after 1s. Characterisation: passed on the current code, no fix needed. Screenshot r20-8e-long-chat-open.png seen by eye."
+    },
+    {
+      "id": "R20-8f",
+      "priority": 11,
+      "title": "A failed download names the reason and next step",
+      "steps": [
+        "Failed download shows reason and next step (behaviour test)"
+      ],
+      "passes": true,
+      "evidence": "Behaviour test tests/download-failure.test.ts 2/2 (red first, 'expected message to match no longer available'): a missing or deleted attachment names the reason and 'Ask the sender to attach it again'. Route /api/files now returns that public message (server/index.ts). Existing audit-file 2/2 and round9-permissions 5/5 unchanged. Full suite at 6899510: 108 files, 453 passed, 2 skipped."
+    },
+    {
+      "id": "R20-8g",
+      "priority": 11,
+      "title": "A rate limit shows as a turn status",
+      "steps": [
+        "429 shows as a turn status (behaviour test)"
+      ],
+      "passes": true,
+      "evidence": "Red then green. Engine: tests/r20-8g-rate-limit.test.ts 3/3 (429 maps to the rate-limit reason). On screen: scripts/r19-21/rate-limit-check.mts red exit 1 (/tmp/a1red.log), fix ba1749f, green exit 0. Bubble 'Rate limited · Wait a minute, then retry'; screenshot artifacts/r19-21/screens/r20-8g-rate-limit-status.png seen by eye."
+    },
+    {
+      "id": "R20-8h",
+      "priority": 11,
+      "title": "An unchanged backup model survives delisting",
+      "steps": [
+        "Backup restore keeps unchanged model after delisting (behaviour test)"
+      ],
+      "passes": true,
+      "evidence": "Characterisation, passes on existing code: tests/r20-8h-backup-model.test.ts 1/1. A backup taken with model demo-v1 restores with demo-v1 after that model is delisted."
+    },
+    {
+      "id": "R20-9",
+      "priority": 12,
+      "title": "Click-through on a fresh profile: every visible control pressed, result recorded, count reported",
+      "steps": [
+        "Each visible control is pressed; each one does something visible, persists, or is an honest Coming soon"
+      ],
+      "passes": true,
+      "evidence": "Batch 23 A1: fresh click-through run on the A1 head: 1405 controls, 1296 acted (a-works), 69 already-selected (a-already-selected: All tab, Avatar hue 260 option 0, Avatar shape 1 on the New agent form, each pressed before the press), 40 disabled with a reason (b), 0 real no-ops (c), 0 errors. Root cause of the earlier 161 no-op rows: a pointer press on a select only opens it, so 92 select rows never changed a value (the four selects work when another option is chosen, shown by scripts/r19-21/no-op-probe.mts, artifacts/r19-21/notes/r20-9-no-op-probe.txt). tests/r20-9-noop-classification.test.ts 2/2 on artifacts/r19-21/notes/r20-9-click-through.json."
+    },
+    {
+      "id": "R21-10",
+      "priority": 13,
+      "title": "One append-only audit log with time, agent, surface, action, target, decision, outcome, redacted arguments",
+      "steps": [
+        "One record per risky action (file, network, secret, lease release, leftover)",
+        "Records cannot be updated or deleted"
+      ],
+      "passes": true,
+      "evidence": "One recorder: server/audit.ts recordAudit (migration 3 columns, UPDATE/DELETE refused by trigger). Writers, each with a red test first: file.read via downloadAttachment in server/attachments.ts (tests/audit-file.test.ts 2/2, allowed and denied); network.request in server/network-policy.ts publicFetch and customProviderFetch, host and method only (tests/audit-network.test.ts 2/2); secret.set and secret.remove in server/secrets.ts, name and actor, never the value (tests/audit-secret.test.ts 2/2); runner.lease.released and runner.leftover (earlier). Append-only: tests/audit-log.test.ts 3/3. Full unit suite on this head: 96 files, 426 passed, 2 skipped (C1 platform variants)."
+    },
+    {
+      "id": "R21-11",
+      "priority": 14,
+      "title": "One permission gate in the main process: allow, ask, deny per agent and folder scope; ask shows a real prompt",
+      "steps": [
+        "A denied action is blocked and recorded as denied",
+        "An ask shows a prompt and records the decision"
+      ],
+      "passes": true,
+      "evidence": "Engine: tests/r21-11-permission.test.ts 4/4 (red d412c17, green be101ba). On screen: scripts/r19-21/permission-check.mts PASS against a real stack and a fake OpenAI-compatible provider: prompt names schedule_task and the exact action on one line with exactly three choices; Allow once runs and the next call prompts again; Always allow runs the next call with no prompt; Deny never runs the tool and the model receives 'cancelled by user'. Screenshots r21-11-prompt.png and r21-11-after-deny.png seen by eye."
+    },
+    {
+      "id": "R21-12",
+      "priority": 15,
+      "title": "Audit log feeds diagnostics export with redaction, per-agent usage view, and a what-did-it-do screen for one turn",
+      "steps": [
+        "Export contains audit records with arguments redacted",
+        "The what-did-it-do screen lists one turn's records"
+      ],
+      "passes": true,
+      "evidence": "Batch 23 A4: tests/r21-12-zip-roundtrip.test.ts 1/1 writes the zip, reads it back, re-zips at level 0 and compares each part; agents match the store, 20 audit rows are real rows, the secret is absent from every part. Earlier: tests/r21-12-diagnostics.test.ts 2/2, tests/r21-12-command.test.ts 1/1; one-turn view on a real schedule_task turn (d7beaa0, red 71bc4f3), screenshot artifacts/r19-21/screens/r21-12-one-turn-real.png seen by eye."
+    },
+    {
+      "id": "R21-13",
+      "priority": 16,
+      "title": "Secrets in the OS secure store, no secret in logs or errors, one vault line saying what is exposed",
+      "steps": [
+        "Desktop uses safeStorage for the master key; Linux basic_text is rejected",
+        "A secret string never appears in logs or error text (test)",
+        "The vault screen shows one line on what is exposed and what is not"
+      ],
+      "passes": true,
+      "evidence": "Three steps evidenced: safeStorage refusal and Linux basic_text refusal (tests/r21-13-secure-store.test.ts 2/2); no secret in logs or errors (tests/r21-13-no-secret-in-errors.test.ts 3/3); vault line on screen: scripts/r19-21/vault-line-check.mts PASS (red: commit 'Red: R21-13 on-screen check', green: b5cb4be) shows one line 'Exposed: ... Not exposed: ...' on the Vault banner, in all 12 locales. Screenshot r21-13-vault-screen.png seen by eye."
+    }
+  ]
+}

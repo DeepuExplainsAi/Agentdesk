@@ -14,6 +14,7 @@ export function childEnvironment(source: NodeJS.ProcessEnv = process.env): NodeJ
     'TZ',
     'LD_LIBRARY_PATH',
     'AGENTDESK_DEMO_DELAY_MS',
+    'AGENTDESK_TEST_HOOKS',
   ])
     if (source[key] !== undefined) safe[key] = source[key];
   return safe;

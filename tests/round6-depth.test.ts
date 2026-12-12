@@ -509,3 +509,55 @@ it('single-agent import recreates validated skill workspace files on a clean des
     target.store.close();
   }
 });
+
+it.skipIf(process.platform === 'win32')(
+  'bounds a detached descendant holding runner pipes after the direct child exits',
+  async () => {
+    const pidFile = join(dir, 'descendant.pid');
+    const started = Date.now();
+    try {
+      let watchdog: ReturnType<typeof setTimeout> | undefined;
+      let failure = '';
+      try {
+        await Promise.race([
+          runJsonLines(
+            { ...def, args: [resolve('tests/fixtures/runner-leaked-pipe.mjs'), pidFile] },
+            {},
+            () => {},
+            new AbortController().signal,
+            {},
+            500,
+          ),
+          new Promise<never>((_, reject) => {
+            watchdog = setTimeout(
+              () => reject(new Error('Runner pipe cleanup did not settle')),
+              3500,
+            );
+          }),
+        ]);
+      } catch (error) {
+        failure = error instanceof Error ? error.message : String(error);
+      } finally {
+        if (watchdog) clearTimeout(watchdog);
+      }
+      // The descendant carries this turn's marker, so it is found and stopped: settlement is bounded,
+      // and the turn does not hang or silently release while it runs.
+      expect(failure).toBe('');
+      expect(Date.now() - started).toBeLessThan(4000);
+      const pid = Number(readFileSync(pidFile, 'utf8'));
+      const stat = (() => {
+        try {
+          return readFileSync(`/proc/${pid}/stat`, 'utf8').split(') ')[1] || '';
+        } catch {
+          return 'Z'; // gone
+        }
+      })();
+      expect(stat.startsWith('Z')).toBe(true);
+    } finally {
+      try {
+        process.kill(Number(readFileSync(pidFile, 'utf8')), 'SIGKILL');
+      } catch {}
+    }
+  },
+  5000,
+);

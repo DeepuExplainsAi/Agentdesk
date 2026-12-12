@@ -1,0 +1,8 @@
+[WebServer] (node:323401) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/e2e/agent-settings.spec.ts:9:3 › agent settings search, appearance, voice preferences and save recovery at 1440 (18.8s)
+
+  1 passed (21.7s)

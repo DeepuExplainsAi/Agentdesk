@@ -1,3 +1,4 @@
+import { surfacePreferences } from './surfaces';
 import { questionCommands } from './question-contracts';
 import { reachSchemas } from './reach-contracts';
 import { webSchemas } from './web-contracts';
@@ -35,6 +36,7 @@ const agentFields = {
   reviewAfterTurns: z.boolean().default(false),
   autoRotateContext: z.boolean().default(false),
   previewTasks: z.boolean().default(false),
+  // Unset means the 16000-token effective budget that agents had before. A larger one is an explicit choice.
   contextWindow: z.number().int().min(1024).max(1000000).default(16000),
   busyMode: z.enum(['queue', 'steer']).default('queue'),
   folder: z.string().max(80).default(''),
@@ -109,6 +111,21 @@ export const commandSchemas = {
   }),
   'mcp.delete': z.object({ id }),
   'mcp.tools': z.object({ id }),
+  'mcp.probe': z.object({
+    executable: z
+      .string()
+      .min(1)
+      .max(2000)
+      .refine((s) => !s.includes('\0')),
+    args: z
+      .array(
+        z
+          .string()
+          .max(2000)
+          .refine((s) => !s.includes('\0')),
+      )
+      .max(50),
+  }),
   'mcp.request': z.object({
     id,
     agentId: id.optional(),
@@ -134,6 +151,7 @@ export const commandSchemas = {
   }),
   'delivery.resumeReplies': z.object({ id }),
   'delivery.retry': z.object({ id, clientMessageId: id }),
+  'delivery.resume': z.object({ id, clientMessageId: id }),
   'channel.summarize': z.object({ id, clientMessageId: id }),
   'workspace.snapshot': z.object({}),
   'workspace.demo': z.object({}),
@@ -154,7 +172,7 @@ export const commandSchemas = {
           !u.hash
         );
       }, 'Use an HTTP(S) URL without credentials, query, or fragment'),
-    models: z.array(z.string().trim().min(1).max(120)).min(1).max(100),
+    models: z.array(z.string().trim().min(1).max(120)).min(1).max(2000),
     apiKey: z.string().max(4000).optional(),
     enabled: z.boolean().default(true),
   }),
@@ -231,6 +249,20 @@ export const commandSchemas = {
   'team.invite': z.object({ email: z.email().max(254), role: z.enum(['admin', 'member']) }),
   'settings.update': z
     .object({
+      defaultTimezone: z.string().min(1).max(100).optional(),
+      threadsAtSameTime: z.number().int().min(1).max(64).optional(),
+      parallelThreadsPerAgent: z.number().int().min(1).max(16).optional(),
+      agentLimit: z.number().int().min(1).max(10000).optional(),
+      defaultPreviewTasks: z.boolean().optional(),
+      defaultBusyMode: z.enum(['queue', 'steer']).optional(),
+      experimentalConnections: z.boolean().optional(),
+      memoryReviewEnabled: z.boolean().optional(),
+      memoryReviewTurns: z.number().int().min(1).max(1000).optional(),
+      memoryReviewIdleMinutes: z.number().int().min(1).max(1440).optional(),
+      memoryDepth: z.number().int().min(1).max(50).optional(),
+      dockPreferences: surfacePreferences.optional(),
+      islandPreferences: surfacePreferences.optional(),
+      responseStyle: z.enum(['live', 'final']).optional(),
       sharedInstructions: z.string().max(16000).optional(),
       defaultInstructions: z.string().max(16000).optional(),
       defaultProvider: z.string().max(120).optional(),
@@ -263,7 +295,20 @@ export const commandSchemas = {
   'workspace.export': z.object({}),
   'workspace.storage': z.object({}),
   'workspace.backup': z.object({}),
-  'workspace.restore': z.object({ backup: z.unknown() }),
+  'workspace.restore': z.object({
+    backup: z.unknown(),
+    selection: z
+      .array(z.object({ collection: z.string().max(120), id }))
+      .max(1100000)
+      .optional(),
+  }),
+  'workspace.preview': z.object({
+    backup: z.unknown(),
+    selection: z
+      .array(z.object({ collection: z.string().max(120), id }))
+      .max(1100000)
+      .optional(),
+  }),
   'marketplace.install': z.object({ templateId: id }),
   'marketplace.skill': z.object({ templateId: id, agentId: id }),
   'workflow.trigger': z.object({
@@ -409,6 +454,7 @@ export const commandSchemas = {
   }),
   'message.pin': z.object({ id, pinned: z.boolean() }),
   'message.delete': z.object({ id }),
+  'message.edit': z.object({ id, text, clientMessageId: id }),
   'queue.update': z.object({
     id,
     approvePreview: z

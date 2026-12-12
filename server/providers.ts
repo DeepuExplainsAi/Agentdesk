@@ -1,13 +1,26 @@
+import {
+  registerProviderPreferences,
+  selectedAccount,
+  contextPolicy,
+} from './provider-preferences';
+import { turnHistory } from './turn-history';
 import { accumulateUsage } from '../shared/usage';
 import type { ReportedUsage } from '../shared/types';
 import { limitFromHeaders } from '../shared/provider-limits';
 import { agentToolDefinitions, executeAgentTool } from './agent-tools';
 import { QuestionPendingError } from './public-error';
 import { publicMessage } from './public-error';
-import { compactHistory, reservePeerContext } from './compaction';
+import {
+  compactTurn,
+  reservePeerContext,
+  prepareTurnHistory,
+  historyRevision,
+  finalizeTurnHistory,
+} from './compaction';
 import { memoryContext, modelContent } from './model-context';
-import { PublicError } from './public-error';
+import { PublicError, ProviderError } from './public-error';
 import { customProviderFetch } from './network-policy';
+import { createHash } from 'node:crypto';
 import type { Core } from './core';
 import { uid } from './core';
 import type { Runtime } from './runtime';
@@ -30,12 +43,16 @@ export function registerProviders(
     .snapshot()
     .agents.filter((a) => a.provider === 'openrouter-env')
     .map((a) => a.model);
+  const previousOpenRouter = core.store.get<Provider>('providers', 'openrouter-env');
   core.store.put('providers', {
     id: 'openrouter-env',
     name: 'OpenRouter',
     kind: 'openai',
     baseUrl: 'https://openrouter.ai/api/v1',
     models: [...new Set([configuredModel, ...assigned])],
+    disabledModels: previousOpenRouter?.disabledModels?.filter((m) =>
+      [configuredModel, ...assigned].includes(m),
+    ),
     enabled: !!openRouterKey,
     hasKey: !!openRouterKey,
     environmentManaged: true,
@@ -51,6 +68,14 @@ export function registerProviders(
       throw new PublicError(
         'OpenRouter is managed by the local .env file. Restart after changing it.',
       );
+    if (
+      existing &&
+      existing.baseUrl !== input.baseUrl.replace(/\/+$/, '') &&
+      core.store.all<any>('providerAccounts').some((a) => a.providerId === existing.id)
+    )
+      throw new PublicError(
+        'Create a separate provider to change an endpoint with validated accounts',
+      );
     if (existing?.kind === 'cli')
       throw new PublicError('Edit command providers through the command manager');
     if (existing?.kind === 'demo') throw new PublicError('The demo provider cannot be changed');
@@ -59,14 +84,27 @@ export function registerProviders(
       core
         .snapshot()
         .agents.some(
-          (a) => a.provider === existing.id && (!input.enabled || !input.models.includes(a.model)),
+          (a) =>
+            (a.provider === existing.id && (!input.enabled || !input.models.includes(a.model))) ||
+            (a.pendingProvider === existing.id &&
+              (!input.enabled || !input.models.includes(a.pendingModel ?? a.model))),
         )
     )
       throw new PublicError('Move assigned agents to another provider or keep their models first');
+    const defaults = core.store.get<any>('settings', 'preferences');
+    if (
+      existing &&
+      defaults?.defaultProvider === existing.id &&
+      (!input.enabled || !input.models.includes(defaults.defaultModel))
+    )
+      throw new PublicError(
+        'Choose another new-agent default before disabling this provider or removing its default model',
+      );
     const id = existing?.id || uid('provider');
     const { apiKey, ...fields } = input;
     const row: Provider = {
       ...fields,
+      disabledModels: existing?.disabledModels?.filter((m) => input.models.includes(m)),
       id,
       kind: 'openai',
       baseUrl: input.baseUrl.replace(/\/+$/, ''),
@@ -85,13 +123,27 @@ export function registerProviders(
     if (id === 'openrouter-env')
       throw new PublicError('OpenRouter is managed by the local .env file.');
     if (id === 'demo') throw new PublicError('The offline demo provider is built in');
-    if (core.snapshot().agents.some((a) => a.provider === id))
+    if (core.store.get<any>('settings', 'preferences')?.defaultProvider === id)
+      throw new PublicError('Choose another new-agent default before deleting this provider');
+    if (core.snapshot().agents.some((a) => a.provider === id || a.pendingProvider === id))
       throw new PublicError('This provider is assigned to an agent');
     core.store.transaction(() => {
       core.store.remove('providers', id);
       secrets.remove('provider-' + id);
       secrets.remove('runner-' + id);
       secrets.remove('pool-' + id);
+      for (const account of core.store
+        .all<any>('providerAccounts')
+        .filter((a) => a.providerId === id)) {
+        secrets.remove('account-' + account.id);
+        core.store.remove('providerAccounts', account.id);
+      }
+      for (const assignment of core.store
+        .all<any>('agentAccounts')
+        .filter((a) => a.providerId === id))
+        core.store.remove('agentAccounts', assignment.id);
+      core.store.remove('providerContexts', id);
+      core.store.remove('providerAccountSequence', id);
       core.store.remove('runners', id);
       core.store.remove('providerPools', id);
     });
@@ -113,7 +165,8 @@ export function registerProviders(
           redirect: 'error',
         },
       );
-      if (!response.ok) throw new PublicError('Provider returned HTTP ' + response.status);
+      if (!response.ok)
+        throw providerFailure(response.status, await bodyForLimit(response), p.name);
       const data = await boundedJson(response);
       const models = (data.data || [])
         .map((m: any) => m.id)
@@ -126,16 +179,7 @@ export function registerProviders(
       );
     }
   });
-  core.handlers.set('provider.accounts', ({ id, keys }) => {
-    const p = core.require<Provider>('providers', id);
-    if (p.environmentManaged || p.kind !== 'openai')
-      throw new PublicError(
-        'Account pool requires a custom endpoint; environment-managed credentials stay unchanged',
-      );
-    secrets.set('pool-' + id, JSON.stringify(keys));
-    core.store.put('providerPools', { id, count: keys.length, next: 0 });
-    return { count: keys.length };
-  });
+  registerProviderPreferences(core, secrets);
   core.handlers.set('provider.agentBackups', ({ agentId }) => {
     core.require('agents', agentId);
     return (
@@ -149,7 +193,12 @@ export function registerProviders(
     core.require('agents', agentId);
     for (const m of models) {
       const p = core.require<Provider>('providers', m.provider);
-      if (!p.enabled || !p.models.includes(m.model) || p.kind !== 'openai')
+      if (
+        !p.enabled ||
+        !p.models.includes(m.model) ||
+        p.disabledModels?.includes(m.model) ||
+        p.kind !== 'openai'
+      )
         throw new PublicError('Choose an enabled compatible backup model');
     }
     return core.store.put('backupModels', { id: agentId, models });
@@ -187,19 +236,36 @@ export function registerProviders(
       ...(core.store.get<any>('backupModels', a.id)?.models || []),
     ];
     let attempt = 0;
+    let lastError: unknown;
     for (const candidate of candidates) {
       const p = core.require<Provider>('providers', candidate.provider);
-      const keys: string[] = p.environmentManaged
-        ? []
-        : JSON.parse(secrets.get('pool-' + p.id) || '[]');
+      let account;
+      try {
+        account = selectedAccount(core, { ...a, ...candidate });
+      } catch (error) {
+        lastError = error;
+        continue;
+      }
+      const accountKey = account ? secrets.get('account-' + account.id) : undefined;
+      if (account && !accountKey)
+        throw new PublicError('Selected account credential unavailable; reconnect the provider');
+      const keys: string[] = account
+        ? [accountKey!]
+        : p.environmentManaged
+          ? []
+          : JSON.parse(secrets.get('pool-' + p.id) || '[]');
       const state = core.store.get<any>('providerPools', p.id) || {
         id: p.id,
         next: 0,
         count: keys.length,
       };
       for (let i = 0; i < Math.max(1, keys.length); i++) {
-        const key = keys.length ? keys[state.next++ % keys.length] : keyFor(p);
-        if (keys.length) core.store.put('providerPools', state);
+        const key = account
+          ? accountKey
+          : keys.length
+            ? keys[state.next++ % keys.length]
+            : keyFor(p);
+        if (!account && keys.length) core.store.put('providerPools', state);
         let emitted = false;
         if (attempt++)
           delta(`\n[Failover: retrying ${p.name} / ${candidate.model}, account slot ${i + 1}]\n`);
@@ -209,9 +275,9 @@ export function registerProviders(
             secrets,
             { ...a, ...candidate },
             d,
-            (t) => {
+            (t, channel) => {
               emitted = true;
-              delta(t);
+              delta(t, channel);
             },
             signal,
             key,
@@ -223,19 +289,91 @@ export function registerProviders(
           if (
             signal.aborted ||
             emitted ||
-            !/HTTP (429|5\d\d|401|403)|could not be reached/.test((e as Error).message)
+            !(
+              (e instanceof ProviderError && e.reason !== 'other') ||
+              /HTTP (429|5\d\d|401|403)|could not be reached/.test((e as Error).message)
+            )
           )
             throw e;
-          if (candidate === candidates.at(-1) && i === Math.max(1, keys.length) - 1) throw e;
+          lastError = e;
         }
       }
     }
+    if (lastError) throw lastError;
+    throw new PublicError('No usable provider candidate');
   };
+}
+/** The one sentence a user sees for a failed provider response: what happened and the next step. */
+/** The one way a provider HTTP refusal becomes an error. The body is deliberately unused: it can echo keys or paths. */
+export function providerFailure(
+  status: number,
+  body: string,
+  provider = 'The provider',
+): ProviderError {
+  const limit = limitKind(status, body);
+  const reason = limit ? 'rate_limited' : providerErrorReason(status);
+  return new ProviderError(providerHttpMessage(status, provider, limit), reason, provider, limit);
+}
+/**
+ * Reads only the limit kind from a refusal body: a quota or rate code in its error object. Free text
+ * is never matched, and the body is never stored or echoed (it can carry keys, paths or stacks).
+ */
+export function limitKind(status: number, body: string): 'rate' | 'usage' | undefined {
+  let code = '';
+  try {
+    const parsed = JSON.parse(body);
+    code = String(parsed?.error?.code || parsed?.error?.type || parsed?.code || '');
+  } catch {
+    /* not JSON: judged by status and wording only */
+  }
+  if (['insufficient_quota', 'quota_exceeded', 'usage_limit_exceeded'].includes(code))
+    return 'usage';
+  if (['rate_limit_exceeded', 'requests_limit_exceeded'].includes(code)) return 'rate';
+  if (status === 429) return 'rate';
+  return undefined;
+}
+export function providerErrorReason(
+  status: number,
+): 'rate_limited' | 'auth' | 'unavailable' | 'other' {
+  if (status === 429) return 'rate_limited';
+  if (status === 401 || status === 403) return 'auth';
+  if (status >= 500) return 'unavailable';
+  return 'other';
+}
+/** One plain sentence: the provider's name, what happened, and the next step. No status code. */
+export function providerHttpMessage(
+  status: number,
+  provider = 'The provider',
+  limit?: 'rate' | 'usage',
+): string {
+  if (limit === 'usage')
+    return (
+      provider + " usage limit reached. Check this account's plan and usage limits, then try again."
+    );
+  if (limit === 'rate' || status === 429)
+    return provider + ' rate limit reached. Wait a minute, then try again.';
+  if (status === 401 || status === 403)
+    return (
+      'The provider refused this key (HTTP ' +
+      status +
+      '). Check the key and its access to this model.'
+    );
+  if (status >= 500)
+    return 'The provider is unavailable right now (HTTP ' + status + '). Try again shortly.';
+  return 'Provider returned HTTP ' + status + '. Check the model is still available for this key.';
 }
 const auth = (key?: string) => ({
   'Content-Type': 'application/json',
   ...(key ? { Authorization: `Bearer ${key}` } : {}),
 });
+/** Up to 4 KB of a refusal body, read only to tell a limit apart. Never stored. */
+async function bodyForLimit(response: Response): Promise<string> {
+  try {
+    return await boundedText(response, 4000);
+  } catch {
+    return '';
+  }
+}
 async function boundedJson(response: Response) {
   const text = await boundedText(response, 1000000);
   return JSON.parse(text);
@@ -259,31 +397,59 @@ async function boundedText(response: Response, limit: number) {
     await reader.cancel();
   }
 }
+class HistoryChangedBeforeDispatch extends Error {}
+function connectionRevision(core: Core, secrets: Secrets, agent: Agent): string {
+  const provider = core.store.get<Provider>('providers', agent.provider);
+  const assignment = core.store.get<{ providerId: string; accountId: string }>(
+    'agentAccounts',
+    agent.id,
+  );
+  const account = assignment?.providerId === agent.provider ? assignment.accountId : undefined;
+  return createHash('sha256')
+    .update(
+      JSON.stringify({
+        endpoint: provider?.baseUrl,
+        enabled: provider?.enabled,
+        defaultKey: secrets.get('provider-' + agent.provider),
+        pool: secrets.get('pool-' + agent.provider),
+        account,
+        accountKey: account ? secrets.get('account-' + account) : undefined,
+      }),
+    )
+    .digest('hex');
+}
+
 export async function openAIStream(
   core: Core,
   secrets: Secrets,
   a: Agent,
   d: Delivery,
-  delta: (text: string) => void,
+  delta: (text: string, channel?: 'thinking') => void,
   signal: AbortSignal,
   apiKey?: string,
+  historyAttempts = 2,
+  snapshot?: { provider: Provider; credential: string | undefined; revision: string },
 ) {
-  const provider = core.require<Provider>('providers', a.provider);
+  const provider = snapshot?.provider ?? core.require<Provider>('providers', a.provider);
+  const credential = snapshot
+    ? snapshot.credential
+    : (apiKey ?? secrets.get('provider-' + provider.id));
+  const connection = snapshot?.revision ?? connectionRevision(core, secrets, a);
   if (provider.id === 'openrouter-env' && !apiKey)
     throw new PublicError(
       'OpenRouter key is missing. Add OPENROUTER_API_KEY to your private local .env file and restart. Choose Offline demo explicitly to work without a key.',
     );
   if (!provider.enabled) throw new PublicError('Provider is disabled');
-  const rawHistory = core
-    .snapshot()
-    .messages.filter(
+  const selectHistory = () =>
+    turnHistory(
+      core.snapshot().messages.filter((m) => m.conversationId === d.conversationId),
+      d,
+    ).filter(
       (m) =>
-        m.conversationId === d.conversationId &&
         m.status === 'complete' &&
-        (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user') &&
-        (m.role === 'assistant' || m.id === d.id || m.createdAt < d.createdAt),
-    )
-    .filter((m) => !m.deletedAt);
+        !m.deletedAt &&
+        (!d.channelRequestId || m.id === d.id || m.agentId === a.id || m.role === 'user'),
+    );
 
   const memories = memoryContext(core, a.id, d.text);
   const skills = core
@@ -303,14 +469,49 @@ export async function openAIStream(
   ]
     .filter(Boolean)
     .join('\n\n');
+  const policy = contextPolicy(core, a);
   const context = reservePeerContext(
     d.packet,
-    Math.max(512, (a.contextWindow || 16000) - Math.ceil(system.length / 4) - 2048),
+    Math.max(
+      512,
+      (policy.mode === 'model' ? 1000000 : policy.tokens) - Math.ceil(system.length / 4) - 2048,
+    ),
     d.text,
   );
   // A shortened packet must not consume IDs for wholly omitted peer replies.
   if (context.packet.length < (d.packet?.length || 0)) d.contextMessageIds = [];
-  const history = compactHistory(core, d.conversationId, rawHistory, context.historyBudget);
+  let prepared = await prepareTurnHistory(
+    core,
+    d,
+    selectHistory,
+    context.historyBudget,
+    policy.mode !== 'model',
+    historyAttempts,
+    compactTurn,
+  );
+  let historyAttemptsUsed = prepared.attempts;
+  if (historyRevision(core, d.conversationId) !== prepared.revision) {
+    if (historyAttemptsUsed >= historyAttempts)
+      throw new PublicError('Conversation history changed while preparing the turn. Please retry.');
+    prepared = await prepareTurnHistory(
+      core,
+      d,
+      selectHistory,
+      context.historyBudget,
+      policy.mode !== 'model',
+      1,
+      compactTurn,
+    );
+    historyAttemptsUsed += prepared.attempts;
+    if (historyRevision(core, d.conversationId) !== prepared.revision)
+      throw new PublicError('Conversation history changed while preparing the turn. Please retry.');
+  }
+  const history = prepared.history;
+  const beforeDispatch = () => {
+    if (historyRevision(core, d.conversationId) !== prepared.revision)
+      throw new HistoryChangedBeforeDispatch();
+    finalizeTurnHistory(core, d, prepared, context.historyBudget, policy.mode !== 'model');
+  };
   let usageBase: ReportedUsage | undefined;
   const recordUsage = (data: unknown) => {
     if (
@@ -324,6 +525,11 @@ export async function openAIStream(
     const usage = accumulateUsage(data.usage, usageBase, previous.usage, usageBase === undefined);
     if (usage) core.delivery({ ...previous, usage });
   };
+  // The partial answer shown before a dropped stream. The history builder leaves out the current turn's reply.
+  const resumedPartial = d.resumed
+    ? (core.snapshot().messages.find((m) => m.deliveryId === d.id && m.role === 'assistant')
+        ?.text ?? '')
+    : '';
   const messages: any[] = [
     ...(context.quoted
       ? [
@@ -349,6 +555,13 @@ export async function openAIStream(
         ]
       : []),
   ];
+  if (resumedPartial) messages.push({ role: 'assistant', content: resumedPartial });
+  if (d.resumed)
+    messages.push({
+      role: 'user',
+      content:
+        'Continue your previous answer from exactly where it stopped. Do not repeat text you already wrote.',
+    });
   const realTurn = core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id);
   if (realTurn) {
     const guidance =
@@ -379,10 +592,25 @@ export async function openAIStream(
     const calls: { id: string; type: 'function'; function: { name: string; arguments: string } }[] =
       [];
     let answer = '';
+    // A resumed turn already shows its partial answer. If the provider repeats that text, it is not shown again.
+    let toSkip = resumedPartial;
     const consume = (value: any, complete = false) => {
+      // Reasoning text is shown in its own section; it never joins the answer.
+      const reasoning = value?.reasoning_content ?? value?.reasoning;
+      if (typeof reasoning === 'string' && reasoning) delta(reasoning, 'thinking');
       if (typeof value?.content === 'string') {
-        answer += value.content;
-        delta(value.content);
+        let text = value.content;
+        if (toSkip) {
+          const n = Math.min(toSkip.length, text.length);
+          if (text.slice(0, n) === toSkip.slice(0, n)) {
+            toSkip = toSkip.slice(n);
+            text = text.slice(n);
+          } else toSkip = '';
+        }
+        if (text) {
+          answer += text;
+          delta(text);
+        }
       }
       for (const call of value?.tool_calls || []) {
         const index = complete ? calls.length : call.index;
@@ -406,37 +634,57 @@ export async function openAIStream(
     };
     let response: Response;
     try {
-      response = await (provider.environmentManaged ? fetch : customProviderFetch)(
-        provider.baseUrl + '/chat/completions',
-        {
-          method: 'POST',
-          headers: auth(apiKey ?? secrets.get('provider-' + provider.id)),
-          body: JSON.stringify({
-            model: a.model,
-            messages,
-            stream: true,
-            stream_options: { include_usage: true },
-            max_tokens: 2048,
-            ...(a.effort && a.effort !== 'default' ? { reasoning_effort: a.effort } : {}),
-            ...(realTurn && !d.noTools
-              ? {
-                  tools: agentToolDefinitions,
-                  tool_choice: callsMade >= 8 || round === 4 ? 'none' : 'auto',
-                  parallel_tool_calls: false,
-                }
-              : {}),
-          }),
-          signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
-          redirect: 'error',
-        },
-      );
+      const send = provider.environmentManaged
+        ? (url: string, init: RequestInit) => {
+            if (round === 0) beforeDispatch();
+            return fetch(url, init);
+          }
+        : (url: string, init: RequestInit) =>
+            customProviderFetch(url, init, round === 0 ? beforeDispatch : undefined);
+      response = await send(provider.baseUrl + '/chat/completions', {
+        method: 'POST',
+        headers: auth(credential),
+        body: JSON.stringify({
+          model: a.model,
+          messages,
+          stream: true,
+          stream_options: { include_usage: true },
+          max_tokens: 2048,
+          ...(a.effort && a.effort !== 'default' ? { reasoning_effort: a.effort } : {}),
+          ...(realTurn && !d.noTools
+            ? {
+                tools: agentToolDefinitions,
+                tool_choice: callsMade >= 8 || round === 4 ? 'none' : 'auto',
+                parallel_tool_calls: false,
+              }
+            : {}),
+        }),
+        signal: AbortSignal.any([signal, AbortSignal.timeout(120000)]),
+        redirect: 'error',
+      });
       const limits = limitFromHeaders(response.headers);
       if (limits)
         core.store.put('providers', {
           ...core.require<Provider>('providers', provider.id),
           limits,
         });
-    } catch {
+    } catch (error) {
+      if (error instanceof HistoryChangedBeforeDispatch) {
+        if (connectionRevision(core, secrets, a) !== connection)
+          throw new PublicError(
+            'Provider settings changed while preparing the turn. Please retry to select the current endpoint and credential.',
+          );
+        const remaining = historyAttempts - historyAttemptsUsed;
+        if (remaining > 0)
+          return openAIStream(core, secrets, a, d, delta, signal, apiKey, remaining, {
+            provider,
+            credential,
+            revision: connection,
+          });
+        throw new PublicError(
+          'Conversation history changed while preparing the turn. Please retry.',
+        );
+      }
       if (callsMade)
         throw new PublicError(
           'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
@@ -450,9 +698,7 @@ export async function openAIStream(
         throw new PublicError(
           'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
         );
-      throw new PublicError(
-        `Provider returned HTTP ${response.status}. Check its key and model availability.`,
-      );
+      throw providerFailure(response.status, await bodyForLimit(response), provider.name);
     }
     if (!response.headers.get('content-type')?.includes('text/event-stream')) {
       const data = await boundedJson(response);
@@ -499,8 +745,24 @@ export async function openAIStream(
           }
         }
         if (!finished) throw new PublicError('Provider stream ended before completion');
+      } catch (e) {
+        // A dropped connection after text was shown keeps the partial answer and can be resumed.
+        const dropped =
+          !(e instanceof PublicError) ||
+          (e as Error).message === 'Provider stream ended before completion';
+        // After tool activity a resume would leave the tool calls out, so a tool could run twice: not resumable.
+        // A resumed stream that repeats only the stored partial still has shown text to keep.
+        if (!signal.aborted && (answer || resumedPartial) && dropped && callsMade === 0)
+          throw Object.assign(
+            new PublicError(
+              'Provider stream was interrupted. The shown answer is kept; resume to continue.',
+            ),
+            { streamBreak: true },
+          );
+        throw e;
       } finally {
-        await reader.cancel();
+        // Cancelling an errored stream rejects with its stored error; that must not replace the one thrown above.
+        await reader.cancel().catch(() => undefined);
       }
     }
     if (realTurn) usageBase = { currency: 'USD', ...core.getDelivery(d.id).usage };

@@ -57,6 +57,6 @@ describe('core', () => {
   });
   it('migrations are idempotent and WAL is active', () => {
     expect(core.store.db.prepare('PRAGMA journal_mode').get()?.journal_mode).toBe('wal');
-    expect(core.store.db.prepare('SELECT * FROM migrations').all()).toHaveLength(2);
+    expect(core.store.db.prepare('SELECT * FROM migrations').all()).toHaveLength(3);
   });
 });

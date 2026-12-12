@@ -1,0 +1,57 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:856338) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/provider-races.test.ts (2 tests | 2 failed) 81ms
+   × snapshots the credential with the endpoint before compaction yields 58ms
+   × does not let a delayed validated replacement undo a later pool clear 22ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/provider-races.test.ts > snapshots the credential with the endpoint before compaction yields
+AssertionError: expected 'Bearer new-secret' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"Bearer new-secret"
+
+ ❯ tests/provider-races.test.ts:74:18
+     72|     release();
+     73|     await call;
+     74|     expect(seen).toBeUndefined();
+       |                  ^
+     75|   } finally {
+     76|     release();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/provider-races.test.ts > does not let a delayed validated replacement undo a later pool clear
+AssertionError: promise resolved "{ count: 1 }" instead of rejecting
+
+- Expected
++ Received
+
+- Error {
+-   "message": "rejected promise",
++ {
++   "count": 1,
+  }
+
+ ❯ tests/provider-races.test.ts:117:26
+    115|     await core.execute('provider.accounts', { id: p.id, keys: [] });
+    116|     release();
+    117|     await expect(pending).rejects.toThrow('superseded');
+       |                          ^
+    118|     expect(JSON.parse(secrets.get('pool-' + p.id)!)).toEqual([]);
+    119|   } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  15:30:13
+   Duration  530ms (import 53%, transform 26%, tests 20%, worker 1%)

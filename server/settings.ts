@@ -1,8 +1,24 @@
+import { currentActor } from './request-context';
 import { PublicError } from './public-error';
 import type { Core } from './core';
 import { defaultSettings } from './core';
 import { agentTemplates, skillTemplates } from '../shared/catalog';
 import type { Skill, Agent } from '../shared/types';
+/** Apply the same semantic defaults validation to settings saves and import preflight. */
+export function validateWorkspaceDefaults(
+  preferences: { defaultTimezone?: string; agentLimit?: number },
+  agentCount: number,
+) {
+  if (preferences.defaultTimezone) {
+    try {
+      new Intl.DateTimeFormat('en', { timeZone: preferences.defaultTimezone });
+    } catch {
+      throw new PublicError('Choose a valid IANA timezone');
+    }
+  }
+  if (preferences.agentLimit !== undefined && preferences.agentLimit < agentCount)
+    throw new PublicError('Agent limit cannot be lower than the current agent count');
+}
 export function registerSettings(core: Core) {
   core.handlers.set('team.capabilities', () => ({
     mode: 'authenticated-workspace',
@@ -17,15 +33,46 @@ export function registerSettings(core: Core) {
     message:
       'Use Team → Members to create an authenticated invitation link. This legacy command sends no email. No invite was sent.',
   }));
-  core.handlers.set('settings.update', (input) =>
-    core.store.put('settings', {
-      ...defaultSettings,
-      ...core.store.get<any>('settings', 'preferences'),
+  core.handlers.set('analytics.status', () => ({
+    ...core.analytics.status(),
+    optIn: core.analytics.optedIn(),
+    installId: core.analytics.optedIn() ? core.analytics.installId() : undefined,
+    productNumber: core.analytics.productNumber(),
+  }));
+  core.handlers.set('analytics.record', () => ({ sent: core.analytics.sentRecord() }));
+  core.handlers.set('analytics.optIn', ({ optIn }) => {
+    const actor = currentActor();
+    if (actor && !['owner', 'admin'].includes(actor.role))
+      throw new PublicError('Administrator role required');
+    core.analytics.setOptIn(optIn);
+    return { optIn };
+  });
+  core.handlers.set('settings.update', (input) => {
+    const previous = { ...defaultSettings, ...core.store.get<any>('settings', 'preferences') };
+    const next = {
+      ...previous,
       ...input,
       id: 'preferences',
       analytics: false,
-    }),
-  );
+    };
+    if (
+      ['memoryReviewEnabled', 'memoryReviewTurns', 'memoryReviewIdleMinutes'].some(
+        (key) => key in input && input[key] !== previous[key],
+      )
+    )
+      // Monotonic even when two edits share a millisecond or the wall clock moves back.
+      next.memoryPolicyRevision = Number(next.memoryPolicyRevision || 0) + 1;
+    validateWorkspaceDefaults(next, core.snapshot().agents.length);
+    // Validate the merged pair: either field can be changed independently.
+    if ('defaultProvider' in input || 'defaultModel' in input) {
+      if (next.defaultProvider) core.validateProvider(next.defaultProvider, next.defaultModel);
+      else if (next.defaultModel) throw new PublicError('Choose a default provider first');
+    }
+    const saved = core.store.put('settings', next);
+    if ('threadsAtSameTime' in input || 'parallelThreadsPerAgent' in input)
+      core.onEnqueue?.('', '');
+    return saved;
+  });
   core.handlers.set('workspace.export', () => {
     const s = core.snapshot();
     return {

@@ -96,3 +96,20 @@ it('allows a marketplace install retry after agent creation fails', async () => 
   const agent = await c.execute('marketplace.install', { templateId: 'template-research' });
   expect(c.snapshot().agents.map((row) => row.id)).toEqual([agent.id]);
 });
+
+it('rejects unusable new-agent defaults before they can poison future agent creation', async () => {
+  await expect(
+    c.execute('settings.update', { defaultProvider: 'missing', defaultModel: 'missing' }),
+  ).rejects.toThrow();
+  await expect(
+    c.execute('settings.update', { defaultProvider: 'demo', defaultModel: 'missing' }),
+  ).rejects.toThrow();
+  const p = c.snapshot().providers.find((p) => p.id === 'demo')!;
+  await c.execute('settings.update', { defaultProvider: p.id, defaultModel: p.models[0] });
+  await expect(c.execute('settings.update', { defaultModel: 'missing' })).rejects.toThrow();
+  expect(c.snapshot().settings.defaultModel).toBe(p.models[0]);
+  const a = await c.execute('agent.create', { name: 'Default teammate' });
+  expect([a.provider, a.model]).toEqual([p.id, p.models[0]]);
+  await c.execute('settings.update', { defaultProvider: '', defaultModel: '' });
+  expect(c.snapshot().settings.defaultProvider).toBe('');
+});

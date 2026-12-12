@@ -1,0 +1,2131 @@
+{
+  "scope": "browser-secure-input only; helper state in the source run failed before its fixture remount correction",
+  "failures": 0,
+  "outcomes": [
+    {
+      "screen": "browser-secure-input",
+      "name": "Nova: Questions 1",
+      "key": "|Questions|BUTTON:submit||Nova: Questions 1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-644d4a88-e48c-4a84-8003-cd8ae344e1b5",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-92880f0d-bf46-4dc2-a11b-c09afe40875a",
+          "audit_log:audit-77453853-79a0-4a64-87f5-14fb856b2ee4"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 70,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 71,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Questions|BUTTON:submit||Nova: Questions 1|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Atlas: Questions 1",
+      "key": "|Questions|BUTTON:submit||Atlas: Questions 1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-17722364-446d-48f7-b916-9cc45fa38527",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-0bffb1fb-f20c-48c4-ad68-957c6fc2a111",
+          "audit_log:audit-a662d886-1d1d-4754-ac49-6408896ee749"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 91,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 92,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Questions|BUTTON:submit||Atlas: Questions 1|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Pixel: Questions 1",
+      "key": "|Questions|BUTTON:submit||Pixel: Questions 1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-db28d49f-d5c0-4722-9558-932a421b59f8",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-1099de1a-4ae0-4e05-8abf-c5a19c5e1d76",
+          "audit_log:audit-a717ec75-1080-471b-a390-37b646e90bb2"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 112,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 113,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Questions|BUTTON:submit||Pixel: Questions 1|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Scout: Questions 1",
+      "key": "|Questions|BUTTON:submit||Scout: Questions 1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-e9a62e0d-bb25-4eef-a7a5-c1b3ec1c7f4e",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-f4347500-70c0-475d-9511-c30e939ac801",
+          "audit_log:audit-5f8a6cf4-3959-4407-8281-6cb19dc4f89c",
+          "audit_log:audit-9c7f3c12-1ee5-4447-acb7-f60591dca6ae"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 133,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 134,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Questions|BUTTON:submit||Scout: Questions 1|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "A very long teammate name that must never collide with adjacent controls or stat: Questions 1",
+      "key": "|Questions|BUTTON:submit||A very long teammate name that must never collide with adjacent controls or stat: Questions 1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-c1487a7d-5500-4282-bdcd-7cf4f064b435",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-b7cc5953-6c31-451c-8b43-0a8e6e023fdd",
+          "audit_log:audit-e48b284d-112f-4f6d-9a68-a266db8525dc"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 154,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 155,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Questions|BUTTON:submit||A very long teammate name that must never collide with adjacent controls or stat: Questions 1|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "AgentDesk home",
+      "key": "|Pages|BUTTON:submit|brand-mark|AgentDesk home|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:submit|brand-mark|AgentDesk home|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Agents",
+      "key": "|Pages|BUTTON:submit|rail-button|Agents|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:submit|rail-button|Agents|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Workflows",
+      "key": "|Pages|BUTTON:submit|rail-button|Workflows|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:submit|rail-button|Workflows|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Threads",
+      "key": "|Pages|BUTTON:submit|rail-button|Threads|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:submit|rail-button|Threads|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Usage",
+      "key": "|Pages|BUTTON:submit|rail-button|Usage|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:submit|rail-button|Usage|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Schedule",
+      "key": "|Pages|BUTTON:submit|rail-button|Schedule|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:submit|rail-button|Schedule|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Library",
+      "key": "|Pages|BUTTON:submit|rail-button|Library|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-fa6fdc61-eb6f-4d7f-888b-63a352b4534c",
+          "audit_log:audit-82814d63-0120-44fc-ae40-6e60dd52e24e"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 289,
+          "stage": "command.accepted",
+          "subject": "library.list"
+        },
+        {
+          "seq": 290,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command library.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:submit|rail-button|Library|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Providers",
+      "key": "|Pages|BUTTON:submit|rail-button|Providers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:submit|rail-button|Providers|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "More pages",
+      "key": "|Pages|BUTTON:button|icon-button|More pages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-ba732928-9475-45cc-8e2a-2c299ffff066",
+          "audit_log:audit-33ed2cb3-caf9-4a48-86c2-cad98a3f9cf2"
+        ],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:button|icon-button|More pages|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Marketplace",
+      "key": "|Pages|BUTTON:button|icon-button|Marketplace|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-24be73bf-0abd-44ec-a6f9-27848d05a3de",
+          "audit_log:audit-8299e0bb-e7e0-4ed1-9226-5280fd59402b"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 349,
+          "stage": "command.accepted",
+          "subject": "connection.list"
+        },
+        {
+          "seq": 350,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command connection.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:button|icon-button|Marketplace|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Help and shortcuts",
+      "key": "|Pages|BUTTON:button|icon-button|Help and shortcuts|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:button|icon-button|Help and shortcuts|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Settings",
+      "key": "|Pages|BUTTON:button|icon-button|Settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-f881642a-d860-4faf-9900-cf7fcac58b22",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-52f54b5f-0d23-4142-9aea-6ef1266b9093",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-4022e6fe-c9bd-4cf4-8cb5-4c6990671367",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-d9e4e460-6dce-4e82-ac22-982870ef55b8",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-763a7864-a408-49cd-ba04-7aa81b4ddfbc",
+          "audit_log:audit-b734afb7-a56f-436e-9585-51fa1547b635",
+          "audit_log:audit-05976ec2-c37c-4b01-9cac-4b7dd75342ae",
+          "audit_log:audit-cbb4a49c-5b80-438c-b071-6f6a8559387d",
+          "audit_log:audit-a7cc1ba2-4112-4d89-8f5a-66cd90d3de37",
+          "audit_log:audit-92d15a84-fe7f-4f46-934e-7c84d7c876a7"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 389,
+          "stage": "command.accepted",
+          "subject": "operations.status"
+        },
+        {
+          "seq": 390,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 391,
+          "stage": "command.accepted",
+          "subject": "extension.devices"
+        },
+        {
+          "seq": 392,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 393,
+          "stage": "command.accepted",
+          "subject": "push.devices"
+        },
+        {
+          "seq": 394,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 395,
+          "stage": "command.accepted",
+          "subject": "messaging.list"
+        },
+        {
+          "seq": 396,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command operations.status",
+        "POST /api/command extension.devices",
+        "POST /api/command push.devices",
+        "POST /api/command messaging.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:button|icon-button|Settings|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Workspace settings",
+      "key": "|Pages|BUTTON:submit|profile-square|Workspace settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|Pages|BUTTON:submit|profile-square|Workspace settings|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Sidebar filters",
+      "key": "|sidebar|BUTTON:button|icon-button|Sidebar filters|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:button|icon-button|Sidebar filters|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "New chat",
+      "key": "|sidebar|BUTTON:button|icon-button|New chat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:button|icon-button|New chat|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Search chats",
+      "key": "|sidebar|INPUT:text||Search chats|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|INPUT:text||Search chats|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "All",
+      "key": "|sidebar|BUTTON:submit||All|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:submit||All|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Unread",
+      "key": "|sidebar|BUTTON:submit||Unread|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:submit||Unread|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Needs you",
+      "key": "|sidebar|BUTTON:submit||Needs you|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:submit||Needs you|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Edit sidebar tabs",
+      "key": "|sidebar|BUTTON:button|icon-button|Edit sidebar tabs|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:button|icon-button|Edit sidebar tabs|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Open Nova",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-644d4a88-e48c-4a84-8003-cd8ae344e1b5",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-9c2a8157-3a7e-4368-bcb4-0a7c68e0b647",
+          "audit_log:audit-6277d90a-a22c-4cfa-870f-979fd9a86575"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 571,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 572,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:submit|agent-hit|Open Nova|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Open Atlas",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-17722364-446d-48f7-b916-9cc45fa38527",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-71d49c42-5ee5-43dd-b24f-b2cd4caedaef",
+          "audit_log:audit-67cc1f02-e8f6-44d9-bb38-f84f3bdfbef8"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 593,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 594,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:submit|agent-hit|Open Atlas|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Open Pixel",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-db28d49f-d5c0-4722-9558-932a421b59f8",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-da1e0ed8-19a7-4905-9f8f-1f8b52f0e2eb",
+          "audit_log:audit-2189703b-ac3b-457f-bafa-74504777f8b8"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 615,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 616,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:submit|agent-hit|Open Pixel|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Open Scout",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-e9a62e0d-bb25-4eef-a7a5-c1b3ec1c7f4e",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-3b89f236-9cd3-4d4d-82d8-5c8f5f724817",
+          "audit_log:audit-fd92dda3-37de-443d-a52b-09fb3972e8e9"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 637,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 638,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:submit|agent-hit|Open Scout|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Open A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-c1487a7d-5500-4282-bdcd-7cf4f064b435",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-4b1865dd-57e4-49bb-8ed3-bee52a563cec",
+          "audit_log:audit-8a1527a6-d0cf-4b7e-baab-30cd3849d052"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 659,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 660,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:submit|agent-hit|Open A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "the-idea-room 3",
+      "key": "|sidebar|BUTTON:submit||the-idea-room 3|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|sidebar|BUTTON:submit||the-idea-room 3|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "key": "|sidebar|BUTTON:submit||Download|0",
+      "name": "Download",
+      "outcome": "disabled: Unsigned builds require manual download; no signed update feed is configured",
+      "errors": []
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Toggle sidebar",
+      "key": "|topbar|BUTTON:button|icon-button|Toggle sidebar|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:|topbar|BUTTON:button|icon-button|Toggle sidebar|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Nova Projects & planning",
+      "key": "conversation|conversation-header|BUTTON:submit|agent-title|Nova Projects & planning|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-9dce3476-f242-4be1-a495-01efa81a6543",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-64ad2887-674e-4e6a-ab0b-34a51a6499f5",
+          "audit_log:audit-52ee043e-0713-48cd-a095-901a160b8ae8",
+          "audit_log:audit-c423b36d-090b-4088-ae80-7462d733bc4e"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 719,
+          "stage": "command.accepted",
+          "subject": "library.list"
+        },
+        {
+          "seq": 720,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 721,
+          "stage": "command.accepted",
+          "subject": "table.list"
+        },
+        {
+          "seq": 722,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command library.list",
+        "POST /api/command table.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation|conversation-header|BUTTON:submit|agent-title|Nova Projects & planning|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Workspace tools",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Workspace tools|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-d90ef3cd-9d35-458d-89fe-a9e464c90fda",
+          "audit_log:audit-b6ebbfff-b745-4555-b9aa-757a423ddf06",
+          "audit_log:audit-96219078-be28-4c59-91f0-8a2bb5cad1df"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 742,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 743,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 744,
+          "stage": "command.accepted",
+          "subject": "agent.sideQuestions"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.sideQuestions",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation|conversation-header|BUTTON:button|icon-button|Workspace tools|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Choose model",
+      "key": "conversation|conversation-header|BUTTON:submit|model-picker|Choose model|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation|conversation-header|BUTTON:submit|model-picker|Choose model|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Pinned messages",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Pinned messages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation|conversation-header|BUTTON:button|icon-button|Pinned messages|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Search messages",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Search messages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation|conversation-header|BUTTON:button|icon-button|Search messages|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Open side panel",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Open side panel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation|conversation-header|BUTTON:button|icon-button|Open side panel|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Questions (1)",
+      "key": "conversation||BUTTON:submit||Questions (1)|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:submit||Questions (1)|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Main chat",
+      "key": "conversation||BUTTON:submit||Main chat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-644d4a88-e48c-4a84-8003-cd8ae344e1b5",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-77ebfaa3-1a7e-4c22-8dd5-ae3b8234584e",
+          "audit_log:audit-09d3a42f-f38e-40ef-a769-050dc63977f7"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 861,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 862,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:submit||Main chat|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Audit thread with a long title that must wrap safely across narrow viewports",
+      "key": "conversation||BUTTON:submit||Audit thread with a long title that must wrap safely across narrow viewports|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:submit||Audit thread with a long title that must wrap safely across narrow viewports|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "New thread",
+      "key": "conversation||BUTTON:button|icon-button|New thread|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:threads:thread-a76d7ed5-be3a-439b-a0d8-5897c9735acb",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-24cb8757-71fc-455a-ac29-ad35ddc0ddd8",
+          "audit_log:audit-80eb7a1c-fb53-4161-ade0-58f22b93b8d3"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 901,
+          "stage": "command.accepted",
+          "subject": "thread.create"
+        },
+        {
+          "seq": 902,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command thread.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:button|icon-button|New thread|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "A. Plan my next task Turn a goal into practical next steps.",
+      "key": "conversation||INPUT:radio||A. Plan my next task Turn a goal into practical next steps.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||INPUT:radio||A. Plan my next task Turn a goal into practical next steps.|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "B. Research a topic Compare information and identify useful sources.",
+      "key": "conversation||INPUT:radio||B. Research a topic Compare information and identify useful sources.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||INPUT:radio||B. Research a topic Compare information and identify useful sources.|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "C. Review my work Bring a draft or an idea for feedback.",
+      "key": "conversation||INPUT:radio||C. Review my work Bring a draft or an idea for feedback.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||INPUT:radio||C. Review my work Bring a draft or an idea for feedback.|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Something else",
+      "key": "conversation||INPUT:text||Something else|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||INPUT:text||Something else|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Skip",
+      "key": "conversation||BUTTON:button||Skip|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-644d4a88-e48c-4a84-8003-cd8ae344e1b5",
+          "documents:questions:question-172449d9241bdbb85d2f228905c09f6e6c48ec6a00cd687919bca187efd89ce9",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-8a258068-6502-48de-8941-d8eaa33de483",
+          "messages:delivery-c32b4129-720b-44e1-90c3-b6884a150dfb",
+          "messages:message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "deliveries:delivery-c32b4129-720b-44e1-90c3-b6884a150dfb",
+          "audit_log:audit-0927da4f-faa0-464d-89de-c6c9a111b283",
+          "audit_log:audit-4d699b70-b1a5-4b26-a236-0a88b8add697"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 999,
+          "stage": "command.accepted",
+          "subject": "question.answer"
+        },
+        {
+          "seq": 1000,
+          "stage": "delivery.persisted",
+          "subject": "delivery-c32b4129-720b-44e1-90c3-b6884a150dfb",
+          "status": "queued"
+        },
+        {
+          "seq": 1001,
+          "stage": "message.persisted",
+          "subject": "delivery-c32b4129-720b-44e1-90c3-b6884a150dfb",
+          "status": "complete"
+        },
+        {
+          "seq": 1002,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1003,
+          "stage": "delivery.persisted",
+          "subject": "delivery-c32b4129-720b-44e1-90c3-b6884a150dfb",
+          "status": "running"
+        },
+        {
+          "seq": 1004,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1005,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1006,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 1007,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1008,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1009,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1010,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1011,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1012,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1013,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1014,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1015,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1016,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1017,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1018,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1019,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1020,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1021,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1022,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1023,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1024,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1025,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1026,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1027,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1028,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1029,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1030,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1031,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1032,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1033,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1034,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1035,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1036,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "streaming"
+        },
+        {
+          "seq": 1037,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1038,
+          "stage": "message.persisted",
+          "subject": "message-e14d2fd0-501e-4509-b6b8-1b656631b1a6",
+          "status": "complete"
+        },
+        {
+          "seq": 1039,
+          "stage": "delivery.persisted",
+          "subject": "delivery-c32b4129-720b-44e1-90c3-b6884a150dfb",
+          "status": "complete"
+        },
+        {
+          "seq": 1040,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1041,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command question.answer",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:button||Skip|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "key": "conversation||BUTTON:submit|primary|Done|0",
+      "name": "Done",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "browser-secure-input",
+      "key": "conversation||BUTTON:submit||Open pages|0",
+      "name": "Open pages",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Hide",
+      "key": "conversation||BUTTON:submit||Hide|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:submit||Hide|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "More message actions",
+      "key": "conversation||BUTTON:button|icon-button|More message actions|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:button|icon-button|More message actions|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Copy message",
+      "key": "conversation||BUTTON:button|icon-button|Copy message|0",
+      "outcome": "clipboard,notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:button|icon-button|Copy message|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Reply to message",
+      "key": "conversation||BUTTON:button|icon-button|Reply to message|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:button|icon-button|Reply to message|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Pin message",
+      "key": "conversation||BUTTON:button|icon-button|Pin message|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "messages:message-d4b38aec-7ca5-47e9-a27c-7656ad021d4a",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-5d5b7910-a21c-4335-94ed-b02d2c4f4c74",
+          "audit_log:audit-03e6003d-79fc-4abf-92df-a370e583ec2c"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1140,
+          "stage": "command.accepted",
+          "subject": "message.pin"
+        },
+        {
+          "seq": 1141,
+          "stage": "message.persisted",
+          "subject": "message-d4b38aec-7ca5-47e9-a27c-7656ad021d4a",
+          "status": "complete"
+        },
+        {
+          "seq": 1142,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command message.pin",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:button|icon-button|Pin message|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Branch from here",
+      "key": "conversation||BUTTON:button|icon-button|Branch from here|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:threads:thread-efa6e290-98ae-40fc-ad92-9f6b85ca56eb",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-52d96885-474d-41ec-8702-ac2c328e034b",
+          "messages:message-a6a22820-2ada-46ac-872f-718c0317448f",
+          "messages:message-a6de0031-4e5b-4f5a-b441-6ddc8ea1e7b0",
+          "audit_log:audit-d3257333-90c4-4ea4-a145-50638e521ec3"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1163,
+          "stage": "command.accepted",
+          "subject": "thread.create"
+        },
+        {
+          "seq": 1164,
+          "stage": "message.persisted",
+          "subject": "message-a6a22820-2ada-46ac-872f-718c0317448f",
+          "status": "complete"
+        },
+        {
+          "seq": 1165,
+          "stage": "message.persisted",
+          "subject": "message-a6de0031-4e5b-4f5a-b441-6ddc8ea1e7b0",
+          "status": "complete"
+        },
+        {
+          "seq": 1166,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command thread.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:button|icon-button|Branch from here|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Message Nova",
+      "key": "conversation||TEXTAREA:textarea||Message Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||TEXTAREA:textarea||Message Nova|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Add to prompt",
+      "key": "conversation||BUTTON:button|icon-button|Add to prompt|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:button|icon-button|Add to prompt|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Create prompt with voice (browser-based)",
+      "key": "conversation||BUTTON:button|icon-button|Create prompt with voice (browser-based)|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:button|icon-button|Create prompt with voice (browser-based)|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Voice conversation",
+      "key": "conversation||BUTTON:submit|send-button|Voice conversation|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:conversation||BUTTON:submit|send-button|Voice conversation|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Browser",
+      "key": "side-panel browser-panel|HEADER|BUTTON:submit||Browser|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-a0119086-7406-45ed-b3c0-1635d18cfdb6",
+          "audit_log:audit-a3e6d1d4-fae9-497c-bcca-06fc635237c7"
+        ],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|HEADER|BUTTON:submit||Browser|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Files",
+      "key": "side-panel browser-panel|HEADER|BUTTON:submit||Files|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|HEADER|BUTTON:submit||Files|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Threads",
+      "key": "side-panel browser-panel|HEADER|BUTTON:submit||Threads|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|HEADER|BUTTON:submit||Threads|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Terminal",
+      "key": "side-panel browser-panel|HEADER|BUTTON:submit||Terminal|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-2cd30438-3e10-4bf0-9e60-8cb9f91df034",
+          "audit_log:audit-c99d3538-2888-4ec3-bea7-df4e61ee2ff6"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1321,
+          "stage": "command.accepted",
+          "subject": "terminal.status"
+        },
+        {
+          "seq": 1322,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command terminal.status",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|HEADER|BUTTON:submit||Terminal|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Settings",
+      "key": "side-panel browser-panel|HEADER|BUTTON:submit||Settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|HEADER|BUTTON:submit||Settings|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Panel menu",
+      "key": "side-panel browser-panel|HEADER|BUTTON:button|icon-button|Panel menu|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|HEADER|BUTTON:button|icon-button|Panel menu|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Expand browser",
+      "key": "side-panel browser-panel|HEADER|BUTTON:button|icon-button|Expand browser|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|HEADER|BUTTON:button|icon-button|Expand browser|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Back to chat",
+      "key": "side-panel browser-panel|HEADER|BUTTON:submit|browser-back-to-chat|Back to chat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|HEADER|BUTTON:submit|browser-back-to-chat|Back to chat|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Close side panel",
+      "key": "side-panel browser-panel|HEADER|BUTTON:button|icon-button|Close side panel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|HEADER|BUTTON:button|icon-button|Close side panel|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Local login fixture",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Local login fixture|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Local login fixture|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Close Local login fixture",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Close Local login fixture|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:browserTabs:tab-92f6060d-335e-4832-a49d-3d5f9c1846ea",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-1204ea99-0181-471b-9bfc-475666d3b953",
+          "audit_log:audit-18dbc154-0140-4a18-93c4-36c32cfb66dc"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1457,
+          "stage": "command.accepted",
+          "subject": "browser.close"
+        },
+        {
+          "seq": 1458,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command browser.close",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Close Local login fixture|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "New browser tab",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:button|icon-button|New browser tab|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:browserFocus:agent-644d4a88-e48c-4a84-8003-cd8ae344e1b5",
+          "documents:browserTabs:tab-88868b71-cb65-4e61-8947-0637c28faae4",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-8b981ef9-1225-4854-bacd-657506ecedde",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-34fadf6f-5df6-4219-8a0d-d31ac947b577",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-4771f54f-c77f-4ed7-ac01-bae1ea71c36d",
+          "audit_log:audit-402f515d-0eef-4fcc-9568-c48e146d4c12",
+          "audit_log:audit-96a17f96-ad14-46ce-92fb-f663472400c0",
+          "audit_log:audit-88d5d390-3cec-45ad-993d-fe15b271b23f"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1477,
+          "stage": "command.accepted",
+          "subject": "browser.open"
+        },
+        {
+          "seq": 1478,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1479,
+          "stage": "command.accepted",
+          "subject": "browser.focus"
+        },
+        {
+          "seq": 1480,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1482,
+          "stage": "command.accepted",
+          "subject": "browser.view"
+        }
+      ],
+      "requests": [
+        "POST /api/command browser.open",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command browser.focus",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command browser.view",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|BUTTON:button|icon-button|New browser tab|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Go back",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:button|icon-button|Go back|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:browserTabs:tab-a7ef4ed9-6fc4-4ec5-af17-9144f72ed4af",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-22ae7bb0-17c2-49e2-8675-7648c851af50",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-5b6c9359-8289-42e1-977d-f374ea400ffe",
+          "audit_log:audit-e94b5309-b1fb-4ab2-9149-1338cf4f89e6",
+          "audit_log:audit-117a2191-6b78-46a9-b1d2-e869f2782d0d",
+          "audit_log:audit-3ad8f62a-ea95-4603-968d-3cd2de9309b7"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1504,
+          "stage": "command.accepted",
+          "subject": "browser.action"
+        },
+        {
+          "seq": 1505,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1506,
+          "stage": "command.accepted",
+          "subject": "browser.view"
+        }
+      ],
+      "requests": [
+        "POST /api/command browser.action",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command browser.view"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|BUTTON:button|icon-button|Go back|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Reload page",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:button|icon-button|Reload page|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-c4a80595-9a08-477d-86d3-f858ab1f256f",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-c5675d0e-914f-4d0b-bb43-a5bcc4b7a599",
+          "audit_log:audit-9e29640e-9769-462c-8b34-e2fa9cfb3cf1",
+          "audit_log:audit-d87d3231-b4c3-47e0-92cf-fcdd0953447e",
+          "audit_log:audit-85734706-be7b-4daf-a37d-be1f2fce631e"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1527,
+          "stage": "command.accepted",
+          "subject": "browser.action"
+        },
+        {
+          "seq": 1528,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1529,
+          "stage": "command.accepted",
+          "subject": "browser.view"
+        }
+      ],
+      "requests": [
+        "POST /api/command browser.action",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command browser.view"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|BUTTON:button|icon-button|Reload page|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Browser address",
+      "key": "side-panel browser-panel|side-panel browser-panel|INPUT:text||Browser address|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|INPUT:text||Browser address|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Go to address",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Go to address|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-a876205c-5037-4239-8b20-e62bfca39aab",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-d114adfe-9a64-4434-8aec-1d79fb87b130",
+          "audit_log:audit-662abfef-6c0e-473f-8410-3057feac96e6",
+          "audit_log:audit-0d472cd1-25fb-4649-8002-5aa7db347762",
+          "audit_log:audit-baeb1e51-48e6-47e8-a2ee-27ae0032e9ba"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1569,
+          "stage": "command.accepted",
+          "subject": "browser.navigate"
+        },
+        {
+          "seq": 1570,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1571,
+          "stage": "command.accepted",
+          "subject": "browser.view"
+        }
+      ],
+      "requests": [
+        "POST /api/command browser.navigate",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command browser.view"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Go to address|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Take over",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Take over|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:browserTabs:tab-d79937b2-ed91-45e8-9257-ea3242e065e9",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-3e165efe-21ee-40c6-bba1-2ac590a5b280",
+          "audit_log:audit-15069af0-1792-41a1-9e9e-f49f59772c2c"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1592,
+          "stage": "command.accepted",
+          "subject": "browser.takeover"
+        },
+        {
+          "seq": 1593,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command browser.takeover",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Take over|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Message agent while browsing",
+      "key": "side-panel browser-panel|side-panel browser-panel|INPUT:text||Message agent while browsing|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|INPUT:text||Message agent while browsing|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Send message to agent|0",
+      "name": "Send message to agent",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Secure login value",
+      "key": "side-panel browser-panel|side-panel browser-panel|INPUT:password||Secure login value|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|INPUT:password||Secure login value|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Submit once on host",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Submit once on host|0",
+      "outcome": "native-validation",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Submit once on host|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Use saved login: Local audit login",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:button||Use saved login: Local audit login|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-baf499b9-8fd0-49b9-877b-1154d8241ea8",
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-778a8c1e-4de8-4be1-b734-aa582d4430da",
+          "audit_log:audit-947c983a-16e5-49b5-939a-2cb26bc74981",
+          "audit_log:audit-1ca21827-e743-432c-a342-47c9b5e15b08",
+          "audit_log:audit-a689fe38-11f1-4277-a8c5-9b1080880b30"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1672,
+          "stage": "command.accepted",
+          "subject": "browser.secureInput"
+        },
+        {
+          "seq": 1673,
+          "stage": "secret.capture-paused",
+          "subject": "tab-4f445990-cab8-470f-ac4a-764a16fbdff4"
+        },
+        {
+          "seq": 1674,
+          "stage": "secret.host-filled",
+          "subject": "tab-4f445990-cab8-470f-ac4a-764a16fbdff4"
+        },
+        {
+          "seq": 1675,
+          "stage": "secret.submitted-once",
+          "subject": "tab-4f445990-cab8-470f-ac4a-764a16fbdff4"
+        },
+        {
+          "seq": 1676,
+          "stage": "secret.field-cleared",
+          "subject": "tab-4f445990-cab8-470f-ac4a-764a16fbdff4"
+        },
+        {
+          "seq": 1677,
+          "stage": "secret.page-scanned",
+          "subject": "tab-4f445990-cab8-470f-ac4a-764a16fbdff4",
+          "status": "clear"
+        },
+        {
+          "seq": 1678,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 1679,
+          "stage": "command.accepted",
+          "subject": "browser.view"
+        }
+      ],
+      "requests": [
+        "POST /api/command browser.secureInput",
+        "POST /api/command browser.view",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|BUTTON:button||Use saved login: Local audit login|0"
+    },
+    {
+      "screen": "browser-secure-input",
+      "key": "side-panel browser-panel|side-panel browser-panel|INPUT:text||Type on browser page|0",
+      "name": "Type on browser page",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "browser-secure-input",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:button|icon-button|Type on page|0",
+      "name": "Type on page",
+      "outcome": "disabled: Type on page",
+      "errors": []
+    },
+    {
+      "screen": "browser-secure-input",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:button|icon-button|Press Enter on page|0",
+      "name": "Press Enter on page",
+      "outcome": "disabled: Press Enter on page",
+      "errors": []
+    },
+    {
+      "screen": "browser-secure-input",
+      "name": "Teach a task",
+      "key": "side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Teach a task|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-aa7435a3-8343-4df9-898d-4373cbf83fac-dea92cbb-99c7-4cca-b295-f362a3307f83",
+          "audit_log:audit-1c954936-28ea-42aa-825c-52499bcd1206"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1700,
+          "stage": "command.accepted",
+          "subject": "browser.lessons"
+        },
+        {
+          "seq": 1701,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command browser.lessons",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:browser-secure-input:side-panel browser-panel|side-panel browser-panel|BUTTON:submit||Teach a task|0"
+    }
+  ]
+}

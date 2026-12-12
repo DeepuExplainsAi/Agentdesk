@@ -688,3 +688,101 @@ Source d29633c check **143tests/29filesPASS +format/type/build +138smoke0finding
 ### Final crawl/E2E totals correction (after actual suite exit)
 
 Source d29633c **33/33PASS52.2minutes**, no skips/retries. Final saved crawl report **172states/704enabled/142disabled/0failures41.8minutes**. Earlier699/140 was read while the report was still accumulating final state outcomes, NOT the final count. Use completed704/142 only. Full layout `/tmp/round8-layout-exact.log` now355lines through narrow viewport, all observed0. Desktop adapter/action-label and messaging screenshots reread fresh; corrected word boundaries visible, no new design. Exact source immutable since d29633c. Keep finalizing after matrix exit.
+
+## R17 combined settings/surfaces sweep — verification in progress
+
+The earlier counts above are historical, not this round's acceptance receipt.
+Work remains on the current session branch and draft PR #4. No merge or
+ready-for-review operation is authorized.
+
+Implemented locally in this pass: generation-authorized browser close completion;
+managed-skill destination collision preflight; bounded question announcements;
+validated encrypted named provider key accounts and per-agent exposed models;
+retained provider context policy and compaction lifecycle; per-provider execution
+serialization; retained model availability; effective timezone/agent/concurrency/
+plan/steer defaults; bounded memory retrieval and local background proposals with
+owner approval; shared dock/island event projection and persisted previews;
+promo dismissal and update-page route; dependency-validated import selection and
+separate three-step transfer explanation; storage attribution and real freed-byte
+reporting; experimental execution gating and remote address copy.
+
+Required work still incomplete is explicitly listed in
+[`GAPS.md`](GAPS.md#r17-remaining-acceptance-boundaries) and the
+[`R17 gap matrix`](artifacts/round17/gap-matrix.md). In particular, serialization
+is not persistent process reuse, a preview is not a native overlay, discarded-file
+cleanup is not active-log rotation, and encrypted key storage is not a plaintext
+agent-readable file grant. No merge-ready claim is made by this progress entry.
+
+Fresh full verification is running against the worktree; failed receipts are kept
+under ignored `.agentdesk/round17/`. Final head, hosted checks, complete layout/
+control results and fresh automated review dispositions remain pending.
+
+### R17 automated review follow-up — still incomplete
+
+The automated review on the previously pushed implementation returned twenty
+actionable inline findings and an execution-lease architecture issue. The
+follow-up patch contains targeted fixes and the dispositions table; one
+scheduling timezone boundary remains explicitly partial. Local format,
+351 unit tests, 37 offline contracts, web and desktop builds passed on the
+updated source; the full browser/layout/control sweep is still running. Earlier
+interrupted attempts are not passes. The existing OCR table describes older
+bytes, not the current worktree. Hosted checks and independent review of the
+follow-up head remain pending. No readiness claim.
+
+The second automated review found orphaned routine results and inherited runner
+pipes could block recovery, plus a portable path issue. Regressions reproduced the
+first two before correction; focused tests pass after the fixes. The interrupted
+browser sweep is not a pass. A new full-source sweep and a third automated review
+remain pending; required scope gaps and the absent private-value audit still block
+readiness.
+
+The third automated review identified test-fixture cleanup on a hang and a
+cancellation window before command spawning. The subsequent patch adds bounded
+fixture cleanup and guards cancellation both after compaction and before spawn;
+a direct pre-abort regression reproduced the spawn and passes after correction.
+Independent review of the subsequent patch remains pending, as do the full
+browser, layout and control results. The review-loop limit is reached; this is
+not a readiness claim.
+
+## Trust round
+
+The two inherited runner/context findings and migration-order regression are addressed with focused tests; required trust-round capabilities and full acceptance remain incomplete in `artifacts/trust-round/gap-matrix.md`.
+
+Runtime round: public model-list validation and history-revision races have focused regressions; process-tree containment, native runtime/browser surfaces and complete acceptance remain open.
+
+## R19 + R20 + R21 batch — plan (2026-12-03)
+
+Scope source: the batch message in this session. Naming: resolved. plans/feature-packs-r16-r25.md
+now calls its old PACK 4–6 "Plan PACK 4–6" and says they carry no R19–R21 ID. Feature list:
+artifacts/r19-21/feature-list.json. Each item: red test, green fix, commit, push, then its
+feature item is updated with passes and evidence.
+
+Closures first:
+
+- [ ] C1 Leftover scan on macOS and Windows. Test: a darwin-only test for the `ps` marker scan; a win32-only test for the stated Windows behaviour; the Linux test stays.
+- [ ] C2 Manual release of a held lease: one button, one command, actor recorded in the audit log. Test: command test for the record and the refusal to release for non-owners; a UI check in the browser.
+- [ ] C3 Save merges into the stored map. Test: a malformed row from another window survives a save (tests/browser-failed-messages.test.ts).
+
+R19 — runtime, browser, packaging:
+
+- [ ] R19-1 One provider process serves many turns; backoff restart; health state. Test: a fixture process reused across two turns, then killed to see the restart delay and the health value.
+- [ ] R19-2 Provider install, update, remove: checksum, temp dir, group kill, accounts kept. Test: a local fixture archive with a known checksum; a wrong checksum is refused; remove keeps accounts.
+- [ ] R19-3 Device-code sign-in with redacted logs. Test: a local fake device-code server; the code shows, polling stops, no token in logs. No real provider is called.
+- [ ] R19-4 Browser tabs as views with separate profiles; take-over; teach replay from a clean profile. Test: two-tab cookie separation and replay in a browser run.
+- [ ] R19-5 Build artefacts per OS, release feed, update defers restart while a question waits. Test: Linux artefact built here; Windows and macOS artefacts need their own hosts and are reported open.
+- [ ] R19-6 Analytics: anonymous install id, opt-in, one product number. Test: nothing is sent before opt-in; the number counts accounts with a successful turn. No external endpoint is contacted.
+
+R20 — parity and failure polish:
+
+- [ ] R20-7 Visual pass at 100% and 125%, screenshot per surface, viewed by eye.
+- [ ] R20-8 Failure behaviours a–h, one behaviour test each.
+- [ ] R20-9 Click-through on a fresh profile: every visible control pressed and recorded; each one fixed or made an honest Coming soon.
+
+R21 — trust spine:
+
+- [ ] R21-10 One append-only audit log: time, agent, surface, action, target, decision, outcome, redacted arguments. Test: a record for each risky action; UPDATE and DELETE refused.
+- [ ] R21-11 Permission gate in the main process: allow, ask, deny per agent and folder. Test: deny blocks and records; ask shows a prompt and records the answer.
+- [ ] R21-12 Diagnostics export with redaction, per-agent usage, what-did-it-do screen. Test: export contains no secret; the screen lists one turn.
+- [ ] R21-13 OS secure store, no secret in logs or errors, one vault line. Test: a secret-string scan of log and error output.
+
+Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx tsc --noEmit`, `npx prettier --check`, the init script basic check, the containment script.

@@ -1,0 +1,462 @@
+{
+  "revision": "ccf844d",
+  "scales": [
+    1,
+    1.25
+  ],
+  "error": "",
+  "controls": 544,
+  "failures": [],
+  "coverage": [
+    {
+      "section": "Your settings › General",
+      "scale": 1,
+      "opened": true,
+      "controls": 32,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-general-100.png"
+    },
+    {
+      "section": "Your settings › Appearance",
+      "scale": 1,
+      "opened": true,
+      "controls": 19,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-appearance-100.png"
+    },
+    {
+      "section": "Your settings › Notifications",
+      "scale": 1,
+      "opened": true,
+      "controls": 18,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-notifications-100.png"
+    },
+    {
+      "section": "Your settings › Voice",
+      "scale": 1,
+      "opened": true,
+      "controls": 11,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-voice-100.png"
+    },
+    {
+      "section": "Your settings › Keyboard",
+      "scale": 1,
+      "opened": true,
+      "controls": 10,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-keyboard-100.png"
+    },
+    {
+      "section": "Your settings › Profile",
+      "scale": 1,
+      "opened": true,
+      "controls": 10,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-profile-100.png"
+    },
+    {
+      "section": "Your settings › Billing",
+      "scale": 1,
+      "opened": true,
+      "controls": 8,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-billing-100.png"
+    },
+    {
+      "section": "Your settings › Invitations",
+      "scale": 1,
+      "opened": true,
+      "controls": 4,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-invitations-100.png"
+    },
+    {
+      "section": "Your settings › Mobile Connect",
+      "scale": 1,
+      "opened": true,
+      "controls": 1,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-mobile-connect-100.png"
+    },
+    {
+      "section": "Your settings › App behavior",
+      "scale": 1,
+      "opened": true,
+      "controls": 11,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-app-behavior-100.png"
+    },
+    {
+      "section": "Your settings › Dynamic Island",
+      "scale": 1,
+      "opened": true,
+      "controls": 9,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-dynamic-island-100.png"
+    },
+    {
+      "section": "Your settings › Agent dock",
+      "scale": 1,
+      "opened": true,
+      "controls": 11,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-agent-dock-100.png"
+    },
+    {
+      "section": "Your settings › Computer Use",
+      "scale": 1,
+      "opened": true,
+      "controls": 2,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-computer-use-100.png"
+    },
+    {
+      "section": "Your settings › Updates",
+      "scale": 1,
+      "opened": true,
+      "controls": 4,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-updates-100.png"
+    },
+    {
+      "section": "Your settings › Local server settings",
+      "scale": 1,
+      "opened": true,
+      "controls": 5,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-local-server-settings-100.png"
+    },
+    {
+      "section": "Local server settings › General",
+      "scale": 1,
+      "opened": true,
+      "controls": 5,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-general-100.png"
+    },
+    {
+      "section": "Local server settings › Providers",
+      "scale": 1,
+      "opened": true,
+      "controls": 13,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-providers-100.png"
+    },
+    {
+      "section": "Local server settings › Personality",
+      "scale": 1,
+      "opened": true,
+      "controls": 2,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-personality-100.png"
+    },
+    {
+      "section": "Local server settings › Agent defaults",
+      "scale": 1,
+      "opened": true,
+      "controls": 10,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-agent-defaults-100.png"
+    },
+    {
+      "section": "Local server settings › Memory",
+      "scale": 1,
+      "opened": true,
+      "controls": 9,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-memory-100.png"
+    },
+    {
+      "section": "Local server settings › Vault",
+      "scale": 1,
+      "opened": true,
+      "controls": 6,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-vault-100.png"
+    },
+    {
+      "section": "Local server settings › Browser profiles",
+      "scale": 1,
+      "opened": true,
+      "controls": 7,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-browser-profiles-100.png"
+    },
+    {
+      "section": "Local server settings › Routines",
+      "scale": 1,
+      "opened": true,
+      "controls": 7,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-routines-100.png"
+    },
+    {
+      "section": "Local server settings › Sites",
+      "scale": 1,
+      "opened": true,
+      "controls": 4,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-sites-100.png"
+    },
+    {
+      "section": "Local server settings › Members",
+      "scale": 1,
+      "opened": true,
+      "controls": 4,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-members-100.png"
+    },
+    {
+      "section": "Local server settings › Permissions",
+      "scale": 1,
+      "opened": true,
+      "controls": 1,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-permissions-100.png"
+    },
+    {
+      "section": "Local server settings › Audit log",
+      "scale": 1,
+      "opened": true,
+      "controls": 1,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-audit-log-100.png"
+    },
+    {
+      "section": "Local server settings › Storage",
+      "scale": 1,
+      "opened": true,
+      "controls": 7,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-storage-100.png"
+    },
+    {
+      "section": "Local server settings › Remote desktop",
+      "scale": 1,
+      "opened": true,
+      "controls": 3,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-remote-desktop-100.png"
+    },
+    {
+      "section": "Local server settings › Import",
+      "scale": 1,
+      "opened": true,
+      "controls": 5,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-import-100.png"
+    },
+    {
+      "section": "Local server settings › Transfer",
+      "scale": 1,
+      "opened": true,
+      "controls": 4,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-transfer-100.png"
+    },
+    {
+      "section": "Local server settings › Experimental",
+      "scale": 1,
+      "opened": true,
+      "controls": 29,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-experimental-100.png"
+    },
+    {
+      "section": "Your settings › General",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 32,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-general-125.png"
+    },
+    {
+      "section": "Your settings › Appearance",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 19,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-appearance-125.png"
+    },
+    {
+      "section": "Your settings › Notifications",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 18,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-notifications-125.png"
+    },
+    {
+      "section": "Your settings › Voice",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 11,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-voice-125.png"
+    },
+    {
+      "section": "Your settings › Keyboard",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 10,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-keyboard-125.png"
+    },
+    {
+      "section": "Your settings › Profile",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 10,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-profile-125.png"
+    },
+    {
+      "section": "Your settings › Billing",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 8,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-billing-125.png"
+    },
+    {
+      "section": "Your settings › Invitations",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 4,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-invitations-125.png"
+    },
+    {
+      "section": "Your settings › Mobile Connect",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 1,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-mobile-connect-125.png"
+    },
+    {
+      "section": "Your settings › App behavior",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 11,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-app-behavior-125.png"
+    },
+    {
+      "section": "Your settings › Dynamic Island",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 9,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-dynamic-island-125.png"
+    },
+    {
+      "section": "Your settings › Agent dock",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 11,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-agent-dock-125.png"
+    },
+    {
+      "section": "Your settings › Computer Use",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 2,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-computer-use-125.png"
+    },
+    {
+      "section": "Your settings › Updates",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 4,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-updates-125.png"
+    },
+    {
+      "section": "Your settings › Local server settings",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 5,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-your-settings-local-server-settings-125.png"
+    },
+    {
+      "section": "Local server settings › General",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 5,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-general-125.png"
+    },
+    {
+      "section": "Local server settings › Providers",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 13,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-providers-125.png"
+    },
+    {
+      "section": "Local server settings › Personality",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 2,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-personality-125.png"
+    },
+    {
+      "section": "Local server settings › Agent defaults",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 10,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-agent-defaults-125.png"
+    },
+    {
+      "section": "Local server settings › Memory",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 9,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-memory-125.png"
+    },
+    {
+      "section": "Local server settings › Vault",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 6,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-vault-125.png"
+    },
+    {
+      "section": "Local server settings › Browser profiles",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 7,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-browser-profiles-125.png"
+    },
+    {
+      "section": "Local server settings › Routines",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 7,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-routines-125.png"
+    },
+    {
+      "section": "Local server settings › Sites",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 4,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-sites-125.png"
+    },
+    {
+      "section": "Local server settings › Members",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 4,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-members-125.png"
+    },
+    {
+      "section": "Local server settings › Permissions",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 1,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-permissions-125.png"
+    },
+    {
+      "section": "Local server settings › Audit log",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 1,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-audit-log-125.png"
+    },
+    {
+      "section": "Local server settings › Storage",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 7,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-storage-125.png"
+    },
+    {
+      "section": "Local server settings › Remote desktop",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 3,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-remote-desktop-125.png"
+    },
+    {
+      "section": "Local server settings › Import",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 5,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-import-125.png"
+    },
+    {
+      "section": "Local server settings › Transfer",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 4,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-transfer-125.png"
+    },
+    {
+      "section": "Local server settings › Experimental",
+      "scale": 1.25,
+      "opened": true,
+      "controls": 29,
+      "screenshot": "artifacts/r19-21/screens/settings-sweep-local-server-settings-experimental-125.png"
+    }
+  ],
+  "coverageProblems": [],
+  "missing": []
+}

@@ -16,6 +16,7 @@ import Icon from './Icon';
 import { Toggle } from './UI';
 export function Usage(props: { agentId?: string } = {}) {
   const [agentId, setAgentId] = createSignal('');
+  const [csvStarted, setCsvStarted] = createSignal(false);
   const [metric, setMetric] = createSignal<'cost' | 'tokens'>('cost');
   const [range, setRange] = createSignal('30');
   const [from, setFrom] = createSignal(''),
@@ -25,6 +26,7 @@ export function Usage(props: { agentId?: string } = {}) {
   const [loading, setLoading] = createSignal(false),
     [error, setError] = createSignal('');
   const [updated, setUpdated] = createSignal<number>();
+  const [refreshCount, setRefreshCount] = createSignal(0);
   const storageKey = () =>
     'agentdesk:usage:' + (identity()?.id || 'anonymous') + ':' + (props.agentId || 'all');
   const date = (value: unknown) =>
@@ -140,6 +142,7 @@ export function Usage(props: { agentId?: string } = {}) {
       if (alive) {
         setSnapshot(next);
         setUpdated(Date.now());
+        setRefreshCount((count) => count + 1);
       }
     } catch (reason) {
       if (alive) setError(reason instanceof Error ? reason.message : String(reason));
@@ -239,10 +242,16 @@ export function Usage(props: { agentId?: string } = {}) {
         </button>
         <button
           disabled={invalid()}
-          onClick={() => downloadText('reported-usage.csv', usageCsv(deliveries()), 'text/csv')}
+          onClick={() => {
+            downloadText('reported-usage.csv', usageCsv(deliveries()), 'text/csv');
+            setCsvStarted(true);
+          }}
         >
           {tr('md827e0822f86')}
         </button>
+        <Show when={csvStarted()}>
+          <span role="status">{tr('c3DownloadStarted')}</span>
+        </Show>
       </div>
       <Show when={invalid()}>
         <p role="alert">{tr('r16UsageInvalidRange')}</p>
@@ -406,7 +415,10 @@ export function Usage(props: { agentId?: string } = {}) {
       </details>
       <footer class="usage-collection">
         <span>{tr('r16UsageCollection', { time: timestamp(collectionStart()) })}</span>
-        <span>{tr('r16UsageUpdated', { time: timestamp(updated()) })}</span>
+        <span role="status">
+          {tr('r16UsageUpdated', { time: timestamp(updated()) })} · {tr('m0e9161011702')}{' '}
+          {refreshCount()}
+        </span>
       </footer>
     </div>
   );

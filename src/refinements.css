@@ -341,7 +341,7 @@
   left: var(--size-53px);
   bottom: var(--size-104px);
   width: var(--size-289px);
-  z-index: 50;
+  z-index: var(--layer-dropdown);
   padding: var(--size-8px);
   border-radius: var(--size-16px);
   background: var(--color-131313);
@@ -482,7 +482,7 @@
   position: absolute;
   right: var(--size-zero);
   top: var(--size-32px);
-  z-index: 20;
+  z-index: var(--layer-dropdown);
   min-width: var(--size-194px);
 }
 .sidebar-menu,
@@ -686,7 +686,7 @@
   position: absolute;
   right: var(--size-zero);
   top: var(--size-25px);
-  z-index: 30;
+  z-index: var(--layer-dropdown);
   width: var(--size-196px);
   border-radius: var(--size-16px);
   padding: var(--size-6px);
@@ -1214,12 +1214,10 @@
   background: var(--color-ececec);
   color: var(--color-161616);
 }
+/* Batch 24h: the empty state sits in normal flow, in its own row, not over a grid. */
 .schedule-intro {
-  position: absolute;
-  z-index: 3;
-  top: var(--size-38pct);
-  left: var(--size-50pct);
-  transform: var(--layout-formula-96);
+  position: static;
+  margin: var(--schedule-intro-margin);
   width: var(--size-380px);
   text-align: center;
   padding: var(--size-24px);
@@ -1377,7 +1375,7 @@
 }
 .pinned-popover {
   position: absolute;
-  z-index: 45;
+  z-index: var(--layer-dropdown);
   right: var(--size-20px);
   top: var(--size-37px);
   width: var(--size-420px);
@@ -1595,7 +1593,7 @@
 .side-panel.browser-expanded {
   position: fixed;
   inset: var(--size-zero);
-  z-index: 100;
+  z-index: var(--layer-dialog);
   width: var(--size-100pct);
   max-width: var(--design-2);
   height: var(--size-100dvh);
@@ -1658,7 +1656,7 @@
   bottom: var(--size-93px);
   left: var(--size-50pct);
   transform: var(--layout-formula-101);
-  z-index: 2;
+  z-index: calc(var(--layer-canvas) + 1);
   display: flex;
   gap: var(--size-10px);
   width: var(--design-605);
@@ -1733,4 +1731,77 @@
 }
 .profile-heatmap > span {
   background: var(--activity-background);
+}
+
+/* A checkbox and its label share one line: the box is not stacked above the text. */
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8px);
+}
+.check-row input[type='checkbox'] {
+  width: initial;
+  margin: initial;
+  flex: none;
+}
+
+/* Updates actions read as buttons: a visible edge and a filled control background. */
+.update-action {
+  border: var(--update-action-border);
+  border-radius: var(--size-6px);
+  background: var(--surface-control);
+  color: var(--text-primary);
+  padding: var(--size-6px);
+  cursor: pointer;
+}
+.update-action:disabled {
+  color: var(--text-muted);
+  cursor: default;
+}
+
+/* Settings sweep: every button in a Settings pane reads as a control (visible edge and fill), like Updates. */
+.settings-content button:not([role='switch']) {
+  border: var(--update-action-border);
+  border-radius: var(--size-6px);
+  background: var(--surface-control);
+}
+/* Coming-soon reason: one muted line under the control's label. */
+.soon-reason {
+  display: block;
+  font-size: var(--size-13px);
+  color: var(--text-muted);
+  /* Batch 24f item 3: one step toward the primary text colour, so the reason line under a disabled control reads clearly. Batch 25 E7: raised one more step (65%). */
+  color: var(--soon-reason-color);
+  margin-top: var(--size-4px);
+}
+
+/* Batch 25 E7: inside a provider row, '.provider-list-row small' (0,1,1) overrode the reason colour; this keeps the reason colour there without changing its size. */
+.provider-list-row .soon-reason {
+  color: var(--soon-reason-color);
+}
+
+/* R21-12: the two diagnostics buttons sit side by side with a gap, not flush. */
+.diagnostics-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+  margin-top: var(--size-8px);
+}
+
+/* R21-13: the one vault line says what is exposed and what is not. It stays on one line. */
+.vault-exposure {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: var(--size-4px);
+}
+
+/* Batch 24i: the palette section keeps a gap below the High contrast row (was 0px). */
+.palette-section {
+  margin-top: var(--size-24px);
+}
+
+/* Batch 24i: the manager chip keeps a gap above the Providers heading (was 0px). */
+.provider-manager-chip {
+  margin-bottom: var(--size-12px);
 }

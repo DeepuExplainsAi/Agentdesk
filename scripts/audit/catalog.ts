@@ -676,7 +676,10 @@ add('mcp-pending-approval', async (c) => {
     args: { text: 'Explicit audit fixture' },
   });
   await nav(c.page, 'Library');
-  await button(c.page, 'MCP servers');
+  await c.page
+    .locator('.library-nav')
+    .getByRole('button', { name: 'MCP servers', exact: true })
+    .click();
 });
 add('workflow-private-webhook', async (c) => {
   await nav(c.page, 'Workflows');
@@ -764,7 +767,10 @@ add(
   'mcp-accounts-grants',
   async (c) => {
     await nav(c.page, 'Library');
-    await button(c.page, 'MCP servers');
+    await c.page
+      .locator('.library-nav')
+      .getByRole('button', { name: 'MCP servers', exact: true })
+      .click();
     await button(c.page, 'MCP accounts & grants');
   },
   'populated',
@@ -803,7 +809,11 @@ add('agent-tools-memory-proposal', async (c) => {
 });
 add('agent-nested-helper', async (c) => {
   await c.api('agent.helper', { agentId: c.state.agents[0].id, text: 'Explicit audit sub-task' });
+  // The existing depth resource loaded before this out-of-band fixture command.
+  // Remount it from the completed helper before inventory/replay.
+  await c.page.reload();
   await chat(c);
+  await c.page.locator('summary').filter({ hasText: 'Nested helper · complete' }).waitFor();
 });
 add('agent-live-plan', async (c) => {
   await c.api('settings.update', { showSteps: true });
@@ -863,7 +873,10 @@ add('mcp-agent-approval', async (c) => {
     args: { text: 'Agent approval fixture' },
   });
   await nav(c.page, 'Library');
-  await button(c.page, 'MCP servers');
+  await c.page
+    .locator('.library-nav')
+    .getByRole('button', { name: 'MCP servers', exact: true })
+    .click();
 });
 add('workflow-folder', async (c) => {
   await c.api('workflow.folder', { id: c.state.workflows[0].id, folder: 'Audit folder' });
@@ -878,7 +891,10 @@ add('mcp-signin-flow', async (c) => {
     enabled: true,
   });
   await nav(c.page, 'Library');
-  await button(c.page, 'MCP servers');
+  await c.page
+    .locator('.library-nav')
+    .getByRole('button', { name: 'MCP servers', exact: true })
+    .click();
   await button(c.page, 'MCP accounts & grants');
   await c.page
     .getByLabel('Account/grant MCP server', { exact: true })
@@ -1202,14 +1218,25 @@ async function rotatedChat(c: AuditContext) {
     clientMessageId: 'audit-context-original',
   });
   const settle = async () => {
-    const until = Date.now() + 15000;
-    while (Date.now() < until) {
-      const state = await c.api('workspace.snapshot');
-      if (!state.deliveries.some((d: any) => ['running', 'queued'].includes(d.status)))
-        return state;
-      await new Promise((resolve) => setTimeout(resolve, 100));
+    if (!c.dataDir) throw new Error('Disposable fixture directory required');
+    // This is fixture synchronization, not the command under audit. Read the local
+    // database rather than flooding authenticated HTTP/session endpoints while the
+    // real renderer and runtime are still working. Production quotas stay unchanged.
+    const { Core } = await import('../../server/core');
+    const { Store } = await import('../../server/db');
+    const store = new Store(c.dataDir);
+    const core = new Core(store);
+    try {
+      const until = Date.now() + 15000;
+      while (Date.now() < until) {
+        const state = core.snapshot();
+        if (!state.deliveries.some((d) => ['running', 'queued'].includes(d.status))) return state;
+        await new Promise((resolve) => setTimeout(resolve, 100));
+      }
+      throw Error('Rotation fixture did not settle');
+    } finally {
+      store.close();
     }
-    throw Error('Rotation fixture did not settle');
   };
   await settle();
   await c.api('agent.update', { id: agent.id, contextWindow: 1024, autoRotateContext: true });
@@ -1759,3 +1786,140 @@ for (const variant of [
     'populated',
     true,
   );
+
+for (const variant of ['default', 'detail', 'model-empty', 'save-error'])
+  add('provider-phase-' + variant, async (c) => {
+    const provider = await c.api('provider.save', {
+      name: 'Configured local fixture',
+      baseUrl: 'http://127.0.0.1:1/v1',
+      models: ['fixture-alpha', 'fixture-beta'],
+    });
+    if (variant === 'default')
+      await c.api('settings.update', {
+        defaultProvider: provider.id,
+        defaultModel: 'fixture-beta',
+      });
+    // Establish the seeded state before testing controls; fixture setup is not an SSE test.
+    await c.page.reload();
+    await nav(c.page, 'Providers');
+    if (variant === 'default') return;
+    await c.page
+      .locator('.provider-list-row')
+      .filter({ hasText: 'Configured local fixture' })
+      .click();
+    if (variant === 'model-empty')
+      await c.page
+        .getByRole('textbox', { name: 'Search models', exact: true })
+        .fill('no matching model');
+    if (variant === 'save-error') {
+      await c.page.getByRole('button', { name: 'Edit', exact: true }).click();
+      await c.page.route('**/api/command', async (route) => {
+        if (route.request().postDataJSON().command === 'provider.save')
+          await route.fulfill({
+            status: 503,
+            contentType: 'application/json',
+            body: JSON.stringify({ error: 'Fixture provider save interrupted' }),
+          });
+        else await route.continue();
+      });
+      await c.page
+        .locator('.modal')
+        .getByRole('button', { name: 'Save provider', exact: true })
+        .click();
+      await c.page
+        .getByRole('alert')
+        .filter({ hasText: 'Fixture provider save interrupted' })
+        .waitFor();
+    }
+  });
+
+add(
+  'phase-import-preview',
+  async (c) => {
+    const backup = await c.api('workspace.backup');
+    await button(c.page, 'Workspace settings');
+    await button(c.page, 'Server settings');
+    await c.page.getByRole('textbox', { name: 'Search settings', exact: true }).fill('Import');
+    await button(c.page, 'Import');
+    await c.page.locator('input[type=file]').setInputFiles({
+      name: 'local-preview.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(backup)),
+    });
+    await c.page.getByRole('region', { name: 'Review import', exact: true }).waitFor();
+  },
+  'empty',
+);
+
+add('phase-vault-type-choices', async (c) => {
+  await nav(c.page, 'Vault');
+  await button(c.page, 'Choose new saved item type');
+});
+
+add('phase-vault-key-boundary', async (c) => {
+  await nav(c.page, 'Vault');
+  await button(c.page, 'Choose new saved item type');
+  await c.page
+    .getByRole('group', { name: 'Choose new saved item type', exact: true })
+    .getByRole('button', { name: 'API keys', exact: true })
+    .click();
+});
+
+add('phase-thread-groups', async (c) => {
+  if (!c.dataDir) throw new Error('Disposable fixture directory required');
+  const agent = c.state.agents[0];
+  const threads = [];
+  for (const name of ['Needs input fixture', 'Working fixture', 'Waiting fixture', 'Ready fixture'])
+    threads.push(await c.api('thread.create', { agentId: agent.id, name }));
+  const { Store } = await import('../../server/db');
+  const { Core } = await import('../../server/core');
+  const store = new Store(c.dataDir);
+  const core = new Core(store);
+  try {
+    const question = store.all<any>('questions')[0];
+    if (!question) throw new Error('Question fixture missing');
+    store.put('questions', {
+      ...question,
+      id: 'phase-thread-question',
+      conversationId: threads[0].id,
+      status: 'pending',
+    });
+    for (const [index, status] of [
+      [1, 'running'],
+      [2, 'held'],
+    ] as const)
+      core.delivery({
+        id: 'phase-thread-run-' + index,
+        agentId: agent.id,
+        conversationId: threads[index].id,
+        clientMessageId: 'phase-thread-message-' + index,
+        text: 'Local display fixture',
+        status,
+        queueOrder: 0,
+        createdAt: Date.now(),
+        lane: 'main',
+      });
+  } finally {
+    store.close();
+  }
+  // These are explicitly static display fixtures, with no runtime worker. End
+  // only these known rows when their page closes so rollback never waits for a
+  // nonexistent executor. Real deliveries still use the ordinary settle gate.
+  c.page.once('close', () => {
+    const store = new Store(c.dataDir!);
+    const core = new Core(store);
+    try {
+      for (const index of [1, 2]) {
+        const row = core.getDelivery('phase-thread-run-' + index);
+        if (row && ['running', 'held'].includes(row.status))
+          core.delivery({ ...row, status: 'stopped' });
+      }
+    } finally {
+      store.close();
+    }
+  });
+  await c.page.reload();
+  await nav(c.page, 'Threads');
+  for (const name of ['Needs you', 'Working', 'Waiting', 'Ready'])
+    await c.page.getByRole('region', { name, exact: true }).waitFor();
+});

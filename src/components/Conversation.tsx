@@ -1,3 +1,5 @@
+import { narrationVisible } from '../../shared/response-style';
+import { latestFailure } from '../turn-notice';
 import BrowserActivity from './BrowserActivity';
 import Delegations from './Delegations';
 import Questions, { canAnswerQuestions } from './Questions';
@@ -7,6 +9,7 @@ import { t as tr, threadLabel } from '../i18n';
 import { VoiceLoop } from './WebVoice';
 import { AgentDepth, ActivityCards } from './Depth';
 import { identity } from '../api';
+import { thinkingOpen, setThinkingOpen } from '../thinking-state';
 import { startBrowserDictation, speakBrowserText } from '../browser-voice';
 import {
   createSignal,
@@ -130,6 +133,9 @@ export default function Conversation(props: {
   const [sending, setSending] = createSignal(false);
   const [editing, setEditing] = createSignal('');
   const [editText, setEditText] = createSignal('');
+  /** The user turn being edited in place, and its draft text. */
+  const [editingTurn, setEditingTurn] = createSignal('');
+  const [editTurnText, setEditTurnText] = createSignal('');
   const [messageMenu, setMessageMenu] = createSignal('');
   const [exchangeOpen, setExchangeOpen] = createSignal(false);
   const exchanges = () =>
@@ -179,6 +185,15 @@ export default function Conversation(props: {
   const searchAgentId = createMemo(() => props.agent.id);
   const cid = createMemo(() => props.conversationId || props.agent.id);
   createEffect(on(cid, () => setExpandedDetails(new Set<string>())));
+  /** Only the newest user turn that is not already replaced can be edited. */
+  const editableTurnId = createMemo(
+    () =>
+      (snapshot()?.messages || [])
+        .filter(
+          (m) => m.role === 'user' && m.conversationId === cid() && !m.replacedBy && !m.deletedAt,
+        )
+        .at(-1)?.id || '',
+  );
   const messages = createMemo(
     () =>
       (query()
@@ -193,6 +208,7 @@ export default function Conversation(props: {
       )?.filter(
         (m) =>
           m.conversationId === cid() &&
+          narrationVisible(m, snapshot()?.settings.responseStyle) &&
           (!hiddenQuietMessage(m, snapshot()?.deliveries || []) ||
             (query() &&
               !snapshot()?.deliveries.find((d) => d.id === (m.deliveryId || m.id))
@@ -314,6 +330,20 @@ export default function Conversation(props: {
       setAttachments((v) => [...v, { name: f.name, size: f.size, content }]);
     }
     file.value = '';
+  }
+  /** Sends the edited turn as a new turn; the old turn is marked replaced by the server. */
+  async function saveTurnEdit(id: string) {
+    const text = editTurnText().trim();
+    if (!text) return;
+    const edited = await act('message.edit', {
+      id,
+      text,
+      clientMessageId: crypto.randomUUID(),
+    });
+    if (edited) {
+      setEditingTurn('');
+      setEditTurnText('');
+    }
   }
   async function editQueue(id: string, text: string) {
     if (editing()) await act('queue.update', { id: editing(), hold: false });
@@ -575,12 +605,6 @@ export default function Conversation(props: {
           }}
         />
       </div>
-      <Show when={questionsOpen() || pendingQuestions().length}>
-        <Questions
-          agentName={props.agent.name}
-          questions={questionsOpen() ? questions() : pendingQuestions()}
-        />
-      </Show>
       <BrowserActivity
         open={props.browserOpen}
         agentId={props.agent.id}
@@ -752,15 +776,78 @@ export default function Conversation(props: {
                       setMessageMenu(m.id);
                     }}
                   >
-                    <MessageText text={m.text} />
+                    <Show when={m.role === 'assistant' && m.reasoning}>
+                      <ThinkingSection id={m.id} text={m.reasoning || ''} />
+                    </Show>
+                    <Show when={editingTurn() === m.id} fallback={<MessageText text={m.text} />}>
+                      <form
+                        class="turn-edit"
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          void saveTurnEdit(m.id);
+                        }}
+                      >
+                        <textarea
+                          aria-label={tr('m464c4ffd019e')}
+                          value={editTurnText()}
+                          rows={3}
+                          onInput={(e) => setEditTurnText(e.currentTarget.value)}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Escape') {
+                              setEditingTurn('');
+                              setEditTurnText('');
+                            }
+                          }}
+                        />
+                        <div class="turn-edit-actions">
+                          <button
+                            class="subtle small"
+                            type="button"
+                            onClick={() => setEditingTurn('')}
+                          >
+                            {tr('m19766ed6ccb2')}
+                          </button>
+                          <button class="small" type="submit" disabled={!editTurnText().trim()}>
+                            {tr('mfc33054ab79c')}
+                          </button>
+                        </div>
+                      </form>
+                    </Show>
+                    <Show when={m.replacedBy}>
+                      <small class="stopped-label">{tr('mbf7d0f28429a')}</small>
+                    </Show>
                     <Show when={m.status === 'streaming'}>
                       <span class="stream-cursor" />
                     </Show>
                     <Show when={m.status === 'stopped'}>
-                      <small class="stopped-label">{tr('m349182551dbb')}</small>
+                      <small class="stopped-label">
+                        {m.interrupted ? tr('m8d94a07ad797') : tr('m349182551dbb')}
+                      </small>
+                    </Show>
+                    <Show
+                      when={
+                        m.status === 'stopped' &&
+                        snapshot()?.deliveries.find((d) => d.id === m.deliveryId)?.resumable
+                      }
+                    >
+                      <button
+                        class="subtle small"
+                        onClick={() =>
+                          void act('delivery.resume', {
+                            id: m.deliveryId,
+                            clientMessageId: crypto.randomUUID(),
+                          })
+                        }
+                      >
+                        {tr(m.interrupted ? 'm31fbef162594' : 'm2a5c33b0d3c2')}
+                      </button>
                     </Show>
                     <Show when={m.status === 'error'}>
-                      <small class="stopped-label">{tr('maeeb3d7e9216')}</small>
+                      <small class="stopped-label">
+                        {m.errorReason === 'rate_limited'
+                          ? limitLine(m, 'bubble')
+                          : tr('maeeb3d7e9216')}
+                      </small>
                       <Show when={m.deliveryId}>
                         <button
                           class="subtle small"
@@ -827,7 +914,9 @@ export default function Conversation(props: {
                                   }
                                   size="var(--size-12px)"
                                 />
-                                {displayLabel(d.status)}
+                                {d.contextState === 'compacting'
+                                  ? tr('m67afcd229f27')
+                                  : displayLabel(d.status)}
                               </span>
                               <ol class="work-steps" aria-label={tr('r14WorkSteps')}>
                                 <For each={d.workSteps || []}>
@@ -951,6 +1040,24 @@ export default function Conversation(props: {
                         </button>
                       </div>
                     </Show>
+                    <Show
+                      when={
+                        m.role === 'user' &&
+                        m.id === editableTurnId() &&
+                        !['running', 'queued', 'held'].includes(
+                          snapshot()?.deliveries.find((d) => d.id === m.id)?.status || '',
+                        )
+                      }
+                    >
+                      <IconButton
+                        icon="edit"
+                        label={tr('m464c4ffd019e')}
+                        onClick={() => {
+                          setEditTurnText(m.text);
+                          setEditingTurn(m.id);
+                        }}
+                      />
+                    </Show>
                     <IconButton
                       icon="copy"
                       label={tr('m457efe538b25')}
@@ -993,6 +1100,16 @@ export default function Conversation(props: {
             )}
           </For>
         </Show>
+        <Show
+          when={snapshot()?.deliveries.some(
+            (d) =>
+              d.conversationId === cid() &&
+              d.status === 'running' &&
+              d.contextState === 'compacting',
+          )}
+        >
+          <p role="status">{tr('m67afcd229f27')}</p>
+        </Show>
         <Show when={working() && !messages().some((m) => m.status === 'streaming')}>
           <div class="thinking-line">
             <span />
@@ -1017,9 +1134,16 @@ export default function Conversation(props: {
           onClose={() => setVoiceOpen(false)}
         />
       </Show>
+      {/* Batch 24g: the waiting question sits in the flow directly above the composer, below the transcript. */}
+      <Show when={questionsOpen() || pendingQuestions().length}>
+        <Questions
+          agentName={props.agent.name}
+          questions={questionsOpen() ? questions() : pendingQuestions()}
+        />
+      </Show>
       <div class="composer-area">
         <ActivityCards agentId={props.agent.id} conversationId={cid()} />
-        <small>
+        <small class="context-estimate-row">
           {tr('m4e153bd3614a')}{' '}
           {Math.ceil(
             (snapshot()
@@ -1027,7 +1151,7 @@ export default function Conversation(props: {
               .reduce((n, m) => n + m.text.length, 0) || 0) / 4,
           )}{' '}
           / {props.agent.contextWindow || 16000}
-          {tr('m3b6df9eb9123')}
+          {tr('r17SavedContextHint')}
         </small>
         <Show when={exchanges().length}>
           <section class="agent-exchanges">
@@ -1180,7 +1304,13 @@ export default function Conversation(props: {
         <Show when={props.agent.status === 'error'}>
           <div class="notice error">
             <Icon name="circle" size="var(--size-14px)" />
-            {tr('m57d960736983')}
+            {(() => {
+              // The notice describes the latest failed turn; an older rate limit does not decide it (Batch 25 D2).
+              const failed = latestFailure(messages());
+              return failed?.errorReason === 'rate_limited'
+                ? limitLine(failed, 'notice')
+                : tr('m57d960736983');
+            })()}
           </div>
         </Show>
         <form class="composer" onSubmit={send}>
@@ -1215,6 +1345,31 @@ export default function Conversation(props: {
             }}
             onKeyDown={(e) => {
               const first = pendingQuestions()[0];
+              if (
+                e.key === 'ArrowUp' &&
+                !e.isComposing &&
+                !e.shiftKey &&
+                !e.ctrlKey &&
+                !e.metaKey &&
+                !e.altKey &&
+                !draft() &&
+                first &&
+                canAnswerQuestions(props.agent.id)
+              ) {
+                const card = document.querySelector(`[data-question-id="${first.id}"]`);
+                const options = [
+                  ...(card?.querySelectorAll<HTMLInputElement>(
+                    'input[type="radio"]:not(:disabled)',
+                  ) || []),
+                ];
+                if (options.length) {
+                  e.preventDefault();
+                  const index = options.findIndex((option) => option.checked);
+                  options[(index + 1) % options.length].click();
+                  e.currentTarget.focus();
+                }
+                return;
+              }
               if (
                 !e.isComposing &&
                 !e.ctrlKey &&
@@ -1448,6 +1603,32 @@ export default function Conversation(props: {
       </div>
     </div>
   );
+}
+/** Reasoning text, collapsed by default and kept open or shut per turn. The answer is outside it. */
+function ThinkingSection(props: { id: string; text: string }) {
+  const [open, setOpen] = createSignal(thinkingOpen(props.id));
+  return (
+    <details
+      class="thinking-section"
+      open={open()}
+      onToggle={(e) => {
+        const next = e.currentTarget.open;
+        setOpen(next);
+        setThinkingOpen(props.id, next);
+      }}
+    >
+      <summary>{tr('thinkingSection')}</summary>
+      <div class="thinking-text">{props.text}</div>
+    </details>
+  );
+}
+/** The plain limit sentence with the provider's name; older messages without a name keep the generic line. */
+function limitLine(m: Message, part: 'bubble' | 'notice') {
+  if (!m.errorProvider) return tr(part === 'bubble' ? 'rateLimitBubble' : 'rateLimitNotice');
+  const values = { provider: m.errorProvider };
+  if (m.errorLimit === 'usage')
+    return tr(part === 'bubble' ? 'limitUsageBubble' : 'limitUsageNotice', values);
+  return tr(part === 'bubble' ? 'limitRateBubble' : 'limitRateNotice', values);
 }
 function MessageText(props: { text: string }) {
   return (

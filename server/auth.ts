@@ -1,4 +1,5 @@
 import { agentAccessLevel } from './request-context';
+import { recordAudit } from './audit';
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { z } from 'zod';
@@ -123,9 +124,14 @@ export class Auth {
       .run(user.id, user.email, JSON.stringify(user));
   }
   audit(actor: Identity | undefined, action: string, target = '', outcome = 'ok') {
-    this.store.db
-      .prepare('INSERT INTO audit_log VALUES(?,?,?,?,?,?)')
-      .run(uid('audit'), Date.now(), actor?.id || 'anonymous', action, target, outcome);
+    recordAudit(this.store.db, {
+      actor: actor?.id || 'anonymous',
+      surface: 'account',
+      action,
+      target,
+      decision: 'none',
+      outcome,
+    });
   }
   resolve(req: Request): Identity | undefined {
     const bearer = req.get('authorization')?.replace(/^Bearer /, '');
@@ -559,7 +565,7 @@ export class Auth {
       if (
         input.id &&
         (command.startsWith('queue.') ||
-          ['delivery.retry', 'delivery.resumeReplies'].includes(command))
+          ['delivery.retry', 'delivery.resume', 'delivery.resumeReplies'].includes(command))
       ) {
         const delivery = this.core.getDelivery(input.id);
         ids.add(delivery.agentId);
@@ -573,6 +579,10 @@ export class Auth {
       ) {
         const row = this.core.getMessage(input.id);
         if (row.agentId) ids.add(row.agentId);
+        // An edit re-enters routing, so every member of the message's channel is checked, as a send is.
+        if (command === 'message.edit')
+          for (const id of this.store.get<any>('channels', row.conversationId)?.agentIds || [])
+            ids.add(id);
       }
       for (const cid of [
         input.conversationId,
@@ -621,6 +631,11 @@ export class Auth {
           'browser.secureInput',
           'browser.loginRequests',
           'provider.accounts',
+          'provider.accountAdd',
+          'provider.accountAssign',
+          'provider.preferences',
+          'provider.context',
+          'provider.modelUse',
           'provider.discover',
           'provider.backups',
           'provider.agentBackups',
@@ -690,12 +705,14 @@ export class Auth {
       'message.send',
       'message.search',
       'delivery.retry',
+      'delivery.resume',
       'delivery.resumeReplies',
       'channel.summarize',
       'message.steer',
       'message.react',
       'message.pin',
       'message.delete',
+      'message.edit',
       'queue.update',
       'queue.delete',
       'agent.interrupt',
@@ -730,7 +747,7 @@ export class Auth {
         this.conversation(actor, m.conversationId);
       } else if (
         command.startsWith('queue.') ||
-        ['delivery.retry', 'delivery.resumeReplies'].includes(command)
+        ['delivery.retry', 'delivery.resume', 'delivery.resumeReplies'].includes(command)
       ) {
         const d = this.core.getDelivery(input.id);
         agentIds.push(d.agentId);

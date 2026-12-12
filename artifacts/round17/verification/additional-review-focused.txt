@@ -1,0 +1,15 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:339968) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round6-connections.test.ts (7 tests) 866ms
+   ✓ syncs actual IMAP folder/message literals, encrypts connection credentials, autosaves drafts/templates and sends via SMTP fixture 457ms
+(node:340020) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/import-preview.test.ts (6 tests) 264ms
+
+ Test Files  2 passed (2)
+      Tests  13 passed (13)
+   Start at  13:08:13
+   Duration  2.24s (tests 56%, import 30%, transform 13%)

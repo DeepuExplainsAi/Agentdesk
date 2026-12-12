@@ -1,3 +1,4 @@
+import SurfacePreferences from './SurfacePreferences';
 import { t as tr, label } from '../i18n';
 import { For, Show } from 'solid-js';
 import { snapshot, notify } from '../api';
@@ -164,6 +165,12 @@ export function hasNativeLayout(name: string) {
   return !!layouts[name];
 }
 export default function NativeSettings(props: { name: string }) {
+  if (props.name === 'Agent dock' || props.name === 'Dynamic Island')
+    return (
+      <Show when={snapshot()} fallback={<p role="status">{tr('r17WorkspaceLoading')}</p>}>
+        <SurfacePreferences island={props.name === 'Dynamic Island'} />
+      </Show>
+    );
   const soon = () => notify(tr('m3c536e99cb03'));
   return (
     <div class="native-settings">
@@ -180,6 +187,11 @@ export default function NativeSettings(props: { name: string }) {
                       <strong>{label(r.name)}</strong>
                       <small>{label(r.hint)}</small>
                     </span>
+                    <Show when={!r.plain || r.action || r.choice}>
+                      <span class="soon-reason">
+                        {tr(r.action === 'Grant' ? 'soonComputerUse' : 'soonNativeShell')}
+                      </span>
+                    </Show>
                     <Show
                       when={r.action || r.choice}
                       fallback={
@@ -218,6 +230,7 @@ export default function NativeSettings(props: { name: string }) {
                 />
                 {a.name}
               </span>
+              <span class="soon-reason">{tr('soonNativeShell')}</span>
               <Toggle
                 label={tr('m4f1b58c67587', { v0: a.name })}
                 disabled

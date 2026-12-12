@@ -224,6 +224,13 @@ it('uses actual granted HTTP and argv connections, encrypts credentials and bloc
       (await core.execute('connection.invoke', { id: c.id, agentId: a.id, input: 'hello' })).text,
     ).toContain('hello');
     expect(received).toBe('Bearer fixture-secret');
+    core.store.put('settings', { id: 'preferences', experimentalConnections: false });
+    received = 'not-called';
+    await expect(
+      core.execute('connection.invoke', { id: c.id, agentId: a.id, input: 'blocked' }),
+    ).rejects.toThrow('off in Experimental');
+    expect(received).toBe('not-called');
+    core.store.put('settings', { id: 'preferences', experimentalConnections: true });
     const b = await core.execute('agent.create', { name: 'No grant' });
     await expect(
       core.execute('connection.invoke', { id: c.id, agentId: b.id, input: 'no' }),

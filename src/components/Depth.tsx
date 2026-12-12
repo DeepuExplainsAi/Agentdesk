@@ -12,6 +12,7 @@ import {
   onCleanup,
 } from 'solid-js';
 import { act, command, snapshot, identity, notify } from '../api';
+import { pollingEnabled } from '../net-log';
 import { Modal, Field } from './UI';
 export const downloadJson = (name: string, data: unknown) =>
   downloadText(name, JSON.stringify(data, null, 2), 'application/json');
@@ -28,6 +29,7 @@ function owner() {
 }
 export function RunnerManager() {
   const [statusError, setStatusError] = createSignal(false);
+  const [refreshCount, setRefreshCount] = createSignal(0);
   let lastStatus: any;
   const [rows, { refetch }] = createResource(async () => {
     try {
@@ -39,7 +41,9 @@ export function RunnerManager() {
     return lastStatus;
   });
   onMount(() => {
-    const timer = setInterval(() => void refetch(), 2000);
+    const timer = setInterval(() => {
+      if (pollingEnabled()) void refetch();
+    }, 2000);
     onCleanup(() => clearInterval(timer));
   });
   const [name, setName] = createSignal(''),
@@ -50,6 +54,7 @@ export function RunnerManager() {
     [versionArgs, setVersionArgs] = createSignal('["--version"]'),
     [modelsArgs, setModelsArgs] = createSignal('["--models"]'),
     [signInArgs, setSignInArgs] = createSignal(''),
+    [persistent, setPersistent] = createSignal(false),
     [provider, setProvider] = createSignal(''),
     [keys, setKeys] = createSignal(''),
     [agent, setAgent] = createSignal(''),
@@ -69,7 +74,18 @@ export function RunnerManager() {
       </Show>
       <h2>{tr('mfff342ae5834')}</h2>
       <p>{tr('m86dd27d89747')}</p>
-      <button onClick={() => void refetch()}>{tr('mf4123fbad150')}</button>
+      <button
+        disabled={rows.loading}
+        onClick={async () => {
+          await refetch();
+          if (!statusError()) setRefreshCount((count) => count + 1);
+        }}
+      >
+        {tr('mf4123fbad150')}
+      </button>
+      <Show when={refreshCount()}>
+        <p role="status">{tr('r16CommandRefreshed', { count: refreshCount() })}</p>
+      </Show>
       <Show when={owner()} fallback={<p>{tr('m9ca047ba9278')}</p>}>
         <form
           class="form-stack"
@@ -88,11 +104,13 @@ export function RunnerManager() {
                 versionArgs: JSON.parse(versionArgs()),
                 modelsArgs: JSON.parse(modelsArgs()),
                 ...(signInArgs() ? { signInArgs: JSON.parse(signInArgs()) } : {}),
+                persistent: persistent(),
               });
               if (r) {
                 setName('');
                 setPath('');
                 setEnv('{}');
+                setPersistent(false);
                 notify(tr('ma0eebb320277'));
               }
             } catch {
@@ -132,6 +150,14 @@ export function RunnerManager() {
           <Field label={tr('m049eaafa4ea9')}>
             <input type="password" value={env()} onInput={(e) => setEnv(e.currentTarget.value)} />
           </Field>
+          <label class="check-row">
+            <input
+              type="checkbox"
+              checked={persistent()}
+              onChange={(e) => setPersistent(e.currentTarget.checked)}
+            />
+            {tr('r19Persistent')}
+          </label>
           <button type="submit">{tr('m48a569911d98')}</button>
         </form>
         <For each={snapshot()?.providers.filter((p) => p.kind === 'cli')}>
@@ -160,6 +186,45 @@ export function RunnerManager() {
                 >
                   {tr('mf5e5226a59e9')}
                   {p.name}
+                </button>
+              </Show>
+              <Show when={p.persistent}>
+                <span role="status">
+                  {(() => {
+                    const h = rows()?.processHealth?.find((x: any) => x.key === p.id);
+                    if (!h) return tr('r19ProcessIdle');
+                    if (h.state === 'ready') return tr('r19ProcessReady');
+                    if (h.state === 'restarting')
+                      return (
+                        tr('r19ProcessRestarting') +
+                        ' ' +
+                        Math.ceil(Math.max(0, (h.retryAt ?? 0) - Date.now()) / 1000) +
+                        's'
+                      );
+                    if (h.state === 'failed') return tr('r19ProcessFailed');
+                    return tr('r19ProcessIdle');
+                  })()}
+                </span>
+              </Show>
+              <Show when={rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.leaseHeld}>
+                <span role="status">{tr('r19LeaseHeld')}</span>
+                <button
+                  onClick={() => {
+                    if (window.confirm(tr('r19ReleaseLeaseConfirm')))
+                      void run('runner.releaseLease', { id: p.id });
+                  }}
+                >
+                  {tr('r19ReleaseLease')}
+                </button>
+              </Show>
+              <Show when={rows()?.runnerStatus?.find((r: any) => r.id === p.id)?.installed}>
+                <button
+                  onClick={() => {
+                    if (window.confirm(tr('r19RemoveConfirm')))
+                      void run('runner.uninstall', { id: p.id });
+                  }}
+                >
+                  {tr('r19Remove')}
                 </button>
               </Show>
               <button

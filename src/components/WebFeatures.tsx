@@ -1,3 +1,6 @@
+import { clearQuestionDraftsInTab } from '../question-drafts';
+import { logoutEverywhere, revokeCurrentSession } from '../session-end';
+import { version as appVersion } from '../../package.json';
 import Icon from './Icon';
 import { label as displayLabel } from '../i18n';
 import { t as tr } from '../i18n';
@@ -37,9 +40,44 @@ export { FileLibrary } from './FileLibrary';
 export function StorageManager() {
   const [data, { refetch }] = createResource(() => command('storage.inspect'));
   const [confirm, setConfirm] = createSignal(false);
+  const [freed, setFreed] = createSignal<number>();
   return (
-    <section>
+    <section class="storage-maintenance">
       <h2>{tr('ma91750f1b5ee')}</h2>
+      <Show when={freed() !== undefined}>
+        <p role="status">
+          {tr('mb78f5f593703')}
+          {freed()}
+          {tr('m082249d3e6c8')}
+        </p>
+      </Show>
+      <p>{tr('m348bad0bfe7a')}</p>
+      <For each={Object.entries(data()?.areas || {})}>
+        {([area, bytes]) => (
+          <p>
+            {area}: {String(bytes)}
+            {tr('mec46749a1af4')}
+          </p>
+        )}
+      </For>
+      <h3 class="settings-section-label space">{tr('m89fcf4ed6781')}</h3>
+      <For each={data()?.agents || []}>
+        {(a) => (
+          <p>
+            {a.name}: {a.bytes}
+            {tr('mec46749a1af4')}
+          </p>
+        )}
+      </For>
+      <h3 class="settings-section-label space">{tr('m1eabc90aa4b9')}</h3>
+      <For each={data()?.conversations || []}>
+        {(c) => (
+          <p>
+            {c.name}: {c.bytes}
+            {tr('mec46749a1af4')}
+          </p>
+        )}
+      </For>
       <p>
         {data()?.bytes || 0}
         {tr('m9ca8382ec17e')}
@@ -58,6 +96,9 @@ export function StorageManager() {
       <button disabled={!data()?.candidates.length} onClick={() => setConfirm(true)}>
         {tr('m76d18127c343')}
       </button>
+      <Show when={!data()?.candidates.length}>
+        <p class="soon-reason">{tr('soonNoCandidates')}</p>
+      </Show>
       <Show when={confirm()}>
         <Modal title={tr('m94e13c62f2ca')} onClose={() => setConfirm(false)}>
           <p>
@@ -68,7 +109,9 @@ export function StorageManager() {
           <For each={data()?.candidates}>{(f) => <p>{f.path}</p>}</For>
           <button
             onClick={async () => {
-              if (await act('storage.cleanup', { confirmation: data().confirmation })) {
+              const result = await act('storage.cleanup', { confirmation: data().confirmation });
+              if (result) {
+                setFreed(result.bytes);
                 setConfirm(false);
                 await refetch();
               }
@@ -275,6 +318,9 @@ export function Sites() {
           {tr('mc85e4f48082d')}
         </p>
         <button disabled={!files().length}>{tr('m5e2edc8c9314')}</button>
+        <Show when={!files().length}>
+          <p class="soon-reason">{tr('soonChooseFiles')}</p>
+        </Show>
       </form>
       <For each={data()?.sites}>
         {(site) => (
@@ -560,7 +606,7 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
             <option value="error">{tr('m54a0e8c17ebb')}</option>
           </select>
         </Field>
-        <label>
+        <label class="check-row">
           <input
             type="checkbox"
             checked={enabled()}
@@ -647,9 +693,13 @@ export function Sessions() {
             </span>
             <button
               onClick={async () => {
-                await authRequest('revoke-session', { id: s.id });
-                if (s.current) location.reload();
-                else await refetch();
+                if (s.current) {
+                  await revokeCurrentSession(s.id);
+                  location.reload();
+                } else {
+                  await authRequest('revoke-session', { id: s.id });
+                  await refetch();
+                }
               }}
             >
               {tr('mb7c46dbc5097')}
@@ -660,7 +710,8 @@ export function Sessions() {
       </For>
       <button
         onClick={async () => {
-          await authRequest('logout-everywhere');
+          await logoutEverywhere();
+          clearQuestionDraftsInTab();
           setIdentity(null);
           location.reload();
         }}
@@ -725,6 +776,9 @@ export function BrowserProfiles(props: { agentId?: string }) {
       >
         {tr('m347ba385f868')}
       </button>
+      <Show when={!agent() || (mode() === 'named' && !profileName())}>
+        <p class="soon-reason">{tr('soonProfileNeeds')}</p>
+      </Show>
       <p>{saved() ? tr('m72a7cc8a11a3') : tr('m1f64c1e0d671')}</p>
       <For each={['status', 'save', 'restore', 'delete']}>
         {(action) => (
@@ -734,6 +788,9 @@ export function BrowserProfiles(props: { agentId?: string }) {
           </button>
         )}
       </For>
+      <Show when={!agent()}>
+        <p class="soon-reason">{tr('soonProfileNeeds')}</p>
+      </Show>
     </section>
   );
 }
@@ -826,10 +883,18 @@ export function DesktopUpdates() {
   return (
     <section class="form-stack" aria-label={tr('m3c11370fe9bb')}>
       <h2>{tr('m3c11370fe9bb')}</h2>
-      <p>{status().reason || tr('me8c8846b1ea8')}</p>
+      <p>
+        {tr('m70ebe0befd63')}
+        {appVersion}
+        {tr('m9ee3560ed048')}
+      </p>
+      <h3>{tr('mead07c84baac')}</h3>
+      <p>{tr('mf83917a7741c')}</p>
+      <p class="soon-reason">{status().reason || tr('me8c8846b1ea8')}</p>
       <For each={['check', 'stage', 'install', 'rollback']}>
         {(action) => (
           <button
+            class="update-action"
             disabled={
               busy() ||
               !status().configured ||

@@ -73,7 +73,7 @@ small,
 }
 .creating-agent > form {
   position: var(--r4-36);
-  z-index: var(--design-523);
+  z-index: var(--layer-canvas);
   flex-shrink: var(--size-zero);
 }
 .agent-suggestions {
@@ -124,7 +124,7 @@ small,
     position: var(--r4-43);
     top: var(--size-zero);
     left: var(--size-zero);
-    z-index: var(--audit-7);
+    z-index: var(--layer-header);
     width: var(--size-34px);
     background: var(--surface-rail);
   }
@@ -446,7 +446,7 @@ body .workflow-stage .node-port {
   }
 }
 .setting-row > .server-square {
-  flex: var(--audit-17);
+  flex: none;
   width: var(--size-36px);
   height: var(--size-36px);
 }
@@ -721,7 +721,7 @@ body .workflow-stage .node-port {
   font-size: var(--size-16px);
   color: var(--color-fff);
   position: var(--r4-36);
-  z-index: var(--design-523);
+  z-index: var(--layer-canvas);
 }
 .credit-package .package-cover p {
   position: var(--r4-43);
@@ -1111,7 +1111,7 @@ body .workflow-stage .node-port {
   left: var(--size-24px);
   width: var(--size-240px);
   max-width: var(--workflow-viewport-inset-width);
-  z-index: 6;
+  z-index: calc(var(--layer-canvas) + 5);
 }
 .workflow-node-search-results {
   display: flex;
@@ -1266,6 +1266,11 @@ body .workflow-stage .node-result summary {
   max-width: var(--size-100pct);
 }
 
+/* Batch 25 Part A: room under the list so a failed row can scroll clear of the bottom toast. */
+.library-content {
+  padding-bottom: var(--size-100px);
+  scroll-padding-bottom: var(--size-100px);
+}
 .library-content > .page-heading {
   height: var(--design-21);
   flex-wrap: wrap;
@@ -1292,6 +1297,8 @@ body .workflow-stage .node-result summary {
   .library-workspace {
     flex-direction: column;
     overflow-y: auto;
+    padding-bottom: var(--size-100px);
+    scroll-padding-bottom: var(--size-100px);
   }
   .library-nav {
     display: flex;
@@ -1353,4 +1360,451 @@ body .workflow-stage .node-result summary {
 .marketplace-page .section-heading .segment > button,
 .market-skill-categories > button {
   flex: var(--size-zero) var(--size-zero) var(--design-21);
+}
+
+/* Provider defaults and retained forms must remain usable inside either settings shell. */
+.provider-default-form {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: end;
+  gap: var(--size-12px);
+  min-width: var(--size-zero);
+}
+/* Batch 24j: the select's field has no bottom margin here, so Save provider aligns to the select's bottom edge. */
+.provider-default-form > .field {
+  margin-bottom: var(--size-zero);
+}
+.provider-default-form label {
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+.provider-default-form select {
+  max-width: var(--size-100pct);
+}
+.provider-form-fields {
+  border: var(--size-zero);
+  margin: var(--size-zero);
+  padding: var(--size-zero);
+  min-width: var(--size-zero);
+}
+
+.pending-question-tabs {
+  display: flex;
+  gap: var(--size-8px);
+  overflow-x: auto;
+  min-width: var(--size-zero);
+  max-width: var(--size-100pct);
+}
+.pending-question-tabs button {
+  display: flex;
+  align-items: center;
+  gap: var(--size-8px);
+  flex-shrink: 0;
+}
+.app > .pending-question-tabs {
+  position: fixed;
+  top: var(--size-8px);
+  left: var(--size-50pct);
+  transform: translateX(-50%);
+  max-width: var(--pending-tabs-max-width);
+  z-index: var(--layer-header);
+}
+.app:has(> .pending-question-tabs) {
+  padding-top: var(--size-52px);
+}
+.settings-titlebar > .pending-question-tabs {
+  flex: 1;
+  justify-content: safe center;
+}
+
+.pending-question-tabs {
+  padding: var(--size-4px);
+  border-radius: var(--size-8px);
+  background: var(--panel);
+}
+
+.agent-dock button[data-working='true'] {
+  box-shadow: var(--dock-working-shadow);
+}
+.agent-dock button[data-needs-you='true'] {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+@media (max-width: 600px) {
+  .pending-question-tabs .pending-question-name {
+    display: none;
+  }
+}
+
+.import-sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: var(--size-12px);
+}
+.import-sources article,
+.import-preview {
+  min-width: var(--size-zero);
+  overflow-wrap: anywhere;
+}
+.import-preview ul {
+  max-height: var(--size-300px);
+  overflow-y: auto;
+}
+.import-preview dl > div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.vault-new,
+.vault-type-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+}
+.vault-type-options {
+  margin-bottom: var(--size-12px);
+}
+
+.browser-agent-message {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-8px);
+  padding: var(--size-8px);
+}
+.browser-agent-message label {
+  flex: 1;
+  min-width: var(--size-zero);
+}
+.browser-agent-message input {
+  width: var(--size-100pct);
+}
+.recording-clock {
+  font-variant-numeric: var(--recording-numerals);
+  color: var(--accent);
+}
+
+/* Reserve real layout space for canvas commands instead of covering node actions. */
+.workflow-canvas-layout {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: var(--size-zero);
+  min-height: var(--size-zero);
+}
+.workflow-controlbar {
+  position: relative;
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-8px);
+  padding: var(--size-8px);
+  background: var(--panel);
+}
+.workflow-page .workflow-controlbar .canvas-tools,
+.workflow-page .workflow-controlbar .canvas-zoom {
+  position: static;
+  max-width: var(--size-100pct);
+}
+
+.sidebar-mobile-close {
+  display: none;
+}
+@media (max-width: 700px) {
+  .app:has(> .sidebar) .main > .topbar {
+    visibility: hidden;
+  }
+  .sidebar-mobile-close {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: var(--size-8px);
+    padding: var(--size-8px);
+  }
+}
+
+/* Keep question announcements mounted without adding a second visible tab row. */
+.question-announcement {
+  position: absolute;
+  width: var(--size-1px);
+  height: var(--size-1px);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.question-announcement > span {
+  text-overflow: ellipsis;
+  display: block;
+  width: var(--size-100pct);
+  overflow: hidden;
+}
+
+.surface-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-12px);
+  padding: var(--size-12px);
+  min-height: var(--size-68px);
+  max-width: var(--size-100pct);
+}
+.surface-preview.surface-edge-strip {
+  border-inline-end: var(--surface-border);
+}
+.surface-preview > span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: var(--size-100pct);
+}
+.surface-preview small {
+  overflow-wrap: anywhere;
+}
+.surface-autohide:not(:hover):not(:focus-within) > span {
+  visibility: hidden;
+}
+.surface-question {
+  position: relative;
+  overflow: clip;
+}
+.sidebar-promo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size-4px);
+  padding: var(--surface-promo-padding);
+  font-size: var(--size-11px);
+}
+.sidebar-promo > strong {
+  flex: 1;
+}
+.sidebar-promo > button {
+  font-size: inherit;
+}
+.agent-dock[hidden] {
+  display: none;
+}
+.agent-dock.dock-autohide:not(:hover):not(:focus-within) > * {
+  visibility: hidden;
+}
+.agent-dock.dock-edge-strip {
+  border-inline-end: var(--surface-border);
+}
+.agent-dock [data-finished='true'] {
+  box-shadow: var(--surface-finished-shadow);
+}
+.agent-dock {
+  width: var(--surface-dock-width);
+}
+.agent-dock.dock-autohide:not(:hover):not(:focus-within) {
+  width: var(--size-6px);
+  min-width: var(--size-6px);
+}
+
+.surface-preferences fieldset {
+  display: grid;
+  gap: var(--size-12px);
+  border: var(--design-2);
+  padding: var(--size-zero);
+  min-width: var(--size-zero);
+}
+.surface-preferences label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-4px);
+}
+.surface-preferences label:has(input[type='checkbox']) {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--size-8px);
+}
+.surface-preferences input[type='checkbox'] {
+  width: var(--design-21);
+  min-height: var(--design-21);
+  margin: var(--size-zero);
+}
+
+/* The logo swatch is a span, so the general-settings row rule (flex 1 1 180px) stretched it. Keep its 36px square. */
+.general-settings .setting-row > span.server-square {
+  flex: none;
+  width: var(--size-36px);
+  height: var(--size-36px);
+  min-width: var(--size-zero);
+}
+
+/* Thinking section on an assistant turn: collapsed by default; the answer sits outside it. */
+.thinking-section {
+  margin-bottom: var(--size-8px);
+  opacity: 0.85;
+}
+.thinking-section > summary {
+  cursor: pointer;
+}
+.thinking-section > .thinking-text {
+  white-space: pre-wrap;
+  max-height: var(--size-290px);
+  overflow: auto;
+  margin-top: var(--size-6px);
+}
+
+/* Batch 24b A1: the Billing activity header wraps at every width. The reason line takes its own
+   full row under the filter buttons instead of sitting beside them and running off the edge. */
+.billing-preview .preview-heading {
+  flex-wrap: var(--audit-5);
+}
+.billing-preview .preview-heading .soon-reason {
+  flex-basis: var(--size-100pct);
+  margin-top: var(--size-12px);
+}
+
+/* Batch 24b A2: the vault exposure line takes the full banner width on its own row, so the whole
+   sentence shows on one line instead of being cut mid-word beside the badge. */
+.vault-banner {
+  flex-wrap: var(--audit-5);
+}
+.vault-banner > .vault-exposure {
+  flex-basis: var(--size-100pct);
+}
+
+/* Batch 24b A5: a primary button in a Settings pane sits on the pane's own control fill, so its
+   label takes the pane's primary text colour. The dark label on the dark fill was nearly invisible. */
+.settings-content button.primary {
+  color: var(--text-primary);
+}
+
+/* Batch 24b A6: headings inside the shared ownership panel (Members, Permissions, Invitations,
+   Audit log) keep a gap above them instead of sitting flush on the element before. */
+.ownership h3 {
+  margin-top: var(--size-16px);
+}
+
+/* Batch 24c A5: a disabled blue action (Computer Use Grant) takes the ordinary control fill and the
+   primary label colour, so its label is not a dark label on blue at reduced opacity. The disabled
+   look still comes from the button's reduced opacity. A disabled update action (Updates check)
+   keeps its label in the primary colour instead of the muted one, which fell under 3:1. */
+.blue-action:disabled {
+  background: var(--surface-control) !important;
+  color: var(--text-primary) !important;
+}
+.update-action:disabled {
+  color: var(--text-primary);
+}
+
+/* Batch 24c F7: a disabled provider row keeps full opacity so its reason line is not dimmed with
+   the row. The disabled look is carried by the letter, name and arrow only. */
+.provider-list-row:disabled {
+  opacity: 1;
+}
+.provider-list-row:disabled > .provider-letter,
+.provider-list-row:disabled > span > strong,
+.provider-list-row:disabled > svg {
+  opacity: 0.6;
+}
+
+/* General: a checkbox row centres its box on the label text (the box was 2px low and the text sat 4px above it). */
+.general-settings label:has(input[type='checkbox']) {
+  align-items: center;
+}
+.general-settings label input[type='checkbox'] {
+  margin: var(--size-zero);
+}
+
+/* Profile: the email line is set off from the password fields, and Sign out sits on the Change password row. */
+.account-group > p {
+  margin-bottom: var(--size-16px);
+}
+.account-group form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-12px);
+}
+.account-group form > label {
+  flex: 1 1 100%;
+}
+
+/* Billing: the "Server credits" caption sits 16px below the credits card instead of flush against it. */
+.preview-group + p {
+  margin-top: var(--size-16px);
+}
+
+/* Personality: the first label clears the card edge and the style select is separated from the next label. */
+.personality-group {
+  padding-top: var(--size-16px);
+}
+.personality-group > label {
+  display: block;
+}
+.personality-group > label + label {
+  margin-top: var(--size-16px);
+}
+
+/* Agent defaults: each checkbox shares a line with its label, and the steering row is separated from the paragraph after it. */
+.agent-check {
+  margin-bottom: var(--size-16px);
+}
+
+/* Memory: the policy fieldset lines up with the heading column, and Refresh sits clear of the card's bottom edge. */
+.memory-policy {
+  margin: var(--size-zero);
+}
+.memory-refresh {
+  margin-bottom: var(--size-16px);
+}
+
+/* Agent defaults: the last note keeps 12px clear of the card's bottom border. */
+.agent-defaults-note {
+  margin-bottom: var(--size-12px);
+}
+
+/* Profile: the devices and sessions block starts 16px below the Account card. */
+.account-group + section {
+  margin-top: var(--size-16px);
+}
+
+/* Audit log: the Refresh button sits 12px below the heading instead of flush under it. */
+.ownership.audit-only > h2 {
+  margin-bottom: var(--size-12px);
+}
+
+/* Remote desktop: the connection address label and field, and the button row under them, have 12px between them. */
+.local-settings-preview > label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-12px);
+}
+.local-settings-preview > label + button {
+  margin-top: var(--size-12px);
+}
+
+/* Batch 24m A2: inline editor for the last user turn */
+.turn-edit {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-8px);
+  min-width: var(--size-240px);
+}
+.turn-edit textarea {
+  width: var(--size-100pct);
+  resize: vertical;
+}
+.turn-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-8px);
+}
+
+/* Batch 24n B3: the storage maintenance block gets one spacing step between its lines and headings. */
+.storage-maintenance > * + * {
+  margin-top: var(--size-8px);
+}
+
+/* Batch 26 3.3: the question card is the one owner above the composer. It is in flow, never over the
+   composer, and the list around it does not scroll. The option list (styles.css) is the only scroller. */
+.question-list,
+.conversation:has(.delegation-card) .question-list {
+  max-height: var(--question-list-max-free);
+  overflow: visible;
 }

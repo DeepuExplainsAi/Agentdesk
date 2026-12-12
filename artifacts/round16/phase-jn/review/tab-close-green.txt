@@ -1,0 +1,8 @@
+[WebServer] (node:210865) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/e2e/browser-teaching.spec.ts:288:1 › closing a tab waits for its in-flight screenshot (5.5s)
+
+  1 passed (7.2s)

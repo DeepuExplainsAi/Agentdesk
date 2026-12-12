@@ -29,6 +29,7 @@ test('reach screens expose accessible labelled controls and operations preserve 
           if (m.type() === 'error') errors.push(m.text());
         });
         await ctx.clearPermissions();
+        await page.locator('.companion-summary').click();
         await page.getByRole('button', { name: 'Enable device push', exact: true }).click();
         await expect(
           page.getByText('Push permission or service unavailable', { exact: true }),

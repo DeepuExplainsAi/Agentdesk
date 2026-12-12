@@ -119,7 +119,9 @@ test('translated navigation and authored catalogs preserve machine settings in a
             if (name === 'Vault')
               for (const message of ['All items', 'Logins', 'API keys', 'Contacts', 'Cards'])
                 await expect(
-                  page.getByRole('button', { name: text(message), exact: true }),
+                  page
+                    .locator('.list-toolbar .segment')
+                    .getByRole('button', { name: text(message) }),
                 ).toBeVisible();
             await page.mouse.move(3, 3);
             await page.waitForTimeout(80);

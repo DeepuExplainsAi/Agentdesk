@@ -1,7 +1,10 @@
+import { selectedAccount } from './provider-preferences';
 import type { SideQuestion } from '../shared/side-question';
 import { questionSchema } from '../shared/question-contracts';
 import type { AgentQuestion } from '../shared/types';
 import { currentActor } from './request-context';
+import { bindAuditStore } from './audit';
+import { Analytics } from './analytics';
 import type { Identity } from './auth';
 import { memberPacket } from '../shared/channel-packet';
 import { deterministicRoute, resumeRoot } from '../shared/channel-routing';
@@ -16,7 +19,15 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { EventEmitter } from 'node:events';
 import { commandSchemas, type CommandName } from '../shared/contracts';
-import type { Agent, Snapshot, Settings, Message, Delivery, Skill } from '../shared/types';
+import type {
+  Agent,
+  Snapshot,
+  Settings,
+  Message,
+  Delivery,
+  Skill,
+  Provider,
+} from '../shared/types';
 import { Store } from './db';
 export const uid = (prefix: string) => `${prefix}-${randomUUID()}`;
 export const defaultSettings: Settings = {
@@ -43,14 +54,20 @@ export class Core {
   onEnqueue: ((agentId: string, conversationId: string) => void) | undefined;
   onInterrupt: ((agentId: string, conversationId?: string) => void) | undefined;
   readonly trace: ReturnType<typeof mechanismRecorder>;
+  /** Anonymous product numbers; nothing is recorded before the owner opts in. */
+  readonly analytics: Analytics;
   constructor(readonly store: Store) {
+    bindAuditStore(store.db);
+    this.analytics = new Analytics(store);
     this.trace = mechanismRecorder(store.dir, (step) => this.events.emit('mechanism', step));
+    const demo = store.get<Provider>('providers', 'demo');
     store.put('providers', {
       id: 'demo',
       name: 'Offline demo',
       kind: 'demo',
       baseUrl: '',
       models: ['demo-v1', 'demo-concise'],
+      disabledModels: demo?.disabledModels?.filter((m) => ['demo-v1', 'demo-concise'].includes(m)),
       enabled: true,
       hasKey: false,
     });
@@ -62,6 +79,8 @@ export class Core {
       )
       .run(value.id, value.conversationId, value.createdAt, JSON.stringify(value));
     this.trace('message.persisted', value.id, value.status);
+    if (value.role === 'assistant' && value.status === 'complete')
+      this.analytics.turnSucceeded(currentActor()?.id || 'local');
     return value;
   }
   delivery(value: Delivery) {
@@ -98,6 +117,51 @@ export class Core {
     const r = this.store.db.prepare('SELECT data FROM messages WHERE id=?').get(id);
     if (!r) throw new PublicError('Message not found');
     return JSON.parse(r.data as string);
+  }
+  /** Permission prompts: the paused tool call waits here, and answering resolves it. No continuation turn is made. */
+  readonly permissionWaiters = new Map<string, (label: string | undefined) => void>();
+  /** "Always allow for this session": agent and tool pairs, held for this process only. */
+  readonly sessionAllowances = new Set<string>();
+  /** Asks the owner and waits for the answer. Fails closed when nobody answers in time. */
+  awaitPermission(
+    input: {
+      agentId: string;
+      conversationId: string;
+      deliveryId: string;
+      text: string;
+      options: { label: string; hint: string }[];
+    },
+    requestId: string,
+    timeoutMs = 600000,
+  ): Promise<string | undefined> {
+    const question = this.askQuestion(input as any, requestId);
+    if (question.status !== 'pending') return Promise.resolve(question.answer);
+    return new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.permissionWaiters.delete(question.id);
+        reject(new PublicError('No answer to the permission prompt. The action was not run.'));
+      }, timeoutMs);
+      this.permissionWaiters.set(question.id, (label) => {
+        clearTimeout(timer);
+        this.permissionWaiters.delete(question.id);
+        resolve(label);
+      });
+    });
+  }
+  /** A stopped turn: every open permission prompt of that turn ends with 'stopped', and nothing is granted. */
+  cancelPermissionWaits(deliveryId: string) {
+    for (const q of this.store.all<AgentQuestion>('questions')) {
+      const waiter = this.permissionWaiters.get(q.id);
+      if (!waiter || q.deliveryId !== deliveryId || q.status !== 'pending') continue;
+      this.store.put('questions', {
+        ...q,
+        status: 'skipped',
+        answer: '',
+        resolvedAt: Date.now(),
+        resolution: 'permission',
+      });
+      waiter('stopped');
+    }
   }
   enqueue(input: any): Delivery {
     let a = this.require<Agent>('agents', input.agentId);
@@ -404,7 +468,7 @@ export class Core {
   }
   validateProvider(provider: string, model: string) {
     const p = this.require<any>('providers', provider);
-    if (!p.enabled || !p.models.includes(model))
+    if (!p.enabled || !p.models.includes(model) || p.disabledModels?.includes(model))
       throw new PublicError('Choose an enabled provider and a valid model');
   }
   changed() {
@@ -669,6 +733,19 @@ export class Core {
             throw new PublicError('Question already answered differently');
           return question;
         }
+        const waiter = this.permissionWaiters.get(question.id);
+        if (waiter) {
+          // A permission prompt: the paused tool call is the only consumer. No continuation turn.
+          result = this.store.put('questions', {
+            ...question,
+            status,
+            answer,
+            resolvedAt: Date.now(),
+            resolution: 'permission',
+          });
+          waiter(input.skip ? undefined : answer);
+          break;
+        }
         const source = question.deliveryId ? this.getDelivery(question.deliveryId) : undefined;
         if (source && !['held', 'stopped', 'error'].includes(source.status))
           throw new PublicError('Question is not ready; retry shortly');
@@ -712,9 +789,24 @@ export class Core {
         const defaultProvider = this.store.get<any>('providers', 'openrouter-env');
         if (!(raw as any)?.provider && defaultProvider?.enabled) {
           input.provider = defaultProvider.id;
-          input.model = defaultProvider.models[0];
+          input.model =
+            defaultProvider.models.find(
+              (model: string) => !defaultProvider.disabledModels?.includes(model),
+            ) || '';
+        } else if (!(raw as any)?.provider && !(raw as any)?.model) {
+          const demo = this.require<any>('providers', 'demo');
+          input.model =
+            demo.models.find((model: string) => !demo.disabledModels?.includes(model)) || '';
         }
         const preferences = this.store.get<any>('settings', 'preferences');
+        if (preferences?.agentLimit && this.snapshot().agents.length >= preferences.agentLimit)
+          throw new PublicError(
+            'Server agent limit reached; increase the limit before creating another agent',
+          );
+        if ((raw as any)?.previewTasks === undefined)
+          input.previewTasks = preferences?.defaultPreviewTasks ?? false;
+        if ((raw as any)?.busyMode === undefined)
+          input.busyMode = preferences?.defaultBusyMode ?? 'queue';
         if (!input.instructions) input.instructions = preferences?.defaultInstructions || '';
         if (!(raw as any)?.provider && preferences?.defaultProvider) {
           input.provider = preferences.defaultProvider;
@@ -761,6 +853,7 @@ export class Core {
           const model = input.model ?? old.pendingModel ?? old.model;
           const effort = input.effort ?? old.pendingEffort ?? old.effort;
           this.validateProvider(provider, model);
+          selectedAccount(this, { ...old, ...input, provider, model });
           const pending = provider !== old.provider || model !== old.model || effort !== old.effort;
           result = this.store.put('agents', {
             ...old,
@@ -775,6 +868,7 @@ export class Core {
           });
         } else {
           this.validateProvider(input.provider ?? old.provider, input.model ?? old.model);
+          selectedAccount(this, { ...old, ...input });
           result = this.store.put('agents', { ...old, ...input, updatedAt: Date.now() });
         }
         break;
@@ -1156,8 +1250,31 @@ export class Core {
       }
       case 'delivery.retry': {
         const d = this.getDelivery(input.id);
+        const plain = !d.parentDeliveryId && !d.summaryFor && !d.routineId && !d.channelRequestId;
+        // The same request again (a double click or a retried request) returns the turn it already started.
+        if (plain && d.retryRequestId === input.clientMessageId) {
+          result = d;
+          break;
+        }
         if (!['error', 'stopped'].includes(d.status))
           throw new PublicError('Only failed or stopped deliveries can be retried');
+        // A plain turn retries in place: the same user message and delivery run again, and the runner
+        // writes the new answer over the failed one. A turn that continues another stays a new delivery.
+        if (plain) {
+          const queued: Delivery = {
+          ...d,
+          status: 'queued',
+          error: undefined,
+          queueOrder: Date.now(),
+          resumed: false,
+          resumable: false,
+          retryRequestId: input.clientMessageId,
+        };
+          this.delivery(queued);
+          this.onEnqueue?.(d.agentId, d.conversationId);
+          result = queued;
+          break;
+        }
         const m = this.getMessage(d.id);
         const retried = this.enqueue({
           agentId: d.agentId,
@@ -1181,6 +1298,24 @@ export class Core {
         });
         if (d.parentDeliveryId || d.summaryFor) this.delivery({ ...d, resumedBy: retried.id });
         result = retried;
+        break;
+      }
+      case 'delivery.resume': {
+        const d = this.getDelivery(input.id);
+        if (d.status !== 'stopped' || !d.resumable)
+          throw new PublicError('Only a stopped response can be resumed');
+        // The same turn runs again and keeps the shown text; the provider skips what was already shown.
+        const queued: Delivery = {
+          ...d,
+          status: 'queued',
+          error: undefined,
+          queueOrder: Date.now(),
+          resumed: true,
+          resumable: false,
+        };
+        this.delivery(queued);
+        this.onEnqueue?.(d.agentId, d.conversationId);
+        result = queued;
         break;
       }
       case 'message.search': {
@@ -1212,6 +1347,34 @@ export class Core {
           deletedAt: Date.now(),
         } as Message);
         result = { ok: true };
+        break;
+      }
+      case 'message.edit': {
+        const original = this.getMessage(input.id);
+        const d = this.getDelivery(original.id);
+        if (original.role !== 'user' || original.replacedBy || original.deletedAt)
+          throw new PublicError('Only a sent message can be edited');
+        if (d.routineId || d.channelRequestId || d.parentDeliveryId || d.summaryFor)
+          throw new PublicError('This message cannot be edited');
+        if (['running', 'queued', 'held'].includes(d.status))
+          throw new PublicError('Wait for this turn to finish before editing');
+        const latest = this.store.db
+          .prepare('SELECT data FROM messages WHERE conversation_id=? ORDER BY created_at DESC, id DESC')
+          .all(d.conversationId)
+          .map((row: any) => JSON.parse(row.data as string) as Message)
+          .find((m) => m.role === 'user' && !m.replacedBy && !m.deletedAt);
+        if (latest?.id !== original.id) throw new PublicError('Only the last message can be edited');
+        const edited = this.enqueue({
+          agentId: d.agentId,
+          conversationId: d.conversationId,
+          clientMessageId: input.clientMessageId,
+          text: input.text,
+          replyTo: original.replyTo,
+          attachments: original.attachments,
+        });
+        this.message({ ...original, replacedBy: edited.id } as Message);
+        this.delivery({ ...d, replacedBy: edited.id });
+        result = edited;
         break;
       }
       case 'queue.update': {
@@ -1293,8 +1456,10 @@ export class Core {
             d.agentId === input.id &&
             d.status === 'running' &&
             (!input.conversationId || d.conversationId === input.conversationId),
-        ))
+        )) {
           this.delivery({ ...d, status: 'stopped' });
+          this.cancelPermissionWaits(d.id);
+        }
         result = { ok: true };
         break;
       }

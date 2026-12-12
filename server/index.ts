@@ -1,4 +1,5 @@
 import { currentActor } from './request-context';
+import { openEventStream } from './event-stream';
 import { registerTeamDepth } from './team-depth';
 import { remoteAccessAllowed } from './remote-access';
 import { Messaging } from './messaging';
@@ -17,6 +18,7 @@ import { registerMcpOAuth } from './mcp-oauth';
 import { MailService } from './mail';
 import { registerCustomers } from './customers';
 import { registerLocalCatalog } from './local-catalog';
+import { registerDiagnostics } from './diagnostics';
 import { RoutineDepth } from './routine-depth';
 import { Depth } from './depth';
 import { registerRunner } from './runner';
@@ -27,7 +29,8 @@ import { registerSkillBundles } from './skill-bundle';
 import { registerBackup } from './backup';
 import { CommandGateway } from './api-security';
 import { Auth, AccessError, type Identity } from './auth';
-import { publicMessage } from './public-error';
+import { downloadAttachment } from './attachments';
+import { PublicError, publicMessage } from './public-error';
 import { safePath } from './safe-path';
 import './environment';
 import express from 'express';
@@ -75,6 +78,7 @@ const workflows = new Workflows(core, runtime);
 registerSettings(core);
 registerSkillBundles(core);
 registerBackup(core);
+registerDiagnostics(core);
 registerOrganization(core);
 registerMcp(core, secrets);
 registerMcpOAuth(core, secrets);
@@ -232,14 +236,18 @@ app.get('/api/schema', (_req, res) =>
 app.get('/api/files/:messageId/:index', (req, res) => {
   try {
     const actor = res.locals.identity as Identity;
-    const m = auth.snapshot(actor).messages.find((m) => m.id === req.params.messageId);
-    const f = m?.attachments?.[Number(req.params.index)];
-    if (!f || m?.deletedAt) throw new Error();
-    const match = /^data:[^;]*;base64,(.*)$/.exec(f.content);
-    if (!match) throw new Error();
-    res.type('application/octet-stream').attachment(f.name).send(Buffer.from(match[1], 'base64'));
-  } catch {
-    res.status(404).json({ error: 'File unavailable' });
+    const file = downloadAttachment({
+      db: core.store.db,
+      actor,
+      find: (id) => auth.snapshot(actor).messages.find((m) => m.id === id),
+      messageId: String(req.params.messageId),
+      index: Number(req.params.index),
+    });
+    res.type('application/octet-stream').attachment(file.name).send(file.bytes);
+  } catch (error) {
+    res.status(404).json({
+      error: error instanceof PublicError ? error.message : 'File unavailable',
+    });
   }
 });
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
@@ -298,27 +306,10 @@ app.get('/api/events', (req, res) => {
   }
   streams++;
   core.events.setMaxListeners(12);
-  res.writeHead(200, {
-    'Content-Type': 'text/event-stream',
-    Connection: 'keep-alive',
-    'Cache-Control': 'no-cache',
-    'X-Accel-Buffering': 'no',
-  });
-  res.write('event: ready\ndata: {}\n\n');
-  // No protected payloads in SSE. Every event/heartbeat revalidates session and grants.
-  const changed = () => {
-    if (!auth.resolve(req)) {
-      res.end();
-      return;
-    }
-    res.write('event: change\ndata: {}\n\n');
-  };
-  core.events.on('change', changed);
-  const timer = setInterval(changed, 20000);
+  // The keep-alive is a `ping` the client ignores (Batch 25 K3); only `change` refetches.
+  openEventStream(req, res, { events: core.events, resolve: () => auth.resolve(req) });
   req.on('close', () => {
     streams--;
-    clearInterval(timer);
-    core.events.off('change', changed);
   });
 });
 app.use('/api', (_req, res) => {
