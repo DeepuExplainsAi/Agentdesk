@@ -778,9 +778,9 @@ async function runPersistentTurn(
         def.id,
         input,
         (event) => {
-          // An explicit provider error event rejects the turn; the consumer's throw fails it.
-          if (event?.type === 'error')
-            throw new PublicError(String(event.message || 'Provider reported an error'));
+          // An explicit provider error event rejects the turn with the neutral message, as the base
+          // runner does. The worker's own text may carry tokens or hosts and is never shown.
+          if (event?.type === 'error') throw new PublicError('Runner reported an error');
           const parsed = eventSchema.safeParse(event);
           if (parsed.success) onEvent(parsed.data);
         },

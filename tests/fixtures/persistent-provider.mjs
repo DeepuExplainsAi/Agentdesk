@@ -5,6 +5,10 @@ const lines = createInterface({ input: process.stdin });
 lines.on('line', (line) => {
   const request = JSON.parse(line);
   if (request.crash) process.exit(3);
+  if (request.emitError) {
+    process.stdout.write(JSON.stringify({ type: 'error', message: request.emitError }) + '\n');
+    return;
+  }
   process.stdout.write(JSON.stringify({ type: 'delta', text: String(process.pid) }) + '\n');
   process.stdout.write(JSON.stringify({ type: 'turn.end' }) + '\n');
 });
