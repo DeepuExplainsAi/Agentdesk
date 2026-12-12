@@ -19,7 +19,7 @@ import { userPreferences, setUserPreferences, identity } from './api';
 import { Organization } from './components/Organization';
 import Logo from './assets/Logo';
 import { AuthGate } from './components/Account';
-import { createSignal, createMemo, createEffect, For, Show, onMount, onCleanup } from 'solid-js';
+import { createSignal, createMemo, createEffect, on, For, Show, onMount, onCleanup } from 'solid-js';
 import {
   snapshot,
   connect,
@@ -43,7 +43,7 @@ import Conversation from './components/Conversation';
 import WorkspacePages from './components/WorkspacePages';
 import Settings from './components/Settings';
 import Schedule from './components/Schedule';
-import SidePanel from './components/SidePanel';
+import SidePanel, { forgetPanelOpener, rememberPanelOpener } from './components/SidePanel';
 import { Memories, Library, Vault } from './components/Knowledge';
 import { ChannelEditor, Threads } from './components/Channels';
 export type Page =
@@ -124,6 +124,17 @@ export default function App() {
   const [compactSidebar, setCompactSidebar] = createSignal(false);
   const [sidebar, setSidebar] = createSignal(window.innerWidth > 700);
   const [panel, setPanel] = createSignal('');
+  // The control that opened the side panel is the one focus returns to when the panel closes.
+  createEffect(
+    on(
+      () => !!panel(),
+      (open, wasOpen) => {
+        if (open && !wasOpen) rememberPanelOpener();
+        if (!open) forgetPanelOpener();
+      },
+      { defer: true },
+    ),
+  );
   const [more, setMore] = createSignal(false);
   const [settingsLocal, setSettingsLocal] = createSignal(false);
   const [serverRail, setServerRail] = createSignal(false);

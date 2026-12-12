@@ -44,6 +44,16 @@ import Avatar from './Avatar';
 import Icon from './Icon';
 import { IconButton, Empty, Badge, Modal, Toggle } from './UI';
 import { SkillsDialog, Memories } from './Knowledge';
+// The control that opened the side panel for this open session. Escape closes the panel and returns
+// focus here. The app records it when the panel opens from closed and forgets it when the panel closes,
+// so moves between the panel's own tabs keep the same opener.
+let panelOpener: HTMLElement | null = null;
+export function rememberPanelOpener() {
+  panelOpener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+}
+export function forgetPanelOpener() {
+  panelOpener = null;
+}
 export default function SidePanel(props: {
   agent: Agent;
   conversationId?: string;
@@ -55,8 +65,33 @@ export default function SidePanel(props: {
 }) {
   const [newRoutine, setNewRoutine] = createSignal(false);
   const [expanded, setExpanded] = createSignal(false);
+  let root!: HTMLElement;
+  onMount(() => {
+    const key = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || e.defaultPrevented) return;
+      // A dialog above the panel owns Escape; typing in a field keeps its own Escape.
+      if (
+        [...document.querySelectorAll<HTMLElement>('.modal-overlay, [role="dialog"]')].some(
+          (el) => el !== root,
+        )
+      )
+        return;
+      const target = e.target instanceof HTMLElement ? e.target : null;
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault();
+      const opener = panelOpener;
+      panelOpener = null;
+      props.onClose();
+      queueMicrotask(() => {
+        if (opener?.isConnected) opener.focus();
+      });
+    };
+    document.addEventListener('keydown', key);
+    onCleanup(() => document.removeEventListener('keydown', key));
+  });
   return (
     <aside
+      ref={root}
       role={expanded() ? 'dialog' : undefined}
       aria-modal={expanded() ? true : undefined}
       aria-label={expanded() ? tr('m4f2c8c4e4644') : undefined}
@@ -237,7 +272,7 @@ export default function SidePanel(props: {
         <AgentDepth
           agentId={props.agent.id}
           conversationId={props.conversationId || props.agent.id}
-          onClose={props.onClose}
+          onClose={() => props.onTab('Launcher')}
         />
       </Show>
       <Show when={props.tab === 'Routines'}>

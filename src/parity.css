@@ -174,7 +174,7 @@ h3 {
   position: fixed;
   left: var(--size-49px);
   bottom: var(--size-15px);
-  z-index: 80;
+  z-index: var(--layer-dropdown);
   width: var(--size-225px);
 }
 .server-menu button span {
@@ -456,7 +456,7 @@ h3 {
 }
 .main:has(.conversation) > .topbar {
   position: absolute;
-  z-index: 3;
+  z-index: var(--layer-header);
   width: var(--size-34px);
   left: var(--size-zero);
   top: var(--size-zero);
@@ -553,7 +553,7 @@ h3 {
   min-height: var(--size-zero);
   overflow: visible;
   position: relative;
-  z-index: 4;
+  z-index: calc(var(--layer-canvas) + 3);
   justify-content: flex-start;
   pointer-events: none;
 }
@@ -726,7 +726,7 @@ h3 {
 .composer .attachment-chips {
   padding: var(--design-426);
   position: relative;
-  z-index: 2;
+  z-index: calc(var(--layer-canvas) + 1);
 }
 .queue-card {
   background: var(--surface-control);
@@ -1043,7 +1043,7 @@ h3 {
   position: fixed;
   inset: var(--size-zero);
   background: var(--color-1a1a1a);
-  z-index: 70;
+  z-index: var(--layer-sheet);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1219,7 +1219,7 @@ h3 {
   left: var(--size-52px);
   right: var(--size-4px);
   background: var(--color-1a1a1a);
-  z-index: 60;
+  z-index: var(--layer-sheet);
   color: var(--color-eee);
   border-radius: var(--size-12px);
   overflow: hidden;
@@ -1731,7 +1731,7 @@ h3 {
     width: var(--size-265px);
     min-width: var(--size-265px);
     margin: var(--design-477);
-    z-index: 40;
+    z-index: var(--layer-sheet);
     box-shadow: var(--local-design-478);
     display: flex;
   }
@@ -1889,7 +1889,7 @@ h3 {
     min-width: var(--size-zero);
     width: var(--size-100pct);
     max-width: var(--design-2);
-    z-index: 8;
+    z-index: var(--layer-panel);
     background: var(--color-1a1a1a);
   }
   .side-panel.browser-panel {
@@ -1925,14 +1925,14 @@ h3 {
   position: absolute;
   right: var(--size-10px);
   top: var(--size-43px);
-  z-index: 20;
+  z-index: var(--layer-dropdown);
   width: var(--size-190px);
 }
 .conversation-model-menu {
   position: absolute;
   right: var(--size-80px);
   top: var(--size-34px);
-  z-index: 20;
+  z-index: var(--layer-dropdown);
   max-height: var(--size-450px);
   overflow: auto;
   width: var(--size-290px);

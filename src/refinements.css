@@ -341,7 +341,7 @@
   left: var(--size-53px);
   bottom: var(--size-104px);
   width: var(--size-289px);
-  z-index: 50;
+  z-index: var(--layer-dropdown);
   padding: var(--size-8px);
   border-radius: var(--size-16px);
   background: var(--color-131313);
@@ -482,7 +482,7 @@
   position: absolute;
   right: var(--size-zero);
   top: var(--size-32px);
-  z-index: 20;
+  z-index: var(--layer-dropdown);
   min-width: var(--size-194px);
 }
 .sidebar-menu,
@@ -686,7 +686,7 @@
   position: absolute;
   right: var(--size-zero);
   top: var(--size-25px);
-  z-index: 30;
+  z-index: var(--layer-dropdown);
   width: var(--size-196px);
   border-radius: var(--size-16px);
   padding: var(--size-6px);
@@ -1375,7 +1375,7 @@
 }
 .pinned-popover {
   position: absolute;
-  z-index: 45;
+  z-index: var(--layer-dropdown);
   right: var(--size-20px);
   top: var(--size-37px);
   width: var(--size-420px);
@@ -1593,7 +1593,7 @@
 .side-panel.browser-expanded {
   position: fixed;
   inset: var(--size-zero);
-  z-index: 100;
+  z-index: var(--layer-dialog);
   width: var(--size-100pct);
   max-width: var(--design-2);
   height: var(--size-100dvh);
@@ -1656,7 +1656,7 @@
   bottom: var(--size-93px);
   left: var(--size-50pct);
   transform: var(--layout-formula-101);
-  z-index: 2;
+  z-index: calc(var(--layer-canvas) + 1);
   display: flex;
   gap: var(--size-10px);
   width: var(--design-605);

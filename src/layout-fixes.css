@@ -73,7 +73,7 @@ small,
 }
 .creating-agent > form {
   position: var(--r4-36);
-  z-index: var(--design-523);
+  z-index: var(--layer-canvas);
   flex-shrink: var(--size-zero);
 }
 .agent-suggestions {
@@ -124,7 +124,7 @@ small,
     position: var(--r4-43);
     top: var(--size-zero);
     left: var(--size-zero);
-    z-index: var(--audit-7);
+    z-index: var(--layer-header);
     width: var(--size-34px);
     background: var(--surface-rail);
   }
@@ -721,7 +721,7 @@ body .workflow-stage .node-port {
   font-size: var(--size-16px);
   color: var(--color-fff);
   position: var(--r4-36);
-  z-index: var(--design-523);
+  z-index: var(--layer-canvas);
 }
 .credit-package .package-cover p {
   position: var(--r4-43);
@@ -1111,7 +1111,7 @@ body .workflow-stage .node-port {
   left: var(--size-24px);
   width: var(--size-240px);
   max-width: var(--workflow-viewport-inset-width);
-  z-index: 6;
+  z-index: calc(var(--layer-canvas) + 5);
 }
 .workflow-node-search-results {
   display: flex;
@@ -1407,7 +1407,7 @@ body .workflow-stage .node-result summary {
   left: var(--size-50pct);
   transform: translateX(-50%);
   max-width: var(--pending-tabs-max-width);
-  z-index: 30;
+  z-index: var(--layer-header);
 }
 .app:has(> .pending-question-tabs) {
   padding-top: var(--size-52px);

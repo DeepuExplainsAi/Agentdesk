@@ -1,4 +1,13 @@
 :root {
+  /* Batch 26 3.2: the one layer scale. Ordered from the page up. Every z-index reads from here. */
+  --layer-canvas: 1;
+  --layer-header: 10;
+  --layer-dropdown: 20;
+  --layer-panel: 30;
+  --layer-sheet: 40;
+  --layer-dialog: 50;
+  --layer-toast: 60;
+  --layer-tooltip: 70;
   /* Batch 26 3.3: the question list is not a scroller and has no height cap. */
   --question-list-max-free: none;
 }
@@ -2154,7 +2163,6 @@ kbd {
 :root {
   --r4-48: fixed;
   --r4-49: 38px 4px 4px 52px;
-  --r4-50: 110;
   --r4-51: 16px max(24px, 7%);
   --r4-52: 1px solid #303030;
   --r4-53: 18px 18px 0 0;
@@ -2197,7 +2205,6 @@ kbd {
   --audit-4: repeat(9, 24px);
   --audit-5: wrap;
   --audit-6: calc(100% - 32px);
-  --audit-7: 4;
   --audit-8: inline-flex;
   --audit-9: 55%;
   --audit-10: normal;
