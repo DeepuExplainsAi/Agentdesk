@@ -525,3 +525,14 @@ Open: More pages Cancel (same header Cancel per the surface; not re-run), Import
 Gates at 7b26a02: vitest 189 files, 188 passed, 1 failed (tests/r20-9-noop-classification.test.ts, stale artifact: 24 no-ops); tests 621 passed, 1 failed, 2 skipped. tsc exit 0. verify-runner-containment 11 passed, 0 failed, 2 skipped. init.sh exit 0. settings sweep 536 controls, 0 failures.
 
 Not started this turn: Part C findings 8 and 9; Part D root docs (implementation-plan.md, feature-tracker.md, 24n rows); E3 exchange and Delegation (guard only, no change).
+
+## Shell order 1 status at b46362c (supersedes the 7b26a02 section above)
+
+Done: 3.1 palette. Probe `batch25-palette-check.mts`: red (main background rgb(21,26,25) and body text green-tinted; muted 5.75:1) then green at 1440 and 390: tinted greys 0; body 12.46:1, muted 5.21:1, disabled 7.64:1. Commit b46362c. Changes: tokens.css (dark modern tokens re-tinted to neutral at the same lightness, 353 declarations; light themes untouched; status-dot green --color-82ac91 kept as a semantic colour), green accent blocks removed, extension/theme.css regenerated, green option removed from the Reach accent select and from the accent type.
+
+Not done, with reasons:
+- 3.2 layer scale: mapping prepared from the 40 declarations (overlays: header, dropdown, panel, sheet, dialog, toast, tooltip; local values to canvas). Not committed. The reachable nested pair (side panel, then Settings sheet) already stacks correctly, so no red was reproduced. A nested pair inside a panel (Permissions tab modal, Routines New routine modal) is not reachable from a visible control in this build.
+- 3.3 question card: needs a seeded pending question; not measured.
+- 3.4 accent containment: the orange right-edge line is visible in the Providers screenshot at 1440 but no element box sits at the right edge; likely a pseudo-element or shadow. Not identified.
+- 3.5 action registry: not started.
+- 3.6 consolidation: no seventh stylesheet added; no stylesheet deleted.
