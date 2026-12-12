@@ -49,6 +49,7 @@ try {
   })()`)) as {
     composer: boolean;
     selectedAgent: string | null;
+    topbarAgent: boolean;
     toggleBottomGap: number | null;
     toggleTop: number | null;
   };

@@ -1143,7 +1143,7 @@ export default function Conversation(props: {
       </Show>
       <div class="composer-area">
         <ActivityCards agentId={props.agent.id} conversationId={cid()} />
-        <small>
+        <small class="context-estimate-row">
           {tr('m4e153bd3614a')}{' '}
           {Math.ceil(
             (snapshot()
