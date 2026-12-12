@@ -463,3 +463,27 @@ Still open at da534f6:
 - K4: artifact names unreadable (blob host unreachable); README Install line in the working tree is generic and carries no exact file names. Left as it is; report only.
 - Root files: implementation-plan.md and feature-tracker.md not updated; 24n tracker rows and section not written.
 - Review items not yet handled (from the PR's own inline comments): event-stream snapshot on reconnect; runtime CLI resume partial with a stateless provider; Conversation copied-branch edit; net-log Toggle storage failure; turn-notice latest attempt; surface-guard More-pages selector; ping test mock cleanup; crash-backoff stop not cancelling the pending restart; process-group ID reuse on crash recovery.
+
+## Batch 25 status at 48168da (this turn; supersedes the da534f6 section above)
+
+Commits this turn (each pushed, each with red then green evidence and notes under artifacts/r19-21/notes/):
+- E1 question card layout: red 1cbe00a; fix 8f49aa5. 1440 PASS (card 340 px, cap 405 px, thread 250 px clear); 390 PASS (card 315 px, cap 380 px, thread 183 px clear). Related units 28 passed. Screens artifacts/r19-21/screens/batch25-e1-{1440,390}-{before,after}-r.png (git-ignored).
+- E2 companion (install) block collapsed in Settings > General: 1363c8d. Red 390 FAIL (365 px, install visible) and 1440 FAIL (251 px). Green 390 PASS and 1440 PASS (24 px collapsed, install hidden). round8 reach test opens the block first; passes after build (27.2 s). Related units 27 passed.
+- E3 pick agent opens thread, toggle clear of bottom: 400b313. NOT REPRODUCED at 390 and 1440 (thread opens, composer visible, toggle at top 59 px). Probe committed as guard. ROW OPEN.
+- E4 context estimate own row: 48a5322. Red 1440 and 390 FAIL (2 px / 1 px gaps). Green 9 px / 9 px at both sizes. E3 probe type fix included.
+- E5 one Vault status panel: 5b8f9d8. Red 2 status panels at both sizes; green 1 at both sizes. Bottom notice merged into the banner with the same key.
+- E6 one Schedule empty surface: 34cea6f. Red heading visible above empty block at both sizes; green one surface, no heading, no grid at both sizes. 12 schedule-related unit files 84 passed.
+- E7 disabled-reason contrast: 48168da. Token 50% to 65% mix (extension/theme.css regenerated). The 24f step never reached provider rows because .provider-list-row small (0,1,1) forced the muted color; scoped rule added. Minimum ratio 5.75:1 before (FAIL against 6.5:1 one-step target), 10.56:1 after at both sizes (PASS). 4.5:1 AA passed before and after. 15 theme/token unit files 45 passed.
+
+Still open at 48168da (one reason each):
+- E3: not reproduced in the simple path; needs a reproduction (e.g. pick from another page).
+- Part 1 findings 1 (persistent CLI error text; uncommitted test in working tree needs output captured), 2 (approval question shortening), 3 (retire failed worker), 4 (clear failed-send records on every sign-out path), 6 (audit apostrophe), 7 (Vault focus cycle), 8 (live status region), 9 (r16QuestionKeys): not started this turn.
+- Part 2 remaining: none (E1–E7 done except E3).
+- Part 3: K1 k1a clip fix, B4 Marketplace toolbar screenshots, 24o 390 screens for items 2, 3–4, 7, C3 product no-ops: not started this turn.
+- Part 4: nine review items (event-stream snapshot on reconnect, CLI resume partial, copied-branch edit, Toggle storage failure, latest-failure notice, More-pages selector, ping test mock cleanup, crash-backoff stop, process-group ID reuse): not started this turn.
+- Part 5 docs (implementation-plan.md, feature-tracker.md, 24n section): not written this turn.
+- Part 6 gates: not run at this head.
+- K4 (README install names): unreadable artifacts; report only.
+- 24n B4 screenshot: pending.
+
+Notes for the next turn: the e2e server serves dist, so run `npm run build` before Playwright runs. `tests/e2e/round8.spec.ts` now opens the companion block before the device push click. A `.provider-list-row small` rule sits in src/parity.css L2394; the E7 rule in src/refinements.css is its override for reason lines.
