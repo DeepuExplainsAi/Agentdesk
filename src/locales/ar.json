@@ -2426,5 +2426,6 @@
   "mcffed223daee": "مؤقت",
   "mb1cafd6e0dc4": "تُعرض آخر {seconds} ثانية فقط. تختفي الصفوف من القائمة تلقائياً.",
   "c3Saved": "تم الحفظ",
-  "c3UpToDate": "محدّث"
+  "c3UpToDate": "محدّث",
+  "c3DownloadStarted": "بدأ التنزيل"
 }

@@ -6,6 +6,7 @@ import { pickTurn } from '../turn-pick';
 /** Owner-only: exports the diagnostics zip and shows the steps of the most recent turn. */
 export function DiagnosticsPanel() {
   const [busy, setBusy] = createSignal(false);
+  const [started, setStarted] = createSignal(false);
   const [error, setError] = createSignal('');
   const [turn, setTurn] = createSignal<any>();
   const [noTurn, setNoTurn] = createSignal(false);
@@ -23,6 +24,7 @@ export function DiagnosticsPanel() {
       link.href = url;
       link.download = out.filename;
       link.click();
+      setStarted(true);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (e) {
       setError((e as Error).message);
@@ -66,6 +68,9 @@ export function DiagnosticsPanel() {
         <button type="button" disabled={busy()} onClick={() => void exportZip()}>
           {tr('diagExport')}
         </button>
+        <Show when={started()}>
+          <span role="status">{tr('c3DownloadStarted')}</span>
+        </Show>
         <button type="button" onClick={() => void loadTurn()}>
           {tr('diagTurnTitle')}
         </button>

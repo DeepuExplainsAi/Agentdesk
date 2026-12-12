@@ -2426,5 +2426,6 @@
   "mcffed223daee": "Temporizador",
   "mb1cafd6e0dc4": "Solo se muestran los últimos {seconds} segundos. Las filas salen de la lista solas.",
   "c3Saved": "Guardado",
-  "c3UpToDate": "Al día"
+  "c3UpToDate": "Al día",
+  "c3DownloadStarted": "Descarga iniciada"
 }

@@ -2426,5 +2426,6 @@
   "mcffed223daee": "Minuterie",
   "mb1cafd6e0dc4": "Seules les {seconds} dernières secondes sont affichées. Les lignes sortent seules de la liste.",
   "c3Saved": "Enregistré",
-  "c3UpToDate": "À jour"
+  "c3UpToDate": "À jour",
+  "c3DownloadStarted": "Téléchargement lancé"
 }

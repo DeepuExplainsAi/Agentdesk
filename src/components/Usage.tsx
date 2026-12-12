@@ -16,6 +16,7 @@ import Icon from './Icon';
 import { Toggle } from './UI';
 export function Usage(props: { agentId?: string } = {}) {
   const [agentId, setAgentId] = createSignal('');
+  const [csvStarted, setCsvStarted] = createSignal(false);
   const [metric, setMetric] = createSignal<'cost' | 'tokens'>('cost');
   const [range, setRange] = createSignal('30');
   const [from, setFrom] = createSignal(''),
@@ -241,10 +242,16 @@ export function Usage(props: { agentId?: string } = {}) {
         </button>
         <button
           disabled={invalid()}
-          onClick={() => downloadText('reported-usage.csv', usageCsv(deliveries()), 'text/csv')}
+          onClick={() => {
+            downloadText('reported-usage.csv', usageCsv(deliveries()), 'text/csv');
+            setCsvStarted(true);
+          }}
         >
           {tr('md827e0822f86')}
         </button>
+        <Show when={csvStarted()}>
+          <span role="status">{tr('c3DownloadStarted')}</span>
+        </Show>
       </div>
       <Show when={invalid()}>
         <p role="alert">{tr('r16UsageInvalidRange')}</p>
