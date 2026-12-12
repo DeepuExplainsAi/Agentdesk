@@ -430,3 +430,36 @@ Open at 426b3db (each needs its own red/green and 1440 and 390 screens where a s
 - Tracker rows for B1–B5, A2, A3, P0; 24n section in this file.
 - F1 loose end: a related path was flagged as "noted below" in an earlier reply but never described. Unresolved.
 - Part F: root files `implementation-plan.md` and `feature-tracker.md` still lack K3 ping, B1–B3, C1–C3, D1–D5, F1–F4 and D2–D5 rows.
+
+## Batch 25 status at da534f6 (review pass and Part F gates; supersedes the 6fed9a5 section above)
+
+Recovery: the local branch had been left at the base commit 165917009 with 119 modified files. The working tree matched origin/arena/bd385eda-agentdesk at 6fed9a5 for every tracked file; the index and HEAD were reset to origin (mixed reset, no history rewritten). A backup patch of the pre-reset diff was kept at /tmp/pre-reset-vs-base.patch.
+
+Review 6297971002 (PR #4). Note: the nine requested findings do not match the review's nine inline comments. The inline comments are: E1 check readable verdict, surface-guard More-pages selector, event-stream snapshot on reconnect, runtime CLI resume partial, api.ts epoch (valid, fixed), Conversation copied-branch edit, net-log Toggle storage failure, turn-notice latest attempt, ping test mock close. Plus architecture rows: line-cap/stdin (fixed under item 3), crash-backoff stop not cancelling restart, process-group ID reuse on crash recovery. Not yet addressed: all of those except the api.ts epoch.
+- 1 persistent CLI error text neutral: 3aff7a9 (red 1 failed; green 3 passed).
+- 2 approval question keeps action name and target only: 08e7884 (red 4 failed; green 5 passed). Note: the cron is no longer in the durable question; r21-11 test updated in da534f6.
+- 3 retire failed worker before successor (line cap, stdin write): 15e2a80 (red 2 failed; green 12 passed across pool files). Guard for a late write error after exit added in the same commit.
+- 4 revoke current session and sign out everywhere clear failed sends: 5dafa78 (red 2 failed; green 21 passed).
+- 5 B5 check exits nonzero on failed measurement: 094ff45 (red module missing; green 3 passed). The E1 check already exited 1 on FAIL.
+- 6 audit URL match stops at the next scheme: a6a2614 (red 1 failed; green 15 passed across 7 audit files).
+- 7 Vault focus cycle is Close dialog and Refresh only at 1440 and 390: no code change; probe committed dbec5f3 (PASS at both sizes).
+- 8 live status region: rebutted. Mounted in the main shell (App.tsx Show !settings) and in Settings (Settings.tsx L122), polite, visually hidden, text from snapshot. No change.
+- 9 r16QuestionKeys hint: rebutted. All 12 catalogs already say "first pending question"; the handler uses pendingQuestions()[0]. No change.
+- api.ts 401 epoch (review; my D3 defect): af95203 (red old-order 'expected typed to be null'; green 23 passed).
+
+E1 (open): measurement commit 5da4028. Before FAIL at 1440 and 390: Done button clipped below the list (first pending card). A flex layout inside the fieldset does not shrink in Chromium, and the card's fixed parts (about 230 px at 390) exceed the 287 px cap at 34vh. Layout changes were reverted. Needs a design choice: list cap versus compact card header versus moving actions out of the fieldset. Thread readability is not the blocker (300 px at 390 with 34vh).
+
+Part F gates at da534f6:
+- tsc -p . --noEmit: exit 0.
+- vitest run: 189 files, 188 passed, 1 failed (tests/r20-9-noop-classification.test.ts, C3: 24 real no-ops, assertion unchanged). Tests: 621 passed, 1 failed, 2 skipped.
+- verify-runner-containment: 11 passed, 0 failed, 2 skipped, exit 0.
+- init.sh: exit 0.
+- settings sweep: 544 controls, 0 failures.
+
+Still open at da534f6:
+- E1 (above). E2–E7: not started.
+- K1 k1a clip fix; B4 Marketplace toolbar screenshot at both sizes; 24o 390 screens for items 2, 3–4, 7.
+- C3: 24 real no-ops; the assertion stays red until the product defects are fixed.
+- K4: artifact names unreadable (blob host unreachable); README Install line in the working tree is generic and carries no exact file names. Left as it is; report only.
+- Root files: implementation-plan.md and feature-tracker.md not updated; 24n tracker rows and section not written.
+- Review items not yet handled (from the PR's own inline comments): event-stream snapshot on reconnect; runtime CLI resume partial with a stateless provider; Conversation copied-branch edit; net-log Toggle storage failure; turn-notice latest attempt; surface-guard More-pages selector; ping test mock cleanup; crash-backoff stop not cancelling the pending restart; process-group ID reuse on crash recovery.
