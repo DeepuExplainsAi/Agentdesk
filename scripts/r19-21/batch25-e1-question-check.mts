@@ -88,11 +88,11 @@ try {
   const cardCapOk = m.card.height <= capPx + 1;
   const actionsInCard =
     m.buttons.length >= 2 &&
-    m.buttons.every((b) => b.top >= m.card.top && b.bottom <= m.card.bottom && b.bottom <= m.vh);
+    m.buttons.every((b: any) => b.top >= m.card.top && b.bottom <= m.card.bottom && b.bottom <= m.vh);
   // The list scrolls and clips at its own edge, so the actions must also sit inside the list's box.
   const actionsInList =
     m.buttons.length >= 2 &&
-    m.buttons.every((b) => b.top >= m.list.top && b.bottom <= m.list.bottom);
+    m.buttons.every((b: any) => b.top >= m.list.top && b.bottom <= m.list.bottom);
   const threadClear = m.timeline.bottom <= m.list.top;
   const threadTall = m.timeline.height >= 180;
   say(

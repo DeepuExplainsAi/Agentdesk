@@ -30,6 +30,7 @@ export default function Questions(props: { questions: AgentQuestion[]; agentName
           <QuestionCard
             question={props.questions.find((question) => question.id === id)!}
             agentName={props.agentName}
+            pending={props.questions.filter((question) => question.status === 'pending').length}
             now={now()}
           />
         )}
@@ -54,7 +55,12 @@ function writeDraft(userId: string, id: string, value: string) {
   } catch {}
 }
 
-function QuestionCard(props: { question: AgentQuestion; agentName: string; now: number }) {
+function QuestionCard(props: {
+  question: AgentQuestion;
+  agentName: string;
+  pending: number;
+  now: number;
+}) {
   const [option, setOption] = createSignal<number>();
   const [text, setText] = createSignal(readDraft(identity()?.id ?? '', props.question.id));
   const [busy, setBusy] = createSignal(false);
@@ -83,23 +89,25 @@ function QuestionCard(props: { question: AgentQuestion; agentName: string; now: 
   };
   return (
     <article class="question-card" data-question-id={props.question.id}>
-      <h3>{tr('r16NeedsAgent', { name: props.agentName })}</h3>
-      <p>{props.question.text}</p>
+      <header class="question-head">
+        <h3>{tr('r16NeedsAgent', { name: props.agentName })}</h3>
+        <span class="question-count">
+          {tr('r16Questions')} {props.pending}
+        </span>
+      </header>
       <Show
         when={props.question.status === 'pending'}
         fallback={
-          <p class="question-resolution">
-            {props.question.status === 'skipped'
-              ? tr('r16Skipped')
-              : tr('r16Answered', { answer: props.question.answer || '' })}
-          </p>
+          <>
+            <p>{props.question.text}</p>
+            <p class="question-resolution">
+              {props.question.status === 'skipped'
+                ? tr('r16Skipped')
+                : tr('r16Answered', { answer: props.question.answer || '' })}
+            </p>
+          </>
         }
       >
-        <p role="status">
-          {tr('r16Waiting', {
-            seconds: Math.max(0, Math.floor((props.now - props.question.createdAt) / 1000)),
-          })}
-        </p>
         <form
           onSubmit={(event) => {
             event.preventDefault();
@@ -108,59 +116,67 @@ function QuestionCard(props: { question: AgentQuestion; agentName: string; now: 
         >
           <fieldset disabled={busy() || readonly()}>
             <legend>{tr('r16ChooseAnswer')}</legend>
-            <For each={props.question.options}>
-              {(row, index) => (
-                <label class="question-option">
-                  <input
-                    type="radio"
-                    name={props.question.id}
-                    value={index()}
-                    checked={option() === index()}
-                    onChange={() => {
-                      setOption(index());
-                      setText('');
-                    }}
-                  />
-                  <span>
-                    <strong>
-                      {String.fromCharCode(65 + index())}. {row.label}
-                    </strong>
-                    <small>{row.hint}</small>
-                  </span>
-                </label>
-              )}
-            </For>
-            <label>
-              {tr('r16SomethingElse')}
-              <input
-                type="text"
-                maxlength={12000}
-                value={text()}
-                onInput={(event) => {
-                  setText(event.currentTarget.value);
-                  writeDraft(identity()?.id ?? '', props.question.id, event.currentTarget.value);
-                  setOption(undefined);
-                }}
-              />
-            </label>
-            <div class="question-actions">
-              <button type="button" onClick={() => void answer(true)}>
-                {tr('r16Skip')}
-              </button>
-              <button
-                type="submit"
-                class="primary"
-                disabled={option() === undefined && !text().trim()}
-              >
-                {busy() ? tr('r16Saving') : tr('r16Done')}
-              </button>
+            <div class="question-options">
+              <p>{props.question.text}</p>
+              <p role="status">
+                {tr('r16Waiting', {
+                  seconds: Math.max(0, Math.floor((props.now - props.question.createdAt) / 1000)),
+                })}
+              </p>
+              <For each={props.question.options}>
+                {(row, index) => (
+                  <label class="question-option">
+                    <input
+                      type="radio"
+                      name={props.question.id}
+                      value={index()}
+                      checked={option() === index()}
+                      onChange={() => {
+                        setOption(index());
+                        setText('');
+                      }}
+                    />
+                    <span>
+                      <strong>
+                        {String.fromCharCode(65 + index())}. {row.label}
+                      </strong>
+                      <small>{row.hint}</small>
+                    </span>
+                  </label>
+                )}
+              </For>
+              <label>
+                {tr('r16SomethingElse')}
+                <input
+                  type="text"
+                  maxlength={12000}
+                  value={text()}
+                  onInput={(event) => {
+                    setText(event.currentTarget.value);
+                    writeDraft(identity()?.id ?? '', props.question.id, event.currentTarget.value);
+                    setOption(undefined);
+                  }}
+                />
+              </label>
+              <small>{tr('r16QuestionKeys')}</small>
+              <Show when={error()}>
+                <p role="alert">{error()}</p>
+              </Show>
             </div>
           </fieldset>
+          <div class="question-actions">
+            <button type="button" disabled={busy() || readonly()} onClick={() => void answer(true)}>
+              {tr('r16Skip')}
+            </button>
+            <button
+              type="submit"
+              class="primary"
+              disabled={busy() || readonly() || (option() === undefined && !text().trim())}
+            >
+              {busy() ? tr('r16Saving') : tr('r16Done')}
+            </button>
+          </div>
         </form>
-        <small>{tr('r16QuestionKeys')}</small>
-      </Show>
-      <Show when={error()}>
-        <p role="alert">{error()}</p>
       </Show>
     </article>
   );

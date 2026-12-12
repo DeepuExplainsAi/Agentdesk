@@ -5578,3 +5578,44 @@ details:not([open]) > :not(summary) {
   flex-basis: var(--size-100pct);
   overflow-wrap: anywhere;
 }
+
+/* Batch 25 E1: the question card stays in the flow above the composer, capped at max(240px, 45vh).
+   The header is one line. The option list is the only scrolling part, with an explicit px max-height
+   derived from the same cap (the fieldset is not flex-shrunk). The action row sits fixed at the bottom of
+   the card, outside the fieldset and the scroll area. The list's vertical padding is 12px per side. */
+.question-list {
+  --question-card-cap: max(240px, 45vh);
+  max-height: calc(var(--question-card-cap) + 24px);
+}
+.question-card {
+  max-height: var(--question-card-cap);
+  padding: var(--size-8px) var(--size-12px);
+}
+.question-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--size-8px);
+  min-width: var(--size-zero);
+}
+.question-head h3 {
+  margin: var(--size-zero);
+  min-width: var(--size-zero);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.question-count {
+  flex: 0 0 auto;
+  font-size: var(--size-12px);
+}
+.question-card .question-options {
+  max-height: calc(var(--question-card-cap) - 190px);
+  overflow-y: auto;
+  min-height: var(--size-zero);
+}
+.question-card .question-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--size-8px);
+  padding-block-start: var(--size-8px);
+}
