@@ -1770,9 +1770,14 @@
   display: block;
   font-size: var(--size-13px);
   color: var(--text-muted);
-  /* Batch 24f item 3: one step toward the primary text colour, so the reason line under a disabled control reads clearly. */
+  /* Batch 24f item 3: one step toward the primary text colour, so the reason line under a disabled control reads clearly. Batch 25 E7: raised one more step (65%). */
   color: var(--soon-reason-color);
   margin-top: var(--size-4px);
+}
+
+/* Batch 25 E7: inside a provider row, '.provider-list-row small' (0,1,1) overrode the reason colour; this keeps the reason colour there without changing its size. */
+.provider-list-row .soon-reason {
+  color: var(--soon-reason-color);
 }
 
 /* R21-12: the two diagnostics buttons sit side by side with a gap, not flush. */
