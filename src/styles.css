@@ -5619,3 +5619,10 @@ details:not([open]) > :not(summary) {
   gap: var(--size-8px);
   padding-block-start: var(--size-8px);
 }
+
+/* Batch 25 E2: the phone and browser companion block starts collapsed in Settings. */
+.companion-summary {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}

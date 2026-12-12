@@ -222,124 +222,126 @@ export function CompanionPanel() {
   });
   return (
     <section aria-label={tr('m3bb6a1786f8c')}>
-      <h3>{tr('m3bb6a1786f8c')}</h3>
-      <p>{tr('m9fbc9b4da2fe')}</p>
-      <Show when={!install()}>
-        <span class="soon-reason">{tr('soonNativeService')}</span>
-      </Show>
-      <button disabled={!install()} onClick={() => void install()?.prompt()}>
-        {tr('m6ef786b6f4ee')}
-      </button>
-      <button
-        onClick={async () => {
-          const r = await act('extension.code');
-          if (r) setCode(r.code);
-        }}
-      >
-        {tr('m6eb224de1230')}
-      </button>
-      <Show when={code()}>
-        <p>{tr('m708330351cb6')}</p>
-        <output>{code()}</output>
-      </Show>
-      <Field label={tr('m2722c0f895d9')}>
-        <input
-          value={site()}
-          onInput={(e) => setSite(e.currentTarget.value)}
-          placeholder={tr('m50d7a905e304')}
-        />
-      </Field>
-      <For each={devices()}>
-        {(d) => (
-          <article>
-            <p>{d.id}</p>
-            <button
-              onClick={async () => {
-                await act('extension.grant', { id: d.id, origin: site(), allowed: true });
-                await refetch();
-              }}
-            >
-              {tr('me163e981a3b6')}
-              {d.id}
-            </button>
-            <For each={d.grants}>
-              {(origin: string) => (
-                <p>
-                  {origin}
-                  <button
-                    onClick={async () => {
-                      await act('extension.grant', { id: d.id, origin, allowed: false });
-                      await refetch();
-                    }}
-                  >
-                    {tr('m6b6c7b43972a')}
+      <details class="companion-details">
+        <summary class="companion-summary">{tr('m3bb6a1786f8c')}</summary>
+        <p>{tr('m9fbc9b4da2fe')}</p>
+        <Show when={!install()}>
+          <span class="soon-reason">{tr('soonNativeService')}</span>
+        </Show>
+        <button disabled={!install()} onClick={() => void install()?.prompt()}>
+          {tr('m6ef786b6f4ee')}
+        </button>
+        <button
+          onClick={async () => {
+            const r = await act('extension.code');
+            if (r) setCode(r.code);
+          }}
+        >
+          {tr('m6eb224de1230')}
+        </button>
+        <Show when={code()}>
+          <p>{tr('m708330351cb6')}</p>
+          <output>{code()}</output>
+        </Show>
+        <Field label={tr('m2722c0f895d9')}>
+          <input
+            value={site()}
+            onInput={(e) => setSite(e.currentTarget.value)}
+            placeholder={tr('m50d7a905e304')}
+          />
+        </Field>
+        <For each={devices()}>
+          {(d) => (
+            <article>
+              <p>{d.id}</p>
+              <button
+                onClick={async () => {
+                  await act('extension.grant', { id: d.id, origin: site(), allowed: true });
+                  await refetch();
+                }}
+              >
+                {tr('me163e981a3b6')}
+                {d.id}
+              </button>
+              <For each={d.grants}>
+                {(origin: string) => (
+                  <p>
                     {origin}
-                  </button>
-                </p>
-              )}
-            </For>
-            <button
-              onClick={async () => {
-                await act('extension.revoke', { id: d.id });
-                await refetch();
-              }}
-            >
-              {tr('mae4c706e1472')}
-              {d.id}
-            </button>
-          </article>
-        )}
-      </For>
-      <Show when={!('serviceWorker' in navigator) || !('PushManager' in window)}>
-        <span class="soon-reason">{tr('soonNativeService')}</span>
-      </Show>
-      <button
-        disabled={!('serviceWorker' in navigator) || !('PushManager' in window)}
-        onClick={async () => {
-          try {
-            if (
-              !('Notification' in window) ||
-              (await Notification.requestPermission()) !== 'granted'
-            ) {
+                    <button
+                      onClick={async () => {
+                        await act('extension.grant', { id: d.id, origin, allowed: false });
+                        await refetch();
+                      }}
+                    >
+                      {tr('m6b6c7b43972a')}
+                      {origin}
+                    </button>
+                  </p>
+                )}
+              </For>
+              <button
+                onClick={async () => {
+                  await act('extension.revoke', { id: d.id });
+                  await refetch();
+                }}
+              >
+                {tr('mae4c706e1472')}
+                {d.id}
+              </button>
+            </article>
+          )}
+        </For>
+        <Show when={!('serviceWorker' in navigator) || !('PushManager' in window)}>
+          <span class="soon-reason">{tr('soonNativeService')}</span>
+        </Show>
+        <button
+          disabled={!('serviceWorker' in navigator) || !('PushManager' in window)}
+          onClick={async () => {
+            try {
+              if (
+                !('Notification' in window) ||
+                (await Notification.requestPermission()) !== 'granted'
+              ) {
+                notify(tr('me1deecaeebcd'));
+                return;
+              }
+              const key = await command('push.key');
+              const sw = await navigator.serviceWorker.ready;
+              const raw = atob(key.publicKey.replace(/-/g, '+').replace(/_/g, '/'));
+              const sub = await sw.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey: Uint8Array.from(raw, (c) => c.charCodeAt(0)),
+              });
+              await act('push.subscribe', { ...sub.toJSON(), name: 'Browser device' });
+              await refreshPush();
+            } catch {
               notify(tr('me1deecaeebcd'));
-              return;
             }
-            const key = await command('push.key');
-            const sw = await navigator.serviceWorker.ready;
-            const raw = atob(key.publicKey.replace(/-/g, '+').replace(/_/g, '/'));
-            const sub = await sw.pushManager.subscribe({
-              userVisibleOnly: true,
-              applicationServerKey: Uint8Array.from(raw, (c) => c.charCodeAt(0)),
-            });
-            await act('push.subscribe', { ...sub.toJSON(), name: 'Browser device' });
-            await refreshPush();
-          } catch {
-            notify(tr('me1deecaeebcd'));
-          }
-        }}
-      >
-        {tr('mea9e7160c9c3')}
-      </button>
-      <For each={push()}>
-        {(d) => (
-          <p>
-            {d.name}
-            <button onClick={() => void act('push.test', { id: d.id })}>
-              {tr('mc1bea76e7c93')}
-              {d.id}
-            </button>
-            <button
-              onClick={async () => {
-                await act('push.revoke', { id: d.id });
-                await refreshPush();
-              }}
-            >
-              {tr('mdbb99a7035f5')}
-              {d.id}
-            </button>
-          </p>
-        )}
-      </For>
+          }}
+        >
+          {tr('mea9e7160c9c3')}
+        </button>
+        <For each={push()}>
+          {(d) => (
+            <p>
+              {d.name}
+              <button onClick={() => void act('push.test', { id: d.id })}>
+                {tr('mc1bea76e7c93')}
+                {d.id}
+              </button>
+              <button
+                onClick={async () => {
+                  await act('push.revoke', { id: d.id });
+                  await refreshPush();
+                }}
+              >
+                {tr('mdbb99a7035f5')}
+                {d.id}
+              </button>
+            </p>
+          )}
+        </For>
+      </details>
     </section>
   );
 }
