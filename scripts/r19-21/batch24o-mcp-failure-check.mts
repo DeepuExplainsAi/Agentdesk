@@ -8,13 +8,15 @@ import { chromiumOptions } from '../../server/chromium';
 import { startStack, freshOwner } from './harness.mts';
 
 const tag = process.argv[2] || 'run';
+const W = Number(process.env.VIEW_WIDTH || 1440);
+const H = W === 390 ? 844 : 900;
 const SENTENCE = 'MCP process ended before responding';
 const FIXTURE = resolve('tests/fixtures/mcp-server.mjs');
 const browser = await chromium.launch(await chromiumOptions());
 const stack = await startStack();
 let ok = false;
 try {
-  const { page } = await freshOwner(browser, stack.webUrl);
+  const { page } = await freshOwner(browser, stack.webUrl, { width: W, height: H });
   await page.getByRole('button', { name: 'Library', exact: true }).first().click();
   await page.waitForTimeout(800);
   await page.getByRole('button', { name: 'MCP servers', exact: true }).first().click();
@@ -27,7 +29,7 @@ try {
   await page.getByRole('button', { name: 'List tools for Stops' }).click();
   await page.getByText(SENTENCE, { exact: false }).first().waitFor({ timeout: 30000 });
   const sentenceShown = (await page.getByText(SENTENCE, { exact: false }).count()) > 0;
-  await page.screenshot({ path: `artifacts/r19-21/screens/batch24o-mcp-failure-1440-${tag}.png` });
+  await page.screenshot({ path: `artifacts/r19-21/screens/batch24o-mcp-failure-${W}-${tag}.png` });
   await page.waitForTimeout(300);
   const lines = stack
     .apiLog()

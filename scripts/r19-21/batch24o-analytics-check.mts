@@ -6,10 +6,12 @@ import { chromiumOptions } from '../../server/chromium';
 import { openSeededThread } from './thread-seed.mts';
 
 const tag = process.argv[2] || 'run';
+const W = Number(process.env.VIEW_WIDTH || 1440);
+const H = W === 390 ? 844 : 900;
 const browser = await chromium.launch(await chromiumOptions());
 let ok = false;
 try {
-  const s = await openSeededThread(browser, { width: 1440, height: 900 }, { replyWait: 4000 });
+  const s = await openSeededThread(browser, { width: W, height: H }, { replyWait: 4000 });
   try {
     const page = s.page;
     await page
@@ -26,7 +28,7 @@ try {
     const interval = text.includes('at most once per day per install');
     const none = text.includes('Nothing has been sent.');
     await record.screenshot({
-      path: `artifacts/r19-21/screens/batch24o-analytics-record-1440-${tag}.png`,
+      path: `artifacts/r19-21/screens/batch24o-analytics-record-${W}-${tag}.png`,
     });
     ok = interval && none;
     console.log(

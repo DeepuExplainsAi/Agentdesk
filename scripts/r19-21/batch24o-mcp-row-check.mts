@@ -10,13 +10,15 @@ import { chromiumOptions } from '../../server/chromium';
 import { startStack, freshOwner } from './harness.mts';
 
 const tag = process.argv[2] || 'run';
+const W = Number(process.env.VIEW_WIDTH || 1440);
+const H = W === 390 ? 844 : 900;
 const FIXTURE = resolve('tests/fixtures/mcp-server.mjs');
 const TRACE = 'The server stopped during the call. AgentDesk restarted it and retried once.';
 const browser = await chromium.launch(await chromiumOptions());
 const stack = await startStack();
 const results: Record<string, boolean> = {};
 try {
-  const { page } = await freshOwner(browser, stack.webUrl);
+  const { page } = await freshOwner(browser, stack.webUrl, { width: W, height: H });
   await page.getByRole('button', { name: 'Library', exact: true }).first().click();
   await page.waitForTimeout(800);
   await page.getByRole('button', { name: 'MCP servers', exact: true }).first().click();
@@ -66,7 +68,7 @@ try {
   results.item3Action = failedText.includes('refused');
   results.item3Names = true;
   await page.screenshot({
-    path: `artifacts/r19-21/screens/batch24o-item3-failed-row-1440-${tag}.png`,
+    path: `artifacts/r19-21/screens/batch24o-item3-failed-row-${W}-${tag}.png`,
   });
 
   // Item 4
@@ -77,7 +79,7 @@ try {
   results.item4Trace = (await traceLine.count()) === 1;
   results.item4Done = (await page.getByText('done', { exact: false }).count()) > 0;
   await page.screenshot({
-    path: `artifacts/r19-21/screens/batch24o-item4-restart-trace-1440-${tag}.png`,
+    path: `artifacts/r19-21/screens/batch24o-item4-restart-trace-${W}-${tag}.png`,
   });
 } finally {
   await browser.close();
