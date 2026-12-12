@@ -26,7 +26,8 @@ const CREDENTIAL_PARAM = /token|key|secret|pass|pwd|sig|auth|code|session|creden
 export function scrubUrls(text: string): string {
   // An apostrophe can sit inside a URL value, so the match runs through it. A quote that closes the
   // URL in running text is kept outside the match.
-  return text.replace(/https?:\/\/[^\s"<>]+/gi, (match) => {
+  // A match never runs into another URL's scheme, so a quoted URL placed right after this one is scrubbed as its own match.
+  return text.replace(/https?:\/\/(?:(?!https?:\/\/)[^\s"<>])+/gi, (match) => {
     const trailing = match.endsWith("'") ? "'" : '';
     const raw = trailing ? match.slice(0, -1) : match;
     try {
