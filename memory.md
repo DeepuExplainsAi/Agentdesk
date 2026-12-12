@@ -433,7 +433,7 @@ Open at 426b3db (each needs its own red/green and 1440 and 390 screens where a s
 
 ## Batch 25 status at da534f6 (review pass and Part F gates; supersedes the 6fed9a5 section above)
 
-Recovery: the local branch had been left at the base commit 165917009 with 119 modified files. The working tree matched origin/arena/bd385eda-agentdesk at 6fed9a5 for every tracked file; the index and HEAD were reset to origin (mixed reset, no history rewritten). A backup patch of the pre-reset diff was kept at /tmp/pre-reset-vs-base.patch.
+Recovery: the local branch had been left at the base commit 165917009 with 119 modified files. The working tree matched origin/<session branch> at 6fed9a5 for every tracked file; the index and HEAD were reset to origin (mixed reset, no history rewritten). A backup patch of the pre-reset diff was kept at /tmp/pre-reset-vs-base.patch.
 
 Review 6297971002 (PR #4). Note: the nine requested findings do not match the review's nine inline comments. The inline comments are: E1 check readable verdict, surface-guard More-pages selector, event-stream snapshot on reconnect, runtime CLI resume partial, api.ts epoch (valid, fixed), Conversation copied-branch edit, net-log Toggle storage failure, turn-notice latest attempt, ping test mock close. Plus architecture rows: line-cap/stdin (fixed under item 3), crash-backoff stop not cancelling restart, process-group ID reuse on crash recovery. Not yet addressed: all of those except the api.ts epoch.
 - 1 persistent CLI error text neutral: 3aff7a9 (red 1 failed; green 3 passed).
