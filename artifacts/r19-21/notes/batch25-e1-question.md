@@ -29,3 +29,87 @@ viewport: 390
 geometry: {"cardTop":381.40625,"cardBottom":819.40625,"tailTop":-546,"tailBottom":21,"vh":844,"tailInView":false,"tailCovered":false}
 thread clear of the question card and at least 30% of the viewport tall: no
 result: FAIL
+debug: {"timeline":[120,439],"questionList":[439,799],"questionCard":[451,856],"composer":[799,900],"timelineScroll":[603,922,319],"vh":900}
+viewport: 1440
+geometry: {"cardTop":451,"cardBottom":856,"tailTop":-100,"tailBottom":89,"vh":900,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":439,"listBottom":799,"doneTop":1193,"doneBottom":1226}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: yes
+result: FAIL
+debug: {"timeline":[120,369],"questionList":[369,707],"questionCard":[381,819],"composer":[707,844],"timelineScroll":[1549,1798,249],"vh":844}
+viewport: 390
+geometry: {"cardTop":381.40625,"cardBottom":819.40625,"tailTop":-546,"tailBottom":21,"vh":844,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":369,"listBottom":707,"doneTop":1204,"doneBottom":1237}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: no
+result: FAIL
+debug: {"timeline":[120,493],"questionList":[493,799],"questionCard":[505,634],"composer":[799,900],"timelineScroll":[549,922,373],"vh":900}
+viewport: 1440
+geometry: {"cardTop":505,"cardBottom":634,"tailTop":-46,"tailBottom":143,"vh":900,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":493,"listBottom":799,"doneTop":780,"doneBottom":813}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: yes
+result: FAIL
+debug: {"timeline":[120,420],"questionList":[420,707],"questionCard":[432,548],"composer":[707,844],"timelineScroll":[1498,1798,300],"vh":844}
+viewport: 390
+geometry: {"cardTop":432.046875,"cardBottom":548.125,"tailTop":-495,"tailBottom":72,"vh":844,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":420,"listBottom":707,"doneTop":712,"doneBottom":745}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: yes
+result: FAIL
+debug: {"timeline":[120,439],"questionList":[439,799],"questionCard":[451,856],"composer":[799,900],"timelineScroll":[603,922,319],"vh":900}
+viewport: 1440
+geometry: {"cardTop":868,"cardBottom":1273,"tailTop":-100,"tailBottom":89,"vh":900,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":439,"listBottom":799,"doneTop":1193,"doneBottom":1226}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: yes
+result: FAIL
+debug: {"timeline":[120,369],"questionList":[369,707],"questionCard":[381,819],"composer":[707,844],"timelineScroll":[1549,1798,249],"vh":844}
+viewport: 390
+geometry: {"cardTop":831.40625,"cardBottom":1302.40625,"tailTop":-546,"tailBottom":21,"vh":844,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":369,"listBottom":707,"doneTop":1204,"doneBottom":1237}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: no
+result: FAIL
+debug: {"timeline":[120,420],"questionList":[420,707],"questionCard":[432,548],"composer":[707,844],"timelineScroll":[1498,1798,300],"vh":844}
+viewport: 390
+geometry: {"cardTop":560.125,"cardBottom":683,"tailTop":-495,"tailBottom":72,"vh":844,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":420,"listBottom":707,"doneTop":712,"doneBottom":745,"doneText":"Done","inCard":true,"cards":2,"pendingCards":["432-548","560-683"]}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: yes
+result: FAIL
+debug: {"timeline":[120,420],"questionList":[420,707],"questionCard":[432,679],"composer":[707,844],"timelineScroll":[1498,1798,300],"vh":844}
+viewport: 390
+geometry: {"cardTop":691,"cardBottom":937.953125,"tailTop":-495,"tailBottom":72,"vh":844,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":420,"listBottom":707,"doneTop":1064,"doneBottom":1097,"doneText":"Done","inCard":true,"cards":2,"pendingCards":["432-679","691-938"]}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: yes
+result: FAIL
+debug: {"timeline":[120,439],"questionList":[439,799],"questionCard":[451,856],"composer":[799,900],"timelineScroll":[603,922,319],"vh":900}
+viewport: 1440
+geometry: {"cardTop":451,"cardBottom":856,"tailTop":-100,"tailBottom":89,"vh":900,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":439,"listBottom":799,"doneTop":776,"doneBottom":809,"doneText":"Done","inCard":true,"cards":2,"pendingCards":["451-856","868-1273"]}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: yes
+result: FAIL
+debug: {"timeline":[120,369],"questionList":[369,707],"questionCard":[381,819],"composer":[707,844],"timelineScroll":[1549,1798,249],"vh":844}
+viewport: 390
+geometry: {"cardTop":381.40625,"cardBottom":819.40625,"tailTop":-546,"tailBottom":21,"vh":844,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":369,"listBottom":707,"doneTop":721,"doneBottom":754,"doneText":"Done","inCard":true,"cards":2,"pendingCards":["381-819","831-1302"]}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: no
+result: FAIL
+debug: {"timeline":[120,493],"questionList":[493,799],"questionCard":[505,771],"composer":[799,900],"timelineScroll":[549,922,373],"vh":900}
+viewport: 1440
+geometry: {"cardTop":505,"cardBottom":771,"tailTop":-46,"tailBottom":143,"vh":900,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":493,"listBottom":799,"doneTop":830,"doneBottom":863,"doneText":"Done","inCard":true,"cards":2,"pendingCards":["505-771","783-1049"]}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: yes
+result: FAIL
+debug: {"timeline":[120,420],"questionList":[420,707],"questionCard":[432,679],"composer":[707,844],"timelineScroll":[1498,1798,300],"vh":844}
+viewport: 390
+geometry: {"cardTop":432.046875,"cardBottom":679,"tailTop":-495,"tailBottom":72,"vh":844,"tailInView":false,"tailCovered":false}
+question actions: {"listTop":420,"listBottom":707,"doneTop":772,"doneBottom":805,"doneText":"Done","inCard":true,"cards":2,"pendingCards":["432-679","691-938"]}
+card actions fully visible in the list: no
+thread clear of the question card and at least 30% of the viewport tall: yes
+result: FAIL

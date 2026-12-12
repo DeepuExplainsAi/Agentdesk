@@ -21,6 +21,7 @@ const LONG =
   ).join(' ') +
   ' ' +
   TAIL;
+const PENDING_CARD = `const pendingCard = () => Array.from(document.querySelectorAll('.question-card')).filter((c) => c.querySelector('.question-actions'))[0];`;
 const fake = await startFakeProvider();
 const stack = await startStack();
 let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
@@ -64,7 +65,8 @@ try {
   await page.waitForTimeout(600);
   const geo = (await page.evaluate(
     `(() => {
-      const card = document.querySelector('.question-card');
+      ${PENDING_CARD}
+      const card = pendingCard();
       const tail = Array.from(document.querySelectorAll('.message, .message-text, p, div')).filter(e => e.children.length === 0 && (e.textContent||'').includes(${JSON.stringify(TAIL)})).pop();
       if (!card || !tail) return null;
       const c = card.getBoundingClientRect();
@@ -82,16 +84,33 @@ try {
   say(`debug: ${JSON.stringify(dbg)}`);
   say(`viewport: ${width}`);
   say(`geometry: ${JSON.stringify(geo)}`);
+  // The card's Done button must sit fully inside the question list's visible box: an action below the
+  // list's bottom edge is clipped and cannot be reached without scrolling inside the list.
+  const actions = (await page.evaluate(
+    `(() => {
+      ${PENDING_CARD}
+      const list = document.querySelector('.question-list');
+      const done = Array.from(pendingCard().querySelectorAll('.question-actions button')).pop();
+      if (!list || !done) return null;
+      const l = list.getBoundingClientRect();
+      const d = done.getBoundingClientRect();
+      return { listTop: Math.round(l.top), listBottom: Math.round(l.bottom), doneTop: Math.round(d.top), doneBottom: Math.round(d.bottom), doneText: (done.textContent || '').trim(), inCard: !!done.closest('.question-card'), cards: document.querySelectorAll('.question-card').length, pendingCards: Array.from(document.querySelectorAll('.question-card')).filter((c) => c.querySelector('.question-actions')).map((c) => Math.round(c.getBoundingClientRect().top) + '-' + Math.round(c.getBoundingClientRect().bottom)) };
+    })()`,
+  )) as any;
+  say(`question actions: ${JSON.stringify(actions)}`);
+  const actionsVisible =
+    !!actions && actions.doneTop >= actions.listTop && actions.doneBottom <= actions.listBottom;
   const readable =
     !!dbg.timeline &&
     !!dbg.questionList &&
     dbg.timeline[1] <= dbg.questionList[0] &&
     dbg.timeline[1] - dbg.timeline[0] >= 0.3 * dbg.vh;
+  say(`card actions fully visible in the list: ${actionsVisible ? 'yes' : 'no'}`);
   say(
     `thread clear of the question card and at least 30% of the viewport tall: ${readable ? 'yes' : 'no'}`,
   );
   await page.screenshot({ path: `${shots}/batch25-e1-${width}-${tag}.png` });
-  ok = readable;
+  ok = readable && actionsVisible;
   say(`result: ${ok ? 'PASS' : 'FAIL'}`);
 } catch (error) {
   say('error: ' + (error as Error).message);
