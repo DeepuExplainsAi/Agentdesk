@@ -509,3 +509,19 @@ Still open at fb5614a:
 - Part F root docs (implementation-plan.md, feature-tracker.md, K3/B/C/D/F rows, 24n section): not started this turn.
 - E3 exchange and Delegation entries: not probed.
 - K4: artifact names unreadable; report only.
+
+## Batch 25 status at 7b26a02 (this turn; supersedes the fb5614a section above)
+
+Part A (24o item 4 at 390): probe `batch24o-item4-placement-check.mts`. Red a40a8de at 390: row 739-863 px, action out of view, toast 769-819 px over the row. Fix 6beb857: the failed approval row is scrolled into view once (block end); `.library-content` (1440) and `.library-workspace` (390) get bottom padding and scroll-padding of 100 px. Green: 390 row 620-744 px, toast clear, action clickable; 1440 row 676-800 px, toast clear. The restart-sentence probe `batch24o-mcp-row-check.mts` still expects a restart after a stop that follows dispatch; `08a3c06` does not retry that case, so that row stays open.
+
+Part B (C3, 24 real no-ops). Done, one probe per group, red before fix, green at 1440 and 390:
+- Silent successes show Saved or Up to date: 4d6a9c9 (red), d29bc4a (fix). Covers Refresh operations x2, Save backup schedule x2, Save surface preferences x2, Refresh MCP approvals.
+- Downloads show Download started: 0935597 (red), 4aff87f (fix). Covers Export diagnostics x2, Export recorded usage CSV.
+- Voice controls disabled with one reason when no voice is installed: (red) then e23873c. Covers Spoken replies voice, Listen, Stop.
+- Required-field buttons disabled with reason until filled: (red) then cb6e8ff. Covers Change password, Create invitation link, Add MCP server.
+- Cancel on the New agent page leaves the create form: (red) then 7b26a02. Covers Agents Cancel.
+Open: More pages Cancel (same header Cancel per the surface; not re-run), Import workflow (file chooser is not visible to the click-through), Thread agent select (Channels), Usage agent select, Schedule filter by agent, Notifications All agents and All conversations. Not classified yet. The C3 test reads the committed click-through JSON, which still records 24 no-ops; it turns green only after the click-through is re-run.
+
+Gates at 7b26a02: vitest 189 files, 188 passed, 1 failed (tests/r20-9-noop-classification.test.ts, stale artifact: 24 no-ops); tests 621 passed, 1 failed, 2 skipped. tsc exit 0. verify-runner-containment 11 passed, 0 failed, 2 skipped. init.sh exit 0. settings sweep 536 controls, 0 failures.
+
+Not started this turn: Part C findings 8 and 9; Part D root docs (implementation-plan.md, feature-tracker.md, 24n rows); E3 exchange and Delegation (guard only, no change).
