@@ -5633,6 +5633,6 @@ details:not([open]) > :not(summary) {
 /* Batch 25 E4: the context estimate line sits on its own row between the question list and the composer. */
 .composer-area > .context-estimate-row {
   display: block;
-  margin-top: var(--size-8px);
-  margin-bottom: var(--size-8px);
+  margin-top: var(--size-4px);
+  margin-bottom: var(--size-4px);
 }

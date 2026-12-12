@@ -6,3 +6,7 @@
 390 after result: PASS
 1440 after measure: {"smallLines":null,"small":{"top":824,"bottom":839},"list":{"top":439,"bottom":815},"composer":{"top":848,"bottom":892},"gapAbove":9,"gapBelow":9}
 1440 after result: PASS
+390 after-4px measure: {"smallLines":null,"small":{"top":743,"bottom":788},"list":{"top":388,"bottom":739},"composer":{"top":792,"bottom":836},"gapAbove":4,"gapBelow":4}
+390 after-4px result: PASS
+1440 after-4px measure: {"smallLines":null,"small":{"top":829,"bottom":844},"list":{"top":449,"bottom":825},"composer":{"top":848,"bottom":892},"gapAbove":4,"gapBelow":4}
+1440 after-4px result: PASS
