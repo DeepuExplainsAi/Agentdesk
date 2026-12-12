@@ -181,78 +181,81 @@ export default function Schedule() {
           </div>
         </div>
       </Show>
-      <div class="section-heading space">
-        <h2>{tr('ma880bf1b87de')}</h2>
-        <Badge>
-          {routines().length}
-          {tr('m88c4fa961179')}
-        </Badge>
-      </div>
-      <Show
-        when={routines().length}
-        fallback={
-          <Empty icon="calendar" title={tr('m7a10c6f92006')} description={tr('m27130fe359ba')}>
-            <button
-              class="subtle"
-              onClick={() =>
-                snapshot()?.agents.length ? setEditing(null) : notify(tr('mbcdc1892bdd9'))
-              }
-            >
-              {tr('m2a57eb687471')}
-              <Icon name="plus" size="var(--size-14px)" />
-            </button>
-          </Empty>
-        }
-      >
-        <div class="record-list routine-list">
-          <For each={routines()}>
-            {(r) => {
-              const a = () => snapshot()?.agents.find((a) => a.id === r.agentId);
-              return (
-                <div>
-                  <Avatar
-                    id={a()?.id}
-                    eyes={a()?.avatarEyes}
-                    finish={a()?.avatarStyle}
-                    hue={a()?.hue}
-                    shape={a()?.shape}
-                    size="var(--size-35px)"
-                  />
-                  <button class="record-title" onClick={() => setEditing(r)}>
-                    <strong>{r.name}</strong>
-                    <small>{format(r)}</small>
-                  </button>
-                  <Badge tone={r.enabled ? 'green' : ''}>
-                    {r.enabled ? tr('m4724f344c1c0') : tr('me159b06187d3')}
-                  </Badge>
-                  <IconButton
-                    icon="play"
-                    label={tr('m1920a18461a6', { v0: r.name })}
-                    onClick={async () => {
-                      if (await act('routine.run', { id: r.id, requestId: crypto.randomUUID() }))
-                        notify(tr('mc597a8a6950a'));
-                    }}
-                  />
-                  <Toggle
-                    label={tr('mc92843ec192c', { v0: r.name })}
-                    value={r.enabled}
-                    onChange={(enabled) => void act('routine.toggle', { id: r.id, enabled })}
-                  />
-                  <IconButton
-                    icon="edit"
-                    label={tr('meab6cca5fe7d', { v0: r.name })}
-                    onClick={() => setEditing(r)}
-                  />
-                  <IconButton
-                    icon="trash"
-                    label={tr('m3468c78743f0', { v0: r.name })}
-                    onClick={() => void act('routine.delete', { id: r.id })}
-                  />
-                </div>
-              );
-            }}
-          </For>
+      {/* Batch 25 E6: in Calendar view with no routine, the create intro is the one empty surface. */}
+      <Show when={routines().length || view() !== 'Calendar'}>
+        <div class="section-heading space">
+          <h2>{tr('ma880bf1b87de')}</h2>
+          <Badge>
+            {routines().length}
+            {tr('m88c4fa961179')}
+          </Badge>
         </div>
+        <Show
+          when={routines().length}
+          fallback={
+            <Empty icon="calendar" title={tr('m7a10c6f92006')} description={tr('m27130fe359ba')}>
+              <button
+                class="subtle"
+                onClick={() =>
+                  snapshot()?.agents.length ? setEditing(null) : notify(tr('mbcdc1892bdd9'))
+                }
+              >
+                {tr('m2a57eb687471')}
+                <Icon name="plus" size="var(--size-14px)" />
+              </button>
+            </Empty>
+          }
+        >
+          <div class="record-list routine-list">
+            <For each={routines()}>
+              {(r) => {
+                const a = () => snapshot()?.agents.find((a) => a.id === r.agentId);
+                return (
+                  <div>
+                    <Avatar
+                      id={a()?.id}
+                      eyes={a()?.avatarEyes}
+                      finish={a()?.avatarStyle}
+                      hue={a()?.hue}
+                      shape={a()?.shape}
+                      size="var(--size-35px)"
+                    />
+                    <button class="record-title" onClick={() => setEditing(r)}>
+                      <strong>{r.name}</strong>
+                      <small>{format(r)}</small>
+                    </button>
+                    <Badge tone={r.enabled ? 'green' : ''}>
+                      {r.enabled ? tr('m4724f344c1c0') : tr('me159b06187d3')}
+                    </Badge>
+                    <IconButton
+                      icon="play"
+                      label={tr('m1920a18461a6', { v0: r.name })}
+                      onClick={async () => {
+                        if (await act('routine.run', { id: r.id, requestId: crypto.randomUUID() }))
+                          notify(tr('mc597a8a6950a'));
+                      }}
+                    />
+                    <Toggle
+                      label={tr('mc92843ec192c', { v0: r.name })}
+                      value={r.enabled}
+                      onChange={(enabled) => void act('routine.toggle', { id: r.id, enabled })}
+                    />
+                    <IconButton
+                      icon="edit"
+                      label={tr('meab6cca5fe7d', { v0: r.name })}
+                      onClick={() => setEditing(r)}
+                    />
+                    <IconButton
+                      icon="trash"
+                      label={tr('m3468c78743f0', { v0: r.name })}
+                      onClick={() => void act('routine.delete', { id: r.id })}
+                    />
+                  </div>
+                );
+              }}
+            </For>
+          </div>
+        </Show>
       </Show>
       <Show when={editing() !== undefined}>
         <RoutineForm routine={editing() || undefined} onClose={() => setEditing(undefined)} />
