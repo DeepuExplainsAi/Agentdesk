@@ -36,7 +36,6 @@ export function AppearanceControls() {
         >
           <option value={'purple'}>{tr('m8e0a1b0ada42')}</option>
           <option value={'blue'}>{tr('m16477688c0e0')}</option>
-          <option value={'green'}>{tr('mba4788b226aa')}</option>
         </select>
       </Field>
       <Field label={tr('md4207c54a6bf')}>
