@@ -16,6 +16,7 @@ export function McpSettings() {
     [args, setArgs] = createSignal('[]');
   const [tools, setTools] = createSignal<any>();
   const scrolledTo = new Set<string>();
+  const [refreshNote, setRefreshNote] = createSignal('');
   const [argumentsJson, setArgumentsJson] = createSignal('{}');
   // Batch 24o item 3: a failed call still changes the approval (to failed), so the list reloads on error too.
   const run = async (name: string, input: any = {}) => {
@@ -208,9 +209,15 @@ export function McpSettings() {
           </For>
         </Show>
         <h3>{tr('m6b6b1a3c31c0')}</h3>
-        <button class="subtle" onClick={() => void run('mcp.servers')}>
+        <button
+          class="subtle"
+          onClick={async () => {
+            if (await run('mcp.servers')) setRefreshNote(tr('c3UpToDate'));
+          }}
+        >
           {tr('md66482e26660')}
         </button>
+        <span role="status">{refreshNote()}</span>
         <For each={data().approvals}>
           {(request: any) => (
             <div

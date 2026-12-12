@@ -8,6 +8,7 @@ import Avatar from './Avatar';
 export default function SurfacePreferences(props: { island: boolean }) {
   const key = () => (props.island ? 'islandPreferences' : 'dockPreferences');
   const [draft, setDraft] = createSignal(readSurface(snapshot()?.settings[key()]));
+  const [saved, setSaved] = createSignal(false);
   const [busy, setBusy] = createSignal(false),
     [error, setError] = createSignal('');
   const change = (value: Partial<Preferences>) => setDraft({ ...draft(), ...value });
@@ -30,9 +31,11 @@ export default function SurfacePreferences(props: { island: boolean }) {
         e.preventDefault();
         setBusy(true);
         setError('');
+        setSaved(false);
         try {
           await command('settings.update', { [key()]: draft() });
           setSnapshot(await command<Snapshot>('workspace.snapshot'));
+          setSaved(true);
         } catch (e) {
           setError(e instanceof Error ? e.message : String(e));
         } finally {
@@ -184,6 +187,9 @@ export default function SurfacePreferences(props: { island: boolean }) {
           </For>
         </div>
         <button>{tr('m972e71748591')}</button>
+        <Show when={saved()}>
+          <span role="status">{tr('c3Saved')}</span>
+        </Show>
       </fieldset>
       <Show when={error()}>
         <p role="alert">{error()}</p>

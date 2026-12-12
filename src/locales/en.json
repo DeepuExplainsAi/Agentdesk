@@ -2424,5 +2424,7 @@
   "m0866d648739e": "Web request",
   "m463f0e5e3b13": "Event stream",
   "mcffed223daee": "Timer",
-  "mb1cafd6e0dc4": "Only the last {seconds} seconds are shown. Rows leave this list on their own."
+  "mb1cafd6e0dc4": "Only the last {seconds} seconds are shown. Rows leave this list on their own.",
+  "c3Saved": "Saved",
+  "c3UpToDate": "Up to date"
 }

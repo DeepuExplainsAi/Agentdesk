@@ -2424,5 +2424,7 @@
   "m0866d648739e": "Requête web",
   "m463f0e5e3b13": "Flux d'événements",
   "mcffed223daee": "Minuterie",
-  "mb1cafd6e0dc4": "Seules les {seconds} dernières secondes sont affichées. Les lignes sortent seules de la liste."
+  "mb1cafd6e0dc4": "Seules les {seconds} dernières secondes sont affichées. Les lignes sortent seules de la liste.",
+  "c3Saved": "Enregistré",
+  "c3UpToDate": "À jour"
 }

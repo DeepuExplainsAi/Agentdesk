@@ -117,7 +117,8 @@ export function AdapterManager() {
 }
 export function OperationsPanel() {
   const [data, { refetch }] = createResource(() => command('operations.status'));
-  const [interval, setInterval] = createSignal('off'),
+  const [note, setNote] = createSignal(''),
+    [interval, setInterval] = createSignal('off'),
     [retention, setRetention] = createSignal(7),
     [encrypted, setEncrypted] = createSignal(false);
   return (
@@ -134,7 +135,14 @@ export function OperationsPanel() {
         {data()?.diskBytes || 0}
         {tr('m277089d91c0b')}
       </p>
-      <button onClick={() => void refetch()}>{tr('m6c761980b0c2')}</button>
+      <button
+        onClick={async () => {
+          await refetch();
+          setNote(tr('c3UpToDate'));
+        }}
+      >
+        {tr('m6c761980b0c2')}
+      </button>
       <button
         onClick={async () => {
           const r = await act('operations.integrity');
@@ -175,10 +183,12 @@ export function OperationsPanel() {
             encrypted: encrypted(),
           });
           await refetch();
+          setNote(tr('c3Saved'));
         }}
       >
         {tr('m7ba081b8c297')}
       </button>
+      <span role="status">{note()}</span>
       <button
         onClick={async () => {
           await act('operations.backup');

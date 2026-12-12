@@ -2424,5 +2424,7 @@
   "m0866d648739e": "Solicitud web",
   "m463f0e5e3b13": "Flujo de eventos",
   "mcffed223daee": "Temporizador",
-  "mb1cafd6e0dc4": "Solo se muestran los últimos {seconds} segundos. Las filas salen de la lista solas."
+  "mb1cafd6e0dc4": "Solo se muestran los últimos {seconds} segundos. Las filas salen de la lista solas.",
+  "c3Saved": "Guardado",
+  "c3UpToDate": "Al día"
 }
