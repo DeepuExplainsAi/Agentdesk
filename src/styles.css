@@ -5585,11 +5585,13 @@ details:not([open]) > :not(summary) {
    the card, outside the fieldset and the scroll area. The list's vertical padding is 12px per side. */
 .question-list {
   --question-card-cap: max(240px, 45vh);
-  max-height: calc(var(--question-card-cap) + 24px);
+  --question-list-max: calc(var(--question-card-cap) + var(--size-24px));
+  max-height: var(--question-list-max);
 }
 .question-card {
   max-height: var(--question-card-cap);
-  padding: var(--size-8px) var(--size-12px);
+  padding-block: var(--size-8px);
+  padding-inline: var(--size-12px);
 }
 .question-head {
   display: flex;
@@ -5609,7 +5611,8 @@ details:not([open]) > :not(summary) {
   font-size: var(--size-12px);
 }
 .question-card .question-options {
-  max-height: calc(var(--question-card-cap) - 190px);
+  --question-options-max: calc(var(--question-card-cap) - var(--size-190px));
+  max-height: var(--question-options-max);
   overflow-y: auto;
   min-height: var(--size-zero);
 }
@@ -5623,7 +5626,7 @@ details:not([open]) > :not(summary) {
 /* Batch 25 E2: the phone and browser companion block starts collapsed in Settings. */
 .companion-summary {
   cursor: pointer;
-  font-weight: 600;
+  font-weight: var(--design-29);
   list-style: none;
 }
 
