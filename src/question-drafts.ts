@@ -1,3 +1,4 @@
+import { clearFailedBrowserMessages, currentSessionEpoch } from './browserFailedMessages';
 // Unsent question-card text, kept in sessionStorage for this tab. The key carries the signed-in
 // user's id, so a second user in the same tab never sees the first user's text.
 const PREFIX = 'agentdesk.questionDraft.';
@@ -37,4 +38,17 @@ export function clearDraftsForExpiredSession(
   if (requestEpoch !== currentEpoch) return false;
   clearQuestionDrafts(storage);
   return true;
+}
+
+/**
+ * A 401 for a request that started in `requestGeneration`. Reads the shared epoch before the
+ * failed-send cleanup advances it, so the request's own session drafts are still cleared.
+ */
+export function endExpiredRequestSession(
+  storage: Parameters<typeof clearQuestionDrafts>[0],
+  requestGeneration: number,
+): void {
+  const endingEpoch = currentSessionEpoch();
+  clearFailedBrowserMessages(requestGeneration);
+  clearDraftsForExpiredSession(storage, requestGeneration, endingEpoch);
 }

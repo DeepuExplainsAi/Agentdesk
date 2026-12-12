@@ -1,5 +1,5 @@
-import { clearDraftsForExpiredSession } from './question-drafts';
-import { clearFailedBrowserMessages, currentSessionEpoch } from './browserFailedMessages';
+import { endExpiredRequestSession } from './question-drafts';
+import { currentSessionEpoch } from './browserFailedMessages';
 import { createSignal } from 'solid-js';
 import type { Snapshot } from '../shared/types';
 import { logRequest, pollingEnabled } from './net-log';
@@ -69,10 +69,9 @@ async function send<T>(kind: 'command' | 'timer', name: string, input: unknown):
   logRequest(kind, name, String(response.status));
   const body = await response.json();
   if (response.status === 401) {
-    clearFailedBrowserMessages(generation);
     // Drafts go only when this request's session is still the current one (Batch 25 D3).
     try {
-      clearDraftsForExpiredSession(sessionStorage, generation, currentSessionEpoch());
+      endExpiredRequestSession(sessionStorage, generation);
     } catch {}
     setIdentity(null);
     setSnapshot(undefined);
