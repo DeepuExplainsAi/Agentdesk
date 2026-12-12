@@ -15,6 +15,7 @@ export function McpSettings() {
     [executable, setExecutable] = createSignal(''),
     [args, setArgs] = createSignal('[]');
   const [tools, setTools] = createSignal<any>();
+  const scrolledTo = new Set<string>();
   const [argumentsJson, setArgumentsJson] = createSignal('{}');
   // Batch 24o item 3: a failed call still changes the approval (to failed), so the list reloads on error too.
   const run = async (name: string, input: any = {}) => {
@@ -212,7 +213,16 @@ export function McpSettings() {
         </button>
         <For each={data().approvals}>
           {(request: any) => (
-            <div class="settings-group">
+            <div
+              class="settings-group"
+              ref={(el) => {
+                // Batch 25 Part A: a failed row is scrolled into view once on arrival, so its sentence and
+                // action sit clear of the bottom toast. The row stays in the list; nothing hides it.
+                if (request.status !== 'failed' || scrolledTo.has(request.id)) return;
+                scrolledTo.add(request.id);
+                requestAnimationFrame(() => el.scrollIntoView({ block: 'end', behavior: 'auto' }));
+              }}
+            >
               <strong>
                 {request.tool} · {displayLabel(request.status)}
               </strong>

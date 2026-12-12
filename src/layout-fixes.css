@@ -1266,6 +1266,11 @@ body .workflow-stage .node-result summary {
   max-width: var(--size-100pct);
 }
 
+/* Batch 25 Part A: room under the list so a failed row can scroll clear of the bottom toast. */
+.library-content {
+  padding-bottom: var(--size-100px);
+  scroll-padding-bottom: var(--size-100px);
+}
 .library-content > .page-heading {
   height: var(--design-21);
   flex-wrap: wrap;
@@ -1292,6 +1297,8 @@ body .workflow-stage .node-result summary {
   .library-workspace {
     flex-direction: column;
     overflow-y: auto;
+    padding-bottom: var(--size-100px);
+    scroll-padding-bottom: var(--size-100px);
   }
   .library-nav {
     display: flex;
