@@ -37,7 +37,8 @@ export default function BrowserActivity(props: {
 export function BrowserThumbnail(props: { agentId: string; onOpen: () => void }) {
   const [image, setImage] = createSignal(''),
     [error, setError] = createSignal(''),
-    [busy, setBusy] = createSignal(false);
+    [busy, setBusy] = createSignal(false),
+    [note, setNote] = createSignal('');
   const current = createMemo(() => {
     const tabs = snapshot()?.browserTabs.filter((tab) => tab.agentId === props.agentId) || [];
     return (tabs.find((tab) => tab.focused) || tabs[0])?.id;
@@ -48,6 +49,7 @@ export function BrowserThumbnail(props: { agentId: string; onOpen: () => void })
       generation++;
       setImage('');
       setError('');
+      setNote('');
       setBusy(false);
     }),
   );
@@ -59,7 +61,13 @@ export function BrowserThumbnail(props: { agentId: string; onOpen: () => void })
     setError('');
     try {
       const result = await command('browser.view', { id });
-      if (gen === generation) setImage('data:image/jpeg;base64,' + result.image);
+      if (gen === generation) {
+        const next = 'data:image/jpeg;base64,' + result.image;
+        // An unchanged page gives byte-identical JPEG data, so nothing on screen would move.
+        // Say so, so the refresh does not look like it did nothing.
+        setNote(image() === next ? tr('m8d4f1a7c2e95') : '');
+        setImage(next);
+      }
     } catch (cause) {
       if (gen === generation) {
         setImage('');
@@ -79,6 +87,9 @@ export function BrowserThumbnail(props: { agentId: string; onOpen: () => void })
           <button onClick={props.onOpen} aria-label={tr('r16OpenPages')}>
             <img alt={tr('r16BrowserThumbnail')} src={image()} />
           </button>
+        </Show>
+        <Show when={note()}>
+          <p role="status">{note()}</p>
         </Show>
         <Show when={error()}>
           <p role="alert">{error()}</p>

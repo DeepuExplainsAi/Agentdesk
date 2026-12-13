@@ -2436,5 +2436,6 @@
   "m3e8a1c5f7d24": "Selection checked: {v0} of {v1} items will be imported.",
   "m1ae8d3f5c2b9": "Move current, pending, default and backup assignments before disabling this model",
   "m5f1c9a2e7b38": "Enter an executable path first.",
-  "r14Runtimeremoved": "Removed"
+  "r14Runtimeremoved": "Removed",
+  "m8d4f1a7c2e95": "Thumbnail is up to date."
 }
