@@ -1,23 +1,22 @@
 {
   "summary": {
-    "controls": 488,
-    "acted": 372,
-    "alreadySelected": 24,
-    "disabledWithReason": 32,
-    "disabledNoReason": 3,
-    "noOp": 24,
-    "covered": 9,
+    "controls": 493,
+    "acted": 388,
+    "alreadySelected": 25,
+    "disabledWithReason": 39,
+    "disabledNoReason": 7,
+    "noOp": 0,
+    "covered": 10,
     "error": 4,
     "skipped": 20,
     "navigationFailed": 0,
     "settingsControls": 295,
     "classes": {
-      "c-real-noop": 24,
-      "a-already-selected": 24,
-      "a-works": 372,
-      "covered": 9,
-      "b-disabled-with-reason": 32,
-      "b-disabled-no-reason": 3,
+      "a-works": 388,
+      "covered": 10,
+      "a-already-selected": 25,
+      "b-disabled-with-reason": 39,
+      "b-disabled-no-reason": 7,
       "skipped": 20,
       "error": 4
     }
@@ -27,9 +26,41 @@
       "surface": "top: Agents",
       "control": "button \"Cancel\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed; pressed state changed; field value changed",
+      "result": "acted",
+      "classification": "a-works"
+    },
+    {
+      "surface": "top: Agents",
+      "control": "button \"Toggle sidebar\"",
+      "expected": "pressed",
+      "actual": "not reachable: covered by another layer, so no pointer press can reach it",
+      "result": "covered",
+      "classification": "covered"
+    },
+    {
+      "surface": "top: Agents",
+      "control": "button \"English\"",
+      "expected": "a visible change",
+      "actual": "visible text changed; pressed state changed",
+      "result": "acted",
+      "classification": "a-works"
+    },
+    {
+      "surface": "top: Agents",
+      "control": "button \"EN English\"",
+      "expected": "a visible change, or the state it asks for already in place",
+      "actual": "already selected before the press; nothing needed to change",
+      "result": "already-selected",
+      "classification": "a-already-selected"
+    },
+    {
+      "surface": "top: Agents",
+      "control": "button \"HI हिन्दी\"",
+      "expected": "a visible change",
+      "actual": "visible text changed; pressed state changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "top: Agents",
@@ -363,9 +394,9 @@
       "surface": "top: Workflows",
       "control": "button \"Import workflow\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "file chooser opened",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "top: Workflows",
@@ -682,10 +713,10 @@
     {
       "surface": "top: Threads",
       "control": "select \"Thread agent\"",
-      "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "expected": "disabled with a visible reason",
+      "actual": "disabled, reason visible",
+      "result": "disabled-with-reason",
+      "classification": "b-disabled-with-reason"
     },
     {
       "surface": "top: Threads",
@@ -722,10 +753,10 @@
     {
       "surface": "top: Usage",
       "control": "select \"Usage agent\"",
-      "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "expected": "disabled with a visible reason",
+      "actual": "disabled, reason visible",
+      "result": "disabled-with-reason",
+      "classification": "b-disabled-with-reason"
     },
     {
       "surface": "top: Usage",
@@ -755,9 +786,9 @@
       "surface": "top: Usage",
       "control": "button \"Export recorded usage CSV\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "top: Usage",
@@ -834,10 +865,10 @@
     {
       "surface": "top: Schedule",
       "control": "select \"Filter routines by agent\"",
-      "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "expected": "disabled with a visible reason",
+      "actual": "disabled, reason visible",
+      "result": "disabled-with-reason",
+      "classification": "b-disabled-with-reason"
     },
     {
       "surface": "top: Schedule",
@@ -850,6 +881,14 @@
     {
       "surface": "top: Schedule",
       "control": "button \"List\"",
+      "expected": "a visible change",
+      "actual": "visible text changed",
+      "result": "acted",
+      "classification": "a-works"
+    },
+    {
+      "surface": "top: Schedule",
+      "control": "button \"New routine\"",
       "expected": "a visible change",
       "actual": "visible text changed",
       "result": "acted",
@@ -954,18 +993,18 @@
     {
       "surface": "top: Library",
       "control": "button \"Add MCP server\"",
-      "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "expected": "disabled with a visible reason",
+      "actual": "disabled, reason visible",
+      "result": "disabled-with-reason",
+      "classification": "b-disabled-with-reason"
     },
     {
       "surface": "top: Library",
       "control": "button \"Refresh MCP approvals\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "top: Providers",
@@ -1067,9 +1106,9 @@
       "surface": "top: More pages",
       "control": "button \"Cancel\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed; pressed state changed; field value changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "top: More pages",
@@ -1499,9 +1538,9 @@
       "surface": "settings: open",
       "control": "button \"Refresh operations\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "settings: open",
@@ -1531,9 +1570,9 @@
       "surface": "settings: open",
       "control": "button \"Save backup schedule\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "settings: open",
@@ -1545,7 +1584,7 @@
     },
     {
       "surface": "settings: open",
-      "control": "button \"Validate restore backup-1796983519915.json\"",
+      "control": "button \"Validate restore backup-1797178837667.json\"",
       "expected": "a visible change",
       "actual": "visible text changed",
       "result": "acted",
@@ -1555,9 +1594,9 @@
       "surface": "settings: open",
       "control": "button \"Export diagnostics\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "settings: open",
@@ -1699,9 +1738,9 @@
       "surface": "settings: General",
       "control": "button \"Refresh operations\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "settings: General",
@@ -1731,9 +1770,9 @@
       "surface": "settings: General",
       "control": "button \"Save backup schedule\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "settings: General",
@@ -1745,7 +1784,7 @@
     },
     {
       "surface": "settings: General",
-      "control": "button \"Validate restore backup-1796983519915.json\"",
+      "control": "button \"Validate restore backup-1797178837667.json\"",
       "expected": "a visible change",
       "actual": "visible text changed",
       "result": "acted",
@@ -1753,7 +1792,7 @@
     },
     {
       "surface": "settings: General",
-      "control": "button \"Validate restore backup-1796983639328.json\"",
+      "control": "button \"Validate restore backup-1797178989710.json\"",
       "expected": "a visible change",
       "actual": "visible text changed",
       "result": "acted",
@@ -1763,9 +1802,9 @@
       "surface": "settings: General",
       "control": "button \"Export diagnostics\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "settings: General",
@@ -1913,7 +1952,7 @@
     },
     {
       "surface": "settings: Appearance",
-      "control": "select \"purple blue green\"",
+      "control": "select \"purple blue\"",
       "expected": "a visible change",
       "actual": "field value changed",
       "result": "acted",
@@ -2065,19 +2104,19 @@
     },
     {
       "surface": "settings: Notifications",
-      "control": "select \"All agents\"",
-      "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "control": "select \"Create an agent first.\"",
+      "expected": "disabled with a visible reason",
+      "actual": "disabled, reason visible",
+      "result": "disabled-with-reason",
+      "classification": "b-disabled-with-reason"
     },
     {
       "surface": "settings: Notifications",
-      "control": "select \"All conversations\"",
-      "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "control": "select \"Create a conversation first.\"",
+      "expected": "disabled with a visible reason",
+      "actual": "disabled, reason visible",
+      "result": "disabled-with-reason",
+      "classification": "b-disabled-with-reason"
     },
     {
       "surface": "settings: Notifications",
@@ -2306,10 +2345,10 @@
     {
       "surface": "settings: Voice",
       "control": "select \"Spoken replies voice\"",
-      "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "expected": "disabled with a visible reason",
+      "actual": "disabled, no reason visible",
+      "result": "disabled-no-reason",
+      "classification": "b-disabled-no-reason"
     },
     {
       "surface": "settings: Voice",
@@ -2322,18 +2361,18 @@
     {
       "surface": "settings: Voice",
       "control": "button \"Listen\"",
-      "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "expected": "disabled with a visible reason",
+      "actual": "disabled, no reason visible",
+      "result": "disabled-no-reason",
+      "classification": "b-disabled-no-reason"
     },
     {
       "surface": "settings: Voice",
       "control": "button \"Stop\"",
-      "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "expected": "disabled with a visible reason",
+      "actual": "disabled, no reason visible",
+      "result": "disabled-no-reason",
+      "classification": "b-disabled-no-reason"
     },
     {
       "surface": "settings: Keyboard",
@@ -2578,10 +2617,10 @@
     {
       "surface": "settings: Profile",
       "control": "button \"Change password\"",
-      "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "expected": "disabled with a visible reason",
+      "actual": "disabled, no reason visible",
+      "result": "disabled-no-reason",
+      "classification": "b-disabled-no-reason"
     },
     {
       "surface": "settings: Profile",
@@ -2938,10 +2977,10 @@
     {
       "surface": "settings: Invitations",
       "control": "button \"Create invitation link\"",
-      "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "expected": "disabled with a visible reason",
+      "actual": "disabled, reason visible",
+      "result": "disabled-with-reason",
+      "classification": "b-disabled-with-reason"
     },
     {
       "surface": "settings: Mobile Connect",
@@ -3435,9 +3474,9 @@
       "surface": "settings: Dynamic Island",
       "control": "button \"Save surface preferences\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "settings: Agent dock",
@@ -3635,9 +3674,9 @@
       "surface": "settings: Agent dock",
       "control": "button \"Save surface preferences\"",
       "expected": "a visible change",
-      "actual": "nothing changed",
-      "result": "no-op",
-      "classification": "c-real-noop"
+      "actual": "visible text changed",
+      "result": "acted",
+      "classification": "a-works"
     },
     {
       "surface": "settings: Computer Use",

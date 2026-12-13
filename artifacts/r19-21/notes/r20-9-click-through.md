@@ -1,21 +1,25 @@
 # R20-9 click-through, fresh profile
 
-Controls recorded: 488
-acted: 372
-disabled with reason: 32
-disabled, no reason: 3
-already selected before the press (nothing to change): 24
-no-op (silent, real): 24
-covered by another layer (listed, not pressed): 9
+Controls recorded: 493
+acted: 388
+disabled with reason: 39
+disabled, no reason: 7
+already selected before the press (nothing to change): 25
+no-op (silent, real): 0
+covered by another layer (listed, not pressed): 10
 error: 4
 skipped (reason in table): 20
 navigation failed (page did not open, nothing recorded under it): 0
 settings controls recorded: 295
-no-op row cleared (needs settings controls recorded and zero no-op): no
+no-op row cleared (needs settings controls recorded and zero no-op): yes
 
 | surface | control | expected | actual | result |
 |---|---|---|---|---|
-| top: Agents | button "Cancel" | a visible change | nothing changed | no-op |
+| top: Agents | button "Cancel" | a visible change | visible text changed; pressed state changed; field value changed | acted |
+| top: Agents | button "Toggle sidebar" | pressed | not reachable: covered by another layer, so no pointer press can reach it | covered |
+| top: Agents | button "English" | a visible change | visible text changed; pressed state changed | acted |
+| top: Agents | button "EN English" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
+| top: Agents | button "HI हिन्दी" | a visible change | visible text changed; pressed state changed | acted |
 | top: Agents | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Agents | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | top: Agents | button "Avatar hue 24 option 2" | a visible change | pressed state changed | acted |
@@ -57,7 +61,7 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | top: Workflows | select "Open workflow" | pressed | not reachable: covered by another layer, so no pointer press can reach it | covered |
 | top: Workflows | button "New workflow" | a visible change | visible text changed; field value changed | acted |
 | top: Workflows | button "Export workflow" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
-| top: Workflows | button "Import workflow" | a visible change | nothing changed | no-op |
+| top: Workflows | button "Import workflow" | a visible change | file chooser opened | acted |
 | top: Workflows | button "Version history" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | top: Workflows | button "Runs 0" | a visible change | visible text changed | acted |
 | top: Workflows | button "Run workflow" | disabled with a visible reason | disabled, no reason visible | disabled-no-reason |
@@ -97,16 +101,16 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | top: Workflows | button "Fit workflow" | a visible change | visible text changed | acted |
 | top: Workflows | button "Close run history" | a visible change | visible text changed | acted |
 | top: Threads | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| top: Threads | select "Thread agent" | a visible change | nothing changed | no-op |
+| top: Threads | select "Thread agent" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | top: Threads | button "Start thread" | disabled with a visible reason | disabled, no reason visible | disabled-no-reason |
 | top: Threads | button "Active" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Threads | button "Archived" | a visible change | page markup changed | acted |
 | top: Usage | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
-| top: Usage | select "Usage agent" | a visible change | nothing changed | no-op |
+| top: Usage | select "Usage agent" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | top: Usage | select "Metric" | a visible change | visible text changed; field value changed | acted |
 | top: Usage | select "Date range" | a visible change | field value changed | acted |
 | top: Usage | button "Refresh" | a visible change | visible text changed | acted |
-| top: Usage | button "Export recorded usage CSV" | a visible change | nothing changed | no-op |
+| top: Usage | button "Export recorded usage CSV" | a visible change | visible text changed | acted |
 | top: Usage | button "Model" | a visible change | visible text changed | acted |
 | top: Usage | button "Agent" | a visible change | visible text changed | acted |
 | top: Usage | button "Provider" | a visible change | visible text changed | acted |
@@ -116,9 +120,10 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | top: Schedule | button "Previous month" | a visible change | visible text changed; pressed state changed | acted |
 | top: Schedule | button "Next month" | a visible change | visible text changed; pressed state changed | acted |
 | top: Schedule | button "Today" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
-| top: Schedule | select "Filter routines by agent" | a visible change | nothing changed | no-op |
+| top: Schedule | select "Filter routines by agent" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | top: Schedule | button "Calendar" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Schedule | button "List" | a visible change | visible text changed | acted |
+| top: Schedule | button "New routine" | a visible change | visible text changed | acted |
 | top: Library | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Library | button "All files" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: Library | button "Recent" | a visible change | pressed state changed | acted |
@@ -131,8 +136,8 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | top: Library | button "MCP servers" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Library | button "MCP accounts & grants" | a visible change | visible text changed; field value changed | acted |
 | top: Library | button "Test before adding" | a visible change | visible text changed | acted |
-| top: Library | button "Add MCP server" | a visible change | nothing changed | no-op |
-| top: Library | button "Refresh MCP approvals" | a visible change | nothing changed | no-op |
+| top: Library | button "Add MCP server" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
+| top: Library | button "Refresh MCP approvals" | a visible change | visible text changed | acted |
 | top: Providers | button "Toggle sidebar" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: Providers | button "Command providers & accounts" | a visible change | visible text changed; checked state changed; field value changed | acted |
 | top: Providers | select "Automatic workspace default Offline demo" | a visible change | visible text changed; field value changed | acted |
@@ -145,7 +150,7 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | top: Providers | button "Save context size" | disabled with a visible reason | disabled, no reason visible | disabled-no-reason |
 | top: Providers | button "Check" | a visible change | visible text changed | acted |
 | top: Providers | button "openrouter/auto" | pressed | not reachable: covered by another layer, so no pointer press can reach it | covered |
-| top: More pages | button "Cancel" | a visible change | nothing changed | no-op |
+| top: More pages | button "Cancel" | a visible change | visible text changed; pressed state changed; field value changed | acted |
 | top: More pages | button "Avatar hue 260 option 0" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | top: More pages | button "Avatar hue 0 option 1" | a visible change | visible text changed; pressed state changed | acted |
 | top: More pages | button "Avatar hue 24 option 2" | a visible change | visible text changed; pressed state changed | acted |
@@ -199,14 +204,14 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | settings: open | button "Updates" | pressed | not pressed: would end the session or change host software | skipped |
 | settings: open | button "Local server settings" | a visible change | visible text changed; checked state changed; field value changed | acted |
 | settings: open | input "on" | a visible change | visible text changed; checked state changed | acted |
-| settings: open | button "Refresh operations" | a visible change | nothing changed | no-op |
+| settings: open | button "Refresh operations" | a visible change | visible text changed | acted |
 | settings: open | button "Check integrity" | pressed | not pressed: would end the session or change host software | skipped |
 | settings: open | select "off daily weekly" | a visible change | field value changed | acted |
 | settings: open | input "on" | a visible change | checked state changed | acted |
-| settings: open | button "Save backup schedule" | a visible change | nothing changed | no-op |
+| settings: open | button "Save backup schedule" | a visible change | visible text changed | acted |
 | settings: open | button "Create backup now" | a visible change | visible text changed | acted |
-| settings: open | button "Validate restore backup-1796983519915.json" | a visible change | visible text changed | acted |
-| settings: open | button "Export diagnostics" | a visible change | nothing changed | no-op |
+| settings: open | button "Validate restore backup-1797178837667.json" | a visible change | visible text changed | acted |
+| settings: open | button "Export diagnostics" | a visible change | visible text changed | acted |
 | settings: open | button "Last turn steps" | a visible change | visible text changed | acted |
 | settings: General | button "General" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
 | settings: General | button "Appearance" | a visible change | visible text changed; checked state changed; pressed state changed; field value changed | acted |
@@ -224,15 +229,15 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | settings: General | button "Updates" | pressed | not pressed: would end the session or change host software | skipped |
 | settings: General | button "Local server settings" | a visible change | visible text changed; checked state changed; field value changed | acted |
 | settings: General | input "on" | a visible change | visible text changed; checked state changed | acted |
-| settings: General | button "Refresh operations" | a visible change | nothing changed | no-op |
+| settings: General | button "Refresh operations" | a visible change | visible text changed | acted |
 | settings: General | button "Check integrity" | pressed | not pressed: would end the session or change host software | skipped |
 | settings: General | select "off daily weekly" | a visible change | field value changed | acted |
 | settings: General | input "on" | a visible change | checked state changed | acted |
-| settings: General | button "Save backup schedule" | a visible change | nothing changed | no-op |
+| settings: General | button "Save backup schedule" | a visible change | visible text changed | acted |
 | settings: General | button "Create backup now" | a visible change | visible text changed | acted |
-| settings: General | button "Validate restore backup-1796983519915.json" | a visible change | visible text changed | acted |
-| settings: General | button "Validate restore backup-1796983639328.json" | a visible change | visible text changed | acted |
-| settings: General | button "Export diagnostics" | a visible change | nothing changed | no-op |
+| settings: General | button "Validate restore backup-1797178837667.json" | a visible change | visible text changed | acted |
+| settings: General | button "Validate restore backup-1797178989710.json" | a visible change | visible text changed | acted |
+| settings: General | button "Export diagnostics" | a visible change | visible text changed | acted |
 | settings: General | button "Last turn steps" | a visible change | visible text changed | acted |
 | settings: Appearance | button "General" | a visible change | visible text changed; checked state changed; pressed state changed; field value changed | acted |
 | settings: Appearance | button "Appearance" | a visible change, or the state it asks for already in place | already selected before the press; nothing needed to change | already-selected |
@@ -251,7 +256,7 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | settings: Appearance | button "Local server settings" | a visible change | visible text changed; checked state changed; pressed state changed; field value changed | acted |
 | settings: Appearance | select "English हिन्दी Español Deutsch Français Português Italiano Р" | a visible change | visible text changed; field value changed | acted |
 | settings: Appearance | select "dark light system" | a visible change | visible text changed; field value changed | acted |
-| settings: Appearance | select "purple blue green" | a visible change | field value changed | acted |
+| settings: Appearance | select "purple blue" | a visible change | field value changed | acted |
 | settings: Appearance | input "on" | a visible change | checked state changed | acted |
 | settings: Appearance | input "on" | a visible change | checked state changed | acted |
 | settings: Appearance | button "Transparent window" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
@@ -270,8 +275,8 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | settings: Notifications | button "Computer Use" | a visible change | visible text changed; checked state changed; field value changed | acted |
 | settings: Notifications | button "Updates" | pressed | not pressed: would end the session or change host software | skipped |
 | settings: Notifications | button "Local server settings" | a visible change | visible text changed; checked state changed; field value changed | acted |
-| settings: Notifications | select "All agents" | a visible change | nothing changed | no-op |
-| settings: Notifications | select "All conversations" | a visible change | nothing changed | no-op |
+| settings: Notifications | select "Create an agent first." | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
+| settings: Notifications | select "Create a conversation first." | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Notifications | select "Complete Error" | a visible change | field value changed | acted |
 | settings: Notifications | input "on" | a visible change | checked state changed | acted |
 | settings: Notifications | button "Add notification rule" | a visible change | visible text changed | acted |
@@ -300,10 +305,10 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | settings: Voice | button "Unavailable: no reviewed native service, artifact or style c" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Voice | select "Spoken replies model" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Voice | button "Read replies aloud" | a visible change | page markup changed | acted |
-| settings: Voice | select "Spoken replies voice" | a visible change | nothing changed | no-op |
+| settings: Voice | select "Spoken replies voice" | disabled with a visible reason | disabled, no reason visible | disabled-no-reason |
 | settings: Voice | select "Speech speed" | a visible change | field value changed | acted |
-| settings: Voice | button "Listen" | a visible change | nothing changed | no-op |
-| settings: Voice | button "Stop" | a visible change | nothing changed | no-op |
+| settings: Voice | button "Listen" | disabled with a visible reason | disabled, no reason visible | disabled-no-reason |
+| settings: Voice | button "Stop" | disabled with a visible reason | disabled, no reason visible | disabled-no-reason |
 | settings: Keyboard | button "General" | a visible change | visible text changed; checked state changed; field value changed | acted |
 | settings: Keyboard | button "Appearance" | a visible change | visible text changed; checked state changed; pressed state changed; field value changed | acted |
 | settings: Keyboard | button "Notifications" | a visible change | visible text changed; checked state changed; field value changed | acted |
@@ -334,7 +339,7 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | settings: Profile | button "Computer Use" | a visible change | visible text changed; field value changed | acted |
 | settings: Profile | button "Updates" | pressed | not pressed: would end the session or change host software | skipped |
 | settings: Profile | button "Local server settings" | a visible change | visible text changed; field value changed | acted |
-| settings: Profile | button "Change password" | a visible change | nothing changed | no-op |
+| settings: Profile | button "Change password" | disabled with a visible reason | disabled, no reason visible | disabled-no-reason |
 | settings: Profile | button "Sign out" | pressed | not pressed: would end the session or change host software | skipped |
 | settings: Profile | button "Refresh sessions" | a visible change | page markup changed | acted |
 | settings: Profile | button "Revoke session current" | pressed | not pressed: would end the session or change host software | skipped |
@@ -379,7 +384,7 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | settings: Invitations | button "Local server settings" | a visible change | visible text changed; field value changed | acted |
 | settings: Invitations | button "Refresh members" | a visible change | visible text changed | acted |
 | settings: Invitations | select "admin member read-only" | a visible change | field value changed | acted |
-| settings: Invitations | button "Create invitation link" | a visible change | nothing changed | no-op |
+| settings: Invitations | button "Create invitation link" | disabled with a visible reason | disabled, reason visible | disabled-with-reason |
 | settings: Mobile Connect | button "General" | a visible change | visible text changed; checked state changed; field value changed | acted |
 | settings: Mobile Connect | button "Appearance" | a visible change | visible text changed; checked state changed; pressed state changed; field value changed | acted |
 | settings: Mobile Connect | button "Notifications" | a visible change | visible text changed; checked state changed; field value changed | acted |
@@ -441,7 +446,7 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | settings: Dynamic Island | select "Inside app Overlay preview" | pressed | click failed: locator.selectOption: Timeout 4000ms exceeded. | error |
 | settings: Dynamic Island | select "With the app (preview) Primary display (native unavailable)" | pressed | click failed: locator.selectOption: Timeout 4000ms exceeded. | error |
 | settings: Dynamic Island | select "Left Right" | a visible change | field value changed | acted |
-| settings: Dynamic Island | button "Save surface preferences" | a visible change | nothing changed | no-op |
+| settings: Dynamic Island | button "Save surface preferences" | a visible change | visible text changed | acted |
 | settings: Agent dock | button "General" | a visible change | visible text changed; checked state changed; field value changed | acted |
 | settings: Agent dock | button "Appearance" | a visible change | visible text changed; checked state changed; pressed state changed; field value changed | acted |
 | settings: Agent dock | button "Notifications" | a visible change | visible text changed; checked state changed; field value changed | acted |
@@ -466,7 +471,7 @@ no-op row cleared (needs settings controls recorded and zero no-op): no
 | settings: Agent dock | select "Inside app Overlay preview" | pressed | click failed: locator.selectOption: Timeout 4000ms exceeded. | error |
 | settings: Agent dock | select "With the app (preview) Primary display (native unavailable)" | pressed | click failed: locator.selectOption: Timeout 4000ms exceeded. | error |
 | settings: Agent dock | select "Left Right" | a visible change | field value changed | acted |
-| settings: Agent dock | button "Save surface preferences" | a visible change | nothing changed | no-op |
+| settings: Agent dock | button "Save surface preferences" | a visible change | visible text changed | acted |
 | settings: Computer Use | button "General" | a visible change | visible text changed; checked state changed; field value changed | acted |
 | settings: Computer Use | button "Appearance" | a visible change | visible text changed; checked state changed; pressed state changed; field value changed | acted |
 | settings: Computer Use | button "Notifications" | a visible change | visible text changed; checked state changed; field value changed | acted |
