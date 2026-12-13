@@ -44,6 +44,7 @@ export function BrowserThumbnail(props: { agentId: string; onOpen: () => void })
     return (tabs.find((tab) => tab.focused) || tabs[0])?.id;
   });
   let generation = 0;
+  let captures = 0;
   createEffect(
     on(current, () => {
       generation++;
@@ -63,10 +64,17 @@ export function BrowserThumbnail(props: { agentId: string; onOpen: () => void })
       const result = await command('browser.view', { id });
       if (gen === generation) {
         const next = 'data:image/jpeg;base64,' + result.image;
+        captures++;
         // An unchanged page gives byte-identical JPEG data, so nothing on screen would move.
-        // Say so, with the time, so each refresh shows a new result.
+        // Say so, with the time and the capture count, so each refresh shows a new result.
         setNote(
-          image() === next ? tr('m8d4f1a7c2e95') + ' · ' + new Date().toLocaleTimeString() : '',
+          image() === next
+            ? [
+                tr('m8d4f1a7c2e95'),
+                new Date().toLocaleTimeString(),
+                tr('m4b9e2d7a1c35', { n: captures }),
+              ].join(' · ')
+            : '',
         );
         setImage(next);
       }

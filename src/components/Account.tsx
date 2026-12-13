@@ -190,9 +190,19 @@ export function Ownership(props: { auditOnly?: boolean; view?: 'members' | 'perm
     }
   };
   // A refresh that finds the same members still reports its result, as Integrations does. The
-  // time makes each result new on screen: a repeat with the same text changes nothing visible.
+  // time and the check count make each result new on screen: a repeat with the same text
+  // changes nothing visible.
+  let refreshChecks = 0;
   const refresh = async () => {
-    if (await load()) setRefreshNote(tr('c3UpToDate') + ' · ' + new Date().toLocaleTimeString());
+    if (!(await load())) return;
+    refreshChecks++;
+    setRefreshNote(
+      [
+        tr('c3UpToDate'),
+        new Date().toLocaleTimeString(),
+        tr('m4b9e2d7a1c35', { n: refreshChecks }),
+      ].join(' · '),
+    );
   };
   return (
     <section class={props.auditOnly ? 'ownership audit-only' : 'ownership'}>
