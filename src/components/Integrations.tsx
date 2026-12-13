@@ -95,6 +95,11 @@ export function McpSettings() {
             class="subtle"
             onClick={async () => {
               setProbe(undefined);
+              // The server rejects an empty path (HTTP 400); say so here and send nothing.
+              if (!executable().trim()) {
+                notify(tr('m5f1c9a2e7b38'));
+                return;
+              }
               let parsed: unknown;
               try {
                 parsed = JSON.parse(args());

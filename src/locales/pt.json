@@ -2432,5 +2432,9 @@
   "c3NeedPasswords": "Digite primeiro a senha atual e a nova.",
   "c3NeedEmail": "Digite primeiro um endereço de e-mail.",
   "c3NeedMcpFields": "Digite primeiro um nome e um caminho executável.",
-  "m9c2f4a7d1e83": "Crie primeiro uma conversa."
+  "m9c2f4a7d1e83": "Crie primeiro uma conversa.",
+  "m3e8a1c5f7d24": "Seleção revisada: {v0} de {v1} itens serão importados.",
+  "m1ae8d3f5c2b9": "Mova as atribuições atuais, pendentes, padrão e de backup antes de desativar este modelo",
+  "m5f1c9a2e7b38": "Insira primeiro um caminho de executável.",
+  "r14Runtimeremoved": "Removido"
 }

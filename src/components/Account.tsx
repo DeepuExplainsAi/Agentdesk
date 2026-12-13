@@ -179,12 +179,19 @@ export function Ownership(props: { auditOnly?: boolean; view?: 'members' | 'perm
     if (!r.ok) throw new Error(body.error);
     return body.result;
   };
+  const [refreshNote, setRefreshNote] = createSignal('');
   const load = async () => {
     try {
       setData(await team('list'));
+      return true;
     } catch (e: any) {
       notify(e.message);
+      return false;
     }
+  };
+  // A refresh that finds the same members still reports its result, as Integrations does.
+  const refresh = async () => {
+    if (await load()) setRefreshNote(tr('c3UpToDate'));
   };
   return (
     <section class={props.auditOnly ? 'ownership audit-only' : 'ownership'}>
@@ -205,10 +212,11 @@ export function Ownership(props: { auditOnly?: boolean; view?: 'members' | 'perm
           </p>
         }
       >
-        <button class="subtle" onClick={load}>
+        <button class="subtle" onClick={refresh}>
           {tr('m6230f7a0536b')}
           {props.auditOnly ? tr('m83825da33d61') : tr('m17373ca1c763')}
         </button>
+        <span role="status">{refreshNote()}</span>
         <Show when={!props.auditOnly}>
           <Show when={props.view !== 'permissions'}>
             <form

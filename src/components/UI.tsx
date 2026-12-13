@@ -48,6 +48,8 @@ export function Toggle(props: {
   onChange: (v: boolean) => void;
   label: string;
   disabled?: boolean;
+  /** Why the switch is disabled, when it is. */
+  title?: string;
 }) {
   return (
     <button
@@ -56,6 +58,7 @@ export function Toggle(props: {
       aria-checked={props.value}
       aria-label={props.label}
       disabled={props.disabled}
+      title={props.title}
       onClick={() => props.onChange(!props.value)}
     >
       <span />

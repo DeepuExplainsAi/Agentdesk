@@ -2432,5 +2432,9 @@
   "c3NeedPasswords": "Enter your current and new password first.",
   "c3NeedEmail": "Enter an email address first.",
   "c3NeedMcpFields": "Enter a name and an executable path first.",
-  "m9c2f4a7d1e83": "Create a conversation first."
+  "m9c2f4a7d1e83": "Create a conversation first.",
+  "m3e8a1c5f7d24": "Selection checked: {v0} of {v1} items will be imported.",
+  "m1ae8d3f5c2b9": "Move current, pending, default and backup assignments before disabling this model",
+  "m5f1c9a2e7b38": "Enter an executable path first.",
+  "r14Runtimeremoved": "Removed"
 }

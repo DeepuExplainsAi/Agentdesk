@@ -57,6 +57,23 @@ export default function Providers() {
   onCleanup(() => {
     mounted = false;
   });
+  // The server refuses to turn off a model that is still assigned (default, current, pending).
+  // The switch says so up front instead of sending a request the server will refuse.
+  const inUse = (m: string) => {
+    const p = provider();
+    const s = snapshot();
+    if (!p || !s) return false;
+    return (
+      (s.settings.defaultProvider === p.id && s.settings.defaultModel === m) ||
+      s.agents.some(
+        (a) =>
+          (a.provider === p.id && a.model === m) ||
+          (a.pendingProvider === p.id && (a.pendingModel ?? a.model) === m),
+      )
+    );
+  };
+  // Turning on is always allowed; only turning off an assigned model is refused.
+  const blocksOff = (m: string) => !provider()?.disabledModels?.includes(m) && inUse(m);
   const mutate = async (name: string, input: unknown) => {
     if (busy()) return;
     setBusy(true);
@@ -279,7 +296,13 @@ export default function Providers() {
               <Toggle
                 label={m}
                 value={!provider()?.disabledModels?.includes(m)}
-                disabled={busy() || !provider()?.models.includes(m) || identity()?.role !== 'owner'}
+                disabled={
+                  busy() ||
+                  !provider()?.models.includes(m) ||
+                  identity()?.role !== 'owner' ||
+                  blocksOff(m)
+                }
+                title={blocksOff(m) ? tr('m1ae8d3f5c2b9') : undefined}
                 onChange={(enabled) =>
                   void mutate('provider.modelUse', { id: provider()!.id, model: m, enabled })
                 }

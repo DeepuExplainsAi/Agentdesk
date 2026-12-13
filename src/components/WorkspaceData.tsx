@@ -18,6 +18,7 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
   const [applied, setApplied] = createSignal(false);
   const [excluded, setExcluded] = createSignal<string[]>([]);
   const [selectionReviewed, setSelectionReviewed] = createSignal(true);
+  const [reviewNote, setReviewNote] = createSignal('');
   const [transferStep, setTransferStep] = createSignal(0);
   const selection = () =>
     preview()
@@ -176,6 +177,7 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
                 setError('');
                 setExcluded([]);
                 setSelectionReviewed(true);
+                setReviewNote('');
                 setPreview(undefined);
                 setBackup(undefined);
                 setApplied(false);
@@ -257,6 +259,7 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
                             : [...excluded(), key],
                         );
                         setSelectionReviewed(false);
+                        setReviewNote('');
                       }}
                     />
                     {item.collection}: {item.name} <small>{item.id}</small>
@@ -277,11 +280,18 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
               setBusy(true);
               setError('');
               try {
-                await command('workspace.preview', {
+                // The server verifies the chosen subset and returns its preview; report that result.
+                const reviewed = await command<ImportPreview>('workspace.preview', {
                   backup: backup(),
                   selection: excluded().length ? selection() : undefined,
                 });
                 setSelectionReviewed(true);
+                setReviewNote(
+                  tr('m3e8a1c5f7d24', {
+                    v0: reviewed.items.length,
+                    v1: preview()!.items.length,
+                  }),
+                );
               } catch (e) {
                 setError(
                   (e instanceof Error ? e.message : String(e)) +
@@ -294,6 +304,7 @@ export default function WorkspaceData(props: { mode?: 'transfer'; onTransfer?: (
           >
             {tr('mf8fa8efc5203')}
           </button>
+          <p role="status">{reviewNote()}</p>
           <button
             disabled={busy()}
             onClick={() => {

@@ -2432,5 +2432,9 @@
   "c3NeedPasswords": "Inserisci prima la password attuale e la nuova.",
   "c3NeedEmail": "Inserisci prima un indirizzo e-mail.",
   "c3NeedMcpFields": "Inserisci prima un nome e un percorso eseguibile.",
-  "m9c2f4a7d1e83": "Crea prima una conversazione."
+  "m9c2f4a7d1e83": "Crea prima una conversazione.",
+  "m3e8a1c5f7d24": "Selezione verificata: verranno importati {v0} di {v1} elementi.",
+  "m1ae8d3f5c2b9": "Sposta le assegnazioni correnti, in attesa, predefinite e di riserva prima di disattivare questo modello",
+  "m5f1c9a2e7b38": "Inserisci prima un percorso eseguibile.",
+  "r14Runtimeremoved": "Rimosso"
 }

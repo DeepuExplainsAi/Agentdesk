@@ -1153,6 +1153,7 @@ export default function App() {
                   conversationId={conversationId() || undefined}
                   title={channel()?.name}
                   browserOpen={panel() === 'Browser'}
+                  launcherOpen={panel() === 'Launcher'}
                   settingsOpen={panel() === 'Agent settings' && editor()?.id === agent()?.id}
                   onEdit={() => {
                     if (panel() === 'Agent settings' && editor()?.id === agent()?.id) {

@@ -33,6 +33,7 @@ export default function Conversation(props: {
   onEdit: () => void;
   settingsOpen?: boolean;
   browserOpen?: boolean;
+  launcherOpen?: boolean;
   onPanel: (name: string) => void;
   onAgent: (id: string) => void;
 }) {
@@ -442,6 +443,7 @@ export default function Conversation(props: {
           <IconButton
             icon="panel"
             label={tr('m22ce859a543e')}
+            active={props.launcherOpen}
             onClick={() => props.onPanel('Launcher')}
           />
         </div>
