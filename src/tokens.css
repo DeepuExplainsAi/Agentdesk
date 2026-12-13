@@ -4192,6 +4192,12 @@ html {
 }
 
 :root {
+  /* Batch 26 3.6: the question card's cap is the viewport minus the stack above the composer
+     (600px at the 900px test height). No floor: a floor overflowed short windows (1024x768). */
+  --question-stack-reserve: 600px;
+}
+
+:root {
   --delegation-question-max: 30vh;
   --delegation-progress-max: 20vh;
 }

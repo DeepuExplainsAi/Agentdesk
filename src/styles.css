@@ -5445,10 +5445,7 @@ details:not([open]) > :not(summary) {
 
 /* Persisted questions reuse the chat surface without moving focus on refresh. */
 .question-list {
-  overflow: auto;
   flex: 0 1 auto;
-  /* Batch 24g: keep the transcript above it readable; the card scrolls inside this cap. */
-  max-height: var(--question-list-max);
   padding: var(--r4-20);
 }
 .question-card {
@@ -5542,10 +5539,6 @@ details:not([open]) > :not(summary) {
   margin: var(--size-zero);
 }
 
-/* Simultaneous waiting panels must leave the actual transcript usable. */
-.conversation:has(.delegation-card) .question-list {
-  max-height: var(--delegation-question-max);
-}
 .delegations {
   flex: 0 1 auto;
   max-height: var(--delegation-progress-max);
@@ -5585,8 +5578,6 @@ details:not([open]) > :not(summary) {
    the card, outside the fieldset and the scroll area. The list's vertical padding is 12px per side. */
 .question-list {
   --question-card-cap: max(240px, 45vh);
-  --question-list-max: calc(var(--question-card-cap) + var(--size-24px));
-  max-height: var(--question-list-max);
 }
 .question-card {
   max-height: var(--question-card-cap);

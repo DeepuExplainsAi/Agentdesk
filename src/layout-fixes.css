@@ -1802,9 +1802,50 @@ body .workflow-stage .node-result summary {
 }
 
 /* Batch 26 3.3: the question card is the one owner above the composer. It is in flow, never over the
-   composer, and the list around it does not scroll. The option list (styles.css) is the only scroller. */
+   composer, and the list around it does not scroll. The option list (styles.css) is the only scroller.
+   The card takes the viewport minus the rest of the stack (600px measured at the 900px test height),
+   never less than 240px, so the timeline keeps its floor (delegation spec: at least 120px). */
 .question-list,
 .conversation:has(.delegation-card) .question-list {
   max-height: var(--question-list-max-free);
   overflow: visible;
+}
+.question-list {
+  --question-card-cap: calc(100dvh - var(--question-stack-reserve));
+}
+
+/* Batch 26 3.5: the conversation "More" menu. Its items take the registry label, ellipsis on overflow,
+   and the full label as a tooltip (title). The menu is a dropdown in the dropdown layer. */
+.more-menu {
+  position: relative;
+  display: inline-flex;
+}
+.more-dropdown {
+  top: var(--size-100pct);
+  margin-top: var(--size-6px);
+  right: var(--size-zero);
+  z-index: calc(var(--layer-dropdown) + 1);
+  min-width: var(--size-160px);
+  max-width: var(--size-220px);
+  padding: var(--size-4px);
+}
+.more-item {
+  display: block;
+  width: var(--size-100pct);
+  max-width: var(--size-100pct);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: start;
+  padding: var(--size-8px);
+  border: var(--size-zero);
+  border-radius: var(--size-6px);
+  background: var(--surface-transparent);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.more-item:hover,
+.more-item:focus-visible {
+  background: var(--surface-control);
 }
