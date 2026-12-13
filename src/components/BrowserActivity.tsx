@@ -64,8 +64,10 @@ export function BrowserThumbnail(props: { agentId: string; onOpen: () => void })
       if (gen === generation) {
         const next = 'data:image/jpeg;base64,' + result.image;
         // An unchanged page gives byte-identical JPEG data, so nothing on screen would move.
-        // Say so, so the refresh does not look like it did nothing.
-        setNote(image() === next ? tr('m8d4f1a7c2e95') : '');
+        // Say so, with the time, so each refresh shows a new result.
+        setNote(
+          image() === next ? tr('m8d4f1a7c2e95') + ' · ' + new Date().toLocaleTimeString() : '',
+        );
         setImage(next);
       }
     } catch (cause) {
