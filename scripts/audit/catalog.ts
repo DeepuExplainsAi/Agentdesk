@@ -367,7 +367,9 @@ add('schedule-list', async (c) => {
   await button(c.page, 'List');
 });
 add('routine-create', async (c) => {
+  // An empty Calendar hides the header "New routine" by design (Batch 24n B2); List shows it.
   await nav(c.page, 'Schedule');
+  await button(c.page, 'List');
   await button(c.page, 'New routine');
 });
 add('memory-create', async (c) => {

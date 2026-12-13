@@ -35,18 +35,6 @@ export default function Schedule() {
           <h1>{tr('mabd7e652880f')}</h1>
           <p>{tr('meac07f1493e4')}</p>
         </div>
-        {/* Batch 24n B2: the empty calendar offers its own create control, so the header one waits. */}
-        <Show when={!(view() === 'Calendar' && !routines().length)}>
-          <button
-            class="primary"
-            onClick={() =>
-              snapshot()?.agents.length ? setEditing(null) : notify(tr('m0025217c725a'))
-            }
-          >
-            <Icon name="plus" size="var(--size-15px)" />
-            {tr('md5e520f554b1')}
-          </button>
-        </Show>
       </div>
       <div class="schedule-stats">
         <div>
@@ -119,6 +107,20 @@ export default function Schedule() {
               )}
             </For>
           </div>
+          {/* The page heading is hidden on this surface (refinements.css, Round 3), so the create
+            control lives in the visible toolbar. Batch 24n B2: the empty calendar offers its own
+            create control, so this one waits for it. */}
+          <Show when={!(view() === 'Calendar' && !routines().length)}>
+            <button
+              class="primary"
+              onClick={() =>
+                snapshot()?.agents.length ? setEditing(null) : notify(tr('m0025217c725a'))
+              }
+            >
+              <Icon name="plus" size="var(--size-15px)" />
+              {tr('md5e520f554b1')}
+            </button>
+          </Show>
         </div>
       </div>
       <Show when={!routines().length && view() === 'Calendar'}>
