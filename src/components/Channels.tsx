@@ -193,6 +193,8 @@ export function Threads(props: { onOpen: (agentId: string, threadId: string) => 
       >
         <select
           aria-label={tr('mea2d6eda661e')}
+          disabled={!snapshot()?.agents.length}
+          title={!snapshot()?.agents.length ? tr('mbcdc1892bdd9') : undefined}
           value={assignee()}
           onChange={(e) => setAssignee(e.currentTarget.value)}
         >

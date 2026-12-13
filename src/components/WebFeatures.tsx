@@ -589,13 +589,23 @@ export function UserControls(props: { section: 'shortcuts' | 'notifications' | '
           />
         </Field>
         <Field label={tr('m9990471562b7')}>
-          <select value={agent()} onChange={(e) => setAgent(e.currentTarget.value)}>
+          <select
+            disabled={!snapshot()?.agents.length}
+            title={!snapshot()?.agents.length ? tr('mbcdc1892bdd9') : undefined}
+            value={agent()}
+            onChange={(e) => setAgent(e.currentTarget.value)}
+          >
             <option value="">{tr('m54c32d3e2cfa')}</option>
             <For each={snapshot()?.agents}>{(a) => <option value={a.id}>{a.name}</option>}</For>
           </select>
         </Field>
         <Field label={tr('mddc6ce29f43f')}>
-          <select value={channel()} onChange={(e) => setChannel(e.currentTarget.value)}>
+          <select
+            disabled={!snapshot()?.channels.length}
+            title={!snapshot()?.channels.length ? tr('m9c2f4a7d1e83') : undefined}
+            value={channel()}
+            onChange={(e) => setChannel(e.currentTarget.value)}
+          >
             <option value="">{tr('mecf200f4c2e5')}</option>
             <For each={snapshot()?.channels}>{(c) => <option value={c.id}>{c.name}</option>}</For>
           </select>

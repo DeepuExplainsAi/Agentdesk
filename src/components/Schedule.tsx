@@ -92,6 +92,8 @@ export default function Schedule() {
         <div class="calendar-options">
           <select
             aria-label={tr('md6b17f7473f5')}
+            disabled={!snapshot()?.agents.length}
+            title={!snapshot()?.agents.length ? tr('mbcdc1892bdd9') : undefined}
             value={agent()}
             onChange={(e) => setAgent(e.currentTarget.value)}
           >

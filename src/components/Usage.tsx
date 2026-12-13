@@ -166,7 +166,8 @@ export function Usage(props: { agentId?: string } = {}) {
           {tr('m11b39c93777e')}
           <select
             aria-label={tr('r16UsageAgent')}
-            disabled={!!props.agentId}
+            disabled={!!props.agentId || !snapshot()?.agents.length}
+            title={!snapshot()?.agents.length ? tr('mbcdc1892bdd9') : undefined}
             value={selectedAgent()}
             onChange={(event) => {
               setAgentId(event.currentTarget.value);
