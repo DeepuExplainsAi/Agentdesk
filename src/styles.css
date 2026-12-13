@@ -225,7 +225,7 @@ kbd {
   border-radius: var(--design-26);
   display: flex;
   flex-direction: column;
-  z-index: var(--layer-header);
+  z-index: var(--layer-canvas);
   position: relative;
 }
 .workspace-switch {
