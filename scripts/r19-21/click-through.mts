@@ -29,6 +29,8 @@ const progress = (line: string) =>
   console.log(`[${Math.round((Date.now() - started) / 1000)}s] ${line}`);
 let dialogs: string[] = [];
 let popups = 0;
+// A native file chooser (Import workflow) is a visible effect: the press opened the picker.
+let fileChoosers = 0;
 
 // Lists the visible controls and tags each one with a stable id for this surface.
 const LIST = (scope: string) => `(() => {
@@ -218,6 +220,7 @@ async function pressSurface(page: Page, surface: string, reopen: () => Promise<v
     page.on('pageerror', onErr);
     dialogs = [];
     popups = 0;
+    fileChoosers = 0;
     // A press on a select only opens it, so a select is exercised by choosing an option other than
     // the current one. A button already pressed (or the active tab) is recorded as already selected.
     const wasSelected = (await page.evaluate(
@@ -258,6 +261,7 @@ async function pressSurface(page: Page, surface: string, reopen: () => Promise<v
       dom: string;
     };
     const opened = popups > 0;
+    const chooser = fileChoosers > 0;
     const dlg = dialogs[0];
     const changed: string[] = [];
     if (after.url !== before.url)
@@ -268,6 +272,7 @@ async function pressSurface(page: Page, surface: string, reopen: () => Promise<v
     if (after.values !== before.values) changed.push('field value changed');
     if (after.dom !== before.dom && changed.length === 0) changed.push('page markup changed');
     if (opened) changed.push('new window');
+    if (chooser) changed.push('file chooser opened');
     if (dlg) changed.push('dialog: ' + dlg.slice(0, 60));
     if (errors.length) {
       rows.push({
@@ -325,11 +330,20 @@ try {
   page.context().on('page', () => {
     popups++;
   });
+  page.on('filechooser', (chooser) => {
+    fileChoosers++;
+    void chooser.setFiles([]).catch(() => {});
+  });
   const root = page.url();
   const reloadRoot = async () => {
     // The Appearance section's language select changes the UI language, and the Settings label is
     // then no longer English. Every surface starts from English so its reopen step can find controls.
-    await page.evaluate(() => localStorage.setItem('agentdesk:language', 'en'));
+    // The agent editor's Cancel with no agent returns to onboarding and clears agentdesk:started.
+    // Every surface starts from the main app, so that press cannot strand the later surfaces.
+    await page.evaluate(() => {
+      localStorage.setItem('agentdesk:language', 'en');
+      localStorage.setItem('agentdesk:started', 'yes');
+    });
     await page.goto(root, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(800);
   };
