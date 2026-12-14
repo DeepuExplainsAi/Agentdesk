@@ -477,3 +477,7 @@ See `docs/blueprint-crosswalk.md`. Action IDs 1-250 checked: 0 [REAL], 0 [MOCK/S
 ## Blueprint crosswalk, file 02 Action IDs (chunk 2 of 2)
 
 Action IDs 251-504 added to `docs/blueprint-crosswalk.md`. File 02 totals for all 504 IDs: REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 504. Phases P1 61, P2 38, P3 393, P4 1, P5 11. Same reason as chunk 1: no name match and no verified control with a driving test. Files 00, 01, 03 and 04 are not done.
+
+## File 00 inventory group 1 (items 1-100 of 281)
+
+Appended to `docs/blueprint-crosswalk.md`. REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 100. Phases P1 7, P2 7, P3 77, P4 1, P5 8. Next: items 101-200, then 201-281.
