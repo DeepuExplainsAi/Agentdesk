@@ -469,3 +469,7 @@ not satisfy those requirements by themselves.
 | Transfer          | Scan preview                                 | Unavailable pending reproducible control behavior and audit fix.                                                                                 |
 | Provider demo     | Model selection                              | Unavailable pending investigation of HTTP 422 in the audit.                                                                                      |
 | Import            | Review selected items                        | Unavailable pending reproducible control behavior and audit fix.                                                                                 |
+
+## Blueprint crosswalk, file 02 Action IDs (chunk 1 of 2)
+
+See `docs/blueprint-crosswalk.md`. Action IDs 1-250 checked: 0 [REAL], 0 [MOCK/STUB], 0 [MISSING], 250 [UNPROVEN]. Phase targets P1 16, P2 36, P3 187, P5 11. Reason for the zero REAL count: no identifier match exists between the spec and the repo, and the only control found (`conversation.header.model.search`) has no driving test. Chunk 2 (IDs 251-504) and files 00, 01, 03, 04 are not yet done.

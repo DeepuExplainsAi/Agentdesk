@@ -786,3 +786,9 @@ R21 — trust spine:
 - [ ] R21-13 OS secure store, no secret in logs or errors, one vault line. Test: a secret-string scan of log and error output.
 
 Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx tsc --noEmit`, `npx prettier --check`, the init script basic check, the containment script.
+
+## Inventory crosswalk progress
+
+- Chunk 1 (file 02 Action IDs 1-250): docs/blueprint-crosswalk.md written. Totals: REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 250. Phases P1 16, P2 36, P3 187, P5 11.
+- Chunk 2 (IDs 251-504): not yet committed.
+- Files 00, 01, 03 and 04: not started. Phase definitions P1-P5 as given by the user.
