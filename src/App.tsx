@@ -44,6 +44,7 @@ import WorkspacePages from './components/WorkspacePages';
 import Settings from './components/Settings';
 import Schedule from './components/Schedule';
 import SidePanel, { forgetPanelOpener, rememberPanelOpener } from './components/SidePanel';
+import { placedLayer, closedByMenu } from './layers';
 import { Memories, Library, Vault } from './components/Knowledge';
 import { ChannelEditor, Threads } from './components/Channels';
 export type Page =
@@ -201,6 +202,46 @@ export default function App() {
     setPage(p);
     setMore(false);
   };
+  // The one rule for rail and top-bar menus (src/layers.ts). A menu opened here closes what it would
+  // otherwise sit behind: the side panel, only while it overlays the page, and the Settings sheet.
+  const closeBehindMenu = () => {
+    const panelEl = document.querySelector<HTMLElement>('.side-panel');
+    const overlays = !!panelEl && ['absolute', 'fixed'].includes(getComputedStyle(panelEl).position);
+    const closes = closedByMenu(overlays);
+    if (panelEl && closes.includes('page-panel')) {
+      forgetPanelOpener();
+      setPanel('');
+    }
+    if (settings() && closes.includes('sheet')) {
+      setSettings(false);
+      setSettingsTab('General');
+    }
+  };
+  // Closing Settings returns focus to its own opener; the menu's trigger keeps focus, as it did before.
+  const keepFocus = (trigger?: EventTarget | null) =>
+    queueMicrotask(() => {
+      if (trigger instanceof HTMLElement) trigger.focus();
+    });
+  const toggleMore = (trigger?: EventTarget | null) => {
+    if (more()) {
+      setMore(false);
+      return;
+    }
+    if (menu() === 'help' || menu() === 'server') setMenu('');
+    closeBehindMenu();
+    setMore(true);
+    keepFocus(trigger);
+  };
+  const toggleTopMenu = (name: 'help' | 'server', trigger?: EventTarget | null) => {
+    if (menu() === name) {
+      setMenu('');
+      return;
+    }
+    setMore(false);
+    closeBehindMenu();
+    setMenu(name);
+    keepFocus(trigger);
+  };
   const openAgent = (id: string) => {
     if (window.innerWidth <= 700) setSidebar(false);
     setConversationId('');
@@ -256,6 +297,8 @@ export default function App() {
         setSidebar((v) => !v);
       }
       if (e.key === 'Escape') {
+        // An open menu is the top surface: it takes this Escape, so the panel below keeps its own.
+        if (menu() || more()) e.preventDefault();
         setMenu('');
         setMore(false);
       }
@@ -400,10 +443,10 @@ export default function App() {
                 icon="more"
                 label={tr('m0418cd51e53f')}
                 active={more()}
-                onClick={() => setMore(!more())}
+                onClick={(e?: MouseEvent) => toggleMore(e?.currentTarget)}
               />
               <Show when={more()}>
-                <div class="dropdown rail-dropdown">
+                <div class="dropdown rail-dropdown" style={`z-index: ${placedLayer('menu')}`}>
                   <For
                     each={
                       [
@@ -468,7 +511,7 @@ export default function App() {
             <IconButton
               icon="help"
               label={tr('m7b145a5d2b6e')}
-              onClick={() => setMenu(menu() === 'help' ? '' : 'help')}
+              onClick={(e?: MouseEvent) => toggleTopMenu('help', e?.currentTarget)}
             />
             <IconButton
               icon="settings"
@@ -482,14 +525,14 @@ export default function App() {
             <button
               class="profile-square"
               aria-label={tr('m5ebc59145b59')}
-              onClick={() => setMenu(menu() === 'server' ? '' : 'server')}
+              onClick={(e?: MouseEvent) => toggleTopMenu('server', e?.currentTarget)}
             >
               <span class="server-square orange" />
             </button>
           </div>
         </nav>
         <Show when={menu() === 'help'}>
-          <div class="dropdown help-menu">
+          <div class="dropdown help-menu" style={`z-index: ${placedLayer('menu')}`}>
             <For
               each={[
                 'Full changelog',
@@ -531,7 +574,7 @@ export default function App() {
           </div>
         </Show>
         <Show when={menu() === 'server'}>
-          <div class="dropdown server-menu">
+          <div class="dropdown server-menu" style={`z-index: ${placedLayer('menu')}`}>
             <div class="server-credit-preview">
               <span>
                 {tr('madab5b45f906')}
