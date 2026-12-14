@@ -498,6 +498,6 @@ The repo has no crash-loop recovery window, no mandatory update blocker, no scre
 
 ## Crosswalk verification: section 2, screens 2.1 and 2.2
 
-Screens 2.1 (Application Topbar and Window Chrome, 10 IDs) and 2.2 (Left Server Rail, 10 IDs) are verified in `docs/blueprint-crosswalk.md`. Result for these 20 IDs: REAL 0, MOCK/STUB 0, MISSING 16, UNPROVEN 4. Control path: Yes 2 (of the 20: window.sidebar.toggle and no other), Partial 10, No 8. Each MISSING row carries a build note (16 of 16). Needs a test queue for file 02 is now 8 rows (6 from section 1, 2 from section 2).
+Screens 2.1 (Application Topbar and Window Chrome, 10 IDs) and 2.2 (Left Server Rail, 10 IDs) are verified in `docs/blueprint-crosswalk.md`. Result for these 20 IDs: REAL 0, MOCK/STUB 0, MISSING 16, UNPROVEN 4. Control path for these 20: Yes 1 (window.sidebar.toggle), Partial 9, No 10. Each MISSING row carries a build note (16 of 16). Needs a test queue for file 02 is now 8 rows (6 from section 1, 2 from section 2).
 
 Screens 2.3 (Workspace Navigation Sidebar, 29 IDs), 2.4 (Main Conversation Workspace, 65 IDs), 2.5 (Direct Conversation View, 3 IDs) and 2.6 (Thread Tabs, 2 IDs) are not yet verified. The repo has no back or forward navigation history and no server rail with server entities.
