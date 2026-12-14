@@ -495,3 +495,9 @@ Appended to `docs/blueprint-crosswalk.md`. REAL 0, MOCK/STUB 0, MISSING 0, UNPRO
 Section 1 of file 02 (55 Action IDs) is verified in `docs/blueprint-crosswalk.md` with a Control path column on every row. Result: REAL 1, MOCK/STUB 4, MISSING 43, UNPROVEN 7. Control path: Yes 1, Partial 17, No 37. Needs a test queue: 6 rows. Screens 1.1 to 1.8 are all done. Sections 2-10 and file 00 are still Not checked (730 rows including file 00).
 
 The repo has no crash-loop recovery window, no mandatory update blocker, no screen-ask overlay, no server-setup helper and no quit HUD. Auth sign-in is a stub by design, with the message "Email sign-in is not connected".
+
+## Crosswalk verification: section 2, screens 2.1 and 2.2
+
+Screens 2.1 (Application Topbar and Window Chrome, 10 IDs) and 2.2 (Left Server Rail, 10 IDs) are verified in `docs/blueprint-crosswalk.md`. Result for these 20 IDs: REAL 0, MOCK/STUB 0, MISSING 16, UNPROVEN 4. Control path: Yes 2 (of the 20: window.sidebar.toggle and no other), Partial 10, No 8. Each MISSING row carries a build note (16 of 16). Needs a test queue for file 02 is now 8 rows (6 from section 1, 2 from section 2).
+
+Screens 2.3 (Workspace Navigation Sidebar, 29 IDs), 2.4 (Main Conversation Workspace, 65 IDs), 2.5 (Direct Conversation View, 3 IDs) and 2.6 (Thread Tabs, 2 IDs) are not yet verified. The repo has no back or forward navigation history and no server rail with server entities.
