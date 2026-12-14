@@ -792,3 +792,5 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - Chunk 1 (file 02 Action IDs 1-250): docs/blueprint-crosswalk.md written. Totals: REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 250. Phases P1 16, P2 36, P3 187, P5 11.
 - Chunk 2 (IDs 251-504): not yet committed.
 - Files 00, 01, 03 and 04: not started. Phase definitions P1-P5 as given by the user.
+
+- Chunk 2 (file 02 Action IDs 251-504): written to docs/blueprint-crosswalk.md. File 02 totals: REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 504. Phases P1 61, P2 38, P3 393, P4 1, P5 11.
