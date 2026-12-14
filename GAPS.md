@@ -496,8 +496,8 @@ Section 1 of file 02 (55 Action IDs) is verified in `docs/blueprint-crosswalk.md
 
 The repo has no crash-loop recovery window, no mandatory update blocker, no screen-ask overlay, no server-setup helper and no quit HUD. Auth sign-in is a stub by design, with the message "Email sign-in is not connected".
 
-## Crosswalk verification: section 2, screens 2.1 and 2.2
+## Crosswalk verification: section 2, screens 2.1 to 2.3, 2.5 and 2.6
 
-Screens 2.1 (Application Topbar and Window Chrome, 10 IDs) and 2.2 (Left Server Rail, 10 IDs) are verified in `docs/blueprint-crosswalk.md`. Result for these 20 IDs: REAL 0, MOCK/STUB 0, MISSING 16, UNPROVEN 4. Control path for these 20: Yes 1 (window.sidebar.toggle), Partial 9, No 10. Each MISSING row carries a build note (16 of 16). Needs a test queue for file 02 is now 8 rows (6 from section 1, 2 from section 2).
+Verified in `docs/blueprint-crosswalk.md`: screens 2.1 (Application Topbar and Window Chrome, 10 IDs), 2.2 (Left Server Rail, 10 IDs), 2.3 (Workspace Navigation Sidebar, 29 IDs), 2.5 (Direct Conversation View, 3 IDs) and 2.6 (Multi-Thread Tabs, 2 IDs). That is 54 IDs. Result: REAL 0, MOCK/STUB 0, MISSING 44, UNPROVEN 10. Control path for the 54: Yes 5, Partial 27, No 22. Each MISSING row carries a build note (44 of 44). The window-chrome rule is applied to the minimize, maximize and close rows (header of the crosswalk). Needs a test queue for file 02 is now 16 rows (6 from section 1, 10 from section 2).
 
-Screens 2.3 (Workspace Navigation Sidebar, 29 IDs), 2.4 (Main Conversation Workspace, 65 IDs), 2.5 (Direct Conversation View, 3 IDs) and 2.6 (Thread Tabs, 2 IDs) are not yet verified. The repo has no back or forward navigation history and no server rail with server entities.
+Screen 2.4 (Main Conversation Workspace, 65 IDs) is not yet verified and stays open. It is the only section 2 screen left after this pass.
