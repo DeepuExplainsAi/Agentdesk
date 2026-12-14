@@ -31,7 +31,7 @@ Section 1 phases are assigned from the evidence in each row. Other rows keep the
 5. Section 1 (Action IDs whose screen starts with 1.) was verified in this pass; sections 2-10 and the file 00 inventory were not.
 
 
-## Totals after sections 1, 2.1, 2.2 and 2.3 verification
+## Totals after section 1 and section 2 screens verified so far
 
 File 02 (504 Action IDs):
 
@@ -39,17 +39,19 @@ File 02 (504 Action IDs):
 |---|---|
 | [REAL] | 1 |
 | [MOCK/STUB] | 4 |
-| [MISSING] | 82 |
-| [UNPROVEN] | 417 |
+| [MISSING] | 85 |
+| [UNPROVEN] | 414 |
 | Total | 504 |
 
-Control path over verified rows (104): Yes 6, Partial 38, No 60. Not checked: 0.
+Control path over verified rows (107): Yes 6, Partial 40, No 61. Not checked: 397.
 
 Phase targets (file 02): P1 86, P2 38, P3 372, P4 1, P5 7
 
 Section 2, screen 2.1 and 2.2 (20 IDs): REAL 0, MOCK/STUB 0, MISSING 16, UNPROVEN 4. Control path: Yes 1, Partial 9, No 10.
 Section 2, screen 2.3 (29 IDs): REAL 0, MOCK/STUB 0, MISSING 23, UNPROVEN 6. Control path: Yes 4, Partial 12, No 13.
-MISSING rows with a build note (section 2, screens 2.1 to 2.3): 39 of 39.
+Section 2, screen 2.5 (3 IDs): REAL 0, MOCK/STUB 0, MISSING 3, UNPROVEN 0. Control path: Yes 0, Partial 2, No 1.
+
+MISSING rows with a build note (section 2 rows verified so far): 42 of 42.
 
 Needs a test queue: 14 rows (UNPROVEN with control Yes or Partial).
 
@@ -245,9 +247,9 @@ Rows where the control exists but no test covers every clause, or the behaviour 
 | 167 | `conversation.composer.queue.act` | 702 | 2.4 Main Conversation Workspace (Header, Search, Timeline, ... | Loads queued message text back into composer with Editing banner, promotes queued item to immediate steer, or... | UNPROVEN | P1 | Not checked | Checked camelCase of last two segments and full ID over src, server, desktop, shared, tests: no match. No control path verified. P1 rule: backend keyword "queue" |
 | 168 | `conversation.composer.send` | 706 | 2.4 Main Conversation Workspace (Header, Search, Timeline, ... | Clears composer draft immediately, appends optimistic pending message bubble to timeline, clears unread badge... | UNPROVEN | P1 | Not checked | Checked camelCase of last two segments and full ID over src, server, desktop, shared, tests: no match. No control path verified. P1 rule: backend keyword "database" |
 | 169 | `conversation.composer.stop` | 710 | 2.4 Main Conversation Workspace (Header, Search, Timeline, ... | Changes Stop button into stopping spinner and appends system stopped note if interrupted cleanly. | UNPROVEN | P3 | Not checked | Checked camelCase of last two segments and full ID over src, server, desktop, shared, tests: no match. No control path verified. P3 rule: no P1, P2, P4 or P5 keyword matched |
-| 170 | `direct.timeline.loadolder` | 716 | 2.5 Direct Human-to-Human Conversation View | Prepends older synced direct messages at top of timeline. | UNPROVEN | P3 | Not checked | Checked camelCase of last two segments and full ID over src, server, desktop, shared, tests: no match. No control path verified. P3 rule: no P1, P2, P4 or P5 keyword matched |
-| 171 | `direct.composer.input` | 720 | 2.5 Direct Human-to-Human Conversation View | Enforces character length limit and dispatches throttled typing heartbeat indicator every two seconds while t... | UNPROVEN | P3 | Not checked | Checked camelCase of last two segments and full ID over src, server, desktop, shared, tests: no match. No control path verified. P3 rule: no P1, P2, P4 or P5 keyword matched |
-| 172 | `direct.composer.send` | 724 | 2.5 Direct Human-to-Human Conversation View | Appends message optimistically; shows retry prompt if offline delivery fails. | UNPROVEN | P3 | Not checked | Checked camelCase of last two segments and full ID over src, server, desktop, shared, tests: no match. No control path verified. P3 rule: no P1, P2, P4 or P5 keyword matched |
+| 170 | `direct.timeline.loadolder` | 716 | 2.5 Direct Human-to-Human Conversation View | Prepends older synced direct messages at top of timeline. | MISSING | P3 | No | The direct thread on the Team page (src/components/Team.tsx:74 renders TeamDepth) shows only the messages returned by the state request (src/components/TeamDepth.tsx:118). It has no page bookmark, no older-message control and no older-page request. grep of src, server and shared for loadolder found no match. Test: None: no control, so no test. Build an earlier-messages control at the top of the direct thread that requests the page before the oldest loaded message and adds it above the current messages. Nearest control: none; the thread shows only the messages in the latest state response. |
+| 171 | `direct.composer.input` | 720 | 2.5 Direct Human-to-Human Conversation View | Enforces character length limit and dispatches throttled typing heartbeat indicator every two seconds while t... | MISSING | P3 | Partial | The direct message textarea (src/components/TeamDepth.tsx:166-169) sets maxlength 12000. The spec limit is 20,000 characters, so the length clause is not met. The typing throttle (L174-176) sends team.typing at most once every 2000 ms, which meets the two-second clause. Test: tests/e2e/round14-team.spec.ts:7 covers typing and reads in its title. No test in tests/e2e checks the 12000 or the 20000 limit; grep found no match. Build a composer limit of 20,000 characters, enforced in the textarea and again on send. Nearest control: the direct message textarea, which is limited to 12,000 characters. |
+| 172 | `direct.composer.send` | 724 | 2.5 Direct Human-to-Human Conversation View | Appends message optimistically; shows retry prompt if offline delivery fails. | MISSING | P3 | Partial | The Send action (src/components/TeamDepth.tsx:138-159) calls team.send with the peer, the text and a stable client id, then refreshes. The message appears only after the server responds; the code does not append it first. A failed send sets the line "Message could not be sent" (L159). No retry prompt or retry button exists. Pressing Send again reuses the same client id (L138-145). The 20,000 limit is not met (see direct.composer.input). Test: tests/e2e/round14-team.spec.ts:119-121 sends and checks the thread text. Lines 136-160 hold the send and check that the Send button is disabled until it finishes. Lines 174-207 are the idempotent retry fixture. No test checks the failure line or a retry prompt. Build an optimistic append of the sent message, shown as pending, and a retry prompt when delivery fails. The retry prompt resends with the same client id. Nearest control: the Send button, which already reuses the client id on resend. |
 | 173 | `threads.tab.select` | 730 | 2.6 Multi-Thread Tabs and Thread Pane Controls | Switches active timeline and composer context to selected thread tab and marks thread read. | UNPROVEN | P3 | Not checked | Checked camelCase of last two segments and full ID over src, server, desktop, shared, tests: no match. No control path verified. P3 rule: no P1, P2, P4 or P5 keyword matched |
 | 174 | `threads.tab.context.act` | 734 | 2.6 Multi-Thread Tabs and Thread Pane Controls | Closes, archives, deletes tab, or moves thread into right split pane; prompts confirmation on permanent delet... | UNPROVEN | P3 | Not checked | Checked camelCase of last two segments and full ID over src, server, desktop, shared, tests: no match. No control path verified. P3 rule: no P1, P2, P4 or P5 keyword matched |
 | 175 | `browser.nav.back` | 744 | 3.1 Integrated Browser Full View and Pop-out Browser Window | Disables button if no history remains; shows page loading indicator. | UNPROVEN | P2 | Not checked | Checked camelCase of last two segments and full ID over src, server, desktop, shared, tests: no match. No control path verified. P2 rule: browser, computer-use or screen-capture ID |
