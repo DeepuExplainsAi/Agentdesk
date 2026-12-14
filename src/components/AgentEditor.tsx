@@ -13,6 +13,8 @@ export default function AgentEditor(props: {
   onClose: () => void;
   onCreated: (id: string) => void;
   onPanel?: (name: string) => void;
+  /** Bumped by a rail or top-bar menu opened over this editor; it closes only when clean. */
+  menuOpens?: number;
 }) {
   const editing = !!props.agent?.id;
   const [effort, setEffort] = createSignal(props.agent?.effort || 'default');
@@ -76,6 +78,7 @@ export default function AgentEditor(props: {
 
   let timer: ReturnType<typeof setTimeout> | undefined;
   let dirty = false;
+  let edited = false;
   let revision = 0;
   let queuedRevision = -1;
   let inFlight = false;
@@ -147,11 +150,23 @@ export default function AgentEditor(props: {
         windowTokens,
       ],
       () => {
+        edited = true;
         if (!editing) return;
         revision++;
         dirty = true;
         clearTimeout(timer);
         timer = setTimeout(() => void persist(), 400);
+      },
+      { defer: true },
+    ),
+  );
+  // Clean means nothing typed (new agent) or every change saved (existing agent). Unsaved text stays.
+  const clean = () => (editing ? !dirty && saveState() === 'saved' : !edited);
+  createEffect(
+    on(
+      () => props.menuOpens,
+      (n) => {
+        if (n && clean()) props.onClose();
       },
       { defer: true },
     ),

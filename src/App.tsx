@@ -118,6 +118,8 @@ export default function App() {
   const setSort = (chatOrder: string) => void act('settings.update', { chatOrder });
   const [tab, setTab] = createSignal('All');
   const [editor, setEditor] = createSignal<Agent | null | undefined>();
+  // Counts menus opened over the agent editor in the panel slot; the editor decides whether it closes.
+  const [menuOpens, setMenuOpens] = createSignal(0);
   const [menu, setMenu] = createSignal('');
   const [settings, setSettings] = createSignal(false);
   const [folderFilter, setFolderFilter] = createSignal('');
@@ -212,6 +214,11 @@ export default function App() {
       forgetPanelOpener();
       setPanel('');
     }
+    // The agent editor in the panel slot is an overlay at narrow widths (.editing-agent, z 30). It
+    // closes only when its form has no unsaved changes; AgentEditor decides that (menuOpens).
+    const editorEl = document.querySelector<HTMLElement>('.editing-agent');
+    if (editorEl && ['absolute', 'fixed'].includes(getComputedStyle(editorEl).position))
+      setMenuOpens((n) => n + 1);
     if (settings() && closes.includes('sheet')) {
       setSettings(false);
       setSettingsTab('General');
@@ -1217,6 +1224,7 @@ export default function App() {
                   {(editingAgent) => (
                     <AgentEditor
                       agent={editingAgent}
+                      menuOpens={menuOpens()}
                       onClose={() => {
                         setEditor(undefined);
                         setPanel('');
