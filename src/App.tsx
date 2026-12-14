@@ -118,8 +118,8 @@ export default function App() {
   const setSort = (chatOrder: string) => void act('settings.update', { chatOrder });
   const [tab, setTab] = createSignal('All');
   const [editor, setEditor] = createSignal<Agent | null | undefined>();
-  // Counts menus opened over the agent editor in the panel slot; the editor decides whether it closes.
-  const [menuOpens, setMenuOpens] = createSignal(0);
+  // Set by the agent editor in the panel slot: saves its text as a draft, closes, then resolves.
+  let flushEditor: (() => Promise<void>) | undefined;
   const [menu, setMenu] = createSignal('');
   const [settings, setSettings] = createSignal(false);
   const [folderFilter, setFolderFilter] = createSignal('');
@@ -206,7 +206,8 @@ export default function App() {
   };
   // The one rule for rail and top-bar menus (src/layers.ts). A menu opened here closes what it would
   // otherwise sit behind: the side panel, only while it overlays the page, and the Settings sheet.
-  const closeBehindMenu = () => {
+  // Returns a promise when the editor must save and close first; the menu opens after it resolves.
+  const closeBehindMenu = (): Promise<void> | undefined => {
     const panelEl = document.querySelector<HTMLElement>('.side-panel');
     const overlays = !!panelEl && ['absolute', 'fixed'].includes(getComputedStyle(panelEl).position);
     const closes = closedByMenu(overlays);
@@ -214,15 +215,16 @@ export default function App() {
       forgetPanelOpener();
       setPanel('');
     }
-    // The agent editor in the panel slot is an overlay at narrow widths (.editing-agent, z 30). It
-    // closes only when its form has no unsaved changes; AgentEditor decides that (menuOpens).
-    const editorEl = document.querySelector<HTMLElement>('.editing-agent');
-    if (editorEl && ['absolute', 'fixed'].includes(getComputedStyle(editorEl).position))
-      setMenuOpens((n) => n + 1);
     if (settings() && closes.includes('sheet')) {
       setSettings(false);
       setSettingsTab('General');
     }
+    // The agent editor in the panel slot is an overlay at narrow widths (.editing-agent, z 30). It
+    // saves its text, closes, and only then does the menu open. At wider widths it is not an overlay.
+    const editorEl = document.querySelector<HTMLElement>('.editing-agent');
+    if (editorEl && ['absolute', 'fixed'].includes(getComputedStyle(editorEl).position))
+      return flushEditor?.();
+    return undefined;
   };
   // Closing Settings returns focus to its own opener; the menu's trigger keeps focus, as it did before.
   const keepFocus = (trigger?: EventTarget | null) =>
@@ -235,9 +237,13 @@ export default function App() {
       return;
     }
     if (menu() === 'help' || menu() === 'server') setMenu('');
-    closeBehindMenu();
-    setMore(true);
-    keepFocus(trigger);
+    const closed = closeBehindMenu();
+    const open = () => {
+      setMore(true);
+      keepFocus(trigger);
+    };
+    if (closed) void closed.then(open);
+    else open();
   };
   const toggleTopMenu = (name: 'help' | 'server', trigger?: EventTarget | null) => {
     if (menu() === name) {
@@ -245,9 +251,13 @@ export default function App() {
       return;
     }
     setMore(false);
-    closeBehindMenu();
-    setMenu(name);
-    keepFocus(trigger);
+    const closed = closeBehindMenu();
+    const open = () => {
+      setMenu(name);
+      keepFocus(trigger);
+    };
+    if (closed) void closed.then(open);
+    else open();
   };
   const openAgent = (id: string) => {
     if (window.innerWidth <= 700) setSidebar(false);
@@ -1224,7 +1234,7 @@ export default function App() {
                   {(editingAgent) => (
                     <AgentEditor
                       agent={editingAgent}
-                      menuOpens={menuOpens()}
+                      registerFlush={(flush) => (flushEditor = flush)}
                       onClose={() => {
                         setEditor(undefined);
                         setPanel('');
