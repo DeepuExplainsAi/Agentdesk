@@ -485,3 +485,7 @@ Appended to `docs/blueprint-crosswalk.md`. REAL 0, MOCK/STUB 0, MISSING 0, UNPRO
 ## File 00 inventory group 2 (items 101-200 of 281)
 
 Appended to `docs/blueprint-crosswalk.md`. REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 100. Phases P1 15, P2 4, P3 75, P4 4, P5 2. Next: items 201-281.
+
+## File 00 inventory group 3 (items 201-281 of 281)
+
+Appended to `docs/blueprint-crosswalk.md`. REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 81. Phases P1 16, P2 3, P3 57, P4 1, P5 4. File 00 is complete at 281 UNPROVEN rows. Files 01, 03 and 04 are not started.
