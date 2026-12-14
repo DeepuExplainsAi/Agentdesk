@@ -489,3 +489,9 @@ Appended to `docs/blueprint-crosswalk.md`. REAL 0, MOCK/STUB 0, MISSING 0, UNPRO
 ## File 00 inventory group 3 (items 201-281 of 281)
 
 Appended to `docs/blueprint-crosswalk.md`. REAL 0, MOCK/STUB 0, MISSING 0, UNPROVEN 81. Phases P1 16, P2 3, P3 57, P4 1, P5 4. File 00 is complete at 281 UNPROVEN rows. Files 01, 03 and 04 are not started.
+
+## Crosswalk verification: section 1 (screens 1.1-1.8)
+
+Section 1 of file 02 (55 Action IDs) is verified in `docs/blueprint-crosswalk.md` with a Control path column on every row. Result: REAL 1, MOCK/STUB 4, MISSING 43, UNPROVEN 7. Control path: Yes 1, Partial 17, No 37. Needs a test queue: 6 rows. Screens 1.1 to 1.8 are all done. Sections 2-10 and file 00 are still Not checked (730 rows including file 00).
+
+The repo has no crash-loop recovery window, no mandatory update blocker, no screen-ask overlay, no server-setup helper and no quit HUD. Auth sign-in is a stub by design, with the message "Email sign-in is not connected".

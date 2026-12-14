@@ -800,3 +800,5 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - File 00 group 2 (items 101-200): appended. UNPROVEN 100. Phases P1 15, P2 4, P3 75, P4 4, P5 2.
 
 - File 00 group 3 (items 201-281): appended. UNPROVEN 81. Phases P1 16, P2 3, P3 57, P4 1, P5 4. File 00 totals: UNPROVEN 281; P1 38, P2 14, P3 209, P4 6, P5 14.
+
+- Section 1 verification (file 02, 55 IDs): REAL 1, MOCK/STUB 4, MISSING 43, UNPROVEN 7. Control path Yes 1, Partial 17, No 37. Needs a test queue 6. Sections 2-10 and file 00 not yet checked.
