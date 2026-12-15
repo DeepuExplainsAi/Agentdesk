@@ -523,4 +523,8 @@ Earlier stacking-pass values are recorded only where they touch a row, and they 
 
 Section 2 close-out: the 2.4 entry in this file (above) and the 2.4 totals in the crosswalk were already present; this section adds nothing to section 2.
 
-Open after section 3: section 4 onward, and the decisions listed above. Waiting for the go-ahead before section 4.
+Open after section 3: section 4 onward, and the decisions listed above. Section 4 is authorised by the user; screen 4.1 IDs 1-20 are verified (see the section 4 entry below). Section 3 'Waiting for the go-ahead' is superseded.
+
+## Crosswalk verification: section 4, screens 4.1 to 4.8 (80 IDs)
+
+Running entry, updated per chunk. Screen 4.1 Workflows, IDs 1-20 verified (chunk commit "Section 4: screen 4.1, IDs 1-20"): MISSING 19, UNPROVEN 1, REAL 0. The one UNPROVEN row is workflow.versions.restore (queued; proving test: a browser press of Restore). Every MISSING row has a build note in the main table. Rows 21-80 pending.
