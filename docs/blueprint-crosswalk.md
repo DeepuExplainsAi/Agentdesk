@@ -33,7 +33,7 @@ Section 1 phases are assigned from the evidence in each row. Other rows keep the
 5. Section 1 (Action IDs whose screen starts with 1.) was verified in this pass; sections 2-10 and the file 00 inventory were not.
 
 
-## Totals after sections 1 to 4 screens verified so far
+## Totals after sections 1 to 8 screens verified so far
 
 File 02 (504 Action IDs):
 
@@ -41,12 +41,12 @@ File 02 (504 Action IDs):
 |---|---|
 | [REAL] | 1 |
 | [MOCK/STUB] | 4 |
-| [MISSING] | 258 |
-| [UNPROVEN] | 42 |
-| Not checked | 199 |
+| [MISSING] | 316 |
+| [UNPROVEN] | 43 |
+| Not checked | 140 |
 | Total | 504 |
 
-Control path over verified rows (305): Yes 23, Partial 136, No 146. Not checked: 199.
+Control path over verified rows (364): Yes 23, Partial 167, No 174. Not checked: 140 (IDs 365 to 504).
 
 Phase targets (file 02): P1 107, P2 39, P3 352, P4 1, P5 5
 
@@ -78,13 +78,26 @@ Section 4, screen 4.5 (10 IDs): REAL 0, MOCK/STUB 0, MISSING 10, UNPROVEN 0. Con
 Section 4, screen 4.6 (5 IDs): REAL 0, MOCK/STUB 0, MISSING 5, UNPROVEN 0. Control path: Yes 0, Partial 5, No 0.
 Section 4, screen 4.7 (4 IDs): REAL 0, MOCK/STUB 0, MISSING 4, UNPROVEN 0. Control path: Yes 0, Partial 3, No 1.
 Section 4, screen 4.8 (6 IDs): REAL 0, MOCK/STUB 0, MISSING 6, UNPROVEN 0. Control path: Yes 0, Partial 3, No 3.
+Section 5, screen 5 (3 IDs): REAL 0, MOCK/STUB 0, MISSING 3, UNPROVEN 0. Control path: Yes 0, Partial 2, No 1.
+Section 6, screen 6.1 (6 IDs): REAL 0, MOCK/STUB 0, MISSING 6, UNPROVEN 0. Control path: Yes 0, Partial 3, No 3.
+Section 6, screen 6.2 (5 IDs): REAL 0, MOCK/STUB 0, MISSING 5, UNPROVEN 0. Control path: Yes 0, Partial 3, No 2.
+Section 6, screen 6.3 (3 IDs): REAL 0, MOCK/STUB 0, MISSING 3, UNPROVEN 0. Control path: Yes 0, Partial 3, No 0.
+Section 6, screen 6.4 (9 IDs): REAL 0, MOCK/STUB 0, MISSING 9, UNPROVEN 0. Control path: Yes 0, Partial 4, No 5.
+Section 6, screen 6.5 (6 IDs): REAL 0, MOCK/STUB 0, MISSING 6, UNPROVEN 0. Control path: Yes 0, Partial 2, No 4.
+Section 6, screen 6.6 (7 IDs): REAL 0, MOCK/STUB 0, MISSING 7, UNPROVEN 0. Control path: Yes 0, Partial 3, No 4.
+Section 6, screen 6.7 (3 IDs): REAL 0, MOCK/STUB 0, MISSING 3, UNPROVEN 0. Control path: Yes 0, Partial 1, No 2.
+Section 6, screen 6.8 (2 IDs): REAL 0, MOCK/STUB 0, MISSING 2, UNPROVEN 0. Control path: Yes 0, Partial 1, No 1.
+Section 7, screen 7.1 (6 IDs): REAL 0, MOCK/STUB 0, MISSING 6, UNPROVEN 0. Control path: Yes 0, Partial 4, No 2.
+Section 7, screen 7.2 (4 IDs): REAL 0, MOCK/STUB 0, MISSING 4, UNPROVEN 0. Control path: Yes 0, Partial 2, No 2.
+Section 8, screen 8.1 (5 IDs): REAL 0, MOCK/STUB 0, MISSING 4, UNPROVEN 1. Control path: Yes 1, Partial 2, No 2.
 
 MISSING rows with a build note, section 2: 93 of 93.
 MISSING rows with a build note, section 3: 45 of 45.
 MISSING rows with a build note, section 4: 77 of 77.
+MISSING rows with a build note, sections 5 to 8: 58 of 58.
 Section 1 (accepted, not re-verified): its 43 MISSING rows carry no "Build:" label. Whether each states the build note is an open item.
 
-Needs a test queue: 34 rows (26 from sections 1 and 2; 6 from section 3; 2 from section 4, both browser presses: workflow.versions.restore and workflow.node.approval.configure). Each queue row names its proving test or missing condition.
+Needs a test queue: 35 rows (26 from sections 1 and 2; 6 from section 3; 2 from section 4, both browser presses: workflow.versions.restore and workflow.node.approval.configure). Each queue row names its proving test or missing condition. Section 8 adds one: sidepanel.close (row 362, Yes, UNPROVEN; proving test to add is in tests/e2e/conversation-panels.spec.ts).
 
 Six more UNPROVEN rows with control Yes or Partial have an e2e test that was not run in this sandbox (no browser binary): conversation.header.mainchat.open, conversation.header.pins.toggle, conversation.search.open, conversation.message.readaloud.toggle, conversation.composer.teach.start and conversation.composer.send. They stay unqueued, as decided for section 2.
 
@@ -121,13 +134,14 @@ Rows where the control exists but no test covers every clause, or the behaviour 
 | `conversation.search.close` | 514 | Yes | Close button collapses the search strip and clears the query (Conversation.tsx:633-636). | None. A grep for Close message search finds no test. |
 | `conversation.timeline.stepgroup.toggle` | 526 | Partial | Native details rows: quiet run (Conversation.tsx:711), delivery trace (L884-886) and activity rows (Depth.tsx:729-807). Open state is remembered. | None. Run details and Work steps have no test. |
 | `browser.control.takeover.toggle` | 780 | Yes | Take over and Return to agent button (src/components/SidePanel.tsx:786-792) calls browser.takeover, which sets the takeover lock and blocks agent browser calls (server/browser.ts:266-271, :295-298). | tests/e2e/browser-teaching.spec.ts:115 and :161 and tests/e2e/workspace.spec.ts:223 press the buttons. Not run: no browser in this sandbox. Open question on pause or refusal: see the row. |
-| `tray.app.open` | 922 | Yes | Tray menu item and tray click call window show (desktop/main.ts:232, :236); the product builds the items (:230-235). | None. tests/desktop.test.ts has no tray test. Missing: a desktop run with the window minimized, and the restore and focus question in the row. |
+| `tray.app.open` | 922 | Partial | Tray menu item and tray click call window show (desktop/main.ts:232, :236); the product builds the items (:230-235). | None. tests/desktop.test.ts has no tray test. Missing: a desktop run with the window minimized, and the restore and focus question in the row. |
 | `tray.quit` | 934 | Yes | Tray Quit calls app quit; before-quit stops the local service (desktop/main.ts:233, :31-34). | None. tests/desktop.test.ts has no quit test. Missing: a desktop run; decision on the keep-running clause. |
 | `appmenu.view.zoom` | 946 | Partial | Framework default View menu only; desktop/main.ts sets no menu. In-app interface zoom setting at src/appearance.ts:6, :69. | None. Missing: a desktop run; decision whether the default menu satisfies the spec. |
 | `appmenu.view.devtools.toggle` | 950 | Partial | Framework default menu only; desktop/main.ts builds no menu item. | None. Missing: a desktop run; decision whether the default item satisfies the spec. |
 | `appmenu.edit.standard` | 954 | Partial | Framework default Edit menu only; desktop/main.ts sets no application menu. | None. Missing: a desktop run with the default menu visible; decision whether the default item satisfies the spec. |
 | `workflow.versions.restore` | 998 | Yes | Restore per version: the handler saves the current graph as a restore version, copies the snapshot and bumps the revision (server/workflows.ts L113-124). | Proving test: a browser press of Restore in tests/e2e/workflow-steps.spec.ts, checking that the canvas shows the snapshot and that the list marks it current. Handler only, no UI press: tests/round6-connections.test.ts L362. Missing condition: a browser run. |
 | `workflow.node.approval.configure` | 1050 | Yes | Approval node: the question text is saved with the node (Workflows.tsx L1105-1122). Approve and reject buttons in the run card (L1586-1607) call workflow.decide. | Proving test: a browser run that pauses at an approval node, checks that the saved question is shown to the reviewer, and presses Approve and Reject in the run card. Handler tests only: tests/workflows.test.ts L58, L66, L71. Missing condition: a browser run, and the reviewer view of the question is not shown in the code. |
+| `sidepanel.close` | 1564 | Yes | Close control at src/components/SidePanel.tsx L129 calls the close handler, which clears the panel state (src/App.tsx L1265). The spec's slide and subscription-pause clauses are not shown by any code path here. | None found for this control. Proving test to add: tests/e2e/conversation-panels.spec.ts, one step that presses Close side panel and asserts the panel slides closed and that off-screen previews stop. Not run here: no browser. |
 
 | # | Action ID | Spec L | Screen | Spec UI behaviour | Status | Phase | Control path | Evidence or reason |
 |---|---|---|---|---|---|---|---|---|

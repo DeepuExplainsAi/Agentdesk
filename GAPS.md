@@ -540,3 +540,28 @@ Decisions from the section 4 user answers, applied:
 Open items for the user:
 - Tray open: the section 3 answer said the row "stays Partial"; the section 4 answer says it "stays as classified". The row keeps Control path Yes, because the section 4 answer supersedes section 3 answers 1 to 4. Please confirm.
 - Section 1 (accepted, not re-verified): its 43 MISSING rows carry no "Build:" label. Whether each one states what to build was not checked in this section.
+
+## Crosswalk verification: sections 5 to 8, screens 5 to 8.1 (59 IDs)
+
+Running entry, updated per chunk. Chunk 1 (IDs 306-325, commit "Crosswalk verification: sections 5 to 8, IDs 306-325"): MISSING 20, UNPROVEN 0, REAL 0. Chunk 2 (IDs 326-345, commit "Crosswalk verification: sections 5 to 8, IDs 326-345"): MISSING 20, UNPROVEN 0, REAL 0. Chunk 3 (IDs 346-364, commit "Crosswalk verification: sections 5 to 8, IDs 346-364"): MISSING 18, UNPROVEN 1 (sidepanel.close, queued), REAL 0. Row 217 (tray open, section 3) changed to Control path Partial in its own commit, "Crosswalk verification: section 4, ID 217 control path to Partial".
+
+Section 5-8 close-out (59 IDs): section 5 = 3, section 6 = 41, section 7 = 10, section 8 = 5. REAL 0, MOCK/STUB 0, MISSING 58, UNPROVEN 1. Control path Yes 1, Partial 30, No 28. Every MISSING row has a build note (58 of 58). The one UNPROVEN row is sidepanel.close (#362, Control path Yes): the close control is wired, but the spec's slide and subscription-pause clauses need a browser run. The queue grows by 1 to 35 rows; the proving test to add is tests/e2e/conversation-panels.spec.ts with one step that presses Close side panel.
+
+Classification rule for the bundled web client (open decision, settled here): a spec clause counts as present only when product code performs the behaviour the spec names. The generic route for unmatched GET requests (server/index.ts L320) serves the application shell to every path; it is not evidence of the bootstrap retry, the slow-load prompt, the reload button or the pane tab keys. Those rows (#306, #308) are MISSING. The sign-in form (#307) is Partial because an email and password form exists, but the one-time code and enterprise redirect are absent. Framework behaviour is never REAL.
+
+Carry-over findings applied in the rows they touch:
+- Layers: the placed values (canvas 1, header 10, dropdown 20, panel 30, sheet 40, dialog 50, toast 60, tooltip 70) are in src/tokens.css L3-10 and read by src/layers.ts. Rows #344 and #348 cite them. This is not a re-verification of section 3 or 4.
+- Dialog and sheet layering: the shared dialog sits in the dialog layer; Depth.tsx L213 and L223 use the framework window.confirm, which is a framework default dialog and not an app control (#348).
+- Browser dock note: the browser pane in the side panel is the only browser surface in sections 5 to 8. Its reload button (SidePanel.tsx L753-758, key m437d0d63bfbd, "Reload page") is a browser refresh, not the web client's Reload Page action (#306).
+- Composer and question-card limits: the 12,000 figure does not appear in the spec file. The code has 12,000 on the direct-message composer (src/components/TeamDepth.tsx L169) and on the question card (src/components/Questions.tsx L160). The server text maximum is 100,000 (shared/contracts.ts L14). The side question textarea is 32,000 (src/components/ChatInsight.tsx L109), which matches the spec (#363). Open question for the user: which composer limit does the spec mean.
+- Takeover refusal: the takeover row is a section 3 row and is not in sections 5 to 8. It is not changed in this batch.
+
+Edge-rule applications: no row is REAL. Live model answers (#363), the payment half of the pricing and credits sheets (#310, #332), the MCP sign-in exchange (#347) and the desktop vault and cloud vault CLIs (#329, #330) are UNPROVEN for the live half or are MISSING because no code path exists; no live service was called. Undo for memory deletion (#358) is an inline control with a 300000 ms refusal (server/knowledge.ts L43) and no deferred purge timer (deletedMemories is only written, read and removed, server/knowledge.ts L36-46); the other named undo items have no undo at all.
+
+Stacking open item (unchanged from section 4): the help menu and the Settings page over it, and the side panel over the More menu, leave the newest surface behind per the stacking pass (4a152d6). Wording needs the user check before row #344 is closed.
+
+Locale: no new locale keys were added. No translations were added. Open items for the user:
+- Confirm row 217 (tray open) now Control path Partial, as the section 4 correction says.
+- Confirm the composer and question-card limit the spec means (see the carry-over above).
+- Confirm whether the Writer and Coach agent presets are wanted (#315).
+- sidepanel.close (#362): the proving test is not written yet; it needs a browser run.

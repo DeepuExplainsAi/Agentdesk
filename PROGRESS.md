@@ -811,3 +811,10 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - Section 4 IDs 41-60 (chunk 3 of 4; 4.3 IDs 41-50, 4.4 IDs 51-55, 4.5 IDs 56-60): MISSING 20, UNPROVEN 0, REAL 0. Control path Yes 0, Partial 7, No 13. No new queue rows. Commit chunk: 'Section 4: screens 4.3 to 4.5, IDs 41-60'.
 - Section 4 IDs 61-80 (chunk 4 of 4; 4.5 IDs 61-65, 4.6 IDs 66-70, 4.7 IDs 71-74, 4.8 IDs 75-80): MISSING 20, UNPROVEN 0, REAL 0. Control path Yes 0, Partial 11, No 9. No new queue rows. Commit chunk: 'Section 4: screens 4.5 to 4.8, IDs 61-80'.
 - Section 4 complete (80 IDs, 4.1 to 4.8): REAL 0, MOCK/STUB 0, MISSING 77, UNPROVEN 3. Control path Yes 3, Partial 50, No 27. Queue 34 rows. Every MISSING row has a build note (77 of 77). Close-out covers the totals block, tray notes (#217, #220) and the build note for #251.
+- Section 5 (3 IDs, #306-308): MISSING 3, UNPROVEN 0, REAL 0. Control path Yes 0, Partial 2, No 1. Build notes 3 of 3. Chunk 1 commit: 'Crosswalk verification: sections 5 to 8, IDs 306-325'.
+- Section 6 (41 IDs, #309-349): MISSING 41, UNPROVEN 0, REAL 0. Control path Yes 0, Partial 20, No 21. Build notes 41 of 41. Chunk 1 covered #309-325; chunk 2 commit 'Crosswalk verification: sections 5 to 8, IDs 326-345' covered #326-345; chunk 3 commit 'Crosswalk verification: sections 5 to 8, IDs 346-364' covered #346-349.
+- Section 7 (10 IDs, #350-359): MISSING 10, UNPROVEN 0, REAL 0. Control path Yes 0, Partial 6, No 4. Build notes 10 of 10.
+- Section 8 (5 IDs, #360-364): MISSING 4, UNPROVEN 1 (sidepanel.close, #362, queued), REAL 0. Control path Yes 1, Partial 2, No 2. Build notes 4 of 4.
+- Sections 5 to 8 close-out: 59 IDs, REAL 0, MOCK/STUB 0, MISSING 58, UNPROVEN 1. Control path Yes 1, Partial 30, No 28. Queue 35 rows.
+- Row 217 (tray open, section 3) Control path changed Yes to Partial, commit 'Crosswalk verification: section 4, ID 217 control path to Partial'.
+- Whole table after sections 5 to 8: 364 verified (REAL 1, MOCK/STUB 4, MISSING 316, UNPROVEN 43; Yes 23, Partial 167, No 174). Not checked: 140 (#365-504).
