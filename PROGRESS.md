@@ -803,4 +803,4 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 
 - Section 1 verification (file 02, 55 IDs): REAL 1, MOCK/STUB 4, MISSING 43, UNPROVEN 7. Control path Yes 1, Partial 17, No 37. Needs a test queue 6. Sections 2-10 and file 00 not yet checked.
 
-- Section 2 screens 2.1 to 2.3, 2.5 and 2.6 (54 IDs): REAL 0, MOCK/STUB 0, MISSING 44, UNPROVEN 10. Control path Yes 5, Partial 27, No 22. Needs a test queue 16 (file 02 total). Screen 2.4 (65 IDs) remains.
+- Section 2 screens 2.1 to 2.6 (119 IDs): REAL 0, MOCK/STUB 0, MISSING 93, UNPROVEN 26. Control path Yes 12, Partial 53, No 54. Screen 2.4 (65 IDs): MISSING 49, UNPROVEN 16, no REAL row (no driving test runs in this sandbox). Needs a test queue 26 (file 02 total). Section 3 not started.

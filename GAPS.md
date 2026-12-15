@@ -496,8 +496,14 @@ Section 1 of file 02 (55 Action IDs) is verified in `docs/blueprint-crosswalk.md
 
 The repo has no crash-loop recovery window, no mandatory update blocker, no screen-ask overlay, no server-setup helper and no quit HUD. Auth sign-in is a stub by design, with the message "Email sign-in is not connected".
 
-## Crosswalk verification: section 2, screens 2.1 to 2.3, 2.5 and 2.6
+## Crosswalk verification: section 2, screens 2.1 to 2.6
 
-Verified in `docs/blueprint-crosswalk.md`: screens 2.1 (Application Topbar and Window Chrome, 10 IDs), 2.2 (Left Server Rail, 10 IDs), 2.3 (Workspace Navigation Sidebar, 29 IDs), 2.5 (Direct Conversation View, 3 IDs) and 2.6 (Multi-Thread Tabs, 2 IDs). That is 54 IDs. Result: REAL 0, MOCK/STUB 0, MISSING 44, UNPROVEN 10. Control path for the 54: Yes 5, Partial 27, No 22. Each MISSING row carries a build note (44 of 44). The window-chrome rule is applied to the minimize, maximize and close rows (header of the crosswalk). Needs a test queue for file 02 is now 16 rows (6 from section 1, 10 from section 2).
+Verified in `docs/blueprint-crosswalk.md`: screens 2.1 (Application Topbar and Window Chrome, 10 IDs), 2.2 (Left Server Rail, 10 IDs), 2.3 (Workspace Navigation Sidebar, 29 IDs), 2.4 (Main Conversation Workspace, 65 IDs), 2.5 (Direct Conversation View, 3 IDs) and 2.6 (Multi-Thread Tabs, 2 IDs). That is 119 IDs. Result: REAL 0, MOCK/STUB 0, MISSING 93, UNPROVEN 26. Control path for the 119: Yes 12, Partial 53, No 54. Each MISSING row carries a build note (93 of 93). The window-chrome rule is applied to the minimize, maximize and close rows and to every row of screen 2.4.
 
-Screen 2.4 (Main Conversation Workspace, 65 IDs) is not yet verified and stays open. It is the only section 2 screen left after this pass.
+Screen 2.4 (65 IDs): REAL 0, MOCK/STUB 0, MISSING 49, UNPROVEN 16. Control path Yes 7, Partial 26, No 32. No 2.4 row is REAL: no product control in this screen is proven by a test that runs here. The e2e browser binary is not installed in this sandbox and cannot be downloaded from the allowed hosts, so six 2.4 rows cite e2e tests that were not run. The full-run log from an earlier session is no longer in the workspace.
+
+Corrections from reading the screen: the conversation composer textarea has no client length cap (the 12000 cap belongs to the question card's custom-text field, `src/components/Questions.tsx:160`); the server accepts message text up to 100000 characters (`shared/contracts.ts:14`). An optimistic message bubble exists (`src/components/Conversation.tsx:285-294`), and a retry button exists on a failed turn (`Conversation.tsx:853-863`). The gaps are the spec options that these controls do not offer, as listed in each row.
+
+Needs a test queue for file 02: 26 rows (6 from section 1, 20 from section 2). Seven 2.4 rows are UNPROVEN with an open question (ambiguous spec wording or ambiguous evidence) that needs a user decision (rows for `conversation.header.model.search`, `conversation.header.settings.toggle`, `conversation.search.open`, `conversation.search.close`, `conversation.timeline.stepgroup.toggle`, `conversation.composer.skill.pick`, `conversation.composer.teach.start`).
+
+Open after 2.4: section 3 onward, and the decisions listed above. Waiting for the go-ahead before section 3.
