@@ -41,21 +41,22 @@ File 02 (504 Action IDs):
 |---|---|
 | [REAL] | 1 |
 | [MOCK/STUB] | 4 |
-| [MISSING] | 87 |
-| [UNPROVEN] | 412 |
+| [MISSING] | 136 |
+| [UNPROVEN] | 363 |
 | Total | 504 |
 
-Control path over verified rows (109): Yes 6, Partial 44, No 59. Not checked: 395.
+Control path over verified rows (174): Yes 13, Partial 70, No 91. Not checked: 330.
 
-Phase targets (file 02): P1 85, P2 38, P3 375, P4 1, P5 5
+Phase targets (file 02): P1 107, P2 39, P3 352, P4 1, P5 5
 
 Section 2, screen 2.1 and 2.2 (20 IDs): REAL 0, MOCK/STUB 0, MISSING 16, UNPROVEN 4. Control path: Yes 1, Partial 11, No 8.
 Section 2, screen 2.3 (29 IDs): REAL 0, MOCK/STUB 0, MISSING 23, UNPROVEN 6. Control path: Yes 4, Partial 12, No 13.
 Section 2, screen 2.5 (3 IDs): REAL 0, MOCK/STUB 0, MISSING 3, UNPROVEN 0. Control path: Yes 0, Partial 2, No 1.
 Section 2, screen 2.6 (2 IDs): REAL 0, MOCK/STUB 0, MISSING 2, UNPROVEN 0. Control path: Yes 0, Partial 2, No 0.
-MISSING rows with a build note (section 2 rows verified so far): 44 of 44.
+Section 2, screen 2.4 (65 IDs): REAL 0, MOCK/STUB 0, MISSING 49, UNPROVEN 16. Control path: Yes 7, Partial 26, No 32.
+MISSING rows with a build note (section 2 rows verified so far): 93 of 93.
 
-Needs a test queue: 16 rows (UNPROVEN with control Yes or Partial).
+Needs a test queue: 26 rows (UNPROVEN with control Yes or Partial and no driving test found). Six more UNPROVEN rows with control Yes or Partial have an e2e test that was not run in this sandbox (no browser binary): conversation.header.mainchat.open, conversation.header.pins.toggle, conversation.search.open, conversation.message.readaloud.toggle, conversation.composer.teach.start and conversation.composer.send.
 
 ## Needs a test queue
 
