@@ -1,6 +1,6 @@
 # Blueprint crosswalk, file 02 Action IDs and file 00 inventory
 
-Scope: `/tmp/arena-coding-uploads/02_UI_SCREENS_AND_ACTION_IDS.md` (504 unique dotted Action IDs; 502 `**id**` headers plus `shortcut.composer.send` and `shortcut.quit.guard` at L2238-2239), and `/tmp/arena-coding-uploads/00_MASTER_INVENTORY.md` (281 top-level `- [ ]` entries). Line numbers come from CRLF-normalised copies with the same line count.
+Scope: `<spec upload folder>/02_UI_SCREENS_AND_ACTION_IDS.md` (504 unique dotted Action IDs; 502 `**id**` headers plus `shortcut.composer.send` and `shortcut.quit.guard` at L2238-2239), and `<spec upload folder>/00_MASTER_INVENTORY.md` (281 top-level `- [ ]` entries). Line numbers come from CRLF-normalised copies with the same line count.
 
 ## Status legend
 - [REAL]: a control path (Control path Yes) and a test that presses it. Both cited.
@@ -600,7 +600,7 @@ Rows where the control exists but no test covers every clause, or the behaviour 
 
 ## File 00 inventory, items 1-100 of 281
 
-Source: `/tmp/arena-coding-uploads/00_MASTER_INVENTORY.md`, top-level `- [ ]` entries. Sub-items are not rows. Totals for this group: UNPROVEN 100. Phases P1 7, P2 7, P3 77, P4 1, P5 8.
+Source: `<spec upload folder>/00_MASTER_INVENTORY.md`, top-level `- [ ]` entries. Sub-items are not rows. Totals for this group: UNPROVEN 100. Phases P1 7, P2 7, P3 77, P4 1, P5 8.
 
 | # | Inventory item | Spec L | Spec description | Status | Phase | Control path | Evidence or reason |
 |---|---|---|---|---|---|---|---|
