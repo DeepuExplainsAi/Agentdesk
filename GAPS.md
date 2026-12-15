@@ -506,4 +506,21 @@ Corrections from reading the screen: the conversation composer textarea has no c
 
 Needs a test queue for file 02: 26 rows (6 from section 1, 20 from section 2). Seven 2.4 rows are UNPROVEN with an open question (ambiguous spec wording or ambiguous evidence) that needs a user decision (rows for `conversation.header.model.search`, `conversation.header.settings.toggle`, `conversation.search.open`, `conversation.search.close`, `conversation.timeline.stepgroup.toggle`, `conversation.composer.skill.pick`, `conversation.composer.teach.start`).
 
-Open after 2.4: section 3 onward, and the decisions listed above. Waiting for the go-ahead before section 3.
+Section 3 is verified below. Open after section 3: section 4 onward, and the decisions listed above.
+
+
+## Crosswalk verification: section 3, screens 3.1 to 3.6
+
+Verified in `docs/blueprint-crosswalk.md`: 3.1 Integrated Browser Full View and Pop-out Browser Window (18 IDs), 3.2 Browser Picture-in-Picture Floating Window and Controls Overlay (3 IDs), 3.3 Browser Dock Overlay Panel (4 IDs), 3.4 Floating Dynamic Island Overlay (9 IDs), 3.5 Desktop Edge Agent Dock Overlay (8 IDs) and 3.6 Native System Tray and Application Menu Bar (9 IDs). That is 51 IDs, one row each in printed order. Result: REAL 0, MOCK/STUB 0, MISSING 45, UNPROVEN 6. Control path Yes 7, Partial 16, No 28. Each MISSING row carries a build note (45 of 45).
+
+Screen-level absence, stated once here: the picture-in-picture window (3.2), the floating island (3.4), the monitor-edge overlay dock (3.5) and the tray submenus for computer use are not in the repository. The browser dock (3.3) exists only as the composer inside the browser pane. The desktop shell builds a tray with two items and sets no application menu, so the menu rows rest on framework defaults.
+
+No section 3 row is REAL. Every behaviour is either absent, or only provable in a browser or desktop run that this sandbox cannot start. Six browser-only or desktop-only rows are UNPROVEN and queued: the takeover row, the tray open and quit rows, and the three framework-default menu rows (zoom, developer tools, edit).
+
+Questions left open, not blocking section 4: (1) takeover: the spec says the agent "pauses awaiting agent browser tool until Done pressed", but the code refuses each agent call; does the agent wait or get refused? (2) tray open: does show without focus meet "restores and focuses"? (3) tray quit: is a keep-running preference required? (4) menu rows: is the framework default menu enough, or must the product build its own? Spec-to-code conflicts, to be resolved in the code and not by editing the spec: the 8,192-character address limit against the 2000-character contract, and the 25-tabs-per-profile limit against the 10-per-agent cap.
+
+Earlier stacking-pass values are recorded only where they touch a row, and they are not proof of it: the dock edge streak measured 211 px outside its container at 1440 in the red state and 0 in green; the Settings island preview measured 0 px at 1440 in green; the dock is hidden at 390. They are in the rows dock.strip.reveal and island.hide.
+
+Section 2 close-out: the 2.4 entry in this file (above) and the 2.4 totals in the crosswalk were already present; this section adds nothing to section 2.
+
+Open after section 3: section 4 onward, and the decisions listed above. Waiting for the go-ahead before section 4.

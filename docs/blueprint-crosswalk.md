@@ -33,7 +33,7 @@ Section 1 phases are assigned from the evidence in each row. Other rows keep the
 5. Section 1 (Action IDs whose screen starts with 1.) was verified in this pass; sections 2-10 and the file 00 inventory were not.
 
 
-## Totals after section 1 and section 2 screens verified so far
+## Totals after section 1, section 2 and section 3 screens verified so far
 
 File 02 (504 Action IDs):
 
@@ -41,22 +41,32 @@ File 02 (504 Action IDs):
 |---|---|
 | [REAL] | 1 |
 | [MOCK/STUB] | 4 |
-| [MISSING] | 136 |
-| [UNPROVEN] | 363 |
+| [MISSING] | 181 |
+| [UNPROVEN] | 318 |
 | Total | 504 |
 
-Control path over verified rows (174): Yes 13, Partial 70, No 91. Not checked: 330.
+Control path over verified rows (225): Yes 20, Partial 86, No 119. Not checked: 279.
 
 Phase targets (file 02): P1 107, P2 39, P3 352, P4 1, P5 5
 
-Section 2, screen 2.1 and 2.2 (20 IDs): REAL 0, MOCK/STUB 0, MISSING 16, UNPROVEN 4. Control path: Yes 1, Partial 11, No 8.
+Section 1, screens 1.1 to 1.8 (55 IDs): REAL 1, MOCK/STUB 4, MISSING 43, UNPROVEN 7. Control path: Yes 1, Partial 17, No 37.
+Section 2, screen 2.1 (10 IDs): REAL 0, MOCK/STUB 0, MISSING 7, UNPROVEN 3. Control path: Yes 1, Partial 7, No 2.
+Section 2, screen 2.2 (10 IDs): REAL 0, MOCK/STUB 0, MISSING 9, UNPROVEN 1. Control path: Yes 0, Partial 4, No 6.
 Section 2, screen 2.3 (29 IDs): REAL 0, MOCK/STUB 0, MISSING 23, UNPROVEN 6. Control path: Yes 4, Partial 12, No 13.
+Section 2, screen 2.4 (65 IDs): REAL 0, MOCK/STUB 0, MISSING 49, UNPROVEN 16. Control path: Yes 7, Partial 26, No 32.
 Section 2, screen 2.5 (3 IDs): REAL 0, MOCK/STUB 0, MISSING 3, UNPROVEN 0. Control path: Yes 0, Partial 2, No 1.
 Section 2, screen 2.6 (2 IDs): REAL 0, MOCK/STUB 0, MISSING 2, UNPROVEN 0. Control path: Yes 0, Partial 2, No 0.
-Section 2, screen 2.4 (65 IDs): REAL 0, MOCK/STUB 0, MISSING 49, UNPROVEN 16. Control path: Yes 7, Partial 26, No 32.
-MISSING rows with a build note (section 2 rows verified so far): 93 of 93.
+Section 3, screen 3.1 (18 IDs): REAL 0, MOCK/STUB 0, MISSING 17, UNPROVEN 1. Control path: Yes 5, Partial 4, No 9.
+Section 3, screen 3.2 (3 IDs): REAL 0, MOCK/STUB 0, MISSING 3, UNPROVEN 0. Control path: Yes 0, Partial 0, No 3.
+Section 3, screen 3.3 (4 IDs): REAL 0, MOCK/STUB 0, MISSING 4, UNPROVEN 0. Control path: Yes 0, Partial 2, No 2.
+Section 3, screen 3.4 (9 IDs): REAL 0, MOCK/STUB 0, MISSING 9, UNPROVEN 0. Control path: Yes 0, Partial 1, No 8.
+Section 3, screen 3.5 (8 IDs): REAL 0, MOCK/STUB 0, MISSING 8, UNPROVEN 0. Control path: Yes 0, Partial 4, No 4.
+Section 3, screen 3.6 (9 IDs): REAL 0, MOCK/STUB 0, MISSING 4, UNPROVEN 5. Control path: Yes 2, Partial 5, No 2.
 
-Needs a test queue: 26 rows (UNPROVEN with control Yes or Partial and no driving test found). Six more UNPROVEN rows with control Yes or Partial have an e2e test that was not run in this sandbox (no browser binary): conversation.header.mainchat.open, conversation.header.pins.toggle, conversation.search.open, conversation.message.readaloud.toggle, conversation.composer.teach.start and conversation.composer.send.
+MISSING rows with a build note (sections 2 and 3 verified so far): 138 of 138.
+
+Needs a test queue: 32 rows (26 from sections 1 and 2; 6 from section 3, browser-only or desktop-only controls that cannot run in this sandbox). Each section 3 queue row names its test or missing condition.
+Six more UNPROVEN rows with control Yes or Partial have an e2e test that was not run in this sandbox (no browser binary): conversation.header.mainchat.open, conversation.header.pins.toggle, conversation.search.open, conversation.message.readaloud.toggle, conversation.composer.teach.start and conversation.composer.send. They stay unqueued, as decided for section 2.
 
 ## Needs a test queue
 

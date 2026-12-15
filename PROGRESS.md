@@ -803,4 +803,6 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 
 - Section 1 verification (file 02, 55 IDs): REAL 1, MOCK/STUB 4, MISSING 43, UNPROVEN 7. Control path Yes 1, Partial 17, No 37. Needs a test queue 6. Sections 2-10 and file 00 not yet checked.
 
-- Section 2 screens 2.1 to 2.6 (119 IDs): REAL 0, MOCK/STUB 0, MISSING 93, UNPROVEN 26. Control path Yes 12, Partial 53, No 54. Screen 2.4 (65 IDs): MISSING 49, UNPROVEN 16, no REAL row (no driving test runs in this sandbox). Needs a test queue 26 (file 02 total). Section 3 not started.
+- Section 2 screens 2.1 to 2.6 (119 IDs): REAL 0, MOCK/STUB 0, MISSING 93, UNPROVEN 26. Control path Yes 12, Partial 53, No 54. Screen 2.4 (65 IDs): MISSING 49, UNPROVEN 16, no REAL row (no driving test runs in this sandbox). Needs a test queue 26 (file 02 total). Section 3 verified: IDs 1-51 (see the section 3 bullet at the end of this file).
+
+- Section 3 screens 3.1 to 3.6 (51 IDs, printed order): REAL 0, MOCK/STUB 0, MISSING 45, UNPROVEN 6. Control path Yes 7, Partial 16, No 28. Each MISSING row has a build note (45 of 45). Needs a test queue 32 (file 02 total; 6 added in section 3). Chunk commits ce90dfc (IDs 1-20), 6cbef1f (IDs 21-40), 1787dbd (IDs 41-51). Totals block recomputed from the table: File 02 REAL 1, MOCK/STUB 4, MISSING 181, UNPROVEN 318; verified 225 (Yes 20, Partial 86, No 119). Section 4 not started; waiting for the go-ahead.
