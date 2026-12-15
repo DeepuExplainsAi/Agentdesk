@@ -528,3 +528,15 @@ Open after section 3: section 4 onward, and the decisions listed above. Section 
 ## Crosswalk verification: section 4, screens 4.1 to 4.8 (80 IDs)
 
 Running entry, updated per chunk. Screen 4.1 Workflows, IDs 1-20 verified (chunk commit "Section 4: screen 4.1, IDs 1-20"): MISSING 19, UNPROVEN 1, REAL 0. The one UNPROVEN row is workflow.versions.restore (queued; proving test: a browser press of Restore). Every MISSING row has a build note in the main table. IDs 21-40 verified (chunk commit 'Section 4: screens 4.1 to 4.3, IDs 21-40'): MISSING 18, UNPROVEN 2, REAL 0; the approval row is queued. IDs 41-60 verified (chunk commit 'Section 4: screens 4.3 to 4.5, IDs 41-60'): MISSING 20, UNPROVEN 0, REAL 0; no queue rows. IDs 61-80 verified (chunk commit 'Section 4: screens 4.5 to 4.8, IDs 61-80'): MISSING 20, UNPROVEN 0, REAL 0; no queue rows. Vault reset, wallet setup, deposit, limits and disconnect are absent (IDs 61-65); wallet and deposit need an external wallet service and stay UNPROVEN until run. Marketplace tabs and search exist with filter-chip, sort and breadcrumb gaps; the custom connection form lacks the extra fields and the Test Connection action (the MCP probe is on Integrations). Library folder and file-list controls exist, with gaps in views, folder tree, bulk actions and the preview pane. Search is a sidebar filter only; terminal is one-shot command jobs, not an interactive pane; usage has no workflows scope or savings card; there is no recap; remote desktop is text-only and off by default.
+
+Section 4 close-out (80 IDs, 4.1 to 4.8): REAL 0, MOCK/STUB 0, MISSING 77, UNPROVEN 3. Control path Yes 3, Partial 50, No 27. Every MISSING row has a build note (77 of 77). The three UNPROVEN rows are workflow.versions.restore (#234, queued), workflow.node.condition.configure (#246, the wording "Updates True and False branch port labels" is unclear) and workflow.node.approval.configure (#247, queued). The queue grew by 2 in section 4, to 34 rows in total.
+
+Decisions from the section 4 user answers, applied:
+- Tab cap (#179, browser.tab.create): spec 25 open tabs per profile; code 10 per agent (server/browser.ts L227-229). Gap row with build note. The target is the spec.
+- Navigate address length (#178, browser.address.navigate): spec 8,192 characters; contract cap 2,000 (shared/contracts.ts L369). Gap row with build note. The target is the spec.
+- Tray open (#217, tray.app.open): the item must show and focus the window; showing alone does not satisfy the spec. Classification is kept as it was.
+- Tray quit (#220, tray.quit): shutdown runs regardless. The spec defines no keep-running preference, and none is added.
+
+Open items for the user:
+- Tray open: the section 3 answer said the row "stays Partial"; the section 4 answer says it "stays as classified". The row keeps Control path Yes, because the section 4 answer supersedes section 3 answers 1 to 4. Please confirm.
+- Section 1 (accepted, not re-verified): its 43 MISSING rows carry no "Build:" label. Whether each one states what to build was not checked in this section.
