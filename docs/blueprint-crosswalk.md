@@ -12,7 +12,7 @@ Scope: `<spec upload folder>/02_UI_SCREENS_AND_ACTION_IDS.md` (504 unique dotted
 - Yes: the control that performs the behaviour exists, with file:line and handler.
 - Partial: a related control exists; the missing piece is named in the row.
 - No: no control found for the behaviour.
-- Not checked: the screen has not been verified in this document yet (sections 2-10 and file 00 are queued).
+- Not checked: the screen has not been verified in this document yet (file 02 is complete; the file 00 inventory is in progress).
 
 Window-chrome rule (user answer): REAL only when product code implements the behaviour the spec names. Partial when the operating system frame draws the control and the spec asks for nothing beyond the control existing (evidence: default OS window frame, no product code). MISSING when the spec asks for behaviour no product code provides, even if the frame draws a button. Never REAL because a framework supplies the control.
 
@@ -30,7 +30,7 @@ Section 1 phases are assigned from the evidence in each row. Other rows keep the
 2. Open the screen component in the repository and find the control, its handler and the state it changes. Cite file:line and symbol.
 3. Find a test that presses that control. A test that only renders the screen is not counted.
 4. A name match is never evidence. The repository does not use the spec names.
-5. Section 1 (Action IDs whose screen starts with 1.) was verified in this pass; sections 2-10 and the file 00 inventory were not.
+5. Section 1 (Action IDs whose screen starts with 1.) was verified in this pass; file 02 (sections 2-10) is now complete, and the file 00 inventory is in progress.
 
 
 ## Totals after sections 1 to 10 screens verified so far
@@ -46,7 +46,7 @@ File 02 (504 Action IDs):
 | Not checked | 0 |
 | Total | 504 |
 
-Control path over verified rows (504): Yes 57, Partial 246, No 201. Not checked: 0 in file 02. Sections 9 (IDs 365 to 486) and 10 (IDs 487 to 504) are verified, so file 02 is complete. The file 00 inventory (281 items, below) is not started.
+Control path over verified rows (504): Yes 57, Partial 246, No 201. Not checked: 0 in file 02. Sections 9 (IDs 365 to 486) and 10 (IDs 487 to 504) are verified, so file 02 is complete. The file 00 inventory (281 items, below) is in progress.
 
 Phase targets (file 02): P1 107, P2 39, P3 352, P4 1, P5 5
 
