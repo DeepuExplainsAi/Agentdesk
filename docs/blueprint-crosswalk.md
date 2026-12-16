@@ -104,7 +104,7 @@ MISSING rows with a build note, section 4: 77 of 77.
 MISSING rows with a build note, sections 5 to 8: 58 of 58.
 Section 1 (accepted, not re-verified): its 43 MISSING rows carry no "Build:" label. Whether each states the build note is an open item.
 
-Needs a test queue: 58 rows. Before section 9 it had 35 rows; section 9 adds 22, one per UNPROVEN row (14 from 9.1, 7 from 9.2, 1 from 9.3). Section 10 adds 1 (`shortcut.fixed.zoom`, row 502). The earlier 35 rows are (26 from sections 1 and 2; 6 from section 3; 2 from section 4, both browser presses: workflow.versions.restore and workflow.node.approval.configure). Each queue row names its proving test or missing condition. Section 8 adds one: sidepanel.close (row 362, Yes, UNPROVEN; proving test to add is in tests/e2e/conversation-panels.spec.ts).
+Needs a test queue: 60 rows. Before section 9 it had 35 rows; section 9 adds 22, one per UNPROVEN row (14 from 9.1, 7 from 9.2, 1 from 9.3). Section 10 adds 1 (`shortcut.fixed.zoom`, row 502). The earlier 35 rows are (26 from sections 1 and 2; 6 from section 3; 2 from section 4, both browser presses: workflow.versions.restore and workflow.node.approval.configure). Each queue row names its proving test or missing condition. Section 8 adds one: sidepanel.close (row 362, Yes, UNPROVEN; proving test to add is in tests/e2e/conversation-panels.spec.ts). File 00 part 1 adds 2: `inventory.42` and `inventory.53`, one per UNPROVEN row in items 1 to 100.
 
 Six more UNPROVEN rows with control Yes or Partial have an e2e test that was not run in this sandbox (no browser binary): conversation.header.mainchat.open, conversation.header.pins.toggle, conversation.search.open, conversation.message.readaloud.toggle, conversation.composer.teach.start and conversation.composer.send. They stay unqueued, as decided for section 2.
 
@@ -684,7 +684,7 @@ Rows where the control exists but no test covers every clause, or the behaviour 
 
 ## File 00 inventory, items 1-100 of 281
 
-Source: `<spec upload folder>/00_MASTER_INVENTORY.md`, top-level `- [ ]` entries. Sub-items are not rows. Totals for this group: UNPROVEN 100. Phases P1 7, P2 7, P3 77, P4 1, P5 8.
+Source: `<spec upload folder>/00_MASTER_INVENTORY.md`, top-level `- [ ]` entries. Sub-items are not rows. Totals for this group: REAL 0, MOCK/STUB 2, MISSING 96, UNPROVEN 2. Phases P1 2, P2 14, P3 63, P4 2, P5 19.
 
 | # | Inventory item | Spec L | Spec description | Status | Phase | Control path | Evidence or reason |
 |---|---|---|---|---|---|---|---|
