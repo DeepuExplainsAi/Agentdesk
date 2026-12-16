@@ -825,3 +825,8 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - Section 9 phase correction: #452 (7edc398) and #453 moved to P2, the sandboxed browser phase. #429 and #470 were already P2.
 - Sections 9 close-out: 122 IDs, REAL 1, MOCK/STUB 27, MISSING 72, UNPROVEN 22. Control path Yes 29, Partial 69, No 24. Every MISSING row has a build note (72 of 72). Queue 57 rows.
 - Whole table after section 9: 486 verified (REAL 2, MOCK/STUB 31, MISSING 388, UNPROVEN 65; Yes 52, Partial 236, No 198). Not checked: 18 (#487-504). Section 10 has not been started.
+- Section 10.1 (12 IDs, #487-498): MISSING 12. Control path Yes 3, Partial 6, No 3. Chunk commit 'Crosswalk verification: section 10.1 customizable shortcuts, IDs 487 to 498' (4284fb7). Queue +0.
+- Section 10.2 (4 IDs, #499-502): MISSING 3, UNPROVEN 1 (shortcut.fixed.zoom, #502, queued). Control path Yes 1, Partial 3. Chunk commit 'Crosswalk verification: section 10.2 fixed shortcuts, IDs 499 to 502' (253ded6). Queue +1. Phase P2 for 499 and 502.
+- Section 10.3 (2 IDs, #503-504): MISSING 2. Control path Yes 1, Partial 1. Chunk commit 'Crosswalk verification: section 10.3 specialized shortcuts, IDs 503 to 504' (513455d). Queue +0.
+- Section 10 close-out: 18 IDs, REAL 0, MOCK/STUB 0, MISSING 17, UNPROVEN 1. Control path Yes 5, Partial 10, No 3. Every MISSING row has a build note (17 of 17). Queue 58 rows.
+- Whole table after section 10: 504 verified (REAL 2, MOCK/STUB 31, MISSING 405, UNPROVEN 66; Yes 57, Partial 246, No 201). Not checked: 0. File 02 registry complete. File 00 inventory (281 items) not started.

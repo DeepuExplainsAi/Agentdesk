@@ -33,7 +33,7 @@ Section 1 phases are assigned from the evidence in each row. Other rows keep the
 5. Section 1 (Action IDs whose screen starts with 1.) was verified in this pass; sections 2-10 and the file 00 inventory were not.
 
 
-## Totals after sections 1 to 9 screens verified so far
+## Totals after sections 1 to 10 screens verified so far
 
 File 02 (504 Action IDs):
 
@@ -41,12 +41,12 @@ File 02 (504 Action IDs):
 |---|---|
 | [REAL] | 2 |
 | [MOCK/STUB] | 31 |
-| [MISSING] | 388 |
-| [UNPROVEN] | 65 |
-| Not checked | 18 |
+| [MISSING] | 405 |
+| [UNPROVEN] | 66 |
+| Not checked | 0 |
 | Total | 504 |
 
-Control path over verified rows (486): Yes 52, Partial 236, No 198. Not checked: 18 (IDs 487 to 504, file 02 section 10 and file 00). Section 9 (IDs 365 to 486) is verified; section 10 has not been started.
+Control path over verified rows (504): Yes 57, Partial 246, No 201. Not checked: 0 in file 02. Sections 9 (IDs 365 to 486) and 10 (IDs 487 to 504) are verified, so file 02 is complete. The file 00 inventory (281 items, below) is not started.
 
 Phase targets (file 02): P1 107, P2 39, P3 352, P4 1, P5 5
 
@@ -104,7 +104,7 @@ MISSING rows with a build note, section 4: 77 of 77.
 MISSING rows with a build note, sections 5 to 8: 58 of 58.
 Section 1 (accepted, not re-verified): its 43 MISSING rows carry no "Build:" label. Whether each states the build note is an open item.
 
-Needs a test queue: 57 rows. Before section 9 it had 35 rows; section 9 adds 22, one per UNPROVEN row (14 from 9.1, 7 from 9.2, 1 from 9.3). The earlier 35 rows are (26 from sections 1 and 2; 6 from section 3; 2 from section 4, both browser presses: workflow.versions.restore and workflow.node.approval.configure). Each queue row names its proving test or missing condition. Section 8 adds one: sidepanel.close (row 362, Yes, UNPROVEN; proving test to add is in tests/e2e/conversation-panels.spec.ts).
+Needs a test queue: 58 rows. Before section 9 it had 35 rows; section 9 adds 22, one per UNPROVEN row (14 from 9.1, 7 from 9.2, 1 from 9.3). Section 10 adds 1 (`shortcut.fixed.zoom`, row 502). The earlier 35 rows are (26 from sections 1 and 2; 6 from section 3; 2 from section 4, both browser presses: workflow.versions.restore and workflow.node.approval.configure). Each queue row names its proving test or missing condition. Section 8 adds one: sidepanel.close (row 362, Yes, UNPROVEN; proving test to add is in tests/e2e/conversation-panels.spec.ts).
 
 Six more UNPROVEN rows with control Yes or Partial have an e2e test that was not run in this sandbox (no browser binary): conversation.header.mainchat.open, conversation.header.pins.toggle, conversation.search.open, conversation.message.readaloud.toggle, conversation.composer.teach.start and conversation.composer.send. They stay unqueued, as decided for section 2.
 

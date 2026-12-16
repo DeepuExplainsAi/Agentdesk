@@ -612,3 +612,45 @@ Open items for the user:
 - Stub-by-design rows 435-438, 462 and 464: confirm that they stay stubs for this build.
 - Phase check for 9.1: confirm the P2 rule for browser-related rows before the phase column is final.
 - E2E specs cited in these rows were read, not run, in this section pass.
+
+## Crosswalk verification: section 10, screens 10.1 to 10.3 (18 IDs)
+
+Chunk commits: IDs 487 to 498 (4284fb7), IDs 499 to 502 (253ded6), IDs 503 to 504 (513455d). Close-out commit: totals, queue, GAPS and PROGRESS.
+
+Counts:
+- 10.1 (12 IDs, 487-498): MISSING 12. Control path Yes 3, Partial 6, No 3. Phase P3 12.
+- 10.2 (4 IDs, 499-502): MISSING 3, UNPROVEN 1 (502). Control path Yes 1, Partial 3. Phase P2 2 (499, 502), P3 2 (500, 501).
+- 10.3 (2 IDs, 503-504): MISSING 2. Control path Yes 1, Partial 1. Phase P3 2.
+- Section 10: REAL 0, MOCK/STUB 0, MISSING 17, UNPROVEN 1. Control path Yes 5, Partial 10, No 3.
+- Every MISSING row has a Build note (17 of 17). The one UNPROVEN row (502) states its open question and has one queue row. Every Yes or Partial row cites file:line (checked by script). Queue total is now 58 rows.
+
+Phase: rows 499 and 502 are P2 because the 10.2 heading note limits the browser client to the Open Settings shortcut and excludes zoom where the browser manages it. The other 16 rows are P3 under the sections 1 to 9 default. Confirm this split (decision 8 below).
+
+Findings:
+- The Keyboard tab lists the nine registry actions (`shared/web-contracts.ts` L7-17): search, settings, agents, workflows, threads, usage, schedule, library, stop. It has no reset-one or reset-all control, so no 10.1 row meets the reset clause.
+- Only two registry actions match a spec ID: search (row 492, Mod+K) and settings (row 499). Six actions (agents, workflows, threads, usage, schedule, library) have no spec ID in 10.1. Stop is a spec 10.2 fixed binding that the registry makes customizable. Eleven of the twelve spec 10.1 commands have no registry entry.
+- The reserved list (`shared/user-behavior.ts` L30-45) blocks Mod+F, Mod+B, Mod+Shift+O and Mod+Shift+A. Those are the app's own hardcoded handlers, so the registry cannot rebind them and does not drive them.
+- Absent from code: askscreen (487), previous and next thread (489, 490), back and forward (495, 496), the Global Search overlay (492), the Mod+Slash shortcut sheet (498), and any desktop global accelerator (487).
+- IME guard missing on the send branch (503, clause 3): Enter during IME composition sends. The arrow-up and digit branches have the guard (`Conversation.tsx:1352`, `:1376`). Clauses 1 and 2 (send on the configured shortcut, newline fallback) hold in code.
+- Stop-all (500): the registry stop is Mod+Shift+X and interrupts the selected agent only (`App.tsx:290-292`). The spec default Command+Period is absent.
+- Server rail (501): no Mod+1 to Mod+9 handler. The rail is pointer-only (`App.tsx:652`).
+- Zoom (502): UNPROVEN. No product zoom chord in code. `desktop/main.ts` builds only the tray menu and sets no application menu, so zoom roles are framework defaults, not a product shortcut.
+- Quit guard (504): none on macOS. The Native settings row "Hold Command+Q to quit" is disabled with the soonNativeShell reason (`NativeSettings.tsx:191-199`). Command+Q comes from the framework default menu, not from a product shortcut.
+- Tests: no test presses any section 10 chord. The chord tests are unit tests of `shortcutErrors` and `keyChord` (`tests/round7-web.test.ts:146-156`) and an e2e library rebind to Mod+Alt+Y (`tests/e2e/round7.spec.ts:173-195`). `tests/e2e/round9-locales.spec.ts:48` presses Control+Shift+A inside a test that fails on the clean baseline (`round9-locales.spec.ts:21`), so that press has no passing run.
+- Browser or OS limits: Mod+T, Mod+N, Mod+W and Mod+R are browser-reserved, and the app's reserved list (`shared/user-behavior.ts` L30-45) refuses them. That refusal is a product rule, not a defect. Mod+Shift+O, Mod+Shift+A, Mod+F and Mod+B are not browser-reserved; the app reserves them itself (see the reserved-chords point above). A global Option+Space accelerator (487) needs the desktop host, which no test drives.
+
+Whole table after section 10: 504 verified. REAL 2, MOCK/STUB 31, MISSING 405, UNPROVEN 66. Control path Yes 57, Partial 246, No 201. Not checked: 0. The file 02 registry is complete (504 of 504 rows). The file 00 inventory (281 items) is not started.
+
+Stale text, not changed (the scope lock covers only the totals block and the queue heading): `docs/blueprint-crosswalk.md` L15 and L33 still describe sections 2 to 10 as queued.
+
+Locale: no new locale keys were added in section 10. No translations were added.
+
+Open items for the user:
+1. Command set: should the Keyboard tab show the spec's twelve 10.1 commands, or the current nine registry actions? Six current actions have no spec ID.
+2. Reserved chords: keep Mod+F, Mod+B, Mod+Shift+O and Mod+Shift+A reserved, or move the app's hardcoded handlers into the registry so they can be rebound?
+3. Stop-all: keep Mod+Shift+X as the stop chord, or move to Command or Control + Period as the spec states?
+4. Quit guard (504): build the macOS hold and double-press guard now, or defer?
+5. Ask-screen accelerator (487): build the desktop global accelerator and capture overlay now, or defer?
+6. Zoom (502): verify the desktop host zoom path in a desktop run, or accept the framework defaults?
+7. IME guard (503): add the composition check to the Enter send branch? This is a product change and was not made in this documentation pass.
+8. Phase: confirm P2 for 499 and 502 only, and P3 for the other 16 rows.
