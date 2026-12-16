@@ -565,3 +565,50 @@ Locale: no new locale keys were added. No translations were added. Open items fo
 - Confirm the composer and question-card limit the spec means (see the carry-over above).
 - Confirm whether the Writer and Coach agent presets are wanted (#315).
 - sidepanel.close (#362): the proving test is not written yet; it needs a browser run.
+
+## Crosswalk verification: section 9, screens 9.1 to 9.4 (122 IDs)
+
+Running entry, updated per chunk. Each chunk is one commit touching only `docs/blueprint-crosswalk.md`.
+- 9.1 chunk 1, IDs 365-384 (commit `35a65bd`): queue +7.
+- 9.1 chunk 2, IDs 385-404 (commit `9dbe587`): queue +3.
+- 9.1 chunk 3, IDs 405-424 (commit `dd9cc4c`): queue +0.
+- 9.1 chunk 4, IDs 425-433 (commit `9e538fc`): queue +4.
+- 9.2 chunk 1, IDs 434-453 (commit `db5b8fb`): queue +4.
+- 9.2 chunk 2, IDs 454-465 (commit `5f9b7fa`): queue +3.
+- 9.3, IDs 466-481 (commit `36d89f9`): queue +1.
+- 9.4, IDs 482-486 (commit `e1cd432`): queue +0.
+- Phase correction, IDs 452 and 453 to P2 (commit `7edc398` for 452; the 453 change is in the close-out commit, see the head hash in the report).
+
+Section 9 close-out (122 IDs): REAL 1, MOCK/STUB 27, MISSING 72, UNPROVEN 22. Control path Yes 29, Partial 69, No 24.
+- 9.1 (69 IDs): REAL 1, MOCK/STUB 22, MISSING 32, UNPROVEN 14. Yes 15, Partial 40, No 14.
+- 9.2 (32 IDs): MOCK/STUB 5, MISSING 20, UNPROVEN 7. Yes 7, Partial 20, No 5.
+- 9.3 (16 IDs): MISSING 15, UNPROVEN 1. Yes 7, Partial 7, No 2.
+- 9.4 (5 IDs): MISSING 5. Yes 0, Partial 2, No 3.
+Every MISSING row has a Build note (72 of 72). Every UNPROVEN row states its open question, and each has a queue row (22 queue rows added). Every Yes or Partial row cites file:line (checked by script). Queue total is now 57 rows.
+
+Whole table after section 9: 486 verified. REAL 2, MOCK/STUB 31, MISSING 388, UNPROVEN 65. Control path Yes 52, Partial 236, No 198. Not checked: 18 (IDs 487-504). Section 10 has not been started.
+
+Stub by design (kept as stubs, reason shown in the row): the server admin rows 435-438 (server logo, signal server, remote content, server key; disabled with the server-admin reason at `Settings.tsx` L380-443), the remote desktop preview 462 (no host component in this build), and the transfer boundary 464 (no network transfer service).
+
+Edge-rule applications: no row is REAL except 367 (Show agent steps, a test presses it). Published or live-network features are UNPROVEN or MISSING: the owner transfer and remote update need a network host; the agent memory source needs an external account service; the channel routines and workflow runs need a model call or a routed channel. The Usage drill-down from the agent editor (481) is UNPROVEN, with a test to be written.
+
+Deviations found by this pass (values taken from code, not from the spec):
+- Agent title is capped at 200 characters (`AgentEditor.tsx:382`); the spec says 120.
+- Agent description is capped at 32,000 characters (`AgentEditor.tsx:391`); the spec says 2,000 for purpose and description.
+- Memory add is capped at 4,000 characters (`Knowledge.tsx:224`); the spec says 500.
+- Channel purpose is capped at 2,000 (`shared/contracts.ts:184`); the spec says a 32,000-character goal and instructions.
+- The agent Instructions panel saves every change with no counter or 32,000 cap (`SidePanel.tsx:421-427`).
+
+Phase note: 9.1 rows were drafted at P3 except row 429 (P2). Browser-related rows in 9.1 were not re-checked against the P2 rule in this pass.
+
+Locale: no new locale keys were added in section 9. No translations were added.
+
+Open items for the user:
+- Agent delete (row 472): the code is a hard delete with a confirm and no Undo (`App.tsx:1353-1368`). The spec describes a soft delete with an Undo toast. Which behaviour is wanted?
+- Caps (rows 467, 474, 482): keep the code values (title 200, description 32,000, memory add 4,000, channel purpose 2,000) or move them to the spec values (120, 2,000, 500, and a 32,000 goal)? The spec file cannot be edited.
+- Channel settings (rows 482-486): the whole channel settings panel is absent. The server already accepts an update with an id and checks the lead (`server/core.ts:885-887`), but no UI reaches it. Build it now, or defer?
+- Agent permissions (row 469): the sandbox, allowed folders, busy handling, notification level and provider session group is absent. The Permissions tab holds helper tools only. Is this group in scope for this build?
+- Experimental switch (row 465): it gates the Connections section, not the CRM and Email sidebar items the spec names. Which behaviour is wanted?
+- Stub-by-design rows 435-438, 462 and 464: confirm that they stay stubs for this build.
+- Phase check for 9.1: confirm the P2 rule for browser-related rows before the phase column is final.
+- E2E specs cited in these rows were read, not run, in this section pass.

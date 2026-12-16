@@ -818,3 +818,10 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - Sections 5 to 8 close-out: 59 IDs, REAL 0, MOCK/STUB 0, MISSING 58, UNPROVEN 1. Control path Yes 1, Partial 30, No 28. Queue 35 rows.
 - Row 217 (tray open, section 3) Control path changed Yes to Partial, commit 'Crosswalk verification: section 4, ID 217 control path to Partial'.
 - Whole table after sections 5 to 8: 364 verified (REAL 1, MOCK/STUB 4, MISSING 316, UNPROVEN 43; Yes 23, Partial 167, No 174). Not checked: 140 (#365-504).
+- Section 9.1 (69 IDs, #365-433): REAL 1, MOCK/STUB 22, MISSING 32, UNPROVEN 14. Control path Yes 15, Partial 40, No 14. Chunk commits: 'Crosswalk verification: section 9.1 Personal Settings, IDs 365 to 384' (35a65bd), IDs 385 to 404 (9dbe587), IDs 405 to 424 (dd9cc4c), IDs 425 to 433 (9e538fc). Queue +14.
+- Section 9.2 (32 IDs, #434-465): MOCK/STUB 5, MISSING 20, UNPROVEN 7. Control path Yes 7, Partial 20, No 5. Chunk commits: IDs 434 to 453 (db5b8fb), IDs 454 to 465 (5f9b7fa). Queue +7.
+- Section 9.3 (16 IDs, #466-481): MISSING 15, UNPROVEN 1 (agentsettings.usage.inspect, #481, queued). Control path Yes 7, Partial 7, No 2. Commit 'Crosswalk verification: section 9.3 agent settings, IDs 466 to 481' (36d89f9). Queue +1.
+- Section 9.4 (5 IDs, #482-486): MISSING 5. Control path Yes 0, Partial 2, No 3. Commit 'Crosswalk verification: section 9.4 channel settings, IDs 482 to 486' (e1cd432).
+- Section 9 phase correction: #452 (7edc398) and #453 moved to P2, the sandboxed browser phase. #429 and #470 were already P2.
+- Sections 9 close-out: 122 IDs, REAL 1, MOCK/STUB 27, MISSING 72, UNPROVEN 22. Control path Yes 29, Partial 69, No 24. Every MISSING row has a build note (72 of 72). Queue 57 rows.
+- Whole table after section 9: 486 verified (REAL 2, MOCK/STUB 31, MISSING 388, UNPROVEN 65; Yes 52, Partial 236, No 198). Not checked: 18 (#487-504). Section 10 has not been started.

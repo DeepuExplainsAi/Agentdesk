@@ -33,20 +33,20 @@ Section 1 phases are assigned from the evidence in each row. Other rows keep the
 5. Section 1 (Action IDs whose screen starts with 1.) was verified in this pass; sections 2-10 and the file 00 inventory were not.
 
 
-## Totals after sections 1 to 8 screens verified so far
+## Totals after sections 1 to 9 screens verified so far
 
 File 02 (504 Action IDs):
 
 | Bucket | Rows |
 |---|---|
-| [REAL] | 1 |
-| [MOCK/STUB] | 4 |
-| [MISSING] | 316 |
-| [UNPROVEN] | 43 |
-| Not checked | 140 |
+| [REAL] | 2 |
+| [MOCK/STUB] | 31 |
+| [MISSING] | 388 |
+| [UNPROVEN] | 65 |
+| Not checked | 18 |
 | Total | 504 |
 
-Control path over verified rows (364): Yes 23, Partial 167, No 174. Not checked: 140 (IDs 365 to 504).
+Control path over verified rows (486): Yes 52, Partial 236, No 198. Not checked: 18 (IDs 487 to 504, file 02 section 10 and file 00). Section 9 (IDs 365 to 486) is verified; section 10 has not been started.
 
 Phase targets (file 02): P1 107, P2 39, P3 352, P4 1, P5 5
 
@@ -90,6 +90,13 @@ Section 6, screen 6.8 (2 IDs): REAL 0, MOCK/STUB 0, MISSING 2, UNPROVEN 0. Contr
 Section 7, screen 7.1 (6 IDs): REAL 0, MOCK/STUB 0, MISSING 6, UNPROVEN 0. Control path: Yes 0, Partial 4, No 2.
 Section 7, screen 7.2 (4 IDs): REAL 0, MOCK/STUB 0, MISSING 4, UNPROVEN 0. Control path: Yes 0, Partial 2, No 2.
 Section 8, screen 8.1 (5 IDs): REAL 0, MOCK/STUB 0, MISSING 4, UNPROVEN 1. Control path: Yes 1, Partial 2, No 2.
+Section 9, screen 9.1 (69 IDs): REAL 1, MOCK/STUB 22, MISSING 32, UNPROVEN 14. Control path: Yes 15, Partial 40, No 14.
+Section 9, screen 9.2 (32 IDs): REAL 0, MOCK/STUB 5, MISSING 20, UNPROVEN 7. Control path: Yes 7, Partial 20, No 5.
+Section 9, screen 9.3 (16 IDs): REAL 0, MOCK/STUB 0, MISSING 15, UNPROVEN 1. Control path: Yes 7, Partial 7, No 2.
+Section 9, screen 9.4 (5 IDs): REAL 0, MOCK/STUB 0, MISSING 5, UNPROVEN 0. Control path: Yes 0, Partial 2, No 3.
+Section 9 total (122 IDs): REAL 1, MOCK/STUB 27, MISSING 72, UNPROVEN 22. Control path: Yes 29, Partial 69, No 24.
+MISSING rows with a build note, section 9: 72 of 72.
+Section 9 e2e specs cited as driving a control (agent-settings.spec.ts, workspace.spec.ts, round9-locales.spec.ts, round6.spec.ts and others) were read, not run, in this section pass. The Playwright run was not executed.
 
 MISSING rows with a build note, section 2: 93 of 93.
 MISSING rows with a build note, section 3: 45 of 45.
@@ -97,7 +104,7 @@ MISSING rows with a build note, section 4: 77 of 77.
 MISSING rows with a build note, sections 5 to 8: 58 of 58.
 Section 1 (accepted, not re-verified): its 43 MISSING rows carry no "Build:" label. Whether each states the build note is an open item.
 
-Needs a test queue: 35 rows (26 from sections 1 and 2; 6 from section 3; 2 from section 4, both browser presses: workflow.versions.restore and workflow.node.approval.configure). Each queue row names its proving test or missing condition. Section 8 adds one: sidepanel.close (row 362, Yes, UNPROVEN; proving test to add is in tests/e2e/conversation-panels.spec.ts).
+Needs a test queue: 57 rows. Before section 9 it had 35 rows; section 9 adds 22, one per UNPROVEN row (14 from 9.1, 7 from 9.2, 1 from 9.3). The earlier 35 rows are (26 from sections 1 and 2; 6 from section 3; 2 from section 4, both browser presses: workflow.versions.restore and workflow.node.approval.configure). Each queue row names its proving test or missing condition. Section 8 adds one: sidepanel.close (row 362, Yes, UNPROVEN; proving test to add is in tests/e2e/conversation-panels.spec.ts).
 
 Six more UNPROVEN rows with control Yes or Partial have an e2e test that was not run in this sandbox (no browser binary): conversation.header.mainchat.open, conversation.header.pins.toggle, conversation.search.open, conversation.message.readaloud.toggle, conversation.composer.teach.start and conversation.composer.send. They stay unqueued, as decided for section 2.
 
@@ -619,7 +626,7 @@ Rows where the control exists but no test covers every clause, or the behaviour 
 | 450 | `server.memory.configure` | 1954 | 9.2 Server Settings Modal (All 19 Sections) | Updates summary metric cards (Memories Card, Skill Learning Card) and enforces limit bounds immediately. | UNPROVEN | P3 | Yes | Control: Memory tab renders MemoryPreferences and Memories (src/components/Settings.tsx:205-208). Review settings are a toggle over memoryReviewEnabled in src/components/LocalSettingsPreview.tsx. Search for memory limit wording and summary cards in MemoryPreferences.tsx and Memories found none. No browser test presses the Memory tab. Open question: which summary cards are shown, and do the limit bounds clamp the inputs immediately? Test needed. |
 | 451 | `server.vault.manage` | 1958 | 9.2 Server Settings Modal (All 19 Sections) | Mirrors full Vault Workspace controls inside Server Settings modal shell. | UNPROVEN | P3 | Yes | Control: Vault tab renders the Vault component (src/components/Settings.tsx:209-211). The only press is tests/e2e/workspace.spec.ts:143, inside the test that starts at L128, which is a pre-existing failure on the clean baseline (workspace.spec.ts:128). Open question: are all Vault Workspace controls mirrored inside the Server Settings shell, and does the test pass once that failure is fixed? |
 | 452 | `server.browserprofiles.manage` | 1962 | 9.2 Server Settings Modal (All 19 Sections) | Displays per-profile active agent and open tab counts, warns explicitly which agents revert to default profil... | MISSING | P2 | Partial | Control: Browser profiles tab at src/components/Settings.tsx:261-263 renders BrowserProfiles (src/components/WebFeatures.tsx:735-827) with named profiles, session sharing and a profile agent choice. The spec's per-profile active agent and open tab counts and the revert warning are absent: no revert or open-tab wording exists in that component. No browser test presses this tab. Build: per-profile active agent and open tab counts, and a warning that lists the agents which revert to the default profile when one is removed. |
-| 453 | `server.browserproxies.manage` | 1966 | 9.2 Server Settings Modal (All 19 Sections) | Displays online/offline status badge for member-shared proxies, flags failing or credential-refused proxies i... | MISSING | P3 | No | Search: proxy, browser proxy and member-shared proxy terms in src components found no control. Build: a member-shared proxy list with online and offline badges, flags for failing and credential-refused proxies, and a manage action. |
+| 453 | `server.browserproxies.manage` | 1966 | 9.2 Server Settings Modal (All 19 Sections) | Displays online/offline status badge for member-shared proxies, flags failing or credential-refused proxies i... | MISSING | P2 | No | Search: proxy, browser proxy and member-shared proxy terms in src components found no control. Build: a member-shared proxy list with online and offline badges, flags for failing and credential-refused proxies, and a manage action. |
 | 454 | `server.routines.feed.manage` | 1970 | 9.2 Server Settings Modal (All 19 Sections) | Displays read-only privacy reminder and copy confirmation badge. | MISSING | P3 | Partial | Control: Routines tab at src/components/Settings.tsx:212-214 renders Schedule, the routines list. No routines feed exists, and no read-only privacy reminder or copy confirmation was found. Build: a routines feed on the Routines tab with a read-only privacy reminder and a copy action that shows a confirmation. |
 | 455 | `server.sites.manage` | 1974 | 9.2 Server Settings Modal (All 19 Sections) | Displays expiration timestamps, blocked/unlinked notices, current tier limit meter, and See Plans upgrade tri... | MISSING | P3 | Partial | Control: Sites tab at src/components/Settings.tsx:264-266 renders Sites (src/components/WebFeatures.tsx:257), with the Published local sites list and a folder limit notice. The spec asks for expiration timestamps, blocked or unlinked notices, a tier limit meter and a See Plans action; none of these was found. No browser test presses this tab. Build: expiration timestamps, blocked and unlinked notices, a tier limit meter, and a See Plans action that opens the plan choice. |
 | 456 | `server.members.manage` | 1978 | 9.2 Server Settings Modal (All 19 Sections) | Enforces active seat limits (opening upgrade confirm dialog when license seat cap reached) and active permane... | MISSING | P3 | Partial | Control: Members list in Ownership (src/components/Account.tsx:164; Members tab at src/components/Settings.tsx:221-223), with invite and role controls, and Team tabs at src/components/Team.tsx:59. The spec's active seat limit, the upgrade confirmation at the cap and per-member actions were not found; the search for seat and licence terms found nothing. Build: a seat limit check on invite and role changes that opens an upgrade confirmation when the cap is reached. |
