@@ -654,3 +654,35 @@ Open items for the user:
 6. Zoom (502): verify the desktop host zoom path in a desktop run, or accept the framework defaults?
 7. IME guard (503): add the composition check to the Enter send branch? This is a product change and was not made in this documentation pass.
 8. Phase: confirm P2 for 499 and 502 only, and P3 for the other 16 rows.
+
+## Crosswalk verification: file 00, items 1 to 100 (part 1 of 281)
+
+Chunk commits: items 1 to 14 (a3dad3f), items 15 to 39 (d74fedd), items 40 to 52 (c578fca), items 53 to 69 (abf4eb7), items 70 to 72 (21ac970), items 73 to 100 (6737621). Totals commit: d35cb2d.
+
+Counts:
+- Items 1 to 100: REAL 0, MOCK/STUB 2, MISSING 96, UNPROVEN 2. Control path Yes 2, Partial 51, No 47. Phases P1 2, P2 14, P3 63, P4 2, P5 19.
+- Every MISSING row has a Build note (96 of 96). The two UNPROVEN rows (42 and 53) state their open question and have one queue row each (`inventory.42`, `inventory.53`). Queue total is now 60 rows.
+- Items 101 to 281 are not started. File 00 groups 2 and 3 are unchanged.
+- No product code, tests, locale keys, schemas or dependencies changed. No locale keys were added.
+
+Findings:
+- Installer, update and recovery (items 1 to 14): no NSIS script (desktop/electron-builder.yml L30-31), so items 1 to 7 are absent. The update path has the manifest, hash, HTTPS and owner checks (desktop/update-manager.ts L62-118, desktop/main.ts L128-129). The delta path, early-access channel, member permission, idle wait, minimum-version gate, managed-update lock and sibling notifier are absent.
+- Idle-restart blockers (item 11): 2 of 14 categories have code: the open question (desktop/update-manager.ts L148-149) and the concurrent update guard (L106, L137). The earlier working note said 1 of 14; this check shows 2.
+- Windows and overlays (items 15 to 39): one main window with hide-to-tray (desktop/main.ts L180-195, L220-225). No detached, PiP, dock, island, screen-ask, computer-use, offscreen or recovery window. The tray has Open workspace and Quit only (L232-233). Notifications exist (L166-172) without masking or click-to-focus.
+- Browser (items 19 to 23, 31, 34, 35, 68): browser work runs server-side through Playwright with a screenshot stream (server/browser.ts L279). No download handoff (L667), console diagnostics, cookie banner handling, scrollbar injection, per-profile partition or native child view. Browser items are P2.
+- Startup (items 29, 30, 43, 51): the integrity check throws on failure (server/db.ts L14-15) with no window. No crash-loop, metadata-recovery or soft-delete screen.
+- Sign-in and onboarding (items 44, 46, 53): the emailed-code step is disabled with a stated reason (src/components/Onboarding.tsx L140-143). That is intentional and is reported, not changed. Welcome-back, AI strategy and consent, and computer-use steps are absent. Terms and Privacy are disabled (L68-72). Item 53 holds in code and has no test.
+- Pricing (items 49, 80, 92): src/components/ServerPricing.tsx is a Coming soon preview with Monthly and Yearly choices and no checkout (row 49 is MOCK/STUB). Hosted provisioning and the upsell are absent.
+- Workspace screens (items 55 to 68): the conversation header has no Idle label, effort selector or detach button (src/components/Conversation.tsx L370-450). Approval cards are absent. Dashboard is a Coming soon stub (row 63, MOCK/STUB). The other pages have partial controls, and their rows list the missing clauses.
+- Remote-desktop web server and remote control (items 69 to 72): nothing built. The Team page says the remote control preview creates neither relay nor host pairing (src/components/Team.tsx L188).
+- Provider dialogs (items 81 to 91): the provider editor has display name, base URL, optional key and model IDs (src/components/Providers.tsx L361-467). Removing a provider deletes it at once with no confirmation (L444-446). The ACP editor, preset chooser, device-code dialog, use-app handoff and discovery dialog are absent.
+- Direct member chat (item 57): a text-only form with no attachments, encryption, skeleton or greeting (src/components/TeamDepth.tsx L165-183).
+
+Decisions needed from the user:
+1. Provider removal (item 89): add a confirmation step? Removal is immediate today.
+2. Language wheel (item 42): run it in a browser at 390 and desktop widths to settle scrolling and the localized preview?
+3. Onboarding provider link (item 53): which test should press Connect your model provider?
+4. Native update rows (item 98): keep the disabled rows until the update path is built?
+5. Zero-server screen and reconnect overlay (items 50 and 52): build now, or in a later phase?
+
+Locale: no new locale keys. No translations were added.

@@ -830,3 +830,8 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - Section 10.3 (2 IDs, #503-504): MISSING 2. Control path Yes 1, Partial 1. Chunk commit 'Crosswalk verification: section 10.3 specialized shortcuts, IDs 503 to 504' (513455d). Queue +0.
 - Section 10 close-out: 18 IDs, REAL 0, MOCK/STUB 0, MISSING 17, UNPROVEN 1. Control path Yes 5, Partial 10, No 3. Every MISSING row has a build note (17 of 17). Queue 58 rows.
 - Whole table after section 10: 504 verified (REAL 2, MOCK/STUB 31, MISSING 405, UNPROVEN 66; Yes 57, Partial 246, No 201). Not checked: 0. File 02 registry complete. File 00 inventory (281 items) not started.
+
+- File 00 part 1 (items 1-100 of 281): graded. REAL 0, MOCK/STUB 2, MISSING 96, UNPROVEN 2. Control path Yes 2, Partial 51, No 47. Phases P1 2, P2 14, P3 63, P4 2, P5 19. Every MISSING row has a Build note (96 of 96). Queue 60 rows (+2: inventory.42, inventory.53).
+- File 00 part 1 chunk commits: items 1-14 (a3dad3f), 15-39 (d74fedd), 40-52 (c578fca), 53-69 (abf4eb7), 70-72 (21ac970), 73-100 (6737621). Totals commit d35cb2d. Verification on d35cb2d: npx tsc --noEmit rc 0, 0 errors. npx vitest run at 11:19:51 UTC, 133.74 s: 190 files passed, 625 tests passed, 2 skipped (627 total), matching the baseline. The close-out commit changes docs only.
+- The earlier line "File 00 group 1 (items 1-100)" above records the placeholder state before part 1 and is superseded by this entry.
+- Items 101 to 281: not started.
