@@ -835,3 +835,7 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - File 00 part 1 chunk commits: items 1-14 (a3dad3f), 15-39 (d74fedd), 40-52 (c578fca), 53-69 (abf4eb7), 70-72 (21ac970), 73-100 (6737621). Totals commit d35cb2d. Verification on d35cb2d: npx tsc --noEmit rc 0, 0 errors. npx vitest run at 11:19:51 UTC, 133.74 s: 190 files passed, 625 tests passed, 2 skipped (627 total), matching the baseline. The close-out commit changes docs only.
 - The earlier line "File 00 group 1 (items 1-100)" above records the placeholder state before part 1 and is superseded by this entry.
 - Items 101 to 281: not started.
+- File 00 part 2 (items 101-200 of 281): graded. REAL 0, MOCK/STUB 0, MISSING 100, UNPROVEN 0. Control path Yes 17, Partial 51, No 32. Phases P1 5, P2 12, P3 80, P4 1, P5 2. Every MISSING row has a Build note (100 of 100). Queue unchanged at 60 rows; part 2 has no UNPROVEN rows. 23 phases changed from the placeholder, each with a stated cause in GAPS.md.
+- File 00 part 2 chunk commits: items 101-111 (bc724f0); item 110 control path (a8e28ce); items 112-122 (4b49abb); phase fix for 101, 114, 131 (58e40dd); items 123-149 (1cb13b1); items 150-175 (ae78b43); items 176-200, the control path check and group totals (609daf3).
+- File 00 part 2 checks at 609daf3: npx tsc --noEmit rc 0, 0 errors, 17 s (11:53:30 UTC). npx vitest run 11:53:49 to 11:56:03 UTC, 134 s: 190 files passed, 625 tests passed, 2 skipped (627 total), rc 0, matching the baseline.
+- Items 201 to 281: not started. Group 3 keeps its 81 placeholder rows.

@@ -686,3 +686,44 @@ Decisions needed from the user:
 5. Zero-server screen and reconnect overlay (items 50 and 52): build now, or in a later phase?
 
 Locale: no new locale keys. No translations were added.
+
+## Crosswalk verification: file 00, items 101 to 200 (part 2 of 281)
+
+Chunk commits: items 101 to 111 (bc724f0), item 110 control path (a8e28ce), items 112 to 122 (4b49abb), phase fix for items 101, 114 and 131 (58e40dd), items 123 to 149 (1cb13b1), items 150 to 175 (ae78b43). Items 176 to 200 rows, the control path check for 15 rows and the group totals are in commit 609daf3. That commit covers three things, so it is not split by item. Its message names items 101 to 200.
+
+Counts:
+- Items 101 to 200: REAL 0, MOCK/STUB 0, MISSING 100, UNPROVEN 0. Control path Yes 17, Partial 51, No 32. Phases P1 5, P2 12, P3 80, P4 1, P5 2.
+- Every MISSING row has a Build note (100 of 100). There are no UNPROVEN rows, so part 2 adds no queue rows. The queue stays at 60 rows.
+- Items 201 to 281 are not started. Group 3 keeps its 81 placeholder rows. Group 1 (items 1 to 100) is unchanged by this part. The group 2 line in the earlier group summary (above) is superseded by this entry.
+- No product code, tests, locale keys, schemas or dependencies changed. No locale keys were added, so no translations need review for this part.
+
+Control path rule used in part 2: Yes when the named dialog, popover or menu is reachable and its main actions run (absent clauses listed in the row). Partial when the named surface is missing or disabled, or only one part of it is reachable. No when no related control exists.
+
+Phase changes from the placeholder (23 rows; each row states its cause):
+- P1 to P3, because the item is not one of the P1 backbone items (docs/blueprint-crosswalk.md L20): 101, 114, 131, 138, 148, 149, 150, 152, 153, 154, 156.
+- P4 to P3, because the item is a flow, not layout or theme: 123, 155.
+- P3 to P5, because workspace restore is a recovery path: 110.
+- P5 to P2, because the item is a marketplace item: 133.
+- P3 to P2, because the item is a marketplace, browser proxy, browser sign-in or extension sign-in item: 132, 135, 136, 139, 140, 174, 199.
+- P4 to P1, because the vault is a P1 backbone item: 162.
+- Kept as placeholder: P1 for 163, 164, 165 and 197 (vault); P5 for 166 (passkey owner recovery); P4 for 177 (layout view mode); P2 for 173, 175, 190 and 200 (browser profile, sign-in, context menus).
+
+Findings:
+- Server lifecycle (items 101 to 111): no server delete, key regeneration, plan change, storage purchase, seat control or invoice edit. Pricing and licence choices are Coming soon previews with disabled fields (src/components/ServerPricing.tsx L9-83, L108, L114). The server key Change key button is disabled with the reason Coming with the server admin console (src/components/Settings.tsx L438-439). The What's New dialog is absent; the changelog page shows an empty state (src/components/WebFeatures.tsx L902). The workspace export and import has a preview and item selection, but no component selection on export and no duplicate-name resolution on import (item 110).
+- Agents, roles and routines (items 112 to 122): the channel create dialog has no title or instructions field. The skills manager has no local folder install, repair or manifest preview. Delete history replaces messages with tombstones and does not purge (src/components/WebFeatures.tsx L811-830). Agent delete has no undo. Member actions have no remove, revoke-invite or seat step. Roles are a static four-role grid (src/components/Team.tsx L80-135). Routines have no hour-window or weekday pickers and no discard guard. The permission levels do not exist: the options in src/components/AgentEditor.tsx L298-312 are avatar eye styles.
+- Conversation, search and media (items 123 to 131): there is no command palette, only the sidebar search (src/App.tsx L763-764). Single-message delete has no UI caller (server/core.ts L1338-1350). No library file delete exists. The storage cleanup dialog (src/components/WebFeatures.tsx L112) deletes only managed trash and stale partial files, so it does not prove item 125. No artifact preview, subagent waterfall, lightbox or year-in-review exists. The approval modal has no expandable payload and no hold-to-confirm. The credits explainer is absent; the help topic is plain text.
+- Marketplace, skills, MCP and connectors (items 132 to 149): the external messaging form supports telegram, slack, discord and webhook (src/components/Reach.tsx L366-446; shared/reach-contracts.ts L39). It has no pairing, guild, orchestrator, bot-token wizard or phone link. The one-time code in Reach.tsx L249 is the browser extension code, a different flow. The stdio MCP form has name, absolute path, arguments and a test; it has no environment list or working directory, and there is no HTTP MCP transport. The MCP OAuth form has no client secret, scopes or relayed redirect copy. No SSO, SCIM, device code, password manager or CLI integration exists in code.
+- Email, CRM, publish, workflow import and vault (items 150 to 166): the mailbox connection is manual, with the status IMAP / SMTP local protocol-fixture tested; real servers untested (src/components/LocalData.tsx L567-617). No discovery, OAuth, alias, rename, unlink or signature exists. The CRM page holds local customers only, with payments disabled (LocalData.tsx L46-64). There are no plan, payment or invoice records. Customer delete calls customer.delete with no confirmation (LocalData.tsx L217). Publish has no passphrase or unpublish (src/components/WebFeatures.tsx L264-320). Workflow import creates the workflow at once from the file (src/components/Workflows.tsx L1472-1484). The vault has Login, API key, Contact and Card types with a masked secret input (src/components/Knowledge.tsx L912-915, L955). It has no copy protection, CSV import, agent grants, step-up approval, payment link or wallet.
+- Voice, credits and browser (items 167 to 175): the speech-engine rows are disabled with the soonVoice reason (src/components/Settings.tsx L743, L753, L763, L779). Only the browser voice choice and speed are enabled. The credits transfer, vouchers and checkout are absent; Buy credits opens a preview (src/App.tsx L607; src/components/AccountPreviews.tsx L43-47). The browser profile card deletes at once with no confirmation and no clear-data step (src/components/WebFeatures.tsx L793). No proxy dialog and no HTTP sign-in dialog exist.
+- Menus and popovers (items 176 to 200): present are the server rail and server menu (src/App.tsx L593-650), the sidebar filter and sort with Clear filters (L700-800, L1104), the agent row menu (L972-1035), the pinned messages popover (src/components/Conversation.tsx L451-491), the composer @ mention and the attach and teach menu (L1346, L1480-1532), the model picker with provider navigation (L417-515), the notification rules editor (src/components/WebFeatures.tsx L646-682), and the agent dock (src/App.tsx L1288). Absent are the rail context menu, restart and leave, per-agent mute, channel pin and delete, the rail customization, split panes, browser context menus, library row menus, the email and CRM menus, the canvas context menus, and the snooze menu for extension sign-in.
+- Notification preferences: saved quiet hours and rules are evaluated (shared/user-behavior.ts L57-80; server/push.ts L64). The quick mute durations (15 min, 1 hour, Until resumed, Mute forever) are absent, so item 198 is MISSING.
+- Disabled controls left as they are (intentional, with reasons; not changed): Change key (Settings.tsx L438-439), Billing country and Tax ID (ServerPricing.tsx L108, L114), the speech-engine rows (Settings.tsx L743-779), Connect payments (LocalData.tsx L64), Publish static folder (WebFeatures.tsx L320), the Dashboard button (Dashboard.tsx L8-11), Join the community (App.tsx help menu).
+
+Decisions needed from the user:
+1. Server removal (item 101): move files to the OS Trash, or use a soft-retention window? If retention, how many days?
+2. Permission levels (item 122): does the product need Workspace, Ask and Full Access levels with a widening warning, or does the server permission gate already cover this? If the levels are needed, which one is the default?
+3. Vault secret fields (item 162): what copy protection do you want (no copy, copy with a timer, or masked-only)?
+4. Out-of-scope check: are payment-linked vault items (165), the crypto wallet (166), the phone link (145) and the company SSO (141) in scope for this product at all?
+5. Storage, credits and seats (items 103, 104, 105, 170 to 172): these need a billing backend that the repository does not have. Build later, or leave as Coming soon?
+
+Locale: no new locale keys. No translations were added.
