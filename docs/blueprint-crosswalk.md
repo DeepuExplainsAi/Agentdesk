@@ -1333,3 +1333,20 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | 125 | CRM Source, Proposal and Plan States | 269 | Sync Source: Syncing, OK, Error (invalid-key, permission, rate-limited). Edit Proposal: Pending, Approved, Rejected. Billing Plan Cycle: Month, Quarter, Year, Once / Periodic 5-minute background sync transitions Syncing to OK or typed Er... | MISSING | P3 | No | Absent: CRM sync source states, edit proposal states and billing plan cycles (0 hits for crm; CRM payments are disabled in src/components/LocalData.tsx:46-64). Billing needs a backend the repository lacks; Coming soon is the interim state. Build: the CRM source, proposal and plan states with the billing backend the repository lacks; Coming soon is the interim state. |
 | 126 | Hosted Static Website Status | 270 | Active, Deleted, Expired, Blocked / Quota saturation surfaces Shared Team Quota vs Personal Account Quota limit explanations cleanly. | MISSING | P3 | Partial | Held: website publish path with a 2 MB total cap and required index.html (server/web-features.ts:325-330). Absent: Active, Deleted, Expired and Blocked page statuses (0 hits for expired, blocked or deleted in server/web-features.ts) and the shared team versus personal quota explanations (not found). Build: the page status set and quota messages. |
 | 127 | Boot Marker, Start Halt and Update Phases | 271 | Run Marker: Starting, Running, Quitting, Exited. Start Halt: Newer Database Version, Startup Failed. Update Service: Checking, Downloading, Downloaded, Installing, Idle / Three consecutive unclean boots engage Crash-Loop Recovery Mode; U... | MISSING | P5 | Partial | Held: update manager blockers at desktop/update-manager.ts:106, 137 and 148-149 (two of the 14 barriers); safe-mode gate (server/safe-mode.ts). Absent: run marker states (row 71), start halt reasons (row 73), crash-loop recovery after three unclean boots (0 hits for crash loop or unclean boot), and update phases Checking, Downloading, Downloaded, Installing and Idle (no such update state found). Build: the boot marker, crash-loop mode and update phases. |
+
+## File 03 totals
+
+| Bucket | Rows |
+|---|---|
+| REAL | 0 |
+| MOCK/STUB | 0 |
+| MISSING | 127 |
+| UNPROVEN | 0 |
+| Phase P1 | 62 |
+| Phase P2 | 4 |
+| Phase P3 | 49 |
+| Phase P4 | 5 |
+| Phase P5 | 7 |
+| Code path Yes | 1 |
+| Code path Partial | 85 |
+| Code path No | 41 |
