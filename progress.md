@@ -42,3 +42,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-218 slice A: 2 passed (allow-listed structured query, limit 1 to 200 enforced, filter field names and values checked, unknown collection refused, timeout 5000 ms, close). Not red-first (module and test in one step). Parent blocked: routing reads through the host not built; Electron spawn needs live desktop.
 - AUD-00-223 slice B: wiring in server/index.ts (start every 60000 ms, stop before store close). Guard test 2 passed plus slice A 3 passed. Passes true. Live boot not run.
 - AUD-00-222: parent blocked: boot gating needs an async store open and a live desktop spinner.
+- AUD-00-225 slice A: 1 passed (per-agent turns, tokens, cost in a window, worker thread). Written before the first run (not red-first). Parent blocked on the savings and skill-load data decision.

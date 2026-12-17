@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 23,
+    "blocked": 24,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -362,13 +362,13 @@
       "status": "MISSING",
       "code_path": "No",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): No aggregation worker thread for usage reports (no worker hit in server, desktop or shared). Build: run historical token, cost, savings and skill-load aggregation in a worker thread.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): turns, tokens and cost per agent for a time window, computed in a worker thread (server/usage-report-worker.mjs, server/usage-report.ts). Test tests/aud-00-225-usage-worker.test.ts (1 test).",
+        "Blocked part: savings and skill-load aggregation. The deliveries data read by server/diagnostics.ts has no savings or skill-load fields."
       ],
       "passes": false,
-      "order": 21
+      "order": 21,
+      "blocked": true,
+      "reason": "Savings and skill-load totals need a decision on how to record them; deliveries data has no such fields today. Token, cost and turn aggregation in a worker is built and tested."
     },
     {
       "id": "AUD-00-233",
