@@ -3,9 +3,12 @@ import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, chmodSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
+import { StatementCache } from './statement-cache';
 export class Store {
   db: DatabaseSync;
   private depth = 0;
+  /** Spec file 00, row 260: bounded prepared-statement cache for new call sites. */
+  statements!: StatementCache<ReturnType<DatabaseSync['prepare']>>;
   /** Spec file 00, row 222: the integrity check runs on a worker before the store opens at boot. */
   static async open(
     dir: string,
@@ -23,6 +26,7 @@ export class Store {
     mkdirSync(dir, { recursive: true, mode: 0o700 });
     chmodSync(dir, 0o700);
     this.db = new DatabaseSync(join(dir, 'agentdesk.db'));
+    this.statements = new StatementCache(64, (sql) => this.db.prepare(sql));
     try {
       this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
       if (

@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 30,
+    "blocked": 31,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -507,13 +507,13 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: WAL, integrity check and a migration sequence guard (server/db.ts:13-14, 62-69). Absent: 70+ schema migrations (only three migrate calls, server/db.ts:19-36) and a prepared-statement LRU cache (no LRU hit). Build: versioned migrations to the spec's schema and the statement cache.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): server/statement-cache.ts bounded LRU for prepared statements; Store exposes it as store.statements (64 entries). Test tests/aud-00-260-statement-cache.test.ts (4 tests) with tests/round9-mechanisms.test.ts (21 passed across the two files).",
+        "Blocked part: the 70+ schema migrations. The spec table list is not in the repo (GAPS.md records that file 03 names no spec tables), so the schema cannot be built from the spec text. Migration runner and old-database test exist already (server/db.ts migrate)."
       ],
       "passes": false,
-      "order": 29
+      "order": 29,
+      "blocked": true,
+      "reason": "70+ schema migrations need the spec table list, which the spec does not provide (GAPS.md: file 03 names no spec tables). Statement cache and store wiring are built and tested."
     },
     {
       "id": "AUD-00-261",

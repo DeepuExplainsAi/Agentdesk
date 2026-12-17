@@ -57,3 +57,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 15:58:01 UTC: full unit suite 226 files, 742 passed, 2 skipped (744), exit 0. Typecheck exit 0. No test named 1440 found; delegation.test.ts 11 passed.
 - AUD-00-255: blocked on missing spec values (stall deadline, idle interval). Predicates built and tested.
 - AUD-00-257 slice A: 2 passed (routing to five surfaces for four kinds, unknown kind refused, one entry per id, duplicate kind conflict refused). Red first (module missing). Parent blocked: timer value not in spec; live surfaces.
+- AUD-00-260 slice A: 4 passed (cache reuse, LRU eviction with hit refresh, positive capacity, store exposes cache). Red first (module missing). Parent blocked: 70+ migrations need the spec table list, which is absent.
