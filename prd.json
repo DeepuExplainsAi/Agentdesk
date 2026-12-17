@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 26,
+    "blocked": 27,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -435,11 +435,12 @@
       "code_path": "Partial",
       "acceptance": [
         "Slice A (done): server/turn-gate.ts host-wide turn cap, one writer per folder, one exclusive browser controller; release is idempotent and cannot free another holder's lock. Test tests/aud-00-249-turn-gate.test.ts (4 tests).",
-        "Open: wiring the gate into server/runtime.ts drain. The drain already caps host-wide turns with threadsAtSameTime and maxActive. The folder lock needs a per-turn write target, and the browser lock needs a per-turn browser-control flag; the runtime models neither today (Agent.folder is a sidebar folder, not a write target). This is a design gap to build, not a live-only block."
+        "Open, blocked: wiring the gate into server/runtime.ts drain. The drain already caps host-wide turns (threadsAtSameTime, maxActive). The folder lock needs a per-turn write target, and the browser lock needs a per-turn browser-control flag; the runtime models neither (Agent.folder is a sidebar folder, not a write target)."
       ],
       "passes": false,
       "order": 25,
-      "blocked": false
+      "blocked": true,
+      "reason": "Folder write-exclusivity and browser exclusive-control locks need a per-turn write target and browser-control flag that no turn carries (Agent.folder is a sidebar folder). Host turn cap is already enforced in drain (threadsAtSameTime, maxActive). Turn-gate rules are unit-tested. Needs the write-target model before wiring."
     },
     {
       "id": "AUD-00-253",
