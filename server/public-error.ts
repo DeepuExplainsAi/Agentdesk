@@ -12,6 +12,8 @@ export class ProviderError extends PublicError {
   ) {
     super(message);
   }
+  /** Wait the provider asked for (Retry-After, 429 or 503 only). Never shown. No consumer yet: the cooldown hold (AUD-04-081) reads it. */
+  retryAfterMs?: number;
 }
 /** The saved provider session could not be reopened even after one resume. Shown to the owner as is. */
 export class SessionUnavailableError extends PublicError {}

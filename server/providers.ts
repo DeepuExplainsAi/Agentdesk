@@ -7,6 +7,7 @@ import { turnHistory } from './turn-history';
 import { accumulateUsage } from '../shared/usage';
 import type { ReportedUsage } from '../shared/types';
 import { limitFromHeaders } from '../shared/provider-limits';
+import { retryAfterMs } from '../shared/retry-after';
 import { agentToolDefinitions, executeAgentTool } from './agent-tools';
 import { QuestionPendingError } from './public-error';
 import { publicMessage } from './public-error';
@@ -166,7 +167,12 @@ export function registerProviders(
         },
       );
       if (!response.ok)
-        throw providerFailure(response.status, await bodyForLimit(response), p.name);
+        throw providerFailure(
+          response.status,
+          await bodyForLimit(response),
+          p.name,
+          response.headers.get('retry-after'),
+        );
       const data = await boundedJson(response);
       const models = (data.data || [])
         .map((m: any) => m.id)
@@ -309,10 +315,21 @@ export function providerFailure(
   status: number,
   body: string,
   provider = 'The provider',
+  retryAfter?: string | null,
 ): ProviderError {
   const limit = limitKind(status, body);
   const reason = limit ? 'rate_limited' : providerErrorReason(status);
-  return new ProviderError(providerHttpMessage(status, provider, limit), reason, provider, limit);
+  const error = new ProviderError(
+    providerHttpMessage(status, provider, limit),
+    reason,
+    provider,
+    limit,
+  );
+  if (status === 429 || status === 503) {
+    const wait = retryAfterMs(retryAfter);
+    if (wait !== undefined) error.retryAfterMs = wait;
+  }
+  return error;
 }
 /**
  * Reads only the limit kind from a refusal body: a quota or rate code in its error object. Free text
@@ -698,7 +715,12 @@ export async function openAIStream(
         throw new PublicError(
           'Provider interrupted after tool activity. Review the recorded results before retrying this turn.',
         );
-      throw providerFailure(response.status, await bodyForLimit(response), provider.name);
+      throw providerFailure(
+        response.status,
+        await bodyForLimit(response),
+        provider.name,
+        response.headers.get('retry-after'),
+      );
     }
     if (!response.headers.get('content-type')?.includes('text/event-stream')) {
       const data = await boundedJson(response);
