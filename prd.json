@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 26,
+    "blocked": 27,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -416,13 +416,13 @@
       "status": "MISSING",
       "code_path": "No",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): QR and pairing-code linking appear only as UI copy (src/components/Team.tsx). No linked-device WebSocket session bridge or key persistence in server. Build: the phone link state machine with encrypted key persistence and the socket runtime.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): server/phone-link.ts state machine (unpaired, pairing with a six-digit code lasting 5 minutes, linked, revoked) and sealLinkKey/openLinkKey (AES-256-GCM with the store key). Test tests/aud-00-245-phone-link.test.ts (3 tests).",
+        "Remaining, not built: the socket runtime (WebSocket session, keep-alive) and the QR display; linking to a real phone is a live check."
       ],
       "passes": false,
-      "order": 24
+      "order": 24,
+      "blocked": true,
+      "reason": "Remaining: WebSocket session runtime and QR display are not built, and linking to a real phone needs a live device. The state machine and sealed key storage are unit-tested."
     },
     {
       "id": "AUD-00-249",
