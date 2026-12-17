@@ -842,3 +842,10 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - File 00 inventory complete: items 1-281 graded, no "Not checked" rows. Spec files 01, 03 and 04 are not started.
 - File 00 part 3 commits: rows and group totals for items 201-281 (one commit), then this close-out (a second commit). Hashes are in the final report.
 - Pre-flight: local HEAD 1659170 was reset to origin 29996ab with --mixed. Working-tree content kept; pre-reset state saved as a local backup commit, 402ee22.
+
+- Spec file 01 (117 rows, sections 1 to 8): graded in five commits (7b789f0, 8c6d207a, f1572989, f9dfd8ce, 256e7fb) with the Phase B correction at e7658c4. MISSING 110, UNPROVEN 7 (rows 16, 68, 76, 84, 92, 93, 97), REAL 0, MOCK/STUB 0. Phases P1 37, P2 30, P3 40, P5 10. Control path Yes 0, Partial 52, No 65.
+- Spec file 03 (127 rows, sections 1 to 5): rows in 39a4f8f, 1c1334e and fd9decf; totals in ec181c7; row 9 build note in cba9d7d. MISSING 127, REAL 0, UNPROVEN 0. Phases P1 62, P2 4, P3 49, P4 5, P5 7. Control path Yes 1 (row 9, the migrations log, MISSING because applied_at is INTEGER where the spec says TEXT), Partial 85, No 41.
+- Spec file 04 (100 rows, sections 1 to 10): rows in 8c4203f, 252a70d and 8d0665c; sections 9 and 10 with totals in f83495d. REAL 1 (row 37, provider 500 to 599 classification, tests/provider-failure-neutral.test.ts), MISSING 99, UNPROVEN 0. Phases P1 12, P2 16, P3 54, P5 18. Control path Yes 1 (row 37), Partial 43, No 56.
+- Checks for the three files: row numbers run continuously; section counts equal the map for files 03 and 04 (file 01 counts sum to 117); every MISSING row has a Build note; every UNPROVEN row has a question and one queue entry (file 01 rows 16, 68, 76, 84, 92, 93, 97 queued as architecture.N); each totals block matches its rows; no row says "Not checked".
+- Legend: the blueprint legend now states that all five spec files are audited.
+- Typecheck: npx tsc --noEmit returned 0 errors after Phase C (which covers Phase B) and again after Phase D.

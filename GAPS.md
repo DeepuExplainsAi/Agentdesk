@@ -747,3 +747,55 @@ Working tree at pre-flight: local HEAD was 1659170, which is an ancestor of orig
 
 No product code, tests, locale keys, schemas or dependencies changed. No locale keys were added, so no translations need review for this part.
 
+## Crosswalk verification: spec files 01, 03 and 04 (MASTER batch)
+
+Scope: spec file 01 (117 rows, sections 1 to 8), spec file 03 (127 rows, sections 1 to 5) and spec file 04 (100 rows, sections 1 to 10). Each row is graded on every clause it states. A row is MISSING when any clause is absent, REAL only when an existing test drives the behaviour, and UNPROVEN when the check needs a live service or a browser-only control. No product code, tests, locale keys, schemas or dependencies changed. The spec values are the target; no spec was edited.
+
+Commits (rows and totals per file; the file 01 correction is separate):
+- File 01 rows: 7b789f0, 8c6d207a, f1572989, f9dfd8ce and 256e7fb (totals). Phase B correction: e7658c4 (row 66 is Partial, and the file 00 item 230 evidence was corrected).
+- File 03 rows: 39a4f8f (sections 1 and 2), 1c1334e (section 3), fd9decf (sections 4 and 5), ec181c7 (totals). Row 9 build note: cba9d7d.
+- File 04 rows: 8c4203f (sections 1 to 3), 252a70d (sections 4 and 5), 8d0665c (sections 6 to 8), f83495d (sections 9 and 10, with totals).
+
+Totals:
+- File 01 (117 rows): REAL 0, MOCK/STUB 0, MISSING 110, UNPROVEN 7 (rows 16, 68, 76, 84, 92, 93 and 97). Phases P1 37, P2 30, P3 40, P4 0, P5 10. Control path Yes 0, Partial 52, No 65.
+- File 03 (127 rows): REAL 0, MOCK/STUB 0, MISSING 127, UNPROVEN 0. Phases P1 62, P2 4, P3 49, P4 5, P5 7. Control path Yes 1 (row 9), Partial 85, No 41.
+- File 04 (100 rows): REAL 1 (row 37), MOCK/STUB 0, MISSING 99, UNPROVEN 0. Phases P1 12, P2 16, P3 54, P4 0, P5 18. Control path Yes 1 (row 37), Partial 43, No 56.
+
+Findings, file 01:
+- Only the main window is created hidden (desktop/main.ts:186). No offscreen window host exists.
+- The browser tab idle unload defaults to 300,000 ms (server/browser.ts:598-610). The spec's 120-second freeze threshold is not applied.
+- Vault fill accepts http as well as https (server/browser-login.ts:25), so the secure-scheme clause is absent.
+- The single-instance lock (desktop/main.ts:24-30) and the before-quit hook (desktop/main.ts:31) exist. No deep-link router, protocol handler or teardown priority registry exists.
+- No worker thread and no WebSocket server exist; only server/index.ts:327 listens. The messaging gateway is a client, not a server.
+- The routine calendar feed exists (routines.ics at server/index.ts L176-181 and server/routine-depth.ts L32). The absent part is the loopback listener and the pinned port. Row 66 is Partial. An earlier statement that no ICS feed existed was wrong and was corrected at e7658c4.
+- Six runner idle and client timings (row 97) stay UNPROVEN until a test runs them.
+
+Findings, file 03:
+- The database holds seven real SQL tables (server/db.ts L16-50: migrations, documents, messages, deliveries, auth_users, auth_sessions and audit_log). Other collections live in documents. None of the spec's table names exists. The schema version is 3 (server/db.ts L36), not 1. Engine settings are WAL, foreign keys and a 5,000 ms busy timeout (server/db.ts L13). No SQL authorizer, statement caps or event log exist.
+- The context window default is 16,000 with a range of 1,024 to 1,000,000 (shared/contracts.ts L40). The spec sets a 200,000 default and a range of 100,000 to 1,000,000. The values conflict.
+- Row 9 (migrations log) is MISSING with code path Yes. The table exists, but applied_at is INTEGER where the spec says TEXT. The Build note names the spec value.
+- Present and tested by the file: desktop window restore, launch at login and the quit guard (desktop/main.ts L23-32, L163-164, L184-196). Found in the UI: task and browser sound toggles (src/components/Settings.tsx L694-697), dock auto-hide (shared/surfaces.ts L10) and sidebar state (src/App.tsx L127-128, L187). The rest of sections 3 to 5 is MISSING or No.
+- The vault item type (server/knowledge.ts L162-165) has no login, card or billing types.
+
+Findings, file 04:
+- REAL 1: the provider classifier maps HTTP 500 and above to unavailable and keeps the provider body out of the stored message (server/providers.ts L340; tests/provider-failure-neutral.test.ts L7-13).
+- Provider 401, 403, 429 and usage-limit bodies are classified, and existing tests drive them (server/providers.ts L329-340; tests/c2-limit-message.test.ts; tests/r20-8g-rate-limit.test.ts). Absent: the provider token refresh, the missing-license notice, Retry-After parsing, jitter, the usage-limit gate and the cooldowns.
+- No provider failover exists. server/providers.ts L696 refuses automatic failover after tool activity, and backup models are stored but never promoted.
+- Compaction is an extractive summary with no provider call (server/compaction.ts L5). It triggers at 75 percent of the budget (L15), not 80 percent, and has no circuit breakers.
+- Process groups are killed with SIGKILL directly (server/runner.ts L380; server/provider-pool.ts L156 and L343). No graceful signal precedes the kill.
+- Startup recovery is absent: no attempt record, crash-loop gate, recovery window, schema-version refusal, stall watchdog or graphics breaker (file 04 rows 9 to 22).
+- Messaging: the gateway client closes the socket on a missed acknowledgement (server/messaging.ts L562-568), but it has no reconnect schedule and no close-code handling. The phone-bot poller has no 409 handling (server/messaging.ts L432-437).
+- Mail: the socket timeout is 10,000 ms (server/mail.ts L42, spec 20,000 ms). The read limit is 2,000,000 bytes (server/mail.ts L33, spec 5,242,880 bytes).
+- Browser: the navigation timeout is 15,000 ms (server/browser.ts L795-799, spec 10,000 ms). The idle background unload is 300,000 ms (server/browser.ts L598-610, spec 900,000 ms). Downloads are refused (acceptDownloads false, server/browser.ts L667).
+- Updater: the pending version is kept across restarts (desktop/update-manager.ts L123-170), with no attempt counter, cache purge or phase watchdogs. Updates run only in packaged builds (desktop/main.ts L111).
+- Absent entirely: credit media, partner media, the speech utility process, transcription, live voice, remote desktop, the proxy relay and a payment processor.
+
+Billing: the billing items (file 00 items 103 to 105 and 170 to 172, the billing row in file 03 section 5 and file 04 row 86) stay MISSING at P3. The repository has no billing backend, and "Coming soon" is the interim state.
+
+Open decisions:
+1. Provider failover: should backup models take over before any tool activity (file 04 row 50)? The code refuses automatic failover after tools, and backup models are never promoted.
+2. Context window default: the code uses 16,000 and the spec uses 200,000 (file 03). Which value is the target?
+3. Browser downloads: keep them refused, or enable them with the spec caps (file 04 row 69)?
+4. Remote desktop and live voice (file 04 rows 93 and 97 to 100): build them or defer them. Both are large and need a backend that the repository does not have.
+5. Billing backend (see above): build one, or keep "Coming soon" as the final state.
+6. UNPROVEN queue: architecture.16, 68, 76, 84, 92, 93 and 97 (file 01). Each needs its test or check run before it can be graded.
