@@ -42,3 +42,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## Expectation change: idle tab unload (AUD-04-069 slice)
 - Spec file 04, section 4 (Script Evaluation and Sleep Bounds): idle background tabs sleep after 900000 ms. The code used 300000 ms.
 - tests/round9-mechanisms.test.ts used an idle offset of 400000 ms to trigger the unload. That offset is now 900001 ms, past the spec threshold. The assertion is unchanged; only the input time moved.
+
+## Checkpoint 15:10 UTC
+- Full unit suite: 199 files, 652 passed, 2 skipped, exit 0.
+- Slices done this round: AUD-04-032 (both), AUD-04-003 slice A, AUD-04-069 idle clause, AUD-04-002 slice A (invitation cap).
+- Expectation change recorded above (idle tab offset in tests/round9-mechanisms.test.ts).
+- Not built, with reason: AUD-04-058 reconnect curve (no push-signaling socket exists to attach it to); AUD-04-069 script caps (no injected-script browser action exists); AUD-04-032 cooldown consumer (AUD-04-081, no account cooldown exists).
