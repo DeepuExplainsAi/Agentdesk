@@ -471,13 +471,12 @@
       "status": "UNPROVEN",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Idle transition (server/runner.ts:967; server/runtime.ts:77, 126) exists and shared/adapters.ts lists CLI providers. Heartbeat and stall timers and idle-process reclaim were not confirmed. Question: does runtime.ts reclaim idle processes and run heartbeat checks, with a test? Queue: inventory.255.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): server/provider-health.ts isStalled (strictly past the deadline since the last progress event) and isIdleReclaimable (idle past the interval and not busy); deadlines are required positive parameters. Test tests/aud-00-255-provider-health.test.ts (3 tests).",
+        "Open: wiring heartbeat and stall timers and idle reclaim into server/provider-pool.ts and server/runtime.ts. Open question: the spec gives no numeric turn stall deadline or idle interval for provider processes; the value must be chosen and recorded before wiring. Restart supervision with backoff already exists (server/provider-pool.ts L136-150)."
       ],
       "passes": false,
-      "order": 27
+      "order": 27,
+      "blocked": false
     },
     {
       "id": "AUD-00-257",

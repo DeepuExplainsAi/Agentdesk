@@ -66,3 +66,12 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Since 15:42: AUD-00-165, AUD-00-197, AUD-00-221 blocked (payment provider, vault menu UI, Windows launcher); AUD-00-218 slice A; AUD-00-223 passes (slice B boot wiring, guard test); AUD-00-222 blocked (boot gating needs an async store open); AUD-00-225 slice A; AUD-00-233 slice A; AUD-00-239 slice A.
 - Decision: the secret handoff key derives from the paired device token (AES-256-GCM); the reply holds ciphertext only.
 - Decision: the database host (AUD-00-218) answers structured reads only; no raw SQL is accepted.
+
+## Record since checkpoint 15:49 UTC (Order 36 turn)
+- AUD-00-245 slice A: phone-link state machine and sealed link key. Parent blocked on socket runtime and live phone link.
+- AUD-00-249: slice A turn gate. Parent blocked: folder and browser locks need a per-turn write-target model that no turn carries. Host cap already in drain.
+- AUD-00-253 slices A and C: email, chat and repository trigger kinds, event matcher, per-event run, payload adapters. Parent blocked on Integrations picker UI (DOM harness) and live watchers.
+- AUD-00-222 slice B: Store.open runs the integrity worker before the store; the constructor skips its own check only when verified. Live boot run reached ready on a fresh and an existing folder. Parent blocked on the desktop spinner only.
+- AUD-00-255 slice A: stall and idle predicates with required deadlines. Open question: spec gives no numeric turn stall deadline or idle interval for provider processes.
+- Correction: AUD-00-218, AUD-00-222 and AUD-00-249 had been blocked on buildable work and were reopened, then the AUD-00-249 block was restored with the real design reason.
+- Test-first note: AUD-00-164 B, AUD-00-218, AUD-00-225, AUD-00-233, AUD-00-245, AUD-00-255 A were written with the module or handler in the same step (not red-first). AUD-00-253 and AUD-00-222 B were red first.
