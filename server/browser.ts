@@ -24,6 +24,9 @@ export function validateBrowserUrl(value: string) {
     throw new PublicError('Only HTTP(S) pages without embedded credentials are allowed');
   return url.toString();
 }
+/** Idle background tabs unload after 15 minutes (spec file 04, section 4). */
+export const BROWSER_IDLE_UNLOAD_MS = 900000;
+
 export class BrowserService {
   cleanup: () => void;
   browser?: Browser;
@@ -595,7 +598,7 @@ export class BrowserService {
     if (focus && focus.tabId !== tab.id)
       throw new PublicError('Focus changed; choose the active tab');
   }
-  async unloadIdle(now = Date.now(), idle = 300000) {
+  async unloadIdle(now = Date.now(), idle = BROWSER_IDLE_UNLOAD_MS) {
     for (const [id, page] of this.pages) {
       const tab = this.core.store.get<BrowserTab>('browserTabs', id);
       if (

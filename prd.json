@@ -3864,10 +3864,8 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held in part: idle background tab unload with a 300,000 ms default (server/browser.ts L598-610; the spec sets 900,000 ms, which differs). Absent: the 25,000 ms sleep cap, the 20,000-character script source cap, the 1,048,576-byte result cap and the 120,000 ms execution timeout (0 hits in browser files). Downloads are off: acceptDownloads is false (server/browser.ts L667), so the 4-transfer, 2 GB a",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): idle background tab unload is 900000 ms (BROWSER_IDLE_UNLOAD_MS in server/browser.ts). Test tests/aud-04-idle-tab-timeout.test.ts.",
+        "Still open: sleep calls capped at 25000 ms, script source 20000 characters, result 1048576 bytes, execution timeout 120000 ms, and the browser download caps (4 concurrent, 2 GiB, 300000 ms stall). The injected-script path does not exist in the agent browser actions; the download clause needs downloads enabled (see AUD-01-020)."
       ],
       "passes": false,
       "order": 216

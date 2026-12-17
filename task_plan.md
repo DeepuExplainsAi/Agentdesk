@@ -38,3 +38,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## Decision: Retry-After (AUD-04-032)
 - The spec line gives no number for the maximum wait. Chosen: 300000 ms (five minutes), the same ceiling the spec uses for the reconnect curve. Positive jitter is 0 to 1000 ms and is never subtracted. Source: shared/retry-after.ts.
 - A readable HTTP date must contain a month or weekday name; a bare number or sign is not a date.
+
+## Expectation change: idle tab unload (AUD-04-069 slice)
+- Spec file 04, section 4 (Script Evaluation and Sleep Bounds): idle background tabs sleep after 900000 ms. The code used 300000 ms.
+- tests/round9-mechanisms.test.ts used an idle offset of 400000 ms to trigger the unload. That offset is now 900001 ms, past the spec threshold. The assertion is unchanged; only the input time moved.
