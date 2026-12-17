@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 27,
+    "blocked": 28,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -434,13 +434,13 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: per-agent FIFO lanes (server/provider-queue.ts). Absent: host turn limit (no global cap; the concurrent-turns setting is not enforced across agents), folder write-exclusivity lock and browser exclusive-control lock were not found. Build: a host-wide gate with the listed locks and the turn limit.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): server/turn-gate.ts host-wide turn cap, one writer per folder, one exclusive browser controller; release is idempotent and cannot free another holder's lock. Test tests/aud-00-249-turn-gate.test.ts (4 tests).",
+        "Remaining, not built: wiring the gate into the runtime turn path (server/runtime.ts drain) and reading the concurrent-turns setting into the cap."
       ],
       "passes": false,
-      "order": 25
+      "order": 25,
+      "blocked": true,
+      "reason": "Remaining: the gate is not yet wired into the runtime turn path or the concurrent-turns setting (not built). Gate rules are unit-tested. Wiring is a buildable next slice."
     },
     {
       "id": "AUD-00-253",

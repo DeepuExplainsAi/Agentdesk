@@ -47,3 +47,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-239 slice A: 2 passed (encrypted handoff only to paired token, wrong key refused, unpaired and unknown refused). First run failed on the test key derivation, not on code; test corrected. Parent blocked on the extension client and Windows pipe.
 - Checkpoint 15:49 UTC: full unit suite 220 files, 722 passed, 2 skipped (724), exit 0.
 - AUD-00-245 slice A: 3 passed (state transitions, wrong and expired code refused, sealed link key with store key). Not red-first. Parent blocked on socket runtime and live phone link.
+- AUD-00-249 slice A: 4 passed (host cap, folder writer lock, browser control lock, idempotent release). Not red-first. Parent blocked pending runtime wiring (next slice, not built yet).
