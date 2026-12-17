@@ -5,6 +5,9 @@ import type { Secrets } from './secrets';
 import { agentAccessLevel, currentActor } from './request-context';
 import { assertSpawnAllowed } from './safe-mode';
 import { publicFetch } from './network-policy';
+import { DownloadPolicy } from './download-policy';
+import { attachDownloads } from './download-handler';
+import { join } from 'node:path';
 import { PublicError } from './public-error';
 import { readFileSync } from 'node:fs';
 import type { Browser, Page, BrowserContext } from 'playwright-core';
@@ -45,6 +48,7 @@ export class BrowserService {
   captureEpoch = new Map<string, number>();
   lastUsed = new Map<string, number>();
   idleTimer: ReturnType<typeof setInterval>;
+  downloads = new DownloadPolicy();
   constructor(
     readonly core: Core,
     readonly secrets?: Secrets,
@@ -667,7 +671,7 @@ export class BrowserService {
           ? { storageState: JSON.parse(this.secrets.get('browser-profile-' + agentId)!) }
           : {}),
         viewport: { width: 1200, height: 800 },
-        acceptDownloads: false,
+        acceptDownloads: true,
         serviceWorkers: 'block',
       });
       await context.routeWebSocket('**/*', (socket) => socket.close());
@@ -742,6 +746,11 @@ export class BrowserService {
     this.core.require('browserTabs', id);
     const page = await context.newPage();
     page.on('dialog', (dialog) => void dialog.dismiss());
+    attachDownloads(page, {
+      policy: this.downloads,
+      destination: join(this.core.store.dir, 'Agents', tab.agentId, 'downloads'),
+      trace: (event, detail) => this.core.trace(event, detail),
+    });
     this.managePopup(page, id, tab.agentId);
     this.pages.set(id, page);
     await this.goto(page, tab.url);

@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 11,
     "passes_false": 625,
-    "blocked": 11,
+    "blocked": 13,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -3324,13 +3324,14 @@
       "status": "MISSING",
       "code_path": "No",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Absent: download caps (4 concurrent), 2 GiB limit and 300 s stall rule (0 hits for the caps or stall rule in server or desktop). Build: the download cap, size limit and stall timer.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): host-wide policy in server/download-policy.ts: 4 concurrent, 2 GiB (2147483648 bytes), 300000 ms with zero bytes. Test tests/aud-01-020-download-policy.test.ts.",
+        "Slice B (done): server/download-handler.ts refuses the fifth download, saves completed files under Agents/<id>/downloads with a safe leaf name, and unlinks an over-size file; browser.ts accepts downloads and attaches the handler per page. Test tests/aud-01-020-b-download-handler.test.ts.",
+        "Blocked live part: stall abort during a transfer needs byte progress from a live Chromium download, which is not installed here. The policy stall rule is unit-tested; the in-flight check is not wired."
       ],
       "passes": false,
-      "order": 186
+      "order": 186,
+      "blocked": true,
+      "reason": "Live Chromium download needed to prove the mid-transfer 300 s stall abort. Caps, handler and wiring are unit-tested."
     },
     {
       "id": "AUD-01-023",
@@ -3865,10 +3866,13 @@
       "code_path": "Partial",
       "acceptance": [
         "Slice A (done): idle background tab unload is 900000 ms (BROWSER_IDLE_UNLOAD_MS in server/browser.ts). Test tests/aud-04-idle-tab-timeout.test.ts.",
-        "Still open: sleep calls capped at 25000 ms, script source 20000 characters, result 1048576 bytes, execution timeout 120000 ms, and the browser download caps (4 concurrent, 2 GiB, 300000 ms stall). The injected-script path does not exist in the agent browser actions; the download clause needs downloads enabled (see AUD-01-020)."
+        "Download caps are built in AUD-01-020 (slices A and B), which holds the live stall part.",
+        "Not built: sleep calls capped at 25000 ms, script source 20000 characters, result 1048576 bytes, execution timeout 120000 ms. The agent browser has no script or sleep action (click, type, press, back, forward, reload, scroll only)."
       ],
       "passes": false,
-      "order": 216
+      "order": 216,
+      "blocked": true,
+      "reason": "Needs a spec-owner decision: the spec caps an injected-script capability that the agent browser does not have. Building one is a new code-execution surface."
     },
     {
       "id": "AUD-04-070",
