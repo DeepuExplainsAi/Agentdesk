@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 31,
+    "blocked": 32,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -525,13 +525,13 @@
       "status": "UNPROVEN",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Mailbox projection collections and operations (server/operations.ts; mailMessages collection) exist. Idempotent sync across restarts was not confirmed, and the retention pruner was not found in operations.ts. Question: does a timer prune mailbox records by retention, and is idempotency tested across restart? Queue: inventory.261.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): tests/aud-00-261-mail-restart.test.ts runs mail sync, restarts the store on the same folder, runs sync again; the message ids are unchanged with no duplicates. Uses the local mail fixture. Passed on first run (existing behaviour; not red-first).",
+        "Blocked part: the retention pruner. No timer prunes mailbox records (search of server/*.ts for retention and prune found only API rate windows and operation log retention). The spec gives no mail retention period, so the pruner cannot be built from the spec text."
       ],
       "passes": false,
-      "order": 30
+      "order": 30,
+      "blocked": true,
+      "reason": "Mail retention pruner needs a retention period the spec does not give; no pruner exists. Restart idempotency is tested (passes on first run)."
     },
     {
       "id": "AUD-00-264",
