@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 27,
+    "blocked": 28,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -453,11 +453,13 @@
       "code_path": "Partial",
       "acceptance": [
         "Slice A (done): email, chat and repository trigger kinds in shared/contracts.ts (workflow.trigger, with match filters) and server/backup.ts; shared/workflow-event.ts matches an event to its trigger kind and filters; WorkflowTriggers.event runs the workflow once per event id, refuses disabled triggers and unknown kinds. Tests tests/aud-00-253-event-triggers.test.ts (2 tests). Touched-area tests: 9 files, 30 passed.",
-        "Open (not blocked): payload-to-event adapters for email, chat and repository payloads, and the Integrations kind picker. Live watchers (mail server, chat service, repository host) are the only live part."
+        "Slice C (done): payload adapters in shared/workflow-event-adapters.ts (repository branch push, parsed email, chat message) with refusals for malformed payloads. Test tests/aud-00-253-c-event-adapters.test.ts (4 tests).",
+        "Blocked part: the Integrations kind picker UI (needs a DOM harness the repo lacks) and the live watchers (mail server, chat service, repository host)."
       ],
       "passes": false,
       "order": 26,
-      "blocked": false
+      "blocked": true,
+      "reason": "Integrations kind picker needs a DOM harness the repo lacks; live watchers need mail, chat and repository services. Trigger kinds, matcher, event run and payload adapters are unit-tested."
     },
     {
       "id": "AUD-00-255",
