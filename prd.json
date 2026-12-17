@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 28,
+    "blocked": 25,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -290,12 +290,11 @@
       "code_path": "No",
       "acceptance": [
         "Slice A (done): server/db-host.mjs is an isolated child process that answers structured reads only (allow-listed collection, row limit 1 to 200, equality filters, no raw SQL). server/db-supervisor.ts starts it and gives a client with a 5000 ms timeout. Test tests/aud-00-218-db-supervisor.test.ts (2 tests).",
-        "Remaining, not built: routing agent database reads through the host. The Electron utility-process spawn needs a live desktop run."
+        "Open (not blocked): routing agent database reads through the host (server/db-host.mjs) in place of direct reads. The Electron utility-process spawn is the only live part (live desktop run)."
       ],
       "passes": false,
       "order": 17,
-      "blocked": true,
-      "reason": "Remaining: agent reads are not yet routed through the host (not built), and the Electron utility-process spawn needs a live desktop run. Isolated host and query rules are unit-tested."
+      "blocked": false
     },
     {
       "id": "AUD-00-221",
@@ -328,12 +327,11 @@
       "code_path": "Partial",
       "acceptance": [
         "Slice A (done): integrity check runs in a worker thread (server/db-integrity-worker.mjs, server/db-integrity.ts); progress window timing in shared/startup-progress.ts. Test tests/aud-00-222-integrity-worker.test.ts (4 tests).",
-        "Blocked part: the store constructor (server/db.ts) runs the integrity check synchronously, so the worker result cannot gate boot without making the store open asynchronously. The spinner is a desktop window (live run needed)."
+        "Open (not blocked): boot gating. server/db.ts runs the integrity check synchronously in its constructor; gating boot needs an async open that awaits checkDatabaseIntegrityWithProgress before the store is built, applied to server/index.ts and callers. The desktop spinner window is the only live part."
       ],
       "passes": false,
       "order": 19,
-      "blocked": true,
-      "reason": "Boot gating needs an async store open (server/db.ts constructor is synchronous) and the spinner needs a live desktop window. Worker check and timing are unit-tested."
+      "blocked": false
     },
     {
       "id": "AUD-00-223",
@@ -435,12 +433,11 @@
       "code_path": "Partial",
       "acceptance": [
         "Slice A (done): server/turn-gate.ts host-wide turn cap, one writer per folder, one exclusive browser controller; release is idempotent and cannot free another holder's lock. Test tests/aud-00-249-turn-gate.test.ts (4 tests).",
-        "Remaining, not built: wiring the gate into the runtime turn path (server/runtime.ts drain) and reading the concurrent-turns setting into the cap."
+        "Open: wiring the gate into server/runtime.ts drain. The drain already caps host-wide turns with threadsAtSameTime and maxActive. The folder lock needs a per-turn write target, and the browser lock needs a per-turn browser-control flag; the runtime models neither today (Agent.folder is a sidebar folder, not a write target). This is a design gap to build, not a live-only block."
       ],
       "passes": false,
       "order": 25,
-      "blocked": true,
-      "reason": "Remaining: the gate is not yet wired into the runtime turn path or the concurrent-turns setting (not built). Gate rules are unit-tested. Wiring is a buildable next slice."
+      "blocked": false
     },
     {
       "id": "AUD-00-253",

@@ -48,3 +48,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 15:49 UTC: full unit suite 220 files, 722 passed, 2 skipped (724), exit 0.
 - AUD-00-245 slice A: 3 passed (state transitions, wrong and expired code refused, sealed link key with store key). Not red-first. Parent blocked on socket runtime and live phone link.
 - AUD-00-249 slice A: 4 passed (host cap, folder writer lock, browser control lock, idempotent release). Not red-first. Parent blocked pending runtime wiring (next slice, not built yet).
+- Reopened AUD-00-249, AUD-00-218, AUD-00-222 as open, not blocked: their remaining clauses are buildable logic and wiring, not live-only work. Blocked status had been set in error for them.
