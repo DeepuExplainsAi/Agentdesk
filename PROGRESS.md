@@ -838,4 +838,7 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - File 00 part 2 (items 101-200 of 281): graded. REAL 0, MOCK/STUB 0, MISSING 100, UNPROVEN 0. Control path Yes 17, Partial 51, No 32. Phases P1 5, P2 12, P3 80, P4 1, P5 2. Every MISSING row has a Build note (100 of 100). Queue unchanged at 60 rows; part 2 has no UNPROVEN rows. 23 phases changed from the placeholder, each with a stated cause in GAPS.md.
 - File 00 part 2 chunk commits: items 101-111 (bc724f0); item 110 control path (a8e28ce); items 112-122 (4b49abb); phase fix for 101, 114, 131 (58e40dd); items 123-149 (1cb13b1); items 150-175 (ae78b43); items 176-200, the control path check and group totals (609daf3).
 - File 00 part 2 checks at 609daf3: npx tsc --noEmit rc 0, 0 errors, 17 s (11:53:30 UTC). npx vitest run 11:53:49 to 11:56:03 UTC, 134 s: 190 files passed, 625 tests passed, 2 skipped (627 total), rc 0, matching the baseline.
-- Items 201 to 281: not started. Group 3 keeps its 81 placeholder rows.
+- File 00 part 3 (items 201-281 of 281): graded. REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Control path Yes 0, Partial 50, No 31. Phases P1 17, P2 5, P3 53, P4 0, P5 6. Every MISSING row has a Build note (68 of 68). Queue 73 rows (+13: inventory.204, 213, 234, 242, 243, 244, 247, 248, 250, 255, 261, 263, 267).
+- File 00 inventory complete: items 1-281 graded, no "Not checked" rows. Spec files 01, 03 and 04 are not started.
+- File 00 part 3 commits: rows and group totals for items 201-281 (one commit), then this close-out (a second commit). Hashes are in the final report.
+- Pre-flight: local HEAD 1659170 was reset to origin 29996ab with --mixed. Working-tree content kept; pre-reset state saved at refs/arena-backup/pre-master-1659170 (402ee22).

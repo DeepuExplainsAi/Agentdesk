@@ -727,3 +727,23 @@ Decisions needed from the user:
 5. Storage, credits and seats (items 103, 104, 105, 170 to 172): these need a billing backend that the repository does not have. Build later, or leave as Coming soon?
 
 Locale: no new locale keys. No translations were added.
+
+## Crosswalk verification: file 00, items 201 to 281 (part 3 of 281)
+
+Commits: rows for items 201 to 281 with group totals (one commit), then this close-out (a second commit). The row commit hash is in the final report.
+
+Counts:
+- Items 201 to 281: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Control path Yes 0, Partial 50, No 31. Phases P1 17, P2 5, P3 53, P4 0, P5 6.
+- Every MISSING row has a Build note (68 of 68). Each of the 13 UNPROVEN rows names its open question and has one queue entry: inventory.204, 213, 234, 242, 243, 244, 247, 248, 250, 255, 261, 263, 267. The queue grows from 60 to 73 rows.
+- Items 1 to 281 are now complete (1 to 100, 101 to 200, 201 to 281). File 00 has no "Not checked" rows.
+
+Phase corrections against the phase rules (rows changed from the placeholder): 202 P1 to P3 (the placeholder matched "encrypt", which is not a P1 backbone term); 227 P3 to P5 (stall watchdog); 254 P5 to P3 (repository connector is not an installer, update, recovery, watchdog or performance term); 259 P3 to P5 (exit watchdog); 264 P4 to P1 (credential store is a vault term; P4 is layout and theme); 275 P3 to P5 (machine alert monitor and performance).
+
+Searches run before absence was recorded: each absent clause was searched in src, server, desktop and shared, case-insensitively, with a second narrower search. Worker and socket clauses (rows 218 to 227 and 228 to 241) used the search for worker_threads, new Worker(, named pipe, unix socket and .listen(; the only listener in server, desktop or shared is server/index.ts:327. The OAuth callback clause (231 to 233) was searched in server, desktop and shared for listen and redirect; no receiver exists.
+
+Not grade-level evidence: rows that rest only on a file or line hit (for example 218, 226 and 260) are graded on the clause that is absent, not on a full read of the named file. Rows 213, 234, 242 to 244, 247, 248, 250, 255, 261, 263 and 267 stay UNPROVEN until the queued test or check is read.
+
+Working tree at pre-flight: local HEAD was 1659170, which is an ancestor of origin, and the working tree held about 125 uncommitted changes against it. HEAD was moved to origin (29996ab) with a mixed reset; the working tree content was kept, and the pre-reset state is saved as the ref refs/arena-backup/pre-master-1659170 (402ee22). After the reset, the tracked files match origin and the only changes are untracked. The document work for this part was done in a clean clone of origin, so no local product change was committed.
+
+No product code, tests, locale keys, schemas or dependencies changed. No locale keys were added, so no translations need review for this part.
+
