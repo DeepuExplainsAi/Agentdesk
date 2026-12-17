@@ -1,3 +1,4 @@
+import { providerCooldown } from './provider-cooldown';
 import {
   registerProviderPreferences,
   selectedAccount,
@@ -266,12 +267,23 @@ export function registerProviders(
         count: keys.length,
       };
       for (let i = 0; i < Math.max(1, keys.length); i++) {
+        const slotIndex = keys.length ? state.next % keys.length : 0;
         const key = account
           ? accountKey
           : keys.length
             ? keys[state.next++ % keys.length]
             : keyFor(p);
         if (!account && keys.length) core.store.put('providerPools', state);
+        // Spec file 04, row 185: a rate-limited account is held for its cooldown before it is tried again.
+        const slot = `${p.id}:${account?.id ?? 'pool'}:${slotIndex}`;
+        if (providerCooldown.isHeld(slot)) {
+          lastError = new ProviderError(
+            `${p.name} is cooling down this account; retry in about ${Math.ceil(providerCooldown.remaining(slot) / 1000)} seconds`,
+            'rate_limited',
+            p.name,
+          );
+          continue;
+        }
         let emitted = false;
         if (attempt++)
           delta(`\n[Failover: retrying ${p.name} / ${candidate.model}, account slot ${i + 1}]\n`);
@@ -288,10 +300,17 @@ export function registerProviders(
             signal,
             key,
           );
+          providerCooldown.release(slot);
           if (core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id))
             core.delivery({ ...core.getDelivery(d.id), provider: p.id, model: candidate.model });
           return;
         } catch (e) {
+          if (
+            e instanceof ProviderError &&
+            (e.reason === 'rate_limited' || e.retryAfterMs !== undefined) &&
+            !signal.aborted
+          )
+            providerCooldown.hold(slot, e.retryAfterMs);
           if (
             signal.aborted ||
             emitted ||

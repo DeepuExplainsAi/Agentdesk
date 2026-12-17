@@ -9966,11 +9966,9 @@
       "status": "MISSING",
       "code_path": "No",
       "acceptance": [
-        "Consumes ProviderError.retryAfterMs (set by providerFailure for 429 and 503, AUD-04-032-W) as the cooldown start for the account.",
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Absent: idle spare-client eviction at 90,000 ms (60,000 ms for SMTP), an exponential account cooldown from 60,000 to 900,000 ms, the 120,000 ms pool growth freeze and the throttle notice to waiters (0 hits for idle eviction, cooldown or throttle in the mail code). Build: a mail connection pool with idle eviction and adaptive throttling.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): ProviderCooldown in server/provider-cooldown.ts. A parsed Retry-After is the cooldown start; without one it doubles from 60000 ms to 900000 ms. Test tests/aud-04-081-cooldown.test.ts.",
+        "Slice B (done): runtime.external (server/providers.ts) holds a rate-limited key slot for its cooldown, skips it while held, and releases it on success. Test tests/aud-04-081-b-provider-cooldown.test.ts: the held key is skipped, then tried again after Retry-After plus jitter.",
+        "Still open (mail connection pool, row 185): idle spare-client eviction at 90000 ms (IMAP) and 60000 ms (SMTP); the 120000 ms pool growth freeze; the throttle notice to waiters. No mail pool exists yet."
       ],
       "passes": false,
       "order": 554
