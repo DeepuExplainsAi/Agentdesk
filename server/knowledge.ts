@@ -161,6 +161,15 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
   });
   // Spec file 00, row 163: bulk CSV ingestion. preview returns the first rows without secrets; otherwise
   // every row with a password is saved through vault.save.
+  // Spec file 00, row 164: an agent may use a vault entry only with an explicit grant.
+  core.handlers.set('vault.grant', ({ vaultId, agentId, granted }) => {
+    core.require('vaultMetadata', vaultId);
+    core.require('agents', agentId);
+    const key = vaultId + ':' + agentId;
+    if (granted) core.store.put('vaultGrants', { id: key, vaultId, agentId, createdAt: Date.now() });
+    else core.store.remove('vaultGrants', key);
+    return { vaultId, agentId, granted };
+  });
   core.handlers.set('vault.importCsv', async (input) => {
     const rows = parseCsv(input.text);
     const [headers, ...body] = rows;
@@ -209,4 +218,9 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
     });
     return { ok: true };
   });
+}
+
+/** True only when the agent has an explicit grant for this vault entry. */
+export function agentCanUseVault(core: Core, agentId: string, vaultId: string): boolean {
+  return !!core.store.get('vaultGrants', vaultId + ':' + agentId);
 }

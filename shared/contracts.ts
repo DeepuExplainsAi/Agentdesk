@@ -247,6 +247,7 @@ export const commandSchemas = {
     notes: z.string().max(4000).optional(),
   }),
   'vault.delete': z.object({ id }),
+  'vault.grant': z.object({ vaultId: id, agentId: id, granted: z.boolean() }),
   'vault.importCsv': z.object({
     text: z.string().max(1000000),
     mapping: z.object({
