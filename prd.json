@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 11,
     "passes_false": 625,
-    "blocked": 17,
+    "blocked": 18,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -230,11 +230,14 @@
       "status": "MISSING",
       "code_path": "No",
       "acceptance": [
-        "Slice A (done): vault.grant command grants or revokes one agent's access to one vault entry (vaultGrants collection, both sides checked); agentCanUseVault answers only with an explicit grant. Test tests/aud-00-164-vault-grants.test.ts (2 tests).",
-        "Still open: the step-up secret approval requests (pending list, approve and deny) and the two dialogs. The approval queue is buildable logic and is the next slice."
+        "Slice A (done): vault.grant grants or revokes one agent's access to one vault entry; agentCanUseVault answers only with an explicit grant. Test tests/aud-00-164-vault-grants.test.ts (2 tests).",
+        "Slice B (done): vault.requestStepUp creates a pending request; vault.decideRequest decides it once (approve grants the agent access; deny grants nothing). Test tests/aud-00-164-b-vault-requests.test.ts (3 tests).",
+        "Blocked part: the two dialogs (agent access and step-up secret request) need a DOM component harness the repo lacks; screenshots need Chromium."
       ],
       "passes": false,
-      "order": 14
+      "order": 14,
+      "blocked": true,
+      "reason": "Agent access and step-up request dialogs need a DOM component harness the repo lacks and 390/1280 screenshots need Chromium. Grant, request and decision logic are built and tested."
     },
     {
       "id": "AUD-00-165",

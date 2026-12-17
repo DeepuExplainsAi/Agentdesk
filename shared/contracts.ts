@@ -248,6 +248,8 @@ export const commandSchemas = {
   }),
   'vault.delete': z.object({ id }),
   'vault.grant': z.object({ vaultId: id, agentId: id, granted: z.boolean() }),
+  'vault.requestStepUp': z.object({ vaultId: id, agentId: id }),
+  'vault.decideRequest': z.object({ id, approve: z.boolean() }),
   'vault.importCsv': z.object({
     text: z.string().max(1000000),
     mapping: z.object({

@@ -170,6 +170,36 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
     else core.store.remove('vaultGrants', key);
     return { vaultId, agentId, granted };
   });
+  // Spec file 00, row 164: an agent asks for a secret; the owner decides once. Approval grants access.
+  core.handlers.set('vault.requestStepUp', ({ vaultId, agentId }) => {
+    core.require('vaultMetadata', vaultId);
+    core.require('agents', agentId);
+    const request = {
+      id: uid('vaultreq'),
+      vaultId,
+      agentId,
+      status: 'pending',
+      createdAt: Date.now(),
+    };
+    return core.store.put('vaultRequests', request);
+  });
+  core.handlers.set('vault.decideRequest', async ({ id: requestId, approve }) => {
+    const request = core.require<any>('vaultRequests', requestId);
+    if (request.status !== 'pending') throw new PublicError('This request was already decided');
+    // Record the decision before the grant await, so a second decision cannot pass the check.
+    const decided = core.store.put('vaultRequests', {
+      ...request,
+      status: approve ? 'approved' : 'denied',
+      decidedAt: Date.now(),
+    });
+    if (approve)
+      await core.execute('vault.grant', {
+        vaultId: request.vaultId,
+        agentId: request.agentId,
+        granted: true,
+      });
+    return decided;
+  });
   core.handlers.set('vault.importCsv', async (input) => {
     const rows = parseCsv(input.text);
     const [headers, ...body] = rows;
