@@ -168,6 +168,15 @@ export class Auth {
     this.store.db
       .prepare('INSERT INTO auth_sessions VALUES(?,?,?)')
       .run(session.id, session.expiresAt, JSON.stringify(session));
+    // Spec file 04, section 4: up to 10 concurrent sessions per member; drop the oldest beyond that.
+    const mine = (
+      this.store.db.prepare('SELECT id,data FROM auth_sessions').all() as { id: string; data: string }[]
+    )
+      .map((row) => ({ id: row.id, s: JSON.parse(row.data) as Session }))
+      .filter((row) => row.s.userId === user.id)
+      .sort((a, b) => (a.s.createdAt ?? 0) - (b.s.createdAt ?? 0));
+    for (const row of mine.slice(0, Math.max(0, mine.length - 10)))
+      this.store.db.prepare('DELETE FROM auth_sessions WHERE id=?').run(row.id);
     res.cookie('agentdesk_session', token, {
       httpOnly: true,
       sameSite: 'strict',
@@ -293,6 +302,11 @@ export class Auth {
         this.store.transaction(() => {
           const current = this.store.get<any>('authInvites', invite.id);
           if (current?.used) throw new AccessError('Invitation already used');
+          // Spec file 04, section 4: up to 100 members per team server.
+          const members = (
+            this.store.db.prepare('SELECT COUNT(*) AS n FROM auth_users').get() as { n: number }
+          ).n;
+          if (members >= 100) throw new AccessError('Team member limit reached');
           this.save(user);
           this.store.put('authInvites', { ...invite, used: true });
           this.audit(user, 'auth.invitation.accept');

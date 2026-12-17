@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 635,
+    "total": 636,
     "passes_true": 11,
-    "passes_false": 624,
-    "blocked": 9,
+    "passes_false": 625,
+    "blocked": 11,
     "by_phase": {
       "review": 9,
       "P1": 135,
       "P2": 81,
-      "P3": 340,
+      "P3": 341,
       "P5": 62,
       "P4": 8
     }
@@ -9172,11 +9172,31 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Slice A (done): at most 100 active invitations in total (unused and unexpired); a 101st is refused with a neutral message (server/auth.ts team invite). Test tests/aud-04-002-invite-cap.test.ts.",
-        "Still open: 100 members per team server, 5 simultaneous permanent invite links, and 10 concurrent sessions per member."
+        "Slice A (done): at most 100 active invitations in total (unused and unexpired); a 101st is refused. Test tests/aud-04-002-invite-cap.test.ts.",
+        "Slice B (done): at most 100 members (auth_users rows); acceptance at 100 is refused, 99 to 100 allowed. Test tests/aud-04-002-b-team-caps.test.ts.",
+        "Slice D (done): at most 10 sessions per member; the 11th session drops the oldest for that member. Test tests/aud-04-002-b-team-caps.test.ts.",
+        "Slice C (blocked): maximum 5 simultaneous permanent invite links. See AUD-04-002-C."
       ],
       "passes": false,
-      "order": 511
+      "order": 511,
+      "blocked": true,
+      "reason": "Clause 5 needs a spec-owner decision: the spec names a permanent invite link (5 max) but does not define email binding, expiry or revocation. Members and sessions slices are built and pass."
+    },
+    {
+      "id": "AUD-04-002-C",
+      "title": "Team Permanent Invite Link Cap (5)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1361 (## File 04 Edge cases); spec file 02 Team screen (permanent invite link limit 5 max)",
+      "spec_line": "13",
+      "spec_text": "Maximum 5 simultaneous permanent invite links.",
+      "acceptance": [
+        "Blocked: the spec does not define a permanent invite link beyond the 5 cap (email binding, expiry, reuse, and revocation are not stated). Build after the spec owner decides the link model.",
+        "Once decided: boundary tests at 5 and 6 active permanent links."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner decision needed on the permanent link model (email binding, expiry, reuse, revocation).",
+      "order": 511.5
     },
     {
       "id": "AUD-04-003",
