@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 634,
+    "total": 635,
     "passes_true": 10,
-    "passes_false": 624,
+    "passes_false": 625,
     "blocked": 9,
     "by_phase": {
       "review": 9,
       "P1": 135,
       "P2": 81,
-      "P3": 339,
+      "P3": 340,
       "P5": 62,
       "P4": 8
     }
@@ -9192,13 +9192,29 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held in part: agent name 80 (shared/contracts.ts:13); title bound 200 (shared/contracts.ts:25, spec 120, differs); model bound 120 (shared/contracts.ts:28, spec 160, differs); instructions 32,000 (shared/contracts.ts:26); skills list 20 of 100-character items (server/depth.ts:228, spec 32 skills, differs). Absent: 100 agents in lists and 500 host agents, description 2,000, service tier 64, 8,000-c",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): job title capped at 120 and model identifier at 160 in shared/contracts.ts agentFields. Test tests/aud-04-003-agent-caps.test.ts.",
+        "Slice B (AUD-04-003-B): agent description up to 2,000 characters and service tier up to 64; both fields are absent from the agent model today."
       ],
       "passes": false,
       "order": 512
+    },
+    {
+      "id": "AUD-04-003-B",
+      "title": "Agent configuration: description (2,000) and service tier (64) fields",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1362 (## File 04 Edge cases)",
+      "spec_line": "14",
+      "spec_text": "Agent description up to 2,000 characters; service tier string up to 64 characters.",
+      "status": "MISSING",
+      "code_path": "No",
+      "acceptance": [
+        "Add the two fields to agentFields with the spec caps, to agent.create and agent.update through the shared schema.",
+        "Store and return them with the agent; an agent saved before the change still loads with empty defaults.",
+        "Tests: boundary tests at 2,000 and 2,001 characters, 64 and 65 characters; a round trip through the store.",
+        "npx tsc --noEmit -p . exits 0."
+      ],
+      "passes": false,
+      "order": 513
     },
     {
       "id": "AUD-04-004",
@@ -9216,7 +9232,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 513
+      "order": 514
     },
     {
       "id": "AUD-04-005",
@@ -9234,7 +9250,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 514
+      "order": 515
     },
     {
       "id": "AUD-04-007",
@@ -9252,7 +9268,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 515
+      "order": 516
     },
     {
       "id": "AUD-04-018",
@@ -9270,7 +9286,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 516
+      "order": 517
     },
     {
       "id": "AUD-04-027",
@@ -9288,7 +9304,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 517
+      "order": 518
     },
     {
       "id": "AUD-04-030",
@@ -9306,7 +9322,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 518
+      "order": 519
     },
     {
       "id": "AUD-04-031",
@@ -9324,7 +9340,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 519
+      "order": 520
     },
     {
       "id": "AUD-04-032",
@@ -9340,7 +9356,7 @@
         "Slice B (AUD-04-032-W): attach the parsed delay to the 429 and 503 provider failures."
       ],
       "passes": true,
-      "order": 520
+      "order": 521
     },
     {
       "id": "AUD-04-032-W",
@@ -9358,7 +9374,7 @@
         "npx tsc --noEmit -p . exits 0."
       ],
       "passes": true,
-      "order": 521
+      "order": 522
     },
     {
       "id": "AUD-04-033",
@@ -9376,7 +9392,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 522
+      "order": 523
     },
     {
       "id": "AUD-04-034",
@@ -9394,7 +9410,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 523
+      "order": 524
     },
     {
       "id": "AUD-04-035",
@@ -9412,7 +9428,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 524
+      "order": 525
     },
     {
       "id": "AUD-04-036",
@@ -9430,7 +9446,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 525
+      "order": 526
     },
     {
       "id": "AUD-04-038",
@@ -9448,7 +9464,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 526
+      "order": 527
     },
     {
       "id": "AUD-04-039",
@@ -9466,7 +9482,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 527
+      "order": 528
     },
     {
       "id": "AUD-04-040",
@@ -9484,7 +9500,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 528
+      "order": 529
     },
     {
       "id": "AUD-04-041",
@@ -9502,7 +9518,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 529
+      "order": 530
     },
     {
       "id": "AUD-04-043",
@@ -9520,7 +9536,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 530
+      "order": 531
     },
     {
       "id": "AUD-04-046",
@@ -9538,7 +9554,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 531
+      "order": 532
     },
     {
       "id": "AUD-04-048",
@@ -9556,7 +9572,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 532
+      "order": 533
     },
     {
       "id": "AUD-04-049",
@@ -9574,7 +9590,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 533
+      "order": 534
     },
     {
       "id": "AUD-04-050",
@@ -9592,7 +9608,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 534
+      "order": 535
     },
     {
       "id": "AUD-04-051",
@@ -9610,7 +9626,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 535
+      "order": 536
     },
     {
       "id": "AUD-04-052",
@@ -9628,7 +9644,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 536
+      "order": 537
     },
     {
       "id": "AUD-04-053",
@@ -9646,7 +9662,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 537
+      "order": 538
     },
     {
       "id": "AUD-04-054",
@@ -9664,7 +9680,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 538
+      "order": 539
     },
     {
       "id": "AUD-04-055",
@@ -9682,7 +9698,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 539
+      "order": 540
     },
     {
       "id": "AUD-04-056",
@@ -9700,7 +9716,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 540
+      "order": 541
     },
     {
       "id": "AUD-04-057",
@@ -9718,7 +9734,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 541
+      "order": 542
     },
     {
       "id": "AUD-04-058",
@@ -9736,7 +9752,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 542
+      "order": 543
     },
     {
       "id": "AUD-04-059",
@@ -9754,7 +9770,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 543
+      "order": 544
     },
     {
       "id": "AUD-04-060",
@@ -9772,7 +9788,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 544
+      "order": 545
     },
     {
       "id": "AUD-04-061",
@@ -9790,7 +9806,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 545
+      "order": 546
     },
     {
       "id": "AUD-04-062",
@@ -9808,7 +9824,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 546
+      "order": 547
     },
     {
       "id": "AUD-04-066",
@@ -9826,7 +9842,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 547
+      "order": 548
     },
     {
       "id": "AUD-04-074",
@@ -9844,7 +9860,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 548
+      "order": 549
     },
     {
       "id": "AUD-04-076",
@@ -9862,7 +9878,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 549
+      "order": 550
     },
     {
       "id": "AUD-04-078",
@@ -9880,7 +9896,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 550
+      "order": 551
     },
     {
       "id": "AUD-04-079",
@@ -9898,7 +9914,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 551
+      "order": 552
     },
     {
       "id": "AUD-04-080",
@@ -9916,7 +9932,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 552
+      "order": 553
     },
     {
       "id": "AUD-04-081",
@@ -9935,7 +9951,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 553
+      "order": 554
     },
     {
       "id": "AUD-04-082",
@@ -9953,7 +9969,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 554
+      "order": 555
     },
     {
       "id": "AUD-04-083",
@@ -9971,7 +9987,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 555
+      "order": 556
     },
     {
       "id": "AUD-04-084",
@@ -9989,7 +10005,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 556
+      "order": 557
     },
     {
       "id": "AUD-04-085",
@@ -10007,7 +10023,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 557
+      "order": 558
     },
     {
       "id": "AUD-04-086",
@@ -10025,7 +10041,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 558
+      "order": 559
     },
     {
       "id": "AUD-04-087",
@@ -10043,7 +10059,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 559
+      "order": 560
     },
     {
       "id": "AUD-04-089",
@@ -10061,7 +10077,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 560
+      "order": 561
     },
     {
       "id": "AUD-04-090",
@@ -10079,7 +10095,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 561
+      "order": 562
     },
     {
       "id": "AUD-04-091",
@@ -10097,7 +10113,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 562
+      "order": 563
     },
     {
       "id": "AUD-04-092",
@@ -10115,7 +10131,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 563
+      "order": 564
     },
     {
       "id": "AUD-04-093",
@@ -10133,7 +10149,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 564
+      "order": 565
     },
     {
       "id": "AUD-00-001",
@@ -10151,7 +10167,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 565
+      "order": 566
     },
     {
       "id": "AUD-00-002",
@@ -10169,7 +10185,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 566
+      "order": 567
     },
     {
       "id": "AUD-00-003",
@@ -10187,7 +10203,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 567
+      "order": 568
     },
     {
       "id": "AUD-00-004",
@@ -10205,7 +10221,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 568
+      "order": 569
     },
     {
       "id": "AUD-00-005",
@@ -10223,7 +10239,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 569
+      "order": 570
     },
     {
       "id": "AUD-00-006",
@@ -10241,7 +10257,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 570
+      "order": 571
     },
     {
       "id": "AUD-00-007",
@@ -10259,7 +10275,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 571
+      "order": 572
     },
     {
       "id": "AUD-00-008",
@@ -10277,7 +10293,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 572
+      "order": 573
     },
     {
       "id": "AUD-00-010",
@@ -10295,7 +10311,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 573
+      "order": 574
     },
     {
       "id": "AUD-00-011",
@@ -10313,7 +10329,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 574
+      "order": 575
     },
     {
       "id": "AUD-00-012",
@@ -10331,7 +10347,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 575
+      "order": 576
     },
     {
       "id": "AUD-00-013",
@@ -10349,7 +10365,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 576
+      "order": 577
     },
     {
       "id": "AUD-00-014",
@@ -10367,7 +10383,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 577
+      "order": 578
     },
     {
       "id": "AUD-00-030",
@@ -10385,7 +10401,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 578
+      "order": 579
     },
     {
       "id": "AUD-00-041",
@@ -10403,7 +10419,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 579
+      "order": 580
     },
     {
       "id": "AUD-00-043",
@@ -10421,7 +10437,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 580
+      "order": 581
     },
     {
       "id": "AUD-00-047",
@@ -10439,7 +10455,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 581
+      "order": 582
     },
     {
       "id": "AUD-00-051",
@@ -10457,7 +10473,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 582
+      "order": 583
     },
     {
       "id": "AUD-00-098",
@@ -10475,7 +10491,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 583
+      "order": 584
     },
     {
       "id": "AUD-00-110",
@@ -10493,7 +10509,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 584
+      "order": 585
     },
     {
       "id": "AUD-00-166",
@@ -10511,7 +10527,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 585
+      "order": 586
     },
     {
       "id": "AUD-00-227",
@@ -10529,7 +10545,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 586
+      "order": 587
     },
     {
       "id": "AUD-00-259",
@@ -10547,7 +10563,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 587
+      "order": 588
     },
     {
       "id": "AUD-00-275",
@@ -10565,7 +10581,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 588
+      "order": 589
     },
     {
       "id": "AUD-00-276",
@@ -10583,7 +10599,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 589
+      "order": 590
     },
     {
       "id": "AUD-00-280",
@@ -10601,7 +10617,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 590
+      "order": 591
     },
     {
       "id": "AUD-00-281",
@@ -10619,7 +10635,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 591
+      "order": 592
     },
     {
       "id": "AUD-01-005",
@@ -10637,7 +10653,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 592
+      "order": 593
     },
     {
       "id": "AUD-01-006",
@@ -10655,7 +10671,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 593
+      "order": 594
     },
     {
       "id": "AUD-01-007",
@@ -10673,7 +10689,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 594
+      "order": 595
     },
     {
       "id": "AUD-01-059",
@@ -10691,7 +10707,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 595
+      "order": 596
     },
     {
       "id": "AUD-01-069",
@@ -10709,7 +10725,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 596
+      "order": 597
     },
     {
       "id": "AUD-01-099",
@@ -10727,7 +10743,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 597
+      "order": 598
     },
     {
       "id": "AUD-01-114",
@@ -10745,7 +10761,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 598
+      "order": 599
     },
     {
       "id": "AUD-01-115",
@@ -10763,7 +10779,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 599
+      "order": 600
     },
     {
       "id": "AUD-01-116",
@@ -10781,7 +10797,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 600
+      "order": 601
     },
     {
       "id": "AUD-01-117",
@@ -10799,7 +10815,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 601
+      "order": 602
     },
     {
       "id": "AUD-03-071",
@@ -10817,7 +10833,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 602
+      "order": 603
     },
     {
       "id": "AUD-03-072",
@@ -10835,7 +10851,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 603
+      "order": 604
     },
     {
       "id": "AUD-03-073",
@@ -10853,7 +10869,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 604
+      "order": 605
     },
     {
       "id": "AUD-03-074",
@@ -10871,7 +10887,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 605
+      "order": 606
     },
     {
       "id": "AUD-03-100",
@@ -10889,7 +10905,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 606
+      "order": 607
     },
     {
       "id": "AUD-03-107",
@@ -10907,7 +10923,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 607
+      "order": 608
     },
     {
       "id": "AUD-03-127",
@@ -10925,7 +10941,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 608
+      "order": 609
     },
     {
       "id": "AUD-04-009",
@@ -10943,7 +10959,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 609
+      "order": 610
     },
     {
       "id": "AUD-04-010",
@@ -10961,7 +10977,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 610
+      "order": 611
     },
     {
       "id": "AUD-04-011",
@@ -10979,7 +10995,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 611
+      "order": 612
     },
     {
       "id": "AUD-04-012",
@@ -10997,7 +11013,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 612
+      "order": 613
     },
     {
       "id": "AUD-04-013",
@@ -11015,7 +11031,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 613
+      "order": 614
     },
     {
       "id": "AUD-04-015",
@@ -11033,7 +11049,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 614
+      "order": 615
     },
     {
       "id": "AUD-04-016",
@@ -11051,7 +11067,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 615
+      "order": 616
     },
     {
       "id": "AUD-04-017",
@@ -11069,7 +11085,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 616
+      "order": 617
     },
     {
       "id": "AUD-04-019",
@@ -11087,7 +11103,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 617
+      "order": 618
     },
     {
       "id": "AUD-04-022",
@@ -11105,7 +11121,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 618
+      "order": 619
     },
     {
       "id": "AUD-04-044",
@@ -11123,7 +11139,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 619
+      "order": 620
     },
     {
       "id": "AUD-04-045",
@@ -11141,7 +11157,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 620
+      "order": 621
     },
     {
       "id": "AUD-04-063",
@@ -11159,7 +11175,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 621
+      "order": 622
     },
     {
       "id": "AUD-04-064",
@@ -11177,7 +11193,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 622
+      "order": 623
     },
     {
       "id": "AUD-04-077",
@@ -11195,7 +11211,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 623
+      "order": 624
     },
     {
       "id": "AUD-04-094",
@@ -11213,7 +11229,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 624
+      "order": 625
     },
     {
       "id": "AUD-04-095",
@@ -11231,7 +11247,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 625
+      "order": 626
     },
     {
       "id": "AUD-04-096",
@@ -11249,7 +11265,7 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 626
+      "order": 627
     },
     {
       "id": "AUD-00-015",
@@ -11269,7 +11285,7 @@
       "passes": false,
       "blocked": true,
       "reason": "P4 skin item; stays off per the build order (P4 is last and off).",
-      "order": 627
+      "order": 628
     },
     {
       "id": "AUD-00-040",
@@ -11289,7 +11305,7 @@
       "passes": false,
       "blocked": true,
       "reason": "P4 skin item; stays off per the build order (P4 is last and off).",
-      "order": 628
+      "order": 629
     },
     {
       "id": "AUD-00-177",
@@ -11309,7 +11325,7 @@
       "passes": false,
       "blocked": true,
       "reason": "P4 skin item; stays off per the build order (P4 is last and off).",
-      "order": 629
+      "order": 630
     },
     {
       "id": "AUD-03-091",
@@ -11329,7 +11345,7 @@
       "passes": false,
       "blocked": true,
       "reason": "P4 skin item; stays off per the build order (P4 is last and off).",
-      "order": 630
+      "order": 631
     },
     {
       "id": "AUD-03-092",
@@ -11349,7 +11365,7 @@
       "passes": false,
       "blocked": true,
       "reason": "P4 skin item; stays off per the build order (P4 is last and off).",
-      "order": 631
+      "order": 632
     },
     {
       "id": "AUD-03-098",
@@ -11369,7 +11385,7 @@
       "passes": false,
       "blocked": true,
       "reason": "P4 skin item; stays off per the build order (P4 is last and off).",
-      "order": 632
+      "order": 633
     },
     {
       "id": "AUD-03-099",
@@ -11389,7 +11405,7 @@
       "passes": false,
       "blocked": true,
       "reason": "P4 skin item; stays off per the build order (P4 is last and off).",
-      "order": 633
+      "order": 634
     },
     {
       "id": "AUD-03-101",
@@ -11409,7 +11425,7 @@
       "passes": false,
       "blocked": true,
       "reason": "P4 skin item; stays off per the build order (P4 is last and off).",
-      "order": 634
+      "order": 635
     }
   ]
 }
