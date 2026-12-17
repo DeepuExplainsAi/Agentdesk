@@ -849,3 +849,4 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - Checks for the three files: row numbers run continuously; section counts equal the map for files 03 and 04 (file 01 counts sum to 117); every MISSING row has a Build note; every UNPROVEN row has a question and one queue entry (file 01 rows 16, 68, 76, 84, 92, 93, 97 queued as architecture.N); each totals block matches its rows; no row says "Not checked".
 - Legend: the blueprint legend now states that all five spec files are audited.
 - Typecheck: npx tsc --noEmit returned 0 errors after Phase C (which covers Phase B) and again after Phase D.
+- Full unit suite at f959404 (10:29:00 to 10:31:07 UTC, 126 s, exit 0): 190 files passed; 625 tests passed, 2 skipped (627 total). Matches the baseline; delegation 1440 did not fail in this run.
