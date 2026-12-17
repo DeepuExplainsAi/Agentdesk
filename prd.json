@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 11,
     "passes_false": 625,
-    "blocked": 21,
+    "blocked": 22,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -289,13 +289,13 @@
       "status": "MISSING",
       "code_path": "No",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Database runs in process: server/db.ts L13-36 open and migrate the store directly. No separate supervisor utility process; the only utility process is the server fork at desktop/main.ts:67 (targets absent desktop-runtime/). Build: an isolated database supervisor process with sandboxed query, row limit and rule enforcement.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): server/db-host.mjs is an isolated child process that answers structured reads only (allow-listed collection, row limit 1 to 200, equality filters, no raw SQL). server/db-supervisor.ts starts it and gives a client with a 5000 ms timeout. Test tests/aud-00-218-db-supervisor.test.ts (2 tests).",
+        "Remaining, not built: routing agent database reads through the host. The Electron utility-process spawn needs a live desktop run."
       ],
       "passes": false,
-      "order": 17
+      "order": 17,
+      "blocked": true,
+      "reason": "Remaining: agent reads are not yet routed through the host (not built), and the Electron utility-process spawn needs a live desktop run. Isolated host and query rules are unit-tested."
     },
     {
       "id": "AUD-00-221",

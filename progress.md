@@ -39,3 +39,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-165: blocked. Linking an external stored-payment identity needs a payment provider account and a billing backend the repo lacks (external need).
 - AUD-00-197: blocked. Item menu actions (Copy, Grant Agents, Delete) are UI in Knowledge.tsx; needs a DOM component harness the repo lacks and screenshots need Chromium. Backing commands vault.grant and vault.delete exist.
 - AUD-00-221: blocked. Windows handle-inheritance launcher: verifying handle restriction needs a Windows host; this sandbox is Linux (external need).
+- AUD-00-218 slice A: 2 passed (allow-listed structured query, limit 1 to 200 enforced, filter field names and values checked, unknown collection refused, timeout 5000 ms, close). Not red-first (module and test in one step). Parent blocked: routing reads through the host not built; Electron spawn needs live desktop.
