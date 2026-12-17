@@ -31,3 +31,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-222 slice A: 4 passed in tests/aud-00-222-integrity-worker.test.ts. Worker is plain ESM (node:sqlite, readOnly). Boot-path wiring and the desktop spinner remain open. Test was written with the module in the same step (not red-first).
 - AUD-00-223 slice A: 3 passed, run twice. Red-first skipped: module and test written in one step. Stop suppresses late callbacks (found by reasoning about the in-flight race, then fixed). Boot wiring still open.
 - Checkpoint 15:36 UTC: full unit suite 210 files, 694 passed, 2 skipped, exit 0. Typecheck exit 0 on the last story.
+- AUD-00-163 slices A and B: slice A 7 passed (CSV parse, detect, preview, map, limits), slice B 3 passed (vault.importCsv through vault.save; no secret in metadata). Red first for slice A on the name fallback test (expectation fixed before code). Knowledge tests: 13 passed together with these files.

@@ -1,3 +1,4 @@
+import { parseCsv, previewVaultImport, rowsToVaultItems, type VaultColumnMap } from '../shared/vault-csv';
 import { PublicError } from './public-error';
 import { safePath } from './safe-path';
 import {
@@ -157,6 +158,23 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
     sync(old, undefined);
     core.store.remove('skills', id);
     return { ok: true };
+  });
+  // Spec file 00, row 163: bulk CSV ingestion. preview returns the first rows without secrets; otherwise
+  // every row with a password is saved through vault.save.
+  core.handlers.set('vault.importCsv', async (input) => {
+    const rows = parseCsv(input.text);
+    const [headers, ...body] = rows;
+    if (!headers) throw new PublicError('The CSV has no header row');
+    const map = input.mapping as VaultColumnMap;
+    if (map.secret >= headers.length) throw new PublicError('The password column is not in the file');
+    if (input.preview) return { preview: previewVaultImport(body, map), total: body.length };
+    const { items, skipped } = rowsToVaultItems(body, map);
+    let imported = 0;
+    for (const item of items) {
+      await core.execute('vault.save', item);
+      imported++;
+    }
+    return { imported, skipped };
   });
   core.handlers.set('vault.save', (input) => {
     const old = input.id ? core.require<VaultItem>('vaultMetadata', input.id) : undefined;

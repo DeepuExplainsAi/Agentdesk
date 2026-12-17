@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 11,
     "passes_false": 625,
-    "blocked": 15,
+    "blocked": 16,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -211,13 +211,14 @@
       "status": "MISSING",
       "code_path": "No",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Clauses absent: the Vault CSV password importer with a native file selector, column mapping and preview, bulk ingestion, and the Vault Reset confirmation. The CSV import exists for customers (src/components/LocalData.tsx L137) and for tables (src/components/WebFeatures.tsx L178), not for the vault (searched src for Import CSV in Knowledge.tsx, Reset vault and Vault reset: no match). Phase P1 becau",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): shared/vault-csv.ts parses CSV (quotes, CRLF, 1,000,000-character limit), detects columns, previews without secrets, and maps rows to login items (rows with no password are skipped; 1000-row limit). Test tests/aud-00-163-vault-csv.test.ts (7 tests).",
+        "Slice B (done): vault.importCsv command (shared/contracts.ts, server/knowledge.ts) previews or saves each row through vault.save; secrets stay out of metadata. Test tests/aud-00-163-b-vault-import.test.ts (3 tests).",
+        "Blocked part: the native CSV file selector and the wizard screens need a live desktop window. Vault Reset has no reset command in the repo; the danger confirmation cannot be built until one exists."
       ],
       "passes": false,
-      "order": 13
+      "order": 13,
+      "blocked": true,
+      "reason": "Native file selector and wizard screens need a live desktop window; Vault Reset command does not exist (no reset handler). CSV parse, mapping, preview and bulk save are built and tested."
     },
     {
       "id": "AUD-00-164",

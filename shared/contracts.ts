@@ -247,6 +247,17 @@ export const commandSchemas = {
     notes: z.string().max(4000).optional(),
   }),
   'vault.delete': z.object({ id }),
+  'vault.importCsv': z.object({
+    text: z.string().max(1000000),
+    mapping: z.object({
+      name: z.number().int().min(0).max(200).optional(),
+      username: z.number().int().min(0).max(200).optional(),
+      secret: z.number().int().min(0).max(200),
+      website: z.number().int().min(0).max(200).optional(),
+      notes: z.number().int().min(0).max(200).optional(),
+    }),
+    preview: z.boolean().default(false),
+  }),
   'team.capabilities': z.object({}),
   'team.invite': z.object({ email: z.email().max(254), role: z.enum(['admin', 'member']) }),
   'settings.update': z
