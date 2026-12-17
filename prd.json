@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 32,
+    "blocked": 33,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -290,11 +290,12 @@
       "code_path": "No",
       "acceptance": [
         "Slice A (done): server/db-host.mjs is an isolated child process that answers structured reads only (allow-listed collection, row limit 1 to 200, equality filters, no raw SQL). server/db-supervisor.ts starts it and gives a client with a 5000 ms timeout. Test tests/aud-00-218-db-supervisor.test.ts (2 tests).",
-        "Open (not blocked): routing agent database reads through the host (server/db-host.mjs) in place of direct reads. The Electron utility-process spawn is the only live part (live desktop run)."
+        "Blocked: routing agent database reads through the host needs an agent-facing database or table tool, which does not exist (searched server/agent-tools.ts: none). Building that tool is a new agent capability."
       ],
       "passes": false,
       "order": 17,
-      "blocked": false
+      "blocked": true,
+      "reason": "No agent-facing database or table tool exists to route through the host (server/agent-tools.ts has none). Isolated host and query rules are built and tested."
     },
     {
       "id": "AUD-00-221",
