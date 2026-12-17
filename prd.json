@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 633,
-    "passes_true": 5,
-    "passes_false": 628,
+    "passes_true": 6,
+    "passes_false": 627,
     "blocked": 9,
     "by_phase": {
       "review": 9,
@@ -86,7 +86,7 @@
         "The E1 script never prints NOT REPRODUCED.",
         "Regression test: tests/batch25-e1-exit-status.test.ts."
       ],
-      "passes": false,
+      "passes": true,
       "phase": "review",
       "source": "review finding 5 (order 34, section 2)",
       "order": 5
