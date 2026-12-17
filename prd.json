@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 11,
     "passes_false": 625,
-    "blocked": 16,
+    "blocked": 17,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -193,13 +193,13 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: the vault item form (src/components/Knowledge.tsx L831-990) with a Type select (Login, API key, Contact, Card; L912-915), name and website fields, a secret input with type password (L955), private notes and Save securely; the kind chips Logins, Contacts and Cards (L745-748). Absent: copy-protected masking (no copy handling in Knowledge.tsx or styles.css; searched src for copy, oncopy and use",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): shared/vault-filters.ts filters by kind and a case-insensitive query, saves and removes named filters (40-character names, 20 maximum, no duplicate names), and copies a secret only after an explicit reveal. Test tests/aud-00-162-vault-filters.test.ts (4 tests).",
+        "Blocked part: wiring in src/components/Knowledge.tsx (copy block on the secret field, the filter manager screen, and the saved-filter list). The repo has no DOM component harness, and 390 and 1280 screenshots need Chromium (not installed)."
       ],
       "passes": false,
-      "order": 12
+      "order": 12,
+      "blocked": true,
+      "reason": "UI wiring in Knowledge.tsx (copy block, filter manager screen) needs a DOM component harness the repo lacks, and screenshots need Chromium. Filter and copy policy are unit-tested."
     },
     {
       "id": "AUD-00-163",
