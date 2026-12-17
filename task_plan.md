@@ -11,7 +11,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 
 ## Decisions
 - A story whose code already satisfies the rule is marked passes true with a one-line reason and a regression test (RV-01 to RV-06, RV-08, RV-09). Its test passes on the first run; that is recorded, not hidden.
-- RV-07 needs a live Chromium run. No browser is installed and the sandbox cannot download one (only github, npm and pypi are reachable). It is blocked; a source guard test is added for the fieldset.
+- RV-07 needs a live Chromium run. No browser is installed. The sandbox allows outbound access only to github.com, codeload.github.com, api.github.com, registry.npmjs.org, pypi.org and files.pythonhosted.org; no browser download was attempted. It is blocked; a source guard test is added for the fieldset.
 - Audit stories need real product work. Each one is a separate TDD cycle and is not claimed done until its own test fails first and then passes.
 - Any story that needs a secret, a paid account, a live provider or a live external server is marked blocked with a reason.
 - Scope rule for this loop: no new dependency; no test weakened; no rebase; no merge; no ready-for-review.
@@ -48,3 +48,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Slices done this round: AUD-04-032 (both), AUD-04-003 slice A, AUD-04-069 idle clause, AUD-04-002 slice A (invitation cap).
 - Expectation change recorded above (idle tab offset in tests/round9-mechanisms.test.ts).
 - Not built, with reason: AUD-04-058 reconnect curve (no push-signaling socket exists to attach it to); AUD-04-069 script caps (no injected-script browser action exists); AUD-04-032 cooldown consumer (AUD-04-081, no account cooldown exists).
+
+## Checkpoint 15:36 UTC (Order 36 turn)
+- Full unit suite: 210 files, 694 passed, 2 skipped (696), exit 0.
+- Stories this turn so far (commits pushed): AUD-04-003-B, AUD-04-002 slices B and D, AUD-01-020 slices A and B, AUD-04-081 slices A and B, AUD-00-029 slice A, AUD-00-087 slices A and B, AUD-00-222 slice A, AUD-00-223 slice A.
+- Blocked with reason: AUD-04-002-C (permanent link model), AUD-04-069 (no script or sleep action), AUD-01-020 (live download stall), AUD-00-029 (live desktop window), AUD-00-087 (probed-model preview and screenshots).
+- Decisions: completed browser downloads are saved to the agent's downloads folder (the spec names no destination). Session cap drops the oldest session. Member cap is enforced at acceptance. Retry-After jitter is 0 to 1000 ms.

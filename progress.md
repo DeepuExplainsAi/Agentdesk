@@ -30,3 +30,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-087 slices A and B: slice A 3 passed (contract, save checks, real /bin/pwd run in the saved folder). Slice B 2 passed (strings in 12 locales; form renders the field). Locale strings are unreviewed agent translations. Red first in slice A. 42 runner and provider files: 128 passed, 2 skipped.
 - AUD-00-222 slice A: 4 passed in tests/aud-00-222-integrity-worker.test.ts. Worker is plain ESM (node:sqlite, readOnly). Boot-path wiring and the desktop spinner remain open. Test was written with the module in the same step (not red-first).
 - AUD-00-223 slice A: 3 passed, run twice. Red-first skipped: module and test written in one step. Stop suppresses late callbacks (found by reasoning about the in-flight race, then fixed). Boot wiring still open.
+- Checkpoint 15:36 UTC: full unit suite 210 files, 694 passed, 2 skipped, exit 0. Typecheck exit 0 on the last story.
