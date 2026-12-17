@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 633,
-    "passes_true": 6,
-    "passes_false": 627,
+    "passes_true": 7,
+    "passes_false": 626,
     "blocked": 9,
     "by_phase": {
       "review": 9,
@@ -129,7 +129,7 @@
         "It updates from the snapshot with the agent name and the pending count.",
         "Focus does not move. Test: tests/batch25-pending-status-region.test.ts."
       ],
-      "passes": false,
+      "passes": true,
       "phase": "review",
       "source": "review finding 8 (order 34, section 2)",
       "order": 8
