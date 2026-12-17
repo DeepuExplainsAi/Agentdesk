@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 25,
+    "blocked": 26,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -398,13 +398,13 @@
       "status": "MISSING",
       "code_path": "No",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): No named-pipe or socket server for password-manager handoffs (no pipe hit). Build: a local pipe server that hands encrypted secrets to paired password-manager extensions.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): server/secret-handoff.ts serves a local Unix socket that answers with the secret encrypted (AES-256-GCM, key from the device token) only for a paired device token; unpaired gets \"Device not paired\", unknown id gets \"Item not found\". Test tests/aud-00-239-handoff.test.ts (2 tests).",
+        "Remaining, not built: the paired-extension client that decrypts the reply, and the Windows named pipe path (live check needed on Windows)."
       ],
       "passes": false,
-      "order": 23
+      "order": 23,
+      "blocked": true,
+      "reason": "Remaining: extension-side client and the Windows named pipe (live check on a Windows host, not this Linux sandbox). Encrypted handoff over a local socket is unit-tested."
     },
     {
       "id": "AUD-00-245",
