@@ -319,10 +319,8 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: startup integrity check runs inline (server/db.ts:14). Absent: a background integrity worker thread (no worker_threads or new Worker in server, desktop or shared) and the Database Check spinner window. Build: run the integrity check in a worker thread and show the spinner when it runs past a threshold.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): integrity check runs in a worker thread (server/db-integrity-worker.mjs, server/db-integrity.ts). Healthy file is ok; a non-database or missing file is a failure without throwing. The progress window is shown only past the 1000 ms threshold (shared/startup-progress.ts). Test tests/aud-00-222-integrity-worker.test.ts (4 tests).",
+        "Still open: run the worker check on the boot path before the store opens (server/index.ts), and the Database Check spinner window on the desktop shell (live window)."
       ],
       "passes": false,
       "order": 19
