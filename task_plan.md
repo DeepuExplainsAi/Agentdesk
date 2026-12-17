@@ -60,3 +60,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Since 15:36: AUD-00-223 slice A, AUD-00-222 slice A, AUD-00-163 slices A and B, AUD-00-162 slice A, AUD-00-164 slices A and B (all pushed).
 - Decision: vault step-up approval creates the agent's grant; the decision is stored before the grant await.
 - Test-first note: several slices were written with the module or handler in the same step as the test, so their first run was not red. Recorded per story.
+
+## Checkpoint 15:49 UTC (Order 36 turn)
+- Full unit suite: 220 files, 722 passed, 2 skipped (724), exit 0.
+- Since 15:42: AUD-00-165, AUD-00-197, AUD-00-221 blocked (payment provider, vault menu UI, Windows launcher); AUD-00-218 slice A; AUD-00-223 passes (slice B boot wiring, guard test); AUD-00-222 blocked (boot gating needs an async store open); AUD-00-225 slice A; AUD-00-233 slice A; AUD-00-239 slice A.
+- Decision: the secret handoff key derives from the paired device token (AES-256-GCM); the reply holds ciphertext only.
+- Decision: the database host (AUD-00-218) answers structured reads only; no raw SQL is accepted.
