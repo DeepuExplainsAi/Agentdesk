@@ -1,0 +1,27 @@
+# Task plan: Blueprint audit build loop
+
+Branch: arena/bd385eda-agentdesk (pr_open). Base for this loop: origin head 9175072.
+Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in part 3, files 01, 03, 04 in full, and the rows of file 00 parts 1 and 2). File 02 has no rows in the blueprint's table format, so it is not generated into prd.json.
+
+## Order of work
+1. Nine review findings (prd.json RV-01 to RV-09), first.
+2. Audit stories in phase order: P1, then P2, P3, P5. P4 skin items are blocked and stay last and off.
+3. Full unit suite after every five stories. Typecheck and focused tests after every story.
+4. At the end: full unit suite, typecheck and build once; final counts and hashes in progress.md.
+
+## Decisions
+- A story whose code already satisfies the rule is marked passes true with a one-line reason and a regression test (RV-01 to RV-06, RV-08, RV-09). Its test passes on the first run; that is recorded, not hidden.
+- RV-07 needs a live Chromium run. No browser is installed and the sandbox cannot download one (only github, npm and pypi are reachable). It is blocked; a source guard test is added for the fieldset.
+- Audit stories need real product work. Each one is a separate TDD cycle and is not claimed done until its own test fails first and then passes.
+- Any story that needs a secret, a paid account, a live provider or a live external server is marked blocked with a reason.
+- Scope rule for this loop: no new dependency; no test weakened; no rebase; no merge; no ready-for-review.
+
+## Constraints carried from the audit
+- Keep every "Coming soon" state.
+- Billing items stay MISSING at P3 (needs a billing backend the repository lacks).
+- Notifications: saved preferences are evaluated in shared/user-behavior.ts and server/push.ts.
+- Only add locale keys through the existing mechanism; new translations are agent drafts and must be reported as unreviewed.
+
+## Phase status
+- Review findings: in progress (see prd.json and progress.md).
+- Audit stories: not started.
