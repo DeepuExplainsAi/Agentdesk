@@ -43,3 +43,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-223 slice B: wiring in server/index.ts (start every 60000 ms, stop before store close). Guard test 2 passed plus slice A 3 passed. Passes true. Live boot not run.
 - AUD-00-222: parent blocked: boot gating needs an async store open and a live desktop spinner.
 - AUD-00-225 slice A: 1 passed (per-agent turns, tokens, cost in a window, worker thread). Written before the first run (not red-first). Parent blocked on the savings and skill-load data decision.
+- AUD-00-233 slice A: 2 passed (state check, one callback, 410 after, timeout). Not red-first. Parent blocked: callers not built.

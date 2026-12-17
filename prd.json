@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 24,
+    "blocked": 25,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -380,13 +380,13 @@
       "status": "MISSING",
       "code_path": "No",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Same two searches as row 231: no general loopback auth receiver. Passkey and wallet approval callbacks have no code (no passkey or wallet hit). Build: a loopback receiver for central account browser logins, passkey approval and wallet approval.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): server/loopback-callback.ts starts a receiver on 127.0.0.1 with an ephemeral port; it accepts one callback whose state matches (timing-safe), refuses others with 400, closes after success (410 later), and rejects on timeout. Test tests/aud-00-233-loopback-callback.test.ts (2 tests).",
+        "Not built: callers. The central account browser login, passkey approval and wallet approval flows do not exist in the repo yet."
       ],
       "passes": false,
-      "order": 22
+      "order": 22,
+      "blocked": true,
+      "reason": "No callers yet: central account browser login, passkey approval and wallet approval flows are not built. The receiver is unit-tested."
     },
     {
       "id": "AUD-00-239",
