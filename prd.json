@@ -1,6 +1,6 @@
 {
   "project": "Blueprint audit build loop",
-  "branch": "arena/bd385eda-agentdesk",
+  "branch": "current session branch (see git)",
   "created_from": "origin 9175072 (audit complete for files 00 to 01/03/04; file 02 closed)",
   "rules": [
     "passes true only after a focused test and tsc pass; blocked stories stay passes false with a reason",

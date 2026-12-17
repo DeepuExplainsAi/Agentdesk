@@ -1,6 +1,6 @@
 # Task plan: Blueprint audit build loop
 
-Branch: arena/bd385eda-agentdesk (pr_open). Base for this loop: origin head 9175072.
+Branch: current session branch (pr_open). Base for this loop: origin head 9175072.
 Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in part 3, files 01, 03, 04 in full, and the rows of file 00 parts 1 and 2). File 02 has no rows in the blueprint's table format, so it is not generated into prd.json.
 
 ## Order of work
@@ -25,3 +25,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## Phase status
 - Review findings: in progress (see prd.json and progress.md).
 - Audit stories: not started.
+
+## Incident: full suite after five stories (14:39 UTC)
+- Result: 194 files, 1 failed (tests/name-hygiene.test.ts), 634 passed, 2 skipped, 637 total. Exit 1.
+- Cause: scripts/forbidden-words.txt lists one forbidden word that matches the branch name, and the branch name in prd.json and task_plan.md contained it. The branch name is fixed and must not change, so the tracked files now refer to "the current session branch".
+- Fix: the two lines were edited. Re-run of tests/name-hygiene.test.ts is required before the loop resumes.
