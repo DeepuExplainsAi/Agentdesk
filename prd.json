@@ -9,9 +9,9 @@
   ],
   "counts": {
     "total": 636,
-    "passes_true": 11,
-    "passes_false": 625,
-    "blocked": 22,
+    "passes_true": 12,
+    "passes_false": 624,
+    "blocked": 23,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -327,11 +327,13 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Slice A (done): integrity check runs in a worker thread (server/db-integrity-worker.mjs, server/db-integrity.ts). Healthy file is ok; a non-database or missing file is a failure without throwing. The progress window is shown only past the 1000 ms threshold (shared/startup-progress.ts). Test tests/aud-00-222-integrity-worker.test.ts (4 tests).",
-        "Still open: run the worker check on the boot path before the store opens (server/index.ts), and the Database Check spinner window on the desktop shell (live window)."
+        "Slice A (done): integrity check runs in a worker thread (server/db-integrity-worker.mjs, server/db-integrity.ts); progress window timing in shared/startup-progress.ts. Test tests/aud-00-222-integrity-worker.test.ts (4 tests).",
+        "Blocked part: the store constructor (server/db.ts) runs the integrity check synchronously, so the worker result cannot gate boot without making the store open asynchronously. The spinner is a desktop window (live run needed)."
       ],
       "passes": false,
-      "order": 19
+      "order": 19,
+      "blocked": true,
+      "reason": "Boot gating needs an async store open (server/db.ts constructor is synchronous) and the spinner needs a live desktop window. Worker check and timing are unit-tested."
     },
     {
       "id": "AUD-00-223",
@@ -343,11 +345,12 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Slice A (done): WAL checkpoint runs in a worker thread (server/wal-checkpoint-worker.mjs, server/wal-checkpointer.ts). checkpointWal reports busy, log and checkpointed frames; startWalCheckpointer repeats on an interval and stops with no callback after stop. Test tests/aud-00-223-wal-checkpointer.test.ts (3 tests, run twice stable).",
-        "Still open: start the periodic checkpointer for the app database at boot and stop it on shutdown (server/index.ts)."
+        "Slice A (done): WAL checkpoint in a worker thread (server/wal-checkpoint-worker.mjs, server/wal-checkpointer.ts). Test tests/aud-00-223-wal-checkpointer.test.ts (3 tests).",
+        "Slice B (done): server/index.ts starts the checkpointer every 60000 ms for the app database and stops it in shutdown before the store closes. Test tests/aud-00-223-b-checkpointer-wiring.test.ts is a source-level guard; a live boot is not run here."
       ],
-      "passes": false,
-      "order": 20
+      "passes": true,
+      "order": 20,
+      "reason": "Built: worker checkpoints, periodic run with stop, boot wiring in server/index.ts; live boot not run in this sandbox."
     },
     {
       "id": "AUD-00-225",
