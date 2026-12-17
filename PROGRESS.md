@@ -841,4 +841,4 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - File 00 part 3 (items 201-281 of 281): graded. REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Control path Yes 0, Partial 50, No 31. Phases P1 17, P2 5, P3 53, P4 0, P5 6. Every MISSING row has a Build note (68 of 68). Queue 73 rows (+13: inventory.204, 213, 234, 242, 243, 244, 247, 248, 250, 255, 261, 263, 267).
 - File 00 inventory complete: items 1-281 graded, no "Not checked" rows. Spec files 01, 03 and 04 are not started.
 - File 00 part 3 commits: rows and group totals for items 201-281 (one commit), then this close-out (a second commit). Hashes are in the final report.
-- Pre-flight: local HEAD 1659170 was reset to origin 29996ab with --mixed. Working-tree content kept; pre-reset state saved at refs/arena-backup/pre-master-1659170 (402ee22).
+- Pre-flight: local HEAD 1659170 was reset to origin 29996ab with --mixed. Working-tree content kept; pre-reset state saved as a local backup commit, 402ee22.

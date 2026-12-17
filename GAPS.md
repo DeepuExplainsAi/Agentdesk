@@ -743,7 +743,7 @@ Searches run before absence was recorded: each absent clause was searched in src
 
 Not grade-level evidence: rows that rest only on a file or line hit (for example 218, 226 and 260) are graded on the clause that is absent, not on a full read of the named file. Rows 213, 234, 242 to 244, 247, 248, 250, 255, 261, 263 and 267 stay UNPROVEN until the queued test or check is read.
 
-Working tree at pre-flight: local HEAD was 1659170, which is an ancestor of origin, and the working tree held about 125 uncommitted changes against it. HEAD was moved to origin (29996ab) with a mixed reset; the working tree content was kept, and the pre-reset state is saved as the ref refs/arena-backup/pre-master-1659170 (402ee22). After the reset, the tracked files match origin and the only changes are untracked. The document work for this part was done in a clean clone of origin, so no local product change was committed.
+Working tree at pre-flight: local HEAD was 1659170, which is an ancestor of origin, and the working tree held about 125 uncommitted changes against it. HEAD was moved to origin (29996ab) with a mixed reset; the working tree content was kept, and the pre-reset state is saved as a local backup commit, 402ee22. After the reset, the tracked files match origin and the only changes are untracked. The document work for this part was done in a clean clone of origin, so no local product change was committed.
 
 No product code, tests, locale keys, schemas or dependencies changed. No locale keys were added, so no translations need review for this part.
 
