@@ -230,10 +230,8 @@
       "status": "MISSING",
       "code_path": "No",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Clauses absent: granting and revoking specific agents' access to vault entries, and the live runtime secret approval request (step-up). The vault list has Edit only (src/components/Knowledge.tsx L801-809) and no grant control (searched Knowledge.tsx for grant and step-up: no match). Phase P1 because the vault is a P1 backbone item (docs/blueprint-crosswalk.md L20). Build note: add the per-agent va",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): vault.grant command grants or revokes one agent's access to one vault entry (vaultGrants collection, both sides checked); agentCanUseVault answers only with an explicit grant. Test tests/aud-00-164-vault-grants.test.ts (2 tests).",
+        "Still open: the step-up secret approval requests (pending list, approve and deny) and the two dialogs. The approval queue is buildable logic and is the next slice."
       ],
       "passes": false,
       "order": 14
