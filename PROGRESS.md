@@ -850,3 +850,4 @@ Gates at the end of the batch: unit suite, runner suites, `npm run build`, `npx 
 - Legend: the blueprint legend now states that all five spec files are audited.
 - Typecheck: npx tsc --noEmit returned 0 errors after Phase C (which covers Phase B) and again after Phase D.
 - Full unit suite at f959404 (10:29:00 to 10:31:07 UTC, 126 s, exit 0): 190 files passed; 625 tests passed, 2 skipped (627 total). Matches the baseline; delegation 1440 did not fail in this run.
+- Re-run for the final record at aea2742 (14:00 to 14:01 UTC, 141 s, exit 0): 190 files passed; 625 tests passed, 2 skipped (627 total). Typecheck `npx tsc --noEmit` at 13:58 UTC returned exit 0 with no output. The earlier 10:29 run and this re-run agree.
