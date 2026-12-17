@@ -1,17 +1,34 @@
 import { unbindAuditStore } from './audit';
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync, chmodSync } from 'node:fs';
+import { mkdirSync, chmodSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 export class Store {
   db: DatabaseSync;
   private depth = 0;
-  constructor(readonly dir: string) {
+  /** Spec file 00, row 222: the integrity check runs on a worker before the store opens at boot. */
+  static async open(
+    dir: string,
+    window: { show: () => void; close: () => void } = { show() {}, close() {} },
+  ): Promise<Store> {
+    const path = join(dir, 'agentdesk.db');
+    if (existsSync(path)) {
+      const outcome = await checkDatabaseIntegrityWithProgress(path, window);
+      if (!outcome.ok) throw new Error('Database integrity check failed');
+      return new Store(dir, { verified: true });
+    }
+    return new Store(dir);
+  }
+  constructor(readonly dir: string, options: { verified?: boolean } = {}) {
     mkdirSync(dir, { recursive: true, mode: 0o700 });
     chmodSync(dir, 0o700);
     this.db = new DatabaseSync(join(dir, 'agentdesk.db'));
     try {
       this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
-      if ((this.db.prepare('PRAGMA integrity_check').get() as any).integrity_check !== 'ok')
+      if (
+        !options.verified &&
+        (this.db.prepare('PRAGMA integrity_check').get() as any).integrity_check !== 'ok'
+      )
         throw new Error('Database integrity check failed');
       this.db.exec(
         'CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)',

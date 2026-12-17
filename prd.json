@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 25,
+    "blocked": 26,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -326,12 +326,14 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Slice A (done): integrity check runs in a worker thread (server/db-integrity-worker.mjs, server/db-integrity.ts); progress window timing in shared/startup-progress.ts. Test tests/aud-00-222-integrity-worker.test.ts (4 tests).",
-        "Open (not blocked): boot gating. server/db.ts runs the integrity check synchronously in its constructor; gating boot needs an async open that awaits checkDatabaseIntegrityWithProgress before the store is built, applied to server/index.ts and callers. The desktop spinner window is the only live part."
+        "Slice A (done): integrity check in a worker thread (server/db-integrity-worker.mjs, server/db-integrity.ts) with progress timing in shared/startup-progress.ts. Test tests/aud-00-222-integrity-worker.test.ts (4 tests).",
+        "Slice B (done): Store.open runs the worker check before the store is built (server/db.ts); the constructor skips its own check only for a verified open; server/index.ts awaits Store.open. Test tests/aud-00-222-b-boot-open.test.ts (4 tests). Live boot run on a fresh and an existing data folder reached ready (checked).",
+        "Blocked part: the desktop spinner window (desktop/main.ts L180 BrowserWindow) needs a live desktop run."
       ],
       "passes": false,
       "order": 19,
-      "blocked": false
+      "blocked": true,
+      "reason": "Desktop spinner window (desktop/main.ts L180) needs a live desktop run. Boot gate (worker check before store open) is built and tested; server boots on fresh and existing data."
     },
     {
       "id": "AUD-00-223",
