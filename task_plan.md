@@ -75,3 +75,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-255 slice A: stall and idle predicates with required deadlines. Open question: spec gives no numeric turn stall deadline or idle interval for provider processes.
 - Correction: AUD-00-218, AUD-00-222 and AUD-00-249 had been blocked on buildable work and were reopened, then the AUD-00-249 block was restored with the real design reason.
 - Test-first note: AUD-00-164 B, AUD-00-218, AUD-00-225, AUD-00-233, AUD-00-245, AUD-00-255 A were written with the module or handler in the same step (not red-first). AUD-00-253 and AUD-00-222 B were red first.
+
+## Checkpoint 15:58:01 UTC (Order 36 turn)
+- Full unit suite: 226 files, 742 passed, 2 skipped (744), exit 0. Typecheck (`npx tsc --noEmit -p .`) exit 0.
+- Delegation: tests/delegation.test.ts 11 passed. No test named "1440" found in tests/, so the gate recorded for delegation 1440 is not reproduced in this run. Not fixed here.
