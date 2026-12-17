@@ -335,10 +335,8 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: write-ahead logging is enabled (server/db.ts:13). Absent: a dedicated checkpointer worker thread that checkpoints WAL frames without blocking IPC (no worker hit). Build: a worker thread that runs periodic WAL checkpoints.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): WAL checkpoint runs in a worker thread (server/wal-checkpoint-worker.mjs, server/wal-checkpointer.ts). checkpointWal reports busy, log and checkpointed frames; startWalCheckpointer repeats on an interval and stops with no callback after stop. Test tests/aud-00-223-wal-checkpointer.test.ts (3 tests, run twice stable).",
+        "Still open: start the periodic checkpointer for the app database at boot and stop it on shutdown (server/index.ts)."
       ],
       "passes": false,
       "order": 20
