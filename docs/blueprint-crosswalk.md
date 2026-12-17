@@ -1162,3 +1162,20 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | 115 | 14-Blocker Idle Restart Coordinator | 335 | 14-Blocker Idle Restart Coordinator: Polls every 5 seconds waiting for all 14 active work barriers to clear (active turn, queued message, drain lock, routine run, channel task, provider process, remote desktop control, live browser view,... | MISSING | P5 | Partial | Held: two of the 14 idle-restart blockers (desktop/update-manager.ts:106, 137, 148-149). Absent: the remaining work barriers and the five-second poll (not found). Build: the 14 barriers and poll. |
 | 116 | System Resource & Machine Alert Watchdogs | 336 | System Resource & Machine Alert Watchdogs: Samples per-process RSS memory, 20 ms-bucket event-loop latency histograms, active queues, and disk usage every 60 seconds (15m summary saves, 1 MiB rotating sample log). Evaluates sustained 5-r... | MISSING | P5 | No | Absent: RSS, event-loop latency and disk samplers with threshold alerts (0 hits for memoryUsage, rss or event-loop delay). Build: the 60-second sampler with summaries. |
 | 117 | Priority-Sorted Sequential Teardown Registry (0 -> 130) | 337 | Priority-Sorted Sequential Teardown Registry (0 -> 130): On quit, locks registration and executes teardown handlers in strict ascending priority order, capping every step at 10,000 ms. Overdue steps move to an abandoned background tracke... | MISSING | P5 | Partial | Held: before-quit handler (desktop/main.ts:31). Absent: priority-ordered teardown from 0 to 130 with locked registration (0 hits). Build: the priority registry with per-step caps. |
+
+## File 01 totals
+
+| Bucket | Rows |
+|---|---|
+| REAL | 0 |
+| MOCK/STUB | 0 |
+| MISSING | 110 |
+| UNPROVEN | 7 |
+| Phase P1 | 37 |
+| Phase P2 | 30 |
+| Phase P3 | 40 |
+| Phase P4 | 0 |
+| Phase P5 | 10 |
+| Code path Yes | 0 |
+| Code path Partial | 51 |
+| Code path No | 66 |
