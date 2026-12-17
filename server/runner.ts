@@ -33,6 +33,7 @@ import {
   renameSync,
   chmodSync,
   rmSync,
+  statSync,
 } from 'node:fs';
 import { createHash, randomUUID } from 'node:crypto';
 import { z } from 'zod';
@@ -45,6 +46,8 @@ import { assertSpawnAllowed, trackProcess } from './safe-mode';
 import { PublicError, SessionUnavailableError, ToollessUnsupportedError } from './public-error';
 export type Definition = {
   adapterId?: string;
+  /** Working directory for the command; absolute, an existing folder (checked on save). */
+  cwd?: string;
   modelArgs?: string[];
   liveSteer?: boolean;
   /** One long-lived process serves many turns (server/provider-pool.ts). */
@@ -340,6 +343,7 @@ async function runOneShot(
       '/bin/sh',
       ['-c', ANCHOR_SCRIPT, 'agentdesk-anchor', exitMark, def.command, ...argv],
       {
+        cwd: def.cwd,
         shell: false,
         env: { ...childEnvironment(), ...env, AGENTDESK_TURN_ID: turnMark },
         stdio: ['pipe', 'pipe', 'pipe', 'pipe'],
@@ -714,6 +718,7 @@ function providerPool(): ProviderPool {
         if (!entry) throw new PublicError('Unknown provider');
         const { def, env } = entry;
         return spawn(def.command, def.args, {
+          cwd: def.cwd,
           shell: false,
           env: { ...childEnvironment(), ...env, AGENTDESK_PERSISTENT: '1' },
           stdio: ['pipe', 'pipe', 'pipe'],
@@ -799,6 +804,7 @@ export async function inspectCommand(def: Definition, args: string[], env: NodeJ
   assertSpawnAllowed();
   return new Promise<string>((resolve, reject) => {
     const child = spawn(def.command, [...def.args, ...args], {
+      cwd: def.cwd,
       shell: false,
       env: { ...childEnvironment(), ...env },
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -1072,6 +1078,15 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
   core.handlers.set('runner.save', (input) => {
     if (!isAbsolute(input.command) || input.command.includes('\0'))
       throw new PublicError('Use an absolute executable path');
+    if (input.cwd !== undefined) {
+      if (!isAbsolute(input.cwd) || input.cwd.includes('\0'))
+        throw new PublicError('Use an absolute folder path for the working directory');
+      let isFolder = false;
+      try {
+        isFolder = statSync(input.cwd).isDirectory();
+      } catch {}
+      if (!isFolder) throw new PublicError('Working directory must be an existing folder');
+    }
     for (const key of Object.keys(input.env))
       if (/^(NODE_OPTIONS|LD_|DYLD_|PATH$|HOME$|PYTHONPATH)/.test(key))
         throw new PublicError('Unsafe child environment override');

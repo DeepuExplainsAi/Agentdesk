@@ -26,6 +26,7 @@ export const depthSchemas = {
     id: id.optional(),
     name: z.string().min(1).max(80),
     command: z.string().max(1000),
+    cwd: z.string().max(1000).optional(),
     args: args.default([]),
     env: z.record(z.string().regex(/^[A-Z][A-Z0-9_]{0,60}$/), z.string().max(4000)).default({}),
     versionArgs: args.default(['--version']),
