@@ -30,3 +30,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Result: 194 files, 1 failed (tests/name-hygiene.test.ts), 634 passed, 2 skipped, 637 total. Exit 1.
 - Cause: scripts/forbidden-words.txt lists one forbidden word that matches the branch name, and the branch name in prd.json and task_plan.md contained it. The branch name is fixed and must not change, so the tracked files now refer to "the current session branch".
 - Fix: the two lines were edited. Re-run of tests/name-hygiene.test.ts is required before the loop resumes.
+
+## Next steps (for the next turn)
+- First story with passes false: RV-07 is blocked (needs Chromium). The first non-blocked story is AUD-00-029 (P1). Read its spec text and Build note in prd.json before coding.
+- Full unit suite after every five stories. Last full run: 14:42 UTC, 194 files, 635 passed, 2 skipped, exit 0.
