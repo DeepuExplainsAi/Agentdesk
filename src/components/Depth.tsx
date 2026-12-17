@@ -48,6 +48,7 @@ export function RunnerManager() {
   });
   const [name, setName] = createSignal(''),
     [path, setPath] = createSignal(''),
+    [cwd, setCwd] = createSignal(''),
     [args, setArgs] = createSignal('[]'),
     [models, setModels] = createSignal(''),
     [env, setEnv] = createSignal('{}'),
@@ -95,6 +96,7 @@ export function RunnerManager() {
               const r = await run('runner.save', {
                 name: name(),
                 command: path(),
+                ...(cwd() ? { cwd: cwd() } : {}),
                 args: JSON.parse(args()),
                 models: models()
                   .split(',')
@@ -109,6 +111,7 @@ export function RunnerManager() {
               if (r) {
                 setName('');
                 setPath('');
+                setCwd('');
                 setEnv('{}');
                 setPersistent(false);
                 notify(tr('ma0eebb320277'));
@@ -124,6 +127,10 @@ export function RunnerManager() {
           <Field label={tr('mb3c4fef13d5e')}>
             <input required value={path()} onInput={(e) => setPath(e.currentTarget.value)} />
           </Field>
+          <Field label={tr('acpWorkingDirectory')}>
+            <input value={cwd()} onInput={(e) => setCwd(e.currentTarget.value)} />
+          </Field>
+          <p class="hint">{tr('acpTrustWarning')}</p>
           <Field label={tr('m72840f4afa89')}>
             <input required value={args()} onInput={(e) => setArgs(e.currentTarget.value)} />
           </Field>

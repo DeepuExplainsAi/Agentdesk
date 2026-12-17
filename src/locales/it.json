@@ -2438,5 +2438,7 @@
   "m5f1c9a2e7b38": "Inserisci prima un percorso eseguibile.",
   "r14Runtimeremoved": "Rimosso",
   "m8d4f1a7c2e95": "La miniatura è aggiornata.",
-  "m4b9e2d7a1c35": "Controllo {n}"
+  "m4b9e2d7a1c35": "Controllo {n}",
+  "acpWorkingDirectory": "Cartella di lavoro (facoltativa, cartella assoluta)",
+  "acpTrustWarning": "Aggiungi solo comandi di cui ti fidi. Vengono eseguiti su questo computer con i tuoi permessi."
 }

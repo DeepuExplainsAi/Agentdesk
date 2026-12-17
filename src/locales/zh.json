@@ -2438,5 +2438,7 @@
   "m5f1c9a2e7b38": "请先输入可执行文件路径。",
   "r14Runtimeremoved": "已移除",
   "m8d4f1a7c2e95": "缩略图已是最新。",
-  "m4b9e2d7a1c35": "检查 {n}"
+  "m4b9e2d7a1c35": "检查 {n}",
+  "acpWorkingDirectory": "工作文件夹（可选，绝对路径文件夹）",
+  "acpTrustWarning": "只添加你信任的命令。它们会以你的权限在这台电脑上运行。"
 }

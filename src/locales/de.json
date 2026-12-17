@@ -2438,5 +2438,7 @@
   "m5f1c9a2e7b38": "Geben Sie zuerst einen Programmpfad ein.",
   "r14Runtimeremoved": "Entfernt",
   "m8d4f1a7c2e95": "Vorschaubild ist aktuell.",
-  "m4b9e2d7a1c35": "Prüfung {n}"
+  "m4b9e2d7a1c35": "Prüfung {n}",
+  "acpWorkingDirectory": "Arbeitsverzeichnis (optional, absoluter Ordner)",
+  "acpTrustWarning": "Füge nur Befehle hinzu, denen du vertraust. Sie laufen mit deinen Rechten auf diesem Computer."
 }

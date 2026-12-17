@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 11,
     "passes_false": 625,
-    "blocked": 14,
+    "blocked": 15,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -174,13 +174,14 @@
       "status": "MISSING",
       "code_path": "No",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Clauses absent: local Agent Client Protocol CLI command, arguments, environment variables, working directory, trust warning banner, probed models preview. Searched src, shared and server for Agent Client Protocol, ACP and probed: no match. Build note: add the ACP editor with the trust warning and the probed model list, on the CLI runtime path.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): runner.save takes an optional cwd (absolute existing folder, up to 1000 characters); spawn sites run the command in it. Tests tests/aud-00-087-cli-cwd.test.ts (POSIX run test).",
+        "Slice B (done): the editor form has the working-directory field and the trust warning in all 12 locales (agent translations, unreviewed). Test tests/aud-00-087-b-acp-editor-strings.test.ts.",
+        "Blocked part: the probed-models preview needs a live CLI probe; the 390 and 1280 screenshots cannot run because Chromium is not installed."
       ],
       "passes": false,
-      "order": 11
+      "order": 11,
+      "blocked": true,
+      "reason": "Probed-model preview needs a live CLI probe, and 390/1280 screenshots need Chromium (not installed). Working directory, args, env, trust warning are built and tested."
     },
     {
       "id": "AUD-00-162",

@@ -2438,5 +2438,7 @@
   "m5f1c9a2e7b38": "Introduce primero una ruta de ejecutable.",
   "r14Runtimeremoved": "Eliminado",
   "m8d4f1a7c2e95": "La miniatura está actualizada.",
-  "m4b9e2d7a1c35": "Comprobación {n}"
+  "m4b9e2d7a1c35": "Comprobación {n}",
+  "acpWorkingDirectory": "Carpeta de trabajo (opcional, carpeta absoluta)",
+  "acpTrustWarning": "Añade solo comandos de confianza. Se ejecutan en este equipo con tus permisos."
 }

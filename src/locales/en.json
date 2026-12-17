@@ -2438,5 +2438,7 @@
   "m5f1c9a2e7b38": "Enter an executable path first.",
   "r14Runtimeremoved": "Removed",
   "m8d4f1a7c2e95": "Thumbnail is up to date.",
-  "m4b9e2d7a1c35": "Check {n}"
+  "m4b9e2d7a1c35": "Check {n}",
+  "acpWorkingDirectory": "Working directory (optional, absolute folder)",
+  "acpTrustWarning": "Only add commands you trust. They run on this computer with your permissions."
 }
