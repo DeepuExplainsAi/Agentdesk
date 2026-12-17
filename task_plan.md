@@ -54,3 +54,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories this turn so far (commits pushed): AUD-04-003-B, AUD-04-002 slices B and D, AUD-01-020 slices A and B, AUD-04-081 slices A and B, AUD-00-029 slice A, AUD-00-087 slices A and B, AUD-00-222 slice A, AUD-00-223 slice A.
 - Blocked with reason: AUD-04-002-C (permanent link model), AUD-04-069 (no script or sleep action), AUD-01-020 (live download stall), AUD-00-029 (live desktop window), AUD-00-087 (probed-model preview and screenshots).
 - Decisions: completed browser downloads are saved to the agent's downloads folder (the spec names no destination). Session cap drops the oldest session. Member cap is enforced at acceptance. Retry-After jitter is 0 to 1000 ms.
+
+## Checkpoint 15:42 UTC (Order 36 turn)
+- Full unit suite: 215 files, 713 passed, 2 skipped (715), exit 0.
+- Since 15:36: AUD-00-223 slice A, AUD-00-222 slice A, AUD-00-163 slices A and B, AUD-00-162 slice A, AUD-00-164 slices A and B (all pushed).
+- Decision: vault step-up approval creates the agent's grant; the decision is stored before the grant await.
+- Test-first note: several slices were written with the module or handler in the same step as the test, so their first run was not red. Recorded per story.

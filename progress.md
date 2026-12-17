@@ -35,3 +35,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-162 slice A: 4 passed (filter, saved filters, limits, copy only when revealed). Red first: module missing. UI wiring blocked.
 - AUD-00-164 slice A: 2 tests passed (grant, revoke, unknown vault or agent refused; no grant means no access). Not red-first: test and handler were written before the first run in one step. Approval queue still open.
 - AUD-00-164 slice B: 3 passed (pending request, approve grants, deny grants nothing, decided once, unknown vault refused). Written before the first run in one step (not red-first). Decision recorded: approval creates the grant; the decision is stored before the grant await.
+- Checkpoint 15:42 UTC: full unit suite 215 files, 713 passed, 2 skipped (715), exit 0.
