@@ -34,3 +34,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## Next steps (for the next turn)
 - First story with passes false: RV-07 is blocked (needs Chromium). The first non-blocked story is AUD-00-029 (P1). Read its spec text and Build note in prd.json before coding.
 - Full unit suite after every five stories. Last full run: 14:42 UTC, 194 files, 635 passed, 2 skipped, exit 0.
+
+## Decision: Retry-After (AUD-04-032)
+- The spec line gives no number for the maximum wait. Chosen: 300000 ms (five minutes), the same ceiling the spec uses for the reconnect curve. Positive jitter is 0 to 1000 ms and is never subtracted. Source: shared/retry-after.ts.
+- A readable HTTP date must contain a month or weekday name; a bare number or sign is not a date.
