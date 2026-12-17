@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 11,
     "passes_false": 625,
-    "blocked": 13,
+    "blocked": 14,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -156,13 +156,13 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: startup integrity check that throws on failure (server/db.ts L14-15, PRAGMA integrity_check). Absent: a borderless 440x220 progress window shown after one second of validation. Searched desktop/ and server/ for frame:false, 440 and a one-second timer around the check: no match. Build note: add a borderless 440x220 window started by a one-second timer and closed when the check ends.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): shared/startup-progress.ts holds the 440x220 borderless size, the 1000 ms delay, and the begin/end controller. Test tests/aud-00-029-startup-progress.test.ts (3 tests).",
+        "Not built: the desktop window itself and its wiring. The integrity check runs inside the Store constructor (server/db.ts L14-16) with no event the desktop shell can observe."
       ],
       "passes": false,
-      "order": 10
+      "order": 10,
+      "blocked": true,
+      "reason": "Live desktop window (440x220 borderless) and a startup event from the server to the shell. Timing controller is unit-tested."
     },
     {
       "id": "AUD-00-087",
