@@ -427,8 +427,15 @@ export class Auth {
         if (actor.role !== 'owner' && this.access(actor, id) !== 'manage')
           throw new AccessError('Manage permission required to change agent grants');
       }
+      // Spec file 04, section 4: up to 100 active invitations in total. Used or expired rows do not count.
+      const now = Date.now();
+      const active = this.store
+        .all<any>('authInvites')
+        .filter((invite) => !invite.used && invite.expiresAt >= now).length;
+      if (active >= 100)
+        throw new PublicError('Invitation limit reached. Wait for an open invitation to expire or be used.');
       const token = random(),
-        expiresAt = Date.now() + value.hours * 3600000;
+        expiresAt = now + value.hours * 3600000;
       this.store.put('authInvites', { ...value, id: hash(token), expiresAt, used: false });
       this.audit(actor, 'team.invite', value.email);
       return { token, expiresAt };

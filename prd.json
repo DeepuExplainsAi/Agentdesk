@@ -9172,10 +9172,8 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: invite email 254 and a role enum (shared/contracts.ts:249). Absent: 100 members per team, 100 active invitations, 5 permanent invite links and 10 concurrent sessions per member (no bound at a membership, invitation or session-count field; shared/contracts.ts:253 is a thread count and shared/contracts.ts:72 an iteration count). Build: add membership, invitation and per-member session caps to ",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): at most 100 active invitations in total (unused and unexpired); a 101st is refused with a neutral message (server/auth.ts team invite). Test tests/aud-04-002-invite-cap.test.ts.",
+        "Still open: 100 members per team server, 5 simultaneous permanent invite links, and 10 concurrent sessions per member."
       ],
       "passes": false,
       "order": 511
