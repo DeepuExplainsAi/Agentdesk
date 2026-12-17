@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 11,
     "passes_false": 625,
-    "blocked": 18,
+    "blocked": 21,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -255,7 +255,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 15
+      "order": 15,
+      "blocked": true,
+      "reason": "Linking an external stored-payment identity needs a payment provider account and a billing backend the repo lacks (external need)."
     },
     {
       "id": "AUD-00-197",
@@ -273,7 +275,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 16
+      "order": 16,
+      "blocked": true,
+      "reason": "Item menu actions (Copy, Grant Agents, Delete) are UI in Knowledge.tsx; needs a DOM component harness the repo lacks and screenshots need Chromium. Backing commands vault.grant and vault.delete exist."
     },
     {
       "id": "AUD-00-218",
@@ -309,7 +313,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 18
+      "order": 18,
+      "blocked": true,
+      "reason": "Windows handle-inheritance launcher: verifying handle restriction needs a Windows host; this sandbox is Linux (external need)."
     },
     {
       "id": "AUD-00-222",

@@ -36,3 +36,6 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-164 slice A: 2 tests passed (grant, revoke, unknown vault or agent refused; no grant means no access). Not red-first: test and handler were written before the first run in one step. Approval queue still open.
 - AUD-00-164 slice B: 3 passed (pending request, approve grants, deny grants nothing, decided once, unknown vault refused). Written before the first run in one step (not red-first). Decision recorded: approval creates the grant; the decision is stored before the grant await.
 - Checkpoint 15:42 UTC: full unit suite 215 files, 713 passed, 2 skipped (715), exit 0.
+- AUD-00-165: blocked. Linking an external stored-payment identity needs a payment provider account and a billing backend the repo lacks (external need).
+- AUD-00-197: blocked. Item menu actions (Copy, Grant Agents, Delete) are UI in Knowledge.tsx; needs a DOM component harness the repo lacks and screenshots need Chromium. Backing commands vault.grant and vault.delete exist.
+- AUD-00-221: blocked. Windows handle-inheritance launcher: verifying handle restriction needs a Windows host; this sandbox is Linux (external need).
