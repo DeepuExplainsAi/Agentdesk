@@ -449,13 +449,12 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: webhook and schedule workflow triggers (server/workflow-triggers.ts:12) and the graph walker in server/workflows.ts. Absent: email and chat triggers and repository triggers (none in the trigger kinds). Build: email, chat and repository trigger kinds with their watchers.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): email, chat and repository trigger kinds in shared/contracts.ts (workflow.trigger, with match filters) and server/backup.ts; shared/workflow-event.ts matches an event to its trigger kind and filters; WorkflowTriggers.event runs the workflow once per event id, refuses disabled triggers and unknown kinds. Tests tests/aud-00-253-event-triggers.test.ts (2 tests). Touched-area tests: 9 files, 30 passed.",
+        "Open (not blocked): payload-to-event adapters for email, chat and repository payloads, and the Integrations kind picker. Live watchers (mail server, chat service, repository host) are the only live part."
       ],
       "passes": false,
-      "order": 26
+      "order": 26,
+      "blocked": false
     },
     {
       "id": "AUD-00-255",

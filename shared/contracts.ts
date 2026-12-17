@@ -329,10 +329,19 @@ export const commandSchemas = {
   'marketplace.skill': z.object({ templateId: id, agentId: id }),
   'workflow.trigger': z.object({
     id,
-    kind: z.enum(['webhook', 'schedule']),
+    kind: z.enum(['webhook', 'schedule', 'email', 'chat', 'repository']),
     enabled: z.boolean(),
     cron: z.string().max(100).default('0 9 * * *'),
     timezone: z.string().max(100).default('UTC'),
+    match: z
+      .object({
+        sender: z.string().max(200).optional(),
+        channel: z.string().max(200).optional(),
+        repository: z.string().max(200).optional(),
+        branch: z.string().max(200).optional(),
+      })
+      .strict()
+      .optional(),
   }),
   'workflow.triggers': z.object({}),
   'workflow.create': z.object({ name, graph: graph.optional() }),

@@ -200,11 +200,20 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
           .object({
             id,
             workflowId: id,
-            kind: z.enum(['schedule', 'webhook']),
+            kind: z.enum(['schedule', 'webhook', 'email', 'chat', 'repository']),
             enabled: z.literal(false),
             cron: z.string().max(200),
             timezone: z.string().max(120),
             nextRun: time.optional(),
+            match: z
+              .object({
+                sender: z.string().max(200).optional(),
+                channel: z.string().max(200).optional(),
+                repository: z.string().max(200).optional(),
+                branch: z.string().max(200).optional(),
+              })
+              .strict()
+              .optional(),
           })
           .parse({ ...raw, enabled: false });
       if (key === 'versions')
