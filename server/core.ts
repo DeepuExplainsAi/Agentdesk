@@ -487,7 +487,11 @@ export class Core {
     return {
       questions: s.all('questions'),
       folders: s.all('folders'),
-      agents: s.all('agents'),
+      agents: s.all<Agent>('agents').map((agent) => ({
+        description: '',
+        serviceTier: '',
+        ...agent,
+      })),
       messages: s.db
         .prepare('SELECT data FROM messages ORDER BY created_at,id')
         .all()

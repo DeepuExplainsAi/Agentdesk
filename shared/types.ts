@@ -14,6 +14,8 @@ export type Agent = {
   id: string;
   name: string;
   title: string;
+  description?: string;
+  serviceTier?: string;
   instructions: string;
   provider: string;
   model: string;

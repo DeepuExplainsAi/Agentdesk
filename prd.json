@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 635,
-    "passes_true": 10,
-    "passes_false": 625,
+    "passes_true": 11,
+    "passes_false": 624,
     "blocked": 9,
     "by_phase": {
       "review": 9,
@@ -9189,7 +9189,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Slice A (done): job title capped at 120 and model identifier at 160 in shared/contracts.ts agentFields. Test tests/aud-04-003-agent-caps.test.ts.",
-        "Slice B (AUD-04-003-B): agent description up to 2,000 characters and service tier up to 64; both fields are absent from the agent model today."
+        "Slice B done (AUD-04-003-B): description 2000 and service tier 64. Still open: 100 agents in lists and 500 host agents; 8000-character shared About-Me and Rules; 64 memories per agent and 32 per channel with 500-character entries; 64 shared tables; skills 32 items."
       ],
       "passes": false,
       "order": 512
@@ -9207,10 +9207,12 @@
         "Add the two fields to agentFields with the spec caps, to agent.create and agent.update through the shared schema.",
         "Store and return them with the agent; an agent saved before the change still loads with empty defaults.",
         "Tests: boundary tests at 2,000 and 2,001 characters, 64 and 65 characters; a round trip through the store.",
-        "npx tsc --noEmit -p . exits 0."
+        "npx tsc --noEmit -p . exits 0.",
+        "Done: description (2000) and serviceTier (64) in shared/contracts.ts agentFields and shared/types.ts Agent; snapshot gives old agents empty defaults (server/core.ts). Agents are JSON documents, so no SQL migration is needed. Test tests/aud-04-003-b-agent-fields.test.ts (9 tests with the caps test)."
       ],
-      "passes": false,
-      "order": 513
+      "passes": true,
+      "order": 513,
+      "reason": "Built: tests/aud-04-003-b-agent-fields.test.ts."
     },
     {
       "id": "AUD-04-004",

@@ -22,3 +22,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-04-002 slice A: PASS for the active-invitation cap only. Red first: 101st invitation accepted. After: refused at 100 active. tests/aud-04-002-invite-cap.test.ts (3 tests) and tests/auth.test.ts pass (11 tests together). Story stays open for members, permanent links and sessions.
 - Checkpoint after five stories (15:10 UTC): full unit suite 199 files passed, 652 tests passed, 2 skipped (654 total), exit 0, 139 s. Typecheck exit 0 on the last story.
 - Stopped at this checkpoint for the turn. Next story: AUD-04-003-B (agent description and service tier fields), or AUD-04-002 (member cap, permanent link cap, session cap). Both are open in prd.json.
+- AUD-04-003-B: PASS. Red first: 6 of 9 failed (fields absent). After: 9 passed in tests/aud-04-003-b-agent-fields.test.ts and tests/aud-04-003-agent-caps.test.ts. No SQL migration: agents are documents. Parent AUD-04-003 stays open.

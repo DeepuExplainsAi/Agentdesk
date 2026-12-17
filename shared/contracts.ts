@@ -23,6 +23,8 @@ const agentFields = {
   compactReplies: z.boolean().default(false),
   replyFormat: z.enum(['text', 'json']).default('text'),
   title: z.string().max(120).default(''),
+  description: z.string().max(2000).default(''),
+  serviceTier: z.string().max(64).default(''),
   instructions: z.string().max(32000).default(''),
   provider: z.string().max(120).default('demo'),
   model: z.string().max(160).default('demo-v1'),
