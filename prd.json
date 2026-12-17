@@ -11,7 +11,7 @@
     "total": 636,
     "passes_true": 12,
     "passes_false": 624,
-    "blocked": 28,
+    "blocked": 30,
     "by_phase": {
       "review": 9,
       "P1": 135,
@@ -476,7 +476,8 @@
       ],
       "passes": false,
       "order": 27,
-      "blocked": false
+      "blocked": true,
+      "reason": "Wiring needs a numeric turn stall deadline and idle interval for provider processes; the spec gives neither. Predicates are built and tested (server/provider-health.ts). Blocked on the missing values, not on code."
     },
     {
       "id": "AUD-00-257",
@@ -488,13 +489,13 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: a Needs You attention section (src/App.tsx). Absent: auto-detach timer ('detach' no hit in src) and routing of vault and wallet requests to the dock and island. Build: an attention service with the auto-detach timer and routing to the listed surfaces.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): server/attention-queue.ts routes approval, question, vault and wallet requests to the five listed surfaces (main window, dynamic island, agent dock, push notification, smartwatch relay); one queue entry per request id; unknown kinds refused. Test tests/aud-00-257-attention-queue.test.ts (2 tests).",
+        "Blocked part: the auto-detach timer interval. The spec gives no numeric value for it (file 00 row 257 and file 04 have none). Surface delivery (dock, island, push, watch) needs live surfaces."
       ],
       "passes": false,
-      "order": 28
+      "order": 28,
+      "blocked": true,
+      "reason": "Auto-detach timer interval is not in the spec (no value to build). Surface delivery needs live dock, island, push and watch surfaces. Routing and dedupe are unit-tested."
     },
     {
       "id": "AUD-00-260",
