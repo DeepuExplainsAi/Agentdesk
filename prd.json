@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slice A (done): teardown registry. Slice B (done): dependency service graph. Slice C (done): deep-link router (pure routing). Open: single-instance lock and forwarding of deep links into the running instance; the embedded browser and window manager; turn drain scheduler and durable mailbox; the 14 local servers.",
+        "Slice A teardown registry, B dependency service graph, C deep-link router, D single-instance lock with forwarded arguments (all done). Open: wiring of the lock and router into desktop launch; embedded browser and window manager; turn drain scheduler and durable mailbox; the 14 local servers.",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11603,6 +11603,19 @@
       ],
       "passes": true,
       "order": 34.3
+    },
+    {
+      "id": "AUD-01-001-D",
+      "title": "Single-instance primary lock with forwarded launch arguments",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: acquirePrimaryLock in server/single-instance.ts. One primary per data folder (exclusive lock file); a stale lock (owner not alive) is taken over; a secondary launch forwards its arguments into the primary inbox and the primary takes them in order. Test tests/aud-01-001-d-single-instance.test.ts (3 tests). Not red-first: module and test written in one step; the first run failed on fake owner PIDs in the test (fixed in the test, liveness made explicit). Desktop wiring (process launch) not built."
+      ],
+      "passes": true,
+      "order": 34.4
     }
   ]
 }

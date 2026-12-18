@@ -81,3 +81,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 10:49:46 UTC: full unit suite 241 files, 785 passed, 2 skipped (787), exit 0. Typecheck exit 0.
 - Fix logged: storage-cleanup.test.ts failed (1 test) after 904a215: the newer-schema check ran before the try block and bypassed the handle close. Moved inside the try (after the PRAGMA exec). Re-run: 241 files pass.
 - AUD-01-001-C: deep-link router (4 kinds, scheme agentdesk:). 5 passed, red first (module missing).
+- AUD-01-001-D: single-instance lock and forwarded launch arguments. 3 passed; not red-first (module and test in one step; failures were fake owner PIDs in test, fixed).
