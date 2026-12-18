@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to Q done (teardown, dependency graph, deep-link router, single-instance lock, scheduler and holds, recovery values, idle-restart barriers, durable mailbox, request guard, draft sweeper, lanes, coalescing and steering, automation server rules, calendar feed body, per-IP login limiter, byte budgets, session slots). Open: attaching the limiter, budgets and slots to their servers; the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes and coalescing into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to R done (teardown, dependency graph, deep-link router, single-instance lock, scheduler and holds, recovery values, idle-restart barriers, durable mailbox, request guard, draft sweeper, lanes, coalescing and steering, automation server rules, calendar feed body, per-IP login limiter (wired), byte budgets, session slots). Open: the listeners in section 6.1 as running servers (automation, calendar feed, viewer, live view, and the rest); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox and draft sweeper into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11837,6 +11837,19 @@
       ],
       "passes": true,
       "order": 34.31
+    },
+    {
+      "id": "AUD-01-001-R",
+      "title": "Sign-in per-IP failure limit wired: 5 failures in 15 min block the socket address, success clears it",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/auth.ts login branch checks IpLoginLimiter by socket address before the password check (AccessError when blocked), records a failure on a wrong password, and clears the address on success. Forwarded headers are not used. Test tests/aud-01-001-r-sign-in-ip-limit.test.ts (4 tests). Red first: 2 of 4 failed before wiring (blocking tests). Touched area: 60 auth-related test files, 300 tests passed. Existing email lock and shared 120-per-minute bucket unchanged."
+      ],
+      "passes": true,
+      "order": 34.18
     }
   ]
 }

@@ -8,6 +8,7 @@ import type { Core } from './core';
 import { uid } from './core';
 import { WindowLimit } from './api-security';
 import { PublicError } from './public-error';
+import { IpLoginLimiter } from './ip-login-limiter';
 const scrypt = promisify(scryptCallback);
 const hash = (s: string) => createHash('sha256').update(s).digest('hex');
 const random = () => randomBytes(32).toString('hex');
@@ -258,11 +259,16 @@ export class Auth {
     this.store.put('authLimits', row);
     if (row.count > 120) throw new AccessError('Too many sign-in attempts. Try again shortly.');
   }
+  /** Spec file 01, row 1: sign-in failures per socket address (never a forwarded header). */
+  private readonly ipLogins = new IpLoginLimiter();
   async route(action: string, req: Request, res: Response) {
     const actor = res.locals.identity as Identity | undefined;
     if (action === 'setup' || action === 'login' || action === 'accept') {
       this.attempt();
       const input = credentials.parse(req.body);
+      const ip = req.socket?.remoteAddress || 'unknown';
+      if (action === 'login' && this.ipLogins.isBlocked(ip, Date.now()))
+        throw new AccessError('Too many failed sign-ins from this address. Try again in 15 minutes.');
       if (action === 'setup') {
         if (this.configured()) throw new AccessError('Owner already configured');
         const password = await passwordHash(input.password);
@@ -330,10 +336,12 @@ export class Auth {
           count: failure?.until > Date.now() ? failure.count + 1 : 1,
           until: Date.now() + 900000,
         });
+        this.ipLogins.recordFailure(ip, Date.now());
         this.audit(undefined, 'auth.login', '', 'denied');
         throw new AccessError('Email or password incorrect, or account unavailable');
       }
       this.store.remove('authLimits', failureId);
+      this.ipLogins.recordSuccess(ip);
       this.audit(user, 'auth.login');
       this.issue(req, res, user);
       return;

@@ -120,3 +120,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 
 ## Checkpoint 11:08:22 UTC
 - Full unit suite: 256 files, 856 passed, 2 skipped (858), exit 0. Typecheck exit 0.
+- Decision AUD-01-001-R: the sign-in IP limit keys on req.socket.remoteAddress only. Forwarded headers are ignored so they cannot clear or spoof the limit. Behind a tunnel, all sign-ins may share one socket address; this is a known consequence, recorded here. Existing email lock and the shared 120/min bucket stay as they were.

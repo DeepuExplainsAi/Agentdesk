@@ -102,3 +102,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-04-002-E: 100 members per team: the 100th accepted, the 101st refused. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
 - AUD-04-002-F: 10 concurrent sessions per member: the 10th kept, the 11th drops the oldest. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
 - AUD-04-069-F: Download caps (row 156): 4 concurrent, 2 GB, 300000 ms stall, each at the cap and one over. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
+- AUD-01-001-R: per-IP sign-in limit wired into server/auth.ts login (socket address, not headers). 4 passed; 2 failed before wiring (red). 60 auth-related files, 300 tests passed.
