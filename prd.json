@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to S done (teardown, dependency graph, deep-link router, single-instance lock, scheduler and holds, recovery values, idle-restart barriers, durable mailbox, request guard, draft sweeper, lanes, coalescing and steering, automation server rules, calendar feed body and handler, per-IP login limiter (wired), byte budgets, session slots). Open: binding the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes, coalescing, mailbox and draft sweeper into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to U done (teardown, dependency graph, deep-link router, single-instance lock, scheduler and holds, recovery values, idle-restart barriers, durable mailbox, request guard, draft sweeper, lanes, coalescing and steering, automation server rules, calendar feed body and handler, per-IP login limiter (wired), byte budgets, session slots, viewer grants, live view credits and move hold). Open: binding the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes, coalescing, mailbox and draft sweeper into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11876,6 +11876,19 @@
       ],
       "passes": true,
       "order": 34.2
+    },
+    {
+      "id": "AUD-01-001-U",
+      "title": "Live browser view: 4 frames in flight with credits, 1 s pointer move hold",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/live-view-credits.ts FrameCredits (4 in flight; the fifth waits until an ack; an ack with none in flight creates no credit) and moveSendDue (1000 ms hold, reuses MOVE_COALESCE_MS). Test tests/aud-01-001-u-live-view-credits.test.ts (4 tests). Red first: module missing (file-level FAIL). Gateway socket and JPEG frames are not built."
+      ],
+      "passes": true,
+      "order": 34.21
     }
   ]
 }
