@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AL done. Open: sampler for RSS, event loop, queues and disk (writes to the rotating log); the range entries of the teardown map (section 8.9) and their handlers; updater and minimum-version service (live update server is blocked); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AM done. Open: sampler that feeds the latency histogram from a live timer and writes the rotating log every 60 s; the range entries of the teardown map (section 8.9) and their handlers; updater and minimum-version service (live update server is blocked); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -12110,6 +12110,19 @@
       ],
       "passes": true,
       "order": 34.38
+    },
+    {
+      "id": "AUD-01-001-AM",
+      "title": "Event-loop latency histogram in 20 ms buckets, reset on snapshot",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/loop-latency.ts LoopLatencyHistogram (LOOP_BUCKET_MS 20). record() buckets a delay by its 20 ms floor; negative and non-finite delays are ignored; snapshot() returns bucket-start keys in ascending order and clears the counts. Test tests/aud-01-001-am-loop-latency.test.ts (4 tests). Red first: module missing (file-level FAIL). Not yet fed by a timer on the event loop."
+      ],
+      "passes": true,
+      "order": 34.39
     }
   ]
 }
