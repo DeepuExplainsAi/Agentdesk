@@ -96,3 +96,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-N: calendar feed body (RFC 5545 render, escaping, 75-octet folding, 32-byte path secret). 5 passed, red first (module missing).
 - AUD-01-001-O: per-IP sign-in limiter (5 failures per 15 min, 10000 table). 5 passed, red first (module missing). Not wired into sign-in yet.
 - AUD-01-001-P: byte budgets (viewer request 2 MiB, signals 1 MiB, assets 32 MiB; clipboard 1 MiB). 5 passed, red first (module missing); one error message aligned to test wording.
+- AUD-01-001-Q: session slots (4 concurrent), 60 s unconnected TTL, 1 s move hold. 5 passed, red first (module missing).
