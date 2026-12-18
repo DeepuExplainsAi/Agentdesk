@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to O done (teardown, dependency graph, deep-link router, single-instance lock, scheduler and holds, recovery values, idle-restart barriers, durable mailbox, request guard, draft sweeper, lanes, coalescing and steering, automation server rules, calendar feed body, per-IP login limiter). Open: wiring the IP limiter into sign-in; the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes and coalescing into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to P done (teardown, dependency graph, deep-link router, single-instance lock, scheduler and holds, recovery values, idle-restart barriers, durable mailbox, request guard, draft sweeper, lanes, coalescing and steering, automation server rules, calendar feed body, per-IP login limiter, byte budgets). Open: attaching the IP limiter to sign-in and the budgets to the proxies; the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes and coalescing into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11759,6 +11759,19 @@
       ],
       "passes": true,
       "order": 34.15
+    },
+    {
+      "id": "AUD-01-001-P",
+      "title": "Byte budgets for viewer proxy (2 MiB request, 1 MiB signals, 32 MiB assets) and 1 MiB clipboard paste",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/byte-budget.ts ByteBudget reserves bytes up to a limit (refuses without reserving when over), releases never below zero, refuses negative or fractional sizes; caps VIEWER_REQUEST_CAP 2 MiB, VIEWER_SIGNAL_CAP 1 MiB, VIEWER_ASSET_CAP 32 MiB, CLIPBOARD_PASTE_CAP 1 MiB. Test tests/aud-01-001-p-byte-budget.test.ts (5 tests). Red first: module missing (file-level FAIL). Test wording and one error message were aligned once (code only). Not yet attached to the proxies."
+      ],
+      "passes": true,
+      "order": 34.16
     }
   ]
 }
