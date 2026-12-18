@@ -3878,14 +3878,14 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Slice A (done): idle background tab unload is 900000 ms (BROWSER_IDLE_UNLOAD_MS in server/browser.ts). Test tests/aud-04-idle-tab-timeout.test.ts.",
-        "Download caps are built in AUD-01-020 (slices A and B), which holds the live stall part.",
-        "Not built: sleep calls capped at 25000 ms, script source 20000 characters, result 1048576 bytes, execution timeout 120000 ms. The agent browser has no script or sleep action (click, type, press, back, forward, reload, scroll only)."
+        "Slice A (done): idle background tab unload 900000 ms (BROWSER_IDLE_UNLOAD_MS). Test tests/aud-04-idle-tab-timeout.test.ts.",
+        "Built as pure limits in server/script-limits.ts: sleep clamp 25000 ms (AUD-04-069-B), script source refuse past 20000 characters (AUD-04-069-C), result refuse past 1048576 bytes (AUD-04-069-D), execution timeout clamp 120000 ms (AUD-04-069-E). Download caps are in AUD-01-020.",
+        "Live part, blocked: enforcement needs an injected-script browser action. The agent browser has no script or sleep action (click, type, press, back, forward, reload, scroll only)."
       ],
       "passes": false,
       "order": 216,
       "blocked": true,
-      "reason": "Needs a spec-owner decision: the spec caps an injected-script capability that the agent browser does not have. Building one is a new code-execution surface."
+      "reason": "Caps are built and unit-tested (server/script-limits.ts); enforcement needs an injected-script browser action, which the agent browser does not have."
     },
     {
       "id": "AUD-04-070",

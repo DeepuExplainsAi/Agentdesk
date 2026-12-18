@@ -97,3 +97,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## AUD-04-069 script caps (Order 36 batch)
 - Sleep: clamp to 25000 ms. Source: refuse past 20000 code points. Result: refuse past 1048576 bytes. Timeout: clamp to 120000 ms.
 - Enforcement needs an injected-script browser action, which does not exist. Parent stays blocked on that live caller.
+- Reversal: the earlier decision not to build the script caps is replaced. Pure limits add no execution surface. Enforcement waits for a script caller.

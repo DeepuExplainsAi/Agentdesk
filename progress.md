@@ -69,3 +69,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-04-069-C: script source cap 20000 characters, refuse not truncate. 2 passed. Red first (2 failed).
 - AUD-04-069-D: result cap 1048576 bytes, refuse not truncate. 2 passed. Red first.
 - AUD-04-069-E: execution timeout clamp 120000 ms. 2 passed. Red first (1 failed).
+- AUD-04-069 parent: all four caps built as pure limits; parent blocked on the injected-script caller (live part).
