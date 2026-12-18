@@ -1,9 +1,19 @@
 import { unbindAuditStore } from './audit';
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync, chmodSync, existsSync } from 'node:fs';
+import { mkdirSync, chmodSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
+/** The persisted database is from a newer binary. This binary refuses it and does not change it. */
+export const HIGHEST_SUPPORTED_MIGRATION = 3;
+export class NewerDatabaseError extends Error {
+  constructor(
+    readonly persisted: number,
+    readonly supported: number,
+  ) {
+    super(`Database schema ${persisted} is newer than supported ${supported}`);
+  }
+}
 export class Store {
   db: DatabaseSync;
   private depth = 0;
@@ -27,6 +37,22 @@ export class Store {
     chmodSync(dir, 0o700);
     this.db = new DatabaseSync(join(dir, 'agentdesk.db'));
     this.statements = new StatementCache(64, (sql) => this.db.prepare(sql));
+    // Spec file 01, row 4: a database newer than this binary is refused before anything is written.
+    const hasMigrations = this.db
+      .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='migrations'")
+      .get();
+    if (hasMigrations) {
+      const persisted = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;
+      if (persisted > HIGHEST_SUPPORTED_MIGRATION) {
+        this.db.close();
+        writeFileSync(
+          join(dir, 'newer-database-halt.json'),
+          JSON.stringify({ persisted, supported: HIGHEST_SUPPORTED_MIGRATION, at: Date.now() }),
+          { mode: 0o600 },
+        );
+        throw new NewerDatabaseError(persisted, HIGHEST_SUPPORTED_MIGRATION);
+      }
+    }
     try {
       this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
       if (

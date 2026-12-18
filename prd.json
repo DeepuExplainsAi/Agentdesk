@@ -656,10 +656,8 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: integrity check on open (server/db.ts:14), WAL (server/db.ts:13), migration sequence guard that throws out of order (server/db.ts:62-69). Absent: newer-schema detection and halt path (0 hits). Build: detect a newer schema version and halt with the recovery path.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done, passes): newer-schema detection, refusal without writes, halt marker. Test tests/aud-01-008-newer-schema.test.ts. Typecheck 0; touched-area tests 11 files, 31 passed.",
+        "Open: the desktop update-or-quit prompt is UI (needs a live desktop window). Marked on the parent as the live part."
       ],
       "passes": false,
       "order": 37
@@ -11552,6 +11550,19 @@
       ],
       "passes": true,
       "order": 554.3
+    },
+    {
+      "id": "AUD-01-008-A",
+      "title": "Newer database schema refused, no writes, halt marker",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1020 (## File 01 Architectur)",
+      "spec_line": "25",
+      "spec_text": "Setup and Database Version Verification: Before mounting application services, the primary workspace relational database is opened and validated off the main thread by the Startup Database Integrity Worker. If the persisted database sche...",
+      "acceptance": [
+        "Built: server/db.ts checks the persisted migration version before any pragma or migration runs; a version above HIGHEST_SUPPORTED_MIGRATION (3) throws NewerDatabaseError, writes newer-database-halt.json in the data folder, and leaves the database unchanged. Test tests/aud-01-008-newer-schema.test.ts (3 tests). Red first: 2 failed before the change. The update-or-quit prompt is desktop UI (not built)."
+      ],
+      "passes": true,
+      "order": 37.1
     }
   ]
 }

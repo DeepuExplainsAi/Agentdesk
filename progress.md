@@ -75,3 +75,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-04-081-E: throttle notice to waiters. 3 passed. Red first (3 failed). AUD-04-081 parent open: the pool class calling C, D and E is the next slice.
 - Checkpoint 10:41:10 UTC: full unit suite 238 files, 773 passed, 2 skipped (775), exit 0.
 - AUD-00-264: blocked. The spec gives ~40 stores without naming them; spec-owner list needed.
+- AUD-01-008-A: newer database refused before any write, halt marker written. 3 passed, red first (2 failed). Touched-area 11 files, 31 passed.
