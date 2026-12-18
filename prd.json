@@ -11509,6 +11509,19 @@
       ],
       "passes": true,
       "order": 216.5
+    },
+    {
+      "id": "AUD-04-081-C",
+      "title": "Mail pool idle spare eviction: IMAP 90000 ms, SMTP 60000 ms",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1475 (## File 04 Edge cases)",
+      "spec_line": "185",
+      "spec_text": "Connection Pool and Adaptive Throttling: Evicts idle spare pooled IMAP and SMTP clients after 90,000 milliseconds (60,000 milliseconds SMTP idle). Provider rate-limit or throttle rejections trigger exponential account cooldown timers dou...",
+      "acceptance": [
+        "Built: shouldEvictIdleSpare in server/mail-pool-policy.ts; evicts an idle, not-in-use spare client strictly past 90000 ms (IMAP) or 60000 ms (SMTP). Test tests/aud-04-081-c-mail-idle-eviction.test.ts (4 tests). Red first: module missing (file-level FAIL). No mail pool exists yet to call it."
+      ],
+      "passes": true,
+      "order": 554.1
     }
   ]
 }

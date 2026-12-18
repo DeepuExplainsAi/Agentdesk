@@ -1,0 +1,15 @@
+// Spec file 04, row 185: mail connection pool policy. Pure: callers supply the clock and client state.
+
+export const MAIL_IDLE_EVICT_MS = { imap: 90000, smtp: 60000 } as const;
+export type MailProtocol = keyof typeof MAIL_IDLE_EVICT_MS;
+
+/** An idle spare client is evicted only when it is not in use and idle strictly past its protocol limit. */
+export function shouldEvictIdleSpare(client: {
+  protocol: MailProtocol;
+  idleSince: number;
+  now: number;
+  inUse: boolean;
+}): boolean {
+  if (client.inUse) return false;
+  return client.now - client.idleSince > MAIL_IDLE_EVICT_MS[client.protocol];
+}
