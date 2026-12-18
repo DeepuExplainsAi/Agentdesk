@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AI done (through threshold watch, including the AH teardown priority fix). Open: sampler for RSS, event loop, queues and disk; the spec teardown map entries as registrations (section 8.9); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AJ done (through update timings). Open: sampler for RSS, event loop, queues and disk; the spec teardown map entries as registrations; updater and minimum-version service (live update server is blocked); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -12071,6 +12071,19 @@
       ],
       "passes": true,
       "order": 34.35
+    },
+    {
+      "id": "AUD-01-001-AJ",
+      "title": "Update and minimum-version check timings: 12 s then hourly; 15 s then every 6 h; 90/120/300 s and 10 s timeouts",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/update-timing.ts (UPDATE_FIRST_CHECK_MS 12000, UPDATE_INTERVAL_MS 3600000, UPDATE_CHECK_TIMEOUT_MS 90000, UPDATE_STALL_MS 120000, UPDATE_INSTALL_TIMEOUT_MS 300000, UPDATE_LOG_BYTES 1 MiB, MIN_VERSION_FIRST_MS 15000, MIN_VERSION_INTERVAL_MS 6 h, MIN_VERSION_HTTP_TIMEOUT_MS 10000) with nextUpdateCheck and nextMinVersionCheck. Test tests/aud-01-001-aj-update-timing.test.ts (3 tests). Red first: module missing (file-level FAIL). No updater or HTTP client is built."
+      ],
+      "passes": true,
+      "order": 34.36
     }
   ]
 }
