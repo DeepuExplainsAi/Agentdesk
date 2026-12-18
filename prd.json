@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AJ done (through update timings). Open: sampler for RSS, event loop, queues and disk; the spec teardown map entries as registrations; updater and minimum-version service (live update server is blocked); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AK done. Open: sampler for RSS, event loop, queues and disk (writes to the rotating log); the spec teardown map entries as registrations; updater and minimum-version service (live update server is blocked); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -12084,6 +12084,19 @@
       ],
       "passes": true,
       "order": 34.36
+    },
+    {
+      "id": "AUD-01-001-AK",
+      "title": "Resource watchdog sample log: 1 MiB rotating file with one .1 backup",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/rotating-sample-log.ts RotatingSampleLog (SAMPLE_LOG_BYTES 1048576). A line that would pass the limit moves the file to .1 (replacing any older backup) and starts a new file; a single line larger than the limit is written to an empty file without rotating again. Test tests/aud-01-001-ak-rotating-log.test.ts (3 tests). Red first: module missing (file-level FAIL). The watchdog does not write to it yet."
+      ],
+      "passes": true,
+      "order": 34.37
     }
   ]
 }

@@ -125,3 +125,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-AH: teardown priorities accept fractional values (spec 9.8, 40.5, 110.25). Correction to AUD-01-001-A: the whole-number rule could not hold the spec map. 2 new tests red before the change, 8 of 8 pass after.
 - AUD-01-001-AI: resource watchdog threshold (5 readings, 5 point clear, 24 h suppression). 5 passed, red first (module missing).
 - AUD-01-001-AJ: update and minimum-version timings (12 s then hourly; 15 s then 6 h; 90/120/300 s and 10 s). 3 passed, red first (module missing).
+- AUD-01-001-AK: rotating 1 MiB sample log with .1 backup. 3 passed, red first (module missing).
