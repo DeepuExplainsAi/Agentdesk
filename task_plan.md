@@ -99,3 +99,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Enforcement needs an injected-script browser action, which does not exist. Parent stays blocked on that live caller.
 - Reversal: the earlier decision not to build the script caps is replaced. Pure limits add no execution surface. Enforcement waits for a script caller.
 - AUD-04-081 growth freeze decision: starts at a failed growth attempt (spec does not name the trigger). Allowed strictly after 120000 ms.
+
+## Checkpoint 10:41:10 UTC
+- Full unit suite: 238 files, 773 passed, 2 skipped (775), exit 0. Typecheck exit 0 at each story.
+- Since 10:19: AUD-04-002-C (parent AUD-04-002 passes), AUD-04-069-B..E (parent blocked on injected-script caller), AUD-04-081-C..E (parent open, pool class next).
