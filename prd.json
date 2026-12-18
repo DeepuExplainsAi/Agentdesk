@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to Z done (through workspace WebSocket limits). Open: binding the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AA done (through automation token files). Open: binding the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11954,6 +11954,19 @@
       ],
       "passes": true,
       "order": 34.26
+    },
+    {
+      "id": "AUD-01-001-AA",
+      "title": "Automation token files: 32-byte token written atomically to token and header hint files, constant-time match",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/automation-token-files.ts writeAutomationTokenFiles writes a 43-character base64url token and an Authorization header hint file via temp file and rename, mode 0600; readAutomationToken reads it back; tokenMatches compares in constant time. Test tests/aud-01-001-aa-automation-token-files.test.ts (3 tests). Red first: module missing (file-level FAIL). The HTTP listener is not bound yet."
+      ],
+      "passes": true,
+      "order": 34.27
     }
   ]
 }
