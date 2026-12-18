@@ -11496,6 +11496,19 @@
       ],
       "passes": true,
       "order": 216.4
+    },
+    {
+      "id": "AUD-04-069-E",
+      "title": "Script execution timeout 120000 ms (clamp)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1458 (## File 04 Edge cases)",
+      "spec_line": "156",
+      "spec_text": "Script Evaluation and Sleep Bounds: Injected browser scripts cap sleep calls at 25,000 milliseconds, script source length at 20,000 characters, evaluated result size at 1,048,576 bytes, and execution timeout at 120,000 milliseconds. Idle...",
+      "acceptance": [
+        "Built: clampScriptTimeout in server/script-limits.ts clamps to 120000 ms; zero, negative or non-finite is refused. Test tests/aud-04-069-e-script-timeout-cap.test.ts (2 tests). Red first: 1 failed before the module."
+      ],
+      "passes": true,
+      "order": 216.5
     }
   ]
 }

@@ -28,3 +28,11 @@ export function checkScriptResult(result: string): number {
     throw new Error(`Script result is limited to ${SCRIPT_RESULT_MAX_BYTES} bytes`);
   return bytes;
 }
+
+export const SCRIPT_TIMEOUT_MAX_MS = 120000;
+
+/** A requested execution timeout is clamped to 120000 ms. A zero, negative or non-finite one is refused. */
+export function clampScriptTimeout(ms: number): number {
+  if (!Number.isFinite(ms) || ms <= 0) throw new Error('Timeout must be a finite, positive number of milliseconds');
+  return Math.min(ms, SCRIPT_TIMEOUT_MAX_MS);
+}
