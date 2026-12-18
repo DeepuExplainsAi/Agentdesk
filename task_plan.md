@@ -79,3 +79,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## Checkpoint 15:58:01 UTC (Order 36 turn)
 - Full unit suite: 226 files, 742 passed, 2 skipped (744), exit 0. Typecheck (`npx tsc --noEmit -p .`) exit 0.
 - Delegation: tests/delegation.test.ts 11 passed. No test named "1440" found in tests/, so the gate recorded for delegation 1440 is not reproduced in this run. Not fixed here.
+
+- AUD-00-264 slice A: versioned encrypted config store (server/encrypted-config.ts), 3 tests. Parent open; keychain live part.

@@ -60,3 +60,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-260 slice A: 4 passed (cache reuse, LRU eviction with hit refresh, positive capacity, store exposes cache). Red first (module missing). Parent blocked: 70+ migrations need the spec table list, which is absent.
 - AUD-00-261 slice A: restart idempotency test 1 passed on first run (not red-first; existing sync behaviour). Row question answered: no retention pruner exists (searched server/*.ts for retention and prune). Parent blocked on missing retention period.
 - AUD-00-218: blocked. No agent database or table tool exists (searched server/agent-tools.ts), so there is no caller to route reads through the host.
+- AUD-00-264 slice A: 3 passed (round trip with plaintext absent, wrong key refused, temp file cleaned, non-32-byte key refused, newer version refused). Red first: module missing. Parent open: ~40 store coverage not built; keychain key derivation is the live part.

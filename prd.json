@@ -544,13 +544,12 @@
       "status": "MISSING",
       "code_path": "Partial",
       "acceptance": [
-        "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: AES-GCM secret store keyed by AGENTDESK_DESKTOP_KEY (server/secrets.ts); atomic write and rename (server/knowledge.ts:7-8; server/host-volume.ts:266). Absent: the OS keychain (no keychain or safeStorage hit in desktop or server). Build: derive the master key from the OS keychain and cover the spec's store suite.",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): server/encrypted-config.ts versioned AES-256-GCM config file, written to a temp file and renamed into place; refuses a wrong key, a non-32-byte key, and a newer version. Test tests/aud-00-264-encrypted-config.test.ts (3 tests).",
+        "Open: covering the spec's ~40 config stores with this store (not built). Live part: deriving the master key from the OS keychain (safeStorage); no keychain hit exists in desktop or server, and it needs a real OS keychain to verify."
       ],
       "passes": false,
-      "order": 31
+      "order": 31,
+      "blocked": false
     },
     {
       "id": "AUD-00-265",
