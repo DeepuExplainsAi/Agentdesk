@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AF done (through relay limits). Open: binding the listeners in section 6.1 as running servers (safe-mode, setup portal, MCP bridge, OAuth callback, SOCKS relay, and the rest); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AG done (through relay and repository timings). Open: binding the listeners in section 6.1 as running servers (safe-mode, setup portal, MCP bridge, OAuth callback, SOCKS relay, and the rest); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -12032,6 +12032,19 @@
       ],
       "passes": true,
       "order": 34.32
+    },
+    {
+      "id": "AUD-01-001-AG",
+      "title": "Relay and repository proxy timings: 2 s stop grace, 1 s drain, 300 s request, 20 s connect",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/relay-timing.ts (RELAY_STOP_GRACE_MS 2000, RELAY_DRAIN_MS 1000, REPO_REQUEST_TIMEOUT_MS 300000, REPO_CONNECT_TIMEOUT_MS 20000) and stopGraceExpired. Test tests/aud-01-001-ag-relay-timing.test.ts (2 tests). Red first: module missing (file-level FAIL). The relay process and repository proxy are not built."
+      ],
+      "passes": true,
+      "order": 34.33
     }
   ]
 }
