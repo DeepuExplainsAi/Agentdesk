@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AB done (through setup portal policy). Open: binding the listeners in section 6.1 as running servers (including the setup portal listener); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AC done (through safe-mode trigger). Open: binding the listeners in section 6.1 as running servers (including safe-mode and setup portal listeners); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11980,6 +11980,19 @@
       ],
       "passes": true,
       "order": 34.28
+    },
+    {
+      "id": "AUD-01-001-AC",
+      "title": "Safe-mode trigger: 3 consecutive crashes or a newer database",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/crash-loop-policy.ts safeModeRequired (true at 3 consecutive crashes or when a newer database blocks startup; SAFE_MODE_CRASH_LOOP 3). Test tests/aud-01-001-ac-safe-mode.test.ts (4 tests). Red first: the first run exposed a name clash with an existing module (server/safe-mode.ts); that file was restored from git and the new module was renamed. Safe-mode HTTP server is not built."
+      ],
+      "passes": true,
+      "order": 34.29
     }
   ]
 }
