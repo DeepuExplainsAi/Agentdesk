@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slice A (done): teardown registry (AUD-01-001-A). Slice B (done): dependency service graph start order (AUD-01-001-B).",
+        "Slice A (done): teardown registry. Slice B (done): dependency service graph. Slice C (done): deep-link router (pure routing). Open: single-instance lock and forwarding of deep links into the running instance; the embedded browser and window manager; turn drain scheduler and durable mailbox; the 14 local servers.",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11590,6 +11590,19 @@
       ],
       "passes": true,
       "order": 34.2
+    },
+    {
+      "id": "AUD-01-001-C",
+      "title": "Deep-link router: invite, marketplace, extension handoff, OAuth callback",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: routeDeepLink in server/deep-link-router.ts routes the four kinds under the app scheme and refuses other schemes, unknown paths, and invalid ids or tokens. Decision in task_plan.md: scheme and path shapes are chosen here (the spec names the kinds only). Test tests/aud-01-001-c-deep-link-router.test.ts (5 tests). Red first: module missing (file-level FAIL)."
+      ],
+      "passes": true,
+      "order": 34.3
     }
   ]
 }
