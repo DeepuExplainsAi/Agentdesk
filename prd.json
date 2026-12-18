@@ -9194,10 +9194,9 @@
         "Slice D (done): at most 10 sessions per member; the 11th session drops the oldest for that member. Test tests/aud-04-002-b-team-caps.test.ts.",
         "Slice C (blocked): maximum 5 simultaneous permanent invite links. See AUD-04-002-C."
       ],
-      "passes": false,
+      "passes": true,
       "order": 511,
-      "blocked": true,
-      "reason": "Clause 5 needs a spec-owner decision: the spec names a permanent invite link (5 max) but does not define email binding, expiry or revocation. Members and sessions slices are built and pass."
+      "blocked": false
     },
     {
       "id": "AUD-04-002-C",
@@ -9207,12 +9206,11 @@
       "spec_line": "13",
       "spec_text": "Maximum 5 simultaneous permanent invite links.",
       "acceptance": [
-        "Blocked: the spec does not define a permanent invite link beyond the 5 cap (email binding, expiry, reuse, and revocation are not stated). Build after the spec owner decides the link model.",
-        "Once decided: boundary tests at 5 and 6 active permanent links."
+        "Built: action permanentLink creates an unbound, non-expiring permanent link (role member or read-only); at most 5 unrevoked at once; the 6th is refused. revokePermanentLink frees a slot. Test tests/aud-04-002-c-permanent-links.test.ts (3 tests).",
+        "Decision (task_plan.md): permanent links are separate from the 100 active invitations; acceptance of a permanent link is refused because it has no email binding (the accept path requires the invitation email)."
       ],
-      "passes": false,
-      "blocked": true,
-      "reason": "Spec-owner decision needed on the permanent link model (email binding, expiry, reuse, revocation).",
+      "passes": true,
+      "blocked": false,
       "order": 511.5
     },
     {

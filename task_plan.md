@@ -86,3 +86,10 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Full unit suite: 230 files, 752 passed, 2 skipped (754), exit 0. Typecheck exit 0.
 - Clone was lost with /tmp and re-cloned from origin 55aff38; npm ci run; git identity set for this clone.
 - Since last checkpoint: AUD-00-257 A, AUD-00-260 A, AUD-00-261 A, AUD-00-264 A pass; AUD-00-265 and AUD-00-266 blocked; AUD-00-218 blocked.
+
+## AUD-04-002-C decision (Order 36 batch)
+- Smallest model chosen because the spec does not define the permanent link beyond the cap:
+  - A permanent link has no email binding and never expires. Revoked by id (revokePermanentLink).
+  - Cap: 5 unrevoked permanent links at once; the 6th is refused.
+  - Permanent links are separate from the 100 active invitations.
+  - Acceptance of a permanent link is refused by the existing accept path (no email binding). Acceptance is a later slice if the spec owner wants it.

@@ -454,6 +454,37 @@ export class Auth {
       this.audit(actor, 'team.invite', value.email);
       return { token, expiresAt };
     }
+    // Spec file 04, section 4: maximum 5 simultaneous permanent invite links. Unbound, no expiry, revoked by id.
+    if (action === 'permanentLink') {
+      const value = z.object({ role: z.enum(['member', 'read-only']) }).parse(input);
+      const open = this.store
+        .all<any>('authInvites')
+        .filter((invite) => invite.permanent && !invite.revoked).length;
+      if (open >= 5)
+        throw new PublicError('Permanent invitation link limit reached (5). Revoke one first.');
+      const token = random();
+      const id = hash(token);
+      this.store.put('authInvites', {
+        id,
+        permanent: true,
+        revoked: false,
+        role: value.role,
+        agentIds: [],
+        used: false,
+        expiresAt: null,
+        createdAt: Date.now(),
+      });
+      this.audit(actor, 'team.permanentLink', id);
+      return { id, token };
+    }
+    if (action === 'revokePermanentLink') {
+      const { id } = z.object({ id: z.string().length(64) }).parse(input);
+      const row = this.store.get<any>('authInvites', id);
+      if (!row || !row.permanent) throw new AccessError('Not found', 404);
+      this.store.put('authInvites', { ...row, revoked: true });
+      this.audit(actor, 'team.revokePermanentLink', id);
+      return { id };
+    }
     if (action === 'update') {
       const value = z
         .object({
