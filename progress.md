@@ -61,3 +61,6 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-261 slice A: restart idempotency test 1 passed on first run (not red-first; existing sync behaviour). Row question answered: no retention pruner exists (searched server/*.ts for retention and prune). Parent blocked on missing retention period.
 - AUD-00-218: blocked. No agent database or table tool exists (searched server/agent-tools.ts), so there is no caller to route reads through the host.
 - AUD-00-264 slice A: 3 passed (round trip with plaintext absent, wrong key refused, temp file cleaned, non-32-byte key refused, newer version refused). Red first: module missing. Parent open: ~40 store coverage not built; keychain key derivation is the live part.
+- AUD-00-265: blocked. Vault CLI drivers need live CLIs on a host outside the allow list, and the spec gives no CLI backoff values.
+- AUD-00-266: blocked. Passkey and wallet signing need a live authenticator or wallet; no WebAuthn implementation exists.
+- Checkpoint 10:19:30 UTC (clock of the rebuilt sandbox; earlier checkpoint 15:58 was the prior clock): full unit suite 230 files, 752 passed, 2 skipped (754), exit 0. Typecheck exit 0.

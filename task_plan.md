@@ -81,3 +81,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Delegation: tests/delegation.test.ts 11 passed. No test named "1440" found in tests/, so the gate recorded for delegation 1440 is not reproduced in this run. Not fixed here.
 
 - AUD-00-264 slice A: versioned encrypted config store (server/encrypted-config.ts), 3 tests. Parent open; keychain live part.
+
+## Checkpoint 10:19:30 UTC (rebuilt sandbox clock)
+- Full unit suite: 230 files, 752 passed, 2 skipped (754), exit 0. Typecheck exit 0.
+- Clone was lost with /tmp and re-cloned from origin 55aff38; npm ci run; git identity set for this clone.
+- Since last checkpoint: AUD-00-257 A, AUD-00-260 A, AUD-00-261 A, AUD-00-264 A pass; AUD-00-265 and AUD-00-266 blocked; AUD-00-218 blocked.
