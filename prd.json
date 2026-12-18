@@ -11824,6 +11824,19 @@
       ],
       "passes": true,
       "order": 4.6
+    },
+    {
+      "id": "AUD-04-069-F",
+      "title": "Download caps (row 156): 4 concurrent, 2 GB, 300000 ms stall, each at the cap and one over",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1458 (## File 04 Edge cases)",
+      "spec_line": "156",
+      "spec_text": "Script Evaluation and Sleep Bounds: Injected browser scripts cap sleep calls at 25,000 milliseconds, script source length at 20,000 characters, evaluated result size at 1,048,576 bytes, and execution timeout at 120,000 milliseconds. Idle...",
+      "acceptance": [
+        "Boundary tests on DownloadPolicy: 4 started, 5th refused; 2 GB exactly ok, one byte more too large; stall at 300000 ms not before. Test tests/aud-04-069-f-download-caps-boundary.test.ts (4 tests)."
+      ],
+      "passes": true,
+      "order": 34.31
     }
   ]
 }
