@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to F done: teardown registry, dependency graph, deep-link router, single-instance lock, turn scheduler arbitration and 16 holds, turn recovery values. Open: idle-restart 14 barriers (section 8.9); wiring of scheduler and backoff into the runtime; embedded browser and window manager; durable mailbox; the 14 local servers.",
+        "Slices A to G done: teardown registry, dependency graph, deep-link router, single-instance lock, turn scheduler arbitration and 16 holds, turn recovery values, idle-restart barrier model. Open: wiring of the scheduler, backoff and barrier model into the runtime and poll loop; embedded browser and window manager; durable mailbox; the 14 local servers.",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11642,6 +11642,19 @@
       ],
       "passes": true,
       "order": 34.6
+    },
+    {
+      "id": "AUD-01-001-G",
+      "title": "Idle-restart barrier model: 14 barriers, 5 s poll, 24 h hosted deferral with jitter",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/idle-restart.ts. IDLE_RESTART_BARRIERS lists the 14 barriers in spec order; openBarriers reports the open ones; restartDecision waits while any barrier is open, restarts when none is, and on a hosted install forces the restart once deferral reaches 24 h plus the jitter (jitter 0 to 30 min). Test tests/aud-01-001-g-idle-restart.test.ts (5 tests). Red first: module missing (file-level FAIL). Poll loop and live barrier sources are not built."
+      ],
+      "passes": true,
+      "order": 34.7
     }
   ]
 }

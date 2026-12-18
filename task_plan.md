@@ -110,3 +110,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Full unit suite: 241 files, 785 passed, 2 skipped (787), exit 0. Typecheck exit 0.
 - Failure found at 10:46 (storage-cleanup, 1 test) was caused by the newer-schema check placement (904a215). Fixed by moving the check inside the try block, so the existing close-on-failure path runs.
 - AUD-01-001-C decision: deep-link scheme agentdesk:; invite token 64 safe characters; marketplace agent or skill with a safe id; extension handoff code 6 to 64 alphanumeric; OAuth callback needs state and code. Other schemes and paths refused.
+- AUD-01-001-G decision: hosted installs force the restart when deferral reaches 24 h plus the jitter for that restart (jitter 0 to 30 min). The spec gives the bound and the spread but not the exact order.
