@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to K done: teardown registry, dependency graph, deep-link router, single-instance lock, turn scheduler arbitration and 16 holds, turn recovery values, idle-restart barrier model, durable mailbox, local request guard, hourly draft sweeper, execution lanes. Open: wiring the guard into the 14 listeners; wiring scheduler, backoff, barriers and lanes into the runtime; turn coalescing and steering; embedded browser and window manager (desktop window: logic and wiring first, live window part blocked).",
+        "Slices A to L done: teardown registry, dependency graph, deep-link router, single-instance lock, turn scheduler arbitration and 16 holds, turn recovery values, idle-restart barrier model, durable mailbox, local request guard, hourly draft sweeper, execution lanes, turn coalescing and steering. Open: wiring the guard into the 14 listeners; wiring scheduler, backoff, barriers, lanes and coalescing into the runtime; embedded browser and window manager (desktop window: logic and wiring first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11707,6 +11707,19 @@
       ],
       "passes": true,
       "order": 34.11
+    },
+    {
+      "id": "AUD-01-001-L",
+      "title": "Turn coalescing and steering: head batch with replies and continuations, steered human messages",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/turn-coalesce.ts coalesceBatch claims the oldest queued item plus co-queued agent replies and plan continuations, oldest first; steeredMessages lists human messages flagged steered for injection into a running turn. Test tests/aud-01-001-l-coalesce.test.ts (3 tests). Red first: module missing (file-level FAIL). Test expectation corrected once (steered human messages are not part of the head batch); code unchanged."
+      ],
+      "passes": true,
+      "order": 34.12
     }
   ]
 }

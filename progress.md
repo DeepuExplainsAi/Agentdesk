@@ -90,3 +90,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-I: local request guard (Host, Origin, fetch-site, constant-time token, 4 KiB portal body limit). 7 passed, red first (module missing).
 - AUD-01-001-J: hourly draft sweeper (DRAFT_SWEEP_INTERVAL_MS 3600000). 2 passed, red first (module missing).
 - AUD-01-001-K: execution lanes (main, external, channel, task). 4 passed, red first (module missing).
+- AUD-01-001-L: turn coalescing (head with replies and continuations) and steering. 3 passed, red first (module missing). One test expectation corrected (steered human message is not in the head batch).
