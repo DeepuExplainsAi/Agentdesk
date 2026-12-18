@@ -88,3 +88,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 10:55:45 UTC: full unit suite 246 files, 808 passed, 2 skipped (810), exit 0. Typecheck exit 0.
 - AUD-01-001-H: durable mailbox over Store (idempotent post, queued deliveries, claim, 10 attachments, 10 min edit lock, 24 h draft sweep). 7 passed, red first (module missing). Idempotency check moved inside the transaction.
 - AUD-01-001-I: local request guard (Host, Origin, fetch-site, constant-time token, 4 KiB portal body limit). 7 passed, red first (module missing).
+- AUD-01-001-J: hourly draft sweeper (DRAFT_SWEEP_INTERVAL_MS 3600000). 2 passed, red first (module missing).
