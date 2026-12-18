@@ -567,7 +567,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 32
+      "order": 32,
+      "blocked": true,
+      "reason": "Vault CLI drivers need the external CLIs installed and verified on a live host; installers need vendor hosts outside the sandbox allow list; the spec gives no backoff values for these CLI checks (its only backoff curve is the account socket reconnect)."
     },
     {
       "id": "AUD-00-266",
@@ -585,7 +587,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 33
+      "order": 33,
+      "blocked": true,
+      "reason": "Passkey and wallet signing need a live authenticator or wallet to verify; no WebAuthn implementation exists in the repo."
     },
     {
       "id": "AUD-01-001",
