@@ -107,3 +107,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-S: calendar feed handler (guard, 404 on wrong secret, 405, 200 iCalendar). 5 passed, red first (5 failed before the handler).
 - AUD-01-001-T: viewer grants (60 s TTL, one-time redeem, 60 s reconnect grace). 5 passed, red first (module missing).
 - AUD-01-001-U: live view frame credits (4 in flight) and 1 s move hold. 4 passed, red first (module missing).
+- AUD-01-001-V: streamer policy (3 tries, 5 s probe, 4 slots, 20 s stall, 60 s first frame). 5 passed, red first (module missing).
