@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to W done (through streamer port family). Open: binding the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to X done (through headless boot hang guard). Open: binding the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper and the policies (grants, credits, streamer, boot guard) into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11915,6 +11915,19 @@
       ],
       "passes": true,
       "order": 34.23
+    },
+    {
+      "id": "AUD-01-001-X",
+      "title": "Headless boot hang guard: restart once after 15 min not ready, boot ID guarded",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/boot-hang.ts bootHangAction (none when ready; wait up to 15 minutes; restart once per boot ID; a new boot ID may restart again). BOOT_HANG_LIMIT_MS 900000, BOOT_HANG_POLL_MS 60000. Test tests/aud-01-001-x-boot-hang.test.ts (5 tests). Red first: module missing (file-level FAIL). Poll loop and the process restart are not wired."
+      ],
+      "passes": true,
+      "order": 34.24
     }
   ]
 }
