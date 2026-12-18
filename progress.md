@@ -94,3 +94,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 11:02:13 UTC: full unit suite 251 files, 831 passed, 2 skipped (833), exit 0. Typecheck exit 0. Stories since 10:55 checkpoint: AUD-01-001-H to -L.
 - AUD-01-001-M: automation server rules (forbid Origin, 32 KiB cap, 32-byte base64url token). 5 passed; red first (3 of 5 failed on assertions before change).
 - AUD-01-001-N: calendar feed body (RFC 5545 render, escaping, 75-octet folding, 32-byte path secret). 5 passed, red first (module missing).
+- AUD-01-001-O: per-IP sign-in limiter (5 failures per 15 min, 10000 table). 5 passed, red first (module missing). Not wired into sign-in yet.
