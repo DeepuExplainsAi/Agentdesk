@@ -77,3 +77,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-264: blocked. The spec gives ~40 stores without naming them; spec-owner list needed.
 - AUD-01-008-A: newer database refused before any write, halt marker written. 3 passed, red first (2 failed). Touched-area 11 files, 31 passed.
 - AUD-01-001-A: teardown registry 0 to 130. 6 passed, red first (module missing).
+- AUD-01-001-B: dependency service graph start order. 3 passed, red first (module missing).

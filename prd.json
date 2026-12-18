@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slice A (done): teardown registry (AUD-01-001-A).",
+        "Slice A (done): teardown registry (AUD-01-001-A). Slice B (done): dependency service graph start order (AUD-01-001-B).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11577,6 +11577,19 @@
       ],
       "passes": true,
       "order": 34.1
+    },
+    {
+      "id": "AUD-01-001-B",
+      "title": "Dependency service graph: start order with unknown and cycle refusal",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: startOrder in server/service-graph.ts starts each service after its dependencies; an unknown dependency or a cycle is refused. Decision in task_plan.md (the spec names the graph without detail). Test tests/aud-01-001-b-service-graph.test.ts (3 tests). Red first: module missing (file-level FAIL)."
+      ],
+      "passes": true,
+      "order": 34.2
     }
   ]
 }
