@@ -115,3 +115,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-Z: workspace WebSocket limits (262144 byte frame split, 1 s snapshot, 5 s typing, 200 activities per hour per session). 6 passed, red first (module missing).
 - AUD-01-001-AA: automation token files (atomic write, 0600, header hint, constant-time match). 3 passed, red first (module missing).
 - AUD-01-001-AB: setup portal policy (CSP, x-agentdesk-setup header, same-origin POST, 4 KiB body). 5 passed, red first (module missing).
+- Checkpoint 13:22:21 UTC: full unit suite 271 files, 916 passed, 2 skipped (918), exit 0. Typecheck exit 0. Stories since 12:26: AUD-01-001-X to -AB.
