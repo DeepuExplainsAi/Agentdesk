@@ -11470,6 +11470,19 @@
       ],
       "passes": true,
       "order": 216.1
+    },
+    {
+      "id": "AUD-04-069-C",
+      "title": "Script source cap 20000 characters (refuse, never truncate)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1458 (## File 04 Edge cases)",
+      "spec_line": "156",
+      "spec_text": "Script Evaluation and Sleep Bounds: Injected browser scripts cap sleep calls at 25,000 milliseconds, script source length at 20,000 characters, evaluated result size at 1,048,576 bytes, and execution timeout at 120,000 milliseconds. Idle...",
+      "acceptance": [
+        "Built: checkScriptSource in server/script-limits.ts refuses source past 20000 code points and never truncates. Test tests/aud-04-069-c-script-source-cap.test.ts (2 tests). Red first: 2 failed before the module."
+      ],
+      "passes": true,
+      "order": 216.2
     }
   ]
 }

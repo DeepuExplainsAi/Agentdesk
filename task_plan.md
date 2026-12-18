@@ -93,3 +93,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
   - Cap: 5 unrevoked permanent links at once; the 6th is refused.
   - Permanent links are separate from the 100 active invitations.
   - Acceptance of a permanent link is refused by the existing accept path (no email binding). Acceptance is a later slice if the spec owner wants it.
+
+## AUD-04-069 script caps (Order 36 batch)
+- Sleep: clamp to 25000 ms. Source: refuse past 20000 code points. Result: refuse past 1048576 bytes. Timeout: clamp to 120000 ms.
+- Enforcement needs an injected-script browser action, which does not exist. Parent stays blocked on that live caller.

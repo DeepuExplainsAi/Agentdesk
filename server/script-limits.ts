@@ -8,3 +8,13 @@ export function clampScriptSleep(ms: number): number {
   if (!Number.isFinite(ms) || ms < 0) throw new Error('Sleep must be a finite, non-negative number of milliseconds');
   return Math.min(ms, SCRIPT_SLEEP_MAX_MS);
 }
+
+export const SCRIPT_SOURCE_MAX_CHARS = 20000;
+
+/** Script source is refused past 20000 characters (code points). It is never truncated. Returns the count. */
+export function checkScriptSource(source: string): number {
+  const count = [...source].length;
+  if (count > SCRIPT_SOURCE_MAX_CHARS)
+    throw new Error(`Script source is limited to ${SCRIPT_SOURCE_MAX_CHARS} characters`);
+  return count;
+}
