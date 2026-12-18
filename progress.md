@@ -118,3 +118,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 13:22:21 UTC: full unit suite 271 files, 916 passed, 2 skipped (918), exit 0. Typecheck exit 0. Stories since 12:26: AUD-01-001-X to -AB.
 - AUD-01-001-AC: safe-mode trigger (3 crashes or newer database). 4 passed. Incident: a new file name collided with existing server/safe-mode.ts; the existing file was restored from git (no commit touched it) and the new module is server/crash-loop-policy.ts.
 - AUD-01-001-AD: MCP keepalive and detach timings (20 s, 45 s, 95 s). 3 passed, red first (module missing).
+- AUD-01-001-AE: MCP OAuth proxy caps (4 MiB, 300 s, 3 redirects, 16 KiB form). 4 passed, red first (module missing).
