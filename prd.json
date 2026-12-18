@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to L done: teardown registry, dependency graph, deep-link router, single-instance lock, turn scheduler arbitration and 16 holds, turn recovery values, idle-restart barrier model, durable mailbox, local request guard, hourly draft sweeper, execution lanes, turn coalescing and steering. Open: wiring the guard into the 14 listeners; wiring scheduler, backoff, barriers, lanes and coalescing into the runtime; embedded browser and window manager (desktop window: logic and wiring first, live window part blocked).",
+        "Slices A to M done (teardown, dependency graph, deep-link router, single-instance lock, turn scheduler and holds, turn recovery values, idle-restart barriers, durable mailbox, request guard, draft sweeper, lanes, coalescing and steering, automation server rules). Open: the 13 remaining listeners in section 6.1 as servers; wiring scheduler, backoff, barriers, lanes and coalescing into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11720,6 +11720,19 @@
       ],
       "passes": true,
       "order": 34.12
+    },
+    {
+      "id": "AUD-01-001-M",
+      "title": "Local automation server rules: 32-byte URL-safe token, no Origin header allowed, 32 KiB body cap",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/local-request-guard.ts gains forbidOrigin (any Origin header refused, 403), AUTOMATION_BODY_LIMIT 32 KiB, and newBearerToken (32 random bytes, base64url, 43 characters). Test tests/aud-01-001-m-automation-server.test.ts (5 tests). Red first: 3 of 5 failed on assertions before the change; green with the earlier guard file, 12 of 12. The automation HTTP server itself (127.0.0.1 listener, routes, token file) is not built."
+      ],
+      "passes": true,
+      "order": 34.13
     }
   ]
 }

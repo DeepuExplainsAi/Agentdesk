@@ -92,3 +92,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-K: execution lanes (main, external, channel, task). 4 passed, red first (module missing).
 - AUD-01-001-L: turn coalescing (head with replies and continuations) and steering. 3 passed, red first (module missing). One test expectation corrected (steered human message is not in the head batch).
 - Checkpoint 11:02:13 UTC: full unit suite 251 files, 831 passed, 2 skipped (833), exit 0. Typecheck exit 0. Stories since 10:55 checkpoint: AUD-01-001-H to -L.
+- AUD-01-001-M: automation server rules (forbid Origin, 32 KiB cap, 32-byte base64url token). 5 passed; red first (3 of 5 failed on assertions before change).
