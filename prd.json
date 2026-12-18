@@ -11785,6 +11785,19 @@
       ],
       "passes": true,
       "order": 34.17
+    },
+    {
+      "id": "AUD-04-081-F",
+      "title": "Parsed Retry-After sets the provider hold exactly: held before the end, released at it",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1475 (## File 04 Edge cases)",
+      "spec_line": "185",
+      "spec_text": "Connection Pool and Adaptive Throttling: Evicts idle spare pooled IMAP and SMTP clients after 90,000 milliseconds (60,000 milliseconds SMTP idle). Provider rate-limit or throttle rejections trigger exponential account cooldown timers dou...",
+      "acceptance": [
+        "Built behaviour checked at the boundary: delta-seconds 30 holds 30000 ms (held at 29999, released at 30000); jitter 999999 us to 30999 ms; HTTP date holds to the date; missing header falls back to 60000 ms. Test tests/aud-04-081-f-retry-after-hold.test.ts (4 tests)."
+      ],
+      "passes": true,
+      "order": 34.3
     }
   ]
 }

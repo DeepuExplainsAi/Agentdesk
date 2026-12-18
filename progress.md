@@ -98,3 +98,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-P: byte budgets (viewer request 2 MiB, signals 1 MiB, assets 32 MiB; clipboard 1 MiB). 5 passed, red first (module missing); one error message aligned to test wording.
 - AUD-01-001-Q: session slots (4 concurrent), 60 s unconnected TTL, 1 s move hold. 5 passed, red first (module missing).
 - Checkpoint 11:08:22 UTC: full unit suite 256 files, 856 passed, 2 skipped (858), exit 0. Typecheck exit 0. Stories since 11:02 checkpoint: AUD-01-001-M to -Q.
+- AUD-04-081-F: Parsed Retry-After sets the provider hold exactly: held before the end, released at it. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
