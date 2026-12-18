@@ -13,3 +13,11 @@ export function shouldEvictIdleSpare(client: {
   if (client.inUse) return false;
   return client.now - client.idleSince > MAIL_IDLE_EVICT_MS[client.protocol];
 }
+
+export const POOL_GROWTH_FREEZE_MS = 120000;
+
+/** Growth is frozen for 120000 ms after a failed attempt; allowed again strictly after the freeze. */
+export function canGrowPool(state: { lastFailedAt: number | undefined; now: number }): boolean {
+  if (state.lastFailedAt === undefined) return true;
+  return state.now - state.lastFailedAt > POOL_GROWTH_FREEZE_MS;
+}

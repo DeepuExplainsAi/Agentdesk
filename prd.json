@@ -11522,6 +11522,19 @@
       ],
       "passes": true,
       "order": 554.1
+    },
+    {
+      "id": "AUD-04-081-D",
+      "title": "Mail pool growth freeze 120000 ms after a failed attempt",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1475 (## File 04 Edge cases)",
+      "spec_line": "185",
+      "spec_text": "Connection Pool and Adaptive Throttling: Evicts idle spare pooled IMAP and SMTP clients after 90,000 milliseconds (60,000 milliseconds SMTP idle). Provider rate-limit or throttle rejections trigger exponential account cooldown timers dou...",
+      "acceptance": [
+        "Built: canGrowPool in server/mail-pool-policy.ts; after a failed growth attempt growth is frozen for 120000 ms and allowed strictly after. Decision in task_plan.md (the freeze starts at a failed attempt; the spec does not say what starts it). Test tests/aud-04-081-d-mail-growth-freeze.test.ts (3 tests). Red first: 3 failed before the module."
+      ],
+      "passes": true,
+      "order": 554.2
     }
   ]
 }
