@@ -123,3 +123,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-AG: relay and repository proxy timings (2 s grace, 1 s drain, 300 s, 20 s). 2 passed, red first (module missing).
 - Checkpoint 13:28:39 UTC: full unit suite 276 files, 933 passed, 2 skipped (935), exit 0. Typecheck exit 0. Stories since 13:22: AUD-01-001-AC to -AG.
 - AUD-01-001-AH: teardown priorities accept fractional values (spec 9.8, 40.5, 110.25). Correction to AUD-01-001-A: the whole-number rule could not hold the spec map. 2 new tests red before the change, 8 of 8 pass after.
+- AUD-01-001-AI: resource watchdog threshold (5 readings, 5 point clear, 24 h suppression). 5 passed, red first (module missing).

@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AH done (through the fractional teardown priority fix). Open: the spec teardown map entries as registrations (section 8.9); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AI done (through threshold watch, including the AH teardown priority fix). Open: sampler for RSS, event loop, queues and disk; the spec teardown map entries as registrations (section 8.9); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -12058,6 +12058,19 @@
       ],
       "passes": true,
       "order": 34.34
+    },
+    {
+      "id": "AUD-01-001-AI",
+      "title": "Resource watchdog threshold: 5 readings to raise, 5 point clear hysteresis, 24 h repeat suppression",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/threshold-watch.ts ThresholdWatch (WATCH_SAMPLE_MS 60000, WATCH_READINGS 5, WATCH_CLEAR_MARGIN 5, WATCH_REPEAT_SUPPRESS_MS 86400000). A run of 5 readings at or over the threshold raises once; a reading under the threshold restarts the run; clears only when 5 points below; a repeat within 24 h is suppressed. Test tests/aud-01-001-ai-threshold-watch.test.ts (5 tests). Red first: module missing (file-level FAIL). The sampler (RSS, event loop, disk) is not built."
+      ],
+      "passes": true,
+      "order": 34.35
     }
   ]
 }
