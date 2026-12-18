@@ -87,3 +87,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-G: idle-restart barrier model (14 barriers, 5 s poll, 24 h hosted bound with up to 30 min jitter). 5 passed, red first (module missing).
 - Checkpoint 10:55:45 UTC: full unit suite 246 files, 808 passed, 2 skipped (810), exit 0. Typecheck exit 0.
 - AUD-01-001-H: durable mailbox over Store (idempotent post, queued deliveries, claim, 10 attachments, 10 min edit lock, 24 h draft sweep). 7 passed, red first (module missing). Idempotency check moved inside the transaction.
+- AUD-01-001-I: local request guard (Host, Origin, fetch-site, constant-time token, 4 KiB portal body limit). 7 passed, red first (module missing).

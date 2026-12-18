@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to H done: teardown registry, dependency graph, deep-link router, single-instance lock, turn scheduler arbitration and 16 holds, turn recovery values, idle-restart barrier model, durable mailbox. Open: hourly draft sweep timer and claim wiring into agent turns; lane coalescing and steering; embedded browser and window manager; the 14 local servers.",
+        "Slices A to I done: teardown registry, dependency graph, deep-link router, single-instance lock, turn scheduler arbitration and 16 holds, turn recovery values, idle-restart barrier model, durable mailbox, local request guard. Open: wiring the guard into the 14 listeners; hourly draft sweep and claim wiring; lane coalescing; embedded browser and window manager (desktop window, live part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11668,6 +11668,19 @@
       ],
       "passes": true,
       "order": 34.8
+    },
+    {
+      "id": "AUD-01-001-I",
+      "title": "Local listener request guard: Host, Origin and fetch-site, constant-time token, body limit",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/local-request-guard.ts checkLocalRequest. Host must be on the allow list (421); unsafe methods check Origin (403) and fetch-site (403); token compared in constant time (401); body over the limit refused (413). SETUP_PORTAL_BODY_LIMIT 4096 bytes (spec row 9). Test tests/aud-01-001-i-local-request-guard.test.ts (7 tests). Red first: module missing (file-level FAIL). Not wired into the 14 listeners yet."
+      ],
+      "passes": true,
+      "order": 34.9
     }
   ]
 }
