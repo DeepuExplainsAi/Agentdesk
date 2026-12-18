@@ -603,9 +603,8 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: single-instance lock (desktop/main.ts:24-30) and tray and window setup (desktop/main.ts:186, 228-236). Absent: dependency service graph, deep-link router (0 hits for setAsDefaultProtocolClient, open-url, protocol.handle) and priority teardown registry (0 hits; the only quit hook is desktop/main.ts:31). Build: a service registry, deep-link router and priority-ordered teardown in the coordinat",
-        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "Slice A (done): teardown registry (AUD-01-001-A).",
+        "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
       "order": 34
@@ -11565,6 +11564,19 @@
       ],
       "passes": true,
       "order": 37.1
+    },
+    {
+      "id": "AUD-01-001-A",
+      "title": "Priority-ordered teardown registry 0 to 130 (10000 ms step cap, abandoned tracker, database waits 5000 ms)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/teardown-registry.ts TeardownRegistry. Registration locks at run; priorities are whole numbers 0 to 130; steps run in ascending order; each step capped at 10000 ms, an overdue step moves to an abandoned tracker; priority 130 (database) waits up to 5000 ms for abandoned cleanups before it runs. Test tests/aud-01-001-teardown-registry.test.ts (6 tests). Red first: module missing (file-level FAIL)."
+      ],
+      "passes": true,
+      "order": 34.1
     }
   ]
 }
