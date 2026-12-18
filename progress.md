@@ -82,3 +82,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Fix logged: storage-cleanup.test.ts failed (1 test) after 904a215: the newer-schema check ran before the try block and bypassed the handle close. Moved inside the try (after the PRAGMA exec). Re-run: 241 files pass.
 - AUD-01-001-C: deep-link router (4 kinds, scheme agentdesk:). 5 passed, red first (module missing).
 - AUD-01-001-D: single-instance lock and forwarded launch arguments. 3 passed; not red-first (module and test in one step; failures were fake owner PIDs in test, fixed).
+- AUD-01-001-E: turn scheduler arbitration (human-first, oldest) and 16 ordered pre-flight holds. 5 passed, red first (module missing).

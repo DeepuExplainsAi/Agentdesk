@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slice A teardown registry, B dependency service graph, C deep-link router, D single-instance lock with forwarded arguments (all done). Open: wiring of the lock and router into desktop launch; embedded browser and window manager; turn drain scheduler and durable mailbox; the 14 local servers.",
+        "Slices A to E done: teardown registry, dependency graph, deep-link router, single-instance lock, turn scheduler arbitration and 16 holds. Open: session-busy and resume backoff values in 7.2; idle-restart 14 barriers (section 8.9); wiring of scheduler into the runtime; embedded browser and window manager; durable mailbox; the 14 local servers.",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11616,6 +11616,19 @@
       ],
       "passes": true,
       "order": 34.4
+    },
+    {
+      "id": "AUD-01-001-E",
+      "title": "Turn scheduler: human-first slot arbitration and 16 ordered pre-flight holds",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/turn-scheduler.ts. arbitrateSlots starts human lanes first, then agent, routine and background, oldest first within a rank; null slots are unbounded; a lane waiting only for a human answer holds no slot. firstPreflightHold returns the first of the 16 holds in spec order. Test tests/aud-01-001-e-turn-arbitration.test.ts (5 tests). Red first: module missing (file-level FAIL). Backoff values, drain lock, and runtime wiring are not built."
+      ],
+      "passes": true,
+      "order": 34.5
     }
   ]
 }
