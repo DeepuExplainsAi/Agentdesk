@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to M done (teardown, dependency graph, deep-link router, single-instance lock, turn scheduler and holds, turn recovery values, idle-restart barriers, durable mailbox, request guard, draft sweeper, lanes, coalescing and steering, automation server rules). Open: the 13 remaining listeners in section 6.1 as servers; wiring scheduler, backoff, barriers, lanes and coalescing into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to N done (teardown, dependency graph, deep-link router, single-instance lock, scheduler and holds, recovery values, idle-restart barriers, durable mailbox, request guard, draft sweeper, lanes, coalescing and steering, automation server rules, calendar feed body). Open: the listeners in section 6.1 as running servers (automation, calendar feed, and 11 others); wiring scheduler, backoff, barriers, lanes and coalescing into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11733,6 +11733,19 @@
       ],
       "passes": true,
       "order": 34.13
+    },
+    {
+      "id": "AUD-01-001-N",
+      "title": "Calendar feed body: RFC 5545 iCalendar render, escaping, 75-octet folding, 32-byte path secret",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/calendar-feed.ts renderIcalendar emits VCALENDAR with one VEVENT per routine that starts at or after now, UTC times, text escaped, lines folded at 75 octets with CRLF; feedPathSecret returns 32 random bytes base64url. Test tests/aud-01-001-n-calendar-feed.test.ts (5 tests). Red first: module missing (file-level FAIL). The 127.0.0.1 listener and the Origin refusal on the feed are not built; live routines are not read yet."
+      ],
+      "passes": true,
+      "order": 34.14
     }
   ]
 }
