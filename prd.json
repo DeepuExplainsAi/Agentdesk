@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to R done (teardown, dependency graph, deep-link router, single-instance lock, scheduler and holds, recovery values, idle-restart barriers, durable mailbox, request guard, draft sweeper, lanes, coalescing and steering, automation server rules, calendar feed body, per-IP login limiter (wired), byte budgets, session slots). Open: the listeners in section 6.1 as running servers (automation, calendar feed, viewer, live view, and the rest); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox and draft sweeper into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to S done (teardown, dependency graph, deep-link router, single-instance lock, scheduler and holds, recovery values, idle-restart barriers, durable mailbox, request guard, draft sweeper, lanes, coalescing and steering, automation server rules, calendar feed body and handler, per-IP login limiter (wired), byte budgets, session slots). Open: binding the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes, coalescing, mailbox and draft sweeper into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11850,6 +11850,19 @@
       ],
       "passes": true,
       "order": 34.18
+    },
+    {
+      "id": "AUD-01-001-S",
+      "title": "Calendar feed handler: loopback Host, no Origin, constant-time path secret, GET only, iCalendar body",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/calendar-feed.ts handleCalendarFeed applies checkLocalRequest (Host 421, Origin 403), answers a wrong path secret with 404 (secret compared in constant time), non-GET with 405, and GET with the text/calendar body from renderIcalendar. Test tests/aud-01-001-s-calendar-feed-handler.test.ts (5 tests). Red first: 5 of 5 failed before the handler existed. Listener socket on 127.0.0.1 is not bound yet."
+      ],
+      "passes": true,
+      "order": 34.19
     }
   ]
 }

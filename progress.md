@@ -104,3 +104,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-04-069-F: Download caps (row 156): 4 concurrent, 2 GB, 300000 ms stall, each at the cap and one over. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
 - AUD-01-001-R: per-IP sign-in limit wired into server/auth.ts login (socket address, not headers). 4 passed; 2 failed before wiring (red). 60 auth-related files, 300 tests passed.
 - Checkpoint 12:21:15 UTC: full unit suite 261 files, 871 passed, 2 skipped (873), exit 0. Typecheck exit 0. Stories since 11:08: AUD-04-081-F, AUD-04-002-E, AUD-04-002-F, AUD-04-069-F, AUD-01-001-R.
+- AUD-01-001-S: calendar feed handler (guard, 404 on wrong secret, 405, 200 iCalendar). 5 passed, red first (5 failed before the handler).
