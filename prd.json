@@ -9979,7 +9979,10 @@
       "acceptance": [
         "Slice A (done): ProviderCooldown in server/provider-cooldown.ts. A parsed Retry-After is the cooldown start; without one it doubles from 60000 ms to 900000 ms. Test tests/aud-04-081-cooldown.test.ts.",
         "Slice B (done): runtime.external (server/providers.ts) holds a rate-limited key slot for its cooldown, skips it while held, and releases it on success. Test tests/aud-04-081-b-provider-cooldown.test.ts: the held key is skipped, then tried again after Retry-After plus jitter.",
-        "Still open (mail connection pool, row 185): idle spare-client eviction at 90000 ms (IMAP) and 60000 ms (SMTP); the 120000 ms pool growth freeze; the throttle notice to waiters. No mail pool exists yet."
+        "Slice C (done): idle spare eviction policy, IMAP 90000 ms, SMTP 60000 ms (AUD-04-081-C).",
+        "Slice D (done): pool growth freeze 120000 ms after a failed attempt (AUD-04-081-D).",
+        "Slice E (done): throttle notice to every waiter (AUD-04-081-E).",
+        "Open: the mail connection pool class that calls these policies. No mail pool exists yet; a pool class with acquire and release, tested against the mail fixture, is the next slice."
       ],
       "passes": false,
       "order": 554
@@ -11535,6 +11538,19 @@
       ],
       "passes": true,
       "order": 554.2
+    },
+    {
+      "id": "AUD-04-081-E",
+      "title": "Throttle notice to every waiter with the retry delay",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1475 (## File 04 Edge cases)",
+      "spec_line": "185",
+      "spec_text": "Connection Pool and Adaptive Throttling: Evicts idle spare pooled IMAP and SMTP clients after 90,000 milliseconds (60,000 milliseconds SMTP idle). Provider rate-limit or throttle rejections trigger exponential account cooldown timers dou...",
+      "acceptance": [
+        "Built: throttleNoticesFor in server/mail-pool-policy.ts gives each waiter one throttled notice with retryAfterMs; no waiters gives none; negative delay refused. Test tests/aud-04-081-e-throttle-notice.test.ts (3 tests). Red first: 3 failed before the function."
+      ],
+      "passes": true,
+      "order": 554.3
     }
   ]
 }

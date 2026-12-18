@@ -72,3 +72,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-04-069 parent: all four caps built as pure limits; parent blocked on the injected-script caller (live part).
 - AUD-04-081-C: mail idle spare eviction policy (IMAP 90000, SMTP 60000). 4 passed. Red first (module missing). No pool caller yet.
 - AUD-04-081-D: pool growth freeze 120000 ms after a failed attempt. 3 passed. Red first (3 failed).
+- AUD-04-081-E: throttle notice to waiters. 3 passed. Red first (3 failed). AUD-04-081 parent open: the pool class calling C, D and E is the next slice.

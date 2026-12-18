@@ -21,3 +21,12 @@ export function canGrowPool(state: { lastFailedAt: number | undefined; now: numb
   if (state.lastFailedAt === undefined) return true;
   return state.now - state.lastFailedAt > POOL_GROWTH_FREEZE_MS;
 }
+
+/** A throttle rejection gives every waiting caller one notice with the retry delay. A negative delay is refused. */
+export function throttleNoticesFor(
+  waiterIds: string[],
+  retryAfterMs: number,
+): { waiterId: string; code: 'throttled'; retryAfterMs: number }[] {
+  if (!Number.isFinite(retryAfterMs) || retryAfterMs < 0) throw new Error('Retry delay must be a non-negative number');
+  return waiterIds.map((waiterId) => ({ waiterId, code: 'throttled' as const, retryAfterMs }));
+}
