@@ -24,8 +24,9 @@ export class TeardownRegistry {
 
   register(priority: number, name: string, run: () => Promise<void>) {
     if (this.locked) throw new Error('Teardown registry is locked');
-    if (!Number.isInteger(priority) || priority < 0 || priority > DATABASE_TEARDOWN_PRIORITY)
-      throw new Error('Teardown priority must be a whole number from 0 to 130');
+    // The spec lists fractional priorities (for example 9.8, 40.5, 110.25), so any finite value from 0 to 130 is valid.
+    if (!Number.isFinite(priority) || priority < 0 || priority > DATABASE_TEARDOWN_PRIORITY)
+      throw new Error('Teardown priority must be a finite number from 0 to 130');
     this.steps.push({ priority, name, run });
   }
 

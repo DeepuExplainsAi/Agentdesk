@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AG done (through relay and repository timings). Open: binding the listeners in section 6.1 as running servers (safe-mode, setup portal, MCP bridge, OAuth callback, SOCKS relay, and the rest); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AH done (through the fractional teardown priority fix). Open: the spec teardown map entries as registrations (section 8.9); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -12045,6 +12045,19 @@
       ],
       "passes": true,
       "order": 34.33
+    },
+    {
+      "id": "AUD-01-001-AH",
+      "title": "Teardown priorities accept fractional values from the spec map (9.8, 40.5, 110.25)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Corrected: server/teardown-registry.ts accepts any finite priority from 0 to 130. The earlier whole-number rule (AUD-01-001-A) could not hold the spec priorities 9.8, 40.5, 103.75, 110.25 and others. Test tests/aud-01-001-teardown-registry.test.ts: 2 new tests failed before the change (red) and pass after; the old refuse-1.5 expectation was replaced by a refuse-NaN expectation. 8 of 8 pass. Decision in task_plan.md."
+      ],
+      "passes": true,
+      "order": 34.34
     }
   ]
 }

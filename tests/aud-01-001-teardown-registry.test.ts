@@ -22,11 +22,28 @@ it('runs steps in strict ascending priority order', async () => {
   expect(ran).toEqual(['a', 'b', 'c', 'database']);
 });
 
-it('refuses a priority outside 0 to 130 or not a whole number', () => {
+it('refuses a priority outside 0 to 130 or not a finite number', () => {
   const reg = new TeardownRegistry();
   expect(() => reg.register(-1, 'x', async () => {})).toThrow(/priority/i);
   expect(() => reg.register(131, 'x', async () => {})).toThrow(/priority/i);
-  expect(() => reg.register(1.5, 'x', async () => {})).toThrow(/priority/i);
+  expect(() => reg.register(Number.NaN, 'x', async () => {})).toThrow(/priority/i);
+});
+
+it('accepts the fractional priorities the spec lists (9.8, 40.5, 110.25)', () => {
+  const reg = new TeardownRegistry();
+  expect(() => reg.register(9.8, 'update gate', async () => {})).not.toThrow();
+  expect(() => reg.register(40.5, 'pip', async () => {})).not.toThrow();
+  expect(() => reg.register(110.25, 'launcher', async () => {})).not.toThrow();
+});
+
+it('runs fractional priorities between their whole neighbours in order', async () => {
+  const reg = new TeardownRegistry();
+  const ran: string[] = [];
+  reg.register(40, 'embedded', async () => void ran.push('40'));
+  reg.register(40.5, 'pip', async () => void ran.push('40.5'));
+  reg.register(41, 'auth', async () => void ran.push('41'));
+  await reg.run();
+  expect(ran).toEqual(['40', '40.5', '41']);
 });
 
 it('abandons an overdue step and still runs later steps', async () => {
