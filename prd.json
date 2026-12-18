@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AE done (through MCP OAuth proxy caps). Open: binding the listeners in section 6.1 as running servers (safe-mode, setup portal, MCP bridge, OAuth callback, and the rest); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AF done (through relay limits). Open: binding the listeners in section 6.1 as running servers (safe-mode, setup portal, MCP bridge, OAuth callback, SOCKS relay, and the rest); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -12019,6 +12019,19 @@
       ],
       "passes": true,
       "order": 34.31
+    },
+    {
+      "id": "AUD-01-001-AF",
+      "title": "Relay limits: 256 sockets, 8 proxy auth retries, 500 ms password pipe poll, Action-Tap 1 MiB request and 32 MiB response",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/relay-limits.ts (RELAY_MAX_SOCKETS 256, PROXY_AUTH_RETRY_CAP 8, PASSWORD_PIPE_POLL_MS 500, ACTION_TAP_REQUEST_LIMIT 1 MiB, ACTION_TAP_RESPONSE_LIMIT 32 MiB) with relaySocketAllowed, proxyAuthRetryAllowed and actionTapOk. Test tests/aud-01-001-af-relay-limits.test.ts (4 tests). Not red-first: test and module were written in one step; all 4 passed on the first run. The relay listener and the pipe are not built."
+      ],
+      "passes": true,
+      "order": 34.32
     }
   ]
 }

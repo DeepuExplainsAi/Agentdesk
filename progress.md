@@ -119,3 +119,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-AC: safe-mode trigger (3 crashes or newer database). 4 passed. Incident: a new file name collided with existing server/safe-mode.ts; the existing file was restored from git (no commit touched it) and the new module is server/crash-loop-policy.ts.
 - AUD-01-001-AD: MCP keepalive and detach timings (20 s, 45 s, 95 s). 3 passed, red first (module missing).
 - AUD-01-001-AE: MCP OAuth proxy caps (4 MiB, 300 s, 3 redirects, 16 KiB form). 4 passed, red first (module missing).
+- AUD-01-001-AF: relay limits (256 sockets, 8 auth retries, 500 ms pipe poll, Action-Tap 1 MiB and 32 MiB). 4 passed. Not red-first (test and module in one step).
