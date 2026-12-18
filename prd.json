@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to G done: teardown registry, dependency graph, deep-link router, single-instance lock, turn scheduler arbitration and 16 holds, turn recovery values, idle-restart barrier model. Open: wiring of the scheduler, backoff and barrier model into the runtime and poll loop; embedded browser and window manager; durable mailbox; the 14 local servers.",
+        "Slices A to H done: teardown registry, dependency graph, deep-link router, single-instance lock, turn scheduler arbitration and 16 holds, turn recovery values, idle-restart barrier model, durable mailbox. Open: hourly draft sweep timer and claim wiring into agent turns; lane coalescing and steering; embedded browser and window manager; the 14 local servers.",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11655,6 +11655,19 @@
       ],
       "passes": true,
       "order": 34.7
+    },
+    {
+      "id": "AUD-01-001-H",
+      "title": "Durable mailbox: idempotent post, queued deliveries, claim, 10 attachments, edit lock, 24 h draft sweep",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/mailbox.ts Mailbox over Store (collections mailbox-messages, mailbox-deliveries). post is idempotent on key inside one transaction and creates one queued delivery per recipient; more than 10 attachments refused; claimHead claims the oldest queued delivery for a recipient once; lockForEdit holds a queued item 10 min; sweepDrafts removes drafts older than 24 h. Test tests/aud-01-001-h-mailbox.test.ts (7 tests, including a restart). Red first: module missing (file-level FAIL). Not built: the hourly sweep timer, lane turn coalescing and steering, and the wiring into agent turns."
+      ],
+      "passes": true,
+      "order": 34.8
     }
   ]
 }
