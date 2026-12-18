@@ -137,3 +137,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Full unit suite: 276 files, 933 passed, 2 skipped (935), exit 0. Typecheck exit 0.
 - Incident (logged): a new file written for AUD-01-001-AC used the name of an existing file, server/safe-mode.ts, and overwrote it in the working tree. Typecheck caught it. The file was restored from git (checkout) before any commit; no commit contains the overwrite. The new module is server/crash-loop-policy.ts. Later writes use noclobber.
 - Decision AUD-01-001-AH: the teardown registry accepts any finite priority from 0 to 130 because section 8.9 lists fractional priorities (9.8, 40.5, 103.75, 110.25, and more). Supersedes the whole-number rule in AUD-01-001-A.
+
+## Checkpoint 13:38:17 UTC
+- Stories since the 13:28:39 checkpoint: AUD-01-001-AH (fractional teardown priorities), AI (resource watchdog threshold), AJ (update and minimum-version timings), AK (rotating sample log), AL (teardown map single-priority entries).
+- Full unit suite: 280 files, 949 passed, 2 skipped (951), exit 0 (log /tmp/vitest_loop20.log). Typecheck exit 0.
+- Recount: 686 stories; passes true 64; passes false 622; blocked 35; open and unblocked 587.
+- Delegation 1440 gate at server/agent-tools.ts:145 unchanged and still stays failing by user decision; no test named 1440 exists in tests/.
