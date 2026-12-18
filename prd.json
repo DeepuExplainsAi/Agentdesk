@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AK done. Open: sampler for RSS, event loop, queues and disk (writes to the rotating log); the spec teardown map entries as registrations; updater and minimum-version service (live update server is blocked); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AL done. Open: sampler for RSS, event loop, queues and disk (writes to the rotating log); the range entries of the teardown map (section 8.9) and their handlers; updater and minimum-version service (live update server is blocked); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -12097,6 +12097,19 @@
       ],
       "passes": true,
       "order": 34.37
+    },
+    {
+      "id": "AUD-01-001-AL",
+      "title": "Teardown map entries with one explicit priority registered as data and run in order",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/teardown-map.ts TEARDOWN_MAP_SINGLE (32 entries with single spec priorities, 9 to 130, including 9.5, 9.8, 40.5, 103.75, 110.25; database last). Range entries (for example 12–13, 85.5–89) are not invented and are not listed. Test tests/aud-01-001-al-teardown-map.test.ts (3 tests): ordering and uniqueness, fractional names, run order with the database last. Red first: module missing (file-level FAIL). The handlers are not registered with the live app; the registry is not called from quit."
+      ],
+      "passes": true,
+      "order": 34.38
     }
   ]
 }
