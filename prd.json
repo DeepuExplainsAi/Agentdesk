@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AC done (through safe-mode trigger). Open: binding the listeners in section 6.1 as running servers (including safe-mode and setup portal listeners); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AD done (through MCP keepalive timings). Open: binding the listeners in section 6.1 as running servers (safe-mode, setup portal, MCP bridge, and the rest); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11993,6 +11993,19 @@
       ],
       "passes": true,
       "order": 34.29
+    },
+    {
+      "id": "AUD-01-001-AD",
+      "title": "MCP bridge keepalive and detach timings: 20 s progress, 45 s detach, 95 s HTTP keepalive",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/mcp-timing.ts (MCP_PROGRESS_KEEPALIVE_MS 20000, MCP_DETACH_MS 45000, MCP_HTTP_KEEPALIVE_MS 95000, keepaliveDue, detached). Test tests/aud-01-001-ad-mcp-keepalive.test.ts (3 tests). Red first: module missing (file-level FAIL). The MCP bridge server is not built."
+      ],
+      "passes": true,
+      "order": 34.3
     }
   ]
 }
