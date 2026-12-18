@@ -660,7 +660,9 @@
         "Open: the desktop update-or-quit prompt is UI (needs a live desktop window). Marked on the parent as the live part."
       ],
       "passes": false,
-      "order": 37
+      "order": 37,
+      "blocked": true,
+      "reason": "Desktop update-or-quit prompt is UI and needs a live desktop window. Newer-schema detection, refusal without writes and the halt marker are built and tested."
     },
     {
       "id": "AUD-01-021",
