@@ -109,3 +109,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-U: live view frame credits (4 in flight) and 1 s move hold. 4 passed, red first (module missing).
 - AUD-01-001-V: streamer policy (3 tries, 5 s probe, 4 slots, 20 s stall, 60 s first frame). 5 passed, red first (module missing).
 - AUD-01-001-W: streamer port family (47989 by 32 to 65514, 548 ports; UDP 40000 to 40031). 3 passed, red first (module missing).
+- Checkpoint 12:26:45 UTC: full unit suite 266 files, 893 passed, 2 skipped (895), exit 0. Typecheck exit 0. Stories since 12:21: AUD-01-001-S, -T, -U, -V, -W.
