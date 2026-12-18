@@ -85,3 +85,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-E: turn scheduler arbitration (human-first, oldest) and 16 ordered pre-flight holds. 5 passed, red first (module missing).
 - AUD-01-001-F: turn recovery values (busy backoff, resume retries, stopped recheck, cold grace). 5 passed, red first (module missing).
 - AUD-01-001-G: idle-restart barrier model (14 barriers, 5 s poll, 24 h hosted bound with up to 30 min jitter). 5 passed, red first (module missing).
+- Checkpoint 10:55:45 UTC: full unit suite 246 files, 808 passed, 2 skipped (810), exit 0. Typecheck exit 0.
