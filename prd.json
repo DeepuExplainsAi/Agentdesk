@@ -11811,6 +11811,19 @@
       ],
       "passes": true,
       "order": 4.5
+    },
+    {
+      "id": "AUD-04-002-F",
+      "title": "10 concurrent sessions per member: the 10th kept, the 11th drops the oldest",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1361 (## File 04 Edge cases)",
+      "spec_line": "13",
+      "spec_text": "Membership and Team Caps: Up to 100 members per team server, up to 100 active invitations total, maximum 5 simultaneous permanent invite links, and up to 10 concurrent sessions tracked per member.",
+      "acceptance": [
+        "Boundary at the cap with distinct timestamps: 10 sessions kept; on the 11th the oldest is removed and the second remains. Test tests/aud-04-002-f-session-cap-boundary.test.ts (1 test)."
+      ],
+      "passes": true,
+      "order": 4.6
     }
   ]
 }

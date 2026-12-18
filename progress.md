@@ -100,3 +100,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 11:08:22 UTC: full unit suite 256 files, 856 passed, 2 skipped (858), exit 0. Typecheck exit 0. Stories since 11:02 checkpoint: AUD-01-001-M to -Q.
 - AUD-04-081-F: Parsed Retry-After sets the provider hold exactly: held before the end, released at it. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
 - AUD-04-002-E: 100 members per team: the 100th accepted, the 101st refused. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
+- AUD-04-002-F: 10 concurrent sessions per member: the 10th kept, the 11th drops the oldest. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
