@@ -11798,6 +11798,19 @@
       ],
       "passes": true,
       "order": 34.3
+    },
+    {
+      "id": "AUD-04-002-E",
+      "title": "100 members per team: the 100th accepted, the 101st refused",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1361 (## File 04 Edge cases)",
+      "spec_line": "13",
+      "spec_text": "Membership and Team Caps: Up to 100 members per team server, up to 100 active invitations total, maximum 5 simultaneous permanent invite links, and up to 10 concurrent sessions tracked per member.",
+      "acceptance": [
+        "Boundary at the cap: 100th member accepted through invitation accept; 101st refused with no user written. Test tests/aud-04-002-e-member-cap-boundary.test.ts (2 tests)."
+      ],
+      "passes": true,
+      "order": 4.5
     }
   ]
 }
