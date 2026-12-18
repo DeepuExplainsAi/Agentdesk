@@ -114,3 +114,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-Y: idle-restart watcher (5 s poll, one restart, stop function, hosted forced after 24 h plus jitter). 4 passed, red first (module missing).
 - AUD-01-001-Z: workspace WebSocket limits (262144 byte frame split, 1 s snapshot, 5 s typing, 200 activities per hour per session). 6 passed, red first (module missing).
 - AUD-01-001-AA: automation token files (atomic write, 0600, header hint, constant-time match). 3 passed, red first (module missing).
+- AUD-01-001-AB: setup portal policy (CSP, x-agentdesk-setup header, same-origin POST, 4 KiB body). 5 passed, red first (module missing).

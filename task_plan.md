@@ -128,3 +128,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## Checkpoint 12:26:45 UTC
 - Full unit suite: 266 files, 893 passed, 2 skipped (895), exit 0. Typecheck exit 0.
 - Decision AUD-01-001-Z: a WebSocket frame above 262144 bytes is split into pieces, never dropped; the spec names the threshold without the split rule.
+- Decision AUD-01-001-AB: the setup portal's custom header is named x-agentdesk-setup (spec row 9 says 'required custom setup header' without a name). The header value must equal the portal token generated at start.

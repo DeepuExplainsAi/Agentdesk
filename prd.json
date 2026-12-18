@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AA done (through automation token files). Open: binding the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AB done (through setup portal policy). Open: binding the listeners in section 6.1 as running servers (including the setup portal listener); wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11967,6 +11967,19 @@
       ],
       "passes": true,
       "order": 34.27
+    },
+    {
+      "id": "AUD-01-001-AB",
+      "title": "Headless setup portal policy: strict CSP, required setup header, same-origin POST, 4 KiB body",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/setup-portal.ts setupPortalResponse sends SETUP_PORTAL_CSP on every answer (default-src self, object-src none, frame-ancestors none, and others); a POST without the x-agentdesk-setup header is 401; cross-site is 403; a body over 4096 bytes is 413. Test tests/aud-01-001-ab-setup-portal.test.ts (5 tests). Red first: module missing (file-level FAIL). Decision in task_plan.md: the spec does not name the setup header, so x-agentdesk-setup is chosen. Portal listener and onboarding forms are not built."
+      ],
+      "passes": true,
+      "order": 34.28
     }
   ]
 }
