@@ -135,4 +135,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 
 ## Checkpoint 13:28:39 UTC
 - Full unit suite: 276 files, 933 passed, 2 skipped (935), exit 0. Typecheck exit 0.
-- Incident (logged): a create command for server/mcp-timing-era file name overwrote the existing server/safe-mode.ts; typecheck caught it; the file was restored from git (checkout) before any commit. New module server/crash-loop-policy.ts. Writes now use noclobber.
+- Incident (logged): a new file written for AUD-01-001-AC used the name of an existing file, server/safe-mode.ts, and overwrote it in the working tree. Typecheck caught it. The file was restored from git (checkout) before any commit; no commit contains the overwrite. The new module is server/crash-loop-policy.ts. Later writes use noclobber.
