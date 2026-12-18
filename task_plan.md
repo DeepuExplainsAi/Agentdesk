@@ -105,3 +105,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Since 10:19: AUD-04-002-C (parent AUD-04-002 passes), AUD-04-069-B..E (parent blocked on injected-script caller), AUD-04-081-C..E (parent open, pool class next).
 - Decision AUD-01-008: the supported version is the highest migrate call (3). The newer-database check runs before any pragma, so nothing is written to the refused file.
 - AUD-01-001 dependency graph decision: services start after their dependencies (topological). Unknown dependency or cycle refused. The spec names the graph but gives no detail.
+
+## Checkpoint 10:49:46 UTC
+- Full unit suite: 241 files, 785 passed, 2 skipped (787), exit 0. Typecheck exit 0.
+- Failure found at 10:46 (storage-cleanup, 1 test) was caused by the newer-schema check placement (904a215). Fixed by moving the check inside the try block, so the existing close-on-failure path runs.

@@ -37,24 +37,25 @@ export class Store {
     chmodSync(dir, 0o700);
     this.db = new DatabaseSync(join(dir, 'agentdesk.db'));
     this.statements = new StatementCache(64, (sql) => this.db.prepare(sql));
-    // Spec file 01, row 4: a database newer than this binary is refused before anything is written.
-    const hasMigrations = this.db
-      .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='migrations'")
-      .get();
-    if (hasMigrations) {
-      const persisted = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;
-      if (persisted > HIGHEST_SUPPORTED_MIGRATION) {
-        this.db.close();
-        writeFileSync(
-          join(dir, 'newer-database-halt.json'),
-          JSON.stringify({ persisted, supported: HIGHEST_SUPPORTED_MIGRATION, at: Date.now() }),
-          { mode: 0o600 },
-        );
-        throw new NewerDatabaseError(persisted, HIGHEST_SUPPORTED_MIGRATION);
-      }
-    }
     try {
       this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
+      // Spec file 01, row 4: a database newer than this binary is refused before any migration or write.
+      const hasMigrations = this.db
+        .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='migrations'")
+        .get();
+      if (hasMigrations) {
+        const persisted = (
+          this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }
+        ).v;
+        if (persisted > HIGHEST_SUPPORTED_MIGRATION) {
+          writeFileSync(
+            join(dir, 'newer-database-halt.json'),
+            JSON.stringify({ persisted, supported: HIGHEST_SUPPORTED_MIGRATION, at: Date.now() }),
+            { mode: 0o600 },
+          );
+          throw new NewerDatabaseError(persisted, HIGHEST_SUPPORTED_MIGRATION);
+        }
+      }
       if (
         !options.verified &&
         (this.db.prepare('PRAGMA integrity_check').get() as any).integrity_check !== 'ok'
