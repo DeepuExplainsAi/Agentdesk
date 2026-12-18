@@ -11863,6 +11863,19 @@
       ],
       "passes": true,
       "order": 34.19
+    },
+    {
+      "id": "AUD-01-001-T",
+      "title": "Remote screen viewer grants: 60 s one-time grant, 60 s reconnect grace",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/viewer-grants.ts ViewerGrants issues a 32-byte base64url grant with a 60000 ms TTL, redeems it once (ok, used, expired, unknown), and allows reconnect within 60000 ms of disconnect. Test tests/aud-01-001-t-viewer-grants.test.ts (5 tests). Red first: module missing (file-level FAIL). Not wired to the viewer route yet."
+      ],
+      "passes": true,
+      "order": 34.2
     }
   ]
 }
