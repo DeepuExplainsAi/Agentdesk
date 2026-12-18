@@ -549,7 +549,8 @@
       ],
       "passes": false,
       "order": 31,
-      "blocked": false
+      "blocked": true,
+      "reason": "The spec says ~40 distinct config stores but does not list them, so coverage cannot be built; the spec owner must name the stores. Encrypted config store and keychain key derivation (live) are built or noted."
     },
     {
       "id": "AUD-00-265",
