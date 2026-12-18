@@ -67,3 +67,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-04-002-C: permanent links built (cap 5, revoke frees a slot). 3 passed, red first (3 failed). Decision recorded in task_plan.md. Parent AUD-04-002 passes: all four clauses built.
 - AUD-04-069-B: sleep cap clamp at 25000 ms. 2 passed. Not red-first (test and module written in one step; disclosed).
 - AUD-04-069-C: script source cap 20000 characters, refuse not truncate. 2 passed. Red first (2 failed).
+- AUD-04-069-D: result cap 1048576 bytes, refuse not truncate. 2 passed. Red first.

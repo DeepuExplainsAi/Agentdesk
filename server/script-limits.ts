@@ -18,3 +18,13 @@ export function checkScriptSource(source: string): number {
     throw new Error(`Script source is limited to ${SCRIPT_SOURCE_MAX_CHARS} characters`);
   return count;
 }
+
+export const SCRIPT_RESULT_MAX_BYTES = 1048576;
+
+/** An evaluated result is refused past 1,048,576 UTF-8 bytes. It is never truncated. Returns the byte count. */
+export function checkScriptResult(result: string): number {
+  const bytes = Buffer.byteLength(result, 'utf8');
+  if (bytes > SCRIPT_RESULT_MAX_BYTES)
+    throw new Error(`Script result is limited to ${SCRIPT_RESULT_MAX_BYTES} bytes`);
+  return bytes;
+}
