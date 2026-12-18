@@ -112,3 +112,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 12:26:45 UTC: full unit suite 266 files, 893 passed, 2 skipped (895), exit 0. Typecheck exit 0. Stories since 12:21: AUD-01-001-S, -T, -U, -V, -W.
 - AUD-01-001-X: headless boot hang guard (15 min, 1 min poll, one restart per boot ID). 5 passed, red first (module missing).
 - AUD-01-001-Y: idle-restart watcher (5 s poll, one restart, stop function, hosted forced after 24 h plus jitter). 4 passed, red first (module missing).
+- AUD-01-001-Z: workspace WebSocket limits (262144 byte frame split, 1 s snapshot, 5 s typing, 200 activities per hour per session). 6 passed, red first (module missing).

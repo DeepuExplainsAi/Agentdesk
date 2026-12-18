@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to Y done (through idle-restart watcher). Open: binding the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to Z done (through workspace WebSocket limits). Open: binding the listeners in section 6.1 as running servers; wiring scheduler, backoff, barriers, lanes, coalescing, mailbox, draft sweeper, watcher and the policies into the runtime; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -11941,6 +11941,19 @@
       ],
       "passes": true,
       "order": 34.25
+    },
+    {
+      "id": "AUD-01-001-Z",
+      "title": "Team workspace WebSocket limits: 262 KiB frame split, 1 s snapshot throttle, 5 s typing expiry, 200 activities per hour",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/workspace-ws-limits.ts (WS_FRAME_THRESHOLD_BYTES 262144, SNAPSHOT_THROTTLE_MS 1000, TYPING_EXPIRY_MS 5000, SESSION_ACTIVITY_LIMIT 200 per SESSION_ACTIVITY_WINDOW_MS 3600000) with frameNeedsSplit, snapshotDue, typingExpired and a sliding SessionActivity counter. Test tests/aud-01-001-z-workspace-ws-limits.test.ts (6 tests). Red first: module missing (file-level FAIL). Decision in task_plan.md: a frame above the threshold is split, not dropped. The socket server is not built."
+      ],
+      "passes": true,
+      "order": 34.26
     }
   ]
 }
