@@ -12576,6 +12576,22 @@
       ],
       "passes": true,
       "order": 34.97
+    },
+    {
+      "id": "AUD-00-245-B",
+      "title": "Phone link WebSocket upgrade gate and watchdog: accepted only when linked with the right key (constant time); keep-alive ping every 25,000 ms; terminated after 90,000 ms of silence",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L969 (## File 00 inventory,)",
+      "spec_line": "664",
+      "spec_text": "Full state-machine socket runtime maintaining QR/pairing-code linking, encrypted key persistence, Socket keep...",
+      "acceptance": [
+        "Spec file 04 \"Watchdogs and Stall Detection\" (L179) gives the keep-alive 25,000 ms and silence 90,000 ms values; applied to the phone link socket.",
+        "server/phone-link-socket.ts attachPhoneLinkSocket: 401 for an unlinked state or a wrong or missing x-phone-link-key header; other paths left alone.",
+        "Test tests/aud-00-245-b-phone-socket.test.ts (5 tests with real ws client and server on a loopback port). Module and test written together (not red-first; the file failed on the missing module first).",
+        "Not wired into server/index.ts (no pairing flow persists the link key yet). Still open on AUD-00-245: QR display, offline queue, pairing over the socket, live phone check (blocked)."
+      ],
+      "passes": true,
+      "order": 34.98
     }
   ]
 }

@@ -238,3 +238,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Recount: 719 stories; passes true 96; passes false 623; blocked 36; open and unblocked 587.
 - Not red-first: AUD-01-049-C (module and test together), AUD-01-054-C (guard, passed on first run).
 - Open decisions carried: AUD-04-003 list cap of 100; AUD-01-057 skill counts and recap statistics; AUD-01-054 20-page sampling and "8 exception causes"; AUD-01-046 schema version 1 vs migration version 3; AUD-01-055 WAL frame and page counts (limit described above); AUD-01-047 statement caps have no raw-SQL caller.
+
+## AUD-00-245-B (this run)
+- `server/phone-link-socket.ts`: upgrade gate (linked state and constant-time `x-phone-link-key`), keep-alive 25000 ms, silence 90000 ms (file 04 L179 watchdog values). Test `tests/aud-00-245-b-phone-socket.test.ts` (5 tests, real ws).
+- Not wired into the server (no pairing flow yet). Live phone check blocked.
