@@ -818,7 +818,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: inline integrity check (server/db.ts:14). Absent: a read-only worker thread with a 5,000 ms busy timeout (0 worker hits). Build: move the check to a worker with a read-only connection.",
+        "Slice A built (busy timeout 5000, per-table quick check, error codes 11 and 26). Open: the spec 20-page sampling per table (no page-level pragma in node:sqlite; decision needed), the 1,000 ms spinner clause (existing progress wrapper, test to confirm), and the spec \"8 exception causes\": the spec names only codes 11 and 26.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12123,6 +12123,19 @@
       ],
       "passes": true,
       "order": 34.39
+    },
+    {
+      "id": "AUD-01-054-A",
+      "title": "Startup integrity worker: 5,000 ms busy timeout, per-table quick check, error codes 11 and 26 classified",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1086 (## File 01 Architectur)",
+      "spec_line": "177",
+      "spec_text": "Startup Database Integrity Worker / Dedicated read-only connection (5,000 ms busy timeout) / Executes quick integrity verification sampling 20 pages per table at launch; raises visual spinner window after 1,000 ms. Inspects low 8-bit dat...",
+      "acceptance": [
+        "Built: server/db-integrity-worker.mjs sets PRAGMA busy_timeout 5000 and reads it back; runs PRAGMA quick_check per table (whole-file quick_check when there are no tables); reports corrupt (error 11 or a failing check), not-a-database (error 26), unreadable (other open failures) with no path or driver text. server/db-integrity.ts checkDatabaseDetail returns busyTimeoutMs and tables; checkDatabaseIntegrity keeps its {ok, result} shape. Tests tests/aud-01-054-a-integrity-worker-spec.test.ts (5 tests): busy timeout value, per-table results, not-a-database, missing file, damaged page. The four spec-value tests were red first (checkDatabaseDetail missing); the damaged-page test was written after the change and is not red-first."
+      ],
+      "passes": true,
+      "order": 46.1
     }
   ]
 }

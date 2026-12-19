@@ -129,3 +129,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-AL: teardown map single-priority entries as data; run order tested. 3 passed, red first (module missing).
 - Checkpoint 13:38:17 UTC: 280 files, 949 passed, 2 skipped (951), exit 0. Typecheck exit 0.
 - AUD-01-001-AM: event-loop latency histogram, 20 ms buckets. 4 passed, red first (module missing).
+- AUD-01-054-A: integrity worker busy timeout 5000 ms, per-table quick check, codes 11 and 26 classified. 5 tests; four red first.

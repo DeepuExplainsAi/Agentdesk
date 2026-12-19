@@ -3,16 +3,29 @@ import { startupProgress } from '../shared/startup-progress';
 
 export type IntegrityOutcome = { ok: boolean; result: string };
 
-/** Runs PRAGMA integrity_check on a database file in a background worker thread. */
+/** Detailed outcome: the busy timeout the worker connection ran with and each table's quick check. */
+export type IntegrityDetail = IntegrityOutcome & { busyTimeoutMs: number; tables: { name: string; ok: boolean }[] };
+
+/** Runs the quick check on each table of a database file in a background worker thread. */
 export function checkDatabaseIntegrity(path: string): Promise<IntegrityOutcome> {
+  return checkDatabaseDetail(path).then(({ ok, result }) => ({ ok, result }));
+}
+
+/** The same check, returning the busy timeout and per-table results. */
+export function checkDatabaseDetail(path: string): Promise<IntegrityDetail> {
   return new Promise((resolve, reject) => {
     const worker = new Worker(new URL('./db-integrity-worker.mjs', import.meta.url), {
       workerData: { path },
     });
     let settled = false;
-    worker.once('message', (message: IntegrityOutcome) => {
+    worker.once('message', (message: Partial<IntegrityDetail>) => {
       settled = true;
-      resolve({ ok: !!message.ok, result: String(message.result ?? '') });
+      resolve({
+        ok: !!message.ok,
+        result: String(message.result ?? ''),
+        busyTimeoutMs: Number(message.busyTimeoutMs ?? 0),
+        tables: Array.isArray(message.tables) ? message.tables : [],
+      });
     });
     worker.once('error', (error) => {
       settled = true;
