@@ -980,7 +980,7 @@
       "code_path": "No",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Absent: sixteen ordered pre-flight hold checks (0 hits for providers-not-ready, drain lock or hold reasons). Build: the ordered checks with their reasons.",
+        "Slice A built (pre-flight decision over the ordered 16 holds). Open: the drain loop that calls the decision, and the live hold sources (RAM pressure, channel pause, sign-in state, stalled-turn recheck). The drain loop does not exist yet (AUD-00-249 parent is blocked).",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12206,6 +12206,20 @@
       ],
       "passes": true,
       "order": 34.4
+    },
+    {
+      "id": "AUD-01-081-A",
+      "title": "Pre-flight decision: a lane drains only when none of the 16 ordered holds applies",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1123 (## File 01 Architectur)",
+      "spec_line": "240",
+      "spec_text": "16 Ordered Pre-Flight Hold Checks: A lane stays queued without draining whenever any higher-priority guard applies: 1. Providers not ready (providers-not-ready) or active drain lock (drain-running). 2. Active provider turn running (activ...",
+      "acceptance": [
+        "Built: server/preflight-decision.ts laneMayDrain (uses the ordered PREFLIGHT_HOLDS in server/turn-scheduler.ts). Test tests/aud-01-081-a-preflight-decision.test.ts (4 tests): empty set may drain; each of the 16 holds alone keeps the lane queued and is reported; for every pair, the earlier hold in spec order is reported; an unknown reason does not hold. Not red-first: the module and the test were written in the same step, and the first run passed. The 16-name list and its order were already tested under AUD-01-001-E.",
+        "Open: the drain loop that calls this check (no drain loop exists in the runtime; see AUD-00-249), and the live sources for RAM pressure, channel pause, sign-in state and stalled-turn recheck."
+      ],
+      "passes": true,
+      "order": 44.1
     }
   ]
 }
