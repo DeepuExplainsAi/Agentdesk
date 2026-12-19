@@ -18,11 +18,14 @@ export type SamplerOptions = {
   now: () => number;
   setInterval: (fn: () => void, ms: number) => unknown;
   clearInterval: (handle: unknown) => void;
+  sampleMs?: number;
+  summaryMs?: number;
 };
 
 /** Starts sampling. Returns the stop function; after stop no sample or summary is written. */
 export function startResourceSampler(options: SamplerOptions): () => void {
   const { log, sources, now } = options;
+  const summaryMs = options.summaryMs ?? RESOURCE_SUMMARY_MS;
   const started = now();
   let windowStart = started;
   let samples = 0;
@@ -46,7 +49,7 @@ export function startResourceSampler(options: SamplerOptions): () => void {
     samples += 1;
     maxRssBytes = Math.max(maxRssBytes, rssBytes);
     maxDiskUsedPct = Math.max(maxDiskUsedPct, diskUsedPct);
-    if (at - windowStart >= RESOURCE_SUMMARY_MS) {
+    if (at - windowStart >= summaryMs) {
       log.append(
         JSON.stringify({
           kind: 'summary',
@@ -64,6 +67,6 @@ export function startResourceSampler(options: SamplerOptions): () => void {
     }
   };
 
-  const handle = options.setInterval(tick, RESOURCE_SAMPLE_MS);
+  const handle = options.setInterval(tick, options.sampleMs ?? RESOURCE_SAMPLE_MS);
   return () => options.clearInterval(handle);
 }

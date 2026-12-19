@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AN done. Open: the live sources (process RSS, a timer feeding LoopLatencyHistogram, live queue counts, disk usage) wired into startResourceSampler and started by the server with RotatingSampleLog; the range entries of the teardown map (section 8.9) and their handlers; updater and minimum-version service (live update server is blocked); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AO done. Open: starting startLiveMonitor from the server process (server/index.ts) with the data folder log path and the real queue counts; the range entries of the teardown map (section 8.9) and their handlers; updater and minimum-version service (live update server blocked); binding the section 6.1 listeners as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -12350,6 +12350,19 @@
       ],
       "passes": true,
       "order": 49.11
+    },
+    {
+      "id": "AUD-01-001-AO",
+      "title": "Live resource monitor: real RSS, event-loop delay in 20 ms buckets, queue counts, disk usage; writes the rotating log",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/resource-monitor.ts readLiveSources (process RSS, loop histogram, queues, statfs disk usage) and startLiveMonitor (probe timer records loop delay in 20 ms buckets; sampler writes to RotatingSampleLog; timers unref). server/resource-sampler.ts now takes optional sampleMs and summaryMs (defaults 60 s and 15 min). Test tests/aud-01-001-ao-live-monitor.test.ts (2 tests: real sources; samples written while running and not after stop). Red first: the first run failed (interval ignored, no samples written); fixed in the sampler options. Not yet started by the server process."
+      ],
+      "passes": true,
+      "order": 34.42
     }
   ]
 }
