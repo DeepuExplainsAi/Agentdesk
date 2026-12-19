@@ -1,3 +1,4 @@
+import { assertHostAgentCapacity } from './agent-caps';
 import { selectedAccount } from './provider-preferences';
 import type { SideQuestion } from '../shared/side-question';
 import { questionSchema } from '../shared/question-contracts';
@@ -807,6 +808,7 @@ export class Core {
           throw new PublicError(
             'Server agent limit reached; increase the limit before creating another agent',
           );
+        assertHostAgentCapacity(this.snapshot().agents.length);
         if ((raw as any)?.previewTasks === undefined)
           input.previewTasks = preferences?.defaultPreviewTasks ?? false;
         if ((raw as any)?.busyMode === undefined)

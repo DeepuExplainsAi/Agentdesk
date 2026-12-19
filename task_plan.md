@@ -187,3 +187,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Server process monitor: `server/process-monitor.ts` (`startProcessMonitor`, log `resource-samples.log` in the data folder); wired in `server/index.ts` after `runtime` exists; stopped in shutdown; queues = active runs.
 - Test: `tests/aud-01-001-ap-process-monitor.test.ts` (1 test; module and test written together, not red-first).
 - Remaining AUD-01-001 clauses (parent stays open): offscreen host, deep-link OS registration, WebSocket server, HTTP listeners not bound (AA, AB, AE, AF, AG), viewer grants not wired (T), streamer ports not bound (W), calendar listener not built (S).
+
+## AUD-04-003-C (this run)
+- AUD-04-003-B was already built and passing (`c5d139a`); the batch entry was stale.
+- Host agent cap 500: `server/agent-caps.ts` (`HOST_AGENT_CAP`, `assertHostAgentCapacity`), checked in `agent.create` in `server/core.ts`. Test `tests/aud-04-003-c-host-agent-cap.test.ts` (3 tests, module and test written together, not red-first).
+- Decision: "100 agents in standard interface lists" not built (a list cap would hide agents with no defined paging control). Open for the spec owner.
+- Remaining AUD-04-003 clauses: 8000-character shared About-Me and Rules; 64 memories per agent and 32 per channel (500 characters each); 64 shared tables; 32 skills.

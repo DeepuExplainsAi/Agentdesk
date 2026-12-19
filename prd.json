@@ -12431,6 +12431,22 @@
       ],
       "passes": true,
       "order": 34.43
+    },
+    {
+      "id": "AUD-04-003-C",
+      "title": "Host-level agent cap of 500 enforced on agent.create (independent of the agent limit preference)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1362 (## File 04 Edge cases)",
+      "spec_line": "14",
+      "spec_text": "Agent Configuration Caps: Maximum 100 agents in standard interface lists and 500 host-level agents; agent name up to 80 characters; agent job title up to 120 characters; agent description up to 2,000 characters; model identifier up to 16...",
+      "acceptance": [
+        "Spec file 04 section 14: 500 host-level agents.",
+        "agent.create refused once the host holds 500 agents; the 500th is allowed.",
+        "Boundary tests at 499 to 500 and 500 to 501 (tests/aud-04-003-c-host-agent-cap.test.ts, 3 tests).",
+        "Decision: the \"100 agents in standard interface lists\" clause is not built. A list cap would hide agents with no paging control defined in the blueprint; it stays open for the spec owner."
+      ],
+      "passes": true,
+      "order": 513
     }
   ]
 }
