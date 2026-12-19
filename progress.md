@@ -138,3 +138,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-097-A: idle reclaim decisions (5 tests, red first: module missing).
 - AUD-01-044-A: secret redaction engine (5 tests, red first). AUD-01-044-B: child env with per-agent secrets (4 tests, red first).
 - Checkpoint 11:08:22 UTC: 289 files, 992 passed, 2 skipped (994), exit 0. Typecheck exit 0.
+- AUD-01-047-A: statement caps (5 tests, red first). AUD-01-047-B: result caps (4 tests, red first).

@@ -764,7 +764,7 @@
       "code_path": "No",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Absent: hard SQL execution caps (length, parameters, rows, bytes) (0 hits). Build: the caps in the statement runner.",
+        "Slices A (statement caps) and B (result caps) built. Open: the 5,000 ms statement deadline, 2,000 ms busy wait, 20,000 ms queue wait, 15,000 ms child start deadline, exponential child restart backoff 30,000 to 300,000 ms; the caps wired into the statement runner and the query path; the clean reopen and hot-journal rollback on busy, corrupt and I/O errors.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12259,6 +12259,32 @@
       ],
       "passes": true,
       "order": 44.21
+    },
+    {
+      "id": "AUD-01-047-A",
+      "title": "Statement caps: SQL 20,000 characters, 100 bound parameters, 1,000,000 parameter bytes (refuse, never truncate)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1074 (## File 01 Architectur)",
+      "spec_line": "147",
+      "spec_text": "Hard Execution Caps: Max SQL string 20,000 characters, max 100 bound parameters (max 1,000,000 bytes), max 500 rows and 256,000 bytes returned per query, max 2,000 characters per cell, 5,000 ms statement deadline, 2,000 ms busy wait, 20,...",
+      "acceptance": [
+        "Built: server/statement-caps.ts checkStatementCaps (STATEMENT_MAX_SQL 20000, STATEMENT_MAX_PARAMS 100, STATEMENT_MAX_PARAM_BYTES 1000000; string parameters counted in UTF-8 bytes). Each cap accepted at the value and refused one over. Test tests/aud-01-047-a-statement-caps.test.ts (5 tests). Red first: module missing (file-level FAIL). Not yet called by the database statement runner."
+      ],
+      "passes": true,
+      "order": 47.1
+    },
+    {
+      "id": "AUD-01-047-B",
+      "title": "Result caps: 500 rows and 256,000 bytes truncate with a flag; a cell over 2,000 characters refuses the result",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1074 (## File 01 Architectur)",
+      "spec_line": "147",
+      "spec_text": "Hard Execution Caps: Max SQL string 20,000 characters, max 100 bound parameters (max 1,000,000 bytes), max 500 rows and 256,000 bytes returned per query, max 2,000 characters per cell, 5,000 ms statement deadline, 2,000 ms busy wait, 20,...",
+      "acceptance": [
+        "Built: server/result-caps.ts capResult (RESULT_MAX_ROWS 500, RESULT_MAX_BYTES 256000, CELL_MAX_CHARS 2000). Rows and bytes return the rows that fit with truncated true; a cell over the limit returns cell-too-large. Decision recorded in the test file. Test tests/aud-01-047-b-result-caps.test.ts (4 tests). Red first: module missing (file-level FAIL). Not yet called by the query path."
+      ],
+      "passes": true,
+      "order": 47.11
     }
   ]
 }
