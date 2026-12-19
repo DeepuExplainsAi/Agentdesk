@@ -1178,7 +1178,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: runner idle transition (server/runner.ts:967) and runtime status (server/runtime.ts:77, 126). Not confirmed: the 60-second sweep and the idle timings for probe and provider clients. Question: does a test show idle clients closed on the spec timings? Queue: architecture.97.",
+        "Slice A built (reclaim decisions with the spec timings). Open: the 60 s sweep timer wired to the provider runtimes and probe clients (server/runtime.ts, server/provider-pool.ts), the close action on real processes, and a test that the runtime applies the decisions.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12220,6 +12220,19 @@
       ],
       "passes": true,
       "order": 44.1
+    },
+    {
+      "id": "AUD-01-097-A",
+      "title": "Idle reclaim decisions: 60 s sweep; probe 60 s, provider 10 min, slow-boot 30 min; busy never reclaimed",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1144 (## File 01 Architectur)",
+      "spec_line": "303",
+      "spec_text": "Idle Subprocess Reclamation: Sweeps active AI provider runtimes every 60 seconds; closes unassigned probe clients after 60 seconds, active provider clients after 10 minutes idle, and slow-boot runtimes after 30 minutes idle.",
+      "acceptance": [
+        "Built: server/idle-reclaim.ts reclaimDecisions (RECLAIM_SWEEP_MS 60000, PROBE_IDLE_MS 60000, PROVIDER_IDLE_MS 600000, SLOW_BOOT_IDLE_MS 1800000). A limit is reached at its exact value (decision recorded in the test). Busy clients are never reclaimed. Test tests/aud-01-097-a-idle-reclaim.test.ts (5 tests). Red first: module missing (file-level FAIL). The sweep timer and the close action on real runtimes are not built."
+      ],
+      "passes": true,
+      "order": 30.97
     }
   ]
 }

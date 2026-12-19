@@ -135,3 +135,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 10:32:03 UTC (sandbox clock): 284 files, 970 passed, 2 skipped (972), exit 0. Typecheck exit 0.
 - AUD-01-001-AN: resource sampler (60 s samples, 15-minute summary, injected scheduler). 4 passed, red first (module missing).
 - AUD-01-081-A: laneMayDrain over the ordered 16 holds (4 tests, not red-first).
+- AUD-01-097-A: idle reclaim decisions (5 tests, red first: module missing).
