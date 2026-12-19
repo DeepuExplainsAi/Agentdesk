@@ -162,3 +162,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Clock note: the sandbox clock reads about 10:30 UTC now, earlier checkpoints were logged as 13:xx UTC.
 - Environment note: /tmp/loop was lost and re-cloned from origin at `c2349ae`. Helper `/tmp/add_slice.py` recreated.
 
+## Checkpoint 11:08:22 UTC (sandbox clock)
+- Stories since the 10:32:03 checkpoint: AUD-01-001-AN (resource sampler), AUD-01-081-A (pre-flight drain decision), AUD-01-097-A (idle reclaim decisions), AUD-01-044-A (secret redaction engine), AUD-01-044-B (child environment with per-agent secrets).
+- Full unit suite: 289 files, 992 passed, 2 skipped (994), exit 0 (log /tmp/vitest_loop22.log). Typecheck exit 0.
+- Recount: see the verification block for the figures at this commit.
+- Not red-first: AUD-01-081-A (module and test written together; passed on first run).
+
