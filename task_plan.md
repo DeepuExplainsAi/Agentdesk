@@ -155,3 +155,10 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - SELF-VERIFY-01-B: blocked. `npx playwright install chromium` fails with "Download failure"; the Playwright download host is not in the allowed list. Browser flows, console capture and screenshots are not built and not claimed.
 - The app's provider registration against the mock and WebSocket events are not covered yet.
 
+## Checkpoint 10:32:03 UTC (sandbox clock)
+- Stories since the 13:38:17 checkpoint: AUD-01-001-AM, AUD-01-054-A, AUD-01-055-A, AUD-01-055-B, SELF-VERIFY-01-A.
+- Full unit suite: 284 files, 970 passed, 2 skipped (972), exit 0 (log /tmp/vitest_loop21.log). Typecheck exit 0.
+- Recount: 692 stories; passes true 69; passes false 623; blocked 36; open and unblocked 587.
+- Clock note: the sandbox clock reads about 10:30 UTC now, earlier checkpoints were logged as 13:xx UTC.
+- Environment note: /tmp/loop was lost and re-cloned from origin at `c2349ae`. Helper `/tmp/add_slice.py` recreated.
+
