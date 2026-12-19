@@ -212,3 +212,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Not red-first: AUD-01-001-AP (module and test together), AUD-04-081-G (module and test together; test file failed on the missing module first), AUD-01-057-B (passed on first run).
 - Open limit: AUD-01-055 WAL frame and page counts. A WAL file size count overcounts because passive checkpoints do not shrink the file; a correct per-commit frame count is not exposed by node:sqlite. Needs a decision on the trigger input.
 - Open decisions: AUD-04-003 "100 agents in standard interface lists" (list cap would hide agents); AUD-01-057 skill counts and recap statistics; AUD-01-054 20-page sampling and "8 exception causes".
+
+## AUD-01-046-C and harness check (this run)
+- Self-verify harness run (uncommitted-state check): `node tests/self-verify.mjs` exit 0, 24 passed, 0 failed, 1 blocked (browser; no Chromium). App process exited with the run. The 401 expectations and process-group kill were already in the committed harness (`60b9b50`).
+- AUD-01-046-C: `applyDatabaseCaps` called in `Store` constructor (`server/db.ts`). Test `tests/aud-01-046-c-store-caps.test.ts` (red first: trusted_schema read 1).

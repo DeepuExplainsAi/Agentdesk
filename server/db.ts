@@ -1,3 +1,4 @@
+import { applyDatabaseCaps } from './database-caps';
 import { unbindAuditStore } from './audit';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, chmodSync, existsSync, writeFileSync } from 'node:fs';
@@ -39,6 +40,8 @@ export class Store {
     this.statements = new StatementCache(64, (sql) => this.db.prepare(sql));
     try {
       this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
+      // Spec file 00 row 144: trusted schema off and the 65,536-page maximum on this handle.
+      applyDatabaseCaps(this.db);
       // Spec file 01, row 4: a database newer than this binary is refused before any migration or write.
       const hasMigrations = this.db
         .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='migrations'")

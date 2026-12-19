@@ -12497,6 +12497,22 @@
       ],
       "passes": true,
       "order": 34.7
+    },
+    {
+      "id": "AUD-01-046-C",
+      "title": "Store open path applies trusted_schema OFF and the 65,536-page maximum to its database handle",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1073 (## File 01 Architectur)",
+      "spec_line": "144",
+      "spec_text": "Authorizer Security and Connection Pool: Maintains an LRU connection cache capped at 8 simultaneously open database files. Enforces schema version 1, disables trusted schema evaluation (OFF), enforces 65,536-page maximum size (~256 MiB),...",
+      "acceptance": [
+        "Spec file 00 row 144: applyDatabaseCaps is called in the Store constructor (server/db.ts) right after the WAL and busy-timeout pragmas.",
+        "Test tests/aud-01-046-c-store-caps.test.ts reads PRAGMA trusted_schema (0) and PRAGMA max_page_count (65536) from an opened store. Red first: trusted_schema read 1 before the wiring.",
+        "Storage-cleanup, migration and integrity tests still pass (32 tests in 12 files).",
+        "Still open on AUD-01-046: LRU of 8 handles is not used by the store (one handle per store); authorizer whitelist; schema version 1 clause (spec-owner decision, conflicts with migration version 3)."
+      ],
+      "passes": true,
+      "order": 34.8
     }
   ]
 }
