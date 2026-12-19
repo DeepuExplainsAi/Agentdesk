@@ -168,3 +168,10 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Recount: see the verification block for the figures at this commit.
 - Not red-first: AUD-01-081-A (module and test written together; passed on first run).
 
+## Checkpoint 11:38:29 UTC (sandbox clock)
+- Stories since the 11:08:22 checkpoint: AUD-01-047-C (timing and backoff), AUD-01-046-A (LRU of 8 handles), AUD-01-046-B (trusted schema off, 65,536-page cap), AUD-01-049-A (child protocol), AUD-01-049-B (startup fallback).
+- Full unit suite: 296 files, 1022 passed, 2 skipped (1024), exit 0 (log /tmp/vitest_loop23.log). Typecheck exit 0.
+- Recount: 704 stories; passes true 81; passes false 623; blocked 36; open and unblocked 587.
+- Not red-first: AUD-01-046-B, AUD-01-049-A, AUD-01-049-B (module and test written together; the page-cap test checks SQLite behaviour).
+- Decision open: AUD-01-046 schema version 1 conflicts with the migration version in use (3). Needs a spec-owner decision; the clause is not built.
+
