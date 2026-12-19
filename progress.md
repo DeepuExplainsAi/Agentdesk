@@ -156,3 +156,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-057-B: usage worker reads a version 1 database file (1 test; passed first run).
 - Checkpoint 12:42:24 UTC: 306 files, 1046 passed, 2 skipped (1048), exit 0. Typecheck exit 0.
 - AUD-01-046-C: store applies database caps on open (1 test, red first). Self-verify harness: 24 passed, 0 failed, 1 blocked.
+- AUD-01-047-D: structured query results capped (2 tests, red first).

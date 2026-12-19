@@ -12513,6 +12513,22 @@
       ],
       "passes": true,
       "order": 34.8
+    },
+    {
+      "id": "AUD-01-047-D",
+      "title": "Structured database query path caps results: 256,000 bytes and 500 rows with a truncated flag; a cell over 2,000 characters refuses the query; 5,000 ms deadline from the shared constant",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1074 (## File 01 Architectur)",
+      "spec_line": "147",
+      "spec_text": "Hard Execution Caps: Max SQL string 20,000 characters, max 100 bound parameters (max 1,000,000 bytes), max 500 rows and 256,000 bytes returned per query, max 2,000 characters per cell, 5,000 ms statement deadline, 2,000 ms busy wait, 20,...",
+      "acceptance": [
+        "Spec file 01 section 6 (AUD-01-047): capResult applied to every result from the isolated database host (server/db-supervisor.ts).",
+        "queryWithMeta returns { rows, truncated }; query keeps its row-array result for existing callers.",
+        "Test tests/aud-01-047-d-query-caps.test.ts (2 tests). Red first: queryWithMeta missing. Covers truncation past 256,000 bytes and the cell refusal.",
+        "Still open on AUD-01-047: statement caps have no raw-SQL path to attach to (the host accepts structured reads only; recorded), child supervisor wiring for the restart backoff, clean reopen and hot-journal rollback on busy, corrupt and I/O errors."
+      ],
+      "passes": true,
+      "order": 34.9
     }
   ]
 }

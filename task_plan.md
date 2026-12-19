@@ -216,3 +216,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## AUD-01-046-C and harness check (this run)
 - Self-verify harness run (uncommitted-state check): `node tests/self-verify.mjs` exit 0, 24 passed, 0 failed, 1 blocked (browser; no Chromium). App process exited with the run. The 401 expectations and process-group kill were already in the committed harness (`60b9b50`).
 - AUD-01-046-C: `applyDatabaseCaps` called in `Store` constructor (`server/db.ts`). Test `tests/aud-01-046-c-store-caps.test.ts` (red first: trusted_schema read 1).
+
+## AUD-01-047-D (this run)
+- `server/db-supervisor.ts`: `queryWithMeta` applies `capResult` (500 rows, 256,000 bytes, truncated flag; cell over 2,000 characters refuses). `query` keeps returning rows. Timeout now `STATEMENT_DEADLINE_MS` (5,000 ms).
+- Test `tests/aud-01-047-d-query-caps.test.ts` (2 tests, red first on the missing method). Existing `aud-00-218*` and `aud-01-047*` pass (17 tests).
+- Decision: statement caps (SQL text, parameters) have no caller: the database host takes structured reads only, so no raw SQL reaches a statement runner. Recorded; not invented.

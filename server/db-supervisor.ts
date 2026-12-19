@@ -1,8 +1,10 @@
 import { fork, type ChildProcess } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { capResult } from './result-caps';
+import { STATEMENT_DEADLINE_MS } from './execution-timing';
 
 export const DB_HOST_MAX_ROWS = 200;
-const QUERY_TIMEOUT_MS = 5000;
+const QUERY_TIMEOUT_MS = STATEMENT_DEADLINE_MS;
 
 export type StructuredQuery = {
   collection: string;
@@ -34,8 +36,7 @@ export async function startDbSupervisor(options: { dbPath: string; allowed: stri
     }
   };
   child.on('exit', () => failAll(new Error('Database host stopped')));
-  return {
-    query(request: StructuredQuery): Promise<unknown[]> {
+  const sendQuery = (request: StructuredQuery): Promise<unknown[]> => {
       if (!child.connected) return Promise.reject(new Error('Database host stopped'));
       if (!Number.isInteger(request.limit) || request.limit < 1 || request.limit > DB_HOST_MAX_ROWS)
         return Promise.reject(new Error('Row limit must be 1 to 200'));
@@ -48,7 +49,16 @@ export async function startDbSupervisor(options: { dbPath: string; allowed: stri
         pending.set(id, { resolve, reject, timer });
         child.send({ id, request });
       });
-    },
+  };
+  /** Rows capped at 500 rows and 256,000 bytes (truncated flag set); a cell over 2,000 characters refuses the query. */
+  const queryWithMeta = async (request: StructuredQuery): Promise<{ rows: unknown[]; truncated: boolean }> => {
+    const capped = capResult((await sendQuery(request)) as Record<string, unknown>[]);
+    if (!capped.ok) throw new Error('Result cell is over 2,000 characters; the query is refused');
+    return { rows: capped.rows, truncated: capped.truncated };
+  };
+  return {
+    queryWithMeta,
+    query: (request: StructuredQuery): Promise<unknown[]> => queryWithMeta(request).then((r) => r.rows),
     close(): Promise<void> {
       return new Promise((resolve) => {
         if (child.exitCode !== null || child.signalCode !== null) return resolve();
