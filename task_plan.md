@@ -251,3 +251,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - `server/provider-pool.ts`: `reclaimIdle()` stops processes idle past 600,000 ms (strict); running turns skipped; exited children skipped. Slot carries `running` and `lastUsedAt`.
 - Test `tests/aud-00-255-b-idle-reclaim.test.ts` (2 tests, red first). Pool tests (b7, b8, batch25 x3) and provider-health still pass (11 tests in 7 files).
 - Open: sweep timer (60,000 ms) not started by the runtime; stall deadline has no spec value.
+
+## AUD-00-255-C (this run)
+- `startIdleSweep` (60,000 ms) in `server/provider-pool.ts`; `runner.ts` starts it for the persistent pool; `close()` stops it. Test extended in `tests/aud-00-255-b-idle-reclaim.test.ts` (4 tests). Not red-first (method and test written together).
+- Pool and runner-related tests pass (17 tests in 9 files).

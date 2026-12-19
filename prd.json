@@ -12624,6 +12624,22 @@
       ],
       "passes": true,
       "order": 35.0
+    },
+    {
+      "id": "AUD-00-255-C",
+      "title": "Idle reclaim runs on the 60,000 ms sweep from the provider pool the runner creates; close stops the sweep",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L979 (## File 00 inventory,)",
+      "spec_line": "676",
+      "spec_text": "Spawns, health-checks (heartbeat and stall timers), updates, and terminates 11+ external CLI/ACP provider sub...",
+      "acceptance": [
+        "server/provider-pool.ts startIdleSweep(intervalMs = RECLAIM_SWEEP_MS) runs reclaimIdle on an interval (unref); close() and a second start stop the previous timer.",
+        "server/runner.ts providerPool() starts the sweep once when it creates the persistent pool.",
+        "Test tests/aud-00-255-b-idle-reclaim.test.ts (4 tests now): sweep constant 60,000 ms; a real idle process is stopped by the sweep at 600,001 ms and the sweep stops on request.",
+        "Not red-first: the sweep method and its test were written in the same step; the wiring change is covered by the pool tests (17 tests in 9 files pass)."
+      ],
+      "passes": true,
+      "order": 35.01
     }
   ]
 }

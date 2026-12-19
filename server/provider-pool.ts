@@ -1,5 +1,5 @@
 import { isIdleReclaimable } from './provider-health';
-import { PROVIDER_IDLE_MS } from './idle-reclaim';
+import { PROVIDER_IDLE_MS, RECLAIM_SWEEP_MS } from './idle-reclaim';
 // Long-lived provider processes: one child per provider key serves many turns.
 // A turn is one JSON line on stdin and the child's lines until a {"type":"turn.end"} line.
 // A child that exits restarts after an exponential backoff (capped). Health is reported on every
@@ -58,6 +58,7 @@ type Slot = {
 export class ProviderPool {
   private slots = new Map<string, Slot>();
   private closed = false;
+  private stopSweep?: () => void;
   constructor(private opts: PoolOptions) {}
   private get baseMs() {
     return this.opts.baseMs ?? 500;
@@ -369,11 +370,26 @@ export class ProviderPool {
     await Promise.all(keys.map((key) => this.stop(key)));
     return keys;
   }
+  /** Runs reclaimIdle on an interval (the sweep is RECLAIM_SWEEP_MS in production). Returns a stop function. */
+  startIdleSweep(intervalMs: number = RECLAIM_SWEEP_MS): () => void {
+    this.stopSweep?.();
+    const timer = setInterval(() => {
+      void this.reclaimIdle().catch(() => undefined);
+    }, intervalMs);
+    timer.unref();
+    this.stopSweep = () => clearInterval(timer);
+    return this.stopSweep;
+  }
+  sweepRunning(): boolean {
+    return this.stopSweep !== undefined;
+  }
   health(): PoolHealth[] {
     return [...this.slots.values()].map((s) => ({ ...s.health }));
   }
   close() {
     this.closed = true;
+    this.stopSweep?.();
+    this.stopSweep = undefined;
     for (const slot of this.slots.values()) {
       if (slot.timer) clearTimeout(slot.timer);
       if (slot.child) this.kill(slot.child);

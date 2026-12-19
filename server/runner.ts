@@ -727,6 +727,8 @@ function providerPool(): ProviderPool {
       },
       group: process.platform !== 'win32',
     });
+  // Spec file 00 row 255 / file 01 row 303: idle provider processes are reclaimed on the sweep; close() stops it.
+  if (!persistentPool.sweepRunning()) persistentPool.startIdleSweep();
   // Production shutdown (stopProcesses) closes the pool, so no persistent child outlives the app.
   untrackPool = trackProcess(() => persistentPool?.close());
   return persistentPool;
