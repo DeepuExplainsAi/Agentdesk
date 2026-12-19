@@ -151,3 +151,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 12:25:43 UTC: 301 files, 1033 passed, 2 skipped (1035), exit 0. Typecheck exit 0.
 - AUD-01-001-AP: server starts the live resource monitor (1 test; not red-first). Typecheck exit 0.
 - AUD-04-003-C: host agent cap 500 on agent.create (3 tests, not red-first on module). Batch item AUD-04-003-B was already built.
+- AUD-04-081-G: mail pool class (5 tests; module not red-first). AUD-04-002 stale acceptance text corrected.

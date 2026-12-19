@@ -193,3 +193,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Host agent cap 500: `server/agent-caps.ts` (`HOST_AGENT_CAP`, `assertHostAgentCapacity`), checked in `agent.create` in `server/core.ts`. Test `tests/aud-04-003-c-host-agent-cap.test.ts` (3 tests, module and test written together, not red-first).
 - Decision: "100 agents in standard interface lists" not built (a list cap would hide agents with no defined paging control). Open for the spec owner.
 - Remaining AUD-04-003 clauses: 8000-character shared About-Me and Rules; 64 memories per agent and 32 per channel (500 characters each); 64 shared tables; 32 skills.
+
+## AUD-04-081-G and batch check (this run)
+- Batch items checked: AUD-04-002 (members 100, links 5, sessions 10) and AUD-04-069 caps are built and passing (44 tests across aud-04-002, aud-04-069, aud-04-081). Stale AUD-04-002 acceptance text "Slice C (blocked)" corrected to done.
+- AUD-04-081-G: `server/mail-pool.ts` MailPool (spare reuse, idle eviction, growth freeze, throttle notices). Test `tests/aud-04-081-g-mail-pool.test.ts` (5 tests).
+- AUD-04-081 parent stays open: the pool is not yet used by mail sync (`server/mail.ts`). AUD-04-069 parent stays blocked (injected-script caller absent).

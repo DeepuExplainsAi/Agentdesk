@@ -9192,7 +9192,7 @@
         "Slice A (done): at most 100 active invitations in total (unused and unexpired); a 101st is refused. Test tests/aud-04-002-invite-cap.test.ts.",
         "Slice B (done): at most 100 members (auth_users rows); acceptance at 100 is refused, 99 to 100 allowed. Test tests/aud-04-002-b-team-caps.test.ts.",
         "Slice D (done): at most 10 sessions per member; the 11th session drops the oldest for that member. Test tests/aud-04-002-b-team-caps.test.ts.",
-        "Slice C (blocked): maximum 5 simultaneous permanent invite links. See AUD-04-002-C."
+        "Slice C (done, AUD-04-002-C): 5 permanent invite links at most; unbound, never expire, revoke by id. Test tests/aud-04-002-c-*."
       ],
       "passes": true,
       "order": 511,
@@ -12447,6 +12447,23 @@
       ],
       "passes": true,
       "order": 513
+    },
+    {
+      "id": "AUD-04-081-G",
+      "title": "Mail connection pool class: spare reuse, idle eviction (IMAP 90000 ms, SMTP 60000 ms), 120000 ms growth freeze after a failed open, one throttled notice per queued waiter",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1475 (## File 04 Edge cases)",
+      "spec_line": "185",
+      "spec_text": "Connection Pool and Adaptive Throttling: Evicts idle spare pooled IMAP and SMTP clients after 90,000 milliseconds (60,000 milliseconds SMTP idle). Provider rate-limit or throttle rejections trigger exponential account cooldown timers dou...",
+      "acceptance": [
+        "Spec file 04 row 185: MailPool in server/mail-pool.ts uses shouldEvictIdleSpare, canGrowPool and throttleNoticesFor.",
+        "Idle spares reused; eviction only strictly past the protocol limit and never while in use.",
+        "A failed open freezes growth for 120000 ms; a queued waiter receives one throttled notice with retryAfterMs; negative delay refused.",
+        "Test tests/aud-04-081-g-mail-pool.test.ts (5 tests). Module written with its tests (not red-first; the test file failed on the missing module first).",
+        "Not yet used by mail sync (server/mail.ts sync opens one connection per run). Wiring is a later slice."
+      ],
+      "passes": true,
+      "order": 34.5
     }
   ]
 }
