@@ -5,6 +5,9 @@ import { DatabaseSync } from 'node:sqlite';
 try {
   const db = new DatabaseSync(workerData.path, { readOnly: true });
   try {
+    // Spec file 01, section 8.9 row 4: a 5,000 ms timeout on the dedicated read-only connection.
+    db.exec('PRAGMA busy_timeout = 5000');
+    const busyTimeoutMs = Number(db.prepare('PRAGMA busy_timeout').get()?.timeout ?? 0);
     const rows = db
       .prepare('SELECT agent_id, data FROM deliveries WHERE created_at >= ? AND created_at <= ?')
       .all(workerData.since, workerData.until);
@@ -17,7 +20,7 @@ try {
       entry.cost += doc.usage?.cost ?? 0;
       totals.set(row.agent_id, entry);
     }
-    parentPort.postMessage({ ok: true, report: [...totals.values()] });
+    parentPort.postMessage({ ok: true, report: [...totals.values()], busyTimeoutMs });
   } finally {
     db.close();
   }

@@ -854,7 +854,7 @@
       "code_path": "No",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Absent: usage and recap report worker (0 worker hits; usage is in process). Build: the read-only report worker.",
+        "Slice A built (5,000 ms busy timeout on the read-only worker connection). Open: skill usage counts and server recap statistics (the spec does not define their data fields; a spec-owner decision is needed before they are built), and a test that opens an old database file with the worker.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12363,6 +12363,19 @@
       ],
       "passes": true,
       "order": 34.42
+    },
+    {
+      "id": "AUD-01-057-A",
+      "title": "Usage worker connection: 5,000 ms busy timeout, reported back with the rows",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1089 (## File 01 Architectur)",
+      "spec_line": "180",
+      "spec_text": "Usage and Recap Report Worker / Dedicated read-only connection (5,000 ms timeout) / Aggregates usage checkpoints, token cost ledgers, skill usage counts, and server recap statistics off-thread.",
+      "acceptance": [
+        "Built: server/usage-report-worker.mjs sets PRAGMA busy_timeout 5000 on its read-only connection and reports the value read back; server/usage-report.ts aggregateUsageWithMeta returns { report, busyTimeoutMs } (aggregateUsage keeps its signature). Test tests/aud-01-057-a-usage-worker-timeout.test.ts (1 test, plus the existing aud-00-225 worker test). Red first: the function was missing; the first run failed (the test then had a bug: it removed the folder before the worker read it; fixed in the test, disclosed)."
+      ],
+      "passes": true,
+      "order": 57.1
     }
   ]
 }

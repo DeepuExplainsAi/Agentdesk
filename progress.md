@@ -144,3 +144,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-049-A: child protocol (6 tests, red first). AUD-01-049-B: startup fallback (4 tests, not red-first).
 - Checkpoint 11:38:29 UTC: 296 files, 1022 passed, 2 skipped (1024), exit 0. Typecheck exit 0.
 - AUD-01-001-AO: live resource monitor (2 tests; first run failed on the ignored interval, fixed).
+- AUD-01-057-A: usage worker 5,000 ms busy timeout (1 test, red first; test bug fixed). Open: skill counts and recap statistics need a spec-owner decision.
