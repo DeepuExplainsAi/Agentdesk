@@ -13,7 +13,8 @@ export class LoopLatencyHistogram {
   /** Bucket start (ms, as a string key) to count. Clears the histogram. */
   snapshot(): Record<string, number> {
     const out: Record<string, number> = {};
-    for (const [bucket, count] of [...this.counts.entries()].sort((a, b) => a[0] - b[0])) out[String(bucket)] = count;
+    for (const [bucket, count] of [...this.counts.entries()].sort((a, b) => a[0] - b[0]))
+      out[String(bucket)] = count;
     this.counts = new Map();
     return out;
   }
