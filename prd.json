@@ -12464,6 +12464,23 @@
       ],
       "passes": true,
       "order": 34.5
+    },
+    {
+      "id": "AUD-01-055-E",
+      "title": "Counting checkpoint loop started from the store: real top-level commits feed it, a 1000 ms timer runs trigger checks, stop waits before the store closes",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1087 (## File 01 Architectur)",
+      "spec_line": "178",
+      "spec_text": "WAL Checkpointer Worker / Shared Atomic Memory Buffer Int32 Atomic State Lock (0 Idle, 1 Running, 2 Closed) / Runs passive WAL checkpoints off the main thread without blocking database writes. Fires every 64 transactions (min 1,000 ms ga...",
+      "acceptance": [
+        "Store.onCommit reports each top-level commit once; nested savepoints and rollbacks do not count (db.ts).",
+        "server/wal-checkpoint-wiring.ts startCheckpointLoop: 64 transactions and 1,000 ms gap trigger a pass; stop prevents any later pass and waits for a running one.",
+        "server/index.ts starts the loop on core.store with checkpointWal and awaits its stop before core.store.close().",
+        "Decision: the existing 60,000 ms timer (AUD-00-223) stays as a safety net; tests/aud-00-223-b pins it. Passive checkpoints run safely together.",
+        "Test tests/aud-01-055-e-loop-wiring.test.ts (3 tests). Red first: module missing. Not yet fed: WAL frame and page counts from the database (AUD-01-055 parent stays open)."
+      ],
+      "passes": true,
+      "order": 34.6
     }
   ]
 }

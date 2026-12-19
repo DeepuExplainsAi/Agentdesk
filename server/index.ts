@@ -40,7 +40,8 @@ import { resolve, join } from 'node:path';
 import { Core } from './core';
 import { Store } from './db';
 import { startProcessMonitor } from './process-monitor';
-import { startWalCheckpointer } from './wal-checkpointer';
+import { checkpointWal, startWalCheckpointer } from './wal-checkpointer';
+import { startCheckpointLoop } from './wal-checkpoint-wiring';
 import { Runtime } from './runtime';
 import { Secrets } from './secrets';
 import { registerProviders } from './providers';
@@ -53,6 +54,11 @@ const dir = resolve(process.env.AGENTDESK_DATA_DIR || '.agentdesk');
 export const core = new Core(await Store.open(dir));
 // Spec file 00, row 223: WAL checkpoints run on a worker thread, every 60 seconds, stopped at shutdown.
 const stopWalCheckpoints = startWalCheckpointer(join(dir, 'agentdesk.db'), 60000);
+// Spec file 01, section 8.9 row 2: the counting checkpoint loop runs off real store commits; stopped before the store closes.
+const walCheckpoints = startCheckpointLoop(core.store, {
+  runPass: () => checkpointWal(join(dir, 'agentdesk.db')),
+  tickMs: 1000,
+});
 const runtime = new Runtime(core);
 // Spec file 01, section 8.9: resource samples go to the data folder; stopped at shutdown.
 const stopResourceMonitor = startProcessMonitor(dir, () => ({ activeRuns: runtime.active.size }));
@@ -347,13 +353,14 @@ const shutdown = async () => {
   depth.close();
   operations.close();
   messaging.close();
-  stopWalCheckpoints();
   stopResourceMonitor();
   stopProcesses();
   server.close();
   server.closeAllConnections();
   await browser.close();
   await Promise.all([runtime.settle(), depth.settle()]);
+  stopWalCheckpoints();
+  await walCheckpoints.stop();
   core.store.close();
   process.exit();
 };

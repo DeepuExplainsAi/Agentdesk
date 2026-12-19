@@ -198,3 +198,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Batch items checked: AUD-04-002 (members 100, links 5, sessions 10) and AUD-04-069 caps are built and passing (44 tests across aud-04-002, aud-04-069, aud-04-081). Stale AUD-04-002 acceptance text "Slice C (blocked)" corrected to done.
 - AUD-04-081-G: `server/mail-pool.ts` MailPool (spare reuse, idle eviction, growth freeze, throttle notices). Test `tests/aud-04-081-g-mail-pool.test.ts` (5 tests).
 - AUD-04-081 parent stays open: the pool is not yet used by mail sync (`server/mail.ts`). AUD-04-069 parent stays blocked (injected-script caller absent).
+
+## AUD-01-055-E (this run)
+- `Store.onCommit` (server/db.ts): called once per top-level commit. `server/wal-checkpoint-wiring.ts` `startCheckpointLoop` connects it to `createCheckpointLoop`; 1,000 ms tick timer; stop prevents later passes and awaits the state shutdown.
+- `server/index.ts`: loop started on `core.store` with `checkpointWal`, stopped before `core.store.close()`. The 60,000 ms `startWalCheckpointer` (AUD-00-223) is kept; its wiring test pins it. Decision recorded.
+- Tests: `tests/aud-01-055-e-loop-wiring.test.ts` (3, red first on the missing module). `aud-00-223*`, `aud-01-054*`, `storage-cleanup` and `r19-init-loopback` pass (35 tests in 11 files).
+- Open on AUD-01-055: WAL frame and page counts from the database (PRAGMA) are not fed to the trigger yet.

@@ -117,6 +117,16 @@ export class Store {
       this.db.prepare('INSERT INTO migrations VALUES(?,?)').run(version, Date.now());
     });
   }
+  private commitListeners: (() => void)[] = [];
+
+  /** Called once after each top-level transaction commits. Nested savepoints and rollbacks do not call it. */
+  onCommit(listener: () => void): () => void {
+    this.commitListeners.push(listener);
+    return () => {
+      this.commitListeners = this.commitListeners.filter((l) => l !== listener);
+    };
+  }
+
   transaction<T>(fn: () => T): T {
     const nested = this.depth > 0;
     const point = `tx_${this.depth}`;
@@ -125,6 +135,7 @@ export class Store {
     try {
       const out = fn();
       this.db.exec(nested ? `RELEASE SAVEPOINT ${point}` : 'COMMIT');
+      if (!nested) for (const listener of this.commitListeners) listener();
       return out;
     } catch (e) {
       this.db.exec(nested ? `ROLLBACK TO SAVEPOINT ${point}` : 'ROLLBACK');
