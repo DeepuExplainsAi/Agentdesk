@@ -603,7 +603,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AM done. Open: sampler that feeds the latency histogram from a live timer and writes the rotating log every 60 s; the range entries of the teardown map (section 8.9) and their handlers; updater and minimum-version service (live update server is blocked); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to AN done. Open: the live sources (process RSS, a timer feeding LoopLatencyHistogram, live queue counts, disk usage) wired into startResourceSampler and started by the server with RotatingSampleLog; the range entries of the teardown map (section 8.9) and their handlers; updater and minimum-version service (live update server is blocked); binding the listeners in section 6.1 as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
@@ -12193,6 +12193,19 @@
       "source": "Order 36 section 7 (user-directed): self-testing emulator harness",
       "spec_line": null,
       "spec_text": "Self-testing emulator harness: local mock of external services, app run against it, API and browser checks"
+    },
+    {
+      "id": "AUD-01-001-AN",
+      "title": "Resource sampler: sample every 60 s (RSS, loop buckets, queues, disk); 15-minute summary",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Built: server/resource-sampler.ts startResourceSampler (RESOURCE_SAMPLE_MS 60000, RESOURCE_SUMMARY_MS 900000). Each tick appends a sample line with RSS, loop-latency buckets, queue counts and disk usage; every 15 minutes a summary line with the window, sample count and maxima; stop clears the interval. Sources, clock and scheduler are injected. Test tests/aud-01-001-an-resource-sampler.test.ts (4 tests). Red first: module missing (file-level FAIL). Not yet started by the server, and not yet fed by the live process samplers."
+      ],
+      "passes": true,
+      "order": 34.4
     }
   ]
 }
