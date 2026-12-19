@@ -175,3 +175,10 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Not red-first: AUD-01-046-B, AUD-01-049-A, AUD-01-049-B (module and test written together; the page-cap test checks SQLite behaviour).
 - Decision open: AUD-01-046 schema version 1 conflicts with the migration version in use (3). Needs a spec-owner decision; the clause is not built.
 
+## Checkpoint 12:25:43 UTC (sandbox clock)
+- Stories since the 11:38:29 checkpoint: AUD-01-001-AO (live resource monitor), AUD-01-057-A (usage worker busy timeout), AUD-01-054-B (spinner threshold), AUD-01-055-C (pass runner), AUD-01-055-D (counting loop).
+- Full unit suite: 301 files, 1033 passed, 2 skipped (1035), exit 0 (log /tmp/vitest_loop24.log). Typecheck exit 0.
+- Recount: 709 stories; passes true 86; passes false 623; blocked 36; open and unblocked 587.
+- Not red-first: AUD-01-054-B, AUD-01-055-C, AUD-01-055-D (module and test written together).
+- Open decisions (spec-owner): AUD-01-054 20-page sampling and "8 exception causes"; AUD-01-057 skill usage counts and recap statistics data fields; AUD-01-046 schema version 1 vs migration version 3.
+
