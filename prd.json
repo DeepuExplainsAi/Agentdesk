@@ -836,7 +836,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A (shared state and shutdown wait), B (trigger policy), and C (pass runner under the state) built. Open: the loop that feeds transaction and frame counters to checkpointDue and calls runCheckpointPass on the timer; the stop path that calls WalCheckpointState.shutdown before the store closes; reading WAL frames and page count from the database.",
+        "Slices A (shared state and shutdown wait), B (trigger policy), C (pass runner) and D (counting loop with stop) built. Open: starting the loop from the store on the server, feeding real transaction counts from the store and WAL frame and page counts from the database (PRAGMA wal_checkpoint and page count), and calling stop before the store closes.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12402,6 +12402,19 @@
       ],
       "passes": true,
       "order": 55.3
+    },
+    {
+      "id": "AUD-01-055-D",
+      "title": "WAL checkpoint loop: counts transactions and frames, runs a pass when due, stops through shutdown",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1087 (## File 01 Architectur)",
+      "spec_line": "178",
+      "spec_text": "WAL Checkpointer Worker / Shared Atomic Memory Buffer Int32 Atomic State Lock (0 Idle, 1 Running, 2 Closed) / Runs passive WAL checkpoints off the main thread without blocking database writes. Fires every 64 transactions (min 1,000 ms ga...",
+      "acceptance": [
+        "Built: server/wal-checkpoint-loop.ts createCheckpointLoop (noteTransaction, noteFrames, tick runs checkpointDue then runCheckpointPass and resets counters after a pass that ran, stop calls shutdown with the 5,000 ms wait). Test tests/aud-01-055-d-checkpoint-loop.test.ts (3 tests): 64 transactions after the gap; 2,000 frames; stop drains and later ticks run nothing. Not red-first: module and test written together. Not yet started by the store (no timer on the server, no read of WAL frame or page counts from the database)."
+      ],
+      "passes": true,
+      "order": 55.4
     }
   ]
 }
