@@ -1,4 +1,5 @@
 import { agentAccessLevel } from './request-context';
+import { recordAudit } from './audit';
 import { randomBytes, scrypt as scryptCallback, timingSafeEqual, createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import { z } from 'zod';
@@ -7,6 +8,7 @@ import type { Core } from './core';
 import { uid } from './core';
 import { WindowLimit } from './api-security';
 import { PublicError } from './public-error';
+import { IpLoginLimiter } from './ip-login-limiter';
 const scrypt = promisify(scryptCallback);
 const hash = (s: string) => createHash('sha256').update(s).digest('hex');
 const random = () => randomBytes(32).toString('hex');
@@ -123,9 +125,14 @@ export class Auth {
       .run(user.id, user.email, JSON.stringify(user));
   }
   audit(actor: Identity | undefined, action: string, target = '', outcome = 'ok') {
-    this.store.db
-      .prepare('INSERT INTO audit_log VALUES(?,?,?,?,?,?)')
-      .run(uid('audit'), Date.now(), actor?.id || 'anonymous', action, target, outcome);
+    recordAudit(this.store.db, {
+      actor: actor?.id || 'anonymous',
+      surface: 'account',
+      action,
+      target,
+      decision: 'none',
+      outcome,
+    });
   }
   resolve(req: Request): Identity | undefined {
     const bearer = req.get('authorization')?.replace(/^Bearer /, '');
@@ -162,6 +169,15 @@ export class Auth {
     this.store.db
       .prepare('INSERT INTO auth_sessions VALUES(?,?,?)')
       .run(session.id, session.expiresAt, JSON.stringify(session));
+    // Spec file 04, section 4: up to 10 concurrent sessions per member; drop the oldest beyond that.
+    const mine = (
+      this.store.db.prepare('SELECT id,data FROM auth_sessions').all() as { id: string; data: string }[]
+    )
+      .map((row) => ({ id: row.id, s: JSON.parse(row.data) as Session }))
+      .filter((row) => row.s.userId === user.id)
+      .sort((a, b) => (a.s.createdAt ?? 0) - (b.s.createdAt ?? 0));
+    for (const row of mine.slice(0, Math.max(0, mine.length - 10)))
+      this.store.db.prepare('DELETE FROM auth_sessions WHERE id=?').run(row.id);
     res.cookie('agentdesk_session', token, {
       httpOnly: true,
       sameSite: 'strict',
@@ -243,11 +259,16 @@ export class Auth {
     this.store.put('authLimits', row);
     if (row.count > 120) throw new AccessError('Too many sign-in attempts. Try again shortly.');
   }
+  /** Spec file 01, row 1: sign-in failures per socket address (never a forwarded header). */
+  private readonly ipLogins = new IpLoginLimiter();
   async route(action: string, req: Request, res: Response) {
     const actor = res.locals.identity as Identity | undefined;
     if (action === 'setup' || action === 'login' || action === 'accept') {
       this.attempt();
       const input = credentials.parse(req.body);
+      const ip = req.socket?.remoteAddress || 'unknown';
+      if (action === 'login' && this.ipLogins.isBlocked(ip, Date.now()))
+        throw new AccessError('Too many failed sign-ins from this address. Try again in 15 minutes.');
       if (action === 'setup') {
         if (this.configured()) throw new AccessError('Owner already configured');
         const password = await passwordHash(input.password);
@@ -287,6 +308,11 @@ export class Auth {
         this.store.transaction(() => {
           const current = this.store.get<any>('authInvites', invite.id);
           if (current?.used) throw new AccessError('Invitation already used');
+          // Spec file 04, section 4: up to 100 members per team server.
+          const members = (
+            this.store.db.prepare('SELECT COUNT(*) AS n FROM auth_users').get() as { n: number }
+          ).n;
+          if (members >= 100) throw new AccessError('Team member limit reached');
           this.save(user);
           this.store.put('authInvites', { ...invite, used: true });
           this.audit(user, 'auth.invitation.accept');
@@ -310,10 +336,12 @@ export class Auth {
           count: failure?.until > Date.now() ? failure.count + 1 : 1,
           until: Date.now() + 900000,
         });
+        this.ipLogins.recordFailure(ip, Date.now());
         this.audit(undefined, 'auth.login', '', 'denied');
         throw new AccessError('Email or password incorrect, or account unavailable');
       }
       this.store.remove('authLimits', failureId);
+      this.ipLogins.recordSuccess(ip);
       this.audit(user, 'auth.login');
       this.issue(req, res, user);
       return;
@@ -421,11 +449,49 @@ export class Auth {
         if (actor.role !== 'owner' && this.access(actor, id) !== 'manage')
           throw new AccessError('Manage permission required to change agent grants');
       }
+      // Spec file 04, section 4: up to 100 active invitations in total. Used or expired rows do not count.
+      const now = Date.now();
+      const active = this.store
+        .all<any>('authInvites')
+        .filter((invite) => !invite.used && invite.expiresAt >= now).length;
+      if (active >= 100)
+        throw new PublicError('Invitation limit reached. Wait for an open invitation to expire or be used.');
       const token = random(),
-        expiresAt = Date.now() + value.hours * 3600000;
+        expiresAt = now + value.hours * 3600000;
       this.store.put('authInvites', { ...value, id: hash(token), expiresAt, used: false });
       this.audit(actor, 'team.invite', value.email);
       return { token, expiresAt };
+    }
+    // Spec file 04, section 4: maximum 5 simultaneous permanent invite links. Unbound, no expiry, revoked by id.
+    if (action === 'permanentLink') {
+      const value = z.object({ role: z.enum(['member', 'read-only']) }).parse(input);
+      const open = this.store
+        .all<any>('authInvites')
+        .filter((invite) => invite.permanent && !invite.revoked).length;
+      if (open >= 5)
+        throw new PublicError('Permanent invitation link limit reached (5). Revoke one first.');
+      const token = random();
+      const id = hash(token);
+      this.store.put('authInvites', {
+        id,
+        permanent: true,
+        revoked: false,
+        role: value.role,
+        agentIds: [],
+        used: false,
+        expiresAt: null,
+        createdAt: Date.now(),
+      });
+      this.audit(actor, 'team.permanentLink', id);
+      return { id, token };
+    }
+    if (action === 'revokePermanentLink') {
+      const { id } = z.object({ id: z.string().length(64) }).parse(input);
+      const row = this.store.get<any>('authInvites', id);
+      if (!row || !row.permanent) throw new AccessError('Not found', 404);
+      this.store.put('authInvites', { ...row, revoked: true });
+      this.audit(actor, 'team.revokePermanentLink', id);
+      return { id };
     }
     if (action === 'update') {
       const value = z
@@ -559,7 +625,7 @@ export class Auth {
       if (
         input.id &&
         (command.startsWith('queue.') ||
-          ['delivery.retry', 'delivery.resumeReplies'].includes(command))
+          ['delivery.retry', 'delivery.resume', 'delivery.resumeReplies'].includes(command))
       ) {
         const delivery = this.core.getDelivery(input.id);
         ids.add(delivery.agentId);
@@ -573,6 +639,10 @@ export class Auth {
       ) {
         const row = this.core.getMessage(input.id);
         if (row.agentId) ids.add(row.agentId);
+        // An edit re-enters routing, so every member of the message's channel is checked, as a send is.
+        if (command === 'message.edit')
+          for (const id of this.store.get<any>('channels', row.conversationId)?.agentIds || [])
+            ids.add(id);
       }
       for (const cid of [
         input.conversationId,
@@ -621,6 +691,11 @@ export class Auth {
           'browser.secureInput',
           'browser.loginRequests',
           'provider.accounts',
+          'provider.accountAdd',
+          'provider.accountAssign',
+          'provider.preferences',
+          'provider.context',
+          'provider.modelUse',
           'provider.discover',
           'provider.backups',
           'provider.agentBackups',
@@ -690,12 +765,14 @@ export class Auth {
       'message.send',
       'message.search',
       'delivery.retry',
+      'delivery.resume',
       'delivery.resumeReplies',
       'channel.summarize',
       'message.steer',
       'message.react',
       'message.pin',
       'message.delete',
+      'message.edit',
       'queue.update',
       'queue.delete',
       'agent.interrupt',
@@ -730,7 +807,7 @@ export class Auth {
         this.conversation(actor, m.conversationId);
       } else if (
         command.startsWith('queue.') ||
-        ['delivery.retry', 'delivery.resumeReplies'].includes(command)
+        ['delivery.retry', 'delivery.resume', 'delivery.resumeReplies'].includes(command)
       ) {
         const d = this.core.getDelivery(input.id);
         agentIds.push(d.agentId);

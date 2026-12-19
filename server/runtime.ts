@@ -3,7 +3,7 @@ import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
 import { assertSpawnAllowed } from './safe-mode';
 import { memoryContext, consumeSteering } from './model-context';
-import { PublicError, publicMessage } from './public-error';
+import { ProviderError, PublicError, publicMessage } from './public-error';
 import { childEnvironment } from './child-environment';
 import { spawn } from 'node:child_process';
 import { createInterface } from 'node:readline';
@@ -11,6 +11,9 @@ import { fileURLToPath } from 'node:url';
 import type { Core } from './core';
 import { uid } from './core';
 import type { Agent, Delivery, Message } from '../shared/types';
+// Reasoning text kept per turn, across all of its rounds (Batch 25 D4).
+const THINKING_CAP = 65536;
+
 export class Runtime {
   active = new Map<string, { abort: AbortController; agentId: string; deliveryId: string }>();
   readonly maxActive = Math.max(
@@ -52,6 +55,14 @@ export class Runtime {
         core.delivery({
           ...d,
           status: 'stopped',
+          // The offline demo replays the same answer. A live turn continues from its partial answer, and only
+          // when it ran no tools: a resume must not repeat tool side effects.
+          // A stateless CLI runner starts a fresh process on resume, so its full answer would be added on top of
+          // the saved part (review finding, Batch 25). Live HTTP text-only turns stay resumable.
+          resumable:
+            d.provider === 'demo' ||
+            (core.store.get<any>('providers', d.provider ?? '')?.kind !== 'cli' &&
+              !d.workSteps?.length),
           quietPending: false,
           error: 'Interrupted by server restart',
           workSteps: d.workSteps?.map((s) =>
@@ -61,7 +72,7 @@ export class Runtime {
           ),
         });
     for (const m of core.snapshot().messages)
-      if (m.status === 'streaming') core.message({ ...m, status: 'stopped' });
+      if (m.status === 'streaming') core.message({ ...m, status: 'stopped', interrupted: true });
     for (const a of core.snapshot().agents)
       if (a.status === 'working') core.store.put('agents', { ...a, status: 'idle' });
     this.schedule();
@@ -79,7 +90,17 @@ export class Runtime {
     if (this.closed) return;
     advanceDelegations(this.core);
     for (const d of this.core.snapshot().deliveries) {
-      if (this.active.size >= this.maxActive) break;
+      const preferences = this.core.store.get<any>('settings', 'preferences');
+      if (
+        this.active.size >=
+        Math.min(this.maxActive, preferences?.threadsAtSameTime || this.maxActive)
+      )
+        break;
+      if (
+        [...this.active.values()].filter((run) => run.agentId === d.agentId).length >=
+        (preferences?.parallelThreadsPerAgent || 16)
+      )
+        continue;
       if (this.heldProviders.has(this.core.store.get<Agent>('agents', d.agentId)?.provider || ''))
         continue;
       if (d.status !== 'queued' || previewPending(d) || this.active.has(d.conversationId)) continue;
@@ -139,17 +160,23 @@ export class Runtime {
     a = this.resolveAgent?.(a) || a;
     const c = this.core;
     d.steering = consumeSteering(c, a.id, d.conversationId);
+    // A retried turn writes over its failed answer: the reply keeps the same message id and position.
+    const failedReply = c
+      .snapshot()
+      .messages.find((m) => m.deliveryId === d.id && m.role === 'assistant');
+    // A resumed turn keeps the partial answer already shown and appends to it.
+    const resumedText = d.resumed && failedReply ? failedReply.text : '';
     const message: Message = {
-      id: uid('message'),
+      id: failedReply?.id ?? uid('message'),
       conversationId: d.conversationId,
       agentId: a.id,
       role: 'assistant',
       deliveryId: d.id,
       provider: a.provider,
       model: a.model,
-      text: '',
+      text: resumedText,
       status: 'streaming',
-      createdAt: Date.now() + 1,
+      createdAt: failedReply?.createdAt ?? Date.now() + 1,
       pinned: false,
     };
     c.store.transaction(() => {
@@ -163,20 +190,31 @@ export class Runtime {
     });
     c.changed();
     let pending = '',
+      pendingThinking = '',
       lastFlush = 0;
     const flush = () => {
-      if (!pending) return;
+      if (!pending && !pendingThinking) return;
       message.text += pending;
+      if (pendingThinking) message.reasoning = (message.reasoning || '') + pendingThinking;
       pending = '';
+      pendingThinking = '';
       if (c.store.get('agents', a.id)) {
         c.message(message);
         c.changed();
       }
       lastFlush = Date.now();
     };
-    const delta = (text: string) => {
-      pending += text;
-      if (pending.length >= 8192 || Date.now() - lastFlush >= 45) flush();
+    // Reasoning is capped across every round of this turn, so a long chain of tool rounds cannot grow it past the cap.
+    let thinkingTotal = 0;
+    const delta = (text: string, channel?: 'thinking') => {
+      if (channel === 'thinking') {
+        const room = THINKING_CAP - thinkingTotal;
+        if (room <= 0) return;
+        text = text.slice(0, room);
+        thinkingTotal += text.length;
+        pendingThinking += text;
+      } else pending += text;
+      if (pending.length + pendingThinking.length >= 8192 || Date.now() - lastFlush >= 45) flush();
     };
     try {
       if (a.provider === 'demo')
@@ -187,6 +225,9 @@ export class Runtime {
           signal,
           {
             peerReplies: d.packet,
+            resumeSkip: resumedText.length,
+            // A turn that already has an answer on this delivery is a retry of it.
+            retry: !!failedReply,
             memories: [
               c.store.get<any>('settings', 'preferences')?.sharedInstructions || '',
               a.instructions,
@@ -242,17 +283,26 @@ export class Runtime {
         return;
       }
       const stopped = signal.aborted;
-      message.status = stopped ? 'stopped' : 'error';
-      if (!stopped) message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);
+      // A stream break keeps the partial answer as a stopped turn that can be resumed.
+      const streamBreak = !stopped && !!(e as any)?.streamBreak;
+      message.status = stopped || streamBreak ? 'stopped' : 'error';
+      if (!stopped && !streamBreak)
+        message.text += (message.text ? '\n\nProvider error: ' : '') + publicMessage(e);
+      if (!stopped && !streamBreak && e instanceof ProviderError) {
+        message.errorReason = e.reason;
+        message.errorProvider = e.provider;
+        message.errorLimit = e.limit;
+      }
       if (c.store.get('agents', a.id)) {
         c.store.transaction(() => {
           c.message(message);
           c.delivery({
             ...c.getDelivery(d.id),
-            status: stopped ? 'stopped' : 'error',
-            error: stopped ? undefined : message.text,
+            status: stopped || streamBreak ? 'stopped' : 'error',
+            error: stopped || streamBreak ? undefined : message.text,
+            resumable: streamBreak,
           });
-          if (!stopped)
+          if (!stopped && !streamBreak)
             c.store.put('agents', { ...c.require<Agent>('agents', a.id), status: 'error' });
         });
       }
@@ -290,7 +340,7 @@ export class Runtime {
   external?: (
     a: Agent,
     d: Delivery,
-    delta: (text: string) => void,
+    delta: (text: string, channel?: 'thinking') => void,
     signal: AbortSignal,
   ) => Promise<void>;
   async settle(timeout = 3000) {
@@ -309,6 +359,8 @@ export function demoStream(
   signal: AbortSignal,
   context?: {
     peerReplies?: string;
+    resumeSkip?: number;
+    retry?: boolean;
     memories: string[];
     skills: { name: string; content: string }[];
   },
@@ -352,7 +404,9 @@ export function demoStream(
       finish(
         completed && code === 0
           ? undefined
-          : new PublicError('Provider process ended before completing'),
+          : Object.assign(new PublicError('Provider process ended before completing'), {
+              streamBreak: true,
+            }),
       ),
     );
     lines.on('line', (line) => {

@@ -1,0 +1,168 @@
+# Progress log (build loop)
+
+Format: one entry per story: id, result, commit, focused test result, typecheck result.
+
+## Setup
+- prd.json created from the audit backlog: 633 stories (9 review, 624 audit rows). P4 (8) and RV-07 are blocked. Counts at creation: passes true 8, passes false 625, blocked 9.
+- Planning files: task_plan.md, findings.md, progress.md.
+- Base: origin head 9175072.
+- RV-05: PASS. Test tests/batch25-e1-exit-status.test.ts: 2 passed on first run (E1 already exits 1 on failure; NOT REPRODUCED absent from E1). tsc in the same commit.
+- RV-08: PASS. Test tests/batch25-pending-status-region.test.ts: 3 passed on first run (source guard: always-mounted polite region, snapshot-fed name and count, no focus call).
+- RV-09: PASS. Test tests/batch25-question-keys-hint.test.ts: 3 passed after one fix to my own locale count (12 files, not 13; the first run failed on that count, not on product text). Every locale has the up arrow and 1 to 4; English names the first pending question.
+- RV-07: BLOCKED (passes false). Guard test tests/batch25-vault-fieldset-guard.test.ts passes (2 tests). The live focus check needs Chromium, which is not installed and cannot be downloaded in this sandbox.
+- RV-01, RV-02, RV-03, RV-04, RV-06: PASS (verified, existing tests). Focused run at 9175072: 12 test files passed, exit 0 (batch25-b5-verdict, batch25-audit-apostrophe, batch25-persistent-error-text, batch25-pool-retire-before-successor, batch25-pool-buffered-end, batch25-pool-cleanup-cancel, batch25-pool-exit-cancel, provider-pool, batch25-session-end-clears, batch25-permission-question-text, audit-url-redaction, browser-failed-messages). Code was already correct; no product change was needed.
+- Checkpoint after 8 passing stories: full unit suite 194 files, 1 failed (name-hygiene, forbidden word in planning files), 634 passed, 2 skipped, 637 total. Fixed in task_plan.md (incident note). name-hygiene re-run: 1 passed.
+- Checkpoint after the name-hygiene fix (14:42 UTC): full unit suite 194 files passed, 635 tests passed, 2 skipped (637 total), exit 0, 136 s. Typecheck exit 0 (last run with RV-07).
+- Stopped here for the turn. Next story to take: AUD-00-029 (P1, startup database integrity check window). It needs a desktop window and is probably UNPROVEN here; take the next P1 story whose clause is testable in Node, and do not stub.
+- AUD-04-032 slice A: PASS. tests/aud-04-032-retry-after.test.ts 6 passed (red first: missing module; then a fix that requires letters before an HTTP date, because Date.parse accepted '-3'). Decision: maximum wait 300000 ms (5 minutes), jitter 0 to 1000 ms positive. Story split: AUD-04-032-W is slice B.
+- AUD-04-032-W (slice B): PASS. Red first: 2 of 4 failed (no retryAfterMs). After: providerFailure takes the Retry-After header for 429 and 503 and sets retryAfterMs; both response sites pass the header. tests/aud-04-032-w-provider-retry.test.ts 4 passed; r20-8g-rate-limit, c2-limit-message, provider-failure-neutral and the slice A test also pass (5 files, 20 tests).
+- AUD-04-032: PASS (both slices). The consumer, the cooldown hold, stays open as AUD-04-081.
+- AUD-04-003 slice A: PASS. Red first: title 121 accepted (cap was 200), model 160 rejected (cap was 120). After: title 120, model 160 in shared/contracts.ts agentFields. Six related files pass (33 tests). Story stays open for the description and service tier fields, split as AUD-04-003-B (both fields absent from the agent model).
+- AUD-04-069 slice A (idle unload): PASS for the idle clause only. Red first: constant not exported. After: 900000 ms. tests/aud-04-idle-tab-timeout.test.ts plus round9-mechanisms.test.ts: 18 passed. Story stays open for the other clauses.
+- AUD-04-002 slice A: PASS for the active-invitation cap only. Red first: 101st invitation accepted. After: refused at 100 active. tests/aud-04-002-invite-cap.test.ts (3 tests) and tests/auth.test.ts pass (11 tests together). Story stays open for members, permanent links and sessions.
+- Checkpoint after five stories (15:10 UTC): full unit suite 199 files passed, 652 tests passed, 2 skipped (654 total), exit 0, 139 s. Typecheck exit 0 on the last story.
+- Stopped at this checkpoint for the turn. Next story: AUD-04-003-B (agent description and service tier fields), or AUD-04-002 (member cap, permanent link cap, session cap). Both are open in prd.json.
+- AUD-04-003-B: PASS. Red first: 6 of 9 failed (fields absent). After: 9 passed in tests/aud-04-003-b-agent-fields.test.ts and tests/aud-04-003-agent-caps.test.ts. No SQL migration: agents are documents. Parent AUD-04-003 stays open.
+- AUD-04-002 slices B and D: PASS. Red first: member 101st accepted, 11th session kept. After: 14 tests across tests/aud-04-002-b-team-caps.test.ts, tests/aud-04-002-invite-cap.test.ts, tests/auth.test.ts pass. Member cap is enforced at accept (inside the save transaction). Session cap drops the oldest session for that member. Clause 5 (permanent links) is blocked as AUD-04-002-C: the spec names the link but not its model.
+- AUD-01-020 slices A and B: slice A (policy) 6 passed. Slice B (handler and wiring) 6 passed in tests/aud-01-020-b-download-handler.test.ts; tsc exit 0. Downloads accepted in browser.ts; completed files under the agent's downloads folder (chosen: spec gives no destination). Parent blocked on the live Chromium stall check. AUD-04-069 blocked: no script or sleep action exists.
+- AUD-04-081 slices A and B: slice A 5 passed (cooldown class). Slice B: red first (held key retried at turn 2), then 1 integration test passed after wiring; the first integration run failed only on a test clock that ignored the 0-1000 ms Retry-After jitter (fixed in the test: release at 30000 plus 1000). 50 provider-area files: 135 passed, 2 skipped. Mail-pool clauses stay open.
+- AUD-00-029 slice A: PASS, 3 tests (size, delay, show and close timing; fast finish never shows). Red first: module missing. Story blocked on the live desktop window and the startup event wiring.
+- AUD-00-087 slices A and B: slice A 3 passed (contract, save checks, real /bin/pwd run in the saved folder). Slice B 2 passed (strings in 12 locales; form renders the field). Locale strings are unreviewed agent translations. Red first in slice A. 42 runner and provider files: 128 passed, 2 skipped.
+- AUD-00-222 slice A: 4 passed in tests/aud-00-222-integrity-worker.test.ts. Worker is plain ESM (node:sqlite, readOnly). Boot-path wiring and the desktop spinner remain open. Test was written with the module in the same step (not red-first).
+- AUD-00-223 slice A: 3 passed, run twice. Red-first skipped: module and test written in one step. Stop suppresses late callbacks (found by reasoning about the in-flight race, then fixed). Boot wiring still open.
+- Checkpoint 15:36 UTC: full unit suite 210 files, 694 passed, 2 skipped, exit 0. Typecheck exit 0 on the last story.
+- AUD-00-163 slices A and B: slice A 7 passed (CSV parse, detect, preview, map, limits), slice B 3 passed (vault.importCsv through vault.save; no secret in metadata). Red first for slice A on the name fallback test (expectation fixed before code). Knowledge tests: 13 passed together with these files.
+- AUD-00-162 slice A: 4 passed (filter, saved filters, limits, copy only when revealed). Red first: module missing. UI wiring blocked.
+- AUD-00-164 slice A: 2 tests passed (grant, revoke, unknown vault or agent refused; no grant means no access). Not red-first: test and handler were written before the first run in one step. Approval queue still open.
+- AUD-00-164 slice B: 3 passed (pending request, approve grants, deny grants nothing, decided once, unknown vault refused). Written before the first run in one step (not red-first). Decision recorded: approval creates the grant; the decision is stored before the grant await.
+- Checkpoint 15:42 UTC: full unit suite 215 files, 713 passed, 2 skipped (715), exit 0.
+- AUD-00-165: blocked. Linking an external stored-payment identity needs a payment provider account and a billing backend the repo lacks (external need).
+- AUD-00-197: blocked. Item menu actions (Copy, Grant Agents, Delete) are UI in Knowledge.tsx; needs a DOM component harness the repo lacks and screenshots need Chromium. Backing commands vault.grant and vault.delete exist.
+- AUD-00-221: blocked. Windows handle-inheritance launcher: verifying handle restriction needs a Windows host; this sandbox is Linux (external need).
+- AUD-00-218 slice A: 2 passed (allow-listed structured query, limit 1 to 200 enforced, filter field names and values checked, unknown collection refused, timeout 5000 ms, close). Not red-first (module and test in one step). Parent blocked: routing reads through the host not built; Electron spawn needs live desktop.
+- AUD-00-223 slice B: wiring in server/index.ts (start every 60000 ms, stop before store close). Guard test 2 passed plus slice A 3 passed. Passes true. Live boot not run.
+- AUD-00-222: parent blocked: boot gating needs an async store open and a live desktop spinner.
+- AUD-00-225 slice A: 1 passed (per-agent turns, tokens, cost in a window, worker thread). Written before the first run (not red-first). Parent blocked on the savings and skill-load data decision.
+- AUD-00-233 slice A: 2 passed (state check, one callback, 410 after, timeout). Not red-first. Parent blocked: callers not built.
+- AUD-00-239 slice A: 2 passed (encrypted handoff only to paired token, wrong key refused, unpaired and unknown refused). First run failed on the test key derivation, not on code; test corrected. Parent blocked on the extension client and Windows pipe.
+- Checkpoint 15:49 UTC: full unit suite 220 files, 722 passed, 2 skipped (724), exit 0.
+- AUD-00-245 slice A: 3 passed (state transitions, wrong and expired code refused, sealed link key with store key). Not red-first. Parent blocked on socket runtime and live phone link.
+- AUD-00-249 slice A: 4 passed (host cap, folder writer lock, browser control lock, idempotent release). Not red-first. Parent blocked pending runtime wiring (next slice, not built yet).
+- Reopened AUD-00-249, AUD-00-218, AUD-00-222 as open, not blocked: their remaining clauses are buildable logic and wiring, not live-only work. Blocked status had been set in error for them.
+- AUD-00-253 slice A: 2 passed (matcher per kind and filter; event run once per id; disabled refused). Red first on the contract (ZodError) and the missing event() path. Touched-area tests 9 files, 30 passed. Parent open: adapters and kind picker next; live watchers the only live part.
+- AUD-00-222 slice B: 4 passed (corrupt file refused, valid file opens, fresh folder created, boot awaits Store.open). Red first (4 failed on missing Store.open). Typecheck 0. Live boot run: fresh folder and existing folder both reached ready. Parent blocked on the desktop spinner only.
+- AUD-00-249: blocked again on design. The folder lock needs a per-turn write-target model and the browser lock needs a control flag; neither exists. Reason recorded; the reopen earlier was too broad.
+- AUD-00-253 slice C: 4 passed (repository branch push, malformed refused, email sender lower-cased, chat channel required). Red first: module missing (file-level FAIL). Typecheck 0. Parent blocked on the picker UI and live watchers.
+- AUD-00-255 slice A: 3 passed (stall strictly past deadline, idle reclaim not busy, positive deadline required). Red first (module missing). Row 255 question answered in search: no heartbeat, no stall timer, no idle reclaim in provider-pool.ts or runtime.ts; restart with backoff exists (provider-pool.ts L136-150). Spec gives no stall deadline or idle interval for providers: open question.
+- Checkpoint 15:58:01 UTC: full unit suite 226 files, 742 passed, 2 skipped (744), exit 0. Typecheck exit 0. No test named 1440 found; delegation.test.ts 11 passed.
+- AUD-00-255: blocked on missing spec values (stall deadline, idle interval). Predicates built and tested.
+- AUD-00-257 slice A: 2 passed (routing to five surfaces for four kinds, unknown kind refused, one entry per id, duplicate kind conflict refused). Red first (module missing). Parent blocked: timer value not in spec; live surfaces.
+- AUD-00-260 slice A: 4 passed (cache reuse, LRU eviction with hit refresh, positive capacity, store exposes cache). Red first (module missing). Parent blocked: 70+ migrations need the spec table list, which is absent.
+- AUD-00-261 slice A: restart idempotency test 1 passed on first run (not red-first; existing sync behaviour). Row question answered: no retention pruner exists (searched server/*.ts for retention and prune). Parent blocked on missing retention period.
+- AUD-00-218: blocked. No agent database or table tool exists (searched server/agent-tools.ts), so there is no caller to route reads through the host.
+- AUD-00-264 slice A: 3 passed (round trip with plaintext absent, wrong key refused, temp file cleaned, non-32-byte key refused, newer version refused). Red first: module missing. Parent open: ~40 store coverage not built; keychain key derivation is the live part.
+- AUD-00-265: blocked. Vault CLI drivers need live CLIs on a host outside the allow list, and the spec gives no CLI backoff values.
+- AUD-00-266: blocked. Passkey and wallet signing need a live authenticator or wallet; no WebAuthn implementation exists.
+- Checkpoint 10:19:30 UTC (clock of the rebuilt sandbox; earlier checkpoint 15:58 was the prior clock): full unit suite 230 files, 752 passed, 2 skipped (754), exit 0. Typecheck exit 0.
+- AUD-04-002-C: permanent links built (cap 5, revoke frees a slot). 3 passed, red first (3 failed). Decision recorded in task_plan.md. Parent AUD-04-002 passes: all four clauses built.
+- AUD-04-069-B: sleep cap clamp at 25000 ms. 2 passed. Not red-first (test and module written in one step; disclosed).
+- AUD-04-069-C: script source cap 20000 characters, refuse not truncate. 2 passed. Red first (2 failed).
+- AUD-04-069-D: result cap 1048576 bytes, refuse not truncate. 2 passed. Red first.
+- AUD-04-069-E: execution timeout clamp 120000 ms. 2 passed. Red first (1 failed).
+- AUD-04-069 parent: all four caps built as pure limits; parent blocked on the injected-script caller (live part).
+- AUD-04-081-C: mail idle spare eviction policy (IMAP 90000, SMTP 60000). 4 passed. Red first (module missing). No pool caller yet.
+- AUD-04-081-D: pool growth freeze 120000 ms after a failed attempt. 3 passed. Red first (3 failed).
+- AUD-04-081-E: throttle notice to waiters. 3 passed. Red first (3 failed). AUD-04-081 parent open: the pool class calling C, D and E is the next slice.
+- Checkpoint 10:41:10 UTC: full unit suite 238 files, 773 passed, 2 skipped (775), exit 0.
+- AUD-00-264: blocked. The spec gives ~40 stores without naming them; spec-owner list needed.
+- AUD-01-008-A: newer database refused before any write, halt marker written. 3 passed, red first (2 failed). Touched-area 11 files, 31 passed.
+- AUD-01-001-A: teardown registry 0 to 130. 6 passed, red first (module missing).
+- AUD-01-001-B: dependency service graph start order. 3 passed, red first (module missing).
+- Checkpoint 10:49:46 UTC: full unit suite 241 files, 785 passed, 2 skipped (787), exit 0. Typecheck exit 0.
+- Fix logged: storage-cleanup.test.ts failed (1 test) after 904a215: the newer-schema check ran before the try block and bypassed the handle close. Moved inside the try (after the PRAGMA exec). Re-run: 241 files pass.
+- AUD-01-001-C: deep-link router (4 kinds, scheme agentdesk:). 5 passed, red first (module missing).
+- AUD-01-001-D: single-instance lock and forwarded launch arguments. 3 passed; not red-first (module and test in one step; failures were fake owner PIDs in test, fixed).
+- AUD-01-001-E: turn scheduler arbitration (human-first, oldest) and 16 ordered pre-flight holds. 5 passed, red first (module missing).
+- AUD-01-001-F: turn recovery values (busy backoff, resume retries, stopped recheck, cold grace). 5 passed, red first (module missing).
+- AUD-01-001-G: idle-restart barrier model (14 barriers, 5 s poll, 24 h hosted bound with up to 30 min jitter). 5 passed, red first (module missing).
+- Checkpoint 10:55:45 UTC: full unit suite 246 files, 808 passed, 2 skipped (810), exit 0. Typecheck exit 0.
+- AUD-01-001-H: durable mailbox over Store (idempotent post, queued deliveries, claim, 10 attachments, 10 min edit lock, 24 h draft sweep). 7 passed, red first (module missing). Idempotency check moved inside the transaction.
+- AUD-01-001-I: local request guard (Host, Origin, fetch-site, constant-time token, 4 KiB portal body limit). 7 passed, red first (module missing).
+- AUD-01-001-J: hourly draft sweeper (DRAFT_SWEEP_INTERVAL_MS 3600000). 2 passed, red first (module missing).
+- AUD-01-001-K: execution lanes (main, external, channel, task). 4 passed, red first (module missing).
+- AUD-01-001-L: turn coalescing (head with replies and continuations) and steering. 3 passed, red first (module missing). One test expectation corrected (steered human message is not in the head batch).
+- Checkpoint 11:02:13 UTC: full unit suite 251 files, 831 passed, 2 skipped (833), exit 0. Typecheck exit 0. Stories since 10:55 checkpoint: AUD-01-001-H to -L.
+- AUD-01-001-M: automation server rules (forbid Origin, 32 KiB cap, 32-byte base64url token). 5 passed; red first (3 of 5 failed on assertions before change).
+- AUD-01-001-N: calendar feed body (RFC 5545 render, escaping, 75-octet folding, 32-byte path secret). 5 passed, red first (module missing).
+- AUD-01-001-O: per-IP sign-in limiter (5 failures per 15 min, 10000 table). 5 passed, red first (module missing). Not wired into sign-in yet.
+- AUD-01-001-P: byte budgets (viewer request 2 MiB, signals 1 MiB, assets 32 MiB; clipboard 1 MiB). 5 passed, red first (module missing); one error message aligned to test wording.
+- AUD-01-001-Q: session slots (4 concurrent), 60 s unconnected TTL, 1 s move hold. 5 passed, red first (module missing).
+- Checkpoint 11:08:22 UTC: full unit suite 256 files, 856 passed, 2 skipped (858), exit 0. Typecheck exit 0. Stories since 11:02 checkpoint: AUD-01-001-M to -Q.
+- AUD-04-081-F: Parsed Retry-After sets the provider hold exactly: held before the end, released at it. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
+- AUD-04-002-E: 100 members per team: the 100th accepted, the 101st refused. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
+- AUD-04-002-F: 10 concurrent sessions per member: the 10th kept, the 11th drops the oldest. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
+- AUD-04-069-F: Download caps (row 156): 4 concurrent, 2 GB, 300000 ms stall, each at the cap and one over. Boundary test(s) on built behaviour; passes on first run (not red-first, behaviour already present).
+- AUD-01-001-R: per-IP sign-in limit wired into server/auth.ts login (socket address, not headers). 4 passed; 2 failed before wiring (red). 60 auth-related files, 300 tests passed.
+- Checkpoint 12:21:15 UTC: full unit suite 261 files, 871 passed, 2 skipped (873), exit 0. Typecheck exit 0. Stories since 11:08: AUD-04-081-F, AUD-04-002-E, AUD-04-002-F, AUD-04-069-F, AUD-01-001-R.
+- AUD-01-001-S: calendar feed handler (guard, 404 on wrong secret, 405, 200 iCalendar). 5 passed, red first (5 failed before the handler).
+- AUD-01-001-T: viewer grants (60 s TTL, one-time redeem, 60 s reconnect grace). 5 passed, red first (module missing).
+- AUD-01-001-U: live view frame credits (4 in flight) and 1 s move hold. 4 passed, red first (module missing).
+- AUD-01-001-V: streamer policy (3 tries, 5 s probe, 4 slots, 20 s stall, 60 s first frame). 5 passed, red first (module missing).
+- AUD-01-001-W: streamer port family (47989 by 32 to 65514, 548 ports; UDP 40000 to 40031). 3 passed, red first (module missing).
+- Checkpoint 12:26:45 UTC: full unit suite 266 files, 893 passed, 2 skipped (895), exit 0. Typecheck exit 0. Stories since 12:21: AUD-01-001-S, -T, -U, -V, -W.
+- AUD-01-001-X: headless boot hang guard (15 min, 1 min poll, one restart per boot ID). 5 passed, red first (module missing).
+- AUD-01-001-Y: idle-restart watcher (5 s poll, one restart, stop function, hosted forced after 24 h plus jitter). 4 passed, red first (module missing).
+- AUD-01-001-Z: workspace WebSocket limits (262144 byte frame split, 1 s snapshot, 5 s typing, 200 activities per hour per session). 6 passed, red first (module missing).
+- AUD-01-001-AA: automation token files (atomic write, 0600, header hint, constant-time match). 3 passed, red first (module missing).
+- AUD-01-001-AB: setup portal policy (CSP, x-agentdesk-setup header, same-origin POST, 4 KiB body). 5 passed, red first (module missing).
+- Checkpoint 13:22:21 UTC: full unit suite 271 files, 916 passed, 2 skipped (918), exit 0. Typecheck exit 0. Stories since 12:26: AUD-01-001-X to -AB.
+- AUD-01-001-AC: safe-mode trigger (3 crashes or newer database). 4 passed. Incident: a new file name collided with existing server/safe-mode.ts; the existing file was restored from git (no commit touched it) and the new module is server/crash-loop-policy.ts.
+- AUD-01-001-AD: MCP keepalive and detach timings (20 s, 45 s, 95 s). 3 passed, red first (module missing).
+- AUD-01-001-AE: MCP OAuth proxy caps (4 MiB, 300 s, 3 redirects, 16 KiB form). 4 passed, red first (module missing).
+- AUD-01-001-AF: relay limits (256 sockets, 8 auth retries, 500 ms pipe poll, Action-Tap 1 MiB and 32 MiB). 4 passed. Not red-first (test and module in one step).
+- AUD-01-001-AG: relay and repository proxy timings (2 s grace, 1 s drain, 300 s, 20 s). 2 passed, red first (module missing).
+- Checkpoint 13:28:39 UTC: full unit suite 276 files, 933 passed, 2 skipped (935), exit 0. Typecheck exit 0. Stories since 13:22: AUD-01-001-AC to -AG.
+- AUD-01-001-AH: teardown priorities accept fractional values (spec 9.8, 40.5, 110.25). Correction to AUD-01-001-A: the whole-number rule could not hold the spec map. 2 new tests red before the change, 8 of 8 pass after.
+- AUD-01-001-AI: resource watchdog threshold (5 readings, 5 point clear, 24 h suppression). 5 passed, red first (module missing).
+- AUD-01-001-AJ: update and minimum-version timings (12 s then hourly; 15 s then 6 h; 90/120/300 s and 10 s). 3 passed, red first (module missing).
+- AUD-01-001-AK: rotating 1 MiB sample log with .1 backup. 3 passed, red first (module missing).
+- AUD-01-001-AL: teardown map single-priority entries as data; run order tested. 3 passed, red first (module missing).
+- Checkpoint 13:38:17 UTC: 280 files, 949 passed, 2 skipped (951), exit 0. Typecheck exit 0.
+- AUD-01-001-AM: event-loop latency histogram, 20 ms buckets. 4 passed, red first (module missing).
+- AUD-01-054-A: integrity worker busy timeout 5000 ms, per-table quick check, codes 11 and 26 classified. 5 tests; four red first.
+- AUD-01-055-A: checkpoint shared state and shutdown wait (7 tests). AUD-01-055-B: trigger policy (4 tests, red first).
+- SELF-VERIFY-01-A passes (24 checks). SELF-VERIFY-01-B blocked (no Chromium download).
+- Checkpoint 10:32:03 UTC (sandbox clock): 284 files, 970 passed, 2 skipped (972), exit 0. Typecheck exit 0.
+- AUD-01-001-AN: resource sampler (60 s samples, 15-minute summary, injected scheduler). 4 passed, red first (module missing).
+- AUD-01-081-A: laneMayDrain over the ordered 16 holds (4 tests, not red-first).
+- AUD-01-097-A: idle reclaim decisions (5 tests, red first: module missing).
+- AUD-01-044-A: secret redaction engine (5 tests, red first). AUD-01-044-B: child env with per-agent secrets (4 tests, red first).
+- Checkpoint 11:08:22 UTC: 289 files, 992 passed, 2 skipped (994), exit 0. Typecheck exit 0.
+- AUD-01-047-A: statement caps (5 tests, red first). AUD-01-047-B: result caps (4 tests, red first).
+- AUD-01-047-C: execution timing and restart backoff (4 tests, red first).
+- AUD-01-046-A: connection LRU (4 tests, red first). AUD-01-046-B: database caps (3 tests, not red-first). Open decision: schema version 1 vs migration version 3.
+- AUD-01-049-A: child protocol (6 tests, red first). AUD-01-049-B: startup fallback (4 tests, not red-first).
+- Checkpoint 11:38:29 UTC: 296 files, 1022 passed, 2 skipped (1024), exit 0. Typecheck exit 0.
+- AUD-01-001-AO: live resource monitor (2 tests; first run failed on the ignored interval, fixed).
+- AUD-01-057-A: usage worker 5,000 ms busy timeout (1 test, red first; test bug fixed). Open: skill counts and recap statistics need a spec-owner decision.
+- AUD-01-054-B: spinner threshold wiring (1 test, not red-first; expectation corrected).
+- AUD-01-055-C: checkpoint pass runner (4 tests, not red-first).
+- AUD-01-055-D: checkpoint loop (3 tests, not red-first).
+- Checkpoint 12:25:43 UTC: 301 files, 1033 passed, 2 skipped (1035), exit 0. Typecheck exit 0.
+- AUD-01-001-AP: server starts the live resource monitor (1 test; not red-first). Typecheck exit 0.
+- AUD-04-003-C: host agent cap 500 on agent.create (3 tests, not red-first on module). Batch item AUD-04-003-B was already built.
+- AUD-04-081-G: mail pool class (5 tests; module not red-first). AUD-04-002 stale acceptance text corrected.
+- AUD-01-055-E: checkpoint loop started from the store (3 tests, red first). Old 60 s timer kept (pinned by aud-00-223-b).
+- AUD-01-057-B: usage worker reads a version 1 database file (1 test; passed first run).
+- Checkpoint 12:42:24 UTC: 306 files, 1046 passed, 2 skipped (1048), exit 0. Typecheck exit 0.
+- AUD-01-046-C: store applies database caps on open (1 test, red first). Self-verify harness: 24 passed, 0 failed, 1 blocked.
+- AUD-01-047-D: structured query results capped (2 tests, red first).
+- AUD-01-049-C: utility child and launcher (5 tests, real processes; module not red-first).
+- AUD-01-049-D: launch selection with fallback (3 tests, red first).
+- AUD-01-054-C: desktop launch chain guard (3 tests, passed first run).
+- Checkpoint 12:49:47 UTC: 311 files, 1060 passed, 2 skipped (1062), exit 0. Typecheck exit 0.
+- AUD-00-245-B: phone link socket gate and watchdog (5 tests with real ws; module not red-first).
+- AUD-00-239-B: paired-extension client decrypts handoff replies (4 tests; module not red-first).
+- AUD-00-255-B: provider pool idle reclaim (2 tests, red first).
+- AUD-00-255-C: idle sweep on the provider pool, started by the runner (not red-first).
+- Checkpoint 12:56:41 UTC: 314 files, 1073 passed, 2 skipped (1075), exit 0. Typecheck exit 0.

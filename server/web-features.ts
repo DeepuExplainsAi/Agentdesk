@@ -243,6 +243,42 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
       expiresAt: Date.now() + 300000,
     });
     return {
+      areas: files.reduce<Record<string, number>>(
+        (areas, f) => {
+          const area = f.path.startsWith('Agents/')
+            ? 'agents'
+            : f.path.startsWith('cache/')
+              ? 'cache'
+              : f.path.startsWith('files/')
+                ? 'files'
+                : 'other';
+          areas[area] += f.bytes;
+          return areas;
+        },
+        { agents: 0, cache: 0, files: 0, other: 0 },
+      ),
+      agents: core.snapshot().agents.map((a) => ({
+        id: a.id,
+        name: a.name,
+        bytes: files
+          .filter((f) => f.path.startsWith('Agents/' + a.id + '/'))
+          .reduce((n, f) => n + f.bytes, 0),
+      })),
+      conversations: Object.values(
+        core
+          .snapshot()
+          .messages.reduce<Record<string, { id: string; name: string; bytes: number }>>(
+            (rows, message) => {
+              const id = message.conversationId;
+              const row = (rows[id] ||= { id, name: id, bytes: 0 });
+              row.bytes += Buffer.byteLength(JSON.stringify(message));
+              return rows;
+            },
+            Object.create(null),
+          ),
+      )
+        .sort((a, b) => b.bytes - a.bytes)
+        .slice(0, 10),
       bytes: files.reduce((n, f) => n + f.bytes, 0),
       files: files.length,
       candidates,
@@ -377,6 +413,8 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
     return { ok: true };
   });
   core.handlers.set('connection.invoke', async ({ id, agentId, input }) => {
+    if (s.get<any>('settings', 'preferences')?.experimentalConnections === false)
+      throw new PublicError('Custom connection execution is off in Experimental settings');
     const c = core.require<any>('connections', id),
       actor = currentActor();
     if (actor && !['owner', 'admin'].includes(actor.role) && !actor.agentIds.includes(agentId))

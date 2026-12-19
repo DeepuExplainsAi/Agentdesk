@@ -435,7 +435,10 @@ test('round three mock walkthrough: queue, model, reusable context and routine e
   });
   await test.step('create and assign a skill', async () => {
     await pageNav(page, 'Library');
-    await page.getByRole('button', { name: 'Skills', exact: true }).click();
+    await page
+      .getByRole('navigation', { name: 'Library sections' })
+      .getByRole('button', { name: 'Skills', exact: true })
+      .click();
     await page.getByRole('button', { name: 'Create skill', exact: true }).click();
     await page.getByLabel('Skill name', { exact: true }).fill('round-three-review');
     await page.getByLabel('Description', { exact: true }).fill('Review local QA context');

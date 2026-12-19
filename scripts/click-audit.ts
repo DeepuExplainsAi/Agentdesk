@@ -472,9 +472,13 @@ export async function runClickAudit(
               : page.locator('[data-click-audit=' + JSON.stringify(control.key) + ']');
           let requests = 0,
             browserEffect = '';
+          // Every request the press caused is awaited, including one that finishes during the
+          // settle wait below. Removing a finished request from this set let the audit sample
+          // the page before a finished response was rendered.
           const pendingRequests = new Set<Request>();
-          page.on('requestfinished', (request) => pendingRequests.delete(request));
-          page.on('requestfailed', (request) => pendingRequests.delete(request));
+          // A native confirm is the user's choice to proceed: accept it so the confirmed action runs.
+          // Without a listener Playwright dismisses the dialog and the control looks dead.
+          page.on('dialog', (d) => void d.accept());
           page.on('pageerror', (e) => result.errors.push('pageerror: ' + e.message));
           page.on('console', (m) => {
             if (m.type() === 'error') result.errors.push('console: ' + m.text());
@@ -524,14 +528,15 @@ export async function runClickAudit(
             const type = target.inputType;
             const value =
               type === 'number'
-                ? await selector.evaluate((e: HTMLInputElement) =>
-                    String(
-                      Math.min(
-                        Number(e.max) || 100,
-                        Math.max(Number(e.min) || 0, Number(e.value || 0) + (Number(e.step) || 1)),
-                      ),
-                    ),
-                  )
+                ? await selector.evaluate((e: HTMLInputElement) => {
+                    // At the top of its range the audit steps down, so the press changes the value.
+                    const step = Number(e.step) || 1;
+                    const current = Number(e.value || 0);
+                    const max = Number(e.max) || 100;
+                    const min = Number(e.min) || 0;
+                    const next = current + step <= max ? current + step : current - step;
+                    return String(Math.min(max, Math.max(min, next)));
+                  })
                 : type === 'email'
                   ? 'fixture@example.test'
                   : type === 'url'
@@ -562,7 +567,11 @@ export async function runClickAudit(
             }
           } else if (target.action === 'range') {
             await selector.focus();
-            await selector.press('ArrowRight');
+            // At the top of its range, ArrowRight changes nothing: step down instead.
+            const atMax = await selector.evaluate(
+              (e: HTMLInputElement) => Number(e.value) >= Number(e.max),
+            );
+            await selector.press(atMax ? 'ArrowLeft' : 'ArrowRight');
           } else await selector.click();
           await page.waitForTimeout(550);
           await awaitObservedRequests(pendingRequests);

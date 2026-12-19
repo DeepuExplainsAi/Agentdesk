@@ -1,3 +1,4 @@
+import { parseCsv, previewVaultImport, rowsToVaultItems, type VaultColumnMap } from '../shared/vault-csv';
 import { PublicError } from './public-error';
 import { safePath } from './safe-path';
 import {
@@ -158,6 +159,62 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
     core.store.remove('skills', id);
     return { ok: true };
   });
+  // Spec file 00, row 163: bulk CSV ingestion. preview returns the first rows without secrets; otherwise
+  // every row with a password is saved through vault.save.
+  // Spec file 00, row 164: an agent may use a vault entry only with an explicit grant.
+  core.handlers.set('vault.grant', ({ vaultId, agentId, granted }) => {
+    core.require('vaultMetadata', vaultId);
+    core.require('agents', agentId);
+    const key = vaultId + ':' + agentId;
+    if (granted) core.store.put('vaultGrants', { id: key, vaultId, agentId, createdAt: Date.now() });
+    else core.store.remove('vaultGrants', key);
+    return { vaultId, agentId, granted };
+  });
+  // Spec file 00, row 164: an agent asks for a secret; the owner decides once. Approval grants access.
+  core.handlers.set('vault.requestStepUp', ({ vaultId, agentId }) => {
+    core.require('vaultMetadata', vaultId);
+    core.require('agents', agentId);
+    const request = {
+      id: uid('vaultreq'),
+      vaultId,
+      agentId,
+      status: 'pending',
+      createdAt: Date.now(),
+    };
+    return core.store.put('vaultRequests', request);
+  });
+  core.handlers.set('vault.decideRequest', async ({ id: requestId, approve }) => {
+    const request = core.require<any>('vaultRequests', requestId);
+    if (request.status !== 'pending') throw new PublicError('This request was already decided');
+    // Record the decision before the grant await, so a second decision cannot pass the check.
+    const decided = core.store.put('vaultRequests', {
+      ...request,
+      status: approve ? 'approved' : 'denied',
+      decidedAt: Date.now(),
+    });
+    if (approve)
+      await core.execute('vault.grant', {
+        vaultId: request.vaultId,
+        agentId: request.agentId,
+        granted: true,
+      });
+    return decided;
+  });
+  core.handlers.set('vault.importCsv', async (input) => {
+    const rows = parseCsv(input.text);
+    const [headers, ...body] = rows;
+    if (!headers) throw new PublicError('The CSV has no header row');
+    const map = input.mapping as VaultColumnMap;
+    if (map.secret >= headers.length) throw new PublicError('The password column is not in the file');
+    if (input.preview) return { preview: previewVaultImport(body, map), total: body.length };
+    const { items, skipped } = rowsToVaultItems(body, map);
+    let imported = 0;
+    for (const item of items) {
+      await core.execute('vault.save', item);
+      imported++;
+    }
+    return { imported, skipped };
+  });
   core.handlers.set('vault.save', (input) => {
     const old = input.id ? core.require<VaultItem>('vaultMetadata', input.id) : undefined;
     const id = old?.id || uid('vault');
@@ -191,4 +248,9 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
     });
     return { ok: true };
   });
+}
+
+/** True only when the agent has an explicit grant for this vault entry. */
+export function agentCanUseVault(core: Core, agentId: string, vaultId: string): boolean {
+  return !!core.store.get('vaultGrants', vaultId + ':' + agentId);
 }

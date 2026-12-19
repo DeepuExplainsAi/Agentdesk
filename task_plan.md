@@ -1,0 +1,269 @@
+# Task plan: Blueprint audit build loop
+
+Branch: current session branch (pr_open). Base for this loop: origin head 9175072.
+Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in part 3, files 01, 03, 04 in full, and the rows of file 00 parts 1 and 2). File 02 has no rows in the blueprint's table format, so it is not generated into prd.json.
+
+## Order of work
+1. Nine review findings (prd.json RV-01 to RV-09), first.
+2. Audit stories in phase order: P1, then P2, P3, P5. P4 skin items are blocked and stay last and off.
+3. Full unit suite after every five stories. Typecheck and focused tests after every story.
+4. At the end: full unit suite, typecheck and build once; final counts and hashes in progress.md.
+
+## Decisions
+- A story whose code already satisfies the rule is marked passes true with a one-line reason and a regression test (RV-01 to RV-06, RV-08, RV-09). Its test passes on the first run; that is recorded, not hidden.
+- RV-07 needs a live Chromium run. No browser is installed. The sandbox allows outbound access only to github.com, codeload.github.com, api.github.com, registry.npmjs.org, pypi.org and files.pythonhosted.org; no browser download was attempted. It is blocked; a source guard test is added for the fieldset.
+- Audit stories need real product work. Each one is a separate TDD cycle and is not claimed done until its own test fails first and then passes.
+- Any story that needs a secret, a paid account, a live provider or a live external server is marked blocked with a reason.
+- Scope rule for this loop: no new dependency; no test weakened; no rebase; no merge; no ready-for-review.
+
+## Constraints carried from the audit
+- Keep every "Coming soon" state.
+- Billing items stay MISSING at P3 (needs a billing backend the repository lacks).
+- Notifications: saved preferences are evaluated in shared/user-behavior.ts and server/push.ts.
+- Only add locale keys through the existing mechanism; new translations are agent drafts and must be reported as unreviewed.
+
+## Phase status
+- Review findings: in progress (see prd.json and progress.md).
+- Audit stories: not started.
+
+## Incident: full suite after five stories (14:39 UTC)
+- Result: 194 files, 1 failed (tests/name-hygiene.test.ts), 634 passed, 2 skipped, 637 total. Exit 1.
+- Cause: scripts/forbidden-words.txt lists one forbidden word that matches the branch name, and the branch name in prd.json and task_plan.md contained it. The branch name is fixed and must not change, so the tracked files now refer to "the current session branch".
+- Fix: the two lines were edited. Re-run of tests/name-hygiene.test.ts is required before the loop resumes.
+
+## Next steps (for the next turn)
+- First story with passes false: RV-07 is blocked (needs Chromium). The first non-blocked story is AUD-00-029 (P1). Read its spec text and Build note in prd.json before coding.
+- Full unit suite after every five stories. Last full run: 14:42 UTC, 194 files, 635 passed, 2 skipped, exit 0.
+
+## Decision: Retry-After (AUD-04-032)
+- The spec line gives no number for the maximum wait. Chosen: 300000 ms (five minutes), the same ceiling the spec uses for the reconnect curve. Positive jitter is 0 to 1000 ms and is never subtracted. Source: shared/retry-after.ts.
+- A readable HTTP date must contain a month or weekday name; a bare number or sign is not a date.
+
+## Expectation change: idle tab unload (AUD-04-069 slice)
+- Spec file 04, section 4 (Script Evaluation and Sleep Bounds): idle background tabs sleep after 900000 ms. The code used 300000 ms.
+- tests/round9-mechanisms.test.ts used an idle offset of 400000 ms to trigger the unload. That offset is now 900001 ms, past the spec threshold. The assertion is unchanged; only the input time moved.
+
+## Checkpoint 15:10 UTC
+- Full unit suite: 199 files, 652 passed, 2 skipped, exit 0.
+- Slices done this round: AUD-04-032 (both), AUD-04-003 slice A, AUD-04-069 idle clause, AUD-04-002 slice A (invitation cap).
+- Expectation change recorded above (idle tab offset in tests/round9-mechanisms.test.ts).
+- Not built, with reason: AUD-04-058 reconnect curve (no push-signaling socket exists to attach it to); AUD-04-069 script caps (no injected-script browser action exists); AUD-04-032 cooldown consumer (AUD-04-081, no account cooldown exists).
+
+## Checkpoint 15:36 UTC (Order 36 turn)
+- Full unit suite: 210 files, 694 passed, 2 skipped (696), exit 0.
+- Stories this turn so far (commits pushed): AUD-04-003-B, AUD-04-002 slices B and D, AUD-01-020 slices A and B, AUD-04-081 slices A and B, AUD-00-029 slice A, AUD-00-087 slices A and B, AUD-00-222 slice A, AUD-00-223 slice A.
+- Blocked with reason: AUD-04-002-C (permanent link model), AUD-04-069 (no script or sleep action), AUD-01-020 (live download stall), AUD-00-029 (live desktop window), AUD-00-087 (probed-model preview and screenshots).
+- Decisions: completed browser downloads are saved to the agent's downloads folder (the spec names no destination). Session cap drops the oldest session. Member cap is enforced at acceptance. Retry-After jitter is 0 to 1000 ms.
+
+## Checkpoint 15:42 UTC (Order 36 turn)
+- Full unit suite: 215 files, 713 passed, 2 skipped (715), exit 0.
+- Since 15:36: AUD-00-223 slice A, AUD-00-222 slice A, AUD-00-163 slices A and B, AUD-00-162 slice A, AUD-00-164 slices A and B (all pushed).
+- Decision: vault step-up approval creates the agent's grant; the decision is stored before the grant await.
+- Test-first note: several slices were written with the module or handler in the same step as the test, so their first run was not red. Recorded per story.
+
+## Checkpoint 15:49 UTC (Order 36 turn)
+- Full unit suite: 220 files, 722 passed, 2 skipped (724), exit 0.
+- Since 15:42: AUD-00-165, AUD-00-197, AUD-00-221 blocked (payment provider, vault menu UI, Windows launcher); AUD-00-218 slice A; AUD-00-223 passes (slice B boot wiring, guard test); AUD-00-222 blocked (boot gating needs an async store open); AUD-00-225 slice A; AUD-00-233 slice A; AUD-00-239 slice A.
+- Decision: the secret handoff key derives from the paired device token (AES-256-GCM); the reply holds ciphertext only.
+- Decision: the database host (AUD-00-218) answers structured reads only; no raw SQL is accepted.
+
+## Record since checkpoint 15:49 UTC (Order 36 turn)
+- AUD-00-245 slice A: phone-link state machine and sealed link key. Parent blocked on socket runtime and live phone link.
+- AUD-00-249: slice A turn gate. Parent blocked: folder and browser locks need a per-turn write-target model that no turn carries. Host cap already in drain.
+- AUD-00-253 slices A and C: email, chat and repository trigger kinds, event matcher, per-event run, payload adapters. Parent blocked on Integrations picker UI (DOM harness) and live watchers.
+- AUD-00-222 slice B: Store.open runs the integrity worker before the store; the constructor skips its own check only when verified. Live boot run reached ready on a fresh and an existing folder. Parent blocked on the desktop spinner only.
+- AUD-00-255 slice A: stall and idle predicates with required deadlines. Open question: spec gives no numeric turn stall deadline or idle interval for provider processes.
+- Correction: AUD-00-218, AUD-00-222 and AUD-00-249 had been blocked on buildable work and were reopened, then the AUD-00-249 block was restored with the real design reason.
+- Test-first note: AUD-00-164 B, AUD-00-218, AUD-00-225, AUD-00-233, AUD-00-245, AUD-00-255 A were written with the module or handler in the same step (not red-first). AUD-00-253 and AUD-00-222 B were red first.
+
+## Checkpoint 15:58:01 UTC (Order 36 turn)
+- Full unit suite: 226 files, 742 passed, 2 skipped (744), exit 0. Typecheck (`npx tsc --noEmit -p .`) exit 0.
+- Delegation: tests/delegation.test.ts 11 passed. No test named "1440" found in tests/, so the gate recorded for delegation 1440 is not reproduced in this run. Not fixed here.
+
+- AUD-00-264 slice A: versioned encrypted config store (server/encrypted-config.ts), 3 tests. Parent open; keychain live part.
+
+## Checkpoint 10:19:30 UTC (rebuilt sandbox clock)
+- Full unit suite: 230 files, 752 passed, 2 skipped (754), exit 0. Typecheck exit 0.
+- Clone was lost with /tmp and re-cloned from origin 55aff38; npm ci run; git identity set for this clone.
+- Since last checkpoint: AUD-00-257 A, AUD-00-260 A, AUD-00-261 A, AUD-00-264 A pass; AUD-00-265 and AUD-00-266 blocked; AUD-00-218 blocked.
+
+## AUD-04-002-C decision (Order 36 batch)
+- Smallest model chosen because the spec does not define the permanent link beyond the cap:
+  - A permanent link has no email binding and never expires. Revoked by id (revokePermanentLink).
+  - Cap: 5 unrevoked permanent links at once; the 6th is refused.
+  - Permanent links are separate from the 100 active invitations.
+  - Acceptance of a permanent link is refused by the existing accept path (no email binding). Acceptance is a later slice if the spec owner wants it.
+
+## AUD-04-069 script caps (Order 36 batch)
+- Sleep: clamp to 25000 ms. Source: refuse past 20000 code points. Result: refuse past 1048576 bytes. Timeout: clamp to 120000 ms.
+- Enforcement needs an injected-script browser action, which does not exist. Parent stays blocked on that live caller.
+- Reversal: the earlier decision not to build the script caps is replaced. Pure limits add no execution surface. Enforcement waits for a script caller.
+- AUD-04-081 growth freeze decision: starts at a failed growth attempt (spec does not name the trigger). Allowed strictly after 120000 ms.
+
+## Checkpoint 10:41:10 UTC
+- Full unit suite: 238 files, 773 passed, 2 skipped (775), exit 0. Typecheck exit 0 at each story.
+- Since 10:19: AUD-04-002-C (parent AUD-04-002 passes), AUD-04-069-B..E (parent blocked on injected-script caller), AUD-04-081-C..E (parent open, pool class next).
+- Decision AUD-01-008: the supported version is the highest migrate call (3). The newer-database check runs before any pragma, so nothing is written to the refused file.
+- AUD-01-001 dependency graph decision: services start after their dependencies (topological). Unknown dependency or cycle refused. The spec names the graph but gives no detail.
+
+## Checkpoint 10:49:46 UTC
+- Full unit suite: 241 files, 785 passed, 2 skipped (787), exit 0. Typecheck exit 0.
+- Failure found at 10:46 (storage-cleanup, 1 test) was caused by the newer-schema check placement (904a215). Fixed by moving the check inside the try block, so the existing close-on-failure path runs.
+- AUD-01-001-C decision: deep-link scheme agentdesk:; invite token 64 safe characters; marketplace agent or skill with a safe id; extension handoff code 6 to 64 alphanumeric; OAuth callback needs state and code. Other schemes and paths refused.
+- AUD-01-001-G decision: hosted installs force the restart when deferral reaches 24 h plus the jitter for that restart (jitter 0 to 30 min). The spec gives the bound and the spread but not the exact order.
+
+## Checkpoint 10:55:45 UTC
+- Full unit suite: 246 files, 808 passed, 2 skipped (810), exit 0. Typecheck exit 0. Stories since 10:49 checkpoint: AUD-01-001-C, -D, -E, -F, -G.
+
+## Checkpoint 11:02:13 UTC
+- Full unit suite: 251 files, 831 passed, 2 skipped (833), exit 0. Typecheck exit 0.
+
+## Checkpoint 11:08:22 UTC
+- Full unit suite: 256 files, 856 passed, 2 skipped (858), exit 0. Typecheck exit 0.
+- Decision AUD-01-001-R: the sign-in IP limit keys on req.socket.remoteAddress only. Forwarded headers are ignored so they cannot clear or spoof the limit. Behind a tunnel, all sign-ins may share one socket address; this is a known consequence, recorded here. Existing email lock and the shared 120/min bucket stay as they were.
+
+## Checkpoint 12:21:15 UTC
+- Full unit suite: 261 files, 871 passed, 2 skipped (873), exit 0. Typecheck exit 0.
+
+## Checkpoint 12:26:45 UTC
+- Full unit suite: 266 files, 893 passed, 2 skipped (895), exit 0. Typecheck exit 0.
+- Decision AUD-01-001-Z: a WebSocket frame above 262144 bytes is split into pieces, never dropped; the spec names the threshold without the split rule.
+- Decision AUD-01-001-AB: the setup portal's custom header is named x-agentdesk-setup (spec row 9 says 'required custom setup header' without a name). The header value must equal the portal token generated at start.
+
+## Checkpoint 13:22:21 UTC
+- Full unit suite: 271 files, 916 passed, 2 skipped (918), exit 0. Typecheck exit 0.
+
+## Checkpoint 13:28:39 UTC
+- Full unit suite: 276 files, 933 passed, 2 skipped (935), exit 0. Typecheck exit 0.
+- Incident (logged): a new file written for AUD-01-001-AC used the name of an existing file, server/safe-mode.ts, and overwrote it in the working tree. Typecheck caught it. The file was restored from git (checkout) before any commit; no commit contains the overwrite. The new module is server/crash-loop-policy.ts. Later writes use noclobber.
+- Decision AUD-01-001-AH: the teardown registry accepts any finite priority from 0 to 130 because section 8.9 lists fractional priorities (9.8, 40.5, 103.75, 110.25, and more). Supersedes the whole-number rule in AUD-01-001-A.
+
+## Checkpoint 13:38:17 UTC
+- Stories since the 13:28:39 checkpoint: AUD-01-001-AH (fractional teardown priorities), AI (resource watchdog threshold), AJ (update and minimum-version timings), AK (rotating sample log), AL (teardown map single-priority entries).
+- Full unit suite: 280 files, 949 passed, 2 skipped (951), exit 0 (log /tmp/vitest_loop20.log). Typecheck exit 0.
+- Recount: 686 stories; passes true 64; passes false 622; blocked 35; open and unblocked 587.
+- Delegation 1440 gate at server/agent-tools.ts:145 unchanged and still stays failing by user decision; no test named 1440 exists in tests/.
+
+## AUD-01-054 and AUD-01-055 (session 44)
+- AUD-01-054-A (`6611e7e`): integrity worker busy timeout 5000 ms, per-table quick check, error 11 corrupt, error 26 not-a-database. Open: spec 20-page sampling (no page-level pragma in node:sqlite; decision needed); 1,000 ms spinner (existing wrapper, to confirm); the spec says "8 exception causes" but names only codes 11 and 26, so the other six are a spec gap.
+- AUD-01-055-A: shared Int32 state with shutdown wait (`server/wal-checkpoint-state.ts`).
+- AUD-01-055-B: trigger policy (`server/wal-checkpoint-trigger.ts`). Decision: the 8,000-page failsafe fires without the 1,000 ms gap, because the spec calls it a failsafe; the spec does not say so explicitly.
+- Note: `Atomics.waitAsync` is typed locally because the project lib predates ES2024.
+
+## Self-verify harness (session 44, order 36 section 7)
+- SELF-VERIFY-01-A: `tests/mock-emulator.mjs` and `tests/self-verify.mjs` (`npm run verify:self`). 24 API and contract checks pass; the app requires a session on every /api route, so unauthenticated checks assert 401.
+- SELF-VERIFY-01-B: blocked. `npx playwright install chromium` fails with "Download failure"; the Playwright download host is not in the allowed list. Browser flows, console capture and screenshots are not built and not claimed.
+- The app's provider registration against the mock and WebSocket events are not covered yet.
+
+## Checkpoint 10:32:03 UTC (sandbox clock)
+- Stories since the 13:38:17 checkpoint: AUD-01-001-AM, AUD-01-054-A, AUD-01-055-A, AUD-01-055-B, SELF-VERIFY-01-A.
+- Full unit suite: 284 files, 970 passed, 2 skipped (972), exit 0 (log /tmp/vitest_loop21.log). Typecheck exit 0.
+- Recount: 692 stories; passes true 69; passes false 623; blocked 36; open and unblocked 587.
+- Clock note: the sandbox clock reads about 10:30 UTC now, earlier checkpoints were logged as 13:xx UTC.
+- Environment note: /tmp/loop was lost and re-cloned from origin at `c2349ae`. Helper `/tmp/add_slice.py` recreated.
+
+## Checkpoint 11:08:22 UTC (sandbox clock)
+- Stories since the 10:32:03 checkpoint: AUD-01-001-AN (resource sampler), AUD-01-081-A (pre-flight drain decision), AUD-01-097-A (idle reclaim decisions), AUD-01-044-A (secret redaction engine), AUD-01-044-B (child environment with per-agent secrets).
+- Full unit suite: 289 files, 992 passed, 2 skipped (994), exit 0 (log /tmp/vitest_loop22.log). Typecheck exit 0.
+- Recount: see the verification block for the figures at this commit.
+- Not red-first: AUD-01-081-A (module and test written together; passed on first run).
+
+## Checkpoint 11:38:29 UTC (sandbox clock)
+- Stories since the 11:08:22 checkpoint: AUD-01-047-C (timing and backoff), AUD-01-046-A (LRU of 8 handles), AUD-01-046-B (trusted schema off, 65,536-page cap), AUD-01-049-A (child protocol), AUD-01-049-B (startup fallback).
+- Full unit suite: 296 files, 1022 passed, 2 skipped (1024), exit 0 (log /tmp/vitest_loop23.log). Typecheck exit 0.
+- Recount: 704 stories; passes true 81; passes false 623; blocked 36; open and unblocked 587.
+- Not red-first: AUD-01-046-B, AUD-01-049-A, AUD-01-049-B (module and test written together; the page-cap test checks SQLite behaviour).
+- Decision open: AUD-01-046 schema version 1 conflicts with the migration version in use (3). Needs a spec-owner decision; the clause is not built.
+
+## Checkpoint 12:25:43 UTC (sandbox clock)
+- Stories since the 11:38:29 checkpoint: AUD-01-001-AO (live resource monitor), AUD-01-057-A (usage worker busy timeout), AUD-01-054-B (spinner threshold), AUD-01-055-C (pass runner), AUD-01-055-D (counting loop).
+- Full unit suite: 301 files, 1033 passed, 2 skipped (1035), exit 0 (log /tmp/vitest_loop24.log). Typecheck exit 0.
+- Recount: 709 stories; passes true 86; passes false 623; blocked 36; open and unblocked 587.
+- Not red-first: AUD-01-054-B, AUD-01-055-C, AUD-01-055-D (module and test written together).
+- Open decisions (spec-owner): AUD-01-054 20-page sampling and "8 exception causes"; AUD-01-057 skill usage counts and recap statistics data fields; AUD-01-046 schema version 1 vs migration version 3.
+
+
+## AUD-01-001-AP (this run)
+- Server process monitor: `server/process-monitor.ts` (`startProcessMonitor`, log `resource-samples.log` in the data folder); wired in `server/index.ts` after `runtime` exists; stopped in shutdown; queues = active runs.
+- Test: `tests/aud-01-001-ap-process-monitor.test.ts` (1 test; module and test written together, not red-first).
+- Remaining AUD-01-001 clauses (parent stays open): offscreen host, deep-link OS registration, WebSocket server, HTTP listeners not bound (AA, AB, AE, AF, AG), viewer grants not wired (T), streamer ports not bound (W), calendar listener not built (S).
+
+## AUD-04-003-C (this run)
+- AUD-04-003-B was already built and passing (`c5d139a`); the batch entry was stale.
+- Host agent cap 500: `server/agent-caps.ts` (`HOST_AGENT_CAP`, `assertHostAgentCapacity`), checked in `agent.create` in `server/core.ts`. Test `tests/aud-04-003-c-host-agent-cap.test.ts` (3 tests, module and test written together, not red-first).
+- Decision: "100 agents in standard interface lists" not built (a list cap would hide agents with no defined paging control). Open for the spec owner.
+- Remaining AUD-04-003 clauses: 8000-character shared About-Me and Rules; 64 memories per agent and 32 per channel (500 characters each); 64 shared tables; 32 skills.
+
+## AUD-04-081-G and batch check (this run)
+- Batch items checked: AUD-04-002 (members 100, links 5, sessions 10) and AUD-04-069 caps are built and passing (44 tests across aud-04-002, aud-04-069, aud-04-081). Stale AUD-04-002 acceptance text "Slice C (blocked)" corrected to done.
+- AUD-04-081-G: `server/mail-pool.ts` MailPool (spare reuse, idle eviction, growth freeze, throttle notices). Test `tests/aud-04-081-g-mail-pool.test.ts` (5 tests).
+- AUD-04-081 parent stays open: the pool is not yet used by mail sync (`server/mail.ts`). AUD-04-069 parent stays blocked (injected-script caller absent).
+
+## AUD-01-055-E (this run)
+- `Store.onCommit` (server/db.ts): called once per top-level commit. `server/wal-checkpoint-wiring.ts` `startCheckpointLoop` connects it to `createCheckpointLoop`; 1,000 ms tick timer; stop prevents later passes and awaits the state shutdown.
+- `server/index.ts`: loop started on `core.store` with `checkpointWal`, stopped before `core.store.close()`. The 60,000 ms `startWalCheckpointer` (AUD-00-223) is kept; its wiring test pins it. Decision recorded.
+- Tests: `tests/aud-01-055-e-loop-wiring.test.ts` (3, red first on the missing module). `aud-00-223*`, `aud-01-054*`, `storage-cleanup` and `r19-init-loopback` pass (35 tests in 11 files).
+- Open on AUD-01-055: WAL frame and page counts from the database (PRAGMA) are not fed to the trigger yet.
+
+## Checkpoint 12:42:24 UTC (sandbox clock)
+- Stories since the 12:25:43 checkpoint: AUD-01-001-AP (process monitor), AUD-04-003-C (host agent cap 500), AUD-04-081-G (mail pool), AUD-01-055-E (counting checkpoint loop), AUD-01-057-B (usage worker, old file).
+- Full unit suite: 306 files, 1046 passed, 2 skipped (1048), exit 0 (log /tmp/vitest_loop25.log). Typecheck exit 0.
+- Recount: 714 stories; passes true 91; passes false 623; blocked 36; open and unblocked 587.
+- Not red-first: AUD-01-001-AP (module and test together), AUD-04-081-G (module and test together; test file failed on the missing module first), AUD-01-057-B (passed on first run).
+- Open limit: AUD-01-055 WAL frame and page counts. A WAL file size count overcounts because passive checkpoints do not shrink the file; a correct per-commit frame count is not exposed by node:sqlite. Needs a decision on the trigger input.
+- Open decisions: AUD-04-003 "100 agents in standard interface lists" (list cap would hide agents); AUD-01-057 skill counts and recap statistics; AUD-01-054 20-page sampling and "8 exception causes".
+
+## AUD-01-046-C and harness check (this run)
+- Self-verify harness run (uncommitted-state check): `node tests/self-verify.mjs` exit 0, 24 passed, 0 failed, 1 blocked (browser; no Chromium). App process exited with the run. The 401 expectations and process-group kill were already in the committed harness (`60b9b50`).
+- AUD-01-046-C: `applyDatabaseCaps` called in `Store` constructor (`server/db.ts`). Test `tests/aud-01-046-c-store-caps.test.ts` (red first: trusted_schema read 1).
+
+## AUD-01-047-D (this run)
+- `server/db-supervisor.ts`: `queryWithMeta` applies `capResult` (500 rows, 256,000 bytes, truncated flag; cell over 2,000 characters refuses). `query` keeps returning rows. Timeout now `STATEMENT_DEADLINE_MS` (5,000 ms).
+- Test `tests/aud-01-047-d-query-caps.test.ts` (2 tests, red first on the missing method). Existing `aud-00-218*` and `aud-01-047*` pass (17 tests).
+- Decision: statement caps (SQL text, parameters) have no caller: the database host takes structured reads only, so no raw SQL reaches a statement runner. Recorded; not invented.
+
+## AUD-01-049-C (this run)
+- `server/utility-child.mjs`: real utility child (ready, spawn, stdin, stdin-end, release-output, kill). `server/utility-launcher.ts`: `startUtilityChild` with ChildProtocol and the 15 s start deadline.
+- Test `tests/aud-01-049-c-utility-child.test.ts` (5 tests, real processes). Module and test written together (not red-first; the test file failed on the missing module first).
+- Not wired to the spawn sites yet (runner.ts, runtime.ts, mcp-client.ts). Open on AUD-01-049 parent.
+
+## AUD-01-049-D (this run)
+- `server/child-launcher.ts` `createChildLauncher`: utility child when it starts; failure gives direct for that launch; StartupFallback sticky after 3 consecutive failures.
+- Test `tests/aud-01-049-d-launcher-fallback.test.ts` (3 tests; red first on the missing module). AUD-01-049 A to D: 18 tests across four files pass.
+- Spawn sites still call `spawn` directly. Open on AUD-01-049.
+
+## Checkpoint 12:49:47 UTC (sandbox clock)
+- Stories since the 12:42:24 checkpoint: AUD-01-046-C (store caps on open), AUD-01-047-D (query result caps), AUD-01-049-C (utility child and launcher), AUD-01-049-D (launch selection and fallback), AUD-01-054-C (desktop launch chain guard).
+- Full unit suite: 311 files, 1060 passed, 2 skipped (1062), exit 0 (log /tmp/vitest_loop26.log). Typecheck exit 0.
+- Recount: 719 stories; passes true 96; passes false 623; blocked 36; open and unblocked 587.
+- Not red-first: AUD-01-049-C (module and test together), AUD-01-054-C (guard, passed on first run).
+- Open decisions carried: AUD-04-003 list cap of 100; AUD-01-057 skill counts and recap statistics; AUD-01-054 20-page sampling and "8 exception causes"; AUD-01-046 schema version 1 vs migration version 3; AUD-01-055 WAL frame and page counts (limit described above); AUD-01-047 statement caps have no raw-SQL caller.
+
+## AUD-00-245-B (this run)
+- `server/phone-link-socket.ts`: upgrade gate (linked state and constant-time `x-phone-link-key`), keep-alive 25000 ms, silence 90000 ms (file 04 L179 watchdog values). Test `tests/aud-00-245-b-phone-socket.test.ts` (5 tests, real ws).
+- Not wired into the server (no pairing flow yet). Live phone check blocked.
+
+## AUD-00-239-B (this run)
+- `server/secret-handoff.ts`: `decryptHandoff` and `requestHandoffSecret` (the paired-extension client). Test `tests/aud-00-239-b-handoff-client.test.ts` (4 tests, real Unix socket). Existing `aud-00-239-handoff` tests still pass.
+- Open: Windows named-pipe path (live check on Windows).
+
+## AUD-00-255-B (this run)
+- `server/provider-pool.ts`: `reclaimIdle()` stops processes idle past 600,000 ms (strict); running turns skipped; exited children skipped. Slot carries `running` and `lastUsedAt`.
+- Test `tests/aud-00-255-b-idle-reclaim.test.ts` (2 tests, red first). Pool tests (b7, b8, batch25 x3) and provider-health still pass (11 tests in 7 files).
+- Open: sweep timer (60,000 ms) not started by the runtime; stall deadline has no spec value.
+
+## AUD-00-255-C (this run)
+- `startIdleSweep` (60,000 ms) in `server/provider-pool.ts`; `runner.ts` starts it for the persistent pool; `close()` stops it. Test extended in `tests/aud-00-255-b-idle-reclaim.test.ts` (4 tests). Not red-first (method and test written together).
+- Pool and runner-related tests pass (17 tests in 9 files).
+
+## Findings and limits recorded (not stories)
+- AUD-01-046 authorizer whitelist: node:sqlite on Node 22.22.3 exposes no authorizer (`setAuthorizer` undefined). Not buildable on this runtime; the store is the only SQL path it controls.
+- AUD-00-255 stall deadline: no numeric turn stall deadline in the spec; not chosen. Heartbeat and stall timers stay open.
+- AUD-01-055 WAL frame and page counts: file size overcounts (passive checkpoints do not shrink the file); a per-commit frame count is not exposed. Open.
+- AUD-00-265 vault CLI supervisors: spec names no CLI commands; installers need external downloads (blocked live part).
+
+## Checkpoint 12:56:41 UTC (sandbox clock)
+- Stories since the 12:49:47 checkpoint: AUD-00-245-B (phone socket gate and watchdog), AUD-00-239-B (paired-extension client), AUD-00-255-B (idle reclaim), AUD-00-255-C (idle sweep).
+- Full unit suite: 314 files, 1073 passed, 2 skipped (1075), exit 0 (log /tmp/vitest_loop27.log). Typecheck exit 0.
+- Recount: see prd.json (passes true, false, blocked, open unblocked) in the commit message.
+- Not red-first: AUD-00-245-B (module with tests), AUD-00-239-B (module with tests), AUD-00-255-C (sweep with its test).

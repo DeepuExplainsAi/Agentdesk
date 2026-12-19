@@ -420,7 +420,7 @@
 .server-pricing-page {
   position: var(--r4-48);
   inset: var(--r4-49);
-  z-index: var(--r4-50);
+  z-index: var(--layer-sheet);
   background: var(--surface-canvas);
   border: var(--r4-16);
   border-radius: var(--size-16px);

@@ -8,6 +8,18 @@ import {
   mkdirSync,
 } from 'node:fs';
 import { join } from 'node:path';
+/**
+ * The master key may only live in the OS secure store. Linux basic_text is a plaintext backend
+ * and is refused even when encryption reports available.
+ */
+export function secureStoreUsable(input: {
+  platform: string;
+  encryptionAvailable: boolean;
+  backend: string;
+}): boolean {
+  return input.encryptionAvailable && (input.platform !== 'linux' || input.backend !== 'basic_text');
+}
+
 export type Keyring = {
   available: () => boolean;
   encrypt: (s: string) => Buffer;

@@ -1,3 +1,7 @@
+import { readSurface } from '../shared/surfaces';
+import { surfaceEvents, tickSurfaces } from './surface-feed';
+import { workingSignal } from '../shared/response-style';
+import PendingQuestionTabs from './components/PendingQuestionTabs';
 import { remainingShare } from '../shared/provider-limits';
 import { sidebarPreview } from '../shared/quiet-run';
 import { appearance } from './appearance';
@@ -15,8 +19,19 @@ import { userPreferences, setUserPreferences, identity } from './api';
 import { Organization } from './components/Organization';
 import Logo from './assets/Logo';
 import { AuthGate } from './components/Account';
-import { createSignal, createMemo, createEffect, For, Show, onMount, onCleanup } from 'solid-js';
-import { snapshot, connect, act, notify, toast, setToast, connection, command } from './api';
+import { createSignal, createMemo, createEffect, on, For, Show, onMount, onCleanup } from 'solid-js';
+import {
+  snapshot,
+  connect,
+  act,
+  notify,
+  toast,
+  setToast,
+  connection,
+  command,
+  pollCommand,
+} from './api';
+import { pollingEnabled } from './net-log';
 import type { Agent } from '../shared/types';
 import Icon, { type IconName } from './components/Icon';
 import Avatar from './components/Avatar';
@@ -28,7 +43,8 @@ import Conversation from './components/Conversation';
 import WorkspacePages from './components/WorkspacePages';
 import Settings from './components/Settings';
 import Schedule from './components/Schedule';
-import SidePanel from './components/SidePanel';
+import SidePanel, { forgetPanelOpener, rememberPanelOpener } from './components/SidePanel';
+import { placedLayer, closedByMenu } from './layers';
 import { Memories, Library, Vault } from './components/Knowledge';
 import { ChannelEditor, Threads } from './components/Channels';
 export type Page =
@@ -46,7 +62,8 @@ export type Page =
   | 'Team'
   | 'Credits'
   | 'Email'
-  | 'CRM';
+  | 'CRM'
+  | 'Network';
 export const pages: { name: Page; icon: IconName }[] = [
   { name: 'Agents', icon: 'bot' },
   { name: 'Workflows', icon: 'workflow' },
@@ -57,12 +74,23 @@ export const pages: { name: Page; icon: IconName }[] = [
   { name: 'Providers', icon: 'market' },
 ];
 export default function App() {
+  const dock = () => readSurface(snapshot()?.settings.dockPreferences);
+  const [settingsTab, setSettingsTab] = createSignal('General');
+  onMount(() => {
+    const timer = setInterval(tickSurfaces, 1000);
+    onCleanup(() => clearInterval(timer));
+  });
   const [limitNow, setLimitNow] = createSignal(Date.now());
   onMount(() => {
     const heartbeat = () => {
       setLimitNow(Date.now());
-      if (identity() && identity()?.role !== 'read-only' && document.visibilityState === 'visible')
-        void command('team.heartbeat', {
+      if (
+        pollingEnabled() &&
+        identity() &&
+        identity()?.role !== 'read-only' &&
+        document.visibilityState === 'visible'
+      )
+        void pollCommand('team.heartbeat', {
           status: localStorage.getItem('agentdesk:presence') === 'busy' ? 'busy' : 'online',
         }).catch(() => {});
     };
@@ -90,6 +118,8 @@ export default function App() {
   const setSort = (chatOrder: string) => void act('settings.update', { chatOrder });
   const [tab, setTab] = createSignal('All');
   const [editor, setEditor] = createSignal<Agent | null | undefined>();
+  // Set by the agent editor in the panel slot: saves its text as a draft, closes, then resolves.
+  let flushEditor: (() => Promise<void>) | undefined;
   const [menu, setMenu] = createSignal('');
   const [settings, setSettings] = createSignal(false);
   const [folderFilter, setFolderFilter] = createSignal('');
@@ -97,6 +127,17 @@ export default function App() {
   const [compactSidebar, setCompactSidebar] = createSignal(false);
   const [sidebar, setSidebar] = createSignal(window.innerWidth > 700);
   const [panel, setPanel] = createSignal('');
+  // The control that opened the side panel is the one focus returns to when the panel closes.
+  createEffect(
+    on(
+      () => !!panel(),
+      (open, wasOpen) => {
+        if (open && !wasOpen) rememberPanelOpener();
+        if (!open) forgetPanelOpener();
+      },
+      { defer: true },
+    ),
+  );
   const [more, setMore] = createSignal(false);
   const [settingsLocal, setSettingsLocal] = createSignal(false);
   const [serverRail, setServerRail] = createSignal(false);
@@ -163,6 +204,61 @@ export default function App() {
     setPage(p);
     setMore(false);
   };
+  // The one rule for rail and top-bar menus (src/layers.ts). A menu opened here closes what it would
+  // otherwise sit behind: the side panel, only while it overlays the page, and the Settings sheet.
+  // Returns a promise when the editor must save and close first; the menu opens after it resolves.
+  const closeBehindMenu = (): Promise<void> | undefined => {
+    const panelEl = document.querySelector<HTMLElement>('.side-panel');
+    const overlays = !!panelEl && ['absolute', 'fixed'].includes(getComputedStyle(panelEl).position);
+    const closes = closedByMenu(overlays);
+    if (panelEl && closes.includes('page-panel')) {
+      forgetPanelOpener();
+      setPanel('');
+    }
+    if (settings() && closes.includes('sheet')) {
+      setSettings(false);
+      setSettingsTab('General');
+    }
+    // The agent editor in the panel slot is an overlay at narrow widths (.editing-agent, z 30). It
+    // saves its text, closes, and only then does the menu open. At wider widths it is not an overlay.
+    const editorEl = document.querySelector<HTMLElement>('.editing-agent');
+    if (editorEl && ['absolute', 'fixed'].includes(getComputedStyle(editorEl).position))
+      return flushEditor?.();
+    return undefined;
+  };
+  // Closing Settings returns focus to its own opener; the menu's trigger keeps focus, as it did before.
+  const keepFocus = (trigger?: EventTarget | null) =>
+    queueMicrotask(() => {
+      if (trigger instanceof HTMLElement) trigger.focus();
+    });
+  const toggleMore = (trigger?: EventTarget | null) => {
+    if (more()) {
+      setMore(false);
+      return;
+    }
+    if (menu() === 'help' || menu() === 'server') setMenu('');
+    const closed = closeBehindMenu();
+    const open = () => {
+      setMore(true);
+      keepFocus(trigger);
+    };
+    if (closed) void closed.then(open);
+    else open();
+  };
+  const toggleTopMenu = (name: 'help' | 'server', trigger?: EventTarget | null) => {
+    if (menu() === name) {
+      setMenu('');
+      return;
+    }
+    setMore(false);
+    const closed = closeBehindMenu();
+    const open = () => {
+      setMenu(name);
+      keepFocus(trigger);
+    };
+    if (closed) void closed.then(open);
+    else open();
+  };
   const openAgent = (id: string) => {
     if (window.innerWidth <= 700) setSidebar(false);
     setConversationId('');
@@ -170,6 +266,14 @@ export default function App() {
     setSelected(id);
     setPage('Agents');
     void act('agent.update', { id, unread: false });
+  };
+  const openQuestion = (agentId: string, conversation: string) => {
+    setSettings(false);
+    setSettingsTab('General');
+    setPanel('');
+    setEditor(undefined);
+    openAgent(agentId);
+    setConversationId(conversation === agentId ? '' : conversation);
   };
   onMount(() => {
     let disconnect: (() => void) | undefined;
@@ -210,6 +314,8 @@ export default function App() {
         setSidebar((v) => !v);
       }
       if (e.key === 'Escape') {
+        // An open menu is the top surface: it takes this Escape, so the panel below keeps its own.
+        if (menu() || more()) e.preventDefault();
         setMenu('');
         setMore(false);
       }
@@ -306,11 +412,22 @@ export default function App() {
             appearance().palette?.accent || snapshot()?.settings.accent || 'var(--accent-primary)',
         }}
       >
+        <Show when={!settings()}>
+          <PendingQuestionTabs onOpen={openQuestion} />
+        </Show>
         <nav class="page-rail" aria-label={tr('m9046da16aea9')}>
           <button
             class="brand-mark"
-            title={tr('m5b6a58f5aedb')}
+            aria-disabled={
+              page() === 'Agents' && editor() === undefined && !panel() ? 'true' : undefined
+            }
+            title={
+              page() === 'Agents' && editor() === undefined && !panel()
+                ? tr('navHere')
+                : tr('m5b6a58f5aedb')
+            }
             onClick={() => {
+              if (page() === 'Agents' && editor() === undefined && !panel()) return;
               navigate('Agents');
               setEditor(undefined);
               setPanel('');
@@ -327,8 +444,11 @@ export default function App() {
                   class={`rail-button ${page() === p.name ? 'selected' : ''}`}
                   aria-label={label(p.name)}
                   aria-current={page() === p.name ? 'page' : undefined}
-                  title={label(p.name)}
-                  onClick={() => navigate(p.name)}
+                  aria-disabled={page() === p.name ? 'true' : undefined}
+                  title={page() === p.name ? `${label(p.name)}. ${tr('navHere')}` : label(p.name)}
+                  onClick={() => {
+                    if (page() !== p.name) navigate(p.name);
+                  }}
                 >
                   <Icon name={p.icon} size="var(--size-20px)" />
                   <span class="rail-tooltip">{label(p.name)}</span>
@@ -340,10 +460,10 @@ export default function App() {
                 icon="more"
                 label={tr('m0418cd51e53f')}
                 active={more()}
-                onClick={() => setMore(!more())}
+                onClick={(e?: MouseEvent) => toggleMore(e?.currentTarget)}
               />
               <Show when={more()}>
-                <div class="dropdown rail-dropdown">
+                <div class="dropdown rail-dropdown" style={`z-index: ${placedLayer('menu')}`}>
                   <For
                     each={
                       [
@@ -360,6 +480,7 @@ export default function App() {
                         'Vault',
                         'Team',
                         'Credits',
+                        'Network',
                       ] as Page[]
                     }
                   >
@@ -407,7 +528,7 @@ export default function App() {
             <IconButton
               icon="help"
               label={tr('m7b145a5d2b6e')}
-              onClick={() => setMenu(menu() === 'help' ? '' : 'help')}
+              onClick={(e?: MouseEvent) => toggleTopMenu('help', e?.currentTarget)}
             />
             <IconButton
               icon="settings"
@@ -421,14 +542,14 @@ export default function App() {
             <button
               class="profile-square"
               aria-label={tr('m5ebc59145b59')}
-              onClick={() => setMenu(menu() === 'server' ? '' : 'server')}
+              onClick={(e?: MouseEvent) => toggleTopMenu('server', e?.currentTarget)}
             >
               <span class="server-square orange" />
             </button>
           </div>
         </nav>
         <Show when={menu() === 'help'}>
-          <div class="dropdown help-menu">
+          <div class="dropdown help-menu" style={`z-index: ${placedLayer('menu')}`}>
             <For
               each={[
                 'Full changelog',
@@ -470,7 +591,7 @@ export default function App() {
           </div>
         </Show>
         <Show when={menu() === 'server'}>
-          <div class="dropdown server-menu">
+          <div class="dropdown server-menu" style={`z-index: ${placedLayer('menu')}`}>
             <div class="server-credit-preview">
               <span>
                 {tr('madab5b45f906')}
@@ -817,6 +938,7 @@ export default function App() {
                                 snapshot()?.messages || [],
                                 snapshot()?.deliveries || [],
                                 a.id,
+                                snapshot()?.settings.responseStyle,
                               ) || tr('mf42e0f66017d')}
                         </small>
                       </span>
@@ -989,12 +1111,29 @@ export default function App() {
             <div class="sidebar-footer">
               <div class="update-strip">
                 <span>{tr('ma8781d9de573')}</span>
-                <button disabled title={tr('me606b00f81e7')}>
+                <button
+                  onClick={() => {
+                    setSettingsLocal(false);
+                    setSettingsTab('Updates');
+                    setSettings(true);
+                  }}
+                >
                   <Icon name="download" size="var(--size-12px)" />
                   {tr('md6eafe823591')}
                 </button>
               </div>
             </div>
+            <button
+              class="sidebar-mobile-close"
+              aria-label={tr('m041aefc44394')}
+              onClick={() => {
+                setSidebar(false);
+                setMenu('');
+              }}
+            >
+              <Icon name="close" size="var(--size-14px)" />
+              {tr('m041aefc44394')}
+            </button>
           </aside>
         </Show>
         <main class="main">
@@ -1051,7 +1190,20 @@ export default function App() {
                     />
                   }
                 >
-                  <AgentEditor onClose={() => setEditor(undefined)} onCreated={openAgent} />
+                  <AgentEditor
+                    onClose={() => {
+                      // Batch 25 C3: with no agent selected this editor is the page, so Cancel
+                      // leaves it: open the first agent, or return to onboarding when there is none.
+                      const first = snapshot()?.agents[0];
+                      if (first) {
+                        openAgent(first.id);
+                        return;
+                      }
+                      localStorage.removeItem('agentdesk:started');
+                      setStarted(false);
+                    }}
+                    onCreated={openAgent}
+                  />
                 </Show>
               }
             >
@@ -1061,6 +1213,7 @@ export default function App() {
                   conversationId={conversationId() || undefined}
                   title={channel()?.name}
                   browserOpen={panel() === 'Browser'}
+                  launcherOpen={panel() === 'Launcher'}
                   settingsOpen={panel() === 'Agent settings' && editor()?.id === agent()?.id}
                   onEdit={() => {
                     if (panel() === 'Agent settings' && editor()?.id === agent()?.id) {
@@ -1081,6 +1234,7 @@ export default function App() {
                   {(editingAgent) => (
                     <AgentEditor
                       agent={editingAgent}
+                      registerFlush={(flush) => (flushEditor = flush)}
                       onClose={() => {
                         setEditor(undefined);
                         setPanel('');
@@ -1117,17 +1271,47 @@ export default function App() {
             </Show>
           </Show>
         </main>
-        <aside class="agent-dock" aria-label={tr('m143ef7a6989f')}>
+        <aside
+          class="agent-dock"
+          tabIndex={dock().autoHide ? 0 : undefined}
+          hidden={!dock().show}
+          style={{
+            '--surface-dock-width': `${Math.max(42, dock().size + 12)}px`,
+            order: dock().edge === 'left' ? '-1' : '0',
+          }}
+          classList={{
+            'dock-autohide': dock().autoHide,
+            'dock-edge-strip': dock().edgeStrip,
+            'surface-question':
+              dock().edgeStrip && surfaceEvents().some((e) => e.kind === 'question'),
+          }}
+          aria-label={tr('m143ef7a6989f')}
+        >
           <div class="dock-top">
             <Icon name="panel" size="var(--size-17px)" />
           </div>
           <For
             each={snapshot()
-              ?.agents.filter((a) => !a.hidden)
+              ?.agents.filter(
+                (a) =>
+                  !a.hidden &&
+                  (!dock().excluded.includes(a.id) ||
+                    (dock().unread && a.unread) ||
+                    (dock().finished &&
+                      surfaceEvents().some((e) => e.agentId === a.id && e.kind === 'finished'))),
+              )
               .slice(0, 8)}
           >
             {(a) => (
               <button
+                data-working={workingSignal(snapshot()?.settings.responseStyle, a.status)}
+                data-needs-you={surfaceEvents().some(
+                  (e) => e.agentId === a.id && e.kind === 'question',
+                )}
+                data-finished={
+                  dock().finished &&
+                  surfaceEvents().some((e) => e.agentId === a.id && e.kind === 'finished')
+                }
                 classList={{ selected: selected() === a.id }}
                 title={a.name}
                 aria-label={tr('m80e36294c8a0', { v0: a.name })}
@@ -1139,7 +1323,7 @@ export default function App() {
                   id={a.id}
                   hue={a.hue}
                   shape={a.shape}
-                  size="var(--size-30px)"
+                  size={`${dock().size}px`}
                 />
               </button>
             )}
@@ -1198,8 +1382,13 @@ export default function App() {
         </Show>
         <Show when={settings()}>
           <Settings
+            initialTab={settingsTab()}
             initialLocal={settingsLocal()}
-            onClose={() => setSettings(false)}
+            questionTabs={<PendingQuestionTabs onOpen={openQuestion} />}
+            onClose={() => {
+              setSettings(false);
+              setSettingsTab('General');
+            }}
             onPage={navigate}
           />
         </Show>

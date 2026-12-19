@@ -3,7 +3,12 @@ import type { Memory, Message } from '../shared/types';
 import { PublicError } from './public-error';
 const words = (s: string): string[] => s.toLowerCase().match(/[\p{L}\p{N}]{2,}/gu) || [];
 /** Deterministic bounded BM25, independent of provider credentials. */
-export function relevantMemories(memories: Memory[], agentId: string, query: string): Memory[] {
+export function relevantMemories(
+  memories: Memory[],
+  agentId: string,
+  query: string,
+  depth = 5,
+): Memory[] {
   const all = memories.filter((m) => m.agentId === agentId),
     always = all.filter((m) => m.always),
     candidates = all.filter((m) => !m.always && m.relevant !== false),
@@ -25,12 +30,17 @@ export function relevantMemories(memories: Memory[], agentId: string, query: str
     })
     .filter((v) => v.score > 0)
     .sort((a, b) => b.score - a.score || a.memory.id.localeCompare(b.memory.id))
-    .slice(0, 5);
+    .slice(0, depth);
   return [...always, ...scored.map((v) => v.memory)];
 }
 export function memoryContext(core: Core, agentId: string, query: string) {
   return (
-    relevantMemories(core.store.all<Memory>('memories'), agentId, query)
+    relevantMemories(
+      core.store.all<Memory>('memories'),
+      agentId,
+      query,
+      core.store.get<any>('settings', 'preferences')?.memoryDepth || 5,
+    )
       .map((m) => m.text)
       .join('\n')
       .slice(0, 24000) +

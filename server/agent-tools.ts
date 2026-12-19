@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { parseProcedure, procedureValues } from '../shared/browser-teaching';
 import { scheduleAgentTask } from './routines';
 import { questionOptions } from '../shared/question-contracts';
@@ -7,6 +8,7 @@ import { z } from 'zod';
 import type { Core } from './core';
 import type { Agent, BrowserTab, Delivery } from '../shared/types';
 import { PublicError } from './public-error';
+import { recordAudit } from './audit';
 import { agentAccessLevel, currentActor } from './request-context';
 const id = z.string().regex(/^[a-zA-Z0-9-]{1,120}$/);
 const tools = {
@@ -139,6 +141,123 @@ export const agentToolDefinitions = Object.entries(tools).map(([name, row]) => (
   type: 'function',
   function: { name, description: row.description, parameters: z.toJSONSchema(row.schema) },
 }));
+/** Tools that act on the owner's browser or schedules. Each one asks first. */
+const PERMISSION_TOOLS = new Set(['browser_open', 'browser_act', 'schedule_task']);
+const PERMISSION_CHOICES = [
+  { label: 'Allow once', hint: 'Run this one action now.' },
+  {
+    label: 'Always allow for this session',
+    hint: 'Run this tool without asking again until the app restarts.',
+  },
+  { label: 'Deny', hint: 'Do not run it. The agent is told the action was cancelled.' },
+];
+/** The exact action in one line: what the tool is about to do. */
+export function permissionAction(name: string, input: any): string | undefined {
+  if (!PERMISSION_TOOLS.has(name)) return undefined;
+  const one = (text: string) => text.replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (name === 'browser_open') return one(`open ${input.url}`);
+  if (name === 'browser_act')
+    return one(
+      [
+        input.kind,
+        input.ref,
+        input.key,
+        input.text ? `"${input.text}"` : '',
+        input.y !== undefined ? `y=${input.y}` : '',
+      ]
+        .filter(Boolean)
+        .join(' '),
+    );
+  return one(`create schedule "${input.name}" at cron ${input.cron} (${input.timezone})`);
+}
+/** The durable question keeps only a short action and target: the full action can hold a credential-bearing URL or typed text. */
+export function permissionQuestionText(agentName: string, name: string, input: any): string {
+  return `${agentName} wants to run ${name}: ${permissionTarget(name, input)}`;
+}
+function permissionTarget(name: string, input: any): string {
+  if (name === 'browser_open') {
+    try {
+      const url = new URL(String(input.url));
+      if (url.protocol === 'http:' || url.protocol === 'https:') return url.host;
+    } catch {
+      /* Not a parseable address: name no target. */
+    }
+    return 'a web address';
+  }
+  if (name === 'browser_act')
+    return (
+      [input.kind, input.ref].filter(Boolean).map(String).join(' ').slice(0, 120) ||
+      'browser action'
+    );
+  return `schedule "${String(input.name ?? '').slice(0, 80)}"`;
+}
+/** Allow once, Always allow for this session, or Deny. Deny ends the call; the tool does not run. */
+/** Unique per call and round: provider call ids can repeat, and a reused id would return an old answer. */
+export function permissionRequestId(deliveryId: string, callId: string) {
+  return `${deliveryId}-permission-${callId}-${randomUUID()}`;
+}
+async function permit(
+  core: Core,
+  agent: Agent,
+  delivery: Delivery,
+  name: string,
+  action: string,
+  callId: string,
+  input: any,
+) {
+  const key = agent.id + ':' + name;
+  const audit = (decision: 'allowed' | 'asked' | 'denied', outcome: string, choice?: string) => {
+    try {
+      recordAudit(core.store.db, {
+        actor: agent.id,
+        surface: 'agent-tool',
+        agent: agent.id,
+        action: 'tool.permission',
+        target: name,
+        decision,
+        outcome,
+        args: { action, choice },
+      });
+    } catch {
+      /* The audit writer must not change the permission outcome. */
+    }
+  };
+  // The turn's authority is rechecked before a grant or an action: a stopped turn runs nothing.
+  const stillRunning = () => core.getDelivery(delivery.id).status === 'running';
+  if (!stillRunning()) {
+    audit('denied', 'stopped', 'turn stopped');
+    throw new PublicError('stopped by user');
+  }
+  if (core.sessionAllowances.has(key)) {
+    audit('allowed', 'ran', 'Always allow for this session');
+    return;
+  }
+  const label = await core.awaitPermission(
+    {
+      agentId: agent.id,
+      conversationId: delivery.conversationId,
+      deliveryId: delivery.id,
+      text: permissionQuestionText(agent.name, name, input),
+      options: PERMISSION_CHOICES,
+    },
+    permissionRequestId(delivery.id, callId),
+  );
+  if (label === 'stopped' || !stillRunning()) {
+    audit('denied', 'stopped', 'turn stopped');
+    throw new PublicError('stopped by user');
+  }
+  if (label === 'Allow once') {
+    audit('allowed', 'ran', label);
+    return;
+  }
+  if (label === 'Always allow for this session') {
+    core.sessionAllowances.add(key);
+    audit('allowed', 'ran', label);
+    return;
+  }
+  audit('denied', 'cancelled', 'Deny');
+  throw new PublicError('cancelled by user');
+}
 /** Identity and conversation come from a persisted running delivery, never model arguments. No arbitrary command/vault/terminal tool. */
 async function executeTool(
   core: Core,
@@ -159,6 +278,8 @@ async function executeTool(
   if (actual.noTools) throw new PublicError('This continuation cannot use tools');
   const input: any = tools[name as keyof typeof tools].schema.parse(raw);
   const actor = currentActor();
+  const action = permissionAction(name, input);
+  if (action) await permit(core, agent, actual, name, action, callId, input);
   const permitted = (target: string) => {
     const policy = core.store.get<any>('communicationPolicies', agent.id);
     return (

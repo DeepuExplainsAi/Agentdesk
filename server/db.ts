@@ -1,44 +1,135 @@
+import { applyDatabaseCaps } from './database-caps';
+import { unbindAuditStore } from './audit';
 import { DatabaseSync } from 'node:sqlite';
-import { mkdirSync, chmodSync } from 'node:fs';
+import { mkdirSync, chmodSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkDatabaseIntegrityWithProgress } from './db-integrity';
+import { StatementCache } from './statement-cache';
+/** The persisted database is from a newer binary. This binary refuses it and does not change it. */
+export const HIGHEST_SUPPORTED_MIGRATION = 3;
+export class NewerDatabaseError extends Error {
+  constructor(
+    readonly persisted: number,
+    readonly supported: number,
+  ) {
+    super(`Database schema ${persisted} is newer than supported ${supported}`);
+  }
+}
 export class Store {
   db: DatabaseSync;
   private depth = 0;
-  constructor(readonly dir: string) {
+  /** Spec file 00, row 260: bounded prepared-statement cache for new call sites. */
+  statements!: StatementCache<ReturnType<DatabaseSync['prepare']>>;
+  /** Spec file 00, row 222: the integrity check runs on a worker before the store opens at boot. */
+  static async open(
+    dir: string,
+    window: { show: () => void; close: () => void } = { show() {}, close() {} },
+  ): Promise<Store> {
+    const path = join(dir, 'agentdesk.db');
+    if (existsSync(path)) {
+      const outcome = await checkDatabaseIntegrityWithProgress(path, window);
+      if (!outcome.ok) throw new Error('Database integrity check failed');
+      return new Store(dir, { verified: true });
+    }
+    return new Store(dir);
+  }
+  constructor(readonly dir: string, options: { verified?: boolean } = {}) {
     mkdirSync(dir, { recursive: true, mode: 0o700 });
     chmodSync(dir, 0o700);
     this.db = new DatabaseSync(join(dir, 'agentdesk.db'));
-    this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
-    if ((this.db.prepare('PRAGMA integrity_check').get() as any).integrity_check !== 'ok')
-      throw new Error('Database integrity check failed');
-    this.db.exec(
-      'CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)',
-    );
-    this.migrate(
-      1,
-      `CREATE TABLE documents (collection TEXT NOT NULL,id TEXT NOT NULL,data TEXT NOT NULL,PRIMARY KEY(collection,id));
+    this.statements = new StatementCache(64, (sql) => this.db.prepare(sql));
+    try {
+      this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
+      // Spec file 00 row 144: trusted schema off and the 65,536-page maximum on this handle.
+      applyDatabaseCaps(this.db);
+      // Spec file 01, row 4: a database newer than this binary is refused before any migration or write.
+      const hasMigrations = this.db
+        .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='migrations'")
+        .get();
+      if (hasMigrations) {
+        const persisted = (
+          this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }
+        ).v;
+        if (persisted > HIGHEST_SUPPORTED_MIGRATION) {
+          writeFileSync(
+            join(dir, 'newer-database-halt.json'),
+            JSON.stringify({ persisted, supported: HIGHEST_SUPPORTED_MIGRATION, at: Date.now() }),
+            { mode: 0o600 },
+          );
+          throw new NewerDatabaseError(persisted, HIGHEST_SUPPORTED_MIGRATION);
+        }
+      }
+      if (
+        !options.verified &&
+        (this.db.prepare('PRAGMA integrity_check').get() as any).integrity_check !== 'ok'
+      )
+        throw new Error('Database integrity check failed');
+      this.db.exec(
+        'CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)',
+      );
+      this.migrate(
+        1,
+        `CREATE TABLE documents (collection TEXT NOT NULL,id TEXT NOT NULL,data TEXT NOT NULL,PRIMARY KEY(collection,id));
    CREATE TABLE messages(id TEXT PRIMARY KEY,conversation_id TEXT NOT NULL,created_at INTEGER NOT NULL,data TEXT NOT NULL);
    CREATE INDEX messages_conversation ON messages(conversation_id,created_at,id);
    CREATE TABLE deliveries(id TEXT PRIMARY KEY,agent_id TEXT NOT NULL,client_message_id TEXT NOT NULL UNIQUE,queue_order INTEGER NOT NULL,created_at INTEGER NOT NULL,status TEXT NOT NULL,data TEXT NOT NULL);
    CREATE INDEX deliveries_queue ON deliveries(agent_id,status,queue_order,created_at,id);`,
-    );
-    this.migrate(
-      2,
-      `
+      );
+      this.migrate(
+        2,
+        `
       CREATE TABLE auth_users(id TEXT PRIMARY KEY,email TEXT NOT NULL UNIQUE,data TEXT NOT NULL);
       CREATE TABLE auth_sessions(id TEXT PRIMARY KEY,expires_at INTEGER NOT NULL,data TEXT NOT NULL);
       CREATE TABLE audit_log(id TEXT PRIMARY KEY,created_at INTEGER NOT NULL,actor TEXT NOT NULL,action TEXT NOT NULL,target TEXT NOT NULL,outcome TEXT NOT NULL);
       CREATE INDEX audit_log_time ON audit_log(created_at);
     `,
-    );
+      );
+      this.migrate(
+        3,
+        `
+      ALTER TABLE audit_log ADD COLUMN surface TEXT NOT NULL DEFAULT '';
+      ALTER TABLE audit_log ADD COLUMN agent TEXT NOT NULL DEFAULT '';
+      ALTER TABLE audit_log ADD COLUMN decision TEXT NOT NULL DEFAULT '';
+      ALTER TABLE audit_log ADD COLUMN args TEXT NOT NULL DEFAULT '{}';
+      CREATE TRIGGER audit_log_no_update BEFORE UPDATE ON audit_log
+        BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
+      CREATE TRIGGER audit_log_no_delete BEFORE DELETE ON audit_log
+        BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
+    `,
+      );
+    } catch (error) {
+      try {
+        this.db.close();
+      } catch {
+        /* Keep the original initialization failure. */
+      }
+      throw error;
+    }
   }
   migrate(version: number, sql: string) {
-    if (this.db.prepare('SELECT version FROM migrations WHERE version=?').get(version)) return;
+    if (!Number.isSafeInteger(version) || version < 1)
+      throw new Error('Migration version must be a positive integer');
     this.transaction(() => {
+      if (this.db.prepare('SELECT version FROM migrations WHERE version=?').get(version)) return;
+      const state = this.db
+        .prepare('SELECT COALESCE(MAX(version),0) AS latest, COUNT(*) AS count FROM migrations')
+        .get() as { latest: number; count: number };
+      if (state.latest !== state.count || version !== state.latest + 1)
+        throw new Error('Migration sequence is invalid; existing data was not modified');
       this.db.exec(sql);
       this.db.prepare('INSERT INTO migrations VALUES(?,?)').run(version, Date.now());
     });
   }
+  private commitListeners: (() => void)[] = [];
+
+  /** Called once after each top-level transaction commits. Nested savepoints and rollbacks do not call it. */
+  onCommit(listener: () => void): () => void {
+    this.commitListeners.push(listener);
+    return () => {
+      this.commitListeners = this.commitListeners.filter((l) => l !== listener);
+    };
+  }
+
   transaction<T>(fn: () => T): T {
     const nested = this.depth > 0;
     const point = `tx_${this.depth}`;
@@ -47,6 +138,7 @@ export class Store {
     try {
       const out = fn();
       this.db.exec(nested ? `RELEASE SAVEPOINT ${point}` : 'COMMIT');
+      if (!nested) for (const listener of this.commitListeners) listener();
       return out;
     } catch (e) {
       this.db.exec(nested ? `ROLLBACK TO SAVEPOINT ${point}` : 'ROLLBACK');
@@ -80,6 +172,7 @@ export class Store {
     this.db.prepare('DELETE FROM documents WHERE collection=? AND id=?').run(collection, id);
   }
   close() {
+    unbindAuditStore(this.db);
     this.db.close();
   }
 }

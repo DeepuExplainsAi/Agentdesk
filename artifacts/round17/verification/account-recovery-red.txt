@@ -1,0 +1,45 @@
+[WebServer] (node:304689) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/round17-settings.spec.ts:8:1 › named key accounts refuse bad keys, discover per-key models and persist agent/context choices (19.2s)
+
+
+  1) tests/e2e/round17-settings.spec.ts:8:1 › named key accounts refuse bad keys, discover per-key models and persist agent/context choices
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('alert')
+    Expected substring: "Saved"
+    Received string:    "Fixture snapshot unavailable"
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('alert') with timeout 10000ms
+      - waiting for getByRole('alert')
+        23 × locator resolved to <p role="alert">Fixture snapshot unavailable</p>
+           - unexpected value "Fixture snapshot unavailable"
+
+
+      84 |     await key.fill('first-key');
+      85 |     await page.getByRole('button', { name: 'Add account with an API key', exact: true }).click();
+    > 86 |     await expect(page.getByRole('alert')).toContainText('Saved');
+         |                                           ^
+      87 |     await expect(key).toHaveValue('');
+      88 |     await expect(page.getByText('API key account 1', { exact: true })).toBeVisible();
+      89 |     failRefresh = false;
+        at /home/user/Agentdesk/tests/e2e/round17-settings.spec.ts:86:43
+
+    Error Context: test-results/round17-settings-named-key-a574c-rsist-agent-context-choices/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/round17-settings-named-key-a574c-rsist-agent-context-choices/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/round17-settings-named-key-a574c-rsist-agent-context-choices/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/round17-settings.spec.ts:8:1 › named key accounts refuse bad keys, discover per-key models and persist agent/context choices

@@ -48,6 +48,8 @@ export function Toggle(props: {
   onChange: (v: boolean) => void;
   label: string;
   disabled?: boolean;
+  /** Why the switch is disabled, when it is. */
+  title?: string;
 }) {
   return (
     <button
@@ -56,6 +58,7 @@ export function Toggle(props: {
       aria-checked={props.value}
       aria-label={props.label}
       disabled={props.disabled}
+      title={props.title}
       onClick={() => props.onChange(!props.value)}
     >
       <span />
@@ -79,7 +82,7 @@ export function manageDialog(element: () => HTMLElement, onClose: () => void) {
       dialog.querySelectorAll<HTMLElement>(
         'button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex="0"]',
       ),
-    ).filter((n) => n.getClientRects().length > 0);
+    ).filter((n) => !n.matches(':disabled') && n.getClientRects().length > 0);
     const first = nodes[0],
       last = nodes.at(-1);
     if (

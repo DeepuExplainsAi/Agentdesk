@@ -5,6 +5,9 @@ import type { Secrets } from './secrets';
 import { agentAccessLevel, currentActor } from './request-context';
 import { assertSpawnAllowed } from './safe-mode';
 import { publicFetch } from './network-policy';
+import { DownloadPolicy } from './download-policy';
+import { attachDownloads } from './download-handler';
+import { join } from 'node:path';
 import { PublicError } from './public-error';
 import { readFileSync } from 'node:fs';
 import type { Browser, Page, BrowserContext } from 'playwright-core';
@@ -24,6 +27,9 @@ export function validateBrowserUrl(value: string) {
     throw new PublicError('Only HTTP(S) pages without embedded credentials are allowed');
   return url.toString();
 }
+/** Idle background tabs unload after 15 minutes (spec file 04, section 4). */
+export const BROWSER_IDLE_UNLOAD_MS = 900000;
+
 export class BrowserService {
   cleanup: () => void;
   browser?: Browser;
@@ -42,6 +48,7 @@ export class BrowserService {
   captureEpoch = new Map<string, number>();
   lastUsed = new Map<string, number>();
   idleTimer: ReturnType<typeof setInterval>;
+  downloads = new DownloadPolicy();
   constructor(
     readonly core: Core,
     readonly secrets?: Secrets,
@@ -147,10 +154,15 @@ export class BrowserService {
           url: recording ? tab.url : old?.url || tab.url,
           conversationId: recording ? cid : old?.conversationId || cid,
           recording,
+          startedAt: recording ? Date.now() : old?.startedAt,
           sessionId: recording ? uid('recording') : old?.sessionId,
           steps: recording ? [] : old?.steps || [],
         });
-        core.store.put('browserTabs', { ...tab, recording });
+        core.store.put('browserTabs', {
+          ...tab,
+          recording,
+          recordingStartedAt: recording ? row.startedAt : undefined,
+        });
         if (old?.recording && !recording && validScope) recordingAttachment(this, tab, row);
         return row;
       });
@@ -590,7 +602,7 @@ export class BrowserService {
     if (focus && focus.tabId !== tab.id)
       throw new PublicError('Focus changed; choose the active tab');
   }
-  async unloadIdle(now = Date.now(), idle = 300000) {
+  async unloadIdle(now = Date.now(), idle = BROWSER_IDLE_UNLOAD_MS) {
     for (const [id, page] of this.pages) {
       const tab = this.core.store.get<BrowserTab>('browserTabs', id);
       if (
@@ -659,7 +671,7 @@ export class BrowserService {
           ? { storageState: JSON.parse(this.secrets.get('browser-profile-' + agentId)!) }
           : {}),
         viewport: { width: 1200, height: 800 },
-        acceptDownloads: false,
+        acceptDownloads: true,
         serviceWorkers: 'block',
       });
       await context.routeWebSocket('**/*', (socket) => socket.close());
@@ -734,6 +746,11 @@ export class BrowserService {
     this.core.require('browserTabs', id);
     const page = await context.newPage();
     page.on('dialog', (dialog) => void dialog.dismiss());
+    attachDownloads(page, {
+      policy: this.downloads,
+      destination: join(this.core.store.dir, 'Agents', tab.agentId, 'downloads'),
+      trace: (event, detail) => this.core.trace(event, detail),
+    });
     this.managePopup(page, id, tab.agentId);
     this.pages.set(id, page);
     await this.goto(page, tab.url);

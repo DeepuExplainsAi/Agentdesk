@@ -1,0 +1,40 @@
+[WebServer] (node:323158) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+  ✘  1 tests/e2e/agent-settings.spec.ts:9:3 › agent settings search, appearance, voice preferences and save recovery at 1440 (50.0s)
+
+
+  1) tests/e2e/agent-settings.spec.ts:9:3 › agent settings search, appearance, voice preferences and save recovery at 1440
+
+    Test timeout of 45000ms exceeded.
+
+    Error: browserContext.close: Test ended.
+    Browser logs:
+
+    <launching> /tmp/chromium --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --ash-no-nudges --disable-domain-reliability --disable-print-preview --disk-cache-size=33554432 --no-default-browser-check --no-pings --font-render-hinting=none --enable-features=SharedArrayBuffer --ignore-gpu-blocklist --in-process-gpu --use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader --disable-setuid-sandbox --headless='shell' --no-sandbox --no-zygote --user-data-dir=/tmp/playwright_chromiumdev_profile-w8vnqU --remote-debugging-pipe --no-startup-window
+    <launched> pid=323178
+    [pid=323178] <gracefully close start>
+
+      319 |     } finally {
+      320 |       try {
+    > 321 |         await context.close();
+          |         ^
+      322 |       } finally {
+      323 |         host.close();
+      324 |         fixture.closeAllConnections();
+        at /home/user/Agentdesk/tests/e2e/agent-settings.spec.ts:321:9
+
+    Error Context: .agentdesk/round17/focused-agent-recheck/agent-settings-agent-setti-c8fcc-s-and-save-recovery-at-1440/error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    .agentdesk/round17/focused-agent-recheck/agent-settings-agent-setti-c8fcc-s-and-save-recovery-at-1440/trace.zip
+    Usage:
+
+        npx playwright show-trace .agentdesk/round17/focused-agent-recheck/agent-settings-agent-setti-c8fcc-s-and-save-recovery-at-1440/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    tests/e2e/agent-settings.spec.ts:9:3 › agent settings search, appearance, voice preferences and save recovery at 1440

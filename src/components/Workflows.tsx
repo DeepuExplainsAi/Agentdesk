@@ -712,721 +712,740 @@ export default function Workflows() {
         </div>
       </Show>
       <div class="workflow-body">
-        <div
-          class={`workflow-viewport ${tool()}`}
-          ref={viewport}
-          onPointerDown={panCanvas}
-          onWheel={(e) => {
-            if ((e.target as HTMLElement).closest('textarea,input,select')) return;
-            e.preventDefault();
-            if (e.ctrlKey || e.metaKey)
-              setZoom((v) => Math.min(2, Math.max(0.25, v - e.deltaY * 0.002)));
-            else setPan((p) => ({ x: p.x - e.deltaX, y: p.y - e.deltaY }));
-          }}
-        >
-          <Show
-            when={workflow()}
-            fallback={
-              <div class="workflow-template-chooser">
-                <h1>{tr('m8e9184c3b766')}</h1>
-                <div class="workflow-template-grid">
-                  <For
-                    each={[
-                      'Morning brief',
-                      'Answer new issues',
-                      'Weekly report',
-                      'Price watch',
-                      'Post with a picture',
-                      'Blank canvas',
-                    ]}
-                  >
-                    {(title, i) => (
-                      <button
-                        class="workflow-template-card"
-                        disabled={[
-                          'Answer new issues',
-                          'Price watch',
-                          'Post with a picture',
-                        ].includes(title)}
-                        title={
-                          ['Answer new issues', 'Price watch', 'Post with a picture'].includes(
-                            title,
-                          )
-                            ? tr('me040eb3ce9b5')
-                            : undefined
-                        }
-                        onClick={() =>
-                          title === 'Blank canvas'
-                            ? void create('Untitled workflow')
-                            : ['Answer new issues', 'Price watch', 'Post with a picture'].includes(
-                                  title,
-                                )
-                              ? notify(tr('m5f16e1a3c2bd'))
-                              : void create(title, {
-                                  nodes: [
-                                    {
-                                      id: 'prompt',
-                                      kind: 'prompt',
-                                      name: title,
-                                      x: 60,
-                                      y: 160,
-                                      text:
-                                        title === 'Morning brief'
-                                          ? 'Summarize the notes I provide. No live news tools are connected.'
-                                          : 'Draft a weekly report from the notes I provide.',
-                                    },
-                                    {
-                                      id: 'model',
-                                      kind: 'model',
-                                      name: 'Draft summary',
-                                      text: 'Summarize the supplied notes.',
-                                      x: 360,
-                                      y: 160,
-                                      agentId: snapshot()?.agents[0]?.id,
-                                    },
-                                    {
-                                      id: 'output',
-                                      kind: 'output',
-                                      name: 'Review result',
-                                      text: 'Summary ready for review.',
-                                      x: 660,
-                                      y: 160,
-                                    },
-                                  ],
-                                  edges: [
-                                    { id: 'a', from: 'prompt', to: 'model', type: 'text' },
-                                    { id: 'b', from: 'model', to: 'output', type: 'text' },
-                                  ],
-                                })
-                        }
+        <div class="workflow-canvas-layout">
+          <div
+            class={`workflow-viewport ${tool()}`}
+            ref={viewport}
+            onPointerDown={panCanvas}
+            onWheel={(e) => {
+              if ((e.target as HTMLElement).closest('textarea,input,select')) return;
+              e.preventDefault();
+              if (e.ctrlKey || e.metaKey)
+                setZoom((v) => Math.min(2, Math.max(0.25, v - e.deltaY * 0.002)));
+              else setPan((p) => ({ x: p.x - e.deltaX, y: p.y - e.deltaY }));
+            }}
+          >
+            <Show
+              when={workflow()}
+              fallback={
+                <div class="workflow-template-chooser">
+                  <h1>{tr('m8e9184c3b766')}</h1>
+                  <div class="workflow-template-grid">
+                    <For
+                      each={[
+                        'Morning brief',
+                        'Answer new issues',
+                        'Weekly report',
+                        'Price watch',
+                        'Post with a picture',
+                        'Blank canvas',
+                      ]}
+                    >
+                      {(title, i) => (
+                        <button
+                          class="workflow-template-card"
+                          disabled={[
+                            'Answer new issues',
+                            'Price watch',
+                            'Post with a picture',
+                          ].includes(title)}
+                          title={
+                            ['Answer new issues', 'Price watch', 'Post with a picture'].includes(
+                              title,
+                            )
+                              ? tr('me040eb3ce9b5')
+                              : undefined
+                          }
+                          onClick={() =>
+                            title === 'Blank canvas'
+                              ? void create('Untitled workflow')
+                              : [
+                                    'Answer new issues',
+                                    'Price watch',
+                                    'Post with a picture',
+                                  ].includes(title)
+                                ? notify(tr('m5f16e1a3c2bd'))
+                                : void create(title, {
+                                    nodes: [
+                                      {
+                                        id: 'prompt',
+                                        kind: 'prompt',
+                                        name: title,
+                                        x: 60,
+                                        y: 160,
+                                        text:
+                                          title === 'Morning brief'
+                                            ? 'Summarize the notes I provide. No live news tools are connected.'
+                                            : 'Draft a weekly report from the notes I provide.',
+                                      },
+                                      {
+                                        id: 'model',
+                                        kind: 'model',
+                                        name: 'Draft summary',
+                                        text: 'Summarize the supplied notes.',
+                                        x: 360,
+                                        y: 160,
+                                        agentId: snapshot()?.agents[0]?.id,
+                                      },
+                                      {
+                                        id: 'output',
+                                        kind: 'output',
+                                        name: 'Review result',
+                                        text: 'Summary ready for review.',
+                                        x: 660,
+                                        y: 160,
+                                      },
+                                    ],
+                                    edges: [
+                                      { id: 'a', from: 'prompt', to: 'model', type: 'text' },
+                                      { id: 'b', from: 'model', to: 'output', type: 'text' },
+                                    ],
+                                  })
+                          }
+                        >
+                          <div class={`template-diagram diagram-${i()}`}>
+                            <Show
+                              when={title !== 'Blank canvas'}
+                              fallback={<Icon name="plus" size="var(--size-20px)" />}
+                            >
+                              <svg class="template-flow" viewBox="0 0 280 110" aria-hidden="true">
+                                <Show
+                                  when={i() === 1 || i() === 4}
+                                  fallback={
+                                    <>
+                                      <path d="M58 55H112M164 55H218" />
+                                      <rect
+                                        class="flow-input"
+                                        x="8"
+                                        y="35"
+                                        width="50"
+                                        height="40"
+                                        rx="4"
+                                      />
+                                      <rect
+                                        class="flow-agent"
+                                        x="112"
+                                        y="30"
+                                        width="52"
+                                        height="50"
+                                        rx="4"
+                                      />
+                                      <rect
+                                        class="flow-output"
+                                        x="218"
+                                        y="35"
+                                        width="50"
+                                        height="40"
+                                        rx="4"
+                                      />
+                                    </>
+                                  }
+                                >
+                                  <path d="M58 55H110M162 55H182Q190 55 190 28H224M182 55Q190 55 190 82H224" />
+                                  <rect
+                                    class="flow-input"
+                                    x="8"
+                                    y="38"
+                                    width="50"
+                                    height="34"
+                                    rx="4"
+                                  />
+                                  <rect
+                                    class="flow-agent"
+                                    x="110"
+                                    y="32"
+                                    width="52"
+                                    height="46"
+                                    rx="4"
+                                  />
+                                  <rect
+                                    class="flow-output"
+                                    x="224"
+                                    y="11"
+                                    width="44"
+                                    height="34"
+                                    rx="4"
+                                  />
+                                  <rect
+                                    class="flow-output"
+                                    x="224"
+                                    y="65"
+                                    width="44"
+                                    height="34"
+                                    rx="4"
+                                  />
+                                </Show>
+                              </svg>
+                            </Show>
+                          </div>
+                          <strong>{displayLabel(title)}</strong>
+                          <p>
+                            {title === 'Blank canvas'
+                              ? tr('ma54b0f83d058')
+                              : [
+                                    'Answer new issues',
+                                    'Price watch',
+                                    'Post with a picture',
+                                  ].includes(title)
+                                ? tr('m40314e571e89')
+                                : tr('m6880908d896b')}
+                          </p>
+                        </button>
+                      )}
+                    </For>
+                  </div>
+                  <button class="subtle" onClick={() => void create('My first workflow')}>
+                    {tr('mc6f1f74e0528')}
+                  </button>
+                  <button class="text-button" onClick={() => file.click()}>
+                    {tr('mb16dc796bc1a')}
+                  </button>
+                </div>
+              }
+            >
+              <div class="canvas-title">
+                <span>{tr('m5079c1637426')}</span>
+                <Badge>
+                  {graph().nodes.length}
+                  {tr('m947f2e4e4489')}
+                </Badge>
+              </div>
+              <Show when={!graph().nodes.length}>
+                <div class="canvas-empty">
+                  <Icon name="workflow" size="var(--size-33px)" />
+                  <h2>{tr('me625ece6741c')}</h2>
+                  <p>{tr('m731748671c83')}</p>
+                  <div>
+                    <button class="primary" onClick={() => setAdd(true)}>
+                      <Icon name="plus" size="var(--size-14px)" />
+                      {tr('mc39cfd63dab6')}
+                    </button>
+                    <button class="subtle" onClick={template}>
+                      {tr('mdfb19de5bd8e')}
+                      <Icon name="sparkles" size="var(--size-14px)" />
+                    </button>
+                  </div>
+                </div>
+              </Show>
+              <div
+                class="workflow-stage"
+                style={{
+                  transform: `translate(${pan().x}px,${pan().y}px) scale(${zoom()})`,
+                  '--workflow-hit-size': `${24 / zoom()}px`,
+                }}
+              >
+                <svg class="workflow-edges" width="10000" height="10000">
+                  <defs>
+                    <marker
+                      id="arrowhead"
+                      viewBox="0 0 10 10"
+                      refX="9"
+                      refY="5"
+                      markerWidth="5"
+                      markerHeight="5"
+                      orient="auto-start-reverse"
+                    >
+                      <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-88729b)" />
+                    </marker>
+                  </defs>
+                  <For each={graph().edges}>
+                    {(edge) => {
+                      const from = () => graph().nodes.find((n) => n.id === edge.from),
+                        to = () => graph().nodes.find((n) => n.id === edge.to);
+                      const path = () => {
+                        if (!from() || !to()) return '';
+                        const sx = from()!.x + 244,
+                          sy =
+                            from()!.y +
+                            (edge.branch === 'yes' ? 160 : edge.branch === 'no' ? 190 : 52),
+                          tx = to()!.x,
+                          ty = to()!.y + 52;
+                        return `M ${sx} ${sy} C ${sx + 100} ${sy}, ${tx - 100} ${ty}, ${tx} ${ty}`;
+                      };
+                      return (
+                        <path
+                          class="workflow-edge"
+                          d={path()}
+                          marker-end="url(#arrowhead)"
+                          role="button"
+                          tabindex="0"
+                          aria-label={tr('me9e9e26c6c2f')}
+                          onClick={() =>
+                            mutate((g) => (g.edges = g.edges.filter((e) => e.id !== edge.id)))
+                          }
+                          onKeyDown={(e) => {
+                            if (e.key === 'Delete' || e.key === 'Enter')
+                              mutate((g) => (g.edges = g.edges.filter((v) => v.id !== edge.id)));
+                          }}
+                        />
+                      );
+                    }}
+                  </For>
+                </svg>
+                <For each={graph().nodes}>
+                  {(node) => {
+                    const kind = kinds.find((k) => k.kind === node.kind)!;
+                    const status = () => nodeStatus(node.id);
+                    return (
+                      <article
+                        class={`workflow-node ${node.kind} ${selected() === node.id ? 'selected' : ''} ${status()?.status || ''}`}
+                        data-node-id={node.id}
+                        data-node-color={node.color || 'inherit'}
+                        style={{
+                          left: node.x + 'px',
+                          top: node.y + 'px',
+                          '--node-color':
+                            node.color && node.color !== 'inherit'
+                              ? `var(--agent-chat-${node.color})`
+                              : kind.color,
+                        }}
+                        onClick={() => setSelected(node.id)}
+                        onPointerDown={(e) => drag(e, node)}
                       >
-                        <div class={`template-diagram diagram-${i()}`}>
-                          <Show
-                            when={title !== 'Blank canvas'}
-                            fallback={<Icon name="plus" size="var(--size-20px)" />}
-                          >
-                            <svg class="template-flow" viewBox="0 0 280 110" aria-hidden="true">
-                              <Show
-                                when={i() === 1 || i() === 4}
-                                fallback={
-                                  <>
-                                    <path d="M58 55H112M164 55H218" />
-                                    <rect
-                                      class="flow-input"
-                                      x="8"
-                                      y="35"
-                                      width="50"
-                                      height="40"
-                                      rx="4"
-                                    />
-                                    <rect
-                                      class="flow-agent"
-                                      x="112"
-                                      y="30"
-                                      width="52"
-                                      height="50"
-                                      rx="4"
-                                    />
-                                    <rect
-                                      class="flow-output"
-                                      x="218"
-                                      y="35"
-                                      width="50"
-                                      height="40"
-                                      rx="4"
-                                    />
-                                  </>
-                                }
-                              >
-                                <path d="M58 55H110M162 55H182Q190 55 190 28H224M182 55Q190 55 190 82H224" />
-                                <rect
-                                  class="flow-input"
-                                  x="8"
-                                  y="38"
-                                  width="50"
-                                  height="34"
-                                  rx="4"
+                        <Show when={selected() === node.id && !nodeQuery().trim()}>
+                          <div class="node-toolbar">
+                            <IconButton
+                              icon="copy"
+                              label={tr('mfcd727838802', { v0: node.name })}
+                              onClick={() =>
+                                mutate((g) =>
+                                  g.nodes.push({
+                                    ...node,
+                                    id: 'node-' + crypto.randomUUID(),
+                                    x: node.x + 32,
+                                    y: node.y + 32,
+                                  }),
+                                )
+                              }
+                            />
+                            <IconButton
+                              icon="copy"
+                              label={tr('r16WorkflowCopyNode', { v0: node.name })}
+                              onClick={() => void copyText(JSON.stringify(node, null, 2))}
+                            />
+                            <IconButton
+                              icon="lock"
+                              label={node.locked ? tr('mc8c98b2dbae0') : tr('m9f38e2843c00')}
+                              active={node.locked}
+                              onClick={() => updateNode(node.id, { locked: !node.locked })}
+                            />
+                            <IconButton
+                              icon="trash"
+                              label={tr('m3468c78743f0', { v0: node.name })}
+                              disabled={node.locked}
+                              onClick={() =>
+                                mutate((g) => {
+                                  g.nodes = g.nodes.filter((n) => n.id !== node.id);
+                                  g.edges = g.edges.filter(
+                                    (e) => e.from !== node.id && e.to !== node.id,
+                                  );
+                                })
+                              }
+                            />
+                          </div>
+                        </Show>
+                        <header>
+                          <span>
+                            <Icon name={kind.icon} size="var(--size-15px)" />
+                          </span>
+                          <input
+                            aria-label={tr('m0ab40b88399b')}
+                            disabled={node.locked}
+                            value={node.name}
+                            maxlength={80}
+                            onInput={(e) => updateNode(node.id, { name: e.currentTarget.value })}
+                          />
+                          <Show when={node.locked}>
+                            <Icon name="lock" size="var(--size-11px)" />
+                          </Show>
+                          <Show when={status()?.status === 'done'}>
+                            <Icon name="check" size="var(--size-13px)" />
+                          </Show>
+                        </header>
+                        <div class="node-kind">
+                          {label(kind.name).toLocaleUpperCase()}
+                          <Badge>
+                            {node.kind === 'model'
+                              ? tr('ma77bd5462a4f')
+                              : node.kind === 'trigger'
+                                ? tr('mb0b9fe24ffa9')
+                                : tr('m71988c4d8e08')}
+                          </Badge>
+                        </div>
+                        <div class="node-fields">
+                          <Show when={node.kind === 'output'}>
+                            <select
+                              aria-label={tr('r16WorkflowOutputKind')}
+                              disabled={node.locked}
+                              value={node.outputMode || 'result'}
+                              onChange={(event) =>
+                                updateNode(node.id, {
+                                  outputMode: event.currentTarget.value as
+                                    'result' | 'notification',
+                                })
+                              }
+                            >
+                              <option value="result">{tr('r16WorkflowResult')}</option>
+                              <option value="notification">{tr('r16WorkflowNotification')}</option>
+                            </select>
+                            <input
+                              aria-label={tr('r16WorkflowOutputTitle')}
+                              disabled={node.locked}
+                              maxlength={120}
+                              value={node.outputTitle || ''}
+                              onInput={(event) =>
+                                updateNode(node.id, {
+                                  outputTitle: event.currentTarget.value,
+                                  outputMode: node.outputMode || 'result',
+                                })
+                              }
+                            />
+                            <small>{tr('r16WorkflowOutputHint')}</small>
+                          </Show>
+                          <textarea
+                            aria-label={tr('me429f8620e27', { v0: label(kind.name) })}
+                            disabled={node.locked}
+                            placeholder={
+                              node.kind === 'condition'
+                                ? tr('m1c1d15324def')
+                                : node.kind === 'approval'
+                                  ? tr('m9b50ba46bc39')
+                                  : node.kind === 'note'
+                                    ? tr('m7cfe1763cecc')
+                                    : tr('m7659eb15fd59')
+                            }
+                            value={node.text}
+                            rows={3}
+                            onInput={(e) =>
+                              updateNode(node.id, {
+                                text: e.currentTarget.value,
+                                ...(node.kind === 'output'
+                                  ? { outputMode: node.outputMode || 'result' }
+                                  : {}),
+                              })
+                            }
+                          />
+                          <Show when={['agent', 'model'].includes(node.kind)}>
+                            <select
+                              aria-label={tr('m8c02a4be8977')}
+                              disabled={node.locked}
+                              value={node.agentId || ''}
+                              onChange={(e) =>
+                                updateNode(node.id, { agentId: e.currentTarget.value || undefined })
+                              }
+                            >
+                              <option value="" selected={!node.agentId}>
+                                {tr('m7c42b83a993e')}
+                              </option>
+                              <For each={snapshot()?.agents}>
+                                {(a) => (
+                                  <option value={a.id} selected={a.id === node.agentId}>
+                                    {a.name}
+                                    {node.kind === 'model' ? ' · ' + a.model : ''}
+                                  </option>
+                                )}
+                              </For>
+                            </select>
+                            <Show
+                              when={snapshot()?.agents.find((agent) => agent.id === node.agentId)}
+                            >
+                              {(agent) => (
+                                <small class="workflow-model-chip">{agent().model}</small>
+                              )}
+                            </Show>
+                          </Show>
+                          <Show when={['loop', 'group'].includes(node.kind)}>
+                            <label>
+                              {tr('mb700d4bdf751')}
+                              <textarea
+                                aria-label={tr('m2ab409843947', { v0: node.name })}
+                                value={JSON.stringify(node.body, null, 2)}
+                                onChange={(e) => {
+                                  try {
+                                    updateNode(node.id, {
+                                      body: JSON.parse(e.currentTarget.value),
+                                    });
+                                  } catch {
+                                    notify(tr('mbce752290cea'));
+                                  }
+                                }}
+                              />
+                            </label>
+                            <Show when={node.kind === 'loop'}>
+                              <label>
+                                {tr('m4740b5737153')}
+                                <input
+                                  type="number"
+                                  min="1"
+                                  max="10"
+                                  value={node.iterations || 1}
+                                  onChange={(e) =>
+                                    updateNode(node.id, {
+                                      iterations: Number(e.currentTarget.value),
+                                    })
+                                  }
                                 />
-                                <rect
-                                  class="flow-agent"
-                                  x="110"
-                                  y="32"
-                                  width="52"
-                                  height="46"
-                                  rx="4"
-                                />
-                                <rect
-                                  class="flow-output"
-                                  x="224"
-                                  y="11"
-                                  width="44"
-                                  height="34"
-                                  rx="4"
-                                />
-                                <rect
-                                  class="flow-output"
-                                  x="224"
-                                  y="65"
-                                  width="44"
-                                  height="34"
-                                  rx="4"
-                                />
-                              </Show>
-                            </svg>
+                              </label>
+                            </Show>
+                          </Show>
+                          <Show when={node.kind === 'condition'}>
+                            <input
+                              aria-label={tr('mc1ab4306c347')}
+                              value={node.check || ''}
+                              disabled={node.locked}
+                              placeholder={tr('mb55889925aa4')}
+                              onInput={(e) => updateNode(node.id, { check: e.currentTarget.value })}
+                            />
+                            <div class="condition-branches">
+                              <span>
+                                {tr('m85a39ab345d6')}
+                                <Icon name="check" size="var(--size-11px)" />
+                              </span>
+                              <span>
+                                {tr('m1ea442a134b2')}
+                                <Icon name="close" size="var(--size-11px)" />
+                              </span>
+                            </div>
                           </Show>
                         </div>
-                        <strong>{displayLabel(title)}</strong>
-                        <p>
-                          {title === 'Blank canvas'
-                            ? tr('ma54b0f83d058')
-                            : ['Answer new issues', 'Price watch', 'Post with a picture'].includes(
-                                  title,
-                                )
-                              ? tr('m40314e571e89')
-                              : tr('m6880908d896b')}
-                        </p>
+                        <Show when={!['trigger', 'prompt', 'note'].includes(node.kind)}>
+                          <button
+                            class="node-port input"
+                            aria-label={tr('ma764cf62843b', { v0: node.name })}
+                            title={tr('m56c35d96c22c')}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              connect(node.id);
+                            }}
+                          />
+                        </Show>
+                        <Show when={!['output', 'note', 'condition'].includes(node.kind)}>
+                          <button
+                            class={`node-port output ${source()?.id === node.id ? 'armed' : ''}`}
+                            aria-label={tr('m823053d872b8', { v0: node.name })}
+                            title={tr('m2c7f5a743107')}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSource({ id: node.id });
+                            }}
+                          />
+                        </Show>
+                        <Show when={node.kind === 'condition'}>
+                          <For each={['yes', 'no'] as const}>
+                            {(branch) => (
+                              <button
+                                class={`node-port output ${branch}`}
+                                aria-label={tr('m03afc0dc0856', { v0: node.name, v1: branch })}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setSource({ id: node.id, branch });
+                                }}
+                              />
+                            )}
+                          </For>
+                        </Show>
+                        <Show
+                          when={['trigger', 'prompt', 'agent', 'model', 'output'].includes(
+                            node.kind,
+                          )}
+                        >
+                          <button
+                            class="node-run-button"
+                            disabled={
+                              requesting() ||
+                              isRunning() ||
+                              (node.kind !== 'trigger' && !hasPrecedingResults(node.id))
+                            }
+                            title={
+                              node.kind !== 'trigger' && !hasPrecedingResults(node.id)
+                                ? tr('r16WorkflowInputsHint')
+                                : undefined
+                            }
+                            onClick={() =>
+                              void runWorkflow(node.kind === 'trigger' ? undefined : node.id)
+                            }
+                          >
+                            {node.kind === 'trigger'
+                              ? tr('r16WorkflowRunNow')
+                              : tr('r16WorkflowRunStep')}
+                          </button>
+                          <Show when={node.kind === 'trigger'}>
+                            <button onClick={() => setTriggersOpen(true)}>
+                              {tr('r16WorkflowTriggerSettings')}
+                            </button>
+                          </Show>
+                        </Show>
+                        <Show when={nodePhase(node.id)}>
+                          <footer class="node-result" aria-live="polite">
+                            <span>{displayLabel(nodePhase(node.id))}</span>
+                            <Show when={isRunning() && nodeRun(node.id)?.id === run()?.id}>
+                              <small>
+                                {Math.max(
+                                  0,
+                                  Math.floor((clock() - nodeRun(node.id)!.createdAt) / 1000),
+                                )}{' '}
+                                {tr('r16WorkflowSeconds')}
+                              </small>
+                              <button
+                                onClick={() =>
+                                  void act('workflow.stop', { id: nodeRun(node.id)!.id })
+                                }
+                              >
+                                {tr('mb7ec68a21ea3')}
+                              </button>
+                            </Show>
+                          </footer>
+                        </Show>
+                        <Show when={status()?.output}>
+                          <footer class="node-result">
+                            <Show when={status()!.output}>
+                              <details>
+                                <summary>{tr('m6e7d50e84f47')}</summary>
+                                <Show when={node.outputTitle}>
+                                  <strong>{node.outputTitle}</strong>
+                                </Show>
+                                <p>{status()!.output}</p>
+                                <button onClick={() => void copyText(status()!.output)}>
+                                  {tr('r16WorkflowCopyResult')}
+                                </button>
+                              </details>
+                            </Show>
+                          </footer>
+                        </Show>
+                      </article>
+                    );
+                  }}
+                </For>
+              </div>
+            </Show>
+          </div>
+          <div class="workflow-controlbar">
+            <Show when={workflow()}>
+              <div class="canvas-tools">
+                <IconButton
+                  icon="pointer"
+                  label={tr('m885911b98fa7')}
+                  active={tool() === 'select'}
+                  onClick={() => setTool('select')}
+                />
+                <IconButton
+                  icon="hand"
+                  label={tr('m50e782ce419e')}
+                  active={tool() === 'pan'}
+                  onClick={() => setTool('pan')}
+                />
+                <button onClick={() => addNode('note')}>{tr('r16WorkflowAddNote')}</button>
+                <button disabled title={tr('m4f7d64017689')}>
+                  {tr('r16WorkflowPenSoon')}
+                </button>
+                <button disabled title={tr('m4f7d64017689')}>
+                  {tr('r16WorkflowShapeSoon')}
+                </button>
+                <select
+                  aria-label={tr('r16WorkflowNodeColor')}
+                  disabled={
+                    !selected() || !!graph().nodes.find((node) => node.id === selected())?.locked
+                  }
+                  value={graph().nodes.find((node) => node.id === selected())?.color || 'inherit'}
+                  onChange={(event) =>
+                    updateNode(selected(), {
+                      color: event.currentTarget.value as WorkflowNode['color'],
+                    })
+                  }
+                >
+                  <For each={['inherit', 'mint', 'amber', 'rose', 'sky', 'violet'] as const}>
+                    {(color) => (
+                      <option
+                        value={color}
+                        selected={
+                          color ===
+                          (graph().nodes.find((node) => node.id === selected())?.color || 'inherit')
+                        }
+                      >
+                        {tr('r16Color' + color)}
+                      </option>
+                    )}
+                  </For>
+                </select>
+                <span />
+                <IconButton
+                  icon="undo"
+                  label={tr('ma8283ade3185')}
+                  disabled={!undo().length}
+                  onClick={undoGraph}
+                />
+                <IconButton
+                  icon="redo"
+                  label={tr('m74273989b096')}
+                  disabled={!redo().length}
+                  onClick={redoGraph}
+                />
+                <span />
+                <button class="add-node-button" onClick={() => setAdd(!add())}>
+                  <Icon name="plus" size="var(--size-15px)" />
+                  {tr('m1ba44456db5e')}
+                </button>
+              </div>
+              <Show when={add()}>
+                <div class="node-add-menu dropdown">
+                  <span class="menu-label">{tr('m57b9811f97f2')}</span>
+                  <For each={kinds}>
+                    {(k) => (
+                      <button onClick={() => addNode(k.kind)}>
+                        <span style={{ color: k.color }}>
+                          <Icon name={k.icon} size="var(--size-17px)" />
+                        </span>
+                        <span>
+                          <strong>{label(k.name)}</strong>
+                          <small>{label(k.hint)}</small>
+                        </span>
+                        <Icon name="plus" size="var(--size-12px)" />
                       </button>
                     )}
                   </For>
                 </div>
-                <button class="subtle" onClick={() => void create('My first workflow')}>
-                  {tr('mc6f1f74e0528')}
+              </Show>
+              <div class="canvas-zoom">
+                <IconButton
+                  icon="zoomout"
+                  label={tr('mbc7b631a689b')}
+                  onClick={() => setZoom((v) => Math.max(0.25, v - 0.1))}
+                />
+                <button title={tr('m91a661b24f1b')} onClick={() => setZoom(1)}>
+                  {Math.round(zoom() * 100)}%
                 </button>
-                <button class="text-button" onClick={() => file.click()}>
-                  {tr('mb16dc796bc1a')}
-                </button>
-              </div>
-            }
-          >
-            <div class="canvas-title">
-              <span>{tr('m5079c1637426')}</span>
-              <Badge>
-                {graph().nodes.length}
-                {tr('m947f2e4e4489')}
-              </Badge>
-            </div>
-            <Show when={!graph().nodes.length}>
-              <div class="canvas-empty">
-                <Icon name="workflow" size="var(--size-33px)" />
-                <h2>{tr('me625ece6741c')}</h2>
-                <p>{tr('m731748671c83')}</p>
-                <div>
-                  <button class="primary" onClick={() => setAdd(true)}>
-                    <Icon name="plus" size="var(--size-14px)" />
-                    {tr('mc39cfd63dab6')}
-                  </button>
-                  <button class="subtle" onClick={template}>
-                    {tr('mdfb19de5bd8e')}
-                    <Icon name="sparkles" size="var(--size-14px)" />
-                  </button>
-                </div>
-              </div>
-            </Show>
-            <div
-              class="workflow-stage"
-              style={{
-                transform: `translate(${pan().x}px,${pan().y}px) scale(${zoom()})`,
-                '--workflow-hit-size': `${24 / zoom()}px`,
-              }}
-            >
-              <svg class="workflow-edges" width="10000" height="10000">
-                <defs>
-                  <marker
-                    id="arrowhead"
-                    viewBox="0 0 10 10"
-                    refX="9"
-                    refY="5"
-                    markerWidth="5"
-                    markerHeight="5"
-                    orient="auto-start-reverse"
-                  >
-                    <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-88729b)" />
-                  </marker>
-                </defs>
-                <For each={graph().edges}>
-                  {(edge) => {
-                    const from = () => graph().nodes.find((n) => n.id === edge.from),
-                      to = () => graph().nodes.find((n) => n.id === edge.to);
-                    const path = () => {
-                      if (!from() || !to()) return '';
-                      const sx = from()!.x + 244,
-                        sy =
-                          from()!.y +
-                          (edge.branch === 'yes' ? 160 : edge.branch === 'no' ? 190 : 52),
-                        tx = to()!.x,
-                        ty = to()!.y + 52;
-                      return `M ${sx} ${sy} C ${sx + 100} ${sy}, ${tx - 100} ${ty}, ${tx} ${ty}`;
-                    };
-                    return (
-                      <path
-                        class="workflow-edge"
-                        d={path()}
-                        marker-end="url(#arrowhead)"
-                        role="button"
-                        tabindex="0"
-                        aria-label={tr('me9e9e26c6c2f')}
-                        onClick={() =>
-                          mutate((g) => (g.edges = g.edges.filter((e) => e.id !== edge.id)))
-                        }
-                        onKeyDown={(e) => {
-                          if (e.key === 'Delete' || e.key === 'Enter')
-                            mutate((g) => (g.edges = g.edges.filter((v) => v.id !== edge.id)));
-                        }}
-                      />
+                <IconButton
+                  icon="zoomin"
+                  label={tr('m0e47f09a748f')}
+                  onClick={() => setZoom((v) => Math.min(2, v + 0.1))}
+                />
+                <span />
+                <IconButton
+                  icon="maximize"
+                  label={tr('m807bdc94121e')}
+                  onClick={() => {
+                    if (!graph().nodes.length) return;
+                    const maxX = Math.max(...graph().nodes.map((n) => n.x + 260)),
+                      maxY = Math.max(...graph().nodes.map((n) => n.y + 260));
+                    setZoom(
+                      Math.min(
+                        1,
+                        (viewport.clientWidth - 90) / maxX,
+                        (viewport.clientHeight - 120) / maxY,
+                      ),
                     );
+                    setPan({ x: 35, y: 35 });
                   }}
-                </For>
-              </svg>
-              <For each={graph().nodes}>
-                {(node) => {
-                  const kind = kinds.find((k) => k.kind === node.kind)!;
-                  const status = () => nodeStatus(node.id);
-                  return (
-                    <article
-                      class={`workflow-node ${node.kind} ${selected() === node.id ? 'selected' : ''} ${status()?.status || ''}`}
-                      data-node-id={node.id}
-                      data-node-color={node.color || 'inherit'}
-                      style={{
-                        left: node.x + 'px',
-                        top: node.y + 'px',
-                        '--node-color':
-                          node.color && node.color !== 'inherit'
-                            ? `var(--agent-chat-${node.color})`
-                            : kind.color,
-                      }}
-                      onClick={() => setSelected(node.id)}
-                      onPointerDown={(e) => drag(e, node)}
-                    >
-                      <Show when={selected() === node.id && !nodeQuery().trim()}>
-                        <div class="node-toolbar">
-                          <IconButton
-                            icon="copy"
-                            label={tr('mfcd727838802', { v0: node.name })}
-                            onClick={() =>
-                              mutate((g) =>
-                                g.nodes.push({
-                                  ...node,
-                                  id: 'node-' + crypto.randomUUID(),
-                                  x: node.x + 32,
-                                  y: node.y + 32,
-                                }),
-                              )
-                            }
-                          />
-                          <IconButton
-                            icon="copy"
-                            label={tr('r16WorkflowCopyNode', { v0: node.name })}
-                            onClick={() => void copyText(JSON.stringify(node, null, 2))}
-                          />
-                          <IconButton
-                            icon="lock"
-                            label={node.locked ? tr('mc8c98b2dbae0') : tr('m9f38e2843c00')}
-                            active={node.locked}
-                            onClick={() => updateNode(node.id, { locked: !node.locked })}
-                          />
-                          <IconButton
-                            icon="trash"
-                            label={tr('m3468c78743f0', { v0: node.name })}
-                            disabled={node.locked}
-                            onClick={() =>
-                              mutate((g) => {
-                                g.nodes = g.nodes.filter((n) => n.id !== node.id);
-                                g.edges = g.edges.filter(
-                                  (e) => e.from !== node.id && e.to !== node.id,
-                                );
-                              })
-                            }
-                          />
-                        </div>
-                      </Show>
-                      <header>
-                        <span>
-                          <Icon name={kind.icon} size="var(--size-15px)" />
-                        </span>
-                        <input
-                          aria-label={tr('m0ab40b88399b')}
-                          disabled={node.locked}
-                          value={node.name}
-                          maxlength={80}
-                          onInput={(e) => updateNode(node.id, { name: e.currentTarget.value })}
-                        />
-                        <Show when={node.locked}>
-                          <Icon name="lock" size="var(--size-11px)" />
-                        </Show>
-                        <Show when={status()?.status === 'done'}>
-                          <Icon name="check" size="var(--size-13px)" />
-                        </Show>
-                      </header>
-                      <div class="node-kind">
-                        {label(kind.name).toLocaleUpperCase()}
-                        <Badge>
-                          {node.kind === 'model'
-                            ? tr('ma77bd5462a4f')
-                            : node.kind === 'trigger'
-                              ? tr('mb0b9fe24ffa9')
-                              : tr('m71988c4d8e08')}
-                        </Badge>
-                      </div>
-                      <div class="node-fields">
-                        <Show when={node.kind === 'output'}>
-                          <select
-                            aria-label={tr('r16WorkflowOutputKind')}
-                            disabled={node.locked}
-                            value={node.outputMode || 'result'}
-                            onChange={(event) =>
-                              updateNode(node.id, {
-                                outputMode: event.currentTarget.value as 'result' | 'notification',
-                              })
-                            }
-                          >
-                            <option value="result">{tr('r16WorkflowResult')}</option>
-                            <option value="notification">{tr('r16WorkflowNotification')}</option>
-                          </select>
-                          <input
-                            aria-label={tr('r16WorkflowOutputTitle')}
-                            disabled={node.locked}
-                            maxlength={120}
-                            value={node.outputTitle || ''}
-                            onInput={(event) =>
-                              updateNode(node.id, {
-                                outputTitle: event.currentTarget.value,
-                                outputMode: node.outputMode || 'result',
-                              })
-                            }
-                          />
-                          <small>{tr('r16WorkflowOutputHint')}</small>
-                        </Show>
-                        <textarea
-                          aria-label={tr('me429f8620e27', { v0: label(kind.name) })}
-                          disabled={node.locked}
-                          placeholder={
-                            node.kind === 'condition'
-                              ? tr('m1c1d15324def')
-                              : node.kind === 'approval'
-                                ? tr('m9b50ba46bc39')
-                                : node.kind === 'note'
-                                  ? tr('m7cfe1763cecc')
-                                  : tr('m7659eb15fd59')
-                          }
-                          value={node.text}
-                          rows={3}
-                          onInput={(e) =>
-                            updateNode(node.id, {
-                              text: e.currentTarget.value,
-                              ...(node.kind === 'output'
-                                ? { outputMode: node.outputMode || 'result' }
-                                : {}),
-                            })
-                          }
-                        />
-                        <Show when={['agent', 'model'].includes(node.kind)}>
-                          <select
-                            aria-label={tr('m8c02a4be8977')}
-                            disabled={node.locked}
-                            value={node.agentId || ''}
-                            onChange={(e) =>
-                              updateNode(node.id, { agentId: e.currentTarget.value || undefined })
-                            }
-                          >
-                            <option value="" selected={!node.agentId}>
-                              {tr('m7c42b83a993e')}
-                            </option>
-                            <For each={snapshot()?.agents}>
-                              {(a) => (
-                                <option value={a.id} selected={a.id === node.agentId}>
-                                  {a.name}
-                                  {node.kind === 'model' ? ' · ' + a.model : ''}
-                                </option>
-                              )}
-                            </For>
-                          </select>
-                          <Show
-                            when={snapshot()?.agents.find((agent) => agent.id === node.agentId)}
-                          >
-                            {(agent) => <small class="workflow-model-chip">{agent().model}</small>}
-                          </Show>
-                        </Show>
-                        <Show when={['loop', 'group'].includes(node.kind)}>
-                          <label>
-                            {tr('mb700d4bdf751')}
-                            <textarea
-                              aria-label={tr('m2ab409843947', { v0: node.name })}
-                              value={JSON.stringify(node.body, null, 2)}
-                              onChange={(e) => {
-                                try {
-                                  updateNode(node.id, { body: JSON.parse(e.currentTarget.value) });
-                                } catch {
-                                  notify(tr('mbce752290cea'));
-                                }
-                              }}
-                            />
-                          </label>
-                          <Show when={node.kind === 'loop'}>
-                            <label>
-                              {tr('m4740b5737153')}
-                              <input
-                                type="number"
-                                min="1"
-                                max="10"
-                                value={node.iterations || 1}
-                                onChange={(e) =>
-                                  updateNode(node.id, { iterations: Number(e.currentTarget.value) })
-                                }
-                              />
-                            </label>
-                          </Show>
-                        </Show>
-                        <Show when={node.kind === 'condition'}>
-                          <input
-                            aria-label={tr('mc1ab4306c347')}
-                            value={node.check || ''}
-                            disabled={node.locked}
-                            placeholder={tr('mb55889925aa4')}
-                            onInput={(e) => updateNode(node.id, { check: e.currentTarget.value })}
-                          />
-                          <div class="condition-branches">
-                            <span>
-                              {tr('m85a39ab345d6')}
-                              <Icon name="check" size="var(--size-11px)" />
-                            </span>
-                            <span>
-                              {tr('m1ea442a134b2')}
-                              <Icon name="close" size="var(--size-11px)" />
-                            </span>
-                          </div>
-                        </Show>
-                      </div>
-                      <Show when={!['trigger', 'prompt', 'note'].includes(node.kind)}>
-                        <button
-                          class="node-port input"
-                          aria-label={tr('ma764cf62843b', { v0: node.name })}
-                          title={tr('m56c35d96c22c')}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            connect(node.id);
-                          }}
-                        />
-                      </Show>
-                      <Show when={!['output', 'note', 'condition'].includes(node.kind)}>
-                        <button
-                          class={`node-port output ${source()?.id === node.id ? 'armed' : ''}`}
-                          aria-label={tr('m823053d872b8', { v0: node.name })}
-                          title={tr('m2c7f5a743107')}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSource({ id: node.id });
-                          }}
-                        />
-                      </Show>
-                      <Show when={node.kind === 'condition'}>
-                        <For each={['yes', 'no'] as const}>
-                          {(branch) => (
-                            <button
-                              class={`node-port output ${branch}`}
-                              aria-label={tr('m03afc0dc0856', { v0: node.name, v1: branch })}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setSource({ id: node.id, branch });
-                              }}
-                            />
-                          )}
-                        </For>
-                      </Show>
-                      <Show
-                        when={['trigger', 'prompt', 'agent', 'model', 'output'].includes(node.kind)}
-                      >
-                        <button
-                          class="node-run-button"
-                          disabled={
-                            requesting() ||
-                            isRunning() ||
-                            (node.kind !== 'trigger' && !hasPrecedingResults(node.id))
-                          }
-                          title={
-                            node.kind !== 'trigger' && !hasPrecedingResults(node.id)
-                              ? tr('r16WorkflowInputsHint')
-                              : undefined
-                          }
-                          onClick={() =>
-                            void runWorkflow(node.kind === 'trigger' ? undefined : node.id)
-                          }
-                        >
-                          {node.kind === 'trigger'
-                            ? tr('r16WorkflowRunNow')
-                            : tr('r16WorkflowRunStep')}
-                        </button>
-                        <Show when={node.kind === 'trigger'}>
-                          <button onClick={() => setTriggersOpen(true)}>
-                            {tr('r16WorkflowTriggerSettings')}
-                          </button>
-                        </Show>
-                      </Show>
-                      <Show when={nodePhase(node.id)}>
-                        <footer class="node-result" aria-live="polite">
-                          <span>{displayLabel(nodePhase(node.id))}</span>
-                          <Show when={isRunning() && nodeRun(node.id)?.id === run()?.id}>
-                            <small>
-                              {Math.max(
-                                0,
-                                Math.floor((clock() - nodeRun(node.id)!.createdAt) / 1000),
-                              )}{' '}
-                              {tr('r16WorkflowSeconds')}
-                            </small>
-                            <button
-                              onClick={() =>
-                                void act('workflow.stop', { id: nodeRun(node.id)!.id })
-                              }
-                            >
-                              {tr('mb7ec68a21ea3')}
-                            </button>
-                          </Show>
-                        </footer>
-                      </Show>
-                      <Show when={status()?.output}>
-                        <footer class="node-result">
-                          <Show when={status()!.output}>
-                            <details>
-                              <summary>{tr('m6e7d50e84f47')}</summary>
-                              <Show when={node.outputTitle}>
-                                <strong>{node.outputTitle}</strong>
-                              </Show>
-                              <p>{status()!.output}</p>
-                              <button onClick={() => void copyText(status()!.output)}>
-                                {tr('r16WorkflowCopyResult')}
-                              </button>
-                            </details>
-                          </Show>
-                        </footer>
-                      </Show>
-                    </article>
-                  );
-                }}
-              </For>
-            </div>
-            <div class="canvas-tools">
-              <IconButton
-                icon="pointer"
-                label={tr('m885911b98fa7')}
-                active={tool() === 'select'}
-                onClick={() => setTool('select')}
-              />
-              <IconButton
-                icon="hand"
-                label={tr('m50e782ce419e')}
-                active={tool() === 'pan'}
-                onClick={() => setTool('pan')}
-              />
-              <button onClick={() => addNode('note')}>{tr('r16WorkflowAddNote')}</button>
-              <button disabled title={tr('m4f7d64017689')}>
-                {tr('r16WorkflowPenSoon')}
-              </button>
-              <button disabled title={tr('m4f7d64017689')}>
-                {tr('r16WorkflowShapeSoon')}
-              </button>
-              <select
-                aria-label={tr('r16WorkflowNodeColor')}
-                disabled={
-                  !selected() || !!graph().nodes.find((node) => node.id === selected())?.locked
-                }
-                value={graph().nodes.find((node) => node.id === selected())?.color || 'inherit'}
-                onChange={(event) =>
-                  updateNode(selected(), {
-                    color: event.currentTarget.value as WorkflowNode['color'],
-                  })
-                }
-              >
-                <For each={['inherit', 'mint', 'amber', 'rose', 'sky', 'violet'] as const}>
-                  {(color) => (
-                    <option
-                      value={color}
-                      selected={
-                        color ===
-                        (graph().nodes.find((node) => node.id === selected())?.color || 'inherit')
-                      }
-                    >
-                      {tr('r16Color' + color)}
-                    </option>
-                  )}
-                </For>
-              </select>
-              <span />
-              <IconButton
-                icon="undo"
-                label={tr('ma8283ade3185')}
-                disabled={!undo().length}
-                onClick={undoGraph}
-              />
-              <IconButton
-                icon="redo"
-                label={tr('m74273989b096')}
-                disabled={!redo().length}
-                onClick={redoGraph}
-              />
-              <span />
-              <button class="add-node-button" onClick={() => setAdd(!add())}>
-                <Icon name="plus" size="var(--size-15px)" />
-                {tr('m1ba44456db5e')}
-              </button>
-            </div>
-            <Show when={add()}>
-              <div class="node-add-menu dropdown">
-                <span class="menu-label">{tr('m57b9811f97f2')}</span>
-                <For each={kinds}>
-                  {(k) => (
-                    <button onClick={() => addNode(k.kind)}>
-                      <span style={{ color: k.color }}>
-                        <Icon name={k.icon} size="var(--size-17px)" />
-                      </span>
-                      <span>
-                        <strong>{label(k.name)}</strong>
-                        <small>{label(k.hint)}</small>
-                      </span>
-                      <Icon name="plus" size="var(--size-12px)" />
-                    </button>
-                  )}
-                </For>
+                />
               </div>
+              <Show when={source()}>
+                <div class="connection-hint">
+                  <span>{tr('m1d64da6ef7e3')}</span>
+                  <button onClick={() => setSource(undefined)}>{tr('m19766ed6ccb2')}</button>
+                </div>
+              </Show>
             </Show>
-            <div class="canvas-zoom">
-              <IconButton
-                icon="zoomout"
-                label={tr('mbc7b631a689b')}
-                onClick={() => setZoom((v) => Math.max(0.25, v - 0.1))}
-              />
-              <button title={tr('m91a661b24f1b')} onClick={() => setZoom(1)}>
-                {Math.round(zoom() * 100)}%
-              </button>
-              <IconButton
-                icon="zoomin"
-                label={tr('m0e47f09a748f')}
-                onClick={() => setZoom((v) => Math.min(2, v + 0.1))}
-              />
-              <span />
-              <IconButton
-                icon="maximize"
-                label={tr('m807bdc94121e')}
-                onClick={() => {
-                  if (!graph().nodes.length) return;
-                  const maxX = Math.max(...graph().nodes.map((n) => n.x + 260)),
-                    maxY = Math.max(...graph().nodes.map((n) => n.y + 260));
-                  setZoom(
-                    Math.min(
-                      1,
-                      (viewport.clientWidth - 90) / maxX,
-                      (viewport.clientHeight - 120) / maxY,
-                    ),
-                  );
-                  setPan({ x: 35, y: 35 });
-                }}
-              />
-            </div>
-            <Show when={source()}>
-              <div class="connection-hint">
-                <span>{tr('m1d64da6ef7e3')}</span>
-                <button onClick={() => setSource(undefined)}>{tr('m19766ed6ccb2')}</button>
-              </div>
-            </Show>
-          </Show>
+          </div>
         </div>
         <Show when={showRuns()}>
           <aside class="workflow-runs">

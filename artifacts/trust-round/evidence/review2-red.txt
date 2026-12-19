@@ -1,0 +1,65 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:709245) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/import-preview.test.ts (8 tests | 1 failed) 621ms
+   ✓ preflights every import record without writing and revalidates apply after the preview 81ms
+   ✓ previews and restores skills with duplicate agent assignments exactly once 74ms
+   ✓ refuses cross-record managed skill destination collisions during preview, before any write 40ms
+   ✓ preflights selected dependencies and restores only reviewed selected records 94ms
+   ✓ rejects imported defaults with an invalid timezone or an agent limit below the reviewed count 172ms
+   ✓ rejects a selected routine result whose delivery was excluded, before writing 59ms
+   ✓ imports old backups with orphaned routine results after an agent is deleted 40ms
+   × restores a surviving reassigned routine result whose old delivery was deleted 55ms
+(node:709260) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/provider-preferences.test.ts (4 tests | 1 failed) 455ms
+   ✓ validates named keys before saving, sequences names, assigns only exposed models and retains context size 284ms
+   ✓ retains the legacy 16000-token fallback for an existing agent without a stored window or provider policy 14ms
+   ✓ keeps a legacy agent context budget through backup preview and restore 118ms
+   × keeps per-agent windows when toggling an unset provider policy 36ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/import-preview.test.ts > restores a surviving reassigned routine result whose old delivery was deleted
+Error: Backup routine result delivery reference invalid
+ ❯ restoreWorkspace server/backup.ts:357:13
+    355|   for (const result of clean.routineResults)
+    356|     if (result.deliveryId && !byDelivery.has(result.deliveryId))
+    357|       throw new PublicError('Backup routine result delivery reference …
+       |             ^
+    358|   for (const row of byDelivery.values()) {
+    359|     for (const linked of [
+ ❯ selectedRestore server/backup.ts:561:28
+ ❯ server/backup.ts:588:5
+ ❯ Core.dispatch server/core.ts:499:25
+ ❯ Core.execute server/core.ts:472:63
+ ❯ tests/import-preview.test.ts:371:39
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/provider-preferences.test.ts > keeps per-agent windows when toggling an unset provider policy
+AssertionError: expected 200000 to be undefined
+
+- Expected:
+undefined
+
++ Received:
+200000
+
+ ❯ tests/provider-preferences.test.ts:211:7
+    209|     expect(
+    210|       (await core.execute('provider.preferences', { id: first.provider…
+    211|     ).toBeUndefined();
+       |       ^
+    212|     await core.execute('provider.context', { id: first.provider, mode:…
+    213|     await core.execute('provider.context', { id: first.provider, mode:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 10 passed (12)
+   Start at  14:59:06
+   Duration  2.65s (tests 49%, import 33%, transform 17%, worker 1%)

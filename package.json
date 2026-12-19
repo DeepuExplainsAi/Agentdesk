@@ -13,6 +13,7 @@
     "cli": "tsx scripts/cli.ts",
     "mcp": "tsx scripts/mcp.ts",
     "test:e2e": "playwright test",
+    "verify:self": "node tests/self-verify.mjs",
     "format": "prettier --write src shared server scripts tests plans docs desktop *.ts *.json *.md",
     "format:check": "prettier --check src shared server scripts tests plans docs desktop *.ts *.json *.md",
     "check": "npm run format:check && npm test && npm run build && npm run layout:audit:fast",
@@ -24,7 +25,8 @@
     "desktop:package": "electron-builder --config desktop/electron-builder.yml",
     "verify:live": "tsx scripts/verify-live.ts",
     "verify:private": "python3 scripts/scan-private-values.py",
-    "test:depth:offline": "node --experimental-transform-types --test tests/offline-depth/verify.mjs"
+    "test:depth:offline": "node --experimental-transform-types --test tests/offline-depth/verify.mjs",
+    "verify-runner-containment": "node scripts/verify-runner-containment.mjs"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",

@@ -5,11 +5,13 @@ import { z } from 'zod';
 import type { Core } from './core';
 import { PublicError, publicMessage } from './public-error';
 import { WindowLimit } from './api-security';
+import { matchTriggerEvent, type IncomingEvent, type TriggerMatch } from '../shared/workflow-event';
 const digest = (s: string) => createHash('sha256').update(s).digest('hex');
 type Trigger = {
   id: string;
   workflowId: string;
-  kind: 'webhook' | 'schedule';
+  kind: 'webhook' | 'schedule' | 'email' | 'chat' | 'repository';
+  match?: TriggerMatch;
   enabled: boolean;
   cron: string;
   timezone: string;
@@ -31,7 +33,7 @@ export class WorkflowTriggers {
     core.handlers.set('workflow.triggers', () =>
       core.store.all<Trigger>('workflowTriggers').map(({ secretHash, ...r }) => r),
     );
-    core.handlers.set('workflow.trigger', ({ id, kind, enabled, cron, timezone }) => {
+    core.handlers.set('workflow.trigger', ({ id, kind, enabled, cron, timezone, match }) => {
       core.require('workflows', id);
       const key = id + '-' + kind,
         old = core.store.get<Trigger>('workflowTriggers', key);
@@ -52,6 +54,7 @@ export class WorkflowTriggers {
         timezone,
         nextRun,
         secretHash: secret ? digest(secret) : old?.secretHash,
+        ...(match ? { match } : {}),
       };
       if (secret) this.secrets.set('workflow-hook-' + key, secret);
       if (!enabled && kind === 'webhook') this.secrets.remove('workflow-hook-' + key);
@@ -145,6 +148,20 @@ export class WorkflowTriggers {
     return this.core.execute('workflow.run', {
       id: row.workflowId,
       requestId: 'hook-' + requestId,
+    });
+  }
+  /** Spec file 00, row 253: a matched email, chat or repository event runs the workflow once per event id. */
+  async event(triggerId: string, event: IncomingEvent) {
+    const row = this.core.store.get<Trigger>('workflowTriggers', triggerId);
+    if (!row || !['email', 'chat', 'repository'].includes(row.kind))
+      throw new PublicError('Trigger not found');
+    if (!row.enabled) throw new PublicError('Trigger disabled');
+    if (!matchTriggerEvent(row, event)) return null;
+    if (this.core.require<{ paused: boolean }>('workflows', row.workflowId).paused)
+      throw new PublicError('Workflow is paused');
+    return this.core.execute('workflow.run', {
+      id: row.workflowId,
+      requestId: 'event-' + event.id,
     });
   }
   async tick(now = Date.now()) {

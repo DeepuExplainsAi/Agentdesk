@@ -2,6 +2,15 @@ import { it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 
 const registeredPlaceholderKeys = new Set([
+  // J–N environment boundaries; anchored rows in GAPS.md and disabled UI controls.
+  'r16ProviderUnavailable',
+  'r16ProviderModelSwitchBoundary',
+  'r16LessonThumbnailBoundary',
+  'r16TransferBoundary',
+  'r16ImportLocalHelp',
+  'r16ImportUnavailable',
+  'r16VaultKeyBoundary',
+  'r16VaultKeyFile',
   // Dashboard widgets remain disabled until pack 8; see GAPS.md.
   'r16DashboardBoundary',
   // Disabled canvas tools have explicit gap rows and cannot be activated.

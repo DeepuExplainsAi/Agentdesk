@@ -113,8 +113,8 @@ it('drains actual Depth and workflow synthetic calls and releases counts on succ
     const run = await core.execute('workflow.run', { id: workflow.id, requestId: 'drain' });
     await vi.waitFor(() => {
       expect(existsSync(join(dir, 'side-started'))).toBe(true);
-      expect(existsSync(join(dir, 'workflow-started'))).toBe(true);
     });
+    expect(existsSync(join(dir, 'workflow-started'))).toBe(false);
     expect(core.snapshot().deliveries).toHaveLength(0);
     const options = captured.manager!.options;
     options.hold(provider, true);
@@ -128,8 +128,9 @@ it('drains actual Depth and workflow synthetic calls and releases counts on succ
     expect(drained).toBe(false);
     writeFileSync(join(dir, 'side-finish'), 'finish');
     await expect(side).resolves.toBe('Fixture response');
+    await vi.waitFor(() => expect(existsSync(join(dir, 'workflow-started'))).toBe(true));
     await new Promise((r) => setTimeout(r, 50));
-    expect(drained).toBe(false); // One completed call must not hide the concurrent workflow call.
+    expect(drained).toBe(false); // One completed call must not hide the queued-then-running workflow call.
     await core.execute('workflow.stop', { id: run.id });
     await idle;
     expect(drained).toBe(true);
