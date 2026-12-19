@@ -153,3 +153,5 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-04-003-C: host agent cap 500 on agent.create (3 tests, not red-first on module). Batch item AUD-04-003-B was already built.
 - AUD-04-081-G: mail pool class (5 tests; module not red-first). AUD-04-002 stale acceptance text corrected.
 - AUD-01-055-E: checkpoint loop started from the store (3 tests, red first). Old 60 s timer kept (pinned by aud-00-223-b).
+- AUD-01-057-B: usage worker reads a version 1 database file (1 test; passed first run).
+- Checkpoint 12:42:24 UTC: 306 files, 1046 passed, 2 skipped (1048), exit 0. Typecheck exit 0.

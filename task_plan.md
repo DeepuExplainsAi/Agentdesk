@@ -204,3 +204,11 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - `server/index.ts`: loop started on `core.store` with `checkpointWal`, stopped before `core.store.close()`. The 60,000 ms `startWalCheckpointer` (AUD-00-223) is kept; its wiring test pins it. Decision recorded.
 - Tests: `tests/aud-01-055-e-loop-wiring.test.ts` (3, red first on the missing module). `aud-00-223*`, `aud-01-054*`, `storage-cleanup` and `r19-init-loopback` pass (35 tests in 11 files).
 - Open on AUD-01-055: WAL frame and page counts from the database (PRAGMA) are not fed to the trigger yet.
+
+## Checkpoint 12:42:24 UTC (sandbox clock)
+- Stories since the 12:25:43 checkpoint: AUD-01-001-AP (process monitor), AUD-04-003-C (host agent cap 500), AUD-04-081-G (mail pool), AUD-01-055-E (counting checkpoint loop), AUD-01-057-B (usage worker, old file).
+- Full unit suite: 306 files, 1046 passed, 2 skipped (1048), exit 0 (log /tmp/vitest_loop25.log). Typecheck exit 0.
+- Recount: 714 stories; passes true 91; passes false 623; blocked 36; open and unblocked 587.
+- Not red-first: AUD-01-001-AP (module and test together), AUD-04-081-G (module and test together; test file failed on the missing module first), AUD-01-057-B (passed on first run).
+- Open limit: AUD-01-055 WAL frame and page counts. A WAL file size count overcounts because passive checkpoints do not shrink the file; a correct per-commit frame count is not exposed by node:sqlite. Needs a decision on the trigger input.
+- Open decisions: AUD-04-003 "100 agents in standard interface lists" (list cap would hide agents); AUD-01-057 skill counts and recap statistics; AUD-01-054 20-page sampling and "8 exception causes".

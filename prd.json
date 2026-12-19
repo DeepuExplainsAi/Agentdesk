@@ -12481,6 +12481,22 @@
       ],
       "passes": true,
       "order": 34.6
+    },
+    {
+      "id": "AUD-01-057-B",
+      "title": "Usage worker opens a version 1 database file written before later migrations and returns the report with the 5,000 ms busy timeout",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1089 (## File 01 Architectur)",
+      "spec_line": "180",
+      "spec_text": "Usage and Recap Report Worker / Dedicated read-only connection (5,000 ms timeout) / Aggregates usage checkpoints, token cost ledgers, skill usage counts, and server recap statistics off-thread.",
+      "acceptance": [
+        "Spec file 01 section 8.9 row 4: the worker reads an old database file (migration version 1 only).",
+        "Per-agent turns, tokens and cost read from deliveries; a row outside the window is excluded.",
+        "Test tests/aud-01-057-b-usage-worker-old-file.test.ts (1 test). Passed on first run: a compatibility test on a new fixture, not red-first.",
+        "Not built: skill usage counts and recap statistics (data fields undefined in the spec; spec-owner decision). The worker is not called by a server route yet."
+      ],
+      "passes": true,
+      "order": 34.7
     }
   ]
 }
