@@ -764,7 +764,7 @@
       "code_path": "No",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A (statement caps) and B (result caps) built. Open: the 5,000 ms statement deadline, 2,000 ms busy wait, 20,000 ms queue wait, 15,000 ms child start deadline, exponential child restart backoff 30,000 to 300,000 ms; the caps wired into the statement runner and the query path; the clean reopen and hot-journal rollback on busy, corrupt and I/O errors.",
+        "Slices A (statement caps), B (result caps) and C (timing values and restart backoff) built. Open: wiring the caps and deadlines into the statement runner and query path and the child supervisor; the clean reopen and hot-journal rollback on busy, corrupt and I/O errors.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12285,6 +12285,19 @@
       ],
       "passes": true,
       "order": 47.11
+    },
+    {
+      "id": "AUD-01-047-C",
+      "title": "Execution timing: 5,000 ms statement deadline, 2,000 ms busy wait, 20,000 ms queue wait, 15,000 ms child start, restart backoff 30 s doubling to 300 s",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1074 (## File 01 Architectur)",
+      "spec_line": "147",
+      "spec_text": "Hard Execution Caps: Max SQL string 20,000 characters, max 100 bound parameters (max 1,000,000 bytes), max 500 rows and 256,000 bytes returned per query, max 2,000 characters per cell, 5,000 ms statement deadline, 2,000 ms busy wait, 20,...",
+      "acceptance": [
+        "Built: server/execution-timing.ts (STATEMENT_DEADLINE_MS 5000, BUSY_WAIT_MS 2000, QUEUE_WAIT_MS 20000, CHILD_START_DEADLINE_MS 15000), restartBackoffMs (30000 to 300000, refuses attempts below 1), deadlinePassed (strictly past the limit). Test tests/aud-01-047-c-timing-backoff.test.ts (4 tests). Red first: module missing (file-level FAIL). Not yet wired into the statement runner or the child supervisor."
+      ],
+      "passes": true,
+      "order": 47.12
     }
   ]
 }
