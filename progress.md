@@ -141,3 +141,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-047-A: statement caps (5 tests, red first). AUD-01-047-B: result caps (4 tests, red first).
 - AUD-01-047-C: execution timing and restart backoff (4 tests, red first).
 - AUD-01-046-A: connection LRU (4 tests, red first). AUD-01-046-B: database caps (3 tests, not red-first). Open decision: schema version 1 vs migration version 3.
+- AUD-01-049-A: child protocol (6 tests, red first). AUD-01-049-B: startup fallback (4 tests, not red-first).

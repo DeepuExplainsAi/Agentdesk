@@ -800,7 +800,7 @@
       "code_path": "No",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Absent: multiplexed spawn, stdin, stdin-end, release-output and kill protocol (0 hits). Build: the request-ID protocol.",
+        "Slices A (ready handshake and request-id protocol) and B (startup fallback to direct spawn) built. Open: a real utility child process that speaks this protocol, wiring the coordinator spawn path to the fallback, and the window-hidden console suppression (needs a Windows host to verify; blocked live part).",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12324,6 +12324,32 @@
       ],
       "passes": true,
       "order": 144.11
+    },
+    {
+      "id": "AUD-01-049-A",
+      "title": "Child protocol: ready handshake first, request ids for the five operations, responses matched by id, chunks by stream",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1076 (## File 01 Architectur)",
+      "spec_line": "151",
+      "spec_text": "Protocol and Resilience: Handshakes ready state on boot, then multiplexes request IDs for spawn, stdin, stdin-end, release-output (detaches OS output pipes cleanly without closing child handles prematurely), and kill, streaming binary st...",
+      "acceptance": [
+        "Built: server/child-protocol.ts ChildProtocol and CHILD_OPS (spawn, stdin, stdin-end, release-output, kill). Requests refused before the ready frame and for any other operation; responses matched by id in any order; unknown ids ignored; stdout and stderr chunks delivered by stream name. Test tests/aud-01-049-a-child-protocol.test.ts (6 tests). Red first: module missing (file-level FAIL). Not yet connected to a real utility child process."
+      ],
+      "passes": true,
+      "order": 49.1
+    },
+    {
+      "id": "AUD-01-049-B",
+      "title": "Startup fallback: direct spawn after 3 consecutive utility-child startup failures, sticky until restart",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1076 (## File 01 Architectur)",
+      "spec_line": "151",
+      "spec_text": "Protocol and Resilience: Handshakes ready state on boot, then multiplexes request IDs for spawn, stdin, stdin-end, release-output (detaches OS output pipes cleanly without closing child handles prematurely), and kill, streaming binary st...",
+      "acceptance": [
+        "Built: server/child-fallback.ts StartupFallback (STARTUP_FAILURE_LIMIT 3). A success resets the count; the third consecutive failure switches to direct mode, which a later success does not reverse (decision in the test file). Test tests/aud-01-049-b-startup-fallback.test.ts (4 tests). Not red-first: module and test written together. Not yet wired into the coordinator spawn path."
+      ],
+      "passes": true,
+      "order": 49.11
     }
   ]
 }
