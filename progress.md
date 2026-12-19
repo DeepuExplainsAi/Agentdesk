@@ -140,3 +140,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 11:08:22 UTC: 289 files, 992 passed, 2 skipped (994), exit 0. Typecheck exit 0.
 - AUD-01-047-A: statement caps (5 tests, red first). AUD-01-047-B: result caps (4 tests, red first).
 - AUD-01-047-C: execution timing and restart backoff (4 tests, red first).
+- AUD-01-046-A: connection LRU (4 tests, red first). AUD-01-046-B: database caps (3 tests, not red-first). Open decision: schema version 1 vs migration version 3.

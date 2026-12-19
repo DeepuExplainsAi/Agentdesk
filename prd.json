@@ -746,7 +746,7 @@
       "code_path": "No",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Absent: SQL authorizer, 8-file connection cache and schema-version lock (0 hits for an authorizer or connection LRU). Build: the authorizer and pool.",
+        "Slices A (LRU of 8 open handles) and B (trusted schema off, 65,536-page cap) built. Open: calling applyDatabaseCaps and the LRU from the store open path (server/db.ts); the authorizer callback whitelist (blocks external attaches, unsafe configuration writes and writes to the reserved metadata table; check whether node:sqlite exposes an authorizer on this Node version); the schema version 1 clause conflicts with the migration version already in use (HIGHEST_SUPPORTED_MIGRATION = 3), so it needs a spec-owner decision before it is built.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12298,6 +12298,32 @@
       ],
       "passes": true,
       "order": 47.12
+    },
+    {
+      "id": "AUD-01-046-A",
+      "title": "Connection cache: LRU of open database handles capped at 8; least recently used closed on a ninth",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1073 (## File 01 Architectur)",
+      "spec_line": "144",
+      "spec_text": "Authorizer Security and Connection Pool: Maintains an LRU connection cache capped at 8 simultaneously open database files. Enforces schema version 1, disables trusted schema evaluation (OFF), enforces 65,536-page maximum size (~256 MiB),...",
+      "acceptance": [
+        "Built: server/connection-lru.ts ConnectionLru (CONNECTION_CACHE_LIMIT 8). A cached key returns the same handle without reopening; a new key over the cap closes the least recently used handle first. Test tests/aud-01-046-a-connection-lru.test.ts (4 tests). Red first: module missing (file-level FAIL). Not yet used by the store."
+      ],
+      "passes": true,
+      "order": 144.1
+    },
+    {
+      "id": "AUD-01-046-B",
+      "title": "Database caps: trusted schema off and a 65,536-page maximum, the page cap proven by SQLite refusing growth",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1073 (## File 01 Architectur)",
+      "spec_line": "144",
+      "spec_text": "Authorizer Security and Connection Pool: Maintains an LRU connection cache capped at 8 simultaneously open database files. Enforces schema version 1, disables trusted schema evaluation (OFF), enforces 65,536-page maximum size (~256 MiB),...",
+      "acceptance": [
+        "Built: server/database-caps.ts applyDatabaseCaps (PRAGMA trusted_schema = OFF; PRAGMA max_page_count = 65536). Test tests/aud-01-046-b-pragma-caps.test.ts (3 tests): read-back of both pragmas, and SQLite refusing inserts past a small page cap. Not red-first: the module and test were written together and the first run passed. Not yet called when the store opens a database."
+      ],
+      "passes": true,
+      "order": 144.11
     }
   ]
 }
