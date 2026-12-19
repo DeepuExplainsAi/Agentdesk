@@ -146,3 +146,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-AO: live resource monitor (2 tests; first run failed on the ignored interval, fixed).
 - AUD-01-057-A: usage worker 5,000 ms busy timeout (1 test, red first; test bug fixed). Open: skill counts and recap statistics need a spec-owner decision.
 - AUD-01-054-B: spinner threshold wiring (1 test, not red-first; expectation corrected).
+- AUD-01-055-C: checkpoint pass runner (4 tests, not red-first).

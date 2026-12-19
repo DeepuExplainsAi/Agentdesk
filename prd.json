@@ -836,7 +836,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A (shared state and shutdown wait) and B (trigger policy) built. Open: wiring the state and trigger into the checkpoint loop (startWalCheckpointer timer to counters), the 2,000-frame count read from the WAL, and shutdown calling the state wait before the store closes.",
+        "Slices A (shared state and shutdown wait), B (trigger policy), and C (pass runner under the state) built. Open: the loop that feeds transaction and frame counters to checkpointDue and calls runCheckpointPass on the timer; the stop path that calls WalCheckpointState.shutdown before the store closes; reading WAL frames and page count from the database.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12389,6 +12389,19 @@
       ],
       "passes": true,
       "order": 54.1
+    },
+    {
+      "id": "AUD-01-055-C",
+      "title": "WAL checkpoint pass runner: one pass at a time under the shared state; refused when busy or closed; state always released",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1087 (## File 01 Architectur)",
+      "spec_line": "178",
+      "spec_text": "WAL Checkpointer Worker / Shared Atomic Memory Buffer Int32 Atomic State Lock (0 Idle, 1 Running, 2 Closed) / Runs passive WAL checkpoints off the main thread without blocking database writes. Fires every 64 transactions (min 1,000 ms ga...",
+      "acceptance": [
+        "Built: server/wal-checkpoint-pass.ts runCheckpointPass (returns ran, busy or closed; the state is ended in a finally block). Test tests/aud-01-055-c-checkpoint-pass.test.ts (4 tests): one pass returns the state to Idle; a second pass while one runs is busy; a pass after shutdown is closed; a failing pass still releases the state. Not red-first: module and test were written together and the first run passed. The first version of the state check was simplified before the recorded run."
+      ],
+      "passes": true,
+      "order": 55.3
     }
   ]
 }
