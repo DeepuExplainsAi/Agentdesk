@@ -710,7 +710,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: allowlisted inherited variables (server/child-environment.ts:2-14). Absent: merge of decrypted per-agent secrets into the child environment (no per-agent secret merge in server/child-environment.ts). Build: merge the per-agent secret set after the allowlist.",
+        "Slices A (redaction engine) and B (child environment merge with per-agent secrets) built. Open: the runner, the MCP client and the chromium spawn sites use childEnvironmentWithSecrets with the agent secret set from the vault; the redaction engine applied to subprocess output and logs; a test that a spawned child receives the secret and the output is redacted.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12233,6 +12233,32 @@
       ],
       "passes": true,
       "order": 30.97
+    },
+    {
+      "id": "AUD-01-044-A",
+      "title": "Global secret redaction engine: register values, replace longest first, refuse empty",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1066 (## File 01 Architectur)",
+      "spec_line": "134",
+      "spec_text": "Environment Variable Sanitization: Subprocess environments inherit strictly allowlisted OS base variables merged with decrypted per-agent secrets registered in the global redaction engine.",
+      "acceptance": [
+        "Built: server/secret-redaction.ts registerSecretValue, redactSecrets (longest value first), clearSecretValues. Empty values refused. Test tests/aud-01-044-a-secret-redaction.test.ts (5 tests). Red first: module missing (file-level FAIL)."
+      ],
+      "passes": true,
+      "order": 44.2
+    },
+    {
+      "id": "AUD-01-044-B",
+      "title": "Child environment: allowlisted base merged with per-agent secrets; secret values registered; names validated",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1066 (## File 01 Architectur)",
+      "spec_line": "134",
+      "spec_text": "Environment Variable Sanitization: Subprocess environments inherit strictly allowlisted OS base variables merged with decrypted per-agent secrets registered in the global redaction engine.",
+      "acceptance": [
+        "Built: server/child-environment.ts childEnvironmentWithSecrets (base from childEnvironment, then each secret after it; names must match ^[A-Z_][A-Z0-9_]*$; each value registered for redaction). Decision recorded in the code: a secret with the same name overrides the inherited value. Test tests/aud-01-044-b-child-env-secrets.test.ts (4 tests). Red first: the function was missing (2 of 4 failed). The refusal test asserts the exact message after a tightening pass (a missing function would also throw). Not yet used by the runner spawn sites."
+      ],
+      "passes": true,
+      "order": 44.21
     }
   ]
 }

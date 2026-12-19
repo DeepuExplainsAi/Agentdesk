@@ -136,3 +136,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-AN: resource sampler (60 s samples, 15-minute summary, injected scheduler). 4 passed, red first (module missing).
 - AUD-01-081-A: laneMayDrain over the ordered 16 holds (4 tests, not red-first).
 - AUD-01-097-A: idle reclaim decisions (5 tests, red first: module missing).
+- AUD-01-044-A: secret redaction engine (5 tests, red first). AUD-01-044-B: child env with per-agent secrets (4 tests, red first).
