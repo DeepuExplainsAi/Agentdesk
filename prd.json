@@ -12415,6 +12415,22 @@
       ],
       "passes": true,
       "order": 55.4
+    },
+    {
+      "id": "AUD-01-001-AP",
+      "title": "Server starts the live resource monitor under the data folder and stops it at shutdown (resource-samples.log)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "Spec file 01 section 8.9: resource samples every 60 s with the rotating log in the data folder.",
+        "Process monitor starts from server/index.ts after the runtime exists and stops in the shutdown sequence.",
+        "Queue counts are real (active runs from the runtime).",
+        "Test: samples are written to resource-samples.log and the stop function ends sampling."
+      ],
+      "passes": true,
+      "order": 34.43
     }
   ]
 }

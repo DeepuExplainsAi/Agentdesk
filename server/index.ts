@@ -39,6 +39,7 @@ import { writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { Core } from './core';
 import { Store } from './db';
+import { startProcessMonitor } from './process-monitor';
 import { startWalCheckpointer } from './wal-checkpointer';
 import { Runtime } from './runtime';
 import { Secrets } from './secrets';
@@ -53,6 +54,8 @@ export const core = new Core(await Store.open(dir));
 // Spec file 00, row 223: WAL checkpoints run on a worker thread, every 60 seconds, stopped at shutdown.
 const stopWalCheckpoints = startWalCheckpointer(join(dir, 'agentdesk.db'), 60000);
 const runtime = new Runtime(core);
+// Spec file 01, section 8.9: resource samples go to the data folder; stopped at shutdown.
+const stopResourceMonitor = startProcessMonitor(dir, () => ({ activeRuns: runtime.active.size }));
 const secrets = new Secrets(core.store);
 registerProviders(core, secrets, runtime);
 registerRunner(core, secrets, runtime);
@@ -345,6 +348,7 @@ const shutdown = async () => {
   operations.close();
   messaging.close();
   stopWalCheckpoints();
+  stopResourceMonitor();
   stopProcesses();
   server.close();
   server.closeAllConnections();

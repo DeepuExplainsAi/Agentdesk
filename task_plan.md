@@ -182,3 +182,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Not red-first: AUD-01-054-B, AUD-01-055-C, AUD-01-055-D (module and test written together).
 - Open decisions (spec-owner): AUD-01-054 20-page sampling and "8 exception causes"; AUD-01-057 skill usage counts and recap statistics data fields; AUD-01-046 schema version 1 vs migration version 3.
 
+
+## AUD-01-001-AP (this run)
+- Server process monitor: `server/process-monitor.ts` (`startProcessMonitor`, log `resource-samples.log` in the data folder); wired in `server/index.ts` after `runtime` exists; stopped in shutdown; queues = active runs.
+- Test: `tests/aud-01-001-ap-process-monitor.test.ts` (1 test; module and test written together, not red-first).
+- Remaining AUD-01-001 clauses (parent stays open): offscreen host, deep-link OS registration, WebSocket server, HTTP listeners not bound (AA, AB, AE, AF, AG), viewer grants not wired (T), streamer ports not bound (W), calendar listener not built (S).
