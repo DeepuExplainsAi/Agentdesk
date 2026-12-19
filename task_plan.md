@@ -226,3 +226,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - `server/utility-child.mjs`: real utility child (ready, spawn, stdin, stdin-end, release-output, kill). `server/utility-launcher.ts`: `startUtilityChild` with ChildProtocol and the 15 s start deadline.
 - Test `tests/aud-01-049-c-utility-child.test.ts` (5 tests, real processes). Module and test written together (not red-first; the test file failed on the missing module first).
 - Not wired to the spawn sites yet (runner.ts, runtime.ts, mcp-client.ts). Open on AUD-01-049 parent.
+
+## AUD-01-049-D (this run)
+- `server/child-launcher.ts` `createChildLauncher`: utility child when it starts; failure gives direct for that launch; StartupFallback sticky after 3 consecutive failures.
+- Test `tests/aud-01-049-d-launcher-fallback.test.ts` (3 tests; red first on the missing module). AUD-01-049 A to D: 18 tests across four files pass.
+- Spawn sites still call `spawn` directly. Open on AUD-01-049.

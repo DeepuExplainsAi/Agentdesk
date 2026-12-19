@@ -158,3 +158,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-046-C: store applies database caps on open (1 test, red first). Self-verify harness: 24 passed, 0 failed, 1 blocked.
 - AUD-01-047-D: structured query results capped (2 tests, red first).
 - AUD-01-049-C: utility child and launcher (5 tests, real processes; module not red-first).
+- AUD-01-049-D: launch selection with fallback (3 tests, red first).

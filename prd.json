@@ -12545,6 +12545,22 @@
       ],
       "passes": true,
       "order": 34.95
+    },
+    {
+      "id": "AUD-01-049-D",
+      "title": "Launch selection: utility child when it starts; a failed start falls back to direct for that launch; three consecutive failures keep direct mode until restart",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1076 (## File 01 Architectur)",
+      "spec_line": "151",
+      "spec_text": "Protocol and Resilience: Handshakes ready state on boot, then multiplexes request IDs for spawn, stdin, stdin-end, release-output (detaches OS output pipes cleanly without closing child handles prematurely), and kill, streaming binary st...",
+      "acceptance": [
+        "Spec file 00 row 151: server/child-launcher.ts createChildLauncher uses StartupFallback (STARTUP_FAILURE_LIMIT 3) and startUtilityChild.",
+        "A success clears the failure count; a single failure gives direct for that launch and tries the utility child next time.",
+        "Test tests/aud-01-049-d-launcher-fallback.test.ts (3 tests; the first uses a real utility child). Red first: module missing.",
+        "Still open on AUD-01-049: the spawn sites (server/runner.ts, runtime.ts, mcp-client.ts) do not call createChildLauncher yet; window-hidden console suppression needs a Windows host."
+      ],
+      "passes": true,
+      "order": 34.96
     }
   ]
 }
