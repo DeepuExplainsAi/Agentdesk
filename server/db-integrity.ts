@@ -44,10 +44,17 @@ export function checkDatabaseDetail(path: string): Promise<IntegrityDetail> {
 export async function checkDatabaseIntegrityWithProgress(
   path: string,
   window: { show: () => void; close: () => void },
-): Promise<IntegrityOutcome> {
-  const progress = startupProgress({
+  timers: {
+    setTimer: (fn: () => void, ms: number) => unknown;
+    clearTimer: (handle: unknown) => void;
+  } = {
     setTimer: (fn, ms) => setTimeout(fn, ms),
     clearTimer: (handle) => clearTimeout(handle as ReturnType<typeof setTimeout>),
+  },
+): Promise<IntegrityOutcome> {
+  const progress = startupProgress({
+    setTimer: timers.setTimer,
+    clearTimer: timers.clearTimer,
     show: window.show,
     close: window.close,
   });

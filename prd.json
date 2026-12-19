@@ -818,7 +818,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slice A built (busy timeout 5000, per-table quick check, error codes 11 and 26). Open: the spec 20-page sampling per table (no page-level pragma in node:sqlite; decision needed), the 1,000 ms spinner clause (existing progress wrapper, test to confirm), and the spec \"8 exception causes\": the spec names only codes 11 and 26.",
+        "Slices A (busy timeout, per-table quick check, codes 11 and 26) and B (spinner after 1,000 ms, shown and closed) built. Open: the 20-page sampling per table (no page-level pragma in node:sqlite; spec-owner decision needed), the \"8 exception causes\" (the spec names only codes 11 and 26; spec-owner decision needed), and starting the check from the desktop launch path.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12376,6 +12376,19 @@
       ],
       "passes": true,
       "order": 57.1
+    },
+    {
+      "id": "AUD-01-054-B",
+      "title": "Startup integrity spinner: the window is requested with a 1,000 ms timer, shown if the timer fires, and closed at the end",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1086 (## File 01 Architectur)",
+      "spec_line": "177",
+      "spec_text": "Startup Database Integrity Worker / Dedicated read-only connection (5,000 ms busy timeout) / Executes quick integrity verification sampling 20 pages per table at launch; raises visual spinner window after 1,000 ms. Inspects low 8-bit dat...",
+      "acceptance": [
+        "Built: server/db-integrity.ts checkDatabaseIntegrityWithProgress takes an optional timer injection (default: the real timers). Test tests/aud-01-054-b-spinner-threshold.test.ts (1 test): the timer is armed for 1000 ms; firing it while the check runs shows the window; the end of the check clears the timer and closes the window. Not red-first: the injection and the test were written in one step; the one failure was a wrong expected order (end clears the timer before closing), corrected in the test."
+      ],
+      "passes": true,
+      "order": 54.1
     }
   ]
 }
