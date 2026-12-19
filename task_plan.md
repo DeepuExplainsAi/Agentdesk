@@ -255,3 +255,15 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## AUD-00-255-C (this run)
 - `startIdleSweep` (60,000 ms) in `server/provider-pool.ts`; `runner.ts` starts it for the persistent pool; `close()` stops it. Test extended in `tests/aud-00-255-b-idle-reclaim.test.ts` (4 tests). Not red-first (method and test written together).
 - Pool and runner-related tests pass (17 tests in 9 files).
+
+## Findings and limits recorded (not stories)
+- AUD-01-046 authorizer whitelist: node:sqlite on Node 22.22.3 exposes no authorizer (`setAuthorizer` undefined). Not buildable on this runtime; the store is the only SQL path it controls.
+- AUD-00-255 stall deadline: no numeric turn stall deadline in the spec; not chosen. Heartbeat and stall timers stay open.
+- AUD-01-055 WAL frame and page counts: file size overcounts (passive checkpoints do not shrink the file); a per-commit frame count is not exposed. Open.
+- AUD-00-265 vault CLI supervisors: spec names no CLI commands; installers need external downloads (blocked live part).
+
+## Checkpoint 12:56:41 UTC (sandbox clock)
+- Stories since the 12:49:47 checkpoint: AUD-00-245-B (phone socket gate and watchdog), AUD-00-239-B (paired-extension client), AUD-00-255-B (idle reclaim), AUD-00-255-C (idle sweep).
+- Full unit suite: 314 files, 1073 passed, 2 skipped (1075), exit 0 (log /tmp/vitest_loop27.log). Typecheck exit 0.
+- Recount: see prd.json (passes true, false, blocked, open unblocked) in the commit message.
+- Not red-first: AUD-00-245-B (module with tests), AUD-00-239-B (module with tests), AUD-00-255-C (sweep with its test).
