@@ -28,3 +28,6 @@ artifacts/r19-21/logs/
 
 # R19–R21 screenshots: kept on disk for review, never committed
 artifacts/r19-21/screens/
+
+# Self-verify screenshots (tests/self-verify.mjs): kept on disk for review, never committed
+tests/screenshots/

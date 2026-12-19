@@ -13,6 +13,7 @@
     "cli": "tsx scripts/cli.ts",
     "mcp": "tsx scripts/mcp.ts",
     "test:e2e": "playwright test",
+    "verify:self": "node tests/self-verify.mjs",
     "format": "prettier --write src shared server scripts tests plans docs desktop *.ts *.json *.md",
     "format:check": "prettier --check src shared server scripts tests plans docs desktop *.ts *.json *.md",
     "check": "npm run format:check && npm test && npm run build && npm run layout:audit:fast",

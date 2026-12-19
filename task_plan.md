@@ -150,3 +150,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-055-B: trigger policy (`server/wal-checkpoint-trigger.ts`). Decision: the 8,000-page failsafe fires without the 1,000 ms gap, because the spec calls it a failsafe; the spec does not say so explicitly.
 - Note: `Atomics.waitAsync` is typed locally because the project lib predates ES2024.
 
+## Self-verify harness (session 44, order 36 section 7)
+- SELF-VERIFY-01-A: `tests/mock-emulator.mjs` and `tests/self-verify.mjs` (`npm run verify:self`). 24 API and contract checks pass; the app requires a session on every /api route, so unauthenticated checks assert 401.
+- SELF-VERIFY-01-B: blocked. `npx playwright install chromium` fails with "Download failure"; the Playwright download host is not in the allowed list. Browser flows, console capture and screenshots are not built and not claimed.
+- The app's provider registration against the mock and WebSocket events are not covered yet.
+

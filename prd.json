@@ -12162,6 +12162,37 @@
       ],
       "passes": true,
       "order": 46.21
+    },
+    {
+      "id": "SELF-VERIFY-01-A",
+      "title": "Self-verify harness: local mock emulator and API checks against the running app",
+      "acceptance": [
+        "Built: tests/mock-emulator.mjs (OpenAI-compatible models and chat with 401, 429 with Retry-After, 500 and 400 states; OAuth token endpoint; webhook sink; no keys, no cloud). tests/self-verify.mjs starts the mock and the app with a temporary data directory and AGENTDESK_ALLOW_LOCAL_PROVIDERS=1, runs 24 API and contract checks (setup, login, cookie session, boundary 401s, cross-origin 403, malformed JSON, webhook 404), checks the app log for uncaught exceptions, and stops the app process group on exit. Run: npm run verify:self. Result on this commit: 24 passed, 0 failed, 1 blocked (browser). tests/screenshots/ is in .gitignore.",
+        "Decision: the app requires a session for every /api route (server/auth.ts boundary); the checks assert the 401 and do not treat it as a failure.",
+        "Not yet covered: provider registration in the app against the mock, and WebSocket events (the mock is HTTP only)."
+      ],
+      "passes": true,
+      "order": 46.3,
+      "phase": "P5",
+      "source": "Order 36 section 7 (user-directed): self-testing emulator harness",
+      "spec_line": null,
+      "spec_text": "Self-testing emulator harness: local mock of external services, app run against it, API and browser checks"
+    },
+    {
+      "id": "SELF-VERIFY-01-B",
+      "title": "Self-verify: headless Chromium flows, screenshots, console error capture",
+      "acceptance": [
+        "Build the browser flows in tests/self-verify.mjs with Playwright Chromium, capture console.error and page errors, save full-page screenshots to tests/screenshots/, and inspect them.",
+        "Blocked: no Chromium binary. npx playwright install chromium fails with \"Download failure\" (the Playwright download host is not in the sandbox allow list). The harness reports this as BLOCKED, not PASS."
+      ],
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Chromium cannot be downloaded in this sandbox (Playwright download host not allowed).",
+      "order": 46.31,
+      "phase": "P5",
+      "source": "Order 36 section 7 (user-directed): self-testing emulator harness",
+      "spec_line": null,
+      "spec_text": "Self-testing emulator harness: local mock of external services, app run against it, API and browser checks"
     }
   ]
 }
