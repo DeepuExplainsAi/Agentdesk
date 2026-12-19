@@ -159,3 +159,5 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-047-D: structured query results capped (2 tests, red first).
 - AUD-01-049-C: utility child and launcher (5 tests, real processes; module not red-first).
 - AUD-01-049-D: launch selection with fallback (3 tests, red first).
+- AUD-01-054-C: desktop launch chain guard (3 tests, passed first run).
+- Checkpoint 12:49:47 UTC: 311 files, 1060 passed, 2 skipped (1062), exit 0. Typecheck exit 0.

@@ -12561,6 +12561,21 @@
       ],
       "passes": true,
       "order": 34.96
+    },
+    {
+      "id": "AUD-01-054-C",
+      "title": "Startup integrity check starts from the desktop launch path: desktop worker loads server.mjs, bundled from server/index.ts, which opens the store through the verified path",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1086 (## File 01 Architectur)",
+      "spec_line": "177",
+      "spec_text": "Startup Database Integrity Worker / Dedicated read-only connection (5,000 ms busy timeout) / Executes quick integrity verification sampling 20 pages per table at launch; raises visual spinner window after 1,000 ms. Inspects low 8-bit dat...",
+      "acceptance": [
+        "Chain guard in tests/aud-01-054-c-desktop-launch-chain.test.ts (3 tests): desktop/worker.ts imports ./server.mjs; desktop/build.ts bundles server/index.ts; server/index.ts runs new Core(await Store.open(dir)).",
+        "Passed on the first run: a source-level guard of wiring that already exists, not a red-first change.",
+        "Live part not run: the desktop window and the spinner on a real launch (blocked; no desktop host in this sandbox)."
+      ],
+      "passes": true,
+      "order": 34.97
     }
   ]
 }

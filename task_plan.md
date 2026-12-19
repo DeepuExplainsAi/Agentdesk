@@ -231,3 +231,10 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - `server/child-launcher.ts` `createChildLauncher`: utility child when it starts; failure gives direct for that launch; StartupFallback sticky after 3 consecutive failures.
 - Test `tests/aud-01-049-d-launcher-fallback.test.ts` (3 tests; red first on the missing module). AUD-01-049 A to D: 18 tests across four files pass.
 - Spawn sites still call `spawn` directly. Open on AUD-01-049.
+
+## Checkpoint 12:49:47 UTC (sandbox clock)
+- Stories since the 12:42:24 checkpoint: AUD-01-046-C (store caps on open), AUD-01-047-D (query result caps), AUD-01-049-C (utility child and launcher), AUD-01-049-D (launch selection and fallback), AUD-01-054-C (desktop launch chain guard).
+- Full unit suite: 311 files, 1060 passed, 2 skipped (1062), exit 0 (log /tmp/vitest_loop26.log). Typecheck exit 0.
+- Recount: 719 stories; passes true 96; passes false 623; blocked 36; open and unblocked 587.
+- Not red-first: AUD-01-049-C (module and test together), AUD-01-054-C (guard, passed on first run).
+- Open decisions carried: AUD-04-003 list cap of 100; AUD-01-057 skill counts and recap statistics; AUD-01-054 20-page sampling and "8 exception causes"; AUD-01-046 schema version 1 vs migration version 3; AUD-01-055 WAL frame and page counts (limit described above); AUD-01-047 statement caps have no raw-SQL caller.
