@@ -221,3 +221,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - `server/db-supervisor.ts`: `queryWithMeta` applies `capResult` (500 rows, 256,000 bytes, truncated flag; cell over 2,000 characters refuses). `query` keeps returning rows. Timeout now `STATEMENT_DEADLINE_MS` (5,000 ms).
 - Test `tests/aud-01-047-d-query-caps.test.ts` (2 tests, red first on the missing method). Existing `aud-00-218*` and `aud-01-047*` pass (17 tests).
 - Decision: statement caps (SQL text, parameters) have no caller: the database host takes structured reads only, so no raw SQL reaches a statement runner. Recorded; not invented.
+
+## AUD-01-049-C (this run)
+- `server/utility-child.mjs`: real utility child (ready, spawn, stdin, stdin-end, release-output, kill). `server/utility-launcher.ts`: `startUtilityChild` with ChildProtocol and the 15 s start deadline.
+- Test `tests/aud-01-049-c-utility-child.test.ts` (5 tests, real processes). Module and test written together (not red-first; the test file failed on the missing module first).
+- Not wired to the spawn sites yet (runner.ts, runtime.ts, mcp-client.ts). Open on AUD-01-049 parent.

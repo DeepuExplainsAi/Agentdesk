@@ -12529,6 +12529,22 @@
       ],
       "passes": true,
       "order": 34.9
+    },
+    {
+      "id": "AUD-01-049-C",
+      "title": "Real utility child process speaks the protocol: ready handshake, spawn, stdin, stdin-end, release-output (keeps the handle), kill; launcher on the coordinator side with a 15 s start deadline",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1076 (## File 01 Architectur)",
+      "spec_line": "151",
+      "spec_text": "Protocol and Resilience: Handshakes ready state on boot, then multiplexes request IDs for spawn, stdin, stdin-end, release-output (detaches OS output pipes cleanly without closing child handles prematurely), and kill, streaming binary st...",
+      "acceptance": [
+        "Spec file 00 row 151: server/utility-child.mjs answers request ids for spawn, stdin, stdin-end, release-output and kill, and streams output as chunk frames.",
+        "server/utility-launcher.ts startUtilityChild forks the child, resolves on its ready frame or rejects after CHILD_START_DEADLINE_MS, and matches responses by id.",
+        "Test tests/aud-01-049-c-utility-child.test.ts (5 tests with real child processes): spawn output, stdin and stdin-end, kill, release-output, spawn error.",
+        "Still open on AUD-01-049: wiring the coordinator spawn path (server/runner.ts, runtime.ts, mcp-client.ts) to the launcher and StartupFallback; window-hidden console suppression needs a Windows host (blocked live part)."
+      ],
+      "passes": true,
+      "order": 34.95
     }
   ]
 }
