@@ -12592,6 +12592,22 @@
       ],
       "passes": true,
       "order": 34.98
+    },
+    {
+      "id": "AUD-00-239-B",
+      "title": "Paired-extension client: decrypts the sealed reply with the device-token key; requests an item over the local socket and reports the server refusals",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L963 (## File 00 inventory,)",
+      "spec_line": "656",
+      "spec_text": "Side-channel OS pipe/socket server providing encrypted secret handoffs to local password-manager CLI drivers.",
+      "acceptance": [
+        "server/secret-handoff.ts decryptHandoff (AES-256-GCM, key from SHA-256 of the device token) and requestHandoffSecret (connects, asks with id and token, decrypts).",
+        "Refuses a wrong token, a changed ciphertext, an unpaired token (\"Device not paired\") and an unknown id (\"Item not found\").",
+        "Test tests/aud-00-239-b-handoff-client.test.ts (4 tests; real Unix socket). Module and test written together (not red-first; the file failed on the missing functions first).",
+        "Still open on AUD-00-239: the Windows named-pipe path (needs a Windows host; blocked live part)."
+      ],
+      "passes": true,
+      "order": 34.99
     }
   ]
 }

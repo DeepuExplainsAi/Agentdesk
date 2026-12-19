@@ -242,3 +242,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## AUD-00-245-B (this run)
 - `server/phone-link-socket.ts`: upgrade gate (linked state and constant-time `x-phone-link-key`), keep-alive 25000 ms, silence 90000 ms (file 04 L179 watchdog values). Test `tests/aud-00-245-b-phone-socket.test.ts` (5 tests, real ws).
 - Not wired into the server (no pairing flow yet). Live phone check blocked.
+
+## AUD-00-239-B (this run)
+- `server/secret-handoff.ts`: `decryptHandoff` and `requestHandoffSecret` (the paired-extension client). Test `tests/aud-00-239-b-handoff-client.test.ts` (4 tests, real Unix socket). Existing `aud-00-239-handoff` tests still pass.
+- Open: Windows named-pipe path (live check on Windows).
