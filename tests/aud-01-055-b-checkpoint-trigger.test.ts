@@ -1,5 +1,11 @@
 import { it, expect } from 'vitest';
-import { checkpointDue, CHECKPOINT_TXN_COUNT, CHECKPOINT_MIN_GAP_MS, CHECKPOINT_FRAME_COUNT, CHECKPOINT_PAGE_FAILSAFE } from '../server/wal-checkpoint-trigger';
+import {
+  checkpointDue,
+  CHECKPOINT_TXN_COUNT,
+  CHECKPOINT_MIN_GAP_MS,
+  CHECKPOINT_FRAME_COUNT,
+  CHECKPOINT_PAGE_FAILSAFE,
+} from '../server/wal-checkpoint-trigger';
 
 // Spec file 01, section 8.9 row 2 (AUD-01-055): fires every 64 transactions (minimum 1,000 ms gap) or 2,000 WAL
 // frames; an 8,000-page automatic checkpoint is the failsafe. Decision (task_plan.md): the failsafe does not wait

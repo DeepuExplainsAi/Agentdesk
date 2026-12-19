@@ -4,7 +4,10 @@ import { startupProgress } from '../shared/startup-progress';
 export type IntegrityOutcome = { ok: boolean; result: string };
 
 /** Detailed outcome: the busy timeout the worker connection ran with and each table's quick check. */
-export type IntegrityDetail = IntegrityOutcome & { busyTimeoutMs: number; tables: { name: string; ok: boolean }[] };
+export type IntegrityDetail = IntegrityOutcome & {
+  busyTimeoutMs: number;
+  tables: { name: string; ok: boolean }[];
+};
 
 /** Runs the quick check on each table of a database file in a background worker thread. */
 export function checkDatabaseIntegrity(path: string): Promise<IntegrityOutcome> {

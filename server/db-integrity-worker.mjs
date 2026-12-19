@@ -30,7 +30,9 @@ try {
     db.exec(`PRAGMA busy_timeout = ${BUSY_TIMEOUT_MS}`);
     const busyTimeoutMs = Number(db.prepare('PRAGMA busy_timeout').get()?.timeout ?? 0);
     const names = db
-      .prepare("SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name")
+      .prepare(
+        "SELECT name FROM sqlite_schema WHERE type = 'table' AND name NOT LIKE 'sqlite_%' ORDER BY name",
+      )
       .all()
       .map((row) => String(row.name));
     const tables = names.map((name) => ({
@@ -47,5 +49,10 @@ try {
     db.close();
   }
 } catch (error) {
-  parentPort.postMessage({ ok: false, result: classify(error), busyTimeoutMs: BUSY_TIMEOUT_MS, tables: [] });
+  parentPort.postMessage({
+    ok: false,
+    result: classify(error),
+    busyTimeoutMs: BUSY_TIMEOUT_MS,
+    tables: [],
+  });
 }

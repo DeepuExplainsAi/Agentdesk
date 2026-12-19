@@ -7,7 +7,12 @@ export const CHECKPOINT_CLOSED = 2;
 export const CHECKPOINT_SHUTDOWN_WAIT_MS = 5000;
 
 // Atomics.waitAsync is in ES2024; the project lib setting predates it, so it is typed here.
-type WaitAsync = (ta: Int32Array, index: number, value: number, timeout: number) => { async: boolean; value: Promise<string> | string };
+type WaitAsync = (
+  ta: Int32Array,
+  index: number,
+  value: number,
+  timeout: number,
+) => { async: boolean; value: Promise<string> | string };
 const waitAsync = (Atomics as unknown as { waitAsync: WaitAsync }).waitAsync.bind(Atomics);
 
 const STATE = 0;
@@ -23,7 +28,11 @@ export class WalCheckpointState {
 
   /** Moves Idle to Running. Returns false when a pass is already running or the state is Closed. */
   begin(): boolean {
-    if (Atomics.compareExchange(this.cells, STATE, CHECKPOINT_IDLE, CHECKPOINT_RUNNING) !== CHECKPOINT_IDLE) return false;
+    if (
+      Atomics.compareExchange(this.cells, STATE, CHECKPOINT_IDLE, CHECKPOINT_RUNNING) !==
+      CHECKPOINT_IDLE
+    )
+      return false;
     Atomics.store(this.cells, IN_PASS, 1);
     return true;
   }

@@ -1,5 +1,11 @@
 import { it, expect } from 'vitest';
-import { WalCheckpointState, CHECKPOINT_SHUTDOWN_WAIT_MS, CHECKPOINT_IDLE, CHECKPOINT_RUNNING, CHECKPOINT_CLOSED } from '../server/wal-checkpoint-state';
+import {
+  WalCheckpointState,
+  CHECKPOINT_SHUTDOWN_WAIT_MS,
+  CHECKPOINT_IDLE,
+  CHECKPOINT_RUNNING,
+  CHECKPOINT_CLOSED,
+} from '../server/wal-checkpoint-state';
 
 // Spec file 01, section 8.9 row 2 (AUD-01-055): a shared Int32 state (0 Idle, 1 Running, 2 Closed). Shutdown sets
 // Closed and waits up to 5,000 ms, woken by atomic notify, for a running pass to finish.

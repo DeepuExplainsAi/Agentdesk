@@ -4,7 +4,12 @@ export const CHECKPOINT_MIN_GAP_MS = 1000;
 export const CHECKPOINT_FRAME_COUNT = 2000;
 export const CHECKPOINT_PAGE_FAILSAFE = 8000;
 
-export type CheckpointInputs = { transactions: number; frames: number; pages: number; msSinceLast: number };
+export type CheckpointInputs = {
+  transactions: number;
+  frames: number;
+  pages: number;
+  msSinceLast: number;
+};
 
 /**
  * Due when the gap has passed and either 64 transactions or 2,000 WAL frames have accumulated.
