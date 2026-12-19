@@ -143,3 +143,10 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Full unit suite: 280 files, 949 passed, 2 skipped (951), exit 0 (log /tmp/vitest_loop20.log). Typecheck exit 0.
 - Recount: 686 stories; passes true 64; passes false 622; blocked 35; open and unblocked 587.
 - Delegation 1440 gate at server/agent-tools.ts:145 unchanged and still stays failing by user decision; no test named 1440 exists in tests/.
+
+## AUD-01-054 and AUD-01-055 (session 44)
+- AUD-01-054-A (`6611e7e`): integrity worker busy timeout 5000 ms, per-table quick check, error 11 corrupt, error 26 not-a-database. Open: spec 20-page sampling (no page-level pragma in node:sqlite; decision needed); 1,000 ms spinner (existing wrapper, to confirm); the spec says "8 exception causes" but names only codes 11 and 26, so the other six are a spec gap.
+- AUD-01-055-A: shared Int32 state with shutdown wait (`server/wal-checkpoint-state.ts`).
+- AUD-01-055-B: trigger policy (`server/wal-checkpoint-trigger.ts`). Decision: the 8,000-page failsafe fires without the 1,000 ms gap, because the spec calls it a failsafe; the spec does not say so explicitly.
+- Note: `Atomics.waitAsync` is typed locally because the project lib predates ES2024.
+

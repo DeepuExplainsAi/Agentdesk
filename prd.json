@@ -836,7 +836,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Build note (from the row): Held: WAL journal mode (server/db.ts:13). Absent: checkpoint worker with an atomic state buffer (0 worker hits). Build: the checkpoint worker.",
+        "Slices A (shared state and shutdown wait) and B (trigger policy) built. Open: wiring the state and trigger into the checkpoint loop (startWalCheckpointer timer to counters), the 2,000-frame count read from the WAL, and shutdown calling the state wait before the store closes.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
@@ -12136,6 +12136,32 @@
       ],
       "passes": true,
       "order": 46.1
+    },
+    {
+      "id": "AUD-01-055-A",
+      "title": "WAL checkpoint shared Int32 state (0 Idle, 1 Running, 2 Closed) with 5,000 ms shutdown wait",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1087 (## File 01 Architectur)",
+      "spec_line": "178",
+      "spec_text": "WAL Checkpointer Worker / Shared Atomic Memory Buffer Int32 Atomic State Lock (0 Idle, 1 Running, 2 Closed) / Runs passive WAL checkpoints off the main thread without blocking database writes. Fires every 64 transactions (min 1,000 ms ga...",
+      "acceptance": [
+        "Built: server/wal-checkpoint-state.ts WalCheckpointState on a SharedArrayBuffer (state word; second cell marks an in-progress pass). begin() admits one pass from Idle; end() returns to Idle unless closed and notifies; close() sets Closed; shutdown(limit) sets Closed and waits with Atomics.waitAsync for the running pass, resolving drained or timeout. Test tests/aud-01-055-a-checkpoint-state.test.ts (7 tests). Red first for the timeout case (a shutdown that did not wait); the first run failed one test, which was fixed in the implementation. The pass loop is not yet driven by this state."
+      ],
+      "passes": true,
+      "order": 46.2
+    },
+    {
+      "id": "AUD-01-055-B",
+      "title": "WAL checkpoint trigger: 64 transactions or 2,000 frames after a 1,000 ms gap; 8,000-page failsafe",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1087 (## File 01 Architectur)",
+      "spec_line": "178",
+      "spec_text": "WAL Checkpointer Worker / Shared Atomic Memory Buffer Int32 Atomic State Lock (0 Idle, 1 Running, 2 Closed) / Runs passive WAL checkpoints off the main thread without blocking database writes. Fires every 64 transactions (min 1,000 ms ga...",
+      "acceptance": [
+        "Built: server/wal-checkpoint-trigger.ts checkpointDue (CHECKPOINT_TXN_COUNT 64, CHECKPOINT_MIN_GAP_MS 1000, CHECKPOINT_FRAME_COUNT 2000, CHECKPOINT_PAGE_FAILSAFE 8000). The failsafe is due without the gap (decision in task_plan.md). Test tests/aud-01-055-b-checkpoint-trigger.test.ts (4 tests). Red first: module missing (file-level FAIL). Not yet wired to transaction or frame counters."
+      ],
+      "passes": true,
+      "order": 46.21
     }
   ]
 }
