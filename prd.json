@@ -12608,6 +12608,22 @@
       ],
       "passes": true,
       "order": 34.99
+    },
+    {
+      "id": "AUD-00-255-B",
+      "title": "Provider pool reclaims idle processes: stopped only strictly past 600,000 ms unused (spec file 01 row 303 provider idle interval); a running turn is never reclaimed",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L979 (## File 00 inventory,)",
+      "spec_line": "676",
+      "spec_text": "Spawns, health-checks (heartbeat and stall timers), updates, and terminates 11+ external CLI/ACP provider sub...",
+      "acceptance": [
+        "server/provider-pool.ts: slots carry running and lastUsedAt; start and turn end set the idle clock; reclaimIdle() stops each process idle past PROVIDER_IDLE_MS using isIdleReclaimable.",
+        "Skips a process that has already exited (no wait on a dead child).",
+        "Test tests/aud-00-255-b-idle-reclaim.test.ts (2 tests; real provider fixture): reclaim at 600,000 ms not, at 600,001 ms yes, process gone; busy turn not reclaimed at 900,000 ms. Red first: method missing.",
+        "Not yet on a timer: the runtime does not call reclaimIdle on the 60,000 ms sweep (spec file 01 row 303 RECLAIM_SWEEP_MS). The stall deadline is still not set (no spec value)."
+      ],
+      "passes": true,
+      "order": 35.0
     }
   ]
 }

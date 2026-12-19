@@ -246,3 +246,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## AUD-00-239-B (this run)
 - `server/secret-handoff.ts`: `decryptHandoff` and `requestHandoffSecret` (the paired-extension client). Test `tests/aud-00-239-b-handoff-client.test.ts` (4 tests, real Unix socket). Existing `aud-00-239-handoff` tests still pass.
 - Open: Windows named-pipe path (live check on Windows).
+
+## AUD-00-255-B (this run)
+- `server/provider-pool.ts`: `reclaimIdle()` stops processes idle past 600,000 ms (strict); running turns skipped; exited children skipped. Slot carries `running` and `lastUsedAt`.
+- Test `tests/aud-00-255-b-idle-reclaim.test.ts` (2 tests, red first). Pool tests (b7, b8, batch25 x3) and provider-health still pass (11 tests in 7 files).
+- Open: sweep timer (60,000 ms) not started by the runtime; stall deadline has no spec value.

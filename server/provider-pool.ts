@@ -1,3 +1,5 @@
+import { isIdleReclaimable } from './provider-health';
+import { PROVIDER_IDLE_MS } from './idle-reclaim';
 // Long-lived provider processes: one child per provider key serves many turns.
 // A turn is one JSON line on stdin and the child's lines until a {"type":"turn.end"} line.
 // A child that exits restarts after an exponential backoff (capped). Health is reported on every
@@ -47,6 +49,10 @@ type Slot = {
   cleanup?: Promise<void>;
   /** The running turn's stdout consumer; undefined between turns. */
   sink?: (chunk: string) => void;
+  /** True while a turn is running; a running turn is never reclaimed. */
+  running?: boolean;
+  /** When the process last started or finished a turn (spec file 01 row 303 idle clock). */
+  lastUsedAt?: number;
 };
 
 export class ProviderPool {
@@ -87,6 +93,7 @@ export class ProviderPool {
     const child = this.opts.spawn(key);
     slot.child = child;
     slot.startedAt = this.now();
+    slot.lastUsedAt = slot.startedAt;
     slot.stderr = '';
     // Drain both streams for the child's life, and keep a write after exit from crashing the process.
     child.stdin?.on('error', () => {});
@@ -245,6 +252,8 @@ export class ProviderPool {
         if (done) return;
         done = true;
         slot.sink = undefined;
+        slot.running = false;
+        slot.lastUsedAt = this.now();
         child.removeListener('exit', onExit);
         signal?.removeEventListener('abort', onCancel);
         error ? reject(error) : resolve({ pid });
@@ -290,6 +299,7 @@ export class ProviderPool {
         }
       };
       // Only the capped part of a line is ever buffered: the cap is checked before a chunk is appended.
+      slot.running = true;
       slot.sink = (chunk: string) => {
         if (done) return;
         let start = 0;
@@ -345,6 +355,19 @@ export class ProviderPool {
     } catch {
       /* already gone */
     }
+  }
+  /** Stops each process idle past PROVIDER_IDLE_MS (strictly). A running turn is never reclaimed. Returns the keys stopped. */
+  async reclaimIdle(): Promise<string[]> {
+    const now = this.now();
+    const keys: string[] = [];
+    for (const [key, slot] of this.slots) {
+      if (!slot.child || slot.running) continue;
+      if (slot.child.exitCode !== null || slot.child.signalCode !== null) continue;
+      if (isIdleReclaimable({ lastUsedAt: slot.lastUsedAt ?? now, now, idleMs: PROVIDER_IDLE_MS, busy: false }))
+        keys.push(key);
+    }
+    await Promise.all(keys.map((key) => this.stop(key)));
+    return keys;
   }
   health(): PoolHealth[] {
     return [...this.slots.values()].map((s) => ({ ...s.health }));

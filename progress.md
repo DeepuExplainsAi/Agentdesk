@@ -163,3 +163,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 12:49:47 UTC: 311 files, 1060 passed, 2 skipped (1062), exit 0. Typecheck exit 0.
 - AUD-00-245-B: phone link socket gate and watchdog (5 tests with real ws; module not red-first).
 - AUD-00-239-B: paired-extension client decrypts handoff replies (4 tests; module not red-first).
+- AUD-00-255-B: provider pool idle reclaim (2 tests, red first).
