@@ -272,3 +272,6 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - /tmp/loop re-cloned from origin; npm ci exit 0. /tmp/add_slice.py recreated.
 - AUD-00-249-B: drain order human, agent, routine, background (turn-scheduler orderForDrain, runtime drain). Test tests/aud-00-249-b-drain-order.test.ts (3, red first). Related tests pass (35 in 13 files).
 - Next: AUD-00-249 folder and browser locks (decision on write target needed; see parent acceptance).
+
+- Checkpoint 10:44:04 UTC (after AUD-00-249-B, AUD-01-081-B, AUD-04-081-H, AUD-04-081-I, AUD-01-021-B): 319 files, 1089 passed, 2 skipped, exit 0 (/tmp/vitest_loop28.log). Typecheck exit 0.
+- Decision (AUD-04-081-I): pool max 4 and sweep 30000 ms are implementation choices; the spec gives neither.
