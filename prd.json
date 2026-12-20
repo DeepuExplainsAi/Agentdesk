@@ -12640,6 +12640,23 @@
       ],
       "passes": true,
       "order": 35.01
+    },
+    {
+      "id": "AUD-00-249-B",
+      "title": "Drain order: human turns first, then agent, routine and background, oldest first within a rank (slot arbitration rule in the drain)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L973 (## File 00 inventory,)",
+      "spec_line": "670",
+      "spec_text": "Enforces host turn limits, folder write-exclusivity locks, browser exclusive-control locks, duplicate-deliver...",
+      "acceptance": [
+        "server/turn-scheduler.ts deliveryOrigin maps a queued delivery to human, agent, routine or background (routineId, parentDeliveryId or delegationPath, lane task).",
+        "orderForDrain returns queued deliveries human first, then oldest (createdAt, queueOrder).",
+        "server/runtime.ts drain iterates orderForDrain(snapshot.deliveries); the existing caps and holds are unchanged.",
+        "Test tests/aud-00-249-b-drain-order.test.ts (3 tests; red first: functions missing). Related runtime, queue and turn tests pass (35 tests in 13 files).",
+        "Still open on AUD-00-249: the folder write lock (needs a per-turn write target) and the browser controller lock (needs a per-turn flag)."
+      ],
+      "passes": true,
+      "order": 35.02
     }
   ]
 }

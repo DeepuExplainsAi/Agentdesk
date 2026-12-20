@@ -1,4 +1,5 @@
 import { advanceDelegations } from './delegation';
+import { orderForDrain } from './turn-scheduler';
 import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
 import { assertSpawnAllowed } from './safe-mode';
@@ -89,7 +90,8 @@ export class Runtime {
   async drain() {
     if (this.closed) return;
     advanceDelegations(this.core);
-    for (const d of this.core.snapshot().deliveries) {
+    // Spec file 01 section 7.2: human turns first, then the oldest (turn-scheduler orderForDrain).
+    for (const d of orderForDrain(this.core.snapshot().deliveries)) {
       const preferences = this.core.store.get<any>('settings', 'preferences');
       if (
         this.active.size >=

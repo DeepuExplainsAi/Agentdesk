@@ -41,3 +41,27 @@ export function arbitrateSlots(
   const ordered = [...waiting].sort((a, b) => RANK[a.origin] - RANK[b.origin] || a.queuedAt - b.queuedAt);
   return ordered.slice(0, free);
 }
+
+/** Origin of a queued delivery for slot arbitration: routine run, agent-to-agent delegation, background task, or the human. */
+export function deliveryOrigin(d: {
+  routineId?: string;
+  parentDeliveryId?: string;
+  delegationPath?: string[];
+  lane?: string;
+}): Origin {
+  if (d.routineId) return 'routine';
+  if (d.parentDeliveryId || (d.delegationPath?.length ?? 0) > 0) return 'agent';
+  if (d.lane === 'task') return 'background';
+  return 'human';
+}
+
+/** Queued deliveries in the order the drain should start them: human first, then oldest (createdAt, then queue order). */
+export function orderForDrain<T extends { status: string; createdAt: number; queueOrder: number }>(
+  deliveries: T[],
+): T[] {
+  const queued = deliveries.filter((d) => d.status === 'queued');
+  return queued
+    .map((d) => ({ d, rank: RANK[deliveryOrigin(d as any)] }))
+    .sort((a, b) => a.rank - b.rank || a.d.createdAt - b.d.createdAt || a.d.queueOrder - b.d.queueOrder)
+    .map((x) => x.d);
+}
