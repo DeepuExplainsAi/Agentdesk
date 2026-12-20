@@ -1,5 +1,6 @@
 // Spec file 01, section 8.9: teardown entries with one explicit priority. Range entries are not listed here.
 export const TEARDOWN_MAP_SINGLE: { priority: number; name: string }[] = [
+  { priority: 8.5, name: 'Stall Stack Worker' },
   { priority: 9, name: 'Resource Monitor' },
   { priority: 9.5, name: 'Startup Timer' },
   { priority: 9.8, name: 'Mandatory Update Gate' },
@@ -9,6 +10,8 @@ export const TEARDOWN_MAP_SINGLE: { priority: number; name: string }[] = [
   { priority: 40.5, name: 'PiP and Detached Browser' },
   { priority: 45, name: 'Live Browser View' },
   { priority: 48, name: 'Provider Discovery' },
+  { priority: 56, name: 'Plugin Catalog' },
+  { priority: 57, name: 'Local Server Children' },
   { priority: 60, name: 'Remote Servers' },
   { priority: 70, name: 'Voice Transcription' },
   { priority: 71, name: 'Speech Synthesis' },

@@ -12843,6 +12843,21 @@
       ],
       "passes": true,
       "order": 35.13
+    },
+    {
+      "id": "AUD-01-001-AQ",
+      "title": "Teardown map: single-number entries Stall Stack Worker (8.5), Plugin Catalog (56) and Local Server Children (57) registered in priority order",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "server/teardown-map.ts lists 8.5 Stall Stack Worker, 56 Plugin Catalog and 57 Local Server Children, the only section 8.9 entries with one number each that were missing.",
+        "Test tests/aud-01-001-m-teardown-numbered-entries.test.ts: red first (name at 8.5 undefined), then green; tests/aud-01-001-al-teardown-map.test.ts still passes (5 tests together).",
+        "Still open on AUD-01-001: range entries (0 to 9.8 set, 12-13, 14-17, 18-19, 20-22, 27-29, 40-42, 49-50, 85.5-89, 103.9-103.95, 104-105, 106-106.75, 107-107.6, 112-113, 120-123) need a per-entry number from the spec owner, and the handlers for all entries are not bound."
+      ],
+      "passes": true,
+      "order": 34.44
     }
   ]
 }
