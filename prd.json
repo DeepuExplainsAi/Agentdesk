@@ -12874,6 +12874,22 @@
       ],
       "passes": true,
       "order": 34.45
+    },
+    {
+      "id": "AUD-01-001-AS",
+      "title": "Application update check schedule: first check 12 s after launch, then hourly from the last completed check, each bounded at 90 s; a failed or timed-out check is reported and the schedule continues; stopped before quit",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "desktop/update-schedule.ts: startUpdateSchedule with injected clock and onError; uses nextUpdateCheck and UPDATE_CHECK_TIMEOUT_MS from server/update-timing.ts.",
+        "desktop/main.ts starts it for a configured updater (packaged app, feed and key) and stops it in before-quit.",
+        "Test tests/aud-01-001-as-update-schedule.test.ts: 5 tests, red first (module missing), then green. With the timing, desktop build and launch tests: 28 pass.",
+        "Open: the minimum-version check (15 s after boot, every 6 h, 10 s HTTP timeout) is not wired; the install and stall timeouts (300 s and 120 s) belong to stage and install, not built here; check results and failures are not surfaced to the renderer (onError is dropped in main.ts). Live feed is blocked (no update server)."
+      ],
+      "passes": true,
+      "order": 34.46
     }
   ]
 }

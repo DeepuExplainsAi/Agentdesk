@@ -284,3 +284,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Blocked parents (spec-owner or design decision, slices built): AUD-01-054 (20-page sampling, 8 exception causes), AUD-01-055 (WAL frame and page feed), AUD-01-057 (skill counts and recap fields).
 - AUD-01-001-AQ: teardown map adds 8.5, 56, 57 (red then green). Range entries and handler binding stay open on AUD-01-001.
 - AUD-01-001-AR: deep-link forwarding (5 tests, red first). Decision: one held link (latest wins), no invented queue cap. Destinations (invite, marketplace, extension, OAuth) and live OS registration remain open.
+- AUD-01-001-AS: update check schedule (5 tests, red first). Minimum-version check, install and stall timers, renderer surfacing remain open on AUD-01-001.

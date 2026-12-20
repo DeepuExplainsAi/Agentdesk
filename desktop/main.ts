@@ -17,10 +17,12 @@ import {
 import { join } from 'node:path';
 import { desktopKey, allowedNavigation, linuxAutoStart, secureStoreUsable } from './security';
 import { deepLinksFromArgv, DeepLinkHolder, type DeepLink } from '../server/deep-link-router';
+import { startUpdateSchedule } from './update-schedule';
 let window: BrowserWindow | undefined,
   tray: Tray | undefined,
   child: ReturnType<typeof utilityProcess.fork> | undefined,
   base = '';
+let updateSchedule: ReturnType<typeof startUpdateSchedule> | undefined;
 let quitting = false;
 // Spec file 01 section 1 item 5: deep-link addresses from secondary launches are forwarded to the router.
 const deepLinks = new DeepLinkHolder();
@@ -48,6 +50,7 @@ else {
   app.on('window-all-closed', () => {});
   app.on('before-quit', () => {
     quitting = true;
+    updateSchedule?.stop();
     child?.kill();
   });
   void app
@@ -127,13 +130,19 @@ else {
       let updater: UpdateManager | undefined;
       try {
         if (app.isPackaged && updateUrl && updateKey) {
-          updater = new UpdateManager(join(app.getPath('userData'), 'updates'), {
+          const manager = new UpdateManager(join(app.getPath('userData'), 'updates'), {
             manifestUrl: updateUrl,
             publicKey: readFileSync(updateKey, 'utf8'),
             platform: process.platform + '-' + process.arch,
             current: numericVersion(app.getVersion()),
           });
-          updater.confirm(numericVersion(app.getVersion()));
+          manager.confirm(numericVersion(app.getVersion()));
+          updater = manager;
+          updateSchedule = startUpdateSchedule({
+            launchedAt: Date.now(),
+            check: () => manager.check(),
+            onError: () => undefined,
+          });
         }
       } catch {
         updater = undefined;

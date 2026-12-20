@@ -181,3 +181,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-022-B: navigate and replay refuse a protected tab (2 tests, red first).
 - Checkpoint 11:19:04 UTC: 326 files, 1112 passed, 2 skipped, exit 0.
 - AUD-01-001-AR: deep-link forwarding wired in desktop/main.ts; 5 tests pass.
+- AUD-01-001-AS: update check schedule wired in desktop/main.ts; 5 tests pass.
