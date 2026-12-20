@@ -221,7 +221,7 @@ function MemoryForm(props: { agentId?: string; memory?: Memory; onClose: () => v
         <Field label={tr('m11cbee289fca')}>
           <textarea
             required
-            maxlength={4000}
+            maxlength={500}
             rows={4}
             placeholder={tr('m6dacc837ea2a')}
             value={text()}

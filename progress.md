@@ -193,3 +193,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-249-C: folder lock in drain (1 test, red first).
 - Self-verify: end-to-end turn through the mock passes (26 pass, 0 fail, 1 blocked).
 - AUD-04-003-F: shared instructions cap 8000.
+- AUD-04-003-G: memory caps 64 and 500.

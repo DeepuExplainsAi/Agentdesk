@@ -297,3 +297,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Decision AUD-00-249 write target: runner folder runners[provider].cwd. Folder lock wired in runtime drain (AUD-00-249-C, 1 test). Browser lock still open (no per-turn browser flag).
 - Self-verify end-to-end turn (tests/self-verify.mjs): provider.save with the mock (apiKey, origin and x-csrf-token from login), agent.create, message.send, poll workspace.snapshot for 'mock reply: hello from verify' within 20 s. Result 11:50 UTC: 26 pass, 0 fail, 1 blocked (Chromium). First verified run of the core turn path through the mock.
 - AUD-04-003-F: shared About-Me and Rules cap 16000 -> 8000 (contract and textarea; 2 tests, red first). Memory, table and skill caps remain on AUD-04-003.
+- AUD-04-003-G: memory caps (64 per agent, 500 chars; 3 tests, red first). Per-channel 32 needs a channel key (spec-owner). Shared tables and skills per agent remain.

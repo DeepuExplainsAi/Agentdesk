@@ -13,6 +13,7 @@ import { PublicError, ToollessUnsupportedError } from './public-error';
 import { providerHealth } from './runner';
 import { depthSchemas } from '../shared/depth-contracts';
 import { commandSchemas } from '../shared/contracts';
+import { assertMemoryCapacity } from './memory-caps';
 export class Depth {
   private memoryTimer?: ReturnType<typeof setInterval>;
   active = 0;
@@ -259,6 +260,7 @@ export class Depth {
       return s.transaction(() => {
         if (approved) {
           core.require('agents', row.agentId);
+          assertMemoryCapacity(s, row.agentId);
           s.put('memories', {
             id: uid('memory'),
             agentId: row.agentId,

@@ -211,7 +211,7 @@ export const commandSchemas = {
     id: id.optional(),
     source: z.enum(['added', 'learned']).optional(),
     agentId: id,
-    text: z.string().trim().min(1).max(4000),
+    text: z.string().trim().min(1).max(500),
     relevant: z.boolean().default(true),
     always: z.boolean().default(false),
   }),

@@ -15,12 +15,14 @@ import type { Core } from './core';
 import { uid } from './core';
 import type { Secrets } from './secrets';
 import type { Memory, Skill, VaultItem } from '../shared/types';
+import { assertMemoryCapacity } from './memory-caps';
 const hash = (v: string) => createHash('sha256').update(v).digest('hex');
 export const skillDocument = (s: Skill) =>
   `---\nname: ${JSON.stringify(s.name)}\ndescription: ${JSON.stringify(s.description)}\n---\n\n${s.content}\n`;
 export function registerKnowledge(core: Core, secrets: Secrets) {
   core.handlers.set('memory.save', (input) => {
     core.require('agents', input.agentId);
+    if (!input.id) assertMemoryCapacity(core.store, input.agentId);
     if (input.id) {
       const old = core.require<Memory>('memories', input.id);
       if (old.agentId !== input.agentId) throw new PublicError('Memory belongs to another agent');

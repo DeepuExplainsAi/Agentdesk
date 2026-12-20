@@ -13009,6 +13009,22 @@
       ],
       "passes": true,
       "order": 34.51
+    },
+    {
+      "id": "AUD-04-003-G",
+      "title": "Memory caps: 64 memories per agent (a new entry past 64 is refused; edits and restores of existing entries are not counted as new), memory text 500 characters (was 4000); approved learned memories count toward the same cap",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1362 (## File 04 Edge cases)",
+      "spec_line": "14",
+      "spec_text": "Agent Configuration Caps: Maximum 100 agents in standard interface lists and 500 host-level agents; agent name up to 80 characters; agent job title up to 120 characters; agent description up to 2,000 characters; model identifier up to 16...",
+      "acceptance": [
+        "server/memory-caps.ts: MEMORY_PER_AGENT_CAP 64 and assertMemoryCapacity; server/knowledge.ts memory.save checks new entries; server/depth.ts review.decide checks before an approved learned memory is written.",
+        "shared/contracts.ts memory.save text max 500; src/components/Knowledge.tsx memory editor maxlength 500.",
+        "Test tests/aud-04-003-g-memory-caps.test.ts: 3 tests, red first (module missing), then green. 27 memory, knowledge, review, depth and import test files (149 tests) pass; tsc exits 0.",
+        "Open on AUD-04-003: 32 memories per channel or messaging bridge (memories have no channel key; spec-owner decision on the key), 64 shared tables with 64-character names, 32 skills per agent."
+      ],
+      "passes": true,
+      "order": 34.52
     }
   ]
 }
