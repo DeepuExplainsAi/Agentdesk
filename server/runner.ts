@@ -42,6 +42,7 @@ import type { Runtime } from './runtime';
 import type { Agent, Delivery, Provider } from '../shared/types';
 import type { Secrets } from './secrets';
 import { childEnvironment } from './child-environment';
+import { registerSecretValue, redactSecrets } from './secret-redaction';
 import { assertSpawnAllowed, trackProcess } from './safe-mode';
 import { PublicError, SessionUnavailableError, ToollessUnsupportedError } from './public-error';
 export type Definition = {
@@ -257,6 +258,16 @@ export const LIFETIME_UNSUPPORTED =
 export function assertTurnSupported() {
   if (process.platform === 'win32' || !lifetimeAnchor) throw new PublicError(LIFETIME_UNSUPPORTED);
 }
+/**
+ * The runner's saved secret set, parsed from its stored JSON. Each value is registered for redaction, so the child's
+ * output never carries it (spec file 00 row 134). Callers that spawn with this set must load it through here.
+ */
+export function runnerSecretEnvironment(json: string): Record<string, string> {
+  const env: Record<string, string> = JSON.parse(json || '{}');
+  for (const value of Object.values(env)) if (typeof value === 'string' && value.length > 0) registerSecretValue(value);
+  return env;
+}
+
 export async function runJsonLines(
   def: Definition,
   input: unknown,
@@ -569,7 +580,8 @@ async function runOneShot(
       buffer += decoder.write(b);
       let n;
       while (!settled && (n = buffer.indexOf('\n')) >= 0) {
-        const line = buffer.slice(0, n);
+        // Spec file 00 row 134: a registered secret is redacted in each complete line before anything parses it.
+        const line = redactSecrets(buffer.slice(0, n));
         buffer = buffer.slice(n + 1);
         if (line.startsWith(exitMark + ' ')) {
           workerExited(Number(line.slice(exitMark.length + 1)));
@@ -1240,7 +1252,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       const def = definition(a.provider);
       // Snapshot the encrypted environment together with its definition before yielding.
       const runnerEnvironmentJson = secrets.get('runner-' + def.id) || '{}';
-      const runnerEnvironment = JSON.parse(runnerEnvironmentJson);
+      const runnerEnvironment = runnerSecretEnvironment(runnerEnvironmentJson);
       if (!def.enabled) throw new PublicError('Runner disabled');
       const key = `${a.id}-${d.conversationId}`,
         session = core.store.get<any>('runnerSessions', key);

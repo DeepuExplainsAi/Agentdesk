@@ -1,5 +1,6 @@
 import { it, expect, vi } from 'vitest';
 import { mkdtempSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { Core } from '../server/core';
@@ -8,6 +9,8 @@ import { Runtime } from '../server/runtime';
 import { Secrets } from '../server/secrets';
 import { registerRunner } from '../server/runner';
 
+// Hash of a label, as the fixture reports it (the label is a runner secret value and is not printed raw).
+const tag = (v: string) => createHash('sha256').update(v).digest('hex').slice(0, 12);
 const gate = vi.hoisted(() => ({ enter: () => {}, resume: Promise.resolve() }));
 vi.mock('../server/compaction', async (original) => {
   const actual = await original<typeof import('../server/compaction')>();
@@ -83,7 +86,7 @@ it.each(['executable', 'environment', 'both'] as const)(
         new AbortController().signal,
       );
       expect(output).toBe(
-        `${changed === 'environment' ? 'old' : 'new'}:${changed === 'executable' ? 'old' : 'new'}`,
+        `${tag(changed === 'environment' ? 'old' : 'new')}:${tag(changed === 'executable' ? 'old' : 'new')}`,
       );
     } finally {
       release();

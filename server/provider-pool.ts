@@ -8,6 +8,7 @@ import { PROVIDER_IDLE_MS, RECLAIM_SWEEP_MS } from './idle-reclaim';
 // stderr keeps only its last bytes, so neither pipe can fill and block the child.
 import { spawn, type ChildProcess } from 'node:child_process';
 import { PublicError } from './public-error';
+import { redactSecrets } from './secret-redaction';
 
 export const STDERR_KEEP = 8192;
 export const LINE_CAP = 1_000_000;
@@ -281,7 +282,8 @@ export class ProviderPool {
       const handle = (line: string) => {
         let event: any;
         try {
-          event = JSON.parse(line);
+          // Persistent children: a registered secret is redacted before the line is parsed (spec row 134).
+          event = JSON.parse(redactSecrets(line));
         } catch {
           return;
         }

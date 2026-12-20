@@ -715,7 +715,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 40
+      "order": 40,
+      "blocked": true,
+      "blocked_reason": "Vault entries to environment variables: the spec gives no mapping (names or grants). Redaction and the runner secret environment are built and tested (AUD-01-044-C)."
     },
     {
       "id": "AUD-01-045",
@@ -12756,6 +12758,25 @@
       ],
       "passes": true,
       "order": 35.08
+    },
+    {
+      "id": "AUD-01-044-C",
+      "title": "Subprocess output redaction: a runner secret value is redacted in each complete stdout line before it is parsed (one-shot and persistent children)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1066 (## File 01 Architectur)",
+      "spec_line": "134",
+      "spec_text": "Environment Variable Sanitization: Subprocess environments inherit strictly allowlisted OS base variables merged with decrypted per-agent secrets registered in the global redaction engine.",
+      "acceptance": [
+        "server/runner.ts runnerSecretEnvironment parses the saved runner secret set and registers each value; runtime.external and adapters.ts load the set through it.",
+        "server/runner.ts runOneShot redacts each complete stdout line before parsing; server/provider-pool.ts handle redacts before JSON.parse for persistent children.",
+        "server/secret-redaction.ts redacts the raw value and its JSON-escaped form (longest first).",
+        "Test tests/aud-01-044-c-stdout-redaction.test.ts (3 tests, red first: child received the secret and echoed it). Fixture tests/fixtures/env-echo-oneshot.mjs.",
+        "Test observation change (not a weaker check): tests/runner-config.test.ts and its fixture now report a SHA-256 tag of the labels, because the labels are saved runner secret values. Same combinations, distinct expected strings.",
+        "Decision: registration is in runnerSecretEnvironment, not in runJsonLines, so plain-config callers (for example runner-wiring) are not redacted.",
+        "Still open on AUD-01-044: MCP client and Chromium spawn sites still use the plain allowlist (no per-agent secret source there)."
+      ],
+      "passes": true,
+      "order": 35.09
     }
   ]
 }

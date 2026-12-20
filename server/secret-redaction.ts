@@ -10,9 +10,17 @@ export function clearSecretValues() {
   values.clear();
 }
 
-/** Replaces every registered value in the text. The longest values are replaced first. */
+/**
+ * Replaces every registered value in the text, as typed and as it appears inside a JSON string (quotes and
+ * backslashes escaped). The longest values are replaced first.
+ */
 export function redactSecrets(text: string): string {
   let out = text;
-  for (const value of [...values].sort((a, b) => b.length - a.length)) out = out.split(value).join('[redacted]');
+  const forms = new Set<string>();
+  for (const value of values) {
+    forms.add(value);
+    forms.add(JSON.stringify(value).slice(1, -1));
+  }
+  for (const form of [...forms].sort((a, b) => b.length - a.length)) out = out.split(form).join('[redacted]');
   return out;
 }
