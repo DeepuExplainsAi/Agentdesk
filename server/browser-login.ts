@@ -1,5 +1,6 @@
 import { currentActor } from './request-context';
 import { PublicError } from './public-error';
+import { isSecureInputUrl } from './secure-input';
 import { uid } from './core';
 import type { BrowserService } from './browser';
 import type { BrowserTab } from '../shared/types';
@@ -22,8 +23,8 @@ export function registerBrowserLogin(browser: BrowserService) {
       origin = new URL(page.url()).origin;
     if (input.expectedOrigin && input.expectedOrigin !== origin)
       throw new PublicError('Login origin changed; request new host approval');
-    if (!['http:', 'https:'].includes(new URL(page.url()).protocol))
-      throw new PublicError('Secure input requires a reviewed web origin');
+    if (!isSecureInputUrl(page.url()))
+      throw new PublicError('Secure input requires an https page');
     if (
       await page
         .locator('[autocomplete*="webauthn"],iframe[src*="captcha"],[class*="captcha"]')
@@ -120,8 +121,8 @@ export function registerBrowserLogin(browser: BrowserService) {
       if (tab.takeover || browser.captureProtected.has(tab.id))
         throw new PublicError('Owner takeover blocks login requests');
       const expectedOrigin = new URL(page.url()).origin;
-      if (!['http:', 'https:'].includes(new URL(page.url()).protocol))
-        throw new PublicError('Secure input requires a reviewed web origin');
+      if (!isSecureInputUrl(page.url()))
+        throw new PublicError('Secure input requires an https page');
       challenges.set(requestId, {
         input: { ...input, expectedOrigin },
         expires: Date.now() + 120000,

@@ -12706,6 +12706,22 @@
       ],
       "passes": true,
       "order": 35.05
+    },
+    {
+      "id": "AUD-01-021-B",
+      "title": "Vault injection check (1): secure input needs a top-level https page (refused for http, file, about and unparseable URLs)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1038 (## File 01 Architectur)",
+      "spec_line": "67",
+      "spec_text": "Vault Injection Rules: Automated credential or payment-card insertion enforces three mandatory security checks: (1) top-level page scheme must be secure TLS HTTPS, (2) target form element frame must match top-level origin, and (3) form s...",
+      "acceptance": [
+        "server/secure-input.ts isSecureInputUrl returns true only for an https: URL.",
+        "server/browser-login.ts uses it at the secure-input request and at the fill; the refusal reads Secure input requires an https page.",
+        "Test tests/aud-01-021-b-https-secure-input.test.ts (3 tests, red first: module missing). Browser login and mechanism tests still pass (21 tests in 3 files).",
+        "Still open on AUD-01-021: check (2) frame must match top-level origin, check (3) form submission method must not put fields in the query string. Live browser check blocked: Chromium is not installed."
+      ],
+      "passes": true,
+      "order": 35.06
     }
   ]
 }
