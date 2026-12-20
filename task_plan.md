@@ -285,3 +285,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-001-AQ: teardown map adds 8.5, 56, 57 (red then green). Range entries and handler binding stay open on AUD-01-001.
 - AUD-01-001-AR: deep-link forwarding (5 tests, red first). Decision: one held link (latest wins), no invented queue cap. Destinations (invite, marketplace, extension, OAuth) and live OS registration remain open.
 - AUD-01-001-AS: update check schedule (5 tests, red first). Minimum-version check, install and stall timers, renderer surfacing remain open on AUD-01-001.
+- AUD-01-001-AT: minimum-version schedule (2 tests, red first); scheduler generalized to startCheckSchedule. Feed URL and lockout screen: spec gap, not wired.

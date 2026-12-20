@@ -12890,6 +12890,21 @@
       ],
       "passes": true,
       "order": 34.46
+    },
+    {
+      "id": "AUD-01-001-AT",
+      "title": "Forced minimum-version check schedule: first check 15 s after boot, then every 6 hours from the last completed check, each bounded at 10 s; shares one scheduler with the update check",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "desktop/update-schedule.ts: startCheckSchedule with injected timings; startUpdateSchedule and startMinimumVersionSchedule use it.",
+        "Test tests/aud-01-001-at-min-version-schedule.test.ts: 2 tests, red first (function missing), then green. With the update schedule and timing tests: 15 pass; tsc exits 0 in both projects.",
+        "Open: no minimum-version feed URL or lockout surface exists in the repo or the spec text, so the check is not wired into main.ts and no client lockout is built. Decision needed from the spec owner (feed location and lockout screen)."
+      ],
+      "passes": true,
+      "order": 34.47
     }
   ]
 }
