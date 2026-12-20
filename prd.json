@@ -12791,6 +12791,21 @@
       ],
       "passes": true,
       "order": 35.1
+    },
+    {
+      "id": "AUD-01-049-F",
+      "title": "One command through a utility child: full stdout and exit code; spawn failure is \"Command not installed\"; timeout and output cap stop the process (kill)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1076 (## File 01 Architectur)",
+      "spec_line": "151",
+      "spec_text": "Protocol and Resilience: Handshakes ready state on boot, then multiplexes request IDs for spawn, stdin, stdin-end, release-output (detaches OS output pipes cleanly without closing child handles prematurely), and kill, streaming binary st...",
+      "acceptance": [
+        "server/child-run.ts runInChild(child, command, args, env, {cwd, timeoutMs, maxBytes}) resolves on exit and maps the failures to the inspection messages.",
+        "server/utility-child.mjs spawn honors payload.cwd.",
+        "Test tests/aud-01-049-f-run-in-child.test.ts (4 tests with real children, red first: module missing)."
+      ],
+      "passes": true,
+      "order": 35.11
     }
   ]
 }

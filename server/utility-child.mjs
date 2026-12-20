@@ -30,7 +30,8 @@ process.on('message', (message) => {
     try {
       // The coordinator's environment is not inherited: only the environment it passes (AUD-01-049).
       const env = payload?.env && typeof payload.env === 'object' ? payload.env : process.env;
-      proc = spawn(command, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true, env });
+      const cwd = typeof payload?.cwd === 'string' && payload.cwd ? payload.cwd : undefined;
+      proc = spawn(command, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true, env, cwd });
     } catch (error) {
       return reply({ ok: false, error: error instanceof Error ? error.message : 'Spawn failed' });
     }
