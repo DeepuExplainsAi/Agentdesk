@@ -116,6 +116,8 @@ export function registerWebFeatures(core: Core, secrets: Secrets) {
       throw new PublicError('Column names must be unique');
     input.grants.forEach((g: any) => core.require('agents', g.agentId));
     const old = input.id ? core.require<any>('tables', input.id) : undefined;
+    if (!old && s.all<any>('tables').length >= 64)
+      throw new PublicError('Up to 64 shared tables can exist');
     if (old?.rows.length && JSON.stringify(old.columns) !== JSON.stringify(input.columns))
       throw new PublicError('Clear rows before changing columns');
     return s.put('tables', {

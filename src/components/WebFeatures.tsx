@@ -230,7 +230,7 @@ export function Tables(props: { agentId?: string }) {
             }}
           >
             <Field label={tr('m529667eb9a21')}>
-              <input required value={name()} onInput={(e) => setName(e.currentTarget.value)} />
+              <input required maxLength={64} value={name()} onInput={(e) => setName(e.currentTarget.value)} />
             </Field>
             <Field label={tr('mc2c6d808075a')}>
               <input required value={cols()} onInput={(e) => setCols(e.currentTarget.value)} />

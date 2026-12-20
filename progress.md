@@ -194,3 +194,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Self-verify: end-to-end turn through the mock passes (26 pass, 0 fail, 1 blocked).
 - AUD-04-003-F: shared instructions cap 8000.
 - AUD-04-003-G: memory caps 64 and 500.
+- AUD-04-003-H: tables 64 and name 64; skills 32 regression.

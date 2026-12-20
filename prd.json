@@ -13025,6 +13025,21 @@
       ],
       "passes": true,
       "order": 34.52
+    },
+    {
+      "id": "AUD-04-003-H",
+      "title": "Shared tables: up to 64 shared tables (65th refused) and table names up to 64 characters (schema and editor input). Skills per agent cap of 32 already enforced; covered by a regression test.",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1362 (## File 04 Edge cases)",
+      "spec_line": "14",
+      "spec_text": "Agent Configuration Caps: Maximum 100 agents in standard interface lists and 500 host-level agents; agent name up to 80 characters; agent job title up to 120 characters; agent description up to 2,000 characters; model identifier up to 16...",
+      "acceptance": [
+        "shared/web-contracts.ts table.save name max 64; server/web-features.ts table.save refuses a new table when 64 exist; src/components/WebFeatures.tsx table name input maxLength 64.",
+        "Test tests/aud-04-003-h-table-skill-caps.test.ts: 4 tests. Red first: 64-character name accepted 65, 65th table accepted. Skill cap (server/knowledge.ts, \"An agent can have up to 32 skills\") already passed. 49 related test files (274 tests) pass; tsc exits 0.",
+        "Open on AUD-04-003: 32 memories per channel or messaging bridge (needs a channel key on memories; spec-owner decision)."
+      ],
+      "passes": true,
+      "order": 34.53
     }
   ]
 }
