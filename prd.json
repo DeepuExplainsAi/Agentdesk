@@ -460,7 +460,7 @@
       "passes": false,
       "order": 26,
       "blocked": true,
-      "reason": "Integrations kind picker UI needs a DOM harness the repo lacks. Email watcher is wired (AUD-00-253-D). Chat and repository watchers need their event sources wired (not built)."
+      "reason": "Integrations kind picker UI needs a DOM harness the repo lacks. Email (AUD-00-253-D) and chat (AUD-00-253-E) watchers are wired. Repository watcher needs a repository event source (not built)."
     },
     {
       "id": "AUD-00-255",
@@ -12965,6 +12965,20 @@
       ],
       "passes": true,
       "order": 26.5
+    },
+    {
+      "id": "AUD-00-253-E",
+      "title": "Chat watcher: each accepted incoming chat message (not a duplicate or a refused sender) is a chat event for every enabled chat trigger",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L977 (## File 00 inventory,)",
+      "spec_line": "674",
+      "spec_text": "Evaluates scheduled, webhook, email/chat, and repository triggers; walks directed acyclic/conditional workflo...",
+      "acceptance": [
+        "server/messaging.ts: Messaging.onMessage called after an accepted receive, skipped for duplicates; server/workflow-triggers.ts: dispatchChat and a shared dispatch for email and chat; server/index.ts wires messaging to triggers.",
+        "Test tests/aud-00-253-e-chat-trigger-wiring.test.ts: 2 tests, red first (dispatchChat and onMessage missing; then duplicate emitted, fixed by skipping duplicates). With the reach, round9-reach and email trigger tests: 16 pass. tsc exits 0."
+      ],
+      "passes": true,
+      "order": 26.6
     }
   ]
 }

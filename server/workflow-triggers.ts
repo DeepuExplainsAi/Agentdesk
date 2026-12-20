@@ -6,7 +6,7 @@ import type { Core } from './core';
 import { PublicError, publicMessage } from './public-error';
 import { WindowLimit } from './api-security';
 import { matchTriggerEvent, type IncomingEvent, type TriggerMatch } from '../shared/workflow-event';
-import { emailEvent } from '../shared/workflow-event-adapters';
+import { chatEvent, emailEvent } from '../shared/workflow-event-adapters';
 const digest = (s: string) => createHash('sha256').update(s).digest('hex');
 type Trigger = {
   id: string;
@@ -167,9 +167,15 @@ export class WorkflowTriggers {
   }
   /** Spec file 00, row 253: a new mail message is offered to every enabled email trigger. A refused run does not stop the others. */
   async dispatchEmail(message: { messageId: string; from: string }) {
-    const event = emailEvent(message);
+    await this.dispatch('email', emailEvent(message));
+  }
+  /** Spec file 00, row 253: an accepted chat message is offered to every enabled chat trigger. */
+  async dispatchChat(message: { id: string; channel: string; user: string }) {
+    await this.dispatch('chat', chatEvent(message));
+  }
+  private async dispatch(kind: 'email' | 'chat', event: IncomingEvent) {
     for (const row of this.core.store.all<Trigger>('workflowTriggers')) {
-      if (row.kind !== 'email' || !row.enabled) continue;
+      if (row.kind !== kind || !row.enabled) continue;
       await this.event(row.id, event).catch(() => undefined);
     }
   }

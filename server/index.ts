@@ -116,6 +116,10 @@ const workflowTriggers = new WorkflowTriggers(core, secrets);
 mail.onNewMessage = (message) => {
   void workflowTriggers.dispatchEmail(message);
 };
+// Spec file 00, row 253: an accepted chat message is a chat event for enabled chat triggers.
+messaging.onMessage = (message) => {
+  void workflowTriggers.dispatchChat(message);
+};
 const app = express();
 const token = randomBytes(32).toString('hex');
 writeFileSync(safePath(dir, 'api-token'), token, { mode: 0o600 });
