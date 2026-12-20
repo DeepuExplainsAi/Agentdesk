@@ -293,3 +293,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-001-AW: calendar feed listener (2 tests, red first). Decisions: duration 0, path /<secret>.ics, secret per process; encrypted persistence, pinned port and enable/regenerate UI open.
 - AUD-00-253-D: email watcher wired (2 tests, red first). Chat and repository watchers and the kind picker remain.
 - AUD-00-253-E: chat watcher wired (2 tests; duplicate emit caught and fixed). Repository watcher and kind picker remain.
+- Checkpoint 11:42:30 UTC (after AU, AV, AW, 253-D, 253-E): 335 files, 1139 passed, 2 skipped, exit 0 (/tmp/vitest_loop32.log).
