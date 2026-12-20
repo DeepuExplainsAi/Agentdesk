@@ -275,3 +275,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 
 - Checkpoint 10:44:04 UTC (after AUD-00-249-B, AUD-01-081-B, AUD-04-081-H, AUD-04-081-I, AUD-01-021-B): 319 files, 1089 passed, 2 skipped, exit 0 (/tmp/vitest_loop28.log). Typecheck exit 0.
 - Decision (AUD-04-081-I): pool max 4 and sweep 30000 ms are implementation choices; the spec gives neither.
+- AUD-01-044 next (not built): redact each complete stdout line in server/runner.ts before parsing (per-line, so a split secret is still caught); needs a runner test where a per-agent env secret reaches a real child. Open decision: which vault entries become environment variables (names and grants) is not in the spec. Not built this turn.
