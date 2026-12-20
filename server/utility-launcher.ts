@@ -7,6 +7,7 @@ import { CHILD_START_DEADLINE_MS } from './execution-timing';
 export interface UtilityChild {
   request(op: string, payload: unknown): Promise<unknown>;
   onChunk(listener: (stream: 'stdout' | 'stderr', data: string) => void): void;
+  onExit(listener: (code: number | null, signal: string | null) => void): void;
   close(): Promise<void>;
 }
 
@@ -20,6 +21,7 @@ export function startUtilityChild(): Promise<UtilityChild> {
     });
     const pending = new Map<string, { resolve: (v: unknown) => void; reject: (e: Error) => void }>();
     const chunkListeners: ((stream: 'stdout' | 'stderr', data: string) => void)[] = [];
+    const exitListeners: ((code: number | null, signal: string | null) => void)[] = [];
     let ready = false;
 
     protocol.onResponse = (id, payload) => {
@@ -32,6 +34,9 @@ export function startUtilityChild(): Promise<UtilityChild> {
     };
     protocol.onChunk = (stream, data) => {
       for (const listener of chunkListeners) listener(stream, data);
+    };
+    protocol.onExit = (code, signal) => {
+      for (const listener of exitListeners) listener(code, signal);
     };
 
     const startTimer = setTimeout(() => {
@@ -60,6 +65,9 @@ export function startUtilityChild(): Promise<UtilityChild> {
           },
           onChunk(listener) {
             chunkListeners.push(listener);
+          },
+          onExit(listener) {
+            exitListeners.push(listener);
           },
           close() {
             return new Promise((done) => {

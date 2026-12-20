@@ -12777,6 +12777,20 @@
       ],
       "passes": true,
       "order": 35.09
+    },
+    {
+      "id": "AUD-01-049-E",
+      "title": "Utility child reports the exit (code and signal) as an exit frame, and spawns with the environment the coordinator passes",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1076 (## File 01 Architectur)",
+      "spec_line": "151",
+      "spec_text": "Protocol and Resilience: Handshakes ready state on boot, then multiplexes request IDs for spawn, stdin, stdin-end, release-output (detaches OS output pipes cleanly without closing child handles prematurely), and kill, streaming binary st...",
+      "acceptance": [
+        "server/child-protocol.ts exit frame and onExit; server/utility-child.mjs sends it on close and spawns with payload.env (the coordinator environment is not inherited); server/utility-launcher.ts UtilityChild.onExit.",
+        "Test tests/aud-01-049-e-exit-env.test.ts (2 tests with real children, red first: onExit missing). Protocol and launcher tests 01-049-a to -d still pass (20 tests in 5 files)."
+      ],
+      "passes": true,
+      "order": 35.1
     }
   ]
 }

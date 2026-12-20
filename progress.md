@@ -175,3 +175,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-021-C: frame and GET checks in fill (4 tests, red first; 25 related pass).
 - AUD-01-022-A: secret-carrying navigation aborted by page route guard in fill (4 tests, red first; 29 related pass). Live abort blocked (no Chromium).
 - AUD-01-044-C: runner stdout redaction (3 tests, red first). Parent blocked on vault mapping.
+- AUD-01-049-E: exit frame and spawn env in utility child (2 tests, red first).

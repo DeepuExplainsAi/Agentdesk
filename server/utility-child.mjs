@@ -28,7 +28,9 @@ process.on('message', (message) => {
     const args = Array.isArray(payload?.args) ? payload.args.map(String) : [];
     if (!command) return reply({ ok: false, error: 'Command is required' });
     try {
-      proc = spawn(command, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+      // The coordinator's environment is not inherited: only the environment it passes (AUD-01-049).
+      const env = payload?.env && typeof payload.env === 'object' ? payload.env : process.env;
+      proc = spawn(command, args, { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true, env });
     } catch (error) {
       return reply({ ok: false, error: error instanceof Error ? error.message : 'Spawn failed' });
     }
@@ -40,6 +42,7 @@ process.on('message', (message) => {
     });
     proc.stdin.on('error', () => undefined);
     proc.once('spawn', () => reply({ ok: true, pid: proc.pid }));
+    proc.once('close', (code, signal) => send({ type: 'exit', code, signal }));
     proc.once('error', (error) => {
       proc = null;
       reply({ ok: false, error: error.message });

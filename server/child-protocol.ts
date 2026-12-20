@@ -5,9 +5,10 @@ export type ChildOp = (typeof CHILD_OPS)[number];
 export type ChildFrame =
   | { type: 'ready' }
   | { type: 'response'; id: string; payload: unknown }
-  | { type: 'chunk'; stream: 'stdout' | 'stderr'; data: string };
+  | { type: 'chunk'; stream: 'stdout' | 'stderr'; data: string }
+  | { type: 'exit'; code: number | null; signal: string | null };
 
-export type ReceiveResult = 'ready' | 'matched' | 'unknown' | 'chunk';
+export type ReceiveResult = 'ready' | 'matched' | 'unknown' | 'chunk' | 'exit';
 
 export class ChildProtocol {
   private isReady = false;
@@ -15,6 +16,7 @@ export class ChildProtocol {
   private readonly pending = new Set<string>();
   onResponse: (id: string, payload: unknown) => void = () => undefined;
   onChunk: (stream: 'stdout' | 'stderr', data: string) => void = () => undefined;
+  onExit: (code: number | null, signal: string | null) => void = () => undefined;
 
   request(op: string, payload: unknown): { id: string; frame: { op: ChildOp; id: string; payload: unknown } } {
     if (!this.isReady) throw new Error('Child has not sent its ready handshake');
@@ -32,6 +34,10 @@ export class ChildProtocol {
     if (frame.type === 'chunk') {
       this.onChunk(frame.stream, frame.data);
       return 'chunk';
+    }
+    if (frame.type === 'exit') {
+      this.onExit(frame.code, frame.signal);
+      return 'exit';
     }
     if (!this.pending.has(frame.id)) return 'unknown';
     this.pending.delete(frame.id);
