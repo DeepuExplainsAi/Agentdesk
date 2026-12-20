@@ -196,3 +196,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-04-003-G: memory caps 64 and 500.
 - AUD-04-003-H: tables 64 and name 64; skills 32 regression.
 - Full-suite checkpoint 11:53:29 UTC: 339 files, 1149 passed, 2 skipped, exit 0 (/tmp/vitest_loop33.log). Covers 253-E, 249-C, 04-003-F, G, H.
+- AUD-01-021 parent: all three Vault injection checks built and test-proven (B, C); crosswalk row 21 updated. Live browser check blocked (no Chromium), noted, not a spec clause.
