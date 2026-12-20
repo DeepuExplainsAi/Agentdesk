@@ -287,3 +287,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-001-AS: update check schedule (5 tests, red first). Minimum-version check, install and stall timers, renderer surfacing remain open on AUD-01-001.
 - AUD-01-001-AT: minimum-version schedule (2 tests, red first); scheduler generalized to startCheckSchedule. Feed URL and lockout screen: spec gap, not wired.
 - Checkpoint 11:27:38 UTC (after AUD-01-001-AQ, AR, AS, AT): 330 files, 1126 passed, 2 skipped, exit 0 (/tmp/vitest_loop31.log). Self-verify 11:27:42 UTC: 24 pass, 0 fail, 1 blocked (Chromium), exit 0 (/tmp/selfverify_run3.log).
+- AUD-01-001-AU: shutdown via TeardownRegistry (3 tests, red first). Depth and Operations grouped under Core Agent Service (110), not named in 8.9. Range entries of 8.9 still open.

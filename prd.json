@@ -12905,6 +12905,22 @@
       ],
       "passes": true,
       "order": 34.47
+    },
+    {
+      "id": "AUD-01-001-AU",
+      "title": "Shutdown runs through the priority-ordered teardown registry: resource monitor 9, browser 30, messaging 85, local host 90, routines 103, workflows 103.5, email 103.8, core agent service 110, process launcher 110.25, database WAL flush and close 130 last",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "server/shutdown-steps.ts registers the existing close calls under section 8.9 names and priorities; server/index.ts shutdown runs TeardownRegistry.run() and then exits.",
+        "Depth and Operations are not named in section 8.9; they run with Core Agent Service (110), recorded in task_plan.md.",
+        "Test tests/aud-01-001-au-shutdown-teardown.test.ts: 3 tests, red first (module missing), then green; a hung step is abandoned and the database still closes. tests aud-00-223-b and storage-cleanup still pass.",
+        "Live check: real server started, SIGTERM sent, process exited and logged shutdown. self-verify 24 pass, 0 fail, 1 blocked (Chromium)."
+      ],
+      "passes": true,
+      "order": 34.48
     }
   ]
 }

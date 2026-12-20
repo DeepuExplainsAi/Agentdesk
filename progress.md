@@ -184,3 +184,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-AS: update check schedule wired in desktop/main.ts; 5 tests pass.
 - AUD-01-001-AT: min-version schedule logic; 2 tests; not wired (feed decision).
 - Checkpoint 11:27:38 UTC (after AUD-01-001-AQ, AR, AS, AT): 330 files, 1126 passed, 2 skipped, exit 0 (/tmp/vitest_loop31.log). Self-verify 11:27:42 UTC: 24 pass, 0 fail, 1 blocked (Chromium), exit 0 (/tmp/selfverify_run3.log).
+- AUD-01-001-AU: shutdown through teardown registry; SIGTERM live check passed.

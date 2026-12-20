@@ -11,6 +11,8 @@ import { registerWebFeatures } from './web-features';
 import { registerUserState } from './user-state';
 import { actors } from './request-context';
 import { stopProcesses } from './safe-mode';
+import { TeardownRegistry } from './teardown-registry';
+import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
 import { commandSchemas } from '../shared/contracts';
 import { logRecord } from './structured-log';
@@ -346,23 +348,36 @@ const shutdown = async () => {
   if (closing) return;
   closing = true;
   console.log(logRecord('shutdown'));
-  workflowTriggers.close();
-  workflows.close();
-  routines.close();
-  runtime.close();
-  depth.close();
-  operations.close();
-  messaging.close();
-  mail.close();
-  stopResourceMonitor();
-  stopProcesses();
-  server.close();
-  server.closeAllConnections();
-  await browser.close();
-  await Promise.all([runtime.settle(), depth.settle()]);
-  stopWalCheckpoints();
-  await walCheckpoints.stop();
-  core.store.close();
+  // Spec file 01, section 8.9: priority-ordered teardown; the database closes last.
+  const teardown = new TeardownRegistry();
+  registerShutdownSteps(teardown, {
+    stopResourceMonitor,
+    browserClose: () => browser.close(),
+    messagingClose: () => messaging.close(),
+    serverClose: () => {
+      server.close();
+      server.closeAllConnections();
+    },
+    routinesClose: () => routines.close(),
+    workflowTriggersClose: () => workflowTriggers.close(),
+    workflowsClose: () => workflows.close(),
+    mailClose: () => mail.close(),
+    runtimeClose: () => runtime.close(),
+    runtimeSettle: async () => {
+      await Promise.all([runtime.settle(), depth.settle()]);
+    },
+    depthClose: () => depth.close(),
+    operationsClose: () => operations.close(),
+    stopProcesses: () => stopProcesses(),
+    stopWalCheckpoints: async () => {
+      stopWalCheckpoints();
+      await walCheckpoints.stop();
+    },
+    closeStore: () => {
+      core.store.close();
+    },
+  });
+  await teardown.run();
   process.exit();
 };
 process.on('SIGTERM', () => void shutdown());
