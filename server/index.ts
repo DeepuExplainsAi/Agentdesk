@@ -112,6 +112,10 @@ const webFeatures = registerWebFeatures(core, secrets);
 registerUserState(core);
 registerTeamDepth(core, currentActor);
 const workflowTriggers = new WorkflowTriggers(core, secrets);
+// Spec file 00, row 253: new mail is an email event for enabled email triggers.
+mail.onNewMessage = (message) => {
+  void workflowTriggers.dispatchEmail(message);
+};
 const app = express();
 const token = randomBytes(32).toString('hex');
 writeFileSync(safePath(dir, 'api-token'), token, { mode: 0o600 });

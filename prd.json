@@ -460,7 +460,7 @@
       "passes": false,
       "order": 26,
       "blocked": true,
-      "reason": "Integrations kind picker needs a DOM harness the repo lacks; live watchers need mail, chat and repository services. Trigger kinds, matcher, event run and payload adapters are unit-tested."
+      "reason": "Integrations kind picker UI needs a DOM harness the repo lacks. Email watcher is wired (AUD-00-253-D). Chat and repository watchers need their event sources wired (not built)."
     },
     {
       "id": "AUD-00-255",
@@ -12951,6 +12951,20 @@
       ],
       "passes": true,
       "order": 34.5
+    },
+    {
+      "id": "AUD-00-253-D",
+      "title": "Email watcher: each new mail message from a sync is an email event for every enabled email trigger; repeat syncs emit nothing",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L977 (## File 00 inventory,)",
+      "spec_line": "674",
+      "spec_text": "Evaluates scheduled, webhook, email/chat, and repository triggers; walks directed acyclic/conditional workflo...",
+      "acceptance": [
+        "server/mail.ts: MailService.onNewMessage called for each message id not projected before the sync; server/workflow-triggers.ts: dispatchEmail offers the event to enabled email triggers only; server/index.ts wires mail to workflowTriggers.",
+        "Test tests/aud-00-253-d-mail-trigger-wiring.test.ts: 2 tests, red first (onNewMessage and dispatchEmail missing), then green. With 23 mail, workflow and trigger test files: 103 pass. tsc exits 0."
+      ],
+      "passes": true,
+      "order": 26.5
     }
   ]
 }

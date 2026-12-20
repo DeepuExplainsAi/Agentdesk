@@ -187,3 +187,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-AU: shutdown through teardown registry; SIGTERM live check passed.
 - AUD-01-001-AV: min-version decision (4 tests).
 - AUD-01-001-AW: calendar feed listener at boot; 2 tests; self-verify 24/0/1.
+- AUD-00-253-D: new mail dispatches email triggers (2 tests).

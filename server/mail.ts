@@ -119,6 +119,8 @@ async function imapCommand(wire: MailWire, text: string) {
 }
 
 export class MailService {
+  /** Spec file 00, row 253: called once for each message a sync adds (not for messages already projected). */
+  onNewMessage?: (message: { messageId: string; from: string }) => void;
   private readonly imap: MailPool<MailWire>;
   private readonly sweepTimer: NodeJS.Timeout;
   constructor(
@@ -284,6 +286,7 @@ export class MailService {
           });
         }
       }
+      const previous = new Set(this.core.store.all<any>('mailMessages').map((m) => m.id));
       this.core.store.transaction(() => {
         for (const row of this.core.store.all<any>('mailMessages'))
           this.core.store.remove('mailMessages', row.id);
@@ -300,6 +303,7 @@ export class MailService {
           lastSync: Date.now(),
         });
       });
+      for (const row of records) if (!previous.has(row.id)) this.onNewMessage?.({ messageId: row.id, from: row.from });
       return { folders: names, messages: records.length };
     } catch (error) {
       broken = true;
