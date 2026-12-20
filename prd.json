@@ -825,7 +825,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 46
+      "order": 46,
+      "blocked": true,
+      "blocked_reason": "Spec-owner decision: 20-page sampling per table (node:sqlite has no page-level pragma) and the \"8 exception causes\" (the spec names only codes 11 and 26). Slices A, B, C built."
     },
     {
       "id": "AUD-01-055",
@@ -843,7 +845,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 47
+      "order": 47,
+      "blocked": true,
+      "blocked_reason": "Design decision: node:sqlite reports WAL frame and page counts only from a checkpoint pass, so a count-based trigger needs a spec-owner choice. Slices A to E built."
     },
     {
       "id": "AUD-01-057",
@@ -861,7 +865,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 48
+      "order": 48,
+      "blocked": true,
+      "blocked_reason": "Spec-owner decision: the spec does not define the skill usage count and recap statistics data fields. Slices A and B built."
     },
     {
       "id": "AUD-01-073",
