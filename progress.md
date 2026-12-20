@@ -169,3 +169,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-249-B: drain order by origin (3 tests, red first; 35 related tests pass).
 - AUD-01-081-B: four of 16 pre-flight holds wired into the drain (2 tests, red first; 41 related tests pass).
 - AUD-04-081-H: mail pool usable, broken release with waiter handoff, freezes option, reset (5 tests, red first; 50 mail tests pass).
+- AUD-04-081-I: IMAP sync leases pooled logged-in connections; configure resets; close on shutdown (3 tests; reuse red; 2 regression guards pass before and after).

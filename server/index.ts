@@ -67,7 +67,7 @@ registerProviders(core, secrets, runtime);
 registerRunner(core, secrets, runtime);
 registerAdapters(core, secrets);
 const depth = new Depth(core, runtime);
-new MailService(core, secrets, depth);
+const mail = new MailService(core, secrets, depth);
 registerCustomers(core);
 registerLocalCatalog(core);
 const messaging = new Messaging(core, secrets);
@@ -353,6 +353,7 @@ const shutdown = async () => {
   depth.close();
   operations.close();
   messaging.close();
+  mail.close();
   stopResourceMonitor();
   stopProcesses();
   server.close();

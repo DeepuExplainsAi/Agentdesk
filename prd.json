@@ -12689,6 +12689,23 @@
       ],
       "passes": true,
       "order": 35.04
+    },
+    {
+      "id": "AUD-04-081-I",
+      "title": "MailService leases pooled IMAP connections: one logged-in connection reused across syncs, dropped on configure, login refusal does not freeze growth, sweep and close wired",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1475 (## File 04 Edge cases)",
+      "spec_line": "185",
+      "spec_text": "Connection Pool and Adaptive Throttling: Evicts idle spare pooled IMAP and SMTP clients after 90,000 milliseconds (60,000 milliseconds SMTP idle). Provider rate-limit or throttle rejections trigger exponential account cooldown timers dou...",
+      "acceptance": [
+        "server/mail.ts: sync leases a pooled connection (LIST, SELECT, UID commands unchanged); openImap connects, reads the greeting and logs in once; a broken run discards the connection; a parked connection has no inactivity timeout (MailWire park and unpark).",
+        "MailLoginRefused is exempt from the growth freeze; mail.configure resets the pool; MailService.close() stops the sweep and closes idle clients; index.ts shutdown calls it.",
+        "Pool maximum 4 and sweep interval 30000 ms are implementation choices (spec gives neither).",
+        "Test tests/aud-04-081-i-mail-service-pool.test.ts (3 tests). Reuse test was red (2 LOGIN); configure-reset and login-refusal tests pass before and after (regression guards, not red-first).",
+        "Mail throttle responses are not parsed yet, so MailPool.throttle has no caller; the onThrottle sink is a no-op with a comment."
+      ],
+      "passes": true,
+      "order": 35.05
     }
   ]
 }
