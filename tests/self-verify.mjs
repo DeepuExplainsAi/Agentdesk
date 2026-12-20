@@ -210,6 +210,43 @@ async function main() {
         badJson.status < 500,
         `status ${badJson.status}`,
       );
+
+      // End to end turn: the app registers the mock as a provider, runs one agent turn, and the mock's reply lands in the workspace.
+      const csrf = JSON.parse(login.text).csrf;
+      const command = (name, input) =>
+        request(APP, '/api/command', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', cookie, origin: APP, 'x-csrf-token': csrf },
+          body: JSON.stringify({ command: name, input }),
+        });
+      const providerRes = await command('provider.save', {
+        name: 'Verify Mock',
+        baseUrl: MOCK + '/v1',
+        models: ['fixture'],
+        apiKey: MOCK_TOKEN,
+      });
+      const providerId = providerRes.status === 200 ? JSON.parse(providerRes.text).result?.id : null;
+      record('provider.save registers the mock provider', !!providerId, `status ${providerRes.status} ${providerRes.text.slice(0, 200)}`);
+      let replied = false;
+      let lastDetail = 'no turn started';
+      if (providerId) {
+        const agentRes = await command('agent.create', { name: 'Verify Agent', provider: providerId, model: 'fixture' });
+        const agentId = agentRes.status === 200 ? JSON.parse(agentRes.text).result?.id : null;
+        const sent = agentId
+          ? await command('message.send', { agentId, text: 'hello from verify', clientMessageId: 'verify-turn-1' })
+          : null;
+        lastDetail = sent ? `send status ${sent.status}` : 'agent not created';
+        if (sent && sent.status === 200) {
+          const deadline = Date.now() + 20000;
+          while (Date.now() < deadline && !replied) {
+            const snap = await command('workspace.snapshot', {});
+            replied = snap.text.includes('mock reply: hello from verify');
+            if (!replied) await new Promise((resolve) => setTimeout(resolve, 500));
+          }
+          lastDetail = replied ? 'reply found' : 'no reply within 20 s';
+        }
+      }
+      record('an agent turn through the mock provider returns the mock reply', replied, lastDetail);
     }
 
     // Mock contract checks: the provider target must behave like the real API shape.

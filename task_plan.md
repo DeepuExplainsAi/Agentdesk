@@ -295,3 +295,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-253-E: chat watcher wired (2 tests; duplicate emit caught and fixed). Repository watcher and kind picker remain.
 - Checkpoint 11:42:30 UTC (after AU, AV, AW, 253-D, 253-E): 335 files, 1139 passed, 2 skipped, exit 0 (/tmp/vitest_loop32.log).
 - Decision AUD-00-249 write target: runner folder runners[provider].cwd. Folder lock wired in runtime drain (AUD-00-249-C, 1 test). Browser lock still open (no per-turn browser flag).
+- Self-verify end-to-end turn (tests/self-verify.mjs): provider.save with the mock (apiKey, origin and x-csrf-token from login), agent.create, message.send, poll workspace.snapshot for 'mock reply: hello from verify' within 20 s. Result 11:50 UTC: 26 pass, 0 fail, 1 blocked (Chromium). First verified run of the core turn path through the mock.
