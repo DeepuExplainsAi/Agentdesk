@@ -12657,6 +12657,22 @@
       ],
       "passes": true,
       "order": 35.02
+    },
+    {
+      "id": "AUD-01-081-B",
+      "title": "Pre-flight holds applied in the drain: active conversation, held provider, pending preview and compaction",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1123 (## File 01 Architectur)",
+      "spec_line": "240",
+      "spec_text": "16 Ordered Pre-Flight Hold Checks: A lane stays queued without draining whenever any higher-priority guard applies: 1. Providers not ready (providers-not-ready) or active drain lock (drain-running). 2. Active provider turn running (activ...",
+      "acceptance": [
+        "server/preflight-decision.ts preflightHolds maps four states to hold names (active-turn, provider-start, pending-runtime, compaction).",
+        "server/runtime.ts drain calls laneMayDrain(preflightHolds(...)) before starting a queued delivery; the old inline checks are replaced by the same four states.",
+        "Test tests/aud-01-081-b-preflight-holds.test.ts (2 tests; red first: function missing). Related runtime, queue, turn and compaction tests pass (41 tests in 15 files).",
+        "Still open on AUD-01-081: the other 12 holds (task limit, usage limit, sign-in, machine, channel, stopped turn and others) need their state sources."
+      ],
+      "passes": true,
+      "order": 35.03
     }
   ]
 }

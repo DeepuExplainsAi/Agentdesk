@@ -167,3 +167,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-255-C: idle sweep on the provider pool, started by the runner (not red-first).
 - Checkpoint 12:56:41 UTC: 314 files, 1073 passed, 2 skipped (1075), exit 0. Typecheck exit 0.
 - AUD-00-249-B: drain order by origin (3 tests, red first; 35 related tests pass).
+- AUD-01-081-B: four of 16 pre-flight holds wired into the drain (2 tests, red first; 41 related tests pass).

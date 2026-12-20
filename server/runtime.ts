@@ -1,5 +1,6 @@
 import { advanceDelegations } from './delegation';
 import { orderForDrain } from './turn-scheduler';
+import { laneMayDrain, preflightHolds } from './preflight-decision';
 import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
 import { assertSpawnAllowed } from './safe-mode';
@@ -103,9 +104,20 @@ export class Runtime {
         (preferences?.parallelThreadsPerAgent || 16)
       )
         continue;
-      if (this.heldProviders.has(this.core.store.get<Agent>('agents', d.agentId)?.provider || ''))
+      if (d.status !== 'queued') continue;
+      // Spec file 01 section 7.2: the ordered pre-flight holds decide whether this lane may start.
+      const holder = this.core.store.get<Agent>('agents', d.agentId);
+      if (
+        !laneMayDrain(
+          preflightHolds({
+            conversationActive: this.active.has(d.conversationId),
+            providerHeld: this.heldProviders.has(holder?.provider || ''),
+            previewPending: previewPending(d),
+            compacting: d.contextState === 'compacting',
+          }),
+        )
+      )
         continue;
-      if (d.status !== 'queued' || previewPending(d) || this.active.has(d.conversationId)) continue;
       const agent = this.core.store.get<Agent>('agents', d.agentId);
       if (!agent) {
         this.core.delivery({ ...d, status: 'error', error: 'Agent was deleted' });
