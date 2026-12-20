@@ -1,6 +1,6 @@
 import { currentActor } from './request-context';
 import { PublicError } from './public-error';
-import { isSecureInputUrl, secureFormProblem } from './secure-input';
+import { isSecureInputUrl, secureFormProblem, urlCarriesSecret } from './secure-input';
 import { uid } from './core';
 import type { BrowserService } from './browser';
 import type { BrowserTab } from '../shared/types';
@@ -56,6 +56,11 @@ export function registerBrowserLogin(browser: BrowserService) {
     browser.captureProtected.add(input.id);
     core.trace('secret.capture-paused', input.id);
     let safe = false;
+    // Protected Secret State (row 22): navigations carrying the secret are aborted until the page is scanned clean.
+    const secretsInFlight = [value, username].filter((s) => s.length > 0);
+    const guard = (route: any) =>
+      urlCarriesSecret(route.request().url(), secretsInFlight) ? route.abort() : route.continue();
+    await page.route('**/*', guard);
     try {
       if (input.usernameRef && username) {
         const field = page.locator(`[data-agentdesk-ref="${input.usernameRef}"]`);
@@ -102,6 +107,7 @@ export function registerBrowserLogin(browser: BrowserService) {
         .catch(() => true));
       core.trace('secret.page-scanned', input.id, safe ? 'clear' : 'capture-blocked');
       if (safe) browser.captureProtected.delete(input.id);
+      if (safe) await page.unroute('**/*', guard).catch(() => {});
     }
     return { submitted: true, captureAllowed: safe };
   };

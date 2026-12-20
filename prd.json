@@ -12739,6 +12739,23 @@
       ],
       "passes": true,
       "order": 35.07
+    },
+    {
+      "id": "AUD-01-022-A",
+      "title": "Navigation blockade: a navigation whose query or path carries a secret (typed, percent-encoded or double-encoded) is aborted while the secret is in the page",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1039 (## File 01 Architectur)",
+      "spec_line": "68",
+      "spec_text": "Protected Secret State and Navigation Blockade: Injecting stored passwords or card numbers places the tab into a protected authentication state. While unsubmitted secrets or filled card fields exist, agent screenshot captures, DOM inspec...",
+      "acceptance": [
+        "server/secure-input.ts urlCarriesSecret matches each non-empty secret in the parsed path and query, and in the raw text after the host; empty secrets are ignored.",
+        "server/browser-login.ts fill installs a page route guard before the secret is typed, aborts matching requests, and removes it only once the page scan is clean (fails closed on an exception).",
+        "Decision: no minimum secret length, so a short secret also blocks a matching navigation (stricter than the spec).",
+        "Test tests/aud-01-022-a-secret-navigation.test.ts (4 tests, red first: function missing). Browser login and mechanism tests pass (29 tests in 5 files).",
+        "Still open on AUD-01-022: the live route abort on a real navigation (Chromium not installed); the capture blockade already exists in server/browser.ts (browser.view and browser.snapshot)."
+      ],
+      "passes": true,
+      "order": 35.08
     }
   ]
 }
