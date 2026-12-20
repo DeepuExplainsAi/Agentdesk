@@ -12722,6 +12722,23 @@
       ],
       "passes": true,
       "order": 35.06
+    },
+    {
+      "id": "AUD-01-021-C",
+      "title": "Vault injection checks (2) and (3): the password field is in the top-level frame, and its form does not submit with GET",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1038 (## File 01 Architectur)",
+      "spec_line": "67",
+      "spec_text": "Vault Injection Rules: Automated credential or payment-card insertion enforces three mandatory security checks: (1) top-level page scheme must be secure TLS HTTPS, (2) target form element frame must match top-level origin, and (3) form s...",
+      "acceptance": [
+        "server/secure-input.ts secureFormProblem refuses a subframe field and a GET form (any case); a field with no form is allowed.",
+        "server/browser-login.ts fill reads inTopFrame and form method from the page before any value is typed, and refuses before attempted.add.",
+        "Decision: check (2) refuses every subframe, which is stricter than the spec wording \"frame matches top-level origin\".",
+        "Test tests/aud-01-021-c-secure-form.test.ts (4 tests, red first: function missing). Related browser tests pass (25 tests in 4 files).",
+        "Still open on AUD-01-021: live browser check of the fill (Chromium not installed)."
+      ],
+      "passes": true,
+      "order": 35.07
     }
   ]
 }

@@ -172,3 +172,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-04-081-I: IMAP sync leases pooled logged-in connections; configure resets; close on shutdown (3 tests; reuse red; 2 regression guards pass before and after).
 - AUD-01-021-B: vault injection check (1), https-only secure input (3 tests, red first; 21 related pass). Live check blocked (no Chromium).
 - Checkpoint 10:44:04 UTC: 319 files, 1089 passed, 2 skipped, exit 0.
+- AUD-01-021-C: frame and GET checks in fill (4 tests, red first; 25 related pass).

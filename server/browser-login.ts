@@ -1,6 +1,6 @@
 import { currentActor } from './request-context';
 import { PublicError } from './public-error';
-import { isSecureInputUrl } from './secure-input';
+import { isSecureInputUrl, secureFormProblem } from './secure-input';
 import { uid } from './core';
 import type { BrowserService } from './browser';
 import type { BrowserTab } from '../shared/types';
@@ -41,6 +41,13 @@ export function registerBrowserLogin(browser: BrowserService) {
       !(await password.evaluate((el: any) => el.tagName === 'INPUT' && el.type === 'password'))
     )
       throw new PublicError('Stale or non-password login ref');
+    // Vault Injection Rules checks (2) and (3): top-level frame and a non-GET form.
+    const facts = await password.evaluate((el: any) => ({
+      inTopFrame: el.ownerDocument.defaultView === el.ownerDocument.defaultView.top,
+      method: el.form ? String(el.form.method || '') : '',
+    }));
+    const formProblem = secureFormProblem(facts);
+    if (formProblem) throw new PublicError(formProblem);
     // Re-check after awaited DOM validation: concurrent approvals must not both submit.
     if (attempted.has(input.id))
       throw new PublicError('No secret retry; take over and complete this login manually');
