@@ -12921,6 +12921,21 @@
       ],
       "passes": true,
       "order": 34.48
+    },
+    {
+      "id": "AUD-01-001-AV",
+      "title": "Forced minimum-version decision: a client below the required mandatory version is locked; a missing threshold locks nothing; non-semver versions are refused",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "shared/minimum-version.ts: numericSemver (same encoding as numericVersion) and minimumVersionDecision returning ok or locked.",
+        "Test tests/aud-01-001-av-minimum-version-gate.test.ts: 4 tests (boundaries at equal and one below, numeric comparison 1.10 over 1.9, null threshold, malformed refused). Written with the module in one step, so not red-first; disclosed.",
+        "Open: the upstream feed that supplies the required version, and the Mandatory Update Blocker Screen (file 02 section 1.2) with its state channel. The feed and state channel are a spec-owner decision; the live feed is blocked."
+      ],
+      "passes": true,
+      "order": 34.49
     }
   ]
 }

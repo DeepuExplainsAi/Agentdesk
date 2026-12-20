@@ -288,3 +288,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-001-AT: minimum-version schedule (2 tests, red first); scheduler generalized to startCheckSchedule. Feed URL and lockout screen: spec gap, not wired.
 - Checkpoint 11:27:38 UTC (after AUD-01-001-AQ, AR, AS, AT): 330 files, 1126 passed, 2 skipped, exit 0 (/tmp/vitest_loop31.log). Self-verify 11:27:42 UTC: 24 pass, 0 fail, 1 blocked (Chromium), exit 0 (/tmp/selfverify_run3.log).
 - AUD-01-001-AU: shutdown via TeardownRegistry (3 tests, red first). Depth and Operations grouped under Core Agent Service (110), not named in 8.9. Range entries of 8.9 still open.
+- AUD-01-001-AV: min-version decision pure (4 tests; module and test written together, not red-first, disclosed). Feed and blocker screen state channel: spec-owner decision.
+- Spec-owner decision (AUD-01-001 teardown ranges): section 8.9 gives ranges without per-entry numbers for 0-9.8 set, 12-13, 14-17, 18-19, 20-22, 27-29, 40-42, 49-50, 85.5-89, 103.9-103.95, 104-105, 106-106.75, 107-107.6, 112-113, 120-123. Not mapped.
