@@ -299,3 +299,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-003-F: shared About-Me and Rules cap 16000 -> 8000 (contract and textarea; 2 tests, red first). Memory, table and skill caps remain on AUD-04-003.
 - AUD-04-003-G: memory caps (64 per agent, 500 chars; 3 tests, red first). Per-channel 32 needs a channel key (spec-owner). Shared tables and skills per agent remain.
 - AUD-04-003-H: shared tables 64 and name 64; skill cap 32 already present (regression test). Parent AUD-04-003 open only for per-channel memory cap (needs channel key).
+- Checkpoint 11:53:29 UTC: 339 files, 1149 passed, 2 skipped, exit 0.
