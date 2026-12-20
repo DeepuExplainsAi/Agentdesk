@@ -290,3 +290,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-001-AU: shutdown via TeardownRegistry (3 tests, red first). Depth and Operations grouped under Core Agent Service (110), not named in 8.9. Range entries of 8.9 still open.
 - AUD-01-001-AV: min-version decision pure (4 tests; module and test written together, not red-first, disclosed). Feed and blocker screen state channel: spec-owner decision.
 - Spec-owner decision (AUD-01-001 teardown ranges): section 8.9 gives ranges without per-entry numbers for 0-9.8 set, 12-13, 14-17, 18-19, 20-22, 27-29, 40-42, 49-50, 85.5-89, 103.9-103.95, 104-105, 106-106.75, 107-107.6, 112-113, 120-123. Not mapped.
+- AUD-01-001-AW: calendar feed listener (2 tests, red first). Decisions: duration 0, path /<secret>.ics, secret per process; encrypted persistence, pinned port and enable/regenerate UI open.

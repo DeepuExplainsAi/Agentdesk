@@ -12936,6 +12936,21 @@
       ],
       "passes": true,
       "order": 34.49
+    },
+    {
+      "id": "AUD-01-001-AW",
+      "title": "Routine calendar feed listener (section 6.1 row 7): 127.0.0.1 loopback server serving enabled routines as iCalendar at /<secret>.ics; 44-day horizon; Host, Origin, method and secret checks on a real socket; started at boot and closed with the local host step",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "server/calendar-feed-server.ts: startCalendarFeedServer (ephemeral port, horizon filter 44 days, guard through handleCalendarFeed). server/index.ts starts it from enabled routines and closes it in the Local Host teardown step.",
+        "Test tests/aud-01-001-aw-calendar-listener.test.ts: 2 tests, red first (module missing), then green. Covers feed 200 with horizon, 404 wrong secret, 405 POST, 403 Origin, 421 foreign Host. self-verify 24 pass, 0 fail, 1 blocked.",
+        "Decisions (task_plan.md): event duration 0 (spec gives none); path shape /<secret>.ics; per-process secret, not persisted (file 03 says encrypted at rest; not built); pinned port not built; feed enable/regenerate UI not built."
+      ],
+      "passes": true,
+      "order": 34.5
     }
   ]
 }

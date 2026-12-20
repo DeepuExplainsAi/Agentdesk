@@ -12,6 +12,8 @@ import { registerUserState } from './user-state';
 import { actors } from './request-context';
 import { stopProcesses } from './safe-mode';
 import { TeardownRegistry } from './teardown-registry';
+import { startCalendarFeedServer } from './calendar-feed-server';
+import { feedPathSecret } from './calendar-feed';
 import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
 import { commandSchemas } from '../shared/contracts';
@@ -48,6 +50,7 @@ import { Runtime } from './runtime';
 import { Secrets } from './secrets';
 import { registerProviders } from './providers';
 import { Routines } from './routines';
+import type { Routine } from '../shared/types';
 import { registerKnowledge } from './knowledge';
 import { BrowserService } from './browser';
 import { Workflows } from './workflows';
@@ -86,6 +89,15 @@ runtime.onComplete = (d, text) => {
     void core.execute('agent.review', { agentId: d.agentId }).catch(() => {});
 };
 const routines = new Routines(core);
+// Spec file 01, section 6.1 row 7: loopback calendar feed of enabled routines; the secret is per process (encrypted persistence not built).
+const calendarFeed = await startCalendarFeedServer({
+  secret: feedPathSecret(),
+  routines: () =>
+    core.store
+      .all<Routine>('routines')
+      .filter((r) => r.enabled)
+      .map((r) => ({ id: r.id, title: r.name, start: r.nextRun, durationMs: 0 })),
+});
 registerKnowledge(core, secrets);
 const browser = new BrowserService(core, secrets);
 const workflows = new Workflows(core, runtime);
@@ -354,9 +366,10 @@ const shutdown = async () => {
     stopResourceMonitor,
     browserClose: () => browser.close(),
     messagingClose: () => messaging.close(),
-    serverClose: () => {
+    serverClose: async () => {
       server.close();
       server.closeAllConnections();
+      await calendarFeed.close();
     },
     routinesClose: () => routines.close(),
     workflowTriggersClose: () => workflowTriggers.close(),
