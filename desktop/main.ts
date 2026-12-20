@@ -16,16 +16,34 @@ import {
 } from 'electron';
 import { join } from 'node:path';
 import { desktopKey, allowedNavigation, linuxAutoStart, secureStoreUsable } from './security';
+import { deepLinksFromArgv, DeepLinkHolder, type DeepLink } from '../server/deep-link-router';
 let window: BrowserWindow | undefined,
   tray: Tray | undefined,
   child: ReturnType<typeof utilityProcess.fork> | undefined,
   base = '';
 let quitting = false;
+// Spec file 01 section 1 item 5: deep-link addresses from secondary launches are forwarded to the router.
+const deepLinks = new DeepLinkHolder();
+function holdLast(links: DeepLink[]) {
+  const last = links.at(-1);
+  if (last) deepLinks.holdLink(last);
+}
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
-  app.on('second-instance', () => {
+  app.setAsDefaultProtocolClient('agentdesk');
+  holdLast(deepLinksFromArgv(process.argv).links);
+  app.on('second-instance', (_event, argv) => {
+    holdLast(deepLinksFromArgv(argv).links);
     window?.show();
     window?.focus();
+  });
+  app.on('open-url', (event, url) => {
+    event.preventDefault();
+    try {
+      deepLinks.accept(url);
+    } catch {
+      // A refused address is dropped; the router names the reason in its tests.
+    }
   });
   app.on('window-all-closed', () => {});
   app.on('before-quit', () => {

@@ -283,3 +283,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 11:19:04 UTC (after AUD-01-044-C, AUD-01-049-E/F/G, AUD-01-022-B): 326 files, 1112 passed, 2 skipped, exit 0 (/tmp/vitest_loop30.log).
 - Blocked parents (spec-owner or design decision, slices built): AUD-01-054 (20-page sampling, 8 exception causes), AUD-01-055 (WAL frame and page feed), AUD-01-057 (skill counts and recap fields).
 - AUD-01-001-AQ: teardown map adds 8.5, 56, 57 (red then green). Range entries and handler binding stay open on AUD-01-001.
+- AUD-01-001-AR: deep-link forwarding (5 tests, red first). Decision: one held link (latest wins), no invented queue cap. Destinations (invite, marketplace, extension, OAuth) and live OS registration remain open.

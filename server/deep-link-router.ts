@@ -41,3 +41,38 @@ export function routeDeepLink(raw: string): DeepLink {
     throw new Error('Invalid deep link path');
   throw new Error('Unknown deep link');
 }
+
+/** Routes every agentdesk: argument. Arguments without the scheme are ignored; scheme arguments that fail are counted as refused. */
+export function deepLinksFromArgv(argv: readonly string[]): { links: DeepLink[]; refused: number } {
+  const links: DeepLink[] = [];
+  let refused = 0;
+  for (const arg of argv) {
+    if (!arg.toLowerCase().startsWith(DEEP_LINK_SCHEME)) continue;
+    try {
+      links.push(routeDeepLink(arg));
+    } catch {
+      refused += 1;
+    }
+  }
+  return { links, refused };
+}
+
+/** Holds the latest accepted link until the window takes it. A newer accepted link replaces the held one. */
+export class DeepLinkHolder {
+  private held: DeepLink | undefined;
+
+  /** Throws on a refused address and keeps the link already held. */
+  accept(raw: string): void {
+    this.holdLink(routeDeepLink(raw));
+  }
+
+  holdLink(link: DeepLink): void {
+    this.held = link;
+  }
+
+  take(): DeepLink | undefined {
+    const link = this.held;
+    this.held = undefined;
+    return link;
+  }
+}

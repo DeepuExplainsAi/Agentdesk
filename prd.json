@@ -12858,6 +12858,22 @@
       ],
       "passes": true,
       "order": 34.44
+    },
+    {
+      "id": "AUD-01-001-AR",
+      "title": "Deep-link forwarding: desktop registers the agentdesk protocol, forwards startup and second-instance arguments and open-url addresses into the router, and holds the latest accepted link",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "spec_line": "14",
+      "spec_text": "Privileged OS Control Plane / Dependency Service Graph, Single-Instance & Deep-Link Router, Priority-Ordered Teardown Registry (0 to 130), Embedded Browser & Window Manager, Turn Drain Scheduler & Durable Mailbox, 14 Local HTTP / WebSock...",
+      "acceptance": [
+        "server/deep-link-router.ts: deepLinksFromArgv (scheme arguments routed, others ignored, refused counted) and DeepLinkHolder (accept, holdLink, take).",
+        "desktop/main.ts: app.setAsDefaultProtocolClient(\"agentdesk\"); startup argv and second-instance argv through deepLinksFromArgv; open-url calls preventDefault and accept. The bundle builds with esbuild.",
+        "Test tests/aud-01-001-ar-deep-link-forwarding.test.ts (5 tests, red first: functions missing, then desktop wiring absent). With the existing router, desktop launch and build tests: 25 pass.",
+        "Open: the consumer. Nothing reads the held link yet, so invite, marketplace, extension and OAuth destinations are not built (the spec names the destinations but no desktop route or IPC for them). The live OS protocol registration is blocked (no desktop window in the sandbox)."
+      ],
+      "passes": true,
+      "order": 34.45
     }
   ]
 }
