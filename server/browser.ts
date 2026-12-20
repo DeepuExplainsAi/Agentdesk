@@ -216,6 +216,8 @@ export class BrowserService {
       const lesson = core.require<any>('browserLessons', id);
       const tab = core.require<BrowserTab>('browserTabs', tabId);
       if (tab.agentId !== lesson.agentId) throw new PublicError('Lesson agent mismatch');
+      // Spec file 01 row 22: no replay on a tab that holds unsubmitted secret input.
+      if (this.captureProtected.has(tabId)) throw new PublicError('Replay paused during secure input');
       return this.replayProcedure(
         browserProcedure.parse({
           version: 1,
@@ -260,6 +262,8 @@ export class BrowserService {
     });
     core.handlers.set('browser.navigate', async ({ id, url }) => {
       const tab = core.require<BrowserTab>('browserTabs', id);
+      // Spec file 01 row 22: no navigation while unsubmitted secret input is in the tab.
+      if (this.captureProtected.has(id)) throw new PublicError('Navigation paused during secure input');
       const target = validateBrowserUrl(url);
       const page = await this.page(id);
       await this.goto(page, target);

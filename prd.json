@@ -12822,6 +12822,21 @@
       ],
       "passes": true,
       "order": 35.12
+    },
+    {
+      "id": "AUD-01-022-B",
+      "title": "Protected state blocks navigation and replay: browser.navigate and browser.replay refuse a tab that holds unsubmitted secret input, before any page opens",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1039 (## File 01 Architectur)",
+      "spec_line": "68",
+      "spec_text": "Protected Secret State and Navigation Blockade: Injecting stored passwords or card numbers places the tab into a protected authentication state. While unsubmitted secrets or filled card fields exist, agent screenshot captures, DOM inspec...",
+      "acceptance": [
+        "server/browser.ts: browser.navigate throws Navigation paused during secure input; browser.replay throws Replay paused during secure input; both check captureProtected first.",
+        "Test tests/aud-01-022-b-protected-navigation.test.ts (2 tests, red first: navigate tried to open a page, replay failed on its own parse). Browser-related tests pass (74 tests in 16 files).",
+        "Still open on AUD-01-022: the live check that the protected state clears after the page scan, and the browser capture refusals with a real page (Chromium not installed)."
+      ],
+      "passes": true,
+      "order": 35.13
     }
   ]
 }

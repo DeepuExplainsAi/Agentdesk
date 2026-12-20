@@ -178,3 +178,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-049-E: exit frame and spawn env in utility child (2 tests, red first).
 - AUD-01-049-F: runInChild with timeout, output cap, spawn error mapping (4 tests, red first).
 - AUD-01-049-G: provider probes go through the utility child when it starts (4 tests, red first; 92 runner files pass).
+- AUD-01-022-B: navigate and replay refuse a protected tab (2 tests, red first).
