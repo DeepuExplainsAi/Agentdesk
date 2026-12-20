@@ -12673,6 +12673,22 @@
       ],
       "passes": true,
       "order": 35.03
+    },
+    {
+      "id": "AUD-04-081-H",
+      "title": "Mail pool semantics for wiring: unusable idle clients closed, broken release discards and hands waiters a fresh client, login refusals do not freeze growth, reset retires in-use clients",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1475 (## File 04 Edge cases)",
+      "spec_line": "185",
+      "spec_text": "Connection Pool and Adaptive Throttling: Evicts idle spare pooled IMAP and SMTP clients after 90,000 milliseconds (60,000 milliseconds SMTP idle). Provider rate-limit or throttle rejections trigger exponential account cooldown timers dou...",
+      "acceptance": [
+        "server/mail-pool.ts: usable() drops dead idle clients before handing one out; release(true) discards and gives the next queued waiter a fresh client; freezes() lets a caller exempt failures from the growth freeze; reset() closes idle clients and retires in-use ones on release.",
+        "Pool maximum is an implementation choice (the spec gives none); the service sets it in slice AUD-04-081-I.",
+        "Test tests/aud-04-081-h-pool-semantics.test.ts (5 tests, red first). Existing pool, retry-after and mail tests pass (50 tests in 8 files).",
+        "Test-setup correction before green: the reset test needed two slots (max 2) so the idle and busy clients differ."
+      ],
+      "passes": true,
+      "order": 35.04
     }
   ]
 }
