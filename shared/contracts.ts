@@ -279,7 +279,7 @@ export const commandSchemas = {
       dockPreferences: surfacePreferences.optional(),
       islandPreferences: surfacePreferences.optional(),
       responseStyle: z.enum(['live', 'final']).optional(),
-      sharedInstructions: z.string().max(16000).optional(),
+      sharedInstructions: z.string().max(8000).optional(),
       defaultInstructions: z.string().max(16000).optional(),
       defaultProvider: z.string().max(120).optional(),
       defaultModel: z.string().max(120).optional(),

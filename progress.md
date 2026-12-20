@@ -192,3 +192,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 11:42:30 UTC (after AU, AV, AW, 253-D, 253-E): 335 files, 1139 passed, 2 skipped, exit 0 (/tmp/vitest_loop32.log).
 - AUD-00-249-C: folder lock in drain (1 test, red first).
 - Self-verify: end-to-end turn through the mock passes (26 pass, 0 fail, 1 blocked).
+- AUD-04-003-F: shared instructions cap 8000.

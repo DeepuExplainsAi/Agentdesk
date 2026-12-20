@@ -191,7 +191,7 @@ export default function LocalPreferences(props: { name: string }) {
               {tr('m5458642e1d3d')}
               <textarea
                 rows="8"
-                maxlength="16000"
+                maxlength="8000"
                 value={shared()}
                 onInput={(e) => setShared(e.currentTarget.value)}
               />

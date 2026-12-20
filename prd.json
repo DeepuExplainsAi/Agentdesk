@@ -12994,6 +12994,21 @@
       ],
       "passes": true,
       "order": 26.7
+    },
+    {
+      "id": "AUD-04-003-F",
+      "title": "Server-wide shared About-Me and Rules instructions are capped at 8,000 characters (contract and preferences textarea); was 16,000",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1362 (## File 04 Edge cases)",
+      "spec_line": "14",
+      "spec_text": "Agent Configuration Caps: Maximum 100 agents in standard interface lists and 500 host-level agents; agent name up to 80 characters; agent job title up to 120 characters; agent description up to 2,000 characters; model identifier up to 16...",
+      "acceptance": [
+        "shared/contracts.ts settings.update: sharedInstructions max(8000). src/components/LocalPreferences.tsx shared textarea maxlength 8000. Per-agent instructions (32000) and defaultInstructions are unchanged.",
+        "Test tests/aud-04-003-f-shared-instructions-cap.test.ts: 2 tests, red first (contract accepted 8001, textarea 16000), then green. Seven related tests (41) pass; tsc exits 0.",
+        "Open on AUD-04-003: 64 memories per agent and 32 per channel (500-character entries), 64 shared tables (64-character names), 32 skills per agent."
+      ],
+      "passes": true,
+      "order": 34.51
     }
   ]
 }
