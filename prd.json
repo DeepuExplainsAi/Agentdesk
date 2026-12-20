@@ -441,7 +441,7 @@
       "passes": false,
       "order": 25,
       "blocked": true,
-      "reason": "Folder write-exclusivity and browser exclusive-control locks need a per-turn write target and browser-control flag that no turn carries (Agent.folder is a sidebar folder). Host turn cap is already enforced in drain (threadsAtSameTime, maxActive). Turn-gate rules are unit-tested. Needs the write-target model before wiring."
+      "reason": "Browser exclusive-control lock needs a per-turn browser-control flag that turns do not carry. Folder lock is wired (AUD-00-249-C, decision: runner folder as write target)."
     },
     {
       "id": "AUD-00-253",
@@ -12979,6 +12979,21 @@
       ],
       "passes": true,
       "order": 26.6
+    },
+    {
+      "id": "AUD-00-249-C",
+      "title": "Folder write lock in the turn drain: a queued turn whose runner folder is held waits; turns on other folders start; the ticket is released when the run ends",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L973 (## File 00 inventory,)",
+      "spec_line": "670",
+      "spec_text": "Enforces host turn limits, folder write-exclusivity locks, browser exclusive-control locks, duplicate-deliver...",
+      "acceptance": [
+        "Decision (task_plan.md): the write target of a turn is the working folder of its runner definition, runners[provider].cwd (AUD-00-087 A). server/runtime.ts holds a turn gate (folderGate) and the drain takes a ticket before a run; the run finally releases it.",
+        "Test tests/aud-00-249-c-folder-lock-drain.test.ts: 1 test (3 checks), red first (folderGate missing), then green. With 28 runtime, drain, turn and preflight test files: 84 pass. tsc exits 0.",
+        "Open: the browser lock needs a per-turn browser-control flag that turns do not carry (not decided); the browser lock is not wired."
+      ],
+      "passes": true,
+      "order": 26.7
     }
   ]
 }

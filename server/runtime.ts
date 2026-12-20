@@ -1,5 +1,6 @@
 import { advanceDelegations } from './delegation';
 import { orderForDrain } from './turn-scheduler';
+import { createTurnGate } from './turn-gate';
 import { laneMayDrain, preflightHolds } from './preflight-decision';
 import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
@@ -18,6 +19,8 @@ const THINKING_CAP = 65536;
 
 export class Runtime {
   active = new Map<string, { abort: AbortController; agentId: string; deliveryId: string }>();
+  /** Spec file 00, row 249: one writer per folder. The folder is the runner definition's cwd (decision in task_plan.md). */
+  readonly folderGate = createTurnGate({ maxTurns: Number.MAX_SAFE_INTEGER });
   readonly maxActive = Math.max(
     1,
     Math.min(64, Number(process.env.AGENTDESK_MAX_ACTIVE_DELIVERIES) || 4),
@@ -123,9 +126,15 @@ export class Runtime {
         this.core.delivery({ ...d, status: 'error', error: 'Agent was deleted' });
         continue;
       }
+      const ticket = this.folderGate.tryEnter({
+        agentId: agent.id,
+        folder: this.core.store.get<{ cwd?: string }>('runners', agent.provider)?.cwd,
+      });
+      if (!ticket) continue;
       const abort = new AbortController();
       this.active.set(d.conversationId, { abort, agentId: d.agentId, deliveryId: d.id });
       void this.run(d, agent, abort.signal).finally(() => {
+        ticket.release();
         this.active.delete(d.conversationId);
         const a = this.core.store.get<Agent>('agents', d.agentId);
         if (a && !Array.from(this.active.values()).some((r) => r.agentId === a.id))
