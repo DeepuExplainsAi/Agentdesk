@@ -42,6 +42,9 @@ import type { Runtime } from './runtime';
 import type { Agent, Delivery, Provider } from '../shared/types';
 import type { Secrets } from './secrets';
 import { childEnvironment } from './child-environment';
+import { createChildLauncher } from './child-launcher';
+import { startUtilityChild } from './utility-launcher';
+import { runInChild } from './child-run';
 import { registerSecretValue, redactSecrets } from './secret-redaction';
 import { assertSpawnAllowed, trackProcess } from './safe-mode';
 import { PublicError, SessionUnavailableError, ToollessUnsupportedError } from './public-error';
@@ -814,7 +817,48 @@ async function runPersistentTurn(
   }
 }
 /** Bounded inspection also supports conventional plain-text --version/model commands. */
-export async function inspectCommand(def: Definition, args: string[], env: NodeJS.ProcessEnv = {}) {
+export type InspectLimits = { timeoutMs: number; maxBytes: number };
+const INSPECT_LIMITS: InspectLimits = { timeoutMs: 10000, maxBytes: 64000 };
+function definedEnvironment(env: NodeJS.ProcessEnv): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [name, value] of Object.entries(env)) if (value !== undefined) out[name] = value;
+  return out;
+}
+// One launcher for every probe, so its startup fallback (spec file 00 row 151) persists across probes.
+const probeLauncher = createChildLauncher(startUtilityChild);
+
+/**
+ * Runs a provider probe (version or model listing). The utility child spawns it when it starts; otherwise the
+ * coordinator spawns it directly. Both paths share the timeout, the output cap and the messages.
+ */
+export async function inspectCommand(
+  def: Definition,
+  args: string[],
+  env: NodeJS.ProcessEnv = {},
+  limits: InspectLimits = INSPECT_LIMITS,
+) {
+  assertSpawnAllowed();
+  const session = await probeLauncher.session();
+  if (session.mode === 'direct') return inspectDirect(def, args, env, limits);
+  const child = session.child;
+  const untrack = trackProcess(() => void child.close());
+  try {
+    const result = await runInChild(
+      child,
+      def.command,
+      [...def.args, ...args],
+      definedEnvironment({ ...childEnvironment(), ...env }),
+      { cwd: def.cwd, ...limits },
+    );
+    if (result.code !== 0) throw new PublicError('Command inspection failed');
+    return result.stdout.slice(0, 4000).trim();
+  } finally {
+    untrack();
+    await child.close();
+  }
+}
+
+async function inspectDirect(def: Definition, args: string[], env: NodeJS.ProcessEnv, limits: InspectLimits) {
   assertSpawnAllowed();
   return new Promise<string>((resolve, reject) => {
     const child = spawn(def.command, [...def.args, ...args], {
@@ -839,7 +883,7 @@ export async function inspectCommand(def: Definition, args: string[], env: NodeJ
       error ? reject(error) : resolve(text.slice(0, 4000).trim());
     };
     const untrack = trackProcess(() => finish(new PublicError('Server shutting down')));
-    const timer = setTimeout(() => finish(new PublicError('Command inspection timed out')), 10000);
+    const timer = setTimeout(() => finish(new PublicError('Command inspection timed out')), limits.timeoutMs);
     child.on('error', () => finish(new PublicError('Command not installed')));
     child.on('close', (code) =>
       finish(code === 0 ? undefined : new PublicError('Command inspection failed')),
@@ -847,11 +891,11 @@ export async function inspectCommand(def: Definition, args: string[], env: NodeJ
     child.stdout.on('data', (b) => {
       bytes += b.length;
       text += b.toString('utf8');
-      if (bytes > 64000) finish(new PublicError('Inspection output limit'));
+      if (bytes > limits.maxBytes) finish(new PublicError('Inspection output limit'));
     });
     child.stderr.on('data', (b) => {
       bytes += b.length;
-      if (bytes > 64000) finish(new PublicError('Inspection output limit'));
+      if (bytes > limits.maxBytes) finish(new PublicError('Inspection output limit'));
     });
   });
 }

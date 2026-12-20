@@ -12806,6 +12806,22 @@
       ],
       "passes": true,
       "order": 35.11
+    },
+    {
+      "id": "AUD-01-049-G",
+      "title": "Provider probes (version and model listing) are spawned by the utility child when the launcher starts one, else directly; both share the timeout, the output cap and the messages",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1076 (## File 01 Architectur)",
+      "spec_line": "151",
+      "spec_text": "Protocol and Resilience: Handshakes ready state on boot, then multiplexes request IDs for spawn, stdin, stdin-end, release-output (detaches OS output pipes cleanly without closing child handles prematurely), and kill, streaming binary st...",
+      "acceptance": [
+        "server/runner.ts inspectCommand picks the session from one module-level createChildLauncher (fallback persists across probes); inspectDirect is the unchanged direct path with parameterized limits.",
+        "The child path merges the saved environment with the sanitized base and drops undefined values; the child is closed after each probe and tracked for shutdown.",
+        "Test tests/aud-01-049-g-inspect-child.test.ts (4 tests, red first: 2 failed on parent process and limits). Probe, adapter, runner and cwd tests pass: 308 tests in 92 files.",
+        "Still open on AUD-01-049: turn spawns (runner runOneShot and runPersistentTurn, runtime.ts, mcp-client.ts) keep their own spawn: they need detached groups, fd 3 anchor and steering pipes, which the child protocol does not carry."
+      ],
+      "passes": true,
+      "order": 35.12
     }
   ]
 }
