@@ -30,6 +30,7 @@ import type {
   Provider,
 } from '../shared/types';
 import { Store } from './db';
+import { EDIT_LOCK_MS } from './mailbox';
 export const uid = (prefix: string) => `${prefix}-${randomUUID()}`;
 export const defaultSettings: Settings = {
   workspaceName: 'My workspace',
@@ -1410,6 +1411,13 @@ export class Core {
           preview,
           text: input.text ?? d.text,
           queueOrder: input.queueOrder ?? d.queueOrder,
+          // A release (hold false or an approved preview) ends the edit; a text edit starts a new lock (AUD-01-076).
+          editLockedUntil:
+            input.hold === false || input.approvePreview
+              ? 0
+              : textChanged
+                ? Date.now() + EDIT_LOCK_MS
+                : d.editLockedUntil,
           status:
             preview?.status === 'pending'
               ? 'held'

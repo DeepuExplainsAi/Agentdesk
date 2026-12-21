@@ -2,6 +2,7 @@ import { advanceDelegations } from './delegation';
 import { orderForDrain } from './turn-scheduler';
 import { globalTurnSlots, mayStartTurn } from './global-slots';
 import { claimCoalesced, releaseCoalesced } from './turn-claim';
+import { isEditLocked } from './edit-lock';
 import { createTurnGate } from './turn-gate';
 import { laneMayDrain, preflightHolds, usageLimitHold } from './preflight-decision';
 import { QuestionPendingError } from './public-error';
@@ -29,6 +30,7 @@ export class Runtime {
   scheduled = false;
   /** Timed re-checks for usage-limit holds, keyed by reset time (AUD-03-112). */
   private holdTimers = new Map<number, ReturnType<typeof setTimeout>>();
+  private lockTimers = new Map<number, ReturnType<typeof setTimeout>>();
   steerRunning?: (deliveryId: string, text: string) => Promise<boolean>;
   constructor(readonly core: Core) {
     core.onSteer = async (delivery) => {
@@ -97,7 +99,18 @@ export class Runtime {
     if (this.closed) return;
     advanceDelegations(this.core);
     // Spec file 01 section 7.2: human turns first, then the oldest (turn-scheduler orderForDrain).
-    for (const d of orderForDrain(this.core.snapshot().deliveries)) {
+    const now = Date.now();
+    const deliveries = this.core.snapshot().deliveries;
+    // AUD-01-076: an edited queued item is re-checked when its edit lock expires. One timer per expiry time.
+    for (const d of deliveries) {
+      if (d.status !== 'queued' || !isEditLocked(d, now) || this.lockTimers.has(d.editLockedUntil!)) continue;
+      const until = d.editLockedUntil!;
+      const timer = setTimeout(() => this.schedule(), until - now);
+      timer.unref?.();
+      this.lockTimers.set(until, timer);
+      setTimeout(() => this.lockTimers.delete(until), until - now + 1).unref?.();
+    }
+    for (const d of orderForDrain(deliveries, now)) {
       const preferences = this.core.store.get<any>('settings', 'preferences');
       if (!mayStartTurn(this.globalSlots, this.active.size)) break;
       if (preferences?.threadsAtSameTime && this.active.size >= preferences.threadsAtSameTime) break;

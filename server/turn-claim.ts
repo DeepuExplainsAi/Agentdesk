@@ -1,5 +1,6 @@
 // Spec file 01 (AUD-01-078): a lane turn claims the head delivery with the co-queued agent replies and plan
 // continuations of its conversation. Claimed members wait for the head's run and are released when it ends.
+import { isEditLocked } from './edit-lock';
 import type { Core } from './core';
 import type { QueuedItem } from './turn-coalesce';
 
@@ -14,12 +15,13 @@ export function deliveryKind(d: Queued): QueuedItem['kind'] {
 }
 
 /** Co-queued members for the head: queued, unclaimed, same conversation, agent replies or plan continuations. Same rule as coalesceBatch. */
-export function claimBatch<T extends Queued>(head: T, queued: T[]): T[] {
+export function claimBatch<T extends Queued & { editLockedUntil?: number }>(head: T, queued: T[]): T[] {
   const co = queued.filter(
     (m) =>
       m.id !== head.id &&
       m.status === 'queued' &&
       !m.claimedBy &&
+      !isEditLocked(m, Date.now()) &&
       m.conversationId === head.conversationId &&
       ['agent-reply', 'plan-continuation'].includes(deliveryKind(m)),
   );

@@ -1,4 +1,5 @@
 // Spec file 01, section 7.2: global slot arbitration and ordered pre-flight holds. Pure.
+import { isEditLocked } from './edit-lock';
 
 export const PREFLIGHT_HOLDS = [
   'providers-not-ready',
@@ -56,10 +57,11 @@ export function deliveryOrigin(d: {
 }
 
 /** Queued deliveries in the order the drain should start them: human first, then oldest (createdAt, then queue order). */
-export function orderForDrain<T extends { status: string; createdAt: number; queueOrder: number }>(
-  deliveries: T[],
-): T[] {
-  const queued = deliveries.filter((d) => d.status === 'queued');
+export function orderForDrain<
+  T extends { status: string; createdAt: number; queueOrder: number; editLockedUntil?: number },
+>(deliveries: T[], now: number = Date.now()): T[] {
+  // AUD-01-076: an edited queued item is not started until its edit lock expires.
+  const queued = deliveries.filter((d) => d.status === 'queued' && !isEditLocked(d, now));
   return queued
     .map((d) => ({ d, rank: RANK[deliveryOrigin(d as any)] }))
     .sort((a, b) => a.rank - b.rank || a.d.createdAt - b.d.createdAt || a.d.queueOrder - b.d.queueOrder)

@@ -107,6 +107,8 @@ export type ReportedUsage = {
 export type Delivery = {
   /** Set on co-queued replies and continuations while their head's run is in progress (AUD-01-078). */
   claimedBy?: string;
+  /** Set when the queued text is edited; the drain skips the item until this time (AUD-01-076). */
+  editLockedUntil?: number;
   contextState?: 'compacting';
   /** A stream break left a partial answer that the user can resume. */
   resumable?: boolean;
