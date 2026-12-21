@@ -1,5 +1,6 @@
 import { ProviderPool, type PoolHealth } from './provider-pool';
 import { providerTiming } from './provider-timing';
+import { recordSessionEvent } from './session-state';
 import { turnHistory } from './turn-history';
 import { ProviderQueue } from './provider-queue';
 import { contextPolicy } from './provider-preferences';
@@ -1302,6 +1303,7 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
       if (!def.enabled) throw new PublicError('Runner disabled');
       const key = `${a.id}-${d.conversationId}`,
         session = core.store.get<any>('runnerSessions', key);
+      const sessionRef = { id: key, agentId: a.id, conversationId: d.conversationId };
       const policy = contextPolicy(core, a);
       const context = reservePeerContext(
         d.packet,
@@ -1470,6 +1472,8 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
         );
         completed = true;
       } finally {
+        // A user cancel is not a provider error, so it does not count toward Failed (AUD-03-113).
+        if (!signal?.aborted) recordSessionEvent(core.store, sessionRef, completed ? 'turn-ok' : 'turn-error');
         try {
           for (const finish of reportedTools.values())
             finishTrace(finish, completed ? 'unknown' : 'error');

@@ -301,3 +301,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-003-H: shared tables 64 and name 64; skill cap 32 already present (regression test). Parent AUD-04-003 open only for per-channel memory cap (needs channel key).
 - Checkpoint 11:53:29 UTC: 339 files, 1149 passed, 2 skipped, exit 0.
 - AUD-00-255-B: stall deadline 300 s and idle 600 s from config; stall timer in ProviderPool.turn; parent closed. Recorded values: AGENTDESK_PROVIDER_STALL_SECONDS (300), AGENTDESK_PROVIDER_IDLE_SECONDS (600).
+- AUD-03-113-A: session states and failure transition; parent closed. Decision: Failed does not block turns.

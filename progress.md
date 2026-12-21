@@ -199,3 +199,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-021 parent: all three Vault injection checks built and test-proven (B, C); crosswalk row 21 updated. Live browser check blocked (no Chromium), noted, not a spec clause.
 - AUD-01-022 parent: navigation blockade (A) and protected-state refusals (B) built and test-proven; crosswalk row 22 updated. Live checks blocked (no Chromium).
 - AUD-00-255-B done (5 tests, red first). Next: AUD-00-081 provider add dialogs.
+- AUD-03-113-A done. Next: provider add dialogs AUD-00-089 (delete confirmation), then 091, 090, 086, 085, 081.
