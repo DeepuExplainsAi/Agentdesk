@@ -205,3 +205,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-091-A done. Next: AUD-00-090 standalone key-entry dialog.
 - AUD-00-090-A done. Next: AUD-00-086 (per-model fields in the custom provider editor).
 - AUD-00-086-A done. Next: AUD-00-085 (discovery list of community and unlisted runtimes), then 081, 113 (done), then the chat path (AUD-01-076).
+- Blocked 00-085, 00-081 with reasons. Next: chat path AUD-01-076.

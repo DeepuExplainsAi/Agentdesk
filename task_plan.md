@@ -306,3 +306,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-091-A: discovery review dialog with one-click register. Parent stays open: CLI tool detection not built.
 - AUD-00-090-A: key pool form in a modal (provider.accounts validates keys); parent closed. Test after the change (disclosed).
 - AUD-00-086-A: per-model details (contract, server refusals, editor block); parent closed.
+- AUD-00-085 blocked: spec names no runtimes or link targets (spec-owner). AUD-00-081 blocked: AI sign-in needs provider endpoints and a real account (external).

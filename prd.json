@@ -4913,7 +4913,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 271
+      "order": 271,
+      "blocked": true,
+      "reason": "Live part blocked: AI provider sign-in needs each provider's device-authorization and token endpoints and a real account. The spec names none of them, and no test can reach a real provider. MCP app OAuth (held) is unchanged."
     },
     {
       "id": "AUD-00-082",
@@ -4985,7 +4987,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 275
+      "order": 275,
+      "blocked": true,
+      "reason": "Spec owner decision: the spec (00 inventory row 233) names no community or unlisted runtimes and no configuration link targets; the list and its links cannot be built without inventing them. Dialog stays out until those are chosen."
     },
     {
       "id": "AUD-00-086",
