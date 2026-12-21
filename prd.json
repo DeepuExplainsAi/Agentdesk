@@ -1260,6 +1260,20 @@
       "order": 64
     },
     {
+      "id": "AUD-01-091-A",
+      "title": "Repository loop guard (3 automated runs per target in 10 minutes; 60-minute self-event suppression) and media semaphores (4 credit, 2 subscription)",
+      "acceptance": [
+        "server/repo-loop-guard.ts: RepositoryLoopGuard (allowRun, botActed, suppressesSelfEvent), REPO_GUARD, mediaSemaphores() built on LaunchGate.",
+        "Test tests/aud-01-091-repo-loop-guard.test.ts: 4 tests, red first (module missing). Not wired to a repository event source or a media queue yet.",
+        "Parent open: wiring of the guard and semaphores."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1133 (## File 01 Architectur)",
+      "order": 26.112
+    },
+    {
       "id": "AUD-01-095",
       "title": "Encrypted Linked-Device Messenger Driver (QR-Paired Local Multi-Device Protocol)",
       "phase": "P1",
