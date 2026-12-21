@@ -1138,6 +1138,20 @@
       "order": 58
     },
     {
+      "id": "AUD-01-084-A",
+      "title": "Provider-account-model hold times (known reset plus 30 s; unknown poll 15 min; transient 10 min; credential back-off to 60 min) and next untried backup model",
+      "acceptance": [
+        "server/provider-holds.ts: HOLD_TIMES, holdUntil(reason, now), nextBackupModel(order, blocked, tried).",
+        "Test tests/aud-01-084-hold-cascade.test.ts: 5 tests, red first (module missing). Assumption disclosed: the credential back-off grows by doubling from 10 minutes (the spec gives only the 60-minute cap). Not wired to providers.ts or the failover path.",
+        "Parent open: wiring of holds and the sequential failover into the turn lifecycle."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1126 (## File 01 Architectur)",
+      "order": 26.115
+    },
+    {
       "id": "AUD-01-086",
       "title": "Human-in-the-loop prompts (clarifying questions, shell approvals, file edits,",
       "phase": "P1",
