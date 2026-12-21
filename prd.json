@@ -5198,8 +5198,24 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 280
+      "passes": true,
+      "order": 280,
+      "reason": null
+    },
+    {
+      "id": "AUD-00-091-B",
+      "title": "CLI tool detection in the review dialog: provider.discover lists installed CLI adapters not yet registered; Register runs adapter.test",
+      "acceptance": [
+        "server/providers.ts provider.discover: tools from shared/adapters filtered by findBinary and absence of provider adapter-<id>; the dialog opens for found servers or tools.",
+        "src/components/Depth.tsx: tools list with Register (adapter.test removes it on success). No new locale keys (reuses the Register and hint strings).",
+        "Tests tests/aud-00-091-cli-tools.test.ts: 3 tests; red first (tools missing). The missing-binary test is weak red (fails on undefined) and is disclosed. Source assertion in aud-00-091-detect-review-dialog updated to the new open condition. 59 adapter, provider and depth files (249 tests) pass; tsc exits 0.",
+        "Parent closed: model servers (091-A) and CLI tools (091-B) are built. The live CLI answer in adapter.test needs a real CLI; not run here."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L801 (## File 00 inventory,)",
+      "order": 26.105
     },
     {
       "id": "AUD-00-091-A",

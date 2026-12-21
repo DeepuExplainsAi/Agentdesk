@@ -27,6 +27,8 @@ import type { Core } from './core';
 import { uid } from './core';
 import type { Runtime } from './runtime';
 import type { Secrets } from './secrets';
+import { adapters as cliAdapters } from '../shared/adapters';
+import { findBinary } from './adapters';
 import type { Agent, Delivery, Provider } from '../shared/types';
 export function registerProviders(
   core: Core,
@@ -241,7 +243,11 @@ export function registerProviders(
         });
       } catch {}
     }
-    return { found };
+    // AUD-00-091: installed CLI tools (found on PATH) that are not registered as providers yet.
+    const tools = cliAdapters
+      .filter((a) => findBinary(a.binary) && !core.store.get('providers', 'adapter-' + a.id))
+      .map((a) => ({ id: a.id, name: a.name }));
+    return { found, tools };
   });
   runtime.external = async (a, d, delta, signal) => {
     const candidates = [

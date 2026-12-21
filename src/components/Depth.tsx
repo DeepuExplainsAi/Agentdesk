@@ -63,6 +63,7 @@ export function RunnerManager() {
     [backups, setBackups] = createSignal('[]'),
     [windowTokens, setWindowTokens] = createSignal(16000),
     [found, setFound] = createSignal<any[]>([]),
+    [tools, setTools] = createSignal<any[]>([]),
     [reviewOpen, setReviewOpen] = createSignal(false);
   const run = async (c: string, v: unknown = {}) => {
     const result = await act(c, v);
@@ -266,8 +267,9 @@ export function RunnerManager() {
             const r = await run('provider.discover');
             if (r) {
               setFound(r.found);
-              if (r.found.length) setReviewOpen(true);
-              notify(r.found.length ? tr('mc1d99ff9459c') : tr('me5d246e24821'));
+              setTools(r.tools);
+              if (r.found.length || r.tools.length) setReviewOpen(true);
+              notify(r.found.length + r.tools.length ? tr('mc1d99ff9459c') : tr('me5d246e24821'));
             }
           }}
         >
@@ -280,9 +282,26 @@ export function RunnerManager() {
             onClose={() => setReviewOpen(false)}
           >
             <Show
-              when={found().length}
+              when={found().length + tools().length}
               fallback={<p class="muted">{tr('detectReviewDone')}</p>}
             >
+              <For each={tools()}>
+                {(t) => (
+                  <div class="setting-row">
+                    <span>{t.name}</span>
+                    <button
+                      onClick={async () => {
+                        // adapter.test runs the CLI once and registers it as a provider only when it answers.
+                        const r = await run('adapter.test', { id: t.id });
+                        if (r) setTools(tools().filter((x) => x.id !== t.id));
+                      }}
+                    >
+                      {tr('m3b887c9884f2')}
+                      {t.name}
+                    </button>
+                  </div>
+                )}
+              </For>
               <For each={found()}>
                 {(p) => (
                   <div class="setting-row">

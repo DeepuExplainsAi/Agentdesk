@@ -17,7 +17,7 @@ it('every locale has the review dialog strings', () => {
 
 it('discovery opens the review dialog, and each Register removes that server from the review list', () => {
   const src = readFileSync(join(process.cwd(), 'src', 'components', 'Depth.tsx'), 'utf8');
-  expect(src).toContain('if (r.found.length) setReviewOpen(true);');
+  expect(src).toContain('if (r.found.length || r.tools.length) setReviewOpen(true);');
   expect(src).toContain("tr('detectReviewTitle')");
   expect(src).toContain("await run('provider.save', { ...p, enabled: true });");
   expect(src).toContain('setFound(found().filter((f) => f.name !== p.name));');
