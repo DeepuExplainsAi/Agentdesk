@@ -1366,8 +1366,24 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 67
+      "passes": true,
+      "order": 67,
+      "reason": null
+    },
+    {
+      "id": "AUD-01-098-B",
+      "title": "Launch gate and per-key breaker wired into the provider pool cold start and crash restarts",
+      "acceptance": [
+        "server/provider-pool.ts: PoolOptions.launch; launchGated (gate permit held until spawn, error or exit); breakerOf per slot; gone() counts quick crashes and sets failed when tripped.",
+        "server/runner.ts: one host-wide LaunchGate and a LaunchBreaker per key in providerPool().",
+        "Test tests/aud-01-098-pool-launch.test.ts: 3 tests, red first (options missing). Related set: 130 files (481 tests) pass; tsc exits 0.",
+        "Assumption: a tripped breaker stays failed until restart from the provider manager."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1145 (## File 01 Architectur)",
+      "order": 26.12
     },
     {
       "id": "AUD-01-098-A",

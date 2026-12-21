@@ -1,6 +1,7 @@
 import { isIdleReclaimable, isStalled } from './provider-health';
 import { RECLAIM_SWEEP_MS } from './idle-reclaim';
 import { PROVIDER_IDLE_INTERVAL_MS, PROVIDER_TURN_STALL_MS } from './provider-timing';
+import { type LaunchGate, type LaunchBreaker } from './launch-gate';
 // Long-lived provider processes: one child per provider key serves many turns.
 // A turn is one JSON line on stdin and the child's lines until a {"type":"turn.end"} line.
 // A child that exits restarts after an exponential backoff (capped). Health is reported on every
@@ -27,6 +28,8 @@ export type PoolHealth = {
 };
 export type PoolOptions = {
   spawn: (key: string) => ChildProcess;
+  /** AUD-01-098: cold launches take a gate permit (held until the child spawns, fails or exits); a tripped breaker stops restarts. */
+  launch?: { gate: LaunchGate; breakerFor: () => LaunchBreaker };
   /** The child leads its own process group; a stop signals the whole group. */
   group?: boolean;
   baseMs?: number;
@@ -55,6 +58,8 @@ type Slot = {
   cleanup?: Promise<void>;
   /** The running turn's stdout consumer; undefined between turns. */
   sink?: (chunk: string) => void;
+  /** AUD-01-098: crash breaker for this provider key (set when a launch gate is configured). */
+  breaker?: LaunchBreaker;
   /** True while a turn is running; a running turn is never reclaimed. */
   running?: boolean;
   /** When the process last started or finished a turn (spec file 01 row 303 idle clock). */
@@ -102,8 +107,48 @@ export class ProviderPool {
     }
     return slot;
   }
-  private start(key: string, slot: Slot) {
+  /** One breaker per provider key, so one provider's crashes never stop another. */
+  private breakerOf(slot: Slot): LaunchBreaker {
+    slot.breaker ??= this.opts.launch!.breakerFor();
+    return slot.breaker;
+  }
+  /** Starts a child through the launch gate when one is configured; without a gate the start is synchronous. */
+  private launchGated(key: string, slot: Slot): Promise<void> {
+    const launch = this.opts.launch;
+    if (!launch) {
+      this.start(key, slot);
+      return Promise.resolve();
+    }
+    const breaker = this.breakerOf(slot);
+    const refuse = () => {
+      this.set(slot, key, { state: 'failed', pid: undefined });
+      return Promise.reject(new PublicError('Provider failed; restart it from the provider manager'));
+    };
+    if (breaker.tripped()) return refuse();
+    return launch.gate.acquire().then((release) => {
+      if (this.closed || slot.child) {
+        release();
+        return;
+      }
+      if (breaker.tripped()) {
+        release();
+        return refuse();
+      }
+      this.start(key, slot, release);
+      const started = slot.child as ChildProcess | undefined;
+      if (started && started.pid === undefined) {
+        this.failedStart(key, slot, started);
+        throw new PublicError('Provider could not start');
+      }
+    });
+  }
+  private start(key: string, slot: Slot, release?: () => void) {
     const child = this.opts.spawn(key);
+    if (release) {
+      child.once('spawn', release);
+      child.once('error', release);
+      child.once('exit', release);
+    }
     slot.child = child;
     slot.startedAt = this.now();
     slot.lastUsedAt = slot.startedAt;
@@ -152,6 +197,14 @@ export class ProviderPool {
       this.set(slot, key, { state: 'failed', pid: undefined, lastExit: code, restarts });
       return;
     }
+    if (this.opts.launch) {
+      const breaker = this.breakerOf(slot);
+      breaker.crashed(slot.startedAt, this.now());
+      if (breaker.tripped()) {
+        this.set(slot, key, { state: 'failed', pid: undefined, lastExit: code, restarts });
+        return;
+      }
+    }
     const backoffMs = Math.min(this.maxMs, this.baseMs * 2 ** (slot.failures - 1));
     this.set(slot, key, {
       state: 'restarting',
@@ -165,7 +218,7 @@ export class ProviderPool {
       slot.timer = undefined;
       if (this.closed) return;
       void cleanup.then(() => {
-        if (!this.closed && !slot.child && !slot.timer) this.start(key, slot);
+        if (!this.closed && !slot.child && !slot.timer) void this.launchGated(key, slot).catch(() => {});
       });
     }, backoffMs);
   }
@@ -245,6 +298,9 @@ export class ProviderPool {
       }
       if (slot.cleanup)
         return slot.cleanup.then(() => this.turn(key, slot, request, onLine, signal));
+      if (this.opts.launch) {
+        return this.launchGated(key, slot).then(() => this.turn(key, slot, request, onLine, signal));
+      }
       this.start(key, slot);
       const started = slot.child as ChildProcess | undefined;
       if (started && started.pid === undefined) {

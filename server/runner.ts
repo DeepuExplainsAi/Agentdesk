@@ -1,4 +1,7 @@
 import { ProviderPool, type PoolHealth } from './provider-pool';
+import { LaunchBreaker, LaunchGate } from './launch-gate';
+/** AUD-01-098: one host-wide cold-launch gate; each provider key gets its own crash breaker. */
+const coldLaunchGate = new LaunchGate();
 import { providerTiming } from './provider-timing';
 import { recordSessionEvent } from './session-state';
 import { turnHistory } from './turn-history';
@@ -744,6 +747,7 @@ function providerPool(): ProviderPool {
         });
       },
       group: process.platform !== 'win32',
+      launch: { gate: coldLaunchGate, breakerFor: () => new LaunchBreaker() },
     });
   // Spec file 00 row 255 / file 01 row 303: idle provider processes are reclaimed on the sweep; close() stops it.
   if (!persistentPool.sweepRunning()) persistentPool.startIdleSweep();
