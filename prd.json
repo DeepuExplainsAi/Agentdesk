@@ -1034,7 +1034,8 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 54
+      "order": 54,
+      "reason": "Spec file 01 row 80 names single-turn and multi-task agents, but no agent field or rule says which kind an agent is; spec-owner decision (also gates the channel-turn hold in AUD-03-112)."
     },
     {
       "id": "AUD-01-081",
@@ -1071,6 +1072,20 @@
       ],
       "passes": false,
       "order": 56
+    },
+    {
+      "id": "AUD-01-082-A",
+      "title": "Transient recovery timings: session-busy backoff 15 s to 120 s, 3 resume retries, 5 s stalled recheck, 5-minute cold grace (pure)",
+      "acceptance": [
+        "server/transient-recovery.ts: sessionBusyDelayMs(attempt), RESUME_RETRY_LIMIT, STALLED_RECHECK_MS, COLD_START_GRACE_MS.",
+        "Test tests/aud-01-082-recovery-timing.test.ts: 2 tests. Disclosed: module and test were written in one step, so this slice was not red first. Not wired: no session-busy error signal exists in the repo, so the retry loop is not built.",
+        "Parent open: retry loop, resume retries and stalled recheck wiring."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1124 (## File 01 Architectur)",
+      "order": 26.108
     },
     {
       "id": "AUD-01-083",
