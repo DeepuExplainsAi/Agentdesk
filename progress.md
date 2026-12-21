@@ -210,3 +210,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Full-suite checkpoint 11:45:20 UTC: 346 files, 1174 passed, 2 skipped, exit 0 (/tmp/vitest_loop35.log). Covers 091-A, 090-A, 086-A, 076-A and blocks 085/081.
 - AUD-01-079-A done. Next: AUD-01-078 claim at turn start (co-queued replies and plan continuations).
 - AUD-01-078-A done. Next: AUD-01-076 open clauses are a design question (edit lock, uploaded drafts); next pick AUD-03-112 pre-flight holds (pure) then AUD-03-015/016.
+- AUD-03-112-A done. Stories since checkpoint 11:45: 079-A, 078-A, 112-A (3).

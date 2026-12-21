@@ -310,3 +310,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-076-A: attachment cap 10 (was 5) and duplicate-id proof. Parent open: sources through mailbox, edit lock in core not wired.
 - AUD-01-079-A: global turn slots (null unbounded) wired into the drain; default 4 removed (spec null rule). Parent closed.
 - AUD-01-078-A: turn-start claim of co-queued replies and continuations, released at run end. Parent closed.
+- AUD-03-112-A: 7 of 16 holds in the drain, usage-limit timed re-check. Parent open (machine threshold is a spec-owner question).

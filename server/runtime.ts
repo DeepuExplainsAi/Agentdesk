@@ -3,7 +3,7 @@ import { orderForDrain } from './turn-scheduler';
 import { globalTurnSlots, mayStartTurn } from './global-slots';
 import { claimCoalesced, releaseCoalesced } from './turn-claim';
 import { createTurnGate } from './turn-gate';
-import { laneMayDrain, preflightHolds } from './preflight-decision';
+import { laneMayDrain, preflightHolds, usageLimitHold } from './preflight-decision';
 import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
 import { assertSpawnAllowed } from './safe-mode';
@@ -27,6 +27,8 @@ export class Runtime {
   readonly globalSlots = globalTurnSlots();
   closed = false;
   scheduled = false;
+  /** Timed re-checks for usage-limit holds, keyed by reset time (AUD-03-112). */
+  private holdTimers = new Map<number, ReturnType<typeof setTimeout>>();
   steerRunning?: (deliveryId: string, text: string) => Promise<boolean>;
   constructor(readonly core: Core) {
     core.onSteer = async (delivery) => {
@@ -99,28 +101,33 @@ export class Runtime {
       const preferences = this.core.store.get<any>('settings', 'preferences');
       if (!mayStartTurn(this.globalSlots, this.active.size)) break;
       if (preferences?.threadsAtSameTime && this.active.size >= preferences.threadsAtSameTime) break;
-      if (
-        [...this.active.values()].filter((run) => run.agentId === d.agentId).length >=
-        (preferences?.parallelThreadsPerAgent || 16)
-      )
-        continue;
       if (d.status !== 'queued') continue;
       // A co-queued member claimed by another head waits for that head's run (AUD-01-078).
       const fresh = this.core.getDelivery(d.id) as any;
       if (fresh.claimedBy && fresh.claimedBy !== d.id) continue;
       // Spec file 01 section 7.2: the ordered pre-flight holds decide whether this lane may start.
       const holder = this.core.store.get<Agent>('agents', d.agentId);
-      if (
-        !laneMayDrain(
-          preflightHolds({
-            conversationActive: this.active.has(d.conversationId),
-            providerHeld: this.heldProviders.has(holder?.provider || ''),
-            previewPending: previewPending(d),
-            compacting: d.contextState === 'compacting',
-          }),
-        )
-      )
-        continue;
+      const provider = this.core.store.get<any>('providers', holder?.provider || '');
+      const usage = usageLimitHold(provider?.limits, Date.now());
+      // Timed hold (AUD-03-112): re-check the lanes when the provider's quota resets. One timer per reset time.
+      if (usage.resetAt !== undefined && !this.holdTimers.has(usage.resetAt)) {
+        const timer = setTimeout(() => this.schedule(), usage.resetAt - Date.now());
+        timer.unref?.();
+        this.holdTimers.set(usage.resetAt, timer);
+        setTimeout(() => this.holdTimers.delete(usage.resetAt!), usage.resetAt - Date.now() + 1).unref?.();
+      }
+      const holds = preflightHolds({
+        conversationActive: this.active.has(d.conversationId),
+        providerHeld: this.heldProviders.has(holder?.provider || ''),
+        previewPending: previewPending(d),
+        compacting: d.contextState === 'compacting',
+        usageLimited: usage.held,
+        taskLimitReached:
+          [...this.active.values()].filter((run) => run.agentId === d.agentId).length >=
+          (preferences?.parallelThreadsPerAgent || 16),
+        channelPaused: this.core.store.get<any>('channelTasks', d.conversationId)?.status === 'stopped',
+      });
+      if (!laneMayDrain(holds)) continue;
       const agent = this.core.store.get<Agent>('agents', d.agentId);
       if (!agent) {
         this.core.delivery({ ...d, status: 'error', error: 'Agent was deleted' });

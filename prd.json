@@ -2387,6 +2387,21 @@
       "order": 129
     },
     {
+      "id": "AUD-03-112-A",
+      "title": "Pre-flight holds applied in the drain: usage limit (timed re-check at reset), task limit per agent, paused channel, with the existing active-turn, provider-start, pending-runtime and compaction holds",
+      "acceptance": [
+        "server/preflight-decision.ts: preflightHolds takes usageLimited, taskLimitReached and channelPaused (optional); usageLimitHold(limits, now) returns held and resetAt.",
+        "server/runtime.ts drain: reads provider limits and channel task status; schedules one re-check per reset time (holdTimers, unref); the old per-agent continue is now the task-limit hold.",
+        "Test tests/aud-03-112-preflight-holds.test.ts (4 tests, red first: 3 failed before the change; the precedence test already passed). 252 runtime, drain, preflight, limit, provider and channel test files (897 tests) pass; tsc exits 0.",
+        "Open on AUD-03-112: one-turn, channel-turn, endpoint-reload, sign-in, machine, stopped-turn, provider-turn. Decisions needed: machine memory threshold (spec gives none)."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1320 (## File 03 Data and co)",
+      "order": 26.102
+    },
+    {
       "id": "AUD-03-113",
       "title": "Provider Session Health State",
       "phase": "P1",
