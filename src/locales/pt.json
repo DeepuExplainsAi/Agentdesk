@@ -2451,5 +2451,12 @@
   "detectReviewClose": "Fechar",
   "keyEntryOpen": "Configurar chaves de API",
   "keyEntryTitle": "Configuração de chaves de API",
-  "keyEntryHint": "Digite uma chave por linha para um provedor usado por ambientes sem interface. Cada chave é verificada com o provedor antes de ser salva."
+  "keyEntryHint": "Digite uma chave por linha para um provedor usado por ambientes sem interface. Cada chave é verificada com o provedor antes de ser salva.",
+  "modelDetailsTitle": "Detalhes do modelo",
+  "modelDetailsHint": "Opcional. Deixe um campo vazio para usar o padrão do provedor.",
+  "modelDisplayName": "Nome de exibição",
+  "modelContextWindow": "Janela de contexto (tokens)",
+  "modelMaxOutput": "Saída máxima (tokens)",
+  "modelReasoningEfforts": "Esforços de raciocínio (separados por vírgula)",
+  "modelInputModalities": "Modalidades de entrada (separadas por vírgula: text, image, audio, video)"
 }

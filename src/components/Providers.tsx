@@ -333,6 +333,57 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
   const [name, setName] = createSignal(props.provider?.name || '');
   const [baseUrl, setBaseUrl] = createSignal(props.provider?.baseUrl || '');
   const [models, setModels] = createSignal(props.provider?.models.join(', ') || '');
+  // Per-model details (AUD-00-086): text drafts keyed by model ID, sent as modelDetails on save.
+  type DetailDraft = {
+    displayName: string;
+    contextWindow: string;
+    maxOutput: string;
+    reasoningEfforts: string;
+    inputModalities: string;
+  };
+  const emptyDraft: DetailDraft = {
+    displayName: '',
+    contextWindow: '',
+    maxOutput: '',
+    reasoningEfforts: '',
+    inputModalities: '',
+  };
+  const [drafts, setDrafts] = createSignal<Record<string, DetailDraft>>(
+    Object.fromEntries(
+      (props.provider?.modelDetails || []).map((d) => [
+        d.id,
+        {
+          displayName: d.displayName || '',
+          contextWindow: d.contextWindow ? String(d.contextWindow) : '',
+          maxOutput: d.maxOutput ? String(d.maxOutput) : '',
+          reasoningEfforts: (d.reasoningEfforts || []).join(', '),
+          inputModalities: (d.inputModalities || []).join(', '),
+        },
+      ]),
+    ),
+  );
+  const splitList = (value: string) =>
+    value
+      .split(',')
+      .map((v) => v.trim())
+      .filter(Boolean);
+  const modelIds = () => [...new Set(splitList(models()))];
+  const draftOf = (id: string) => drafts()[id] ?? emptyDraft;
+  const patchDraft = (id: string, patch: Partial<DetailDraft>) =>
+    setDrafts({ ...drafts(), [id]: { ...draftOf(id), ...patch } });
+  const modelDetailsPayload = () =>
+    modelIds().flatMap((id) => {
+      const d = draftOf(id);
+      const detail: Record<string, unknown> = { id };
+      if (d.displayName.trim()) detail.displayName = d.displayName.trim();
+      if (d.contextWindow.trim()) detail.contextWindow = Number(d.contextWindow);
+      if (d.maxOutput.trim()) detail.maxOutput = Number(d.maxOutput);
+      const efforts = splitList(d.reasoningEfforts);
+      if (efforts.length) detail.reasoningEfforts = efforts;
+      const modalities = splitList(d.inputModalities);
+      if (modalities.length) detail.inputModalities = modalities;
+      return Object.keys(detail).length > 1 ? [detail] : [];
+    });
   const [key, setKey] = createSignal('');
   const [saving, setSaving] = createSignal(false);
   const [applied, setApplied] = createSignal(false);
@@ -375,6 +426,7 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
               .split(',')
               .map((m) => m.trim())
               .filter(Boolean),
+            modelDetails: modelDetailsPayload(),
             ...(key() ? { apiKey: key() } : {}),
             enabled: props.provider?.enabled ?? true,
           });
@@ -437,6 +489,53 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
               onInput={(e) => setModels(e.currentTarget.value)}
             />
           </Field>
+          <Show when={modelIds().length}>
+            <fieldset class="model-details">
+              <legend>{tr('modelDetailsTitle')}</legend>
+              <p class="muted">{tr('modelDetailsHint')}</p>
+              <For each={modelIds()}>
+                {(id) => (
+                  <div class="setting-row" style={{ 'flex-direction': 'column', 'align-items': 'stretch' }}>
+                    <strong>{id}</strong>
+                    <Field label={tr('modelDisplayName')}>
+                      <input
+                        value={draftOf(id).displayName}
+                        onInput={(e) => patchDraft(id, { displayName: e.currentTarget.value })}
+                      />
+                    </Field>
+                    <Field label={tr('modelContextWindow')}>
+                      <input
+                        type="number"
+                        min="1"
+                        value={draftOf(id).contextWindow}
+                        onInput={(e) => patchDraft(id, { contextWindow: e.currentTarget.value })}
+                      />
+                    </Field>
+                    <Field label={tr('modelMaxOutput')}>
+                      <input
+                        type="number"
+                        min="1"
+                        value={draftOf(id).maxOutput}
+                        onInput={(e) => patchDraft(id, { maxOutput: e.currentTarget.value })}
+                      />
+                    </Field>
+                    <Field label={tr('modelReasoningEfforts')}>
+                      <input
+                        value={draftOf(id).reasoningEfforts}
+                        onInput={(e) => patchDraft(id, { reasoningEfforts: e.currentTarget.value })}
+                      />
+                    </Field>
+                    <Field label={tr('modelInputModalities')}>
+                      <input
+                        value={draftOf(id).inputModalities}
+                        onInput={(e) => patchDraft(id, { inputModalities: e.currentTarget.value })}
+                      />
+                    </Field>
+                  </div>
+                )}
+              </For>
+            </fieldset>
+          </Show>
           <footer class="modal-footer">
             <Show when={props.provider}>
               <Show

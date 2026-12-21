@@ -2451,5 +2451,12 @@
   "detectReviewClose": "Cerrar",
   "keyEntryOpen": "Configurar claves de API",
   "keyEntryTitle": "Configuración de claves de API",
-  "keyEntryHint": "Escribe una clave por línea para un proveedor que usan los entornos sin interfaz. Cada clave se comprueba con el proveedor antes de guardarse."
+  "keyEntryHint": "Escribe una clave por línea para un proveedor que usan los entornos sin interfaz. Cada clave se comprueba con el proveedor antes de guardarse.",
+  "modelDetailsTitle": "Detalles del modelo",
+  "modelDetailsHint": "Opcional. Deja un campo vacío para usar el valor predeterminado del proveedor.",
+  "modelDisplayName": "Nombre para mostrar",
+  "modelContextWindow": "Ventana de contexto (tokens)",
+  "modelMaxOutput": "Salida máxima (tokens)",
+  "modelReasoningEfforts": "Esfuerzos de razonamiento (separados por comas)",
+  "modelInputModalities": "Modalidades de entrada (separadas por comas: text, image, audio, video)"
 }

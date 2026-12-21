@@ -175,6 +175,19 @@ export const commandSchemas = {
         );
       }, 'Use an HTTP(S) URL without credentials, query, or fragment'),
     models: z.array(z.string().trim().min(1).max(120)).min(1).max(2000),
+    modelDetails: z
+      .array(
+        z.object({
+          id: z.string().trim().min(1).max(120),
+          displayName: z.string().trim().max(120).optional(),
+          contextWindow: z.number().int().min(1).max(10000000).optional(),
+          maxOutput: z.number().int().min(1).max(10000000).optional(),
+          reasoningEfforts: z.array(z.string().trim().min(1).max(40)).max(10).optional(),
+          inputModalities: z.array(z.enum(['text', 'image', 'audio', 'video'])).max(4).optional(),
+        }),
+      )
+      .max(2000)
+      .optional(),
     apiKey: z.string().max(4000).optional(),
     enabled: z.boolean().default(true),
   }),

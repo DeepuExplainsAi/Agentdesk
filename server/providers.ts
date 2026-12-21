@@ -103,6 +103,12 @@ export function registerProviders(
         'Choose another new-agent default before disabling this provider or removing its default model',
       );
     const id = existing?.id || uid('provider');
+    // Per-model details name a listed model, once each (AUD-00-086).
+    const detailIds = (input.modelDetails || []).map((d: { id: string }) => d.id);
+    if (detailIds.some((m: string) => !input.models.includes(m)))
+      throw new PublicError('Model details name a model that is not listed');
+    if (new Set(detailIds).size !== detailIds.length)
+      throw new PublicError('Model details must appear once per model');
     const { apiKey, ...fields } = input;
     const row: Provider = {
       ...fields,

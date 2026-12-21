@@ -2451,5 +2451,12 @@
   "detectReviewClose": "閉じる",
   "keyEntryOpen": "API キーを設定",
   "keyEntryTitle": "API キーの設定",
-  "keyEntryHint": "ヘッドレス実行環境が使うプロバイダーのキーを1行に1つ入力します。各キーは保存前にプロバイダーで確認されます。"
+  "keyEntryHint": "ヘッドレス実行環境が使うプロバイダーのキーを1行に1つ入力します。各キーは保存前にプロバイダーで確認されます。",
+  "modelDetailsTitle": "モデルの詳細",
+  "modelDetailsHint": "任意です。空欄にするとプロバイダーの既定値を使います。",
+  "modelDisplayName": "表示名",
+  "modelContextWindow": "コンテキストウィンドウ（トークン）",
+  "modelMaxOutput": "最大出力（トークン）",
+  "modelReasoningEfforts": "推論の強度（カンマ区切り）",
+  "modelInputModalities": "入力の種類（カンマ区切り: text, image, audio, video）"
 }

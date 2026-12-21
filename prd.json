@@ -5002,8 +5002,24 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 276
+      "passes": true,
+      "order": 276,
+      "reason": null
+    },
+    {
+      "id": "AUD-00-086-A",
+      "title": "Custom provider editor: per-model Display Name, Context Window, Max Output, Reasoning Efforts and Input modalities, saved as modelDetails",
+      "acceptance": [
+        "shared/contracts.ts provider.save modelDetails (optional; id, displayName, contextWindow 1 to 10000000, maxOutput, reasoningEfforts up to 10, inputModalities text/image/audio/video). shared/types.ts ProviderModelDetail on Provider.",
+        "server/providers.ts provider.save refuses a detail for an unlisted model and a repeated detail.",
+        "src/components/Providers.tsx: a model-details fieldset per listed model; the payload omits empty fields. Locales: seven strings in 12 files.",
+        "Test tests/aud-00-086-model-details.test.ts (5 tests; the schema, storage, refusals and locale checks were red first; the editor source check was written with the change). 135 locale, provider, contract and model test files pass; tsc exits 0."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L796 (## File 00 inventory,)",
+      "order": 26.98
     },
     {
       "id": "AUD-00-088",

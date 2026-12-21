@@ -2451,5 +2451,12 @@
   "detectReviewClose": "닫기",
   "keyEntryOpen": "API 키 설정",
   "keyEntryTitle": "API 키 구성",
-  "keyEntryHint": "헤드리스 런타임이 사용하는 제공자의 키를 한 줄에 하나씩 입력하세요. 각 키는 저장 전에 제공자에게 확인됩니다."
+  "keyEntryHint": "헤드리스 런타임이 사용하는 제공자의 키를 한 줄에 하나씩 입력하세요. 각 키는 저장 전에 제공자에게 확인됩니다.",
+  "modelDetailsTitle": "모델 세부 정보",
+  "modelDetailsHint": "선택 사항입니다. 비워 두면 제공자 기본값을 사용합니다.",
+  "modelDisplayName": "표시 이름",
+  "modelContextWindow": "컨텍스트 창(토큰)",
+  "modelMaxOutput": "최대 출력(토큰)",
+  "modelReasoningEfforts": "추론 강도(쉼표로 구분)",
+  "modelInputModalities": "입력 형식(쉼표로 구분: text, image, audio, video)"
 }

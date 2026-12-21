@@ -204,7 +204,16 @@ export type Skill = {
   enabled: boolean;
   revision: number;
 };
+export type ProviderModelDetail = {
+  id: string;
+  displayName?: string;
+  contextWindow?: number;
+  maxOutput?: number;
+  reasoningEfforts?: string[];
+  inputModalities?: ('text' | 'image' | 'audio' | 'video')[];
+};
 export type Provider = {
+  modelDetails?: ProviderModelDetail[];
   disabledModels?: string[];
   limits?: { remaining: number; total: number; reportedAt: number; resetAt?: number };
   id: string;

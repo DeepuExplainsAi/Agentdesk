@@ -2451,5 +2451,12 @@
   "detectReviewClose": "Fermer",
   "keyEntryOpen": "Configurer les clés API",
   "keyEntryTitle": "Configuration des clés API",
-  "keyEntryHint": "Saisissez une clé par ligne pour un fournisseur utilisé par les environnements sans interface. Chaque clé est vérifiée auprès du fournisseur avant d'être enregistrée."
+  "keyEntryHint": "Saisissez une clé par ligne pour un fournisseur utilisé par les environnements sans interface. Chaque clé est vérifiée auprès du fournisseur avant d'être enregistrée.",
+  "modelDetailsTitle": "Détails du modèle",
+  "modelDetailsHint": "Facultatif. Laissez un champ vide pour garder la valeur du fournisseur.",
+  "modelDisplayName": "Nom affiché",
+  "modelContextWindow": "Fenêtre de contexte (jetons)",
+  "modelMaxOutput": "Sortie maximale (jetons)",
+  "modelReasoningEfforts": "Efforts de raisonnement (séparés par des virgules)",
+  "modelInputModalities": "Modalités d'entrée (séparées par des virgules : text, image, audio, video)"
 }

@@ -2451,5 +2451,12 @@
   "detectReviewClose": "إغلاق",
   "keyEntryOpen": "إعداد مفاتيح API",
   "keyEntryTitle": "إعداد مفاتيح API",
-  "keyEntryHint": "أدخل مفتاحًا في كل سطر لمزود تستخدمه بيئات التشغيل بلا واجهة. يتم التحقق من كل مفتاح لدى المزود قبل حفظه."
+  "keyEntryHint": "أدخل مفتاحًا في كل سطر لمزود تستخدمه بيئات التشغيل بلا واجهة. يتم التحقق من كل مفتاح لدى المزود قبل حفظه.",
+  "modelDetailsTitle": "تفاصيل النموذج",
+  "modelDetailsHint": "اختياري. اترك الحقل فارغًا لاستخدام القيمة الافتراضية للمزود.",
+  "modelDisplayName": "اسم العرض",
+  "modelContextWindow": "نافذة السياق (رموز)",
+  "modelMaxOutput": "الحد الأقصى للإخراج (رموز)",
+  "modelReasoningEfforts": "مستويات الاستدلال (مفصولة بفواصل)",
+  "modelInputModalities": "أنواع الإدخال (مفصولة بفواصل: text, image, audio, video)"
 }

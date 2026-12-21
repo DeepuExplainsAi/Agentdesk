@@ -2451,5 +2451,12 @@
   "detectReviewClose": "Schließen",
   "keyEntryOpen": "API-Schlüssel einrichten",
   "keyEntryTitle": "API-Schlüssel einrichten",
-  "keyEntryHint": "Gib pro Zeile einen Schlüssel für einen Anbieter ein, den headless Laufzeiten nutzen. Jeder Schlüssel wird beim Anbieter geprüft, bevor er gespeichert wird."
+  "keyEntryHint": "Gib pro Zeile einen Schlüssel für einen Anbieter ein, den headless Laufzeiten nutzen. Jeder Schlüssel wird beim Anbieter geprüft, bevor er gespeichert wird.",
+  "modelDetailsTitle": "Modelldetails",
+  "modelDetailsHint": "Optional. Lass ein Feld leer, um den Standard des Anbieters zu nutzen.",
+  "modelDisplayName": "Anzeigename",
+  "modelContextWindow": "Kontextfenster (Token)",
+  "modelMaxOutput": "Maximale Ausgabe (Token)",
+  "modelReasoningEfforts": "Denkstufen (durch Komma getrennt)",
+  "modelInputModalities": "Eingabearten (durch Komma getrennt: text, image, audio, video)"
 }

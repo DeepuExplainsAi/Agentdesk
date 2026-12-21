@@ -2451,5 +2451,12 @@
   "detectReviewClose": "Close",
   "keyEntryOpen": "Configure API keys",
   "keyEntryTitle": "API key configuration",
-  "keyEntryHint": "Enter one key per line for a provider that headless runtimes use. Each key is checked with the provider before it is saved."
+  "keyEntryHint": "Enter one key per line for a provider that headless runtimes use. Each key is checked with the provider before it is saved.",
+  "modelDetailsTitle": "Model details",
+  "modelDetailsHint": "Optional. Leave a field empty to use the provider default.",
+  "modelDisplayName": "Display name",
+  "modelContextWindow": "Context window (tokens)",
+  "modelMaxOutput": "Max output (tokens)",
+  "modelReasoningEfforts": "Reasoning efforts (comma separated)",
+  "modelInputModalities": "Input modalities (comma separated: text, image, audio, video)"
 }

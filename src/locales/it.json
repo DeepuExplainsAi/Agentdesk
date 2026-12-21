@@ -2451,5 +2451,12 @@
   "detectReviewClose": "Chiudi",
   "keyEntryOpen": "Configura le chiavi API",
   "keyEntryTitle": "Configurazione delle chiavi API",
-  "keyEntryHint": "Inserisci una chiave per riga per un provider usato dai runtime senza interfaccia. Ogni chiave viene verificata con il provider prima del salvataggio."
+  "keyEntryHint": "Inserisci una chiave per riga per un provider usato dai runtime senza interfaccia. Ogni chiave viene verificata con il provider prima del salvataggio.",
+  "modelDetailsTitle": "Dettagli del modello",
+  "modelDetailsHint": "Facoltativo. Lascia vuoto un campo per usare il valore predefinito del provider.",
+  "modelDisplayName": "Nome visualizzato",
+  "modelContextWindow": "Finestra di contesto (token)",
+  "modelMaxOutput": "Output massimo (token)",
+  "modelReasoningEfforts": "Sforzi di ragionamento (separati da virgole)",
+  "modelInputModalities": "Modalità di input (separate da virgole: text, image, audio, video)"
 }
