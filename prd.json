@@ -2684,6 +2684,21 @@
       "order": 143
     },
     {
+      "id": "AUD-04-047-A",
+      "title": "Turn-start grace window: an unstarted launch claim is aborted and released after 300,000 ms; a run that reported progress keeps its claim",
+      "acceptance": [
+        "server/drain-grace.ts: TURN_START_GRACE_MS and launchClaimStuck(entry, now).",
+        "server/runtime.ts: active entries carry launchedAt and started; the first delta marks started; a grace timer aborts an unstarted claim (unref).",
+        "Test tests/aud-04-047-launch-grace.test.ts: 3 tests, red first (module missing). Behavioural tests use a non-demo provider because demo agents take demoStream and never reach runtime.external (found while debugging, not a test weakening). 89 runtime and queue files (351 tests) pass; tsc exits 0.",
+        "Parent open: active work holds across turn kinds are not built."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1421 (## File 04 Edge cases)",
+      "order": 26.106
+    },
+    {
       "id": "AUD-04-088",
       "title": "Run Termination States",
       "phase": "P1",

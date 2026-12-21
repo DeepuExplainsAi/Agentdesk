@@ -214,3 +214,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-076-B done. Stories since checkpoint 11:45: 079-A, 078-A, 112-A, 015-A, 076-B (5) -> full suite next.
 - Checkpoint 12:24:54 UTC: full suite 351 files, 1193 passed, 2 skipped, 0 failed (exit 0; /tmp/vitest_loop36.log). Stories since last checkpoint: 0. Next: AUD-00-091 CLI tool detection.
 - AUD-00-091-B done (stories since checkpoint 12:24: 1). Next: AUD-01-076 remaining (uploaded draft store) or next open P1 story in order.
+- AUD-04-047-A done (stories since checkpoint 12:24: 2: 091-B, 047-A). Next: AUD-04-047 holds across turn kinds, or next P1 core row.

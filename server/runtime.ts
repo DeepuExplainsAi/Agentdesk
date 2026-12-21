@@ -3,6 +3,7 @@ import { orderForDrain } from './turn-scheduler';
 import { globalTurnSlots, mayStartTurn } from './global-slots';
 import { claimCoalesced, releaseCoalesced } from './turn-claim';
 import { isEditLocked } from './edit-lock';
+import { launchClaimStuck, TURN_START_GRACE_MS } from './drain-grace';
 import { createTurnGate } from './turn-gate';
 import { laneMayDrain, preflightHolds, usageLimitHold } from './preflight-decision';
 import { QuestionPendingError } from './public-error';
@@ -21,7 +22,10 @@ import type { Agent, Delivery, Message } from '../shared/types';
 const THINKING_CAP = 65536;
 
 export class Runtime {
-  active = new Map<string, { abort: AbortController; agentId: string; deliveryId: string }>();
+  active = new Map<
+    string,
+    { abort: AbortController; agentId: string; deliveryId: string; launchedAt: number; started: boolean }
+  >();
   /** Spec file 00, row 249: one writer per folder. The folder is the runner definition's cwd (decision in task_plan.md). */
   readonly folderGate = createTurnGate({ maxTurns: Number.MAX_SAFE_INTEGER });
   /** Host-wide turn slots across all agents (AUD-01-079); null is unbounded. */
@@ -153,7 +157,13 @@ export class Runtime {
       if (!ticket) continue;
       const abort = new AbortController();
       const claimed = claimCoalesced(this.core, d);
-      this.active.set(d.conversationId, { abort, agentId: d.agentId, deliveryId: d.id });
+      const entry = { abort, agentId: d.agentId, deliveryId: d.id, launchedAt: Date.now(), started: false };
+      this.active.set(d.conversationId, entry);
+      // AUD-04-047: a claim that has not started inside the grace window is aborted so the lane is released.
+      const grace = setTimeout(() => {
+        if (this.active.get(d.conversationId) === entry && launchClaimStuck(entry, Date.now())) abort.abort();
+      }, TURN_START_GRACE_MS);
+      grace.unref?.();
       void this.run(d, agent, abort.signal).finally(() => {
         ticket.release();
         releaseCoalesced(this.core, claimed);
@@ -252,6 +262,8 @@ export class Runtime {
     // Reasoning is capped across every round of this turn, so a long chain of tool rounds cannot grow it past the cap.
     let thinkingTotal = 0;
     const delta = (text: string, channel?: 'thinking') => {
+      const launch = this.active.get(d.conversationId);
+      if (launch?.deliveryId === d.id) launch.started = true;
       if (channel === 'thinking') {
         const room = THINKING_CAP - thinkingTotal;
         if (room <= 0) return;
