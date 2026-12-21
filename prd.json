@@ -1466,6 +1466,20 @@
       "order": 70
     },
     {
+      "id": "AUD-01-102-A",
+      "title": "MCP gateway: secret redaction for output and a 2-second graceful stop for stdio children before SIGKILL",
+      "acceptance": [
+        "server/mcp-gateway.ts: MCP_STDIO_SHUTDOWN_MS, redactSecretText, stopStdioChild.",
+        "Test tests/aud-01-102-gateway-redact.test.ts: 4 tests, red first (module missing). Not wired into server/mcp-client.ts yet; the persistent relay, per-member ACLs and monthly metering are not built.",
+        "Parent open."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1149 (## File 01 Architectur)",
+      "order": 26.117
+    },
+    {
       "id": "AUD-03-001",
       "title": "Engine Settings",
       "phase": "P1",
