@@ -105,6 +105,8 @@ export type ReportedUsage = {
   cacheCreationComplete?: boolean;
 };
 export type Delivery = {
+  /** Set on co-queued replies and continuations while their head's run is in progress (AUD-01-078). */
+  claimedBy?: string;
   contextState?: 'compacting';
   /** A stream break left a partial answer that the user can resume. */
   resumable?: boolean;

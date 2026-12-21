@@ -1,6 +1,7 @@
 import { advanceDelegations } from './delegation';
 import { orderForDrain } from './turn-scheduler';
 import { globalTurnSlots, mayStartTurn } from './global-slots';
+import { claimCoalesced, releaseCoalesced } from './turn-claim';
 import { createTurnGate } from './turn-gate';
 import { laneMayDrain, preflightHolds } from './preflight-decision';
 import { QuestionPendingError } from './public-error';
@@ -104,6 +105,9 @@ export class Runtime {
       )
         continue;
       if (d.status !== 'queued') continue;
+      // A co-queued member claimed by another head waits for that head's run (AUD-01-078).
+      const fresh = this.core.getDelivery(d.id) as any;
+      if (fresh.claimedBy && fresh.claimedBy !== d.id) continue;
       // Spec file 01 section 7.2: the ordered pre-flight holds decide whether this lane may start.
       const holder = this.core.store.get<Agent>('agents', d.agentId);
       if (
@@ -128,9 +132,11 @@ export class Runtime {
       });
       if (!ticket) continue;
       const abort = new AbortController();
+      const claimed = claimCoalesced(this.core, d);
       this.active.set(d.conversationId, { abort, agentId: d.agentId, deliveryId: d.id });
       void this.run(d, agent, abort.signal).finally(() => {
         ticket.release();
+        releaseCoalesced(this.core, claimed);
         this.active.delete(d.conversationId);
         const a = this.core.store.get<Agent>('agents', d.agentId);
         if (a && !Array.from(this.active.values()).some((r) => r.agentId === a.id))

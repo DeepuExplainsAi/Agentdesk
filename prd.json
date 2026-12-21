@@ -967,8 +967,23 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 52
+      "passes": true,
+      "order": 52,
+      "reason": null
+    },
+    {
+      "id": "AUD-01-078-A",
+      "title": "Turn start claims co-queued agent replies and plan continuations of the head conversation; claims are released when the head run ends",
+      "acceptance": [
+        "server/turn-claim.ts: deliveryKind (human, agent-reply, plan-continuation, other), claimBatch (same rule as coalesceBatch), claimCoalesced and releaseCoalesced over Core.",
+        "server/runtime.ts drain: claims before the run, skips items claimed by another head, releases in the run finally. shared/types.ts Delivery.claimedBy.",
+        "Test tests/aud-01-078-turn-claim.test.ts (4 tests; red first: module missing; one fixture fix to the cross-check, disclosed). 210 runtime, turn, queue, steer and delegation test files (764 tests) pass; tsc exits 0."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1120 (## File 01 Architectur)",
+      "order": 26.101
     },
     {
       "id": "AUD-01-079",
