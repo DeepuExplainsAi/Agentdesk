@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 5;
+export const HIGHEST_SUPPORTED_MIGRATION = 6;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -117,6 +117,19 @@ export class Store {
         5,
         `
       CREATE TABLE file_deletion_outbox(file_path TEXT PRIMARY KEY,queued_at INTEGER NOT NULL,attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT NOT NULL DEFAULT '');
+    `,
+      );
+      // AUD-03-012: incremental sync change log, written by triggers on the messages table (thread and channel messages).
+      this.migrate(
+        6,
+        `
+      CREATE TABLE change_log(seq INTEGER PRIMARY KEY AUTOINCREMENT,entity TEXT NOT NULL,entity_id TEXT NOT NULL,op TEXT NOT NULL,at INTEGER NOT NULL);
+      CREATE TRIGGER message_change_insert AFTER INSERT ON messages
+        BEGIN INSERT INTO change_log(entity,entity_id,op,at) VALUES('message',new.id,'insert',CAST(strftime('%s','now') AS INTEGER)*1000); END;
+      CREATE TRIGGER message_change_update AFTER UPDATE ON messages
+        BEGIN INSERT INTO change_log(entity,entity_id,op,at) VALUES('message',new.id,'update',CAST(strftime('%s','now') AS INTEGER)*1000); END;
+      CREATE TRIGGER message_change_delete AFTER DELETE ON messages
+        BEGIN INSERT INTO change_log(entity,entity_id,op,at) VALUES('message',old.id,'delete',CAST(strftime('%s','now') AS INTEGER)*1000); END;
     `,
       );
     } catch (error) {

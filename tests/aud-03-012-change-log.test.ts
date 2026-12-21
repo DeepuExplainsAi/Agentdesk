@@ -1,0 +1,57 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store, HIGHEST_SUPPORTED_MIGRATION } from '../server/db';
+
+// Spec file 03 row 12 (AUD-03-012): incremental sync change log, written by insert, update and delete triggers on the
+// messages table (thread and channel messages share it).
+const log = (store: Store) =>
+  store.db.prepare('SELECT seq, entity, entity_id AS id, op FROM change_log ORDER BY seq').all() as any[];
+
+it('the migration is supported and is version 6', () => {
+  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(6);
+});
+
+it('each message insert, update and delete appends one ordered change row', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-change-log-'));
+  const store = new Store(dir);
+  try {
+    store.db.prepare('INSERT INTO messages(id,conversation_id,created_at,data) VALUES(?,?,?,?)').run('m1', 'c1', 1, '{}');
+    store.db.prepare("UPDATE messages SET data='{\"x\":1}' WHERE id=?").run('m1');
+    store.db.prepare('DELETE FROM messages WHERE id=?').run('m1');
+    expect(log(store).map((r) => [r.entity, r.id, r.op])).toEqual([
+      ['message', 'm1', 'insert'],
+      ['message', 'm1', 'update'],
+      ['message', 'm1', 'delete'],
+    ]);
+    const seqs = log(store).map((r) => r.seq);
+    expect(seqs[0]).toBeLessThan(seqs[1]);
+    expect(seqs[1]).toBeLessThan(seqs[2]);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database without the change log is migrated on open', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-change-log-old-'));
+  let store = new Store(dir);
+  store.db.exec(`
+    DROP TRIGGER IF EXISTS message_change_insert;
+    DROP TRIGGER IF EXISTS message_change_update;
+    DROP TRIGGER IF EXISTS message_change_delete;
+    DROP TABLE IF EXISTS change_log;
+    DELETE FROM migrations WHERE version=6;
+  `);
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='change_log'").get()).toBeDefined();
+    store.db.prepare('INSERT INTO messages(id,conversation_id,created_at,data) VALUES(?,?,?,?)').run('m2', 'c1', 1, '{}');
+    expect(log(store)).toHaveLength(1);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

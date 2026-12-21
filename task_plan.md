@@ -326,3 +326,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-101-A: OAuth refresh timing and -32001 signal (pure). Parent open.
 - AUD-01-102-A: MCP redaction and 2 s stdio stop (pure). Parent open (relay, ACLs, metering).
 - AUD-03-013-A: file deletion outbox table (migration 5). Parent open (drain worker).
+- AUD-03-012-A: change_log table and message triggers (migration 6). Parent open (sync reader).

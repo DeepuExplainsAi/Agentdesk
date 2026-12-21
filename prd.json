@@ -1696,6 +1696,20 @@
       "order": 82
     },
     {
+      "id": "AUD-03-012-A",
+      "title": "Incremental sync change log (migration 6): change_log table and insert, update, delete triggers on messages",
+      "acceptance": [
+        "server/db.ts: migration 6 (change_log, message_change_insert/update/delete); HIGHEST_SUPPORTED_MIGRATION is 6.",
+        "Test tests/aud-03-012-change-log.test.ts: 3 tests, red first. Version probes and rewinds moved in 6 older files (outbox and triggers dropped on rewind). 160 files (558 tests) pass; tsc exits 0.",
+        "Parent open: no sync reader or cursor consumer yet."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1205 (## File 03 Data and co)",
+      "order": 26.119
+    },
+    {
       "id": "AUD-03-013",
       "title": "File Deletion Outbox",
       "phase": "P1",
