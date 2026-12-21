@@ -2440,5 +2440,9 @@
   "m8d4f1a7c2e95": "缩略图已是最新。",
   "m4b9e2d7a1c35": "检查 {n}",
   "acpWorkingDirectory": "工作文件夹（可选，绝对路径文件夹）",
-  "acpTrustWarning": "只添加你信任的命令。它们会以你的权限在这台电脑上运行。"
+  "acpTrustWarning": "只添加你信任的命令。它们会以你的权限在这台电脑上运行。",
+  "providerRemoveTitle": "删除此提供商？",
+  "providerRemoveBody": "已保存的密钥和模型列表将被删除。使用它的代理需要其他提供商。",
+  "providerRemoveConfirm": "删除提供商",
+  "providerRemoveCancel": "取消"
 }

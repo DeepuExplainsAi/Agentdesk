@@ -2440,5 +2440,9 @@
   "m8d4f1a7c2e95": "サムネイルは最新です。",
   "m4b9e2d7a1c35": "確認 {n}",
   "acpWorkingDirectory": "作業フォルダー（任意、絶対パスのフォルダー）",
-  "acpTrustWarning": "信頼できるコマンドだけを追加してください。このコンピューターであなたの権限で実行されます。"
+  "acpTrustWarning": "信頼できるコマンドだけを追加してください。このコンピューターであなたの権限で実行されます。",
+  "providerRemoveTitle": "このプロバイダーを削除しますか？",
+  "providerRemoveBody": "保存済みのキーとモデル一覧が削除されます。これを使うエージェントは別のプロバイダーが必要になります。",
+  "providerRemoveConfirm": "プロバイダーを削除",
+  "providerRemoveCancel": "キャンセル"
 }

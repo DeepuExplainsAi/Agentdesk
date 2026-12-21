@@ -2440,5 +2440,9 @@
   "m8d4f1a7c2e95": "Vorschaubild ist aktuell.",
   "m4b9e2d7a1c35": "Prüfung {n}",
   "acpWorkingDirectory": "Arbeitsverzeichnis (optional, absoluter Ordner)",
-  "acpTrustWarning": "Füge nur Befehle hinzu, denen du vertraust. Sie laufen mit deinen Rechten auf diesem Computer."
+  "acpTrustWarning": "Füge nur Befehle hinzu, denen du vertraust. Sie laufen mit deinen Rechten auf diesem Computer.",
+  "providerRemoveTitle": "Diesen Anbieter entfernen?",
+  "providerRemoveBody": "Der gespeicherte Schlüssel und die Modellliste werden entfernt. Agenten, die ihn nutzen, brauchen einen anderen Anbieter.",
+  "providerRemoveConfirm": "Anbieter entfernen",
+  "providerRemoveCancel": "Abbrechen"
 }

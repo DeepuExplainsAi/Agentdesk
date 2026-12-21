@@ -2440,5 +2440,9 @@
   "m8d4f1a7c2e95": "Thumbnail is up to date.",
   "m4b9e2d7a1c35": "Check {n}",
   "acpWorkingDirectory": "Working directory (optional, absolute folder)",
-  "acpTrustWarning": "Only add commands you trust. They run on this computer with your permissions."
+  "acpTrustWarning": "Only add commands you trust. They run on this computer with your permissions.",
+  "providerRemoveTitle": "Remove this provider?",
+  "providerRemoveBody": "Its saved key and model list are removed. Agents that use it need another provider.",
+  "providerRemoveConfirm": "Remove provider",
+  "providerRemoveCancel": "Cancel"
 }

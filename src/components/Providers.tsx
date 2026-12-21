@@ -328,6 +328,8 @@ export default function Providers() {
   );
 }
 function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
+  // Remove is two steps: the first click asks, the second deletes (AUD-00-089).
+  const [confirmingRemove, setConfirmingRemove] = createSignal(false);
   const [name, setName] = createSignal(props.provider?.name || '');
   const [baseUrl, setBaseUrl] = createSignal(props.provider?.baseUrl || '');
   const [models, setModels] = createSignal(props.provider?.models.join(', ') || '');
@@ -437,16 +439,36 @@ function ProviderForm(props: { provider?: Provider; onClose: () => void }) {
           </Field>
           <footer class="modal-footer">
             <Show when={props.provider}>
-              <button
-                type="button"
-                class="danger"
-                style={{ 'margin-right': 'auto' }}
-                onClick={async () => {
-                  await mutate('provider.delete', { id: props.provider!.id });
-                }}
+              <Show
+                when={confirmingRemove()}
+                fallback={
+                  <button
+                    type="button"
+                    class="danger"
+                    style={{ 'margin-right': 'auto' }}
+                    onClick={() => setConfirmingRemove(true)}
+                  >
+                    {tr('mc3812fc4acb8')}
+                  </button>
+                }
               >
-                {tr('mc3812fc4acb8')}
-              </button>
+                <div class="confirm-remove" role="alertdialog" style={{ 'margin-right': 'auto' }}>
+                  <strong>{tr('providerRemoveTitle')}</strong>
+                  <p>{tr('providerRemoveBody')}</p>
+                  <button
+                    type="button"
+                    class="danger"
+                    onClick={async () => {
+                      await mutate('provider.delete', { id: props.provider!.id });
+                    }}
+                  >
+                    {tr('providerRemoveConfirm')}
+                  </button>
+                  <button type="button" onClick={() => setConfirmingRemove(false)}>
+                    {tr('providerRemoveCancel')}
+                  </button>
+                </div>
+              </Show>
               <Show when={props.provider?.hasKey}>
                 <button
                   type="button"

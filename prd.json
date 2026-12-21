@@ -5038,8 +5038,23 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 278
+      "passes": true,
+      "order": 278,
+      "reason": null
+    },
+    {
+      "id": "AUD-00-089-A",
+      "title": "Provider removal asks for confirmation before provider.delete runs; four strings in all 12 locales",
+      "acceptance": [
+        "src/components/Providers.tsx ProviderForm: Remove shows a confirm panel (confirmingRemove signal); provider.delete runs only from the confirm button; Cancel returns to the Remove button.",
+        "src/locales/*.json (12 files): providerRemoveTitle, providerRemoveBody, providerRemoveConfirm, providerRemoveCancel. i18n t() throws on a missing key, so all 12 are needed.",
+        "Test tests/aud-00-089-provider-remove-confirm.test.ts (2 tests). Disclosure: this test was written after the change, not red first (the Remove behaviour has no DOM test harness). 117 locale and provider test files pass; tsc exits 0."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L799 (## File 00 inventory,)",
+      "order": 26.95
     },
     {
       "id": "AUD-00-090",

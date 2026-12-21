@@ -2440,5 +2440,9 @@
   "m8d4f1a7c2e95": "La miniature est à jour.",
   "m4b9e2d7a1c35": "Vérification {n}",
   "acpWorkingDirectory": "Dossier de travail (facultatif, dossier absolu)",
-  "acpTrustWarning": "N'ajoutez que des commandes de confiance. Elles s'exécutent sur cet ordinateur avec vos droits."
+  "acpTrustWarning": "N'ajoutez que des commandes de confiance. Elles s'exécutent sur cet ordinateur avec vos droits.",
+  "providerRemoveTitle": "Supprimer ce fournisseur ?",
+  "providerRemoveBody": "Sa clé enregistrée et sa liste de modèles seront supprimées. Les agents qui l'utilisent devront passer à un autre fournisseur.",
+  "providerRemoveConfirm": "Supprimer le fournisseur",
+  "providerRemoveCancel": "Annuler"
 }

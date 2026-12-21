@@ -2440,5 +2440,9 @@
   "m8d4f1a7c2e95": "La miniatura está actualizada.",
   "m4b9e2d7a1c35": "Comprobación {n}",
   "acpWorkingDirectory": "Carpeta de trabajo (opcional, carpeta absoluta)",
-  "acpTrustWarning": "Añade solo comandos de confianza. Se ejecutan en este equipo con tus permisos."
+  "acpTrustWarning": "Añade solo comandos de confianza. Se ejecutan en este equipo con tus permisos.",
+  "providerRemoveTitle": "¿Quitar este proveedor?",
+  "providerRemoveBody": "Se eliminan su clave guardada y su lista de modelos. Los agentes que lo usan necesitan otro proveedor.",
+  "providerRemoveConfirm": "Quitar proveedor",
+  "providerRemoveCancel": "Cancelar"
 }

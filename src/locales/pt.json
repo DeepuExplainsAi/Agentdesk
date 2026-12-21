@@ -2440,5 +2440,9 @@
   "m8d4f1a7c2e95": "A miniatura está atualizada.",
   "m4b9e2d7a1c35": "Verificação {n}",
   "acpWorkingDirectory": "Pasta de trabalho (opcional, pasta absoluta)",
-  "acpTrustWarning": "Adicione apenas comandos em que confia. Eles são executados neste computador com as suas permissões."
+  "acpTrustWarning": "Adicione apenas comandos em que confia. Eles são executados neste computador com as suas permissões.",
+  "providerRemoveTitle": "Remover este provedor?",
+  "providerRemoveBody": "A chave salva e a lista de modelos serão removidas. Os agentes que o usam precisarão de outro provedor.",
+  "providerRemoveConfirm": "Remover provedor",
+  "providerRemoveCancel": "Cancelar"
 }

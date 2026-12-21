@@ -2440,5 +2440,9 @@
   "m8d4f1a7c2e95": "La miniatura è aggiornata.",
   "m4b9e2d7a1c35": "Controllo {n}",
   "acpWorkingDirectory": "Cartella di lavoro (facoltativa, cartella assoluta)",
-  "acpTrustWarning": "Aggiungi solo comandi di cui ti fidi. Vengono eseguiti su questo computer con i tuoi permessi."
+  "acpTrustWarning": "Aggiungi solo comandi di cui ti fidi. Vengono eseguiti su questo computer con i tuoi permessi.",
+  "providerRemoveTitle": "Rimuovere questo provider?",
+  "providerRemoveBody": "La chiave salvata e l'elenco dei modelli verranno eliminati. Gli agenti che lo usano avranno bisogno di un altro provider.",
+  "providerRemoveConfirm": "Rimuovi provider",
+  "providerRemoveCancel": "Annulla"
 }
