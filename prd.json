@@ -1199,6 +1199,20 @@
       "order": 63
     },
     {
+      "id": "AUD-01-090-A",
+      "title": "Arc classifier: forward DAG arcs versus backward arcs closing a cycle; selective invalidation along forward arcs only",
+      "acceptance": [
+        "server/workflow-arcs.ts: classifyArcs(graph) (depth-first; an arc into a node on the walk closes a cycle) and invalidatedNodes(graph, changed) (forward descendants only).",
+        "Test tests/aud-01-090-arc-classifier.test.ts: 4 tests, red first (module missing). Validation (topological) and execution are unchanged. 3 files (12 tests) pass; tsc exits 0.",
+        "Parent open: sync joins, start subgraphs from triggers or retried steps, skipped unselected branches, and wiring the invalidation into cached step results are not built. Spec does not define an authored retry-arc form (edge type or node kind); that is a spec-owner question."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1132 (## File 01 Architectur)",
+      "order": 26.107
+    },
+    {
       "id": "AUD-01-091",
       "title": "Concurrency and Repository Loop Guards",
       "phase": "P1",

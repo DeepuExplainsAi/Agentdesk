@@ -314,3 +314,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-076-B: queued edit lock (10 min) in queue.update; drain and co-queued claim skip locked items; release clears it. 076 parent open (uploaded drafts, mailbox not called by sources).
 - AUD-00-091-B: CLI tools in the review dialog (provider.discover tools; Register runs adapter.test). Parent closed.
 - AUD-04-047-A: 300 s turn-start grace; unstarted launch claims aborted. Parent open (active work holds across turn kinds).
+- AUD-01-090-A: arc classifier and forward-only invalidation (pure). Parent open (joins, subgraph starts, skips, wiring; authored retry-arc form is a spec-owner question).
