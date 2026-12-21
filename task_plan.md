@@ -318,3 +318,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-080: BLOCKED (spec-owner: which agents are single-turn versus multi-task). AUD-01-082-A: timing constants and session-busy backoff (pure); parent open.
 - AUD-01-083-A: compaction loop guard (pure, bounded). Parent open (wiring into server/compaction.ts).
 - AUD-01-098-A: launch gate and crash breaker (pure). Parent open (wiring to cold launch).
+- AUD-01-100-A: ACP probe limits and 1-permit lock (not red first, disclosed). Parent open.

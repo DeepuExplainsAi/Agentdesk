@@ -1346,6 +1346,20 @@
       "order": 68
     },
     {
+      "id": "AUD-01-100-A",
+      "title": "ACP probe limits (1 permit, 5,000 ms budget, 1,000 ms close, 250 ms retry x 2) and the single-permit probe lock",
+      "acceptance": [
+        "server/acp-probe.ts: ACP_PROBE and acpProbeLock() (LaunchGate with 1 permit).",
+        "Test tests/aud-01-100-acp-probe.test.ts: 2 tests. Disclosed: written with the module, not red first. The discovery query and its retries are not built; the ACP protocol mapping is not reviewed (runner.ts L340).",
+        "Parent open: discovery query, budget and retries wiring."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1147 (## File 01 Architectur)",
+      "order": 26.111
+    },
+    {
       "id": "AUD-01-101",
       "title": "OAuth Security Proxy",
       "phase": "P1",
