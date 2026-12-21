@@ -7,6 +7,18 @@ lines.on('line', (line) => {
   const req = JSON.parse(line);
   const out = (o) => process.stdout.write(JSON.stringify(o) + '\n');
   if (req.mode === 'crash') process.exit(3);
+  if (req.mode === 'slow-progress') {
+    // A progress line every 100 ms for about 800 ms, then the turn ends.
+    let n = 0;
+    const beat = setInterval(() => {
+      out({ type: 'delta', text: '.' });
+      if (++n === 8) {
+        clearInterval(beat);
+        out({ type: 'turn.end' });
+      }
+    }, 100);
+    return;
+  }
   if (req.mode === 'stderr-flood') {
     // Synchronous writes block on a full pipe, so an undrained stderr stalls this child.
     const chunk = Buffer.alloc(64 * 1024, 120);

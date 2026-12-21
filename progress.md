@@ -198,3 +198,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Full-suite checkpoint 11:53:29 UTC: 339 files, 1149 passed, 2 skipped, exit 0 (/tmp/vitest_loop33.log). Covers 253-E, 249-C, 04-003-F, G, H.
 - AUD-01-021 parent: all three Vault injection checks built and test-proven (B, C); crosswalk row 21 updated. Live browser check blocked (no Chromium), noted, not a spec clause.
 - AUD-01-022 parent: navigation blockade (A) and protected-state refusals (B) built and test-proven; crosswalk row 22 updated. Live checks blocked (no Chromium).
+- AUD-00-255-B done (5 tests, red first). Next: AUD-00-081 provider add dialogs.

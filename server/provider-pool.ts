@@ -1,5 +1,6 @@
-import { isIdleReclaimable } from './provider-health';
-import { PROVIDER_IDLE_MS, RECLAIM_SWEEP_MS } from './idle-reclaim';
+import { isIdleReclaimable, isStalled } from './provider-health';
+import { RECLAIM_SWEEP_MS } from './idle-reclaim';
+import { PROVIDER_IDLE_INTERVAL_MS, PROVIDER_TURN_STALL_MS } from './provider-timing';
 // Long-lived provider processes: one child per provider key serves many turns.
 // A turn is one JSON line on stdin and the child's lines until a {"type":"turn.end"} line.
 // A child that exits restarts after an exponential backoff (capped). Health is reported on every
@@ -32,6 +33,10 @@ export type PoolOptions = {
   maxMs?: number;
   maxRestarts?: number;
   healthyAfterMs?: number;
+  /** A turn with no stdout progress past this many ms fails and its process is retired (default 300 s). */
+  stallMs?: number;
+  /** An idle, not-busy process is stopped past this many ms (default 600 s). */
+  idleMs?: number;
   onHealth?: (health: PoolHealth) => void;
   now?: () => number;
 };
@@ -66,6 +71,12 @@ export class ProviderPool {
   }
   private get maxMs() {
     return this.opts.maxMs ?? 30_000;
+  }
+  private get stallMs() {
+    return this.opts.stallMs ?? PROVIDER_TURN_STALL_MS;
+  }
+  private get idleMs() {
+    return this.opts.idleMs ?? PROVIDER_IDLE_INTERVAL_MS;
   }
   private get maxRestarts() {
     return this.opts.maxRestarts ?? 8;
@@ -250,9 +261,21 @@ export class ProviderPool {
       let done = false;
       let pending = '';
       let cancelling = false;
+      // Stall clock: any stdout chunk is progress. The timer re-arms for the time still left in the deadline.
+      let lastProgressAt = this.now();
+      let stallTimer: ReturnType<typeof setTimeout> | undefined;
+      const checkStall = () => {
+        if (done) return;
+        if (isStalled({ lastProgressAt, now: this.now(), deadlineMs: this.stallMs })) {
+          retire();
+          return finish(new PublicError('Provider made no progress before the stall deadline'));
+        }
+        stallTimer = setTimeout(checkStall, Math.max(1, this.stallMs - (this.now() - lastProgressAt)));
+      };
       const finish = (error?: Error) => {
         if (done) return;
         done = true;
+        clearTimeout(stallTimer);
         slot.sink = undefined;
         slot.running = false;
         slot.lastUsedAt = this.now();
@@ -303,8 +326,10 @@ export class ProviderPool {
       };
       // Only the capped part of a line is ever buffered: the cap is checked before a chunk is appended.
       slot.running = true;
+      stallTimer = setTimeout(checkStall, this.stallMs);
       slot.sink = (chunk: string) => {
         if (done) return;
+        lastProgressAt = this.now();
         let start = 0;
         for (;;) {
           const newline = chunk.indexOf('\n', start);
@@ -359,14 +384,14 @@ export class ProviderPool {
       /* already gone */
     }
   }
-  /** Stops each process idle past PROVIDER_IDLE_MS (strictly). A running turn is never reclaimed. Returns the keys stopped. */
+  /** Stops each process idle past the idle interval (strictly). A running turn is never reclaimed. Returns the keys stopped. */
   async reclaimIdle(): Promise<string[]> {
     const now = this.now();
     const keys: string[] = [];
     for (const [key, slot] of this.slots) {
       if (!slot.child || slot.running) continue;
       if (slot.child.exitCode !== null || slot.child.signalCode !== null) continue;
-      if (isIdleReclaimable({ lastUsedAt: slot.lastUsedAt ?? now, now, idleMs: PROVIDER_IDLE_MS, busy: false }))
+      if (isIdleReclaimable({ lastUsedAt: slot.lastUsedAt ?? now, now, idleMs: this.idleMs, busy: false }))
         keys.push(key);
     }
     await Promise.all(keys.map((key) => this.stop(key)));

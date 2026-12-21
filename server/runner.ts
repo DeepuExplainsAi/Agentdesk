@@ -1,4 +1,5 @@
 import { ProviderPool, type PoolHealth } from './provider-pool';
+import { providerTiming } from './provider-timing';
 import { turnHistory } from './turn-history';
 import { ProviderQueue } from './provider-queue';
 import { contextPolicy } from './provider-preferences';
@@ -727,6 +728,7 @@ export function setProcessHealthSink(sink?: (health: PoolHealth) => void) {
 function providerPool(): ProviderPool {
   if (!persistentPool)
     persistentPool = new ProviderPool({
+      ...providerTiming(),
       onHealth: (health) => healthSink?.(health),
       spawn: (key) => {
         const entry = persistentDefs.get(key);

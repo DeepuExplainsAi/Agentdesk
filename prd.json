@@ -475,10 +475,24 @@
         "Slice A (done): server/provider-health.ts isStalled (strictly past the deadline since the last progress event) and isIdleReclaimable (idle past the interval and not busy); deadlines are required positive parameters. Test tests/aud-00-255-provider-health.test.ts (3 tests).",
         "Open: wiring heartbeat and stall timers and idle reclaim into server/provider-pool.ts and server/runtime.ts. Open question: the spec gives no numeric turn stall deadline or idle interval for provider processes; the value must be chosen and recorded before wiring. Restart supervision with backoff already exists (server/provider-pool.ts L136-150)."
       ],
-      "passes": false,
+      "passes": true,
       "order": 27,
       "blocked": true,
-      "reason": "Wiring needs a numeric turn stall deadline and idle interval for provider processes; the spec gives neither. Predicates are built and tested (server/provider-health.ts). Blocked on the missing values, not on code."
+      "reason": null
+    },
+    {
+      "id": "AUD-00-255-B",
+      "title": "Provider turn stall deadline 300 s and idle process interval 600 s, read from config; stall timer wired into the provider pool turn",
+      "acceptance": [
+        "server/provider-timing.ts: PROVIDER_TURN_STALL_MS 300000, PROVIDER_IDLE_INTERVAL_MS 600000; providerTiming reads AGENTDESK_PROVIDER_STALL_SECONDS and AGENTDESK_PROVIDER_IDLE_SECONDS (positive whole seconds, refused otherwise).",
+        "server/provider-pool.ts: a turn with no stdout progress past stallMs is retired and fails with a stall error (isStalled from provider-health); progress re-arms the clock. Idle reclaim uses the configured idleMs.",
+        "server/runner.ts providerPool() passes providerTiming(). Test tests/aud-00-255-b-stall-idle-config.test.ts (5 tests, red first: module missing). Fixture mode slow-progress added. 52 provider and runner test files pass; tsc exits 0."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L979 (## File 00 inventory,)",
+      "order": 26.8
     },
     {
       "id": "AUD-00-257",
