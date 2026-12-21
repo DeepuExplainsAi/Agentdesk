@@ -921,6 +921,20 @@
       "order": 50
     },
     {
+      "id": "AUD-01-076-A",
+      "title": "Message send accepts up to 10 attachments (was 5), the composer stops at 10, and a repeated client message id returns the first delivery",
+      "acceptance": [
+        "shared/contracts.ts message.send attachments max(10) (spec file 01 row 76). src/components/Conversation.tsx composer limit 10.",
+        "Test tests/aud-01-076-a-message-send-caps.test.ts (3 tests). Red first: 11 accepted and 10 refused by the old max(5) contract. The duplicate client message id test passed on the existing path (proof of an existing clause, not new code). 121 attachment, message, conversation, mailbox and draft test files pass; tsc exits 0.",
+        "Open on AUD-01-076: every source (agent reply, channel assignment, routine run, external chat, workflow step) persisting as a mailbox message with queued deliveries. server/mailbox.ts exists and is tested but has no caller outside the draft sweeper type. Wiring it into core.enqueue is the next slice. Edit lock (10 minutes) is in the mailbox only; not yet used by message edit."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1118 (## File 01 Architectur)",
+      "order": 26.99
+    },
+    {
       "id": "AUD-01-077",
       "title": "Isolated Agent Execution Lanes",
       "phase": "P1",

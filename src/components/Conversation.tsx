@@ -318,7 +318,7 @@ export default function Conversation(props: {
   async function attach(files: FileList | null) {
     if (!files) return;
     for (const f of Array.from(files)) {
-      if (f.size > 1000000 || attachments().length >= 5) {
+      if (f.size > 1000000 || attachments().length >= 10) {
         notify(tr('m59177b6afda1'));
         continue;
       }

@@ -487,7 +487,7 @@ export const commandSchemas = {
             );
           }, 'Attachment byte size must match its base64 content'),
       )
-      .max(5)
+      .max(10)
       .optional(),
   }),
   'message.pin': z.object({ id, pinned: z.boolean() }),
