@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 4;
+export const HIGHEST_SUPPORTED_MIGRATION = 5;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -112,6 +112,13 @@ export class Store {
         FROM documents WHERE collection='threads';
     `,
       );
+      // AUD-03-013: file deletion outbox, coalesced by unique file path, with attempt counts.
+      this.migrate(
+        5,
+        `
+      CREATE TABLE file_deletion_outbox(file_path TEXT PRIMARY KEY,queued_at INTEGER NOT NULL,attempts INTEGER NOT NULL DEFAULT 0,last_error TEXT NOT NULL DEFAULT '');
+    `,
+      );
     } catch (error) {
       try {
         this.db.close();
@@ -207,6 +214,29 @@ export class Store {
     this.db.prepare('DELETE FROM documents WHERE collection=? AND id=?').run(collection, id);
     if (collection === 'threads')
       this.db.prepare('DELETE FROM thread_projection WHERE thread_id=?').run(id);
+  }
+  /** Queues a file for deletion. A path already queued keeps its row and its attempt count. */
+  enqueueFileDeletion(filePath: string, now: number): void {
+    this.db
+      .prepare(
+        "INSERT INTO file_deletion_outbox(file_path,queued_at,attempts,last_error) VALUES(?,?,0,'') ON CONFLICT(file_path) DO NOTHING",
+      )
+      .run(filePath, now);
+  }
+  fileDeletions(): { filePath: string; queuedAt: number; attempts: number; lastError: string }[] {
+    return this.db
+      .prepare(
+        'SELECT file_path AS filePath, queued_at AS queuedAt, attempts, last_error AS lastError FROM file_deletion_outbox ORDER BY queued_at, file_path',
+      )
+      .all() as any[];
+  }
+  recordFileDeletionAttempt(filePath: string, error: string): void {
+    this.db
+      .prepare('UPDATE file_deletion_outbox SET attempts=attempts+1, last_error=? WHERE file_path=?')
+      .run(error, filePath);
+  }
+  completeFileDeletion(filePath: string): void {
+    this.db.prepare('DELETE FROM file_deletion_outbox WHERE file_path=?').run(filePath);
   }
   close() {
     unbindAuditStore(this.db);

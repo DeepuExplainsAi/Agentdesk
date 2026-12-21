@@ -228,3 +228,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-084-A done. Stories since checkpoint 12:47: 1.
 - AUD-01-101-A done. Stories since checkpoint 12:47: 2 (084-A, 101-A).
 - AUD-01-102-A done. Stories since checkpoint 12:47: 3 (084-A, 101-A, 102-A).
+- AUD-03-013-A done. Stories since checkpoint 12:47: 4 (084-A, 101-A, 102-A, 013-A).

@@ -12,7 +12,7 @@ const thread = (name: string, createdAt: number) =>
   ({ id: 't1', agentId: 'a1', name, archived: false, createdAt }) as any;
 
 it('the migration is supported and is version 4', () => {
-  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(4);
+  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(5);
 });
 
 it('a thread write projects its row, each later write advances the event sequence, and removal purges sync rows', () => {
@@ -44,7 +44,8 @@ it('an older database without the projection is migrated on open and backfilled 
     DROP TRIGGER IF EXISTS thread_projection_purge_sync;
     DROP TABLE IF EXISTS thread_projection;
     DROP TABLE IF EXISTS sync_log;
-    DELETE FROM migrations WHERE version=4;
+    DROP TABLE IF EXISTS file_deletion_outbox;
+    DELETE FROM migrations WHERE version IN (4,5);
   `);
   store.close();
   store = new Store(dir);

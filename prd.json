@@ -1714,6 +1714,20 @@
       "order": 83
     },
     {
+      "id": "AUD-03-013-A",
+      "title": "File deletion outbox table (migration 5): coalesced by unique file path, attempt counts, last error; old-database migration test",
+      "acceptance": [
+        "server/db.ts: migration 5 (file_deletion_outbox); Store.enqueueFileDeletion, fileDeletions, recordFileDeletionAttempt, completeFileDeletion; HIGHEST_SUPPORTED_MIGRATION is 5.",
+        "Test tests/aud-03-013-file-deletion-outbox.test.ts: 3 tests, red first (version 4 and no methods). Version probes and rewinds moved in storage-trust (probes 6 and 7), round5 (probe 6), auth, core, aud-01-008 and aud-03-015 (rewind also drops the outbox and version 5). 151 store-related files (530 tests) pass; tsc exits 0.",
+        "Parent open: the drain worker that deletes files and retries from the outbox is not built."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1206 (## File 03 Data and co)",
+      "order": 26.118
+    },
+    {
       "id": "AUD-03-014",
       "title": "Agents Projection",
       "phase": "P1",

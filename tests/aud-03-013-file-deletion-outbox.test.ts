@@ -1,0 +1,47 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store, HIGHEST_SUPPORTED_MIGRATION } from '../server/db';
+
+// Spec file 03 row 13 (AUD-03-013): file deletion outbox with attempt counts, coalesced by a unique file path.
+it('the migration is supported and is version 5', () => {
+  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(5);
+});
+
+it('a deletion for the same path is coalesced; attempts are counted; completion removes the row', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-outbox-'));
+  const store = new Store(dir);
+  try {
+    store.enqueueFileDeletion('/data/a.bin', 100);
+    store.enqueueFileDeletion('/data/a.bin', 200);
+    store.enqueueFileDeletion('/data/b.bin', 300);
+    expect(store.fileDeletions().map((r) => r.filePath)).toEqual(['/data/a.bin', '/data/b.bin']);
+    store.recordFileDeletionAttempt('/data/a.bin', 'busy');
+    store.recordFileDeletionAttempt('/data/a.bin', 'busy again');
+    expect(store.fileDeletions()[0]).toMatchObject({ filePath: '/data/a.bin', attempts: 2, lastError: 'busy again', queuedAt: 100 });
+    store.completeFileDeletion('/data/a.bin');
+    expect(store.fileDeletions().map((r) => r.filePath)).toEqual(['/data/b.bin']);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database without the outbox is migrated on open', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-outbox-old-'));
+  let store = new Store(dir);
+  store.enqueueFileDeletion('/data/keep.bin', 5);
+  store.db.exec(`DROP TABLE IF EXISTS file_deletion_outbox; DELETE FROM migrations WHERE version=5;`);
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='file_deletion_outbox'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=5').get()).toBeDefined();
+    store.enqueueFileDeletion('/data/after.bin', 6);
+    expect(store.fileDeletions()).toHaveLength(1);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

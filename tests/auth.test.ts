@@ -240,9 +240,9 @@ it('upgrades a previous version-one database transactionally and idempotently', 
       .prepare('SELECT version FROM migrations ORDER BY version')
       .all()
       .map((v) => v.version),
-  ).toEqual([1, 2, 3, 4]);
+  ).toEqual([1, 2, 3, 4, 5]);
   core.store.db.exec(
-    'DROP TABLE auth_users; DROP TABLE auth_sessions; DROP TABLE audit_log; DROP TRIGGER IF EXISTS thread_projection_purge_sync; DROP TABLE IF EXISTS thread_projection; DROP TABLE IF EXISTS sync_log; DELETE FROM migrations WHERE version IN (2,3,4);',
+    'DROP TABLE auth_users; DROP TABLE auth_sessions; DROP TABLE audit_log; DROP TRIGGER IF EXISTS thread_projection_purge_sync; DROP TABLE IF EXISTS thread_projection; DROP TABLE IF EXISTS sync_log; DROP TABLE IF EXISTS file_deletion_outbox; DELETE FROM migrations WHERE version IN (2,3,4,5);',
   );
   core.store.put('agents', { id: 'preserved', name: 'Before migration' });
   core.store.close();
