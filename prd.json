@@ -1314,6 +1314,20 @@
       "order": 67
     },
     {
+      "id": "AUD-01-098-A",
+      "title": "Launch gate and crash breaker: 2-permit FIFO semaphore for cold launches; 3 crashes before 120 s of uptime trip protection",
+      "acceptance": [
+        "server/launch-gate.ts: LaunchGate(permits) with acquire() returning a release; LaunchBreaker with crashed, healthy and tripped; LAUNCH_LIMITS from the spec.",
+        "Test tests/aud-01-098-launch-gate.test.ts: 4 tests, red first (module missing). Not yet wired into the provider cold-launch path.",
+        "Parent open: wiring into server/provider-pool.ts or the runner launch point."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1145 (## File 01 Architectur)",
+      "order": 26.11
+    },
+    {
       "id": "AUD-01-100",
       "title": "ACP Model Discovery",
       "phase": "P1",
