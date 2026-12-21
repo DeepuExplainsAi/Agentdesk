@@ -2444,5 +2444,9 @@
   "providerRemoveTitle": "Remover este provedor?",
   "providerRemoveBody": "A chave salva e a lista de modelos serão removidas. Os agentes que o usam precisarão de outro provedor.",
   "providerRemoveConfirm": "Remover provedor",
-  "providerRemoveCancel": "Cancelar"
+  "providerRemoveCancel": "Cancelar",
+  "detectReviewTitle": "Revisar os servidores de modelos detectados",
+  "detectReviewHint": "Servidores encontrados neste computador. Registre os que quiser usar como provedor.",
+  "detectReviewDone": "Todos os servidores detectados estão registrados.",
+  "detectReviewClose": "Fechar"
 }

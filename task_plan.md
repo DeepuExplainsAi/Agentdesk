@@ -303,3 +303,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-255-B: stall deadline 300 s and idle 600 s from config; stall timer in ProviderPool.turn; parent closed. Recorded values: AGENTDESK_PROVIDER_STALL_SECONDS (300), AGENTDESK_PROVIDER_IDLE_SECONDS (600).
 - AUD-03-113-A: session states and failure transition; parent closed. Decision: Failed does not block turns.
 - AUD-00-089-A: provider removal confirm (4 strings x 12 locales); parent closed. Test written after the change (disclosed).
+- AUD-00-091-A: discovery review dialog with one-click register. Parent stays open: CLI tool detection not built.

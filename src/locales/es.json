@@ -2444,5 +2444,9 @@
   "providerRemoveTitle": "¿Quitar este proveedor?",
   "providerRemoveBody": "Se eliminan su clave guardada y su lista de modelos. Los agentes que lo usan necesitan otro proveedor.",
   "providerRemoveConfirm": "Quitar proveedor",
-  "providerRemoveCancel": "Cancelar"
+  "providerRemoveCancel": "Cancelar",
+  "detectReviewTitle": "Revisar los servidores de modelos detectados",
+  "detectReviewHint": "Servidores encontrados en este equipo. Registra los que quieras usar como proveedor.",
+  "detectReviewDone": "Todos los servidores detectados están registrados.",
+  "detectReviewClose": "Cerrar"
 }

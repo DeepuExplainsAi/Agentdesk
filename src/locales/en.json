@@ -2444,5 +2444,9 @@
   "providerRemoveTitle": "Remove this provider?",
   "providerRemoveBody": "Its saved key and model list are removed. Agents that use it need another provider.",
   "providerRemoveConfirm": "Remove provider",
-  "providerRemoveCancel": "Cancel"
+  "providerRemoveCancel": "Cancel",
+  "detectReviewTitle": "Review detected model servers",
+  "detectReviewHint": "Servers found on this computer. Register each one you want as a provider.",
+  "detectReviewDone": "Every detected server is registered.",
+  "detectReviewClose": "Close"
 }

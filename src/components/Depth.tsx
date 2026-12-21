@@ -61,7 +61,8 @@ export function RunnerManager() {
     [agent, setAgent] = createSignal(''),
     [backups, setBackups] = createSignal('[]'),
     [windowTokens, setWindowTokens] = createSignal(16000),
-    [found, setFound] = createSignal<any[]>([]);
+    [found, setFound] = createSignal<any[]>([]),
+    [reviewOpen, setReviewOpen] = createSignal(false);
   const run = async (c: string, v: unknown = {}) => {
     const result = await act(c, v);
     await refetch();
@@ -264,25 +265,49 @@ export function RunnerManager() {
             const r = await run('provider.discover');
             if (r) {
               setFound(r.found);
+              if (r.found.length) setReviewOpen(true);
               notify(r.found.length ? tr('mc1d99ff9459c') : tr('me5d246e24821'));
             }
           }}
         >
           {tr('m3c74271b214c')}
         </button>
-        <For each={found()}>
-          {(p) => (
-            <div class="setting-row">
-              <span>
-                {p.name}: {p.models.join(', ')}
-              </span>
-              <button onClick={() => void run('provider.save', { ...p, enabled: true })}>
-                {tr('m3b887c9884f2')}
-                {p.name}
+        <Show when={reviewOpen()}>
+          <Modal
+            title={tr('detectReviewTitle')}
+            description={tr('detectReviewHint')}
+            onClose={() => setReviewOpen(false)}
+          >
+            <Show
+              when={found().length}
+              fallback={<p class="muted">{tr('detectReviewDone')}</p>}
+            >
+              <For each={found()}>
+                {(p) => (
+                  <div class="setting-row">
+                    <span>
+                      {p.name}: {p.models.join(', ')}
+                    </span>
+                    <button
+                      onClick={async () => {
+                        await run('provider.save', { ...p, enabled: true });
+                        setFound(found().filter((f) => f.name !== p.name));
+                      }}
+                    >
+                      {tr('m3b887c9884f2')}
+                      {p.name}
+                    </button>
+                  </div>
+                )}
+              </For>
+            </Show>
+            <footer class="modal-footer">
+              <button type="button" onClick={() => setReviewOpen(false)}>
+                {tr('detectReviewClose')}
               </button>
-            </div>
-          )}
-        </For>
+            </footer>
+          </Modal>
+        </Show>
         <form
           class="form-stack"
           onSubmit={async (e) => {

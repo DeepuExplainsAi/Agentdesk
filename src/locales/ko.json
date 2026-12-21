@@ -2444,5 +2444,9 @@
   "providerRemoveTitle": "이 제공자를 제거하시겠습니까?",
   "providerRemoveBody": "저장된 키와 모델 목록이 삭제됩니다. 이를 사용하는 에이전트는 다른 제공자가 필요합니다.",
   "providerRemoveConfirm": "제공자 제거",
-  "providerRemoveCancel": "취소"
+  "providerRemoveCancel": "취소",
+  "detectReviewTitle": "발견된 모델 서버 검토",
+  "detectReviewHint": "이 컴퓨터에서 찾은 서버입니다. 제공자로 쓸 서버를 등록하세요.",
+  "detectReviewDone": "발견된 서버가 모두 등록되었습니다.",
+  "detectReviewClose": "닫기"
 }

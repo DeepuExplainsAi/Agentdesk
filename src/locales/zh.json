@@ -2444,5 +2444,9 @@
   "providerRemoveTitle": "删除此提供商？",
   "providerRemoveBody": "已保存的密钥和模型列表将被删除。使用它的代理需要其他提供商。",
   "providerRemoveConfirm": "删除提供商",
-  "providerRemoveCancel": "取消"
+  "providerRemoveCancel": "取消",
+  "detectReviewTitle": "检查已发现的模型服务器",
+  "detectReviewHint": "在这台电脑上找到的服务器。请注册要用作提供商的服务器。",
+  "detectReviewDone": "所有已发现的服务器都已注册。",
+  "detectReviewClose": "关闭"
 }

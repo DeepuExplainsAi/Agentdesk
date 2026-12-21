@@ -2444,5 +2444,9 @@
   "providerRemoveTitle": "このプロバイダーを削除しますか？",
   "providerRemoveBody": "保存済みのキーとモデル一覧が削除されます。これを使うエージェントは別のプロバイダーが必要になります。",
   "providerRemoveConfirm": "プロバイダーを削除",
-  "providerRemoveCancel": "キャンセル"
+  "providerRemoveCancel": "キャンセル",
+  "detectReviewTitle": "検出されたモデルサーバーを確認",
+  "detectReviewHint": "このコンピューターで見つかったサーバーです。プロバイダーとして使うものを登録してください。",
+  "detectReviewDone": "検出されたサーバーはすべて登録済みです。",
+  "detectReviewClose": "閉じる"
 }

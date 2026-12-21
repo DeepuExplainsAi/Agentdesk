@@ -2444,5 +2444,9 @@
   "providerRemoveTitle": "Diesen Anbieter entfernen?",
   "providerRemoveBody": "Der gespeicherte Schlüssel und die Modellliste werden entfernt. Agenten, die ihn nutzen, brauchen einen anderen Anbieter.",
   "providerRemoveConfirm": "Anbieter entfernen",
-  "providerRemoveCancel": "Abbrechen"
+  "providerRemoveCancel": "Abbrechen",
+  "detectReviewTitle": "Gefundene Modellserver prüfen",
+  "detectReviewHint": "Server auf diesem Computer. Registriere jeden, den du als Anbieter nutzen willst.",
+  "detectReviewDone": "Alle gefundenen Server sind registriert.",
+  "detectReviewClose": "Schließen"
 }

@@ -2444,5 +2444,9 @@
   "providerRemoveTitle": "إزالة هذا المزود؟",
   "providerRemoveBody": "سيتم حذف المفتاح المحفوظ وقائمة النماذج. ستحتاج الوكلاء التي تستخدمه إلى مزود آخر.",
   "providerRemoveConfirm": "إزالة المزود",
-  "providerRemoveCancel": "إلغاء"
+  "providerRemoveCancel": "إلغاء",
+  "detectReviewTitle": "مراجعة خوادم النماذج المكتشفة",
+  "detectReviewHint": "خوادم وُجدت على هذا الحاسوب. سجّل الخادم الذي تريد استخدامه كمزود.",
+  "detectReviewDone": "تم تسجيل كل الخوادم المكتشفة.",
+  "detectReviewClose": "إغلاق"
 }

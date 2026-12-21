@@ -5093,6 +5093,21 @@
       "order": 280
     },
     {
+      "id": "AUD-00-091-A",
+      "title": "Detected local model servers are reviewed in a dialog; each one is registered with one click and leaves the review list",
+      "acceptance": [
+        "src/components/Depth.tsx: discovery opens a Modal (review dialog) when servers are found; Register runs provider.save enabled and removes that server; an empty list shows the done message; Close dismisses.",
+        "src/locales/*.json (12 files): detectReviewTitle, detectReviewHint, detectReviewDone, detectReviewClose.",
+        "Test tests/aud-00-091-detect-review-dialog.test.ts (2 tests; written after the change, disclosed). 124 locale, depth and provider test files pass; tsc exits 0.",
+        "Open on AUD-00-091: CLI tool detection (the scan covers model servers only; runner.detect exists for a single runner id and is not yet listed in this dialog)."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L801 (## File 00 inventory,)",
+      "order": 26.96
+    },
+    {
       "id": "AUD-00-092",
       "title": "Add / Provision Server & Hosted Pricing Dialog",
       "phase": "P3",

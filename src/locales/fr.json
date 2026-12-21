@@ -2444,5 +2444,9 @@
   "providerRemoveTitle": "Supprimer ce fournisseur ?",
   "providerRemoveBody": "Sa clé enregistrée et sa liste de modèles seront supprimées. Les agents qui l'utilisent devront passer à un autre fournisseur.",
   "providerRemoveConfirm": "Supprimer le fournisseur",
-  "providerRemoveCancel": "Annuler"
+  "providerRemoveCancel": "Annuler",
+  "detectReviewTitle": "Vérifier les serveurs de modèles détectés",
+  "detectReviewHint": "Serveurs trouvés sur cet ordinateur. Enregistrez ceux que vous voulez utiliser comme fournisseur.",
+  "detectReviewDone": "Tous les serveurs détectés sont enregistrés.",
+  "detectReviewClose": "Fermer"
 }

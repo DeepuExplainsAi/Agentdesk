@@ -2444,5 +2444,9 @@
   "providerRemoveTitle": "Rimuovere questo provider?",
   "providerRemoveBody": "La chiave salvata e l'elenco dei modelli verranno eliminati. Gli agenti che lo usano avranno bisogno di un altro provider.",
   "providerRemoveConfirm": "Rimuovi provider",
-  "providerRemoveCancel": "Annulla"
+  "providerRemoveCancel": "Annulla",
+  "detectReviewTitle": "Controlla i server di modelli rilevati",
+  "detectReviewHint": "Server trovati su questo computer. Registra quelli che vuoi usare come provider.",
+  "detectReviewDone": "Tutti i server rilevati sono registrati.",
+  "detectReviewClose": "Chiudi"
 }

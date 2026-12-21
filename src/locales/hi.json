@@ -2444,5 +2444,9 @@
   "providerRemoveTitle": "यह प्रदाता हटाएं?",
   "providerRemoveBody": "इसकी सहेजी गई कुंजी और मॉडल सूची हटा दी जाएगी। इसका उपयोग करने वाले एजेंटों को दूसरा प्रदाता चाहिए।",
   "providerRemoveConfirm": "प्रदाता हटाएं",
-  "providerRemoveCancel": "रद्द करें"
+  "providerRemoveCancel": "रद्द करें",
+  "detectReviewTitle": "मिले हुए मॉडल सर्वर जांचें",
+  "detectReviewHint": "इस कंप्यूटर पर मिले सर्वर। जिसे प्रदाता के रूप में चाहिए, उसे पंजीकृत करें।",
+  "detectReviewDone": "मिले हुए सभी सर्वर पंजीकृत हैं।",
+  "detectReviewClose": "बंद करें"
 }
