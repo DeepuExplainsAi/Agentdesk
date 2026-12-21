@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 3;
+export const HIGHEST_SUPPORTED_MIGRATION = 4;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -97,6 +97,21 @@ export class Store {
         BEGIN SELECT RAISE(ABORT, 'audit log is append-only'); END;
     `,
       );
+      // AUD-03-015: thread projection (one row per thread) and its sync log. A thread delete purges its sync rows.
+      this.migrate(
+        4,
+        `
+      CREATE TABLE thread_projection(thread_id TEXT PRIMARY KEY,agent_id TEXT NOT NULL,title TEXT NOT NULL,active_turn_id TEXT,created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,last_event_seq INTEGER NOT NULL DEFAULT 0);
+      CREATE TABLE sync_log(id INTEGER PRIMARY KEY AUTOINCREMENT,thread_id TEXT NOT NULL,seq INTEGER NOT NULL,payload TEXT NOT NULL DEFAULT '{}');
+      CREATE INDEX sync_log_thread ON sync_log(thread_id,seq);
+      CREATE TRIGGER thread_projection_purge_sync AFTER DELETE ON thread_projection
+        BEGIN DELETE FROM sync_log WHERE thread_id=old.thread_id; END;
+      INSERT INTO thread_projection(thread_id,agent_id,title,active_turn_id,created_at,updated_at,last_event_seq)
+        SELECT id, COALESCE(json_extract(data,'$.agentId'),''), COALESCE(json_extract(data,'$.name'),''), NULL,
+          COALESCE(json_extract(data,'$.createdAt'),0), COALESCE(json_extract(data,'$.createdAt'),0), 0
+        FROM documents WHERE collection='threads';
+    `,
+      );
     } catch (error) {
       try {
         this.db.close();
@@ -166,10 +181,32 @@ export class Store {
         'INSERT INTO documents VALUES(?,?,?) ON CONFLICT(collection,id) DO UPDATE SET data=excluded.data',
       )
       .run(collection, value.id, JSON.stringify(value));
+    if (collection === 'threads') this.projectThread(value as any);
     return value;
+  }
+  // AUD-03-015: keep thread_projection and sync_log in step with the threads collection.
+  private projectThread(t: { id: string; agentId?: string; name?: string; createdAt?: number }) {
+    const now = Date.now();
+    const current = this.db
+      .prepare('SELECT last_event_seq FROM thread_projection WHERE thread_id=?')
+      .get(t.id) as { last_event_seq: number } | undefined;
+    const seq = (current?.last_event_seq ?? 0) + 1;
+    this.db
+      .prepare(
+        `INSERT INTO thread_projection(thread_id,agent_id,title,active_turn_id,created_at,updated_at,last_event_seq)
+         VALUES(?,?,?,NULL,?,?,?)
+         ON CONFLICT(thread_id) DO UPDATE SET agent_id=excluded.agent_id,title=excluded.title,
+           updated_at=excluded.updated_at,last_event_seq=excluded.last_event_seq`,
+      )
+      .run(t.id, t.agentId ?? '', t.name ?? '', t.createdAt ?? now, now, seq);
+    this.db
+      .prepare('INSERT INTO sync_log(thread_id,seq,payload) VALUES(?,?,?)')
+      .run(t.id, seq, JSON.stringify(t));
   }
   remove(collection: string, id: string) {
     this.db.prepare('DELETE FROM documents WHERE collection=? AND id=?').run(collection, id);
+    if (collection === 'threads')
+      this.db.prepare('DELETE FROM thread_projection WHERE thread_id=?').run(id);
   }
   close() {
     unbindAuditStore(this.db);

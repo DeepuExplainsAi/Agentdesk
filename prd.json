@@ -1591,8 +1591,23 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 85
+      "passes": true,
+      "order": 85,
+      "reason": null
+    },
+    {
+      "id": "AUD-03-015-A",
+      "title": "Threads projection table with purge trigger and migration 4 (backfill from the threads collection)",
+      "acceptance": [
+        "server/db.ts: migration 4 creates thread_projection and sync_log, the delete trigger, and backfills from documents; put and remove keep the projection in step; HIGHEST_SUPPORTED_MIGRATION is 4.",
+        "Test tests/aud-03-015-thread-projection.test.ts: 3 tests, red first (no table; version 3). Probe versions in storage-trust and round5 moved to 5 and 6 (they used 4 as a rollback probe); auth and core expectations moved to 4 with the old-database simulation also rewinding version 4. 145 store-related files (512 tests) pass; tsc exits 0.",
+        "Parent closed: all build-note clauses are in place. Active turn id is a typed column; no writer sets it yet."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1208 (## File 03 Data and co)",
+      "order": 26.103
     },
     {
       "id": "AUD-03-016",

@@ -1,0 +1,58 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store, HIGHEST_SUPPORTED_MIGRATION } from '../server/db';
+
+// Spec file 03 row 15 (AUD-03-015): threads projection table (thread id, agent, title, active turn id,
+// created and updated timestamps, last event sequence) and a parent delete that purges the sync log rows.
+const row = (store: Store, id: string) =>
+  store.db.prepare('SELECT * FROM thread_projection WHERE thread_id=?').get(id) as any;
+const thread = (name: string, createdAt: number) =>
+  ({ id: 't1', agentId: 'a1', name, archived: false, createdAt }) as any;
+
+it('the migration is supported and is version 4', () => {
+  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(4);
+});
+
+it('a thread write projects its row, each later write advances the event sequence, and removal purges sync rows', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-proj-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('First', 100));
+    expect(row(store, 't1')).toMatchObject({ agent_id: 'a1', title: 'First', active_turn_id: null, created_at: 100, last_event_seq: 1 });
+    const firstUpdate = row(store, 't1').updated_at;
+    store.put('threads', thread('Renamed', 100));
+    expect(row(store, 't1')).toMatchObject({ title: 'Renamed', created_at: 100, last_event_seq: 2 });
+    expect(row(store, 't1').updated_at).toBeGreaterThanOrEqual(firstUpdate);
+    expect(store.db.prepare('SELECT COUNT(*) AS n FROM sync_log WHERE thread_id=?').get('t1')).toEqual({ n: 2 });
+    store.remove('threads', 't1');
+    expect(row(store, 't1')).toBeUndefined();
+    expect(store.db.prepare('SELECT COUNT(*) AS n FROM sync_log WHERE thread_id=?').get('t1')).toEqual({ n: 0 });
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database without the projection is migrated on open and backfilled from the threads collection', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-old-'));
+  let store = new Store(dir);
+  store.put('threads', thread('Old thread', 5));
+  // Rewind to the version 3 layout: no projection, no sync log, no version 4 row.
+  store.db.exec(`
+    DROP TRIGGER IF EXISTS thread_projection_purge_sync;
+    DROP TABLE IF EXISTS thread_projection;
+    DROP TABLE IF EXISTS sync_log;
+    DELETE FROM migrations WHERE version=4;
+  `);
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(row(store, 't1')).toMatchObject({ agent_id: 'a1', title: 'Old thread', created_at: 5, updated_at: 5 });
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=4').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
