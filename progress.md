@@ -217,3 +217,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-04-047-A done (stories since checkpoint 12:24: 2: 091-B, 047-A). Next: AUD-04-047 holds across turn kinds, or next P1 core row.
 - AUD-01-090-A done (stories since checkpoint 12:24: 3). Next: AUD-01-089 or next core row.
 - AUD-01-082-A done (not red first, disclosed). Stories since checkpoint 12:24: 4 (091-B, 047-A, 090-A, 082-A). Next: AUD-01-083 or the next P1 row.
+- AUD-01-083-A done. Stories since checkpoint 12:24: 5 -> full suite now.

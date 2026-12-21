@@ -316,3 +316,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-047-A: 300 s turn-start grace; unstarted launch claims aborted. Parent open (active work holds across turn kinds).
 - AUD-01-090-A: arc classifier and forward-only invalidation (pure). Parent open (joins, subgraph starts, skips, wiring; authored retry-arc form is a spec-owner question).
 - AUD-01-080: BLOCKED (spec-owner: which agents are single-turn versus multi-task). AUD-01-082-A: timing constants and session-busy backoff (pure); parent open.
+- AUD-01-083-A: compaction loop guard (pure, bounded). Parent open (wiring into server/compaction.ts).

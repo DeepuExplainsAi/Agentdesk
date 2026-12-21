@@ -1106,6 +1106,20 @@
       "order": 57
     },
     {
+      "id": "AUD-01-083-A",
+      "title": "Compaction loop guard: 3 handoffs in a row stop the loop unless productive (3 tool calls); bounded tracking and retry cap",
+      "acceptance": [
+        "server/compaction-loop.ts: CompactionLoopGuard (handoff, stopped, retry, bounded chats and turns) and compactionIsProductive; COMPACTION_LIMITS from the spec.",
+        "Test tests/aud-01-083-compaction-loop.test.ts: 6 tests, red first (module missing). Not wired into server/compaction.ts yet.",
+        "Parent open: the guard is not connected to compaction, and the session-failure reset (2 failures) is not wired."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1125 (## File 01 Architectur)",
+      "order": 26.109
+    },
+    {
       "id": "AUD-01-084",
       "title": "Usage-Limit Gate and Backup Model Cascade",
       "phase": "P1",
