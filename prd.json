@@ -5071,8 +5071,23 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 279
+      "passes": true,
+      "order": 279,
+      "reason": null
+    },
+    {
+      "id": "AUD-00-090-A",
+      "title": "Dedicated API key configuration modal for headless runtimes: the key pool form opens in a modal, keys are checked before save, and the modal closes after a save",
+      "acceptance": [
+        "src/components/Depth.tsx: keysOpen signal; button keyEntryOpen opens a Modal (keyEntryTitle, keyEntryHint); the provider.accounts form (provider select and keys textarea, autocomplete off) is inside it; a successful save closes it.",
+        "src/locales/*.json (12 files): keyEntryOpen, keyEntryTitle, keyEntryHint.",
+        "Test tests/aud-00-090-key-entry-dialog.test.ts (2 tests; written after the change, disclosed). 170 locale, depth, provider and key test files (616 tests) pass; tsc exits 0."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L800 (## File 00 inventory,)",
+      "order": 26.97
     },
     {
       "id": "AUD-00-091",

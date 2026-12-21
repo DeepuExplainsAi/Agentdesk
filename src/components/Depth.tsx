@@ -58,6 +58,7 @@ export function RunnerManager() {
     [persistent, setPersistent] = createSignal(false),
     [provider, setProvider] = createSignal(''),
     [keys, setKeys] = createSignal(''),
+    [keysOpen, setKeysOpen] = createSignal(false),
     [agent, setAgent] = createSignal(''),
     [backups, setBackups] = createSignal('[]'),
     [windowTokens, setWindowTokens] = createSignal(16000),
@@ -308,41 +309,52 @@ export function RunnerManager() {
             </footer>
           </Modal>
         </Show>
-        <form
-          class="form-stack"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            const r = await run('provider.accounts', {
-              id: provider(),
-              keys: keys().split('\n').filter(Boolean),
-            });
-            if (r) {
-              setKeys('');
-              notify(tr('m740d273ffd2f'));
-            }
-          }}
-        >
-          <Field label={tr('maf4aa77c2988')}>
-            <select
-              required
-              value={provider()}
-              onChange={(e) => setProvider(e.currentTarget.value)}
+        <button type="button" onClick={() => setKeysOpen(true)}>{tr('keyEntryOpen')}</button>
+        <Show when={keysOpen()}>
+          <Modal title={tr('keyEntryTitle')} description={tr('keyEntryHint')} onClose={() => setKeysOpen(false)}>
+            <form
+              class="form-stack"
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const r = await run('provider.accounts', {
+                  id: provider(),
+                  keys: keys().split('\n').filter(Boolean),
+                });
+                if (r) {
+                  setKeys('');
+                  setKeysOpen(false);
+                  notify(tr('m740d273ffd2f'));
+                }
+              }}
             >
-              <option value="">{tr('m645a5520565e')}</option>
-              <For
-                each={snapshot()?.providers.filter(
-                  (p) => p.kind === 'openai' && !p.environmentManaged,
-                )}
-              >
-                {(p) => <option value={p.id}>{p.name}</option>}
-              </For>
-            </select>
-          </Field>
-          <Field label={tr('m05ba996903ec')}>
-            <textarea value={keys()} onInput={(e) => setKeys(e.currentTarget.value)} />
-          </Field>
-          <button>{tr('maf9ec3c645e3')}</button>
-        </form>
+              <Field label={tr('maf4aa77c2988')}>
+                <select
+                  required
+                  value={provider()}
+                  onChange={(e) => setProvider(e.currentTarget.value)}
+                >
+                  <option value="">{tr('m645a5520565e')}</option>
+                  <For
+                    each={snapshot()?.providers.filter(
+                      (p) => p.kind === 'openai' && !p.environmentManaged,
+                    )}
+                  >
+                    {(p) => <option value={p.id}>{p.name}</option>}
+                  </For>
+                </select>
+              </Field>
+              <Field label={tr('m05ba996903ec')}>
+                <textarea
+                  autocomplete="off"
+                  spellcheck={false}
+                  value={keys()}
+                  onInput={(e) => setKeys(e.currentTarget.value)}
+                />
+              </Field>
+              <button>{tr('maf9ec3c645e3')}</button>
+            </form>
+          </Modal>
+        </Show>
         <form
           class="form-stack"
           onSubmit={async (e) => {

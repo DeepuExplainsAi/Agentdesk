@@ -2448,5 +2448,8 @@
   "detectReviewTitle": "Revisar los servidores de modelos detectados",
   "detectReviewHint": "Servidores encontrados en este equipo. Registra los que quieras usar como proveedor.",
   "detectReviewDone": "Todos los servidores detectados están registrados.",
-  "detectReviewClose": "Cerrar"
+  "detectReviewClose": "Cerrar",
+  "keyEntryOpen": "Configurar claves de API",
+  "keyEntryTitle": "Configuración de claves de API",
+  "keyEntryHint": "Escribe una clave por línea para un proveedor que usan los entornos sin interfaz. Cada clave se comprueba con el proveedor antes de guardarse."
 }

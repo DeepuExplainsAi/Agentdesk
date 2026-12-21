@@ -2448,5 +2448,8 @@
   "detectReviewTitle": "検出されたモデルサーバーを確認",
   "detectReviewHint": "このコンピューターで見つかったサーバーです。プロバイダーとして使うものを登録してください。",
   "detectReviewDone": "検出されたサーバーはすべて登録済みです。",
-  "detectReviewClose": "閉じる"
+  "detectReviewClose": "閉じる",
+  "keyEntryOpen": "API キーを設定",
+  "keyEntryTitle": "API キーの設定",
+  "keyEntryHint": "ヘッドレス実行環境が使うプロバイダーのキーを1行に1つ入力します。各キーは保存前にプロバイダーで確認されます。"
 }

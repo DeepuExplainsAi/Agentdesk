@@ -2448,5 +2448,8 @@
   "detectReviewTitle": "Vérifier les serveurs de modèles détectés",
   "detectReviewHint": "Serveurs trouvés sur cet ordinateur. Enregistrez ceux que vous voulez utiliser comme fournisseur.",
   "detectReviewDone": "Tous les serveurs détectés sont enregistrés.",
-  "detectReviewClose": "Fermer"
+  "detectReviewClose": "Fermer",
+  "keyEntryOpen": "Configurer les clés API",
+  "keyEntryTitle": "Configuration des clés API",
+  "keyEntryHint": "Saisissez une clé par ligne pour un fournisseur utilisé par les environnements sans interface. Chaque clé est vérifiée auprès du fournisseur avant d'être enregistrée."
 }

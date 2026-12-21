@@ -2448,5 +2448,8 @@
   "detectReviewTitle": "발견된 모델 서버 검토",
   "detectReviewHint": "이 컴퓨터에서 찾은 서버입니다. 제공자로 쓸 서버를 등록하세요.",
   "detectReviewDone": "발견된 서버가 모두 등록되었습니다.",
-  "detectReviewClose": "닫기"
+  "detectReviewClose": "닫기",
+  "keyEntryOpen": "API 키 설정",
+  "keyEntryTitle": "API 키 구성",
+  "keyEntryHint": "헤드리스 런타임이 사용하는 제공자의 키를 한 줄에 하나씩 입력하세요. 각 키는 저장 전에 제공자에게 확인됩니다."
 }

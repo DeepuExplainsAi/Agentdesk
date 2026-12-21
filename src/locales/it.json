@@ -2448,5 +2448,8 @@
   "detectReviewTitle": "Controlla i server di modelli rilevati",
   "detectReviewHint": "Server trovati su questo computer. Registra quelli che vuoi usare come provider.",
   "detectReviewDone": "Tutti i server rilevati sono registrati.",
-  "detectReviewClose": "Chiudi"
+  "detectReviewClose": "Chiudi",
+  "keyEntryOpen": "Configura le chiavi API",
+  "keyEntryTitle": "Configurazione delle chiavi API",
+  "keyEntryHint": "Inserisci una chiave per riga per un provider usato dai runtime senza interfaccia. Ogni chiave viene verificata con il provider prima del salvataggio."
 }

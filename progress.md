@@ -203,3 +203,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-089-A done. Next: AUD-00-091 (review dialog for detected local servers, CLI detection), then 090, 086, 085, 081.
 - Full-suite checkpoint 11:29:57 UTC: 342 files, 1162 passed, 2 skipped, exit 0 (/tmp/vitest_loop34.log). Covers 255-B, 113-A, 089-A and the 021/022 closures.
 - AUD-00-091-A done. Next: AUD-00-090 standalone key-entry dialog.
+- AUD-00-090-A done. Next: AUD-00-086 (per-model fields in the custom provider editor).

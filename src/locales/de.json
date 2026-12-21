@@ -2448,5 +2448,8 @@
   "detectReviewTitle": "Gefundene Modellserver prüfen",
   "detectReviewHint": "Server auf diesem Computer. Registriere jeden, den du als Anbieter nutzen willst.",
   "detectReviewDone": "Alle gefundenen Server sind registriert.",
-  "detectReviewClose": "Schließen"
+  "detectReviewClose": "Schließen",
+  "keyEntryOpen": "API-Schlüssel einrichten",
+  "keyEntryTitle": "API-Schlüssel einrichten",
+  "keyEntryHint": "Gib pro Zeile einen Schlüssel für einen Anbieter ein, den headless Laufzeiten nutzen. Jeder Schlüssel wird beim Anbieter geprüft, bevor er gespeichert wird."
 }

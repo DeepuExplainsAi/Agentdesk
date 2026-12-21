@@ -2448,5 +2448,8 @@
   "detectReviewTitle": "Review detected model servers",
   "detectReviewHint": "Servers found on this computer. Register each one you want as a provider.",
   "detectReviewDone": "Every detected server is registered.",
-  "detectReviewClose": "Close"
+  "detectReviewClose": "Close",
+  "keyEntryOpen": "Configure API keys",
+  "keyEntryTitle": "API key configuration",
+  "keyEntryHint": "Enter one key per line for a provider that headless runtimes use. Each key is checked with the provider before it is saved."
 }

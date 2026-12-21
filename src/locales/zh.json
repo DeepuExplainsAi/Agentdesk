@@ -2448,5 +2448,8 @@
   "detectReviewTitle": "检查已发现的模型服务器",
   "detectReviewHint": "在这台电脑上找到的服务器。请注册要用作提供商的服务器。",
   "detectReviewDone": "所有已发现的服务器都已注册。",
-  "detectReviewClose": "关闭"
+  "detectReviewClose": "关闭",
+  "keyEntryOpen": "配置 API 密钥",
+  "keyEntryTitle": "API 密钥配置",
+  "keyEntryHint": "为无界面运行环境使用的提供商每行输入一个密钥。每个密钥在保存前都会先与提供商核对。"
 }

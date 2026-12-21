@@ -304,3 +304,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-113-A: session states and failure transition; parent closed. Decision: Failed does not block turns.
 - AUD-00-089-A: provider removal confirm (4 strings x 12 locales); parent closed. Test written after the change (disclosed).
 - AUD-00-091-A: discovery review dialog with one-click register. Parent stays open: CLI tool detection not built.
+- AUD-00-090-A: key pool form in a modal (provider.accounts validates keys); parent closed. Test after the change (disclosed).

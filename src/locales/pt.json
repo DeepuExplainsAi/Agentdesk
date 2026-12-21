@@ -2448,5 +2448,8 @@
   "detectReviewTitle": "Revisar os servidores de modelos detectados",
   "detectReviewHint": "Servidores encontrados neste computador. Registre os que quiser usar como provedor.",
   "detectReviewDone": "Todos os servidores detectados estão registrados.",
-  "detectReviewClose": "Fechar"
+  "detectReviewClose": "Fechar",
+  "keyEntryOpen": "Configurar chaves de API",
+  "keyEntryTitle": "Configuração de chaves de API",
+  "keyEntryHint": "Digite uma chave por linha para um provedor usado por ambientes sem interface. Cada chave é verificada com o provedor antes de ser salva."
 }
