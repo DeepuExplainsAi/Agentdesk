@@ -1434,6 +1434,20 @@
       "order": 69
     },
     {
+      "id": "AUD-01-101-A",
+      "title": "OAuth token refresh timing (60 s ahead; 10 s, 45 s, 5 s timeouts) and the 401/403 to -32001 re-authentication signal",
+      "acceptance": [
+        "server/oauth-refresh.ts: OAUTH_TIMINGS, needsRefresh, authFailureSignal.",
+        "Test tests/aud-01-101-oauth-refresh.test.ts: 3 tests, red first (module missing). Not wired into the MCP HTTP path.",
+        "Parent open: wiring into the MCP proxy, encryption of stored tokens, and revocation."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1148 (## File 01 Architectur)",
+      "order": 26.116
+    },
+    {
       "id": "AUD-01-102",
       "title": "MCP Tool Gateway and Stdio Relay",
       "phase": "P1",

@@ -226,3 +226,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-088-A done. Stories since checkpoint 12:40: 5 -> full suite.
 - Checkpoint 12:47:10 UTC: full suite 361 files, 1229 passed, 2 skipped, 0 failed (exit 0; /tmp/vitest_loop38.log). tsc 0. Stories since last checkpoint: 0. Next: open P1 stories.
 - AUD-01-084-A done. Stories since checkpoint 12:47: 1.
+- AUD-01-101-A done. Stories since checkpoint 12:47: 2 (084-A, 101-A).
