@@ -985,8 +985,23 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 53
+      "passes": true,
+      "order": 53,
+      "reason": null
+    },
+    {
+      "id": "AUD-01-079-A",
+      "title": "Host-wide turn slots across all agents: unset is unbounded, a configured whole number is the max, and every drain start asks the arbiter",
+      "acceptance": [
+        "server/global-slots.ts: globalTurnSlots (env AGENTDESK_MAX_ACTIVE_DELIVERIES; invalid values refused) and mayStartTurn (via turn-scheduler arbitrateSlots).",
+        "server/runtime.ts: drain checks mayStartTurn(globalSlots, active) before each start; the old hidden default of 4 and the 64 clamp are removed. threadsAtSameTime preference still applies.",
+        "Test tests/aud-01-079-global-slots.test.ts (4 tests, red first: module missing). 211 runtime, drain, turn, queue and slot test files (769 tests) pass; tsc exits 0."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1121 (## File 01 Architectur)",
+      "order": 26.1
     },
     {
       "id": "AUD-01-080",

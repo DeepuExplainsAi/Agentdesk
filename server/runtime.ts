@@ -1,5 +1,6 @@
 import { advanceDelegations } from './delegation';
 import { orderForDrain } from './turn-scheduler';
+import { globalTurnSlots, mayStartTurn } from './global-slots';
 import { createTurnGate } from './turn-gate';
 import { laneMayDrain, preflightHolds } from './preflight-decision';
 import { QuestionPendingError } from './public-error';
@@ -21,10 +22,8 @@ export class Runtime {
   active = new Map<string, { abort: AbortController; agentId: string; deliveryId: string }>();
   /** Spec file 00, row 249: one writer per folder. The folder is the runner definition's cwd (decision in task_plan.md). */
   readonly folderGate = createTurnGate({ maxTurns: Number.MAX_SAFE_INTEGER });
-  readonly maxActive = Math.max(
-    1,
-    Math.min(64, Number(process.env.AGENTDESK_MAX_ACTIVE_DELIVERIES) || 4),
-  );
+  /** Host-wide turn slots across all agents (AUD-01-079); null is unbounded. */
+  readonly globalSlots = globalTurnSlots();
   closed = false;
   scheduled = false;
   steerRunning?: (deliveryId: string, text: string) => Promise<boolean>;
@@ -97,11 +96,8 @@ export class Runtime {
     // Spec file 01 section 7.2: human turns first, then the oldest (turn-scheduler orderForDrain).
     for (const d of orderForDrain(this.core.snapshot().deliveries)) {
       const preferences = this.core.store.get<any>('settings', 'preferences');
-      if (
-        this.active.size >=
-        Math.min(this.maxActive, preferences?.threadsAtSameTime || this.maxActive)
-      )
-        break;
+      if (!mayStartTurn(this.globalSlots, this.active.size)) break;
+      if (preferences?.threadsAtSameTime && this.active.size >= preferences.threadsAtSameTime) break;
       if (
         [...this.active.values()].filter((run) => run.agentId === d.agentId).length >=
         (preferences?.parallelThreadsPerAgent || 16)
