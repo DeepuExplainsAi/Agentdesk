@@ -1106,6 +1106,22 @@
       "order": 57
     },
     {
+      "id": "AUD-01-083-B",
+      "title": "Compaction guard wired into compactTurn; two-failure session affinity reset in recordSessionEvent",
+      "acceptance": [
+        "server/compaction.ts: CompactionLoopGuard gate before the handoff stage; handoff recorded after success; noteTurnToolCalls tally.",
+        "server/runner.ts: noteTurnToolCalls(conversation, reportedTools.size) before recordSessionEvent.",
+        "server/session-state.ts: second consecutive failure drops runnerSessions.sessionId (affinity reset), keeps identity fields.",
+        "Test tests/aud-01-083-compaction-wiring.test.ts: 2 tests, red first. 79 related files (343 tests) pass; tsc exits 0.",
+        "Parent open: compaction network/timeout retry (64 entries) has no retry path yet."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1125 (## File 01 Architectur)",
+      "order": 26.121
+    },
+    {
       "id": "AUD-01-083-A",
       "title": "Compaction loop guard: 3 handoffs in a row stop the loop unless productive (3 tool calls); bounded tracking and retry cap",
       "acceptance": [

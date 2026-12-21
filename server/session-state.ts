@@ -39,6 +39,9 @@ export function recordSessionEvent(
     existing ? { state: existing.state ?? 'active', consecutiveErrors: existing.consecutiveErrors ?? 0 } : undefined,
     event,
   );
-  store.put('runnerSessions', { ...existing, ...ref, ...next });
+  // AUD-01-083: the second consecutive failure resets provider session affinity, so no later turn resumes that session.
+  const resetAffinity = next.state === 'failed' && existing?.state !== 'failed';
+  const { sessionId: _dropped, ...kept } = existing ?? {};
+  store.put('runnerSessions', { ...(resetAffinity ? kept : existing), ...ref, ...next });
   return next;
 }

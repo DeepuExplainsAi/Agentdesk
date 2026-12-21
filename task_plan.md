@@ -328,3 +328,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-013-A: file deletion outbox table (migration 5). Parent open (drain worker).
 - AUD-03-012-A: change_log table and message triggers (migration 6). Parent open (sync reader).
 - AUD-01-098-B: launch gate and per-key breaker wired into provider pool and runner. Parent closed (REAL).
+- AUD-01-083-B: compaction guard gate, tool-call tally, affinity reset on second failure. Parent open (retry path).

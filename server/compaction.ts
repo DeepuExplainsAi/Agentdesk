@@ -1,3 +1,14 @@
+import { CompactionLoopGuard, COMPACTION_LIMITS, compactionIsProductive } from './compaction-loop';
+
+const compactionLoop = new CompactionLoopGuard();
+/** Tool calls made by the latest finished turn of each conversation, bounded like the guard's chat tracking. */
+const lastToolCalls = new Map<string, number>();
+export function noteTurnToolCalls(conversationId: string, toolCalls: number): void {
+  if (!lastToolCalls.has(conversationId) && lastToolCalls.size >= COMPACTION_LIMITS.originChats) {
+    lastToolCalls.delete(lastToolCalls.keys().next().value as string);
+  }
+  lastToolCalls.set(conversationId, toolCalls);
+}
 import type { Core } from './core';
 import { PublicError } from './public-error';
 import { createHash } from 'node:crypto';
@@ -102,12 +113,21 @@ export async function compactTurn(
     validate();
     return compactHistory(core, delivery.conversationId, history, budget, persist);
   }
+  // AUD-01-083: after three unproductive handoffs in a row the handoff stage stops; the deterministic trim still runs.
+  const now = Date.now();
+  const toolCalls = lastToolCalls.get(delivery.conversationId) ?? 0;
+  if (!compactionIsProductive(toolCalls) && compactionLoop.stopped(delivery.conversationId, now)) {
+    validate();
+    return compactHistory(core, delivery.conversationId, history, budget, persist);
+  }
   core.delivery({ ...core.getDelivery(delivery.id), contextState: 'compacting' });
   core.changed();
   await new Promise<void>((resolve) => setImmediate(resolve));
   try {
     validate();
-    return compactHistory(core, delivery.conversationId, history, budget, persist);
+    const compacted = compactHistory(core, delivery.conversationId, history, budget, persist);
+    compactionLoop.handoff(delivery.conversationId, toolCalls, now);
+    return compacted;
   } finally {
     if (persisted()) {
       core.delivery({ ...core.getDelivery(delivery.id), contextState: undefined });

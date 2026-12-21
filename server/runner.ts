@@ -4,6 +4,7 @@ import { LaunchBreaker, LaunchGate } from './launch-gate';
 const coldLaunchGate = new LaunchGate();
 import { providerTiming } from './provider-timing';
 import { recordSessionEvent } from './session-state';
+import { noteTurnToolCalls } from './compaction';
 import { turnHistory } from './turn-history';
 import { ProviderQueue } from './provider-queue';
 import { contextPolicy } from './provider-preferences';
@@ -1477,6 +1478,8 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
         completed = true;
       } finally {
         // A user cancel is not a provider error, so it does not count toward Failed (AUD-03-113).
+        // AUD-01-083: the compaction guard reads this turn's tool-call count before the next handoff.
+        noteTurnToolCalls(d.conversationId, reportedTools.size);
         if (!signal?.aborted) recordSessionEvent(core.store, sessionRef, completed ? 'turn-ok' : 'turn-error');
         try {
           for (const finish of reportedTools.values())

@@ -232,3 +232,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-03-012-A done. Stories since checkpoint 12:47: 5 (084-A, 101-A, 102-A, 013-A, 012-A). Full suite due now.
 - 13:15 full suite: 366 files, 1247 passed, 2 skipped, exit 0 (/tmp/vitest_loop39.log).
 - AUD-01-098-B done. Stories since 13:15 checkpoint: 2 (098-B; parent 098 closed). Next: 083 wiring.
+- AUD-01-083-B done. Stories since 13:15 checkpoint: 3 (098-B, 083-B, plus 098 parent close).
