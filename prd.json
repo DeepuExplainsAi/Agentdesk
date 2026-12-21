@@ -1174,6 +1174,20 @@
       "order": 60
     },
     {
+      "id": "AUD-01-087-A",
+      "title": "Channel triage input caps (600 characters, 20 KB payload, 120 KB context) and the strict router output schema",
+      "acceptance": [
+        "server/channel-triage.ts: TRIAGE_LIMITS, checkTriageInput (names the field over its cap), parseTriageDecision (route with exact member IDs once each; task; idle; anything else null).",
+        "Test tests/aud-01-087-triage.test.ts: 4 tests, red first (module missing). The router call is live and not built here; the ping-pong guard has no number in the spec and is open.",
+        "Parent open: router call, ping-pong guard."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1129 (## File 01 Architectur)",
+      "order": 26.113
+    },
+    {
       "id": "AUD-01-088",
       "title": "Routine Scheduler, Timer and Inter-Agent Flow Chains",
       "phase": "P1",
