@@ -1206,6 +1206,20 @@
       "order": 61
     },
     {
+      "id": "AUD-01-088-A",
+      "title": "Routine timer clamp (2 s to 60 s), flow-link rule (from != to), 7-day projection window capped at 400 runs",
+      "acceptance": [
+        "server/routine-timer.ts: ROUTINE_TIMER, timerSleepMs, flowLinkAllowed, projectRunWindow.",
+        "Test tests/aud-01-088-routine-timer.test.ts: 4 tests, red first (module missing). Not wired into the 10-second routine tick in server/routines.ts; flow links are not stored yet.",
+        "Parent open: adaptive timer wiring, flow links, hibernation and missed-run policy."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1130 (## File 01 Architectur)",
+      "order": 26.114
+    },
+    {
       "id": "AUD-01-089",
       "title": "Graph Composition",
       "phase": "P1",

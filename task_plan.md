@@ -321,3 +321,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-100-A: ACP probe limits and 1-permit lock (not red first, disclosed). Parent open.
 - AUD-01-091-A: repo loop guard and media semaphores (pure). Parent open.
 - AUD-01-087-A: triage caps and strict output schema (pure). Parent open (router call; ping-pong guard has no spec number).
+- AUD-01-088-A: routine timer clamp, flow-link rule, projection window (pure). Parent open.
