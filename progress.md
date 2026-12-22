@@ -276,3 +276,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-001-AX done. Finished since checkpoint 46: AX (1). Blocks 082, 087, 097, 100.
 - Regression: self-verify failed since 577c3bc; fixed in 112-G. Finished since checkpoint 46: 001-AX, 112-G (2).
 - AUD-01-095-A done. 089 parent blocked (live image provider). Finished since checkpoint 46: 001-AX, 112-G, 095-A (3). Next checkpoint at 5.
+- AUD-01-095-B done. Finished since checkpoint 46: 001-AX, 112-G, 095-A, 095-B (4). One more to checkpoint 47.

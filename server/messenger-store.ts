@@ -1,6 +1,7 @@
 // Spec file 01 row 95 (AUD-01-095), slice A: the encrypted linked-device messenger key store. Spec file 03 section 1.3:
 // every value is an AES-256-GCM blob (iv 12 bytes | tag 16 bytes | ciphertext) sealed with the store key.
-// Open in this slice: exclusive file locking and the ratchet session logic (later slices).
+// Slice A: sealed key store. Slice B: TTL rules for the echo guard, inbox and posts cache.
+// Open: exclusive file locking, pre-keys, the ratchet session logic (later slices).
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -12,6 +13,13 @@ export const MESSENGER_TABLES = [
   'posts_cache',
   'store_meta',
 ] as const;
+
+// Spec file 03 section 1.3: echo guard 24 h, inbound dedup inbox 30 min, published posts cache 7 days.
+export const MESSENGER_TTL = {
+  echoMs: 24 * 60 * 60 * 1000,
+  inboxMs: 30 * 60 * 1000,
+  postsMs: 7 * 24 * 60 * 60 * 1000,
+} as const;
 
 const IV_BYTES = 12;
 const TAG_BYTES = 16;
@@ -76,6 +84,58 @@ export class MessengerStore {
       | { blob: Uint8Array }
       | undefined;
     return row ? openBlob(this.key, Buffer.from(row.blob)) : undefined;
+  }
+
+  /** Outbound echo guard: remembers a sent message id for 24 hours. */
+  rememberEcho(key: string, now: number): void {
+    this.db
+      .prepare('INSERT OR REPLACE INTO echo_guard (key, blob, expires_at) VALUES (?, ?, ?)')
+      .run(key, sealBlob(this.key, Buffer.from(key)), now + MESSENGER_TTL.echoMs);
+  }
+
+  seenEcho(key: string, now: number): boolean {
+    const row = this.db.prepare('SELECT expires_at FROM echo_guard WHERE key = ?').get(key) as
+      | { expires_at: number }
+      | undefined;
+    return !!row && row.expires_at > now;
+  }
+
+  /** Inbound dedup: 'new' when the id is unseen or its 30-minute window has passed; otherwise 'duplicate'. */
+  receiveInbound(key: string, now: number): 'new' | 'duplicate' {
+    const row = this.db.prepare('SELECT expires_at FROM inbox WHERE key = ?').get(key) as
+      | { expires_at: number }
+      | undefined;
+    if (row && row.expires_at > now) return 'duplicate';
+    this.db
+      .prepare('INSERT OR REPLACE INTO inbox (key, blob, handled, expires_at) VALUES (?, ?, 0, ?)')
+      .run(key, sealBlob(this.key, Buffer.from(key)), now + MESSENGER_TTL.inboxMs);
+    return 'new';
+  }
+
+  markHandled(key: string): void {
+    this.db.prepare('UPDATE inbox SET handled = 1 WHERE key = ?').run(key);
+  }
+
+  /** True when the message was handled and its dedup window is still open. */
+  isHandled(key: string, now: number): boolean {
+    const row = this.db.prepare('SELECT handled, expires_at FROM inbox WHERE key = ?').get(key) as
+      | { handled: number; expires_at: number }
+      | undefined;
+    return !!row && row.handled === 1 && row.expires_at > now;
+  }
+
+  cachePost(key: string, plain: Buffer, now: number): void {
+    this.db
+      .prepare('INSERT OR REPLACE INTO posts_cache (key, blob, expires_at) VALUES (?, ?, ?)')
+      .run(key, sealBlob(this.key, plain), now + MESSENGER_TTL.postsMs);
+  }
+
+  getPost(key: string, now: number): Buffer | undefined {
+    const row = this.db.prepare('SELECT blob, expires_at FROM posts_cache WHERE key = ?').get(key) as
+      | { blob: Uint8Array; expires_at: number }
+      | undefined;
+    if (!row || row.expires_at <= now) return undefined;
+    return openBlob(this.key, Buffer.from(row.blob));
   }
 
   close(): void {
