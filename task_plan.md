@@ -344,3 +344,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-112-D stopped-turn hold. AUD-01-001-BA: in-flight turn shutdown guard (db.isOpen); found by full suite, fixed.
 - AUD-01-082-C: busy producer and retry wired into runtime (before output only). Live busy text open.
 - AUD-01-082-D: stalled stopped-turn recheck (5 s) wired. Cold grace verified (TURN_START_GRACE_MS). Parent open for live busy text.
+- Decision (AUD-01-084-C): usage-limit hold follows spec timing (resetAt+30 s; unknown poll 15 min). Pinned 112-A expectation updated (5000 -> 35000). Reason: headers never set resetAt, so the poll prevents a permanent stall.

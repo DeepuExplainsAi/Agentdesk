@@ -17,8 +17,9 @@ const clear = {
 
 it('usage limit holds while the provider has no remaining quota before its reset time', () => {
   const now = 1000;
-  expect(usageLimitHold({ remaining: 0, total: 10, reportedAt: 0, resetAt: 5000 }, now)).toEqual({ held: true, resetAt: 5000 });
-  expect(usageLimitHold({ remaining: 0, total: 10, reportedAt: 0, resetAt: 1000 }, now)).toEqual({ held: false });
+  // AUD-01-084: a known reset holds to resetAt plus the 30 s grace (decision logged in task_plan.md).
+  expect(usageLimitHold({ remaining: 0, total: 10, reportedAt: 0, resetAt: 5000 }, now)).toEqual({ held: true, resetAt: 35000 });
+  expect(usageLimitHold({ remaining: 0, total: 10, reportedAt: 0, resetAt: 1000 }, 40000)).toEqual({ held: false });
   expect(usageLimitHold({ remaining: 1, total: 10, reportedAt: 0, resetAt: 5000 }, now)).toEqual({ held: false });
   expect(usageLimitHold(undefined, now)).toEqual({ held: false });
 });

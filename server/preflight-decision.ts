@@ -1,3 +1,4 @@
+import { holdUntil } from './provider-holds';
 // Spec file 01, section 7.2 (AUD-01-081): a lane may drain only when none of the 16 ordered holds applies.
 import { firstPreflightHold } from './turn-scheduler';
 
@@ -43,6 +44,10 @@ export function usageLimitHold(
   now: number,
 ): { held: boolean; resetAt?: number } {
   if (!limits || limits.remaining > 0) return { held: false };
-  if (limits.resetAt === undefined) return { held: true };
-  return limits.resetAt > now ? { held: true, resetAt: limits.resetAt } : { held: false };
+  // AUD-01-084 hold times: a known reset holds to resetAt + grace; an unknown reset polls 15 minutes after the report.
+  const until = holdUntil(
+    limits.resetAt === undefined ? { kind: 'unknown' } : { kind: 'known-reset', resetAt: limits.resetAt },
+    limits.reportedAt ?? now,
+  );
+  return until > now ? { held: true, resetAt: until } : { held: false };
 }
