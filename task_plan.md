@@ -354,3 +354,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-086 parent blocked: crypto-spend prompt (wallet intents not built; block rules unspecified); 24 h detached hold needs spec-owner decision.
 - AUD-01-076-C: draft restart and enqueue-first proofs (pass first run, disclosed). Parent open: per-source test, core mailbox use.
 - AUD-03-112-F: provider-turn hold (same agent, within 5-min grace). Decision: scoped to agent, not provider.
+- AUD-01-046-C proof (caps already on open path). AUD-01-046 parent blocked: no authorizer API in node:sqlite; schema v1 clause conflict (spec-owner).
