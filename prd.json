@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 802,
-    "passes_true": 192,
+    "total": 801,
+    "passes_true": 191,
     "passes_false": 610,
-    "blocked": 48,
+    "blocked": 49,
     "by_phase": {
       "review": 9,
-      "P1": 275,
+      "P1": 274,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -821,12 +821,14 @@
       "code_path": "No",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A (ready handshake and request-id protocol) and B (startup fallback to direct spawn) built. Open: a real utility child process that speaks this protocol, wiring the coordinator spawn path to the fallback, and the window-hidden console suppression (needs a Windows host to verify; blocked live part).",
+        "Slices A to G built: protocol, startup fallback, real utility child (server/utility-child.mjs), launch selection with direct fallback, exit frames, one command through the child, provider probes through the child. Open only: window-hidden console suppression. windowsHide true is set in server/utility-child.mjs, but only a Windows host can observe it (blocked live part).",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 45
+      "order": 45,
+      "blocked": true,
+      "reason": "Window-hidden console suppression is verifiable only on a Windows host; windowsHide true is set in server/utility-child.mjs."
     },
     {
       "id": "AUD-01-054",
@@ -13822,20 +13824,6 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1110 (## File 01 Architectur)",
       "order": 26.146
-    },
-    {
-      "id": "AUD-01-049-C",
-      "title": "Real utility child process (server/child-host.mjs) speaks the request-id protocol: ready frame, spawn without shell, stdout and stderr chunks, exit frame, stdin, kill; one process at a time",
-      "acceptance": [
-        "server/child-host.mjs: stdio line protocol matching server/child-protocol.ts frames.",
-        "Test tests/aud-01-049-child-host.test.ts: 2 tests, red first (host missing, both failed). Green after the host.",
-        "Open in the parent: wiring the coordinator spawn path to StartupFallback, and window-hidden console suppression (Windows host, blocked live part)."
-      ],
-      "passes": true,
-      "reason": null,
-      "phase": "P1",
-      "source": "docs/blueprint-crosswalk.md L1076 (## File 01 Architectur)",
-      "order": 26.147
     }
   ]
 }

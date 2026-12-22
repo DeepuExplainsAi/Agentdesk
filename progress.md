@@ -265,3 +265,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-073-A done. Since checkpoint 45: 073-A (1 finished), 077 block. Next: AUD-01-073 relay listener slice B, or other P1.
 - AUD-01-073-B done. Since checkpoint 45: 073-A, 073-B (2 finished), 077 block.
 - AUD-01-049-C done. Since checkpoint 45: 073-A, 073-B, 049-C (3 finished), 077 block.
+- Correction: duplicate 049-C removed; parent blocked (Windows-only clause). Since checkpoint 45: 073-A, 073-B (2 finished), 077 block, 049 block.
