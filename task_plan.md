@@ -370,3 +370,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-097 parent blocked (slow-boot kind absent); AUD-01-100 parent blocked (ACP output shape undefined).
 - AUD-01-001-AX: resource monitor real queue counts (2 tests, red first).
 - AUD-03-112-G: regression fix for sign-in hold (single-key provider). Self-verify restored: 26 pass, 0 fail, 1 blocked.
+- AUD-01-095-A: encrypted messenger key store (4 tests, red first).

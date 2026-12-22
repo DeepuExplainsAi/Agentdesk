@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 805,
-    "passes_true": 196,
+    "total": 806,
+    "passes_true": 197,
     "passes_false": 609,
-    "blocked": 55,
+    "blocked": 56,
     "by_phase": {
       "review": 9,
-      "P1": 278,
+      "P1": 279,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -1285,7 +1285,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 62
+      "order": 62,
+      "blocked": true,
+      "reason": "Image generation is a live image-provider call; the repo has no image provider and the spec names none. Asset and image node kinds, palette and the no-provider refusal are built (089-A, 089-B)."
     },
     {
       "id": "AUD-01-090",
@@ -13892,6 +13894,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1320 (## File 03 Data and co)",
       "order": 26.151
+    },
+    {
+      "id": "AUD-01-095-A",
+      "title": "Encrypted messenger key store: AES-256-GCM sealed blobs in the six spec tables (credentials singleton, ratchet keys by type and id, echo guard, inbox, posts cache, meta)",
+      "acceptance": [
+        "server/messenger-store.ts: sealBlob, openBlob (iv 12 | tag 16 | ciphertext), MessengerStore (putCredentials, getCredentials, putRatchetKey, getRatchetKey), MESSENGER_TABLES.",
+        "Test tests/aud-01-095-messenger-store.test.ts: 4 tests, red first (module missing). Plaintext absent from the file; wrong key refused; tamper refused; reopen works. tsc exits 0.",
+        "Open in the parent: exclusive file lock, pre-key and signed pre-key generation, ratchet session, echo guard and inbox TTL logic, posts cache TTL, the QR pairing flow (live device part blocked)."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1142 (## File 01 Architectur)",
+      "order": 26.152
     }
   ]
 }
