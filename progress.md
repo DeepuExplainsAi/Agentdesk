@@ -271,3 +271,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Finished since checkpoint 45: 073-A, 073-B, 101-B, 083 parent closed (4). Next: full suite at 5.
 - Finished since checkpoint 45: 073-A, 073-B, 101-B, 083 parent, 102-C (5). FULL SUITE due now.
 - Checkpoint 46 done. Next open P1: AUD-01-001 remaining, 003, 004, 045, 048 (utility hosts and DB roles, large); 082 parent busy text blocked candidate; 100 discovery deferred.
+- Blocks: 082, 087 parents. Checkpoint 46 pushed ab8d265.

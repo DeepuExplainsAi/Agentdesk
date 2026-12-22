@@ -11,7 +11,7 @@
     "total": 803,
     "passes_true": 194,
     "passes_false": 609,
-    "blocked": 51,
+    "blocked": 53,
     "by_phase": {
       "review": 9,
       "P1": 276,
@@ -1080,7 +1080,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 56
+      "order": 56,
+      "blocked": true,
+      "reason": "Live busy text: the spec does not name the provider CLI session-busy message and ProviderError has no busy signal; the retry, stall recheck and busy producer are built (082-A to 082-D)."
     },
     {
       "id": "AUD-01-082-A",
@@ -1215,7 +1217,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 60
+      "order": 60,
+      "blocked": true,
+      "reason": "Router LLM call is a live provider call, and the spec gives no thresholds for the agent-to-agent ping-pong guard. Triage limits and decision parsing are built (087-A)."
     },
     {
       "id": "AUD-01-087-A",
