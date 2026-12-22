@@ -365,3 +365,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-084 parent blocked: quota poll endpoint undefined; timing (084-C) and cascade (084-B) built. Stale note corrected: usageLimitHold already uses holdUntil.
 - AUD-01-083 parent closed on existing proof: every clause has a test (29 tests green across 083 and round6/9). Label: proof on existing slices, no new code.
 - AUD-01-102-C: redaction proof test (passes first run, labelled proof).
+- Checkpoint 46: full suite 396 files, 1306 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop46.log).
