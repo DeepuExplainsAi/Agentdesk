@@ -359,3 +359,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-077 blocked: lane types vs one-turn exclusion (spec-owner, with 080).
 - AUD-01-073-A: SOCKS5 upstream handshake client (4 tests, red first). Parent open: relay listener, action-tap socket, password pipe.
 - AUD-01-073-B: loopback CONNECT relay with caps (4 tests). Parent open: HTTP forwarding, credential challenge, action-tap, password pipe.
+- AUD-01-049-C: real utility child host (2 tests, red first). Parent open: coordinator spawn wiring, window-hidden (Windows).

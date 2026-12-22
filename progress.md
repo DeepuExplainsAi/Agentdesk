@@ -264,3 +264,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 45 done. Next open: AUD-01-049 utility child (needs real utility process), AUD-01-048, AUD-01-003 (utility hosts), AUD-01-076 per-source test, AUD-01-100 discovery caller, AUD-01-091 blocked.
 - AUD-01-073-A done. Since checkpoint 45: 073-A (1 finished), 077 block. Next: AUD-01-073 relay listener slice B, or other P1.
 - AUD-01-073-B done. Since checkpoint 45: 073-A, 073-B (2 finished), 077 block.
+- AUD-01-049-C done. Since checkpoint 45: 073-A, 073-B, 049-C (3 finished), 077 block.

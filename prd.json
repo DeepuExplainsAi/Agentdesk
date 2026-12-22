@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 801,
-    "passes_true": 191,
+    "total": 802,
+    "passes_true": 192,
     "passes_false": 610,
     "blocked": 48,
     "by_phase": {
       "review": 9,
-      "P1": 274,
+      "P1": 275,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13822,6 +13822,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1110 (## File 01 Architectur)",
       "order": 26.146
+    },
+    {
+      "id": "AUD-01-049-C",
+      "title": "Real utility child process (server/child-host.mjs) speaks the request-id protocol: ready frame, spawn without shell, stdout and stderr chunks, exit frame, stdin, kill; one process at a time",
+      "acceptance": [
+        "server/child-host.mjs: stdio line protocol matching server/child-protocol.ts frames.",
+        "Test tests/aud-01-049-child-host.test.ts: 2 tests, red first (host missing, both failed). Green after the host.",
+        "Open in the parent: wiring the coordinator spawn path to StartupFallback, and window-hidden console suppression (Windows host, blocked live part)."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1076 (## File 01 Architectur)",
+      "order": 26.147
     }
   ]
 }
