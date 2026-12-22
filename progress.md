@@ -236,3 +236,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-03-013-B done. Sandbox reset: re-cloned at df430f8, npm ci ok, /tmp/ledger.py rebuilt. Next: 013 parent scheduling or next open story.
 - AUD-01-082-B done. Stories since 13:15: 4 (098-B, 083-B, 013-B, 082-B). Next: one more story then full suite.
 - AUD-01-084-B done. 5 stories since 13:15 checkpoint; full suite running.
+- Full suite: 371 files, 1260 passed, 2 skipped, exit 0 (/tmp/vitest_loop40.log). Checkpoint after fc9a79e.
