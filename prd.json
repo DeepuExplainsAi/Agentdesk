@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 781,
-    "passes_true": 170,
+    "total": 782,
+    "passes_true": 171,
     "passes_false": 611,
     "blocked": 41,
     "by_phase": {
       "review": 9,
-      "P1": 255,
+      "P1": 256,
       "P2": 86,
       "P3": 359,
       "P5": 64,
@@ -13526,6 +13526,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1130 (## File 01 Architectur)",
       "order": 26.126
+    },
+    {
+      "id": "AUD-01-091-B",
+      "title": "Repository loop guard wired into repository trigger runs: 3 runs per target per 10 minutes, self-event suppression",
+      "acceptance": [
+        "server/workflow-triggers.ts: RepositoryLoopGuard checked in event() for repository events after the trigger matches; target is repository#branch.",
+        "Test tests/aud-01-091-repo-guard-wiring.test.ts: 1 test, red first (fourth run reached workflow.run). 12 trigger files (39 tests) pass; tsc exits 0.",
+        "Parent open: botActed is not yet called when the bot pushes, so self-event suppression has no marker source."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1133 (## File 01 Architectur)",
+      "order": 26.127
     }
   ]
 }

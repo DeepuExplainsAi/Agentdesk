@@ -1,4 +1,5 @@
 import { createHash, randomBytes, createHmac, timingSafeEqual } from 'node:crypto';
+import { RepositoryLoopGuard } from './repo-loop-guard';
 import { Secrets } from './secrets';
 import { CronExpressionParser } from 'cron-parser';
 import { z } from 'zod';
@@ -21,6 +22,7 @@ type Trigger = {
   lastError?: string;
 };
 export class WorkflowTriggers {
+  private repoGuard = new RepositoryLoopGuard();
   private busy = false;
   private pendingHooks = new Map<string, { bodyHash: string; promise: Promise<any> }>();
   private timer: ReturnType<typeof setInterval>;
@@ -158,6 +160,14 @@ export class WorkflowTriggers {
       throw new PublicError('Trigger not found');
     if (!row.enabled) throw new PublicError('Trigger disabled');
     if (!matchTriggerEvent(row, event)) return null;
+    if (event.kind === 'repository') {
+      // AUD-01-091: a repository run is capped per branch, and events the bot caused are suppressed.
+      const target = `${event.repository ?? ''}#${event.branch ?? ''}`;
+      const now = Date.now();
+      if (this.repoGuard.suppressesSelfEvent(target, now)) return null;
+      if (!this.repoGuard.allowRun(target, now))
+        throw new PublicError('Repository loop guard refused this run: 3 runs already in the last 10 minutes');
+    }
     if (this.core.require<{ paused: boolean }>('workflows', row.workflowId).paused)
       throw new PublicError('Workflow is paused');
     return this.core.execute('workflow.run', {
