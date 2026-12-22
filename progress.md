@@ -234,3 +234,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-098-B done. Stories since 13:15 checkpoint: 2 (098-B; parent 098 closed). Next: 083 wiring.
 - AUD-01-083-B done. Stories since 13:15 checkpoint: 3 (098-B, 083-B, plus 098 parent close).
 - AUD-03-013-B done. Sandbox reset: re-cloned at df430f8, npm ci ok, /tmp/ledger.py rebuilt. Next: 013 parent scheduling or next open story.
+- AUD-01-082-B done. Stories since 13:15: 4 (098-B, 083-B, 013-B, 082-B). Next: one more story then full suite.

@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 777,
-    "passes_true": 166,
+    "total": 778,
+    "passes_true": 167,
     "passes_false": 611,
     "blocked": 41,
     "by_phase": {
       "review": 9,
-      "P1": 251,
+      "P1": 252,
       "P2": 86,
       "P3": 359,
       "P5": 64,
@@ -13469,6 +13469,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1206 (## File 03 Data and co)",
       "order": 26.122
+    },
+    {
+      "id": "AUD-01-082-B",
+      "title": "Transient retry loops: session-busy backoff (15 s to 120 s) and 3 resume-timeout retries with injected classifiers",
+      "acceptance": [
+        "server/transient-retry.ts: retrySessionBusy(op, isBusy, sleep, shouldContinue), retryResumeTimeout(op, isResumeTimeout).",
+        "Test tests/aud-01-082-retry-loops.test.ts: 4 tests, red first (module hidden: no tests run). tsc exits 0.",
+        "Parent open: no live session-busy producer; stalled 5 s recheck and 5-minute cold grace not yet wired."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1124 (## File 01 Architectur)",
+      "order": 26.123
     }
   ]
 }
