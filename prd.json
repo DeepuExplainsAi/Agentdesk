@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 796,
-    "passes_true": 186,
+    "total": 797,
+    "passes_true": 187,
     "passes_false": 610,
     "blocked": 45,
     "by_phase": {
       "review": 9,
-      "P1": 269,
+      "P1": 270,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13748,6 +13748,19 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1149 (## File 01 Architectur)",
       "order": 26.141
+    },
+    {
+      "id": "AUD-01-076-C",
+      "title": "Draft survives restart and sweeps after 24 h; enqueue stores a queued delivery before any run (proof tests)",
+      "acceptance": [
+        "Proof: mailbox draft reopen and sweep; core enqueue leaves the delivery queued before the run. Test tests/aud-01-076-draft-restart.test.ts (2 tests), passes on first run (disclosed).",
+        "Parent open: per-source delivery test (routine, workflow, external chat) and core use of the mailbox."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1118 (## File 01 Architectur)",
+      "order": 26.142
     }
   ]
 }
