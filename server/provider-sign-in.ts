@@ -8,6 +8,8 @@ export function providerSignedIn(store: Store, secrets: Secrets, providerId: str
   if (!provider) return false;
   // The offline demo provider needs no credential.
   if (provider.environmentManaged || provider.kind === 'demo') return true;
+  // A provider saved with one API key (provider.save apiKey) keeps it under 'provider-<id>'.
+  if (secrets.get('provider-' + providerId)) return true;
   try {
     const keys = JSON.parse(secrets.get('pool-' + providerId) || '[]');
     return Array.isArray(keys) && keys.length > 0;

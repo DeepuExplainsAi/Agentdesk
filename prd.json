@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 804,
-    "passes_true": 195,
+    "total": 805,
+    "passes_true": 196,
     "passes_false": 609,
     "blocked": 55,
     "by_phase": {
       "review": 9,
-      "P1": 277,
+      "P1": 278,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13878,6 +13878,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
       "order": 26.15
+    },
+    {
+      "id": "AUD-03-112-G",
+      "title": "Sign-in hold regression fix: a provider saved with one API key (provider-<id> secret) counts as signed in; self-verify agent turn holds no longer",
+      "acceptance": [
+        "server/provider-sign-in.ts: providerSignedIn also accepts a non-empty provider-<id> secret.",
+        "Regression found by tests/self-verify.mjs (agent turn timed out since 577c3bc). Bisect: 0f9db16 green, 577c3bc red. Self-verify now 26 pass, 0 fail, 1 blocked.",
+        "Test tests/aud-03-112-single-key-sign-in.test.ts: red first (single-key provider reported signed out). 112 and sign-in set green (13 files, 26 tests)."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1320 (## File 03 Data and co)",
+      "order": 26.151
     }
   ]
 }

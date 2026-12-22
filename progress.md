@@ -274,3 +274,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Blocks: 082, 087 parents. Checkpoint 46 pushed ab8d265.
 - Blocks: 097, 100 parents. Checkpoint 46 pushed ab8d265; cc3eed6 block commit.
 - AUD-01-001-AX done. Finished since checkpoint 46: AX (1). Blocks 082, 087, 097, 100.
+- Regression: self-verify failed since 577c3bc; fixed in 112-G. Finished since checkpoint 46: 001-AX, 112-G (2).
