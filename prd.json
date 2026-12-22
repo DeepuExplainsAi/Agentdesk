@@ -11,7 +11,7 @@
     "total": 799,
     "passes_true": 189,
     "passes_false": 610,
-    "blocked": 46,
+    "blocked": 47,
     "by_phase": {
       "review": 9,
       "P1": 272,
@@ -788,7 +788,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 43
+      "order": 43,
+      "blocked": true,
+      "reason": "Depends on AUD-01-045 (agent relational database, absent): there is no statement runner to wire the caps into yet. The clean reopen and hot-journal rollback clause needs injected disk faults, which the sandbox cannot produce live."
     },
     {
       "id": "AUD-01-048",
