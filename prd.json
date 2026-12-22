@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 788,
-    "passes_true": 177,
+    "total": 790,
+    "passes_true": 179,
     "passes_false": 611,
     "blocked": 41,
     "by_phase": {
       "review": 9,
-      "P1": 261,
+      "P1": 263,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13627,6 +13627,33 @@
       "phase": "P5",
       "source": "docs/blueprint-crosswalk.md L1164 (## File 01 Architectur)",
       "order": 26.133
+    },
+    {
+      "id": "AUD-03-112-D",
+      "title": "Stopped-turn pre-flight hold: a turn whose abort has fired holds its lane until it ends",
+      "acceptance": [
+        "server/preflight-decision.ts: stoppedTurn input produces the stopped-turn hold; server/runtime.ts sets it from the active entry abort signal.",
+        "Test tests/aud-03-112-stopped-turn-hold.test.ts: 1 test, red first (hold absent). Parent open: one-turn (blocked by AUD-01-080), endpoint-reload, machine (spec-owner threshold), provider-turn."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1320 (## File 03 Data and co)",
+      "order": 26.134
+    },
+    {
+      "id": "AUD-01-001-BA",
+      "title": "Shutdown under a live turn: a turn finishing after the database closes does not touch it (no unhandled rejection)",
+      "acceptance": [
+        "server/runtime.ts run(): failure-path persistence and the completion tail are skipped once the database is closed (db.isOpen). Startup recovery already marks running deliveries and streaming messages as stopped (L81-L106).",
+        "Test tests/aud-01-shutdown-inflight-turn.test.ts: 1 test, red first (database is not open raised as an unhandled rejection). Found by the full suite (runner-held-lease): exit 1 with all tests passing. Kept tests/r15-followup.test.ts behaviour: an open database still records the failure.",
+        "Full suite /tmp/vitest_loop43.log: 382 files, 1277 passed, 2 skipped, 0 failed, no errors; tsc exits 0."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "order": 26.135
     }
   ]
 }

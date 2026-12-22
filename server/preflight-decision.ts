@@ -21,6 +21,7 @@ export function preflightHolds(state: {
   channelPaused?: boolean;
   signedOut?: boolean;
   channelSaturated?: boolean;
+  stoppedTurn?: boolean;
 }): Set<string> {
   const holds = new Set<string>();
   if (state.conversationActive) holds.add('active-turn');
@@ -32,6 +33,7 @@ export function preflightHolds(state: {
   if (state.channelPaused) holds.add('channel');
   if (state.signedOut) holds.add('sign-in');
   if (state.channelSaturated) holds.add('channel-turn');
+  if (state.stoppedTurn) holds.add('stopped-turn');
   return holds;
 }
 

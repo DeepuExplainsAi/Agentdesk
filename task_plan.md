@@ -341,3 +341,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-112-B: sign-in hold wired (providerSignedIn to runtime and vault). Parent open.
 - AUD-03-112-C: channel-turn hold (channel ceiling). 10 of 16 holds built.
 - AUD-01-117-A: proof test for shutdown priorities vs teardown map (passes on first run, disclosed).
+- AUD-03-112-D stopped-turn hold. AUD-01-001-BA: in-flight turn shutdown guard (db.isOpen); found by full suite, fixed.

@@ -162,6 +162,8 @@ export class Runtime {
           (preferences?.parallelThreadsPerAgent || 16),
         channelPaused: this.core.store.get<any>('channelTasks', d.conversationId)?.status === 'stopped',
         channelSaturated: this.channelLaneSaturated(d),
+        // AUD-03-112: the conversation's turn was stopped and has not ended yet.
+        stoppedTurn: this.active.get(d.conversationId)?.abort.signal.aborted === true,
         signedOut: !!this.core.store.get<any>('agents', d.agentId)?.provider &&
           !this.providerSignedIn(this.core.store.get<any>('agents', d.agentId).provider),
       });
@@ -189,6 +191,8 @@ export class Runtime {
         ticket.release();
         releaseCoalesced(this.core, claimed);
         this.active.delete(d.conversationId);
+        // AUD-01-001 shutdown: after close() the database may already be closed; a finishing turn must not touch it.
+        if (this.closed) return;
         const a = this.core.store.get<Agent>('agents', d.agentId);
         if (a && !Array.from(this.active.values()).some((r) => r.agentId === a.id))
           this.core.store.put('agents', {
@@ -371,7 +375,8 @@ export class Runtime {
         message.errorProvider = e.provider;
         message.errorLimit = e.limit;
       }
-      if (c.store.get('agents', a.id)) {
+      // AUD-01-001 shutdown: once the database is closed, a live turn's stopped state is left to startup recovery (L81-L106).
+      if (c.store.db.isOpen && c.store.get('agents', a.id)) {
         c.store.transaction(() => {
           c.message(message);
           c.delivery({
@@ -385,6 +390,8 @@ export class Runtime {
         });
       }
     }
+    // AUD-01-001 shutdown: once the database is closed, no completion work reads or writes it.
+    if (!c.store.db.isOpen) return;
     if (
       d.sender &&
       !d.parentDeliveryId &&
