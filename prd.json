@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 783,
-    "passes_true": 172,
+    "total": 784,
+    "passes_true": 173,
     "passes_false": 611,
     "blocked": 41,
     "by_phase": {
       "review": 9,
-      "P1": 257,
+      "P1": 258,
       "P2": 86,
       "P3": 359,
       "P5": 64,
@@ -13555,6 +13555,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1131 (## File 01 Architectur)",
       "order": 26.128
+    },
+    {
+      "id": "AUD-01-100-B",
+      "title": "ACP probe: one shared probe lock (the earlier lock built a new gate per call), runAcpProbe with 5 s budget and 2 retries",
+      "acceptance": [
+        "server/acp-probe.ts: module-level probeLock; acpProbeLock returns it; runAcpProbe(attempt) holds the lock, aborts over-budget attempts, retries after 250 ms.",
+        "Test tests/aud-01-100-acp-probe-run.test.ts: 3 tests, red first (shared lock, serialization, budget). Earlier test still passes.",
+        "Parent open: no ACP discovery query calls runAcpProbe yet; ACP protocol mapping (server/runner.ts) not reviewed."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1147 (## File 01 Architectur)",
+      "order": 26.129
     }
   ]
 }

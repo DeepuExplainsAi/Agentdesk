@@ -241,3 +241,5 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-088-B done. Stories since checkpoint d116c19: 257-B, 088-B.
 - AUD-01-091-B done. Stories since checkpoint d116c19: 257-B, 088-B, 091-B.
 - AUD-01-089-A done. Stories since checkpoint d116c19: 257-B, 088-B, 091-B, 089-A (4). Full suite due after one more.
+- Full suite: 376 files, 1268 passed, 2 skipped, exit 0 (/tmp/vitest_loop41.log).
+- AUD-01-100-B done. Checkpoint after e9efe5f: 5 stories (257-B, 088-B, 091-B, 089-A, 100-B). Next: continue loop.
