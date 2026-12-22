@@ -277,3 +277,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Regression: self-verify failed since 577c3bc; fixed in 112-G. Finished since checkpoint 46: 001-AX, 112-G (2).
 - AUD-01-095-A done. 089 parent blocked (live image provider). Finished since checkpoint 46: 001-AX, 112-G, 095-A (3). Next checkpoint at 5.
 - AUD-01-095-B done. Finished since checkpoint 46: 001-AX, 112-G, 095-A, 095-B (4). One more to checkpoint 47.
+- 095-C done. Finished since checkpoint 46: 5 (001-AX, 112-G, 095-A, B, C). Full suite run 47 next.

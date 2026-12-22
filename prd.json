@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 807,
-    "passes_true": 198,
+    "total": 808,
+    "passes_true": 199,
     "passes_false": 609,
     "blocked": 56,
     "by_phase": {
       "review": 9,
-      "P1": 280,
+      "P1": 281,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13922,6 +13922,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1142 (## File 01 Architectur)",
       "order": 26.153
+    },
+    {
+      "id": "AUD-01-095-C",
+      "title": "Messenger store exclusive lock: a second open is refused while the owner lives; close releases; a lock from a dead process is reclaimed",
+      "acceptance": [
+        "server/messenger-store.ts: acquireLock (O_EXCL lock file with owner pid), processAlive, close releases the lock.",
+        "Test tests/aud-01-095-lock.test.ts: 2 tests. The first is red (second open did not fail). The stale-lock test passed before locking existed (no lock); it is a real guard now. Disclosed.",
+        "Store tests 11 green across 095 files. tsc exits 0."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1142 (## File 01 Architectur)",
+      "order": 26.154
     }
   ]
 }

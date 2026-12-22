@@ -1,8 +1,9 @@
 // Spec file 01 row 95 (AUD-01-095), slice A: the encrypted linked-device messenger key store. Spec file 03 section 1.3:
 // every value is an AES-256-GCM blob (iv 12 bytes | tag 16 bytes | ciphertext) sealed with the store key.
-// Slice A: sealed key store. Slice B: TTL rules for the echo guard, inbox and posts cache.
-// Open: exclusive file locking, pre-keys, the ratchet session logic (later slices).
+// Slice A: sealed key store. Slice B: TTL rules for the echo guard, inbox and posts cache. Slice C: exclusive lock.
+// Open: pre-keys, the ratchet session logic (later slices).
 import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
+import { closeSync, openSync, readFileSync, rmSync, writeSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 
 export const MESSENGER_TABLES = [
@@ -41,14 +42,49 @@ export function openBlob(key: Buffer, blob: Buffer): Buffer {
   return Buffer.concat([decipher.update(blob.subarray(IV_BYTES + TAG_BYTES)), decipher.final()]);
 }
 
+function processAlive(pid: number): boolean {
+  try {
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === 'EPERM';
+  }
+}
+
+/** Exclusive lock: a second open is refused while the owner lives. A lock whose owner is gone is reclaimed. */
+function acquireLock(path: string): void {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const fd = openSync(path, 'wx');
+      writeSync(fd, String(process.pid));
+      closeSync(fd);
+      return;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'EEXIST') throw error;
+      const owner = Number(readFileSync(path, 'utf8'));
+      if (Number.isInteger(owner) && owner > 0 && processAlive(owner)) break;
+      rmSync(path, { force: true });
+    }
+  }
+  throw new Error('messenger store is locked by another process');
+}
+
 export class MessengerStore {
   private readonly db: DatabaseSync;
+  private readonly lockPath: string;
 
   constructor(
     file: string,
     private readonly key: Buffer,
   ) {
-    this.db = new DatabaseSync(file);
+    this.lockPath = file + '.lock';
+    acquireLock(this.lockPath);
+    try {
+      this.db = new DatabaseSync(file);
+    } catch (error) {
+      rmSync(this.lockPath, { force: true });
+      throw error;
+    }
     this.db.exec(`
       CREATE TABLE IF NOT EXISTS credentials (id INTEGER PRIMARY KEY CHECK (id = 1), blob BLOB NOT NULL);
       CREATE TABLE IF NOT EXISTS ratchet_keys (type TEXT NOT NULL, id TEXT NOT NULL, blob BLOB NOT NULL, PRIMARY KEY (type, id));
@@ -140,5 +176,6 @@ export class MessengerStore {
 
   close(): void {
     this.db.close();
+    rmSync(this.lockPath, { force: true });
   }
 }
