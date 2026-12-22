@@ -5,6 +5,11 @@ export function laneMayDrain(active: ReadonlySet<string>): boolean {
   return firstPreflightHold(active) === null;
 }
 
+/** AUD-03-112: a multi-task agent's channel ceiling: the larger of 1 and the task limit minus active task turns. */
+export function channelCeiling(taskLimit: number, activeTaskTurns: number): number {
+  return Math.max(1, taskLimit - activeTaskTurns);
+}
+
 /** The holds that apply to a queued lane now. Each name is one of the 16 ordered holds in turn-scheduler.ts. */
 export function preflightHolds(state: {
   conversationActive: boolean;
@@ -15,6 +20,7 @@ export function preflightHolds(state: {
   taskLimitReached?: boolean;
   channelPaused?: boolean;
   signedOut?: boolean;
+  channelSaturated?: boolean;
 }): Set<string> {
   const holds = new Set<string>();
   if (state.conversationActive) holds.add('active-turn');
@@ -25,6 +31,7 @@ export function preflightHolds(state: {
   if (state.taskLimitReached) holds.add('task-limit');
   if (state.channelPaused) holds.add('channel');
   if (state.signedOut) holds.add('sign-in');
+  if (state.channelSaturated) holds.add('channel-turn');
   return holds;
 }
 

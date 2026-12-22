@@ -5,7 +5,7 @@ import { claimCoalesced, releaseCoalesced } from './turn-claim';
 import { isEditLocked } from './edit-lock';
 import { launchClaimStuck, TURN_START_GRACE_MS } from './drain-grace';
 import { createTurnGate } from './turn-gate';
-import { laneMayDrain, preflightHolds, usageLimitHold } from './preflight-decision';
+import { channelCeiling, laneMayDrain, preflightHolds, usageLimitHold } from './preflight-decision';
 import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
 import { assertSpawnAllowed } from './safe-mode';
@@ -36,6 +36,22 @@ export class Runtime {
   private holdTimers = new Map<number, ReturnType<typeof setTimeout>>();
   private lockTimers = new Map<number, ReturnType<typeof setTimeout>>();
   steerRunning?: (deliveryId: string, text: string) => Promise<boolean>;
+  /** AUD-03-112: a channel turn of this agent waits while its channel lane is at the ceiling set by active task turns. */
+  private channelLaneSaturated(d: { agentId: string; lane?: string }): boolean {
+    if (d.lane !== 'channel') return false;
+    const laneOf = (deliveryId: string) => {
+      try {
+        return this.core.getDelivery(deliveryId).lane;
+      } catch {
+        return undefined;
+      }
+    };
+    const runs = [...this.active.values()].filter((run) => run.agentId === d.agentId);
+    const activeTask = runs.filter((run) => laneOf(run.deliveryId) === 'task').length;
+    const activeChannel = runs.filter((run) => laneOf(run.deliveryId) === 'channel').length;
+    const limit = this.core.store.get<any>('settings', 'preferences')?.parallelThreadsPerAgent || 16;
+    return activeChannel >= channelCeiling(limit, activeTask);
+  }
   /** Whether a provider has a credential (AUD-03-112 sign-in hold). The host replaces this with the vault check. */
   providerSignedIn: (providerId: string) => boolean = () => true;
   constructor(readonly core: Core) {
@@ -145,6 +161,7 @@ export class Runtime {
           [...this.active.values()].filter((run) => run.agentId === d.agentId).length >=
           (preferences?.parallelThreadsPerAgent || 16),
         channelPaused: this.core.store.get<any>('channelTasks', d.conversationId)?.status === 'stopped',
+        channelSaturated: this.channelLaneSaturated(d),
         signedOut: !!this.core.store.get<any>('agents', d.agentId)?.provider &&
           !this.providerSignedIn(this.core.store.get<any>('agents', d.agentId).provider),
       });

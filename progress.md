@@ -245,3 +245,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-100-B done. Checkpoint after e9efe5f: 5 stories (257-B, 088-B, 091-B, 089-A, 100-B). Next: continue loop.
 - AUD-01-089-B done. Stories since checkpoint 4f5460b: 1 (089-B).
 - AUD-03-112-B done. Stories since checkpoint 4f5460b: 089-B, 112-B (2).
+- AUD-03-112-C done. Stories since checkpoint 4f5460b: 089-B, 112-B, 112-C (3). Full suite after two more.

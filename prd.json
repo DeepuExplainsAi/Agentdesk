@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 786,
-    "passes_true": 175,
+    "total": 787,
+    "passes_true": 176,
     "passes_false": 611,
     "blocked": 41,
     "by_phase": {
       "review": 9,
-      "P1": 260,
+      "P1": 261,
       "P2": 86,
       "P3": 359,
       "P5": 64,
@@ -13598,6 +13598,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1320 (## File 03 Data and co)",
       "order": 26.131
+    },
+    {
+      "id": "AUD-03-112-C",
+      "title": "Channel-turn pre-flight hold: channel lane ceiling is max(1, task limit minus active task turns)",
+      "acceptance": [
+        "server/preflight-decision.ts: channelCeiling(taskLimit, activeTaskTurns); channelSaturated input produces the channel-turn hold.",
+        "server/runtime.ts: channelLaneSaturated(d) counts this agent active task and channel turns (delivery lane via core.getDelivery) against the ceiling; applies only to channel-lane deliveries.",
+        "Test tests/aud-03-112-channel-ceiling.test.ts: 2 tests, red first (channelCeiling missing; channel-turn hold absent). 90 runtime files (360 tests) pass; tsc exits 0.",
+        "Parent open: stopped-turn, one-turn (blocked by AUD-01-080), endpoint-reload, machine (spec-owner threshold), provider-turn."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1320 (## File 03 Data and co)",
+      "order": 26.132
     }
   ]
 }
