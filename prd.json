@@ -11,7 +11,7 @@
     "total": 796,
     "passes_true": 186,
     "passes_false": 610,
-    "blocked": 43,
+    "blocked": 44,
     "by_phase": {
       "review": 9,
       "P1": 269,
@@ -1319,7 +1319,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 64
+      "order": 64,
+      "blocked": true,
+      "reason": "External: no repository event producer or bot push action exists in the repo (needs a connected GitHub account), and no media task path exists to take mediaSemaphores (the image provider is a live service). Guard logic is built and tested (AUD-01-091-A/B)."
     },
     {
       "id": "AUD-01-091-A",

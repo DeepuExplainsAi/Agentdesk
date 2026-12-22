@@ -256,3 +256,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 44: full suite 388 files, 1289 passed, 2 skipped, exit 0. Last story: 112-E. Next open: AUD-03-112 holds one-turn (blocked 080), endpoint-reload, machine, provider-turn; then AUD-01-100 parent, AUD-01-086, AUD-01-091 parent, AUD-01-102 parent, AUD-01-088 parent.
 - AUD-01-088 blocked. Next open: AUD-01-100 parent, AUD-01-086, AUD-01-091 parent (botActed, mediaSemaphores), AUD-01-102 parent (MCP gateway wiring).
 - AUD-01-102-B done. Since checkpoint 44: 102-B (1 finished), 088 block. Next: AUD-01-091 parent (botActed, mediaSemaphores).
+- AUD-01-091 blocked. Next: AUD-01-086 (attention queue consumers).
