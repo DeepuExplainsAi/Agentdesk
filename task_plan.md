@@ -377,3 +377,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-095-D: identity and signed pre-key X25519 pairs (red first).
 - AUD-01-076-D: routine enqueue-first proof (passes first run, disclosed).
 - AUD-01-076-E: workflow agent step enqueue-first proof (passes first run, disclosed).
+- AUD-01-076-F: external chat enqueue-first proof (first run). 076 parent closed on proofs A to F.

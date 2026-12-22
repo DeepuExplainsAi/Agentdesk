@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 811,
-    "passes_true": 202,
-    "passes_false": 609,
+    "total": 812,
+    "passes_true": 204,
+    "passes_false": 608,
     "blocked": 56,
     "by_phase": {
       "review": 9,
-      "P1": 284,
+      "P1": 285,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -923,8 +923,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 50
+      "passes": true,
+      "order": 50,
+      "reason": null
     },
     {
       "id": "AUD-01-076-A",
@@ -13976,6 +13977,19 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1118 (## File 01 Architectur)",
       "order": 26.157
+    },
+    {
+      "id": "AUD-01-076-F",
+      "title": "External chat source writes its queued delivery before any run starts (accepted inbound message through Messaging.incoming)",
+      "acceptance": [
+        "tests/aud-01-076-chat-enqueue.test.ts: 1 test. PROOF: passes on first run (messaging.ts enqueues before any drain; disclosed).",
+        "Parent 076 closed: routine (076-D), workflow (076-E) and external chat (076-F) sources each write a queued delivery first; drafts survive restart and sweep by 24 h (076-C); message attachments and edit lock covered by 076-A and 076-B."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1118 (## File 01 Architectur)",
+      "order": 26.158
     }
   ]
 }
