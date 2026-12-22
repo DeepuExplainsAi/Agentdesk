@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 780,
-    "passes_true": 169,
+    "total": 781,
+    "passes_true": 170,
     "passes_false": 611,
     "blocked": 41,
     "by_phase": {
       "review": 9,
-      "P1": 254,
+      "P1": 255,
       "P2": 86,
       "P3": 359,
       "P5": 64,
@@ -13512,6 +13512,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L981 (## File 00 inventory,)",
       "order": 26.125
+    },
+    {
+      "id": "AUD-01-088-B",
+      "title": "Routine timer wired: Routines sleeps until the earliest due run (2 s to 60 s clamp) and re-arms on save and toggle",
+      "acceptance": [
+        "server/routines.ts: scheduleTick and rearm replace the fixed 10 s interval; close clears the timeout.",
+        "Test tests/aud-01-088-timer-wiring.test.ts: 1 test, red first (no fire within 6 s). 23 routine-related files (125 tests) pass; tsc exits 0.",
+        "Parent open: projectRunWindow and flowLinkAllowed not yet wired into the routine save and flow paths."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1130 (## File 01 Architectur)",
+      "order": 26.126
     }
   ]
 }

@@ -4,6 +4,7 @@ import { PublicError } from './public-error';
 import { CronExpressionParser } from 'cron-parser';
 import type { Core } from './core';
 import { uid } from './core';
+import { timerSleepMs } from './routine-timer';
 import type { Routine } from '../shared/types';
 export function nextOccurrence(
   r: Pick<Routine, 'kind' | 'time' | 'cron' | 'timezone'> & { startAt?: number },
@@ -93,7 +94,7 @@ export function scheduleAgentTask(core: Core, agentId: string, raw: unknown, req
   };
 }
 export class Routines {
-  timer: ReturnType<typeof setInterval>;
+  timer?: ReturnType<typeof setTimeout>;
   constructor(readonly core: Core) {
     for (const row of core.store.all<any>('lessonRuns'))
       if (row.status === 'running') core.store.put('lessonRuns', { ...row, status: 'interrupted' });
@@ -101,21 +102,25 @@ export class Routines {
       core.require('agents', input.agentId);
       const old = input.id ? core.require<Routine>('routines', input.id) : undefined;
       const nextRun = nextOccurrence(input);
-      return core.store.put('routines', {
+      const saved = core.store.put('routines', {
         ...old,
         ...input,
         id: old?.id || uid('routine'),
         createdAt: old?.createdAt || Date.now(),
         nextRun,
       });
+      this.rearm();
+      return saved;
     });
     core.handlers.set('routine.toggle', ({ id, enabled }) => {
       const r = core.require<Routine>('routines', id);
-      return core.store.put('routines', {
+      const toggled = core.store.put('routines', {
         ...r,
         enabled,
         nextRun: enabled ? nextOccurrence(r) : r.nextRun,
       });
+      this.rearm();
+      return toggled;
     });
     core.handlers.set('routine.delete', ({ id }) => {
       core.require('routines', id);
@@ -135,8 +140,27 @@ export class Routines {
       core.store.put('routines', { ...r, lastRun: Date.now() });
       return d;
     });
-    this.timer = setInterval(() => this.tick(), 10000);
+    this.scheduleTick();
+  }
+  /** AUD-01-088: sleeps until the earliest enabled routine is due, clamped to 2 s to 60 s; re-armed on every save. */
+  private scheduleTick() {
+    const due = this.core.store
+      .all<Routine>('routines')
+      .filter((r) => r.enabled && typeof r.nextRun === 'number')
+      .map((r) => r.nextRun);
+    const wait = timerSleepMs(due.length ? Math.min(...due) : null, Date.now());
+    this.timer = setTimeout(() => {
+      try {
+        this.tick();
+      } finally {
+        this.scheduleTick();
+      }
+    }, wait);
     this.timer.unref();
+  }
+  private rearm() {
+    clearTimeout(this.timer);
+    this.scheduleTick();
   }
   async replay(r: Routine) {
     const key = 'lesson-' + r.id;
@@ -207,6 +231,6 @@ export class Routines {
     }
   }
   close() {
-    clearInterval(this.timer);
+    clearTimeout(this.timer);
   }
 }
