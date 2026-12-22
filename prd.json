@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 802,
-    "passes_true": 193,
+    "total": 803,
+    "passes_true": 194,
     "passes_false": 609,
     "blocked": 51,
     "by_phase": {
       "review": 9,
-      "P1": 275,
+      "P1": 276,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13843,6 +13843,19 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1148 (## File 01 Architectur)",
       "order": 26.148
+    },
+    {
+      "id": "AUD-01-102-C",
+      "title": "Refusal redaction proof: an MCP server error carrying a credential is thrown as a fixed message without that credential",
+      "acceptance": [
+        "tests/aud-01-102-refusal-redaction.test.ts and tests/fixtures/mcp-secret-refusal.mjs. PROOF: passes on first run (the clause already holds because mcp-client throws fixed messages).",
+        "Open in the parent: the auth-failure path (no MCP HTTP transport exists)."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1149 (## File 01 Architectur)",
+      "order": 26.149
     }
   ]
 }
