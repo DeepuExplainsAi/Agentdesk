@@ -268,3 +268,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Correction: duplicate 049-C removed; parent blocked (Windows-only clause). Since checkpoint 45: 073-A, 073-B (2 finished), 077 block, 049 block.
 - AUD-01-101-B done. Since checkpoint 45: 073-A, 073-B, 101-B (3 finished). Ledger duplicate 049-C removed (77ad35d). Next: check ledger IDs before each slice.
 - 084 parent blocked. Finished since checkpoint 45: 073-A, 073-B, 101-B (3). Next: pick next open story in order.
+- Finished since checkpoint 45: 073-A, 073-B, 101-B, 083 parent closed (4). Next: full suite at 5.

@@ -9,9 +9,9 @@
   ],
   "counts": {
     "total": 802,
-    "passes_true": 192,
-    "passes_false": 610,
-    "blocked": 50,
+    "passes_true": 193,
+    "passes_false": 609,
+    "blocked": 51,
     "by_phase": {
       "review": 9,
       "P1": 275,
@@ -1043,7 +1043,8 @@
       ],
       "passes": false,
       "order": 54,
-      "reason": "Spec file 01 row 80 names single-turn and multi-task agents, but no agent field or rule says which kind an agent is; spec-owner decision (also gates the channel-turn hold in AUD-03-112)."
+      "reason": "Spec file 01 row 80 names single-turn and multi-task agents, but no agent field or rule says which kind an agent is; spec-owner decision (also gates the channel-turn hold in AUD-03-112).",
+      "blocked": true
     },
     {
       "id": "AUD-01-081",
@@ -1110,8 +1111,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 57
+      "passes": true,
+      "order": 57,
+      "reason": null
     },
     {
       "id": "AUD-01-083-B",
