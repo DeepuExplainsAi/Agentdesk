@@ -11,7 +11,7 @@
     "total": 799,
     "passes_true": 189,
     "passes_false": 610,
-    "blocked": 47,
+    "blocked": 48,
     "by_phase": {
       "review": 9,
       "P1": 272,
@@ -954,7 +954,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 51
+      "order": 51,
+      "blocked": true,
+      "reason": "Spec-owner decision: lane keys by lane type would change the one-turn exclusion per agent, and AUD-01-080 is blocked on the same single-turn versus multi-task question."
     },
     {
       "id": "AUD-01-078",
