@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 799,
-    "passes_true": 189,
+    "total": 800,
+    "passes_true": 190,
     "passes_false": 610,
     "blocked": 48,
     "by_phase": {
       "review": 9,
-      "P1": 272,
+      "P1": 273,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13794,6 +13794,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1073 (## File 01 Architectur)",
       "order": 26.144
+    },
+    {
+      "id": "AUD-01-073-A",
+      "title": "SOCKS5 upstream handshake client: no-auth and username/password, CONNECT by domain, 20-second deadline",
+      "acceptance": [
+        "server/socks5-handshake.ts: buildGreeting, buildUserPass, buildConnect, socks5Handshake (RFC 1928 and RFC 1929; SOCKS5_HANDSHAKE_MS 20000; deadline rejects with a timed-out message and destroys the socket).",
+        "Test tests/aud-01-073-socks5-handshake.test.ts: 4 tests, red first (module missing). tsc exits 0.",
+        "Parent open: the loopback relay listener (256 connections, 64 KiB header, 30 s header deadline), the action-tap socket and the password named pipe."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1110 (## File 01 Architectur)",
+      "order": 26.145
     }
   ]
 }

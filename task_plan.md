@@ -357,3 +357,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-046-C proof (caps already on open path). AUD-01-046 parent blocked: no authorizer API in node:sqlite; schema v1 clause conflict (spec-owner).
 - Checkpoint 45: full suite 392 files, 1295 passed, 2 skipped, exit 0, no errors. Stories since 44: 102-B, 076-C, 112-F, 046-C (4). Blocks: 047, 046, 086, 091, 088, 090.
 - AUD-01-077 blocked: lane types vs one-turn exclusion (spec-owner, with 080).
+- AUD-01-073-A: SOCKS5 upstream handshake client (4 tests, red first). Parent open: relay listener, action-tap socket, password pipe.
