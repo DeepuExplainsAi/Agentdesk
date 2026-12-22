@@ -1,8 +1,15 @@
 // Spec file 01 row 95 (AUD-01-095), slice A: the encrypted linked-device messenger key store. Spec file 03 section 1.3:
 // every value is an AES-256-GCM blob (iv 12 bytes | tag 16 bytes | ciphertext) sealed with the store key.
 // Slice A: sealed key store. Slice B: TTL rules for the echo guard, inbox and posts cache. Slice C: exclusive lock.
-// Open: pre-keys, the ratchet session logic (later slices).
-import { createCipheriv, createDecipheriv, randomBytes } from 'node:crypto';
+// Slice D: identity and signed pre-key pairs. Open: one-time pre-keys (count not in spec), the ratchet session.
+import {
+  createCipheriv,
+  createDecipheriv,
+  createPrivateKey,
+  createPublicKey,
+  generateKeyPairSync,
+  randomBytes,
+} from 'node:crypto';
 import { closeSync, openSync, readFileSync, rmSync, writeSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 
@@ -67,6 +74,26 @@ function acquireLock(path: string): void {
     }
   }
   throw new Error('messenger store is locked by another process');
+}
+
+/**
+ * Makes the identity key and the signed pre-key once (X25519), stored sealed as PKCS#8 DER under the (type, id) keys.
+ * Later calls keep the same keys. Returns the public halves as SPKI DER.
+ */
+export function ensureIdentityKeys(store: MessengerStore): { identityPublic: Buffer; signedPreKeyPublic: Buffer } {
+  const publicOf = (type: string) => {
+    let der = store.getRatchetKey(type, 'self');
+    if (!der) {
+      der = generateKeyPairSync('x25519', {
+        privateKeyEncoding: { type: 'pkcs8', format: 'der' },
+        publicKeyEncoding: { type: 'spki', format: 'der' },
+      }).privateKey as unknown as Buffer;
+      store.putRatchetKey(type, 'self', der);
+    }
+    const priv = createPrivateKey({ key: der, format: 'der', type: 'pkcs8' });
+    return createPublicKey(priv).export({ format: 'der', type: 'spki' }) as Buffer;
+  };
+  return { identityPublic: publicOf('identity'), signedPreKeyPublic: publicOf('signed-pre-key') };
 }
 
 export class MessengerStore {

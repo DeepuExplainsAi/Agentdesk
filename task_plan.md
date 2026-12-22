@@ -374,3 +374,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-095-B: TTL rules for echo, inbox and posts (5 tests red first).
 - AUD-01-095-C: exclusive lock (2 tests; stale test passed pre-lock, disclosed).
 - Checkpoint 47: full suite 401 files, 1321 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop47.log). Self-verify 26 pass, 0 fail, 1 blocked. tsc 0. Ledger 808 total, 199 pass, 57 blocked.
+- AUD-01-095-D: identity and signed pre-key X25519 pairs (red first).

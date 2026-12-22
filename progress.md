@@ -279,3 +279,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-095-B done. Finished since checkpoint 46: 001-AX, 112-G, 095-A, 095-B (4). One more to checkpoint 47.
 - 095-C done. Finished since checkpoint 46: 5 (001-AX, 112-G, 095-A, B, C). Full suite run 47 next.
 - Checkpoint 47 done (8839368). Next: AUD-01-095 parent open pieces (pre-keys, ratchet), then P1 remaining (004, 045, 048, 003, 076, 081, 097 blocked, 001 open).
+- 095-D done. Finished since checkpoint 47: 1 (095-D). Next open.

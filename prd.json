@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 808,
-    "passes_true": 199,
+    "total": 809,
+    "passes_true": 200,
     "passes_false": 609,
     "blocked": 56,
     "by_phase": {
       "review": 9,
-      "P1": 281,
+      "P1": 282,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13936,6 +13936,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1142 (## File 01 Architectur)",
       "order": 26.154
+    },
+    {
+      "id": "AUD-01-095-D",
+      "title": "Messenger identity key and signed pre-key: X25519 pairs made once and stored sealed (ensureIdentityKeys)",
+      "acceptance": [
+        "server/messenger-store.ts: ensureIdentityKeys(store) returns identity and signed pre-key public halves (SPKI DER); private halves stored sealed as PKCS#8 DER.",
+        "Test tests/aud-01-095-identity-keys.test.ts: 1 test, red first (function missing). Passes after. tsc exits 0.",
+        "Open in parent: one-time pre-keys (count not in spec), ratchet session, QR pairing (live device part blocked)."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1142 (## File 01 Architectur)",
+      "order": 26.155
     }
   ]
 }
