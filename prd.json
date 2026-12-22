@@ -11,7 +11,7 @@
     "total": 803,
     "passes_true": 194,
     "passes_false": 609,
-    "blocked": 53,
+    "blocked": 55,
     "by_phase": {
       "review": 9,
       "P1": 276,
@@ -1389,7 +1389,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 66
+      "order": 66,
+      "blocked": true,
+      "reason": "Slow-boot idle (1800000 ms) needs a slow-boot process kind, which the repo does not have and the spec does not define. Provider idle sweep (60 s, 600 s) and real-process stop are built and tested (255-B); probe children close in the same call."
     },
     {
       "id": "AUD-01-098",
@@ -1455,7 +1457,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 68
+      "order": 68,
+      "blocked": true,
+      "reason": "Discovery caller needs a defined ACP model-list output shape; the repo and spec do not define it, and the probe speaks JSON-RPC to a live CLI. Probe adapter, permit, budget and cleanup are built (100-A, 100-B)."
     },
     {
       "id": "AUD-01-100-A",
