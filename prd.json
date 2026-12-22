@@ -11,7 +11,7 @@
     "total": 802,
     "passes_true": 192,
     "passes_false": 610,
-    "blocked": 49,
+    "blocked": 50,
     "by_phase": {
       "review": 9,
       "P1": 275,
@@ -1159,7 +1159,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 58
+      "order": 58,
+      "blocked": true,
+      "reason": "Unknown-reset clause polls the account usage quota every 15 minutes; no provider usage endpoint or parser exists in the repo and the spec does not name one (live provider needed). Hold times, gate and backup cascade are built (084-A to 084-C)."
     },
     {
       "id": "AUD-01-084-A",

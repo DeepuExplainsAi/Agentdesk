@@ -362,3 +362,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-049-C: real utility child host (2 tests, red first). Parent open: coordinator spawn wiring, window-hidden (Windows).
 - AUD-01-049 parent blocked: only window-hidden check, needs Windows. Slices A-G built (utility-child.mjs). Removed my duplicate child-host.mjs (ID clash with existing 049-C).
 - AUD-01-101-B: AccountRenewal wired to OAUTH_TIMINGS (red first; default proof on first run).
+- AUD-01-084 parent blocked: quota poll endpoint undefined; timing (084-C) and cascade (084-B) built. Stale note corrected: usageLimitHold already uses holdUntil.
