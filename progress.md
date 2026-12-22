@@ -281,3 +281,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 47 done (8839368). Next: AUD-01-095 parent open pieces (pre-keys, ratchet), then P1 remaining (004, 045, 048, 003, 076, 081, 097 blocked, 001 open).
 - 095-D done. Finished since checkpoint 47: 1 (095-D). Next open.
 - 076-D done. Finished since checkpoint 47: 095-D, 076-D (2). Next: workflow and external chat enqueue-first proofs for 076 parent.
+- 076-E done. Finished since checkpoint 47: 095-D, 076-D, 076-E (3). Next: external chat proof then 076 parent close.

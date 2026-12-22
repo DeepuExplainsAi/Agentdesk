@@ -376,3 +376,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 47: full suite 401 files, 1321 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop47.log). Self-verify 26 pass, 0 fail, 1 blocked. tsc 0. Ledger 808 total, 199 pass, 57 blocked.
 - AUD-01-095-D: identity and signed pre-key X25519 pairs (red first).
 - AUD-01-076-D: routine enqueue-first proof (passes first run, disclosed).
+- AUD-01-076-E: workflow agent step enqueue-first proof (passes first run, disclosed).
