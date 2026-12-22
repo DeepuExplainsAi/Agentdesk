@@ -237,3 +237,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-082-B done. Stories since 13:15: 4 (098-B, 083-B, 013-B, 082-B). Next: one more story then full suite.
 - AUD-01-084-B done. 5 stories since 13:15 checkpoint; full suite running.
 - Full suite: 371 files, 1260 passed, 2 skipped, exit 0 (/tmp/vitest_loop40.log). Checkpoint after fc9a79e.
+- AUD-00-257-B done. Checkpoint d116c19; stories since: 084-B (fc9a79e counted), 257-B. Next: continue loop.

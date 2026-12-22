@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 779,
-    "passes_true": 168,
+    "total": 780,
+    "passes_true": 169,
     "passes_false": 611,
     "blocked": 41,
     "by_phase": {
       "review": 9,
-      "P1": 253,
+      "P1": 254,
       "P2": 86,
       "P3": 359,
       "P5": 64,
@@ -13498,6 +13498,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1126 (## File 01 Architectur)",
       "order": 26.124
+    },
+    {
+      "id": "AUD-00-257-B",
+      "title": "Attention queue wired to pending questions: Core.attentionQueue routes each pending question to the five surfaces",
+      "acceptance": [
+        "server/core.ts: attentionQueue() derives entries from pending questions (survives restarts) and routes them with attentionSurfaces.",
+        "Test tests/aud-00-257-attention-wiring.test.ts: 1 test, red first (method missing: ZodError then assertion). 135 Core-related files (484 tests) pass; tsc exits 0.",
+        "Parent open: auto-detach timer has no interval in the spec (spec-owner); UI surfaces not yet consuming the queue."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L981 (## File 00 inventory,)",
+      "order": 26.125
     }
   ]
 }

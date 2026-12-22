@@ -1,4 +1,5 @@
 import { assertHostAgentCapacity } from './agent-caps';
+import { addAttention, attentionSurfaces, type AttentionEntry, type AttentionKind } from './attention-queue';
 import { selectedAccount } from './provider-preferences';
 import type { SideQuestion } from '../shared/side-question';
 import { questionSchema } from '../shared/question-contracts';
@@ -345,6 +346,14 @@ export class Core {
     });
   }
   /** Persist a validated, replay-stable question scoped to one conversation. */
+  /** AUD-00-257: pending questions routed to the attention surfaces. Derived from the store, so it survives restarts. */
+  attentionQueue(): Array<{ id: string; kind: AttentionKind; surfaces: readonly string[] }> {
+    return this.store
+      .all<AgentQuestion>('questions')
+      .filter((q) => q.status === 'pending')
+      .reduce<AttentionEntry[]>((queue, q) => addAttention(queue, { id: q.id, kind: 'question' }), [])
+      .map((entry) => ({ ...entry, surfaces: attentionSurfaces(entry.kind) }));
+  }
   askQuestion(raw: unknown, requestId: string) {
     const input = questionSchema.parse(raw);
     this.require<Agent>('agents', input.agentId);
