@@ -178,6 +178,10 @@ export class Runtime {
         channelSaturated: this.channelLaneSaturated(d),
         // AUD-03-112: the conversation's turn was stopped and has not ended yet.
         stoppedTurn: this.active.get(d.conversationId)?.abort.signal.aborted === true,
+        // AUD-03-112: this agent's own turn awaiting its start confirmation, within the 5-minute start grace.
+        providerAwaitingStart: [...this.active.values()].some(
+          (run) => !run.started && !launchClaimStuck(run, Date.now()) && run.agentId === d.agentId,
+        ),
         signedOut: !!this.core.store.get<any>('agents', d.agentId)?.provider &&
           !this.providerSignedIn(this.core.store.get<any>('agents', d.agentId).provider),
       });

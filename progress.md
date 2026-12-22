@@ -259,3 +259,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-091 blocked. Next: AUD-01-086 (attention queue consumers).
 - AUD-01-086 blocked. Next: AUD-01-076 parent (mailbox wiring as a slice).
 - AUD-01-076-C done. Since checkpoint 44: 102-B, 076-C finished (2), blocks 088, 091, 086. Next: AUD-01-001 remaining clauses or AUD-01-076 per-source test.
+- AUD-03-112-F done. Since checkpoint 44: 102-B, 076-C, 112-F (3). Full suite after two more finished.

@@ -353,3 +353,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-091 parent blocked: no repository event producer or bot push (live GitHub); no media task path (live image provider).
 - AUD-01-086 parent blocked: crypto-spend prompt (wallet intents not built; block rules unspecified); 24 h detached hold needs spec-owner decision.
 - AUD-01-076-C: draft restart and enqueue-first proofs (pass first run, disclosed). Parent open: per-source test, core mailbox use.
+- AUD-03-112-F: provider-turn hold (same agent, within 5-min grace). Decision: scoped to agent, not provider.

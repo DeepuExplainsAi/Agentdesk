@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 797,
-    "passes_true": 187,
+    "total": 798,
+    "passes_true": 188,
     "passes_false": 610,
     "blocked": 45,
     "by_phase": {
       "review": 9,
-      "P1": 270,
+      "P1": 271,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13761,6 +13761,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1118 (## File 01 Architectur)",
       "order": 26.142
+    },
+    {
+      "id": "AUD-03-112-F",
+      "title": "Provider-turn pre-flight hold: this agent waits while its own turn awaits start confirmation, within the 5-minute grace",
+      "acceptance": [
+        "server/preflight-decision.ts: providerAwaitingStart input produces the provider-turn hold.",
+        "server/runtime.ts: providerAwaitingStart is true for an active run of the same agent that has not started and is not stuck (launchClaimStuck).",
+        "Decision: scoped to the same agent, not the whole provider (tests/workspace-defaults.test.ts pins two agents on one provider running together).",
+        "Test tests/aud-03-112-provider-turn-hold.test.ts (red first; grace bound checked). 103 runtime files (396 tests) pass; tsc exits 0."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1320 (## File 03 Data and co)",
+      "order": 26.143
     }
   ]
 }
