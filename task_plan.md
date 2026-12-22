@@ -340,3 +340,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-089-B: palette has all twelve kinds (workflow-kinds.ts). Image live part still open.
 - AUD-03-112-B: sign-in hold wired (providerSignedIn to runtime and vault). Parent open.
 - AUD-03-112-C: channel-turn hold (channel ceiling). 10 of 16 holds built.
+- AUD-01-117-A: proof test for shutdown priorities vs teardown map (passes on first run, disclosed).

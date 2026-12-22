@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 787,
-    "passes_true": 176,
+    "total": 788,
+    "passes_true": 177,
     "passes_false": 611,
     "blocked": 41,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 261,
       "P2": 86,
       "P3": 359,
-      "P5": 64,
+      "P5": 65,
       "P4": 8
     }
   },
@@ -13613,6 +13613,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1320 (## File 03 Data and co)",
       "order": 26.132
+    },
+    {
+      "id": "AUD-01-117-A",
+      "title": "Shutdown step priorities match the teardown map (proof test: every registered step name and priority agrees with the spec map)",
+      "acceptance": [
+        "Proof of an existing clause: server/shutdown-steps.ts registrations match server/teardown-map.ts.",
+        "Test tests/aud-01-shutdown-priorities.test.ts: 1 test; passes on first run (not red first, disclosed).",
+        "Parent open: the registry is built (AUD-01-001-A); the remaining clauses of the row are not checked here."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P5",
+      "source": "docs/blueprint-crosswalk.md L1164 (## File 01 Architectur)",
+      "order": 26.133
     }
   ]
 }
