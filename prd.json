@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 790,
-    "passes_true": 179,
+    "total": 791,
+    "passes_true": 180,
     "passes_false": 611,
     "blocked": 41,
     "by_phase": {
       "review": 9,
-      "P1": 263,
+      "P1": 264,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13654,6 +13654,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
       "order": 26.135
+    },
+    {
+      "id": "AUD-01-082-C",
+      "title": "Session-busy producer and retry wired into the runtime (15/30/60/120 s, only before output streams, stops on abort)",
+      "acceptance": [
+        "server/session-busy.ts: SessionBusyError, isSessionBusyError, runProviderWithBusyRetry (wraps retrySessionBusy).",
+        "server/runtime.ts run(): runtime.external call wrapped; streamedOutput set by delta.",
+        "Tests: tests/aud-01-082-session-busy-producer.test.ts (4, red first: module missing); tests/aud-01-082-busy-wiring.test.ts (1, red on the committed runtime, fake timers). 115 runtime files (436 tests) pass; tsc exits 0.",
+        "Parent open: the live busy text from a provider CLI (external, needs a live CLI); stalled 5 s recheck and 5-minute cold grace to verify."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1124 (## File 01 Architectur)",
+      "order": 26.136
     }
   ]
 }

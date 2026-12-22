@@ -1,4 +1,5 @@
 import { advanceDelegations } from './delegation';
+import { runProviderWithBusyRetry } from './session-busy';
 import { orderForDrain } from './turn-scheduler';
 import { globalTurnSlots, mayStartTurn } from './global-slots';
 import { claimCoalesced, releaseCoalesced } from './turn-claim';
@@ -286,7 +287,10 @@ export class Runtime {
     };
     // Reasoning is capped across every round of this turn, so a long chain of tool rounds cannot grow it past the cap.
     let thinkingTotal = 0;
+    // AUD-01-082: output already streamed, so a busy-session retry would repeat text and is not attempted.
+    let streamedOutput = false;
     const delta = (text: string, channel?: 'thinking') => {
+      streamedOutput = true;
       const launch = this.active.get(d.conversationId);
       if (launch?.deliveryId === d.id) launch.started = true;
       if (channel === 'thinking') {
@@ -321,7 +325,12 @@ export class Runtime {
               .map((s) => ({ name: s.name, content: s.content })),
           },
         );
-      else if (this.external) await this.external(a, d, delta, signal);
+      else if (this.external)
+        await runProviderWithBusyRetry(() => this.external!(a, d, delta, signal), {
+          sleep: (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+          streamed: () => streamedOutput,
+          aborted: () => signal.aborted,
+        });
       else throw new PublicError('Provider is not available');
       flush();
       if (c.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id)) {
