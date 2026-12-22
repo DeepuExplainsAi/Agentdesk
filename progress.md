@@ -266,3 +266,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-073-B done. Since checkpoint 45: 073-A, 073-B (2 finished), 077 block.
 - AUD-01-049-C done. Since checkpoint 45: 073-A, 073-B, 049-C (3 finished), 077 block.
 - Correction: duplicate 049-C removed; parent blocked (Windows-only clause). Since checkpoint 45: 073-A, 073-B (2 finished), 077 block, 049 block.
+- AUD-01-101-B done. Since checkpoint 45: 073-A, 073-B, 101-B (3 finished). Ledger duplicate 049-C removed (77ad35d). Next: check ledger IDs before each slice.
