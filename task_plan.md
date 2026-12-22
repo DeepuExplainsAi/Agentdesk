@@ -351,3 +351,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-088 parent blocked: spec-owner decision (no UI action for routine flow links in file 02; propagation rule open).
 - AUD-01-102-B: stdio MCP graceful stop wired (stopStdioChild). Redaction of error text still open.
 - AUD-01-091 parent blocked: no repository event producer or bot push (live GitHub); no media task path (live image provider).
+- AUD-01-086 parent blocked: crypto-spend prompt (wallet intents not built; block rules unspecified); 24 h detached hold needs spec-owner decision.

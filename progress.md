@@ -257,3 +257,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-088 blocked. Next open: AUD-01-100 parent, AUD-01-086, AUD-01-091 parent (botActed, mediaSemaphores), AUD-01-102 parent (MCP gateway wiring).
 - AUD-01-102-B done. Since checkpoint 44: 102-B (1 finished), 088 block. Next: AUD-01-091 parent (botActed, mediaSemaphores).
 - AUD-01-091 blocked. Next: AUD-01-086 (attention queue consumers).
+- AUD-01-086 blocked. Next: AUD-01-076 parent (mailbox wiring as a slice).

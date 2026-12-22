@@ -11,7 +11,7 @@
     "total": 796,
     "passes_true": 186,
     "passes_false": 610,
-    "blocked": 44,
+    "blocked": 45,
     "by_phase": {
       "review": 9,
       "P1": 269,
@@ -1183,7 +1183,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 59
+      "order": 59,
+      "blocked": true,
+      "reason": "Spec-owner decision: the crypto-spend prompt needs the wallet intent source (a later P1 row, not built) and its block rules are not specified; the 24-hour restart hold for detached questions conflicts with shutdown ordering. Questions, vault and approval prompts are built."
     },
     {
       "id": "AUD-01-087",
