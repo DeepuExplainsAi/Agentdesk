@@ -251,3 +251,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-082-C done. Stories since checkpoint 43 (f474adf): 082-C (1). Full suite due after four more.
 - AUD-01-082-D done. Stories since checkpoint 43: 082-C, 082-D (2). Full suite due after three more.
 - AUD-01-084-C done. Stories since checkpoint 43: 082-C, 082-D, 084-C (3). Full suite due after two more.
+- AUD-01-090 blocked (spec-owner). Stories since checkpoint 43: 3 finished + 1 block. Full suite due after two more finished.

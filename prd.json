@@ -11,7 +11,7 @@
     "total": 793,
     "passes_true": 182,
     "passes_false": 611,
-    "blocked": 41,
+    "blocked": 42,
     "by_phase": {
       "review": 9,
       "P1": 266,
@@ -1283,7 +1283,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 63
+      "order": 63,
+      "blocked": true,
+      "reason": "Spec-owner decision: the spec does not say whether backward retry arcs may exist outside a Loop node. The repo rejects arbitrary cycles (tests/round5-integrations.test.ts pins it), so changing the walk would change the rule."
     },
     {
       "id": "AUD-01-090-A",
