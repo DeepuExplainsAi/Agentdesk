@@ -254,3 +254,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-090 blocked (spec-owner). Stories since checkpoint 43: 3 finished + 1 block. Full suite due after two more finished.
 - AUD-04-047-B done. Stories since checkpoint 43: 082-C, 082-D, 084-C, 090 block, 047-B (4 finished). Full suite after one more finished story.
 - Checkpoint 44: full suite 388 files, 1289 passed, 2 skipped, exit 0. Last story: 112-E. Next open: AUD-03-112 holds one-turn (blocked 080), endpoint-reload, machine, provider-turn; then AUD-01-100 parent, AUD-01-086, AUD-01-091 parent, AUD-01-102 parent, AUD-01-088 parent.
+- AUD-01-088 blocked. Next open: AUD-01-100 parent, AUD-01-086, AUD-01-091 parent (botActed, mediaSemaphores), AUD-01-102 parent (MCP gateway wiring).

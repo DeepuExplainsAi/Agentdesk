@@ -348,3 +348,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-090 blocked: spec-owner decision on backward retry arcs outside Loop nodes (round5-integrations pins 'arbitrary cycles' rejected).
 - AUD-04-047-B: active-turn hold proof across lanes (passes first run, disclosed). Parent closed.
 - AUD-03-112-E: provider-start hold via launch breaker (launchTripped). 12 of 16 holds.
+- AUD-01-088 parent blocked: spec-owner decision (no UI action for routine flow links in file 02; propagation rule open).

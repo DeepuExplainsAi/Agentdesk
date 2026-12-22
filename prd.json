@@ -11,7 +11,7 @@
     "total": 795,
     "passes_true": 185,
     "passes_false": 610,
-    "blocked": 42,
+    "blocked": 43,
     "by_phase": {
       "review": 9,
       "P1": 268,
@@ -1233,7 +1233,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 61
+      "order": 61,
+      "blocked": true,
+      "reason": "Spec-owner decision: file 02 has no action or screen for routine flow links, and file 01 leaves the output-propagation rule open; projectRunWindow has no consumer. The flow-link interface must be defined first."
     },
     {
       "id": "AUD-01-088-A",
