@@ -1,4 +1,5 @@
 import type { Secrets } from './secrets';
+import { MCP_STDIO_SHUTDOWN_MS, stopStdioChild } from './mcp-gateway';
 import { assertSpawnAllowed, trackProcess } from './safe-mode';
 import { spawn } from 'node:child_process';
 import { isAbsolute } from 'node:path';
@@ -43,11 +44,15 @@ export async function mcpExchange(
       stage = 'initialize',
       // Set once tools/call is written. A stop after that may already have run the tool, so it is not retried.
       dispatched = false;
-    const stop = () => {
+    // AUD-01-102: the child gets SIGTERM and a graceful window; the process group is cleared after that.
+    const clearGroup = () => {
       try {
         if (process.platform !== 'win32' && child.pid) process.kill(-child.pid, 'SIGKILL');
         else child.kill('SIGKILL');
       } catch {}
+    };
+    const stop = () => {
+      void stopStdioChild(child, MCP_STDIO_SHUTDOWN_MS).finally(clearGroup);
     };
     const finish = (error?: Error, result?: unknown) => {
       if (ended) return;
