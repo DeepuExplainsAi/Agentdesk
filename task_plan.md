@@ -338,3 +338,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-089-A: asset and image node kinds (asset works; image refuses without live provider). Parent open (palette; live image).
 - AUD-01-100-B: shared ACP probe lock and runAcpProbe. Parent open (discovery caller).
 - AUD-01-089-B: palette has all twelve kinds (workflow-kinds.ts). Image live part still open.
+- AUD-03-112-B: sign-in hold wired (providerSignedIn to runtime and vault). Parent open.

@@ -1,4 +1,5 @@
 import { currentActor } from './request-context';
+import { providerSignedIn } from './provider-sign-in';
 import { openEventStream } from './event-stream';
 import { registerTeamDepth } from './team-depth';
 import { remoteAccessAllowed } from './remote-access';
@@ -68,6 +69,8 @@ const runtime = new Runtime(core);
 // Spec file 01, section 8.9: resource samples go to the data folder; stopped at shutdown.
 const stopResourceMonitor = startProcessMonitor(dir, () => ({ activeRuns: runtime.active.size }));
 const secrets = new Secrets(core.store);
+// AUD-03-112: a provider with no credential holds its lanes at sign-in.
+runtime.providerSignedIn = (providerId) => providerSignedIn(core.store, secrets, providerId);
 registerProviders(core, secrets, runtime);
 registerRunner(core, secrets, runtime);
 registerAdapters(core, secrets);

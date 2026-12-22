@@ -36,6 +36,8 @@ export class Runtime {
   private holdTimers = new Map<number, ReturnType<typeof setTimeout>>();
   private lockTimers = new Map<number, ReturnType<typeof setTimeout>>();
   steerRunning?: (deliveryId: string, text: string) => Promise<boolean>;
+  /** Whether a provider has a credential (AUD-03-112 sign-in hold). The host replaces this with the vault check. */
+  providerSignedIn: (providerId: string) => boolean = () => true;
   constructor(readonly core: Core) {
     core.onSteer = async (delivery) => {
       if (previewPending(delivery)) return false;
@@ -143,6 +145,8 @@ export class Runtime {
           [...this.active.values()].filter((run) => run.agentId === d.agentId).length >=
           (preferences?.parallelThreadsPerAgent || 16),
         channelPaused: this.core.store.get<any>('channelTasks', d.conversationId)?.status === 'stopped',
+        signedOut: !!this.core.store.get<any>('agents', d.agentId)?.provider &&
+          !this.providerSignedIn(this.core.store.get<any>('agents', d.agentId).provider),
       });
       if (!laneMayDrain(holds)) continue;
       const agent = this.core.store.get<Agent>('agents', d.agentId);

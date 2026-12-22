@@ -14,6 +14,7 @@ export function preflightHolds(state: {
   usageLimited?: boolean;
   taskLimitReached?: boolean;
   channelPaused?: boolean;
+  signedOut?: boolean;
 }): Set<string> {
   const holds = new Set<string>();
   if (state.conversationActive) holds.add('active-turn');
@@ -23,6 +24,7 @@ export function preflightHolds(state: {
   if (state.usageLimited) holds.add('usage-limit');
   if (state.taskLimitReached) holds.add('task-limit');
   if (state.channelPaused) holds.add('channel');
+  if (state.signedOut) holds.add('sign-in');
   return holds;
 }
 
