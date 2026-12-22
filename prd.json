@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 778,
-    "passes_true": 167,
+    "total": 779,
+    "passes_true": 168,
     "passes_false": 611,
     "blocked": 41,
     "by_phase": {
       "review": 9,
-      "P1": 252,
+      "P1": 253,
       "P2": 86,
       "P3": 359,
       "P5": 64,
@@ -13483,6 +13483,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1124 (## File 01 Architectur)",
       "order": 26.123
+    },
+    {
+      "id": "AUD-01-084-B",
+      "title": "Backup model cascade: configured backups, or the same provider next model when none is set; wired into runtime.external",
+      "acceptance": [
+        "server/provider-holds.ts: backupCandidates(primary, configured, providerModels).",
+        "server/providers.ts: runtime.external candidate list uses backupCandidates.",
+        "Test tests/aud-01-084-backup-candidates.test.ts: 3 tests, red first. 64 related files (260 tests) pass; tsc exits 0.",
+        "Parent open: usage-limit hold to backup switch timing not yet verified end to end."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1126 (## File 01 Architectur)",
+      "order": 26.124
     }
   ]
 }

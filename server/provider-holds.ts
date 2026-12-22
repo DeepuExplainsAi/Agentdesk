@@ -39,3 +39,27 @@ export function nextBackupModel(
 ): string | null {
   return order.find((m) => !blocked.has(m) && !tried.has(m)) ?? null;
 }
+
+export type ModelCandidate = { provider: string; model: string };
+
+/**
+ * AUD-01-084: the cascade order. The primary model comes first. Configured backup models are used when set; with none
+ * set, the same provider's next models follow in list order after the primary, wrapping around.
+ */
+export function backupCandidates(
+  primary: ModelCandidate,
+  configured: ModelCandidate[],
+  providerModels: string[],
+): ModelCandidate[] {
+  if (configured.length) return [primary, ...configured];
+  const at = providerModels.indexOf(primary.model);
+  const rotated = at < 0 ? providerModels : [...providerModels.slice(at + 1), ...providerModels.slice(0, at)];
+  const seen = new Set<string>([primary.model]);
+  const next: ModelCandidate[] = [];
+  for (const model of rotated) {
+    if (seen.has(model)) continue;
+    seen.add(model);
+    next.push({ provider: primary.provider, model });
+  }
+  return [primary, ...next];
+}

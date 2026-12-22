@@ -331,3 +331,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-083-B: compaction guard gate, tool-call tally, affinity reset on second failure. Parent open (retry path).
 - AUD-03-013-B: outbox drain pass (pure). Parent open (scheduling).
 - AUD-01-082-B: retry loops with injected classifiers. Parent open (live busy producer, stalled recheck, cold grace).
+- AUD-01-084-B: backup cascade (same-provider next model when none set), wired into runtime.external. Parent open.

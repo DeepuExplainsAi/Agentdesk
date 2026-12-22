@@ -1,4 +1,5 @@
 import { providerCooldown } from './provider-cooldown';
+import { backupCandidates } from './provider-holds';
 import {
   registerProviderPreferences,
   selectedAccount,
@@ -250,10 +251,13 @@ export function registerProviders(
     return { found, tools };
   });
   runtime.external = async (a, d, delta, signal) => {
-    const candidates = [
+    // AUD-01-084: with no backup models set, the same provider's next models are the backup cascade.
+    const primaryProvider = core.store.get<any>('providers', a.provider);
+    const candidates = backupCandidates(
       { provider: a.provider, model: a.model },
-      ...(core.store.get<any>('backupModels', a.id)?.models || []),
-    ];
+      core.store.get<any>('backupModels', a.id)?.models || [],
+      primaryProvider?.models ?? [],
+    );
     let attempt = 0;
     let lastError: unknown;
     for (const candidate of candidates) {
