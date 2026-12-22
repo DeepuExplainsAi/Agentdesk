@@ -249,3 +249,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-01-117-A done. Stories since checkpoint 4f5460b: 089-B, 112-B, 112-C, 117-A (4). Full suite after next story.
 - Checkpoint full suite 43: 382 files, 1277 passed, 2 skipped, exit 0, no errors. Stories since 4f5460b: 089-B, 112-B, 112-C, 117-A, 112-D, 001-BA (6). Next: AUD-01-082 parent (live session-busy producer).
 - AUD-01-082-C done. Stories since checkpoint 43 (f474adf): 082-C (1). Full suite due after four more.
+- AUD-01-082-D done. Stories since checkpoint 43: 082-C, 082-D (2). Full suite due after three more.

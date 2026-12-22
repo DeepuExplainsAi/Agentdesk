@@ -6,6 +6,7 @@ import { claimCoalesced, releaseCoalesced } from './turn-claim';
 import { isEditLocked } from './edit-lock';
 import { launchClaimStuck, TURN_START_GRACE_MS } from './drain-grace';
 import { createTurnGate } from './turn-gate';
+import { STALLED_RECHECK_MS } from './transient-recovery';
 import { channelCeiling, laneMayDrain, preflightHolds, usageLimitHold } from './preflight-decision';
 import { QuestionPendingError } from './public-error';
 import { previewPending } from './task-preview';
@@ -110,6 +111,15 @@ export class Runtime {
     this.schedule();
   }
   heldProviders = new Set<string>();
+  private stallTimer?: ReturnType<typeof setTimeout>;
+  private armStallRecheck() {
+    if (this.stallTimer || this.closed) return;
+    this.stallTimer = setTimeout(() => {
+      this.stallTimer = undefined;
+      this.schedule();
+    }, STALLED_RECHECK_MS);
+    this.stallTimer.unref?.();
+  }
   schedule() {
     if (this.scheduled || this.closed) return;
     this.scheduled = true;
@@ -168,6 +178,8 @@ export class Runtime {
         signedOut: !!this.core.store.get<any>('agents', d.agentId)?.provider &&
           !this.providerSignedIn(this.core.store.get<any>('agents', d.agentId).provider),
       });
+      // AUD-01-082: a stopped turn that still holds this lane is rechecked every 5 seconds.
+      if (holds.has('stopped-turn')) this.armStallRecheck();
       if (!laneMayDrain(holds)) continue;
       const agent = this.core.store.get<Agent>('agents', d.agentId);
       if (!agent) {
@@ -443,6 +455,7 @@ export class Runtime {
   }
   close() {
     this.closed = true;
+    if (this.stallTimer) clearTimeout(this.stallTimer);
     for (const run of this.active.values()) run.abort.abort();
   }
 }
