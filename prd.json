@@ -8,16 +8,16 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 636,
-    "passes_true": 12,
-    "passes_false": 624,
-    "blocked": 33,
+    "total": 777,
+    "passes_true": 166,
+    "passes_false": 611,
+    "blocked": 41,
     "by_phase": {
       "review": 9,
-      "P1": 135,
-      "P2": 81,
-      "P3": 341,
-      "P5": 62,
+      "P1": 251,
+      "P2": 86,
+      "P3": 359,
+      "P5": 64,
       "P4": 8
     }
   },
@@ -13455,6 +13455,20 @@
       ],
       "passes": true,
       "order": 34.53
+    },
+    {
+      "id": "AUD-03-013-B",
+      "title": "File deletion outbox drain pass: delete queued files, ENOENT is done, other failures keep the row with an attempt",
+      "acceptance": [
+        "server/file-deletion-outbox.ts: drainFileDeletions(store, remove) returns the settled count.",
+        "Test tests/aud-03-013-outbox-drain.test.ts: 1 test, red first (module missing). Focused tests and tsc exit 0.",
+        "Parent open: drain not yet scheduled at startup or on a timer."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1206 (## File 03 Data and co)",
+      "order": 26.122
     }
   ]
 }
