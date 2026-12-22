@@ -240,3 +240,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-00-257-B done. Checkpoint d116c19; stories since: 084-B (fc9a79e counted), 257-B. Next: continue loop.
 - AUD-01-088-B done. Stories since checkpoint d116c19: 257-B, 088-B.
 - AUD-01-091-B done. Stories since checkpoint d116c19: 257-B, 088-B, 091-B.
+- AUD-01-089-A done. Stories since checkpoint d116c19: 257-B, 088-B, 091-B, 089-A (4). Full suite due after one more.

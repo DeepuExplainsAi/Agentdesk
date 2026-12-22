@@ -335,3 +335,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-257-B: Core.attentionQueue routes pending questions to five surfaces. Parent open (auto-detach interval is spec-owner; UI consumption).
 - AUD-01-088-B: routine timer wired (timerSleepMs, rearm). Parent open (projection and flow-link wiring).
 - AUD-01-091-B: repository loop guard in WorkflowTriggers.event. Parent open (botActed source).
+- AUD-01-089-A: asset and image node kinds (asset works; image refuses without live provider). Parent open (palette; live image).

@@ -246,7 +246,9 @@ export type WorkflowNode = {
     | 'output'
     | 'note'
     | 'loop'
-    | 'group';
+    | 'group'
+    | 'asset'
+    | 'image';
   body?: Graph;
   iterations?: number;
   name: string;

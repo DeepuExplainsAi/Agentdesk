@@ -59,6 +59,8 @@ const graph: z.ZodType<Graph> = z.object({
           'note',
           'loop',
           'group',
+          'asset',
+          'image',
         ]),
         name,
         x: z.number().finite().min(-10000).max(20000),

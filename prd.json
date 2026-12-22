@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 782,
-    "passes_true": 171,
+    "total": 783,
+    "passes_true": 172,
     "passes_false": 611,
     "blocked": 41,
     "by_phase": {
       "review": 9,
-      "P1": 256,
+      "P1": 257,
       "P2": 86,
       "P3": 359,
       "P5": 64,
@@ -13540,6 +13540,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1133 (## File 01 Architectur)",
       "order": 26.127
+    },
+    {
+      "id": "AUD-01-089-A",
+      "title": "Graph node kinds: static asset (outputs its reference) and image generator (refuses without a live image provider)",
+      "acceptance": [
+        "shared/contracts.ts and shared/types.ts: asset and image node kinds.",
+        "server/workflows.ts: asset case outputs node.text; image case refuses with a clear error.",
+        "Test tests/aud-00-089-graph-kinds.test.ts: 2 tests, red first (schema refused the kinds; asset output was empty). 35 workflow and contract files (157 tests) pass; tsc exits 0.",
+        "Parent open: editor palette entries for the two kinds not added; image generator needs a live image provider (blocked live part)."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1131 (## File 01 Architectur)",
+      "order": 26.128
     }
   ]
 }

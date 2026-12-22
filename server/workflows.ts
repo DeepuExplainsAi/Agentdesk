@@ -372,6 +372,14 @@ export class Workflows {
             c.store.put('runs', run);
             c.changed();
             return;
+          case 'asset':
+            // AUD-01-089: a static asset node outputs its configured asset reference.
+            if (!node.text.trim()) throw new PublicError('Add the asset reference for this step');
+            step.output = node.text;
+            break;
+          case 'image':
+            // AUD-01-089: the image generator needs a live image provider; none is connected in this build.
+            throw new PublicError('Image generation needs a connected image provider; none is connected');
           case 'output':
             step.output = node.outputMode
               ? node.text.trim()
