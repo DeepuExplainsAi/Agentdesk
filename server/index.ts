@@ -44,7 +44,7 @@ import { writeFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { Core } from './core';
 import { Store } from './db';
-import { startProcessMonitor } from './process-monitor';
+import { queueCounts, startProcessMonitor } from './process-monitor';
 import { checkpointWal, startWalCheckpointer } from './wal-checkpointer';
 import { startCheckpointLoop } from './wal-checkpoint-wiring';
 import { Runtime } from './runtime';
@@ -67,7 +67,13 @@ const walCheckpoints = startCheckpointLoop(core.store, {
 });
 const runtime = new Runtime(core);
 // Spec file 01, section 8.9: resource samples go to the data folder; stopped at shutdown.
-const stopResourceMonitor = startProcessMonitor(dir, () => ({ activeRuns: runtime.active.size }));
+const stopResourceMonitor = startProcessMonitor(dir, () =>
+  queueCounts({
+    activeRuns: runtime.active.size,
+    deliveries: core.snapshot().deliveries,
+    attentionEntries: core.attentionQueue().length,
+  }),
+);
 const secrets = new Secrets(core.store);
 // AUD-03-112: a provider with no credential holds its lanes at sign-in.
 runtime.providerSignedIn = (providerId) => providerSignedIn(core.store, secrets, providerId);

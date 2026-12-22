@@ -273,3 +273,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 46 done. Next open P1: AUD-01-001 remaining, 003, 004, 045, 048 (utility hosts and DB roles, large); 082 parent busy text blocked candidate; 100 discovery deferred.
 - Blocks: 082, 087 parents. Checkpoint 46 pushed ab8d265.
 - Blocks: 097, 100 parents. Checkpoint 46 pushed ab8d265; cc3eed6 block commit.
+- AUD-01-001-AX done. Finished since checkpoint 46: AX (1). Blocks 082, 087, 097, 100.

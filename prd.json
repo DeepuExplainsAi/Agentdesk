@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 803,
-    "passes_true": 194,
+    "total": 804,
+    "passes_true": 195,
     "passes_false": 609,
     "blocked": 55,
     "by_phase": {
       "review": 9,
-      "P1": 276,
+      "P1": 277,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13864,6 +13864,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1149 (## File 01 Architectur)",
       "order": 26.149
+    },
+    {
+      "id": "AUD-01-001-AX",
+      "title": "Resource monitor samples real queue counts: active runs, queued and running deliveries, attention entries (queueCounts) wired from server/index.ts",
+      "acceptance": [
+        "server/process-monitor.ts: queueCounts (pure). server/index.ts: startProcessMonitor now samples core.snapshot().deliveries and core.attentionQueue().",
+        "Test tests/aud-01-001-queue-counts.test.ts: 2 tests, red first (queueCounts missing). Live-monitor tests stay green. tsc exits 0.",
+        "Open in parent: teardown range entries, updater and minimum-version live server, section 6.1 listeners, policies wiring, embedded browser and window manager, the 14 local servers (each a slice)."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
+      "order": 26.15
     }
   ]
 }
