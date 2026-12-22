@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 794,
-    "passes_true": 184,
+    "total": 795,
+    "passes_true": 185,
     "passes_false": 610,
     "blocked": 42,
     "by_phase": {
       "review": 9,
-      "P1": 267,
+      "P1": 268,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -13714,6 +13714,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1421 (## File 04 Edge cases)",
       "order": 26.139
+    },
+    {
+      "id": "AUD-03-112-E",
+      "title": "Provider-start pre-flight hold: a provider whose launch breaker has tripped holds its lanes",
+      "acceptance": [
+        "server/provider-pool.ts: launchTripped(key) reads the slot breaker. server/runner.ts registerRunner sets runtime.providerLaunchTripped. server/runtime.ts providerHeld also reads it (heldProviders was never filled).",
+        "Test tests/aud-03-112-provider-start-hold.test.ts: 1 test, red first (launchTripped missing). 098 pool test still passes; full suite /tmp/vitest_loop44.log: 388 files, 1289 passed, 2 skipped, exit 0.",
+        "Assumption: a tripped breaker stays tripped until restart (098-A), so the hold lasts until restart."
+      ],
+      "passes": true,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1320 (## File 03 Data and co)",
+      "order": 26.14
     }
   ]
 }

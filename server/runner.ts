@@ -992,6 +992,8 @@ function auditLeftover(core: Core, deliveryId: string, record: LeftoverRecord) {
 /** A lease kept by an unproven stop. `release` ends the hold for an operator. */
 export type LeaseHold = { until: Promise<void>; release: () => number | undefined };
 export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
+  // AUD-03-112: a provider whose launch breaker has tripped holds its lanes at provider-start.
+  runtime.providerLaunchTripped = (providerId) => persistentPool?.launchTripped(providerId) ?? false;
   const previous = runtime.external;
   const activeCalls = new Map<string, number>();
   const executionQueue = new ProviderQueue();

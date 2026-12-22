@@ -56,6 +56,8 @@ export class Runtime {
   }
   /** Whether a provider has a credential (AUD-03-112 sign-in hold). The host replaces this with the vault check. */
   providerSignedIn: (providerId: string) => boolean = () => true;
+  /** Whether a provider's launch breaker has tripped (AUD-03-112 provider-start hold). The runner registration sets it. */
+  providerLaunchTripped: (providerId: string) => boolean = () => false;
   constructor(readonly core: Core) {
     core.onSteer = async (delivery) => {
       if (previewPending(delivery)) return false;
@@ -164,7 +166,8 @@ export class Runtime {
       }
       const holds = preflightHolds({
         conversationActive: this.active.has(d.conversationId),
-        providerHeld: this.heldProviders.has(holder?.provider || ''),
+        providerHeld:
+          this.heldProviders.has(holder?.provider || '') || this.providerLaunchTripped(holder?.provider || ''),
         previewPending: previewPending(d),
         compacting: d.contextState === 'compacting',
         usageLimited: usage.held,

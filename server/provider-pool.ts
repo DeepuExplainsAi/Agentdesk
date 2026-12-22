@@ -469,6 +469,10 @@ export class ProviderPool {
   health(): PoolHealth[] {
     return [...this.slots.values()].map((s) => ({ ...s.health }));
   }
+  /** AUD-03-112 provider-start hold: true while the key's launch breaker has tripped. */
+  launchTripped(key: string): boolean {
+    return !!this.slots.get(key)?.breaker?.tripped();
+  }
   close() {
     this.closed = true;
     this.stopSweep?.();
