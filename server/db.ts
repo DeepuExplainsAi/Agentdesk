@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 25;
+export const HIGHEST_SUPPORTED_MIGRATION = 26;
 
 export interface MigrationFinalization {
   checkpointBusy: number;
@@ -319,6 +319,15 @@ export class Store {
         25,
         `
       CREATE TABLE mailbox_queue_state(agent_id TEXT PRIMARY KEY CHECK(length(agent_id)>0),paused INTEGER NOT NULL DEFAULT 0 CHECK(paused IN (0,1)),metadata_json TEXT NOT NULL CHECK(json_valid(metadata_json)),last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
+    `,
+      );
+      // AUD-03-033: agents waiting on a request; sparse index on routine id for routine-owned waits.
+      this.migrate(
+        26,
+        `
+      CREATE TABLE agent_waits(wait_id TEXT PRIMARY KEY CHECK(length(wait_id)>0),agent_id TEXT NOT NULL,request_delivery_id TEXT NOT NULL,request_text TEXT NOT NULL,wakeup_note TEXT NOT NULL,routine_id TEXT,created_at TEXT NOT NULL,woken_at TEXT,wake_delivery_id TEXT);
+      CREATE INDEX agent_waits_agent ON agent_waits(agent_id);
+      CREATE INDEX agent_waits_routine ON agent_waits(routine_id) WHERE routine_id IS NOT NULL;
     `,
       );
       const versionAfterOpen = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;

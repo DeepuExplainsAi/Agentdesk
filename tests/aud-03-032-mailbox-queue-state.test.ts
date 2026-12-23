@@ -49,7 +49,7 @@ it('stores the global state row beside agent rows, and keeps the paused flag to 
 it('an older database gains mailbox_queue_state on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-mailbox-queue-old-'));
   let store = new Store(dir);
-  store.db.exec('DROP TABLE IF EXISTS mailbox_queue_state; DELETE FROM migrations WHERE version = 25;');
+  store.db.exec('DROP INDEX IF EXISTS agent_waits_agent; DROP INDEX IF EXISTS agent_waits_routine; DROP TABLE IF EXISTS agent_waits; DELETE FROM migrations WHERE version=26; DROP TABLE IF EXISTS mailbox_queue_state; DELETE FROM migrations WHERE version = 25;');
   store.close();
   store = new Store(dir);
   try {

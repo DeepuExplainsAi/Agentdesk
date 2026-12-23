@@ -404,3 +404,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-111-A: server/delivery-status.ts (pure transitions, 6 tests). Parent 111 open: unlock consumers not built. Decision recorded in crosswalk row.
 - AUD-03-003-A: finalizeAfterMigration (checkpoint TRUNCATE, VACUUM, FK check, quick_check 20) on migrating open. Parent 003 open. 31-file set green (128 tests), tsc 0.
 - AUD-03-003-B: server/integrity-worker.ts (quick_check 20 in worker, 5000 ms). Parent 003 open (startup wiring, ladder to 78). Decision recorded.
+- AUD-03-033-A: migration 26 agent_waits (routine FK deferred until Agent Routines table). Parent 033 open. 32-file set green (131 tests), tsc 0.

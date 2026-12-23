@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 833,
-    "passes_true": 243,
+    "total": 834,
+    "passes_true": 244,
     "passes_false": 590,
     "blocked": 58,
     "by_phase": {
@@ -14329,6 +14329,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1191 (## File 03 Data and co)",
       "order": 73
+    },
+    {
+      "id": "AUD-03-033-A",
+      "title": "Agent wait table (migration 26): wait id key, agent and request fields, nullable routine id, nullable woken and wake delivery ids, agent index and sparse routine index",
+      "acceptance": [
+        "server/db.ts: migration 26 creates agent_waits, index agent_waits_agent, partial index agent_waits_routine WHERE routine_id IS NOT NULL.",
+        "Test tests/aud-03-033-agent-wait-registry.test.ts: 3 tests, red first (table missing). Covers the column set and key, nullable wake fields, the two indexes, duplicate refusal, and an upgrade from version 25.",
+        "Decision: routine_id has no foreign key yet, because the Agent Routines table is a separate row that is not built and SQLite cannot reference a missing table. Parent AUD-03-033 stays open until that table exists and the FK is added."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1226 (## File 03 Data and co)",
+      "order": 103
     }
   ]
 }

@@ -45,7 +45,7 @@ it('an open that applies a migration runs finalization once; a later open with n
   store.close();
   // Rewind the newest migration so the next open applies it again.
   store = new Store(dir);
-  store.db.exec('DROP TABLE IF EXISTS mailbox_queue_state; DELETE FROM migrations WHERE version = 25;');
+  store.db.exec('DROP INDEX IF EXISTS agent_waits_agent; DROP INDEX IF EXISTS agent_waits_routine; DROP TABLE IF EXISTS agent_waits; DELETE FROM migrations WHERE version=26; DROP TABLE IF EXISTS mailbox_queue_state; DELETE FROM migrations WHERE version = 25;');
   store.close();
   const spy = vi.spyOn(Store.prototype, 'finalizeAfterMigration');
   try {
