@@ -8,10 +8,10 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 812,
-    "passes_true": 204,
+    "total": 814,
+    "passes_true": 206,
     "passes_false": 608,
-    "blocked": 56,
+    "blocked": 57,
     "by_phase": {
       "review": 9,
       "P1": 285,
@@ -13990,6 +13990,37 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1118 (## File 01 Architectur)",
       "order": 26.158
+    },
+    {
+      "id": "AUD-03-020-A",
+      "title": "Deleted-message tombstone table (thread id, message id, deleted at; composite key; cascades with the thread), migration 7",
+      "acceptance": [
+        "server/db.ts: migration 7 creates thread_message_tombstones (PK thread_id+message_id, non-empty message_id, FK to thread_projection ON DELETE CASCADE). HIGHEST_SUPPORTED_MIGRATION 7.",
+        "Test tests/aud-03-020-021-thread-message-tables.test.ts: 4 tests, red first (tables and migration 7 missing). Covers uniqueness, unknown-thread refusal, cascade, and an old-file upgrade from version 6 (rewind and reopen).",
+        "Version-pinned tests moved to 7 (HIGHEST and migration lists) and rewinds now drop migration 7; probes for rollback and sequence use the next free versions (8, 9). Disclosed.",
+        "Open in parent: reconciliation for disconnected clients (tombstone read path and sync)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1213 (## File 03 Data and co)",
+      "order": 90
+    },
+    {
+      "id": "AUD-03-021-A",
+      "title": "Pinned thread messages table (thread id, message id, pinned at, pinned-by kind person or agent, id, display name) with the agent-pin check constraint, migration 7",
+      "acceptance": [
+        "server/db.ts: migration 7 creates thread_pinned_messages with CHECK kind IN (person, agent) and CHECK (person OR (agent id not null AND display name null)).",
+        "Test tests/aud-03-020-021-thread-message-tables.test.ts: pin acceptance and refusal cases red first with the table; same migration as 020-A.",
+        "Open in parent: pin and unpin commands and the pin read path (not built)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1214 (## File 03 Data and co)",
+      "order": 91
     }
   ]
 }

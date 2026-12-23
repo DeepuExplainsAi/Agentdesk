@@ -1,0 +1,87 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 section 1 rows "Deleted Thread Messages" (AUD-03-020) and "Pinned Thread Messages" (AUD-03-021).
+// Migration 7 adds both tables: thread-keyed, cascading from the thread projection.
+const thread = (id: string) => ({ id, agentId: 'a1', name: 'T', archived: false, createdAt: 1 }) as any;
+
+it('migration 7 creates the tombstone and pinned-message tables', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-msg-tables-'));
+  const store = new Store(dir);
+  try {
+    const names = store.db
+      .prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('thread_message_tombstones','thread_pinned_messages') ORDER BY name")
+      .all()
+      .map((r: any) => r.name);
+    expect(names).toEqual(['thread_message_tombstones', 'thread_pinned_messages']);
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=7').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('a tombstone is unique per thread and message, is refused for an unknown thread, and cascades with the thread', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-tombstone-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    const insert = store.db.prepare(
+      'INSERT INTO thread_message_tombstones(thread_id, message_id, deleted_at) VALUES (?,?,?)',
+    );
+    insert.run('t1', 'm1', '2026-01-01T00:00:00Z');
+    expect(() => insert.run('t1', 'm1', '2026-01-02T00:00:00Z')).toThrow();
+    expect(() => insert.run('nope', 'm1', '2026-01-01T00:00:00Z')).toThrow();
+    expect(() => insert.run('t1', '', '2026-01-01T00:00:00Z')).toThrow();
+    store.remove('threads', 't1');
+    const left = store.db.prepare('SELECT COUNT(*) AS n FROM thread_message_tombstones').get() as { n: number };
+    expect(left.n).toBe(0);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('a person pin needs no name; an agent pin needs an identifier and no display name; other kinds are refused', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-pins-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    const pin = store.db.prepare(
+      'INSERT INTO thread_pinned_messages(thread_id, message_id, pinned_at, pinned_by_kind, pinned_by_id, pinned_by_name) VALUES (?,?,?,?,?,?)',
+    );
+    pin.run('t1', 'm1', '2026-01-01T00:00:00Z', 'person', 'u1', 'Ada');
+    pin.run('t1', 'm2', '2026-01-01T00:00:00Z', 'agent', 'a1', null);
+    expect(() => pin.run('t1', 'm3', '2026-01-01T00:00:00Z', 'agent', 'a1', 'Bot')).toThrow();
+    expect(() => pin.run('t1', 'm4', '2026-01-01T00:00:00Z', 'agent', null, null)).toThrow();
+    expect(() => pin.run('t1', 'm5', '2026-01-01T00:00:00Z', 'robot', 'x', null)).toThrow();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database without the two tables gains them on open and keeps its threads', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-msg-old-'));
+  let store = new Store(dir);
+  store.put('threads', thread('t-old'));
+  // Rewind to the version 6 layout: no tombstones, no pins, no version 7 row.
+  store.db.exec(`
+    DROP TABLE IF EXISTS thread_message_tombstones;
+    DROP TABLE IF EXISTS thread_pinned_messages;
+    DELETE FROM migrations WHERE version = 7;
+  `);
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='thread_pinned_messages'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=7').get()).toBeDefined();
+    expect(store.db.prepare("SELECT thread_id FROM thread_projection WHERE thread_id='t-old'").get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

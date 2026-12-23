@@ -378,3 +378,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-076-D: routine enqueue-first proof (passes first run, disclosed).
 - AUD-01-076-E: workflow agent step enqueue-first proof (passes first run, disclosed).
 - AUD-01-076-F: external chat enqueue-first proof (first run). 076 parent closed on proofs A to F.
+- Environment reset: /tmp/loop re-cloned from origin at 3d68b97 and npm ci. /tmp/ledger.py rebuilt.
+- AUD-03-020-A and 021-A: migration 7 (tombstones and pinned messages) with migration-pin updates. Migration 7 suite green (10 files, 38 tests).

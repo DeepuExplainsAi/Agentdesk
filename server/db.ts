@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 6;
+export const HIGHEST_SUPPORTED_MIGRATION = 7;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -130,6 +130,14 @@ export class Store {
         BEGIN INSERT INTO change_log(entity,entity_id,op,at) VALUES('message',new.id,'update',CAST(strftime('%s','now') AS INTEGER)*1000); END;
       CREATE TRIGGER message_change_delete AFTER DELETE ON messages
         BEGIN INSERT INTO change_log(entity,entity_id,op,at) VALUES('message',old.id,'delete',CAST(strftime('%s','now') AS INTEGER)*1000); END;
+    `,
+      );
+      // AUD-03-020 and AUD-03-021: deleted-message tombstones and pinned thread messages, keyed by thread (cascades with it).
+      this.migrate(
+        7,
+        `
+      CREATE TABLE thread_message_tombstones(thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,message_id TEXT NOT NULL CHECK(length(message_id)>0),deleted_at TEXT NOT NULL,PRIMARY KEY(thread_id,message_id));
+      CREATE TABLE thread_pinned_messages(thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,message_id TEXT NOT NULL CHECK(length(message_id)>0),pinned_at TEXT NOT NULL,pinned_by_kind TEXT NOT NULL CHECK(pinned_by_kind IN ('person','agent')),pinned_by_id TEXT CHECK(pinned_by_id IS NULL OR length(pinned_by_id)>0),pinned_by_name TEXT,PRIMARY KEY(thread_id,message_id),CHECK(pinned_by_kind='person' OR (pinned_by_id IS NOT NULL AND pinned_by_name IS NULL)));
     `,
       );
     } catch (error) {
