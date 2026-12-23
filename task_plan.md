@@ -385,3 +385,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-016-A: migration 10 thread_metadata with partial unique indexes (legacy id, agent+routine, agent+workflow). 13-file set green (54 tests).
 - AUD-03-001-A (engine settings, parent 001 closed): PRAGMA synchronous NORMAL, cache -65536, checkpoint 2000 / 8000 worker. 7-file set green (21 tests), tsc 0.
 - AUD-03-010-A: migration 11 orchestration_events (append-only triggers). Parent 010 closed. 14-file set green (59 tests), tsc 0.
+- AUD-03-011-A: migration 12 command_receipts. Parent 011 closed. Tests green (15-file set after auth list fix), tsc 0.

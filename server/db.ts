@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 11;
+export const HIGHEST_SUPPORTED_MIGRATION = 12;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -181,6 +181,13 @@ export class Store {
       CREATE INDEX orchestration_events_thread_type ON orchestration_events(event_type,seq) WHERE aggregate_type='thread';
       CREATE TRIGGER orchestration_events_no_update BEFORE UPDATE ON orchestration_events BEGIN SELECT RAISE(ABORT,'orchestration events are append-only'); END;
       CREATE TRIGGER orchestration_events_no_delete BEFORE DELETE ON orchestration_events BEGIN SELECT RAISE(ABORT,'orchestration events are append-only'); END;
+    `,
+      );
+      // AUD-03-011: command receipts keyed by command id, with event sequence bounds and a validated JSON result.
+      this.migrate(
+        12,
+        `
+      CREATE TABLE command_receipts(command_id TEXT PRIMARY KEY CHECK(length(command_id)>0),accepted_at TEXT NOT NULL,first_event_seq INTEGER,last_event_seq INTEGER,result_json TEXT NOT NULL CHECK(json_valid(result_json)),CHECK((first_event_seq IS NULL AND last_event_seq IS NULL) OR (first_event_seq IS NOT NULL AND last_event_seq IS NOT NULL AND first_event_seq <= last_event_seq)));
     `,
       );
     } catch (error) {

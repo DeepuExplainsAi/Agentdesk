@@ -1,0 +1,83 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 row "Orchestration Command Receipts" (AUD-03-011): command id is the primary key,
+// accepted timestamp, first and last event sequence bounds, validated JSON result. Idempotent replay.
+const insertSql =
+  'INSERT INTO command_receipts(command_id, accepted_at, first_event_seq, last_event_seq, result_json) VALUES (?,?,?,?,?)';
+
+it('migration 12 creates command_receipts keyed by command id', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-receipts-'));
+  const store = new Store(dir);
+  try {
+    const cols = store.db.prepare("PRAGMA table_info('command_receipts')").all() as Array<{ name: string; pk: number }>;
+    expect(cols.map((c) => c.name)).toEqual(expect.arrayContaining(['command_id', 'accepted_at', 'first_event_seq', 'last_event_seq', 'result_json']));
+    expect(cols.find((c) => c.pk === 1)?.name).toBe('command_id');
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=12').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('a command id is recorded once: a repeated command is refused, so a replay cannot write twice', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-receipts-idem-'));
+  const store = new Store(dir);
+  try {
+    const insert = store.db.prepare(insertSql);
+    insert.run('cmd-1', '2026-01-01T00:00:00Z', 1, 3, '{"ok":true}');
+    expect(() => insert.run('cmd-1', '2026-01-01T00:00:01Z', 4, 4, '{"ok":true}')).toThrow();
+    const n = store.db.prepare('SELECT COUNT(*) AS n FROM command_receipts').get() as { n: number };
+    expect(n.n).toBe(1);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('sequence bounds are both set or both empty, and first is not after last', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-receipts-seq-'));
+  const store = new Store(dir);
+  try {
+    const insert = store.db.prepare(insertSql);
+    insert.run('cmd-empty', '2026-01-01T00:00:00Z', null, null, '{}');
+    expect(() => insert.run('cmd-half', '2026-01-01T00:00:00Z', 2, null, '{}')).toThrow();
+    expect(() => insert.run('cmd-backwards', '2026-01-01T00:00:00Z', 5, 2, '{}')).toThrow();
+    insert.run('cmd-ok', '2026-01-01T00:00:00Z', 2, 2, '{}');
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('the result must be valid JSON and the command id must not be empty', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-receipts-json-'));
+  const store = new Store(dir);
+  try {
+    const insert = store.db.prepare(insertSql);
+    expect(() => insert.run('cmd-1', '2026-01-01T00:00:00Z', null, null, 'not json')).toThrow();
+    expect(() => insert.run('', '2026-01-01T00:00:00Z', null, null, '{}')).toThrow();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database gains command_receipts on open', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-receipts-old-'));
+  let store = new Store(dir);
+  store.db.prepare(insertSql).run('cmd-keep', '2026-01-01T00:00:00Z', null, null, '{}');
+  store.db.exec('DROP TABLE IF EXISTS command_receipts; DELETE FROM migrations WHERE version = 12;');
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='command_receipts'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=12').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

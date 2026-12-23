@@ -103,7 +103,7 @@ it('an older database gains thread_metadata on open and keeps its threads', () =
   const dir = mkdtempSync(join(tmpdir(), 'ad-thread-meta-old-'));
   let store = new Store(dir);
   store.put('threads', thread('t-old'));
-  store.db.exec('DROP TABLE IF EXISTS orchestration_events; DELETE FROM migrations WHERE version = 11; DROP TABLE IF EXISTS thread_metadata; DELETE FROM migrations WHERE version = 10;');
+  store.db.exec('DROP TABLE IF EXISTS orchestration_events; DROP TABLE IF EXISTS command_receipts; DELETE FROM migrations WHERE version=12; DELETE FROM migrations WHERE version = 11; DROP TABLE IF EXISTS thread_metadata; DELETE FROM migrations WHERE version = 10;');
   store.close();
   store = new Store(dir);
   try {
