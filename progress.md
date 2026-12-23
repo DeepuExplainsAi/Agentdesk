@@ -295,3 +295,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-017-A. Stories since checkpoint 49: 001, 010-A, 011-A, 017-A = 4. Checkpoint 50 due after 1 more (next: AUD-03-014 agents projection, migration 14).
 - Checkpoint 50 running after stories 001, 010-A, 011-A, 017-A, 014-A (5).
 - Checkpoint 50 (after 001, 010-A, 011-A, 017-A, 014-A): 414 files, 1366 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop50.log.
+- Last story: AUD-03-008-A. Stories since checkpoint 50: 1 (008-A) plus bookkeeping closures. Next: check AUD-03-022..029 table rows and AUD-01-001 remaining.

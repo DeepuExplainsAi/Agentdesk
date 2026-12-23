@@ -8,9 +8,9 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 822,
-    "passes_true": 222,
-    "passes_false": 600,
+    "total": 823,
+    "passes_true": 224,
+    "passes_false": 599,
     "blocked": 58,
     "by_phase": {
       "review": 9,
@@ -1684,8 +1684,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 78
+      "passes": true,
+      "order": 78,
+      "reason": null
     },
     {
       "id": "AUD-03-009",
@@ -14154,6 +14155,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1207 (## File 03 Data and co)",
       "order": 84
+    },
+    {
+      "id": "AUD-03-008-A",
+      "title": "Per-thread provider history index database: four tables (log entries with unique uuid, byte range and flags; selected sequences; index metadata with version; turn boundaries keyed by turn id with ordered bounds); thread id limited to plain names",
+      "acceptance": [
+        "server/history-index.ts: openHistoryIndex(dataDir, threadId) creates <dataDir>/history-index/<threadId>.db with the four tables and a version row.",
+        "Test tests/aud-03-008-history-index.test.ts: 5 tests, red first (module missing). Covers the file and tables, entry uniqueness and flag checks, turn key and bounds, selected sequences, metadata across reopen, and refused thread names.",
+        "Scope: the index structure and its guards. Scanning the external CLI logs into the index is not part of the row build line and is not built."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1196 (## File 03 Data and co)",
+      "order": 78
     }
   ]
 }
