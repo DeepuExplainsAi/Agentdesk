@@ -382,3 +382,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-020-A and 021-A: migration 7 (tombstones and pinned messages) with migration-pin updates. Migration 7 suite green (10 files, 38 tests).
 - AUD-03-018-A: migration 8 provider_sessions (repo adapter ids as family; spec placeholder names noted). 11-file set green (43 tests).
 - AUD-03-019-A: migration 9 thread_messages with four indexes and JSON check. 12-file set green (48 tests).
+- AUD-03-016-A: migration 10 thread_metadata with partial unique indexes (legacy id, agent+routine, agent+workflow). 13-file set green (54 tests).

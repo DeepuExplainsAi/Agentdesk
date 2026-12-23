@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 816,
-    "passes_true": 208,
+    "total": 817,
+    "passes_true": 209,
     "passes_false": 608,
     "blocked": 57,
     "by_phase": {
@@ -14052,6 +14052,23 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1212 (## File 03 Data and co)",
       "order": 89
+    },
+    {
+      "id": "AUD-03-016-A",
+      "title": "Agent thread metadata table: thread key cascading from thread projection, agent, unique legacy task id, origin, title and title source, outcome enumerations, partial unique indexes binding agent to routine and to workflow, two indexes; migration 10",
+      "acceptance": [
+        "server/db.ts: migration 10 creates thread_metadata with CHECKs for origin (user, agent), title source (automatic, agent, user) and outcome (completed, failed, interrupted, or null).",
+        "Partial unique indexes: legacy_task_id (where not null), (agent_id, routine_id) and (agent_id, workflow_id) where not null; indexes agent_created and open_updated (archived null).",
+        "Test tests/aud-03-016-thread-metadata.test.ts: 6 tests, red first (table missing). Covers the index names, enum refusals, legacy id uniqueness, agent-routine and agent-workflow binding, cascade, and an old-file upgrade from version 9.",
+        "Spec note: the spec row lists routine and workflow identifiers on the table itself, so the earlier spec-owner question is resolved in favour of the table as written.",
+        "Open in parent: the runtime still reads thread metadata from the threads collection; moving reads and writes to this table is a separate slice."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1209 (## File 03 Data and co)",
+      "order": 86
     }
   ]
 }

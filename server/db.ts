@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 9;
+export const HIGHEST_SUPPORTED_MIGRATION = 10;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -157,6 +157,18 @@ export class Store {
       CREATE INDEX thread_messages_turn ON thread_messages(thread_id,turn_id);
       CREATE INDEX thread_messages_display ON thread_messages(thread_id,created_at,ordinal_position);
       CREATE INDEX thread_messages_visible ON thread_messages(thread_id,delivery_status,ordinal_position);
+    `,
+      );
+      // AUD-03-016: agent thread metadata. One row per thread; unique legacy task id; agent bound one-to-one to a routine and to a workflow.
+      this.migrate(
+        10,
+        `
+      CREATE TABLE thread_metadata(thread_id TEXT PRIMARY KEY REFERENCES thread_projection(thread_id) ON DELETE CASCADE,agent_id TEXT NOT NULL CHECK(length(agent_id)>0),legacy_task_id TEXT CHECK(legacy_task_id IS NULL OR length(legacy_task_id)>0),origin TEXT NOT NULL CHECK(origin IN ('user','agent')),title TEXT NOT NULL,title_source TEXT NOT NULL CHECK(title_source IN ('automatic','agent','user')),outcome TEXT CHECK(outcome IS NULL OR outcome IN ('completed','failed','interrupted')),error_text TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,archived_at TEXT,routine_id TEXT,workflow_id TEXT,last_event_sequence INTEGER NOT NULL DEFAULT 0);
+      CREATE UNIQUE INDEX thread_metadata_legacy ON thread_metadata(legacy_task_id) WHERE legacy_task_id IS NOT NULL;
+      CREATE UNIQUE INDEX thread_metadata_agent_routine ON thread_metadata(agent_id,routine_id) WHERE routine_id IS NOT NULL;
+      CREATE UNIQUE INDEX thread_metadata_agent_workflow ON thread_metadata(agent_id,workflow_id) WHERE workflow_id IS NOT NULL;
+      CREATE INDEX thread_metadata_agent_created ON thread_metadata(agent_id,created_at DESC);
+      CREATE INDEX thread_metadata_open_updated ON thread_metadata(agent_id,updated_at DESC) WHERE archived_at IS NULL;
     `,
       );
     } catch (error) {

@@ -1,0 +1,117 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 row "Agent Thread Metadata" (AUD-03-016): one row per thread, unique legacy task id,
+// origin / title source / outcome enumerations, and partial unique indexes binding agent to routine and to workflow.
+const thread = (id: string) => ({ id, agentId: 'a1', name: 'T', archived: false, createdAt: 1 }) as any;
+const insertSql =
+  'INSERT INTO thread_metadata(thread_id, agent_id, legacy_task_id, origin, title, title_source, outcome, error_text, created_at, updated_at, archived_at, routine_id, workflow_id, last_event_sequence) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+const row = (threadId: string, agent: string, o: Partial<Record<string, unknown>> = {}) => {
+  const v = { legacy: null, origin: 'user', title: 'T', titleSource: 'automatic', outcome: null, routine: null, workflow: null, archived: null, ...o };
+  return [threadId, agent, v.legacy, v.origin, v.title, v.titleSource, v.outcome, null, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z', v.archived, v.routine, v.workflow, 0] as const;
+};
+
+it('migration 10 creates thread_metadata with its two indexes', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-meta-'));
+  const store = new Store(dir);
+  try {
+    const cols = store.db.prepare("PRAGMA table_info('thread_metadata')").all().map((r: any) => r.name);
+    expect(cols).toEqual(expect.arrayContaining(['thread_id', 'agent_id', 'legacy_task_id', 'origin', 'title_source', 'outcome', 'routine_id', 'workflow_id', 'archived_at']));
+    const idx = store.db.prepare("PRAGMA index_list('thread_metadata')").all().map((r: any) => r.name as string);
+    expect(idx).toEqual(expect.arrayContaining(['thread_metadata_agent_created', 'thread_metadata_open_updated']));
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=10').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('enumerations: origin, title source and outcome accept only the spec values', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-meta-enum-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.put('threads', thread('t2'));
+    store.put('threads', thread('t3'));
+    const insert = store.db.prepare(insertSql);
+    insert.run(...row('t1', 'a1', { origin: 'agent', titleSource: 'agent', outcome: 'interrupted' }));
+    expect(() => insert.run(...row('t2', 'a1', { origin: 'robot' }))).toThrow();
+    expect(() => insert.run(...row('t2', 'a1', { titleSource: 'random' }))).toThrow();
+    expect(() => insert.run(...row('t2', 'a1', { outcome: 'paused' }))).toThrow();
+    insert.run(...row('t2', 'a1', { outcome: 'completed' }));
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('a legacy task id is unique when present, and several rows may leave it empty', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-meta-legacy-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.put('threads', thread('t2'));
+    store.put('threads', thread('t3'));
+    const insert = store.db.prepare(insertSql);
+    insert.run(...row('t1', 'a1', { legacy: 'task-7' }));
+    expect(() => insert.run(...row('t2', 'a1', { legacy: 'task-7' }))).toThrow();
+    insert.run(...row('t2', 'a1'));
+    insert.run(...row('t3', 'a1'));
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('one agent binds to one thread per routine and per workflow; other agents are unaffected', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-meta-bind-'));
+  const store = new Store(dir);
+  try {
+    for (const id of ['t1', 't2', 't3', 't4']) store.put('threads', thread(id));
+    const insert = store.db.prepare(insertSql);
+    insert.run(...row('t1', 'a1', { routine: 'r1' }));
+    expect(() => insert.run(...row('t2', 'a1', { routine: 'r1' }))).toThrow();
+    insert.run(...row('t2', 'a2', { routine: 'r1' }));
+    insert.run(...row('t3', 'a1', { workflow: 'w1' }));
+    expect(() => insert.run(...row('t4', 'a1', { workflow: 'w1' }))).toThrow();
+    insert.run(...row('t4', 'a1', { routine: 'r2', workflow: 'w2' }));
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('deleting the thread removes its metadata row', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-meta-cascade-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.db.prepare(insertSql).run(...row('t1', 'a1'));
+    store.remove('threads', 't1');
+    const n = store.db.prepare('SELECT COUNT(*) AS n FROM thread_metadata').get() as { n: number };
+    expect(n.n).toBe(0);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database gains thread_metadata on open and keeps its threads', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-meta-old-'));
+  let store = new Store(dir);
+  store.put('threads', thread('t-old'));
+  store.db.exec('DROP TABLE IF EXISTS thread_metadata; DELETE FROM migrations WHERE version = 10;');
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='thread_metadata'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=10').get()).toBeDefined();
+    expect(store.db.prepare("SELECT thread_id FROM thread_projection WHERE thread_id='t-old'").get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
