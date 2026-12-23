@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 17;
+export const HIGHEST_SUPPORTED_MIGRATION = 18;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -229,6 +229,14 @@ export class Store {
         17,
         `
       CREATE TABLE thread_event_compactions(thread_id TEXT PRIMARY KEY REFERENCES thread_projection(thread_id) ON DELETE CASCADE,compacted_through_seq INTEGER NOT NULL CHECK(compacted_through_seq >= 0),compacted_at TEXT NOT NULL);
+    `,
+      );
+      // AUD-03-025: per-member read bookmarks and the per-thread read baseline; both cascade with the thread.
+      this.migrate(
+        18,
+        `
+      CREATE TABLE thread_read_bookmarks(thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,member_id TEXT NOT NULL CHECK(length(member_id)>0),through_message_id TEXT,updated_at TEXT NOT NULL,PRIMARY KEY(thread_id,member_id));
+      CREATE TABLE thread_read_baselines(thread_id TEXT PRIMARY KEY REFERENCES thread_projection(thread_id) ON DELETE CASCADE,through_message_id TEXT,initialized_at TEXT NOT NULL);
     `,
       );
     } catch (error) {

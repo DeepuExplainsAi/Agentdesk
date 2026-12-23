@@ -1,0 +1,78 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 row "Thread Read Tracking and Baselines" (AUD-03-025):
+// Member Read Bookmark (composite thread and member key, cascading thread key) and Baseline (thread key, cascading).
+const thread = (id: string) => ({ id, agentId: 'a1', name: 'T', archived: false, createdAt: 1 }) as any;
+
+it('migration 18 creates the bookmark and baseline tables with their keys', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-read-tracking-'));
+  const store = new Store(dir);
+  try {
+    const bm = store.db.prepare("PRAGMA table_info('thread_read_bookmarks')").all() as Array<{ name: string; pk: number }>;
+    expect(bm.map((c) => c.name)).toEqual(expect.arrayContaining(['thread_id', 'member_id', 'through_message_id', 'updated_at']));
+    expect(bm.filter((c) => c.pk > 0).map((c) => c.name).sort()).toEqual(['member_id', 'thread_id']);
+    const bl = store.db.prepare("PRAGMA table_info('thread_read_baselines')").all() as Array<{ name: string; pk: number }>;
+    expect(bl.map((c) => c.name)).toEqual(expect.arrayContaining(['thread_id', 'through_message_id', 'initialized_at']));
+    expect(bl.filter((c) => c.pk > 0).map((c) => c.name)).toEqual(['thread_id']);
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=18').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('one bookmark per thread and member, and one baseline per thread; the thread must exist', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-read-tracking-keys-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    const bm = store.db.prepare('INSERT INTO thread_read_bookmarks(thread_id, member_id, through_message_id, updated_at) VALUES (?,?,?,?)');
+    bm.run('t1', 'm1', 'msg-1', '2026-01-01T00:00:00Z');
+    bm.run('t1', 'm2', null, '2026-01-01T00:00:00Z');
+    expect(() => bm.run('t1', 'm1', 'msg-2', '2026-01-02T00:00:00Z')).toThrow();
+    expect(() => bm.run('missing', 'm1', null, '2026-01-01T00:00:00Z')).toThrow();
+    const bl = store.db.prepare('INSERT INTO thread_read_baselines(thread_id, through_message_id, initialized_at) VALUES (?,?,?)');
+    bl.run('t1', 'msg-1', '2026-01-01T00:00:00Z');
+    expect(() => bl.run('t1', 'msg-2', '2026-01-02T00:00:00Z')).toThrow();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('deleting the thread removes its bookmarks and baseline', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-read-tracking-cascade-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.db.prepare('INSERT INTO thread_read_bookmarks(thread_id, member_id, through_message_id, updated_at) VALUES (?,?,?,?)').run('t1', 'm1', null, '2026-01-01T00:00:00Z');
+    store.db.prepare('INSERT INTO thread_read_baselines(thread_id, through_message_id, initialized_at) VALUES (?,?,?)').run('t1', null, '2026-01-01T00:00:00Z');
+    store.remove('threads', 't1');
+    const n = store.db.prepare('SELECT (SELECT COUNT(*) FROM thread_read_bookmarks) + (SELECT COUNT(*) FROM thread_read_baselines) AS n').get() as { n: number };
+    expect(n.n).toBe(0);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database gains the read tables on open and keeps its threads', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-read-tracking-old-'));
+  let store = new Store(dir);
+  store.put('threads', thread('t-old'));
+  store.db.exec('DROP TABLE IF EXISTS thread_read_bookmarks; DROP TABLE IF EXISTS thread_read_baselines; DELETE FROM migrations WHERE version = 18;');
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='thread_read_baselines'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=18').get()).toBeDefined();
+    expect(store.db.prepare("SELECT thread_id FROM thread_projection WHERE thread_id='t-old'").get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
