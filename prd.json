@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 814,
-    "passes_true": 206,
+    "total": 815,
+    "passes_true": 207,
     "passes_false": 608,
     "blocked": 57,
     "by_phase": {
@@ -14021,6 +14021,22 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1214 (## File 03 Data and co)",
       "order": 91
+    },
+    {
+      "id": "AUD-03-018-A",
+      "title": "Provider CLI session table (record id, thread cascade, family, external session id unique pair, model, effort, state active/inactive/failed, resume pointer, timestamps, last event sequence), migration 8",
+      "acceptance": [
+        "server/db.ts: migration 8 creates provider_sessions. Unique (provider_family, external_session_id); state CHECK active|inactive|failed; family CHECK over the repo adapter ids (claude, codex, opencode, gemini, acp); FK thread_projection ON DELETE CASCADE; index provider_sessions_thread.",
+        "Test tests/aud-03-018-provider-sessions.test.ts: 5 tests, red first (table missing). Covers the index, unique pair, enums, cascade, and an old-file upgrade from version 7.",
+        "Decision: the spec names three placeholder families (Alpha, Beta, Gamma); the repo has five adapters, so the CHECK uses the repo ids. Recorded for spec-owner review.",
+        "Version pins moved to 8 and rewinds drop provider_sessions in the same files. Open in parent: writes from the runner session path (runnerSessions collection still the live store) and the resume lookup."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1211 (## File 03 Data and co)",
+      "order": 88
     }
   ]
 }

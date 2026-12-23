@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 7;
+export const HIGHEST_SUPPORTED_MIGRATION = 8;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -138,6 +138,14 @@ export class Store {
         `
       CREATE TABLE thread_message_tombstones(thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,message_id TEXT NOT NULL CHECK(length(message_id)>0),deleted_at TEXT NOT NULL,PRIMARY KEY(thread_id,message_id));
       CREATE TABLE thread_pinned_messages(thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,message_id TEXT NOT NULL CHECK(length(message_id)>0),pinned_at TEXT NOT NULL,pinned_by_kind TEXT NOT NULL CHECK(pinned_by_kind IN ('person','agent')),pinned_by_id TEXT CHECK(pinned_by_id IS NULL OR length(pinned_by_id)>0),pinned_by_name TEXT,PRIMARY KEY(thread_id,message_id),CHECK(pinned_by_kind='person' OR (pinned_by_id IS NOT NULL AND pinned_by_name IS NULL)));
+    `,
+      );
+      // AUD-03-018: provider CLI sessions. Unique (family, external session id); state is active, inactive or failed.
+      this.migrate(
+        8,
+        `
+      CREATE TABLE provider_sessions(id TEXT PRIMARY KEY CHECK(length(id)>0),thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,provider_family TEXT NOT NULL CHECK(provider_family IN ('claude','codex','opencode','gemini','acp')),external_session_id TEXT NOT NULL CHECK(length(external_session_id)>0),model_id TEXT NOT NULL,reasoning_effort TEXT NOT NULL,state TEXT NOT NULL CHECK(state IN ('active','inactive','failed')),resume_pointer TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,last_event_sequence INTEGER NOT NULL DEFAULT 0,UNIQUE(provider_family,external_session_id));
+      CREATE INDEX provider_sessions_thread ON provider_sessions(thread_id);
     `,
       );
     } catch (error) {

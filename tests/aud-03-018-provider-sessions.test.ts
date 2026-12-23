@@ -1,0 +1,92 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 row "Provider CLI Sessions" (AUD-03-018): unique (provider family, external session id),
+// three-value state, thread-indexed, cascading from Threads.
+const thread = (id: string) => ({ id, agentId: 'a1', name: 'T', archived: false, createdAt: 1 }) as any;
+const insertSql =
+  'INSERT INTO provider_sessions(id, thread_id, provider_family, external_session_id, model_id, reasoning_effort, state, resume_pointer, created_at, updated_at, last_event_sequence) VALUES (?,?,?,?,?,?,?,?,?,?,?)';
+const row = (id: string, threadId: string, family: string, ext: string, state = 'active') =>
+  [id, threadId, family, ext, 'model-x', 'default', state, null, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z', 0] as const;
+
+it('migration 8 creates provider_sessions with the thread index', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-prov-sessions-'));
+  const store = new Store(dir);
+  try {
+    const cols = store.db.prepare("PRAGMA table_info('provider_sessions')").all().map((r: any) => r.name);
+    expect(cols).toEqual(expect.arrayContaining(['id', 'thread_id', 'provider_family', 'external_session_id', 'state', 'resume_pointer', 'last_event_sequence']));
+    const idx = store.db.prepare("PRAGMA index_list('provider_sessions')").all().map((r: any) => r.name);
+    expect(idx).toEqual(expect.arrayContaining([expect.stringContaining('thread')]));
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=8').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('the provider family and external session id pair is unique', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-prov-unique-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.put('threads', thread('t2'));
+    const insert = store.db.prepare(insertSql);
+    insert.run(...row('s1', 't1', 'codex', 'ext-1'));
+    expect(() => insert.run(...row('s2', 't2', 'codex', 'ext-1'))).toThrow();
+    insert.run(...row('s3', 't2', 'claude', 'ext-1'));
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('state is one of active, inactive or failed, and the family is a known provider adapter', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-prov-enum-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    const insert = store.db.prepare(insertSql);
+    insert.run(...row('s1', 't1', 'gemini', 'e1', 'inactive'));
+    insert.run(...row('s2', 't1', 'acp', 'e2', 'failed'));
+    expect(() => insert.run(...row('s3', 't1', 'gemini', 'e3', 'paused'))).toThrow();
+    expect(() => insert.run(...row('s4', 't1', 'unknown-cli', 'e4', 'active'))).toThrow();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('deleting the thread removes its provider sessions', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-prov-cascade-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.db.prepare(insertSql).run(...row('s1', 't1', 'opencode', 'e1'));
+    store.remove('threads', 't1');
+    const n = store.db.prepare('SELECT COUNT(*) AS n FROM provider_sessions').get() as { n: number };
+    expect(n.n).toBe(0);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database gains the provider_sessions table on open', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-prov-old-'));
+  let store = new Store(dir);
+  store.put('threads', thread('t-old'));
+  store.db.exec('DROP TABLE IF EXISTS provider_sessions; DELETE FROM migrations WHERE version = 8;');
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='provider_sessions'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=8').get()).toBeDefined();
+    expect(store.db.prepare("SELECT thread_id FROM thread_projection WHERE thread_id='t-old'").get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

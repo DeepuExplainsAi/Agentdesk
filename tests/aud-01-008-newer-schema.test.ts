@@ -9,7 +9,7 @@ import { Store, NewerDatabaseError, HIGHEST_SUPPORTED_MIGRATION } from '../serve
 // the running binary supports, startup refuses to downgrade or mutate data, records a halt marker, and does not
 // open the application. The update-or-quit prompt is desktop UI and is not part of this test.
 it('the binary supports migration 6 (matches the migrate calls)', () => {
-  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(7);
+  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(8);
 });
 
 it('refuses a database whose migration version is newer, writes no data, and records a halt marker', () => {
@@ -24,7 +24,7 @@ it('refuses a database whose migration version is newer, writes no data, and rec
     expect(() => new Store(dir)).toThrow(NewerDatabaseError);
     expect(existsSync(join(dir, 'newer-database-halt.json'))).toBe(true);
     const marker = JSON.parse(readFileSync(join(dir, 'newer-database-halt.json'), 'utf8'));
-    expect(marker).toMatchObject({ persisted: 9, supported: 7 });
+    expect(marker).toMatchObject({ persisted: 9, supported: 8 });
 
     const check = new DatabaseSync(join(dir, 'agentdesk.db'));
     const after = check.prepare('SELECT COUNT(*) AS n FROM migrations').get() as { n: number };
