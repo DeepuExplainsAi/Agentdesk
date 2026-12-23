@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 31;
+export const HIGHEST_SUPPORTED_MIGRATION = 32;
 
 export interface MigrationFinalization {
   checkpointBusy: number;
@@ -397,6 +397,14 @@ export class Store {
         INSERT INTO agent_memory_search(agent_memory_search, rowid, text) VALUES ('delete', OLD.rowid, OLD.text);
         INSERT INTO agent_memory_search(rowid, text) VALUES (NEW.rowid, NEW.text);
       END;
+    `,
+      );
+      // AUD-03-045: one schedule per agent routine, with validated schedule JSON and a sorted next-run index for the routine timer.
+      this.migrate(
+        32,
+        `
+      CREATE TABLE agent_routine_schedules(trigger_id TEXT PRIMARY KEY CHECK(length(trigger_id)>0),routine_id TEXT NOT NULL UNIQUE REFERENCES agent_routines(routine_id) ON DELETE CASCADE,schedule_json TEXT NOT NULL CHECK(json_valid(schedule_json) AND typeof(json_extract(schedule_json,'$.frequency')) = 'text'),next_run_at TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
+      CREATE INDEX agent_routine_schedules_next ON agent_routine_schedules(next_run_at);
     `,
       );
       const versionAfterOpen = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;

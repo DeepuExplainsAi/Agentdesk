@@ -90,7 +90,7 @@ it('finds attachments by owner kind and owner id', () => {
 it('an older database gains attachment_files on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-attach-old-'));
   let store = new Store(dir);
-  store.db.exec('DROP INDEX IF EXISTS attachment_files_owner; DROP INDEX IF EXISTS attachment_files_owner_attachment; DROP TABLE IF EXISTS agent_memory_search; DROP TABLE IF EXISTS agent_memory_selections; DROP TABLE IF EXISTS agent_memories; DELETE FROM migrations WHERE version=31; DROP TABLE IF EXISTS agent_usage_activity; DROP TABLE IF EXISTS agent_usage_records; DROP TABLE IF EXISTS agent_usage_checkpoints; DROP TABLE IF EXISTS agent_skill_loads; DELETE FROM migrations WHERE version=30; DROP TABLE IF EXISTS attachment_files; DELETE FROM migrations WHERE version = 29;');
+  store.db.exec('DROP INDEX IF EXISTS attachment_files_owner; DROP INDEX IF EXISTS attachment_files_owner_attachment; DROP TABLE IF EXISTS agent_routine_schedules; DELETE FROM migrations WHERE version=32; DROP TABLE IF EXISTS agent_memory_search; DROP TABLE IF EXISTS agent_memory_selections; DROP TABLE IF EXISTS agent_memories; DELETE FROM migrations WHERE version=31; DROP TABLE IF EXISTS agent_usage_activity; DROP TABLE IF EXISTS agent_usage_records; DROP TABLE IF EXISTS agent_usage_checkpoints; DROP TABLE IF EXISTS agent_skill_loads; DELETE FROM migrations WHERE version=30; DROP TABLE IF EXISTS attachment_files; DELETE FROM migrations WHERE version = 29;');
   store.close();
   store = new Store(dir);
   try {

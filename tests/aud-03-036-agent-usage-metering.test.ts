@@ -112,7 +112,7 @@ it('skill loads keep a 1 to 128 character name, and non-negative token count and
 it('an older database gains the four usage tables on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-usage-old-'));
   let store = new Store(dir);
-  store.db.exec('DROP TABLE IF EXISTS agent_memory_search; DROP TABLE IF EXISTS agent_memory_selections; DROP TABLE IF EXISTS agent_memories; DELETE FROM migrations WHERE version=31; DROP TABLE IF EXISTS agent_usage_activity; DROP TABLE IF EXISTS agent_usage_records; DROP TABLE IF EXISTS agent_usage_checkpoints; DROP TABLE IF EXISTS agent_skill_loads; DELETE FROM migrations WHERE version = 30;');
+  store.db.exec('DROP TABLE IF EXISTS agent_routine_schedules; DELETE FROM migrations WHERE version=32; DROP TABLE IF EXISTS agent_memory_search; DROP TABLE IF EXISTS agent_memory_selections; DROP TABLE IF EXISTS agent_memories; DELETE FROM migrations WHERE version=31; DROP TABLE IF EXISTS agent_usage_activity; DROP TABLE IF EXISTS agent_usage_records; DROP TABLE IF EXISTS agent_usage_checkpoints; DROP TABLE IF EXISTS agent_skill_loads; DELETE FROM migrations WHERE version = 30;');
   store.close();
   store = new Store(dir);
   try {

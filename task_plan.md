@@ -413,3 +413,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Bookkeeping closures: AUD-03-012 (012-A), 013 (013-A, 013-B), 019 (019-A with 012-A and 027-A triggers). Write paths not moved.
 - AUD-03-027-B: server/message-search-backfill.ts (batched, resumable, no double index). Parent 027 closed. 3 tests green, tsc 0.
 - AUD-03-028-B: server/provider-history-import.ts (resumable import API). Parent 028 closed. 5 tests green, tsc 0.
+- AUD-03-045-A: migration 32 agent_routine_schedules. Parent 045 open (channel part). 40-file set green (170 tests), tsc 0.
