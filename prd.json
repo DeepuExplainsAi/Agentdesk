@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 836,
-    "passes_true": 249,
-    "passes_false": 587,
+    "passes_true": 252,
+    "passes_false": 584,
     "blocked": 58,
     "by_phase": {
       "review": 9,
@@ -1759,8 +1759,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 82
+      "passes": true,
+      "order": 82,
+      "reason": null
     },
     {
       "id": "AUD-03-012-A",
@@ -1791,8 +1792,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 83
+      "passes": true,
+      "order": 83,
+      "reason": null
     },
     {
       "id": "AUD-03-013-A",
@@ -1932,8 +1934,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 89
+      "passes": true,
+      "order": 89,
+      "reason": null
     },
     {
       "id": "AUD-03-020",
