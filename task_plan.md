@@ -409,3 +409,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-033-B: migration 28 rebuilds agent_waits with routine FK (set null). Parent 033 closed. Rewind fixtures in 27 test files reordered (28 restore before 26 drop). 34-file set green (140 tests), tsc 0.
 - AUD-03-035-A: migration 29 attachment_files (sha256 text 64 CHECK, 2 owner indexes). Parent 035 closed. 35-file set green (145 tests), tsc 0.
 - AUD-03-036-A: migration 30 (4 tables, composite keys, date-range indexes). Parent 036 open (worker not built). Full suite 434 files, 1452 passed, 2 skipped, 0 failed (checkpoint 54, log /tmp/mig30all.log).
+- AUD-03-037-A: migration 31 agent memories (3 structures, triggers). Parent 037 closed. 37-file set green (157 tests), tsc 0.

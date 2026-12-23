@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 30;
+export const HIGHEST_SUPPORTED_MIGRATION = 31;
 
 export interface MigrationFinalization {
   checkpointBusy: number;
@@ -376,6 +376,27 @@ export class Store {
       CREATE TABLE agent_skill_loads(agent_id TEXT NOT NULL,load_id TEXT NOT NULL CHECK(length(load_id)>0),skill_name TEXT NOT NULL CHECK(length(skill_name) BETWEEN 1 AND 128),token_count INTEGER NOT NULL CHECK(token_count >= 0),estimated_cost_usd REAL NOT NULL CHECK(estimated_cost_usd >= 0),occurred_at TEXT NOT NULL,PRIMARY KEY(agent_id,load_id));
       CREATE INDEX agent_skill_loads_agent_time ON agent_skill_loads(agent_id, occurred_at);
       CREATE INDEX agent_skill_loads_time ON agent_skill_loads(occurred_at);
+    `,
+      );
+      // AUD-03-037: agent memories with unique normalized text per agent, selection tiers, and an FTS5 index kept by triggers.
+      this.migrate(
+        31,
+        `
+      CREATE TABLE agent_memories(memory_id TEXT PRIMARY KEY CHECK(length(memory_id)>0),agent_id TEXT NOT NULL,text TEXT NOT NULL CHECK(length(text)>0),normalized_text TEXT NOT NULL,origin TEXT NOT NULL CHECK(origin IN ('automatic','manual')),source_turn_id TEXT,associated_domain TEXT CHECK(associated_domain IS NULL OR length(associated_domain) BETWEEN 1 AND 253),created_at TEXT NOT NULL,updated_at TEXT NOT NULL,sequence INTEGER NOT NULL CHECK(sequence >= 0),UNIQUE(agent_id,normalized_text));
+      CREATE INDEX agent_memories_agent ON agent_memories(agent_id);
+      CREATE INDEX agent_memories_domain ON agent_memories(associated_domain);
+      CREATE TABLE agent_memory_selections(memory_id TEXT PRIMARY KEY REFERENCES agent_memories(memory_id) ON DELETE CASCADE,inclusion_tier TEXT NOT NULL DEFAULT 'searchable' CHECK(inclusion_tier IN ('essential','searchable')),user_controlled INTEGER NOT NULL DEFAULT 0 CHECK(user_controlled IN (0,1)),revision INTEGER NOT NULL DEFAULT 0 CHECK(revision >= 0));
+      CREATE VIRTUAL TABLE agent_memory_search USING fts5(text, content='agent_memories', content_rowid='rowid', tokenize='unicode61');
+      CREATE TRIGGER agent_memories_search_insert AFTER INSERT ON agent_memories BEGIN
+        INSERT INTO agent_memory_search(rowid, text) VALUES (NEW.rowid, NEW.text);
+      END;
+      CREATE TRIGGER agent_memories_search_delete AFTER DELETE ON agent_memories BEGIN
+        INSERT INTO agent_memory_search(agent_memory_search, rowid, text) VALUES ('delete', OLD.rowid, OLD.text);
+      END;
+      CREATE TRIGGER agent_memories_search_update AFTER UPDATE OF text ON agent_memories BEGIN
+        INSERT INTO agent_memory_search(agent_memory_search, rowid, text) VALUES ('delete', OLD.rowid, OLD.text);
+        INSERT INTO agent_memory_search(rowid, text) VALUES (NEW.rowid, NEW.text);
+      END;
     `,
       );
       const versionAfterOpen = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;
