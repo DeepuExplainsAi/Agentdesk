@@ -394,3 +394,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-023-A: migration 16 thread_summaries. Parent 023 closed. 19-file set green (81 tests), tsc 0.
 - AUD-03-024-A: migration 17 thread_event_compactions. Parent 024 closed. 20-file set green (85 tests), tsc 0.
 - AUD-03-025-A: migration 18 read bookmarks and baselines (two tables). Parent 025 closed. 21-file set green (89 tests), tsc 0. Rewinds to 18 drop both tables.
+- AUD-03-026-A: migration 19 thread_file_touches (no FK per spec row). Parent 026 closed. 22-file set green (93 tests), tsc 0.

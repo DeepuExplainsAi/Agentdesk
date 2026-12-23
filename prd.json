@@ -8,9 +8,9 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 827,
-    "passes_true": 232,
-    "passes_false": 595,
+    "total": 828,
+    "passes_true": 234,
+    "passes_false": 594,
     "blocked": 58,
     "by_phase": {
       "review": 9,
@@ -2063,8 +2063,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 96
+      "passes": true,
+      "order": 96,
+      "reason": null
     },
     {
       "id": "AUD-03-027",
@@ -14234,6 +14235,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1218 (## File 03 Data and co)",
       "order": 95
+    },
+    {
+      "id": "AUD-03-026-A",
+      "title": "Thread file touch table (migration 19): thread id key, agent id, touched file paths and touched folders as validated JSON, updated timestamp; index on agent id",
+      "acceptance": [
+        "server/db.ts: migration 19 creates thread_file_touches with json_valid CHECKs on both lists and index thread_file_touches_agent.",
+        "Test tests/aud-03-026-thread-file-touches.test.ts: 4 tests, red first (table missing). Covers the key and agent index, one row per thread and JSON checks, agent listing, and an upgrade from version 18.",
+        "The spec row names no foreign key for this table, so none is added. Parent AUD-03-026 closed."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1219 (## File 03 Data and co)",
+      "order": 96
     }
   ]
 }

@@ -60,7 +60,7 @@ it('an older database gains thread_event_compactions on open and keeps its threa
   const dir = mkdtempSync(join(tmpdir(), 'ad-event-compaction-old-'));
   let store = new Store(dir);
   store.put('threads', thread('t-old'));
-  store.db.exec('DROP TABLE IF EXISTS thread_read_bookmarks; DROP TABLE IF EXISTS thread_read_baselines; DELETE FROM migrations WHERE version=18; DROP TABLE IF EXISTS thread_event_compactions; DELETE FROM migrations WHERE version = 17;');
+  store.db.exec('DROP TABLE IF EXISTS thread_read_bookmarks; DROP TABLE IF EXISTS thread_file_touches; DELETE FROM migrations WHERE version=19; DROP TABLE IF EXISTS thread_read_baselines; DELETE FROM migrations WHERE version=18; DROP TABLE IF EXISTS thread_event_compactions; DELETE FROM migrations WHERE version = 17;');
   store.close();
   store = new Store(dir);
   try {

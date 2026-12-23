@@ -12,7 +12,7 @@ const thread = (name: string, createdAt: number) =>
   ({ id: 't1', agentId: 'a1', name, archived: false, createdAt }) as any;
 
 it('the migration is supported and is version 4', () => {
-  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(18);
+  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(19);
 });
 
 it('a thread write projects its row, each later write advances the event sequence, and removal purges sync rows', () => {
@@ -46,7 +46,7 @@ it('an older database without the projection is migrated on open and backfilled 
     DROP TABLE IF EXISTS sync_log;
     DROP TABLE IF EXISTS file_deletion_outbox;
     DROP TRIGGER IF EXISTS message_change_insert; DROP TRIGGER IF EXISTS message_change_update; DROP TRIGGER IF EXISTS message_change_delete; DROP TABLE IF EXISTS change_log;
-    DROP TABLE IF EXISTS thread_message_tombstones; DROP TABLE IF EXISTS thread_pinned_messages; DROP TABLE IF EXISTS provider_sessions; DROP TABLE IF EXISTS thread_messages; DROP TABLE IF EXISTS thread_metadata; DROP TABLE IF EXISTS orchestration_events; DROP TABLE IF EXISTS command_receipts; DROP TABLE IF EXISTS turn_executions; DROP TABLE IF EXISTS agents_projection; DROP TABLE IF EXISTS thread_activities; DROP TABLE IF EXISTS thread_summaries; DROP TABLE IF EXISTS thread_event_compactions; DROP TABLE IF EXISTS thread_read_bookmarks; DROP TABLE IF EXISTS thread_read_baselines; DELETE FROM migrations WHERE version=18; DELETE FROM migrations WHERE version=17; DELETE FROM migrations WHERE version=16; DELETE FROM migrations WHERE version=15; DELETE FROM migrations WHERE version=14; DELETE FROM migrations WHERE version=13; DELETE FROM migrations WHERE version=12; DELETE FROM migrations WHERE version=11; DELETE FROM migrations WHERE version=10; DELETE FROM migrations WHERE version=9; DELETE FROM migrations WHERE version=8; DELETE FROM migrations WHERE version=7; 
+    DROP TABLE IF EXISTS thread_message_tombstones; DROP TABLE IF EXISTS thread_pinned_messages; DROP TABLE IF EXISTS provider_sessions; DROP TABLE IF EXISTS thread_messages; DROP TABLE IF EXISTS thread_metadata; DROP TABLE IF EXISTS orchestration_events; DROP TABLE IF EXISTS command_receipts; DROP TABLE IF EXISTS turn_executions; DROP TABLE IF EXISTS agents_projection; DROP TABLE IF EXISTS thread_activities; DROP TABLE IF EXISTS thread_summaries; DROP TABLE IF EXISTS thread_event_compactions; DROP TABLE IF EXISTS thread_read_bookmarks; DROP TABLE IF EXISTS thread_read_baselines; DROP TABLE IF EXISTS thread_file_touches; DELETE FROM migrations WHERE version=19; DELETE FROM migrations WHERE version=18; DELETE FROM migrations WHERE version=17; DELETE FROM migrations WHERE version=16; DELETE FROM migrations WHERE version=15; DELETE FROM migrations WHERE version=14; DELETE FROM migrations WHERE version=13; DELETE FROM migrations WHERE version=12; DELETE FROM migrations WHERE version=11; DELETE FROM migrations WHERE version=10; DELETE FROM migrations WHERE version=9; DELETE FROM migrations WHERE version=8; DELETE FROM migrations WHERE version=7; 
     DELETE FROM migrations WHERE version IN (4,5,6);
   `);
   store.close();

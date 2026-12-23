@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 18;
+export const HIGHEST_SUPPORTED_MIGRATION = 19;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -237,6 +237,14 @@ export class Store {
         `
       CREATE TABLE thread_read_bookmarks(thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,member_id TEXT NOT NULL CHECK(length(member_id)>0),through_message_id TEXT,updated_at TEXT NOT NULL,PRIMARY KEY(thread_id,member_id));
       CREATE TABLE thread_read_baselines(thread_id TEXT PRIMARY KEY REFERENCES thread_projection(thread_id) ON DELETE CASCADE,through_message_id TEXT,initialized_at TEXT NOT NULL);
+    `,
+      );
+      // AUD-03-026: files and folders each thread's agent has touched, as JSON lists; indexed by agent.
+      this.migrate(
+        19,
+        `
+      CREATE TABLE thread_file_touches(thread_id TEXT PRIMARY KEY CHECK(length(thread_id)>0),agent_id TEXT NOT NULL CHECK(length(agent_id)>0),touched_file_paths TEXT NOT NULL CHECK(json_valid(touched_file_paths)),touched_folders TEXT NOT NULL CHECK(json_valid(touched_folders)),updated_at TEXT NOT NULL);
+      CREATE INDEX thread_file_touches_agent ON thread_file_touches(agent_id);
     `,
       );
     } catch (error) {
