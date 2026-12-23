@@ -403,3 +403,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-032-A: migration 25 mailbox_queue_state. Parent 032 closed. Decision: reserved global id not named in spec, not fixed in schema. 28-file set green (118 tests), tsc 0.
 - AUD-03-111-A: server/delivery-status.ts (pure transitions, 6 tests). Parent 111 open: unlock consumers not built. Decision recorded in crosswalk row.
 - AUD-03-003-A: finalizeAfterMigration (checkpoint TRUNCATE, VACUUM, FK check, quick_check 20) on migrating open. Parent 003 open. 31-file set green (128 tests), tsc 0.
+- AUD-03-003-B: server/integrity-worker.ts (quick_check 20 in worker, 5000 ms). Parent 003 open (startup wiring, ladder to 78). Decision recorded.
