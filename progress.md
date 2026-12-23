@@ -314,3 +314,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-003-B. Checkpoint 53 running (/tmp/vitest_loop53.log).
 - Checkpoint 53 (after 026 to 003-B slices, 5 stories): 429 files, 1429 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop53.log.
 - Last story: AUD-03-033-A. Stories since checkpoint 53: 033-A. Next: AUD-03-034 agent routines (check row) or other open AUD-03.
+- Last story: AUD-03-044-A. Stories since checkpoint 53: 033-A, 044-A. Next: AUD-03-033 FK clause (rebuild agent_waits with FK to agent_routines SET NULL), then 5th story and checkpoint 54.

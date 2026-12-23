@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 834,
-    "passes_true": 244,
+    "total": 835,
+    "passes_true": 245,
     "passes_false": 590,
     "blocked": 58,
     "by_phase": {
@@ -14344,6 +14344,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1226 (## File 03 Data and co)",
       "order": 103
+    },
+    {
+      "id": "AUD-03-044-A",
+      "title": "Agent routines table (migration 27): routine id key, owner agent with cascade from agents projection, name, instruction, active 0/1, timezone, rate-limit and missed-run policies with spec defaults, execution place, pre-run script, timestamps, owner index",
+      "acceptance": [
+        "server/db.ts: migration 27 creates agent_routines with CHECKs on the policy sets and active flag, and index agent_routines_owner.",
+        "Test tests/aud-03-044-agent-routines.test.ts: 5 tests, red first (table missing). Covers the key and owner index, spec defaults, unknown owner refused, policy and flag checks, cascade on agent delete, and an upgrade from version 26.",
+        "Decision: the channel routine table is not built; its owner foreign key needs a channel table with no spec row yet. Parent AUD-03-044 stays open for that table."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1237 (## File 03 Data and co)",
+      "order": 107
     }
   ]
 }
