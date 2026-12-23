@@ -41,6 +41,8 @@ it('stores a wait with and without a routine, and refuses a duplicate wait id', 
   const dir = mkdtempSync(join(tmpdir(), 'ad-wait-rows-'));
   const store = new Store(dir);
   try {
+    store.db.prepare('INSERT INTO agents_projection(agent_id, primary_thread_id, active_model_id, updated_at, sort_order, config_json, last_event_sequence) VALUES (?,?,?,?,?,?,?)').run('a1', null, 'model-1', null, 0, '{}', 0);
+    store.db.prepare('INSERT INTO agent_routines(routine_id, owner_agent_id, routine_name, instruction_text, active, timezone, created_at, updated_at, last_event_sequence) VALUES (?,?,?,?,?,?,?,?,?)').run('r-9', 'a1', 'Daily', 'Summarise', 1, 'UTC', '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z', 0);
     wait(store, 'w1', 'a1');
     wait(store, 'w2', 'a1', 'r-9');
     expect(() => wait(store, 'w1', 'a2')).toThrow();
@@ -57,7 +59,7 @@ it('stores a wait with and without a routine, and refuses a duplicate wait id', 
 it('an older database gains agent_waits on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-wait-old-'));
   let store = new Store(dir);
-  store.db.exec('DROP INDEX IF EXISTS agent_waits_agent; DROP INDEX IF EXISTS agent_waits_routine; DROP INDEX IF EXISTS agent_routines_owner; DROP TABLE IF EXISTS agent_routines; DELETE FROM migrations WHERE version=27; DROP TABLE IF EXISTS agent_waits; DELETE FROM migrations WHERE version = 26;');
+  store.db.exec('DROP INDEX IF EXISTS agent_waits_agent; DROP INDEX IF EXISTS agent_waits_routine; DROP INDEX IF EXISTS agent_routines_owner; DROP INDEX IF EXISTS agent_waits_agent; DROP INDEX IF EXISTS agent_waits_routine; DROP TABLE IF EXISTS agent_waits; DELETE FROM migrations WHERE version=28; DROP TABLE IF EXISTS agent_routines; DELETE FROM migrations WHERE version=27; DROP TABLE IF EXISTS agent_waits; DELETE FROM migrations WHERE version = 26;');
   store.close();
   store = new Store(dir);
   try {

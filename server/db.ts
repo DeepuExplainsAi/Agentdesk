@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 27;
+export const HIGHEST_SUPPORTED_MIGRATION = 28;
 
 export interface MigrationFinalization {
   checkpointBusy: number;
@@ -336,6 +336,21 @@ export class Store {
         `
       CREATE TABLE agent_routines(routine_id TEXT PRIMARY KEY CHECK(length(routine_id)>0),owner_agent_id TEXT NOT NULL REFERENCES agents_projection(agent_id) ON DELETE CASCADE,routine_name TEXT NOT NULL,instruction_text TEXT NOT NULL,active INTEGER NOT NULL CHECK(active IN (0,1)),timezone TEXT NOT NULL,rate_limit_policy TEXT NOT NULL DEFAULT 'wait' CHECK(rate_limit_policy IN ('wait','skip')),missed_run_policy TEXT NOT NULL DEFAULT 'skip' CHECK(missed_run_policy IN ('skip','run_once')),execution_place TEXT NOT NULL DEFAULT 'chat' CHECK(execution_place IN ('chat','dedicated_thread')),pre_run_check_script TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
       CREATE INDEX agent_routines_owner ON agent_routines(owner_agent_id);
+    `,
+      );
+      // AUD-03-033: the wait's routine id becomes a foreign key to agent_routines (set null on delete).
+      // SQLite cannot add a foreign key in place, so the table is rebuilt; a routine id with no routine is cleared.
+      this.migrate(
+        28,
+        `
+      CREATE TABLE agent_waits_next(wait_id TEXT PRIMARY KEY CHECK(length(wait_id)>0),agent_id TEXT NOT NULL,request_delivery_id TEXT NOT NULL,request_text TEXT NOT NULL,wakeup_note TEXT NOT NULL,routine_id TEXT REFERENCES agent_routines(routine_id) ON DELETE SET NULL,created_at TEXT NOT NULL,woken_at TEXT,wake_delivery_id TEXT);
+      INSERT INTO agent_waits_next SELECT wait_id,agent_id,request_delivery_id,request_text,wakeup_note,CASE WHEN routine_id IN (SELECT routine_id FROM agent_routines) THEN routine_id ELSE NULL END,created_at,woken_at,wake_delivery_id FROM agent_waits;
+      DROP INDEX agent_waits_agent;
+      DROP INDEX agent_waits_routine;
+      DROP TABLE agent_waits;
+      ALTER TABLE agent_waits_next RENAME TO agent_waits;
+      CREATE INDEX agent_waits_agent ON agent_waits(agent_id);
+      CREATE INDEX agent_waits_routine ON agent_waits(routine_id) WHERE routine_id IS NOT NULL;
     `,
       );
       const versionAfterOpen = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;
