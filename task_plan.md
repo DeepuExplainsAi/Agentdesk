@@ -390,3 +390,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-014-A: migration 14 agents_projection (32 shared folder CHECK, spec key). Parent 014 closed. 17-file set green (73 tests), tsc 0.
 - Closed parents AUD-03-016, 018, 021: their build lines are the tables, built and tested in 016-A, 018-A, 021 (migration 7). 020 stays open (reconciliation not built). Self-verify at 50: 26 pass, 0 fail, 1 blocked.
 - AUD-03-008-A: server/history-index.ts per-thread history index (four tables, plain thread names). Parent 008 closed. 5 tests green, tsc 0.
+- AUD-03-022-A: migration 15 thread_activities. Parent 022 closed. 18-file set green (77 tests), tsc 0.

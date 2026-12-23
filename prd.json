@@ -8,9 +8,9 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 823,
-    "passes_true": 224,
-    "passes_false": 599,
+    "total": 824,
+    "passes_true": 226,
+    "passes_false": 598,
     "blocked": 58,
     "by_phase": {
       "review": 9,
@@ -1987,8 +1987,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 92
+      "passes": true,
+      "order": 92,
+      "reason": null
     },
     {
       "id": "AUD-03-023",
@@ -14170,6 +14171,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1196 (## File 03 Data and co)",
       "order": 78
+    },
+    {
+      "id": "AUD-03-022-A",
+      "title": "Thread activities table (migration 15): activity id key, thread cascade, nullable turn id, activity type, validated JSON payload, created timestamp, last event sequence; index by thread and sequence",
+      "acceptance": [
+        "server/db.ts: migration 15 creates thread_activities (CHECKs: non-empty id and type, json_valid payload) and index thread_activities_thread_seq.",
+        "Test tests/aud-03-022-thread-activities.test.ts: 4 tests, red first (table missing). Covers columns and index, key, JSON and thread refusals, cascade and order, and an upgrade from version 14.",
+        "Pins moved to 15 with scripts/bumpall; rewinds in 9 older tests drop the newer table first."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1215 (## File 03 Data and co)",
+      "order": 92
     }
   ]
 }

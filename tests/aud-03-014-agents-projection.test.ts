@@ -76,7 +76,7 @@ it('an older database gains agents_projection on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-agents-proj-old-'));
   let store = new Store(dir);
   store.db.prepare(insertSql).run('keep', null, 'm', null, 1, '{}', 0);
-  store.db.exec('DROP TABLE IF EXISTS agents_projection; DELETE FROM migrations WHERE version = 14;');
+  store.db.exec('DROP TABLE IF EXISTS thread_activities; DELETE FROM migrations WHERE version=15; DROP TABLE IF EXISTS agents_projection; DELETE FROM migrations WHERE version = 14;');
   store.close();
   store = new Store(dir);
   try {
