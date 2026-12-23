@@ -302,3 +302,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 51 running after 008-A, 022-A, 023-A, 024-A, 025-A (5).
 - Checkpoint 51 (after 008-A, 022-A, 023-A, 024-A, 025-A): 419 files, 1387 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop51.log.
 - Last story: AUD-03-026-A. Next: AUD-03-027 (search index, 3 structures: FTS trigram; needs FTS5 availability check) or 028/029.
+- Last story: AUD-03-027-A. Next open: AUD-03-027 backfill (remaining clause) or AUD-03-028/029, 019 search-index triggers, 020 reconciliation.

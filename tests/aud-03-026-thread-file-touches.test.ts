@@ -61,7 +61,7 @@ it('an older database gains thread_file_touches on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-file-touches-old-'));
   let store = new Store(dir);
   store.db.prepare(insertSql).run('t-keep', 'a1', '[]', '[]', '2026-01-01T00:00:00Z');
-  store.db.exec('DROP TABLE IF EXISTS thread_file_touches; DELETE FROM migrations WHERE version = 19;');
+  store.db.exec('DROP TRIGGER IF EXISTS thread_messages_search_insert; DROP TRIGGER IF EXISTS thread_messages_search_update; DROP TRIGGER IF EXISTS thread_messages_search_delete; DROP TABLE IF EXISTS thread_message_search; DROP TABLE IF EXISTS thread_message_search_map; DROP TABLE IF EXISTS thread_message_search_state; DELETE FROM migrations WHERE version=20; DROP TABLE IF EXISTS thread_file_touches; DELETE FROM migrations WHERE version = 19;');
   store.close();
   store = new Store(dir);
   try {

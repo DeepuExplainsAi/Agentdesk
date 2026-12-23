@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 19;
+export const HIGHEST_SUPPORTED_MIGRATION = 20;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -245,6 +245,30 @@ export class Store {
         `
       CREATE TABLE thread_file_touches(thread_id TEXT PRIMARY KEY CHECK(length(thread_id)>0),agent_id TEXT NOT NULL CHECK(length(agent_id)>0),touched_file_paths TEXT NOT NULL CHECK(json_valid(touched_file_paths)),touched_folders TEXT NOT NULL CHECK(json_valid(touched_folders)),updated_at TEXT NOT NULL);
       CREATE INDEX thread_file_touches_agent ON thread_file_touches(agent_id);
+    `,
+      );
+      // AUD-03-027: contentless trigram search over thread message text, a rowid map, a backfill state singleton,
+      // and three triggers on thread_messages that keep the index in step.
+      this.migrate(
+        20,
+        `
+      CREATE VIRTUAL TABLE thread_message_search USING fts5(body, content='', contentless_delete=1, tokenize='trigram');
+      CREATE TABLE thread_message_search_map(search_row_id INTEGER PRIMARY KEY AUTOINCREMENT,thread_id TEXT NOT NULL,message_id TEXT NOT NULL,UNIQUE(thread_id,message_id));
+      CREATE TABLE thread_message_search_state(id INTEGER PRIMARY KEY CHECK(id = 1),backfill_complete INTEGER NOT NULL CHECK(backfill_complete IN (0,1)),last_backfilled_rowid INTEGER NOT NULL CHECK(last_backfilled_rowid >= 0));
+      INSERT INTO thread_message_search_state(id, backfill_complete, last_backfilled_rowid) VALUES (1, 0, 0);
+      CREATE TRIGGER thread_messages_search_insert AFTER INSERT ON thread_messages BEGIN
+        INSERT INTO thread_message_search_map(thread_id, message_id) VALUES (NEW.thread_id, NEW.message_id);
+        INSERT INTO thread_message_search(rowid, body) SELECT search_row_id, COALESCE(json_extract(NEW.content_json, '$.text'), '') FROM thread_message_search_map WHERE thread_id = NEW.thread_id AND message_id = NEW.message_id;
+      END;
+      CREATE TRIGGER thread_messages_search_update AFTER UPDATE ON thread_messages BEGIN
+        DELETE FROM thread_message_search WHERE rowid IN (SELECT search_row_id FROM thread_message_search_map WHERE thread_id = OLD.thread_id AND message_id = OLD.message_id);
+        UPDATE thread_message_search_map SET thread_id = NEW.thread_id, message_id = NEW.message_id WHERE thread_id = OLD.thread_id AND message_id = OLD.message_id;
+        INSERT INTO thread_message_search(rowid, body) SELECT search_row_id, COALESCE(json_extract(NEW.content_json, '$.text'), '') FROM thread_message_search_map WHERE thread_id = NEW.thread_id AND message_id = NEW.message_id;
+      END;
+      CREATE TRIGGER thread_messages_search_delete AFTER DELETE ON thread_messages BEGIN
+        DELETE FROM thread_message_search WHERE rowid IN (SELECT search_row_id FROM thread_message_search_map WHERE thread_id = OLD.thread_id AND message_id = OLD.message_id);
+        DELETE FROM thread_message_search_map WHERE thread_id = OLD.thread_id AND message_id = OLD.message_id;
+      END;
     `,
       );
     } catch (error) {

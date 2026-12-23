@@ -62,7 +62,7 @@ it('an older database gains thread_summaries on open and keeps its threads', () 
   const dir = mkdtempSync(join(tmpdir(), 'ad-summaries-old-'));
   let store = new Store(dir);
   store.put('threads', thread('t-old'));
-  store.db.exec('DROP TABLE IF EXISTS thread_read_bookmarks; DROP TABLE IF EXISTS thread_file_touches; DELETE FROM migrations WHERE version=19; DROP TABLE IF EXISTS thread_read_baselines; DELETE FROM migrations WHERE version=18; DROP TABLE IF EXISTS thread_event_compactions; DELETE FROM migrations WHERE version=17; DROP TABLE IF EXISTS thread_summaries; DELETE FROM migrations WHERE version = 16;');
+  store.db.exec('DROP TABLE IF EXISTS thread_read_bookmarks; DROP TRIGGER IF EXISTS thread_messages_search_insert; DROP TRIGGER IF EXISTS thread_messages_search_update; DROP TRIGGER IF EXISTS thread_messages_search_delete; DROP TABLE IF EXISTS thread_message_search; DROP TABLE IF EXISTS thread_message_search_map; DROP TABLE IF EXISTS thread_message_search_state; DELETE FROM migrations WHERE version=20; DROP TABLE IF EXISTS thread_file_touches; DELETE FROM migrations WHERE version=19; DROP TABLE IF EXISTS thread_read_baselines; DELETE FROM migrations WHERE version=18; DROP TABLE IF EXISTS thread_event_compactions; DELETE FROM migrations WHERE version=17; DROP TABLE IF EXISTS thread_summaries; DELETE FROM migrations WHERE version = 16;');
   store.close();
   store = new Store(dir);
   try {
