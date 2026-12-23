@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 16;
+export const HIGHEST_SUPPORTED_MIGRATION = 17;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -222,6 +222,13 @@ export class Store {
         `
       CREATE TABLE thread_summaries(summary_id TEXT PRIMARY KEY CHECK(length(summary_id)>0),thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,through_message_id TEXT,summary_text TEXT NOT NULL,estimated_tokens INTEGER NOT NULL CHECK(estimated_tokens >= 0),created_at TEXT NOT NULL,last_event_sequence INTEGER NOT NULL DEFAULT 0);
       CREATE INDEX thread_summaries_thread ON thread_summaries(thread_id);
+    `,
+      );
+      // AUD-03-024: the compacted-through sequence per thread; replay starts after it. Cascades with the thread.
+      this.migrate(
+        17,
+        `
+      CREATE TABLE thread_event_compactions(thread_id TEXT PRIMARY KEY REFERENCES thread_projection(thread_id) ON DELETE CASCADE,compacted_through_seq INTEGER NOT NULL CHECK(compacted_through_seq >= 0),compacted_at TEXT NOT NULL);
     `,
       );
     } catch (error) {

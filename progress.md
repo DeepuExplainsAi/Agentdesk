@@ -298,3 +298,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-008-A. Stories since checkpoint 50: 1 (008-A) plus bookkeeping closures. Next: check AUD-03-022..029 table rows and AUD-01-001 remaining.
 - Last story: AUD-03-022-A. Next open: AUD-03-023 (summaries, thread FK) with migration 16; then 024, 025, 026.
 - Last story: AUD-03-023-A. Stories since checkpoint 50: 008-A, 022-A, 023-A (3). Checkpoint 51 due after 2 more. Next: AUD-03-024 (thread event compaction, migration 17).
+- Last story: AUD-03-024-A. Stories since checkpoint 50: 4 (008-A, 022-A, 023-A, 024-A). Next: AUD-03-025 (read tracking; migration 18); checkpoint 51 after it.

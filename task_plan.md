@@ -392,3 +392,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-008-A: server/history-index.ts per-thread history index (four tables, plain thread names). Parent 008 closed. 5 tests green, tsc 0.
 - AUD-03-022-A: migration 15 thread_activities. Parent 022 closed. 18-file set green (77 tests), tsc 0.
 - AUD-03-023-A: migration 16 thread_summaries. Parent 023 closed. 19-file set green (81 tests), tsc 0.
+- AUD-03-024-A: migration 17 thread_event_compactions. Parent 024 closed. 20-file set green (85 tests), tsc 0.

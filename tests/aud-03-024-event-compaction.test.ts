@@ -1,0 +1,74 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 row "Thread Event Compaction" (AUD-03-024): thread id is the key and cascades from Threads;
+// compacted-through sequence is zero or greater; compacted timestamp. Prevents replay of compacted history.
+const thread = (id: string) => ({ id, agentId: 'a1', name: 'T', archived: false, createdAt: 1 }) as any;
+const insertSql = 'INSERT INTO thread_event_compactions(thread_id, compacted_through_seq, compacted_at) VALUES (?,?,?)';
+
+it('migration 17 creates thread_event_compactions keyed by thread id', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-event-compaction-'));
+  const store = new Store(dir);
+  try {
+    const cols = store.db.prepare("PRAGMA table_info('thread_event_compactions')").all() as Array<{ name: string; pk: number }>;
+    expect(cols.map((c) => c.name)).toEqual(expect.arrayContaining(['thread_id', 'compacted_through_seq', 'compacted_at']));
+    expect(cols.find((c) => c.pk === 1)?.name).toBe('thread_id');
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=17').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('one compaction row per thread, the sequence is zero or greater, and the thread must exist', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-event-compaction-key-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    const insert = store.db.prepare(insertSql);
+    insert.run('t1', 0, '2026-01-01T00:00:00Z');
+    expect(() => insert.run('t1', 5, '2026-01-02T00:00:00Z')).toThrow();
+    store.put('threads', thread('t2'));
+    expect(() => insert.run('t2', -1, '2026-01-01T00:00:00Z')).toThrow();
+    expect(() => insert.run('missing', 3, '2026-01-01T00:00:00Z')).toThrow();
+    insert.run('t2', 12, '2026-01-01T00:00:00Z');
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('deleting the thread removes its compaction row', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-event-compaction-cascade-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.db.prepare(insertSql).run('t1', 4, '2026-01-01T00:00:00Z');
+    store.remove('threads', 't1');
+    const n = store.db.prepare('SELECT COUNT(*) AS n FROM thread_event_compactions').get() as { n: number };
+    expect(n.n).toBe(0);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database gains thread_event_compactions on open and keeps its threads', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-event-compaction-old-'));
+  let store = new Store(dir);
+  store.put('threads', thread('t-old'));
+  store.db.exec('DROP TABLE IF EXISTS thread_event_compactions; DELETE FROM migrations WHERE version = 17;');
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='thread_event_compactions'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=17').get()).toBeDefined();
+    expect(store.db.prepare("SELECT thread_id FROM thread_projection WHERE thread_id='t-old'").get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
