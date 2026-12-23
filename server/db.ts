@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 24;
+export const HIGHEST_SUPPORTED_MIGRATION = 25;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -304,6 +304,13 @@ export class Store {
         24,
         `
       CREATE TABLE mailbox_idempotency_keys(idempotency_key TEXT PRIMARY KEY CHECK(length(idempotency_key)>0),message_id TEXT NOT NULL);
+    `,
+      );
+      // AUD-03-032: queue pauses, failed-request tracking and restarted-turn markers, one row per agent plus the global row.
+      this.migrate(
+        25,
+        `
+      CREATE TABLE mailbox_queue_state(agent_id TEXT PRIMARY KEY CHECK(length(agent_id)>0),paused INTEGER NOT NULL DEFAULT 0 CHECK(paused IN (0,1)),metadata_json TEXT NOT NULL CHECK(json_valid(metadata_json)),last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
     `,
       );
     } catch (error) {
