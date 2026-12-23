@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 831,
-    "passes_true": 241,
+    "total": 832,
+    "passes_true": 242,
     "passes_false": 590,
     "blocked": 58,
     "by_phase": {
@@ -14299,6 +14299,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1319 (## File 03 Data and co)",
       "order": 128
+    },
+    {
+      "id": "AUD-03-003-A",
+      "title": "Post-migration finalization: truncating checkpoint, full vacuum, foreign-key check and 20-row quick check, run on any open that applied a migration",
+      "acceptance": [
+        "server/db.ts: finalizeAfterMigration() returns {checkpointBusy, vacuumed, foreignKeyViolations, quickCheck}; the constructor calls it when the open raised the migration version. MigrationFinalization interface exported.",
+        "Test tests/aud-03-003-post-migration-finalization.test.ts: 3 tests, red first (method missing). Covers the clean report, counted foreign-key violations, and one finalization on a migrating open with none on a later open.",
+        "Decision: foreign-key violations are reported, not thrown, so an existing database is not blocked from opening. Parent AUD-03-003 stays open: worker-thread integrity check and the baseline ladder to 78 are not built."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1191 (## File 03 Data and co)",
+      "order": 73
     }
   ]
 }

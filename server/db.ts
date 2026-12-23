@@ -7,6 +7,13 @@ import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
 export const HIGHEST_SUPPORTED_MIGRATION = 25;
+
+export interface MigrationFinalization {
+  checkpointBusy: number;
+  vacuumed: boolean;
+  foreignKeyViolations: number;
+  quickCheck: string;
+}
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -67,6 +74,7 @@ export class Store {
       this.db.exec(
         'CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)',
       );
+      const versionBeforeOpen = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;
       this.migrate(
         1,
         `CREATE TABLE documents (collection TEXT NOT NULL,id TEXT NOT NULL,data TEXT NOT NULL,PRIMARY KEY(collection,id));
@@ -313,6 +321,8 @@ export class Store {
       CREATE TABLE mailbox_queue_state(agent_id TEXT PRIMARY KEY CHECK(length(agent_id)>0),paused INTEGER NOT NULL DEFAULT 0 CHECK(paused IN (0,1)),metadata_json TEXT NOT NULL CHECK(json_valid(metadata_json)),last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
     `,
       );
+      const versionAfterOpen = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;
+      if (versionAfterOpen > versionBeforeOpen) this.finalizeAfterMigration();
     } catch (error) {
       try {
         this.db.close();
@@ -321,6 +331,19 @@ export class Store {
       }
       throw error;
     }
+  }
+  /** AUD-03-003: post-migration finalization: truncating checkpoint, full vacuum, foreign-key check and a 20-row quick check. */
+  finalizeAfterMigration(): MigrationFinalization {
+    const checkpoint = this.db.prepare('PRAGMA wal_checkpoint(TRUNCATE)').get() as { busy: number };
+    this.db.exec('VACUUM');
+    const foreignKeyViolations = this.db.prepare('PRAGMA foreign_key_check').all().length;
+    const quick = (this.db.prepare('PRAGMA quick_check(20)').all() as Array<{ quick_check: string }>).map((r) => r.quick_check);
+    return {
+      checkpointBusy: checkpoint.busy,
+      vacuumed: true,
+      foreignKeyViolations,
+      quickCheck: quick.length === 1 && quick[0] === 'ok' ? 'ok' : quick.join('; '),
+    };
   }
   /** AUD-03-001: automatic checkpoint at 2,000 frames; 8,000 while the background checkpointer worker runs. */
   useWorkerCheckpoints(active: boolean): void {

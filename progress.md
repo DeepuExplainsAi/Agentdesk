@@ -310,3 +310,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-031-A. Checkpoint 52 green (progress note pushed). Next: AUD-03-032 queue pause and global mailbox metadata (migration 25).
 - Last story: AUD-03-032-A. Next: AUD-03-111 mailbox delivery status (check row), then the remaining P3 mailbox rows.
 - Last story: AUD-03-111-A. Stories since checkpoint 52: 031, 032, 111. Next: check AUD-03-002/003 (open P1, order 72-73) and decide.
+- Last story: AUD-03-003-A. Stories since checkpoint 52: 031, 032, 111, 003. Next: 5th story then checkpoint 53 (full suite).
