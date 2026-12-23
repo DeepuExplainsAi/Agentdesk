@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 20;
+export const HIGHEST_SUPPORTED_MIGRATION = 21;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -269,6 +269,18 @@ export class Store {
         DELETE FROM thread_message_search WHERE rowid IN (SELECT search_row_id FROM thread_message_search_map WHERE thread_id = OLD.thread_id AND message_id = OLD.message_id);
         DELETE FROM thread_message_search_map WHERE thread_id = OLD.thread_id AND message_id = OLD.message_id;
       END;
+    `,
+      );
+      // AUD-03-028: provider history import jobs and two staging tables, with partial pending indexes for resumable ingestion.
+      this.migrate(
+        21,
+        `
+      CREATE TABLE provider_history_import_jobs(session_id TEXT PRIMARY KEY CHECK(length(session_id)>0),provider TEXT NOT NULL,external_id TEXT NOT NULL,thread_id TEXT REFERENCES thread_projection(thread_id) ON DELETE CASCADE,sync_bookmark_json TEXT CHECK(sync_bookmark_json IS NULL OR json_valid(sync_bookmark_json)),import_state TEXT NOT NULL CHECK(import_state IN ('pending','active','complete','failed')),created_at INTEGER NOT NULL,updated_at INTEGER NOT NULL,UNIQUE(provider,external_id));
+      CREATE INDEX provider_history_jobs_pending ON provider_history_import_jobs(import_state) WHERE import_state IN ('pending','active');
+      CREATE TABLE provider_history_staging_items(session_id TEXT NOT NULL,turn_id TEXT NOT NULL,item_key TEXT NOT NULL,item_index INTEGER NOT NULL CHECK(item_index >= 0),item_json TEXT NOT NULL CHECK(json_valid(item_json)),imported INTEGER NOT NULL DEFAULT 0 CHECK(imported IN (0,1)),PRIMARY KEY(session_id,turn_id,item_key));
+      CREATE INDEX provider_history_items_pending ON provider_history_staging_items(session_id,turn_id) WHERE imported = 0;
+      CREATE TABLE provider_history_staging_turns(session_id TEXT NOT NULL,turn_id TEXT NOT NULL,turn_status TEXT NOT NULL,started_epoch INTEGER NOT NULL CHECK(started_epoch >= 0),complete INTEGER NOT NULL DEFAULT 0 CHECK(complete IN (0,1)),imported INTEGER NOT NULL DEFAULT 0 CHECK(imported IN (0,1)),PRIMARY KEY(session_id,turn_id));
+      CREATE INDEX provider_history_turns_pending ON provider_history_staging_turns(session_id,turn_id) WHERE imported = 0;
     `,
       );
     } catch (error) {

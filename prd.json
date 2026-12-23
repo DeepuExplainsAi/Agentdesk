@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 829,
-    "passes_true": 235,
+    "total": 830,
+    "passes_true": 236,
     "passes_false": 594,
     "blocked": 58,
     "by_phase": {
@@ -14265,6 +14265,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1220 (## File 03 Data and co)",
       "order": 97
+    },
+    {
+      "id": "AUD-03-028-A",
+      "title": "Provider history import tables (migration 21): import jobs with unique provider and external id and thread cascade, staging items, staging turns, partial pending indexes",
+      "acceptance": [
+        "server/db.ts: migration 21 creates provider_history_import_jobs, provider_history_staging_items, provider_history_staging_turns, and indexes provider_history_jobs_pending, provider_history_items_pending, provider_history_turns_pending.",
+        "Test tests/aud-03-028-provider-history-imports.test.ts: 6 tests, red first (tables missing). Covers the table and index set, unique job key and state check, thread cascade, staging item and turn keys and flags, and an upgrade from version 20.",
+        "Resumable import logic is not built, so parent AUD-03-028 stays open."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1221 (## File 03 Data and co)",
+      "order": 98
     }
   ]
 }
