@@ -63,7 +63,7 @@ it('rejects a duplicate message id, invalid payload JSON, an empty sender kind, 
 it('an older database gains mailbox_messages on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-mailbox-msg-old-'));
   let store = new Store(dir);
-  store.db.exec('DROP TABLE IF EXISTS mailbox_messages; DELETE FROM migrations WHERE version = 22;');
+  store.db.exec('DROP INDEX IF EXISTS mailbox_deliveries_message; DROP INDEX IF EXISTS mailbox_deliveries_recipient; DROP TABLE IF EXISTS mailbox_deliveries; DELETE FROM migrations WHERE version=23; DROP TABLE IF EXISTS mailbox_messages; DELETE FROM migrations WHERE version = 22;');
   store.close();
   store = new Store(dir);
   try {

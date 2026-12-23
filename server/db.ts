@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 22;
+export const HIGHEST_SUPPORTED_MIGRATION = 23;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -288,6 +288,15 @@ export class Store {
         22,
         `
       CREATE TABLE mailbox_messages(message_id TEXT PRIMARY KEY CHECK(length(message_id)>0),sender_kind TEXT NOT NULL CHECK(length(sender_kind)>0),sender_agent_id TEXT,body_text TEXT NOT NULL,reply_to_message_id TEXT,created_at TEXT NOT NULL,payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
+    `,
+      );
+      // AUD-03-030: one row per recipient delivery of a mailbox message, cascading from the message.
+      this.migrate(
+        23,
+        `
+      CREATE TABLE mailbox_deliveries(delivery_id TEXT PRIMARY KEY CHECK(length(delivery_id)>0),message_id TEXT NOT NULL REFERENCES mailbox_messages(message_id) ON DELETE CASCADE,recipient_agent_id TEXT NOT NULL CHECK(length(recipient_agent_id)>0),delivery_status TEXT NOT NULL,turn_id TEXT,error_text TEXT,created_at TEXT NOT NULL,metadata_json TEXT NOT NULL CHECK(json_valid(metadata_json)),last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
+      CREATE INDEX mailbox_deliveries_message ON mailbox_deliveries(message_id);
+      CREATE INDEX mailbox_deliveries_recipient ON mailbox_deliveries(recipient_agent_id, delivery_status);
     `,
       );
     } catch (error) {

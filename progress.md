@@ -305,3 +305,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-027-A. Next open: AUD-03-027 backfill (remaining clause) or AUD-03-028/029, 019 search-index triggers, 020 reconciliation.
 - Last story: AUD-03-028-A. Next: AUD-03-029 mailbox messages (migration 22). Checkpoint 52 due after 029 (5 stories since 51 is 026, 027, 028, 029 plus next).
 - Last story: AUD-03-029-A. Next: AUD-03-030 mailbox deliveries (migration 23). Full suite checkpoint 52 after AUD-03-030 (5 stories since 51).
+- Last story: AUD-03-030-A. Checkpoint 52 running (/tmp/vitest_loop52.log). Next open: AUD-03-031 mailbox idempotency keys (migration 24).

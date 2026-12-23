@@ -9,7 +9,7 @@ import { Store, NewerDatabaseError, HIGHEST_SUPPORTED_MIGRATION } from '../serve
 // the running binary supports, startup refuses to downgrade or mutate data, records a halt marker, and does not
 // open the application. The update-or-quit prompt is desktop UI and is not part of this test.
 it('the binary supports migration 6 (matches the migrate calls)', () => {
-  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(22);
+  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(23);
 });
 
 it('refuses a database whose migration version is newer, writes no data, and records a halt marker', () => {
@@ -17,21 +17,21 @@ it('refuses a database whose migration version is newer, writes no data, and rec
   try {
     new Store(dir).close();
     const raw = new DatabaseSync(join(dir, 'agentdesk.db'));
-    raw.prepare('INSERT INTO migrations VALUES(?,?)').run(23, 1);
+    raw.prepare('INSERT INTO migrations VALUES(?,?)').run(24, 1);
     const before = raw.prepare('SELECT COUNT(*) AS n FROM migrations').get() as { n: number };
     raw.close();
 
     expect(() => new Store(dir)).toThrow(NewerDatabaseError);
     expect(existsSync(join(dir, 'newer-database-halt.json'))).toBe(true);
     const marker = JSON.parse(readFileSync(join(dir, 'newer-database-halt.json'), 'utf8'));
-    expect(marker).toMatchObject({ persisted: 23, supported: 22 });
+    expect(marker).toMatchObject({ persisted: 24, supported: 23 });
 
     const check = new DatabaseSync(join(dir, 'agentdesk.db'));
     const after = check.prepare('SELECT COUNT(*) AS n FROM migrations').get() as { n: number };
     const latest = check.prepare('SELECT MAX(version) AS v FROM migrations').get() as { v: number };
     check.close();
     expect(after.n).toBe(before.n);
-    expect(latest.v).toBe(23);
+    expect(latest.v).toBe(24);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
