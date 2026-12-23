@@ -1,0 +1,92 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 row "Orchestration Event Stream" (AUD-03-010): auto-increment sequence, unique event id,
+// command id, aggregate tuple, validated JSON payload, and the three named indexes. Append-only.
+const insertSql =
+  'INSERT INTO orchestration_events(event_id, command_id, aggregate_type, aggregate_id, event_type, occurred_at, payload_json) VALUES (?,?,?,?,?,?,?)';
+const ev = (id: string, aggregateType = 'thread', payload = '{"text":"hi"}') =>
+  [id, 'cmd-1', aggregateType, 'agg-1', 'message.created', '2026-01-01T00:00:00Z', payload] as const;
+
+it('migration 11 creates orchestration_events with its three indexes and append-only triggers', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-orch-events-'));
+  const store = new Store(dir);
+  try {
+    const cols = store.db.prepare("PRAGMA table_info('orchestration_events')").all().map((r: any) => r.name);
+    expect(cols).toEqual(expect.arrayContaining(['seq', 'event_id', 'command_id', 'aggregate_type', 'aggregate_id', 'event_type', 'occurred_at', 'payload_json']));
+    const idx = store.db.prepare("PRAGMA index_list('orchestration_events')").all().map((r: any) => r.name as string);
+    expect(idx).toEqual(expect.arrayContaining(['orchestration_events_aggregate', 'orchestration_events_command', 'orchestration_events_thread_type']));
+    const trg = store.db.prepare("SELECT name FROM sqlite_master WHERE type='trigger' AND tbl_name='orchestration_events'").all().map((r: any) => r.name as string);
+    expect(trg).toEqual(expect.arrayContaining(['orchestration_events_no_update', 'orchestration_events_no_delete']));
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=11').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('sequence numbers increase, and a repeated event id is refused', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-orch-seq-'));
+  const store = new Store(dir);
+  try {
+    const insert = store.db.prepare(insertSql);
+    insert.run(...ev('e1'));
+    insert.run(...ev('e2'));
+    const seqs = store.db.prepare('SELECT seq FROM orchestration_events ORDER BY seq').all().map((r: any) => r.seq);
+    expect(seqs).toEqual([1, 2]);
+    expect(() => insert.run(...ev('e1'))).toThrow();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('the payload must be valid JSON and the aggregate and event fields must not be empty', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-orch-json-'));
+  const store = new Store(dir);
+  try {
+    const insert = store.db.prepare(insertSql);
+    expect(() => insert.run(...ev('e1', 'thread', 'not json'))).toThrow();
+    expect(() => insert.run(...ev('e2', ''))).toThrow();
+    expect(() => insert.run('e3', '', 'thread', 'agg-1', 'message.created', '2026-01-01T00:00:00Z', '{}')).toThrow();
+    insert.run(...ev('e4'));
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('events are append-only: updates and deletes are refused', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-orch-append-'));
+  const store = new Store(dir);
+  try {
+    store.db.prepare(insertSql).run(...ev('e1'));
+    expect(() => store.db.prepare("UPDATE orchestration_events SET event_type='x' WHERE event_id='e1'").run()).toThrow(/append-only/);
+    expect(() => store.db.prepare("DELETE FROM orchestration_events WHERE event_id='e1'").run()).toThrow(/append-only/);
+    const n = store.db.prepare('SELECT COUNT(*) AS n FROM orchestration_events').get() as { n: number };
+    expect(n.n).toBe(1);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database gains orchestration_events on open and keeps its threads', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-orch-old-'));
+  let store = new Store(dir);
+  store.put('threads', { id: 't-old', agentId: 'a1', name: 'T', archived: false, createdAt: 1 } as any);
+  store.db.exec('DROP TABLE IF EXISTS orchestration_events; DELETE FROM migrations WHERE version = 11;');
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='orchestration_events'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=11').get()).toBeDefined();
+    expect(store.db.prepare("SELECT thread_id FROM thread_projection WHERE thread_id='t-old'").get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

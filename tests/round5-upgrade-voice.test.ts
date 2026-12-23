@@ -30,16 +30,16 @@ it('upgrades a populated previous-schema database transactionally and reopens id
         .prepare('SELECT version FROM migrations ORDER BY version')
         .all()
         .map((r) => r.version),
-    ).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    ).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
     expect(store.db.prepare('SELECT COUNT(*) AS n FROM auth_users').get()?.n).toBe(0);
-    expect(() => store!.migrate(11, 'CREATE TABLE rolled_back(id TEXT); INVALID SQL')).toThrow();
+    expect(() => store!.migrate(12, 'CREATE TABLE rolled_back(id TEXT); INVALID SQL')).toThrow();
     expect(
       store.db.prepare("SELECT name FROM sqlite_master WHERE name='rolled_back'").get(),
     ).toBeUndefined();
     store.close();
     store = new Store(dir);
     expect(store.get('agents', 'legacy')).toHaveProperty('name', 'Preserved');
-    expect(store.db.prepare('SELECT COUNT(*) AS n FROM migrations').get()?.n).toBe(10);
+    expect(store.db.prepare('SELECT COUNT(*) AS n FROM migrations').get()?.n).toBe(11);
   } finally {
     store?.close();
     rmSync(dir, { recursive: true, force: true });

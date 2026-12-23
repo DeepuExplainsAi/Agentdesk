@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 10;
+export const HIGHEST_SUPPORTED_MIGRATION = 11;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -169,6 +169,18 @@ export class Store {
       CREATE UNIQUE INDEX thread_metadata_agent_workflow ON thread_metadata(agent_id,workflow_id) WHERE workflow_id IS NOT NULL;
       CREATE INDEX thread_metadata_agent_created ON thread_metadata(agent_id,created_at DESC);
       CREATE INDEX thread_metadata_open_updated ON thread_metadata(agent_id,updated_at DESC) WHERE archived_at IS NULL;
+    `,
+      );
+      // AUD-03-010: append-only orchestration event stream. Sequence, unique event id, command id, aggregate tuple, validated JSON payload.
+      this.migrate(
+        11,
+        `
+      CREATE TABLE orchestration_events(seq INTEGER PRIMARY KEY AUTOINCREMENT,event_id TEXT NOT NULL UNIQUE CHECK(length(event_id)>0),command_id TEXT NOT NULL CHECK(length(command_id)>0),aggregate_type TEXT NOT NULL CHECK(length(aggregate_type)>0),aggregate_id TEXT NOT NULL CHECK(length(aggregate_id)>0),event_type TEXT NOT NULL CHECK(length(event_type)>0),occurred_at TEXT NOT NULL,payload_json TEXT NOT NULL CHECK(json_valid(payload_json)));
+      CREATE INDEX orchestration_events_aggregate ON orchestration_events(aggregate_type,aggregate_id,seq);
+      CREATE INDEX orchestration_events_command ON orchestration_events(command_id);
+      CREATE INDEX orchestration_events_thread_type ON orchestration_events(event_type,seq) WHERE aggregate_type='thread';
+      CREATE TRIGGER orchestration_events_no_update BEFORE UPDATE ON orchestration_events BEGIN SELECT RAISE(ABORT,'orchestration events are append-only'); END;
+      CREATE TRIGGER orchestration_events_no_delete BEFORE DELETE ON orchestration_events BEGIN SELECT RAISE(ABORT,'orchestration events are append-only'); END;
     `,
       );
     } catch (error) {

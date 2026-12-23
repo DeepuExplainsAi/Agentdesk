@@ -290,3 +290,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-016-A. Stories since checkpoint 48: 020-A, 021-A, 018-A, 019-A, 016-A = 5, so checkpoint 49 is due now (run next).
 - Checkpoint 49 (after 020-A, 021-A, 018-A, 019-A, 016-A): 409 files, 1345 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop49.log.
 - AUD-03-112 parent blocked (remaining holds lack spec definitions). Last story: AUD-03-001-A. Next: AUD-01-001 (open clauses: updater, listeners, 14 servers) or 003/004; prefer AUD-03-010/011/017 tables next if 001 not feasible.
+- Last story: AUD-03-010-A (parent closed). Next: AUD-03-011 command receipts table (migration 12); then AUD-03-017 turn executions (FK to provider_sessions), AUD-03-014 agents projection, AUD-03-008.
