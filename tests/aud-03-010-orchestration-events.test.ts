@@ -78,7 +78,7 @@ it('an older database gains orchestration_events on open and keeps its threads',
   const dir = mkdtempSync(join(tmpdir(), 'ad-orch-old-'));
   let store = new Store(dir);
   store.put('threads', { id: 't-old', agentId: 'a1', name: 'T', archived: false, createdAt: 1 } as any);
-  store.db.exec('DROP TABLE IF EXISTS orchestration_events; DROP TABLE IF EXISTS command_receipts; DELETE FROM migrations WHERE version=12; DELETE FROM migrations WHERE version = 11;');
+  store.db.exec('DROP TABLE IF EXISTS orchestration_events; DROP TABLE IF EXISTS command_receipts; DROP TABLE IF EXISTS turn_executions; DELETE FROM migrations WHERE version=13; DELETE FROM migrations WHERE version=12; DELETE FROM migrations WHERE version = 11;');
   store.close();
   store = new Store(dir);
   try {

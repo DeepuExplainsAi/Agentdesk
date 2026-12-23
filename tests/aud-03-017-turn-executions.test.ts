@@ -1,0 +1,83 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 row "Turn Executions" (AUD-03-017): turn id key, cascading thread foreign key,
+// provider session foreign key that sets null on delete, status, timestamps, and three named indexes.
+const thread = (id: string) => ({ id, agentId: 'a1', name: 'T', archived: false, createdAt: 1 }) as any;
+const turnSql =
+  'INSERT INTO turn_executions(turn_id, thread_id, provider_session_id, status, started_at, completed_at, last_event_sequence) VALUES (?,?,?,?,?,?,?)';
+const sessionSql =
+  'INSERT INTO provider_sessions(id, thread_id, provider_family, external_session_id, model_id, reasoning_effort, state, resume_pointer, created_at, updated_at, last_event_sequence) VALUES (?,?,?,?,?,?,?,?,?,?,?)';
+
+it('migration 13 creates turn_executions with its three indexes', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-turn-exec-'));
+  const store = new Store(dir);
+  try {
+    const cols = store.db.prepare("PRAGMA table_info('turn_executions')").all().map((r: any) => r.name);
+    expect(cols).toEqual(expect.arrayContaining(['turn_id', 'thread_id', 'provider_session_id', 'status', 'started_at', 'completed_at', 'last_event_sequence']));
+    const idx = store.db.prepare("PRAGMA index_list('turn_executions')").all().map((r: any) => r.name as string);
+    expect(idx).toEqual(expect.arrayContaining(['turn_executions_thread', 'turn_executions_session', 'turn_executions_active']));
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=13').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('a turn id is unique, and the thread and provider session must exist', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-turn-fk-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    const insert = store.db.prepare(turnSql);
+    insert.run('turn-1', 't1', null, 'running', '2026-01-01T00:00:00Z', null, 0);
+    expect(() => insert.run('turn-1', 't1', null, 'running', '2026-01-01T00:00:00Z', null, 0)).toThrow();
+    expect(() => insert.run('turn-2', 'missing-thread', null, 'running', '2026-01-01T00:00:00Z', null, 0)).toThrow();
+    expect(() => insert.run('turn-3', 't1', 'missing-session', 'running', '2026-01-01T00:00:00Z', null, 0)).toThrow();
+    expect(() => insert.run('', 't1', null, 'running', '2026-01-01T00:00:00Z', null, 0)).toThrow();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('deleting a provider session clears the turn link; deleting the thread removes its turns', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-turn-cascade-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.put('threads', thread('t2'));
+    store.db.prepare(sessionSql).run('s1', 't1', 'codex', 'ext-1', 'm', 'default', 'active', null, '2026-01-01T00:00:00Z', '2026-01-01T00:00:00Z', 0);
+    store.db.prepare(turnSql).run('turn-1', 't1', 's1', 'completed', '2026-01-01T00:00:00Z', '2026-01-01T00:01:00Z', 4);
+    store.db.prepare(turnSql).run('turn-2', 't2', null, 'running', '2026-01-01T00:00:00Z', null, 0);
+    store.db.prepare('DELETE FROM provider_sessions WHERE id = ?').run('s1');
+    const linked = store.db.prepare("SELECT provider_session_id AS s FROM turn_executions WHERE turn_id = 'turn-1'").get() as { s: unknown };
+    expect(linked.s).toBeNull();
+    store.remove('threads', 't1');
+    const left = store.db.prepare('SELECT turn_id FROM turn_executions ORDER BY turn_id').all().map((r: any) => r.turn_id);
+    expect(left).toEqual(['turn-2']);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database gains turn_executions on open and keeps its threads', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-turn-old-'));
+  let store = new Store(dir);
+  store.put('threads', thread('t-old'));
+  store.db.exec('DROP TABLE IF EXISTS turn_executions; DELETE FROM migrations WHERE version = 13;');
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='turn_executions'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=13').get()).toBeDefined();
+    expect(store.db.prepare("SELECT thread_id FROM thread_projection WHERE thread_id='t-old'").get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

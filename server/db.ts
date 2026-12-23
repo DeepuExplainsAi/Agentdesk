@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 12;
+export const HIGHEST_SUPPORTED_MIGRATION = 13;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -188,6 +188,16 @@ export class Store {
         12,
         `
       CREATE TABLE command_receipts(command_id TEXT PRIMARY KEY CHECK(length(command_id)>0),accepted_at TEXT NOT NULL,first_event_seq INTEGER,last_event_seq INTEGER,result_json TEXT NOT NULL CHECK(json_valid(result_json)),CHECK((first_event_seq IS NULL AND last_event_seq IS NULL) OR (first_event_seq IS NOT NULL AND last_event_seq IS NOT NULL AND first_event_seq <= last_event_seq)));
+    `,
+      );
+      // AUD-03-017: turn executions. Thread cascades; provider session link is cleared when the session is deleted.
+      this.migrate(
+        13,
+        `
+      CREATE TABLE turn_executions(turn_id TEXT PRIMARY KEY CHECK(length(turn_id)>0),thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,provider_session_id TEXT REFERENCES provider_sessions(id) ON DELETE SET NULL,status TEXT NOT NULL CHECK(length(status)>0),started_at TEXT NOT NULL,completed_at TEXT,last_event_sequence INTEGER NOT NULL DEFAULT 0);
+      CREATE INDEX turn_executions_thread ON turn_executions(thread_id);
+      CREATE INDEX turn_executions_session ON turn_executions(provider_session_id);
+      CREATE INDEX turn_executions_active ON turn_executions(thread_id,started_at) WHERE completed_at IS NULL;
     `,
       );
     } catch (error) {

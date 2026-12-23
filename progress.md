@@ -292,3 +292,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - AUD-03-112 parent blocked (remaining holds lack spec definitions). Last story: AUD-03-001-A. Next: AUD-01-001 (open clauses: updater, listeners, 14 servers) or 003/004; prefer AUD-03-010/011/017 tables next if 001 not feasible.
 - Last story: AUD-03-010-A (parent closed). Next: AUD-03-011 command receipts table (migration 12); then AUD-03-017 turn executions (FK to provider_sessions), AUD-03-014 agents projection, AUD-03-008.
 - Last story: AUD-03-011-A. Stories since checkpoint 49: 001 (AUD-03-001-A), 010-A, 011-A = 3. Checkpoint 50 due after 2 more.
+- Last story: AUD-03-017-A. Stories since checkpoint 49: 001, 010-A, 011-A, 017-A = 4. Checkpoint 50 due after 1 more (next: AUD-03-014 agents projection, migration 14).

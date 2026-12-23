@@ -70,7 +70,7 @@ it('an older database gains command_receipts on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-receipts-old-'));
   let store = new Store(dir);
   store.db.prepare(insertSql).run('cmd-keep', '2026-01-01T00:00:00Z', null, null, '{}');
-  store.db.exec('DROP TABLE IF EXISTS command_receipts; DELETE FROM migrations WHERE version = 12;');
+  store.db.exec('DROP TABLE IF EXISTS command_receipts; DROP TABLE IF EXISTS turn_executions; DELETE FROM migrations WHERE version=13; DELETE FROM migrations WHERE version = 12;');
   store.close();
   store = new Store(dir);
   try {

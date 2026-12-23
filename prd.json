@@ -8,9 +8,9 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 820,
-    "passes_true": 215,
-    "passes_false": 605,
+    "total": 821,
+    "passes_true": 217,
+    "passes_false": 604,
     "blocked": 58,
     "by_phase": {
       "review": 9,
@@ -1891,8 +1891,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 87
+      "passes": true,
+      "order": 87,
+      "reason": null
     },
     {
       "id": "AUD-03-018",
@@ -14119,6 +14120,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1204 (## File 03 Data and co)",
       "order": 81
+    },
+    {
+      "id": "AUD-03-017-A",
+      "title": "Turn execution table (migration 13): turn id key, thread cascade, provider session link set null on delete, status, started and completed timestamps, last event sequence; indexes on thread, session and active running turns",
+      "acceptance": [
+        "server/db.ts: migration 13 creates turn_executions with FK thread_projection ON DELETE CASCADE and FK provider_sessions ON DELETE SET NULL; indexes turn_executions_thread, _session, _active (partial, completed null).",
+        "Test tests/aud-03-017-turn-executions.test.ts: 4 tests, red first (table missing). Covers indexes, key and FK refusals, set-null and cascade, and an upgrade from version 12.",
+        "Pins moved to 13. Parent AUD-03-017 closed; runs are still recorded in the runs collection, so the table is not yet written by the workflow path."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1210 (## File 03 Data and co)",
+      "order": 87
     }
   ]
 }
