@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 28;
+export const HIGHEST_SUPPORTED_MIGRATION = 29;
 
 export interface MigrationFinalization {
   checkpointBusy: number;
@@ -351,6 +351,15 @@ export class Store {
       ALTER TABLE agent_waits_next RENAME TO agent_waits;
       CREATE INDEX agent_waits_agent ON agent_waits(agent_id);
       CREATE INDEX agent_waits_routine ON agent_waits(routine_id) WHERE routine_id IS NOT NULL;
+    `,
+      );
+      // AUD-03-035: attachment registry with the SHA-256 checksum and draft TTL in validated metadata JSON.
+      this.migrate(
+        29,
+        `
+      CREATE TABLE attachment_files(attachment_id TEXT PRIMARY KEY CHECK(length(attachment_id)>0),owner_kind TEXT NOT NULL CHECK(length(owner_kind)>0),owner_id TEXT NOT NULL,original_filename TEXT NOT NULL,storage_path TEXT NOT NULL,metadata_json TEXT NOT NULL CHECK(json_valid(metadata_json) AND typeof(json_extract(metadata_json,'$.sha256')) = 'text' AND length(json_extract(metadata_json,'$.sha256')) = 64),created_at TEXT NOT NULL,last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
+      CREATE INDEX attachment_files_owner ON attachment_files(owner_kind, owner_id);
+      CREATE INDEX attachment_files_owner_attachment ON attachment_files(owner_kind, attachment_id);
     `,
       );
       const versionAfterOpen = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;

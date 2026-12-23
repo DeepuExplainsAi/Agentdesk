@@ -407,3 +407,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-033-A: migration 26 agent_waits (routine FK deferred until Agent Routines table). Parent 033 open. 32-file set green (131 tests), tsc 0.
 - AUD-03-044-A: migration 27 agent_routines (owner FK to agents_projection cascade). Channel routines open. Parent 044 open. 33-file set green (136 tests), tsc 0.
 - AUD-03-033-B: migration 28 rebuilds agent_waits with routine FK (set null). Parent 033 closed. Rewind fixtures in 27 test files reordered (28 restore before 26 drop). 34-file set green (140 tests), tsc 0.
+- AUD-03-035-A: migration 29 attachment_files (sha256 text 64 CHECK, 2 owner indexes). Parent 035 closed. 35-file set green (145 tests), tsc 0.

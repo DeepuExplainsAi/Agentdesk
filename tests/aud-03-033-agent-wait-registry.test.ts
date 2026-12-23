@@ -59,7 +59,7 @@ it('stores a wait with and without a routine, and refuses a duplicate wait id', 
 it('an older database gains agent_waits on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-wait-old-'));
   let store = new Store(dir);
-  store.db.exec('DROP INDEX IF EXISTS agent_waits_agent; DROP INDEX IF EXISTS agent_waits_routine; DROP INDEX IF EXISTS agent_routines_owner; DROP INDEX IF EXISTS agent_waits_agent; DROP INDEX IF EXISTS agent_waits_routine; DROP TABLE IF EXISTS agent_waits; DELETE FROM migrations WHERE version=28; DROP TABLE IF EXISTS agent_routines; DELETE FROM migrations WHERE version=27; DROP TABLE IF EXISTS agent_waits; DELETE FROM migrations WHERE version = 26;');
+  store.db.exec('DROP INDEX IF EXISTS agent_waits_agent; DROP INDEX IF EXISTS agent_waits_routine; DROP INDEX IF EXISTS agent_routines_owner; DROP INDEX IF EXISTS agent_waits_agent; DROP INDEX IF EXISTS agent_waits_routine; DROP INDEX IF EXISTS attachment_files_owner; DROP INDEX IF EXISTS attachment_files_owner_attachment; DROP TABLE IF EXISTS attachment_files; DELETE FROM migrations WHERE version=29; DROP TABLE IF EXISTS agent_waits; DELETE FROM migrations WHERE version=28; DROP TABLE IF EXISTS agent_routines; DELETE FROM migrations WHERE version=27; DROP TABLE IF EXISTS agent_waits; DELETE FROM migrations WHERE version = 26;');
   store.close();
   store = new Store(dir);
   try {
