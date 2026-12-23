@@ -322,3 +322,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-027-B. Stories since checkpoint 54: 037-A, 027-B (2). Next: AUD-03-028 resumable import logic or AUD-03-020 reconciliation.
 - Last story: AUD-03-028-B. Stories since checkpoint 54: 037-A, 027-B, 028-B (3). Next: 2 more then checkpoint 55.
 - Last story: AUD-03-045-A. Stories since checkpoint 54: 037-A, 027-B, 028-B, 045-A (4). Next: one more story, then checkpoint 55 (full suite).
+- Stories since checkpoint 54: 037-A, 027-B, 028-B, 045-A, 047-A (5). Checkpoint 55 running (/tmp/vitest_loop55.log).

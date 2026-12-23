@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 837,
-    "passes_true": 255,
+    "total": 838,
+    "passes_true": 256,
     "passes_false": 582,
     "blocked": 58,
     "by_phase": {
@@ -14397,6 +14397,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1238 (## File 03 Data and co)",
       "order": 108
+    },
+    {
+      "id": "AUD-03-047-A",
+      "title": "Agent routine run table (migration 33): run id key, routine cascade, kind, source and status enumerations, unique trigger and scheduled time, unique correlation id, open-status index",
+      "acceptance": [
+        "server/db.ts: migration 33 creates agent_routine_runs with CHECKs on run kind, run source (nullable), and the seven-value status; UNIQUE(trigger_id, scheduled_at); UNIQUE correlation_id; indexes agent_routine_runs_routine_time and partial agent_routine_runs_open.",
+        "Test tests/aud-03-047-agent-routine-runs.test.ts: 6 tests, red first (table missing). Two test fixtures were corrected during the red-green cycle (a duplicate correlation id and a duplicate trigger and time in the fixture, not in the product). Covers keys and indexes, duplicate refusal, enumerations, the routine foreign key with cascade, the open-status plan, and an upgrade from version 32.",
+        "Decision: the channel run table waits for a channel table with no spec row yet. Parent AUD-03-047 stays open for that table."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1240 (## File 03 Data and co)",
+      "order": 109
     }
   ]
 }

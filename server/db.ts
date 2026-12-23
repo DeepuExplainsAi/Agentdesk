@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 32;
+export const HIGHEST_SUPPORTED_MIGRATION = 33;
 
 export interface MigrationFinalization {
   checkpointBusy: number;
@@ -405,6 +405,15 @@ export class Store {
         `
       CREATE TABLE agent_routine_schedules(trigger_id TEXT PRIMARY KEY CHECK(length(trigger_id)>0),routine_id TEXT NOT NULL UNIQUE REFERENCES agent_routines(routine_id) ON DELETE CASCADE,schedule_json TEXT NOT NULL CHECK(json_valid(schedule_json) AND typeof(json_extract(schedule_json,'$.frequency')) = 'text'),next_run_at TEXT NOT NULL,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
       CREATE INDEX agent_routine_schedules_next ON agent_routine_schedules(next_run_at);
+    `,
+      );
+      // AUD-03-047: agent routine run history; unique per trigger and scheduled time, unique correlation id, open-status index.
+      this.migrate(
+        33,
+        `
+      CREATE TABLE agent_routine_runs(run_id TEXT PRIMARY KEY CHECK(length(run_id)>0),routine_id TEXT NOT NULL REFERENCES agent_routines(routine_id) ON DELETE CASCADE,owner_id TEXT NOT NULL,trigger_id TEXT NOT NULL,run_kind TEXT NOT NULL CHECK(run_kind IN ('scheduled','manual')),scheduled_at TEXT NOT NULL,routine_name TEXT NOT NULL,instruction_snapshot TEXT NOT NULL,correlation_id TEXT UNIQUE,run_source TEXT CHECK(run_source IS NULL OR run_source IN ('test','script','webhook')),status TEXT NOT NULL CHECK(status IN ('queued','running','needs_attention','succeeded','failed','interrupted','cancelled')),error_text TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,UNIQUE(trigger_id,scheduled_at));
+      CREATE INDEX agent_routine_runs_routine_time ON agent_routine_runs(routine_id, scheduled_at);
+      CREATE INDEX agent_routine_runs_open ON agent_routine_runs(status) WHERE status IN ('queued','running','needs_attention');
     `,
       );
       const versionAfterOpen = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;
