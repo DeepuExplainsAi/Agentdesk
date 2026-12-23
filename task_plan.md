@@ -397,3 +397,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-026-A: migration 19 thread_file_touches (no FK per spec row). Parent 026 closed. 22-file set green (93 tests), tsc 0.
 - AUD-03-027-A: migration 20 (fts5 trigram contentless, map, state singleton, 3 triggers). Parent stays open: backfill and runtime search not built. 23-file set green (98 tests), tsc 0.
 - AUD-03-028-A: migration 21 (3 tables, 3 partial pending indexes). Parent open: resumable import logic not built. 24-file set green (104 tests), tsc 0.
+- AUD-03-029-A: migration 22 mailbox_messages. Parent 029 closed (row names only this table). 25-file set green (108 tests), tsc 0.

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 21;
+export const HIGHEST_SUPPORTED_MIGRATION = 22;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -281,6 +281,13 @@ export class Store {
       CREATE INDEX provider_history_items_pending ON provider_history_staging_items(session_id,turn_id) WHERE imported = 0;
       CREATE TABLE provider_history_staging_turns(session_id TEXT NOT NULL,turn_id TEXT NOT NULL,turn_status TEXT NOT NULL,started_epoch INTEGER NOT NULL CHECK(started_epoch >= 0),complete INTEGER NOT NULL DEFAULT 0 CHECK(complete IN (0,1)),imported INTEGER NOT NULL DEFAULT 0 CHECK(imported IN (0,1)),PRIMARY KEY(session_id,turn_id));
       CREATE INDEX provider_history_turns_pending ON provider_history_staging_turns(session_id,turn_id) WHERE imported = 0;
+    `,
+      );
+      // AUD-03-029: durable root for every queued agent prompt or inter-agent transfer.
+      this.migrate(
+        22,
+        `
+      CREATE TABLE mailbox_messages(message_id TEXT PRIMARY KEY CHECK(length(message_id)>0),sender_kind TEXT NOT NULL CHECK(length(sender_kind)>0),sender_agent_id TEXT,body_text TEXT NOT NULL,reply_to_message_id TEXT,created_at TEXT NOT NULL,payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
     `,
       );
     } catch (error) {

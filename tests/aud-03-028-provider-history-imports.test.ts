@@ -110,7 +110,7 @@ it('an older database gains the import tables on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-history-import-old-'));
   let store = new Store(dir);
   store.db.exec(
-    'DROP INDEX IF EXISTS provider_history_items_pending; DROP INDEX IF EXISTS provider_history_turns_pending; DROP INDEX IF EXISTS provider_history_jobs_pending; DROP TABLE IF EXISTS provider_history_staging_items; DROP TABLE IF EXISTS provider_history_staging_turns; DROP TABLE IF EXISTS provider_history_import_jobs; DELETE FROM migrations WHERE version = 21;',
+    'DROP INDEX IF EXISTS provider_history_items_pending; DROP INDEX IF EXISTS provider_history_turns_pending; DROP INDEX IF EXISTS provider_history_jobs_pending; DROP TABLE IF EXISTS provider_history_staging_items; DROP TABLE IF EXISTS provider_history_staging_turns; DROP TABLE IF EXISTS mailbox_messages; DELETE FROM migrations WHERE version=22; DROP TABLE IF EXISTS provider_history_import_jobs; DELETE FROM migrations WHERE version = 21;',
   );
   store.close();
   store = new Store(dir);
