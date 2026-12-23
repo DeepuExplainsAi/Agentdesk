@@ -1,0 +1,91 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 row "Thread Messages" (AUD-03-019): composite key (thread, message), cascading from Threads,
+// ordinal position, delivery status, validated JSON content, and the four named indexes.
+const thread = (id: string) => ({ id, agentId: 'a1', name: 'T', archived: false, createdAt: 1 }) as any;
+const insertSql =
+  'INSERT INTO thread_messages(thread_id, message_id, turn_id, author_role, delivery_status, item_type, created_at, ordinal_position, content_json, last_event_sequence) VALUES (?,?,?,?,?,?,?,?,?,?)';
+const row = (threadId: string, messageId: string, ordinal: number, content = '{"text":"hi"}') =>
+  [threadId, messageId, null, 'person', 'delivered', null, '2026-01-01T00:00:00Z', ordinal, content, 0] as const;
+
+it('migration 9 creates thread_messages with the four named indexes', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-messages-'));
+  const store = new Store(dir);
+  try {
+    const cols = store.db.prepare("PRAGMA table_info('thread_messages')").all().map((r: any) => r.name);
+    expect(cols).toEqual(expect.arrayContaining(['thread_id', 'message_id', 'turn_id', 'author_role', 'delivery_status', 'item_type', 'created_at', 'ordinal_position', 'content_json', 'last_event_sequence']));
+    const idx = store.db.prepare("PRAGMA index_list('thread_messages')").all().map((r: any) => r.name as string);
+    expect(idx).toEqual(expect.arrayContaining(['thread_messages_ordinal', 'thread_messages_turn', 'thread_messages_display', 'thread_messages_visible']));
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=9').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('the thread and message pair is the primary key', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-messages-pk-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.put('threads', thread('t2'));
+    const insert = store.db.prepare(insertSql);
+    insert.run(...row('t1', 'm1', 1));
+    expect(() => insert.run(...row('t1', 'm1', 2))).toThrow();
+    insert.run(...row('t2', 'm1', 1));
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('content must be valid JSON and the message id must not be empty', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-messages-json-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    const insert = store.db.prepare(insertSql);
+    expect(() => insert.run(...row('t1', 'm1', 1, 'not json'))).toThrow();
+    expect(() => insert.run(...row('t1', '', 1))).toThrow();
+    insert.run(...row('t1', 'm2', 2, '{"text":"ok","attachments":[],"toolTrace":[]}'));
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('deleting the thread removes its messages', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-messages-cascade-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.db.prepare(insertSql).run(...row('t1', 'm1', 1));
+    store.remove('threads', 't1');
+    const n = store.db.prepare('SELECT COUNT(*) AS n FROM thread_messages').get() as { n: number };
+    expect(n.n).toBe(0);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database gains thread_messages on open and keeps its threads', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-thread-messages-old-'));
+  let store = new Store(dir);
+  store.put('threads', thread('t-old'));
+  store.db.exec('DROP TABLE IF EXISTS thread_messages; DELETE FROM migrations WHERE version = 9;');
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='thread_messages'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=9').get()).toBeDefined();
+    expect(store.db.prepare("SELECT thread_id FROM thread_projection WHERE thread_id='t-old'").get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

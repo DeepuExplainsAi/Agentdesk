@@ -72,6 +72,8 @@ it('an older database without the two tables gains them on open and keeps its th
   store.db.exec(`
     DROP TABLE IF EXISTS thread_message_tombstones;
     DROP TABLE IF EXISTS thread_pinned_messages;
+    DROP TABLE IF EXISTS thread_messages;
+    DELETE FROM migrations WHERE version = 9;
     DROP TABLE IF EXISTS provider_sessions;
     DELETE FROM migrations WHERE version = 8;
     DELETE FROM migrations WHERE version = 7;

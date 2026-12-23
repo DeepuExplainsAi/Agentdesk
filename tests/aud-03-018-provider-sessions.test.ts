@@ -78,7 +78,7 @@ it('an older database gains the provider_sessions table on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-prov-old-'));
   let store = new Store(dir);
   store.put('threads', thread('t-old'));
-  store.db.exec('DROP TABLE IF EXISTS provider_sessions; DELETE FROM migrations WHERE version = 8;');
+  store.db.exec('DROP TABLE IF EXISTS thread_messages; DELETE FROM migrations WHERE version = 9; DROP TABLE IF EXISTS provider_sessions; DELETE FROM migrations WHERE version = 8;');
   store.close();
   store = new Store(dir);
   try {

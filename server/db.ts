@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 8;
+export const HIGHEST_SUPPORTED_MIGRATION = 9;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -146,6 +146,17 @@ export class Store {
         `
       CREATE TABLE provider_sessions(id TEXT PRIMARY KEY CHECK(length(id)>0),thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,provider_family TEXT NOT NULL CHECK(provider_family IN ('claude','codex','opencode','gemini','acp')),external_session_id TEXT NOT NULL CHECK(length(external_session_id)>0),model_id TEXT NOT NULL,reasoning_effort TEXT NOT NULL,state TEXT NOT NULL CHECK(state IN ('active','inactive','failed')),resume_pointer TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,last_event_sequence INTEGER NOT NULL DEFAULT 0,UNIQUE(provider_family,external_session_id));
       CREATE INDEX provider_sessions_thread ON provider_sessions(thread_id);
+    `,
+      );
+      // AUD-03-019: thread messages keyed by (thread, message), ordered by ordinal, with validated JSON content.
+      this.migrate(
+        9,
+        `
+      CREATE TABLE thread_messages(thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,message_id TEXT NOT NULL CHECK(length(message_id)>0),turn_id TEXT,author_role TEXT NOT NULL CHECK(length(author_role)>0),delivery_status TEXT NOT NULL,item_type TEXT,created_at TEXT NOT NULL,ordinal_position INTEGER NOT NULL,content_json TEXT NOT NULL CHECK(json_valid(content_json)),last_event_sequence INTEGER NOT NULL DEFAULT 0,PRIMARY KEY(thread_id,message_id));
+      CREATE INDEX thread_messages_ordinal ON thread_messages(thread_id,ordinal_position);
+      CREATE INDEX thread_messages_turn ON thread_messages(thread_id,turn_id);
+      CREATE INDEX thread_messages_display ON thread_messages(thread_id,created_at,ordinal_position);
+      CREATE INDEX thread_messages_visible ON thread_messages(thread_id,delivery_status,ordinal_position);
     `,
       );
     } catch (error) {

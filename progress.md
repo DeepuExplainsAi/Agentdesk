@@ -286,3 +286,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-020-A / 021-A. Next: full suite checkpoint 48 (6 stories since 47).
 - Checkpoint 48 (after 020-A/021-A): 406 files, 1329 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop48.log.
 - Last story: AUD-03-018-A. Next: AUD-03-019-A (thread messages table, migration 9).
+- Last story: AUD-03-019-A. Next: check checkpoint timing (5 stories since 48 at 020-A, 021-A, 018-A, 019-A = 4). Next open story AUD-03-112 (drain hold states) or 016 (spec-owner).
