@@ -401,3 +401,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-030-A: migration 23 mailbox_deliveries. Parent 030 closed. 26-file set green (112 tests), tsc 0.
 - AUD-03-031-A: migration 24 mailbox_idempotency_keys. Parent 031 closed. 27-file set green (115 tests), tsc 0.
 - AUD-03-032-A: migration 25 mailbox_queue_state. Parent 032 closed. Decision: reserved global id not named in spec, not fixed in schema. 28-file set green (118 tests), tsc 0.
+- AUD-03-111-A: server/delivery-status.ts (pure transitions, 6 tests). Parent 111 open: unlock consumers not built. Decision recorded in crosswalk row.
