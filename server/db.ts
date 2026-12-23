@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 23;
+export const HIGHEST_SUPPORTED_MIGRATION = 24;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -297,6 +297,13 @@ export class Store {
       CREATE TABLE mailbox_deliveries(delivery_id TEXT PRIMARY KEY CHECK(length(delivery_id)>0),message_id TEXT NOT NULL REFERENCES mailbox_messages(message_id) ON DELETE CASCADE,recipient_agent_id TEXT NOT NULL CHECK(length(recipient_agent_id)>0),delivery_status TEXT NOT NULL,turn_id TEXT,error_text TEXT,created_at TEXT NOT NULL,metadata_json TEXT NOT NULL CHECK(json_valid(metadata_json)),last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
       CREATE INDEX mailbox_deliveries_message ON mailbox_deliveries(message_id);
       CREATE INDEX mailbox_deliveries_recipient ON mailbox_deliveries(recipient_agent_id, delivery_status);
+    `,
+      );
+      // AUD-03-031: one row per submitted idempotency key, so retried submissions do not queue duplicate runs.
+      this.migrate(
+        24,
+        `
+      CREATE TABLE mailbox_idempotency_keys(idempotency_key TEXT PRIMARY KEY CHECK(length(idempotency_key)>0),message_id TEXT NOT NULL);
     `,
       );
     } catch (error) {

@@ -399,3 +399,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-028-A: migration 21 (3 tables, 3 partial pending indexes). Parent open: resumable import logic not built. 24-file set green (104 tests), tsc 0.
 - AUD-03-029-A: migration 22 mailbox_messages. Parent 029 closed (row names only this table). 25-file set green (108 tests), tsc 0.
 - AUD-03-030-A: migration 23 mailbox_deliveries. Parent 030 closed. 26-file set green (112 tests), tsc 0.
+- AUD-03-031-A: migration 24 mailbox_idempotency_keys. Parent 031 closed. 27-file set green (115 tests), tsc 0.

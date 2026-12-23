@@ -76,7 +76,7 @@ it('lists a recipient queue by recipient agent id, and rejects invalid metadata 
 it('an older database gains mailbox_deliveries on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-mailbox-del-old-'));
   let store = new Store(dir);
-  store.db.exec('DROP INDEX IF EXISTS mailbox_deliveries_message; DROP INDEX IF EXISTS mailbox_deliveries_recipient; DROP TABLE IF EXISTS mailbox_deliveries; DELETE FROM migrations WHERE version = 23;');
+  store.db.exec('DROP INDEX IF EXISTS mailbox_deliveries_message; DROP INDEX IF EXISTS mailbox_deliveries_recipient; DROP TABLE IF EXISTS mailbox_idempotency_keys; DELETE FROM migrations WHERE version=24; DROP TABLE IF EXISTS mailbox_deliveries; DELETE FROM migrations WHERE version = 23;');
   store.close();
   store = new Store(dir);
   try {

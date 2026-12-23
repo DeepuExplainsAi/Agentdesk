@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 830,
-    "passes_true": 238,
-    "passes_false": 592,
+    "passes_true": 239,
+    "passes_false": 591,
     "blocked": 58,
     "by_phase": {
       "review": 9,
@@ -2156,8 +2156,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 101
+      "passes": true,
+      "order": 101,
+      "reason": null
     },
     {
       "id": "AUD-03-032",
