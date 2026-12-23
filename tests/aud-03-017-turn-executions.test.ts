@@ -69,7 +69,7 @@ it('an older database gains turn_executions on open and keeps its threads', () =
   const dir = mkdtempSync(join(tmpdir(), 'ad-turn-old-'));
   let store = new Store(dir);
   store.put('threads', thread('t-old'));
-  store.db.exec('DROP TABLE IF EXISTS turn_executions; DELETE FROM migrations WHERE version = 13;');
+  store.db.exec('DROP TABLE IF EXISTS agents_projection; DELETE FROM migrations WHERE version=14; DROP TABLE IF EXISTS turn_executions; DELETE FROM migrations WHERE version = 13;');
   store.close();
   store = new Store(dir);
   try {

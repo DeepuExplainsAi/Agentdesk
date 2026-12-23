@@ -293,3 +293,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-010-A (parent closed). Next: AUD-03-011 command receipts table (migration 12); then AUD-03-017 turn executions (FK to provider_sessions), AUD-03-014 agents projection, AUD-03-008.
 - Last story: AUD-03-011-A. Stories since checkpoint 49: 001 (AUD-03-001-A), 010-A, 011-A = 3. Checkpoint 50 due after 2 more.
 - Last story: AUD-03-017-A. Stories since checkpoint 49: 001, 010-A, 011-A, 017-A = 4. Checkpoint 50 due after 1 more (next: AUD-03-014 agents projection, migration 14).
+- Checkpoint 50 running after stories 001, 010-A, 011-A, 017-A, 014-A (5).

@@ -10,7 +10,7 @@ const log = (store: Store) =>
   store.db.prepare('SELECT seq, entity, entity_id AS id, op FROM change_log ORDER BY seq').all() as any[];
 
 it('the migration is supported and is version 6', () => {
-  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(13);
+  expect(HIGHEST_SUPPORTED_MIGRATION).toBe(14);
 });
 
 it('each message insert, update and delete appends one ordered change row', () => {
@@ -42,7 +42,7 @@ it('an older database without the change log is migrated on open', () => {
     DROP TRIGGER IF EXISTS message_change_update;
     DROP TRIGGER IF EXISTS message_change_delete;
     DROP TABLE IF EXISTS change_log;
-    DROP TABLE IF EXISTS thread_message_tombstones; DROP TABLE IF EXISTS thread_pinned_messages; DROP TABLE IF EXISTS provider_sessions; DROP TABLE IF EXISTS thread_messages; DROP TABLE IF EXISTS thread_metadata; DROP TABLE IF EXISTS orchestration_events; DROP TABLE IF EXISTS command_receipts; DROP TABLE IF EXISTS turn_executions; DELETE FROM migrations WHERE version=13; DELETE FROM migrations WHERE version=12; DELETE FROM migrations WHERE version=11; DELETE FROM migrations WHERE version=10; DELETE FROM migrations WHERE version=9; DELETE FROM migrations WHERE version=8; DELETE FROM migrations WHERE version=7; 
+    DROP TABLE IF EXISTS thread_message_tombstones; DROP TABLE IF EXISTS thread_pinned_messages; DROP TABLE IF EXISTS provider_sessions; DROP TABLE IF EXISTS thread_messages; DROP TABLE IF EXISTS thread_metadata; DROP TABLE IF EXISTS orchestration_events; DROP TABLE IF EXISTS command_receipts; DROP TABLE IF EXISTS turn_executions; DROP TABLE IF EXISTS agents_projection; DELETE FROM migrations WHERE version=14; DELETE FROM migrations WHERE version=13; DELETE FROM migrations WHERE version=12; DELETE FROM migrations WHERE version=11; DELETE FROM migrations WHERE version=10; DELETE FROM migrations WHERE version=9; DELETE FROM migrations WHERE version=8; DELETE FROM migrations WHERE version=7; 
     DELETE FROM migrations WHERE version=6;
   `);
   store.close();

@@ -8,9 +8,9 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 821,
-    "passes_true": 217,
-    "passes_false": 604,
+    "total": 822,
+    "passes_true": 219,
+    "passes_false": 603,
     "blocked": 58,
     "by_phase": {
       "review": 9,
@@ -1822,8 +1822,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 84
+      "passes": true,
+      "order": 84,
+      "reason": null
     },
     {
       "id": "AUD-03-015",
@@ -14135,6 +14136,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1210 (## File 03 Data and co)",
       "order": 87
+    },
+    {
+      "id": "AUD-03-014-A",
+      "title": "Agents projection table (migration 14): agent id key, primary thread, active model, updated timestamp, sort order, validated configuration JSON capped at 32 shared folders, last event sequence; ordered index by sort order and agent id",
+      "acceptance": [
+        "server/db.ts: migration 14 creates agents_projection with json_valid and json_type/json_array_length CHECKs (sharedFolders array at most 32) and index agents_projection_order.",
+        "Test tests/aud-03-014-agents-projection.test.ts: 5 tests, red first (table missing). Covers the index, key and JSON checks, the 32-folder cap (32 accepted, 33 refused), scan order, and an upgrade from version 13.",
+        "Decision: the repo has no shared-folder field on agents yet, so the CHECK uses the spec key sharedFolders. Parent AUD-03-014 closed; the agents collection is still the live store."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1207 (## File 03 Data and co)",
+      "order": 84
     }
   ]
 }

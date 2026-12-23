@@ -1,0 +1,89 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 row "Agents Projection" (AUD-03-014): agent id key, primary thread, active model, sort order,
+// validated configuration JSON, last event sequence. Ordered scan by sort order then agent id.
+// Shared folders are capped at 32 (the spec's configuration JSON key is sharedFolders).
+const insertSql =
+  'INSERT INTO agents_projection(agent_id, primary_thread_id, active_model_id, updated_at, sort_order, config_json, last_event_sequence) VALUES (?,?,?,?,?,?,?)';
+const folders = (n: number) => JSON.stringify({ sharedFolders: Array.from({ length: n }, (_, i) => `f${i}`) });
+
+it('migration 14 creates agents_projection with the ordered index', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-agents-proj-'));
+  const store = new Store(dir);
+  try {
+    const cols = store.db.prepare("PRAGMA table_info('agents_projection')").all() as Array<{ name: string; pk: number }>;
+    expect(cols.map((c) => c.name)).toEqual(expect.arrayContaining(['agent_id', 'primary_thread_id', 'active_model_id', 'updated_at', 'sort_order', 'config_json', 'last_event_sequence']));
+    expect(cols.find((c) => c.pk === 1)?.name).toBe('agent_id');
+    const idx = store.db.prepare("PRAGMA index_list('agents_projection')").all().map((r: any) => r.name as string);
+    expect(idx).toEqual(expect.arrayContaining(['agents_projection_order']));
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=14').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an agent id is unique, and the configuration must be valid JSON', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-agents-proj-key-'));
+  const store = new Store(dir);
+  try {
+    const insert = store.db.prepare(insertSql);
+    insert.run('a1', null, 'model-x', null, 1, '{}', 0);
+    expect(() => insert.run('a1', null, 'model-x', null, 2, '{}', 0)).toThrow();
+    expect(() => insert.run('a2', null, 'model-x', null, 2, 'not json', 0)).toThrow();
+    expect(() => insert.run('', null, 'model-x', null, 2, '{}', 0)).toThrow();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('shared folders are capped at 32 per agent', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-agents-proj-folders-'));
+  const store = new Store(dir);
+  try {
+    const insert = store.db.prepare(insertSql);
+    insert.run('a1', null, 'model-x', null, 1, folders(32), 0);
+    expect(() => insert.run('a2', null, 'model-x', null, 2, folders(33), 0)).toThrow();
+    insert.run('a3', null, 'model-x', null, 3, '{}', 0);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('agents scan in sort order, then by agent id', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-agents-proj-order-'));
+  const store = new Store(dir);
+  try {
+    const insert = store.db.prepare(insertSql);
+    insert.run('b', null, 'm', null, 2, '{}', 0);
+    insert.run('a', null, 'm', null, 2, '{}', 0);
+    insert.run('c', null, 'm', null, 1, '{}', 0);
+    const order = store.db.prepare('SELECT agent_id FROM agents_projection ORDER BY sort_order, agent_id').all().map((r: any) => r.agent_id);
+    expect(order).toEqual(['c', 'a', 'b']);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database gains agents_projection on open', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-agents-proj-old-'));
+  let store = new Store(dir);
+  store.db.prepare(insertSql).run('keep', null, 'm', null, 1, '{}', 0);
+  store.db.exec('DROP TABLE IF EXISTS agents_projection; DELETE FROM migrations WHERE version = 14;');
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='agents_projection'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=14').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

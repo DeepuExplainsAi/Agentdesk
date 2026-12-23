@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 13;
+export const HIGHEST_SUPPORTED_MIGRATION = 14;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -198,6 +198,14 @@ export class Store {
       CREATE INDEX turn_executions_thread ON turn_executions(thread_id);
       CREATE INDEX turn_executions_session ON turn_executions(provider_session_id);
       CREATE INDEX turn_executions_active ON turn_executions(thread_id,started_at) WHERE completed_at IS NULL;
+    `,
+      );
+      // AUD-03-014: agents projection in sort order; configuration JSON with at most 32 shared folders.
+      this.migrate(
+        14,
+        `
+      CREATE TABLE agents_projection(agent_id TEXT PRIMARY KEY CHECK(length(agent_id)>0),primary_thread_id TEXT,active_model_id TEXT NOT NULL,updated_at TEXT,sort_order INTEGER NOT NULL,config_json TEXT NOT NULL CHECK(json_valid(config_json)) CHECK(json_type(config_json,'$.sharedFolders') IS NULL OR (json_type(config_json,'$.sharedFolders')='array' AND json_array_length(config_json,'$.sharedFolders')<=32)),last_event_sequence INTEGER NOT NULL DEFAULT 0);
+      CREATE INDEX agents_projection_order ON agents_projection(sort_order,agent_id);
     `,
       );
     } catch (error) {
