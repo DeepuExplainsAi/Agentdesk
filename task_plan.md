@@ -411,3 +411,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-036-A: migration 30 (4 tables, composite keys, date-range indexes). Parent 036 open (worker not built). Full suite 434 files, 1452 passed, 2 skipped, 0 failed (checkpoint 54, log /tmp/mig30all.log).
 - AUD-03-037-A: migration 31 agent memories (3 structures, triggers). Parent 037 closed. 37-file set green (157 tests), tsc 0.
 - Bookkeeping closures: AUD-03-012 (012-A), 013 (013-A, 013-B), 019 (019-A with 012-A and 027-A triggers). Write paths not moved.
+- AUD-03-027-B: server/message-search-backfill.ts (batched, resumable, no double index). Parent 027 closed. 3 tests green, tsc 0.
