@@ -39,7 +39,7 @@ export class Store {
     this.db = new DatabaseSync(join(dir, 'agentdesk.db'));
     this.statements = new StatementCache(64, (sql) => this.db.prepare(sql));
     try {
-      this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000;');
+      this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-65536; PRAGMA wal_autocheckpoint=2000;');
       // Spec file 00 row 144: trusted schema off and the 65,536-page maximum on this handle.
       applyDatabaseCaps(this.db);
       // Spec file 01, row 4: a database newer than this binary is refused before any migration or write.
@@ -180,6 +180,11 @@ export class Store {
       throw error;
     }
   }
+  /** AUD-03-001: automatic checkpoint at 2,000 frames; 8,000 while the background checkpointer worker runs. */
+  useWorkerCheckpoints(active: boolean): void {
+    this.db.exec(`PRAGMA wal_autocheckpoint=${active ? 8000 : 2000}`);
+  }
+
   migrate(version: number, sql: string) {
     if (!Number.isSafeInteger(version) || version < 1)
       throw new Error('Migration version must be a positive integer');

@@ -60,6 +60,8 @@ const dir = resolve(process.env.AGENTDESK_DATA_DIR || '.agentdesk');
 export const core = new Core(await Store.open(dir));
 // Spec file 00, row 223: WAL checkpoints run on a worker thread, every 60 seconds, stopped at shutdown.
 const stopWalCheckpoints = startWalCheckpointer(join(dir, 'agentdesk.db'), 60000);
+// AUD-03-001: the automatic checkpoint rises to 8,000 frames while the checkpointer worker runs.
+core.store.useWorkerCheckpoints(true);
 // Spec file 01, section 8.9 row 2: the counting checkpoint loop runs off real store commits; stopped before the store closes.
 const walCheckpoints = startCheckpointLoop(core.store, {
   runPass: () => checkpointWal(join(dir, 'agentdesk.db')),

@@ -8,10 +8,10 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 817,
-    "passes_true": 209,
-    "passes_false": 608,
-    "blocked": 57,
+    "total": 818,
+    "passes_true": 211,
+    "passes_false": 607,
+    "blocked": 58,
     "by_phase": {
       "review": 9,
       "P1": 285,
@@ -1557,8 +1557,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 71
+      "passes": true,
+      "order": 71,
+      "reason": null
     },
     {
       "id": "AUD-03-002",
@@ -2645,7 +2646,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 129
+      "order": 129,
+      "blocked": true,
+      "reason": "Remaining holds have no spec definition: providers-not-ready (readiness signal), endpoint-reload (trigger), routine start backoff (duration and trigger), machine (RAM threshold default; watchdog threshold is a user preference), drain-running (drain is synchronous, would be a stub); one-turn depends on blocked AUD-01-080. Built: usage-limit, sign-in, channel, task-limit, stopped-turn, provider-start, provider-turn, active-turn, compaction, channel-pause."
     },
     {
       "id": "AUD-03-112-A",
@@ -14069,6 +14072,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1209 (## File 03 Data and co)",
       "order": 86
+    },
+    {
+      "id": "AUD-03-001-A",
+      "title": "Engine settings: normal synchronous durability, 65,536 KiB negative cache budget, 2,000-frame automatic checkpoint raised to 8,000 while the checkpointer worker runs (Store.useWorkerCheckpoints, called from server startup)",
+      "acceptance": [
+        "server/db.ts: constructor PRAGMAs synchronous=NORMAL, cache_size=-65536, wal_autocheckpoint=2000 (WAL, foreign keys and 5,000 ms busy timeout kept). Method useWorkerCheckpoints(active) sets 8000 or 2000.",
+        "server/index.ts: useWorkerCheckpoints(true) after startWalCheckpointer.",
+        "Test tests/aud-03-001-engine-settings.test.ts: 2 tests, red first (method missing; pragma values). Crosswalk row 1 updated."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1189 (## File 03 Data and co)",
+      "order": 71
     }
   ]
 }
