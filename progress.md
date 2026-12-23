@@ -320,3 +320,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 54: 434 files, 1452 passed, 2 skipped, 0 failed (after 033-A, 044-A, 033-B, 035-A, 036-A). Next open: AUD-03-037 agent memories tiers (3 structures) or AUD-03-036 worker.
 - Last story: AUD-03-037-A (after checkpoint 54). Next open: AUD-03-038 (check row).
 - Last story: AUD-03-027-B. Stories since checkpoint 54: 037-A, 027-B (2). Next: AUD-03-028 resumable import logic or AUD-03-020 reconciliation.
+- Last story: AUD-03-028-B. Stories since checkpoint 54: 037-A, 027-B, 028-B (3). Next: 2 more then checkpoint 55.
