@@ -68,7 +68,7 @@ it('an older database gains thread_activities on open and keeps its threads', ()
   const dir = mkdtempSync(join(tmpdir(), 'ad-activities-old-'));
   let store = new Store(dir);
   store.put('threads', thread('t-old'));
-  store.db.exec('DROP TABLE IF EXISTS thread_activities; DELETE FROM migrations WHERE version = 15;');
+  store.db.exec('DROP TABLE IF EXISTS thread_summaries; DELETE FROM migrations WHERE version=16; DROP TABLE IF EXISTS thread_activities; DELETE FROM migrations WHERE version = 15;');
   store.close();
   store = new Store(dir);
   try {

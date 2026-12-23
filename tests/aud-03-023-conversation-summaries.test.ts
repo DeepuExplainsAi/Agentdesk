@@ -1,0 +1,76 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 row "Thread Conversation Summaries" (AUD-03-023): summary id key, thread cascade, nullable
+// through-message id, summary text, estimated token count, created timestamp, last event sequence. Indexed on thread.
+const thread = (id: string) => ({ id, agentId: 'a1', name: 'T', archived: false, createdAt: 1 }) as any;
+const insertSql =
+  'INSERT INTO thread_summaries(summary_id, thread_id, through_message_id, summary_text, estimated_tokens, created_at, last_event_sequence) VALUES (?,?,?,?,?,?,?)';
+
+it('migration 16 creates thread_summaries with the thread index', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-summaries-'));
+  const store = new Store(dir);
+  try {
+    const cols = store.db.prepare("PRAGMA table_info('thread_summaries')").all() as Array<{ name: string; pk: number }>;
+    expect(cols.map((c) => c.name)).toEqual(expect.arrayContaining(['summary_id', 'thread_id', 'through_message_id', 'summary_text', 'estimated_tokens', 'created_at', 'last_event_sequence']));
+    expect(cols.find((c) => c.pk === 1)?.name).toBe('summary_id');
+    const idx = store.db.prepare("PRAGMA index_list('thread_summaries')").all().map((r: any) => r.name as string);
+    expect(idx).toEqual(expect.arrayContaining(['thread_summaries_thread']));
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=16').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('a summary id is unique, the token estimate is not negative, and the thread must exist', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-summaries-key-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    const insert = store.db.prepare(insertSql);
+    insert.run('s1', 't1', null, 'So far: ...', 120, '2026-01-01T00:00:00Z', 5);
+    expect(() => insert.run('s1', 't1', null, 'again', 10, '2026-01-01T00:00:00Z', 6)).toThrow();
+    expect(() => insert.run('s2', 't1', null, 'neg', -1, '2026-01-01T00:00:00Z', 6)).toThrow();
+    expect(() => insert.run('s3', 'missing', null, 'orphan', 10, '2026-01-01T00:00:00Z', 6)).toThrow();
+    insert.run('s4', 't1', 'm-9', 'through a message', 0, '2026-01-01T00:00:00Z', 7);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('deleting the thread removes its summaries', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-summaries-cascade-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.db.prepare(insertSql).run('s1', 't1', null, 'x', 1, '2026-01-01T00:00:00Z', 1);
+    store.remove('threads', 't1');
+    const n = store.db.prepare('SELECT COUNT(*) AS n FROM thread_summaries').get() as { n: number };
+    expect(n.n).toBe(0);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database gains thread_summaries on open and keeps its threads', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-summaries-old-'));
+  let store = new Store(dir);
+  store.put('threads', thread('t-old'));
+  store.db.exec('DROP TABLE IF EXISTS thread_summaries; DELETE FROM migrations WHERE version = 16;');
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='thread_summaries'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=16').get()).toBeDefined();
+    expect(store.db.prepare("SELECT thread_id FROM thread_projection WHERE thread_id='t-old'").get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

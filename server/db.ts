@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 15;
+export const HIGHEST_SUPPORTED_MIGRATION = 16;
 export class NewerDatabaseError extends Error {
   constructor(
     readonly persisted: number,
@@ -214,6 +214,14 @@ export class Store {
         `
       CREATE TABLE thread_activities(activity_id TEXT PRIMARY KEY CHECK(length(activity_id)>0),thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,turn_id TEXT,activity_type TEXT NOT NULL CHECK(length(activity_type)>0),payload_json TEXT NOT NULL CHECK(json_valid(payload_json)),created_at TEXT NOT NULL,last_event_sequence INTEGER NOT NULL DEFAULT 0);
       CREATE INDEX thread_activities_thread_seq ON thread_activities(thread_id,last_event_sequence);
+    `,
+      );
+      // AUD-03-023: conversation summaries carried forward through context compaction; cascading thread key.
+      this.migrate(
+        16,
+        `
+      CREATE TABLE thread_summaries(summary_id TEXT PRIMARY KEY CHECK(length(summary_id)>0),thread_id TEXT NOT NULL REFERENCES thread_projection(thread_id) ON DELETE CASCADE,through_message_id TEXT,summary_text TEXT NOT NULL,estimated_tokens INTEGER NOT NULL CHECK(estimated_tokens >= 0),created_at TEXT NOT NULL,last_event_sequence INTEGER NOT NULL DEFAULT 0);
+      CREATE INDEX thread_summaries_thread ON thread_summaries(thread_id);
     `,
       );
     } catch (error) {
