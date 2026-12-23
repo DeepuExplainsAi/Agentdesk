@@ -317,3 +317,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-044-A. Stories since checkpoint 53: 033-A, 044-A. Next: AUD-03-033 FK clause (rebuild agent_waits with FK to agent_routines SET NULL), then 5th story and checkpoint 54.
 - Last story: AUD-03-033-B. Stories since checkpoint 53: 033-A, 044-A, 033-B. Next: 4th/5th story then checkpoint 54.
 - Last story: AUD-03-035-A. Stories since checkpoint 53: 033-A, 044-A, 033-B, 035-A (4). Next: one more story, then checkpoint 54. Candidate AUD-03-036 agent usage metering (4 tables).
+- Checkpoint 54: 434 files, 1452 passed, 2 skipped, 0 failed (after 033-A, 044-A, 033-B, 035-A, 036-A). Next open: AUD-03-037 agent memories tiers (3 structures) or AUD-03-036 worker.

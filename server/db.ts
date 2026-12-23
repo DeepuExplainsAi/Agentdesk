@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 29;
+export const HIGHEST_SUPPORTED_MIGRATION = 30;
 
 export interface MigrationFinalization {
   checkpointBusy: number;
@@ -360,6 +360,22 @@ export class Store {
       CREATE TABLE attachment_files(attachment_id TEXT PRIMARY KEY CHECK(length(attachment_id)>0),owner_kind TEXT NOT NULL CHECK(length(owner_kind)>0),owner_id TEXT NOT NULL,original_filename TEXT NOT NULL,storage_path TEXT NOT NULL,metadata_json TEXT NOT NULL CHECK(json_valid(metadata_json) AND typeof(json_extract(metadata_json,'$.sha256')) = 'text' AND length(json_extract(metadata_json,'$.sha256')) = 64),created_at TEXT NOT NULL,last_event_sequence INTEGER NOT NULL CHECK(last_event_sequence >= 0));
       CREATE INDEX attachment_files_owner ON attachment_files(owner_kind, owner_id);
       CREATE INDEX attachment_files_owner_attachment ON attachment_files(owner_kind, attachment_id);
+    `,
+      );
+      // AUD-03-036: agent usage metering, four tables with composite keys per agent and date-range indexes.
+      this.migrate(
+        30,
+        `
+      CREATE TABLE agent_usage_activity(agent_id TEXT NOT NULL,activity_id TEXT NOT NULL CHECK(length(activity_id)>0),session_id TEXT NOT NULL,turn_id TEXT,provider TEXT NOT NULL,model TEXT NOT NULL,activity_kind TEXT NOT NULL CHECK(activity_kind IN ('turn','user','assistant')),occurred_at TEXT NOT NULL,PRIMARY KEY(agent_id,activity_id));
+      CREATE INDEX agent_usage_activity_agent_time ON agent_usage_activity(agent_id, occurred_at);
+      CREATE INDEX agent_usage_activity_time ON agent_usage_activity(occurred_at);
+      CREATE TABLE agent_usage_records(agent_id TEXT NOT NULL,record_id TEXT NOT NULL CHECK(length(record_id)>0),token_breakdown_json TEXT NOT NULL CHECK(json_valid(token_breakdown_json)),estimated_cost_usd REAL NOT NULL,rate_basis TEXT NOT NULL,occurred_at TEXT NOT NULL,recorded_at TEXT NOT NULL,PRIMARY KEY(agent_id,record_id));
+      CREATE INDEX agent_usage_records_agent_time ON agent_usage_records(agent_id, occurred_at);
+      CREATE INDEX agent_usage_records_time ON agent_usage_records(occurred_at);
+      CREATE TABLE agent_usage_checkpoints(agent_id TEXT NOT NULL,counter_id TEXT NOT NULL CHECK(length(counter_id)>0),cumulative_tokens_json TEXT NOT NULL CHECK(json_valid(cumulative_tokens_json)),PRIMARY KEY(agent_id,counter_id));
+      CREATE TABLE agent_skill_loads(agent_id TEXT NOT NULL,load_id TEXT NOT NULL CHECK(length(load_id)>0),skill_name TEXT NOT NULL CHECK(length(skill_name) BETWEEN 1 AND 128),token_count INTEGER NOT NULL CHECK(token_count >= 0),estimated_cost_usd REAL NOT NULL CHECK(estimated_cost_usd >= 0),occurred_at TEXT NOT NULL,PRIMARY KEY(agent_id,load_id));
+      CREATE INDEX agent_skill_loads_agent_time ON agent_skill_loads(agent_id, occurred_at);
+      CREATE INDEX agent_skill_loads_time ON agent_skill_loads(occurred_at);
     `,
       );
       const versionAfterOpen = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;
