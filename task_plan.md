@@ -448,3 +448,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 56: 5. Checkpoint 57 full suite running.
 - AUD-01-073-D: server/action-tap.ts size caps only (1 MiB request, 32 MiB response). 3 tests green. Redaction rules not in spec.
 - Stories since checkpoint 57: 1.
+- AUD-01-045-B: server/agent-query.ts runs capped queries on tenant databases through the supervisor. 4 tests green.
+- Stories since checkpoint 57: 2 (073-D, 045-B).
