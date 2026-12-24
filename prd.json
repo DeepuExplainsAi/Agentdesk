@@ -11,7 +11,7 @@
     "total": 853,
     "passes_true": 272,
     "passes_false": 581,
-    "blocked": 60,
+    "blocked": 61,
     "by_phase": {
       "review": 9,
       "P1": 326,
@@ -1067,7 +1067,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 55
+      "order": 55,
+      "blocked": true,
+      "reason": "Spec-owner decision, same as 112: the providers-not-ready hold has no readiness signal in the spec, and the machine (RAM pressure) hold has no default threshold. The drain applies the other holds (081-A, 081-B; drain loop in server/runtime.ts). The 112 decisions cover both."
     },
     {
       "id": "AUD-01-082",

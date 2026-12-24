@@ -429,3 +429,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-045-A: server/agent-db-supervisor.ts, per-tenant database supervisor (8 open files LRU, trusted schema OFF, 65536 pages, 2000 ms busy, schema version 1). 5 tests green. Parent 045 open: agent-facing query path not built.
 - Last story: AUD-01-045-A. Stories since checkpoint 56: 1 (045-A).
 - AUD-01-048 parent blocked on the live Windows window-hidden check only; spawner is built under 049-A to G (duplicate row).
+- AUD-01-081 parent blocked: providers-not-ready readiness signal and machine RAM default (same decisions as 112). Drain loop exists; old note stale.
