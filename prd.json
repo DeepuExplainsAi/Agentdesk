@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 859,
-    "passes_true": 278,
+    "total": 860,
+    "passes_true": 279,
     "passes_false": 581,
     "blocked": 68,
     "by_phase": {
       "review": 9,
       "P1": 332,
       "P2": 86,
-      "P3": 359,
+      "P3": 360,
       "P5": 65,
       "P4": 8
     }
@@ -14751,6 +14751,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1072 (## File 01 Architectur)",
       "order": 41
+    },
+    {
+      "id": "AUD-01-071-A",
+      "title": "OAuth redirect callback server (row 12): 127.0.0.1 port 28417 preferred else ephemeral; loopback Host only (403); state and code check (400); 16 KiB request head cap (431)",
+      "acceptance": [
+        "server/oauth-callback-server.ts: startOAuthCallback({expectedState}) returns {port, waitForCode, close}; OAUTH_CALLBACK_PORT 28417; OAUTH_FORM_CAP_BYTES 16384.",
+        "Test tests/aud-01-071-a-oauth-callback.test.ts: 6 tests. Module missing first (red). Two follow-up fixes in the same slice: agent false on the test client (a reused keep-alive socket hung up after close), and the cap moved to maxHeaderSize so Node gives 431.",
+        "Not built: the MCP OAuth proxy (4 MiB body, 300 s POST timeout, 3 redirects, -32001 login trigger), the 4 MiB and 300 s caps, and the other callback users (SSO, chat dev, crypto). Parent 071 stays open."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1108 (## File 01 Architectur)",
+      "order": 444
     }
   ]
 }

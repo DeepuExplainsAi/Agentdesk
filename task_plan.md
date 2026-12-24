@@ -450,3 +450,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 57: 1.
 - AUD-01-045-B: server/agent-query.ts runs capped queries on tenant databases through the supervisor. 4 tests green.
 - Stories since checkpoint 57: 2 (073-D, 045-B).
+- AUD-01-071-A: server/oauth-callback-server.ts, loopback OAuth redirect callback (28417 preferred, Host check, state check, 16 KiB head cap). 6 tests green. Parent 071 open: the proxy and its caps.
+- Stories since checkpoint 57: 4 (073-D, 045-B, 071-A; 073-C counted earlier).
