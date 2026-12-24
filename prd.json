@@ -11,7 +11,7 @@
     "total": 873,
     "passes_true": 294,
     "passes_false": 579,
-    "blocked": 72,
+    "blocked": 75,
     "by_phase": {
       "review": 9,
       "P1": 341,
@@ -2302,7 +2302,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 107
+      "order": 107,
+      "blocked": true,
+      "reason": "Spec-owner decision: the channel half of the two-table routine rows needs a channel owner table for the cascading owner foreign key, and no spec row defines a channel table. The agent half is built (see the -A slices listed in this parent's build note and the crosswalk). Decide whether channel owners get a table in scope, or whether this row is agent-only."
     },
     {
       "id": "AUD-03-045",
@@ -2320,7 +2322,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 108
+      "order": 108,
+      "blocked": true,
+      "reason": "Spec-owner decision: the channel half of the two-table routine rows needs a channel owner table for the cascading owner foreign key, and no spec row defines a channel table. The agent half is built (see the -A slices listed in this parent's build note and the crosswalk). Decide whether channel owners get a table in scope, or whether this row is agent-only."
     },
     {
       "id": "AUD-03-047",
@@ -2338,7 +2342,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 109
+      "order": 109,
+      "blocked": true,
+      "reason": "Spec-owner decision: the channel half of the two-table routine rows needs a channel owner table for the cascading owner foreign key, and no spec row defines a channel table. The agent half is built (see the -A slices listed in this parent's build note and the crosswalk). Decide whether channel owners get a table in scope, or whether this row is agent-only."
     },
     {
       "id": "AUD-03-068",
