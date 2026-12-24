@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 865,
-    "passes_true": 284,
+    "total": 866,
+    "passes_true": 285,
     "passes_false": 581,
     "blocked": 69,
     "by_phase": {
       "review": 9,
-      "P1": 333,
+      "P1": 334,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -14846,6 +14846,22 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
       "order": 34
+    },
+    {
+      "id": "AUD-03-007-B",
+      "title": "Secret AAD binds the owning table: new secret records carry aad 2 and seal with secrets NUL id; records without the field (id-only AAD) still open",
+      "acceptance": [
+        "server/secrets.ts: secretAad(id) = secrets NUL id; set writes aad: 2; get uses the table-bound AAD for aad 2 and the id-only AAD for legacy records.",
+        "Test tests/aud-03-007-b-secret-aad.test.ts: 3 tests. First test red (aad field missing). The legacy-open test and the moved-row test passed on first run (proof tests: the old code already refused a moved row and opened legacy rows).",
+        "Touched areas run: 74 test files that import or use secrets (310 passed).",
+        "Not built: document rows are still plain JSON (server/db.ts), so sealing of document rows is open; the parent stays open."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1195 (## File 03 Data and co)",
+      "order": 77
     }
   ]
 }

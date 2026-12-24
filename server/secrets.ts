@@ -5,6 +5,12 @@ import { join } from 'node:path';
 import type { Store } from './db';
 import { recordAudit } from './audit';
 import { currentActor } from './request-context';
+// Spec file 03, row 007 (AUD-03-007-B): new secret records bind the owning table and the id in their AAD.
+const SECRET_AAD_VERSION = 2;
+function secretAad(id: string): Buffer {
+  return Buffer.from(`secrets\u0000${id}`, 'utf8');
+}
+
 export class Secrets {
   private key: Buffer;
   constructor(readonly store: Store) {
@@ -31,10 +37,11 @@ export class Secrets {
     if (Buffer.byteLength(value) > 4 * 1024 * 1024) throw new Error('Secret is too large');
     const iv = randomBytes(12);
     const cipher = createCipheriv('aes-256-gcm', this.key, iv);
-    cipher.setAAD(Buffer.from(id));
+    cipher.setAAD(secretAad(id));
     const data = Buffer.concat([cipher.update(value, 'utf8'), cipher.final()]);
     this.store.put('secrets', {
       id,
+      aad: SECRET_AAD_VERSION,
       iv: iv.toString('base64'),
       tag: cipher.getAuthTag().toString('base64'),
       data: data.toString('base64'),
@@ -53,7 +60,8 @@ export class Secrets {
     const row = this.store.get<any>('secrets', id);
     if (!row) return;
     const cipher = createDecipheriv('aes-256-gcm', this.key, Buffer.from(row.iv, 'base64'));
-    cipher.setAAD(Buffer.from(id));
+    // Records from before AUD-03-007-B carry no aad field and were sealed with the id alone.
+    cipher.setAAD(row.aad === SECRET_AAD_VERSION ? secretAad(id) : Buffer.from(id));
     cipher.setAuthTag(Buffer.from(row.tag, 'base64'));
     return Buffer.concat([cipher.update(Buffer.from(row.data, 'base64')), cipher.final()]).toString(
       'utf8',

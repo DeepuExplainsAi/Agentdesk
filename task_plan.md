@@ -463,3 +463,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 58: 2 (046-B, 046-C).
 - AUD-01-001-BB: teardown Routine Feed step at 104 (calendar feed split from Local Host 90). 2 tests green; 3 shutdown test files green. AUD-01-001 open: other 8.9 entries, live listeners, monitor, updater, window.
 - Stories since checkpoint 58: 3 (046-B, 046-C, 001-BB).
+- AUD-03-007-B: secret AAD binds table and id (aad 2), legacy records still open. 3 tests green (2 proof tests passed first run); 74 touched files green. Parent 007 open: document rows not sealed.
+- Stories since checkpoint 58: 4 (046-B, 046-C, 001-BB, 007-B).
