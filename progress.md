@@ -359,3 +359,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-01-004-D. Stories since checkpoint 59: 1.
 - Last story: AUD-03-009-A. Stories since checkpoint 59: 2.
 - Last story: AUD-03-020-B. Stories since checkpoint 59: 3.
+- Last story: AUD-03-068-A. Stories since checkpoint 59: 4.

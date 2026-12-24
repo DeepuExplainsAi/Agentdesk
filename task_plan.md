@@ -473,3 +473,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 59: 2 (004-D, 009-A).
 - AUD-03-020-B: message.delete writes tombstones (table from migration 7, AUD-03-020-A). 3 tests (2 red then green, 1 proof). 11 touched files green (49). Parent 020 open: reconciliation read.
 - Stories since checkpoint 59: 3 (004-D, 009-A, 020-B).
+- AUD-03-068-A: agent-managed tables with creator catalog and 256 MiB cap (server/agent-tables.ts). 3 tests green. Direct-SQL protection not possible on node:sqlite (no authorizer).
+- Stories since checkpoint 59: 4 (004-D, 009-A, 020-B, 068-A).

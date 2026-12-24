@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 870,
-    "passes_true": 289,
+    "total": 871,
+    "passes_true": 290,
     "passes_false": 581,
     "blocked": 69,
     "by_phase": {
       "review": 9,
-      "P1": 338,
+      "P1": 339,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -14925,6 +14925,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1213 (## File 03 Data and co)",
       "order": 90
+    },
+    {
+      "id": "AUD-03-068-A",
+      "title": "Agent-managed tables in the shared DB: validated identifiers, TEXT/INTEGER/REAL columns, reserved agent_table_catalog with creator and schema, 256 MiB total cap (page count times page size)",
+      "acceptance": [
+        "server/agent-tables.ts: createAgentTable(db, {creatorAgentId, name, columns}, {capBytes?}) and listAgentTables(db); AGENT_TABLE_CATALOG; AGENT_TABLE_CAP_BYTES 268435456.",
+        "Test tests/aud-03-068-a-agent-tables.test.ts: 3 tests (create and catalog; reserved name, identifier and type refusals; cap refusal with an injected cap). Module missing first (red), then green.",
+        "Not built: protection of the catalog from direct SQL alteration. node:sqlite has no authorizer (AUD-01-003 blocked on the same limit), so this clause is blocked. The parent stays open until that decision."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1261 (## File 03 Data and co)",
+      "order": 110
     }
   ]
 }
