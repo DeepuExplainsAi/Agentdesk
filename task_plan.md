@@ -421,3 +421,6 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-102-D: server/mcp-stdio-relay.ts, persistent loopback Streamable HTTP relay around one stdio child. 5 tests green. Red first: module missing.
 - AUD-01-102-E: server/mcp-access.ts, access policy evaluator (default level, subset list, role overrides). 5 tests green. Not wired: no caller role on approval requests.
 - AUD-01-102 parent blocked: spec-owner decision on whose role applies to an agent MCP call; productivity-app meter needs the server list the spec does not name.
+- AUD-01-003-A: server/shared-db-limits.ts, query caps for the agent shared DB host (SQL, params, rows, bytes, cells). 8 tests green. Parent 003 open: child host, authorizer, LRU not built; hosts 3 and 4 need ONNX models.
+- AUD-04-081 parent blocked: spec does not name which IMAP or SMTP responses are throttle rejections. Stale open note corrected.
+- AUD-00-253 reason refined: repo has no history watcher; repository trigger is code-host events, source decision needed.

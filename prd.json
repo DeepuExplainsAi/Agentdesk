@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 850,
-    "passes_true": 269,
+    "total": 851,
+    "passes_true": 270,
     "passes_false": 581,
-    "blocked": 57,
+    "blocked": 58,
     "by_phase": {
       "review": 9,
-      "P1": 323,
+      "P1": 324,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -460,7 +460,7 @@
       "passes": false,
       "order": 26,
       "blocked": true,
-      "reason": "Integrations kind picker UI needs a DOM harness the repo lacks. Email (AUD-00-253-D) and chat (AUD-00-253-E) watchers are wired. Repository watcher needs a repository event source (not built)."
+      "reason": "Repository event source: the repo has no history watcher to build on. The spec defines the repository trigger as code-host events (PR review requested, label added, base branch and author filters), which need a live code host through a webhook or API polling and a credential. Decision needed on the source. Email (253-D) and chat (253-E) watchers are built; the kind picker needs a DOM harness the repo lacks."
     },
     {
       "id": "AUD-00-255",
@@ -10470,7 +10470,9 @@
         "Open: the mail connection pool class that calls these policies. No mail pool exists yet; a pool class with acquire and release, tested against the mail fixture, is the next slice."
       ],
       "passes": false,
-      "order": 554
+      "order": 554,
+      "blocked": true,
+      "reason": "Spec-owner decision: the spec does not name which IMAP or SMTP responses count as throttle rejections, so MailPool.throttle has no caller and the throttle notice sink is a no-op. Pool (081-G to 081-I), cooldown (081-A, 081-B), growth freeze (081-D) and notice (081-E) are built."
     },
     {
       "id": "AUD-04-082",
@@ -14594,6 +14596,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1149 (## File 01 Architectur)",
       "order": 70
+    },
+    {
+      "id": "AUD-01-003-A",
+      "title": "Agent Shared Database Host query caps (utility host 1): SQL 20,000 chars, 100 bound parameters and 1,000,000 bytes, 500 rows and 256,000 bytes returned, 2,000 chars per cell",
+      "acceptance": [
+        "server/shared-db-limits.ts: SHARED_DB_LIMITS, checkSharedQuery(sql, params), capRows(rows) returns {rows, truncated}.",
+        "Test tests/aud-01-003-a-shared-db-limits.test.ts: 8 tests. Module missing first (red), then green on first implementation.",
+        "Parent 003 stays open: the child host, authorizer, LRU of 8 files, 65,536-page cap and timeouts are not built; hosts 3 and 4 need ONNX models absent from the repo."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1015 (## File 01 Architectur)",
+      "order": 35
     }
   ]
 }
