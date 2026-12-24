@@ -475,3 +475,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 59: 3 (004-D, 009-A, 020-B).
 - AUD-03-068-A: agent-managed tables with creator catalog and 256 MiB cap (server/agent-tables.ts). 3 tests green. Direct-SQL protection not possible on node:sqlite (no authorizer).
 - Stories since checkpoint 59: 4 (004-D, 009-A, 020-B, 068-A).
+- AUD-03-070-A (proof, passed first run): history index columns and unique uuid pinned to spec. Parent 070 closed (tables proven by aud-03-008 and this).
+- Stories since checkpoint 59: 5 (004-D, 009-A, 020-B, 068-A, 070-A). Checkpoint 60 running.
