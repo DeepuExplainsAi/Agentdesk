@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 862,
-    "passes_true": 281,
+    "total": 863,
+    "passes_true": 282,
     "passes_false": 581,
     "blocked": 68,
     "by_phase": {
       "review": 9,
       "P1": 332,
       "P2": 86,
-      "P3": 362,
+      "P3": 363,
       "P5": 65,
       "P4": 8
     }
@@ -14789,6 +14789,22 @@
         "server/workspace-discovery.ts: findExistingWorkspaces(roots) returns {path, name, lastUsedAt}[].",
         "Test tests/aud-00-046-a-workspace-discovery.test.ts: 4 tests (listing and order, skips empty folders and directory-named databases, missing root, duplicate roots). Module missing first (red), then green.",
         "Not built: the welcome-back screen in src/components/Onboarding.tsx, the AI strategy and analytics consent screen (server/analytics.ts consent exists; the UI toggle and Terms banner are not built), and the SSR test harness. Parent 046 stays open."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L756 (## File 00 inventory,)",
+      "order": 241
+    },
+    {
+      "id": "AUD-00-046-B",
+      "title": "workspace.existing command: returns the welcome-back workspaces; schema in shared/depth-contracts.ts; registered in server/index.ts with the data directory's parent as root",
+      "acceptance": [
+        "server/workspace-discovery-command.ts: registerWorkspaceDiscovery(core, roots). shared/depth-contracts.ts: workspace.existing schema (empty input). server/index.ts registers it.",
+        "Test tests/aud-00-046-b-workspace-command.test.ts: 2 tests through core.execute. Red first: module missing; then Unknown command (schema missing), then green.",
+        "Touched areas run: the 11 test files that read commandSchemas, depthSchemas or shared/contracts (49 passed).",
+        "Not built: the welcome-back screen in Onboarding.tsx (046-C) and the AI strategy and consent screen (046-D)."
       ],
       "passes": true,
       "blocked": false,

@@ -456,3 +456,6 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 57: 4 (073-D, 045-B, 071-A, 071-B). Open issue closed: the AUD-01-001-AE comment in server/mcp-stdio-relay.ts is verified (AE slice exists and passes; server/oauth-proxy-limits.ts).
 - AUD-00-046-A: server/workspace-discovery.ts (welcome-back server side). 4 tests green. Parent 046 open: welcome-back and consent screens in Onboarding.tsx.
 - Stories since checkpoint 57: 5 (073-D, 045-B, 071-A, 071-B, 046-A). Checkpoint 58 running.
+- AUD-00-046-B: workspace.existing command (schema, handler, index.ts registration). 2 tests green; 11 touched test files green. Parent 046 open: UI screens.
+- Open issues closed this turn: AUD-01-001-AE comment verified (slice exists and passes). progress.md re-clone lines: both commits are ancestors of HEAD (kept). Stale notes fixed: crosswalk row 3 (003 downgrade refusal and integrity worker), AUD-04-081 and AUD-01-081 block reasons (commit "ledger: correct stale").
+- Stories since checkpoint 58: 1 (046-B).

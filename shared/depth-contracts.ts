@@ -161,6 +161,7 @@ export const depthSchemas = {
     state: z.string().min(1).max(200),
     code: z.string().min(1).max(2000),
   }),
+  'workspace.existing': z.object({}),
   'mcp.accountdelete': z.object({ id }),
   'mcp.revoke': z.object({ serverId: id, agentId: id }),
   'mcp.grant': z.object({
