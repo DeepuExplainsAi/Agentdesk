@@ -435,3 +435,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-004 and 005 parents blocked: agent shared DB child host and authorizer (same as 003); node:sqlite is synchronous, so a 5 s statement deadline needs an interruptible runner.
 - AUD-03-003 parent blocked: migration ladder to 78 needs table list not in spec; startup action on integrity failure not in spec. Downgrade refusal exists (db.ts NewerDatabaseError), crosswalk note stale.
 - AUD-03-002 parent blocked: WebSocket delta frame format, watermark rule and delta table not defined in file 03.
+- AUD-03-007-A: server/row-seal.ts, AES-256-GCM row sealing with table and id AAD. 6 tests green. Parent 007 open: wiring to document rows not done.
+- AUD-03-006 parent: conflicts with 4.1 busy timeout (0 vs 2000 ms) for the agent DB; spec does not say which DB each applies to. Blocking next.
+- Stories since checkpoint 56: 2 (045-A, 007-A). Next: block 006 and continue.
+- AUD-03-006 parent blocked: busy timeout 0 (file 03) vs 2000 ms (file 01 4.1); spec does not name the database for each.

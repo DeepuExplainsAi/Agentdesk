@@ -333,3 +333,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Stories since checkpoint 56: 0.
 - Last story: AUD-01-045-A. Stories since checkpoint 56: 1 (045-A). Next open: AUD-01-045 parent path, then P1 rows in order.
 - Blocked this cycle: 048 (Windows live), 081 (readiness and RAM), 095 (ratchet), 101 (HTTP transport). Stories since 56: 1 (045-A).
+- Last story: AUD-03-007-A. Stories since checkpoint 56: 2 (045-A, 007-A).

@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 853,
-    "passes_true": 272,
+    "total": 854,
+    "passes_true": 273,
     "passes_false": 581,
-    "blocked": 67,
+    "blocked": 68,
     "by_phase": {
       "review": 9,
-      "P1": 326,
+      "P1": 327,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -1669,7 +1669,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 76
+      "order": 76,
+      "blocked": true,
+      "reason": "Spec-owner decision: file 03 row 006 sets a zero busy timeout with exclusive locking and full synchronous mode, while file 01 section 4.1 sets a 2,000 ms busy wait for the agent database host (045-A). The spec does not say which database each applies to. Built: WAL and owner-only directory (server/db.ts)."
     },
     {
       "id": "AUD-03-007",
@@ -14659,6 +14661,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1072 (## File 01 Architectur)",
       "order": 41
+    },
+    {
+      "id": "AUD-03-007-A",
+      "title": "Row sealing primitive: AES-256-GCM with fresh 12-byte IV, AAD binds owning table and row id, tampering and wrong table or id refused",
+      "acceptance": [
+        "server/row-seal.ts: sealRow(key, table, id, plaintext), openRow(key, table, id, sealed); 32-byte key required.",
+        "Test tests/aud-03-007-a-row-seal.test.ts: 6 tests. Module missing first (red), then green on first implementation.",
+        "Parent 007 stays open: sealing is not yet applied to stored document rows (server/db.ts plain JSON); the wiring is the next slice."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1195 (## File 03 Data and co)",
+      "order": 77
     }
   ]
 }
