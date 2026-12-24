@@ -465,3 +465,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 58: 3 (046-B, 046-C, 001-BB).
 - AUD-03-007-B: secret AAD binds table and id (aad 2), legacy records still open. 3 tests green (2 proof tests passed first run); 74 touched files green. Parent 007 open: document rows not sealed.
 - Stories since checkpoint 58: 4 (046-B, 046-C, 001-BB, 007-B).
+- AUD-01-004-C: integrity worker error cause (corrupt, not-database, other). 3 tests green; related 2 files green. Parent 004 open: worker 1 sampling and spinner, worker 2/3 checks, worker 6 heartbeat and inspector.
+- Stories since checkpoint 58: 5 (046-B, 046-C, 001-BB, 007-B, 004-C). Checkpoint 59 running.

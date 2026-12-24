@@ -8,6 +8,8 @@ export const INTEGRITY_WORKER_TIMEOUT_MS = 5000;
 export interface IntegrityWorkerResult {
   status: 'ok' | 'failed' | 'timeout' | 'error';
   detail: string;
+  /** Set when the check threw: corrupt (low 8 bits 11), not-database (26), or other. See db-error-class.ts. */
+  cause?: 'corrupt' | 'not-database' | 'other';
 }
 
 const WORKER_SOURCE = `
@@ -20,7 +22,10 @@ try {
   const ok = rows.length === 1 && rows[0] === 'ok';
   parentPort.postMessage({ status: ok ? 'ok' : 'failed', detail: rows.join('; ') });
 } catch (error) {
-  parentPort.postMessage({ status: 'failed', detail: String(error && error.message ? error.message : error) });
+  // Same rule as server/db-error-class.ts: low 8 bits 11 is corrupt, 26 is not a database.
+  const low = error && typeof error.errcode === 'number' ? error.errcode & 0xff : -1;
+  const cause = low === 11 ? 'corrupt' : low === 26 ? 'not-database' : 'other';
+  parentPort.postMessage({ status: 'failed', detail: String(error && error.message ? error.message : error), cause });
 }
 `;
 
@@ -39,9 +44,14 @@ export function runIntegrityWorker(
       void worker.terminate();
       resolve(result);
     };
-    const timer = setTimeout(() => finish({ status: 'timeout', detail: `no result within ${timeoutMs} ms` }), timeoutMs);
+    const timer = setTimeout(
+      () => finish({ status: 'timeout', detail: `no result within ${timeoutMs} ms` }),
+      timeoutMs,
+    );
     worker.once('message', (message: IntegrityWorkerResult) => finish(message));
     worker.once('error', (error) => finish({ status: 'error', detail: error.message }));
-    worker.once('exit', () => finish({ status: 'error', detail: 'worker exited without a result' }));
+    worker.once('exit', () =>
+      finish({ status: 'error', detail: 'worker exited without a result' }),
+    );
   });
 }

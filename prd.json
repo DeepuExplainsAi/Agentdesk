@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 866,
-    "passes_true": 285,
+    "total": 867,
+    "passes_true": 286,
     "passes_false": 581,
     "blocked": 69,
     "by_phase": {
       "review": 9,
-      "P1": 334,
+      "P1": 335,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -14862,6 +14862,22 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1195 (## File 03 Data and co)",
       "order": 77
+    },
+    {
+      "id": "AUD-01-004-C",
+      "title": "Startup integrity worker cause (worker 1): low 8-bit engine code 11 is corrupt and 26 is not-database; the worker reports the cause when the check throws",
+      "acceptance": [
+        "server/db-error-class.ts: classifyDatabaseError(error) returns corrupt, not-database or other from errcode and 0xff.",
+        "server/integrity-worker.ts: IntegrityWorkerResult.cause set on a thrown check (the worker source applies the same rule inline; eval worker cannot import TS).",
+        "Test tests/aud-01-004-c-integrity-cause.test.ts: 3 tests (classifier, not-database file, healthy file). Module missing first (red), then green. Related integrity tests (aud-03-003-integrity-worker) green: 7 tests in 2 files.",
+        "Not built: the 20-page-per-table sampling (quick_check(20) limits reported rows, not pages), the 1,000 ms visual spinner (UI) and the 8-exception-cause list (not enumerated in the spec)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1016 (## File 01 Architectur)",
+      "order": 36
     }
   ]
 }
