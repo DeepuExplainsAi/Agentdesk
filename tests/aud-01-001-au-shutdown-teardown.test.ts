@@ -4,22 +4,33 @@ import { TeardownRegistry } from '../server/teardown-registry';
 import { registerShutdownSteps, type ShutdownParts } from '../server/shutdown-steps';
 
 function parts(order: string[], overrides: Partial<ShutdownParts> = {}): ShutdownParts {
-  const mark = (name: string) => () => { order.push(name); };
+  const mark = (name: string) => () => {
+    order.push(name);
+  };
   return {
     stopResourceMonitor: mark('resource'),
-    browserClose: async () => { order.push('browser'); },
+    browserClose: async () => {
+      order.push('browser');
+    },
     messagingClose: mark('messaging'),
     serverClose: mark('server'),
+    calendarFeedClose: async () => {
+      order.push('feed');
+    },
     routinesClose: mark('routines'),
     workflowTriggersClose: mark('triggers'),
     workflowsClose: mark('workflows'),
     mailClose: mark('mail'),
     runtimeClose: mark('runtime'),
-    runtimeSettle: async () => { order.push('runtime-settle'); },
+    runtimeSettle: async () => {
+      order.push('runtime-settle');
+    },
     depthClose: mark('depth'),
     operationsClose: mark('operations'),
     stopProcesses: mark('processes'),
-    stopWalCheckpoints: async () => { order.push('wal-stop'); },
+    stopWalCheckpoints: async () => {
+      order.push('wal-stop');
+    },
     closeStore: mark('store'),
     ...overrides,
   };
@@ -39,6 +50,7 @@ it('runs the shutdown steps in spec priority order with the database last', asyn
     'Routine Flows',
     'Workflows',
     'Email',
+    'Routine Feed',
     'Core Agent Service',
     'Process Launcher',
     'Final Database WAL Flush and Close',

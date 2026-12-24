@@ -394,8 +394,8 @@ const shutdown = async () => {
     serverClose: async () => {
       server.close();
       server.closeAllConnections();
-      await calendarFeed.close();
     },
+    calendarFeedClose: () => calendarFeed.close(),
     routinesClose: () => routines.close(),
     workflowTriggersClose: () => workflowTriggers.close(),
     workflowsClose: () => workflows.close(),

@@ -7,6 +7,7 @@ export type ShutdownParts = {
   browserClose: () => Promise<void>;
   messagingClose: () => void;
   serverClose: () => void;
+  calendarFeedClose: () => Promise<void>;
   routinesClose: () => void;
   workflowTriggersClose: () => void;
   workflowsClose: () => void;
@@ -31,6 +32,7 @@ export function registerShutdownSteps(reg: TeardownRegistry, parts: ShutdownPart
     parts.workflowsClose();
   });
   reg.register(103.8, 'Email', async () => parts.mailClose());
+  reg.register(104, 'Routine Feed', parts.calendarFeedClose);
   reg.register(110, 'Core Agent Service', async () => {
     parts.runtimeClose();
     parts.depthClose();
