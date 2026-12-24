@@ -18,7 +18,7 @@ import { feedPathSecret } from './calendar-feed';
 import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
 import { commandSchemas } from '../shared/contracts';
-import { logRecord } from './structured-log';
+import { logRecord, writeLogLine } from './structured-log';
 import { registerMcpOAuth } from './mcp-oauth';
 import { MailService } from './mail';
 import { registerCustomers } from './customers';
@@ -167,7 +167,7 @@ app.use((req, res, next) => {
   const start = Date.now();
   res.on('finish', () => {
     if (process.env.AGENTDESK_LOG_REQUESTS === '1')
-      console.log(
+      writeLogLine(
         logRecord('request', {
           status: res.statusCode,
           method: req.method,
@@ -381,13 +381,13 @@ app.use((err: any, _req: any, res: any, _next: any) => {
 const server = app.listen(
   Number(process.env.PORT ?? 3001),
   process.env.AGENTDESK_BIND_HOST || '0.0.0.0',
-  () => console.log(JSON.stringify({ event: 'ready', port: (server.address() as any)?.port })),
+  () => writeLogLine(JSON.stringify({ event: 'ready', port: (server.address() as any)?.port })),
 );
 let closing = false;
 const shutdown = async () => {
   if (closing) return;
   closing = true;
-  console.log(logRecord('shutdown'));
+  writeLogLine(logRecord('shutdown'));
   // Spec file 01, section 8.9: priority-ordered teardown; the database closes last.
   const teardown = new TeardownRegistry();
   registerShutdownSteps(teardown, {

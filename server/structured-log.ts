@@ -1,3 +1,5 @@
+import { redactSecrets } from './secret-redaction';
+
 /** Allow-list metadata only: never serialize errors, requests, URLs, prompts or credentials. */
 export function logRecord(
   event: 'request' | 'shutdown' | 'ready',
@@ -36,4 +38,10 @@ export function mcpFailureRecord(publicSentence: string) {
     at: Date.now(),
     reason: MCP_REASONS[publicSentence] ?? 'other',
   });
+}
+
+/** Writes one structured log line. Registered secret values are redacted from the line before it is written. */
+export function writeLogLine(line: string) {
+  // Spec file 03 row 159 (AUD-03-076-C): global log redaction.
+  console.log(redactSecrets(line));
 }
