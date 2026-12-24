@@ -2458,5 +2458,15 @@
   "modelContextWindow": "コンテキストウィンドウ（トークン）",
   "modelMaxOutput": "最大出力（トークン）",
   "modelReasoningEfforts": "推論の強度（カンマ区切り）",
-  "modelInputModalities": "入力の種類（カンマ区切り: text, image, audio, video）"
+  "modelInputModalities": "入力の種類（カンマ区切り: text, image, audio, video）",
+  "aiStrategyTitle": "AI の設定を選択",
+  "aiStrategyFree": "無料またはローカルのモデル",
+  "aiStrategyFreeHint": "無料またはデバイス上のモデルで始めます。有料アカウントは後から接続できます。",
+  "aiStrategyPaid": "有料サブスクリプションを接続",
+  "aiStrategyPaidHint": "すでに支払っている AI アカウントを使います。",
+  "analyticsTitle": "匿名の利用回数を共有",
+  "analyticsHint": "初期設定はオフです。オンにすると、インストール ID と日次の成功マーカーのみ送信されます。",
+  "legalAcknowledge": "利用規約とプライバシーに関する通知を読み、同意します。",
+  "strategyContinue": "続行",
+  "analyticsSaveFailed": "分析の設定を保存できませんでした。もう一度お試しください。"
 }

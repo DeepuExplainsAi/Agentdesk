@@ -2458,5 +2458,15 @@
   "modelContextWindow": "Finestra di contesto (token)",
   "modelMaxOutput": "Output massimo (token)",
   "modelReasoningEfforts": "Sforzi di ragionamento (separati da virgole)",
-  "modelInputModalities": "Modalità di input (separate da virgole: text, image, audio, video)"
+  "modelInputModalities": "Modalità di input (separate da virgole: text, image, audio, video)",
+  "aiStrategyTitle": "Scegli la configurazione IA",
+  "aiStrategyFree": "Modello gratuito o locale",
+  "aiStrategyFreeHint": "Inizia con un modello gratuito o sul dispositivo. Potrai collegare account a pagamento in seguito.",
+  "aiStrategyPaid": "Collega un abbonamento a pagamento",
+  "aiStrategyPaidHint": "Usa un account IA per cui paghi già.",
+  "analyticsTitle": "Condividi conteggi d'uso anonimi",
+  "analyticsHint": "Disattivato di default. Se attivo, vengono inviati solo un ID installazione e un indicatore giornaliero di successo.",
+  "legalAcknowledge": "Ho letto e accetto i termini d'uso e l'informativa sulla privacy.",
+  "strategyContinue": "Continua",
+  "analyticsSaveFailed": "Impossibile salvare la scelta sulle analisi. Riprova."
 }

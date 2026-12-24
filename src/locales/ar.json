@@ -2458,5 +2458,15 @@
   "modelContextWindow": "نافذة السياق (رموز)",
   "modelMaxOutput": "الحد الأقصى للإخراج (رموز)",
   "modelReasoningEfforts": "مستويات الاستدلال (مفصولة بفواصل)",
-  "modelInputModalities": "أنواع الإدخال (مفصولة بفواصل: text, image, audio, video)"
+  "modelInputModalities": "أنواع الإدخال (مفصولة بفواصل: text, image, audio, video)",
+  "aiStrategyTitle": "اختر إعداد الذكاء الاصطناعي",
+  "aiStrategyFree": "نموذج مجاني أو محلي",
+  "aiStrategyFreeHint": "ابدأ بنموذج مجاني أو يعمل على الجهاز. يمكنك ربط الحسابات المدفوعة لاحقًا.",
+  "aiStrategyPaid": "ربط اشتراك مدفوع",
+  "aiStrategyPaidHint": "استخدم حساب ذكاء اصطناعي تدفع ثمنه بالفعل.",
+  "analyticsTitle": "مشاركة أعداد الاستخدام المجهولة",
+  "analyticsHint": "متوقف افتراضيًا. عند التفعيل يُرسل معرّف التثبيت وعلامة نجاح يومية فقط.",
+  "legalAcknowledge": "قرأت شروط الاستخدام وإشعار الخصوصية وأوافق عليهما.",
+  "strategyContinue": "متابعة",
+  "analyticsSaveFailed": "تعذر حفظ اختيار التحليلات. حاول مرة أخرى."
 }

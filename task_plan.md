@@ -459,3 +459,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-046-B: workspace.existing command (schema, handler, index.ts registration). 2 tests green; 11 touched test files green. Parent 046 open: UI screens.
 - Open issues closed this turn: AUD-01-001-AE comment verified (slice exists and passes). progress.md re-clone lines: both commits are ancestors of HEAD (kept). Stale notes fixed: crosswalk row 3 (003 downgrade refusal and integrity worker), AUD-04-081 and AUD-01-081 block reasons (commit "ledger: correct stale").
 - Stories since checkpoint 58: 1 (046-B).
+- AUD-00-046-C: AI strategy and consent step (src/components/AiStrategy.tsx), routing from team start, 10 locale keys x 12 files. 4 tests green; 13 touched test files green. Non-English strings need native review.
+- Stories since checkpoint 58: 2 (046-B, 046-C).

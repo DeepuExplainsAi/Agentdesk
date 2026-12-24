@@ -2458,5 +2458,15 @@
   "modelContextWindow": "Context window (tokens)",
   "modelMaxOutput": "Max output (tokens)",
   "modelReasoningEfforts": "Reasoning efforts (comma separated)",
-  "modelInputModalities": "Input modalities (comma separated: text, image, audio, video)"
+  "modelInputModalities": "Input modalities (comma separated: text, image, audio, video)",
+  "aiStrategyTitle": "Choose your AI setup",
+  "aiStrategyFree": "Free or local model",
+  "aiStrategyFreeHint": "Start with a free or on-device model. You can connect paid accounts later.",
+  "aiStrategyPaid": "Connect a paid subscription",
+  "aiStrategyPaidHint": "Use an AI account you already pay for.",
+  "analyticsTitle": "Share anonymous usage counts",
+  "analyticsHint": "Off by default. When on, only an install ID and a daily success marker are sent.",
+  "legalAcknowledge": "I have read and accept the terms of use and privacy notice.",
+  "strategyContinue": "Continue",
+  "analyticsSaveFailed": "Could not save the analytics choice. Try again."
 }

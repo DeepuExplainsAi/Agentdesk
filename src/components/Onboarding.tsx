@@ -2,6 +2,7 @@ import { t as tr, language, setLanguage, type Language } from '../i18n';
 import Logo from '../assets/Logo';
 import { createSignal, For, Show, Switch, Match } from 'solid-js';
 import Avatar from './Avatar';
+import AiStrategy from './AiStrategy';
 import Icon from './Icon';
 import { notify } from '../api';
 function Brand() {
@@ -51,7 +52,7 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
             <h1>{tr('mfddd8e25cae7')}</h1>
             <p>{tr('mb31c5e29cc0a')}</p>
             <div class="onboarding-choices">
-              <button onClick={props.onStart}>
+              <button onClick={() => setScreen('strategy')}>
                 <strong>{tr('ma134ae5cbf11')}</strong>
                 <small>{tr('mc722aa28afed')}</small>
                 <Icon name="right" size="var(--size-14px)" />
@@ -77,6 +78,9 @@ export default function Onboarding(props: { onStart: () => void; onProviders: ()
               {tr('md8ce459c979a')}
             </button>
           </div>
+        </Match>
+        <Match when={screen() === 'strategy'}>
+          <AiStrategy onFree={props.onStart} onPaid={props.onProviders} />
         </Match>
         <Match when={screen() === 'language'}>
           <div class="onboarding-auth language-screen">

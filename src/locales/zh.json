@@ -2458,5 +2458,15 @@
   "modelContextWindow": "上下文窗口（令牌）",
   "modelMaxOutput": "最大输出（令牌）",
   "modelReasoningEfforts": "推理强度（用逗号分隔）",
-  "modelInputModalities": "输入类型（用逗号分隔：text, image, audio, video）"
+  "modelInputModalities": "输入类型（用逗号分隔：text, image, audio, video）",
+  "aiStrategyTitle": "选择 AI 设置",
+  "aiStrategyFree": "免费或本地模型",
+  "aiStrategyFreeHint": "从免费或设备端模型开始。之后可以再连接付费账户。",
+  "aiStrategyPaid": "连接付费订阅",
+  "aiStrategyPaidHint": "使用您已经付费的 AI 账户。",
+  "analyticsTitle": "分享匿名使用次数",
+  "analyticsHint": "默认关闭。开启后仅发送安装 ID 和每日成功标记。",
+  "legalAcknowledge": "我已阅读并接受使用条款和隐私声明。",
+  "strategyContinue": "继续",
+  "analyticsSaveFailed": "无法保存分析选择，请重试。"
 }

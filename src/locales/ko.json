@@ -2458,5 +2458,15 @@
   "modelContextWindow": "컨텍스트 창(토큰)",
   "modelMaxOutput": "최대 출력(토큰)",
   "modelReasoningEfforts": "추론 강도(쉼표로 구분)",
-  "modelInputModalities": "입력 형식(쉼표로 구분: text, image, audio, video)"
+  "modelInputModalities": "입력 형식(쉼표로 구분: text, image, audio, video)",
+  "aiStrategyTitle": "AI 설정 선택",
+  "aiStrategyFree": "무료 또는 로컬 모델",
+  "aiStrategyFreeHint": "무료 또는 기기 내 모델로 시작하세요. 유료 계정은 나중에 연결할 수 있습니다.",
+  "aiStrategyPaid": "유료 구독 연결",
+  "aiStrategyPaidHint": "이미 비용을 지불하고 있는 AI 계정을 사용합니다.",
+  "analyticsTitle": "익명 사용 횟수 공유",
+  "analyticsHint": "기본값은 꺼짐입니다. 켜면 설치 ID와 일일 성공 표시만 전송됩니다.",
+  "legalAcknowledge": "이용 약관과 개인정보 처리방침을 읽었으며 동의합니다.",
+  "strategyContinue": "계속",
+  "analyticsSaveFailed": "분석 설정을 저장하지 못했습니다. 다시 시도하세요."
 }

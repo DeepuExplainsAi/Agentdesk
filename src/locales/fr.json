@@ -2458,5 +2458,15 @@
   "modelContextWindow": "Fenêtre de contexte (jetons)",
   "modelMaxOutput": "Sortie maximale (jetons)",
   "modelReasoningEfforts": "Efforts de raisonnement (séparés par des virgules)",
-  "modelInputModalities": "Modalités d'entrée (séparées par des virgules : text, image, audio, video)"
+  "modelInputModalities": "Modalités d'entrée (séparées par des virgules : text, image, audio, video)",
+  "aiStrategyTitle": "Choisissez votre configuration IA",
+  "aiStrategyFree": "Modèle gratuit ou local",
+  "aiStrategyFreeHint": "Commencez avec un modèle gratuit ou sur l'appareil. Vous pourrez connecter des comptes payants plus tard.",
+  "aiStrategyPaid": "Connecter un abonnement payant",
+  "aiStrategyPaidHint": "Utilisez un compte IA que vous payez déjà.",
+  "analyticsTitle": "Partager des statistiques d'usage anonymes",
+  "analyticsHint": "Désactivé par défaut. Si activé, seuls un identifiant d'installation et un marqueur quotidien de réussite sont envoyés.",
+  "legalAcknowledge": "J'ai lu et j'accepte les conditions d'utilisation et l'avis de confidentialité.",
+  "strategyContinue": "Continuer",
+  "analyticsSaveFailed": "Impossible d'enregistrer le choix d'analyse. Réessayez."
 }

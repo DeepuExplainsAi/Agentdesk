@@ -2458,5 +2458,15 @@
   "modelContextWindow": "Kontextfenster (Token)",
   "modelMaxOutput": "Maximale Ausgabe (Token)",
   "modelReasoningEfforts": "Denkstufen (durch Komma getrennt)",
-  "modelInputModalities": "Eingabearten (durch Komma getrennt: text, image, audio, video)"
+  "modelInputModalities": "Eingabearten (durch Komma getrennt: text, image, audio, video)",
+  "aiStrategyTitle": "KI-Einrichtung wählen",
+  "aiStrategyFree": "Kostenloses oder lokales Modell",
+  "aiStrategyFreeHint": "Starte mit einem kostenlosen oder lokalen Modell. Bezahlte Konten kannst du später verbinden.",
+  "aiStrategyPaid": "Bezahltes Abo verbinden",
+  "aiStrategyPaidHint": "Nutze ein KI-Konto, für das du bereits bezahlst.",
+  "analyticsTitle": "Anonyme Nutzungszahlen teilen",
+  "analyticsHint": "Standardmäßig aus. Wenn an, werden nur eine Installations-ID und ein täglicher Erfolgsmarker gesendet.",
+  "legalAcknowledge": "Ich habe die Nutzungsbedingungen und den Datenschutzhinweis gelesen und akzeptiere sie.",
+  "strategyContinue": "Weiter",
+  "analyticsSaveFailed": "Die Analyse-Auswahl konnte nicht gespeichert werden. Bitte versuche es erneut."
 }

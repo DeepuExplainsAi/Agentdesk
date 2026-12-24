@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 863,
-    "passes_true": 282,
+    "total": 864,
+    "passes_true": 283,
     "passes_false": 581,
     "blocked": 68,
     "by_phase": {
       "review": 9,
       "P1": 332,
       "P2": 86,
-      "P3": 363,
+      "P3": 364,
       "P5": 65,
       "P4": 8
     }
@@ -14805,6 +14805,22 @@
         "Test tests/aud-00-046-b-workspace-command.test.ts: 2 tests through core.execute. Red first: module missing; then Unknown command (schema missing), then green.",
         "Touched areas run: the 11 test files that read commandSchemas, depthSchemas or shared/contracts (49 passed).",
         "Not built: the welcome-back screen in Onboarding.tsx (046-C) and the AI strategy and consent screen (046-D)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L756 (## File 00 inventory,)",
+      "order": 241
+    },
+    {
+      "id": "AUD-00-046-C",
+      "title": "AI strategy and telemetry consent step (row 91): free or paid choice, analytics opt-in switch writing analytics.optIn (off by default), legal acknowledgement gating continue; strings in all 12 locales",
+      "acceptance": [
+        "src/components/AiStrategy.tsx: the step. src/components/Onboarding.tsx: the team start button opens strategy; free path continues to onStart, paid path opens onProviders. src/locales/*.json: 10 keys in 12 locales.",
+        "Test tests/aud-00-046-c-ai-strategy.test.ts: 4 tests (locale keys in all 12 files, analytics.optIn call and switch state, continue gated, routing). Red first: 4 failed on the missing component and keys.",
+        "Touched areas run: 13 test files that read src/locales or i18n or Onboarding (47 passed).",
+        "Caveat: the 12 non-English strings are drafted by the agent and need a native-speaker review. The switch starts off on each visit; the stored value is not read back yet."
       ],
       "passes": true,
       "blocked": false,
