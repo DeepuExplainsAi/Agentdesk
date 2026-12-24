@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 848,
-    "passes_true": 267,
+    "total": 850,
+    "passes_true": 269,
     "passes_false": 581,
-    "blocked": 56,
+    "blocked": 57,
     "by_phase": {
       "review": 9,
-      "P1": 321,
+      "P1": 323,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -1526,7 +1526,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 70
+      "order": 70,
+      "blocked": true,
+      "reason": "Spec-owner decision: an MCP approval request carries no caller role, and the spec does not say whose role applies to an agent-initiated call, so the access policy (102-E) is not wired. The monthly productivity-app call meter needs the servers that count as productivity apps, which the spec does not name. Relay (102-D) and redaction (102-A, 102-C) are built."
     },
     {
       "id": "AUD-01-102-A",
@@ -14562,6 +14564,36 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L973 (## File 00 inventory,)",
       "order": 25
+    },
+    {
+      "id": "AUD-01-102-D",
+      "title": "Persistent Streamable HTTP relay around a stdio MCP binary: one child, loopback POST /mcp, responses matched by JSON-RPC id, secret redaction, 2 s graceful stop",
+      "acceptance": [
+        "server/mcp-stdio-relay.ts: startStdioRelay({executable, args, secrets}) returns {url, stop}; 4 MiB body cap; 405 for other methods, 202 for notifications, 502 when the child is gone.",
+        "Test tests/aud-01-102-d-stdio-relay.test.ts: 5 tests. Red first: module missing. Green: forwards and matches id, 202 notification, 405, secret redaction, graceful stop within 2 s with port closed.",
+        "Decision: the relay path is /mcp and there is no timeout on a pending request; a pending request ends with 502 when the child exits."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1149 (## File 01 Architectur)",
+      "order": 70
+    },
+    {
+      "id": "AUD-01-102-E",
+      "title": "MCP access policy evaluator: per-server default level, agent subset list, role overrides",
+      "acceptance": [
+        "server/mcp-access.ts: mcpServerAllowed(access, {role, agentId}). Subset list applies first; a role override wins over the default level.",
+        "Test tests/aud-01-102-e-mcp-access-policy.test.ts: 5 tests. Red first: module missing. Green: default use and none, role override both ways, subset list.",
+        "Not wired: the approval request has no caller role (see parent 102 reason). Member server creation restriction toggle is not built."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1149 (## File 01 Architectur)",
+      "order": 70
     }
   ]
 }

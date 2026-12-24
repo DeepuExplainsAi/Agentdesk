@@ -418,3 +418,6 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Restored 9 slice ledger rows lost from prd.json (027-B, 028-B, 029-A, 030-A, 031-A, 032-A, 033-B, 035-A, 037-A); their commits and tests were intact.
 - AUD-00-249-D: Delivery.browserControl and drain browser request in server/runtime.ts. 1 red-first test, 9 tests green across 249 set, tsc 0. Parent 249 closed. Host turn cap not wired (drain uses unbounded cap); recorded as PARTIAL in crosswalk.
 - AUD-00-255 parent closed: slices B and C wire 300 s stall and 600 s idle from config into server/provider-pool.ts. Stale block cleared.
+- AUD-01-102-D: server/mcp-stdio-relay.ts, persistent loopback Streamable HTTP relay around one stdio child. 5 tests green. Red first: module missing.
+- AUD-01-102-E: server/mcp-access.ts, access policy evaluator (default level, subset list, role overrides). 5 tests green. Not wired: no caller role on approval requests.
+- AUD-01-102 parent blocked: spec-owner decision on whose role applies to an agent MCP call; productivity-app meter needs the server list the spec does not name.
