@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 855,
-    "passes_true": 274,
+    "total": 856,
+    "passes_true": 275,
     "passes_false": 581,
     "blocked": 68,
     "by_phase": {
       "review": 9,
-      "P1": 328,
+      "P1": 329,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -14691,6 +14691,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1013 (## File 01 Architectur)",
       "order": 34
+    },
+    {
+      "id": "AUD-01-004-B",
+      "title": "Main-thread stall and memory capture policy (worker 6): 250 ms poll, 3,000 ms stall with RSS of at least 1.5 GiB or RSS above 3.0 GiB, 10-minute cooldown, at most 3 episodes",
+      "acceptance": [
+        "server/stall-capture-policy.ts: STALL_CAPTURE constants and decideStallCapture(state, {heartbeatAgeMs, rssBytes, now}).",
+        "Test tests/aud-01-004-b-stall-capture-policy.test.ts: 7 tests. Module missing first (red), then green.",
+        "Not built: the heartbeat worker thread, the inspector session and the rotating 256 KiB diagnostic log (inspector capture is a live part needing a debug session; the log is next)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1016 (## File 01 Architectur)",
+      "order": 36
     }
   ]
 }

@@ -338,3 +338,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 56 verified again at end of turn: 446 files, 1512 passed, 2 skipped, 0 failed (/tmp/vitest_loop_now.log). Self-verify 26 pass, 0 fail, 1 blocked (browser). tsc 0.
 - Ledger at end of turn: 854 total, 273 passes true, 581 passes false, 68 blocked. Next open in order: AUD-01-001 (user path a). AUD-03-009 plan stays in task_plan.md.
 - Last story: AUD-01-001-AZ. Stories since checkpoint 56: 3.
+- Last story: AUD-01-004-B. Stories since checkpoint 56: 4.

@@ -442,3 +442,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-009 next: applied_at must be TEXT. Bootstrap (db.ts L75) creates migrations with INTEGER; needs migration 34 rebuild (ISO text, epoch ms converted), migrate() writes ISO text, and pins moved in about 4 files (HIGHEST_SUPPORTED_MIGRATION checks in aud-01-008, aud-03-012, 013, 015, auth.test.ts list) plus rewind SQL. Not started.
 - AUD-01-001-AZ: server/boot-plan.ts validates the user-required start order (database, settings, ipc, window, session-turn) with startOrder. index.ts validates it at boot. 4 tests green. Parent 001 open: construction not yet driven by the plan.
 - Stories since checkpoint 56: 3 (045-A, 007-A, 001-AZ).
+- AUD-01-004-B: server/stall-capture-policy.ts, worker 6 policy (250 ms poll, stall and runaway thresholds, cooldown, 3 episodes). 7 tests green. Parent 004 open: heartbeat worker and inspector capture not built.
+- Stories since checkpoint 56: 4.
