@@ -424,3 +424,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-003-A: server/shared-db-limits.ts, query caps for the agent shared DB host (SQL, params, rows, bytes, cells). 8 tests green. Parent 003 open: child host, authorizer, LRU not built; hosts 3 and 4 need ONNX models.
 - AUD-04-081 parent blocked: spec does not name which IMAP or SMTP responses are throttle rejections. Stale open note corrected.
 - AUD-00-253 reason refined: repo has no history watcher; repository trigger is code-host events, source decision needed.
+- AUD-01-003 parent blocked: spec requires a database authorizer callback; node:sqlite on Node 22 has no setAuthorizer. Decision needed on the guard.
+- AUD-01-004-A: server/large-file-hash.ts, worker 5 (SHA-256, 4 MiB threshold, 2 permits, inline fallback). 5 tests green. Parent 004 open: workers 1 to 4 and 6.

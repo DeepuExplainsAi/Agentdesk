@@ -328,3 +328,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-00-249-D. Stories since checkpoint 55: 249-D (1). Next: user-path AUD-00-046 (UI, no DOM harness) or next open P1 story.
 - Last story: AUD-01-102-E. Stories since checkpoint 55: 249-D, 102-D, 102-E (3). Next: 2 more, then checkpoint 56.
 - Last story: AUD-01-003-A. Stories since checkpoint 55: 249-D, 102-D, 102-E, 003-A (4). Next: one more story, then checkpoint 56.
+- Last story: AUD-01-004-A. Stories since checkpoint 55: 249-D, 102-D, 102-E, 003-A, 004-A (5). Checkpoint 56 full suite running (/tmp/vitest_loop56.log).

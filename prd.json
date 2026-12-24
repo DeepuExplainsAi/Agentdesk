@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 851,
-    "passes_true": 270,
+    "total": 852,
+    "passes_true": 271,
     "passes_false": 581,
-    "blocked": 58,
+    "blocked": 59,
     "by_phase": {
       "review": 9,
-      "P1": 324,
+      "P1": 325,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -639,7 +639,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 35
+      "order": 35,
+      "blocked": true,
+      "reason": "Spec-owner decision: the spec requires a strict database authorizer callback, but node:sqlite in this runtime (Node 22) has no setAuthorizer. A statement-text guard would not match the spec. Decision needed: accept a statement guard with the deny list (ATTACH, DETACH, PRAGMA) or require a runtime with an authorizer. Query caps (003-A) are built."
     },
     {
       "id": "AUD-01-004",
@@ -14611,6 +14613,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1015 (## File 01 Architectur)",
       "order": 35
+    },
+    {
+      "id": "AUD-01-004-A",
+      "title": "Large-file SHA-256 hash worker (worker 5): files of 4 MiB or more stream in a worker under a 2-permit semaphore; smaller files hash inline; worker error falls back inline",
+      "acceptance": [
+        "server/large-file-hash.ts: hashFile(path, {worker?}) returns {digest, mode}; Semaphore(2); LARGE_FILE_HASH_MIN_BYTES 4194304; HASH_WORKER_PERMITS 2.",
+        "Test tests/aud-01-004-a-large-file-hash.test.ts: 5 tests. Module missing first (red), then green on first implementation. Worker mode proven by mode check on a 5 MiB file.",
+        "Parent 004 stays open: workers 1 to 4 and 6 (integrity, WAL checkpointer, FTS, usage aggregator, stall capture) are not built as worker threads."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1016 (## File 01 Architectur)",
+      "order": 36
     }
   ]
 }
