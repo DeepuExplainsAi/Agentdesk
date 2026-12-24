@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import type { Store } from './db';
 import { recordAudit } from './audit';
 import { currentActor } from './request-context';
+import { registerSecretValue } from './secret-redaction';
 // Spec file 03, row 007 (AUD-03-007-B): new secret records bind the owning table and the id in their AAD.
 const SECRET_AAD_VERSION = 2;
 const PROVIDER_ENVELOPE_BYTES = 64 * 1024;
@@ -68,9 +69,12 @@ export class Secrets {
     // Records from before AUD-03-007-B carry no aad field and were sealed with the id alone.
     cipher.setAAD(row.aad === SECRET_AAD_VERSION ? secretAad(id) : Buffer.from(id));
     cipher.setAuthTag(Buffer.from(row.tag, 'base64'));
-    return Buffer.concat([cipher.update(Buffer.from(row.data, 'base64')), cipher.final()]).toString(
+    const value = Buffer.concat([cipher.update(Buffer.from(row.data, 'base64')), cipher.final()]).toString(
       'utf8',
     );
+    // Spec file 03 row 159 (AUD-03-076-B): every decrypted secret is registered for global redaction.
+    if (value.length > 0) registerSecretValue(value);
+    return value;
   }
   remove(id: string) {
     this.store.remove('secrets', id);
