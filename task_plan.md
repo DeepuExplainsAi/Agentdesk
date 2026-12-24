@@ -454,3 +454,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 57: 4 (073-D, 045-B, 071-A; 073-C counted earlier).
 - AUD-01-071-B: server/oauth-proxy.ts (Bearer, 4 MiB cap, POST timeout, 3 redirects). 6 tests green. Parent 071 open: token injection and -32001 trigger.
 - Stories since checkpoint 57: 4 (073-D, 045-B, 071-A, 071-B). Open issue closed: the AUD-01-001-AE comment in server/mcp-stdio-relay.ts is verified (AE slice exists and passes; server/oauth-proxy-limits.ts).
+- AUD-00-046-A: server/workspace-discovery.ts (welcome-back server side). 4 tests green. Parent 046 open: welcome-back and consent screens in Onboarding.tsx.
+- Stories since checkpoint 57: 5 (073-D, 045-B, 071-A, 071-B, 046-A). Checkpoint 58 running.
