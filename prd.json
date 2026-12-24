@@ -617,7 +617,7 @@
       "code_path": "Partial",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
-        "Slices A to AO done. Open: starting startLiveMonitor from the server process (server/index.ts) with the data folder log path and the real queue counts; the range entries of the teardown map (section 8.9) and their handlers; updater and minimum-version service (live update server blocked); binding the section 6.1 listeners as running servers; wiring policies and runtime pieces into the app; embedded browser and window manager (desktop window: logic first, live window part blocked).",
+        "Slices A to BB done. Built: startLiveMonitor is started from server/index.ts with the data folder log path and real queue counts (tests aud-01-001-ao, -ap, -queue-counts); the calendar feed closes in its own teardown step at 104 (AUD-01-001-BB). Open: the remaining section 8.9 teardown entries that have an app component (MCP OAuth 111, analytics 112-113, log flushers 120-123, search worker 129); binding the section 6.1 listeners as running servers (the OAuth callback and proxy from AUD-01-071-A and -B are not started by server/index.ts); updater and minimum-version service (live update server blocked); embedded browser and window manager (desktop window: logic first, live window part blocked).",
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
