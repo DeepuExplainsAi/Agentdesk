@@ -11,7 +11,7 @@
     "total": 853,
     "passes_true": 272,
     "passes_false": 581,
-    "blocked": 59,
+    "blocked": 60,
     "by_phase": {
       "review": 9,
       "P1": 326,
@@ -810,7 +810,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 44
+      "order": 44,
+      "blocked": true,
+      "reason": "Live part only: window-hidden console suppression is verifiable only on a Windows host. The out-of-process spawner is built under AUD-01-049 slices A to G (utility child, startup fallback after 3 attempts, runner uses it), so no logic is missing here."
     },
     {
       "id": "AUD-01-049",
