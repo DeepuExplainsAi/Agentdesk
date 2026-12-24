@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 857,
-    "passes_true": 276,
+    "total": 858,
+    "passes_true": 277,
     "passes_false": 581,
     "blocked": 68,
     "by_phase": {
       "review": 9,
-      "P1": 330,
+      "P1": 331,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -14714,6 +14714,21 @@
         "server/local-pipe.ts: pipeId, pipePath, startLocalPipe({path, handle}) returns {path, close}.",
         "Test tests/aud-01-073-c-local-pipe.test.ts: 6 tests. Module missing first (red), then green.",
         "Not built: the Windows named pipe (needs a Windows host, live part), the Action-Tap request inspection and the 500 ms password handoff poll. Parent 073 stays open."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1110 (## File 01 Architectur)",
+      "order": 49
+    },
+    {
+      "id": "AUD-01-073-D",
+      "title": "Action tap size caps: automation request up to 1 MiB, response up to 32 MiB",
+      "acceptance": [
+        "server/action-tap.ts: ACTION_TAP_LIMITS and checkActionTapBody(direction, bytes).",
+        "Test tests/aud-01-073-d-action-tap-caps.test.ts: 3 tests. Module missing first (red), then green.",
+        "Not built: the tap socket itself, the redaction and audit rules for tapped requests (the spec does not define them), and the 500 ms password handoff poll. Parent 073 stays open."
       ],
       "passes": true,
       "blocked": false,

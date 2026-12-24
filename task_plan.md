@@ -446,3 +446,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 56: 4.
 - AUD-01-073-C: server/local-pipe.ts, owner-only local pipe server (random id, path cap, single owner, stale reclaim, 0600). 6 tests green. Parent 073 open: Action-Tap, password handoff poll, Windows pipe.
 - Stories since checkpoint 56: 5. Checkpoint 57 full suite running.
+- AUD-01-073-D: server/action-tap.ts size caps only (1 MiB request, 32 MiB response). 3 tests green. Redaction rules not in spec.
+- Stories since checkpoint 57: 1.
