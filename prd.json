@@ -1069,7 +1069,7 @@
       "passes": false,
       "order": 55,
       "blocked": true,
-      "reason": "Spec-owner decision, same as 112: the providers-not-ready hold has no readiness signal in the spec, and the machine (RAM pressure) hold has no default threshold. The drain applies the other holds (081-A, 081-B; drain loop in server/runtime.ts). The 112 decisions cover both."
+      "reason": "Spec-owner decision, same as 112: the providers-not-ready hold has no readiness signal in the spec, and the machine (RAM pressure) hold has no default threshold. The drain applies the other holds (081-A, 081-B; drain loop in server/runtime.ts). The 112 decisions cover both. The drain loop is in server/runtime.ts. server/threshold-watch.ts exists; the spec gives no default RAM threshold, so the machine hold has no threshold to set."
     },
     {
       "id": "AUD-01-082",
@@ -10492,7 +10492,7 @@
       "passes": false,
       "order": 554,
       "blocked": true,
-      "reason": "Spec-owner decision: the spec does not name which IMAP or SMTP responses count as throttle rejections, so MailPool.throttle has no caller and the throttle notice sink is a no-op. Pool (081-G to 081-I), cooldown (081-A, 081-B), growth freeze (081-D) and notice (081-E) are built."
+      "reason": "Spec-owner decision: the spec does not name which IMAP or SMTP responses count as throttle rejections, so MailPool.throttle has no caller and the throttle notice sink is a no-op. Built: cooldown (slices A and B, server/provider-cooldown.ts), pool (slices C, G, H, I; server/mail-pool.ts and server/mail-pool-policy.ts), growth freeze (D), throttle notice (E), parsed Retry-After hold (F)."
     },
     {
       "id": "AUD-04-082",
