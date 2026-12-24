@@ -105,6 +105,8 @@ export type ReportedUsage = {
   cacheCreationComplete?: boolean;
 };
 export type Delivery = {
+  /** The turn drives the browser and takes the exclusive browser-control lock in the drain (AUD-00-249-D). */
+  browserControl?: boolean;
   /** Set on co-queued replies and continuations while their head's run is in progress (AUD-01-078). */
   claimedBy?: string;
   /** Set when the queued text is edited; the drain skips the item until this time (AUD-01-076). */

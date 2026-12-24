@@ -193,9 +193,11 @@ export class Runtime {
         this.core.delivery({ ...d, status: 'error', error: 'Agent was deleted' });
         continue;
       }
+      // AUD-00-249-D: a turn flagged browserControl takes the exclusive browser lock; others never wait on it.
       const ticket = this.folderGate.tryEnter({
         agentId: agent.id,
         folder: this.core.store.get<{ cwd?: string }>('runners', agent.provider)?.cwd,
+        browser: d.browserControl === true,
       });
       if (!ticket) continue;
       const abort = new AbortController();

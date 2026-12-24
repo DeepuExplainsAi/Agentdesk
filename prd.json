@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 838,
-    "passes_true": 256,
-    "passes_false": 582,
-    "blocked": 58,
+    "total": 848,
+    "passes_true": 267,
+    "passes_false": 581,
+    "blocked": 56,
     "by_phase": {
       "review": 9,
-      "P1": 285,
+      "P1": 321,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -438,10 +438,10 @@
         "Slice A (done): server/turn-gate.ts host-wide turn cap, one writer per folder, one exclusive browser controller; release is idempotent and cannot free another holder's lock. Test tests/aud-00-249-turn-gate.test.ts (4 tests).",
         "Open, blocked: wiring the gate into server/runtime.ts drain. The drain already caps host-wide turns (threadsAtSameTime, maxActive). The folder lock needs a per-turn write target, and the browser lock needs a per-turn browser-control flag; the runtime models neither (Agent.folder is a sidebar folder, not a write target)."
       ],
-      "passes": false,
+      "passes": true,
       "order": 25,
-      "blocked": true,
-      "reason": "Browser exclusive-control lock needs a per-turn browser-control flag that turns do not carry. Folder lock is wired (AUD-00-249-C, decision: runner folder as write target)."
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-00-253",
@@ -477,7 +477,7 @@
       ],
       "passes": true,
       "order": 27,
-      "blocked": true,
+      "blocked": false,
       "reason": null
     },
     {
@@ -14412,6 +14412,156 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1240 (## File 03 Data and co)",
       "order": 109
+    },
+    {
+      "id": "AUD-03-027-B",
+      "title": "Search index backfill: index pre-existing thread messages in resumable rowid batches, skip already-mapped messages, set completion state",
+      "acceptance": [
+        "server/message-search-backfill.ts: backfillMessageSearch(db, batchSize) returns {processed, complete}; one immediate transaction per batch.",
+        "Test tests/aud-03-027-b-search-backfill.test.ts: 3 tests. Covers indexing pre-existing messages and completion, batched resume with no further work after completion, and no double indexing.",
+        "Parent AUD-03-027 closed: the build line (three structures, triggers, backfill) is met."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1220 (## File 03 Data and co)",
+      "order": 97
+    },
+    {
+      "id": "AUD-03-028-B",
+      "title": "Resumable provider history import: job create and state moves, duplicate-free staging of turns and items, resume from unimported items, list of unfinished sessions",
+      "acceptance": [
+        "server/provider-history-import.ts: ensureImportJob, setImportState, stageTurn, stageItem, pendingItems, markItemsImported, resumableImportSessions.",
+        "Test tests/aud-03-028-b-history-import-resume.test.ts: 5 tests.",
+        "Parent AUD-03-028 closed: the build line (three staging tables with resumable import) is met."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1221 (## File 03 Data and co)",
+      "order": 98
+    },
+    {
+      "id": "AUD-03-029-A",
+      "title": "Mailbox messages table (migration 22): message id key, sender kind, nullable sender agent and reply-to ids, body, created timestamp, validated payload JSON, last event sequence",
+      "acceptance": [
+        "server/db.ts: migration 22 creates mailbox_messages with CHECKs on non-empty ids and sender kind, json_valid payload, and last event sequence >= 0.",
+        "Test tests/aud-03-029-mailbox-messages.test.ts: 4 tests.",
+        "Parent AUD-03-029 closed: the row names only this table."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1222 (## File 03 Data and co)",
+      "order": 99
+    },
+    {
+      "id": "AUD-03-030-A",
+      "title": "Mailbox deliveries table (migration 23): delivery id key, cascading message foreign key, recipient agent, status, nullable turn and error, validated metadata JSON, last event sequence, indexes on message and recipient",
+      "acceptance": [
+        "server/db.ts: migration 23 creates mailbox_deliveries and indexes mailbox_deliveries_message and mailbox_deliveries_recipient.",
+        "Test tests/aud-03-030-mailbox-deliveries.test.ts: 4 tests.",
+        "Parent AUD-03-030 closed: the row names only this table and its indexes."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1223 (## File 03 Data and co)",
+      "order": 100
+    },
+    {
+      "id": "AUD-03-031-A",
+      "title": "Mailbox idempotency keys table (migration 24): key primary key, non-empty, mapped to a message id",
+      "acceptance": [
+        "server/db.ts: migration 24 creates mailbox_idempotency_keys with CHECK on non-empty key.",
+        "Test tests/aud-03-031-mailbox-idempotency-keys.test.ts: 3 tests.",
+        "Parent AUD-03-031 closed: the row names only this table."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1224 (## File 03 Data and co)",
+      "order": 101
+    },
+    {
+      "id": "AUD-03-032-A",
+      "title": "Queue pause and global mailbox state table (migration 25): agent id key, paused flag 0 or 1, validated metadata JSON, last event sequence",
+      "acceptance": [
+        "server/db.ts: migration 25 creates mailbox_queue_state with paused CHECK (0,1), json_valid metadata, and sequence >= 0.",
+        "Test tests/aud-03-032-mailbox-queue-state.test.ts: 3 tests.",
+        "Parent AUD-03-032 closed: the row names only this table."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1225 (## File 03 Data and co)",
+      "order": 102
+    },
+    {
+      "id": "AUD-03-033-B",
+      "title": "Agent wait routine foreign key (migration 28): agent_waits rebuilt so routine id references agent_routines with set null on delete; existing waits kept",
+      "acceptance": [
+        "server/db.ts: migration 28 rebuilds agent_waits with REFERENCES agent_routines ON DELETE SET NULL, unknown routine ids cleared during copy, both indexes recreated.",
+        "Test tests/aud-03-033-b-wait-routine-fk.test.ts: 4 tests.",
+        "Parent AUD-03-033 closed: the build line is met."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1226 (## File 03 Data and co)",
+      "order": 103
+    },
+    {
+      "id": "AUD-03-035-A",
+      "title": "Attachment files registry (migration 29): attachment id key, owner kind and id, filename, storage path, metadata JSON with SHA-256 checksum, created timestamp, two owner indexes",
+      "acceptance": [
+        "server/db.ts: migration 29 creates attachment_files with CHECKs on owner kind, json_valid metadata, a text SHA-256 of 64 characters, and sequence >= 0; two owner indexes.",
+        "Test tests/aud-03-035-attachment-files.test.ts: 5 tests.",
+        "Parent AUD-03-035 closed: the build line is met by the table."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1228 (## File 03 Data and co)",
+      "order": 104
+    },
+    {
+      "id": "AUD-03-037-A",
+      "title": "Agent memory tables (migration 31): memories with unique normalized text per agent, selections with tier and cascade, unicode61 FTS index kept by triggers",
+      "acceptance": [
+        "server/db.ts: migration 31 creates agent_memories, agent_memory_selections, agent_memory_search (fts5 unicode61, external content), indexes and triggers.",
+        "Test tests/aud-03-037-agent-memories.test.ts: 6 tests.",
+        "Parent AUD-03-037 closed: the build line is met by the tables."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1230 (## File 03 Data and co)",
+      "order": 106
+    },
+    {
+      "id": "AUD-00-249-D",
+      "title": "Browser exclusive-control lock in the turn drain: turn record carries browserControl; the drain passes it to the gate as the browser request",
+      "acceptance": [
+        "shared/types.ts: Delivery.browserControl optional flag; server/runtime.ts drain passes browser: d.browserControl === true to folderGate.tryEnter.",
+        "Test tests/aud-00-249-d-browser-control-flag.test.ts: 1 test. Red first: flagged turn started while browser held (status error). Green: flagged turn stays queued while browser is held, unflagged turn is not blocked, flagged turn starts after release.",
+        "Parent AUD-00-249 closed: slices A to D cover host turn cap, folder lock, browser lock, and the gate. Duplicate-delivery dedup is in existing queue tests; transient retry is in AUD-01-082 slices."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L973 (## File 00 inventory,)",
+      "order": 25
     }
   ]
 }
