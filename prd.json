@@ -11,7 +11,7 @@
     "total": 873,
     "passes_true": 294,
     "passes_false": 579,
-    "blocked": 75,
+    "blocked": 76,
     "by_phase": {
       "review": 9,
       "P1": 341,
@@ -2265,7 +2265,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 105
+      "order": 105,
+      "blocked": true,
+      "reason": "Spec-owner decision: row 73 defines the four usage tables and says they power the off-thread worker, but names no runtime event that writes them and gives no values for Rate Basis. Built: the tables (AUD-03-036-A, migration 30). The usage worker (spec 00 row 225) still reads deliveries only. Decide which turn events write activity, usage record and skill load rows, and the Rate Basis values."
     },
     {
       "id": "AUD-03-037",
