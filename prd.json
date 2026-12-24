@@ -11,7 +11,7 @@
     "total": 853,
     "passes_true": 272,
     "passes_false": 581,
-    "blocked": 65,
+    "blocked": 66,
     "by_phase": {
       "review": 9,
       "P1": 326,
@@ -1607,7 +1607,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 73
+      "order": 73,
+      "blocked": true,
+      "reason": "Spec-owner decision: the migration ladder to 78 needs the table list for migrations 34 to 78, which file 03 does not provide (same gap as AUD-00-260), and the startup action on an integrity failure (refuse start, warn, or repair) is not in the spec. Built: migrations 1 to 33, downgrade refusal (NewerDatabaseError in server/db.ts), finalization (003-A), integrity worker (003-B)."
     },
     {
       "id": "AUD-03-004",
