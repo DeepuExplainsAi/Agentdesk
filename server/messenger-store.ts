@@ -201,6 +201,14 @@ export class MessengerStore {
     return openBlob(this.key, Buffer.from(row.blob));
   }
 
+  /** Physically removes echo, inbox and post rows whose TTL has ended. Reads already ignore them. */
+  sweepExpired(now: number): { echo: number; inbox: number; posts: number } {
+    const echo = this.db.prepare('DELETE FROM echo_guard WHERE expires_at <= ?').run(now).changes;
+    const inbox = this.db.prepare('DELETE FROM inbox WHERE expires_at <= ?').run(now).changes;
+    const posts = this.db.prepare('DELETE FROM posts_cache WHERE expires_at <= ?').run(now).changes;
+    return { echo: Number(echo), inbox: Number(inbox), posts: Number(posts) };
+  }
+
   close(): void {
     this.db.close();
     rmSync(this.lockPath, { force: true });
