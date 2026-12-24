@@ -439,3 +439,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-006 parent: conflicts with 4.1 busy timeout (0 vs 2000 ms) for the agent DB; spec does not say which DB each applies to. Blocking next.
 - Stories since checkpoint 56: 2 (045-A, 007-A). Next: block 006 and continue.
 - AUD-03-006 parent blocked: busy timeout 0 (file 03) vs 2000 ms (file 01 4.1); spec does not name the database for each.
+- AUD-03-009 next: applied_at must be TEXT. Bootstrap (db.ts L75) creates migrations with INTEGER; needs migration 34 rebuild (ISO text, epoch ms converted), migrate() writes ISO text, and pins moved in about 4 files (HIGHEST_SUPPORTED_MIGRATION checks in aud-01-008, aud-03-012, 013, 015, auth.test.ts list) plus rewind SQL. Not started.
