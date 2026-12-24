@@ -7,6 +7,8 @@ import { recordAudit } from './audit';
 import { currentActor } from './request-context';
 // Spec file 03, row 007 (AUD-03-007-B): new secret records bind the owning table and the id in their AAD.
 const SECRET_AAD_VERSION = 2;
+const PROVIDER_ENVELOPE_BYTES = 64 * 1024;
+const PROVIDER_ENVELOPE_PREFIX = /^(provider|pool)-/;
 function secretAad(id: string): Buffer {
   return Buffer.from(`secrets\u0000${id}`, 'utf8');
 }
@@ -35,6 +37,9 @@ export class Secrets {
   }
   set(id: string, value: string) {
     if (Buffer.byteLength(value) > 4 * 1024 * 1024) throw new Error('Secret is too large');
+    // Spec file 03 row 159 (AUD-03-076-A): provider credential envelopes are capped at 64 KiB.
+    if (PROVIDER_ENVELOPE_PREFIX.test(id) && Buffer.byteLength(value) > PROVIDER_ENVELOPE_BYTES)
+      throw new Error('Provider credential envelope is too large');
     const iv = randomBytes(12);
     const cipher = createCipheriv('aes-256-gcm', this.key, iv);
     cipher.setAAD(secretAad(id));
