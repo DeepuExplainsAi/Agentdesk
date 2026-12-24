@@ -358,3 +358,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Stories since checkpoint 59: 0. Blocked now 69 (AUD-00-046 blocked on the welcome-back reconnect decision).
 - Last story: AUD-01-004-D. Stories since checkpoint 59: 1.
 - Last story: AUD-03-009-A. Stories since checkpoint 59: 2.
+- Last story: AUD-03-020-B. Stories since checkpoint 59: 3.

@@ -471,3 +471,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 59: 1 (004-D).
 - AUD-03-009-A: migrations applied_at TEXT (new tables) and ISO text rows. 2 tests (1 red then green; 1 proof test passed first run). 38 touched files green (161). Existing databases keep INTEGER declared type (no rebuild).
 - Stories since checkpoint 59: 2 (004-D, 009-A).
+- AUD-03-020-B: message.delete writes tombstones (table from migration 7, AUD-03-020-A). 3 tests (2 red then green, 1 proof). 11 touched files green (49). Parent 020 open: reconciliation read.
+- Stories since checkpoint 59: 3 (004-D, 009-A, 020-B).

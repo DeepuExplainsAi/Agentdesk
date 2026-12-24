@@ -1,5 +1,10 @@
 import { assertHostAgentCapacity } from './agent-caps';
-import { addAttention, attentionSurfaces, type AttentionEntry, type AttentionKind } from './attention-queue';
+import {
+  addAttention,
+  attentionSurfaces,
+  type AttentionEntry,
+  type AttentionKind,
+} from './attention-queue';
 import { selectedAccount } from './provider-preferences';
 import type { SideQuestion } from '../shared/side-question';
 import { questionSchema } from '../shared/question-contracts';
@@ -351,7 +356,10 @@ export class Core {
     return this.store
       .all<AgentQuestion>('questions')
       .filter((q) => q.status === 'pending')
-      .reduce<AttentionEntry[]>((queue, q) => addAttention(queue, { id: q.id, kind: 'question' }), [])
+      .reduce<AttentionEntry[]>(
+        (queue, q) => addAttention(queue, { id: q.id, kind: 'question' }),
+        [],
+      )
       .map((entry) => ({ ...entry, surfaces: attentionSurfaces(entry.kind) }));
   }
   askQuestion(raw: unknown, requestId: string) {
@@ -1278,14 +1286,14 @@ export class Core {
         // writes the new answer over the failed one. A turn that continues another stays a new delivery.
         if (plain) {
           const queued: Delivery = {
-          ...d,
-          status: 'queued',
-          error: undefined,
-          queueOrder: Date.now(),
-          resumed: false,
-          resumable: false,
-          retryRequestId: input.clientMessageId,
-        };
+            ...d,
+            status: 'queued',
+            error: undefined,
+            queueOrder: Date.now(),
+            resumed: false,
+            resumable: false,
+            retryRequestId: input.clientMessageId,
+          };
           this.delivery(queued);
           this.onEnqueue?.(d.agentId, d.conversationId);
           result = queued;
@@ -1356,12 +1364,26 @@ export class Core {
         if (d && ['running', 'queued', 'held'].includes(d.status as string))
           throw new PublicError('Stop or remove the delivery first');
         const original = this.getMessage(input.id);
+        const deletedAt = Date.now();
         this.message({
           ...original,
           text: '[Deleted message]',
           attachments: [],
-          deletedAt: Date.now(),
+          deletedAt,
         } as Message);
+        // AUD-03-020-A: a tombstone lets disconnected clients reconcile the deletion. The first deletion time is kept.
+        // A message whose thread has no projection row gets no tombstone (the foreign key would refuse it).
+        this.store.db
+          .prepare(
+            `INSERT OR IGNORE INTO thread_message_tombstones(thread_id,message_id,deleted_at)
+             SELECT ?, ?, ? WHERE EXISTS (SELECT 1 FROM thread_projection WHERE thread_id=?)`,
+          )
+          .run(
+            original.conversationId,
+            original.id,
+            new Date(deletedAt).toISOString(),
+            original.conversationId,
+          );
         result = { ok: true };
         break;
       }
@@ -1375,11 +1397,14 @@ export class Core {
         if (['running', 'queued', 'held'].includes(d.status))
           throw new PublicError('Wait for this turn to finish before editing');
         const latest = this.store.db
-          .prepare('SELECT data FROM messages WHERE conversation_id=? ORDER BY created_at DESC, id DESC')
+          .prepare(
+            'SELECT data FROM messages WHERE conversation_id=? ORDER BY created_at DESC, id DESC',
+          )
           .all(d.conversationId)
           .map((row: any) => JSON.parse(row.data as string) as Message)
           .find((m) => m.role === 'user' && !m.replacedBy && !m.deletedAt);
-        if (latest?.id !== original.id) throw new PublicError('Only the last message can be edited');
+        if (latest?.id !== original.id)
+          throw new PublicError('Only the last message can be edited');
         const edited = this.enqueue({
           agentId: d.agentId,
           conversationId: d.conversationId,
