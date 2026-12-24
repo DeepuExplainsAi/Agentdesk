@@ -14,6 +14,14 @@ export const STALL_CAPTURE = {
 
 export type StallState = { episodes: number; lastCaptureAt: number | null };
 
+export type StallLimits = {
+  stallMs: number;
+  stallRssBytes: number;
+  runawayRssBytes: number;
+  cooldownMs: number;
+  maxEpisodes: number;
+};
+
 export function initialStallState(): StallState {
   return { episodes: 0, lastCaptureAt: null };
 }
@@ -21,13 +29,13 @@ export function initialStallState(): StallState {
 export function decideStallCapture(
   state: StallState,
   input: { heartbeatAgeMs: number; rssBytes: number; now: number },
+  limits: StallLimits = STALL_CAPTURE,
 ): { capture: boolean; state: StallState } {
-  const stalled =
-    input.heartbeatAgeMs >= STALL_CAPTURE.stallMs && input.rssBytes >= STALL_CAPTURE.stallRssBytes;
-  const runaway = input.rssBytes > STALL_CAPTURE.runawayRssBytes;
+  const stalled = input.heartbeatAgeMs >= limits.stallMs && input.rssBytes >= limits.stallRssBytes;
+  const runaway = input.rssBytes > limits.runawayRssBytes;
   if (!stalled && !runaway) return { capture: false, state };
-  if (state.episodes >= STALL_CAPTURE.maxEpisodes) return { capture: false, state };
-  if (state.lastCaptureAt !== null && input.now - state.lastCaptureAt < STALL_CAPTURE.cooldownMs)
+  if (state.episodes >= limits.maxEpisodes) return { capture: false, state };
+  if (state.lastCaptureAt !== null && input.now - state.lastCaptureAt < limits.cooldownMs)
     return { capture: false, state };
   return { capture: true, state: { episodes: state.episodes + 1, lastCaptureAt: input.now } };
 }

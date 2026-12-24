@@ -467,3 +467,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 58: 4 (046-B, 046-C, 001-BB, 007-B).
 - AUD-01-004-C: integrity worker error cause (corrupt, not-database, other). 3 tests green; related 2 files green. Parent 004 open: worker 1 sampling and spinner, worker 2/3 checks, worker 6 heartbeat and inspector.
 - Stories since checkpoint 58: 5 (046-B, 046-C, 001-BB, 007-B, 004-C). Checkpoint 59 running.
+- AUD-01-004-D: server/stall-monitor.ts (SAB heartbeat, worker poll, policy, onCapture). 2 tests green (repeated 3 times). Policy takes limits param. Parent 004 open: inspector capture, log, index.ts start, worker 1 sampling and spinner, workers 2 and 3 checks.
+- Stories since checkpoint 59: 1 (004-D).
