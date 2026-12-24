@@ -48,6 +48,7 @@ import { queueCounts, startProcessMonitor } from './process-monitor';
 import { checkpointWal, startWalCheckpointer } from './wal-checkpointer';
 import { startCheckpointLoop } from './wal-checkpoint-wiring';
 import { Runtime } from './runtime';
+import { bootOrder } from './boot-plan';
 import { Secrets } from './secrets';
 import { registerProviders } from './providers';
 import { Routines } from './routines';
@@ -56,6 +57,8 @@ import { registerKnowledge } from './knowledge';
 import { BrowserService } from './browser';
 import { Workflows } from './workflows';
 import { registerSettings } from './settings';
+// AUD-01-001-AZ: the boot plan is validated before any service starts (unknown or cyclic plans throw).
+bootOrder();
 const dir = resolve(process.env.AGENTDESK_DATA_DIR || '.agentdesk');
 export const core = new Core(await Store.open(dir));
 // Spec file 00, row 223: WAL checkpoints run on a worker thread, every 60 seconds, stopped at shutdown.
