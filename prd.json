@@ -11,7 +11,7 @@
     "total": 872,
     "passes_true": 292,
     "passes_false": 580,
-    "blocked": 70,
+    "blocked": 71,
     "by_phase": {
       "review": 9,
       "P1": 340,
@@ -1726,7 +1726,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 79
+      "order": 79,
+      "blocked": true,
+      "reason": "Spec-owner decision: new databases declare applied_at TEXT and write ISO text (AUD-03-009-A). Existing databases keep the INTEGER declared type; converting them needs a rebuild migration, which would take version 34 and collides with the AUD-03-003 ladder decision. Decide whether to rebuild existing logs or accept the old declared type."
     },
     {
       "id": "AUD-03-010",
