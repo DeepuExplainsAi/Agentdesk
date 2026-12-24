@@ -444,3 +444,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 56: 3 (045-A, 007-A, 001-AZ).
 - AUD-01-004-B: server/stall-capture-policy.ts, worker 6 policy (250 ms poll, stall and runaway thresholds, cooldown, 3 episodes). 7 tests green. Parent 004 open: heartbeat worker and inspector capture not built.
 - Stories since checkpoint 56: 4.
+- AUD-01-073-C: server/local-pipe.ts, owner-only local pipe server (random id, path cap, single owner, stale reclaim, 0600). 6 tests green. Parent 073 open: Action-Tap, password handoff poll, Windows pipe.
+- Stories since checkpoint 56: 5. Checkpoint 57 full suite running.
