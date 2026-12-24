@@ -452,3 +452,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 57: 2 (073-D, 045-B).
 - AUD-01-071-A: server/oauth-callback-server.ts, loopback OAuth redirect callback (28417 preferred, Host check, state check, 16 KiB head cap). 6 tests green. Parent 071 open: the proxy and its caps.
 - Stories since checkpoint 57: 4 (073-D, 045-B, 071-A; 073-C counted earlier).
+- AUD-01-071-B: server/oauth-proxy.ts (Bearer, 4 MiB cap, POST timeout, 3 redirects). 6 tests green. Parent 071 open: token injection and -32001 trigger.
+- Stories since checkpoint 57: 4 (073-D, 045-B, 071-A, 071-B). Open issue closed: the AUD-01-001-AE comment in server/mcp-stdio-relay.ts is verified (AE slice exists and passes; server/oauth-proxy-limits.ts).
