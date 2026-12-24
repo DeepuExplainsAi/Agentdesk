@@ -11,7 +11,7 @@
     "total": 871,
     "passes_true": 290,
     "passes_false": 581,
-    "blocked": 69,
+    "blocked": 70,
     "by_phase": {
       "review": 9,
       "P1": 339,
@@ -2351,7 +2351,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 110
+      "order": 110,
+      "blocked": true,
+      "reason": "Spec-owner decision: row 135 requires the metadata catalog to be protected from direct SQL alteration, but node:sqlite on this runtime has no authorizer (same limit as AUD-01-003), so only API protection is possible. Accept API-only protection, or name another runtime. Built: AUD-03-068-A (agent-managed tables, creator catalog, 256 MiB cap)."
     },
     {
       "id": "AUD-03-069",
