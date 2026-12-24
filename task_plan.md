@@ -434,3 +434,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-101 parent blocked: no outbound MCP HTTP path; spec does not say relay or new client transport.
 - AUD-03-004 and 005 parents blocked: agent shared DB child host and authorizer (same as 003); node:sqlite is synchronous, so a 5 s statement deadline needs an interruptible runner.
 - AUD-03-003 parent blocked: migration ladder to 78 needs table list not in spec; startup action on integrity failure not in spec. Downgrade refusal exists (db.ts NewerDatabaseError), crosswalk note stale.
+- AUD-03-002 parent blocked: WebSocket delta frame format, watermark rule and delta table not defined in file 03.

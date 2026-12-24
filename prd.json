@@ -11,7 +11,7 @@
     "total": 853,
     "passes_true": 272,
     "passes_false": 581,
-    "blocked": 66,
+    "blocked": 67,
     "by_phase": {
       "review": 9,
       "P1": 326,
@@ -1589,7 +1589,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 72
+      "order": 72,
+      "blocked": true,
+      "reason": "Spec-owner decision: file 03 does not define the WebSocket delta frame format, the monotonic watermark rule, or the change-trigger delta table. Built: orchestration events (AUD-03-010) and the change log (AUD-03-012), and command receipts already in the repo."
     },
     {
       "id": "AUD-03-003",
