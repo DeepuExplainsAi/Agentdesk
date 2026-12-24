@@ -11,7 +11,7 @@
     "total": 864,
     "passes_true": 283,
     "passes_false": 581,
-    "blocked": 68,
+    "blocked": 69,
     "by_phase": {
       "review": 9,
       "P1": 332,
@@ -4759,7 +4759,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 241
+      "order": 241,
+      "blocked": true,
+      "reason": "Spec-owner decision: row 90 says the welcome-back step offers re-connection to existing workspaces found on disk, but the spec does not say what connecting does while the coordinator is bound to one data directory (AGENTDESK_DATA_DIR at start). Built: workspace discovery (046-A), the workspace.existing command (046-B), and the AI strategy and consent step (046-C). The welcome-back screen is not built."
     },
     {
       "id": "AUD-00-048",
