@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 872,
-    "passes_true": 292,
-    "passes_false": 580,
+    "total": 873,
+    "passes_true": 294,
+    "passes_false": 579,
     "blocked": 71,
     "by_phase": {
       "review": 9,
-      "P1": 340,
+      "P1": 341,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -1977,8 +1977,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 90
+      "passes": true,
+      "order": 90,
+      "reason": null
     },
     {
       "id": "AUD-03-021",
@@ -14960,6 +14961,22 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1263 (## File 03 Data and co)",
       "order": 112
+    },
+    {
+      "id": "AUD-03-020-C",
+      "title": "Reconciliation read: thread.deletions command returns a thread's tombstones oldest first, after an optional cursor; schema in shared/depth-contracts.ts; registered in server/index.ts",
+      "acceptance": [
+        "server/thread-deletions.ts: registerThreadDeletions(core) and the thread.deletions handler over thread_message_tombstones.",
+        "shared/depth-contracts.ts: thread.deletions schema (threadId, optional since). server/index.ts registers it.",
+        "Test tests/aud-03-020-c-thread-deletions.test.ts: 3 tests (order, cursor, empty). Module missing first (red), then green.",
+        "Touched areas run: 17 test files that read command schemas or index.ts (64 passed)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1213 (## File 03 Data and co)",
+      "order": 90
     }
   ]
 }

@@ -50,6 +50,7 @@ import { startCheckpointLoop } from './wal-checkpoint-wiring';
 import { Runtime } from './runtime';
 import { bootOrder } from './boot-plan';
 import { registerWorkspaceDiscovery } from './workspace-discovery-command';
+import { registerThreadDeletions } from './thread-deletions';
 import { Secrets } from './secrets';
 import { registerProviders } from './providers';
 import { Routines } from './routines';
@@ -125,6 +126,8 @@ registerMcp(core, secrets);
 registerMcpOAuth(core, secrets);
 // AUD-00-046-B: welcome-back discovery searches the folder that holds the data directory.
 registerWorkspaceDiscovery(core, [dirname(dir)]);
+// AUD-03-020-C: offline clients reconcile deleted messages through thread.deletions.
+registerThreadDeletions(core);
 const webFeatures = registerWebFeatures(core, secrets);
 registerUserState(core);
 registerTeamDepth(core, currentActor);

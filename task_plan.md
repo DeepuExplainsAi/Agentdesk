@@ -477,3 +477,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 59: 4 (004-D, 009-A, 020-B, 068-A).
 - AUD-03-070-A (proof, passed first run): history index columns and unique uuid pinned to spec. Parent 070 closed (tables proven by aud-03-008 and this).
 - Stories since checkpoint 59: 5 (004-D, 009-A, 020-B, 068-A, 070-A). Checkpoint 60 running.
+- AUD-03-020-C: thread.deletions reconciliation command (3 tests; 17 touched files green). Parent 020 closed in the next commit.
+- Stories since checkpoint 60: 1 (020-C).

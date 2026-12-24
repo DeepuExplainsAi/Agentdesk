@@ -363,3 +363,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-070-A (proof). Stories since checkpoint 59: 5. Checkpoint 60 running (/tmp/vitest_loop60.log).
 - Checkpoint 60 (after 004-D, 009-A, 020-B, 068-A, 070-A): 464 files, 1577 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop60.log.
 - Stories since checkpoint 60: 0.
+- Last story: AUD-03-020-C. Stories since checkpoint 60: 1.
