@@ -354,3 +354,5 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-01-001-BB. Stories since checkpoint 58: 3.
 - Last story: AUD-03-007-B. Stories since checkpoint 58: 4.
 - Last story: AUD-01-004-C. Stories since checkpoint 58: 5. Checkpoint 59 running (/tmp/vitest_loop59.log).
+- Checkpoint 59 (after 046-B, 046-C, 001-BB, 007-B, 004-C): 459 files, 1566 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop59.log.
+- Stories since checkpoint 59: 0. Blocked now 69 (AUD-00-046 blocked on the welcome-back reconnect decision).
