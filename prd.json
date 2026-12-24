@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 852,
-    "passes_true": 271,
+    "total": 853,
+    "passes_true": 272,
     "passes_false": 581,
     "blocked": 59,
     "by_phase": {
       "review": 9,
-      "P1": 325,
+      "P1": 326,
       "P2": 86,
       "P3": 359,
       "P5": 65,
@@ -14628,6 +14628,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1016 (## File 01 Architectur)",
       "order": 36
+    },
+    {
+      "id": "AUD-01-045-A",
+      "title": "Agent database supervisor: at most 8 open files with LRU close, trusted schema OFF, 65,536-page maximum, 2,000 ms busy wait, schema version 1 (other versions refused)",
+      "acceptance": [
+        "server/agent-db-supervisor.ts: AgentDbSupervisor get, openCount, isOpen, closeAll; AGENT_DB_LIMITS.",
+        "Test tests/aud-01-045-a-agent-db-supervisor.test.ts: 5 tests. Module missing first (red), then green on first implementation.",
+        "Decision: the spec gives schema version 1 without a rule for other versions; the supervisor refuses any file whose user_version is set and not 1. Parent 045 stays open: the agent-facing query path through the host is not built."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1072 (## File 01 Architectur)",
+      "order": 41
     }
   ]
 }

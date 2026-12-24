@@ -426,3 +426,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-253 reason refined: repo has no history watcher; repository trigger is code-host events, source decision needed.
 - AUD-01-003 parent blocked: spec requires a database authorizer callback; node:sqlite on Node 22 has no setAuthorizer. Decision needed on the guard.
 - AUD-01-004-A: server/large-file-hash.ts, worker 5 (SHA-256, 4 MiB threshold, 2 permits, inline fallback). 5 tests green. Parent 004 open: workers 1 to 4 and 6.
+- AUD-01-045-A: server/agent-db-supervisor.ts, per-tenant database supervisor (8 open files LRU, trusted schema OFF, 65536 pages, 2000 ms busy, schema version 1). 5 tests green. Parent 045 open: agent-facing query path not built.
+- Last story: AUD-01-045-A. Stories since checkpoint 56: 1 (045-A).
