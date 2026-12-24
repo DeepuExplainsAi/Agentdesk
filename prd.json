@@ -11,7 +11,7 @@
     "total": 853,
     "passes_true": 272,
     "passes_false": 581,
-    "blocked": 63,
+    "blocked": 65,
     "by_phase": {
       "review": 9,
       "P1": 326,
@@ -1625,7 +1625,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 74
+      "order": 74,
+      "blocked": true,
+      "reason": "Same agent shared DB host as AUD-01-003 and 045: the pooled connections run in-process (045-A), not in an isolated child host. Needs the authorizer decision (AUD-01-003) and a child host decision. Main DB keeps its 5,000 ms busy timeout (server/db.ts)."
     },
     {
       "id": "AUD-03-005",
@@ -1643,7 +1645,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 75
+      "order": 75,
+      "blocked": true,
+      "reason": "Same authorizer decision as AUD-01-003. Caps for SQL length, parameters, rows, bytes and cell size are built (003-A). The 5,000 ms statement deadline needs an interruptible runner, and node:sqlite runs synchronously in-process, so an in-process deadline cannot stop a running statement."
     },
     {
       "id": "AUD-03-006",
