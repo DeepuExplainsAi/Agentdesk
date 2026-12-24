@@ -335,3 +335,5 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Blocked this cycle: 048 (Windows live), 081 (readiness and RAM), 095 (ratchet), 101 (HTTP transport). Stories since 56: 1 (045-A).
 - Last story: AUD-03-007-A. Stories since checkpoint 56: 2 (045-A, 007-A).
 - Next open story: AUD-03-009 (migration 34 plan in task_plan.md). Stories since checkpoint 56: 2.
+- Checkpoint 56 verified again at end of turn: 446 files, 1512 passed, 2 skipped, 0 failed (/tmp/vitest_loop_now.log). Self-verify 26 pass, 0 fail, 1 blocked (browser). tsc 0.
+- Ledger at end of turn: 854 total, 273 passes true, 581 passes false, 68 blocked. Next open in order: AUD-01-001 (user path a). AUD-03-009 plan stays in task_plan.md.
