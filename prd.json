@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 868,
-    "passes_true": 287,
+    "total": 869,
+    "passes_true": 288,
     "passes_false": 581,
     "blocked": 69,
     "by_phase": {
       "review": 9,
-      "P1": 336,
+      "P1": 337,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -14893,6 +14893,22 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1016 (## File 01 Architectur)",
       "order": 36
+    },
+    {
+      "id": "AUD-03-009-A",
+      "title": "Migration log applied timestamp is TEXT: new tables declare applied_at TEXT and each row is written as an ISO 8601 string; an older INTEGER column keeps its rows",
+      "acceptance": [
+        "server/db.ts: migrations table DDL applied_at TEXT NOT NULL; the insert writes new Date().toISOString().",
+        "Test tests/aud-03-009-a-migration-log-text.test.ts: 2 tests. The new-database test is red first (column was INTEGER); the old-file test passed on first run (proof test: an INTEGER column keeps its integer rows).",
+        "Touched areas run: 38 test files that use migrations or applied_at (161 passed).",
+        "Not built: no table rebuild for existing databases (declared type stays INTEGER there; new rows are still text by SQLite affinity). The parent stays open for the rest of its clauses."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1202 (## File 03 Data and co)",
+      "order": 79
     }
   ]
 }

@@ -469,3 +469,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 58: 5 (046-B, 046-C, 001-BB, 007-B, 004-C). Checkpoint 59 running.
 - AUD-01-004-D: server/stall-monitor.ts (SAB heartbeat, worker poll, policy, onCapture). 2 tests green (repeated 3 times). Policy takes limits param. Parent 004 open: inspector capture, log, index.ts start, worker 1 sampling and spinner, workers 2 and 3 checks.
 - Stories since checkpoint 59: 1 (004-D).
+- AUD-03-009-A: migrations applied_at TEXT (new tables) and ISO text rows. 2 tests (1 red then green; 1 proof test passed first run). 38 touched files green (161). Existing databases keep INTEGER declared type (no rebuild).
+- Stories since checkpoint 59: 2 (004-D, 009-A).

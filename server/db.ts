@@ -40,13 +40,18 @@ export class Store {
     }
     return new Store(dir);
   }
-  constructor(readonly dir: string, options: { verified?: boolean } = {}) {
+  constructor(
+    readonly dir: string,
+    options: { verified?: boolean } = {},
+  ) {
     mkdirSync(dir, { recursive: true, mode: 0o700 });
     chmodSync(dir, 0o700);
     this.db = new DatabaseSync(join(dir, 'agentdesk.db'));
     this.statements = new StatementCache(64, (sql) => this.db.prepare(sql));
     try {
-      this.db.exec('PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-65536; PRAGMA wal_autocheckpoint=2000;');
+      this.db.exec(
+        'PRAGMA journal_mode=WAL; PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; PRAGMA synchronous=NORMAL; PRAGMA cache_size=-65536; PRAGMA wal_autocheckpoint=2000;',
+      );
       // Spec file 00 row 144: trusted schema off and the 65,536-page maximum on this handle.
       applyDatabaseCaps(this.db);
       // Spec file 01, row 4: a database newer than this binary is refused before any migration or write.
@@ -55,7 +60,9 @@ export class Store {
         .get();
       if (hasMigrations) {
         const persisted = (
-          this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }
+          this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as {
+            v: number;
+          }
         ).v;
         if (persisted > HIGHEST_SUPPORTED_MIGRATION) {
           writeFileSync(
@@ -72,9 +79,13 @@ export class Store {
       )
         throw new Error('Database integrity check failed');
       this.db.exec(
-        'CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY, applied_at INTEGER NOT NULL)',
+        'CREATE TABLE IF NOT EXISTS migrations (version INTEGER PRIMARY KEY, applied_at TEXT NOT NULL)',
       );
-      const versionBeforeOpen = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;
+      const versionBeforeOpen = (
+        this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as {
+          v: number;
+        }
+      ).v;
       this.migrate(
         1,
         `CREATE TABLE documents (collection TEXT NOT NULL,id TEXT NOT NULL,data TEXT NOT NULL,PRIMARY KEY(collection,id));
@@ -416,7 +427,11 @@ export class Store {
       CREATE INDEX agent_routine_runs_open ON agent_routine_runs(status) WHERE status IN ('queued','running','needs_attention');
     `,
       );
-      const versionAfterOpen = (this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as { v: number }).v;
+      const versionAfterOpen = (
+        this.db.prepare('SELECT COALESCE(MAX(version),0) AS v FROM migrations').get() as {
+          v: number;
+        }
+      ).v;
       if (versionAfterOpen > versionBeforeOpen) this.finalizeAfterMigration();
     } catch (error) {
       try {
@@ -432,7 +447,9 @@ export class Store {
     const checkpoint = this.db.prepare('PRAGMA wal_checkpoint(TRUNCATE)').get() as { busy: number };
     this.db.exec('VACUUM');
     const foreignKeyViolations = this.db.prepare('PRAGMA foreign_key_check').all().length;
-    const quick = (this.db.prepare('PRAGMA quick_check(20)').all() as Array<{ quick_check: string }>).map((r) => r.quick_check);
+    const quick = (
+      this.db.prepare('PRAGMA quick_check(20)').all() as Array<{ quick_check: string }>
+    ).map((r) => r.quick_check);
     return {
       checkpointBusy: checkpoint.busy,
       vacuumed: true,
@@ -456,7 +473,8 @@ export class Store {
       if (state.latest !== state.count || version !== state.latest + 1)
         throw new Error('Migration sequence is invalid; existing data was not modified');
       this.db.exec(sql);
-      this.db.prepare('INSERT INTO migrations VALUES(?,?)').run(version, Date.now());
+      // Spec file 03, row 36 (AUD-03-009-A): the applied timestamp is stored as ISO 8601 text.
+      this.db.prepare('INSERT INTO migrations VALUES(?,?)').run(version, new Date().toISOString());
     });
   }
   private commitListeners: (() => void)[] = [];
@@ -549,7 +567,9 @@ export class Store {
   }
   recordFileDeletionAttempt(filePath: string, error: string): void {
     this.db
-      .prepare('UPDATE file_deletion_outbox SET attempts=attempts+1, last_error=? WHERE file_path=?')
+      .prepare(
+        'UPDATE file_deletion_outbox SET attempts=attempts+1, last_error=? WHERE file_path=?',
+      )
       .run(error, filePath);
   }
   completeFileDeletion(filePath: string): void {
