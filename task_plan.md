@@ -430,3 +430,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Last story: AUD-01-045-A. Stories since checkpoint 56: 1 (045-A).
 - AUD-01-048 parent blocked on the live Windows window-hidden check only; spawner is built under 049-A to G (duplicate row).
 - AUD-01-081 parent blocked: providers-not-ready readiness signal and machine RAM default (same decisions as 112). Drain loop exists; old note stale.
+- AUD-01-095 parent blocked: no ratchet algorithm, pre-key count or QR payload in spec.
+- AUD-01-101 parent blocked: no outbound MCP HTTP path; spec does not say relay or new client transport.

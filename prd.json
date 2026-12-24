@@ -11,7 +11,7 @@
     "total": 853,
     "passes_true": 272,
     "passes_false": 581,
-    "blocked": 61,
+    "blocked": 63,
     "by_phase": {
       "review": 9,
       "P1": 326,
@@ -1380,7 +1380,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 65
+      "order": 65,
+      "blocked": true,
+      "reason": "Spec-owner decision: the spec gives six table shapes for the linked-device messenger but no ratchet algorithm, one-time pre-key count, or QR pairing payload. The sealed store, TTLs and lock file (095-A to 095-D) are built."
     },
     {
       "id": "AUD-01-097",
@@ -1500,7 +1502,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 69
+      "order": 69,
+      "blocked": true,
+      "reason": "Spec-owner decision: the token-injecting proxy needs an outbound MCP HTTP request path, and the repo has none (server/mcp-client.ts is stdio only). The spec does not say whether the proxy sits in front of the new relay (AUD-01-102-D) or in a new client transport. OAuth refresh timing (101-A, 101-B) is built."
     },
     {
       "id": "AUD-01-101-A",

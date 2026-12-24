@@ -332,3 +332,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 56 (after 249-D, 102-D, 102-E, 003-A, 004-A): 444 files, 1501 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop56.log.
 - Stories since checkpoint 56: 0.
 - Last story: AUD-01-045-A. Stories since checkpoint 56: 1 (045-A). Next open: AUD-01-045 parent path, then P1 rows in order.
+- Blocked this cycle: 048 (Windows live), 081 (readiness and RAM), 095 (ratchet), 101 (HTTP transport). Stories since 56: 1 (045-A).
