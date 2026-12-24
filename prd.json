@@ -11,7 +11,7 @@
     "total": 873,
     "passes_true": 294,
     "passes_false": 579,
-    "blocked": 71,
+    "blocked": 72,
     "by_phase": {
       "review": 9,
       "P1": 341,
@@ -1689,7 +1689,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 77
+      "order": 77,
+      "blocked": true,
+      "reason": "Spec-owner decision: sealing every document row (server/db.ts documents table, line 91) breaks the SQL projection triggers that read plaintext JSON from documents (thread projection, server/db.ts lines 129-131) and needs a key inside the store. Decide whether projections read sealed rows, or whether only secrets (AUD-03-007-B, table-bound AAD) and the row primitive (AUD-03-007-A) are in scope. Built: 007-A primitive, 007-B secret AAD."
     },
     {
       "id": "AUD-03-008",
