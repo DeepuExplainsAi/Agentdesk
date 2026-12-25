@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 935,
-    "passes_true": 369,
+    "total": 936,
+    "passes_true": 370,
     "passes_false": 566,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 394,
+      "P1": 395,
       "P2": 94,
       "P3": 365,
       "P5": 65,
@@ -3206,6 +3206,21 @@
         "Spec row AUD-03-115 (file 03 row 249): quota, capacity, network, timeout, auth and empty answers trigger sequential lookup across the untried backup models; severe safety refusals bypass failover, revert tentative edits within 10 seconds and halt.",
         "server/failover-causes.ts: failoverDecision(cause) and causeFromProviderError(reason, code). Pure.",
         "tests/aud-03-115-a-failover-causes.test.ts: 4 tests after the red run (module missing). The cascade in server/providers.ts does not call this yet; that clause stays open on the parent."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1323 (## File 03 Data and co)",
+      "order": 131
+    },
+    {
+      "id": "AUD-03-115-B",
+      "title": "Backup cascade decides failover through the classifier: causeOfError maps provider reasons, transport codes and HTTP status text; behaviour unchanged for the failures it handled before",
+      "acceptance": [
+        "Spec row AUD-03-115 (file 03 row 249): quota, capacity, network, timeout, auth and empty answers trigger sequential lookup across the untried backup models.",
+        "server/providers.ts: the cascade test is now failoverDecision(causeOfError(e)).failover; the old reason-and-regex condition is removed. causeOfError (server/failover-causes.ts) keeps the same set: 429 quota; 401 and 403 auth; 5xx capacity; could not be reached network.",
+        "tests/aud-03-115-b-failover-cascade.test.ts: 4 tests after the red run (causeOfError missing). 70 provider-related test files (252 tests) pass. Open on the parent: the empty-answer trigger, the safety-halt signal from the provider, and timeouts from the stream path."
       ],
       "passes": true,
       "blocked": false,

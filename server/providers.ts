@@ -1,5 +1,6 @@
 import { providerCooldown } from './provider-cooldown';
 import { backupCandidates } from './provider-holds';
+import { causeOfError, failoverDecision } from './failover-causes';
 import {
   registerProviderPreferences,
   selectedAccount,
@@ -328,15 +329,8 @@ export function registerProviders(
             !signal.aborted
           )
             providerCooldown.hold(slot, e.retryAfterMs);
-          if (
-            signal.aborted ||
-            emitted ||
-            !(
-              (e instanceof ProviderError && e.reason !== 'other') ||
-              /HTTP (429|5\d\d|401|403)|could not be reached/.test((e as Error).message)
-            )
-          )
-            throw e;
+          // AUD-03-115-B: the failover decision comes from the classifier (quota, capacity, network, timeout, auth).
+          if (signal.aborted || emitted || !failoverDecision(causeOfError(e)).failover) throw e;
           lastError = e;
         }
       }

@@ -33,3 +33,26 @@ export function causeFromProviderError(input: { reason?: string; code?: string }
   if (input.code && NETWORK_CODES.has(input.code)) return 'network';
   return 'other';
 }
+
+/**
+ * Classifies a thrown provider or transport error for the backup cascade. The provider reason and transport code come first;
+ * otherwise the HTTP status or refusal text in the message decides. Equivalent to the cascade's earlier rule for these failures.
+ */
+export function causeOfError(error: unknown): FailoverCause {
+  const fields = (error ?? {}) as { reason?: unknown; code?: unknown; message?: unknown };
+  const fromReason = causeFromProviderError({
+    reason: typeof fields.reason === 'string' ? fields.reason : undefined,
+    code: typeof fields.code === 'string' ? fields.code : undefined,
+  });
+  if (fromReason !== 'other') return fromReason;
+  const message = typeof fields.message === 'string' ? fields.message : '';
+  const status = /HTTP (\d{3})/.exec(message);
+  if (status) {
+    const code = Number(status[1]);
+    if (code === 429) return 'quota';
+    if (code === 401 || code === 403) return 'auth';
+    if (code >= 500 && code <= 599) return 'capacity';
+  }
+  if (/could not be reached/.test(message)) return 'network';
+  return 'other';
+}
