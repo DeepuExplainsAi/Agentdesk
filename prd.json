@@ -11,7 +11,7 @@
     "total": 904,
     "passes_true": 328,
     "passes_false": 576,
-    "blocked": 77,
+    "blocked": 78,
     "by_phase": {
       "review": 9,
       "P1": 367,
@@ -4113,7 +4113,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 189
+      "order": 189,
+      "blocked": true,
+      "reason": "Live-only remainder: the memory-only capture partition, the intercepted synthetic HTTPS origin and display-capture binding to the target tab need Chromium, which cannot be installed here. Limits (025-A), the one-permit write lock and the chunk writer (025-B) are built and tested."
     },
     {
       "id": "AUD-01-025-A",
