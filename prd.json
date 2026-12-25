@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 879,
-    "passes_true": 301,
-    "passes_false": 578,
-    "blocked": 77,
+    "total": 880,
+    "passes_true": 303,
+    "passes_false": 577,
+    "blocked": 76,
     "by_phase": {
       "review": 9,
-      "P1": 347,
+      "P1": 348,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -852,7 +852,8 @@
       "passes": false,
       "order": 46,
       "blocked": true,
-      "blocked_reason": "Spec-owner decision: 20-page sampling per table (node:sqlite has no page-level pragma) and the \"8 exception causes\" (the spec names only codes 11 and 26). Slices A, B, C built."
+      "blocked_reason": "Spec-owner decision: 20-page sampling per table (node:sqlite has no page-level pragma) and the \"8 exception causes\" (the spec names only codes 11 and 26). Slices A, B, C built.",
+      "reason": "Spec-owner decision: the 20-page quick check per table (spec 01 row 1) has no page-level pragma in node:sqlite; the 8-cause classification is not fully named. Built: busy timeout (054-A, 004-F), per-table quick check, codes 11 and 26, spinner timer (054-B), desktop chain (054-C). Live part: the spinner on a real desktop launch."
     },
     {
       "id": "AUD-01-055",
@@ -869,10 +870,11 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
+      "passes": true,
       "order": 47,
-      "blocked": true,
-      "blocked_reason": "Design decision: node:sqlite reports WAL frame and page counts only from a checkpoint pass, so a count-based trigger needs a spec-owner choice. Slices A to E built."
+      "blocked": false,
+      "blocked_reason": "Design decision: node:sqlite reports WAL frame and page counts only from a checkpoint pass, so a count-based trigger needs a spec-owner choice. Slices A to E built.",
+      "reason": null
     },
     {
       "id": "AUD-01-057",
@@ -13009,6 +13011,21 @@
       ],
       "passes": true,
       "order": 34.6
+    },
+    {
+      "id": "AUD-01-055-F",
+      "title": "WAL frame and page counts read from the WAL file; the checkpoint loop uses them; the server passes the WAL path",
+      "acceptance": [
+        "Spec file 01 row 2: the checkpoint trigger reads WAL frame and page counts from the database file (server/wal-frame-probe.ts reads the 32-byte WAL header page size and the file size; no checkpoint is run).",
+        "createCheckpointLoop takes a frames probe; startCheckpointLoop takes walPath; server/index.ts passes join(dir, agentdesk.db-wal).",
+        "tests/aud-01-055-f-wal-frame-probe.test.ts passes (4 tests: missing file, real WAL frame count, 2,000 frames trigger a pass with no commits, index wiring); 8 checkpoint test files pass (31 tests); tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1087 (## File 01 Architectur)",
+      "order": 47
     },
     {
       "id": "AUD-01-057-B",

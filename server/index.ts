@@ -72,6 +72,7 @@ core.store.useWorkerCheckpoints(true);
 // Spec file 01, section 8.9 row 2: the counting checkpoint loop runs off real store commits; stopped before the store closes.
 const walCheckpoints = startCheckpointLoop(core.store, {
   runPass: () => checkpointWal(join(dir, 'agentdesk.db')),
+  walPath: join(dir, 'agentdesk.db-wal'),
   tickMs: 1000,
 });
 const runtime = new Runtime(core);

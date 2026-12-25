@@ -8,6 +8,8 @@ export type CheckpointLoopOptions<T> = {
   now: () => number;
   runPass: () => Promise<T>;
   pages?: () => number;
+  /** The WAL frame count from the database file. When set, it replaces the counted frames. */
+  frames?: () => number;
 };
 
 export function createCheckpointLoop<T>(options: CheckpointLoopOptions<T>) {
@@ -28,7 +30,7 @@ export function createCheckpointLoop<T>(options: CheckpointLoopOptions<T>) {
       const now = options.now();
       const due = checkpointDue({
         transactions,
-        frames,
+        frames: options.frames ? options.frames() : frames,
         pages: options.pages?.() ?? 0,
         msSinceLast: now - lastPassAt,
       });
