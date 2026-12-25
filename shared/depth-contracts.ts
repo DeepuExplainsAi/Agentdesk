@@ -48,6 +48,13 @@ export const depthSchemas = {
   'phone.pair.start': z.object({}),
   'phone.pair.confirm': z.object({ code: z.string().regex(/^\d{6}$/), linkKey: z.string().min(16).max(256) }),
   'phone.revoke': z.object({}),
+  // Spec file 03 row 161 (AUD-03-078-B): an external agent definition; values are sealed, names are declared up front.
+  'externalAgent.save': z.object({
+    id,
+    command: z.string().min(1).max(512),
+    envNames: z.array(z.string().max(64)).max(32),
+    values: z.record(z.string().max(64), z.string().max(4096)),
+  }),
   // Spec file 03 row 077 (AUD-03-077-B): a custom provider with its wire format, headers, declared models and sealed key.
   'provider.custom.save': z.object({
     id,

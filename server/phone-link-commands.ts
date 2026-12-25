@@ -2,14 +2,8 @@
 // need an owner or administrator, the same rule as analytics opt-in.
 import type { Core } from './core';
 import type { Secrets } from './secrets';
-import { currentActor } from './request-context';
-import { PublicError } from './public-error';
+import { requireAdministrator } from './administrator';
 import { phoneLinkService } from './phone-link-store';
-
-function requireAdministrator() {
-  const actor = currentActor();
-  if (actor && !['owner', 'admin'].includes(actor.role)) throw new PublicError('Administrator role required');
-}
 
 /** Registers the commands and returns the one link service they use, so the socket and the commands share state. */
 export function registerPhoneLinkCommands(core: Core, secrets: Secrets) {

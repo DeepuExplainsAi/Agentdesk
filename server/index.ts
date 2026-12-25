@@ -17,6 +17,7 @@ import { startCalendarFeedServer } from './calendar-feed-server';
 import { attachPhoneLink } from './phone-link-wiring';
 import { startHandoffPipe } from './secret-handoff-pipe';
 import { registerCustomProviders } from './custom-provider-commands';
+import { registerExternalAgentCommands } from './external-agent-commands';
 import { feedPathSecret } from './calendar-feed';
 import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
@@ -99,6 +100,8 @@ runtime.providerSignedIn = (providerId) => providerSignedIn(core.store, secrets,
 registerProviders(core, secrets, runtime);
 // Spec file 03 row 077 (AUD-03-077-B): custom provider save with endpoint record and sealed key.
 registerCustomProviders(core, secrets);
+// Spec file 03 row 161 (AUD-03-078-B): external agent definitions with sealed values.
+registerExternalAgentCommands(core, secrets);
 registerRunner(core, secrets, runtime);
 registerAdapters(core, secrets);
 const depth = new Depth(core, runtime);

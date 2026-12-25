@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 922,
-    "passes_true": 350,
+    "total": 923,
+    "passes_true": 351,
     "passes_false": 572,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 382,
+      "P1": 383,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -2533,6 +2533,21 @@
         "A new definition counts against HOST_AGENT_CAP together with the agents that exist; re-saving an existing definition does not add one.",
         "Values for undeclared names are refused; environment values are never stored in plaintext.",
         "tests/aud-03-078-a-external-agent.test.ts passes (3 tests); tsc clean. Not yet wired into the runner (next slice)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1276 (## File 03 Data and co)",
+      "order": 115
+    },
+    {
+      "id": "AUD-03-078-B",
+      "title": "External agent save command: administrator only, declared names, sealed values, counted against the host agent cap",
+      "acceptance": [
+        "Spec row AUD-03-078: external agent definitions with a declared environment variable name list, an encrypted key-value dictionary of values, and the agent count cap.",
+        "externalAgent.save requires an administrator; undeclared values are refused; a new definition beyond the host cap is refused; the values file scan shows no plaintext.",
+        "tests/aud-03-078-b-external-agent-commands.test.ts: 4 tests (module missing on the red run). The admin gate moved to server/administrator.ts and is shared with the phone-link commands (5 phone tests still pass)."
       ],
       "passes": true,
       "blocked": false,
