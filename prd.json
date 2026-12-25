@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 892,
-    "passes_true": 316,
+    "total": 893,
+    "passes_true": 317,
     "passes_false": 576,
     "blocked": 76,
     "by_phase": {
       "review": 9,
-      "P1": 360,
+      "P1": 361,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -2849,6 +2849,21 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 126
+    },
+    {
+      "id": "AUD-03-109-A",
+      "title": "Host caps: maximum agents (1 to the host cap), global concurrent turns, per-agent task ceiling, automation hourly quota (null = unlimited)",
+      "acceptance": [
+        "Spec file 03 row 109: host-level caps are stored and validated: host maximum agent count (1 to HOST_AGENT_CAP, default the cap), global maximum concurrent turns, per-agent task ceiling and automation hourly quota (server/host-caps.ts).",
+        "The spec gives no default for the last three, so they start null (no limit); decision recorded in the module.",
+        "tests/aud-03-109-a-host-caps.test.ts passes (3 tests); tsc clean. The other settings of the row are not in this slice."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1312 (## File 03 Data and co)",
       "order": 126
     },
     {
