@@ -571,3 +571,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 72 (after 084-B, 085-B, 088-B, 115-A, 117-A): 523 files, 1791 passed, 2 skipped, 0 failed. Log /tmp/vitest_loop72.log. Self-verify 26 pass, 0 fail, 1 blocked.
 - AUD-03-109 not wired: host cap settings have no enforcement (decision 1 open); a command would present settings that do nothing.
 - AUD-03-080-B: MCP connection list (metadata only; scanned for every sealed value). Parent 080 open for the live OAuth login.
+- AUD-00-245-K: inbound phone messages through the policy and loop guard; decisions recorded as metadata (text not stored). AUD-00-245-L: phone allowlists set by administrator and read by the bridge.
+- AUD-00-224-A: conversation search worker (read-only worker thread, quoted terms). Covers the search worker of the six listed in file 00 section 10.1; parent 004 still open for the usage aggregation worker (blocked on spec decision 00-225/01-057).
+- AUD-03-080-B: MCP connection list (metadata only).
+- Checkpoint 73 (after 080-B, 245-K, 245-L, 224-A): 527 files, 1803 passed, 2 skipped, 0 failed; tsc clean; self-verify 26 pass, 0 fail, 1 blocked. Log /tmp/vitest_loop73.log.
