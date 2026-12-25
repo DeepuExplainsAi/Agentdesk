@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 934,
-    "passes_true": 362,
+    "total": 935,
+    "passes_true": 363,
     "passes_false": 572,
     "blocked": 79,
     "by_phase": {
       "review": 9,
       "P1": 394,
       "P2": 94,
-      "P3": 364,
+      "P3": 365,
       "P5": 65,
       "P4": 8
     }
@@ -8071,6 +8071,21 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 388
+    },
+    {
+      "id": "AUD-00-224-A",
+      "title": "Conversation search worker: read-only worker thread runs a quoted-term MATCH on the trigram index; operator characters are plain text; empty query and bad limit refused",
+      "acceptance": [
+        "Spec rows AUD-00-224 and AUD-01-056 (full-text conversation search worker) and the worker 3 of the six listed in file 00 section 10.1.",
+        "server/message-search-worker.ts: searchMessages(dbPath, query, limit) runs on a worker thread that opens the database read-only; ftsMatchExpression quotes each term and caps the terms at 16.",
+        "tests/aud-00-224-a-search-worker.test.ts: 4 tests after the red run (module missing). The first run of the empty-query check exposed that validation throws synchronously; the test was corrected to match the limit check."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L948 (## File 00 inventory,)",
       "order": 388
     },
     {
