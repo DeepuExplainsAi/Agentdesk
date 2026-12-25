@@ -501,3 +501,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-083-A: joined remote servers (pinned fingerprint, transports, sealed bearer, soft delete). 5 tests. Decisions in module header.
 - AUD-03-084-A: personal credential vault (four collections, 4 MiB whole-vault cap). 5 tests. Parent open: auto-fill grants and UI.
 - Checkpoint 63 (after 079-A, 080-A, 081-A, 083-A, 084-A): 479 files, 1633 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop63.log.
+- AUD-03-085-A: three connector stores A, B, C with sealed tokens (5 tests). Parent open: pipe client (live).
+- AUD-03-086-A: crypto wallet: sealed owner key (registered), 512 KiB ledger read via Secrets.getUnregistered (new; get() unchanged). 4 tests. Parent open: spend execution and policy engine.
+- AUD-03-087-A: source-hosting and payment connector stores (3 tests). Parent 087 closed.
+- AUD-03-088-A: mail accounts (case-insensitive unique email, sealed password) and preferences v1 (4 tests). Parent open: mail.ts wiring.
+- AUD-03-103-A: approval automation v3 (deny-all default, turbo, per-agent sets; 4 tests). Parent open: busy mode, concurrency caps, template defaults.
+- Checkpoint 64 (after 085-A, 086-A, 087-A, 088-A, 103-A): 484 files, 1653 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop64.log.

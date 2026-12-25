@@ -370,3 +370,5 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Stories since checkpoint 62: 0. Next open: AUD-03-077 parent (providers.ts wiring), AUD-03-078 parent (runner wiring), then AUD-03-079.
 - Last story: AUD-03-084-A. Stories since checkpoint 62: 5. Checkpoint 63: 479 files, 1633 passed, 2 skipped, 0 failed.
 - Stories since checkpoint 63: 0. Next open: AUD-03-085 (External Password Manager Connectors), then AUD-03-086 (Crypto Token Wallet Store).
+- Last story: AUD-03-103-A. Stories since checkpoint 63: 5 (checkpoint 64 ran: 484 files, 1653 passed, 2 skipped, 0 failed).
+- Stories since checkpoint 64: 0. Next open: AUD-03-109 (team and server host settings scope).
