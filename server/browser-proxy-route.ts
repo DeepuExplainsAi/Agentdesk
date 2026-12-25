@@ -1,34 +1,37 @@
-// Spec file 01 row 42 (AUD-01-014-B): proxy routing rule of a named profile. The profile's link to an address proxy (AUD-03-067
-// tables) gives its route. The password is opened from its row-sealed form (table and proxy id bound as AAD). Computer relays
-// and unlinked profiles have no address route.
+// Spec file 01 row 42 (AUD-01-014-B): the proxy route a named browser profile uses. The route comes from the profile's link to
+// an address proxy (browser tables, AUD-03-067). The password stays sealed in the row and is opened only here, with the row key.
+// A computer relay is not an address route, so it yields no route.
 import type { Store } from './db';
 import { openRow } from './row-seal';
 
 export type ProxyRoute = { server: string; username?: string; password?: string };
 
-export function proxyRouteForProfile(store: Store, profileId: string, key: Buffer): ProxyRoute | null {
-  const row = store.db
-    .prepare(
-      `SELECT p.proxy_id AS id, p.kind, p.scheme, p.host, p.port, p.username, p.password_blob
-       FROM browser_profile_links l JOIN browser_proxies p ON p.proxy_id = l.proxy_id
-       WHERE l.profile_id = ?`,
-    )
-    .get(profileId) as
+export function proxyRouteForProfile(store: Store, profileId: string, rowKey: Buffer): ProxyRoute | null {
+  const link = store.db
+    .prepare('SELECT proxy_id FROM browser_profile_links WHERE profile_id = ?')
+    .get(profileId) as { proxy_id: string } | undefined;
+  if (!link) return null;
+  const proxy = store.db
+    .prepare('SELECT proxy_id, kind, scheme, host, port, username, password_blob FROM browser_proxies WHERE proxy_id = ?')
+    .get(link.proxy_id) as
     | {
-        id: string;
+        proxy_id: string;
         kind: string;
-        scheme: string;
-        host: string;
-        port: number;
+        scheme: string | null;
+        host: string | null;
+        port: number | null;
         username: string | null;
-        password_blob: Uint8Array | null;
+        password_blob: Uint8Array | string | null;
       }
     | undefined;
-  if (!row || row.kind !== 'address') return null;
-  const route: ProxyRoute = { server: `${row.scheme}://${row.host}:${row.port}` };
-  if (row.username !== null) route.username = row.username;
-  if (row.password_blob !== null) {
-    route.password = openRow(key, 'browser_proxies', row.id, Buffer.from(row.password_blob).toString('utf8'));
+  if (!proxy || proxy.kind !== 'address' || !proxy.scheme || !proxy.host || !proxy.port) return null;
+  const route: ProxyRoute = { server: `${proxy.scheme}://${proxy.host}:${proxy.port}` };
+  if (proxy.username) route.username = proxy.username;
+  // The sealed text is stored as bytes in a BLOB column; open it from its text form.
+  if (proxy.password_blob) {
+    // node:sqlite returns BLOB values as Uint8Array, which has no text encoding of its own; Buffer.from reads the bytes.
+    const sealed = typeof proxy.password_blob === 'string' ? proxy.password_blob : Buffer.from(proxy.password_blob).toString('utf8');
+    route.password = openRow(rowKey, 'browser_proxies', proxy.proxy_id, sealed);
   }
   return route;
 }
