@@ -104,6 +104,8 @@ export const depthSchemas = {
     password: z.string().min(1).max(4096),
   }),
   'mail.account.list': z.object({}),
+  // Spec file 03 row 163 (AUD-03-080-B): MCP connection list; never returns tokens or secrets.
+  'mcp.connections.list': z.object({}),
   // Spec file 03 row 161 (AUD-03-078-B): an external agent definition; values are sealed, names are declared up front.
   'externalAgent.save': z.object({
     id,

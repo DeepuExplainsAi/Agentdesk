@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 931,
-    "passes_true": 359,
+    "total": 932,
+    "passes_true": 360,
     "passes_false": 572,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 391,
+      "P1": 392,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -2631,6 +2631,21 @@
         "Client identifier, granted scopes (at most 1,024 characters), expiry and authorization server URL are plaintext metadata; access token, refresh token, client secret and registration info are each one sealed secret; the total is capped at 256 KiB.",
         "listMcpTokens reports an entry whose sealed values cannot be opened as unreadable without blocking the readable entries (tampered record test).",
         "tests/aud-03-080-a-mcp-token-store.test.ts passes (4 tests); tsc clean. Not yet wired into server/mcp-oauth.ts (next slice)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1278 (## File 03 Data and co)",
+      "order": 117
+    },
+    {
+      "id": "AUD-03-080-B",
+      "title": "MCP connection list: normalized server address, granted scopes, expiry, authorization server and refresh flag; never tokens, client secrets or registration data",
+      "acceptance": [
+        "Spec file 03 row 163: MCP OAuth token records per normalized remote URL; access, refresh, client secret and registration values are sealed.",
+        "mcp.connections.list returns the metadata only; the test scans the response for every sealed value and finds none.",
+        "tests/aud-03-080-b-mcp-connections.test.ts: 2 tests after the red run (module missing). The OAuth login that fills the store is live (blocked on the parent)."
       ],
       "passes": true,
       "blocked": false,

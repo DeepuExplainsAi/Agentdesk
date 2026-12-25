@@ -23,6 +23,7 @@ import { registerJoinedServerCommands } from './joined-server-commands';
 import { registerVaultCommands } from './vault-commands';
 import { registerConnectorCommands } from './password-connector-commands';
 import { registerMailAccountCommands } from './mail-account-commands';
+import { registerMcpConnectionCommands } from './mcp-connection-commands';
 import { feedPathSecret } from './calendar-feed';
 import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
@@ -117,6 +118,8 @@ registerVaultCommands(core, secrets);
 registerConnectorCommands(core, secrets);
 // Spec file 03 row 088 (AUD-03-088-B): mail accounts; passwords are sealed and never listed.
 registerMailAccountCommands(core, secrets);
+// Spec file 03 row 163 (AUD-03-080-B): MCP connection list; tokens and secrets are never returned.
+registerMcpConnectionCommands(core, secrets);
 registerRunner(core, secrets, runtime);
 registerAdapters(core, secrets);
 const depth = new Depth(core, runtime);
