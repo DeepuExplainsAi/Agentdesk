@@ -19,6 +19,8 @@ import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
 import { commandSchemas } from '../shared/contracts';
 import { logRecord, writeLogLine } from './structured-log';
+import { startStallMonitor } from './stall-monitor';
+import { openStallLog, stallEpisodeLine } from './stall-diagnostic';
 import { registerMcpOAuth } from './mcp-oauth';
 import { MailService } from './mail';
 import { registerCustomers } from './customers';
@@ -81,6 +83,11 @@ const stopResourceMonitor = startProcessMonitor(dir, () =>
     attentionEntries: core.attentionQueue().length,
   }),
 );
+// AUD-01-004-E: the main-thread stall monitor writes each capture episode to the diagnostic log.
+const stallLog = openStallLog(dir);
+const stallMonitor = startStallMonitor({
+  onCapture: (episode) => stallLog.append(stallEpisodeLine(episode, Date.now())),
+});
 const secrets = new Secrets(core.store);
 // AUD-03-112: a provider with no credential holds its lanes at sign-in.
 runtime.providerSignedIn = (providerId) => providerSignedIn(core.store, secrets, providerId);
@@ -390,6 +397,8 @@ const shutdown = async () => {
   writeLogLine(logRecord('shutdown'));
   // Spec file 01, section 8.9: priority-ordered teardown; the database closes last.
   const teardown = new TeardownRegistry();
+  // Spec file 01 section 8.9, priority 8.5: the Stall Stack Worker stops before the resource monitor.
+  teardown.register(8.5, 'Stall Stack Worker', async () => (await stallMonitor).close());
   registerShutdownSteps(teardown, {
     stopResourceMonitor,
     browserClose: () => browser.close(),
