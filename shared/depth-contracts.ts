@@ -72,6 +72,16 @@ export const depthSchemas = {
   }),
   'joinedServer.list': z.object({ includeRemoved: z.boolean().optional() }),
   'joinedServer.remove': z.object({ serverId: z.string().min(1).max(64) }),
+  // Spec file 03 row 084 (AUD-03-084-B): personal vault records; list returns redacted records only.
+  'vault.add': z.object({
+    collection: z.enum(['webLogins', 'paymentCards', 'billingContacts', 'apiKeys']),
+    record: z.record(z.string().max(64), z.any()),
+  }),
+  'vault.list': z.object({ collection: z.enum(['webLogins', 'paymentCards', 'billingContacts', 'apiKeys']) }),
+  'vault.remove': z.object({
+    collection: z.enum(['webLogins', 'paymentCards', 'billingContacts', 'apiKeys']),
+    id: z.string().min(1).max(120),
+  }),
   // Spec file 03 row 161 (AUD-03-078-B): an external agent definition; values are sealed, names are declared up front.
   'externalAgent.save': z.object({
     id,

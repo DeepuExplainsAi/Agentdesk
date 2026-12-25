@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 926,
-    "passes_true": 354,
+    "total": 927,
+    "passes_true": 355,
     "passes_false": 572,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 386,
+      "P1": 387,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -2763,6 +2763,21 @@
         "Web logins need an https origin, username and password; payment cards need a 12 to 19 digit number, a month 1 to 12 and an existing billing contact when given; API keys need a label and value.",
         "The whole vault is refused above 4 MiB (checked on the whole JSON, not per secret); records are sealed and not in any plaintext store row.",
         "tests/aud-03-084-a-personal-vault.test.ts passes (5 tests); tsc clean. Not yet wired to the auto-fill grants or the UI (next slice)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1282 (## File 03 Data and co)",
+      "order": 120
+    },
+    {
+      "id": "AUD-03-084-B",
+      "title": "Vault commands: add, list and remove for the four collections; list redacts passwords, TOTP seeds, security codes and full card numbers; https origins only; writes need an administrator",
+      "acceptance": [
+        "Spec row AUD-03-084: personal vault with web logins, payment cards, billing contacts and API keys; sealed in the secret store.",
+        "A list never returns a secret field; a card shows the last four digits; a web login origin must be https; a card number must be 12 to 19 digits.",
+        "tests/aud-03-084-b-vault-commands.test.ts: 5 tests after the red run (module missing). Writes are administrator-only, a conservative choice because the spec names no per-user vault owner."
       ],
       "passes": true,
       "blocked": false,
