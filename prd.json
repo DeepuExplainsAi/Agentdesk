@@ -11,7 +11,7 @@
     "total": 894,
     "passes_true": 318,
     "passes_false": 576,
-    "blocked": 76,
+    "blocked": 77,
     "by_phase": {
       "review": 9,
       "P1": 362,
@@ -2915,7 +2915,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 128
+      "order": 128,
+      "blocked": true,
+      "reason": "Spec-owner decision: the runtime writes delivery statuses complete, error, stopped (not the spec set Completed, Failed, Interrupted, Cancelled), and the spec names no link model from a delivery to dependent channel assignments and routine steps; settle consumers cannot be built without it."
     },
     {
       "id": "AUD-03-112",
