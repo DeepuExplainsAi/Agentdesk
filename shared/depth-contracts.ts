@@ -48,6 +48,19 @@ export const depthSchemas = {
   'phone.pair.start': z.object({}),
   'phone.pair.confirm': z.object({ code: z.string().regex(/^\d{6}$/), linkKey: z.string().min(16).max(256) }),
   'phone.revoke': z.object({}),
+  // Spec file 03 row 079 (AUD-03-079-B): messaging credentials; values go to the secret store, reads return names only.
+  'messaging.credentials.save': z.object({
+    connectionId: id,
+    displayName: z.string().trim().min(1).max(80),
+    credentials: z
+      .record(z.string().max(32), z.string().min(1).max(262144))
+      .refine((c) => Object.keys(c).length > 0, 'At least one credential is required')
+      .refine(
+        (c) => Object.keys(c).every((k) => ['botToken', 'appSecret', 'signingSecret', 'webhookVerifyKey'].includes(k)),
+        'Unknown messaging credential field',
+      ),
+  }),
+  'messaging.credentials.get': z.object({ connectionId: id }),
   // Spec file 03 row 161 (AUD-03-078-B): an external agent definition; values are sealed, names are declared up front.
   'externalAgent.save': z.object({
     id,

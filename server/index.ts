@@ -18,6 +18,7 @@ import { attachPhoneLink } from './phone-link-wiring';
 import { startHandoffPipe } from './secret-handoff-pipe';
 import { registerCustomProviders } from './custom-provider-commands';
 import { registerExternalAgentCommands } from './external-agent-commands';
+import { registerMessagingCredentialCommands } from './messaging-credential-commands';
 import { feedPathSecret } from './calendar-feed';
 import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
@@ -102,6 +103,8 @@ registerProviders(core, secrets, runtime);
 registerCustomProviders(core, secrets);
 // Spec file 03 row 161 (AUD-03-078-B): external agent definitions with sealed values.
 registerExternalAgentCommands(core, secrets);
+// Spec file 03 row 079 (AUD-03-079-B): messaging credentials; reads return field names only.
+registerMessagingCredentialCommands(core, secrets);
 registerRunner(core, secrets, runtime);
 registerAdapters(core, secrets);
 const depth = new Depth(core, runtime);

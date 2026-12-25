@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 923,
-    "passes_true": 351,
+    "total": 924,
+    "passes_true": 352,
     "passes_false": 572,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 383,
+      "P1": 384,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -2582,6 +2582,21 @@
         "Each credential is its own sealed secret, so it is registered for redaction on read; the display name is public metadata and is never registered.",
         "The total credential bytes are capped at 256 KiB; unknown fields and empty values are refused; removing a field deletes its sealed value; legacy chat- keys are untouched.",
         "tests/aud-03-079-a-messaging-credentials.test.ts passes (5 tests); tsc clean. Not yet wired into server/messaging.ts (next slice)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1277 (## File 03 Data and co)",
+      "order": 116
+    },
+    {
+      "id": "AUD-03-079-B",
+      "title": "Messaging credential commands: administrator save; the read returns the display name and field names only; values sealed; unknown fields refused",
+      "acceptance": [
+        "Spec row AUD-03-079: messaging credentials (bot token, app secret, signing secret, webhook verify key) with sealed values; the public display name is the only plain field.",
+        "messaging.credentials.save requires an administrator and refuses unknown fields; messaging.credentials.get returns names only (no value in the response).",
+        "tests/aud-03-079-b-messaging-credential-commands.test.ts: 4 tests after the red run. The run found that a zod v4 record keyed by an enum needs every key, so the schema now takes any string key and refines the allowed set."
       ],
       "passes": true,
       "blocked": false,
