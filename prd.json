@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 884,
-    "passes_true": 307,
+    "total": 885,
+    "passes_true": 308,
     "passes_false": 577,
     "blocked": 76,
     "by_phase": {
       "review": 9,
-      "P1": 352,
+      "P1": 353,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -2579,6 +2579,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 118
+    },
+    {
+      "id": "AUD-03-081-A",
+      "title": "MCP OAuth proxy settings: versioned sealed record, port 1 to 65535 or null, signing key, deterministic route bearer",
+      "acceptance": [
+        "Spec file 03 row 164: the MCP OAuth proxy settings are a versioned JSON record sealed in the secrets store (server/mcp-proxy-settings.ts), holding the port (1 to 65535 or null) and a 256-bit signing key.",
+        "The first load creates version 1 settings; an unknown version is refused; the port is validated.",
+        "proxyBearer derives a deterministic HMAC-SHA256 bearer per route under the signing key; the key is not in any plaintext store row.",
+        "tests/aud-03-081-a-mcp-proxy-settings.test.ts passes (5 tests); tsc clean. Not yet read by server/oauth-proxy.ts (next slice)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1279 (## File 03 Data and co)",
       "order": 118
     },
     {
