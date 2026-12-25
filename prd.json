@@ -460,7 +460,7 @@
       "passes": false,
       "order": 26,
       "blocked": true,
-      "reason": "Repository event source: the repo has no history watcher to build on. The spec defines the repository trigger as code-host events (PR review requested, label added, base branch and author filters), which need a live code host through a webhook or API polling and a credential. Decision needed on the source. Email (253-D) and chat (253-E) watchers are built; the kind picker needs a DOM harness the repo lacks."
+      "reason": "Built: event adapters (253-C), mail and chat triggers (253-D, 253-E); the receiver rejects duplicates and emits only new events. Live part only: the repository trigger needs a code-host producer (webhook or API polling) with a credential; no code-host connection exists in the sandbox."
     },
     {
       "id": "AUD-00-255",
@@ -1172,7 +1172,7 @@
       "passes": false,
       "order": 58,
       "blocked": true,
-      "reason": "Unknown-reset clause polls the account usage quota every 15 minutes; no provider usage endpoint or parser exists in the repo and the spec does not name one (live provider needed). Hold times, gate and backup cascade are built (084-A to 084-C)."
+      "reason": "Recorded decision (order 36): backup model is the same provider next configured model when none is set (server/provider-holds.ts backupCandidates; tests aud-01-084-backup-candidates). Built: holds (084-A), cascade (084-B), gate (084-C). Live part only: the unknown-reset usage poll needs a provider usage endpoint, which the spec does not name and the sandbox cannot reach."
     },
     {
       "id": "AUD-01-084-A",
