@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 897,
-    "passes_true": 321,
+    "total": 900,
+    "passes_true": 324,
     "passes_false": 576,
     "blocked": 76,
     "by_phase": {
       "review": 9,
-      "P1": 362,
+      "P1": 365,
       "P2": 89,
       "P3": 364,
       "P5": 65,
@@ -13404,6 +13404,51 @@
       ],
       "passes": true,
       "order": 34.98
+    },
+    {
+      "id": "AUD-00-245-C",
+      "title": "Phone link loop guard: remembers sent message ids for 10 minutes, up to 1,000, and recognises echoes",
+      "acceptance": [
+        "Spec file 00 row 664: the loop-prevention guard for the phone-linked bridge (server/phone-link-guard.ts, LoopGuard).",
+        "Sent ids are remembered for 10 minutes and at most 1,000 (oldest dropped first); an echo inside the window is recognised; empty ids are refused.",
+        "tests/aud-00-245-c-loop-guard.test.ts passes (4 tests); red run confirmed (module missing). tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L969 (## File 00 inventory,)",
+      "order": 24
+    },
+    {
+      "id": "AUD-00-245-D",
+      "title": "Phone link offline queue: ordered, bounded, drops oldest, stops at first send failure, flush timer",
+      "acceptance": [
+        "Spec file 00 row 664: offline queue with a flush timer (server/phone-link-guard.ts, OfflineQueue).",
+        "Capacity and flush interval are required positive integers; the spec names neither, so no default is assumed (spec-owner decision recorded on the parent).",
+        "tests/aud-00-245-d-offline-queue.test.ts passes (4 tests); red run confirmed (class missing). tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L969 (## File 00 inventory,)",
+      "order": 24
+    },
+    {
+      "id": "AUD-00-245-E",
+      "title": "Phone link history pruning: removes records older than a required maximum age",
+      "acceptance": [
+        "Spec file 00 row 664: periodic pruning of the phone message history (server/phone-link-guard.ts, pruneHistory).",
+        "The maximum age is a required positive integer; records at or after now minus the age are kept, the rest removed.",
+        "tests/aud-00-245-e-history-pruning.test.ts passes (3 tests); red run confirmed (function missing). tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L969 (## File 00 inventory,)",
+      "order": 24
     },
     {
       "id": "AUD-00-239-B",
