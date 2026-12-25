@@ -5,12 +5,23 @@ import type { Core } from './core';
 import type { Secrets } from './secrets';
 import { registerPhoneLinkCommands } from './phone-link-commands';
 import { attachPhoneLinkSocket } from './phone-link-socket';
+import { createPhoneInbound, EMPTY_POLICY } from './phone-inbound';
+import type { PhoneLinkPolicy } from './phone-link-policy';
 
-export function attachPhoneLink(server: Server, core: Core, secrets: Secrets) {
+export function attachPhoneLink(
+  server: Server,
+  core: Core,
+  secrets: Secrets,
+  options: { policy?: () => PhoneLinkPolicy } = {},
+) {
   const link = registerPhoneLinkCommands(core, secrets);
+  const inbound = createPhoneInbound(core.store, options.policy ?? (() => EMPTY_POLICY));
   const socket = attachPhoneLinkSocket(server, {
     isLinked: () => link.state === 'linked',
     expectedKey: () => link.linkKey(),
+    onMessage: (raw) => {
+      inbound.receive(raw);
+    },
   });
   return { close: () => socket.close() };
 }
