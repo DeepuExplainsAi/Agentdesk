@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 930,
-    "passes_true": 358,
+    "total": 931,
+    "passes_true": 359,
     "passes_false": 572,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 390,
+      "P1": 391,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -3203,6 +3203,21 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 132
+    },
+    {
+      "id": "AUD-03-117-A",
+      "title": "Routine run status machine: triggers enqueue Queued; Running, Needs Attention, Succeeded, Failed, Interrupted, Cancelled; channel runs without Interrupted",
+      "acceptance": [
+        "Spec file 03 row 256: scheduled, manual, webhook and script triggers enqueue Queued; runs advance to Running, pause at Needs Attention on a confirmation card, and finish Succeeded, Failed, Interrupted or Cancelled; channel runs share the transitions except Interrupted.",
+        "server/routine-run-status.ts: RUN_STATES, transition table per run kind, triggerStart, assertTransition. Pure.",
+        "tests/aud-03-117-a-run-status.test.ts: 5 tests after the red run (module missing). The routine runtime does not use this table yet; that clause stays open on the parent."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1325 (## File 03 Data and co)",
       "order": 132
     },
     {
