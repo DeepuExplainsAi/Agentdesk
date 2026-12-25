@@ -306,5 +306,5 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 60 (after 004-D, 009-A, 020-B, 068-A, 070-A): 464 files, 1577 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop60.log.
 - Next open story: P1 by order (AUD-01-001 remaining clauses; AUD-01-004; AUD-01-045; AUD-01-073).
 
-- Last story: AUD-03-103-B. Stories since checkpoint 66: 0. Checkpoint 66 ran (494 files, 1694 passed, 2 skipped, 0 failed).
-- Next open: AUD-00-245 parent (reaction acks and live link); AUD-03-103 parent (busy mode, template defaults); AUD-01-014 parent (proxy routing, private-tab purge); AUD-01-025 (capture partition); AUD-03-067 runtime wiring; AUD-03-109 and 110 remaining settings.
+- Last story: AUD-03-067-B. Checkpoint 67 ran (499 files, 1709 passed, 2 skipped, 0 failed). Stories since checkpoint 67: 0.
+- Next open: AUD-00-245 (reaction acks, live link), AUD-03-123 parent (timers), AUD-03-103 (busy mode, template defaults), AUD-03-109 and 110 remaining settings, AUD-03-067 runtime wiring. Then P1 rows in prd order.

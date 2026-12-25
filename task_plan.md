@@ -541,3 +541,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-103-B: hourly automation run limit per agent (required cap; spec names no value). 4 tests.
 - Open decision (not built): host maximum concurrent turns is stored by 109-A, but the runtime reads AGENTDESK_MAX_ACTIVE_DELIVERIES (079-A). Precedence needs a decision.
 - Checkpoint 66 (after 245-C, 245-D, 245-E, 245-F, 103-B): 494 files, 1694 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop66.log.
+- AUD-01-014-B: named profile proxy route from the linked address proxy, password row-sealed (3 tests). Parent 014 blocked: private popups need a separate partition and the proxy route needs the DNS-pinned transport decision (Chromium).
+- AUD-01-025-B: recording chunk writer, one-permit lock, arrival order (2 tests). Parent 025 blocked: capture partition needs Chromium.
+- AUD-03-123-A: tab automation state (freeze 120 s, sleep 900 s or 300 s under pressure, max 3 awake idle; protected states) (6 tests). Parent open: wiring into browser timers.
+- AUD-00-019-A: detached window minimum 480x360 (3 tests). Parent 019 blocked: desktop window shell. AUD-00-022 and AUD-00-068 blocked: rendered views need a desktop and a browser.
+- AUD-03-067-B: dedicated, shared and named selector (proof test, passes on first run; 1 test).
+- Checkpoint 67 (after 014-B, 025-B, 123-A, 019-A, 067-B): 499 files, 1709 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop67.log.
