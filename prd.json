@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 913,
-    "passes_true": 340,
+    "total": 914,
+    "passes_true": 341,
     "passes_false": 573,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 373,
+      "P1": 374,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -13572,6 +13572,22 @@
         "Spec file 00 row 664 and spec file 00 row 301 (contact and group allowlists, read-only per sender, every-message group listening): decideInbound in server/phone-link-policy.ts.",
         "Direct messages need an allowed contact (read-only contacts are recorded, not relayed); group messages need an allowed group; read-only groups record only; other groups relay every message or only mentions of the agent.",
         "tests/aud-00-245-f-inbound-policy.test.ts passes (5 tests); red run confirmed (module missing). tsc clean. Reaction acknowledgments and the live link stay open."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L969 (## File 00 inventory,)",
+      "order": 24
+    },
+    {
+      "id": "AUD-00-245-G",
+      "title": "Phone link persists across restart: linked state in the database, link key sealed in the secret store, pairing held in memory only, revoke removes the key",
+      "acceptance": [
+        "Spec row AUD-00-245 pairing and linked key storage: a link moves unpaired, pairing, linked, revoked, and the linked state must survive a restart.",
+        "The link key is sealed by the secret store and does not appear in plaintext in the data folder.",
+        "A pairing in progress is dropped on restart; revoke removes the key and the revoked state survives a restart.",
+        "tests/aud-00-245-g-phone-link-store.test.ts: 4 tests after the red run (module missing). The 3 earlier phone-link tests still pass. tsc clean."
       ],
       "passes": true,
       "blocked": false,

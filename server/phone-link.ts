@@ -20,8 +20,9 @@ export function openLinkKey(sealed: string, storeKey: Buffer): string {
   return Buffer.concat([decipher.update(data), decipher.final()]).toString('utf8');
 }
 
-export function createPhoneLink() {
-  let state: PhoneLinkState = 'unpaired';
+/** `initial` restores a saved state; a pairing code is never restored (it lives only in memory). */
+export function createPhoneLink(initial: PhoneLinkState = 'unpaired') {
+  let state: PhoneLinkState = initial === 'pairing' ? 'unpaired' : initial;
   let code = '';
   let expires = 0;
   return {
