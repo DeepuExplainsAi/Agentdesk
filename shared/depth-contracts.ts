@@ -61,6 +61,17 @@ export const depthSchemas = {
       ),
   }),
   'messaging.credentials.get': z.object({ connectionId: id }),
+  // Spec file 03 row 083 (AUD-03-083-B): joined remote servers; the session bearer is sealed and never listed.
+  'joinedServer.join': z.object({
+    serverId: z.string().min(1).max(64),
+    displayName: z.string().min(1).max(80),
+    pinnedFingerprint: z.string().min(16).max(256),
+    transportKind: z.enum(['direct', 'tunnel', 'webrtc-v2']),
+    apiAddress: z.string().min(1).max(2000),
+    sessionBearer: z.string().min(1).max(4096),
+  }),
+  'joinedServer.list': z.object({ includeRemoved: z.boolean().optional() }),
+  'joinedServer.remove': z.object({ serverId: z.string().min(1).max(64) }),
   // Spec file 03 row 161 (AUD-03-078-B): an external agent definition; values are sealed, names are declared up front.
   'externalAgent.save': z.object({
     id,

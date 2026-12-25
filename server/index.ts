@@ -19,6 +19,7 @@ import { startHandoffPipe } from './secret-handoff-pipe';
 import { registerCustomProviders } from './custom-provider-commands';
 import { registerExternalAgentCommands } from './external-agent-commands';
 import { registerMessagingCredentialCommands } from './messaging-credential-commands';
+import { registerJoinedServerCommands } from './joined-server-commands';
 import { feedPathSecret } from './calendar-feed';
 import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
@@ -105,6 +106,8 @@ registerCustomProviders(core, secrets);
 registerExternalAgentCommands(core, secrets);
 // Spec file 03 row 079 (AUD-03-079-B): messaging credentials; reads return field names only.
 registerMessagingCredentialCommands(core, secrets);
+// Spec file 03 row 083 (AUD-03-083-B): joined remote servers; the session bearer is sealed.
+registerJoinedServerCommands(core, secrets);
 registerRunner(core, secrets, runtime);
 registerAdapters(core, secrets);
 const depth = new Depth(core, runtime);
