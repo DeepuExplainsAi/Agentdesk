@@ -309,5 +309,6 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 
 
 
-- Last story: AUD-03-117-A (checkpoint 72: 523 files, 1791 passed, 0 failed). Stories since checkpoint 72: 0.
 - Next open: 115 and 117 runtime use (cascade and routine runtime), 109 (decision 1), 110, 103, 080, 086 wallet (key material), 073 relay, AUD-00-245 relay wiring; then P1 rows in prd order.
+
+- Last story: AUD-03-080-B. Stories since checkpoint 72: 1.

@@ -570,3 +570,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-117-A: routine run status machine (pure). The routine runtime does not use it yet (parent open).
 - Checkpoint 72 (after 084-B, 085-B, 088-B, 115-A, 117-A): 523 files, 1791 passed, 2 skipped, 0 failed. Log /tmp/vitest_loop72.log. Self-verify 26 pass, 0 fail, 1 blocked.
 - AUD-03-109 not wired: host cap settings have no enforcement (decision 1 open); a command would present settings that do nothing.
+- AUD-03-080-B: MCP connection list (metadata only; scanned for every sealed value). Parent 080 open for the live OAuth login.
