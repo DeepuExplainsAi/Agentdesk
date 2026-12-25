@@ -488,3 +488,10 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-076-C: writeLogLine redacts structured log lines (index.ts, mcp-client.ts). 3 tests. Parent 076 closed.
 - Checkpoint 61 (after 020-C, 069-A, 076-A, 076-B, 076-C): 469 files, 1591 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop61.log.
 - Session reset: /tmp/loop lost; re-cloned from origin (all commits present); ledger helpers recreated at /tmp/ledger.py and /tmp/add.py.
+- Order 36 cycle (after checkpoint 61): AUD-01-084 and AUD-00-253 parent reasons updated with the recorded decisions (backup model = same provider next configured model; repository trigger receiver built, code-host producer live-only).
+- AUD-01-004-E: stall monitor started from index.ts; episodes to 256 KiB diagnostic log; closed at priority 8.5 (5 tests).
+- AUD-01-004-F: integrity worker 5,000 ms busy timeout (busyTimeoutMs in the result; 003 exact-result test extended, not weakened). 20-page sampling needs a spec decision (054 blocked with reason).
+- AUD-01-055-F: WAL frame and page counts from the WAL file (server/wal-frame-probe.ts); parent 055 closed (4 tests).
+- AUD-03-077-A: custom endpoint record and sealed auth (server/custom-endpoints.ts). Wire format accepts openai-chat only (the runtime's format). 5 tests. Parent open: providers.ts wiring.
+- AUD-03-078-A: external agent definitions with the host cap (server/external-agents.ts). 3 tests. Parent open: runner wiring.
+- Checkpoint 62 (after 004-E, 004-F, 055-F, 077-A, 078-A): 474 files, 1609 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop62.log.
