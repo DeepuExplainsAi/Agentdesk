@@ -15,6 +15,7 @@ import { stopProcesses } from './safe-mode';
 import { TeardownRegistry } from './teardown-registry';
 import { startCalendarFeedServer } from './calendar-feed-server';
 import { attachPhoneLink } from './phone-link-wiring';
+import { startHandoffPipe } from './secret-handoff-pipe';
 import { feedPathSecret } from './calendar-feed';
 import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
@@ -407,6 +408,12 @@ const server = app.listen(
 );
 // Spec file 00 row 245 (AUD-00-245-J): the phone link state, pairing commands and WebSocket bridge.
 const phoneLink = attachPhoneLink(server, core, secrets);
+// Spec file 00 row 656 (AUD-00-239-E): the password-manager handoff socket; its pointer file lives in the data folder.
+// A long data folder can exceed the socket path limit; the handoff is then unavailable, and the app still starts.
+const handoffPipe = await startHandoffPipe({ dataDir: dir, extension, store: core.store, secrets }).catch((error: Error) => {
+  writeLogLine(JSON.stringify({ event: 'handoff-pipe-unavailable', message: error.message }));
+  return { close: async () => {} };
+});
 let closing = false;
 const shutdown = async () => {
   if (closing) return;
@@ -426,6 +433,7 @@ const shutdown = async () => {
     serverClose: async () => {
       server.close();
       server.closeAllConnections();
+      await handoffPipe.close();
     },
     calendarFeedClose: () => calendarFeed.close(),
     routinesClose: () => routines.close(),
