@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 902,
-    "passes_true": 326,
+    "total": 903,
+    "passes_true": 327,
     "passes_false": 576,
     "blocked": 76,
     "by_phase": {
       "review": 9,
       "P1": 367,
-      "P2": 89,
+      "P2": 90,
       "P3": 364,
       "P5": 65,
       "P4": 8
@@ -3927,6 +3927,21 @@
         "Spec file 01 row 42: each named browser profile (32-character hex identifier) maps to its own partition (server/browser-partitions.ts; BrowserService.contextKey and profileStorageKeys).",
         "Two agents on the same profile name share one partition; another name gets its own; storage saved under the legacy profile:<name> key is still read.",
         "tests/aud-01-014-a-profile-partitions.test.ts passes (3 tests). Red run confirmed: the two wiring tests fail on the old key. tsc clean; browser test files 10 passed (41 tests). Proxy routing rules per partition and the private-tab purge are not in this slice."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1031 (## File 01 Architectur)",
+      "order": 180
+    },
+    {
+      "id": "AUD-01-014-B",
+      "title": "Named profile proxy route: linked address proxy gives scheme, host, port and a row-sealed password opened for the route",
+      "acceptance": [
+        "Spec file 01 row 42: each named profile keeps its own proxy routing rules; the route comes from the profile link to an address proxy (server/browser-proxy-route.ts, proxyRouteForProfile).",
+        "The password is stored row-sealed (table and proxy id as AAD) and opened only to build the route; computer relays and unlinked profiles give no address route; a wrong key refuses.",
+        "tests/aud-01-014-b-profile-proxy-route.test.ts passes (3 tests); red run confirmed (module missing). tsc clean. Not yet wired into BrowserService.context(): browser egress goes through the DNS-pinned Node transport (browser.ts L645), so the per-profile route needs that design decision first."
       ],
       "passes": true,
       "blocked": false,
