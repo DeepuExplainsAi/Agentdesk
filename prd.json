@@ -11,7 +11,7 @@
     "total": 936,
     "passes_true": 370,
     "passes_false": 566,
-    "blocked": 79,
+    "blocked": 81,
     "by_phase": {
       "review": 9,
       "P1": 395,
@@ -2994,7 +2994,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 125
+      "order": 125,
+      "blocked": true,
+      "reason": "Spec-owner decision: the busy-message mode has no spec default, and the hourly automation cap (103-B HourlyRunLimiter) is a required input with no spec value. The approval automation turbo default is also unspecified. Blocked until the owner decides."
     },
     {
       "id": "AUD-03-103-A",
@@ -3043,7 +3045,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 126
+      "order": 126,
+      "blocked": true,
+      "reason": "Spec-owner decision: the host concurrent-turn cap is stored by 109-A, but the runtime enforces AGENTDESK_MAX_ACTIVE_DELIVERIES (server/global-slots.ts). The spec does not say which one wins, and the other settings (per-agent ceiling, automation quota) have no default. Blocked until the owner decides."
     },
     {
       "id": "AUD-03-109-A",
