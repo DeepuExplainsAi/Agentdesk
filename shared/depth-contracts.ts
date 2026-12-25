@@ -82,6 +82,18 @@ export const depthSchemas = {
     collection: z.enum(['webLogins', 'paymentCards', 'billingContacts', 'apiKeys']),
     id: z.string().min(1).max(120),
   }),
+  // Spec file 03 row 085 (AUD-03-085-B): external password-manager connector slots; the token is sealed and never listed.
+  'passwordConnector.save': z.object({
+    slot: z.enum(['A', 'B', 'C']),
+    settings: z.object({
+      state: z.enum(['disconnected', 'connected']),
+      vaultServerAddress: z.string().min(1).max(2000),
+      accountSelector: z.string().min(1).max(256),
+      pipeName: z.string().min(1).max(128),
+    }),
+    token: z.string().min(1).max(4096),
+  }),
+  'passwordConnector.get': z.object({ slot: z.enum(['A', 'B', 'C']) }),
   // Spec file 03 row 161 (AUD-03-078-B): an external agent definition; values are sealed, names are declared up front.
   'externalAgent.save': z.object({
     id,

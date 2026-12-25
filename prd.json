@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 927,
-    "passes_true": 355,
+    "total": 928,
+    "passes_true": 356,
     "passes_false": 572,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 387,
+      "P1": 388,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -2811,6 +2811,21 @@
         "Spec file 03 row 168: three dedicated versioned stores, slots A, B and C, each with connection state, vault server address, account selector and named-pipe IPC name; the service token is sealed (server/password-connectors.ts).",
         "Saving one slot does not change another; the vault address must be http or https; the pipe name must be a safe identifier; an unknown slot or record version is refused.",
         "tests/aud-03-085-a-password-connectors.test.ts passes (5 tests); tsc clean. The spec names no products for the slots and none are named. Pipe client and live connector are not in this slice (live part)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1283 (## File 03 Data and co)",
+      "order": 121
+    },
+    {
+      "id": "AUD-03-085-B",
+      "title": "Connector slot commands: administrator save for slots A, B and C; the read shows settings and hasToken, never the token; pipe names and slots checked",
+      "acceptance": [
+        "Spec row AUD-03-085: three external password-manager connector stores with settings and a sealed service token each.",
+        "passwordConnector.save requires an administrator; passwordConnector.get returns the settings and hasToken; the token is sealed and not on disk in plaintext.",
+        "tests/aud-03-085-b-connector-commands.test.ts: 4 tests after the red run (module missing). The live pipe client and the live vault connection stay open on the parent."
       ],
       "passes": true,
       "blocked": false,

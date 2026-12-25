@@ -21,6 +21,7 @@ import { registerExternalAgentCommands } from './external-agent-commands';
 import { registerMessagingCredentialCommands } from './messaging-credential-commands';
 import { registerJoinedServerCommands } from './joined-server-commands';
 import { registerVaultCommands } from './vault-commands';
+import { registerConnectorCommands } from './password-connector-commands';
 import { feedPathSecret } from './calendar-feed';
 import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
@@ -111,6 +112,8 @@ registerMessagingCredentialCommands(core, secrets);
 registerJoinedServerCommands(core, secrets);
 // Spec file 03 row 084 (AUD-03-084-B): personal vault commands; lists are redacted.
 registerVaultCommands(core, secrets);
+// Spec file 03 row 085 (AUD-03-085-B): external password-manager connector slots; tokens are sealed.
+registerConnectorCommands(core, secrets);
 registerRunner(core, secrets, runtime);
 registerAdapters(core, secrets);
 const depth = new Depth(core, runtime);
