@@ -4,6 +4,7 @@ import { rejectConsent, inspectChallenge, safeTabUrl } from './browser-depth';
 import type { Secrets } from './secrets';
 import { agentAccessLevel, currentActor } from './request-context';
 import { assertSpawnAllowed } from './safe-mode';
+import { profileIdForName } from './browser-partitions';
 import { publicFetch } from './network-policy';
 import { DownloadPolicy } from './download-policy';
 import { attachDownloads } from './download-handler';
@@ -512,8 +513,15 @@ export class BrowserService {
     return mode?.mode === 'shared'
       ? 'shared'
       : mode?.mode === 'named'
-        ? 'profile:' + mode.name
+        ? 'profile:' + profileIdForName(mode.name)
         : agentId;
+  }
+  /** Storage keys for an agent's context: the partition key first, then the legacy name key for older saves. */
+  profileStorageKeys(agentId: string): string[] {
+    const mode = this.core.store.get<any>('browserSessionModes', agentId);
+    const key = this.contextKey(agentId);
+    if (mode?.mode !== 'named') return ['browser-profile-' + key];
+    return ['browser-profile-' + key, 'browser-profile-profile:' + mode.name];
   }
   async replayProcedure(
     procedure: BrowserProcedure,
@@ -663,6 +671,10 @@ export class BrowserService {
     return promise;
   }
   async context(agentId: string): Promise<BrowserContext> {
+    const owner = agentId;
+    const storedState = this.profileStorageKeys(owner)
+      .map((k) => this.secrets?.get(k))
+      .find((v) => !!v);
     agentId = this.contextKey(agentId);
     const existing = this.contexts.get(agentId);
     if (existing) return existing;
@@ -671,9 +683,7 @@ export class BrowserService {
     const promise = (async () => {
       const browser = await this.launch();
       const context = await browser.newContext({
-        ...(this.secrets?.get('browser-profile-' + agentId)
-          ? { storageState: JSON.parse(this.secrets.get('browser-profile-' + agentId)!) }
-          : {}),
+        ...(storedState ? { storageState: JSON.parse(storedState) } : {}),
         viewport: { width: 1200, height: 800 },
         acceptDownloads: true,
         serviceWorkers: 'block',
