@@ -507,3 +507,10 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-088-A: mail accounts (case-insensitive unique email, sealed password) and preferences v1 (4 tests). Parent open: mail.ts wiring.
 - AUD-03-103-A: approval automation v3 (deny-all default, turbo, per-agent sets; 4 tests). Parent open: busy mode, concurrency caps, template defaults.
 - Checkpoint 64 (after 085-A, 086-A, 087-A, 088-A, 103-A): 484 files, 1653 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop64.log.
+- AUD-03-109-A: host caps (max agents 1..HOST_AGENT_CAP; turns, task ceiling, hourly quota null = unlimited). 3 tests. Parent open.
+- AUD-03-110-A: per-agent confinement settings (32 extra folders; absolute paths; workspace-only off by default). 3 tests. Parent open.
+- AUD-01-014-A: named profile to 32-hex partition id (sha256 of name); legacy profile:<name> key read as fallback. 3 tests. Parent open (proxy routing, private-tab purge).
+- AUD-01-025-A: recorder limits (2 concurrent, 300 s, 90/100 MiB, 200 MiB combined), one-permit write lock. 6 tests. Parent open (capture partition needs Chromium).
+- AUD-03-067-A: migration 34 (browser_profiles, browser_proxies, browser_profile_links). 6 tests incl. old-db migration. Version pins moved 33 to 34 (37 files); rewind tests undo 34 first; aud-01-008 newer marker is 35. Parent open (runtime does not write these tables).
+- AUD-03-111: blocked (settle consumers): runtime statuses differ from the spec set; no dependency link model. 111-A stays passing.
+- Checkpoint 65 (after 109-A, 110-A, 014-A, 025-A, 067-A): 489 files, 1674 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop65.log. Two test-fix commits followed the first run (core and storage-trust version pins).
