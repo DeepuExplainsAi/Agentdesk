@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 893,
-    "passes_true": 317,
+    "total": 894,
+    "passes_true": 318,
     "passes_false": 576,
     "blocked": 76,
     "by_phase": {
       "review": 9,
-      "P1": 361,
+      "P1": 362,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -2882,6 +2882,21 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 127
+    },
+    {
+      "id": "AUD-03-110-A",
+      "title": "Per-agent confinement: workspace path, shared root, up to 32 extra folders, excluded subfolders, workspace-only toggle (off by default)",
+      "acceptance": [
+        "Spec file 03 row 110: per-agent filesystem confinement stores the private workspace path, shared root, authorized extra folders (at most 32), excluded subfolders and the workspace-only toggle (server/agent-confinement.ts).",
+        "Paths must be absolute and free of parent segments; extra folders are unique; excluded subfolders are relative. The toggle is off when absent (decision: the spec gives no default).",
+        "tests/aud-03-110-a-agent-confinement.test.ts passes (3 tests; the default-off assertion was a proof test that passed on first run); tsc clean. OS-level confinement is not in this slice."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1313 (## File 03 Data and co)",
       "order": 127
     },
     {
