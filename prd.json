@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 917,
-    "passes_true": 344,
+    "total": 918,
+    "passes_true": 345,
     "passes_false": 573,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 377,
+      "P1": 378,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -13656,6 +13656,21 @@
       ],
       "passes": true,
       "order": 34.99
+    },
+    {
+      "id": "AUD-00-239-C",
+      "title": "Handoff policy: a token is paired only when the extension service knows it; only registered items are returned; the socket serves a paired device only",
+      "acceptance": [
+        "Spec row AUD-00-239 (side-channel pipe or socket for encrypted secret handoffs to password-manager CLI drivers): the handoff must not hand out any stored secret.",
+        "isPaired uses the extension device records; lookup returns only items registered for handoff (passwordHandoffItems); unregistered secrets stay undefined.",
+        "tests/aud-00-239-c-handoff-policy.test.ts: 3 tests (module missing on the red run). End to end over the real socket: unpaired refused, missing item not found, registered item decrypts for a paired device. Earlier handoff tests (6) still pass. tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L963 (## File 00 inventory,)",
+      "order": 23
     },
     {
       "id": "AUD-00-255-B",
