@@ -136,7 +136,7 @@ it('open runs are found through the open-status index', () => {
 it('an older database gains agent_routine_runs on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-runs-old-'));
   let store = new Store(dir);
-  store.db.exec('DROP TABLE IF EXISTS agent_routine_runs; DELETE FROM migrations WHERE version = 33;');
+  store.db.exec('DROP TABLE IF EXISTS agent_routine_runs; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version = 33;');
   store.close();
   store = new Store(dir);
   try {

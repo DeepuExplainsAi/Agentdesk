@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 896,
-    "passes_true": 320,
+    "total": 897,
+    "passes_true": 321,
     "passes_false": 576,
     "blocked": 77,
     "by_phase": {
       "review": 9,
       "P1": 362,
-      "P2": 88,
+      "P2": 89,
       "P3": 364,
       "P5": 65,
       "P4": 8
@@ -4400,6 +4400,21 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 206
+    },
+    {
+      "id": "AUD-03-067-A",
+      "title": "Browser profile, proxy and link tables (migration 34) with id, scheme, host, port, kind and password constraints; cascades purge bindings",
+      "acceptance": [
+        "Spec file 03 row 129: migration 34 creates browser_profiles, browser_proxies and browser_profile_links (server/db.ts).",
+        "Profile and proxy ids are 32 lowercase hex characters; accent hue on the fixed list; address proxies need scheme, host and port and take no member id; computer relays take a member id (unique) and no address fields; a password needs a username; deleting a profile or proxy purges its link.",
+        "tests/aud-03-067-a-browser-profile-tables.test.ts passes (6 tests, including an old version-33 database migrated on open). Red run confirmed before the migration. Version pins moved from 33 to 34 in 37 files; aud-01-008 newer marker moved to 35; rewind tests undo migration 34 first. Runtime does not yet write these tables."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1260 (## File 03 Data and co)",
       "order": 206
     },
     {

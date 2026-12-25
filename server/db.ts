@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 33;
+export const HIGHEST_SUPPORTED_MIGRATION = 34;
 
 export interface MigrationFinalization {
   checkpointBusy: number;
@@ -425,6 +425,19 @@ export class Store {
       CREATE TABLE agent_routine_runs(run_id TEXT PRIMARY KEY CHECK(length(run_id)>0),routine_id TEXT NOT NULL REFERENCES agent_routines(routine_id) ON DELETE CASCADE,owner_id TEXT NOT NULL,trigger_id TEXT NOT NULL,run_kind TEXT NOT NULL CHECK(run_kind IN ('scheduled','manual')),scheduled_at TEXT NOT NULL,routine_name TEXT NOT NULL,instruction_snapshot TEXT NOT NULL,correlation_id TEXT UNIQUE,run_source TEXT CHECK(run_source IS NULL OR run_source IN ('test','script','webhook')),status TEXT NOT NULL CHECK(status IN ('queued','running','needs_attention','succeeded','failed','interrupted','cancelled')),error_text TEXT,created_at TEXT NOT NULL,updated_at TEXT NOT NULL,UNIQUE(trigger_id,scheduled_at));
       CREATE INDEX agent_routine_runs_routine_time ON agent_routine_runs(routine_id, scheduled_at);
       CREATE INDEX agent_routine_runs_open ON agent_routine_runs(status) WHERE status IN ('queued','running','needs_attention');
+    `,
+      );
+      // AUD-03-067: browser profiles, proxies and profile links. Ids are 32 lowercase hex characters. Address proxies and
+      // computer relays never share fields; a password needs a username; a computer relay's member id is unique.
+      this.migrate(
+        34,
+        `
+      CREATE TABLE browser_profiles(profile_id TEXT PRIMARY KEY CHECK(length(profile_id)=32 AND profile_id NOT GLOB '*[^0-9a-f]*'),display_name TEXT NOT NULL CHECK(length(display_name)>0),accent_hue INTEGER NOT NULL CHECK(accent_hue IN (0,30,55,100,150,185,215,245,280,320)),created_at TEXT NOT NULL,updated_at TEXT NOT NULL);
+      CREATE TABLE browser_proxies(proxy_id TEXT PRIMARY KEY CHECK(length(proxy_id)=32 AND proxy_id NOT GLOB '*[^0-9a-f]*'),kind TEXT NOT NULL CHECK(kind IN ('address','computer')),scheme TEXT CHECK(scheme IS NULL OR scheme IN ('socks5','http','https')),host TEXT CHECK(host IS NULL OR length(host) BETWEEN 1 AND 255),port INTEGER CHECK(port IS NULL OR port BETWEEN 1 AND 65535),username TEXT,password_blob BLOB,member_id TEXT CHECK(member_id IS NULL OR length(member_id)>0),created_at TEXT NOT NULL,updated_at TEXT NOT NULL,
+        CHECK((kind='address' AND scheme IS NOT NULL AND host IS NOT NULL AND port IS NOT NULL AND member_id IS NULL) OR (kind='computer' AND scheme IS NULL AND host IS NULL AND port IS NULL AND member_id IS NOT NULL)),
+        CHECK(password_blob IS NULL OR username IS NOT NULL));
+      CREATE UNIQUE INDEX browser_proxies_member ON browser_proxies(member_id) WHERE kind='computer';
+      CREATE TABLE browser_profile_links(profile_id TEXT PRIMARY KEY REFERENCES browser_profiles(profile_id) ON DELETE CASCADE,proxy_id TEXT NOT NULL REFERENCES browser_proxies(proxy_id) ON DELETE CASCADE);
     `,
       );
       const versionAfterOpen = (

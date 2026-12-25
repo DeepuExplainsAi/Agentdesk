@@ -110,7 +110,7 @@ it('search finds memory text, and insert, update and delete keep the index in st
 it('an older database gains the memory structures on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-memories-old-'));
   let store = new Store(dir);
-  store.db.exec('DROP TABLE IF EXISTS agent_routine_runs; DELETE FROM migrations WHERE version=33; DROP TABLE IF EXISTS agent_routine_schedules; DELETE FROM migrations WHERE version=32; DROP TABLE IF EXISTS agent_memory_search; DROP TABLE IF EXISTS agent_memory_selections; DROP TABLE IF EXISTS agent_memories; DELETE FROM migrations WHERE version = 31;');
+  store.db.exec('DROP TABLE IF EXISTS agent_routine_runs; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=33; DROP TABLE IF EXISTS agent_routine_schedules; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=32; DROP TABLE IF EXISTS agent_memory_search; DROP TABLE IF EXISTS agent_memory_selections; DROP TABLE IF EXISTS agent_memories; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version = 31;');
   store.close();
   store = new Store(dir);
   try {

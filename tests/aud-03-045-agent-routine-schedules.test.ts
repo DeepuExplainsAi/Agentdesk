@@ -98,7 +98,7 @@ it('the next run query is answered from the sorted index', () => {
 it('an older database gains agent_routine_schedules on open', () => {
   const dir = mkdtempSync(join(tmpdir(), 'ad-schedules-old-'));
   let store = new Store(dir);
-  store.db.exec('DROP TABLE IF EXISTS agent_routine_runs; DELETE FROM migrations WHERE version=33; DROP TABLE IF EXISTS agent_routine_schedules; DELETE FROM migrations WHERE version = 32;');
+  store.db.exec('DROP TABLE IF EXISTS agent_routine_runs; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=33; DROP TABLE IF EXISTS agent_routine_schedules; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version = 32;');
   store.close();
   store = new Store(dir);
   try {
