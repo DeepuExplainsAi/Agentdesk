@@ -537,3 +537,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-054 startup integrity: 20-page quick check has no node:sqlite pragma. Blocked (spec).
 - AUD-01-055 WAL checkpointer: passes.
 - AUD-01-057 usage worker: recap data fields not in spec. Blocked (spec).
+- AUD-00-245-C/D/E/F: phone link loop guard (10 min, 1,000 ids), offline queue with flush timer and pruneHistory. Capacity, flush interval and history age are required inputs; the spec names none (spec-owner decision for the parent). Inbound policy (contacts, groups, read-only, every-message or mention) in server/phone-link-policy.ts. 4 + 4 + 3 + 5 tests. Parent open: reaction acks (no spec mapping), live link.
+- AUD-03-103-B: hourly automation run limit per agent (required cap; spec names no value). 4 tests.
+- Open decision (not built): host maximum concurrent turns is stored by 109-A, but the runtime reads AGENTDESK_MAX_ACTIVE_DELIVERIES (079-A). Precedence needs a decision.
+- Checkpoint 66 (after 245-C, 245-D, 245-E, 245-F, 103-B): 494 files, 1694 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop66.log.
