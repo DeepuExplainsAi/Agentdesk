@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 891,
-    "passes_true": 315,
+    "total": 892,
+    "passes_true": 316,
     "passes_false": 576,
     "blocked": 76,
     "by_phase": {
       "review": 9,
-      "P1": 359,
+      "P1": 360,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -2816,6 +2816,21 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 125
+    },
+    {
+      "id": "AUD-03-103-A",
+      "title": "Approval automation v3: deny-all default, global turbo toggle, per-agent auto-approve sets",
+      "acceptance": [
+        "Spec file 03 row 196: approval automation version 3 with deny-all as the default, a global turbo toggle that approves every tool, and per-agent auto-approve sets (server/approval-automation.ts).",
+        "No version 1 or 2 approval record exists in the repository, so there is nothing to migrate; other versions are refused.",
+        "tests/aud-03-103-a-approval-automation.test.ts passes (4 tests); tsc clean. Busy message mode, concurrency caps and template defaults are not in this slice."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1301 (## File 03 Data and co)",
       "order": 125
     },
     {
