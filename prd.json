@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 928,
-    "passes_true": 356,
+    "total": 929,
+    "passes_true": 357,
     "passes_false": 572,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 388,
+      "P1": 389,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -2928,6 +2928,21 @@
         "Spec file 03 row 171: an account store with case-insensitive unique email, IMAP and SMTP host, port (1 to 65535) and TLS, autoconfig preset, and a sealed password (server/mail-accounts.ts).",
         "A preferences record (version 1) defaults to disabled with empty lists; domain rules are stored lowercased.",
         "tests/aud-03-088-a-mail-accounts.test.ts passes (4 tests); tsc clean. Not yet wired into server/mail.ts (next slice)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1286 (## File 03 Data and co)",
+      "order": 124
+    },
+    {
+      "id": "AUD-03-088-B",
+      "title": "Mail account commands: administrator add (case-insensitive unique email, port 1 to 65535, sealed password); list without passwords",
+      "acceptance": [
+        "Spec row AUD-03-088: mail account configuration with IMAP and SMTP settings and a sealed password; email unique case-insensitively.",
+        "mail.account.add requires an administrator; a duplicate in another letter case is refused; a port outside 1 to 65535 is refused; the list omits the password.",
+        "tests/aud-03-088-b-mail-account-commands.test.ts: 4 tests after the red run (module missing). The mail send and receive path (server/mail.ts) is not yet on the parent."
       ],
       "passes": true,
       "blocked": false,

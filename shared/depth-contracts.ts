@@ -94,6 +94,16 @@ export const depthSchemas = {
     token: z.string().min(1).max(4096),
   }),
   'passwordConnector.get': z.object({ slot: z.enum(['A', 'B', 'C']) }),
+  // Spec file 03 row 088 (AUD-03-088-B): mail accounts; the password is sealed and never listed.
+  'mail.account.add': z.object({
+    email: z.string().min(3).max(254),
+    displayName: z.string().min(1).max(80),
+    imap: z.object({ host: z.string().min(1).max(255), port: z.number().int(), tls: z.boolean() }),
+    smtp: z.object({ host: z.string().min(1).max(255), port: z.number().int(), tls: z.boolean() }),
+    autoconfigPreset: z.string().max(80).optional(),
+    password: z.string().min(1).max(4096),
+  }),
+  'mail.account.list': z.object({}),
   // Spec file 03 row 161 (AUD-03-078-B): an external agent definition; values are sealed, names are declared up front.
   'externalAgent.save': z.object({
     id,

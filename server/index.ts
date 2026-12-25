@@ -22,6 +22,7 @@ import { registerMessagingCredentialCommands } from './messaging-credential-comm
 import { registerJoinedServerCommands } from './joined-server-commands';
 import { registerVaultCommands } from './vault-commands';
 import { registerConnectorCommands } from './password-connector-commands';
+import { registerMailAccountCommands } from './mail-account-commands';
 import { feedPathSecret } from './calendar-feed';
 import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
@@ -114,6 +115,8 @@ registerJoinedServerCommands(core, secrets);
 registerVaultCommands(core, secrets);
 // Spec file 03 row 085 (AUD-03-085-B): external password-manager connector slots; tokens are sealed.
 registerConnectorCommands(core, secrets);
+// Spec file 03 row 088 (AUD-03-088-B): mail accounts; passwords are sealed and never listed.
+registerMailAccountCommands(core, secrets);
 registerRunner(core, secrets, runtime);
 registerAdapters(core, secrets);
 const depth = new Depth(core, runtime);
