@@ -551,3 +551,6 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-260-A: schema manifest derived from the file 03 table rows (migrations 1 to 34, 3 tests). Note: the spec title says 70+ migrations; the repo builds 34 from the file 03 rows. Accepted per the user direction for this turn. Parent 260 closed.
 - AUD-00-019 remainder, AUD-00-022 and AUD-00-068: blocked, live window and rendered views (reasons recorded).
 - Checkpoint 68 (after 253-F to 253-I and 260-A): 504 files, 1722 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop68.log.
+- AUD-01-091-C: media semaphores (4 credit, 2 subscription). Parent 091 stays blocked for the live bot-push action only (reason updated).
+- AUD-00-245-G..J: phone link persists across restart (state in database, key sealed); pairing commands with administrator gate; bridge over a real HTTP server (401 unlinked, key match, revoke); index entry attaches it and closes it in messaging step 85. One real bug caught by the bridge test (second service instance). Parent 245 stays open (keep-alive/queue/relay wiring, reaction acks).
+- Checkpoint 69 (after 091-C and 245-G..J): 509 files, 1740 passed, 2 skipped, 0 failed. Log /tmp/vitest_loop69.log. Self-verify: 26 pass, 0 fail, 1 blocked (browser flows, no Chromium).
