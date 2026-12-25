@@ -63,6 +63,13 @@ export class Secrets {
     });
   }
   get(id: string): string | undefined {
+    const value = this.getUnregistered(id);
+    // Spec file 03 row 159 (AUD-03-076-B): every decrypted secret is registered for global redaction.
+    if (value && value.length > 0) registerSecretValue(value);
+    return value;
+  }
+  /** A decrypted value that is not registered for redaction. For records that hold no credentials (AUD-03-086). */
+  getUnregistered(id: string): string | undefined {
     const row = this.store.get<any>('secrets', id);
     if (!row) return;
     const cipher = createDecipheriv('aes-256-gcm', this.key, Buffer.from(row.iv, 'base64'));
@@ -72,8 +79,6 @@ export class Secrets {
     const value = Buffer.concat([cipher.update(Buffer.from(row.data, 'base64')), cipher.final()]).toString(
       'utf8',
     );
-    // Spec file 03 row 159 (AUD-03-076-B): every decrypted secret is registered for global redaction.
-    if (value.length > 0) registerSecretValue(value);
     return value;
   }
   remove(id: string) {

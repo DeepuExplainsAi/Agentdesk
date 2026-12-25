@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 888,
-    "passes_true": 311,
+    "total": 889,
+    "passes_true": 312,
     "passes_false": 577,
     "blocked": 76,
     "by_phase": {
       "review": 9,
-      "P1": 356,
+      "P1": 357,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -2714,6 +2714,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 122
+    },
+    {
+      "id": "AUD-03-086-A",
+      "title": "Crypto token wallet: sealed owner key (registered), 512 KiB ledger (spend grant, policy rules, payments) read unregistered",
+      "acceptance": [
+        "Spec file 03 row 169: a wallet keeps owner identity key and encrypted backup record as sealed secrets, and a ledger of delegated spend grant, spending policy rules and payment records in one sealed envelope capped at 512 KiB (server/crypto-wallet.ts).",
+        "Owner key and backup are registered for redaction on read; the ledger is read through Secrets.getUnregistered (new), because it holds no credentials and each version would otherwise grow the redaction set. Secrets.get behaviour is unchanged (118 secret and redaction test files, 477 tests pass).",
+        "Grant allowance must be zero or more; payment status is in-flight, settled or failed; a payment with the same identifier replaces its record in place.",
+        "tests/aud-03-086-a-wallet-store.test.ts passes (4 tests); tsc clean. Spend execution and the policy engine are not in this slice."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1284 (## File 03 Data and co)",
       "order": 122
     },
     {
