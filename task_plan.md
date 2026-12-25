@@ -479,3 +479,12 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since checkpoint 59: 5 (004-D, 009-A, 020-B, 068-A, 070-A). Checkpoint 60 running.
 - AUD-03-020-C: thread.deletions reconciliation command (3 tests; 17 touched files green). Parent 020 closed in the next commit.
 - Stories since checkpoint 60: 1 (020-C).
+- AUD-03-007: blocked (sealing all document rows breaks projection triggers that read plaintext JSON). Spec-owner decision.
+- AUD-03-044, 045, 047: blocked on the channel owner table (agent halves built).
+- AUD-03-036: blocked on usage writer events and Rate Basis values (tables built in 036-A).
+- AUD-03-069-A: messenger TTL sweep (echo 24h, inbox 30m, posts 7d). 3 tests. Parent blocked: ratchet session and pre-key count not in spec.
+- AUD-03-076-A: 64 KiB cap on provider and pool envelopes. 3 tests.
+- AUD-03-076-B: decrypted secrets registered for redaction on read. 2 tests.
+- AUD-03-076-C: writeLogLine redacts structured log lines (index.ts, mcp-client.ts). 3 tests. Parent 076 closed.
+- Checkpoint 61 (after 020-C, 069-A, 076-A, 076-B, 076-C): 469 files, 1591 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop61.log.
+- Session reset: /tmp/loop lost; re-cloned from origin (all commits present); ledger helpers recreated at /tmp/ledger.py and /tmp/add.py.
