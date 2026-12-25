@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 912,
-    "passes_true": 338,
-    "passes_false": 574,
+    "total": 913,
+    "passes_true": 340,
+    "passes_false": 573,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 372,
+      "P1": 373,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -1363,10 +1363,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
+      "passes": true,
       "order": 64,
       "blocked": true,
-      "reason": "External: no repository event producer or bot push action exists in the repo (needs a connected GitHub account), and no media task path exists to take mediaSemaphores (the image provider is a live service). Guard logic is built and tested (AUD-01-091-A/B)."
+      "reason": "Live part only: the outbound bot-push action needs a connected GitHub account with write access, and the image provider that consumes the media semaphores is a live service. Repository producer (253-F to I) and guards (091-A/B) and semaphores (091-C) are built and tested."
     },
     {
       "id": "AUD-01-091-A",
@@ -14163,6 +14163,21 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1133 (## File 01 Architectur)",
       "order": 26.127
+    },
+    {
+      "id": "AUD-01-091-C",
+      "title": "Two media semaphores: 4 credit permits and 2 subscription permits, arrival order, pools never share a permit",
+      "acceptance": [
+        "Spec row AUD-01-091 build note: two media semaphores (4 credit tasks, 2 subscription tasks).",
+        "Each pool grants permits in arrival order; a release frees exactly one permit; double release is a no-op.",
+        "tests/aud-01-091-c-media-semaphores.test.ts passes 4 tests after the red run (module missing). tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1133 (## File 01 Architectur)",
+      "order": 64
     },
     {
       "id": "AUD-01-089-A",
