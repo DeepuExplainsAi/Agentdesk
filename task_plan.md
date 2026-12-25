@@ -547,3 +547,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-019-A: detached window minimum 480x360 (3 tests). Parent 019 blocked: desktop window shell. AUD-00-022 and AUD-00-068 blocked: rendered views need a desktop and a browser.
 - AUD-03-067-B: dedicated, shared and named selector (proof test, passes on first run; 1 test).
 - Checkpoint 67 (after 014-B, 025-B, 123-A, 019-A, 067-B): 499 files, 1709 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop67.log.
+- AUD-00-253-F/G/H/I: repository dispatch (F), code host poller with baseline and dedupe (G), watch from the source hosting connector list and token (H), timer at 300,000 ms with stop, wired in server/index.ts (I). 2+4+2+2 tests. Decision: the 300 s poll interval is not in the spec; the repo has no history watcher, so the connector watch list is the source. Parent 253 closed.
+- AUD-00-260-A: schema manifest derived from the file 03 table rows (migrations 1 to 34, 3 tests). Note: the spec title says 70+ migrations; the repo builds 34 from the file 03 rows. Accepted per the user direction for this turn. Parent 260 closed.
+- AUD-00-019 remainder, AUD-00-022 and AUD-00-068: blocked, live window and rendered views (reasons recorded).
+- Checkpoint 68 (after 253-F to 253-I and 260-A): 504 files, 1722 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop68.log.
