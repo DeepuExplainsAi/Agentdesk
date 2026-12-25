@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 882,
-    "passes_true": 305,
+    "total": 883,
+    "passes_true": 306,
     "passes_false": 577,
     "blocked": 76,
     "by_phase": {
       "review": 9,
-      "P1": 350,
+      "P1": 351,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -2511,6 +2511,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 116
+    },
+    {
+      "id": "AUD-03-079-A",
+      "title": "Messaging credential envelope: four typed fields, 256 KiB cap, display name excluded from redaction",
+      "acceptance": [
+        "Spec file 03 row 162: a typed messaging credential envelope per connection with bot token, app secret, signing secret and webhook verification key (server/messaging-credentials.ts).",
+        "Each credential is its own sealed secret, so it is registered for redaction on read; the display name is public metadata and is never registered.",
+        "The total credential bytes are capped at 256 KiB; unknown fields and empty values are refused; removing a field deletes its sealed value; legacy chat- keys are untouched.",
+        "tests/aud-03-079-a-messaging-credentials.test.ts passes (5 tests); tsc clean. Not yet wired into server/messaging.ts (next slice)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1277 (## File 03 Data and co)",
       "order": 116
     },
     {
