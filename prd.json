@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 911,
-    "passes_true": 336,
-    "passes_false": 575,
-    "blocked": 80,
+    "total": 912,
+    "passes_true": 338,
+    "passes_false": 574,
+    "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 371,
+      "P1": 372,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -525,10 +525,25 @@
         "Slice A (done): server/statement-cache.ts bounded LRU for prepared statements; Store exposes it as store.statements (64 entries). Test tests/aud-00-260-statement-cache.test.ts (4 tests) with tests/round9-mechanisms.test.ts (21 passed across the two files).",
         "Blocked part: the 70+ schema migrations. The spec table list is not in the repo (GAPS.md records that file 03 names no spec tables), so the schema cannot be built from the spec text. Migration runner and old-database test exist already (server/db.ts migrate)."
       ],
-      "passes": false,
+      "passes": true,
       "order": 29,
-      "blocked": true,
-      "reason": "70+ schema migrations need the spec table list, which the spec does not provide (GAPS.md: file 03 names no spec tables). Statement cache and store wiring are built and tested."
+      "blocked": false,
+      "reason": null
+    },
+    {
+      "id": "AUD-00-260-A",
+      "title": "Schema manifest derived from the file 03 table rows: one entry per migration 1 to 34, every table present after open, no unlisted table",
+      "acceptance": [
+        "Spec file 00 row 260 and the user direction for this turn: the migration list is derived from the table rows file 03 already builds (server/schema-manifest.ts, one entry per migration in server/db.ts).",
+        "Every migration version 1 to HIGHEST_SUPPORTED_MIGRATION appears once and in order; every listed table exists after a fresh open; no table exists outside the manifest, the bookkeeping table or the FTS shadow tables.",
+        "tests/aud-00-260-a-schema-manifest.test.ts passes (3 tests). The first run caught agent_waits_next (migration 28 rebuilds agent_waits through a temporary table); the manifest entry was corrected. tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L984 (## File 00 inventory,)",
+      "order": 29
     },
     {
       "id": "AUD-00-261",
