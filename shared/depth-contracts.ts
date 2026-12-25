@@ -106,6 +106,14 @@ export const depthSchemas = {
   'mail.account.list': z.object({}),
   // Spec file 03 row 163 (AUD-03-080-B): MCP connection list; never returns tokens or secrets.
   'mcp.connections.list': z.object({}),
+  // Spec file 00 row 664 (AUD-00-245-L): phone contact and group allowlists, set by an administrator.
+  'phone.allowlist.set': z.object({
+    contacts: z.array(z.object({ id: z.string().min(1).max(200), readOnly: z.boolean() })).max(500),
+    groups: z
+      .array(z.object({ id: z.string().min(1).max(200), everyMessage: z.boolean(), readOnly: z.boolean() }))
+      .max(500),
+  }),
+  'phone.allowlist.get': z.object({}),
   // Spec file 03 row 161 (AUD-03-078-B): an external agent definition; values are sealed, names are declared up front.
   'externalAgent.save': z.object({
     id,

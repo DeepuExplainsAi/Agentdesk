@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 933,
-    "passes_true": 361,
+    "total": 934,
+    "passes_true": 362,
     "passes_false": 572,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 393,
+      "P1": 394,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -13828,6 +13828,21 @@
         "Spec row AUD-00-245 inbound: the policy (contacts, groups, read-only, every-message or mention) decides each inbound message; the bridge must not relay what the policy refuses.",
         "server/phone-inbound.ts: parse and validate, loop guard for echoes and repeats, decideInbound, store.put of metadata into phoneHistory. The message text is never stored.",
         "tests/aud-00-245-k-phone-inbound.test.ts: 3 tests after the red run (the red run was slow, about 90 s, from socket waits). The allowlist management commands are not built, so the default policy refuses every contact; history pruning is not wired (its age is a required input with no spec value). All 43 phone and entry tests pass."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L969 (## File 00 inventory,)",
+      "order": 24
+    },
+    {
+      "id": "AUD-00-245-L",
+      "title": "Phone allowlists: an administrator sets contact and group rules; stored as one policy; the bridge reads them for every inbound message",
+      "acceptance": [
+        "Spec row AUD-00-245 and file 00 row 301: contact and group allowlists (Add Contact, Add Group), read-only per sender, every-message or mention-only per group.",
+        "phone.allowlist.set (admin) and phone.allowlist.get; savePhonePolicy/loadPhonePolicy in server/phone-allowlist.ts; the bridge default reads the stored policy.",
+        "tests/aud-00-245-l-phone-allowlist.test.ts: 3 tests after the red run (module missing). One end-to-end socket test: an allowed contact is relayed, an unlisted one refused. The phone bridge set is 44 tests passing. tsc clean."
       ],
       "passes": true,
       "blocked": false,

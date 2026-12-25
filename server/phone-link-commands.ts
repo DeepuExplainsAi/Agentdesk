@@ -4,6 +4,7 @@ import type { Core } from './core';
 import type { Secrets } from './secrets';
 import { requireAdministrator } from './administrator';
 import { phoneLinkService } from './phone-link-store';
+import { loadPhonePolicy, savePhonePolicy } from './phone-allowlist';
 
 /** Registers the commands and returns the one link service they use, so the socket and the commands share state. */
 export function registerPhoneLinkCommands(core: Core, secrets: Secrets) {
@@ -22,6 +23,20 @@ export function registerPhoneLinkCommands(core: Core, secrets: Secrets) {
     requireAdministrator();
     link.revoke();
     return { state: link.state, linked: false };
+  });
+  core.handlers.set('phone.allowlist.get', () => loadPhonePolicy(core.store));
+  core.handlers.set('phone.allowlist.set', (input) => {
+    requireAdministrator();
+    savePhonePolicy(core.store, {
+      contacts: Object.fromEntries(input.contacts.map((c: { id: string; readOnly: boolean }) => [c.id, { readOnly: c.readOnly }])),
+      groups: Object.fromEntries(
+        input.groups.map((g: { id: string; everyMessage: boolean; readOnly: boolean }) => [
+          g.id,
+          { everyMessage: g.everyMessage, readOnly: g.readOnly },
+        ]),
+      ),
+    });
+    return loadPhonePolicy(core.store);
   });
   return link;
 }

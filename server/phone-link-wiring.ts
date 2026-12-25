@@ -5,7 +5,8 @@ import type { Core } from './core';
 import type { Secrets } from './secrets';
 import { registerPhoneLinkCommands } from './phone-link-commands';
 import { attachPhoneLinkSocket } from './phone-link-socket';
-import { createPhoneInbound, EMPTY_POLICY } from './phone-inbound';
+import { createPhoneInbound } from './phone-inbound';
+import { loadPhonePolicy } from './phone-allowlist';
 import type { PhoneLinkPolicy } from './phone-link-policy';
 
 export function attachPhoneLink(
@@ -15,7 +16,7 @@ export function attachPhoneLink(
   options: { policy?: () => PhoneLinkPolicy } = {},
 ) {
   const link = registerPhoneLinkCommands(core, secrets);
-  const inbound = createPhoneInbound(core.store, options.policy ?? (() => EMPTY_POLICY));
+  const inbound = createPhoneInbound(core.store, options.policy ?? (() => loadPhonePolicy(core.store)));
   const socket = attachPhoneLinkSocket(server, {
     isLinked: () => link.state === 'linked',
     expectedKey: () => link.linkKey(),
