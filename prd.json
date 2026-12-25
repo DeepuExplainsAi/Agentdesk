@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 886,
-    "passes_true": 309,
+    "total": 887,
+    "passes_true": 310,
     "passes_false": 577,
     "blocked": 76,
     "by_phase": {
       "review": 9,
-      "P1": 354,
+      "P1": 355,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -2647,6 +2647,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 120
+    },
+    {
+      "id": "AUD-03-084-A",
+      "title": "Personal credential vault: four typed collections in one sealed schema-1 value, validated records, 4 MiB whole-vault cap",
+      "acceptance": [
+        "Spec file 03 row 167: four typed collections (web logins, payment cards, billing contacts, API keys) in one sealed vault, schema version 1 (server/personal-vault.ts).",
+        "Web logins need an https origin, username and password; payment cards need a 12 to 19 digit number, a month 1 to 12 and an existing billing contact when given; API keys need a label and value.",
+        "The whole vault is refused above 4 MiB (checked on the whole JSON, not per secret); records are sealed and not in any plaintext store row.",
+        "tests/aud-03-084-a-personal-vault.test.ts passes (5 tests); tsc clean. Not yet wired to the auto-fill grants or the UI (next slice)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1282 (## File 03 Data and co)",
       "order": 120
     },
     {
