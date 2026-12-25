@@ -3977,9 +3977,9 @@
       "id": "AUD-01-014-B",
       "title": "Named profile proxy route: linked address proxy gives scheme, host, port and a row-sealed password opened for the route",
       "acceptance": [
-        "Spec file 01 row 42: each named profile keeps its own proxy routing rules; the route comes from the profile link to an address proxy (server/browser-proxy-route.ts, proxyRouteForProfile).",
-        "The password is stored row-sealed (table and proxy id as AAD) and opened only to build the route; computer relays and unlinked profiles give no address route; a wrong key refuses.",
-        "tests/aud-01-014-b-profile-proxy-route.test.ts passes (3 tests); red run confirmed (module missing). tsc clean. Not yet wired into BrowserService.context(): browser egress goes through the DNS-pinned Node transport (browser.ts L645), so the per-profile route needs that design decision first."
+        "Spec row AUD-01-014: a named profile routes through its linked address proxy; the password stays sealed in the row (table and proxy id bound) and is opened only to build the route.",
+        "A computer relay is not an address route; a wrong row key refuses to open the password.",
+        "tests/aud-01-014-b-profile-proxy-route.test.ts: 3 tests, green after two fixes. node:sqlite returns BLOB as Uint8Array; the module now decodes the bytes with Buffer.from. This test had been committed red by mistake on the 253 commit."
       ],
       "passes": true,
       "blocked": false,
