@@ -28,6 +28,7 @@ import type { Core } from './core';
 import { uid } from './core';
 import type { Runtime } from './runtime';
 import type { Secrets } from './secrets';
+import { providerCredential, providerExtraHeaders } from './custom-provider-runtime';
 import { adapters as cliAdapters } from '../shared/adapters';
 import { findBinary } from './adapters';
 import type { Agent, Delivery, Provider } from '../shared/types';
@@ -65,7 +66,7 @@ export function registerProviders(
   // Never silently replace an assigned live provider with the offline demo.
   runtime.resolveAgent = undefined;
   const keyFor = (p: Provider) =>
-    p.id === 'openrouter-env' ? openRouterKey : secrets.get('provider-' + p.id);
+    p.id === 'openrouter-env' ? openRouterKey : providerCredential(core.store, secrets, p.id);
 
   core.handlers.set('provider.save', (input) => {
     const existing = input.id ? core.require<Provider>('providers', input.id) : undefined;
@@ -414,7 +415,9 @@ export function providerHttpMessage(
     return 'The provider is unavailable right now (HTTP ' + status + '). Try again shortly.';
   return 'Provider returned HTTP ' + status + '. Check the model is still available for this key.';
 }
-const auth = (key?: string) => ({
+// Declared custom headers go first, so the request's own Content-Type and Authorization always win.
+const auth = (key?: string, extra: Record<string, string> = {}) => ({
+  ...extra,
   'Content-Type': 'application/json',
   ...(key ? { Authorization: `Bearer ${key}` } : {}),
 });
@@ -485,7 +488,7 @@ export async function openAIStream(
   const provider = snapshot?.provider ?? core.require<Provider>('providers', a.provider);
   const credential = snapshot
     ? snapshot.credential
-    : (apiKey ?? secrets.get('provider-' + provider.id));
+    : (apiKey ?? providerCredential(core.store, secrets, provider.id));
   const connection = snapshot?.revision ?? connectionRevision(core, secrets, a);
   if (provider.id === 'openrouter-env' && !apiKey)
     throw new PublicError(
@@ -695,7 +698,7 @@ export async function openAIStream(
             customProviderFetch(url, init, round === 0 ? beforeDispatch : undefined);
       response = await send(provider.baseUrl + '/chat/completions', {
         method: 'POST',
-        headers: auth(credential),
+        headers: auth(credential, providerExtraHeaders(core.store, provider.id)),
         body: JSON.stringify({
           model: a.model,
           messages,
