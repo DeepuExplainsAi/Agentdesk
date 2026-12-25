@@ -11,7 +11,7 @@
     "total": 903,
     "passes_true": 327,
     "passes_false": 576,
-    "blocked": 76,
+    "blocked": 77,
     "by_phase": {
       "review": 9,
       "P1": 367,
@@ -3918,7 +3918,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 180
+      "order": 180,
+      "blocked": true,
+      "reason": "Live-only remainder: private popups share the agent context (server/browser.ts popup handler), but the spec gives them a separate ephemeral partition purged when the last private tab closes; testing that needs Chromium (not installable here). Per-profile proxy routing (014-B) is not wired into BrowserService.context() because browser egress goes through the DNS-pinned Node transport (browser.ts L645), a design decision first."
     },
     {
       "id": "AUD-01-014-A",
