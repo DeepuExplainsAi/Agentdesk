@@ -576,3 +576,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-080-B: MCP connection list (metadata only).
 - Checkpoint 73 (after 080-B, 245-K, 245-L, 224-A): 527 files, 1803 passed, 2 skipped, 0 failed; tsc clean; self-verify 26 pass, 0 fail, 1 blocked. Log /tmp/vitest_loop73.log.
 - Parents closed after checkpoint 73 (build line met by their slices and tests): AUD-03-078 (A, B), AUD-03-079 (A, B), AUD-03-080 (A, B; the live OAuth login is a flow outside this build line), AUD-03-081 (A, B), AUD-03-083 (A, B).
+- Parent AUD-03-088 closed (build line: case-insensitive unique email, autoconfig preset field, typed v1 preferences; slices 088-A and 088-B).
