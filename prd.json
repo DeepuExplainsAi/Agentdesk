@@ -11,7 +11,7 @@
     "total": 897,
     "passes_true": 321,
     "passes_false": 576,
-    "blocked": 77,
+    "blocked": 76,
     "by_phase": {
       "review": 9,
       "P1": 362,
@@ -422,8 +422,8 @@
       ],
       "passes": false,
       "order": 24,
-      "blocked": true,
-      "reason": "Remaining: WebSocket session runtime and QR display are not built, and linking to a real phone needs a live device. The state machine and sealed key storage are unit-tested."
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-00-249",
@@ -894,7 +894,8 @@
       "passes": false,
       "order": 48,
       "blocked": true,
-      "blocked_reason": "Spec-owner decision: the spec does not define the skill usage count and recap statistics data fields. Slices A and B built."
+      "blocked_reason": "Spec-owner decision: the spec does not define the skill usage count and recap statistics data fields. Slices A and B built.",
+      "reason": "Spec-owner decision: the spec does not define the data fields for skill usage counts or server recap statistics, so they cannot be built. Slice A (5,000 ms busy timeout) and B (old version 1 database opened by the worker) are built and tested."
     },
     {
       "id": "AUD-01-073",

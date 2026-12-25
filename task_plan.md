@@ -514,3 +514,26 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-067-A: migration 34 (browser_profiles, browser_proxies, browser_profile_links). 6 tests incl. old-db migration. Version pins moved 33 to 34 (37 files); rewind tests undo 34 first; aud-01-008 newer marker is 35. Parent open (runtime does not write these tables).
 - AUD-03-111: blocked (settle consumers): runtime statuses differ from the spec set; no dependency link model. 111-A stays passing.
 - Checkpoint 65 (after 109-A, 110-A, 014-A, 025-A, 067-A): 489 files, 1674 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop65.log. Two test-fix commits followed the first run (core and storage-trust version pins).
+
+## Section 2 slice list (P1 rows after the core path)
+- AUD-00-029 startup window: live desktop window; timing controller built. Blocked (live).
+- AUD-00-218 agent DB supervisor: isolated host and query rules built; no agent-facing DB tool in spec. Blocked (spec).
+- AUD-00-221 process launcher: Windows handle inheritance needs a Windows host. Blocked (live).
+- AUD-00-222 integrity boot gate: desktop spinner needs a live window. Blocked (live).
+- AUD-00-223 WAL checkpointer worker: passes.
+- AUD-00-225 usage aggregation: savings and skill-load fields need a spec decision. Blocked (spec).
+- AUD-00-233 loopback callback: no callers yet (see reason). Blocked (spec).
+- AUD-00-239 password-manager pipe server: Windows named pipe is live; extension client next.
+- AUD-00-245 phone-linked WebSocket bridge: unblocked. Slices: 245-C loop guard, 245-D offline queue with flush, 245-E history pruning. Live phone link stays blocked.
+- AUD-00-249 drain scheduler: passes.
+- AUD-00-253 workflow walker: no history watcher and no code host. Blocked (live).
+- AUD-00-255 provider supervisor: passes.
+- AUD-00-257 attention queue: auto-detach interval not in spec. Blocked (spec).
+- AUD-00-260 migration runner: spec table list missing. Blocked (spec).
+- AUD-00-261 mailbox sync: retention period not in spec. Blocked (spec).
+- AUD-00-264 encrypted stores: spec does not list the ~40 stores. Blocked (spec).
+- AUD-00-265 password CLI drivers: live CLIs and vendor hosts. Blocked (live).
+- AUD-00-266 wallet and passkey: live authenticator. Blocked (live).
+- AUD-01-054 startup integrity: 20-page quick check has no node:sqlite pragma. Blocked (spec).
+- AUD-01-055 WAL checkpointer: passes.
+- AUD-01-057 usage worker: recap data fields not in spec. Blocked (spec).
