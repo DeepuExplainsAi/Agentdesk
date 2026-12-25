@@ -565,3 +565,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-083-B: joined server commands (admin join/remove; list without bearer).
 - AUD-00-239-C..E and AUD-01-014-B (see earlier entries), AUD-03-077-B.
 - Checkpoint 71 (after 077-C, 078-B, 079-B, 081-B, 083-B): 518 files, 1769 passed, 2 skipped, 0 failed. Log /tmp/vitest_loop71.log. Self-verify 26 pass, 0 fail, 1 blocked.
+- AUD-03-084-B: vault commands (redacted lists, https origins, 12-19 digit cards). AUD-03-085-B: connector slot commands (token never listed). AUD-03-088-B: mail account commands (case-insensitive unique email, sealed password).
+- AUD-03-115-A: failover causes (pure). The cascade in providers.ts does not call it yet (parent open).
+- AUD-03-117-A: routine run status machine (pure). The routine runtime does not use it yet (parent open).
+- Checkpoint 72 (after 084-B, 085-B, 088-B, 115-A, 117-A): 523 files, 1791 passed, 2 skipped, 0 failed. Log /tmp/vitest_loop72.log. Self-verify 26 pass, 0 fail, 1 blocked.
+- AUD-03-109 not wired: host cap settings have no enforcement (decision 1 open); a command would present settings that do nothing.
