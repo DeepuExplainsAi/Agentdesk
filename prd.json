@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 880,
-    "passes_true": 303,
+    "total": 881,
+    "passes_true": 304,
     "passes_false": 577,
     "blocked": 76,
     "by_phase": {
       "review": 9,
-      "P1": 348,
+      "P1": 349,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -2444,6 +2444,21 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 114
+    },
+    {
+      "id": "AUD-03-077-A",
+      "title": "Custom endpoint record: validation (base address, wire format, headers, declared models) and the sealed auth secret",
+      "acceptance": [
+        "Spec file 03 row 160: a custom endpoint record with identifier, base address, title, wire format, a custom headers array, declared models (id, context window integer, optional max output integer) and a sealed authentication secret (server/custom-endpoints.ts).",
+        "Wire format accepts openai-chat only (the runtime sends OpenAI-style chat completions); reserved and duplicate headers and more than 16 headers are refused; the auth secret is sealed as provider-custom-<id>.",
+        "tests/aud-03-077-a-custom-endpoint.test.ts passes (5 tests); tsc clean. Not yet wired: server/providers.ts still keeps its own endpoint shape (next slice)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1275 (## File 03 Data and co)",
       "order": 114
     },
     {
