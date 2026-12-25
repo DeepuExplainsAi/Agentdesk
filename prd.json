@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 935,
-    "passes_true": 363,
-    "passes_false": 572,
+    "passes_true": 368,
+    "passes_false": 567,
     "blocked": 79,
     "by_phase": {
       "review": 9,
@@ -2522,8 +2522,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 115
+      "passes": true,
+      "order": 115,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-03-078-A",
@@ -2571,8 +2573,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 116
+      "passes": true,
+      "order": 116,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-03-079-A",
@@ -2620,8 +2624,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 117
+      "passes": true,
+      "order": 117,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-03-080-A",
@@ -2669,8 +2675,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 118
+      "passes": true,
+      "order": 118,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-03-081-A",
@@ -2718,8 +2726,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 119
+      "passes": true,
+      "order": 119,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-03-083-A",

@@ -575,3 +575,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-224-A: conversation search worker (read-only worker thread, quoted terms). Covers the search worker of the six listed in file 00 section 10.1; parent 004 still open for the usage aggregation worker (blocked on spec decision 00-225/01-057).
 - AUD-03-080-B: MCP connection list (metadata only).
 - Checkpoint 73 (after 080-B, 245-K, 245-L, 224-A): 527 files, 1803 passed, 2 skipped, 0 failed; tsc clean; self-verify 26 pass, 0 fail, 1 blocked. Log /tmp/vitest_loop73.log.
+- Parents closed after checkpoint 73 (build line met by their slices and tests): AUD-03-078 (A, B), AUD-03-079 (A, B), AUD-03-080 (A, B; the live OAuth login is a flow outside this build line), AUD-03-081 (A, B), AUD-03-083 (A, B).
