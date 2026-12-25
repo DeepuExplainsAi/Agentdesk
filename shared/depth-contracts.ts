@@ -43,6 +43,11 @@ export const depthSchemas = {
   'diagnostics.export': z.object({}),
   'turn.steps': z.object({ deliveryId: id }),
   'analytics.optIn': z.object({ optIn: z.boolean() }),
+  // Spec file 00 row 245 (AUD-00-245-H): phone link pairing. Pairing and revoke are administrator actions.
+  'phone.status': z.object({}),
+  'phone.pair.start': z.object({}),
+  'phone.pair.confirm': z.object({ code: z.string().regex(/^\d{6}$/), linkKey: z.string().min(16).max(256) }),
+  'phone.revoke': z.object({}),
   'runner.signin': z.object({ id }),
   'runner.resume': z.object({
     agentId: id,

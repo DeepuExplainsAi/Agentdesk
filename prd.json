@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 914,
-    "passes_true": 341,
+    "total": 917,
+    "passes_true": 344,
     "passes_false": 573,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 374,
+      "P1": 377,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -13588,6 +13588,51 @@
         "The link key is sealed by the secret store and does not appear in plaintext in the data folder.",
         "A pairing in progress is dropped on restart; revoke removes the key and the revoked state survives a restart.",
         "tests/aud-00-245-g-phone-link-store.test.ts: 4 tests after the red run (module missing). The 3 earlier phone-link tests still pass. tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L969 (## File 00 inventory,)",
+      "order": 24
+    },
+    {
+      "id": "AUD-00-245-H",
+      "title": "Phone pairing commands: status, pair start, pair confirm with code and phone key, revoke; administrator gate",
+      "acceptance": [
+        "Spec row AUD-00-245 pairing by code: an administrator starts pairing; the phone confirms with the six-digit code and its key.",
+        "Pairing and revoke are refused for a member; status is open to any signed-in user.",
+        "tests/aud-00-245-h-phone-link-commands.test.ts: 5 tests after the red run (module missing). One expectation was corrected: a wrong code keeps the link in pairing, matching the state machine. tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L969 (## File 00 inventory,)",
+      "order": 24
+    },
+    {
+      "id": "AUD-00-245-I",
+      "title": "Phone link bridge end to end over a real HTTP server: 401 while unlinked, open with the stored key, 401 for a wrong key or after revoke",
+      "acceptance": [
+        "Spec row AUD-00-245 bridge: the upgrade opens only for a linked phone that presents the stored link key (constant-time compare).",
+        "Proof over a real socket: pairing through the commands, then a real WebSocket client.",
+        "tests/aud-00-245-i-phone-bridge.test.ts: 3 tests after the red run. The run caught a real bug: the wiring built a second service instance that never saw the pairing; fixed by sharing the instance returned by registerPhoneLinkCommands."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L969 (## File 00 inventory,)",
+      "order": 24
+    },
+    {
+      "id": "AUD-00-245-J",
+      "title": "The app entry attaches the phone link after listen and closes the socket in the messaging teardown step (85)",
+      "acceptance": [
+        "Spec file 01 section 8.9: messaging teardown is priority 85; the phone socket closes inside that step, before the messaging service.",
+        "server/index.ts imports attachPhoneLink, attaches it after app.listen, and closes it in messagingClose.",
+        "tests/aud-00-245-j-index-wiring.test.ts: 2 source-text proofs after the red run (the entry cannot be imported in a test). tsc clean."
       ],
       "passes": true,
       "blocked": false,

@@ -14,6 +14,7 @@ import { actors } from './request-context';
 import { stopProcesses } from './safe-mode';
 import { TeardownRegistry } from './teardown-registry';
 import { startCalendarFeedServer } from './calendar-feed-server';
+import { attachPhoneLink } from './phone-link-wiring';
 import { feedPathSecret } from './calendar-feed';
 import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
@@ -404,6 +405,8 @@ const server = app.listen(
   process.env.AGENTDESK_BIND_HOST || '0.0.0.0',
   () => writeLogLine(JSON.stringify({ event: 'ready', port: (server.address() as any)?.port })),
 );
+// Spec file 00 row 245 (AUD-00-245-J): the phone link state, pairing commands and WebSocket bridge.
+const phoneLink = attachPhoneLink(server, core, secrets);
 let closing = false;
 const shutdown = async () => {
   if (closing) return;
@@ -416,7 +419,10 @@ const shutdown = async () => {
   registerShutdownSteps(teardown, {
     stopResourceMonitor,
     browserClose: () => browser.close(),
-    messagingClose: () => messaging.close(),
+    messagingClose: async () => {
+      await phoneLink.close();
+      messaging.close();
+    },
     serverClose: async () => {
       server.close();
       server.closeAllConnections();
