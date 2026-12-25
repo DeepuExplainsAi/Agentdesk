@@ -85,6 +85,8 @@ export async function startOAuthProxy(options: {
   upstream: string;
   bearer: string;
   postTimeoutMs?: number;
+  /** Loopback port to listen on; 0 or omitted takes an ephemeral port. */
+  port?: number;
 }): Promise<OAuthProxy> {
   const postTimeout = options.postTimeoutMs ?? OAUTH_POST_TIMEOUT_MS;
   const server = createServer((req: IncomingMessage, res: ServerResponse) => {
@@ -131,7 +133,7 @@ export async function startOAuthProxy(options: {
   });
   await new Promise<void>((resolve, reject) => {
     server.once('error', reject);
-    server.listen(0, '127.0.0.1', () => resolve());
+    server.listen(options.port ?? 0, '127.0.0.1', () => resolve());
   });
   const address = server.address();
   const port = typeof address === 'object' && address ? address.port : 0;
