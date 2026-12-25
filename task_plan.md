@@ -495,3 +495,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-077-A: custom endpoint record and sealed auth (server/custom-endpoints.ts). Wire format accepts openai-chat only (the runtime's format). 5 tests. Parent open: providers.ts wiring.
 - AUD-03-078-A: external agent definitions with the host cap (server/external-agents.ts). 3 tests. Parent open: runner wiring.
 - Checkpoint 62 (after 004-E, 004-F, 055-F, 077-A, 078-A): 474 files, 1609 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop62.log.
+- AUD-03-079-A: messaging credential envelope (4 typed fields, 256 KiB, display name not redacted). 5 tests. Parent open: messaging.ts wiring.
+- AUD-03-080-A: MCP OAuth token record per normalized URL (sealed values, 256 KiB, unreadable entries isolated). 4 tests. Parent open: mcp-oauth.ts wiring.
+- AUD-03-081-A: MCP proxy settings (versioned sealed record, port, signing key, route bearer). 5 tests. Parent open: oauth-proxy.ts reads it.
+- AUD-03-083-A: joined remote servers (pinned fingerprint, transports, sealed bearer, soft delete). 5 tests. Decisions in module header.
+- AUD-03-084-A: personal credential vault (four collections, 4 MiB whole-vault cap). 5 tests. Parent open: auto-fill grants and UI.
+- Checkpoint 63 (after 079-A, 080-A, 081-A, 083-A, 084-A): 479 files, 1633 passed, 2 skipped, 0 failed, exit 0. Log /tmp/vitest_loop63.log.
