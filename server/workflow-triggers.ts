@@ -7,7 +7,7 @@ import type { Core } from './core';
 import { PublicError, publicMessage } from './public-error';
 import { WindowLimit } from './api-security';
 import { matchTriggerEvent, type IncomingEvent, type TriggerMatch } from '../shared/workflow-event';
-import { chatEvent, emailEvent } from '../shared/workflow-event-adapters';
+import { chatEvent, emailEvent, repositoryEvent } from '../shared/workflow-event-adapters';
 const digest = (s: string) => createHash('sha256').update(s).digest('hex');
 type Trigger = {
   id: string;
@@ -183,7 +183,12 @@ export class WorkflowTriggers {
   async dispatchChat(message: { id: string; channel: string; user: string }) {
     await this.dispatch('chat', chatEvent(message));
   }
-  private async dispatch(kind: 'email' | 'chat', event: IncomingEvent) {
+  /** Spec file 00, row 253: a branch push is offered to every enabled repository trigger. The payload is checked first. */
+  async dispatchRepository(payload: any) {
+    const event = repositoryEvent(payload);
+    await this.dispatch('repository', event);
+  }
+  private async dispatch(kind: 'email' | 'chat' | 'repository', event: IncomingEvent) {
     for (const row of this.core.store.all<Trigger>('workflowTriggers')) {
       if (row.kind !== kind || !row.enabled) continue;
       await this.event(row.id, event).catch(() => undefined);

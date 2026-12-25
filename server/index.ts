@@ -30,6 +30,7 @@ import { RoutineDepth } from './routine-depth';
 import { Depth } from './depth';
 import { registerRunner } from './runner';
 import { WorkflowTriggers } from './workflow-triggers';
+import { RepositoryWatch } from './repository-watch';
 import { registerMcp } from './mcp-client';
 import { registerOrganization } from './organization';
 import { registerSkillBundles } from './skill-bundle';
@@ -148,6 +149,18 @@ mail.onNewMessage = (message) => {
 messaging.onMessage = (message) => {
   void workflowTriggers.dispatchChat(message);
 };
+// Spec file 00, row 253: branch pushes of the watched repositories (source hosting connector) are offered to repository triggers.
+// The poll interval is a decision: the spec names none. With no connector saved the watch makes no request.
+const REPOSITORY_POLL_MS = 300_000;
+const repositoryWatch = new RepositoryWatch({
+  store: core.store,
+  secrets,
+  triggers: workflowTriggers,
+  fetch,
+});
+const stopRepositoryWatch = repositoryWatch.start(REPOSITORY_POLL_MS, (message) =>
+  writeLogLine(JSON.stringify({ event: 'repository-watch-error', message })),
+);
 const app = express();
 const token = randomBytes(32).toString('hex');
 writeFileSync(safePath(dir, 'api-token'), token, { mode: 0o600 });
@@ -410,7 +423,10 @@ const shutdown = async () => {
     },
     calendarFeedClose: () => calendarFeed.close(),
     routinesClose: () => routines.close(),
-    workflowTriggersClose: () => workflowTriggers.close(),
+    workflowTriggersClose: () => {
+      stopRepositoryWatch();
+      workflowTriggers.close();
+    },
     workflowsClose: () => workflows.close(),
     mailClose: () => mail.close(),
     runtimeClose: () => runtime.close(),

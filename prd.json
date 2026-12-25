@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 907,
-    "passes_true": 331,
-    "passes_false": 576,
-    "blocked": 81,
+    "total": 911,
+    "passes_true": 336,
+    "passes_false": 575,
+    "blocked": 80,
     "by_phase": {
       "review": 9,
-      "P1": 367,
+      "P1": 371,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -457,10 +457,10 @@
         "Slice C (done): payload adapters in shared/workflow-event-adapters.ts (repository branch push, parsed email, chat message) with refusals for malformed payloads. Test tests/aud-00-253-c-event-adapters.test.ts (4 tests).",
         "Blocked part: the Integrations kind picker UI (needs a DOM harness the repo lacks) and the live watchers (mail server, chat service, repository host)."
       ],
-      "passes": false,
+      "passes": true,
       "order": 26,
-      "blocked": true,
-      "reason": "Built: event adapters (253-C), mail and chat triggers (253-D, 253-E); the receiver rejects duplicates and emits only new events. Live part only: the repository trigger needs a code-host producer (webhook or API polling) with a credential; no code-host connection exists in the sandbox."
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-00-255",
@@ -13943,6 +13943,65 @@
       ],
       "passes": true,
       "order": 26.6
+    },
+    {
+      "id": "AUD-00-253-F",
+      "title": "Branch push offered to every enabled repository trigger; a non-push payload is refused before any trigger",
+      "acceptance": [
+        "Spec file 00 row 253: a branch push is a repository event for every enabled repository trigger (WorkflowTriggers.dispatchRepository in server/workflow-triggers.ts).",
+        "The payload is checked by repositoryEvent first; a tag or malformed payload is refused and no trigger is offered it.",
+        "tests/aud-00-253-f-repository-dispatch.test.ts passes (2 tests); red run confirmed (method missing). tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L977 (## File 00 inventory,)",
+      "order": 26
+    },
+    {
+      "id": "AUD-00-253-G",
+      "title": "Repository event producer: polls each watched owner/name events feed; first poll is a baseline; each new branch push dispatched once",
+      "acceptance": [
+        "Spec file 00 row 253: the repository event producer (server/repository-poller.ts, RepositoryPoller) polls https://api.github.com/repos/owner/name/events through an injected fetch.",
+        "The first poll records existing events without dispatching; later polls dispatch each new PushEvent once in the adapter shape; other event types are skipped; the bearer token is sent when present; a bad name or failing feed throws.",
+        "tests/aud-00-253-g-repository-poller.test.ts passes (4 tests); red run confirmed (module missing). tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L977 (## File 00 inventory,)",
+      "order": 26
+    },
+    {
+      "id": "AUD-00-253-H",
+      "title": "Repository watch reads watched repositories and the connector token from the source hosting connector and offers pushes to triggers",
+      "acceptance": [
+        "Spec file 00 row 253: RepositoryWatch (server/repository-watch.ts) takes the watch list and token from the source hosting connector (AUD-03-087) on each tick; no connector saved means no request.",
+        "tests/aud-00-253-h-repository-watch.test.ts passes (2 tests); red run confirmed (module missing). tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L977 (## File 00 inventory,)",
+      "order": 26
+    },
+    {
+      "id": "AUD-00-253-I",
+      "title": "Repository watch timer: required interval, failing poll reported and the timer keeps running, stop cancels; wired in server/index.ts",
+      "acceptance": [
+        "Spec file 00 row 253: RepositoryWatch.start(intervalMs, onError) polls on a timer; the interval is a required positive integer; a failing poll is reported and the timer continues; the returned stop cancels it.",
+        "server/index.ts starts the watch at 300,000 ms (decision: the spec names no interval) and stops it with the workflow triggers close. The source is the connector watch list; no history watcher exists in the repo.",
+        "tests/aud-00-253-i-repository-watch-timer.test.ts passes (2 tests); red run confirmed (method missing). tsc clean."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L977 (## File 00 inventory,)",
+      "order": 26
     },
     {
       "id": "AUD-00-249-C",
