@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 920,
-    "passes_true": 348,
+    "total": 921,
+    "passes_true": 349,
     "passes_false": 572,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 380,
+      "P1": 381,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -2469,6 +2469,21 @@
         "Spec file 03 row 160: a custom endpoint record with identifier, base address, title, wire format, a custom headers array, declared models (id, context window integer, optional max output integer) and a sealed authentication secret (server/custom-endpoints.ts).",
         "Wire format accepts openai-chat only (the runtime sends OpenAI-style chat completions); reserved and duplicate headers and more than 16 headers are refused; the auth secret is sealed as provider-custom-<id>.",
         "tests/aud-03-077-a-custom-endpoint.test.ts passes (5 tests); tsc clean. Not yet wired: server/providers.ts still keeps its own endpoint shape (next slice)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1275 (## File 03 Data and co)",
+      "order": 114
+    },
+    {
+      "id": "AUD-03-077-B",
+      "title": "Custom provider save: endpoint record with wire format, headers and declared models; sealed key; provider row lists the declared models; invalid records refused",
+      "acceptance": [
+        "Spec row AUD-03-077: custom providers carry a wire format, a headers array, a declared model list with context window and output limits, and a sealed authentication blob per endpoint.",
+        "provider.custom.save stores the endpoint through server/custom-endpoints.ts (validation first, then seal, then store) and writes a provider row whose models are the declared ids; the key is never in plaintext in the data folder.",
+        "tests/aud-03-077-b-custom-provider-save.test.ts: 4 tests (module missing on the red run). Registered in server/index.ts after registerProviders. Runtime use of headers and wire format is the next clause (open on the parent)."
       ],
       "passes": true,
       "blocked": false,
