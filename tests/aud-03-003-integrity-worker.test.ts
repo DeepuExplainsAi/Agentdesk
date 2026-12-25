@@ -18,7 +18,7 @@ it('a healthy database passes the worker quick check', async () => {
   store.close();
   try {
     const result = await runIntegrityWorker(join(dir, 'agentdesk.db'));
-    expect(result).toEqual({ status: 'ok', detail: 'ok' });
+    expect(result).toEqual({ status: 'ok', detail: 'ok', busyTimeoutMs: 5000 }); // AUD-01-004-F: the 5,000 ms busy timeout is part of the result
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

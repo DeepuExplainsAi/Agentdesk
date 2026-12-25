@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 878,
-    "passes_true": 300,
+    "total": 879,
+    "passes_true": 301,
     "passes_false": 578,
     "blocked": 77,
     "by_phase": {
       "review": 9,
-      "P1": 346,
+      "P1": 347,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -14920,6 +14920,21 @@
         "Spec file 01 row 6: the main-thread stall monitor starts from server/index.ts and each capture episode is appended to stall-diagnostic.log (server/stall-diagnostic.ts), rotating at 256 KiB.",
         "The Stall Stack Worker teardown step is registered at priority 8.5 in server/index.ts.",
         "tests/aud-01-004-e-stall-diagnostic-log.test.ts passes (5 tests: the spec numbers, the line shape, rotation, a real stall captured end to end, and the index.ts wiring); tsc clean. The inspector session is not part of this slice."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1016 (## File 01 Architectur)",
+      "order": 36
+    },
+    {
+      "id": "AUD-01-004-F",
+      "title": "Startup integrity worker runs on a read-only connection with a 5,000 ms busy timeout",
+      "acceptance": [
+        "Spec file 01 row 1: the startup integrity worker sets a 5,000 ms busy timeout on its dedicated read-only connection (server/integrity-worker.ts) and reports it in the result as busyTimeoutMs.",
+        "tests/aud-01-004-f-integrity-busy-timeout.test.ts passes; tests/aud-03-003-integrity-worker.test.ts now asserts the busy timeout in its exact result (strengthened, not weakened).",
+        "11 integrity tests pass (004-C, 004-F, 003). tsc clean. Not in this slice: the 20-page sampling per table (quick_check(20) bounds errors, not pages) and the 1,000 ms spinner (UI)."
       ],
       "passes": true,
       "blocked": false,
