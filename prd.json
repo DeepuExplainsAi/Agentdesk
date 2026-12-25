@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 881,
-    "passes_true": 304,
+    "total": 882,
+    "passes_true": 305,
     "passes_false": 577,
     "blocked": 76,
     "by_phase": {
       "review": 9,
-      "P1": 349,
+      "P1": 350,
       "P2": 86,
       "P3": 364,
       "P5": 65,
@@ -2477,6 +2477,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 115
+    },
+    {
+      "id": "AUD-03-078-A",
+      "title": "External agent definition: identifier, command, declared env names, sealed values, host agent cap",
+      "acceptance": [
+        "Spec file 03 row 161: an external agent definition with identifier, command executable, declared environment variable names (plaintext) and one sealed key-value dictionary (server/external-agents.ts).",
+        "A new definition counts against HOST_AGENT_CAP together with the agents that exist; re-saving an existing definition does not add one.",
+        "Values for undeclared names are refused; environment values are never stored in plaintext.",
+        "tests/aud-03-078-a-external-agent.test.ts passes (3 tests); tsc clean. Not yet wired into the runner (next slice)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1276 (## File 03 Data and co)",
       "order": 115
     },
     {
