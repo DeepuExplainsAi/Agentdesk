@@ -307,5 +307,6 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Next open story: P1 by order (AUD-01-001 remaining clauses; AUD-01-004; AUD-01-045; AUD-01-073).
 
 
-- Last story: AUD-03-077-B (checkpoint 70: 513 files, 1751 passed, 0 failed). Stories since checkpoint 70: 0.
-- Next open: 077 runtime use of headers and wire format; 245 relay and timers; 077-081 wiring; section 2 P1 rows still open; then P1 rows in prd order.
+
+- Last story: AUD-03-083-B (checkpoint 71: 518 files, 1769 passed, 0 failed). Stories since checkpoint 71: 0.
+- Next open: AUD-03-084 (vault), 085 (connectors), 086 (wallet), 088 (mail), 080 (MCP token store), AUD-03-103/109/110, AUD-01-073, AUD-00-245 relay wiring; then P1 rows in prd order.

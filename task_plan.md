@@ -558,3 +558,10 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-014-B: profile proxy route (address link, sealed password opened with the row key). Committed red earlier by mistake; now green. Found: node:sqlite returns BLOB as Uint8Array.
 - AUD-03-077-B: provider.custom.save (endpoint record, sealed key, declared models in the provider row). Runtime use of headers and wire format remains open on 077.
 - Checkpoint 70 (after 239-C..E, 014-B, 077-B): 513 files, 1751 passed, 2 skipped, 0 failed. Log /tmp/vitest_loop70.log. Self-verify 26 pass, 0 fail, 1 blocked.
+- AUD-03-077-C: custom endpoint request path (own sealed key, declared headers; reserved headers refused). Fixes a 077-B key-location gap. 31 related files, 94 tests.
+- AUD-03-078-B: external agent save command (admin, declared names, sealed values, host cap). Admin gate moved to server/administrator.ts.
+- AUD-03-079-B: messaging credential commands (admin save; read returns names only). zod v4 record keyed by enum requires every key: schema now takes string keys and refines.
+- AUD-03-081-B: MCP OAuth proxy listener on the sealed port (startOAuthProxy gained a port option), route bearer gate. Not started at boot (no caller until MCP OAuth flow).
+- AUD-03-083-B: joined server commands (admin join/remove; list without bearer).
+- AUD-00-239-C..E and AUD-01-014-B (see earlier entries), AUD-03-077-B.
+- Checkpoint 71 (after 077-C, 078-B, 079-B, 081-B, 083-B): 518 files, 1769 passed, 2 skipped, 0 failed. Log /tmp/vitest_loop71.log. Self-verify 26 pass, 0 fail, 1 blocked.
