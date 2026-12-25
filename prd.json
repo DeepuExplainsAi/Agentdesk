@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 929,
-    "passes_true": 357,
+    "total": 930,
+    "passes_true": 358,
     "passes_false": 572,
     "blocked": 79,
     "by_phase": {
       "review": 9,
-      "P1": 389,
+      "P1": 390,
       "P2": 94,
       "P3": 364,
       "P5": 65,
@@ -3170,6 +3170,21 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 131
+    },
+    {
+      "id": "AUD-03-115-A",
+      "title": "Failover causes: quota, capacity, network, timeout, auth and empty answers fail over; a severe safety refusal bypasses failover, reverts within 10 s and halts; provider reasons and transport codes map to causes",
+      "acceptance": [
+        "Spec row AUD-03-115 (file 03 row 249): quota, capacity, network, timeout, auth and empty answers trigger sequential lookup across the untried backup models; severe safety refusals bypass failover, revert tentative edits within 10 seconds and halt.",
+        "server/failover-causes.ts: failoverDecision(cause) and causeFromProviderError(reason, code). Pure.",
+        "tests/aud-03-115-a-failover-causes.test.ts: 4 tests after the red run (module missing). The cascade in server/providers.ts does not call this yet; that clause stays open on the parent."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null,
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1323 (## File 03 Data and co)",
       "order": 131
     },
     {
