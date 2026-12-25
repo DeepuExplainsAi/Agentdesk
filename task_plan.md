@@ -578,3 +578,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Parents closed after checkpoint 73 (build line met by their slices and tests): AUD-03-078 (A, B), AUD-03-079 (A, B), AUD-03-080 (A, B; the live OAuth login is a flow outside this build line), AUD-03-081 (A, B), AUD-03-083 (A, B).
 - Parent AUD-03-088 closed (build line: case-insensitive unique email, autoconfig preset field, typed v1 preferences; slices 088-A and 088-B).
 - AUD-03-115-B: the backup cascade in providers.ts decides failover through causeOfError and failoverDecision (same set as before; 70 provider files, 252 tests pass). Parent 115 open: empty-answer trigger, safety-halt signal, timeout on the stream path.
+- AUD-00-009 (deep-link handler) open: scheme registration, open-url and second-instance forwarding exist in desktop/main.ts; the held links (DeepLinkHolder.take) have no consumer. The desktop process and the server are separate processes, so a transport from desktop to server (or the renderer) is needed first. Not a live-only gap.
+- AUD-03-117 parent open: the status machine (117-A) has no routine runtime caller yet.
