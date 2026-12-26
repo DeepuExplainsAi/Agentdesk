@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 954,
-    "passes_true": 392,
-    "passes_false": 562,
+    "total": 955,
+    "passes_true": 394,
+    "passes_false": 561,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 412,
+      "P1": 413,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -3466,8 +3466,23 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 135
+      "passes": true,
+      "order": 135,
+      "reason": null
+    },
+    {
+      "id": "AUD-04-014-A",
+      "title": "Newer-schema notice states both versions and that nothing was read or changed (db open path and agent database host refuse other versions)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1378 (## File 04 Edge cases)",
+      "spec_line": "37",
+      "spec_text": "Detection: At startup or database open inside the agent database host, schema version numbers exceeding the running binary's supported schema version abort normal initialization immediately with a newer-schema failure notice stating that...",
+      "acceptance": [
+        "Built: NewerDatabaseError message in server/db.ts now says nothing was read or changed. Test tests/aud-04-014-a-newer-notice.test.ts (1 test; red before the message change). Existing 01-008 tests keep the halt marker and refusal (4 pass together); agent database host refuses non-1 versions (045-A). Parent closed."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-04-023",

@@ -19,7 +19,9 @@ export class NewerDatabaseError extends Error {
     readonly persisted: number,
     readonly supported: number,
   ) {
-    super(`Database schema ${persisted} is newer than supported ${supported}`);
+    super(
+      `Database schema ${persisted} is newer than this app supports (${supported}); nothing was read or changed. Update the app to open this data.`,
+    );
   }
 }
 export class Store {
