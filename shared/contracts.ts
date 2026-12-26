@@ -214,7 +214,7 @@ export const commandSchemas = {
     prompt: text,
     kind: z.enum(['once', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'cron']),
     time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/),
-    cron: z.string().max(100).default('0 9 * * 1-5'),
+    cron: z.string().max(255).default('0 9 * * 1-5'),
     timezone: z.string().min(1).max(100),
     startAt: z.number().int().positive(),
     enabled: z.boolean().default(true),

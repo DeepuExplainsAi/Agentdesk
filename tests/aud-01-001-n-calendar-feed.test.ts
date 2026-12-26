@@ -21,14 +21,14 @@ it('renders a VCALENDAR with one VEVENT per routine in UTC', () => {
 it('escapes commas, semicolons, backslashes and newlines in text', () => {
   const ics = renderIcalendar(
     [{ id: 'r2', title: 'a,b;c\\d\ne', start: Date.UTC(2026, 11, 4, 9, 0), durationMs: 60000 }],
-    0,
+    Date.UTC(2026, 11, 3),
   );
   expect(ics).toContain('SUMMARY:a\\,b\\;c\\\\d\\ne\r\n');
 });
 
 it('folds lines longer than 75 octets with a leading space', () => {
   const title = 'x'.repeat(100);
-  const ics = renderIcalendar([{ id: 'r3', title, start: Date.UTC(2026, 11, 4, 9, 0), durationMs: 60000 }], 0);
+  const ics = renderIcalendar([{ id: 'r3', title, start: Date.UTC(2026, 11, 4, 9, 0), durationMs: 60000 }], Date.UTC(2026, 11, 3));
   for (const line of ics.split('\r\n')) expect(Buffer.byteLength(line, 'utf8')).toBeLessThanOrEqual(75);
   expect(ics).toContain('\r\n x');
 });

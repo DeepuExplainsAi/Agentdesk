@@ -33,9 +33,13 @@ function fold(line: string): string {
   return out.join('\r\n ');
 }
 
+/** AUD-04-006-B: the feed shows routine events up to 44 days ahead. */
+export const CALENDAR_HORIZON_DAYS = 44;
+
 export function renderIcalendar(routines: FeedRoutine[], now: number): string {
+  const end = now + CALENDAR_HORIZON_DAYS * 24 * 60 * 60 * 1000;
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Agentdesk//Routines//EN', 'CALSCALE:GREGORIAN'];
-  for (const r of routines.filter((x) => x.start >= now)) {
+  for (const r of routines.filter((x) => x.start >= now && x.start < end)) {
     lines.push(
       'BEGIN:VEVENT',
       `UID:${r.id}@agentdesk`,

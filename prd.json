@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 946,
-    "passes_true": 383,
+    "total": 949,
+    "passes_true": 386,
     "passes_false": 563,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 404,
+      "P1": 407,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -3404,6 +3404,48 @@
       "spec_text": "Routines, Tasks, and Queue Limits: Up to 64 routines per agent, routine names up to 80 characters, routine instructions up to 100,000 characters, cron expressions up to 255 characters, calendar feed horizon up to 44 days, routine failure...",
       "acceptance": [
         "Built: ROUTINES_PER_AGENT_CAP in server/routines.ts, checked in routine.save for new routines only. Test tests/aud-04-006-a-routine-cap.test.ts (2 tests; red before the cap). 13 routine files, 44 tests pass; tsc 0. Parent open: routine instructions 100,000, 500-character failure reason, 44-day calendar horizon, run page size 100, 50 flow links, 20 waits, 50 subtasks, 4,000-character payload, cron and reorder bounds."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
+    },
+    {
+      "id": "AUD-04-006-B",
+      "title": "Calendar feed horizon: 44 days; routine events past the horizon or already started are not rendered",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1365 (## File 04 Edge cases)",
+      "spec_line": "19",
+      "spec_text": "Routines, Tasks, and Queue Limits: Up to 64 routines per agent, routine names up to 80 characters, routine instructions up to 100,000 characters, cron expressions up to 255 characters, calendar feed horizon up to 44 days, routine failure...",
+      "acceptance": [
+        "Built: CALENDAR_HORIZON_DAYS 44 in server/calendar-feed.ts; renderIcalendar filters to [now, now+44d). Test tests/aud-04-006-b-calendar-horizon.test.ts (2 tests; red before the constant). Two existing calendar tests in tests/aud-01-001-n-calendar-feed.test.ts moved their now argument from 0 to 2026-12-03 so the events fall inside the horizon; their assertions are unchanged. 7 calendar files, 35 tests pass."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
+    },
+    {
+      "id": "AUD-04-006-C",
+      "title": "Routine instructions bound 100,000 characters (proof: prompt uses the shared text bound)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1365 (## File 04 Edge cases)",
+      "spec_line": "19",
+      "spec_text": "Routines, Tasks, and Queue Limits: Up to 64 routines per agent, routine names up to 80 characters, routine instructions up to 100,000 characters, cron expressions up to 255 characters, calendar feed horizon up to 44 days, routine failure...",
+      "acceptance": [
+        "Proof test tests/aud-04-006-c-instruction-bound.test.ts (1 test; passes on first run because the routine.save prompt already uses the 100,000 text bound)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
+    },
+    {
+      "id": "AUD-04-006-D",
+      "title": "Cron expression bound 255 characters in the routine command and the agent recurring-task tool",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1365 (## File 04 Edge cases)",
+      "spec_line": "19",
+      "spec_text": "Routines, Tasks, and Queue Limits: Up to 64 routines per agent, routine names up to 80 characters, routine instructions up to 100,000 characters, cron expressions up to 255 characters, calendar feed horizon up to 44 days, routine failure...",
+      "acceptance": [
+        "Built: shared/contracts.ts routine.save cron max 255; server/agent-tools.ts cron max 255. Test tests/aud-04-006-d-cron-bound.test.ts (2 tests; red before the change). 73 cron and routine files, 318 tests pass; tsc 0."
       ],
       "passes": true,
       "blocked": false,

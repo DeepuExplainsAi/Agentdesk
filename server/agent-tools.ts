@@ -50,7 +50,7 @@ const tools = {
       .object({
         name: z.string().trim().min(1).max(80),
         prompt: z.string().trim().min(1).max(12000),
-        cron: z.string().min(1).max(200),
+        cron: z.string().min(1).max(255),
         timezone: z.string().min(1).max(120),
       })
       .strict(),
