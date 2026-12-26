@@ -54,3 +54,35 @@ export function loadAgentConfinement(store: Store, agentId: string): ({ agentId:
     workspaceOnly: row.workspaceOnly,
   };
 }
+
+export type PathCheck = { allowed: true; root: string } | { allowed: false; reason: string };
+
+/** Separators are unified to '/', so Windows and POSIX paths compare the same way. */
+function slash(value: string): string {
+  return value.replace(/\\/g, '/').replace(/\/+$/, '') || '/';
+}
+
+function within(path: string, root: string): boolean {
+  return path === root || path.startsWith(root === '/' ? '/' : root + '/');
+}
+
+/**
+ * AUD-03-110-B: a logical path check over the confinement record. Relative paths and parent segments are refused. The roots are
+ * the workspace, plus the shared root and extra folders unless the workspace-only toggle is on. Excluded subfolders are refused
+ * everywhere. This is not OS confinement.
+ */
+export function checkAgentPath(confinement: AgentConfinement, target: string): PathCheck {
+  if (!(target.startsWith('/') || /^[A-Za-z]:[\\/]/.test(target))) return { allowed: false, reason: 'Path must be absolute' };
+  if (target.split(/[\\/]/).includes('..')) return { allowed: false, reason: 'Path must not contain a parent segment' };
+  const path = slash(target);
+  if (confinement.excludedSubfolders.some((folder) => within(path, slash(folder))))
+    return { allowed: false, reason: 'Path is in an excluded subfolder' };
+  const roots = confinement.workspaceOnly
+    ? [confinement.workspacePath]
+    : [confinement.workspacePath, ...(confinement.sharedRoot ? [confinement.sharedRoot] : []), ...confinement.extraFolders];
+  for (const root of roots) {
+    const normal = slash(root);
+    if (within(path, normal)) return { allowed: true, root: normal };
+  }
+  return { allowed: false, reason: 'Path is outside the agent folders' };
+}
