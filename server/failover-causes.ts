@@ -47,7 +47,9 @@ export function causeFromProviderError(input: { reason?: string; code?: string }
  * otherwise the HTTP status or refusal text in the message decides. Equivalent to the cascade's earlier rule for these failures.
  */
 export function causeOfError(error: unknown): FailoverCause {
-  const fields = (error ?? {}) as { reason?: unknown; code?: unknown; message?: unknown };
+  const fields = (error ?? {}) as { reason?: unknown; code?: unknown; message?: unknown; name?: unknown };
+  // AUD-03-115-D: an AbortSignal.timeout abort carries no transport code; its name marks the timeout.
+  if (fields.name === 'TimeoutError') return 'timeout';
   const fromReason = causeFromProviderError({
     reason: typeof fields.reason === 'string' ? fields.reason : undefined,
     code: typeof fields.code === 'string' ? fields.code : undefined,

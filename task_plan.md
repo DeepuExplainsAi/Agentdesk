@@ -305,6 +305,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-004 parent closed: six worker threads built and tested (SharedArrayBuffer heartbeat for stall; MessagePort replies for the rest). Wiring of search and usage workers sits in 00-224 and 00-225.
 - AUD-01-045-C: agent query deadline (worker, 5,000 ms). Parent blocked: core-table isolation needs an authorizer (node:sqlite lacks setAuthorizer; 01-003 blocked).
 - AUD-03-115-C: empty answer fails over (cause empty; slot released first). Parent open: timeout trigger, safety revert 10 s and halt.
+- AUD-03-115-D: AbortSignal TimeoutError is the timeout cause (fails over). Parent open: safety revert waits on AUD-01-085 (P3).
 - Checkpoint 11:53:29 UTC: 339 files, 1149 passed, 2 skipped, exit 0.
 - AUD-00-255-B: stall deadline 300 s and idle 600 s from config; stall timer in ProviderPool.turn; parent closed. Recorded values: AGENTDESK_PROVIDER_STALL_SECONDS (300), AGENTDESK_PROVIDER_IDLE_SECONDS (600).
 - AUD-03-113-A: session states and failure transition; parent closed. Decision: Failed does not block turns.
