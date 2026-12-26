@@ -5,6 +5,7 @@ import { CronExpressionParser } from 'cron-parser';
 import type { Core } from './core';
 import { uid } from './core';
 import { timerSleepMs } from './routine-timer';
+import { triggerStart, runStateForDelivery, advanceRunState, type RunState } from './routine-run-status';
 import type { Routine } from '../shared/types';
 export function nextOccurrence(
   r: Pick<Routine, 'kind' | 'time' | 'cron' | 'timezone'> & { startAt?: number },
@@ -95,9 +96,22 @@ export function scheduleAgentTask(core: Core, agentId: string, raw: unknown, req
 }
 export class Routines {
   timer?: ReturnType<typeof setTimeout>;
+  /** AUD-03-117-C: each open routine run follows the state of its delivery. Terminal runs are not revisited. */
+  private syncRuns = () => {
+    const open = this.core.store.all<any>('routineRuns').filter((r) => !['succeeded', 'failed', 'interrupted', 'cancelled'].includes(r.status));
+    if (!open.length) return;
+    const deliveries = new Map(this.core.snapshot().deliveries.map((d: any) => [d.id, d.status as string]));
+    for (const run of open) {
+      const target = deliveries.has(run.deliveryId) ? runStateForDelivery(deliveries.get(run.deliveryId)!) : null;
+      if (!target || target === run.status) continue;
+      const next = advanceRunState(run.status as RunState, target);
+      if (next) this.core.store.put('routineRuns', { ...run, status: next, updatedAt: Date.now() });
+    }
+  };
   constructor(readonly core: Core) {
     for (const row of core.store.all<any>('lessonRuns'))
       if (row.status === 'running') core.store.put('lessonRuns', { ...row, status: 'interrupted' });
+    core.events.on('change', this.syncRuns);
     core.handlers.set('routine.save', (input) => {
       core.require('agents', input.agentId);
       const old = input.id ? core.require<Routine>('routines', input.id) : undefined;
@@ -137,6 +151,7 @@ export class Routines {
         sender: 'routine',
         routineId: r.id,
       });
+      core.store.put('routineRuns', { id: d.id, routineId: r.id, deliveryId: d.id, status: triggerStart('manual'), updatedAt: Date.now() });
       core.store.put('routines', { ...r, lastRun: Date.now() });
       return d;
     });
@@ -231,6 +246,7 @@ export class Routines {
     }
   }
   close() {
+    this.core.events.off('change', this.syncRuns);
     clearTimeout(this.timer);
   }
 }

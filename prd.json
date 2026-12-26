@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 937,
-    "passes_true": 371,
+    "total": 939,
+    "passes_true": 373,
     "passes_false": 566,
-    "blocked": 81,
+    "blocked": 82,
     "by_phase": {
       "review": 9,
-      "P1": 395,
+      "P1": 397,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -422,8 +422,8 @@
       ],
       "passes": false,
       "order": 24,
-      "blocked": false,
-      "reason": null
+      "blocked": true,
+      "reason": "Outbound queue capacity, flush interval and history age are required inputs with no value in the spec, and reaction acknowledgment mapping is absent (spec-owner decision). Bridge, pairing, inbound and allowlists are built."
     },
     {
       "id": "AUD-00-249",
@@ -3265,6 +3265,34 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1325 (## File 03 Data and co)",
       "order": 132
+    },
+    {
+      "id": "AUD-03-117-B",
+      "title": "Delivery-to-run state mapping (runStateForDelivery; held and unmapped states return null)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1325 (## File 03 Data and co)",
+      "spec_line": "256",
+      "spec_text": "Queued, Running, Needs Attention, Succeeded, Failed, Interrupted, Cancelled / Scheduled, manual, webhook, or script triggers enqueue as Queued, advance to Running, pause cleanly at Needs Attention on human confirmation cards, and finish ...",
+      "acceptance": [
+        "Built: server/routine-run-status.ts runStateForDelivery. Test tests/aud-03-117-b-delivery-run-state.test.ts (4 tests, red before the function existed)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
+    },
+    {
+      "id": "AUD-03-117-C",
+      "title": "Routine runtime caller: routine.run records a queued run tied to its delivery; open runs follow the delivery to running, succeeded, failed or cancelled",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1325 (## File 03 Data and co)",
+      "spec_line": "256",
+      "spec_text": "Queued, Running, Needs Attention, Succeeded, Failed, Interrupted, Cancelled / Scheduled, manual, webhook, or script triggers enqueue as Queued, advance to Running, pause cleanly at Needs Attention on human confirmation cards, and finish ...",
+      "acceptance": [
+        "Built: routine.run writes routineRuns row (status queued, deliveryId); syncRuns on core change event advances open runs via advanceRunState; terminal runs stay terminal; close removes the listener. Test tests/aud-03-117-c-routine-run-caller.test.ts (3 tests, red before wiring). 12 routine files, 42 tests pass; tsc 0. Parent open: confirmation pause (needs_attention), interrupted on restart, cancel command."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-04-001",

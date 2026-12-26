@@ -34,3 +34,26 @@ export function canTransition(from: RunState, to: RunState, kind: RunKind): bool
 export function assertTransition(from: RunState, to: RunState, kind: RunKind): void {
   if (!canTransition(from, to, kind)) throw new Error(`A ${kind} run cannot move from ${from} to ${to}`);
 }
+
+const DELIVERY_RUN_STATE: Record<string, RunState> = {
+  queued: 'queued',
+  running: 'running',
+  working: 'running',
+  streaming: 'running',
+  complete: 'succeeded',
+  error: 'failed',
+  stopped: 'cancelled',
+  cancelled: 'cancelled',
+};
+
+/** AUD-03-117-B: the run state that follows a delivery state, or null when the delivery state has no run meaning. */
+export function runStateForDelivery(deliveryState: string): RunState | null {
+  return DELIVERY_RUN_STATE[deliveryState] ?? null;
+}
+
+/** AUD-03-117-C: the state a run reaches when its delivery reports `to`; a queued run passes through running first. */
+export function advanceRunState(from: RunState, to: RunState, kind: RunKind = 'agent'): RunState | null {
+  if (canTransition(from, to, kind)) return to;
+  if (from === 'queued' && canTransition('queued', 'running', kind) && canTransition('running', to, kind)) return to;
+  return null;
+}
