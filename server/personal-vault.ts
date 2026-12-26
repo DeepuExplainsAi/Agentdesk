@@ -1,3 +1,4 @@
+import { PublicError } from './public-error';
 // Spec file 03 row 167 (AUD-03-084-A): the personal credential vault. One sealed JSON value (schema version 1) holding four
 // typed collections. The whole vault is capped at 4 MiB (the per-secret cap in secrets.ts is the same size but applies to
 // each secret, not the whole vault, and is checked again here).
@@ -17,12 +18,46 @@ function emptyVault(): Vault {
   return { schemaVersion: SCHEMA_VERSION, webLogins: [], paymentCards: [], billingContacts: [], apiKeys: [] };
 }
 
+export const UNREADABLE_VAULT_TEXT = 'Vault is unreadable; reset the vault to continue';
+
+/** AUD-04-029-A: a decryption failure, a value that does not parse, or another schema version all read as unreadable. */
 function readVault(secrets: Secrets): Vault {
-  const raw = secrets.get(VAULT_ID);
+  let raw: string | undefined;
+  try {
+    raw = secrets.get(VAULT_ID);
+  } catch {
+    throw new PublicError(UNREADABLE_VAULT_TEXT);
+  }
   if (raw === undefined) return emptyVault();
-  const vault = JSON.parse(raw) as Vault;
-  if (vault.schemaVersion !== SCHEMA_VERSION) throw new Error('Unsupported vault schema version');
-  return vault;
+  try {
+    const vault = JSON.parse(raw) as Vault;
+    if (vault.schemaVersion !== SCHEMA_VERSION) throw new Error('Unsupported vault schema version');
+    return vault;
+  } catch {
+    throw new PublicError(UNREADABLE_VAULT_TEXT);
+  }
+}
+
+/** The vault state the screen shows: empty before anything is stored, ok, or unreadable. */
+export function vaultState(secrets: Secrets): 'empty' | 'ok' | 'unreadable' {
+  let raw: string | undefined;
+  try {
+    raw = secrets.get(VAULT_ID);
+  } catch {
+    return 'unreadable';
+  }
+  if (raw === undefined) return 'empty';
+  try {
+    readVault(secrets);
+    return 'ok';
+  } catch {
+    return 'unreadable';
+  }
+}
+
+/** Replaces the vault value with an empty vault. It does not read the old value, so it works on an unreadable vault. */
+export function resetVault(secrets: Secrets): void {
+  writeVault(secrets, emptyVault());
 }
 
 function writeVault(secrets: Secrets, vault: Vault): void {

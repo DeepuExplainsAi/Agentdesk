@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 955,
-    "passes_true": 394,
+    "total": 956,
+    "passes_true": 395,
     "passes_false": 561,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 413,
+      "P1": 414,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -3647,6 +3647,20 @@
       ],
       "passes": false,
       "order": 141
+    },
+    {
+      "id": "AUD-04-029-A",
+      "title": "Vault unreadable state: decryption failure, unparseable value or other schema reads as unreadable; listing says so; reset replaces only the vault value",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1398 (## File 04 Edge cases)",
+      "spec_line": "67",
+      "spec_text": "Vault Unreadable Recovery: If encrypted Vault storage fails decryption or checksum verification, Vault UI renders an explicit Unreadable Vault screen offering safe destructive reset (Reset Vault) without destabilizing unrelated agent cha...",
+      "acceptance": [
+        "Built: vaultState, resetVault and UNREADABLE_VAULT_TEXT in server/personal-vault.ts; readVault raises a public unreadable error. Test tests/aud-04-029-a-vault-unreadable.test.ts (4 tests; red before the functions). 084 vault tests still pass (14 files tests together); tsc 0. Parent open: vault.state and vault.reset commands and the Unreadable Vault screen."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-04-042",
