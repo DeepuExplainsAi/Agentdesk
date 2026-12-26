@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 963,
-    "passes_true": 403,
+    "total": 964,
+    "passes_true": 404,
     "passes_false": 560,
     "blocked": 85,
     "by_phase": {
       "review": 9,
       "P1": 421,
       "P2": 94,
-      "P3": 366,
+      "P3": 367,
       "P5": 65,
       "P4": 8
     }
@@ -6289,6 +6289,22 @@
       "order": 271,
       "blocked": true,
       "reason": "Live part blocked: AI provider sign-in needs each provider's device-authorization and token endpoints and a real account. The spec names none of them, and no test can reach a real provider. MCP app OAuth (held) is unchanged."
+    },
+    {
+      "id": "AUD-00-081-A",
+      "title": "Pasted-URL sign-in relay accepts only a matching state and a code",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L791 (## File 00 inventory,)",
+      "spec_line": "229",
+      "spec_text": "Orchestrates OAuth browser launch, device-code flow display, copyable authorization codes, and pasted-URL sig...",
+      "acceptance": [
+        "parsePastedAuthorization accepts a redirect URL with matching state and returns the code (tests/aud-00-081-a-pasted-relay.test.ts)",
+        "state mismatch, missing code, non-URL and oversized paste are refused",
+        "npx tsc --noEmit -p . exits 0"
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": ""
     },
     {
       "id": "AUD-00-082",
