@@ -2,7 +2,7 @@
 // It opens the file read-only and runs quick_check. The parent stops the worker at 5,000 ms.
 import { Worker } from 'node:worker_threads';
 import { PublicError } from './public-error';
-import { causeChain } from './damaged-database';
+import { causeChain, markDamaged } from './damaged-database';
 
 export const VERIFY_TIMEOUT_MS = 5000;
 
@@ -43,4 +43,11 @@ export function verifyDatabase(
       resolve({ ok: false, problems: causeChain(error) });
     });
   });
+}
+
+// AUD-04-026-D: a failed check marks the database damaged, so recovery flows refuse to overwrite it.
+export async function diagnoseDatabase(dataDir: string, path: string): Promise<VerifyResult> {
+  const report = await verifyDatabase(path);
+  if (!report.ok) markDamaged(dataDir, 'corrupt');
+  return report;
 }
