@@ -1,4 +1,5 @@
 import { registerBrowserTeaching, recordingAttachment } from './browser-teaching';
+import { reapCandidates } from './browser-reaper';
 import { browserProcedure, type BrowserProcedure } from '../shared/browser-teaching';
 import { rejectConsent, inspectChallenge, safeTabUrl } from './browser-depth';
 import type { Secrets } from './secrets';
@@ -615,19 +616,25 @@ export class BrowserService {
       throw new PublicError('Focus changed; choose the active tab');
   }
   async unloadIdle(now = Date.now(), idle = BROWSER_IDLE_UNLOAD_MS) {
-    for (const [id, page] of this.pages) {
+    const tabs = [...this.pages.keys()].flatMap((id) => {
       const tab = this.core.store.get<BrowserTab>('browserTabs', id);
-      if (
-        tab &&
-        !tab.takeover &&
-        !this.captureProtected.has(id) &&
-        now - (this.lastUsed.get(id) || now) >= idle
-      ) {
-        await page.close();
-        this.pages.delete(id);
-        this.lastUsed.delete(id);
-        this.core.trace('browser.idle-unloaded', id);
-      }
+      if (!tab) return [];
+      return [
+        {
+          id,
+          lastUsed: this.lastUsed.get(id) || now,
+          takeover: !!tab.takeover,
+          captureProtected: this.captureProtected.has(id),
+        },
+      ];
+    });
+    for (const id of reapCandidates(tabs, now, idle)) {
+      const page = this.pages.get(id);
+      if (!page) continue;
+      await page.close();
+      this.pages.delete(id);
+      this.lastUsed.delete(id);
+      this.core.trace('browser.idle-unloaded', id);
     }
   }
   async launch() {

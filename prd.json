@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 967,
-    "passes_true": 408,
+    "total": 968,
+    "passes_true": 409,
     "passes_false": 559,
     "blocked": 85,
     "by_phase": {
       "review": 9,
       "P1": 421,
-      "P2": 95,
+      "P2": 96,
       "P3": 369,
       "P5": 65,
       "P4": 8
@@ -4411,6 +4411,22 @@
       ],
       "passes": false,
       "order": 173
+    },
+    {
+      "id": "AUD-00-267-A",
+      "title": "Idle-tab reaper picks tabs idle past 900000 ms, or 300000 ms under pressure, and never a taken-over or protected tab",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L991 (## File 00 inventory,)",
+      "spec_line": "692",
+      "spec_text": "Controls multi-profile embedded browser views via automated browser debugging protocol, paces screencast fram...",
+      "acceptance": [
+        "reapCandidates and idleThresholdMs in server/browser-reaper.ts (tests/aud-00-267-a-idle-reaper.test.ts)",
+        "unloadIdle in server/browser.ts uses the same selection; browser tests (8 files) pass",
+        "npx tsc --noEmit -p . exits 0"
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": ""
     },
     {
       "id": "AUD-00-268",
