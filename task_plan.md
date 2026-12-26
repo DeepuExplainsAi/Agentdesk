@@ -598,3 +598,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 74: full suite 531 files, 1819 passed, 2 skipped, 0 failed (exit 0). tsc 0. Self-verify 26 pass, 0 fail, 1 blocked (browser). After 04-003-I, 117-B, 117-C, close 01-004.
 
 - Checkpoint 75: full suite 536 files, 1841 passed, 2 skipped, 0 failed (exit 0). tsc 0. Self-verify 26 pass, 0 fail, 1 blocked (browser). Since 74: 045-C, 115-C, 115-D, 085-C, 110-B; parents 084, 085 closed; 077 and 245 and 045 blocked.
+
+- Checkpoint 76: full suite 541 files, 1853 passed, 2 skipped, 0 failed (exit 0). tsc 0. Self-verify 26 pass, 0 fail, 1 blocked (browser). Since 75: 04-023-A, 04-006-A..D; 086 blocked.
