@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 950,
-    "passes_true": 387,
+    "total": 951,
+    "passes_true": 388,
     "passes_false": 563,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 408,
+      "P1": 409,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -3568,6 +3568,20 @@
       ],
       "passes": false,
       "order": 139
+    },
+    {
+      "id": "AUD-04-026-A",
+      "title": "Corrupt and I/O write failures: code 11 and code 10 are non-retryable (CorruptDatabaseError, IoError), roll back, and mark the session unhealthy through a health sink",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1395 (## File 04 Edge cases)",
+      "spec_line": "62",
+      "spec_text": "Database Corruption and Input-Output Errors (Code 11 and I/O Errors): Marks the active database session unhealthy, launches an isolated read-only database verification worker thread (opened with 5,000-millisecond timeout, inspecting up t...",
+      "acceptance": [
+        "Built: classifyWriteError corrupt and io classes, terminalFailure, health sink in server/busy-retry.ts. Test tests/aud-04-026-a-corrupt-io.test.ts (3 tests; red before the classes). 3 write-helper files, 10 tests pass; tsc 0. Parent open: read-only verification worker (5,000 ms, cause depth 8), damaged-database flag read by recovery, repair options."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-04-028",

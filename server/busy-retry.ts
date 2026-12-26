@@ -18,7 +18,18 @@ export class StorageFullError extends Error {
 
 const STORAGE_FULL_TEXT = 'The disk is full; the write was stopped and nothing was saved';
 
-export type WriteErrorClass = 'busy' | 'storage_full' | 'other';
+/** SQLITE_CORRUPT is 11; SQLITE_IOERR is 10. Neither is retryable; both mark the session unhealthy. */
+export class CorruptDatabaseError extends Error {
+  readonly retryable = false;
+}
+export class IoError extends Error {
+  readonly retryable = false;
+}
+
+export type WriteErrorClass = 'busy' | 'storage_full' | 'corrupt' | 'io' | 'other';
+
+/** Receives the reason when a write meets corruption or an I/O failure; the caller keeps the unhealthy flag. */
+export type HealthSink = { markUnhealthy: (reason: 'corrupt' | 'io') => void };
 
 /** SQLITE_FULL is result code 13 ('database or disk is full'). */
 export function classifyWriteError(error: unknown): WriteErrorClass {
@@ -26,6 +37,11 @@ export function classifyWriteError(error: unknown): WriteErrorClass {
   const full =
     fields.errcode === 13 || (typeof fields.message === 'string' && fields.message.includes('database or disk is full'));
   if (full) return 'storage_full';
+  const corrupt =
+    fields.errcode === 11 || (typeof fields.message === 'string' && fields.message.includes('malformed'));
+  if (corrupt) return 'corrupt';
+  const io = fields.errcode === 10 || (typeof fields.message === 'string' && fields.message.includes('disk I/O error'));
+  if (io) return 'io';
   return isBusyError(error) ? 'busy' : 'other';
 }
 
@@ -40,6 +56,18 @@ function sleepMs(ms: number): void {
   if (ms > 0) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 }
 
+function terminalFailure(error: unknown, health?: HealthSink): unknown {
+  const kind = classifyWriteError(error);
+  if (kind === 'storage_full') return new StorageFullError(STORAGE_FULL_TEXT);
+  if (kind === 'corrupt' || kind === 'io') {
+    health?.markUnhealthy(kind);
+    return kind === 'corrupt'
+      ? new CorruptDatabaseError('The database failed a consistency check; the write was stopped')
+      : new IoError('The database could not read or write its file; the write was stopped');
+  }
+  return error;
+}
+
 /**
  * Runs `write` inside BEGIN IMMEDIATE and COMMIT. A busy lock is retried with a doubling delay until the deadline; past it,
  * a BusyStateError is thrown. `onBusy` runs after each busy attempt and exists so a caller can observe the wait.
@@ -47,7 +75,7 @@ function sleepMs(ms: number): void {
 export function writeWithBusyRetry<T>(
   db: DatabaseSync,
   write: () => T,
-  options: { deadlineMs?: number; onBusy?: () => void } = {},
+  options: { deadlineMs?: number; onBusy?: () => void; health?: HealthSink } = {},
 ): T {
   const deadline = Date.now() + (options.deadlineMs ?? WRITE_BUSY_DEADLINE_MS);
   let delay = FIRST_DELAY_MS;
@@ -55,7 +83,8 @@ export function writeWithBusyRetry<T>(
     try {
       db.exec('BEGIN IMMEDIATE');
     } catch (error) {
-      if (classifyWriteError(error) === 'storage_full') throw new StorageFullError(STORAGE_FULL_TEXT);
+      const terminal = terminalFailure(error, options.health);
+      if (terminal !== error) throw terminal;
       if (!isBusyError(error)) throw error;
       options.onBusy?.();
       const left = deadline - Date.now();
@@ -74,8 +103,7 @@ export function writeWithBusyRetry<T>(
       } catch {
         /* the transaction already ended */
       }
-      if (classifyWriteError(error) === 'storage_full') throw new StorageFullError(STORAGE_FULL_TEXT);
-      throw error;
+      throw terminalFailure(error, options.health);
     }
   }
 }
