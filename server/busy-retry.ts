@@ -109,3 +109,12 @@ export function writeWithBusyRetry<T>(
     }
   }
 }
+
+/**
+ * AUD-04-023-B: the error a store write surfaces. A busy lock becomes the retryable BusyStateError; storage-full, corruption
+ * and I/O failures become their non-retryable classes. Any other error is returned unchanged.
+ */
+export function mapWriteFailure(error: unknown): unknown {
+  if (isBusyError(error)) return new BusyStateError('The database is busy; retry the write');
+  return terminalFailure(error);
+}

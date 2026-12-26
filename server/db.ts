@@ -5,6 +5,7 @@ import { mkdirSync, chmodSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
+import { mapWriteFailure } from './busy-retry';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
 export const HIGHEST_SUPPORTED_MIGRATION = 34;
 
@@ -505,7 +506,11 @@ export class Store {
   transaction<T>(fn: () => T): T {
     const nested = this.depth > 0;
     const point = `tx_${this.depth}`;
-    this.db.exec(nested ? `SAVEPOINT ${point}` : 'BEGIN IMMEDIATE');
+    try {
+      this.db.exec(nested ? `SAVEPOINT ${point}` : 'BEGIN IMMEDIATE');
+    } catch (e) {
+      throw nested ? e : mapWriteFailure(e);
+    }
     this.depth++;
     try {
       const out = fn();
@@ -515,7 +520,7 @@ export class Store {
     } catch (e) {
       this.db.exec(nested ? `ROLLBACK TO SAVEPOINT ${point}` : 'ROLLBACK');
       if (nested) this.db.exec(`RELEASE SAVEPOINT ${point}`);
-      throw e;
+      throw nested ? e : mapWriteFailure(e);
     } finally {
       this.depth--;
     }

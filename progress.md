@@ -322,3 +322,5 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 76: 541 files, 1853 passed, 2 skipped, 0 failed; tsc 0; self-verify 26/0/1.
 
 - Checkpoint 77: 546 files, 1868 passed, 2 skipped, 0 failed; tsc 0; self-verify 26/0/1.
+
+- Since checkpoint 77: 04-014-A, 04-029-A, 04-023-B. Next: 04-026 wiring, then core path (a) AUD-01-001 remaining clauses and AUD-00-046 launch.

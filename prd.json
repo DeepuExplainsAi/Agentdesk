@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 956,
-    "passes_true": 395,
+    "total": 957,
+    "passes_true": 396,
     "passes_false": 561,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 414,
+      "P1": 415,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -3511,6 +3511,20 @@
       "spec_text": "Busy Lock Contention (Code 5): Retries write transactions cleanly across worker busy-timeout bounds (5,000 milliseconds) or returns retryable busy state without dropping database integrity.",
       "acceptance": [
         "Built: server/busy-retry.ts (writeWithBusyRetry, isBusyError, BusyStateError, WRITE_BUSY_DEADLINE_MS). Test tests/aud-04-023-a-busy-retry.test.ts (5 tests; red before the module). Parent open: Store.transaction in server/db.ts does not use the helper yet."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
+    },
+    {
+      "id": "AUD-04-023-B",
+      "title": "Store write path maps a busy lock to the retryable BusyStateError (outermost transaction), storage-full, corrupt and I/O to their classes; savepoints unchanged",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1392 (## File 04 Edge cases)",
+      "spec_line": "59",
+      "spec_text": "Busy Lock Contention (Code 5): Retries write transactions cleanly across worker busy-timeout bounds (5,000 milliseconds) or returns retryable busy state without dropping database integrity.",
+      "acceptance": [
+        "Built: mapWriteFailure in server/busy-retry.ts; Store.transaction in server/db.ts maps BEGIN and outer commit or rollback failures. Test tests/aud-04-023-b-store-write-path.test.ts (1 test; red before the mapping). Full suite 549 files, 1874 passed, 0 failed after this change; tsc 0. Parent open: retry inside the 5,000 ms bound on the store path is not used (store returns the retryable state)."
       ],
       "passes": true,
       "blocked": false,
