@@ -35,7 +35,9 @@ export type HealthSink = { markUnhealthy: (reason: 'corrupt' | 'io') => void };
 export function classifyWriteError(error: unknown): WriteErrorClass {
   const fields = (error ?? {}) as { errcode?: unknown; message?: unknown };
   const full =
-    fields.errcode === 13 || (typeof fields.message === 'string' && fields.message.includes('database or disk is full'));
+    fields.errcode === 13 ||
+    (fields as { code?: unknown }).code === 'ENOSPC' ||
+    (typeof fields.message === 'string' && fields.message.includes('database or disk is full'));
   if (full) return 'storage_full';
   const corrupt =
     fields.errcode === 11 || (typeof fields.message === 'string' && fields.message.includes('malformed'));

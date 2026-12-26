@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 952,
-    "passes_true": 389,
-    "passes_false": 563,
+    "total": 953,
+    "passes_true": 391,
+    "passes_false": 562,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 410,
+      "P1": 411,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -3648,8 +3648,23 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 142
+      "passes": true,
+      "order": 142,
+      "reason": null
+    },
+    {
+      "id": "AUD-04-042-A",
+      "title": "ENOSPC is the storage-full class: non-retryable StorageFullError, same as SQLite code 13",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1416 (## File 04 Edge cases)",
+      "spec_line": "87",
+      "spec_text": "Storage Exhaustion: Disk out-of-space or storage full errors.",
+      "acceptance": [
+        "Built: classifyWriteError treats code ENOSPC as storage_full (server/busy-retry.ts). Test tests/aud-04-042-a-enospc.test.ts (2 tests; red before the change). 4 write-helper files, 12 tests pass; tsc 0. Parent closed: storage-full is a distinct non-retryable reason (024-A, 042-A)."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-04-047",
