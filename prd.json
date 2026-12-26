@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 976,
-    "passes_true": 420,
+    "total": 977,
+    "passes_true": 421,
     "passes_false": 556,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 429,
+      "P1": 430,
       "P2": 96,
       "P3": 369,
       "P5": 65,
@@ -3358,6 +3358,22 @@
       "passes": true,
       "blocked": false,
       "reason": null
+    },
+    {
+      "id": "AUD-03-117-D",
+      "title": "A run in flight at restart becomes interrupted (agent) or failed (channel); queued, waiting and finished runs keep their state",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1325 (## File 03 Data and co)",
+      "spec_line": "256",
+      "spec_text": "Queued, Running, Needs Attention, Succeeded, Failed, Interrupted, Cancelled / Scheduled, manual, webhook, or script triggers enqueue as Queued, advance to Running, pause cleanly at Needs Attention on human confirmation cards, and finish ...",
+      "acceptance": [
+        "stateAfterRestart maps running agent to interrupted and running channel to failed (tests/aud-03-117-d-restart-recovery.test.ts)",
+        "queued and needs-attention keep state; finished runs never move",
+        "all 117 tests (16) pass; npx tsc --noEmit -p . exits 0"
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": ""
     },
     {
       "id": "AUD-04-001",

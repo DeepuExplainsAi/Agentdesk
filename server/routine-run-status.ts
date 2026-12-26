@@ -57,3 +57,10 @@ export function advanceRunState(from: RunState, to: RunState, kind: RunKind = 'a
   if (from === 'queued' && canTransition('queued', 'running', kind) && canTransition('running', to, kind)) return to;
   return null;
 }
+
+// AUD-03-117-D: a run that was running when the app stopped cannot finish. Channel runs have no Interrupted
+// state, so they fail. Queued, needs-attention and finished runs keep their state.
+export function stateAfterRestart(state: RunState, kind: RunKind): RunState {
+  if (state !== 'running') return state;
+  return kind === 'agent' ? 'interrupted' : 'failed';
+}
