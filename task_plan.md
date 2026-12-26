@@ -610,3 +610,6 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 76: full suite 541 files, 1853 passed, 2 skipped, 0 failed (exit 0). tsc 0. Self-verify 26 pass, 0 fail, 1 blocked (browser). Since 75: 04-023-A, 04-006-A..D; 086 blocked.
 
 - Checkpoint 77: full suite 546 files, 1868 passed, 2 skipped, 0 failed (exit 0). tsc 0. Self-verify 26 pass, 0 fail, 1 blocked (browser). Since 76: 024-A, 026-A, 025-A, 042-A (parent closed), 088-A.
+
+## AUD-04-006-E
+- item.reorder batch bound 1000 -> 100 (spec file 04 row 006). Test red before (1 fail), green after (7 pass across reliability file). tsc 0.

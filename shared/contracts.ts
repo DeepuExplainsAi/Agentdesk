@@ -146,7 +146,7 @@ export const commandSchemas = {
   'folder.save': z.object({ id: id.optional(), name }),
   'folder.delete': z.object({ id }),
   'item.move': z.object({ id, kind: z.enum(['agents', 'channels']), folder: z.string().max(120) }),
-  'item.reorder': z.object({ kind: z.enum(['agents', 'channels']), ids: z.array(id).max(1000) }),
+  'item.reorder': z.object({ kind: z.enum(['agents', 'channels']), ids: z.array(id).max(100) }),
   'message.react': z.object({ id, reaction: z.enum(['', 'like', 'heart', 'idea']) }),
   'message.search': z.object({
     agentId: id,
