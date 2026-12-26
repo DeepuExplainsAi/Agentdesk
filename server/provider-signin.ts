@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { PublicError } from './public-error';
 
 // Spec file 00 (AUD-00-081-A): pasted-URL sign-in relay. When the browser cannot return to this app,
@@ -85,4 +86,40 @@ export async function startDeviceLogin(
     },
   };
   return session;
+}
+
+// Spec file 00 (AUD-00-081-C): OAuth browser launch. A fresh state ties the return to this sign-in.
+export function buildOAuthStart(config: { authorizeUrl: string; clientId: string; redirectUri: string }): {
+  url: string;
+  state: string;
+} {
+  let authorize: URL;
+  try {
+    authorize = new URL(config.authorizeUrl);
+  } catch {
+    throw new PublicError('The authorization address is not a valid URL');
+  }
+  const loopback = authorize.hostname === '127.0.0.1' || authorize.hostname === 'localhost';
+  if (authorize.protocol !== 'https:' && !(authorize.protocol === 'http:' && loopback)) {
+    throw new PublicError('The authorization address must use HTTPS');
+  }
+  const state = randomBytes(32).toString('hex');
+  authorize.searchParams.set('response_type', 'code');
+  authorize.searchParams.set('client_id', config.clientId);
+  authorize.searchParams.set('redirect_uri', config.redirectUri);
+  authorize.searchParams.set('state', state);
+  return { url: authorize.toString(), state };
+}
+
+// The browser opener is injected. When it fails, the address is returned so the user can copy it.
+export async function launchSignIn(
+  url: string,
+  open: (url: string) => Promise<void>,
+): Promise<{ launched: true; url: string } | { launched: false; copyUrl: string }> {
+  try {
+    await open(url);
+    return { launched: true, url };
+  } catch {
+    return { launched: false, copyUrl: url };
+  }
 }

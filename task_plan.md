@@ -623,3 +623,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 78 (full suite after 6 stories since 77): 555 files, 1888 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop78b.log). Self-verify 26/0/1 (/tmp/selfverify78.log). tsc 0.
 - AUD-00-081-A: server/provider-signin.ts parsePastedAuthorization (state check, code, 4096 cap). Red before (module missing), green after (4). tsc 0. Parent 00-081 stays blocked on live sign-in endpoints; device-code and OAuth dispatch slices next.
 - AUD-00-081-B: startDeviceLogin and poll in server/provider-signin.ts. Red before (function missing), green after (9 with 081-A). tsc 0.
+- AUD-00-081-C: buildOAuthStart and launchSignIn (copy fallback). Red before, green after (13 with A and B). tsc 0.
