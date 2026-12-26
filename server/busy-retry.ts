@@ -11,6 +11,24 @@ export class BusyStateError extends Error {
   readonly retryable = true;
 }
 
+/** The write ran out of space. Not retryable: the caller shows a disk alert and stops writing. */
+export class StorageFullError extends Error {
+  readonly retryable = false;
+}
+
+const STORAGE_FULL_TEXT = 'The disk is full; the write was stopped and nothing was saved';
+
+export type WriteErrorClass = 'busy' | 'storage_full' | 'other';
+
+/** SQLITE_FULL is result code 13 ('database or disk is full'). */
+export function classifyWriteError(error: unknown): WriteErrorClass {
+  const fields = (error ?? {}) as { errcode?: unknown; message?: unknown };
+  const full =
+    fields.errcode === 13 || (typeof fields.message === 'string' && fields.message.includes('database or disk is full'));
+  if (full) return 'storage_full';
+  return isBusyError(error) ? 'busy' : 'other';
+}
+
 /** SQLITE_BUSY is result code 5. The message check covers errors that arrive without the code. */
 export function isBusyError(error: unknown): boolean {
   const fields = (error ?? {}) as { errcode?: unknown; message?: unknown };
@@ -37,6 +55,7 @@ export function writeWithBusyRetry<T>(
     try {
       db.exec('BEGIN IMMEDIATE');
     } catch (error) {
+      if (classifyWriteError(error) === 'storage_full') throw new StorageFullError(STORAGE_FULL_TEXT);
       if (!isBusyError(error)) throw error;
       options.onBusy?.();
       const left = deadline - Date.now();
@@ -55,6 +74,7 @@ export function writeWithBusyRetry<T>(
       } catch {
         /* the transaction already ended */
       }
+      if (classifyWriteError(error) === 'storage_full') throw new StorageFullError(STORAGE_FULL_TEXT);
       throw error;
     }
   }
