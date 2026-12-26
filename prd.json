@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 966,
-    "passes_true": 406,
+    "total": 967,
+    "passes_true": 407,
     "passes_false": 560,
     "blocked": 85,
     "by_phase": {
       "review": 9,
       "P1": 421,
-      "P2": 94,
+      "P2": 95,
       "P3": 369,
       "P5": 65,
       "P4": 8
@@ -4569,6 +4569,22 @@
       "phase": "P2",
       "source": "docs/blueprint-crosswalk.md L1031 (## File 01 Architectur)",
       "order": 180
+    },
+    {
+      "id": "AUD-01-014-C",
+      "title": "Private tabs share one ephemeral partition purged when the last private tab closes",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1031 (## File 01 Architectur)",
+      "spec_line": "42",
+      "spec_text": "Isolated Partition Architecture: Each named browser profile (32-character hex identifier) maps to an isolated persistent web storage partition retaining separate cookies, site storage, and proxy routing rules. Temporary private tabs shar...",
+      "acceptance": [
+        "EphemeralPartitions.open shares one non-agent partition across private tabs (tests/aud-01-014-c-private-partitions.test.ts)",
+        "close purges only when the last holding tab closes; a new private tab starts fresh",
+        "npx tsc --noEmit -p . exits 0"
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": ""
     },
     {
       "id": "AUD-01-015",

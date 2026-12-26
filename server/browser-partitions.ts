@@ -9,3 +9,31 @@ export function profileIdForName(name: string): string {
   if (typeof name !== 'string' || name.length === 0) throw new Error('Profile name is required');
   return createHash('sha256').update('agentdesk-browser-profile\0' + name).digest('hex').slice(0, 32);
 }
+
+// Spec file 01 (AUD-01-014-C): temporary private tabs share one ephemeral in-memory partition.
+// The partition is kept apart from agent contexts and purged once the last tab holding it closes.
+const PRIVATE_PARTITION_KEY = 'ephemeral:private-session';
+
+export class EphemeralPartitions {
+  private readonly holders = new Map<string, Set<string>>();
+
+  open(tabId: string): string {
+    const set = this.holders.get(PRIVATE_PARTITION_KEY) ?? new Set<string>();
+    set.add(tabId);
+    this.holders.set(PRIVATE_PARTITION_KEY, set);
+    return PRIVATE_PARTITION_KEY;
+  }
+
+  close(tabId: string): { purged: boolean } {
+    const set = this.holders.get(PRIVATE_PARTITION_KEY);
+    if (!set) return { purged: false };
+    set.delete(tabId);
+    if (set.size > 0) return { purged: false };
+    this.holders.delete(PRIVATE_PARTITION_KEY);
+    return { purged: true };
+  }
+
+  isLive(key: string): boolean {
+    return this.holders.has(key);
+  }
+}

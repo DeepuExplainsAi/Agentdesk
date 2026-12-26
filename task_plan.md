@@ -624,3 +624,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-081-A: server/provider-signin.ts parsePastedAuthorization (state check, code, 4096 cap). Red before (module missing), green after (4). tsc 0. Parent 00-081 stays blocked on live sign-in endpoints; device-code and OAuth dispatch slices next.
 - AUD-00-081-B: startDeviceLogin and poll in server/provider-signin.ts. Red before (function missing), green after (9 with 081-A). tsc 0.
 - AUD-00-081-C: buildOAuthStart and launchSignIn (copy fallback). Red before, green after (13 with A and B). tsc 0.
+- AUD-01-014-C: EphemeralPartitions in server/browser-partitions.ts (appended to the 014-A module after an accidental overwrite was reverted from git; diff is additive). Red before (class missing), green after; 014-A/B/C 9 pass. tsc 0.
