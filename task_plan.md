@@ -625,3 +625,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-081-B: startDeviceLogin and poll in server/provider-signin.ts. Red before (function missing), green after (9 with 081-A). tsc 0.
 - AUD-00-081-C: buildOAuthStart and launchSignIn (copy fallback). Red before, green after (13 with A and B). tsc 0.
 - AUD-01-014-C: EphemeralPartitions in server/browser-partitions.ts (appended to the 014-A module after an accidental overwrite was reverted from git; diff is additive). Red before (class missing), green after; 014-A/B/C 9 pass. tsc 0.
+- Parent AUD-03-067 closed: migration 34 tables with constraints and cascades (067-A, tests incl. v33 open), selector (067-B). Build line met by slices and tests; no new code.
