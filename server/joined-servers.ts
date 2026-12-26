@@ -34,7 +34,8 @@ const sessionId = (serverId: string) => 'joined-session-' + serverId;
 
 export function addJoinedServer(store: Store, secrets: Secrets, input: JoinInput): JoinedServer {
   if (!input.serverId || input.serverId.length > 64) throw new Error('Server identifier is required (up to 64 characters)');
-  if (!input.displayName || input.displayName.length > 80) throw new Error('Display name is required (up to 80 characters)');
+  const displayName = (input.displayName ?? '').trim();
+  if (displayName.length < 6 || displayName.length > 32) throw new Error('Server name must be 6 to 32 characters');
   if (!(JOINED_TRANSPORTS as readonly string[]).includes(input.transportKind)) throw new Error('Transport kind is not supported');
   let url: URL;
   try {
@@ -50,7 +51,7 @@ export function addJoinedServer(store: Store, secrets: Secrets, input: JoinInput
   const record: JoinedServer = {
     id: input.serverId,
     serverId: input.serverId,
-    displayName: input.displayName,
+    displayName,
     pinnedFingerprint: input.pinnedFingerprint,
     transportKind: input.transportKind,
     apiAddress: url.toString().replace(/\/+$/, ''),

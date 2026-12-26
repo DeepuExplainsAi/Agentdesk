@@ -64,7 +64,7 @@ export const depthSchemas = {
   // Spec file 03 row 083 (AUD-03-083-B): joined remote servers; the session bearer is sealed and never listed.
   'joinedServer.join': z.object({
     serverId: z.string().min(1).max(64),
-    displayName: z.string().min(1).max(80),
+    displayName: z.string().trim().min(6).max(32),
     pinnedFingerprint: z.string().min(16).max(256),
     transportKind: z.enum(['direct', 'tunnel', 'webrtc-v2']),
     apiAddress: z.string().min(1).max(2000),
