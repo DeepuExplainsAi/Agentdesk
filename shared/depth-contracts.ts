@@ -98,8 +98,8 @@ export const depthSchemas = {
   'mail.account.add': z.object({
     email: z.string().min(3).max(254),
     displayName: z.string().min(1).max(80),
-    imap: z.object({ host: z.string().min(1).max(255), port: z.number().int(), tls: z.boolean() }),
-    smtp: z.object({ host: z.string().min(1).max(255), port: z.number().int(), tls: z.boolean() }),
+    imap: z.object({ host: z.string().min(1).max(253), port: z.number().int(), tls: z.boolean() }),
+    smtp: z.object({ host: z.string().min(1).max(253), port: z.number().int(), tls: z.boolean() }),
     autoconfigPreset: z.string().max(80).optional(),
     password: z.string().min(1).max(4096),
   }),
@@ -214,7 +214,7 @@ export const depthSchemas = {
   'workflow.folder': z.object({ id, folder: z.string().max(80) }),
   'workflow.history': z.object({ id }),
   'mail.configure': z.object({
-    host: z.string().min(1).max(254),
+    host: z.string().min(1).max(253),
     imapPort: z.number().int().min(1).max(65535),
     smtpPort: z.number().int().min(1).max(65535),
     user: z.string().min(1).max(254),

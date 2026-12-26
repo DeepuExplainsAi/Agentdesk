@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 960,
-    "passes_true": 399,
+    "total": 961,
+    "passes_true": 400,
     "passes_false": 561,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 418,
+      "P1": 419,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -3404,6 +3404,21 @@
         "joinedServer.join displayName accepts 6 to 32 characters (tests/aud-04-001-b-server-name.test.ts)",
         "join service applies the same bounds",
         "tests/aud-03-083-a and -b pass; npx tsc --noEmit -p . exits 0"
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "id": "AUD-04-001-C",
+      "title": "Hostnames are at most 253 characters",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1360 (## File 04 Edge cases)",
+      "spec_line": "12",
+      "spec_text": "Account and Invite Fields: Email addresses are capped at 254 characters; account display names at 120 characters; user profile display names must be 3 to 20 characters and reject unsafe invisible control sequences; server names must be 6...",
+      "acceptance": [
+        "mail.account.add imap and smtp hosts and mail.configure host accept 253 and refuse 254 (tests/aud-04-001-c-hostname.test.ts)",
+        "tests/aud-03-088-a and -b pass; npx tsc --noEmit -p . exits 0"
       ],
       "passes": true,
       "blocked": false,
