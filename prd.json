@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 942,
-    "passes_true": 377,
-    "passes_false": 565,
+    "total": 943,
+    "passes_true": 380,
+    "passes_false": 563,
     "blocked": 84,
     "by_phase": {
       "review": 9,
-      "P1": 400,
+      "P1": 401,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -2782,8 +2782,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 120
+      "passes": true,
+      "order": 120,
+      "reason": null
     },
     {
       "id": "AUD-03-084-A",
@@ -2831,8 +2832,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 121
+      "passes": true,
+      "order": 121,
+      "reason": null
     },
     {
       "id": "AUD-03-085-A",
@@ -2863,6 +2865,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1283 (## File 03 Data and co)",
       "order": 121
+    },
+    {
+      "id": "AUD-03-085-C",
+      "title": "Connector pipe client: one newline-delimited JSON request, one reply under a caller deadline, 64 KiB reply cap; tested on an owner-only local pipe",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1283 (## File 03 Data and co)",
+      "spec_line": "168",
+      "spec_text": "3 Dedicated Versioned Stores / Stores connection state, Vault Server Address, Service Token / Account Selector, and Named Pipe IPC configuration for External Password Managers A, B, and C.",
+      "acceptance": [
+        "Built: server/connector-pipe-client.ts (requestConnectorPipe, CONNECTOR_REPLY_MAX_BYTES 65536). Test tests/aud-03-085-c-pipe-client.test.ts (4 tests; red confirmed by moving the module aside). Live vendor password-manager pipes are not in the sandbox; the transport is proven against a local pipe."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-03-086",
