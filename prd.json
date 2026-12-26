@@ -11,7 +11,7 @@
     "total": 942,
     "passes_true": 377,
     "passes_false": 565,
-    "blocked": 83,
+    "blocked": 84,
     "by_phase": {
       "review": 9,
       "P1": 400,
@@ -2463,7 +2463,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 114
+      "order": 114,
+      "blocked": true,
+      "reason": "Spec-owner decision: the spec lists the Wire Format field but no allowed values, and the runtime speaks one format; stored wire format is not used to pick a runtime. Record, headers, declared models with context and output limits, and sealed key are built (077-A to C)."
     },
     {
       "id": "AUD-03-077-A",
