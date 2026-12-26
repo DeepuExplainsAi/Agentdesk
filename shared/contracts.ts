@@ -264,7 +264,7 @@ export const commandSchemas = {
     name,
     kind: z.enum(['login', 'apiKey', 'contact', 'card']),
     username: z.string().max(200).default(''),
-    website: z.string().max(1000).default(''),
+    website: z.string().max(520).default(''),
     secret: z.string().max(16000).optional(),
     notes: z.string().max(4000).optional(),
   }),

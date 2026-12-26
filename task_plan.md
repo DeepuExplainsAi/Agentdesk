@@ -618,3 +618,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - profileName 3-20 after trim, Cc/Cf refused (contracts settings.update). Red before (2 fail), green after. settings tests 10 pass. tsc 0.
 - AUD-04-001-B: joined server name 6-32 (contract and addJoinedServer). Red before (2 fail), green after; 083-a/b pass; tsc 0.
 - AUD-04-001-C: hostnames 253 on mail.account.add (imap, smtp) and mail.configure. Red before (2 fail), green after; 088-a/b pass; tsc 0.
+- AUD-04-001-D: vault.save website (login reference) 520 (was 1000). Interpretation: the login reference is the website field. Red before, green after; vault 00-162/163 pass; tsc 0.
