@@ -3,6 +3,7 @@ import { currentSessionEpoch } from './browserFailedMessages';
 import { createSignal } from 'solid-js';
 import type { Snapshot } from '../shared/types';
 import { logRequest, pollingEnabled } from './net-log';
+import { noteDiskAlert } from './disk-alert';
 export const [userPreferences, setUserPreferences] = createSignal<any>();
 export const [identity, setIdentity] = createSignal<{
   id: string;
@@ -68,6 +69,7 @@ async function send<T>(kind: 'command' | 'timer', name: string, input: unknown):
   });
   logRequest(kind, name, String(response.status));
   const body = await response.json();
+  noteDiskAlert(body);
   if (response.status === 401) {
     // Drafts go only when this request's session is still the current one (Batch 25 D3).
     try {

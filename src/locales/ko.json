@@ -2468,5 +2468,7 @@
   "analyticsHint": "기본값은 꺼짐입니다. 켜면 설치 ID와 일일 성공 표시만 전송됩니다.",
   "legalAcknowledge": "이용 약관과 개인정보 처리방침을 읽었으며 동의합니다.",
   "strategyContinue": "계속",
-  "analyticsSaveFailed": "분석 설정을 저장하지 못했습니다. 다시 시도하세요."
+  "analyticsSaveFailed": "분석 설정을 저장하지 못했습니다. 다시 시도하세요.",
+  "m5fa783986393": "Disk full.",
+  "m48845bff334a": "Dismiss"
 }

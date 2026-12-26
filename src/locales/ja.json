@@ -2468,5 +2468,7 @@
   "analyticsHint": "初期設定はオフです。オンにすると、インストール ID と日次の成功マーカーのみ送信されます。",
   "legalAcknowledge": "利用規約とプライバシーに関する通知を読み、同意します。",
   "strategyContinue": "続行",
-  "analyticsSaveFailed": "分析の設定を保存できませんでした。もう一度お試しください。"
+  "analyticsSaveFailed": "分析の設定を保存できませんでした。もう一度お試しください。",
+  "m5fa783986393": "Disk full.",
+  "m48845bff334a": "Dismiss"
 }

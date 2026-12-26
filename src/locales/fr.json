@@ -2468,5 +2468,7 @@
   "analyticsHint": "Désactivé par défaut. Si activé, seuls un identifiant d'installation et un marqueur quotidien de réussite sont envoyés.",
   "legalAcknowledge": "J'ai lu et j'accepte les conditions d'utilisation et l'avis de confidentialité.",
   "strategyContinue": "Continuer",
-  "analyticsSaveFailed": "Impossible d'enregistrer le choix d'analyse. Réessayez."
+  "analyticsSaveFailed": "Impossible d'enregistrer le choix d'analyse. Réessayez.",
+  "m5fa783986393": "Disk full.",
+  "m48845bff334a": "Dismiss"
 }

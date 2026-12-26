@@ -2468,5 +2468,7 @@
   "analyticsHint": "Desactivado por defecto. Si lo activas, solo se envían un ID de instalación y un marcador diario de éxito.",
   "legalAcknowledge": "He leído y acepto las condiciones de uso y el aviso de privacidad.",
   "strategyContinue": "Continuar",
-  "analyticsSaveFailed": "No se pudo guardar la opción de analítica. Inténtalo de nuevo."
+  "analyticsSaveFailed": "No se pudo guardar la opción de analítica. Inténtalo de nuevo.",
+  "m5fa783986393": "Disco lleno.",
+  "m48845bff334a": "Descartar"
 }

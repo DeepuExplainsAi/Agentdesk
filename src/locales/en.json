@@ -2468,5 +2468,7 @@
   "analyticsHint": "Off by default. When on, only an install ID and a daily success marker are sent.",
   "legalAcknowledge": "I have read and accept the terms of use and privacy notice.",
   "strategyContinue": "Continue",
-  "analyticsSaveFailed": "Could not save the analytics choice. Try again."
+  "analyticsSaveFailed": "Could not save the analytics choice. Try again.",
+  "m5fa783986393": "Disk full.",
+  "m48845bff334a": "Dismiss"
 }

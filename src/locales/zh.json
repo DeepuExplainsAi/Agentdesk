@@ -2468,5 +2468,7 @@
   "analyticsHint": "默认关闭。开启后仅发送安装 ID 和每日成功标记。",
   "legalAcknowledge": "我已阅读并接受使用条款和隐私声明。",
   "strategyContinue": "继续",
-  "analyticsSaveFailed": "无法保存分析选择，请重试。"
+  "analyticsSaveFailed": "无法保存分析选择，请重试。",
+  "m5fa783986393": "Disk full.",
+  "m48845bff334a": "Dismiss"
 }

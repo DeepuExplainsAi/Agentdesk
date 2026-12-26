@@ -2468,5 +2468,7 @@
   "analyticsHint": "Standardmäßig aus. Wenn an, werden nur eine Installations-ID und ein täglicher Erfolgsmarker gesendet.",
   "legalAcknowledge": "Ich habe die Nutzungsbedingungen und den Datenschutzhinweis gelesen und akzeptiere sie.",
   "strategyContinue": "Weiter",
-  "analyticsSaveFailed": "Die Analyse-Auswahl konnte nicht gespeichert werden. Bitte versuche es erneut."
+  "analyticsSaveFailed": "Die Analyse-Auswahl konnte nicht gespeichert werden. Bitte versuche es erneut.",
+  "m5fa783986393": "Festplatte voll.",
+  "m48845bff334a": "Verwerfen"
 }

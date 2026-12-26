@@ -47,6 +47,7 @@ import SidePanel, { forgetPanelOpener, rememberPanelOpener } from './components/
 import { placedLayer, closedByMenu } from './layers';
 import { Memories, Library, Vault } from './components/Knowledge';
 import { ChannelEditor, Threads } from './components/Channels';
+import { DiskAlertBanner } from './components/DiskAlertBanner';
 export type Page =
   | 'Agents'
   | 'Schedule'
@@ -412,6 +413,7 @@ export default function App() {
             appearance().palette?.accent || snapshot()?.settings.accent || 'var(--accent-primary)',
         }}
       >
+        <DiskAlertBanner />
         <Show when={!settings()}>
           <PendingQuestionTabs onOpen={openQuestion} />
         </Show>
