@@ -310,6 +310,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-085-C: connector pipe client (newline JSON, deadline, 64 KiB cap); parents 084 and 085 closed on build lines. Live vendor pipes not in sandbox.
 - AUD-03-110-B: logical path check (checkAgentPath). Parent open: file tools not yet calling it; OS confinement not built.
 - AUD-03-086 parent blocked (spec-owner: policy rule fields, spend evaluation, owner key scheme). AUD-04-023-A: busy write helper; parent open until Store.transaction uses it.
+- AUD-04-006-A: 64 routines per agent (new routines refused past cap). Parent open: remaining caps listed in its build note.
 - Checkpoint 11:53:29 UTC: 339 files, 1149 passed, 2 skipped, exit 0.
 - AUD-00-255-B: stall deadline 300 s and idle 600 s from config; stall timer in ProviderPool.turn; parent closed. Recorded values: AGENTDESK_PROVIDER_STALL_SECONDS (300), AGENTDESK_PROVIDER_IDLE_SECONDS (600).
 - AUD-03-113-A: session states and failure transition; parent closed. Decision: Failed does not block turns.

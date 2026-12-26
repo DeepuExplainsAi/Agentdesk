@@ -94,6 +94,9 @@ export function scheduleAgentTask(core: Core, agentId: string, raw: unknown, req
     runNowDeliveryId: delivery.id,
   };
 }
+/** AUD-04-006-A: up to 64 routines per agent. A new routine past the cap is refused, not evicted. */
+export const ROUTINES_PER_AGENT_CAP = 64;
+
 export class Routines {
   timer?: ReturnType<typeof setTimeout>;
   /** AUD-03-117-C: each open routine run follows the state of its delivery. Terminal runs are not revisited. */
@@ -115,6 +118,8 @@ export class Routines {
     core.handlers.set('routine.save', (input) => {
       core.require('agents', input.agentId);
       const old = input.id ? core.require<Routine>('routines', input.id) : undefined;
+      if (!old && core.store.all<Routine>('routines').filter((r) => r.agentId === input.agentId).length >= ROUTINES_PER_AGENT_CAP)
+        throw new PublicError(`Routine limit of ${ROUTINES_PER_AGENT_CAP} per agent reached; delete one before adding another`);
       const nextRun = nextOccurrence(input);
       const saved = core.store.put('routines', {
         ...old,

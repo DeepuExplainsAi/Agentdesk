@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 945,
-    "passes_true": 382,
+    "total": 946,
+    "passes_true": 383,
     "passes_false": 563,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 403,
+      "P1": 404,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -3394,6 +3394,20 @@
       ],
       "passes": false,
       "order": 134
+    },
+    {
+      "id": "AUD-04-006-A",
+      "title": "Routine cap: 64 per agent; a new routine past the cap is refused, edits and other agents unaffected",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1365 (## File 04 Edge cases)",
+      "spec_line": "19",
+      "spec_text": "Routines, Tasks, and Queue Limits: Up to 64 routines per agent, routine names up to 80 characters, routine instructions up to 100,000 characters, cron expressions up to 255 characters, calendar feed horizon up to 44 days, routine failure...",
+      "acceptance": [
+        "Built: ROUTINES_PER_AGENT_CAP in server/routines.ts, checked in routine.save for new routines only. Test tests/aud-04-006-a-routine-cap.test.ts (2 tests; red before the cap). 13 routine files, 44 tests pass; tsc 0. Parent open: routine instructions 100,000, 500-character failure reason, 44-day calendar horizon, run page size 100, 50 flow links, 20 waits, 50 subtasks, 4,000-character payload, cron and reorder bounds."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-04-014",
