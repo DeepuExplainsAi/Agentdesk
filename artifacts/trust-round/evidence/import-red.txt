@@ -1,0 +1,36 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:563498) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/provider-preferences.test.ts (3 tests | 1 failed) 194ms
+   ✓ validates named keys before saving, sequences names, assigns only exposed models and retains context size 127ms
+   ✓ retains the legacy 16000-token fallback for an existing agent without a stored window or provider policy 8ms
+   × keeps a legacy agent context budget through backup preview and restore 58ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/provider-preferences.test.ts > keeps a legacy agent context budget through backup preview and restore
+AssertionError: expected 200000 to be 16000 // Object.is equality
+
+- Expected
++ Received
+
+- 16000
++ 200000
+
+ ❯ tests/provider-preferences.test.ts:190:89
+    188|     await destination.execute('workspace.preview', { backup });
+    189|     await destination.execute('workspace.restore', { backup });
+    190|     expect(contextPolicy(destination, destination.require('agents', le…
+       |                                                                                         ^
+    191|   } finally {
+    192|     source.store.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  14:25:19
+   Duration  612ms (import 41%, tests 39%, transform 19%, worker 1%)

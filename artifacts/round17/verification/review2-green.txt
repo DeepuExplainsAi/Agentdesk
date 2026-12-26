@@ -1,0 +1,23 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:432577) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/round6-depth.test.ts (16 tests) 4005ms
+   ✓ runs the real JSONL child through send/stream/queue/steer/stop/crash/restart/resume with persisted plan and tool events 421ms
+   ✓ side questions and helpers do not insert chat history; proposals require explicit approval and portable import contains no provider secrets 976ms
+   ✓ enforces communication rules, tombstones deletion, and shared-task state transitions 306ms
+   ✓ creates revocable token calendar/webhook access, routine quiet-change metadata and failed-run retry 343ms
+   ✓ persists queued work across a real store reopen and marks interrupted active turns recoverable 309ms
+   ✓ bounds a detached descendant holding runner pipes after the direct child exits 1052ms
+(node:432734) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/runner-closure.test.ts (2 tests) 392ms
+(node:432770) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/import-preview.test.ts (7 tests) 272ms
+
+ Test Files  3 passed (3)
+      Tests  25 passed (25)
+   Start at  13:34:58
+   Duration  5.76s (tests 86%, import 12%, transform 2%)

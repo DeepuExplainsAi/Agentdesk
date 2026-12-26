@@ -15,13 +15,18 @@ export const depthSchemas = {
   'team.send': z.object({ peerId: id, text: z.string().trim().min(1).max(12000), clientId: id }),
   'team.typing': z.object({ peerId: id, typing: z.boolean() }),
   'team.read': z.object({ peerId: id, sequence: z.number().int().nonnegative() }),
+  'runner.releaseLease': z.object({ id: id }),
+  // Registered only with AGENTDESK_DEV_TEST_HOOKS=1 outside --production; otherwise 'Unknown command'.
+  'dev.forceLeaseHold': z.object({ id: id }),
   'runner.save': z.object({
     adapterId: z.string().max(60).optional(),
     modelArgs: args.optional(),
     liveSteer: z.boolean().default(false),
+    persistent: z.boolean().default(false),
     id: id.optional(),
     name: z.string().min(1).max(80),
     command: z.string().max(1000),
+    cwd: z.string().max(1000).optional(),
     args: args.default([]),
     env: z.record(z.string().regex(/^[A-Z][A-Z0-9_]{0,60}$/), z.string().max(4000)).default({}),
     versionArgs: args.default(['--version']),
@@ -32,11 +37,129 @@ export const depthSchemas = {
   }),
   'runner.detect': z.object({ id }),
   'runner.install': z.object({ id }),
+  'runner.uninstall': z.object({ id }),
+  'analytics.status': z.object({}),
+  'analytics.record': z.object({}),
+  'diagnostics.export': z.object({}),
+  'turn.steps': z.object({ deliveryId: id }),
+  'analytics.optIn': z.object({ optIn: z.boolean() }),
+  // Spec file 00 row 245 (AUD-00-245-H): phone link pairing. Pairing and revoke are administrator actions.
+  'phone.status': z.object({}),
+  'phone.pair.start': z.object({}),
+  'phone.pair.confirm': z.object({ code: z.string().regex(/^\d{6}$/), linkKey: z.string().min(16).max(256) }),
+  'phone.revoke': z.object({}),
+  // Spec file 03 row 079 (AUD-03-079-B): messaging credentials; values go to the secret store, reads return names only.
+  'messaging.credentials.save': z.object({
+    connectionId: id,
+    displayName: z.string().trim().min(1).max(80),
+    credentials: z
+      .record(z.string().max(32), z.string().min(1).max(262144))
+      .refine((c) => Object.keys(c).length > 0, 'At least one credential is required')
+      .refine(
+        (c) => Object.keys(c).every((k) => ['botToken', 'appSecret', 'signingSecret', 'webhookVerifyKey'].includes(k)),
+        'Unknown messaging credential field',
+      ),
+  }),
+  'messaging.credentials.get': z.object({ connectionId: id }),
+  // Spec file 03 row 083 (AUD-03-083-B): joined remote servers; the session bearer is sealed and never listed.
+  'joinedServer.join': z.object({
+    serverId: z.string().min(1).max(64),
+    displayName: z.string().trim().min(6).max(32),
+    pinnedFingerprint: z.string().min(16).max(256),
+    transportKind: z.enum(['direct', 'tunnel', 'webrtc-v2']),
+    apiAddress: z.string().min(1).max(2000),
+    sessionBearer: z.string().min(1).max(4096),
+  }),
+  'joinedServer.list': z.object({ includeRemoved: z.boolean().optional() }),
+  'joinedServer.remove': z.object({ serverId: z.string().min(1).max(64) }),
+  // Spec file 03 row 084 (AUD-03-084-B): personal vault records; list returns redacted records only.
+  'vault.add': z.object({
+    collection: z.enum(['webLogins', 'paymentCards', 'billingContacts', 'apiKeys']),
+    record: z.record(z.string().max(64), z.any()),
+  }),
+  'vault.list': z.object({ collection: z.enum(['webLogins', 'paymentCards', 'billingContacts', 'apiKeys']) }),
+  'vault.state': z.object({}),
+  'vault.reset': z.object({}),
+  'vault.remove': z.object({
+    collection: z.enum(['webLogins', 'paymentCards', 'billingContacts', 'apiKeys']),
+    id: z.string().min(1).max(120),
+  }),
+  // Spec file 03 row 085 (AUD-03-085-B): external password-manager connector slots; the token is sealed and never listed.
+  'passwordConnector.save': z.object({
+    slot: z.enum(['A', 'B', 'C']),
+    settings: z.object({
+      state: z.enum(['disconnected', 'connected']),
+      vaultServerAddress: z.string().min(1).max(2000),
+      accountSelector: z.string().min(1).max(256),
+      pipeName: z.string().min(1).max(128),
+    }),
+    token: z.string().min(1).max(4096),
+  }),
+  'passwordConnector.get': z.object({ slot: z.enum(['A', 'B', 'C']) }),
+  // Spec file 03 row 088 (AUD-03-088-B): mail accounts; the password is sealed and never listed.
+  'mail.account.add': z.object({
+    email: z.string().min(3).max(254),
+    displayName: z.string().min(1).max(80),
+    imap: z.object({ host: z.string().min(1).max(253), port: z.number().int(), tls: z.boolean() }),
+    smtp: z.object({ host: z.string().min(1).max(253), port: z.number().int(), tls: z.boolean() }),
+    autoconfigPreset: z.string().max(80).optional(),
+    password: z.string().min(1).max(4096),
+  }),
+  'mail.account.list': z.object({}),
+  // Spec file 03 row 163 (AUD-03-080-B): MCP connection list; never returns tokens or secrets.
+  'mcp.connections.list': z.object({}),
+  // Spec file 00 row 664 (AUD-00-245-L): phone contact and group allowlists, set by an administrator.
+  'phone.allowlist.set': z.object({
+    contacts: z.array(z.object({ id: z.string().min(1).max(200), readOnly: z.boolean() })).max(500),
+    groups: z
+      .array(z.object({ id: z.string().min(1).max(200), everyMessage: z.boolean(), readOnly: z.boolean() }))
+      .max(500),
+  }),
+  'phone.allowlist.get': z.object({}),
+  // Spec file 03 row 161 (AUD-03-078-B): an external agent definition; values are sealed, names are declared up front.
+  'externalAgent.save': z.object({
+    id,
+    command: z.string().min(1).max(512),
+    envNames: z.array(z.string().max(64)).max(32),
+    values: z.record(z.string().max(64), z.string().max(4096)),
+  }),
+  // Spec file 03 row 077 (AUD-03-077-B): a custom provider with its wire format, headers, declared models and sealed key.
+  'provider.custom.save': z.object({
+    id,
+    name: z.string().trim().min(1).max(80),
+    baseUrl: z.string().min(1).max(2000),
+    wireFormat: z.string().min(1).max(40),
+    headers: z.array(z.object({ name: z.string().min(1).max(200), value: z.string().max(4096) })).max(16),
+    declaredModels: z
+      .array(
+        z.object({
+          id: z.string().min(1).max(200),
+          contextWindow: z.number(),
+          maxOutput: z.number().optional(),
+        }),
+      )
+      .min(1)
+      .max(256),
+    apiKey: z.string().max(4096).optional(),
+  }),
   'runner.signin': z.object({ id }),
   'runner.resume': z.object({
     agentId: id,
     conversationId: id.optional(),
     text: text.default('Resume the previous session.'),
+  }),
+  'provider.modelUse': z.object({ id, model: z.string().min(1).max(120), enabled: z.boolean() }),
+  'provider.accountAdd': z.object({ id, apiKey: z.string().trim().min(1).max(4000) }),
+  'provider.preferences': z.object({ id }),
+  'provider.context': z.object({
+    id,
+    mode: z.enum(['size', 'model']),
+    tokens: z.number().int().min(4096).max(1000000).optional(),
+  }),
+  'provider.accountAssign': z.object({
+    agentId: id,
+    accountId: id,
+    model: z.string().min(1).max(120),
   }),
   'provider.accounts': z.object({ id, keys: z.array(z.string().min(1).max(4000)).max(10) }),
   'provider.agentBackups': z.object({ agentId: id }),
@@ -93,7 +216,7 @@ export const depthSchemas = {
   'workflow.folder': z.object({ id, folder: z.string().max(80) }),
   'workflow.history': z.object({ id }),
   'mail.configure': z.object({
-    host: z.string().min(1).max(254),
+    host: z.string().min(1).max(253),
     imapPort: z.number().int().min(1).max(65535),
     smtpPort: z.number().int().min(1).max(65535),
     user: z.string().min(1).max(254),
@@ -136,6 +259,11 @@ export const depthSchemas = {
   'mcp.oauthfinish': z.object({
     state: z.string().min(1).max(200),
     code: z.string().min(1).max(2000),
+  }),
+  'workspace.existing': z.object({}),
+  'thread.deletions': z.object({
+    threadId: z.string().min(1).max(200),
+    since: z.string().max(40).optional(),
   }),
   'mcp.accountdelete': z.object({ id }),
   'mcp.revoke': z.object({ serverId: id, agentId: id }),

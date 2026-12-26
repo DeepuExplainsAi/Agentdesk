@@ -1,0 +1,1737 @@
+{
+  "generatedAt": "2026-12-08T10:12:11.639Z",
+  "states": 1,
+  "completedStates": 1,
+  "complete": true,
+  "stateIds": [
+    "agent-nested-helper"
+  ],
+  "status": "PASS",
+  "distinctControls": 63,
+  "disabledControls": 2,
+  "failures": 0,
+  "outcomes": [
+    {
+      "screen": "agent-nested-helper",
+      "name": "Nova: Questions 1",
+      "key": "|Questions|BUTTON:submit||Nova: Questions 1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-887a7d7b-57d0-4ba8-bff1-1658e5b5f0ba",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-d9b2b6f5-21d7-4325-9480-bde4e7c4d875",
+          "audit_log:audit-ad7ff686-b81e-4f4b-a2a9-1208db755065"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 62,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 63,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Questions|BUTTON:submit||Nova: Questions 1|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Atlas: Questions 1",
+      "key": "|Questions|BUTTON:submit||Atlas: Questions 1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-b3457795-7bf1-420a-be19-6465b82d0e00",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-c27a03da-c953-49c7-a4df-b3ccebcff64c",
+          "audit_log:audit-e3704b7a-d1ed-45ea-b404-b78712b76a95"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 78,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 79,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Questions|BUTTON:submit||Atlas: Questions 1|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Pixel: Questions 1",
+      "key": "|Questions|BUTTON:submit||Pixel: Questions 1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-cd4491ed-2f70-4575-821f-a76bd5fab79c",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-b733e2fd-8b5f-49cd-9b35-4eb2f02ba30b",
+          "audit_log:audit-af4c69c0-c264-4764-8b02-3c46f466970a"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 94,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 95,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Questions|BUTTON:submit||Pixel: Questions 1|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Scout: Questions 1",
+      "key": "|Questions|BUTTON:submit||Scout: Questions 1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-e62f6a9e-f58d-42b7-90c7-f47835197b22",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-88de5c88-af34-488d-a033-4f86ffc0c456",
+          "audit_log:audit-a141a936-86ae-4f60-9912-1e97d9b9ae8e"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 110,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 111,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Questions|BUTTON:submit||Scout: Questions 1|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "A very long teammate name that must never collide with adjacent controls or stat: Questions 1",
+      "key": "|Questions|BUTTON:submit||A very long teammate name that must never collide with adjacent controls or stat: Questions 1|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-fe480f06-f721-4688-979b-9fc2e07b8ee8",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-8cfe4451-0936-43bd-987c-3c6fd8b8c6cf",
+          "audit_log:audit-edcf9e7e-a8e0-43bb-a101-11a9c6cf44a6"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 126,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 127,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Questions|BUTTON:submit||A very long teammate name that must never collide with adjacent controls or stat: Questions 1|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "AgentDesk home",
+      "key": "|Pages|BUTTON:submit|brand-mark|AgentDesk home|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:submit|brand-mark|AgentDesk home|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Agents",
+      "key": "|Pages|BUTTON:submit|rail-button|Agents|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:submit|rail-button|Agents|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Workflows",
+      "key": "|Pages|BUTTON:submit|rail-button|Workflows|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:submit|rail-button|Workflows|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Threads",
+      "key": "|Pages|BUTTON:submit|rail-button|Threads|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:submit|rail-button|Threads|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Usage",
+      "key": "|Pages|BUTTON:submit|rail-button|Usage|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:submit|rail-button|Usage|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Schedule",
+      "key": "|Pages|BUTTON:submit|rail-button|Schedule|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:submit|rail-button|Schedule|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Library",
+      "key": "|Pages|BUTTON:submit|rail-button|Library|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-f601db6a-86ac-46e5-b2db-3d3b01b0f4d6",
+          "audit_log:audit-3e8da47a-addc-40df-a48d-302b4fddef45"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 226,
+          "stage": "command.accepted",
+          "subject": "library.list"
+        },
+        {
+          "seq": 227,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command library.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:submit|rail-button|Library|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Providers",
+      "key": "|Pages|BUTTON:submit|rail-button|Providers|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:submit|rail-button|Providers|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "More pages",
+      "key": "|Pages|BUTTON:button|icon-button|More pages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:button|icon-button|More pages|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Marketplace",
+      "key": "|Pages|BUTTON:button|icon-button|Marketplace|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-ea51c048-4948-4f0b-8e12-84f0819b0f6b",
+          "audit_log:audit-cbf4b2a9-7f07-4894-bb0d-13b3c75fdf52"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 270,
+          "stage": "command.accepted",
+          "subject": "connection.list"
+        },
+        {
+          "seq": 271,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command connection.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:button|icon-button|Marketplace|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Help and shortcuts",
+      "key": "|Pages|BUTTON:button|icon-button|Help and shortcuts|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:button|icon-button|Help and shortcuts|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Settings",
+      "key": "|Pages|BUTTON:button|icon-button|Settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-411f504a-4f58-41e5-8e0b-d7698d25a0a4",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-2f435d8f-96e0-4fb0-ba56-c43654ce18de",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-427a00aa-5521-442f-859e-780acce249aa",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-9126d947-2f60-4538-abb9-c40d189876cd",
+          "audit_log:audit-314f75af-61e7-493c-b93d-78e98d893f1a",
+          "audit_log:audit-6e10c58b-82bd-4894-b64e-2038559bb397",
+          "audit_log:audit-1c0c05bd-f120-44bb-ab6f-4623544bd19b",
+          "audit_log:audit-b8d96627-c227-410d-bffb-7166f0a80dc3"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 300,
+          "stage": "command.accepted",
+          "subject": "operations.status"
+        },
+        {
+          "seq": 301,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 302,
+          "stage": "command.accepted",
+          "subject": "messaging.list"
+        },
+        {
+          "seq": 303,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 304,
+          "stage": "command.accepted",
+          "subject": "extension.devices"
+        },
+        {
+          "seq": 305,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 306,
+          "stage": "command.accepted",
+          "subject": "push.devices"
+        },
+        {
+          "seq": 307,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command operations.status",
+        "POST /api/command extension.devices",
+        "POST /api/command push.devices",
+        "POST /api/command messaging.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:button|icon-button|Settings|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Workspace settings",
+      "key": "|Pages|BUTTON:submit|profile-square|Workspace settings|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Pages|BUTTON:submit|profile-square|Workspace settings|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Sidebar filters",
+      "key": "|sidebar|BUTTON:button|icon-button|Sidebar filters|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:button|icon-button|Sidebar filters|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "New chat",
+      "key": "|sidebar|BUTTON:button|icon-button|New chat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:button|icon-button|New chat|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Search chats",
+      "key": "|sidebar|INPUT:text||Search chats|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|INPUT:text||Search chats|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "All",
+      "key": "|sidebar|BUTTON:submit||All|0",
+      "outcome": "already-selected",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": false,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:submit||All|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Unread",
+      "key": "|sidebar|BUTTON:submit||Unread|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:submit||Unread|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Needs you",
+      "key": "|sidebar|BUTTON:submit||Needs you|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:submit||Needs you|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Edit sidebar tabs",
+      "key": "|sidebar|BUTTON:button|icon-button|Edit sidebar tabs|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:button|icon-button|Edit sidebar tabs|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Open Nova",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-887a7d7b-57d0-4ba8-bff1-1658e5b5f0ba",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-4be6c73e-5277-43ad-b339-cc81d5d805e2",
+          "audit_log:audit-7e21bdf4-923d-42a6-b928-230829aabeda"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 434,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 435,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:submit|agent-hit|Open Nova|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Open Atlas",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-b3457795-7bf1-420a-be19-6465b82d0e00",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-14705532-f047-440e-b39c-d2c2a9be9e4b",
+          "audit_log:audit-5c41d49d-6797-48c8-9996-15415bbd686a"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 450,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 451,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:submit|agent-hit|Open Atlas|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Open Pixel",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-cd4491ed-2f70-4575-821f-a76bd5fab79c",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-8146ef5c-1e20-45a9-a7e6-200362ed8352",
+          "audit_log:audit-7b1367f4-e100-4ae2-a36a-8b6e74a02a51"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 466,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 467,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:submit|agent-hit|Open Pixel|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Open Scout",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-e62f6a9e-f58d-42b7-90c7-f47835197b22",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-185a0caa-3627-4a8f-b9cf-5c6a627616d9",
+          "audit_log:audit-95f7c84e-3ec9-441a-a270-813151b8d3de"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 482,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 483,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:submit|agent-hit|Open Scout|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Open A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|sidebar|BUTTON:submit|agent-hit|Open A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-fe480f06-f721-4688-979b-9fc2e07b8ee8",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-101dbce6-c3c3-4c8c-9fd3-68cf14d36886",
+          "audit_log:audit-8ea3f144-0bdc-45e0-ae09-13df9da7f3a2"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 498,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 499,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:submit|agent-hit|Open A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "the-idea-room 3",
+      "key": "|sidebar|BUTTON:submit||the-idea-room 3|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|sidebar|BUTTON:submit||the-idea-room 3|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "key": "|sidebar|BUTTON:submit||Download|0",
+      "name": "Download",
+      "outcome": "disabled: Unsigned builds require manual download; no signed update feed is configured",
+      "errors": []
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Toggle sidebar",
+      "key": "|topbar|BUTTON:button|icon-button|Toggle sidebar|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|topbar|BUTTON:button|icon-button|Toggle sidebar|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Nova Projects & planning",
+      "key": "conversation|conversation-header|BUTTON:submit|agent-title|Nova Projects & planning|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-aba15fb3-03f7-4ec9-aa0a-85ae2920eddb",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-fc1b41a6-2de2-44b5-9fe2-71a17f012db1",
+          "audit_log:audit-b5311340-1417-40c7-a0ec-79e90f215e49",
+          "audit_log:audit-fb64b2ee-78aa-4937-9ae0-afef5ca679c2"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 542,
+          "stage": "command.accepted",
+          "subject": "library.list"
+        },
+        {
+          "seq": 543,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 544,
+          "stage": "command.accepted",
+          "subject": "table.list"
+        },
+        {
+          "seq": 545,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command library.list",
+        "POST /api/command table.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation|conversation-header|BUTTON:submit|agent-title|Nova Projects & planning|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Workspace tools",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Workspace tools|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-09b3334a-a130-494c-a500-6e71e8510776",
+          "audit_log:audit-39c52239-21cd-4a43-a48a-c24b3c367766",
+          "audit_log:audit-8a8eb82e-12ec-434b-a2e6-25ec8785fdb9"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 560,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 561,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 562,
+          "stage": "command.accepted",
+          "subject": "agent.sideQuestions"
+        }
+      ],
+      "requests": [
+        "POST /api/command depth.list",
+        "POST /api/command agent.sideQuestions",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation|conversation-header|BUTTON:button|icon-button|Workspace tools|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Choose model",
+      "key": "conversation|conversation-header|BUTTON:submit|model-picker|Choose model|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation|conversation-header|BUTTON:submit|model-picker|Choose model|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Pinned messages",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Pinned messages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation|conversation-header|BUTTON:button|icon-button|Pinned messages|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Search messages",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Search messages|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation|conversation-header|BUTTON:button|icon-button|Search messages|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Open side panel",
+      "key": "conversation|conversation-header|BUTTON:button|icon-button|Open side panel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation|conversation-header|BUTTON:button|icon-button|Open side panel|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Questions (1)",
+      "key": "conversation||BUTTON:submit||Questions (1)|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:submit||Questions (1)|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Main chat",
+      "key": "conversation||BUTTON:submit||Main chat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-887a7d7b-57d0-4ba8-bff1-1658e5b5f0ba",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-e478aa28-4594-4776-856f-be745b1f6843",
+          "audit_log:audit-89715fbe-cae9-4305-bda2-f9db0a994c87"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 647,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 648,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:submit||Main chat|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Audit thread with a long title that must wrap safely across narrow viewports",
+      "key": "conversation||BUTTON:submit||Audit thread with a long title that must wrap safely across narrow viewports|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:submit||Audit thread with a long title that must wrap safely across narrow viewports|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "New thread",
+      "key": "conversation||BUTTON:button|icon-button|New thread|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:threads:thread-c319f19f-0af9-4e73-82bc-1f3f8cd76aa9",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-5ca9376a-156d-430c-8805-4af7bb814be8",
+          "audit_log:audit-4305163a-41ad-4f27-99e5-f35843f6cbd9"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 677,
+          "stage": "command.accepted",
+          "subject": "thread.create"
+        },
+        {
+          "seq": 678,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command thread.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:button|icon-button|New thread|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "A. Plan my next task Turn a goal into practical next steps.",
+      "key": "conversation||INPUT:radio||A. Plan my next task Turn a goal into practical next steps.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||INPUT:radio||A. Plan my next task Turn a goal into practical next steps.|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "B. Research a topic Compare information and identify useful sources.",
+      "key": "conversation||INPUT:radio||B. Research a topic Compare information and identify useful sources.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||INPUT:radio||B. Research a topic Compare information and identify useful sources.|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "C. Review my work Bring a draft or an idea for feedback.",
+      "key": "conversation||INPUT:radio||C. Review my work Bring a draft or an idea for feedback.|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||INPUT:radio||C. Review my work Bring a draft or an idea for feedback.|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Something else",
+      "key": "conversation||INPUT:text||Something else|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||INPUT:text||Something else|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Skip",
+      "key": "conversation||BUTTON:button||Skip|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-887a7d7b-57d0-4ba8-bff1-1658e5b5f0ba",
+          "documents:questions:question-4c7f46ccde7c2fb62d3557a39cf5152177870988fc8e51d78e9ef93452ad661a",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-38298670-ce82-40ec-8d97-e4798cba5595",
+          "messages:delivery-482d3dba-2b18-483a-9aff-7a7888eb421e",
+          "messages:message-4fa6340d-de7e-4463-8dd9-b18a6849568b",
+          "deliveries:delivery-482d3dba-2b18-483a-9aff-7a7888eb421e",
+          "audit_log:audit-0bdf729b-4354-46f2-9a69-78e85e146c88",
+          "audit_log:audit-b381ff1e-e8d5-42b6-b461-5056ef077a9f",
+          "audit_log:audit-8fb72143-b921-4449-9577-83e31526963f",
+          "audit_log:audit-f929f993-77a4-4487-85d5-59f98362b0aa",
+          "audit_log:audit-4bf0ef09-6ec3-4f60-8f72-916e18075335",
+          "audit_log:audit-475dc076-bc3d-4208-b8a2-3200b1ac6568",
+          "audit_log:audit-9cc311ed-b734-4e22-a952-72465664f544",
+          "audit_log:audit-c6ae52a9-ea46-4b93-9945-b6c1746da2f0",
+          "audit_log:audit-363bdb2a-d12d-45d8-b3d0-c539e419fb97",
+          "audit_log:audit-6c732916-432d-48ca-82f2-1d1c375788af",
+          "audit_log:audit-70a50b51-c6c8-41b2-a0c8-63289197d035"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 749,
+          "stage": "command.accepted",
+          "subject": "question.answer"
+        },
+        {
+          "seq": 750,
+          "stage": "delivery.persisted",
+          "subject": "delivery-482d3dba-2b18-483a-9aff-7a7888eb421e",
+          "status": "queued"
+        },
+        {
+          "seq": 751,
+          "stage": "message.persisted",
+          "subject": "delivery-482d3dba-2b18-483a-9aff-7a7888eb421e",
+          "status": "complete"
+        },
+        {
+          "seq": 752,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 753,
+          "stage": "delivery.persisted",
+          "subject": "delivery-482d3dba-2b18-483a-9aff-7a7888eb421e",
+          "status": "running"
+        },
+        {
+          "seq": 754,
+          "stage": "message.persisted",
+          "subject": "message-4fa6340d-de7e-4463-8dd9-b18a6849568b",
+          "status": "streaming"
+        },
+        {
+          "seq": 755,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 756,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 757,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 758,
+          "stage": "message.persisted",
+          "subject": "message-4fa6340d-de7e-4463-8dd9-b18a6849568b",
+          "status": "streaming"
+        },
+        {
+          "seq": 759,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 760,
+          "stage": "message.persisted",
+          "subject": "message-4fa6340d-de7e-4463-8dd9-b18a6849568b",
+          "status": "streaming"
+        },
+        {
+          "seq": 761,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 762,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 763,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 764,
+          "stage": "message.persisted",
+          "subject": "message-4fa6340d-de7e-4463-8dd9-b18a6849568b",
+          "status": "streaming"
+        },
+        {
+          "seq": 765,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 766,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 767,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 768,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 769,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 770,
+          "stage": "message.persisted",
+          "subject": "message-4fa6340d-de7e-4463-8dd9-b18a6849568b",
+          "status": "streaming"
+        },
+        {
+          "seq": 771,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 772,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 773,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 774,
+          "stage": "message.persisted",
+          "subject": "message-4fa6340d-de7e-4463-8dd9-b18a6849568b",
+          "status": "streaming"
+        },
+        {
+          "seq": 775,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 776,
+          "stage": "message.persisted",
+          "subject": "message-4fa6340d-de7e-4463-8dd9-b18a6849568b",
+          "status": "streaming"
+        },
+        {
+          "seq": 777,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 778,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 779,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 780,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 781,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 782,
+          "stage": "message.persisted",
+          "subject": "message-4fa6340d-de7e-4463-8dd9-b18a6849568b",
+          "status": "streaming"
+        },
+        {
+          "seq": 783,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 784,
+          "stage": "message.persisted",
+          "subject": "message-4fa6340d-de7e-4463-8dd9-b18a6849568b",
+          "status": "streaming"
+        },
+        {
+          "seq": 785,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 786,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 787,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 788,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 789,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 790,
+          "stage": "message.persisted",
+          "subject": "message-4fa6340d-de7e-4463-8dd9-b18a6849568b",
+          "status": "streaming"
+        },
+        {
+          "seq": 791,
+          "stage": "screen.event"
+        },
+        {
+          "seq": 792,
+          "stage": "command.accepted",
+          "subject": "depth.list"
+        },
+        {
+          "seq": 793,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command question.answer",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command depth.list",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:button||Skip|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "key": "conversation||BUTTON:submit|primary|Done|0",
+      "name": "Done",
+      "outcome": "disabled: Disabled in the current prerequisite or selection state",
+      "errors": []
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "More message actions",
+      "key": "conversation||BUTTON:button|icon-button|More message actions|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:button|icon-button|More message actions|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Copy message",
+      "key": "conversation||BUTTON:button|icon-button|Copy message|0",
+      "outcome": "clipboard,notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:button|icon-button|Copy message|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Reply to message",
+      "key": "conversation||BUTTON:button|icon-button|Reply to message|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:button|icon-button|Reply to message|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Pin message",
+      "key": "conversation||BUTTON:button|icon-button|Pin message|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "messages:message-35bf76c9-0b41-4f12-a9d7-8e1409109a51",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-ed9ba0b3-c373-4f0b-ab1b-808ee92897af",
+          "audit_log:audit-f3861a12-acf3-494b-a084-400bbcdb339e"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 870,
+          "stage": "command.accepted",
+          "subject": "message.pin"
+        },
+        {
+          "seq": 871,
+          "stage": "message.persisted",
+          "subject": "message-35bf76c9-0b41-4f12-a9d7-8e1409109a51",
+          "status": "complete"
+        },
+        {
+          "seq": 872,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command message.pin",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:button|icon-button|Pin message|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Branch from here",
+      "key": "conversation||BUTTON:button|icon-button|Branch from here|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:threads:thread-6337d57f-bf6a-4b20-952b-408bc382ea3f",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-b2b626bc-d003-4710-92e4-46e9831fb89c",
+          "messages:message-9ed63f67-93a7-472e-9eee-efe45a22ca0f",
+          "messages:message-2ec6f435-7a77-4289-bfc7-c6d0db50e4d1",
+          "audit_log:audit-57be36c6-ef6a-4e20-858f-2a48a5f01871"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 887,
+          "stage": "command.accepted",
+          "subject": "thread.create"
+        },
+        {
+          "seq": 888,
+          "stage": "message.persisted",
+          "subject": "message-9ed63f67-93a7-472e-9eee-efe45a22ca0f",
+          "status": "complete"
+        },
+        {
+          "seq": 889,
+          "stage": "message.persisted",
+          "subject": "message-2ec6f435-7a77-4289-bfc7-c6d0db50e4d1",
+          "status": "complete"
+        },
+        {
+          "seq": 890,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command thread.create",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:button|icon-button|Branch from here|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Nested helper · complete",
+      "key": "conversation||SUMMARY:||Nested helper · complete|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||SUMMARY:||Nested helper · complete|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Message Nova",
+      "key": "conversation||TEXTAREA:textarea||Message Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||TEXTAREA:textarea||Message Nova|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Add to prompt",
+      "key": "conversation||BUTTON:button|icon-button|Add to prompt|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:button|icon-button|Add to prompt|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Create prompt with voice (browser-based)",
+      "key": "conversation||BUTTON:button|icon-button|Create prompt with voice (browser-based)|0",
+      "outcome": "notice",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:button|icon-button|Create prompt with voice (browser-based)|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Voice conversation",
+      "key": "conversation||BUTTON:submit|send-button|Voice conversation|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:conversation||BUTTON:submit|send-button|Voice conversation|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Switch to Nova",
+      "key": "|Agent dock|BUTTON:submit||Switch to Nova|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-887a7d7b-57d0-4ba8-bff1-1658e5b5f0ba",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-36f0d93f-c0a5-4881-85f1-dd5461a4b148",
+          "audit_log:audit-328fcfb8-2600-4fa0-867f-9a4699929e0d"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 975,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 976,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Agent dock|BUTTON:submit||Switch to Nova|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Switch to Atlas",
+      "key": "|Agent dock|BUTTON:submit||Switch to Atlas|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-b3457795-7bf1-420a-be19-6465b82d0e00",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-d0c921de-1aee-4206-824f-29590867fecf",
+          "audit_log:audit-f2ef25d6-a00d-4ae7-80a4-a3e9b17732f6"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 991,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 992,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Agent dock|BUTTON:submit||Switch to Atlas|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Switch to Pixel",
+      "key": "|Agent dock|BUTTON:submit||Switch to Pixel|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-cd4491ed-2f70-4575-821f-a76bd5fab79c",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-f3b2b7b9-5015-4591-a08e-ce08b29884ca",
+          "audit_log:audit-d2054679-47ca-40e4-8fd9-e5929dc5ad61"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1007,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 1008,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Agent dock|BUTTON:submit||Switch to Pixel|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Switch to Scout",
+      "key": "|Agent dock|BUTTON:submit||Switch to Scout|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-e62f6a9e-f58d-42b7-90c7-f47835197b22",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-1de83142-ecf2-4033-b6dc-c7e3baffa038",
+          "audit_log:audit-5b64b979-83d3-4f1b-9384-af3d00c32958"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1023,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 1024,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Agent dock|BUTTON:submit||Switch to Scout|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Switch to A very long teammate name that must never collide with adjacent controls or stat",
+      "key": "|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [
+          "documents:agents:agent-fe480f06-f721-4688-979b-9fc2e07b8ee8",
+          "documents:commandReceipts:user-41a11f35-9a13-486d-a051-6a716c78f2bb-b9dd5462-2c64-4d7e-b4e9-3e23f8f4517d",
+          "audit_log:audit-3e0f03b3-9816-418f-9c6c-0e5ec944dddd"
+        ],
+        "files": []
+      },
+      "steps": [
+        {
+          "seq": 1039,
+          "stage": "command.accepted",
+          "subject": "agent.update"
+        },
+        {
+          "seq": 1040,
+          "stage": "screen.event"
+        }
+      ],
+      "requests": [
+        "POST /api/command agent.update",
+        "POST /api/command workspace.snapshot",
+        "POST /api/command workspace.snapshot"
+      ],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Agent dock|BUTTON:submit||Switch to A very long teammate name that must never collide with adjacent controls or stat|0"
+    },
+    {
+      "screen": "agent-nested-helper",
+      "name": "Add agent",
+      "key": "|Agent dock|BUTTON:button|icon-button|Add agent|0",
+      "outcome": "rendered-change",
+      "errors": [],
+      "evidence": {
+        "rows": [],
+        "files": []
+      },
+      "steps": [],
+      "requests": [],
+      "uiChanged": true,
+      "testId": "click:agent-nested-helper:|Agent dock|BUTTON:button|icon-button|Add agent|0"
+    }
+  ]
+}

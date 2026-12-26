@@ -37,6 +37,20 @@ it('records real owner coordinates and focused typing, attaches a durable summar
       name: 'Teaching thread',
     });
     await core.execute('browser.teach', { id: tab.id, recording: true, conversationId: thread.id });
+    const started = core.require<import('../shared/types').BrowserTab>(
+      'browserTabs',
+      tab.id,
+    ).recordingStartedAt;
+    expect(started).toEqual(expect.any(Number));
+    const persisted = new Store(core.store.dir);
+    try {
+      expect(
+        persisted.get<import('../shared/types').BrowserTab>('browserTabs', tab.id)
+          ?.recordingStartedAt,
+      ).toBe(started);
+    } finally {
+      persisted.close();
+    }
     const box = (await page.locator('#query').boundingBox())!;
     await core.execute('browser.action', { id: tab.id, kind: 'click', x: box.x + 5, y: box.y + 5 });
     await core.execute('browser.action', { id: tab.id, kind: 'type', text: 'first input' });
@@ -44,6 +58,9 @@ it('records real owner coordinates and focused typing, attaches a durable summar
     const stopping = core.execute('browser.teach', { id: tab.id, recording: false });
     await pressing;
     const recording = await stopping;
+    expect(
+      core.require<import('../shared/types').BrowserTab>('browserTabs', tab.id).recordingStartedAt,
+    ).toBeUndefined();
     expect(recording.steps).toHaveLength(3);
     expect(core.store.get<{ recording: boolean }>('browserRecordings', tab.id)?.recording).toBe(
       false,

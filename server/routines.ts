@@ -4,6 +4,8 @@ import { PublicError } from './public-error';
 import { CronExpressionParser } from 'cron-parser';
 import type { Core } from './core';
 import { uid } from './core';
+import { timerSleepMs } from './routine-timer';
+import { triggerStart, runStateForDelivery, advanceRunState, type RunState } from './routine-run-status';
 import type { Routine } from '../shared/types';
 export function nextOccurrence(
   r: Pick<Routine, 'kind' | 'time' | 'cron' | 'timezone'> & { startAt?: number },
@@ -92,30 +94,52 @@ export function scheduleAgentTask(core: Core, agentId: string, raw: unknown, req
     runNowDeliveryId: delivery.id,
   };
 }
+/** AUD-04-006-A: up to 64 routines per agent. A new routine past the cap is refused, not evicted. */
+export const ROUTINES_PER_AGENT_CAP = 64;
+
 export class Routines {
-  timer: ReturnType<typeof setInterval>;
+  timer?: ReturnType<typeof setTimeout>;
+  /** AUD-03-117-C: each open routine run follows the state of its delivery. Terminal runs are not revisited. */
+  private syncRuns = () => {
+    const open = this.core.store.all<any>('routineRuns').filter((r) => !['succeeded', 'failed', 'interrupted', 'cancelled'].includes(r.status));
+    if (!open.length) return;
+    const deliveries = new Map(this.core.snapshot().deliveries.map((d: any) => [d.id, d.status as string]));
+    for (const run of open) {
+      const target = deliveries.has(run.deliveryId) ? runStateForDelivery(deliveries.get(run.deliveryId)!) : null;
+      if (!target || target === run.status) continue;
+      const next = advanceRunState(run.status as RunState, target);
+      if (next) this.core.store.put('routineRuns', { ...run, status: next, updatedAt: Date.now() });
+    }
+  };
   constructor(readonly core: Core) {
     for (const row of core.store.all<any>('lessonRuns'))
       if (row.status === 'running') core.store.put('lessonRuns', { ...row, status: 'interrupted' });
+    core.events.on('change', this.syncRuns);
     core.handlers.set('routine.save', (input) => {
       core.require('agents', input.agentId);
       const old = input.id ? core.require<Routine>('routines', input.id) : undefined;
+      if (!old && core.store.all<Routine>('routines').filter((r) => r.agentId === input.agentId).length >= ROUTINES_PER_AGENT_CAP)
+        throw new PublicError(`Routine limit of ${ROUTINES_PER_AGENT_CAP} per agent reached; delete one before adding another`);
       const nextRun = nextOccurrence(input);
-      return core.store.put('routines', {
+      const saved = core.store.put('routines', {
         ...old,
         ...input,
         id: old?.id || uid('routine'),
         createdAt: old?.createdAt || Date.now(),
         nextRun,
       });
+      this.rearm();
+      return saved;
     });
     core.handlers.set('routine.toggle', ({ id, enabled }) => {
       const r = core.require<Routine>('routines', id);
-      return core.store.put('routines', {
+      const toggled = core.store.put('routines', {
         ...r,
         enabled,
         nextRun: enabled ? nextOccurrence(r) : r.nextRun,
       });
+      this.rearm();
+      return toggled;
     });
     core.handlers.set('routine.delete', ({ id }) => {
       core.require('routines', id);
@@ -132,11 +156,31 @@ export class Routines {
         sender: 'routine',
         routineId: r.id,
       });
+      core.store.put('routineRuns', { id: d.id, routineId: r.id, deliveryId: d.id, status: triggerStart('manual'), updatedAt: Date.now() });
       core.store.put('routines', { ...r, lastRun: Date.now() });
       return d;
     });
-    this.timer = setInterval(() => this.tick(), 10000);
+    this.scheduleTick();
+  }
+  /** AUD-01-088: sleeps until the earliest enabled routine is due, clamped to 2 s to 60 s; re-armed on every save. */
+  private scheduleTick() {
+    const due = this.core.store
+      .all<Routine>('routines')
+      .filter((r) => r.enabled && typeof r.nextRun === 'number')
+      .map((r) => r.nextRun);
+    const wait = timerSleepMs(due.length ? Math.min(...due) : null, Date.now());
+    this.timer = setTimeout(() => {
+      try {
+        this.tick();
+      } finally {
+        this.scheduleTick();
+      }
+    }, wait);
     this.timer.unref();
+  }
+  private rearm() {
+    clearTimeout(this.timer);
+    this.scheduleTick();
   }
   async replay(r: Routine) {
     const key = 'lesson-' + r.id;
@@ -207,6 +251,7 @@ export class Routines {
     }
   }
   close() {
-    clearInterval(this.timer);
+    this.core.events.off('change', this.syncRuns);
+    clearTimeout(this.timer);
   }
 }

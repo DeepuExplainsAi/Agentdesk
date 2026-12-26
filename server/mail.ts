@@ -3,6 +3,15 @@ import { connect as tlsConnect } from 'node:tls';
 import { randomBytes, createHash } from 'node:crypto';
 import { resolvePublicUrl } from './network-policy';
 import { PublicError } from './public-error';
+import { MailPool } from './mail-pool';
+
+/** Spec file 04 row 185 leaves the pool size open; the service keeps up to four IMAP connections. */
+const MAIL_IMAP_POOL_MAX = 4;
+/** How often idle pooled connections are checked against the protocol eviction limit. */
+const MAIL_POOL_SWEEP_MS = 30000;
+
+/** A server refusal at LOGIN: a bad credential, not a pool failure, so it does not freeze growth. */
+class MailLoginRefused extends PublicError {}
 import { uid, type Core } from './core';
 import type { Secrets } from './secrets';
 import type { Depth } from './depth';
@@ -39,7 +48,15 @@ export class MailWire {
     });
     socket.on('error', () => this.fail());
     socket.on('close', () => this.fail());
-    socket.setTimeout(10000, () => this.fail());
+    socket.on('timeout', () => this.fail());
+    socket.setTimeout(10000);
+  }
+  /** A parked pooled connection has no inactivity timeout; the pool sweep closes it. */
+  park() {
+    this.socket.setTimeout(0);
+  }
+  unpark() {
+    this.socket.setTimeout(10000);
   }
   static async open(config: Config, port: number) {
     noLines(config.host);
@@ -91,14 +108,42 @@ export class MailWire {
     this.socket.destroy();
   }
 }
+async function imapCommand(wire: MailWire, text: string) {
+  const tag = 'a' + randomBytes(10).toString('hex');
+  const output = await wire.command(
+    tag + ' ' + text,
+    new RegExp(`(?:^|\\r\\n)${tag} (?:OK|NO|BAD) [^\\r\\n]*\\r\\n$`),
+  );
+  if (!output.includes(tag + ' OK ')) throw new PublicError('Mail server refused operation');
+  return output;
+}
+
 export class MailService {
+  /** Spec file 00, row 253: called once for each message a sync adds (not for messages already projected). */
+  onNewMessage?: (message: { messageId: string; from: string }) => void;
+  private readonly imap: MailPool<MailWire>;
+  private readonly sweepTimer: NodeJS.Timeout;
   constructor(
     readonly core: Core,
     readonly secrets: Secrets,
     readonly depth: Depth,
   ) {
+    this.imap = new MailPool<MailWire>({
+      protocol: 'imap',
+      max: MAIL_IMAP_POOL_MAX,
+      now: () => Date.now(),
+      open: () => this.openImap(),
+      close: (wire) => wire.close(),
+      usable: (wire) => !wire.closed,
+      freezes: (error) => !(error instanceof MailLoginRefused),
+      // No mail throttle response is parsed yet, so nothing calls throttle(); the notice has no sink.
+      onThrottle: () => {},
+    });
+    this.sweepTimer = setInterval(() => this.imap.sweep(), MAIL_POOL_SWEEP_MS);
+    this.sweepTimer.unref();
     core.handlers.set('mail.configure', (input) => {
       secrets.set('mail-config', JSON.stringify(input));
+      this.imap.reset();
       core.store.put('mailStatus', {
         id: 'mail',
         configured: true,
@@ -188,26 +233,24 @@ export class MailService {
       for (const m of this.core.store.all('mailMessages')) this.applyLabels(m);
     });
   }
+  /** Stops the sweep and closes idle pooled connections; connections in use close when released. */
+  close() {
+    clearInterval(this.sweepTimer);
+    this.imap.reset();
+  }
   config() {
     const c = this.secrets.get('mail-config');
     if (!c) throw new PublicError('Configure a mail server first');
     return JSON.parse(c) as Config;
   }
   async sync() {
-    const config = this.config(),
-      wire = await MailWire.open(config, config.imapPort);
-    const command = async (text: string) => {
-      const tag = 'a' + randomBytes(10).toString('hex');
-      const output = await wire.command(
-        tag + ' ' + text,
-        new RegExp(`(?:^|\\r\\n)${tag} (?:OK|NO|BAD) [^\\r\\n]*\\r\\n$`),
-      );
-      if (!output.includes(tag + ' OK ')) throw new PublicError('Mail server refused operation');
-      return output;
-    };
+    const config = this.config();
+    const lease = await this.imap.acquire();
+    const wire = lease.client;
+    const command = (text: string) => imapCommand(wire, text);
+    let broken = false;
+    wire.unpark();
     try {
-      await wire.read(/^\* OK[^\r\n]*\r\n/);
-      await command('LOGIN ' + quote(config.user) + ' ' + quote(config.password));
       const folders = await command('LIST "" "*"');
       const names = [...folders.matchAll(/^\* LIST .* "((?:[^"\\]|\\.)*)"\r?$/gm)]
         .map((m) => m[1].replace(/\\(.)/g, '$1'))
@@ -243,6 +286,7 @@ export class MailService {
           });
         }
       }
+      const previous = new Set(this.core.store.all<any>('mailMessages').map((m) => m.id));
       this.core.store.transaction(() => {
         for (const row of this.core.store.all<any>('mailMessages'))
           this.core.store.remove('mailMessages', row.id);
@@ -259,10 +303,35 @@ export class MailService {
           lastSync: Date.now(),
         });
       });
+      for (const row of records) if (!previous.has(row.id)) this.onNewMessage?.({ messageId: row.id, from: row.from });
       return { folders: names, messages: records.length };
+    } catch (error) {
+      broken = true;
+      throw error;
     } finally {
-      wire.close();
+      wire.park();
+      lease.release(broken);
     }
+  }
+
+  private async openImap(): Promise<MailWire> {
+    const config = this.config();
+    const wire = await MailWire.open(config, config.imapPort);
+    try {
+      await wire.read(/^\* OK[^\r\n]*\r\n/);
+    } catch (error) {
+      wire.close();
+      throw error;
+    }
+    try {
+      await imapCommand(wire, 'LOGIN ' + quote(config.user) + ' ' + quote(config.password));
+    } catch (error) {
+      wire.close();
+      if (error instanceof PublicError && error.message === 'Mail server refused operation')
+        throw new MailLoginRefused(error.message);
+      throw error;
+    }
+    return wire;
   }
   async send(id: string) {
     const draft = this.core.require<any>('mailDrafts', id);

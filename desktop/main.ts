@@ -1,6 +1,7 @@
 import { readWindowState, writeWindowState } from './window-state';
 import { readFileSync } from 'node:fs';
 import { UpdateManager, numericVersion } from './update-manager';
+import { waitingQuestionCount } from './questions-count';
 import {
   app,
   BrowserWindow,
@@ -14,21 +15,42 @@ import {
   Notification,
 } from 'electron';
 import { join } from 'node:path';
-import { desktopKey, allowedNavigation, linuxAutoStart } from './security';
+import { desktopKey, allowedNavigation, linuxAutoStart, secureStoreUsable } from './security';
+import { deepLinksFromArgv, DeepLinkHolder, type DeepLink } from '../server/deep-link-router';
+import { startUpdateSchedule } from './update-schedule';
 let window: BrowserWindow | undefined,
   tray: Tray | undefined,
   child: ReturnType<typeof utilityProcess.fork> | undefined,
   base = '';
+let updateSchedule: ReturnType<typeof startUpdateSchedule> | undefined;
 let quitting = false;
+// Spec file 01 section 1 item 5: deep-link addresses from secondary launches are forwarded to the router.
+const deepLinks = new DeepLinkHolder();
+function holdLast(links: DeepLink[]) {
+  const last = links.at(-1);
+  if (last) deepLinks.holdLink(last);
+}
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
-  app.on('second-instance', () => {
+  app.setAsDefaultProtocolClient('agentdesk');
+  holdLast(deepLinksFromArgv(process.argv).links);
+  app.on('second-instance', (_event, argv) => {
+    holdLast(deepLinksFromArgv(argv).links);
     window?.show();
     window?.focus();
+  });
+  app.on('open-url', (event, url) => {
+    event.preventDefault();
+    try {
+      deepLinks.accept(url);
+    } catch {
+      // A refused address is dropped; the router names the reason in its tests.
+    }
   });
   app.on('window-all-closed', () => {});
   app.on('before-quit', () => {
     quitting = true;
+    updateSchedule?.stop();
     child?.kill();
   });
   void app
@@ -38,9 +60,11 @@ else {
       const root = join(app.getPath('userData'), 'data');
       const key = desktopKey(root, {
         available: () =>
-          safeStorage.isEncryptionAvailable() &&
-          (process.platform !== 'linux' ||
-            safeStorage.getSelectedStorageBackend() !== 'basic_text'),
+          secureStoreUsable({
+            platform: process.platform,
+            encryptionAvailable: safeStorage.isEncryptionAvailable(),
+            backend: process.platform === 'linux' ? safeStorage.getSelectedStorageBackend() : '',
+          }),
         encrypt: (s) => safeStorage.encryptString(s),
         decrypt: (b) => safeStorage.decryptString(b),
       });
@@ -106,13 +130,19 @@ else {
       let updater: UpdateManager | undefined;
       try {
         if (app.isPackaged && updateUrl && updateKey) {
-          updater = new UpdateManager(join(app.getPath('userData'), 'updates'), {
+          const manager = new UpdateManager(join(app.getPath('userData'), 'updates'), {
             manifestUrl: updateUrl,
             publicKey: readFileSync(updateKey, 'utf8'),
             platform: process.platform + '-' + process.arch,
             current: numericVersion(app.getVersion()),
           });
-          updater.confirm(numericVersion(app.getVersion()));
+          manager.confirm(numericVersion(app.getVersion()));
+          updater = manager;
+          updateSchedule = startUpdateSchedule({
+            launchedAt: Date.now(),
+            check: () => manager.check(),
+            onError: () => undefined,
+          });
         }
       } catch {
         updater = undefined;
@@ -136,7 +166,12 @@ else {
             return { available: true, version: (await updater.check()).version };
           if (action === 'stage') return await updater.stage();
           if (action === 'install' || action === 'rollback') {
-            const result = await updater.launch(action === 'rollback');
+            // The true number of waiting questions from the attached server; any failure refuses the launch.
+            const result = await updater.launch(action === 'rollback', undefined, () =>
+              waitingQuestionCount(base, (url, init) =>
+                window!.webContents.session.fetch(url, init as any),
+              ),
+            );
             app.quit();
             return result;
           }

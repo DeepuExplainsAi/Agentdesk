@@ -1,3 +1,5 @@
+import { OAUTH_TIMINGS } from './oauth-refresh';
+
 export type RenewalOutcome = 'renewed' | 'sign-in needed' | 'unchanged on network error';
 export type Account = {
   id: string;
@@ -23,6 +25,8 @@ export class AccountRenewal {
       vault: Vault;
       transport: (url: string, init?: RequestInit) => Promise<Response>;
       now?: () => number;
+      /** Refresh-ahead window; defaults to OAUTH_TIMINGS.refreshAheadMs. */
+      timings?: { refreshAheadMs: number };
     },
   ) {}
   beforeUse(id: string): Promise<RenewalOutcome | undefined> {
@@ -38,7 +42,8 @@ export class AccountRenewal {
       account = this.options.get(id),
       now = this.options.now?.() ?? Date.now();
     if (account.signInNeeded) return 'sign-in needed';
-    if (!account.expiresAt || account.expiresAt > now + 60000) return undefined;
+    const aheadMs = this.options.timings?.refreshAheadMs ?? OAUTH_TIMINGS.refreshAheadMs;
+    if (!account.expiresAt || account.expiresAt > now + aheadMs) return undefined;
     const refresh = vault.get('mcp-refresh-' + id);
     const signIn = () => {
       this.options.save({ ...account, signInNeeded: true });

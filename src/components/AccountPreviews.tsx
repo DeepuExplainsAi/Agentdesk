@@ -26,6 +26,7 @@ export function BillingPreview(props: { onCredits: () => void }) {
           <span>
             <strong>{tr('m7ed91398431c')}</strong>
             <small>{tr('m189361a6ade8')}</small>
+            <span class="soon-reason">{tr('soonPurchase')}</span>
           </span>
           <button class="primary" disabled>
             {tr('md8daba395c47')}
@@ -56,6 +57,7 @@ export function BillingPreview(props: { onCredits: () => void }) {
               <span>
                 <strong>{displayLabel(label)}</strong>
                 <small>{tr('m10b8e8d388c7')}</small>
+                <span class="soon-reason">{tr('soonPurchase')}</span>
               </span>
               <button class="subtle" disabled>
                 {tr('mfd70f8c19e46')}
@@ -71,6 +73,7 @@ export function BillingPreview(props: { onCredits: () => void }) {
             {(label) => <button disabled>{displayLabel(label)}</button>}
           </For>
         </div>
+        <span class="soon-reason">{tr('soonPurchase')}</span>
       </header>
       <section class="preview-group preview-empty">{tr('md40bce8e2246')}</section>
     </div>

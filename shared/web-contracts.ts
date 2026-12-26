@@ -41,7 +41,7 @@ export const webSchemas = {
   'table.list': z.object({ agentId: id.optional() }),
   'table.save': z.object({
     id: id.optional(),
-    name,
+    name: z.string().trim().min(1).max(64),
     columns: z.array(name).min(1).max(30),
     grants: z.array(z.object({ agentId: id, write: z.boolean() })).max(200),
   }),

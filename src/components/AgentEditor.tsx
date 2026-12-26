@@ -8,34 +8,65 @@ import Avatar from './Avatar';
 import Icon from './Icon';
 import { Field, Toggle } from './UI';
 const colors = [260, 0, 24, 45, 85, 150, 173, 195, 215, 235, 275, 305, 330, 350, 28, 48, 210, 0];
+// Draft fallback: the agent record is the primary store (SQLite, agents table). A form whose save
+// failed is kept here, per agent, so that closing it for a menu loses no text.
+const draftKey = (id: string) => `agentdesk:editor-draft:${id}`;
+function readDraft(id: string): Partial<Agent> | null {
+  try {
+    const raw = localStorage.getItem(draftKey(id));
+    return raw ? (JSON.parse(raw) as Partial<Agent>) : null;
+  } catch {
+    return null;
+  }
+}
+function writeDraft(id: string, fields: object) {
+  try {
+    localStorage.setItem(draftKey(id), JSON.stringify(fields));
+  } catch {
+    // Storage full or disabled: the save error stays visible in the form.
+  }
+}
+function clearDraft(id: string) {
+  try {
+    localStorage.removeItem(draftKey(id));
+  } catch {
+    // Nothing to clear when storage is unavailable.
+  }
+}
 export default function AgentEditor(props: {
   agent?: Agent;
   onClose: () => void;
   onCreated: (id: string) => void;
   onPanel?: (name: string) => void;
+  /** Gives the menu rule a way to save this form and close it before a menu opens over it. */
+  registerFlush?: (flush: (() => Promise<void>) | undefined) => void;
 }) {
   const editing = !!props.agent?.id;
-  const [effort, setEffort] = createSignal(props.agent?.effort || 'default');
-  const [avatarStyle, setAvatarStyle] = createSignal(props.agent?.avatarStyle || 'enamel');
-  const [avatarEyes, setAvatarEyes] = createSignal<number | null>(props.agent?.avatarEyes ?? null);
+  // A draft is the text of a form whose last save failed, kept in this browser until a save succeeds.
+  const draft = editing ? readDraft(props.agent!.id) : null;
+  const seed: Partial<Agent> = { ...props.agent, ...(draft ?? {}) };
+  const [effort, setEffort] = createSignal(seed.effort || 'default');
+  const [avatarStyle, setAvatarStyle] = createSignal(seed.avatarStyle || 'enamel');
+  const [avatarEyes, setAvatarEyes] = createSignal<number | null>(seed.avatarEyes ?? null);
   const [faces, setFaces] = createSignal(false);
-  const [name, setName] = createSignal(props.agent?.name || 'New agent');
-  const [title, setTitle] = createSignal(props.agent?.title || '');
-  const [instructions, setInstructions] = createSignal(props.agent?.instructions || '');
-  const [hue, setHue] = createSignal(props.agent?.hue ?? 260);
-  const [shape, setShape] = createSignal(props.agent?.shape ?? 0);
+  const [name, setName] = createSignal(seed.name || 'New agent');
+  const [title, setTitle] = createSignal(seed.title || '');
+  const [instructions, setInstructions] = createSignal(seed.instructions || '');
+  const [hue, setHue] = createSignal(seed.hue ?? 260);
+  const [shape, setShape] = createSignal(seed.shape ?? 0);
   const defaultProvider = () =>
     snapshot()?.providers.find((p) => p.environmentManaged && p.enabled);
   const [selection, setSelection] = createSignal(
     JSON.stringify([
-      props.agent?.provider || defaultProvider()?.id || 'demo',
-      props.agent?.model || defaultProvider()?.models[0] || 'demo-v1',
+      seed.provider || defaultProvider()?.id || 'demo',
+      seed.model || defaultProvider()?.models[0] || 'demo-v1',
     ]),
   );
   const [modelPicker, setModelPicker] = createSignal(false);
-  const [chatColor, setChatColor] = createSignal<ChatColor>(props.agent?.chatColor || 'inherit');
-  const [voiceEnabled, setVoiceEnabled] = createSignal(props.agent?.voiceEnabled !== false);
-  const [spokenReplies, setSpokenReplies] = createSignal(!!props.agent?.spokenReplies);
+  const [chatColor, setChatColor] = createSignal<ChatColor>(seed.chatColor || 'inherit');
+  const [windowTokens, setWindowTokens] = createSignal(seed.contextWindow ?? 16000);
+  const [voiceEnabled, setVoiceEnabled] = createSignal(seed.voiceEnabled !== false);
+  const [spokenReplies, setSpokenReplies] = createSignal(!!seed.spokenReplies);
   const [saveState, setSaveState] = createSignal<'saved' | 'saving' | 'error'>('saved');
   const [busy, setBusy] = createSignal(false);
   const providers = () => snapshot()?.providers.filter((p) => p.enabled) || [];
@@ -95,6 +126,10 @@ export default function AgentEditor(props: {
       chatColor: chatColor(),
       voiceEnabled: voiceEnabled(),
       spokenReplies: spokenReplies(),
+      // Sent only when changed, so an agent that never set a budget keeps the effective default.
+      ...(windowTokens() !== (props.agent?.contextWindow ?? 16000)
+        ? { contextWindow: windowTokens() }
+        : {}),
     };
   };
   const persist = (): Promise<boolean> => {
@@ -110,6 +145,7 @@ export default function AgentEditor(props: {
       .catch(() => false)
       .then(async () => {
         const result = await act('agent.update', input);
+        if (result) clearDraft(props.agent!.id);
         if (version === revision) {
           dirty = !result;
           setSaveState(result ? 'saved' : 'error');
@@ -139,6 +175,7 @@ export default function AgentEditor(props: {
         chatColor,
         voiceEnabled,
         spokenReplies,
+        windowTokens,
       ],
       () => {
         if (!editing) return;
@@ -150,10 +187,26 @@ export default function AgentEditor(props: {
       { defer: true },
     ),
   );
+  // Save-then-close for a menu opened over this editor: keep the text (server, or the local draft
+  // if the save fails), then close, so the menu is never covered. Resolves once the editor is closed.
+  const flush = async () => {
+    clearTimeout(timer);
+    if (editing && (dirty || saveState() !== 'saved')) {
+      const ok = await persist();
+      if (!ok) writeDraft(props.agent!.id, fields());
+    }
+    props.onClose();
+  };
+  props.registerFlush?.(flush);
   onCleanup(() => {
+    props.registerFlush?.(undefined);
     clearTimeout(timer);
     if (dirty) void persist();
   });
+  if (draft) {
+    dirty = true;
+    void persist();
+  }
   async function save(e: SubmitEvent) {
     e.preventDefault();
     if (editing) {
@@ -273,14 +326,6 @@ export default function AgentEditor(props: {
                 avatarEyes() === null &&
                 avatarStyle() === 'enamel'
               }
-              title={
-                hue() === 260 &&
-                shape() === 0 &&
-                avatarEyes() === null &&
-                avatarStyle() === 'enamel'
-                  ? tr('me7a2f2d9cef9')
-                  : undefined
-              }
               onClick={() => {
                 setHue(260);
                 setShape(0);
@@ -290,6 +335,16 @@ export default function AgentEditor(props: {
             >
               {tr('m6cc9c5fc2881')}
             </button>
+            <Show
+              when={
+                hue() === 260 &&
+                shape() === 0 &&
+                avatarEyes() === null &&
+                avatarStyle() === 'enamel'
+              }
+            >
+              <span class="soon-reason">{tr('me7a2f2d9cef9')}</span>
+            </Show>
           </div>
           <div class="shape-picker">
             <For each={Array.from({ length: 12 }, (_, i) => i)}>
@@ -408,6 +463,15 @@ export default function AgentEditor(props: {
               {tr('r16RetrySave')}
             </button>
           </Show>
+          <Field label={tr('m818aab536221')}>
+            <input
+              type="number"
+              min="1024"
+              max="1000000"
+              value={windowTokens()}
+              onInput={(e) => setWindowTokens(+e.currentTarget.value)}
+            />
+          </Field>
           <Field label={displayLabel('Chat color')}>
             <select
               value={chatColor()}

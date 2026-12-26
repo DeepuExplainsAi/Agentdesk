@@ -1,4 +1,13 @@
 import { PublicError } from './public-error';
+import { recordOutbound } from './audit';
+
+function hostOf(url: string) {
+  try {
+    return new URL(url).host;
+  } catch {
+    return '';
+  }
+}
 import { lookup } from 'node:dns/promises';
 import { BlockList, isIP, type LookupFunction } from 'node:net';
 import { Agent, fetch as request } from 'undici';
@@ -66,20 +75,73 @@ export async function resolvePublicUrl(value: string, resolver = lookup, allowQu
     throw new PublicError('Private and reserved network destinations are blocked');
   return { url, addresses };
 }
+/** The model-list validator consumes the same bounded contract for either transport. */
+export interface ModelListResponse {
+  status: number;
+  headers: { get(name: string): string | null };
+  readText(limit: number): Promise<string>;
+}
+export async function modelListFetch(url: string, init: RequestInit): Promise<ModelListResponse> {
+  const response = await customProviderFetch(url, init);
+  return {
+    status: response.status,
+    headers: response.headers,
+    async readText(limit) {
+      const reader = response.body?.getReader();
+      if (!reader) throw new Error('Empty response');
+      const decoder = new TextDecoder();
+      let text = '',
+        bytes = 0;
+      try {
+        for (;;) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          bytes += value.byteLength;
+          if (bytes > limit) throw new Error('Response too large');
+          text += decoder.decode(value, { stream: true });
+        }
+        return text + decoder.decode();
+      } finally {
+        await reader.cancel().catch(() => {});
+      }
+    },
+  };
+}
+
 /** Local fixtures/services require a host-controlled opt-in, never a request parameter. */
-export async function customProviderFetch(url: string, init: RequestInit = {}): Promise<Response> {
-  if (process.env.AGENTDESK_ALLOW_LOCAL_PROVIDERS === '1')
+export async function customProviderFetch(
+  url: string,
+  init: RequestInit = {},
+  beforeDispatch?: () => void,
+): Promise<Response> {
+  const method = init.method || 'GET';
+  if (process.env.AGENTDESK_ALLOW_LOCAL_PROVIDERS === '1') {
+    beforeDispatch?.();
+    recordOutbound({ host: hostOf(url), method, decision: 'allowed' });
     return fetch(url, { ...init, redirect: 'error' });
-  if (new URL(url).protocol !== 'https:')
+  }
+  if (new URL(url).protocol !== 'https:') {
+    recordOutbound({ host: hostOf(url), method, decision: 'denied' });
     throw new PublicError('Custom providers require HTTPS. Local HTTP requires a host opt-in.');
-  return publicFetch(url, init);
+  }
+  return publicFetch(url, init, false, beforeDispatch);
 }
 export async function publicFetch(
   url: string,
   init: RequestInit = {},
   allowQuery = false,
+  beforeDispatch?: () => void,
 ): Promise<Response> {
-  const target = await resolvePublicUrl(url, lookup, allowQuery);
+  const method = init.method || 'GET';
+  let target: Awaited<ReturnType<typeof resolvePublicUrl>>;
+  try {
+    target = await resolvePublicUrl(url, lookup, allowQuery);
+  } catch (error) {
+    recordOutbound({ host: hostOf(url), method, decision: 'denied' });
+    throw error;
+  }
+  beforeDispatch?.();
+  recordOutbound({ host: hostOf(url), method, decision: 'allowed' });
   const chosen = target.addresses[0];
   const agent = new Agent({
     headersTimeout: 15000,

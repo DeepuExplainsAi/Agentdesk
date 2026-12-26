@@ -130,6 +130,9 @@ export class UpdateManager {
   async launch(
     rollback = false,
     launch: (command: string, argv: string[]) => Promise<void> = launchProcess,
+    questionsPending: () => Promise<number> = async () => {
+      throw Error('Waiting-question count unavailable; the update will not restart the app');
+    },
   ) {
     if (this.busy) throw Error('Update already in progress');
     this.busy = true;
@@ -141,6 +144,9 @@ export class UpdateManager {
           rollback ? 'No previously confirmed signed installation' : 'Stage an update first',
         );
       const path = this.validateArtifact(manifest);
+      // Never restart while a question waits for an answer. An unreadable count refuses too.
+      const waiting = await questionsPending();
+      if (waiting > 0) throw Error('Update deferred: a question is waiting for an answer');
       await launch(
         this.config.platform.startsWith('darwin') ? '/usr/bin/open' : path,
         this.config.platform.startsWith('darwin') ? ['-W', path] : [],

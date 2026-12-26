@@ -1,0 +1,78 @@
+import { it, expect } from 'vitest';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { Store } from '../server/db';
+
+// Spec file 03 row "Thread Read Tracking and Baselines" (AUD-03-025):
+// Member Read Bookmark (composite thread and member key, cascading thread key) and Baseline (thread key, cascading).
+const thread = (id: string) => ({ id, agentId: 'a1', name: 'T', archived: false, createdAt: 1 }) as any;
+
+it('migration 18 creates the bookmark and baseline tables with their keys', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-read-tracking-'));
+  const store = new Store(dir);
+  try {
+    const bm = store.db.prepare("PRAGMA table_info('thread_read_bookmarks')").all() as Array<{ name: string; pk: number }>;
+    expect(bm.map((c) => c.name)).toEqual(expect.arrayContaining(['thread_id', 'member_id', 'through_message_id', 'updated_at']));
+    expect(bm.filter((c) => c.pk > 0).map((c) => c.name).sort()).toEqual(['member_id', 'thread_id']);
+    const bl = store.db.prepare("PRAGMA table_info('thread_read_baselines')").all() as Array<{ name: string; pk: number }>;
+    expect(bl.map((c) => c.name)).toEqual(expect.arrayContaining(['thread_id', 'through_message_id', 'initialized_at']));
+    expect(bl.filter((c) => c.pk > 0).map((c) => c.name)).toEqual(['thread_id']);
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=18').get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('one bookmark per thread and member, and one baseline per thread; the thread must exist', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-read-tracking-keys-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    const bm = store.db.prepare('INSERT INTO thread_read_bookmarks(thread_id, member_id, through_message_id, updated_at) VALUES (?,?,?,?)');
+    bm.run('t1', 'm1', 'msg-1', '2026-01-01T00:00:00Z');
+    bm.run('t1', 'm2', null, '2026-01-01T00:00:00Z');
+    expect(() => bm.run('t1', 'm1', 'msg-2', '2026-01-02T00:00:00Z')).toThrow();
+    expect(() => bm.run('missing', 'm1', null, '2026-01-01T00:00:00Z')).toThrow();
+    const bl = store.db.prepare('INSERT INTO thread_read_baselines(thread_id, through_message_id, initialized_at) VALUES (?,?,?)');
+    bl.run('t1', 'msg-1', '2026-01-01T00:00:00Z');
+    expect(() => bl.run('t1', 'msg-2', '2026-01-02T00:00:00Z')).toThrow();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('deleting the thread removes its bookmarks and baseline', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-read-tracking-cascade-'));
+  const store = new Store(dir);
+  try {
+    store.put('threads', thread('t1'));
+    store.db.prepare('INSERT INTO thread_read_bookmarks(thread_id, member_id, through_message_id, updated_at) VALUES (?,?,?,?)').run('t1', 'm1', null, '2026-01-01T00:00:00Z');
+    store.db.prepare('INSERT INTO thread_read_baselines(thread_id, through_message_id, initialized_at) VALUES (?,?,?)').run('t1', null, '2026-01-01T00:00:00Z');
+    store.remove('threads', 't1');
+    const n = store.db.prepare('SELECT (SELECT COUNT(*) FROM thread_read_bookmarks) + (SELECT COUNT(*) FROM thread_read_baselines) AS n').get() as { n: number };
+    expect(n.n).toBe(0);
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+it('an older database gains the read tables on open and keeps its threads', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ad-read-tracking-old-'));
+  let store = new Store(dir);
+  store.put('threads', thread('t-old'));
+  store.db.exec('DROP TABLE IF EXISTS thread_read_bookmarks; DROP TRIGGER IF EXISTS thread_messages_search_insert; DROP TRIGGER IF EXISTS thread_messages_search_update; DROP TRIGGER IF EXISTS thread_messages_search_delete; DROP INDEX IF EXISTS provider_history_items_pending; DROP INDEX IF EXISTS provider_history_turns_pending; DROP INDEX IF EXISTS provider_history_jobs_pending; DROP TABLE IF EXISTS provider_history_staging_items; DROP TABLE IF EXISTS provider_history_staging_turns; DROP INDEX IF EXISTS mailbox_deliveries_message; DROP INDEX IF EXISTS mailbox_deliveries_recipient; DROP INDEX IF EXISTS agent_waits_agent; DROP INDEX IF EXISTS agent_waits_routine; DROP INDEX IF EXISTS agent_routines_owner; DROP INDEX IF EXISTS agent_waits_agent; DROP INDEX IF EXISTS agent_waits_routine; DROP INDEX IF EXISTS attachment_files_owner; DROP INDEX IF EXISTS attachment_files_owner_attachment; DROP TABLE IF EXISTS agent_routine_runs; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=33; DROP TABLE IF EXISTS agent_routine_schedules; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=32; DROP TABLE IF EXISTS agent_memory_search; DROP TABLE IF EXISTS agent_memory_selections; DROP TABLE IF EXISTS agent_memories; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=31; DROP TABLE IF EXISTS agent_usage_activity; DROP TABLE IF EXISTS agent_usage_records; DROP TABLE IF EXISTS agent_usage_checkpoints; DROP TABLE IF EXISTS agent_skill_loads; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=30; DROP TABLE IF EXISTS attachment_files; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=29; DROP TABLE IF EXISTS agent_waits; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=28; DROP TABLE IF EXISTS agent_routines; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=27; DROP TABLE IF EXISTS agent_waits; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=26; DROP TABLE IF EXISTS mailbox_queue_state; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=25; DROP TABLE IF EXISTS mailbox_idempotency_keys; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=24; DROP TABLE IF EXISTS mailbox_deliveries; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=23; DROP TABLE IF EXISTS mailbox_messages; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=22; DROP TABLE IF EXISTS provider_history_import_jobs; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=21; DROP TABLE IF EXISTS thread_message_search; DROP TABLE IF EXISTS thread_message_search_map; DROP TABLE IF EXISTS thread_message_search_state; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=20; DROP TABLE IF EXISTS thread_file_touches; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version=19; DROP TABLE IF EXISTS thread_read_baselines; DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version=34; DELETE FROM migrations WHERE version = 18;');
+  store.close();
+  store = new Store(dir);
+  try {
+    expect(store.db.prepare("SELECT name FROM sqlite_master WHERE name='thread_read_baselines'").get()).toBeDefined();
+    expect(store.db.prepare('SELECT version FROM migrations WHERE version=18').get()).toBeDefined();
+    expect(store.db.prepare("SELECT thread_id FROM thread_projection WHERE thread_id='t-old'").get()).toBeDefined();
+  } finally {
+    store.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

@@ -2,7 +2,7 @@ import { parsePalette, type Palette } from '../shared/palette';
 import { createSignal } from 'solid-js';
 export type Appearance = {
   theme: 'dark' | 'light' | 'system';
-  accent: 'purple' | 'blue' | 'green';
+  accent: 'purple' | 'blue';
   zoom: number;
   font: number;
   motion: boolean;

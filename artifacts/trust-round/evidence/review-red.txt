@@ -1,0 +1,59 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:562996) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/provider-preferences.test.ts (2 tests | 1 failed) 192ms
+   ✓ validates named keys before saving, sequences names, assigns only exposed models and retains context size 164ms
+   × retains the legacy 16000-token fallback for an existing agent without a stored window or provider policy 26ms
+(node:563011) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/runner-config.test.ts (1 test | 1 failed) 80ms
+   × keeps a coherent executable, arguments and environment if the provider is edited during preparation 78ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/provider-preferences.test.ts > retains the legacy 16000-token fallback for an existing agent without a stored window or provider policy
+AssertionError: expected { id: 'demo', mode: 'size', …(1) } to match object { mode: 'size', tokens: 16000 }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "mode": "size",
+-   "tokens": 16000,
++   "tokens": 200000,
+  }
+
+ ❯ tests/provider-preferences.test.ts:164:68
+    162|     const { contextWindow: _, ...legacy } = created;
+    163|     core.store.put('agents', legacy);
+    164|     expect(contextPolicy(core, core.require('agents', legacy.id))).toM…
+       |                                                                    ^
+    165|       mode: 'size',
+    166|       tokens: 16000,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/runner-config.test.ts > keeps a coherent executable, arguments and environment if the provider is edited during preparation
+AssertionError: expected 'old:new' to be 'old:old' // Object.is equality
+
+Expected: "old:old"
+Received: "old:new"
+
+ ❯ tests/runner-config.test.ts:71:20
+     69|     release();
+     70|     await call;
+     71|     expect(output).toBe('old:old');
+       |                    ^
+     72|   } finally {
+     73|     release();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 1 passed (3)
+   Start at  14:23:26
+   Duration  1.23s (import 52%, tests 29%, transform 17%, worker 1%)

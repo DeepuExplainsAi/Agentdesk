@@ -145,7 +145,7 @@ it('retains unknown usage as unknown rather than fabricating a demo price, and c
   expect(message.text).toContain('Use oranges, not apples');
   expect(core.store.all('steering')).toEqual([]);
 });
-it('persists a sanitized partial-output provider error and retries as a new delivery without losing context', async () => {
+it('persists a sanitized partial-output provider error and retries in place without losing context', async () => {
   registerProviders(core, secrets, runtime, { openRouterKey: 'fixture-private-key' });
   const a = await core.execute('agent.create', {
     name: 'Retry fixture',
@@ -169,7 +169,7 @@ it('persists a sanitized partial-output provider error and retries as a new deli
     delta('Successful retry fixture');
   };
   const retry = await core.execute('delivery.retry', { id: d.id, clientMessageId: 'retry-turn' });
-  expect(retry.id).not.toBe(d.id);
+  expect(retry.id).toBe(d.id);
   expect((await settled(retry.id)).status).toBe('complete');
   expect(core.snapshot().messages.at(-1)?.text).toBe('Successful retry fixture');
 });

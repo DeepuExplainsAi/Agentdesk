@@ -101,6 +101,7 @@ const reads = new Set([
   'workspace.snapshot',
   'workspace.export',
   'workspace.backup',
+  'workspace.preview',
   'skill.export',
   'browser.view',
   'browser.snapshot',

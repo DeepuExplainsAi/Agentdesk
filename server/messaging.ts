@@ -15,6 +15,8 @@ export type IncomingChat = {
 };
 const digest = (s: string) => createHash('sha256').update(s).digest('hex');
 export class Messaging {
+  /** Spec file 00, row 253: called once for each accepted incoming message (not for duplicates or refusals). */
+  onMessage?: (message: { id: string; channel: string; user: string }) => void;
   timer: ReturnType<typeof setInterval>;
   sockets = new Map<string, WebSocket>();
   busy = new Set<string>();
@@ -179,7 +181,10 @@ export class Messaging {
     if (this.receiving.has(key)) return { duplicate: true };
     this.receiving.add(key);
     try {
-      return await this.receive(id, event);
+      const delivery = await this.receive(id, event);
+      if (!(delivery as { duplicate?: boolean }).duplicate)
+        this.onMessage?.({ id: `${id}:${event.eventId}`, channel: event.thread, user: event.sender });
+      return delivery;
     } finally {
       this.receiving.delete(key);
     }

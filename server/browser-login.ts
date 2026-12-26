@@ -1,5 +1,6 @@
 import { currentActor } from './request-context';
 import { PublicError } from './public-error';
+import { isSecureInputUrl, secureFormProblem, urlCarriesSecret } from './secure-input';
 import { uid } from './core';
 import type { BrowserService } from './browser';
 import type { BrowserTab } from '../shared/types';
@@ -22,8 +23,8 @@ export function registerBrowserLogin(browser: BrowserService) {
       origin = new URL(page.url()).origin;
     if (input.expectedOrigin && input.expectedOrigin !== origin)
       throw new PublicError('Login origin changed; request new host approval');
-    if (!['http:', 'https:'].includes(new URL(page.url()).protocol))
-      throw new PublicError('Secure input requires a reviewed web origin');
+    if (!isSecureInputUrl(page.url()))
+      throw new PublicError('Secure input requires an https page');
     if (
       await page
         .locator('[autocomplete*="webauthn"],iframe[src*="captcha"],[class*="captcha"]')
@@ -40,6 +41,13 @@ export function registerBrowserLogin(browser: BrowserService) {
       !(await password.evaluate((el: any) => el.tagName === 'INPUT' && el.type === 'password'))
     )
       throw new PublicError('Stale or non-password login ref');
+    // Vault Injection Rules checks (2) and (3): top-level frame and a non-GET form.
+    const facts = await password.evaluate((el: any) => ({
+      inTopFrame: el.ownerDocument.defaultView === el.ownerDocument.defaultView.top,
+      method: el.form ? String(el.form.method || '') : '',
+    }));
+    const formProblem = secureFormProblem(facts);
+    if (formProblem) throw new PublicError(formProblem);
     // Re-check after awaited DOM validation: concurrent approvals must not both submit.
     if (attempted.has(input.id))
       throw new PublicError('No secret retry; take over and complete this login manually');
@@ -48,6 +56,11 @@ export function registerBrowserLogin(browser: BrowserService) {
     browser.captureProtected.add(input.id);
     core.trace('secret.capture-paused', input.id);
     let safe = false;
+    // Protected Secret State (row 22): navigations carrying the secret are aborted until the page is scanned clean.
+    const secretsInFlight = [value, username].filter((s) => s.length > 0);
+    const guard = (route: any) =>
+      urlCarriesSecret(route.request().url(), secretsInFlight) ? route.abort() : route.continue();
+    await page.route('**/*', guard);
     try {
       if (input.usernameRef && username) {
         const field = page.locator(`[data-agentdesk-ref="${input.usernameRef}"]`);
@@ -94,6 +107,7 @@ export function registerBrowserLogin(browser: BrowserService) {
         .catch(() => true));
       core.trace('secret.page-scanned', input.id, safe ? 'clear' : 'capture-blocked');
       if (safe) browser.captureProtected.delete(input.id);
+      if (safe) await page.unroute('**/*', guard).catch(() => {});
     }
     return { submitted: true, captureAllowed: safe };
   };
@@ -120,8 +134,8 @@ export function registerBrowserLogin(browser: BrowserService) {
       if (tab.takeover || browser.captureProtected.has(tab.id))
         throw new PublicError('Owner takeover blocks login requests');
       const expectedOrigin = new URL(page.url()).origin;
-      if (!['http:', 'https:'].includes(new URL(page.url()).protocol))
-        throw new PublicError('Secure input requires a reviewed web origin');
+      if (!isSecureInputUrl(page.url()))
+        throw new PublicError('Secure input requires an https page');
       challenges.set(requestId, {
         input: { ...input, expectedOrigin },
         expires: Date.now() + 120000,

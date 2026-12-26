@@ -1,4 +1,6 @@
 import { currentActor } from './request-context';
+import { providerSignedIn } from './provider-sign-in';
+import { openEventStream } from './event-stream';
 import { registerTeamDepth } from './team-depth';
 import { remoteAccessAllowed } from './remote-access';
 import { Messaging } from './messaging';
@@ -10,49 +12,119 @@ import { registerWebFeatures } from './web-features';
 import { registerUserState } from './user-state';
 import { actors } from './request-context';
 import { stopProcesses } from './safe-mode';
+import { TeardownRegistry } from './teardown-registry';
+import { startCalendarFeedServer } from './calendar-feed-server';
+import { attachPhoneLink } from './phone-link-wiring';
+import { startHandoffPipe } from './secret-handoff-pipe';
+import { registerCustomProviders } from './custom-provider-commands';
+import { registerExternalAgentCommands } from './external-agent-commands';
+import { registerMessagingCredentialCommands } from './messaging-credential-commands';
+import { registerJoinedServerCommands } from './joined-server-commands';
+import { registerVaultCommands } from './vault-commands';
+import { registerConnectorCommands } from './password-connector-commands';
+import { registerMailAccountCommands } from './mail-account-commands';
+import { registerMcpConnectionCommands } from './mcp-connection-commands';
+import { feedPathSecret } from './calendar-feed';
+import { registerShutdownSteps } from './shutdown-steps';
 import { z } from 'zod';
 import { commandSchemas } from '../shared/contracts';
-import { logRecord } from './structured-log';
+import { logRecord, writeLogLine } from './structured-log';
+import { startStallMonitor } from './stall-monitor';
+import { openStallLog, stallEpisodeLine } from './stall-diagnostic';
 import { registerMcpOAuth } from './mcp-oauth';
 import { MailService } from './mail';
 import { registerCustomers } from './customers';
 import { registerLocalCatalog } from './local-catalog';
+import { registerDiagnostics } from './diagnostics';
 import { RoutineDepth } from './routine-depth';
 import { Depth } from './depth';
 import { registerRunner } from './runner';
 import { WorkflowTriggers } from './workflow-triggers';
+import { RepositoryWatch } from './repository-watch';
 import { registerMcp } from './mcp-client';
 import { registerOrganization } from './organization';
 import { registerSkillBundles } from './skill-bundle';
 import { registerBackup } from './backup';
 import { CommandGateway } from './api-security';
 import { Auth, AccessError, type Identity } from './auth';
-import { publicMessage } from './public-error';
+import { downloadAttachment } from './attachments';
+import { PublicError, publicMessage } from './public-error';
 import { safePath } from './safe-path';
 import './environment';
 import express from 'express';
 import { randomBytes } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
-import { resolve, join } from 'node:path';
+import { resolve, join, dirname } from 'node:path';
 import { Core } from './core';
 import { Store } from './db';
+import { queueCounts, startProcessMonitor } from './process-monitor';
+import { checkpointWal, startWalCheckpointer } from './wal-checkpointer';
+import { startCheckpointLoop } from './wal-checkpoint-wiring';
 import { Runtime } from './runtime';
+import { bootOrder } from './boot-plan';
+import { registerWorkspaceDiscovery } from './workspace-discovery-command';
+import { registerThreadDeletions } from './thread-deletions';
 import { Secrets } from './secrets';
 import { registerProviders } from './providers';
 import { Routines } from './routines';
+import type { Routine } from '../shared/types';
 import { registerKnowledge } from './knowledge';
 import { BrowserService } from './browser';
 import { Workflows } from './workflows';
 import { registerSettings } from './settings';
+import { storageAlertCode } from './busy-retry';
+// AUD-01-001-AZ: the boot plan is validated before any service starts (unknown or cyclic plans throw).
+bootOrder();
 const dir = resolve(process.env.AGENTDESK_DATA_DIR || '.agentdesk');
-export const core = new Core(new Store(dir));
+export const core = new Core(await Store.open(dir));
+// Spec file 00, row 223: WAL checkpoints run on a worker thread, every 60 seconds, stopped at shutdown.
+const stopWalCheckpoints = startWalCheckpointer(join(dir, 'agentdesk.db'), 60000);
+// AUD-03-001: the automatic checkpoint rises to 8,000 frames while the checkpointer worker runs.
+core.store.useWorkerCheckpoints(true);
+// Spec file 01, section 8.9 row 2: the counting checkpoint loop runs off real store commits; stopped before the store closes.
+const walCheckpoints = startCheckpointLoop(core.store, {
+  runPass: () => checkpointWal(join(dir, 'agentdesk.db')),
+  walPath: join(dir, 'agentdesk.db-wal'),
+  tickMs: 1000,
+});
 const runtime = new Runtime(core);
+// Spec file 01, section 8.9: resource samples go to the data folder; stopped at shutdown.
+const stopResourceMonitor = startProcessMonitor(dir, () =>
+  queueCounts({
+    activeRuns: runtime.active.size,
+    deliveries: core.snapshot().deliveries,
+    attentionEntries: core.attentionQueue().length,
+  }),
+);
+// AUD-01-004-E: the main-thread stall monitor writes each capture episode to the diagnostic log.
+const stallLog = openStallLog(dir);
+const stallMonitor = startStallMonitor({
+  onCapture: (episode) => stallLog.append(stallEpisodeLine(episode, Date.now())),
+});
 const secrets = new Secrets(core.store);
+// AUD-03-112: a provider with no credential holds its lanes at sign-in.
+runtime.providerSignedIn = (providerId) => providerSignedIn(core.store, secrets, providerId);
 registerProviders(core, secrets, runtime);
+// Spec file 03 row 077 (AUD-03-077-B): custom provider save with endpoint record and sealed key.
+registerCustomProviders(core, secrets);
+// Spec file 03 row 161 (AUD-03-078-B): external agent definitions with sealed values.
+registerExternalAgentCommands(core, secrets);
+// Spec file 03 row 079 (AUD-03-079-B): messaging credentials; reads return field names only.
+registerMessagingCredentialCommands(core, secrets);
+// Spec file 03 row 083 (AUD-03-083-B): joined remote servers; the session bearer is sealed.
+registerJoinedServerCommands(core, secrets);
+// Spec file 03 row 084 (AUD-03-084-B): personal vault commands; lists are redacted.
+registerVaultCommands(core, secrets);
+// Spec file 03 row 085 (AUD-03-085-B): external password-manager connector slots; tokens are sealed.
+registerConnectorCommands(core, secrets);
+// Spec file 03 row 088 (AUD-03-088-B): mail accounts; passwords are sealed and never listed.
+registerMailAccountCommands(core, secrets);
+// Spec file 03 row 163 (AUD-03-080-B): MCP connection list; tokens and secrets are never returned.
+registerMcpConnectionCommands(core, secrets);
 registerRunner(core, secrets, runtime);
 registerAdapters(core, secrets);
 const depth = new Depth(core, runtime);
-new MailService(core, secrets, depth);
+const mail = new MailService(core, secrets, depth);
 registerCustomers(core);
 registerLocalCatalog(core);
 const messaging = new Messaging(core, secrets);
@@ -69,19 +141,53 @@ runtime.onComplete = (d, text) => {
     void core.execute('agent.review', { agentId: d.agentId }).catch(() => {});
 };
 const routines = new Routines(core);
+// Spec file 01, section 6.1 row 7: loopback calendar feed of enabled routines; the secret is per process (encrypted persistence not built).
+const calendarFeed = await startCalendarFeedServer({
+  secret: feedPathSecret(),
+  routines: () =>
+    core.store
+      .all<Routine>('routines')
+      .filter((r) => r.enabled)
+      .map((r) => ({ id: r.id, title: r.name, start: r.nextRun, durationMs: 0 })),
+});
 registerKnowledge(core, secrets);
 const browser = new BrowserService(core, secrets);
 const workflows = new Workflows(core, runtime);
 registerSettings(core);
 registerSkillBundles(core);
 registerBackup(core);
+registerDiagnostics(core);
 registerOrganization(core);
 registerMcp(core, secrets);
 registerMcpOAuth(core, secrets);
+// AUD-00-046-B: welcome-back discovery searches the folder that holds the data directory.
+registerWorkspaceDiscovery(core, [dirname(dir)]);
+// AUD-03-020-C: offline clients reconcile deleted messages through thread.deletions.
+registerThreadDeletions(core);
 const webFeatures = registerWebFeatures(core, secrets);
 registerUserState(core);
 registerTeamDepth(core, currentActor);
 const workflowTriggers = new WorkflowTriggers(core, secrets);
+// Spec file 00, row 253: new mail is an email event for enabled email triggers.
+mail.onNewMessage = (message) => {
+  void workflowTriggers.dispatchEmail(message);
+};
+// Spec file 00, row 253: an accepted chat message is a chat event for enabled chat triggers.
+messaging.onMessage = (message) => {
+  void workflowTriggers.dispatchChat(message);
+};
+// Spec file 00, row 253: branch pushes of the watched repositories (source hosting connector) are offered to repository triggers.
+// The poll interval is a decision: the spec names none. With no connector saved the watch makes no request.
+const REPOSITORY_POLL_MS = 300_000;
+const repositoryWatch = new RepositoryWatch({
+  store: core.store,
+  secrets,
+  triggers: workflowTriggers,
+  fetch,
+});
+const stopRepositoryWatch = repositoryWatch.start(REPOSITORY_POLL_MS, (message) =>
+  writeLogLine(JSON.stringify({ event: 'repository-watch-error', message })),
+);
 const app = express();
 const token = randomBytes(32).toString('hex');
 writeFileSync(safePath(dir, 'api-token'), token, { mode: 0o600 });
@@ -109,7 +215,7 @@ app.use((req, res, next) => {
   const start = Date.now();
   res.on('finish', () => {
     if (process.env.AGENTDESK_LOG_REQUESTS === '1')
-      console.log(
+      writeLogLine(
         logRecord('request', {
           status: res.statusCode,
           method: req.method,
@@ -232,14 +338,18 @@ app.get('/api/schema', (_req, res) =>
 app.get('/api/files/:messageId/:index', (req, res) => {
   try {
     const actor = res.locals.identity as Identity;
-    const m = auth.snapshot(actor).messages.find((m) => m.id === req.params.messageId);
-    const f = m?.attachments?.[Number(req.params.index)];
-    if (!f || m?.deletedAt) throw new Error();
-    const match = /^data:[^;]*;base64,(.*)$/.exec(f.content);
-    if (!match) throw new Error();
-    res.type('application/octet-stream').attachment(f.name).send(Buffer.from(match[1], 'base64'));
-  } catch {
-    res.status(404).json({ error: 'File unavailable' });
+    const file = downloadAttachment({
+      db: core.store.db,
+      actor,
+      find: (id) => auth.snapshot(actor).messages.find((m) => m.id === id),
+      messageId: String(req.params.messageId),
+      index: Number(req.params.index),
+    });
+    res.type('application/octet-stream').attachment(file.name).send(file.bytes);
+  } catch (error) {
+    res.status(404).json({
+      error: error instanceof PublicError ? error.message : 'File unavailable',
+    });
   }
 });
 app.get('/api/health', (_req, res) => res.json({ ok: true }));
@@ -287,6 +397,7 @@ app.post('/api/command', async (req, res) => {
         e.name === 'ZodError'
           ? 'Invalid input. Check the highlighted values and try again.'
           : publicMessage(e),
+        ...(storageAlertCode(e) ? { code: storageAlertCode(e) } : {}),
     });
   }
 });
@@ -298,27 +409,10 @@ app.get('/api/events', (req, res) => {
   }
   streams++;
   core.events.setMaxListeners(12);
-  res.writeHead(200, {
-    'Content-Type': 'text/event-stream',
-    Connection: 'keep-alive',
-    'Cache-Control': 'no-cache',
-    'X-Accel-Buffering': 'no',
-  });
-  res.write('event: ready\ndata: {}\n\n');
-  // No protected payloads in SSE. Every event/heartbeat revalidates session and grants.
-  const changed = () => {
-    if (!auth.resolve(req)) {
-      res.end();
-      return;
-    }
-    res.write('event: change\ndata: {}\n\n');
-  };
-  core.events.on('change', changed);
-  const timer = setInterval(changed, 20000);
+  // The keep-alive is a `ping` the client ignores (Batch 25 K3); only `change` refetches.
+  openEventStream(req, res, { events: core.events, resolve: () => auth.resolve(req) });
   req.on('close', () => {
     streams--;
-    clearInterval(timer);
-    core.events.off('change', changed);
   });
 });
 app.use('/api', (_req, res) => {
@@ -336,26 +430,61 @@ app.use((err: any, _req: any, res: any, _next: any) => {
 const server = app.listen(
   Number(process.env.PORT ?? 3001),
   process.env.AGENTDESK_BIND_HOST || '0.0.0.0',
-  () => console.log(JSON.stringify({ event: 'ready', port: (server.address() as any)?.port })),
+  () => writeLogLine(JSON.stringify({ event: 'ready', port: (server.address() as any)?.port })),
 );
+// Spec file 00 row 245 (AUD-00-245-J): the phone link state, pairing commands and WebSocket bridge.
+const phoneLink = attachPhoneLink(server, core, secrets);
+// Spec file 00 row 656 (AUD-00-239-E): the password-manager handoff socket; its pointer file lives in the data folder.
+// A long data folder can exceed the socket path limit; the handoff is then unavailable, and the app still starts.
+const handoffPipe = await startHandoffPipe({ dataDir: dir, extension, store: core.store, secrets }).catch((error: Error) => {
+  writeLogLine(JSON.stringify({ event: 'handoff-pipe-unavailable', message: error.message }));
+  return { close: async () => {} };
+});
 let closing = false;
 const shutdown = async () => {
   if (closing) return;
   closing = true;
-  console.log(logRecord('shutdown'));
-  workflowTriggers.close();
-  workflows.close();
-  routines.close();
-  runtime.close();
-  depth.close();
-  operations.close();
-  messaging.close();
-  stopProcesses();
-  server.close();
-  server.closeAllConnections();
-  await browser.close();
-  await Promise.all([runtime.settle(), depth.settle()]);
-  core.store.close();
+  writeLogLine(logRecord('shutdown'));
+  // Spec file 01, section 8.9: priority-ordered teardown; the database closes last.
+  const teardown = new TeardownRegistry();
+  // Spec file 01 section 8.9, priority 8.5: the Stall Stack Worker stops before the resource monitor.
+  teardown.register(8.5, 'Stall Stack Worker', async () => (await stallMonitor).close());
+  registerShutdownSteps(teardown, {
+    stopResourceMonitor,
+    browserClose: () => browser.close(),
+    messagingClose: async () => {
+      await phoneLink.close();
+      messaging.close();
+    },
+    serverClose: async () => {
+      server.close();
+      server.closeAllConnections();
+      await handoffPipe.close();
+    },
+    calendarFeedClose: () => calendarFeed.close(),
+    routinesClose: () => routines.close(),
+    workflowTriggersClose: () => {
+      stopRepositoryWatch();
+      workflowTriggers.close();
+    },
+    workflowsClose: () => workflows.close(),
+    mailClose: () => mail.close(),
+    runtimeClose: () => runtime.close(),
+    runtimeSettle: async () => {
+      await Promise.all([runtime.settle(), depth.settle()]);
+    },
+    depthClose: () => depth.close(),
+    operationsClose: () => operations.close(),
+    stopProcesses: () => stopProcesses(),
+    stopWalCheckpoints: async () => {
+      stopWalCheckpoints();
+      await walCheckpoints.stop();
+    },
+    closeStore: () => {
+      core.store.close();
+    },
+  });
+  await teardown.run();
   process.exit();
 };
 process.on('SIGTERM', () => void shutdown());

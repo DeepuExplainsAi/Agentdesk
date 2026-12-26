@@ -1,7 +1,7 @@
 import { adapters } from '../shared/adapters';
 import { existsSync, accessSync, constants } from 'node:fs';
 import { delimiter, join, isAbsolute } from 'node:path';
-import { inspectCommand, runJsonLines, type Definition } from './runner';
+import { inspectCommand, runJsonLines, runnerSecretEnvironment, type Definition } from './runner';
 import type { Core } from './core';
 import type { Secrets } from './secrets';
 import { PublicError } from './public-error';
@@ -86,7 +86,7 @@ export function registerAdapters(core: Core, secrets: Secrets) {
         if (events.length < 100) events.push(e);
       },
       new AbortController().signal,
-      JSON.parse(secrets.get('runner-' + d.id) || '{}'),
+      runnerSecretEnvironment(secrets.get('runner-' + d.id) || '{}'),
       15000,
       64000,
     );

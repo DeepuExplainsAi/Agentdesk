@@ -1,0 +1,24 @@
+
+ RUN  v5.1.2 /home/user/Agentdesk
+
+(node:856412) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/provider-races.test.ts (2 tests) 84ms
+(node:856427) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/providers.test.ts (10 tests) 775ms
+   ✓ discovers models and streams a real compatible HTTP response 332ms
+(node:856436) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/import-preview.test.ts (9 tests) 344ms
+(node:856444) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/provider-preferences.test.ts (4 tests) 184ms
+
+ Test Files  4 passed (4)
+      Tests  25 passed (25)
+   Start at  15:30:25
+   Duration  2.87s (tests 57%, import 35%, transform 7%, worker 1%)
+
+    Isolate  4 workers spawned · ~103ms startup each (spawn + environment, per file)
+             at least ~310ms faster with isolate: false — reuses workers across files instead of one per file
