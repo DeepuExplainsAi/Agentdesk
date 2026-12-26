@@ -1,6 +1,7 @@
 // Spec file 04 (Busy Lock Contention, Code 5, AUD-04-023-A): a write transaction that meets SQLITE_BUSY retries inside the
 // 5,000 ms bound, or returns a retryable busy state. A write that fails for another reason is rolled back and rethrown.
 import type { DatabaseSync } from 'node:sqlite';
+import { PublicError } from './public-error';
 
 export const WRITE_BUSY_DEADLINE_MS = 5000;
 const FIRST_DELAY_MS = 10;
@@ -12,8 +13,13 @@ export class BusyStateError extends Error {
 }
 
 /** The write ran out of space. Not retryable: the caller shows a disk alert and stops writing. */
-export class StorageFullError extends Error {
+export class StorageFullError extends PublicError {
   readonly retryable = false;
+}
+
+/** The machine code the client uses to show the disk alert banner. */
+export function storageAlertCode(error: unknown): 'storage_full' | undefined {
+  return error instanceof StorageFullError ? 'storage_full' : undefined;
 }
 
 const STORAGE_FULL_TEXT = 'The disk is full; the write was stopped and nothing was saved';

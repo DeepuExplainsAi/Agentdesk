@@ -72,6 +72,7 @@ import { registerKnowledge } from './knowledge';
 import { BrowserService } from './browser';
 import { Workflows } from './workflows';
 import { registerSettings } from './settings';
+import { storageAlertCode } from './busy-retry';
 // AUD-01-001-AZ: the boot plan is validated before any service starts (unknown or cyclic plans throw).
 bootOrder();
 const dir = resolve(process.env.AGENTDESK_DATA_DIR || '.agentdesk');
@@ -396,6 +397,7 @@ app.post('/api/command', async (req, res) => {
         e.name === 'ZodError'
           ? 'Invalid input. Check the highlighted values and try again.'
           : publicMessage(e),
+        ...(storageAlertCode(e) ? { code: storageAlertCode(e) } : {}),
     });
   }
 });
