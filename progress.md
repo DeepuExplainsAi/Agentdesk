@@ -316,3 +316,5 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Last story: AUD-03-115-B (after checkpoint 73). Stories since checkpoint 73: 1.
 
 - Checkpoint 74: 531 files, 1819 passed, 2 skipped, 0 failed; tsc 0; self-verify 26/0/1 blocked.
+
+- Checkpoint 75: 536 files, 1841 passed, 2 skipped, 0 failed; tsc 0; self-verify 26/0/1.
