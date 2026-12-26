@@ -78,6 +78,8 @@ export const depthSchemas = {
     record: z.record(z.string().max(64), z.any()),
   }),
   'vault.list': z.object({ collection: z.enum(['webLogins', 'paymentCards', 'billingContacts', 'apiKeys']) }),
+  'vault.state': z.object({}),
+  'vault.reset': z.object({}),
   'vault.remove': z.object({
     collection: z.enum(['webLogins', 'paymentCards', 'billingContacts', 'apiKeys']),
     id: z.string().min(1).max(120),

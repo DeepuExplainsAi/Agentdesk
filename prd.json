@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 968,
-    "passes_true": 411,
+    "total": 969,
+    "passes_true": 412,
     "passes_false": 557,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 421,
+      "P1": 422,
       "P2": 96,
       "P3": 369,
       "P5": 65,
@@ -3770,6 +3770,22 @@
       "passes": true,
       "blocked": false,
       "reason": null
+    },
+    {
+      "id": "AUD-04-029-B",
+      "title": "vault.state reports empty, ok or unreadable; vault.reset is administrator-only and returns the vault to a readable empty state",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1398 (## File 04 Edge cases)",
+      "spec_line": "67",
+      "spec_text": "Vault Unreadable Recovery: If encrypted Vault storage fails decryption or checksum verification, Vault UI renders an explicit Unreadable Vault screen offering safe destructive reset (Reset Vault) without destabilizing unrelated agent cha...",
+      "acceptance": [
+        "vault.state returns empty, then ok after an add, then unreadable for a corrupt vault (tests/aud-04-029-b-vault-state-commands.test.ts)",
+        "vault.list on an unreadable vault says so; vault.reset refused for a member and replaces the vault for an administrator",
+        "tests for 029-A and 084-A/B pass; npx tsc --noEmit -p . exits 0"
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": ""
     },
     {
       "id": "AUD-04-042",

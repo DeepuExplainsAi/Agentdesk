@@ -2,7 +2,7 @@
 // passwords, TOTP seeds, security codes and full card numbers never leave the vault through a list; a card shows its last four.
 import type { Core } from './core';
 import type { Secrets } from './secrets';
-import { vaultAdd, vaultList, vaultRemove, type VaultCollection } from './personal-vault';
+import { vaultAdd, vaultList, vaultRemove, vaultState, resetVault, type VaultCollection } from './personal-vault';
 import { requireAdministrator } from './administrator';
 
 const SECRET_FIELD = /^(password|totpseed|securitycode|secret|token|value|apikey)$/i;
@@ -27,6 +27,13 @@ export function registerVaultCommands(core: Core, secrets: Secrets) {
   core.handlers.set('vault.list', ({ collection }) =>
     vaultList(secrets, collection as VaultCollection).map((r) => redact(r)),
   );
+  // AUD-04-029-B: the Unreadable Vault state and the administrator-only reset that replaces it.
+  core.handlers.set('vault.state', () => ({ state: vaultState(secrets) }));
+  core.handlers.set('vault.reset', () => {
+    requireAdministrator();
+    resetVault(secrets);
+    return { state: 'empty' };
+  });
   core.handlers.set('vault.remove', ({ collection, id }) => {
     requireAdministrator();
     vaultRemove(core.store, secrets, collection as VaultCollection, id);
