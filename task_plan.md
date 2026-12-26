@@ -314,6 +314,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-006-B/C/D: calendar horizon 44 days; instruction bound proof; cron 255 in contract and agent tool. Parent open: failure reason 500, flow links 50, waits 20, subtasks 50, payload 4,000, run page 100, reorder 100.
 - AUD-04-024-A: storage-full (code 13) halts writes, non-retryable, rolls back. Parent open: disk alert banner (UI).
 - AUD-04-026-A: corrupt (11) and I/O (10) writes non-retryable, rollback, unhealthy sink. Parent open: verification worker, damaged flag, repair options.
+- AUD-04-025-A: lost read handle (8, 776) reopens and retries once (server/lost-handle.ts). Parent open: not wired into the read path.
 - Checkpoint 11:53:29 UTC: 339 files, 1149 passed, 2 skipped, exit 0.
 - AUD-00-255-B: stall deadline 300 s and idle 600 s from config; stall timer in ProviderPool.turn; parent closed. Recorded values: AGENTDESK_PROVIDER_STALL_SECONDS (300), AGENTDESK_PROVIDER_IDLE_SECONDS (600).
 - AUD-03-113-A: session states and failure transition; parent closed. Decision: Failed does not block turns.

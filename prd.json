@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 951,
-    "passes_true": 388,
+    "total": 952,
+    "passes_true": 389,
     "passes_false": 563,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 409,
+      "P1": 410,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -3550,6 +3550,20 @@
       ],
       "passes": false,
       "order": 138
+    },
+    {
+      "id": "AUD-04-025-A",
+      "title": "Lost read handle: codes 8 and 776 reopen the read handle and retry the read once; a second failure or another error is returned",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1394 (## File 04 Edge cases)",
+      "spec_line": "61",
+      "spec_text": "Read-Only and Lost File Access Recovery (Code 8 and Rollback Code 776): Automatically detects transiently inaccessible database paths (for example sleeping network volumes or external lock conflicts); on read queries encountering rollbac...",
+      "acceptance": [
+        "Built: server/lost-handle.ts (isLostHandleError, RecoverableHandle.read). Test tests/aud-04-025-a-lost-handle.test.ts (4 tests; red before the module). Parent open: read path of the app does not use RecoverableHandle yet; sleeping-volume and lock detection not built."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-04-026",
