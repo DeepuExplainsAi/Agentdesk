@@ -20,3 +20,69 @@ export function parsePastedAuthorization(pasted: string, expectedState: string):
   if (!code) throw new PublicError('The pasted URL carries no authorization code');
   return { code };
 }
+
+// Spec file 00 (AUD-00-081-B): device-code login. The user enters the code at the verification
+// address while this app polls the token endpoint until the provider approves, denies or expires it.
+export type FormPoster = (url: string, form: Record<string, string>) => Promise<Record<string, unknown>>;
+export type DeviceState = 'waiting' | 'approved' | 'denied' | 'expired';
+export type DeviceSession = {
+  userCode: string;
+  verificationUri: string;
+  intervalSeconds: number;
+  state: DeviceState;
+  token?: string;
+  poll(): Promise<DeviceState>;
+};
+
+const SLOW_DOWN_STEP_SECONDS = 5;
+const DEVICE_GRANT = 'urn:ietf:params:oauth:grant-type:device_code';
+
+export async function startDeviceLogin(
+  endpoints: { deviceUrl: string; tokenUrl: string },
+  post: FormPoster,
+  clientId: string,
+): Promise<DeviceSession> {
+  const reply = await post(endpoints.deviceUrl, { client_id: clientId });
+  const userCode = typeof reply.user_code === 'string' ? reply.user_code : '';
+  const verificationUri = typeof reply.verification_uri === 'string' ? reply.verification_uri : '';
+  const deviceCode = typeof reply.device_code === 'string' ? reply.device_code : '';
+  if (!userCode || !deviceCode) throw new PublicError('The provider did not return a device code');
+  let verified: URL;
+  try {
+    verified = new URL(verificationUri);
+  } catch {
+    throw new PublicError('The provider returned no verification address');
+  }
+  if (verified.protocol !== 'https:') throw new PublicError('The verification address must use HTTPS');
+  const session: DeviceSession = {
+    userCode,
+    verificationUri,
+    intervalSeconds: typeof reply.interval === 'number' ? reply.interval : 5,
+    state: 'waiting',
+    async poll() {
+      if (session.state !== 'waiting') return session.state;
+      const answer = await post(endpoints.tokenUrl, {
+        client_id: clientId,
+        device_code: deviceCode,
+        grant_type: DEVICE_GRANT,
+      });
+      if (typeof answer.access_token === 'string') {
+        session.token = answer.access_token;
+        session.state = 'approved';
+      } else if (answer.error === 'authorization_pending') {
+        session.state = 'waiting';
+      } else if (answer.error === 'slow_down') {
+        session.intervalSeconds += SLOW_DOWN_STEP_SECONDS;
+        session.state = 'waiting';
+      } else if (answer.error === 'access_denied') {
+        session.state = 'denied';
+      } else if (answer.error === 'expired_token') {
+        session.state = 'expired';
+      } else {
+        throw new PublicError('The provider returned an unexpected device login answer');
+      }
+      return session.state;
+    },
+  };
+  return session;
+}

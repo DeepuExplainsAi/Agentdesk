@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 964,
-    "passes_true": 404,
+    "total": 965,
+    "passes_true": 405,
     "passes_false": 560,
     "blocked": 85,
     "by_phase": {
       "review": 9,
       "P1": 421,
       "P2": 94,
-      "P3": 367,
+      "P3": 368,
       "P5": 65,
       "P4": 8
     }
@@ -6301,6 +6301,22 @@
         "parsePastedAuthorization accepts a redirect URL with matching state and returns the code (tests/aud-00-081-a-pasted-relay.test.ts)",
         "state mismatch, missing code, non-URL and oversized paste are refused",
         "npx tsc --noEmit -p . exits 0"
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "id": "AUD-00-081-B",
+      "title": "Device-code login shows the user code and polls with pending, slow-down, denied and expired states",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L791 (## File 00 inventory,)",
+      "spec_line": "229",
+      "spec_text": "Orchestrates OAuth browser launch, device-code flow display, copyable authorization codes, and pasted-URL sig...",
+      "acceptance": [
+        "startDeviceLogin shows the user code and HTTPS verification address (tests/aud-00-081-b-device-login.test.ts)",
+        "poll reports waiting, approved, denied and expired; slow_down adds 5 seconds",
+        "non-HTTPS verification address refused"
       ],
       "passes": true,
       "blocked": false,
