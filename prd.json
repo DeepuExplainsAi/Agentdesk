@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 936,
-    "passes_true": 370,
+    "total": 937,
+    "passes_true": 371,
     "passes_false": 566,
     "blocked": 81,
     "by_phase": {
       "review": 9,
       "P1": 395,
       "P2": 94,
-      "P3": 365,
+      "P3": 366,
       "P5": 65,
       "P4": 8
     }
@@ -14440,6 +14440,20 @@
       ],
       "passes": true,
       "order": 34.53
+    },
+    {
+      "id": "AUD-04-003-I",
+      "title": "Channel memory caps: 32 per channel, 500 characters per entry, refused not evicted (pure module; write path not built)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1362 (## File 04 Edge cases)",
+      "spec_line": "14",
+      "spec_text": "Agent Configuration Caps: Maximum 100 agents in standard interface lists and 500 host-level agents; agent name up to 80 characters; agent job title up to 120 characters; agent description up to 2,000 characters; model identifier up to 16...",
+      "acceptance": [
+        "Built: server/channel-memory-caps.ts (CHANNEL_MEMORY_CAP 32, CHANNEL_MEMORY_TEXT_LIMIT 500, assertChannelMemoryText, assertChannelMemoryCapacity over collection channelMemories). Test tests/aud-04-003-i-channel-memory-caps.test.ts (5 pass). Parent open: channel memory write path, 100 agents in lists, 8000-char About-Me and Rules, 64 shared tables."
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": null
     },
     {
       "id": "AUD-03-013-B",
