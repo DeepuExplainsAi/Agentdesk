@@ -30,7 +30,7 @@ it('the eligible failures fail over and an unclassified one does not', () => {
 
 it('the backup cascade in providers.ts decides failover through the classifier', () => {
   const source = readFileSync(new URL('../server/providers.ts', import.meta.url), 'utf8');
-  expect(source).toContain("import { causeOfError, failoverDecision } from './failover-causes';");
+  expect(source).toContain("import { causeOfError, emptyAnswerError, failoverDecision } from './failover-causes';");
   expect(source).toContain('if (signal.aborted || emitted || !failoverDecision(causeOfError(e)).failover) throw e;');
   expect(source).not.toMatch(/HTTP \(429\|5/);
 });

@@ -1,6 +1,8 @@
 // Spec file 03 row 249 (AUD-03-115-A): which turn failures fail over to the next untried backup model, and which one halts.
 // Quota, capacity, network, timeout, auth and empty answers fail over. A severe safety policy refusal bypasses failover, reverts
 // tentative edits within 10 seconds, and halts. Anything unclassified does not fail over.
+import { PublicError } from './public-error';
+
 export type FailoverCause = 'quota' | 'capacity' | 'network' | 'timeout' | 'auth' | 'empty' | 'safety' | 'other';
 
 export type FailoverDecision = { failover: boolean; revertWithinMs: number | null; halt: boolean };
@@ -25,7 +27,13 @@ const NETWORK_CODES = new Set([
 ]);
 
 /** Maps a provider error reason (from providerErrorReason) or a transport error code to a failover cause. */
+/** AUD-03-115-C: the error a provider call raises when it finishes with no text. Public text; reason 'empty'. */
+export function emptyAnswerError(): PublicError & { reason: string } {
+  return Object.assign(new PublicError('The provider returned an empty answer'), { reason: 'empty' });
+}
+
 export function causeFromProviderError(input: { reason?: string; code?: string }): FailoverCause {
+  if (input.reason === 'empty') return 'empty';
   if (input.reason === 'rate_limited') return 'quota';
   if (input.reason === 'unavailable') return 'capacity';
   if (input.reason === 'auth') return 'auth';

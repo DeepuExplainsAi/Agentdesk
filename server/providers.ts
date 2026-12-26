@@ -1,6 +1,6 @@
 import { providerCooldown } from './provider-cooldown';
 import { backupCandidates } from './provider-holds';
-import { causeOfError, failoverDecision } from './failover-causes';
+import { causeOfError, emptyAnswerError, failoverDecision } from './failover-causes';
 import {
   registerProviderPreferences,
   selectedAccount,
@@ -319,6 +319,8 @@ export function registerProviders(
             key,
           );
           providerCooldown.release(slot);
+          // AUD-03-115-C: a call that finished with no text is an empty answer; it fails over like the other eligible causes.
+          if (!emitted && !signal.aborted) throw emptyAnswerError();
           if (core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id))
             core.delivery({ ...core.getDelivery(d.id), provider: p.id, model: candidate.model });
           return;
