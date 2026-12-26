@@ -585,3 +585,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-009 (deep-link handler) open: scheme registration, open-url and second-instance forwarding exist in desktop/main.ts; the held links (DeepLinkHolder.take) have no consumer. The desktop process and the server are separate processes, so a transport from desktop to server (or the renderer) is needed first. Not a live-only gap.
 - AUD-03-117 parent open: the status machine (117-A) has no routine runtime caller yet.
 - Blocked on spec-owner decisions (reasons in ledger): AUD-03-109 (concurrent-turn cap precedence and defaults), AUD-03-103 (busy-mode default, hourly cap value, turbo default).
+
+- Checkpoint 74: full suite 531 files, 1819 passed, 2 skipped, 0 failed (exit 0). tsc 0. Self-verify 26 pass, 0 fail, 1 blocked (browser). After 04-003-I, 117-B, 117-C, close 01-004.

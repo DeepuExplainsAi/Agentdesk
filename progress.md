@@ -314,3 +314,5 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Next open: 004 usage worker (spec), 245 outbound queue (capacity and flush interval are required inputs), 115/117 runtime use, 109 (decision 1), 103, 110, 086 wallet, 073 relay, 080 OAuth (live); then P1 rows in prd order.
 
 - Last story: AUD-03-115-B (after checkpoint 73). Stories since checkpoint 73: 1.
+
+- Checkpoint 74: 531 files, 1819 passed, 2 skipped, 0 failed; tsc 0; self-verify 26/0/1 blocked.
