@@ -613,3 +613,6 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 
 ## AUD-04-006-E
 - item.reorder batch bound 1000 -> 100 (spec file 04 row 006). Test red before (1 fail), green after (7 pass across reliability file). tsc 0.
+
+## AUD-04-001-A
+- profileName 3-20 after trim, Cc/Cf refused (contracts settings.update). Red before (2 fail), green after. settings tests 10 pass. tsc 0.

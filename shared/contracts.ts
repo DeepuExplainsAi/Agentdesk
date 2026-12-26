@@ -11,6 +11,13 @@ const id = z
   .max(120)
   .regex(/^[a-zA-Z0-9-]+$/);
 const name = z.string().trim().min(1).max(80);
+// Spec file 04 (AUD-04-001-A): profile display names are 3 to 20 characters and carry no invisible or control characters.
+const profileDisplayName = z
+  .string()
+  .trim()
+  .min(3)
+  .max(20)
+  .refine((v) => !/[\p{Cc}\p{Cf}]/u.test(v), 'Profile names cannot contain invisible or control characters');
 const text = z.string().trim().min(1).max(100000);
 const agentFields = {
   chatColor: z.enum(['inherit', 'mint', 'amber', 'rose', 'sky', 'violet']).default('inherit'),
@@ -300,7 +307,7 @@ export const commandSchemas = {
       defaultModel: z.string().max(120).optional(),
       notificationLevel: z.enum(['all', 'needs-me', 'none']).optional(),
       workspaceName: name.optional(),
-      profileName: name.optional(),
+      profileName: profileDisplayName.optional(),
       sendShortcut: z.enum(['enter', 'mod-enter']).optional(),
       showSteps: z.boolean().optional(),
       compactActions: z.boolean().optional(),
