@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 939,
-    "passes_true": 373,
-    "passes_false": 566,
+    "passes_true": 374,
+    "passes_false": 565,
     "blocked": 82,
     "by_phase": {
       "review": 9,
@@ -673,8 +673,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 36
+      "passes": true,
+      "order": 36,
+      "reason": "Closed: the six threads are built and tested (integrity C/F, WAL checkpointer 00-223 tests, search 00-224-A, usage 00-225 and 01-057-A/B, hashing 01-004-A, stall B/D/E). Stall heartbeat uses SharedArrayBuffer; the others report over MessagePorts. Worker wiring of search and usage to commands sits in parents 00-224 and 00-225."
     },
     {
       "id": "AUD-01-008",
