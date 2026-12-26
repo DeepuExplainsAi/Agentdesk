@@ -320,3 +320,5 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 75: 536 files, 1841 passed, 2 skipped, 0 failed; tsc 0; self-verify 26/0/1.
 
 - Checkpoint 76: 541 files, 1853 passed, 2 skipped, 0 failed; tsc 0; self-verify 26/0/1.
+
+- Checkpoint 77: 546 files, 1868 passed, 2 skipped, 0 failed; tsc 0; self-verify 26/0/1.
