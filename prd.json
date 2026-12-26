@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 969,
-    "passes_true": 412,
+    "total": 970,
+    "passes_true": 413,
     "passes_false": 557,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 422,
+      "P1": 423,
       "P2": 96,
       "P3": 369,
       "P5": 65,
@@ -3738,6 +3738,23 @@
       ],
       "passes": false,
       "order": 140
+    },
+    {
+      "id": "AUD-04-028-A",
+      "title": "An empty legacy keyring raises one notice on Account Login and changes no local data",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1397 (## File 04 Edge cases)",
+      "spec_line": "66",
+      "spec_text": "System Keyring Migration and Loss Recovery: When operating system credential keychains lose previously saved session tokens, startup detects legacy keyring emptiness, preserves local data untouched, and surfaces a clear notice on Account...",
+      "acceptance": [
+        "detectKeyringLoss with an empty legacy keyring returns the encrypted-file notice (tests/aud-04-028-a-keyring-loss.test.ts)",
+        "a keyring with entries or an unreadable keyring raises no notice",
+        "local data is not written: the function has no write path (proof by construction)",
+        "npx tsc --noEmit -p . exits 0"
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": ""
     },
     {
       "id": "AUD-04-029",
