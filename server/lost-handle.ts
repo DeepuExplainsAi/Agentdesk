@@ -8,6 +8,17 @@ export function isLostHandleError(error: unknown): boolean {
   return code === 8 || code === 776;
 }
 
+// AUD-04-025-B: a path that is transiently inaccessible (a sleeping network volume, or an external lock
+// conflict) is worth retrying. A missing or refused path is not.
+const TRANSIENT_PATH_CODES = new Set(['ETIMEDOUT', 'EHOSTUNREACH', 'EHOSTDOWN', 'ENETDOWN', 'ENETUNREACH', 'EBUSY', 'EAGAIN']);
+
+export function classifyPathAccess(error: unknown): 'transient' | 'permanent' {
+  const e = error as { code?: unknown; errcode?: unknown } | null;
+  if (typeof e?.code === 'string' && TRANSIENT_PATH_CODES.has(e.code)) return 'transient';
+  if (e?.errcode === 5) return 'transient';
+  return 'permanent';
+}
+
 export class RecoverableHandle {
   private handle: DatabaseSync;
 
