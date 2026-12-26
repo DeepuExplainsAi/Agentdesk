@@ -619,3 +619,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-001-B: joined server name 6-32 (contract and addJoinedServer). Red before (2 fail), green after; 083-a/b pass; tsc 0.
 - AUD-04-001-C: hostnames 253 on mail.account.add (imap, smtp) and mail.configure. Red before (2 fail), green after; 088-a/b pass; tsc 0.
 - AUD-04-001-D: vault.save website (login reference) 520 (was 1000). Interpretation: the login reference is the website field. Red before, green after; vault 00-162/163 pass; tsc 0.
+- AUD-04-001-E: proof-absent test (passed on first run, labelled). Avatar image address and invite link have no contract field, so no bound can attach yet. Parent 04-001 closed: profile, server, hostname, vault bounds built (A-D); identifiers 120 and account names left as held by the build line.

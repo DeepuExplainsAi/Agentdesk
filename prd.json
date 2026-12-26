@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 962,
-    "passes_true": 401,
-    "passes_false": 561,
+    "total": 963,
+    "passes_true": 403,
+    "passes_false": 560,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 420,
+      "P1": 421,
       "P2": 94,
       "P3": 366,
       "P5": 65,
@@ -3374,8 +3374,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 133
+      "passes": true,
+      "order": 133,
+      "reason": ""
     },
     {
       "id": "AUD-04-001-A",
@@ -3434,6 +3435,21 @@
       "acceptance": [
         "vault.save website (the login reference) accepts 520 and refuses 521 (tests/aud-04-001-d-vault-login-reference.test.ts)",
         "vault CSV, filter and import tests pass; npx tsc --noEmit -p . exits 0"
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "id": "AUD-04-001-E",
+      "title": "Avatar image addresses and invite links have no contract field (proof test, passed on first run)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1360 (## File 04 Edge cases)",
+      "spec_line": "12",
+      "spec_text": "Account and Invite Fields: Email addresses are capped at 254 characters; account display names at 120 characters; user profile display names must be 3 to 20 characters and reject unsafe invisible control sequences; server names must be 6...",
+      "acceptance": [
+        "no contract field carries an avatar image address or invite link (tests/aud-04-001-e-absent-link-fields.test.ts)",
+        "proof-absent: the bound is attached when such a field is added"
       ],
       "passes": true,
       "blocked": false,
