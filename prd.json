@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 978,
-    "passes_true": 423,
-    "passes_false": 555,
+    "total": 979,
+    "passes_true": 425,
+    "passes_false": 554,
     "blocked": 85,
     "by_phase": {
       "review": 9,
-      "P1": 431,
+      "P1": 432,
       "P2": 96,
       "P3": 369,
       "P5": 65,
@@ -3313,8 +3313,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 132
+      "passes": true,
+      "order": 132,
+      "reason": ""
     },
     {
       "id": "AUD-03-117-A",
@@ -3370,6 +3371,21 @@
         "stateAfterRestart maps running agent to interrupted and running channel to failed (tests/aud-03-117-d-restart-recovery.test.ts)",
         "queued and needs-attention keep state; finished runs never move",
         "all 117 tests (16) pass; npx tsc --noEmit -p . exits 0"
+      ],
+      "passes": true,
+      "blocked": false,
+      "reason": ""
+    },
+    {
+      "id": "AUD-03-117-E",
+      "title": "Cancel is allowed from queued and running and refused from a finished run (proof test, passed on first run)",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1325 (## File 03 Data and co)",
+      "spec_line": "256",
+      "spec_text": "Queued, Running, Needs Attention, Succeeded, Failed, Interrupted, Cancelled / Scheduled, manual, webhook, or script triggers enqueue as Queued, advance to Running, pause cleanly at Needs Attention on human confirmation cards, and finish ...",
+      "acceptance": [
+        "canTransition allows queued and running to cancelled for agent and channel runs (tests/aud-03-117-e-cancel.test.ts)",
+        "a finished run cannot be cancelled"
       ],
       "passes": true,
       "blocked": false,
