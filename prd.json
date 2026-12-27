@@ -5452,7 +5452,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 212
+      "order": 212,
+      "blocked": true,
+      "reason": "Spec does not say what an unconfirmed hardware boot does after its single automatic retry (fallback is named only for confirmed crashes); spec-owner decision."
     },
     {
       "id": "AUD-04-065",
