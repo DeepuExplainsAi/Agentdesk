@@ -1685,7 +1685,7 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | DLT-MOD-09 | P2 | Memory source: custom local HTTP or HTTPS memory server | 05_VERSION_DELTA.md §3.2 | MISSING |
 | DLT-MOD-10 | P2 | Code-host and external app connector catalog: 9 added, 7 removed | 05_VERSION_DELTA.md §3.2 | BLOCKED: Blocked: the delta gives counts but not the 16 connector names. |
 | DLT-MOD-11 | P1 | Internal bundle organization (590 to 1,271 files) | 05_VERSION_DELTA.md §3.2 | BLOCKED: Blocked: a packaging layout of the reference release; no spec row sets a required output file count. |
-| DLT-MOD-12 | P4 | Accessibility permission guidance uses the renamed macOS 27 label | 05_VERSION_DELTA.md §3.2 | MISSING |
+| DLT-MOD-12 | P4 | Accessibility permission guidance uses the renamed macOS 27 label | 05_VERSION_DELTA.md §3.2 | REAL: server/remote-preflight.ts guidance; tests/delta-mod-12.test.ts |
 | DLT-MOD-13 | P3 | Keyboard shortcut set: 16 customizable and 5 fixed | 05_VERSION_DELTA.md §3.2 and §2.3 | MISSING |
 | DLT-MOD-14 | P3 | Switch Server fixed shortcut chord correction | 05_VERSION_DELTA.md §2.3 | PARTIAL: shared/user-behavior.ts chord logic; tests/delta-switch-server-chord.test.ts; UI wiring open |
 | DLT-REM-01 | P2 | Removed legacy items (9 logo assets, 14 chart labels, 3 file-chooser strings, composer browser-tab notice, desktop-redirect prompt) | 05_VERSION_DELTA.md §3.3 | BLOCKED: Blocked: the delta names these by count or by description, not by identifier, so the removal cannot be proven by a test. |

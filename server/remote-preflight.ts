@@ -10,6 +10,8 @@ export interface PreflightInput {
   hostProtocolVersion: number;
   clientProtocolVersion: number;
   activeSessions: number;
+  // 0.96.7 delta: host macOS major version, when the host runs macOS (selects the renamed label).
+  macosMajor?: number;
   maxSessions: number;
 }
 
@@ -48,7 +50,10 @@ export function preflight(input: PreflightInput): PreflightBlock[] {
   if (!input.accessibilityGranted) {
     blocks.push({
       code: 'accessibility_denied',
-      guidance: 'Grant accessibility permission to the host app in the operating system settings.',
+      guidance:
+        input.macosMajor !== undefined && input.macosMajor >= 27
+          ? 'Grant accessibility permission to the host app under System and App Protection Override in System Settings.'
+          : 'Grant accessibility permission to the host app in the operating system settings.',
     });
   }
   if (input.hostProtocolVersion !== input.clientProtocolVersion) {

@@ -19605,7 +19605,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The guidance text names the renamed label on macOS 27."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/remote-preflight.ts: optional macosMajor input; accessibility_denied guidance names System and App Protection Override at macOS 27+. tests/delta-mod-12.test.ts (red then green). Pure function, like 04-099-A: no runtime caller passes macosMajor yet."
     },
     {
       "id": "DLT-MOD-13",

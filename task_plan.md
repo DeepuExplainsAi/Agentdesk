@@ -687,3 +687,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - DLT-MOD-01 done (256 skills; test updated from 32). DLT-MOD-02 blocked: local bundle handler not named. DLT-MOD-13 blocked: default chords for 4 new customizable shortcuts not named. DLT-MOD-14 partial: chord logic built, UI wiring open. Test note: delta-switch-server-chord was written before the module, so no red state was observed.
 - DLT-COR-02 done: message attachment caps 104857600/file and 262144000/submission (spec 04 §1.2). Repo had 1000000/file; fixed in contract and Conversation.tsx. 86 related tests green.
 - DLT-COR-03 partial: policies built (server/background-compaction.ts, server/channel-retry-cost.ts), 3/3 green. Callers open: compaction loop not wired; messaging outbox uses five attempts (conflicts with 3-retry rule).
+- DLT-MOD-12 done (pure preflight guidance at macOS 27; caller wiring open, same as 04-099-A).
