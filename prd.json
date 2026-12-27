@@ -5633,8 +5633,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 222
+      "passes": true,
+      "order": 222,
+      "build_note": "Closed as pure logic (097-A). Feeding frames from live WebRTC viewer streams is open in 00-273 and 01-113."
     },
     {
       "id": "AUD-04-098",
@@ -16801,6 +16802,22 @@
       ],
       "passes": true,
       "build_note": "server/stream-flow.ts ViewerFlow; red then green (module missing on first run). tests/aud-04-065-b-stream-flow.test.ts"
+    },
+    {
+      "id": "AUD-04-097-A",
+      "title": "Frame watchdog: 60 s first frame, 20 s mid-stream, decoder failure excluded",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1501 (## File 04 Edge cases)",
+      "spec_line": "221",
+      "spec_text": "First-Frame and Mid-Stream Watchdogs: Monitors decoded video frame progression continuously across connected remote desktop WebRTC viewer streams. Triggers a stalled state if no initial frame decodes within 60,000 milliseconds or if fram...",
+      "acceptance": [
+        "No first frame within 60000 ms stalls",
+        "A 20000 ms pause mid-stream stalls",
+        "Each decoded frame restarts the mid-stream window",
+        "A permanently failed decoder reports decoder_failed"
+      ],
+      "passes": true,
+      "build_note": "server/frame-watchdog.ts FrameWatchdog; red then green (module missing on first run). tests/aud-04-097-a-frame-watchdog.test.ts"
     }
   ]
 }
