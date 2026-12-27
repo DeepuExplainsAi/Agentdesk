@@ -16818,6 +16818,21 @@
       ],
       "passes": true,
       "build_note": "server/frame-watchdog.ts FrameWatchdog; red then green (module missing on first run). tests/aud-04-097-a-frame-watchdog.test.ts"
+    },
+    {
+      "id": "AUD-04-075-A",
+      "title": "Probe timeouts and progressive recheck schedule",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1464 (## File 04 Edge cases)",
+      "spec_line": "166",
+      "spec_text": "Permission Probes and Re-Checks: macOS Screen Recording and Accessibility probes time out at 10,000 milliseconds; Linux compositor input backend checks time out at 4,000 milliseconds. Upon permission change or intermittent drop, runtime ...",
+      "acceptance": [
+        "Probe timeouts 10000 ms macOS and 4000 ms Linux compositor",
+        "Rechecks at 2, 5, 15, 30, 60 seconds after a change",
+        "Stability requires 300 seconds of healthy time"
+      ],
+      "passes": true,
+      "build_note": "server/permission-probes.ts (schedule and timeouts; red then green). Interpretation: stability is a predicate over healthy time; the driver is not wired. tests/aud-04-075-a-permission-probes.test.ts"
     }
   ]
 }

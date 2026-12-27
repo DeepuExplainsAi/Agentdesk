@@ -666,3 +666,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 89 run: 1 failure, aud-00-223 runs-periodically (fixed-250ms wait under load). Fixed by waiting for two ticks (5 s cap); assertions unchanged. Re-run pending.
 - Checkpoint 89: full suite 580 files, 1981 passed, 2 skipped, 0 failed (after the 223 timing fix). tsc 0.
 - AUD-04-097-A: frame watchdog (server/frame-watchdog.ts; red then green). Parent 04-097 closed as pure logic.
+- AUD-04-075-A: probe timeouts and recheck schedule (server/permission-probes.ts; red then green). Parent 04-075 open: probe runner and recheck driver not wired.
