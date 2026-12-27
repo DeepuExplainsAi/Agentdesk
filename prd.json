@@ -3893,7 +3893,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 140
+      "order": 140,
+      "blocked": true,
+      "reason": "The legacy keyring entry names and the OS keyring read are not named in the spec and need a live desktop keyring; detection logic (028-A) is built."
     },
     {
       "id": "AUD-04-028-A",
@@ -3928,7 +3930,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 141
+      "order": 141,
+      "blocked": true,
+      "reason": "The spec does not name which screen hosts the Unreadable Vault state; the personal vault has no UI caller. Backend state and reset commands (029-A, 029-B) are built."
     },
     {
       "id": "AUD-04-029-A",
