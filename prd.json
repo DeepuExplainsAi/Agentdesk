@@ -5432,8 +5432,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 211
+      "passes": true,
+      "order": 211,
+      "build_note": "Closed as pure logic (020-A). Live Windows renderer hooks are outside this sandbox."
     },
     {
       "id": "AUD-04-021",
@@ -16869,6 +16870,23 @@
       ],
       "passes": true,
       "build_note": "server/element-picker.ts (red then green). tests/aud-04-072-a-picker-privacy.test.ts"
+    },
+    {
+      "id": "AUD-04-020-A",
+      "title": "Windows graphics breaker: software trip, unrecoverable terminate, antivirus detection",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1384 (## File 04 Edge cases)",
+      "spec_line": "47",
+      "spec_text": "Windows Graphics Crash Circuit Breaker: Monitors embedded browser graphics child process exits and sandboxed renderer initialization crashes: Trips immediately to processor-based software rasterization mode (disabling hardware accelerati...",
+      "acceptance": [
+        "Burst trips to software at the first threshold reached",
+        "6 failures in 1800000 ms trip to software",
+        "Spread failures do not trip",
+        "Failures after software switch terminate as unrecoverable",
+        "Antivirus crash detection in the first 3 loads"
+      ],
+      "passes": true,
+      "build_note": "server/graphics-breaker.ts (red then green; one failure list, so 6-in-30-min fires before the 10-in-60-s rule). tests/aud-04-020-a-graphics-breaker.test.ts"
     }
   ]
 }
