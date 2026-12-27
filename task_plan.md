@@ -692,3 +692,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - DLT-PREF-01..12 done: server/preference-files.ts (12 stores, versioned atomic files), 17/17 green.
 - DLT-MIG-079..091 blocked: migration numbering (repo highest 34; spec defines nothing 35-78); needs spec-owner mapping and schemas.
 - DLT-ERR-14 done (pure meeting wait timeouts). DLT-ERR-01..13 blocked: classification codes, text or thresholds not named in delta or spec. ERR-15 open (App Studio not built). ERR-16 blocked (counts only).
+- DLT-FEAT-05 partial: server/data-retention.ts pure policy 5/5. DLT-REM-04 blocked: channel identifiers not named.

@@ -18705,7 +18705,8 @@
         "Dry run counts items without deleting.",
         "An interrupted run resumes from its checkpoint."
       ],
-      "passes": false
+      "passes": false,
+      "build_note": "PARTIAL: server/data-retention.ts pure policy (schedule 5 min then 24 h, window 1-3650 days, defaults, dry-run plan, checkpoint resume); tests/delta-feat-05.test.ts 5/5. Open: runner that deletes or archives, delete-files behavior, Storage settings UI, progress checkpoint persistence (PREF-09 store exists)."
     },
     {
       "id": "DLT-FEAT-06",
@@ -19746,7 +19747,8 @@
       ],
       "passes": false,
       "blocked": true,
-      "reason": "Blocked: the delta lists the categories of the 16 channels, not all 16 identifiers."
+      "reason": "Blocked: the delta lists the categories of the 16 channels, not all 16 identifiers.",
+      "blocked_reason": "Removed channel identifiers not named (delta gives descriptions only), so the handler-registry absence test cannot name them."
     },
     {
       "id": "DLT-ERR-01",
