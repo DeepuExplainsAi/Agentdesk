@@ -653,3 +653,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Blocked per rule 5: AUD-01-085 (no named refusal signal; no tentative-edit record) and AUD-03-115 (depends on 01-085).
 - Blocked per rule 5: AUD-04-026 (repair and diagnostic options not named in spec).
 - Blocked per rule 5: AUD-04-028 (legacy keyring names and live OS read not in spec), AUD-04-029 (host screen not named). AUD-04-025 left open: wiring the read connection touches transaction semantics the spec does not state; not blocked, pending a decision by the next pass.
+- AUD-04-025-C (proof-free slice): Store.get/all read through RecoverableHandle outside transactions. Full suite 573/1949/2 skipped/0 failed. tsc 0.

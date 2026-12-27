@@ -16666,6 +16666,21 @@
       ],
       "passes": true,
       "reason": ""
+    },
+    {
+      "id": "AUD-04-025-C",
+      "title": "Store read path uses a recoverable read connection",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1394 (## File 04 Edge cases)",
+      "spec_line": "61",
+      "spec_text": "Read-Only and Lost File Access Recovery (Code 8 and Rollback Code 776): Automatically detects transiently inaccessible database paths (for example sleeping network volumes or external lock conflicts); on read queries encountering rollbac...",
+      "acceptance": [
+        "Reads outside a transaction run on a read connection that reopens after a lost handle",
+        "Reads inside a transaction use the write connection",
+        "Other read errors pass through"
+      ],
+      "passes": true,
+      "build_note": "Store.read: RecoverableHandle read connection (busy_timeout 5000); get/all route through it outside transactions; tests/aud-04-025-c-store-read-recovery.test.ts"
     }
   ]
 }

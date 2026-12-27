@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { checkDatabaseIntegrityWithProgress } from './db-integrity';
 import { StatementCache } from './statement-cache';
 import { mapWriteFailure } from './busy-retry';
+import { RecoverableHandle } from './lost-handle';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
 export const HIGHEST_SUPPORTED_MIGRATION = 34;
 
@@ -525,16 +526,30 @@ export class Store {
       this.depth--;
     }
   }
+  // AUD-04-025-C: reads outside a transaction use a read connection that reopens after a lost handle.
+  // Inside a transaction they stay on the write connection, so they see that transaction's rows.
+  private readHandle?: RecoverableHandle;
+  read<T>(run: (db: DatabaseSync) => T): T {
+    if (this.depth > 0) return run(this.db);
+    this.readHandle ??= new RecoverableHandle(() => {
+      const db = new DatabaseSync(join(this.dir, 'agentdesk.db'));
+      db.exec('PRAGMA busy_timeout=5000');
+      return db;
+    });
+    return this.readHandle.read(run);
+  }
   all<T>(collection: string): T[] {
-    return this.db
-      .prepare('SELECT data FROM documents WHERE collection=? ORDER BY rowid')
-      .all(collection)
-      .map((r) => JSON.parse(r.data as string));
+    return this.read((db) =>
+      db
+        .prepare('SELECT data FROM documents WHERE collection=? ORDER BY rowid')
+        .all(collection)
+        .map((r) => JSON.parse(r.data as string)),
+    );
   }
   get<T>(collection: string, id: string): T | undefined {
-    const r = this.db
-      .prepare('SELECT data FROM documents WHERE collection=? AND id=?')
-      .get(collection, id);
+    const r = this.read((db) =>
+      db.prepare('SELECT data FROM documents WHERE collection=? AND id=?').get(collection, id),
+    );
     return r ? JSON.parse(r.data as string) : undefined;
   }
   put<T extends { id: string }>(collection: string, value: T): T {
@@ -597,6 +612,7 @@ export class Store {
   }
   close() {
     unbindAuditStore(this.db);
+    this.readHandle?.close();
     this.db.close();
   }
 }
