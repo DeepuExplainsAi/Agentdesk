@@ -636,7 +636,9 @@
         "Open: the dependency service graph, single-instance and deep-link router, embedded browser and window manager, turn drain scheduler and durable mailbox, and the 14 local servers. Each is a further slice."
       ],
       "passes": false,
-      "order": 34
+      "order": 34,
+      "blocked": true,
+      "reason": "Binding section 6.1 listeners needs the relay upstream and pipe handler named under AUD-01-073, and the updater needs a live update server that the spec does not name."
     },
     {
       "id": "AUD-01-003",
@@ -931,7 +933,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 49
+      "order": 49,
+      "blocked": true,
+      "reason": "Upstream for the loopback SOCKS relay (which proxy each browser profile routes through) and the handler for the password named pipe are not named in the spec; slices A-D are built."
     },
     {
       "id": "AUD-01-076",
