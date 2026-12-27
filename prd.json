@@ -19761,7 +19761,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "A save that hits a busy database is refused with this classification and a retry hint."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Classification code and user-facing text for database-busy save refusal not named (busy-retry.ts already raises BusyStateError)."
     },
     {
       "id": "DLT-ERR-02",
@@ -19776,7 +19778,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "A rejected update signature halts the update and reports this classification."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "macOS update signature rejection: classification code, halt behavior and text not named in delta or spec."
     },
     {
       "id": "DLT-ERR-03",
@@ -19792,7 +19796,8 @@
       ],
       "passes": false,
       "blocked": true,
-      "reason": "Blocked: the delta names the safeguard but not its repetition threshold or window."
+      "reason": "Blocked: the delta names the safeguard but not its repetition threshold or window.",
+      "blocked_reason": "Repetition-loop turn stopper: count and window thresholds not named in delta or spec."
     },
     {
       "id": "DLT-ERR-04",
@@ -19808,7 +19813,9 @@
         "An organization restriction shows its notice.",
         "A reroute shows the reroute notice."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Organization restriction and model-reroute notices: trigger codes and text not named."
     },
     {
       "id": "DLT-ERR-05",
@@ -19823,7 +19830,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Queued work holds when memory is low and resumes when memory recovers."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Low-memory queue hold: memory threshold values not named in delta or spec."
     },
     {
       "id": "DLT-ERR-06",
@@ -19838,7 +19847,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "A card write on a full disk is refused with the disk-full classification."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Card disk-full safeguard: threshold values and affected card states not named."
     },
     {
       "id": "DLT-ERR-07",
@@ -19853,7 +19864,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Work that targets a deleted folder is held rather than failed silently."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Deleted-folder hold: hold rules and release behavior not named in delta or spec."
     },
     {
       "id": "DLT-ERR-08",
@@ -19869,7 +19882,8 @@
       ],
       "passes": false,
       "blocked": true,
-      "reason": "Blocked: the delta gives the count of the 5 causes but does not name them."
+      "reason": "Blocked: the delta gives the count of the 5 causes but does not name them.",
+      "blocked_reason": "Five browser typing failure causes: cause names and messages not named."
     },
     {
       "id": "DLT-ERR-09",
@@ -19884,7 +19898,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Clearing site data runs only after the guard confirms."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Site-data guard: guard rules and trigger conditions not named."
     },
     {
       "id": "DLT-ERR-10",
@@ -19899,7 +19915,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "A desktop press without confirmation shows the warning."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Unconfirmed desktop press warning: trigger condition and text not named."
     },
     {
       "id": "DLT-ERR-11",
@@ -19914,7 +19932,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "A refused mail and an ambiguous mail each carry their state."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Mail refusal and ambiguity states: state definitions and transitions not named."
     },
     {
       "id": "DLT-ERR-12",
@@ -19929,7 +19949,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "An unconfirmed call to a local MCP tool or server link shows its notice."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Local MCP and server-link unconfirmed-call notices: notice definitions not named."
     },
     {
       "id": "DLT-ERR-13",
@@ -19945,7 +19967,8 @@
       ],
       "passes": false,
       "blocked": true,
-      "reason": "Blocked: the delta names the detector but not its threshold values."
+      "reason": "Blocked: the delta names the detector but not its threshold values.",
+      "blocked_reason": "Speech-decoder repeat-loop detector thresholds: values not named in delta or spec."
     },
     {
       "id": "DLT-ERR-14",
@@ -19960,7 +19983,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Guest form times out at 45 seconds; host admission times out at 3 minutes."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/meeting-wait.ts: GUEST_FORM_TIMEOUT_MS 45000, HOST_ADMISSION_TIMEOUT_MS 180000, meetingWaitState. tests/delta-err-14.test.ts 3/3. Module written before the first run, so no red state was seen."
     },
     {
       "id": "DLT-ERR-15",
