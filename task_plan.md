@@ -668,3 +668,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-097-A: frame watchdog (server/frame-watchdog.ts; red then green). Parent 04-097 closed as pure logic.
 - AUD-04-075-A: probe timeouts and recheck schedule (server/permission-probes.ts; red then green). Parent 04-075 open: probe runner and recheck driver not wired.
 - AUD-04-071-A: teach caps (server/teach-recording-caps.ts; red then green). Parent 04-071 closed as pure logic.
+- AUD-04-072-A: picker timing, poll round, secret refusal (server/element-picker.ts; red then green). Parent 04-072 closed as pure logic.

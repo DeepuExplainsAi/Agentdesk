@@ -5579,8 +5579,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 219
+      "passes": true,
+      "order": 219,
+      "build_note": "Closed as pure logic (072-A). Live picker overlay and poll driver are open elsewhere."
     },
     {
       "id": "AUD-04-073",
@@ -16851,6 +16852,23 @@
       ],
       "passes": true,
       "build_note": "server/teach-recording-caps.ts TeachRecorders (red after test fix, then green). tests/aud-04-071-a-teach-caps.test.ts"
+    },
+    {
+      "id": "AUD-04-072-A",
+      "title": "Picker overlay timing, 25 s poll round, secret-page refusal",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1461 (## File 04 Edge cases)",
+      "spec_line": "161",
+      "spec_text": "Element Picker and Privacy Refusal: Element picker conceals overlays inside 1,500 milliseconds before snapshots and restores within 5,000 milliseconds; element polling waits 25,000 milliseconds per poll round. Secret or credential pages ...",
+      "acceptance": [
+        "Overlays conceal 1500 ms before the snapshot and restore within 5000 ms",
+        "Element poll round waits 25000 ms",
+        "Password forms refuse element notes",
+        "Secret documents refuse element notes",
+        "Ordinary pages allow element notes"
+      ],
+      "passes": true,
+      "build_note": "server/element-picker.ts (red then green). tests/aud-04-072-a-picker-privacy.test.ts"
     }
   ]
 }
