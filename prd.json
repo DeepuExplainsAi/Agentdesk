@@ -4047,8 +4047,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 144
+      "passes": true,
+      "order": 144,
+      "build_note": "Closed: step states (088-B) and dispatch states (088-A) in place."
     },
     {
       "id": "AUD-04-088-A",
@@ -16682,6 +16683,21 @@
       ],
       "passes": true,
       "build_note": "Store.read: RecoverableHandle read connection (busy_timeout 5000); get/all route through it outside transactions; tests/aud-04-025-c-store-read-recovery.test.ts"
+    },
+    {
+      "id": "AUD-04-088-B",
+      "title": "Stopping a run marks waiting or running steps stopped",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1487 (## File 04 Edge cases)",
+      "spec_line": "200",
+      "spec_text": "Run Termination States: Distinguishes step execution states (running, awaiting approval, done, failed, stopped, skipped) and outbound webhook and message dispatch delivery states (pending, sending, sent, failed, or uncertain when host re...",
+      "acceptance": [
+        "A stopped run marks the approval or running step stopped",
+        "Finished steps keep done or skipped",
+        "Backup step schema accepts stopped"
+      ],
+      "passes": true,
+      "build_note": "workflow.stop marks running/approval steps stopped (server/workflows.ts); shared/types.ts and server/backup.ts accept stopped; tests/aud-04-088-b-step-stopped.test.ts"
     }
   ]
 }

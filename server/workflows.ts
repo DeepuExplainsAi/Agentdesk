@@ -222,7 +222,9 @@ export class Workflows {
       if (!['running', 'approval'].includes(run.status))
         throw new PublicError('This run has finished');
       this.controllers.get(id)?.abort();
+      // AUD-04-088-B: a step still running or waiting for approval ends as stopped; finished steps keep their state.
       for (const step of run.steps) {
+        if (step.status === 'running' || step.status === 'approval') step.status = 'stopped';
         if (step.deliveryId) {
           const d = core.getDelivery(step.deliveryId);
           if (d.status === 'running') core.onInterrupt?.(d.agentId, d.conversationId);

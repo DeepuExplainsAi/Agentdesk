@@ -291,7 +291,7 @@ export type WorkflowRun = {
   status: 'running' | 'approval' | 'done' | 'failed' | 'stopped';
   steps: {
     nodeId: string;
-    status: 'running' | 'done' | 'approval' | 'failed' | 'skipped';
+    status: 'running' | 'done' | 'approval' | 'failed' | 'skipped' | 'stopped';
     output: string;
     input?: string;
     inputSignature?: string;

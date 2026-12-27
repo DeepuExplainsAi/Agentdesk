@@ -255,7 +255,7 @@ export function restoreWorkspace(core: Core, raw: unknown, previewOnly = false) 
               .array(
                 z.object({
                   nodeId: id,
-                  status: z.enum(['running', 'done', 'approval', 'failed', 'skipped']),
+                  status: z.enum(['running', 'done', 'approval', 'failed', 'skipped', 'stopped']),
                   output: text,
                   input: text.optional(),
                   deliveryId: id.optional(),
