@@ -677,3 +677,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-068-B: scan caps (server/accessibility-scan-caps.ts; red then green). Parent 04-068 closed as pure logic.
 - AUD-04-067-A: verification scan limits (server/verification-scan.ts; red then green). Parent 04-067 open: the hard-block classification named in the row title has no set of classes in the spec text.
 - AUD-01-028-A: size caps (server/recording-size-caps.ts; red then green). Parent 01-028 open: the 2-concurrent and 300 s caps exist in teach-recording-caps.ts and are not yet the recorder caps.
+- Checkpoint 99: full suite 590 files, 2029 passed, 2 skipped, 0 failed. tsc 0.
