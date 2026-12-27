@@ -670,3 +670,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-071-A: teach caps (server/teach-recording-caps.ts; red then green). Parent 04-071 closed as pure logic.
 - AUD-04-072-A: picker timing, poll round, secret refusal (server/element-picker.ts; red then green). Parent 04-072 closed as pure logic.
 - AUD-04-020-A: Windows graphics breaker (server/graphics-breaker.ts; red then green). Parent 04-020 closed as pure logic. Interpretation: one failure list, so 6-in-30-min fires first.
+- Checkpoint 94: full suite 585 files, 2007 passed, 2 skipped, 0 failed. tsc 0.
