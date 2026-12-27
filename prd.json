@@ -5595,8 +5595,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 220
+      "passes": true,
+      "order": 220,
+      "build_note": "Closed: geolocation idle-deny policy (073-A)."
     },
     {
       "id": "AUD-04-075",
@@ -16715,6 +16716,22 @@
       ],
       "passes": true,
       "build_note": "server/upload-staging.ts pure pool (no browser caller yet); tests/aud-04-070-a-upload-staging.test.ts"
+    },
+    {
+      "id": "AUD-04-073-A",
+      "title": "Geolocation prompts auto-deny after 600000 ms idle",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1462 (## File 04 Edge cases)",
+      "spec_line": "162",
+      "spec_text": "Geolocation Timeout: Browser geolocation permission prompts automatically deny after 600,000 milliseconds (10 minutes) of user inactivity.",
+      "acceptance": [
+        "Idle geolocation prompts deny at 600000 ms",
+        "Activity restarts the idle clock",
+        "Answered prompts are not denied",
+        "Other prompt kinds stay pending"
+      ],
+      "passes": true,
+      "build_note": "server/permission-prompts.ts PermissionPromptTracker; tests/aud-04-073-a-geolocation-timeout.test.ts"
     }
   ]
 }

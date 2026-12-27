@@ -658,3 +658,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-088-B (step stopped). Parent 04-088 closed (A dispatch, B steps; crosswalk row 88 updated in the follow-up commit). Full suite due after story 85.
 - AUD-04-070-A: staging pool quotas (server/upload-staging.ts, pure; first run red on a test mistake, module then green). Parent 04-070 open: no browser caller yet.
 - Checkpoint 84: full suite 575 files, 1956 passed, 2 skipped, 0 failed. tsc 0.
+- AUD-04-073-A: geolocation idle deny (server/permission-prompts.ts). Parent 04-073 closed (crosswalk row 73 updated). Parent 04-070 stays open until a browser caller exists.
