@@ -19471,7 +19471,9 @@
         "Index integrity check runs and reports.",
         "Read-ahead is 8 MB."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Utility database host \"8 MB read-ahead\" mechanism is not named in the spec or delta (no SQLite pragma or handler given); the host also needs its index integrity and view/index authorizer spec. Spec-owner decision needed."
     },
     {
       "id": "DLT-MOD-05",
