@@ -3761,8 +3761,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 138
+      "passes": true,
+      "order": 138,
+      "build_note": "Closed: lost-handle classify (025-A), path access (025-B), Store read connection with one retry (025-C). Crosswalk row 25 updated."
     },
     {
       "id": "AUD-04-025-A",
