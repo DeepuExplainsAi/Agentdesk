@@ -39,7 +39,9 @@ it('runs periodically until stopped and then stops', async () => {
     const stop = startWalCheckpointer(fixture.path, 40, () => {
       runs++;
     });
-    await new Promise((r) => setTimeout(r, 250));
+    // Wait for the worker to tick twice rather than for a fixed time, so a slow worker start under load cannot fail the run.
+    const deadline = Date.now() + 5000;
+    while (runs < 2 && Date.now() < deadline) await new Promise((r) => setTimeout(r, 20));
     stop();
     const atStop = runs;
     await new Promise((r) => setTimeout(r, 150));
