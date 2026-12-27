@@ -662,3 +662,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-100-A: consent gate (server/consent-gate.ts). Parent 04-100 closed; 100-A was a first-run pass (module and test written together, labelled as proof).
 - AUD-04-098-A: 24h marker (server/quality-fallback.ts; first-run proof). Parent 04-098 blocked: reduced values and recovered-frame count not in spec.
 - AUD-04-065-A: stream slots (server/stream-caps.ts; first-run proof). Parent 04-065 open: write-buffer and frame flow clauses remain.
+- AUD-04-065-B: viewer flow (server/stream-flow.ts; red then green). Parent 04-065 closed as pure logic; transport in 00-236 and 01-063 still open.

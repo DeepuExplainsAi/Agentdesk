@@ -5468,8 +5468,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 213
+      "passes": true,
+      "order": 213,
+      "build_note": "Closed: caps (065-A) and flow limits (065-B) as pure logic; the live WebSocket transport that applies them is 00-236 and 01-063 (open)."
     },
     {
       "id": "AUD-04-067",
@@ -16783,6 +16784,23 @@
       ],
       "passes": true,
       "build_note": "server/stream-caps.ts StreamSlots; PROOF: test and module written together, passed on first run. tests/aud-04-065-a-stream-slots.test.ts"
+    },
+    {
+      "id": "AUD-04-065-B",
+      "title": "Viewer flow control: 4 MiB buffer, 4 in flight, 1 s deadline, close 1000 at lag limits",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1449 (## File 04 Edge cases)",
+      "spec_line": "144",
+      "spec_text": "Concurrent Stream Cap and Flow Control: Limits simultaneous live browser view streams to 4 sessions, rejecting excess opens with HTTP 429 resource limit error. Unconnected stream reservations expire after 60,000 milliseconds. Active stre...",
+      "acceptance": [
+        "Write buffer refuses past 4194304 bytes",
+        "Only 4 frames in flight",
+        "Unacknowledged frames past 1000 ms are overdue",
+        "More than 120 unacknowledged frames closes with code 1000",
+        "More than 4096 remembered frames closes with code 1000"
+      ],
+      "passes": true,
+      "build_note": "server/stream-flow.ts ViewerFlow; red then green (module missing on first run). tests/aud-04-065-b-stream-flow.test.ts"
     }
   ]
 }
