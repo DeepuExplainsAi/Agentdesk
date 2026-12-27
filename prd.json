@@ -16957,6 +16957,21 @@
       ],
       "passes": true,
       "build_note": "server/verification-scan.ts (red then green). tests/aud-04-067-a-verification-scan.test.ts"
+    },
+    {
+      "id": "AUD-01-028-A",
+      "title": "Recording size caps: graceful 90 MiB, hard 100 MiB, combined 200 MiB",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1045 (## File 01 Architectur)",
+      "spec_line": "76",
+      "spec_text": "Hard resource caps: max 2 concurrent recordings, max 300 seconds (5 minutes) recording time, automatic graceful stop triggered at 90 MiB with hard cutoff at 100 MiB, and 200 MiB maximum combined recording footprint across all active tabs.",
+      "acceptance": [
+        "Continue below 90 MiB",
+        "Graceful stop from 90 MiB; hard cutoff at 100 MiB",
+        "Combined footprint may not pass 200 MiB"
+      ],
+      "passes": true,
+      "build_note": "server/recording-size-caps.ts (red then green). tests/aud-01-028-a-recording-caps.test.ts"
     }
   ]
 }
