@@ -4,6 +4,8 @@
 import type { Store } from './db';
 
 export const MAX_EXTRA_FOLDERS = 32;
+// AUD-03-110-C: the excluded-folder blacklist holds up to 32 protected subfolders per agent.
+export const MAX_EXCLUDED_SUBFOLDERS = 32;
 const PATH_LIMIT = 1024;
 
 export type AgentConfinement = {
@@ -28,6 +30,8 @@ export function saveAgentConfinement(store: Store, agentId: string, input: Agent
   if (input.extraFolders.length > MAX_EXTRA_FOLDERS) throw new Error(`Authorized extra folders are limited to ${MAX_EXTRA_FOLDERS}`);
   const extra = input.extraFolders.map((p) => absolutePath(p, 'Extra folder'));
   if (new Set(extra).size !== extra.length) throw new Error('Extra folders must be unique (duplicate)');
+  if (input.excludedSubfolders.length > MAX_EXCLUDED_SUBFOLDERS)
+    throw new Error(`Excluded subfolders are limited to ${MAX_EXCLUDED_SUBFOLDERS}`);
   for (const sub of input.excludedSubfolders) {
     if (sub.startsWith('/') || /^[A-Za-z]:/.test(sub)) throw new Error('Excluded subfolder must be relative');
     if (sub.split(/[\\/]/).includes('..')) throw new Error('Excluded subfolder must not contain a parent segment');

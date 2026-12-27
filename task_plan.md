@@ -649,3 +649,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Blocked fetch: the spec ZIP at sharebin.eu could not be downloaded (host not on the sandbox allowlist; SSL reset). The 05_VERSION_DELTA rows were not available, so no new stories were added.
 - Spec delta: sharebin.eu ZIP still unreachable from the sandbox (TLS reset on https and empty reply on http). Delta not added; prd.json still 979 stories. Re-attempt when the file is available in the workspace.
 - Blocked per rule 5: AUD-01-073 (relay upstream and pipe handler not in spec), AUD-01-001 (depends on 073; updater needs a live server).
+- AUD-03-110-C: excluded subfolder cap 32 (MAX_EXCLUDED_SUBFOLDERS). Red before, green after; 110 tests 11 pass. tsc 0. Parent 03-110 blocked: shared root rules and OS confinement not in spec.

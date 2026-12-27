@@ -3107,7 +3107,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 127
+      "order": 127,
+      "blocked": true,
+      "reason": "Shared root membership rules are not defined in the spec; OS-level workspace-only confinement needs a live sandbox (no spec-named mechanism for the non-live part). Slices A-C built."
     },
     {
       "id": "AUD-03-110-A",
@@ -16640,6 +16642,20 @@
       "phase": "P1",
       "source": "docs/blueprint-crosswalk.md L1274 (## File 03 Data and co)",
       "order": 113
+    },
+    {
+      "id": "AUD-03-110-C",
+      "title": "Excluded subfolder blacklist is capped at 32 per agent",
+      "phase": "P1",
+      "source": "docs/blueprint-crosswalk.md L1313 (## File 03 Data and co)",
+      "spec_line": "232",
+      "spec_text": "Per-Agent Configuration Scope: Identity and Reasoning: Display Name, Avatar Icon & Hue, Primary AI Provider, Selected Model, Reasoning Effort Tier, Ordered Backup Model Failover List, Response Style Override, Agent System Instructions. F...",
+      "acceptance": [
+        "saveAgentConfinement refuses 33 excluded subfolders and keeps 32 (tests/aud-03-110-c-excluded-cap.test.ts)",
+        "110-A and 110-B tests pass; npx tsc --noEmit -p . exits 0"
+      ],
+      "passes": true,
+      "reason": ""
     }
   ]
 }
