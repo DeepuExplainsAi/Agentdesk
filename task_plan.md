@@ -674,3 +674,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-099-A: pre-flight (server/remote-preflight.ts; first-run proof). Parent 04-099 closed as pure logic.
 - AUD-04-021 blocked (spec-owner): after the single automatic retry the spec does not say what an unconfirmed boot does.
 - AUD-04-068-A: navigation and settle helpers (server/navigation-settle.ts; first-run proof). Parent 04-068 open: the accessibility-tree read clause (spec row cut off in reading) is not built.
+- AUD-04-068-B: scan caps (server/accessibility-scan-caps.ts; red then green). Parent 04-068 closed as pure logic.
