@@ -17040,7 +17040,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 78 and migrates it to include migration 79."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-080",
@@ -17056,7 +17058,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 79 and migrates it to include migration 80."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-081",
@@ -17072,7 +17076,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 80 and migrates it to include migration 81."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-082",
@@ -17088,7 +17094,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 81 and migrates it to include migration 82."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-083",
@@ -17104,7 +17112,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 82 and migrates it to include migration 83."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-084",
@@ -17120,7 +17130,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 83 and migrates it to include migration 84."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-085",
@@ -17136,7 +17148,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 84 and migrates it to include migration 85."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-086",
@@ -17152,7 +17166,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 85 and migrates it to include migration 86."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-087",
@@ -17168,7 +17184,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 86 and migrates it to include migration 87."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-088",
@@ -17184,7 +17202,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 87 and migrates it to include migration 88."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-089",
@@ -17200,7 +17220,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 88 and migrates it to include migration 89."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-090",
@@ -17216,7 +17238,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 89 and migrates it to include migration 90."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-091",
@@ -17232,7 +17256,9 @@
         "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
         "A test opens a database at version 90 and migrates it to include migration 91."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-PREF-01",
