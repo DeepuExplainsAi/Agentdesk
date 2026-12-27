@@ -16698,6 +16698,23 @@
       ],
       "passes": true,
       "build_note": "workflow.stop marks running/approval steps stopped (server/workflows.ts); shared/types.ts and server/backup.ts accept stopped; tests/aud-04-088-b-step-stopped.test.ts"
+    },
+    {
+      "id": "AUD-04-070-A",
+      "title": "Upload staging pool quotas and settle delay",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1459 (## File 04 Edge cases)",
+      "spec_line": "159",
+      "spec_text": "Upload Staging Pool Quotas: Capped at 10 active file inputs per tab, 250 megabytes per tab, 500 megabytes total across all open tabs, and 100 megabytes per individual uploaded file. Enforces a 5,000-millisecond modification settle delay ...",
+      "acceptance": [
+        "Refuses files over 100 MB",
+        "Caps 10 active inputs per tab; replacing an input does not count twice",
+        "Caps 250 MB per tab and 500 MB across tabs",
+        "Reuse waits 5000 ms after the last modification",
+        "Closing a tab frees its bytes and inputs"
+      ],
+      "passes": true,
+      "build_note": "server/upload-staging.ts pure pool (no browser caller yet); tests/aud-04-070-a-upload-staging.test.ts"
     }
   ]
 }
