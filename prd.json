@@ -18794,7 +18794,8 @@
         "Skip, queue and parallel modes behave as named.",
         "Stop-all stops every queued and running run."
       ],
-      "passes": false
+      "passes": false,
+      "build_note": "PARTIAL: server/workflow-concurrency.ts (skip/queue/parallel decision, limit 2-10 default 3) and tests/delta-feat-10-12.test.ts 5/5. Open: inbound email trigger filters, outbound reply actions, per-node isolated-thread toggle, runs drawer with stop-all, and wiring into the workflow runner."
     },
     {
       "id": "DLT-FEAT-11",
@@ -18828,7 +18829,10 @@
         "Above 0.25 USD per turn the retry count is capped at 1.",
         "Pause-all and continue-all act on every channel run."
       ],
-      "passes": false
+      "passes": false,
+      "build_note": "PARTIAL: server/channel-retry-modes.ts (exactly three modes). Retry cost cap is in server/channel-retry-cost.ts (DLT-COR-03). Open: pause-all and continue-all over channel runs, and runtime wiring of the policy.",
+      "blocked": true,
+      "blocked_reason": "Handoffs-per-Request stop-limit value and the Agents-at-Once maximum are not named in the delta or spec."
     },
     {
       "id": "DLT-ADD-01",
