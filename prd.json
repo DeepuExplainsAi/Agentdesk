@@ -4886,7 +4886,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 185
+      "order": 185,
+      "blocked": true,
+      "reason": "Freeze needs the 2000 ms page script check on a live browser page, which the sandbox cannot run; the timings and states are built and tested (019-A)."
     },
     {
       "id": "AUD-01-020",
@@ -17004,6 +17006,22 @@
       ],
       "passes": true,
       "build_note": "server/frame-flow.ts (red then green). Interpretation: over-limit captures scale proportionally. tests/aud-01-033-a-frame-flow.test.ts"
+    },
+    {
+      "id": "AUD-01-019-A",
+      "title": "Freeze at 120 s and sleep timings pinned to the tab planner",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1036 (## File 01 Architectur)",
+      "spec_line": "57",
+      "spec_text": "Tab Resource Management, Background Freezing and Sleeping: A periodic sweep runs every 60 seconds. Hidden inactive tabs freeze background timers after 120 seconds (2 minutes), provided a 2,000 ms script check confirms the page contains n...",
+      "acceptance": [
+        "Timings are 120 s freeze, 900 s sleep, 300 s under pressure",
+        "Inactive tab freezes at 120 s and sleeps at 900 s",
+        "Pressure sleeps at 300 s",
+        "Protected tabs keep their state"
+      ],
+      "passes": true,
+      "build_note": "PROOF: pins browser-tab-state.ts timings; passed on first run. tests/aud-01-019-a-tab-freeze-timing.test.ts"
     }
   ]
 }
