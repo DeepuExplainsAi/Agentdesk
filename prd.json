@@ -16972,6 +16972,21 @@
       ],
       "passes": true,
       "build_note": "server/recording-size-caps.ts (red then green). tests/aud-01-028-a-recording-caps.test.ts"
+    },
+    {
+      "id": "AUD-04-008-A",
+      "title": "Browser, sidebar and extension bounds constants and viewport/coordinate checks",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1367 (## File 04 Edge cases)",
+      "spec_line": "21",
+      "spec_text": "Browser, Extension, and Sidebar Bounds: Maximum 100 sidebar sections (40-character names), 25 browser tabs per profile, 8,192-character browser addresses, 50,000-character typed browser text inputs, coordinates bounded to 100,000, viewpo...",
+      "acceptance": [
+        "Every bound matches its spec value",
+        "Viewport: 16384 px per side and 8388608 physical pixels",
+        "Coordinates bounded to 100000"
+      ],
+      "passes": true,
+      "build_note": "server/browser-bounds.ts (red then green). tests/aud-04-008-a-browser-bounds.test.ts"
     }
   ]
 }
