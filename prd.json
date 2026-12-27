@@ -20109,7 +20109,8 @@
         "Compaction prepares at 65 percent and halts after 2 failures.",
         "Channel retry is capped at 1 above 0.25 USD and at 3 otherwise."
       ],
-      "passes": false
+      "passes": false,
+      "build_note": "PARTIAL: policies built and tested: server/background-compaction.ts (backgroundCompactionStep: off/wait/prepare/halt at 65% fill, halt after 2 failed preparations) and server/channel-retry-cost.ts (channelRetryLimit: 3, or 1 above 0.25 USD); tests/delta-cor-03.test.ts 3/3. Open: no caller yet. Background compaction loop (server/compaction-loop.ts, 0.75 turn trigger) is not wired; the outbox in server/messaging.ts uses five attempts, which conflicts with the 3-retry rule and needs a decision."
     },
     {
       "id": "DLT-COR-04",
