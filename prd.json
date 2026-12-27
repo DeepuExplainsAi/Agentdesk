@@ -3810,7 +3810,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 139
+      "order": 139,
+      "blocked": true,
+      "reason": "The repair and diagnostic options (names and actions) are not named in the spec. Slices A-D built: classes, worker, damaged flag, diagnosis."
     },
     {
       "id": "AUD-04-026-A",

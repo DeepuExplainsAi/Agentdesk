@@ -651,3 +651,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Blocked per rule 5: AUD-01-073 (relay upstream and pipe handler not in spec), AUD-01-001 (depends on 073; updater needs a live server).
 - AUD-03-110-C: excluded subfolder cap 32 (MAX_EXCLUDED_SUBFOLDERS). Red before, green after; 110 tests 11 pass. tsc 0. Parent 03-110 blocked: shared root rules and OS confinement not in spec.
 - Blocked per rule 5: AUD-01-085 (no named refusal signal; no tentative-edit record) and AUD-03-115 (depends on 01-085).
+- Blocked per rule 5: AUD-04-026 (repair and diagnostic options not named in spec).
