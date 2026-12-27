@@ -3244,7 +3244,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 131
+      "order": 131,
+      "blocked": true,
+      "reason": "Severe safety revert depends on AUD-01-085, which is blocked: the spec names no refusal signal and no tentative-edit record. Slices A-D built."
     },
     {
       "id": "AUD-03-115-A",
@@ -9836,7 +9838,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 448
+      "order": 448,
+      "blocked": true,
+      "reason": "Spec names no provider signal that identifies a cyber or misalignment refusal, and no record of tentative workspace edits exists to revert (no file-edit layer). Quiet-run module already built."
     },
     {
       "id": "AUD-01-092",
