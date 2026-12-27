@@ -1674,7 +1674,7 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | DLT-ADD-38 | P4 | Addition: macOS signature-rejection halt | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
 | DLT-ADD-39 | P4 | Addition: Security-software blocked-window startup recovery | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
 | DLT-ADD-41 | P3 | Addition: Indonesian locale | 05_VERSION_DELTA.md §3.1 item 13 | BLOCKED: Blocked: the delta names the language but no translated strings; 2,470 strings need a translation source decision. |
-| DLT-MOD-01 | P2 | Per-agent skill limit raised to 256 | 05_VERSION_DELTA.md §3.2 | MISSING |
+| DLT-MOD-01 | P2 | Per-agent skill limit raised to 256 | 05_VERSION_DELTA.md §3.2 | REAL: server/knowledge.ts; tests/delta-skill-limit.test.ts |
 | DLT-MOD-02 | P2 | Local skill bundle cap 50 MB and 1,000 files | 05_VERSION_DELTA.md §3.2 | MISSING |
 | DLT-MOD-03 | P2 | Hosted static site caps: 10 MB total and 10 MB per file | 05_VERSION_DELTA.md §3.2 and §1 | REAL: server/web-features.ts site.publish; tests/delta-site-caps.test.ts |
 | DLT-MOD-04 | P2 | Utility database host: index integrity check and 8 MB read-ahead | 05_VERSION_DELTA.md §3.2 | MISSING |
@@ -1687,7 +1687,7 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | DLT-MOD-11 | P1 | Internal bundle organization (590 to 1,271 files) | 05_VERSION_DELTA.md §3.2 | BLOCKED: Blocked: a packaging layout of the reference release; no spec row sets a required output file count. |
 | DLT-MOD-12 | P4 | Accessibility permission guidance uses the renamed macOS 27 label | 05_VERSION_DELTA.md §3.2 | MISSING |
 | DLT-MOD-13 | P3 | Keyboard shortcut set: 16 customizable and 5 fixed | 05_VERSION_DELTA.md §3.2 and §2.3 | MISSING |
-| DLT-MOD-14 | P3 | Switch Server fixed shortcut chord correction | 05_VERSION_DELTA.md §2.3 | MISSING |
+| DLT-MOD-14 | P3 | Switch Server fixed shortcut chord correction | 05_VERSION_DELTA.md §2.3 | PARTIAL: shared/user-behavior.ts chord logic; tests/delta-switch-server-chord.test.ts; UI wiring open |
 | DLT-REM-01 | P2 | Removed legacy items (9 logo assets, 14 chart labels, 3 file-chooser strings, composer browser-tab notice, desktop-redirect prompt) | 05_VERSION_DELTA.md §3.3 | BLOCKED: Blocked: the delta names these by count or by description, not by identifier, so the removal cannot be proven by a test. |
 | DLT-REM-02 | P1 | Replaced items: static onboarding screens and stopped-task reassign prompt | 05_VERSION_DELTA.md §3.3 | MISSING |
 | DLT-REM-03 | P3 | Localization modules: remove status update and team messages; add follow-ups and starter apps | 05_VERSION_DELTA.md §3.3 | BLOCKED: Blocked: the delta does not name the module identifiers; the repo's catalogue is keyed by English hash, so module mapping needs the source list. |

@@ -10,7 +10,7 @@ import { registerKnowledge } from '../server/knowledge';
 import { registerWebFeatures } from '../server/web-features';
 import { webSchemas } from '../shared/web-contracts';
 
-// Spec file 04, section 14: up to 32 skills per agent; 64 shared tables; table name up to 64 characters.
+// Spec file 04, section 14 (skill cap raised to 256 per agent by the 0.96.7 delta; see delta-skill-limit.test.ts); 64 shared tables; table name up to 64 characters.
 let core: Core, dir: string;
 beforeEach(() => {
   dir = mkdtempSync(join(tmpdir(), 'ad-table-skill-caps-'));
@@ -39,13 +39,13 @@ it('refuses the 65th shared table', async () => {
   await core.execute('table.save', { id: first.id, name: 'renamed', columns: ['a'], grants: [] });
 });
 
-it('refuses a 33rd skill assigned to one agent (existing cap, regression guard)', async () => {
+it('refuses a 257th skill assigned to one agent (256-skill cap, 0.96.7 delta)', async () => {
   const agent = await core.execute('agent.create', { name: 'Skilled' });
-  for (let i = 0; i < 32; i++)
+  for (let i = 0; i < 256; i++)
     await core.execute('skill.save', { name: `skill-${i}`, description: 'd', content: 'c', agentIds: [agent.id], enabled: true });
   await expect(
-    core.execute('skill.save', { name: 'skill-32', description: 'd', content: 'c', agentIds: [agent.id], enabled: true }),
-  ).rejects.toThrow('32');
+    core.execute('skill.save', { name: 'skill-256', description: 'd', content: 'c', agentIds: [agent.id], enabled: true }),
+  ).rejects.toThrow('256');
   // A skill not assigned to this agent is still allowed.
   await core.execute('skill.save', { name: 'unassigned', description: 'd', content: 'c', agentIds: [], enabled: true });
 });

@@ -63,8 +63,9 @@ export function registerKnowledge(core: Core, secrets: Secrets) {
       const skills = core.store
         .all<Skill>('skills')
         .filter((s) => s.id !== old?.id && s.agentIds.includes(agentId));
-      if (next?.agentIds.includes(agentId) && skills.length >= 32)
-        throw new PublicError('An agent can have up to 32 skills');
+      // 0.96.7 delta: up to 256 skills per agent.
+      if (next?.agentIds.includes(agentId) && skills.length >= 256)
+        throw new PublicError('An agent can have up to 256 skills');
       for (const base of ['.agents/skills', '.claude/skills', '.agentdesk/skills-disabled']) {
         if (old) {
           const path = safePath(core.store.dir, 'Agents', agentId, base, old.name, 'SKILL.md');

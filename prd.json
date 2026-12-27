@@ -19416,7 +19416,8 @@
         "Attaching the 257th skill to one agent is refused.",
         "Attaching 256 skills succeeds."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/knowledge.ts skill.save per-agent cap 256 (was 32); tests/delta-skill-limit.test.ts (red at 32, green at 256); tests/aud-04-003-h-table-skill-caps.test.ts updated to 256."
     },
     {
       "id": "DLT-MOD-02",
@@ -19433,7 +19434,9 @@
         "A bundle over either limit is refused.",
         "Marketplace package stays at 10 MB and 200 files."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Local skill bundle handler not named in spec: the only bundle path is skill.import (manifest.json + SKILL.md, 2 files, 100000 bytes); the 50 MB / 1,000-file local bundle needs a spec-owner decision on which handler it applies to."
     },
     {
       "id": "DLT-MOD-03",
@@ -19618,7 +19621,9 @@
         "Exactly 16 customizable and 5 fixed shortcuts are listed in the catalog.",
         "Shortcut numbering is sequential."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "blocked_reason": "Default chords for the four new customizable commands (shortcut.previousagent, shortcut.nextagent, shortcut.toggledictation, shortcut.readselection) are not named in the delta or spec; repo has 9 customizable shortcuts, not 12. Needs spec-owner chords."
     },
     {
       "id": "DLT-MOD-14",
@@ -19634,7 +19639,8 @@
         "macOS chord is Command+Control+1..9.",
         "Windows and Linux chord is Control+Shift+1..9."
       ],
-      "passes": false
+      "passes": false,
+      "build_note": "PARTIAL: chord logic built in shared/user-behavior.ts (switchServerChord, switchServerIndex); tests/delta-switch-server-chord.test.ts 4/4 (module written before the first run, so no red observed). Open: keydown wiring in src/App.tsx and a server-switch target (no switch-by-number handler exists in the repo)."
     },
     {
       "id": "DLT-REM-01",
