@@ -17022,6 +17022,3130 @@
       ],
       "passes": true,
       "build_note": "PROOF: pins browser-tab-state.ts timings; passed on first run. tests/aud-01-019-a-tab-freeze-timing.test.ts"
+    },
+    {
+      "id": "DLT-MIG-079",
+      "title": "Migration 79 — Email Workflows",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Rebuilt workflow runs table (temporary migration table) so the run source accepts email with manual, schedule, webhook, code-host and messaging; recreated recent and open run indexes.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 78 and migrates it to include migration 79."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-080",
+      "title": "Migration 80 — Workflow Concurrency",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Concurrency mode column (skip default, queue, parallel) and concurrency limit column (2 to 10, default 3) on workflows; new workflow trigger queue table with unique deduplication key and ordering index.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 79 and migrates it to include migration 80."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-081",
+      "title": "Migration 81 — Query Performance Indexes",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Workflow-scoped open-run index replaces the old one; latest workflow step index; unread channel message index; messaging history attachment path index; redundant thread-message order index removed.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 80 and migrates it to include migration 81."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-082",
+      "title": "Migration 82 — Proactive Follow-Ups",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Member-keyed proactive follow-ups state table storing validated structured state and next due timestamp with a partial due-time index.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 81 and migrates it to include migration 82."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-083",
+      "title": "Migration 83 — Channel Message Turn Index",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Partial turn-lookup index on channel messages keyed by channel, turn identifier and sequence.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 82 and migrates it to include migration 83."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-084",
+      "title": "Migration 84 — Deferred Message Search Indexing",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Pending search queue table for thread messages; synchronous insert, update and delete full-text triggers replaced so background indexing runs only after messages finish streaming.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 83 and migrates it to include migration 84."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-085",
+      "title": "Migration 85 — Agent Memory Archive",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Nullable archive timestamp and last-used timestamp on agent memories; memory update trigger refined so selection revisions increment reliably.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 84 and migrates it to include migration 85."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-086",
+      "title": "Migration 86 — Proactive Assistance",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Member-keyed proactive assistance preferences table and provider-keyed account budget state table.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 85 and migrates it to include migration 86."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-087",
+      "title": "Migration 87 — Routine End Times",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Nullable scheduled end time, actual ended timestamp and end reason (done or cutoff) on agent routines.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 86 and migrates it to include migration 87."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-088",
+      "title": "Migration 88 — Per-Routine Model Overrides",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Routine-keyed model override table: provider, model, account reference, reasoning effort, update timestamp; cascading delete.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 87 and migrates it to include migration 88."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-089",
+      "title": "Migration 89 — Thread Message Recovery Index",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Partial recovery index covering streaming messages and messages with interactive question prompts, payment approvals or active subagents.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 88 and migrates it to include migration 89."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-090",
+      "title": "Migration 90 — Per-Thread Model Overrides",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Thread-keyed model override table: provider, model, account reference, reasoning effort, update timestamp; cascading delete.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 89 and migrates it to include migration 90."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MIG-091",
+      "title": "Migration 91 — Thread Context Usage",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.5",
+      "spec_line": null,
+      "spec_text": "Thread-keyed context usage table: external session identifier and validated usage snapshot JSON; cascading delete.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Numbered as in the delta. Implemented as the next free migration number after the repo's current latest in server/db.ts, keeping the delta's table and column definitions; the delta number is kept in the title.",
+        "A test opens a database at version 90 and migrates it to include migration 91."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-01",
+      "title": "Preference store: Per-agent skill capacity limit (256 per agent)",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: Per-agent skill capacity limit (256 per agent).",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-02",
+      "title": "Preference store: App Studio enablement",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: App Studio enablement.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-03",
+      "title": "Preference store: Background compaction toggle (default off)",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: Background compaction toggle (default off).",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-04",
+      "title": "Preference store: Computer Use signed-in browser profile access",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: Computer Use signed-in browser profile access.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-05",
+      "title": "Preference store: Custom mobile home-screen widgets",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: Custom mobile home-screen widgets.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-06",
+      "title": "Preference store: Held code-host route state",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: Held code-host route state.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-07",
+      "title": "Preference store: Default skills for new agents",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: Default skills for new agents.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-08",
+      "title": "Preference store: Data retention policy",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: Data retention policy.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-09",
+      "title": "Preference store: Data retention progress checkpoint",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: Data retention progress checkpoint.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-10",
+      "title": "Preference store: Shared App Studio games registry",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: Shared App Studio games registry.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-11",
+      "title": "Preference store: Global telemetry disable flag and install-ID clearing",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: Global telemetry disable flag and install-ID clearing.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PREF-12",
+      "title": "Preference store: Voice-audio forwarding toggle",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.6",
+      "spec_line": null,
+      "spec_text": "Dedicated versioned local preference file for: Voice-audio forwarding toggle.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-001",
+      "title": "Action ID onboarding.chat.prompt",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'onboarding.chat.prompt' (group: Onboarding and Auth). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'onboarding.chat.prompt' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-002",
+      "title": "Action ID onboarding.mobile.handoff",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'onboarding.mobile.handoff' (group: Onboarding and Auth). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'onboarding.mobile.handoff' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-003",
+      "title": "Action ID auth.humancheck.open",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'auth.humancheck.open' (group: Onboarding and Auth). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'auth.humancheck.open' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-004",
+      "title": "Action ID conversation.activity.stopbackground",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'conversation.activity.stopbackground' (group: Conversation and Threads). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'conversation.activity.stopbackground' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-005",
+      "title": "Action ID conversation.activity.history.toggle",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'conversation.activity.history.toggle' (group: Conversation and Threads). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'conversation.activity.history.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-006",
+      "title": "Action ID conversation.link.copy",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'conversation.link.copy' (group: Conversation and Threads). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'conversation.link.copy' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-007",
+      "title": "Action ID conversation.meet.command",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'conversation.meet.command' (group: Conversation and Threads). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'conversation.meet.command' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-008",
+      "title": "Action ID conversation.meet.transcript.act",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'conversation.meet.transcript.act' (group: Conversation and Threads). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'conversation.meet.transcript.act' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-009",
+      "title": "Action ID conversation.model.switchtiming",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'conversation.model.switchtiming' (group: Conversation and Threads). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'conversation.model.switchtiming' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-010",
+      "title": "Action ID conversation.composer.attachment.reattach",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'conversation.composer.attachment.reattach' (group: Conversation and Threads). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'conversation.composer.attachment.reattach' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-011",
+      "title": "Action ID conversation.composer.voice.cancel",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'conversation.composer.voice.cancel' (group: Conversation and Threads). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'conversation.composer.voice.cancel' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-012",
+      "title": "Action ID threads.archivefinished.act",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'threads.archivefinished.act' (group: Conversation and Threads). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'threads.archivefinished.act' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-013",
+      "title": "Action ID browser.sitedata.clear",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'browser.sitedata.clear' (group: Browser). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'browser.sitedata.clear' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-014",
+      "title": "Action ID browser.filechooser.upload",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'browser.filechooser.upload' (group: Browser). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'browser.filechooser.upload' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-015",
+      "title": "Action ID browser.signin.restart",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'browser.signin.restart' (group: Browser). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'browser.signin.restart' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-016",
+      "title": "Action ID workflow.email.trigger.configure",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'workflow.email.trigger.configure' (group: Workflows). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'workflow.email.trigger.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-017",
+      "title": "Action ID workflow.email.output.configure",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'workflow.email.output.configure' (group: Workflows). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'workflow.email.output.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-018",
+      "title": "Action ID workflow.concurrency.configure",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'workflow.concurrency.configure' (group: Workflows). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'workflow.concurrency.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-019",
+      "title": "Action ID workflow.runs.drawer.act",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'workflow.runs.drawer.act' (group: Workflows). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'workflow.runs.drawer.act' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-020",
+      "title": "Action ID workflow.agent.runinthread.toggle",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'workflow.agent.runinthread.toggle' (group: Workflows). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'workflow.agent.runinthread.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-021",
+      "title": "Action ID email.accounts.allinboxes.select",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'email.accounts.allinboxes.select' (group: Email, CRM, Vault, Marketplace, Library and Preview). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'email.accounts.allinboxes.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-022",
+      "title": "Action ID email.compose.bcc.edit",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'email.compose.bcc.edit' (group: Email, CRM, Vault, Marketplace, Library and Preview). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'email.compose.bcc.edit' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-023",
+      "title": "Action ID email.attachment.pdf.preview",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'email.attachment.pdf.preview' (group: Email, CRM, Vault, Marketplace, Library and Preview). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'email.attachment.pdf.preview' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-024",
+      "title": "Action ID email.link.copy",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'email.link.copy' (group: Email, CRM, Vault, Marketplace, Library and Preview). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'email.link.copy' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-025",
+      "title": "Action ID crm.review.approveall",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'crm.review.approveall' (group: Email, CRM, Vault, Marketplace, Library and Preview). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'crm.review.approveall' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-026",
+      "title": "Action ID vault.card.limits.configure",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'vault.card.limits.configure' (group: Email, CRM, Vault, Marketplace, Library and Preview). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'vault.card.limits.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-027",
+      "title": "Action ID marketplace.skill.newagents.toggle",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'marketplace.skill.newagents.toggle' (group: Email, CRM, Vault, Marketplace, Library and Preview). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'marketplace.skill.newagents.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-028",
+      "title": "Action ID marketplace.app.agent.add",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'marketplace.app.agent.add' (group: Email, CRM, Vault, Marketplace, Library and Preview). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'marketplace.app.agent.add' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-029",
+      "title": "Action ID preview.spreadsheet.cell.edit",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'preview.spreadsheet.cell.edit' (group: Email, CRM, Vault, Marketplace, Library and Preview). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'preview.spreadsheet.cell.edit' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-030",
+      "title": "Action ID library.games.open",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'library.games.open' (group: Email, CRM, Vault, Marketplace, Library and Preview). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'library.games.open' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-031",
+      "title": "Action ID studio.project.create",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'studio.project.create' (group: App Studio). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'studio.project.create' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-032",
+      "title": "Action ID studio.project.manage",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'studio.project.manage' (group: App Studio). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'studio.project.manage' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-033",
+      "title": "Action ID studio.preview.control",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'studio.preview.control' (group: App Studio). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'studio.preview.control' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-034",
+      "title": "Action ID studio.history.restore",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'studio.history.restore' (group: App Studio). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'studio.history.restore' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-035",
+      "title": "Action ID studio.export.save",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'studio.export.save' (group: App Studio). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'studio.export.save' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-036",
+      "title": "Action ID studio.share.publish",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'studio.share.publish' (group: App Studio). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'studio.share.publish' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-037",
+      "title": "Action ID tables.select",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'tables.select' (group: Shared Tables). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'tables.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-038",
+      "title": "Action ID tables.records.search",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'tables.records.search' (group: Shared Tables). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'tables.records.search' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-039",
+      "title": "Action ID tables.record.inspect",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'tables.record.inspect' (group: Shared Tables). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'tables.record.inspect' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-040",
+      "title": "Action ID webclient.identity.trust",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'webclient.identity.trust' (group: Remote Web Client). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'webclient.identity.trust' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-041",
+      "title": "Action ID modal.billing.customserver.configure",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'modal.billing.customserver.configure' (group: Modals and Popups). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'modal.billing.customserver.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-042",
+      "title": "Action ID modal.billing.country.select",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'modal.billing.country.select' (group: Modals and Popups). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'modal.billing.country.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-043",
+      "title": "Action ID modal.billing.cancelreason.submit",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'modal.billing.cancelreason.submit' (group: Modals and Popups). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'modal.billing.cancelreason.submit' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-044",
+      "title": "Action ID modal.billing.license.reminder",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'modal.billing.license.reminder' (group: Modals and Popups). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'modal.billing.license.reminder' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-045",
+      "title": "Action ID modal.server.newidentity.confirm",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'modal.server.newidentity.confirm' (group: Modals and Popups). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'modal.server.newidentity.confirm' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-046",
+      "title": "Action ID modal.mcp.installlink.confirm",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'modal.mcp.installlink.confirm' (group: Modals and Popups). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'modal.mcp.installlink.confirm' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-047",
+      "title": "Action ID modal.provider.region.select",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'modal.provider.region.select' (group: Modals and Popups). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'modal.provider.region.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-048",
+      "title": "Action ID modal.customprovider.recover",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'modal.customprovider.recover' (group: Modals and Popups). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'modal.customprovider.recover' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-049",
+      "title": "Action ID popup.selectionspeech.act",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'popup.selectionspeech.act' (group: Modals and Popups). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'popup.selectionspeech.act' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-050",
+      "title": "Action ID settings.general.acpnotes.toggle",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.general.acpnotes.toggle' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.general.acpnotes.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-051",
+      "title": "Action ID settings.general.linkattribution.toggle",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.general.linkattribution.toggle' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.general.linkattribution.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-052",
+      "title": "Action ID settings.general.telemetry.disableall",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.general.telemetry.disableall' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.general.telemetry.disableall' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-053",
+      "title": "Action ID settings.appearance.textstyle.select",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.appearance.textstyle.select' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.appearance.textstyle.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-054",
+      "title": "Action ID settings.proactivity.tab.select",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.proactivity.tab.select' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.proactivity.tab.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-055",
+      "title": "Action ID settings.proactivity.topics.save",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.proactivity.topics.save' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.proactivity.topics.save' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-056",
+      "title": "Action ID settings.proactivity.item.act",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.proactivity.item.act' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.proactivity.item.act' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-057",
+      "title": "Action ID settings.proactivity.alerts.configure",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.proactivity.alerts.configure' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.proactivity.alerts.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-058",
+      "title": "Action ID settings.proactivity.sources.configure",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.proactivity.sources.configure' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.proactivity.sources.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-059",
+      "title": "Action ID settings.behavior.dock.toggle",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.behavior.dock.toggle' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.behavior.dock.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-060",
+      "title": "Action ID settings.computeruse.browserprofiles.toggle",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.computeruse.browserprofiles.toggle' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.computeruse.browserprofiles.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-061",
+      "title": "Action ID settings.readaloud.configure",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'settings.readaloud.configure' (group: Personal Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'settings.readaloud.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-062",
+      "title": "Action ID server.providers.defaultmodel.select",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'server.providers.defaultmodel.select' (group: Server Settings and Channels). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'server.providers.defaultmodel.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-063",
+      "title": "Action ID server.providers.agentmodels.bulkchange",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'server.providers.agentmodels.bulkchange' (group: Server Settings and Channels). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'server.providers.agentmodels.bulkchange' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-064",
+      "title": "Action ID server.providers.voiceaudio.toggle",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'server.providers.voiceaudio.toggle' (group: Server Settings and Channels). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'server.providers.voiceaudio.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-065",
+      "title": "Action ID server.mcp.access.manage",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'server.mcp.access.manage' (group: Server Settings and Channels). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'server.mcp.access.manage' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-066",
+      "title": "Action ID server.links.manage",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'server.links.manage' (group: Server Settings and Channels). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'server.links.manage' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-067",
+      "title": "Action ID server.storage.retention.configure",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'server.storage.retention.configure' (group: Server Settings and Channels). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'server.storage.retention.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-068",
+      "title": "Action ID channelsettings.retry.control",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'channelsettings.retry.control' (group: Channel Settings). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'channelsettings.retry.control' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-069",
+      "title": "Action ID shortcut.readselection",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'shortcut.readselection' (group: Keyboard Shortcuts). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'shortcut.readselection' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-070",
+      "title": "Action ID shortcut.previousagent",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'shortcut.previousagent' (group: Keyboard Shortcuts). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'shortcut.previousagent' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-071",
+      "title": "Action ID shortcut.nextagent",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'shortcut.nextagent' (group: Keyboard Shortcuts). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'shortcut.nextagent' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-072",
+      "title": "Action ID shortcut.toggledictation",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'shortcut.toggledictation' (group: Keyboard Shortcuts). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'shortcut.toggledictation' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ACT-073",
+      "title": "Action ID shortcut.fixed.switchagent",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.4",
+      "spec_line": null,
+      "spec_text": "New Action ID 'shortcut.fixed.switchagent' (group: Keyboard Shortcuts). The delta adds it to the catalog; its behaviour is the one described in the feature row that names it in §3.1.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Action ID 'shortcut.fixed.switchagent' is registered once in the command catalog; no existing Action ID is renamed or removed.",
+        "A command-schema test rejects malformed input for this Action ID."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-01",
+      "title": "App Studio (interactive app and game builder)",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "New navigation rail workspace with split builder chat, live offline preview behind a zero-network proxy sink (loopback port 9), standalone player window, 4 starter templates, on-demand local game engine download, isolated version-history worker for rollback snapshots, download export, and 10-megabyte expiring share links (toggled under Server Settings Experimental, enabled by default).",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Preview sink refuses network traffic and listens on loopback port 9 only.",
+        "Exactly 4 starter templates.",
+        "Share links expire and cap at 10 megabytes."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-02",
+      "title": "Proactivity and Follow-Ups assistant",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "Personal Settings tab with 4 nested views (Topics, Follow-Ups List, Alerts, Sources); 4 topic categories (deadlines, replies, next steps, ideas); priorities focus; snooze intervals of 1 hour, tomorrow and 1 week; recent-message review of up to 12 messages from the last 7 days; draft previews; alert frequency and quiet hours; daily and shared spending budgets; email Sent-folder checks; pull-request watches (up to 5 per hour for 7 days); calendar account links; 30-day closed-item history.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "4 topic categories and 3 snooze intervals.",
+        "Recent-message review reads at most 12 messages from the last 7 days.",
+        "Pull-request watches are capped at 5 per hour for 7 days.",
+        "Closed items are kept 30 days."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-03",
+      "title": "Shared Tables full-screen workspace",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "Dedicated page view for inspecting server shared tables with live record search, paginated grid browsing, and a keyboard-navigable record detail drawer.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Search, pagination and the detail drawer work from the keyboard in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-04",
+      "title": "Local loopback tool bridge and cross-server links",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "New 20th Server Settings section and companion command-line helper supporting grant, revoke and serve modes; budget and concurrency caps (1 to 1,000); retry backoff; loopback port 28418; link relay path with 512-kilobyte payload ceiling; 43-character bearer credentials; optional OAuth redirect configuration; 11 exposed task and usage tool endpoints.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Bridge listens on loopback port 28418 only.",
+        "Relay payload ceiling is 512 KB.",
+        "Budget and concurrency caps accept 1 to 1,000.",
+        "Bearer credentials are 43 characters."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-05",
+      "title": "Automatic data retention policy",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "Added inside Storage settings with daily batched cleanup (first pass after 5 minutes, then every 24 hours); selectable data kinds (main chats, channel chats, side threads, automatic memories, routine and workflow history); archive and delete windows from 1 to 3,650 days (defaults: disabled, side threads only, archive 14 days, delete 30 days, delete files off); dry-run item count preview; crash-resilient progress tracking.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "First cleanup pass runs 5 minutes after start, then every 24 hours.",
+        "Archive and delete windows accept 1 to 3,650 days.",
+        "Defaults are disabled, side threads only, archive 14 days, delete 30 days, delete files off.",
+        "Dry run counts items without deleting.",
+        "An interrupted run resumes from its checkpoint."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-06",
+      "title": "Read Aloud tab and operating-system selection speech popup",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "New Personal Settings tab plus a floating speaker button triggered over highlighted text in any desktop app (up to 100,000 characters); secret redaction before cloud synthesis; optional offline 145-megabyte voice pack; Keep-Model-Loaded memory toggle; global Read Selection shortcut.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Selection text is capped at 100,000 characters.",
+        "Secrets are redacted before any cloud synthesis call.",
+        "The offline voice pack is 145 MB."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-07",
+      "title": "Online video meeting guest-call service",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "Chat-command driven guest participation (join, leave, reconnect); 45-second guest-form deadline; 3-minute host admission deadline; 12-file call output cap; live speaker-attributed transcript panel; quoting into composer; call-specific transcription model selector; automatic local speech fallback.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Guest form deadline is 45 seconds.",
+        "Host admission deadline is 3 minutes.",
+        "A call produces at most 12 output files.",
+        "Transcript lines name the speaker."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-08",
+      "title": "Expanded charts and interactive spreadsheet canvas editor",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "Broadened chart types and interactive canvas editing for spreadsheets: 50-megabyte limit, 1,000 sheets, 16,384 viewport extent, 4 least-recently-used worker handles.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Workbooks over 50 MB are refused.",
+        "At most 1,000 sheets.",
+        "Viewport extent is 16,384.",
+        "At most 4 worker handles stay open; the least recently used closes first."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-09",
+      "title": "Custom mobile home-screen widgets",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "Up to 40 saved widgets (80 visible); node tree limit 48; depth 7; up to 2 pictures of 1 megabyte each; 4 layout sizes; 8 accent colors; refresh cadences from 15 minutes to 24 hours.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "40 saved and 80 visible widgets maximum.",
+        "Node tree at most 48 nodes and depth 7.",
+        "Two pictures of at most 1 MB each.",
+        "Refresh cadence between 15 minutes and 24 hours."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-10",
+      "title": "Workflow email integration, concurrency controls and expanded runs drawer",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "Inbound email trigger filters; outbound reply or new-email actions (draft or auto-send); overlapping trigger rules (skip default, queue, or parallel from 2 to 10, default 3); per-node isolated-thread execution toggle; searchable and filterable runs and queue drawer with stop-all controls.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Concurrency limit accepts 2 to 10 with default 3.",
+        "Skip, queue and parallel modes behave as named.",
+        "Stop-all stops every queued and running run."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-11",
+      "title": "Conversational first-run onboarding and human verification gate",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "Replaces the older static onboarding cards with a guided conversational setup scene, mobile QR handoff, optional starter agent recommendations from recent local chats, and a dedicated human-verification challenge window for repeated sign-in code requests.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Legacy static first-run cards are not shown.",
+        "Starter agent recommendations come from recent local chats only.",
+        "A repeated sign-in code request opens the verification challenge."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-FEAT-12",
+      "title": "Channel parallelism, handoff limits and cost-aware retries",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "Agents-at-Once control; Handoffs-per-Request stop limit; retry policy modes (retry then ask lead, retry then backup model, wait for me); pause-all and continue-all controls; reduced retry ceiling above 0.25 USD per turn.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Retry policy modes are exactly the three named.",
+        "Above 0.25 USD per turn the retry count is capped at 1.",
+        "Pause-all and continue-all act on every channel run."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-01",
+      "title": "Addition: Background compaction toggle (default off; prepares at 65 percent context fill; stops after 2 failures)",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Background compaction toggle (default off; prepares at 65 percent context fill; stops after 2 failures).",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Default off.",
+        "Preparation starts at 65 percent context fill.",
+        "Compaction halts after 2 failed preparations."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-02",
+      "title": "Addition: Add-to-New-Agents skill default",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Add-to-New-Agents skill default.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The default applies to newly created agents only."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-03",
+      "title": "Addition: Memory archiving and restoration with least-recently-used auto-archive",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Memory archiving and restoration with least-recently-used auto-archive.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Archived memories can be restored.",
+        "The least recently used memories auto-archive."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-04",
+      "title": "Addition: Routine optional end times and fixed interval schedules",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Routine optional end times and fixed interval schedules.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Routines can end at a set time.",
+        "Fixed interval schedules run at the set interval."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-05",
+      "title": "Addition: Secret-bearing webhook URL for form senders",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Secret-bearing webhook URL for form senders.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The URL is treated as a secret and is not logged."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-06",
+      "title": "Addition: Per-routine and per-thread model overrides",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Per-routine and per-thread model overrides.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "An override replaces the default model for that routine or thread only."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-07",
+      "title": "Addition: Agent check-in autonomy toggle",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Agent check-in autonomy toggle.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Toggle controls whether an agent may check in on its own."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-08",
+      "title": "Addition: Send-email-without-asking toggle",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Send-email-without-asking toggle.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Off by default; when on, the email sends without a confirmation prompt."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-09",
+      "title": "Addition: Bulk Agent Models switcher",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Bulk Agent Models switcher.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "One action changes the model for every selected agent."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-10",
+      "title": "Addition: Default host model row",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Default host model row.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The host has one default model row used when an agent has none."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-11",
+      "title": "Addition: Raw voice-audio forwarding toggle",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Raw voice-audio forwarding toggle.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Off by default; when on, raw audio is forwarded."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-12",
+      "title": "Addition: External tool install-link confirmation dialog (streamable HTTP only)",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "External tool install-link confirmation dialog (streamable HTTP only).",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The confirmation appears only for streamable HTTP tools."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-13",
+      "title": "Addition: Custom server provisioning dialog across 8 cities with latency probing and a 12-to-48-hour delivery notice",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Custom server provisioning dialog across 8 cities with latency probing and a 12-to-48-hour delivery notice.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "8 city choices.",
+        "Latency probe runs before selection.",
+        "Delivery notice states 12 to 48 hours."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-14",
+      "title": "Addition: Billing country VAT prompt",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Billing country VAT prompt.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The prompt asks for a billing country before VAT applies."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-15",
+      "title": "Addition: Cancellation feedback dialog",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Cancellation feedback dialog.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Reasons are submitted through modal.billing.cancelreason.submit."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-16",
+      "title": "Addition: Non-commercial license reminder dialog",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Non-commercial license reminder dialog.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The reminder shows through modal.billing.license.reminder."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-17",
+      "title": "Addition: Browser clear-site-data dialog",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Browser clear-site-data dialog.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Clearing requires confirmation through browser.sitedata.clear."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-18",
+      "title": "Addition: Browser file-chooser upload sheet",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Browser file-chooser upload sheet.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The sheet opens for a file-chooser request and uploads through browser.filechooser.upload."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-19",
+      "title": "Addition: Computer Use signed-in browser profiles toggle",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Computer Use signed-in browser profiles toggle.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Toggle controls whether Computer Use may use signed-in profiles."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-20",
+      "title": "Addition: Payment card per-payment and daily USD limits",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Payment card per-payment and daily USD limits.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Per-payment and daily limits are enforced in USD."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-21",
+      "title": "Addition: Email All Inboxes view with Bcc chips, PDF preview and deep links",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Email All Inboxes view with Bcc chips, PDF preview and deep links.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "All Inboxes lists every account.",
+        "Bcc entries show as chips.",
+        "PDF attachments preview and deep links copy."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-22",
+      "title": "Addition: Multi-account code-host support (up to 10 accounts)",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Multi-account code-host support (up to 10 accounts).",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "At most 10 code-host accounts; routing picks the right account."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-23",
+      "title": "Addition: Provider region selector",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Provider region selector.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The region choice goes through modal.provider.region.select."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-24",
+      "title": "Addition: Unreadable custom endpoints recovery",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Unreadable custom endpoints recovery.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "An unreadable endpoint is offered for recovery through modal.customprovider.recover."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-25",
+      "title": "Addition: Archive finished threads dialog",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Archive finished threads dialog.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Archives every finished thread after confirmation."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-26",
+      "title": "Addition: Close tabs to the left",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Close tabs to the left.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Closes every tab left of the chosen tab."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-27",
+      "title": "Addition: Teammate thread side pane",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Teammate thread side pane.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "A side pane shows a teammate's thread."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-28",
+      "title": "Addition: Stop background work button",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Stop background work button.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Stops every background task for the conversation via conversation.activity.stopbackground."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-29",
+      "title": "Addition: Per-device ACP notes toggle",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Per-device ACP notes toggle.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Toggle per device; off by default."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-30",
+      "title": "Addition: Outbound link attribution toggle",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Outbound link attribution toggle.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Toggle adds or omits attribution on outbound links."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-31",
+      "title": "Addition: Turn-off-all-telemetry confirmation",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Turn-off-all-telemetry confirmation.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Turning off all telemetry asks for confirmation first."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-32",
+      "title": "Addition: macOS Show-in-Dock toggle",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "macOS Show-in-Dock toggle.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Toggle hides or shows the app in the Dock on macOS."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-33",
+      "title": "Addition: Chat typography style rows",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Chat typography style rows.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Style rows change the chat font treatment."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-34",
+      "title": "Addition: Icon hover animations",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Icon hover animations.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Icons animate on hover without changing layout."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-35",
+      "title": "Addition: Remote web client identity-changed trust prompt",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Remote web client identity-changed trust prompt.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "A changed identity asks the user to trust it again through webclient.identity.trust."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-36",
+      "title": "Addition: Expanded command-line helper commands (agent creation, profile and instructions, routine CRUD, unauthorized reload retry)",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Expanded command-line helper commands (agent creation, profile and instructions, routine CRUD, unauthorized reload retry).",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Helper creates agents, edits profiles and instructions, and creates, reads, updates and deletes routines.",
+        "An unauthorized reload is retried once."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-37",
+      "title": "Addition: Pre-update Windows installer free-disk-space check",
+      "phase": "P4",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Pre-update Windows installer free-disk-space check.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The installer refuses to update when free disk space is short."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-38",
+      "title": "Addition: macOS signature-rejection halt",
+      "phase": "P4",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "macOS signature-rejection halt.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "A rejected signature halts the update with a message."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-39",
+      "title": "Addition: Security-software blocked-window startup recovery",
+      "phase": "P4",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Security-software blocked-window startup recovery.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Startup recovers when security software blocks the window."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ADD-41",
+      "title": "Addition: Indonesian locale",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.1 item 13",
+      "spec_line": null,
+      "spec_text": "Indonesian (Bahasa Indonesia) is added as the 18th interface language.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Indonesian has every key of the English catalogue."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta names the language but no translated strings; 2,470 strings need a translation source decision."
+    },
+    {
+      "id": "DLT-MOD-01",
+      "title": "Per-agent skill limit raised to 256",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.2",
+      "spec_line": null,
+      "spec_text": "Per-agent skill limit is raised from 32 to 256 skills per agent.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Attaching the 257th skill to one agent is refused.",
+        "Attaching 256 skills succeeds."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MOD-02",
+      "title": "Local skill bundle cap 50 MB and 1,000 files",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.2",
+      "spec_line": null,
+      "spec_text": "Local skill bundle cap is raised from 10 megabytes and 200 files to 50 megabytes and 1,000 files. The Marketplace package limit stays at 10 megabytes and 200 files.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "A local bundle of 1,000 files and 50 MB imports.",
+        "A bundle over either limit is refused.",
+        "Marketplace package stays at 10 MB and 200 files."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MOD-03",
+      "title": "Hosted static site caps: 10 MB total and 10 MB per file",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.2 and §1",
+      "spec_line": null,
+      "spec_text": "Hosted static site cap is raised from 2 megabytes total and 1 megabyte per file to 10 megabytes total and 10 megabytes per file. Maximum 20 files, 10 active sites, 30-day expiration.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Site totals above 10 MB are refused.",
+        "A single file above 10 MB is refused.",
+        "At most 20 files and 10 active sites.",
+        "Sites expire after 30 days."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MOD-04",
+      "title": "Utility database host: index integrity check and 8 MB read-ahead",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.2",
+      "spec_line": null,
+      "spec_text": "Database host gains index integrity checking, view and index authorization, and 8-megabyte read-ahead.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Index integrity check runs and reports.",
+        "Read-ahead is 8 MB."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MOD-05",
+      "title": "Utility transcription host: voice-activity cache, silent-chunk skip, repeat-loop filter, no silent English fallback",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.2",
+      "spec_line": null,
+      "spec_text": "Transcription host gains voice-activity caching, silent-chunk skip, repeat-loop filtering, and removed silent English fallback.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Silent chunks are skipped.",
+        "No English transcript is produced for silence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the repeat-loop filter threshold and the voice-activity cache size are not named in the delta."
+    },
+    {
+      "id": "DLT-MOD-06",
+      "title": "Utility speech host: bidirectional silence trim and faster high-speed steps",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.2",
+      "spec_line": null,
+      "spec_text": "Speech host gains bidirectional silence trim and faster high-speed steps.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Silence is trimmed at both ends.",
+        "High-speed steps run faster."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta does not name the trim threshold or the speed step values."
+    },
+    {
+      "id": "DLT-MOD-07",
+      "title": "Remote desktop runtime: viewer startup entry script and video and macOS text fixes",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.2",
+      "spec_line": null,
+      "spec_text": "Viewer stream and worker scripts expanded with an added startup entry script and improved video and macOS text handling.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The viewer starts from one entry script.",
+        "Video and macOS text cases pass a focused test."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta names the change, not the behaviour or values to test."
+    },
+    {
+      "id": "DLT-MOD-08",
+      "title": "Backup model switching: switch at limit or at percentage left",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.2",
+      "spec_line": null,
+      "spec_text": "Backup model switching expands from limit-only failover to a configurable switch-at-limit or switch-at-percentage-left threshold.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Switch-at-limit and switch-at-percentage modes both work in a test."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the percentage-left threshold values are not named in the delta."
+    },
+    {
+      "id": "DLT-MOD-09",
+      "title": "Memory source: custom local HTTP or HTTPS memory server",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.2",
+      "spec_line": null,
+      "spec_text": "Memory source options add a custom local HTTP or HTTPS memory server with optional bank name and API key, alongside built-in local and account-synced cloud memory.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The custom server accepts an optional bank name and API key.",
+        "Only local HTTP or HTTPS endpoints are accepted."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MOD-10",
+      "title": "Code-host and external app connector catalog: 9 added, 7 removed",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.2",
+      "spec_line": null,
+      "spec_text": "Connector catalog entries: 9 added and 7 removed.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta gives counts but not the 16 connector names."
+    },
+    {
+      "id": "DLT-MOD-11",
+      "title": "Internal bundle organization (590 to 1,271 files)",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.2",
+      "spec_line": null,
+      "spec_text": "Server-side runtime modules are flattened into top-level bundles; total bundled output files rise from 590 to 1,271.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: a packaging layout of the reference release; no spec row sets a required output file count."
+    },
+    {
+      "id": "DLT-MOD-12",
+      "title": "Accessibility permission guidance uses the renamed macOS 27 label",
+      "phase": "P4",
+      "source": "05_VERSION_DELTA.md §3.2",
+      "spec_line": null,
+      "spec_text": "Accessibility permission guidance is updated to the renamed OS label System and App Protection Override on macOS 27.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The guidance text names the renamed label on macOS 27."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MOD-13",
+      "title": "Keyboard shortcut set: 16 customizable and 5 fixed",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.2 and §2.3",
+      "spec_line": null,
+      "spec_text": "Customizable shortcuts total 16 (2 global, 14 in-app) and fixed shortcuts total 5. The added in-app commands are previous agent, next agent and toggle dictation; the global command is read selected text aloud; the fixed command is switch agent.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Exactly 16 customizable and 5 fixed shortcuts are listed in the catalog.",
+        "Shortcut numbering is sequential."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-MOD-14",
+      "title": "Switch Server fixed shortcut chord correction",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §2.3",
+      "spec_line": null,
+      "spec_text": "Switch Server chord: Command plus Control plus digits 1 to 9 on macOS; Control plus Shift plus digits 1 to 9 on Windows and Linux.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "macOS chord is Command+Control+1..9.",
+        "Windows and Linux chord is Control+Shift+1..9."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-REM-01",
+      "title": "Removed legacy items (9 logo assets, 14 chart labels, 3 file-chooser strings, composer browser-tab notice, desktop-redirect prompt)",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.3",
+      "spec_line": null,
+      "spec_text": "Items removed in version 0.96.7: 9 legacy macOS safe-area logo assets, 14 unused chart labels, 3 legacy file-chooser dialog strings, the conversation browser-tab composer notice and its strings, and the desktop-redirect approval prompt on the floating island overlay.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta names these by count or by description, not by identifier, so the removal cannot be proven by a test."
+    },
+    {
+      "id": "DLT-REM-02",
+      "title": "Replaced items: static onboarding screens and stopped-task reassign prompt",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.3",
+      "spec_line": null,
+      "spec_text": "Legacy static first-run choice, plan step and onboarding computer visual screens are replaced by the conversational onboarding flow; the standalone channel stopped-task reassign prompt is replaced by structured retry policies, handoff-limit controls and continue actions.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Legacy onboarding screens are not reachable.",
+        "The reassign prompt is replaced by the retry policy controls (DLT-FEAT-12)."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-REM-03",
+      "title": "Localization modules: remove status update and team messages; add follow-ups and starter apps",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §3.3",
+      "spec_line": null,
+      "spec_text": "Two legacy localization modules (status update and team messages) are removed and two modules (follow-ups and starter apps) are added; module count stays 95.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta does not name the module identifiers; the repo's catalogue is keyed by English hash, so module mapping needs the source list."
+    },
+    {
+      "id": "DLT-REM-04",
+      "title": "Removed inter-process channels (16)",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.3",
+      "spec_line": null,
+      "spec_text": "16 obsolete inter-process channels are removed, including profile generation, standalone provider CLI update shortcut, static site picker, publish and replace legacy channels, legacy agent and skill marketplace submit, preview and mine channels, and the direct-conversation read channel.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The named removed channels are absent from the handler registry."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta lists the categories of the 16 channels, not all 16 identifiers."
+    },
+    {
+      "id": "DLT-ERR-01",
+      "title": "Database-busy save refusal",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New error classification: database-busy save refusal.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "A save that hits a busy database is refused with this classification and a retry hint."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-02",
+      "title": "macOS update signature rejection halt",
+      "phase": "P4",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New error classification: macOS update signature rejection, which halts the update.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "A rejected update signature halts the update and reports this classification."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-03",
+      "title": "Repetition-loop turn stopper",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New safeguard: repetition-loop turn stopper.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta names the safeguard but not its repetition threshold or window."
+    },
+    {
+      "id": "DLT-ERR-04",
+      "title": "Organization restriction and model-reroute notices",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New notices: organization restriction and model reroute.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "An organization restriction shows its notice.",
+        "A reroute shows the reroute notice."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-05",
+      "title": "Low-memory queue holds",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New safeguard: low-memory queue holds.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Queued work holds when memory is low and resumes when memory recovers."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-06",
+      "title": "Card disk-full safeguards",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New safeguards: card disk-full.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "A card write on a full disk is refused with the disk-full classification."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-07",
+      "title": "Deleted-folder holds",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New safeguard: deleted-folder holds.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Work that targets a deleted folder is held rather than failed silently."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-08",
+      "title": "Browser typing failure causes (5)",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "5 browser typing failure causes are added.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta gives the count of the 5 causes but does not name them."
+    },
+    {
+      "id": "DLT-ERR-09",
+      "title": "Site-data guards",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New safeguard: site-data guards.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Clearing site data runs only after the guard confirms."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-10",
+      "title": "Unconfirmed desktop press warnings",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New warning: unconfirmed desktop press.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "A desktop press without confirmation shows the warning."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-11",
+      "title": "Mail refusal and ambiguity states",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New mail states: refusal and ambiguity.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "A refused mail and an ambiguous mail each carry their state."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-12",
+      "title": "Local MCP and server-link unconfirmed-call notices",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New notices for unconfirmed calls to local MCP and to server links.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "An unconfirmed call to a local MCP tool or server link shows its notice."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-13",
+      "title": "Speech-decoder repeat-loop detector thresholds",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New speech-decoder repeat-loop detector thresholds.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta names the detector but not its threshold values."
+    },
+    {
+      "id": "DLT-ERR-14",
+      "title": "Online video meeting wait timeouts",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New wait timeouts for online video meetings (45-second guest form and 3-minute host admission).",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Guest form times out at 45 seconds; host admission times out at 3 minutes."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-15",
+      "title": "App Studio zero-network sandbox and tools-in-use blocks",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New App Studio blocks: zero-network sandbox and tools-in-use.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "A preview cannot reach the network.",
+        "A tools-in-use block stops a change while tools run."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-ERR-16",
+      "title": "Error classifications: 122 provider, 85 backend, 45 agent, 9 local tool bridge and server link",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.7",
+      "spec_line": null,
+      "spec_text": "New error classifications: 122 provider, 85 backend, 45 agent, 9 local tool bridge and server-link, plus new email, workflow, voice, skill, vault CSV, import or transfer, update, startup, storage and remote-client trust errors.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta gives counts; the names and messages of the 261 classifications are not in the delta text."
+    },
+    {
+      "id": "DLT-TOOL-01",
+      "title": "Exposed internal tool: history search",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §1",
+      "spec_line": null,
+      "spec_text": "Exposed internal tool definitions rise from 14 to 16; one added tool is history search.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The history search tool is exposed and returns matches from the message index."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-TOOL-02",
+      "title": "Exposed internal tool: wait for command",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §1",
+      "spec_line": null,
+      "spec_text": "The second added tool is wait for command.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The wait-for-command tool is exposed and returns when the command completes or times out."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta does not state the timeout value for the wait."
+    },
+    {
+      "id": "DLT-WRK-01",
+      "title": "Worker threads: 11 (5 inline plus 6 standalone)",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §1 and §2.2",
+      "spec_line": null,
+      "spec_text": "Dedicated worker threads rise from 6 to 11: 5 inline database and catalog workers plus 6 standalone modules covering PDF extraction, App Studio version history, spreadsheet cell editing, conversation search indexing, usage reporting, and main-loop stall stack capture.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Each of the six standalone worker modules starts, runs its job and stops in a test."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PROT-01",
+      "title": "Isolated game-engine custom protocol scheme",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §1 and §2.2",
+      "spec_line": null,
+      "spec_text": "Custom service protocol handlers rise from 10 to 11 with an isolated game-engine asset scheme backed by a zero-network proxy sink.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The scheme serves assets only from the local engine folder.",
+        "The proxy sink makes no network call."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-PROV-01",
+      "title": "Provider families: 18",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §2.1 and §1",
+      "spec_line": null,
+      "spec_text": "Supported provider families are 18 in version 0.96.7.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta gives the count 18 but does not name the 18 families."
+    },
+    {
+      "id": "DLT-LANG-01",
+      "title": "Interface languages: 18",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §2.1 and §1",
+      "spec_line": null,
+      "spec_text": "Localized interface languages are 18 total: 17 non-English packs plus English. Indonesian is the added one.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta names only Indonesian; the other 17 language codes are not in the delta or the spec."
+    },
+    {
+      "id": "DLT-CAT-01",
+      "title": "Action ID catalog: 504 preserved plus 73 new, total 577, no duplicates",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §1 and §3.4",
+      "spec_line": null,
+      "spec_text": "The catalog holds 577 unique Action IDs: the 504 existing ones unchanged plus 73 new ones.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "The catalog has 577 unique Action IDs and no duplicates.",
+        "No existing Action ID is renamed or removed."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-COR-01",
+      "title": "Corrected numeric references in Action ID descriptions",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §2.3",
+      "spec_line": null,
+      "spec_text": "Stale numbers in existing Action ID descriptions are corrected: personal settings tabs 14 to 16, server settings sections 19 to 20, customizable shortcuts 12 to 16, per-agent skill limit 32 to 256.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Descriptions state 16 personal tabs, 20 server sections, 16 customizable shortcuts and 256 skills per agent."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-COR-02",
+      "title": "Message attachment caps are unchanged (proof)",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §1 and §2.4",
+      "spec_line": null,
+      "spec_text": "Message attachment limits stay at 104,857,600 bytes per file and 262,144,000 bytes per submission.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "A test proves the per-file and per-submission caps are exactly these values."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-COR-03",
+      "title": "Background compaction thresholds and channel retry cost rule",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §2.4",
+      "spec_line": null,
+      "spec_text": "Compaction prepares at 65 percent context fill and halts after 2 failed preparations. Channel retries run up to 3 times, capped at 1 retry above 0.25 USD.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "Compaction prepares at 65 percent and halts after 2 failures.",
+        "Channel retry is capped at 1 above 0.25 USD and at 3 otherwise."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-COR-04",
+      "title": "Shared tables and App Studio share caps match the delta",
+      "phase": "P2",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "Confirms the new caps listed in the feature rows are the only values in force for App Studio and shared tables.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
+        "No cap in App Studio or shared tables conflicts with the feature rows."
+      ],
+      "passes": false
+    },
+    {
+      "id": "DLT-SUM-01",
+      "title": "Schema counts after migrations 79 to 91",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §1",
+      "spec_line": null,
+      "spec_text": "Reference schema counts: 131 tables, 124 indexes and 10 triggers.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: the delta gives counts from the reference schema; no spec row fixes the clean-room schema table count."
+    },
+    {
+      "id": "DLT-SUM-02",
+      "title": "Reference release statistics (section 1 totals)",
+      "phase": "P3",
+      "source": "05_VERSION_DELTA.md §1",
+      "spec_line": null,
+      "spec_text": "Section 1 totals describe the reference release. They are recorded here, not built.",
+      "acceptance": [
+        "Spec clauses from the delta row are each implemented or proven absent with a test.",
+        "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
+        "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence."
+      ],
+      "passes": false,
+      "blocked": true,
+      "reason": "Blocked: section 1 totals are reference statistics; no spec row makes them a requirement."
     }
   ]
 }

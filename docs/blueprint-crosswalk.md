@@ -1519,3 +1519,205 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | Code path Yes | 1 |
 | Code path Partial | 43 |
 | Code path No | 56 |
+
+## 0.96.7 delta (05_VERSION_DELTA.md)
+
+| Story | Phase | Title | Source | Status |
+|---|---|---|---|---|
+| DLT-MIG-079 | P1 | Migration 79 — Email Workflows | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-080 | P1 | Migration 80 — Workflow Concurrency | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-081 | P1 | Migration 81 — Query Performance Indexes | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-082 | P1 | Migration 82 — Proactive Follow-Ups | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-083 | P1 | Migration 83 — Channel Message Turn Index | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-084 | P1 | Migration 84 — Deferred Message Search Indexing | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-085 | P1 | Migration 85 — Agent Memory Archive | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-086 | P1 | Migration 86 — Proactive Assistance | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-087 | P1 | Migration 87 — Routine End Times | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-088 | P1 | Migration 88 — Per-Routine Model Overrides | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-089 | P1 | Migration 89 — Thread Message Recovery Index | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-090 | P1 | Migration 90 — Per-Thread Model Overrides | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-MIG-091 | P1 | Migration 91 — Thread Context Usage | 05_VERSION_DELTA.md §3.5 | MISSING |
+| DLT-PREF-01 | P3 | Preference store: Per-agent skill capacity limit (256 per agent) | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-02 | P3 | Preference store: App Studio enablement | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-03 | P3 | Preference store: Background compaction toggle (default off) | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-04 | P3 | Preference store: Computer Use signed-in browser profile access | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-05 | P3 | Preference store: Custom mobile home-screen widgets | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-06 | P3 | Preference store: Held code-host route state | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-07 | P3 | Preference store: Default skills for new agents | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-08 | P3 | Preference store: Data retention policy | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-09 | P3 | Preference store: Data retention progress checkpoint | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-10 | P3 | Preference store: Shared App Studio games registry | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-11 | P3 | Preference store: Global telemetry disable flag and install-ID clearing | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-12 | P3 | Preference store: Voice-audio forwarding toggle | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-ACT-001 | P1 | Action ID onboarding.chat.prompt | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-002 | P1 | Action ID onboarding.mobile.handoff | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-003 | P1 | Action ID auth.humancheck.open | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-004 | P1 | Action ID conversation.activity.stopbackground | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-005 | P1 | Action ID conversation.activity.history.toggle | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-006 | P1 | Action ID conversation.link.copy | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-007 | P1 | Action ID conversation.meet.command | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-008 | P1 | Action ID conversation.meet.transcript.act | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-009 | P1 | Action ID conversation.model.switchtiming | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-010 | P1 | Action ID conversation.composer.attachment.reattach | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-011 | P1 | Action ID conversation.composer.voice.cancel | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-012 | P1 | Action ID threads.archivefinished.act | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-013 | P1 | Action ID browser.sitedata.clear | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-014 | P1 | Action ID browser.filechooser.upload | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-015 | P1 | Action ID browser.signin.restart | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-016 | P1 | Action ID workflow.email.trigger.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-017 | P1 | Action ID workflow.email.output.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-018 | P1 | Action ID workflow.concurrency.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-019 | P1 | Action ID workflow.runs.drawer.act | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-020 | P1 | Action ID workflow.agent.runinthread.toggle | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-021 | P2 | Action ID email.accounts.allinboxes.select | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-022 | P2 | Action ID email.compose.bcc.edit | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-023 | P2 | Action ID email.attachment.pdf.preview | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-024 | P2 | Action ID email.link.copy | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-025 | P2 | Action ID crm.review.approveall | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-026 | P2 | Action ID vault.card.limits.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-027 | P2 | Action ID marketplace.skill.newagents.toggle | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-028 | P2 | Action ID marketplace.app.agent.add | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-029 | P2 | Action ID preview.spreadsheet.cell.edit | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-030 | P2 | Action ID library.games.open | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-031 | P2 | Action ID studio.project.create | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-032 | P2 | Action ID studio.project.manage | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-033 | P2 | Action ID studio.preview.control | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-034 | P2 | Action ID studio.history.restore | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-035 | P2 | Action ID studio.export.save | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-036 | P2 | Action ID studio.share.publish | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-037 | P2 | Action ID tables.select | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-038 | P2 | Action ID tables.records.search | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-039 | P2 | Action ID tables.record.inspect | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-040 | P2 | Action ID webclient.identity.trust | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-041 | P2 | Action ID modal.billing.customserver.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-042 | P2 | Action ID modal.billing.country.select | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-043 | P2 | Action ID modal.billing.cancelreason.submit | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-044 | P2 | Action ID modal.billing.license.reminder | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-045 | P2 | Action ID modal.server.newidentity.confirm | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-046 | P2 | Action ID modal.mcp.installlink.confirm | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-047 | P2 | Action ID modal.provider.region.select | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-048 | P2 | Action ID modal.customprovider.recover | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-049 | P2 | Action ID popup.selectionspeech.act | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-050 | P3 | Action ID settings.general.acpnotes.toggle | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-051 | P3 | Action ID settings.general.linkattribution.toggle | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-052 | P3 | Action ID settings.general.telemetry.disableall | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-053 | P3 | Action ID settings.appearance.textstyle.select | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-054 | P3 | Action ID settings.proactivity.tab.select | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-055 | P3 | Action ID settings.proactivity.topics.save | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-056 | P3 | Action ID settings.proactivity.item.act | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-057 | P3 | Action ID settings.proactivity.alerts.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-058 | P3 | Action ID settings.proactivity.sources.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-059 | P3 | Action ID settings.behavior.dock.toggle | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-060 | P3 | Action ID settings.computeruse.browserprofiles.toggle | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-061 | P3 | Action ID settings.readaloud.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-062 | P2 | Action ID server.providers.defaultmodel.select | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-063 | P2 | Action ID server.providers.agentmodels.bulkchange | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-064 | P2 | Action ID server.providers.voiceaudio.toggle | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-065 | P2 | Action ID server.mcp.access.manage | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-066 | P2 | Action ID server.links.manage | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-067 | P2 | Action ID server.storage.retention.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-068 | P1 | Action ID channelsettings.retry.control | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-069 | P3 | Action ID shortcut.readselection | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-070 | P3 | Action ID shortcut.previousagent | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-071 | P3 | Action ID shortcut.nextagent | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-072 | P3 | Action ID shortcut.toggledictation | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-073 | P3 | Action ID shortcut.fixed.switchagent | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-FEAT-01 | P2 | App Studio (interactive app and game builder) | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-02 | P2 | Proactivity and Follow-Ups assistant | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-03 | P2 | Shared Tables full-screen workspace | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-04 | P2 | Local loopback tool bridge and cross-server links | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-05 | P1 | Automatic data retention policy | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-06 | P3 | Read Aloud tab and operating-system selection speech popup | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-07 | P2 | Online video meeting guest-call service | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-08 | P2 | Expanded charts and interactive spreadsheet canvas editor | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-09 | P3 | Custom mobile home-screen widgets | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-10 | P1 | Workflow email integration, concurrency controls and expanded runs drawer | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-11 | P1 | Conversational first-run onboarding and human verification gate | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-12 | P1 | Channel parallelism, handoff limits and cost-aware retries | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-ADD-01 | P1 | Addition: Background compaction toggle (default off; prepares at 65 percent context fill; stops after 2 failures) | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-02 | P3 | Addition: Add-to-New-Agents skill default | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-03 | P2 | Addition: Memory archiving and restoration with least-recently-used auto-archive | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-04 | P1 | Addition: Routine optional end times and fixed interval schedules | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-05 | P2 | Addition: Secret-bearing webhook URL for form senders | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-06 | P1 | Addition: Per-routine and per-thread model overrides | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-07 | P2 | Addition: Agent check-in autonomy toggle | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-08 | P2 | Addition: Send-email-without-asking toggle | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-09 | P2 | Addition: Bulk Agent Models switcher | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-10 | P2 | Addition: Default host model row | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-11 | P2 | Addition: Raw voice-audio forwarding toggle | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-12 | P2 | Addition: External tool install-link confirmation dialog (streamable HTTP only) | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-13 | P2 | Addition: Custom server provisioning dialog across 8 cities with latency probing and a 12-to-48-hour delivery notice | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-14 | P2 | Addition: Billing country VAT prompt | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-15 | P3 | Addition: Cancellation feedback dialog | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-16 | P3 | Addition: Non-commercial license reminder dialog | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-17 | P2 | Addition: Browser clear-site-data dialog | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-18 | P2 | Addition: Browser file-chooser upload sheet | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-19 | P2 | Addition: Computer Use signed-in browser profiles toggle | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-20 | P2 | Addition: Payment card per-payment and daily USD limits | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-21 | P2 | Addition: Email All Inboxes view with Bcc chips, PDF preview and deep links | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-22 | P2 | Addition: Multi-account code-host support (up to 10 accounts) | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-23 | P2 | Addition: Provider region selector | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-24 | P2 | Addition: Unreadable custom endpoints recovery | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-25 | P1 | Addition: Archive finished threads dialog | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-26 | P3 | Addition: Close tabs to the left | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-27 | P2 | Addition: Teammate thread side pane | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-28 | P1 | Addition: Stop background work button | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-29 | P3 | Addition: Per-device ACP notes toggle | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-30 | P3 | Addition: Outbound link attribution toggle | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-31 | P3 | Addition: Turn-off-all-telemetry confirmation | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-32 | P3 | Addition: macOS Show-in-Dock toggle | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-33 | P3 | Addition: Chat typography style rows | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-34 | P3 | Addition: Icon hover animations | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-35 | P2 | Addition: Remote web client identity-changed trust prompt | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-36 | P2 | Addition: Expanded command-line helper commands (agent creation, profile and instructions, routine CRUD, unauthorized reload retry) | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-37 | P4 | Addition: Pre-update Windows installer free-disk-space check | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-38 | P4 | Addition: macOS signature-rejection halt | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-39 | P4 | Addition: Security-software blocked-window startup recovery | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-41 | P3 | Addition: Indonesian locale | 05_VERSION_DELTA.md §3.1 item 13 | BLOCKED: Blocked: the delta names the language but no translated strings; 2,470 strings need a translation source decision. |
+| DLT-MOD-01 | P2 | Per-agent skill limit raised to 256 | 05_VERSION_DELTA.md §3.2 | MISSING |
+| DLT-MOD-02 | P2 | Local skill bundle cap 50 MB and 1,000 files | 05_VERSION_DELTA.md §3.2 | MISSING |
+| DLT-MOD-03 | P2 | Hosted static site caps: 10 MB total and 10 MB per file | 05_VERSION_DELTA.md §3.2 and §1 | MISSING |
+| DLT-MOD-04 | P2 | Utility database host: index integrity check and 8 MB read-ahead | 05_VERSION_DELTA.md §3.2 | MISSING |
+| DLT-MOD-05 | P2 | Utility transcription host: voice-activity cache, silent-chunk skip, repeat-loop filter, no silent English fallback | 05_VERSION_DELTA.md §3.2 | BLOCKED: Blocked: the repeat-loop filter threshold and the voice-activity cache size are not named in the delta. |
+| DLT-MOD-06 | P2 | Utility speech host: bidirectional silence trim and faster high-speed steps | 05_VERSION_DELTA.md §3.2 | BLOCKED: Blocked: the delta does not name the trim threshold or the speed step values. |
+| DLT-MOD-07 | P2 | Remote desktop runtime: viewer startup entry script and video and macOS text fixes | 05_VERSION_DELTA.md §3.2 | BLOCKED: Blocked: the delta names the change, not the behaviour or values to test. |
+| DLT-MOD-08 | P2 | Backup model switching: switch at limit or at percentage left | 05_VERSION_DELTA.md §3.2 | BLOCKED: Blocked: the percentage-left threshold values are not named in the delta. |
+| DLT-MOD-09 | P2 | Memory source: custom local HTTP or HTTPS memory server | 05_VERSION_DELTA.md §3.2 | MISSING |
+| DLT-MOD-10 | P2 | Code-host and external app connector catalog: 9 added, 7 removed | 05_VERSION_DELTA.md §3.2 | BLOCKED: Blocked: the delta gives counts but not the 16 connector names. |
+| DLT-MOD-11 | P1 | Internal bundle organization (590 to 1,271 files) | 05_VERSION_DELTA.md §3.2 | BLOCKED: Blocked: a packaging layout of the reference release; no spec row sets a required output file count. |
+| DLT-MOD-12 | P4 | Accessibility permission guidance uses the renamed macOS 27 label | 05_VERSION_DELTA.md §3.2 | MISSING |
+| DLT-MOD-13 | P3 | Keyboard shortcut set: 16 customizable and 5 fixed | 05_VERSION_DELTA.md §3.2 and §2.3 | MISSING |
+| DLT-MOD-14 | P3 | Switch Server fixed shortcut chord correction | 05_VERSION_DELTA.md §2.3 | MISSING |
+| DLT-REM-01 | P2 | Removed legacy items (9 logo assets, 14 chart labels, 3 file-chooser strings, composer browser-tab notice, desktop-redirect prompt) | 05_VERSION_DELTA.md §3.3 | BLOCKED: Blocked: the delta names these by count or by description, not by identifier, so the removal cannot be proven by a test. |
+| DLT-REM-02 | P1 | Replaced items: static onboarding screens and stopped-task reassign prompt | 05_VERSION_DELTA.md §3.3 | MISSING |
+| DLT-REM-03 | P3 | Localization modules: remove status update and team messages; add follow-ups and starter apps | 05_VERSION_DELTA.md §3.3 | BLOCKED: Blocked: the delta does not name the module identifiers; the repo's catalogue is keyed by English hash, so module mapping needs the source list. |
+| DLT-REM-04 | P2 | Removed inter-process channels (16) | 05_VERSION_DELTA.md §3.3 | BLOCKED: Blocked: the delta lists the categories of the 16 channels, not all 16 identifiers. |
+| DLT-ERR-01 | P1 | Database-busy save refusal | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-02 | P4 | macOS update signature rejection halt | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-03 | P1 | Repetition-loop turn stopper | 05_VERSION_DELTA.md §3.7 | BLOCKED: Blocked: the delta names the safeguard but not its repetition threshold or window. |
+| DLT-ERR-04 | P2 | Organization restriction and model-reroute notices | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-05 | P1 | Low-memory queue holds | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-06 | P2 | Card disk-full safeguards | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-07 | P2 | Deleted-folder holds | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-08 | P2 | Browser typing failure causes (5) | 05_VERSION_DELTA.md §3.7 | BLOCKED: Blocked: the delta gives the count of the 5 causes but does not name them. |
+| DLT-ERR-09 | P2 | Site-data guards | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-10 | P2 | Unconfirmed desktop press warnings | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-11 | P2 | Mail refusal and ambiguity states | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-12 | P2 | Local MCP and server-link unconfirmed-call notices | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-13 | P2 | Speech-decoder repeat-loop detector thresholds | 05_VERSION_DELTA.md §3.7 | BLOCKED: Blocked: the delta names the detector but not its threshold values. |
+| DLT-ERR-14 | P2 | Online video meeting wait timeouts | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-15 | P2 | App Studio zero-network sandbox and tools-in-use blocks | 05_VERSION_DELTA.md §3.7 | MISSING |
+| DLT-ERR-16 | P2 | Error classifications: 122 provider, 85 backend, 45 agent, 9 local tool bridge and server link | 05_VERSION_DELTA.md §3.7 | BLOCKED: Blocked: the delta gives counts; the names and messages of the 261 classifications are not in the delta text. |
+| DLT-TOOL-01 | P2 | Exposed internal tool: history search | 05_VERSION_DELTA.md §1 | MISSING |
+| DLT-TOOL-02 | P2 | Exposed internal tool: wait for command | 05_VERSION_DELTA.md §1 | BLOCKED: Blocked: the delta does not state the timeout value for the wait. |
+| DLT-WRK-01 | P2 | Worker threads: 11 (5 inline plus 6 standalone) | 05_VERSION_DELTA.md §1 and §2.2 | MISSING |
+| DLT-PROT-01 | P2 | Isolated game-engine custom protocol scheme | 05_VERSION_DELTA.md §1 and §2.2 | MISSING |
+| DLT-PROV-01 | P2 | Provider families: 18 | 05_VERSION_DELTA.md §2.1 and §1 | BLOCKED: Blocked: the delta gives the count 18 but does not name the 18 families. |
+| DLT-LANG-01 | P3 | Interface languages: 18 | 05_VERSION_DELTA.md §2.1 and §1 | BLOCKED: Blocked: the delta names only Indonesian; the other 17 language codes are not in the delta or the spec. |
+| DLT-CAT-01 | P3 | Action ID catalog: 504 preserved plus 73 new, total 577, no duplicates | 05_VERSION_DELTA.md §1 and §3.4 | MISSING |
+| DLT-COR-01 | P3 | Corrected numeric references in Action ID descriptions | 05_VERSION_DELTA.md §2.3 | MISSING |
+| DLT-COR-02 | P1 | Message attachment caps are unchanged (proof) | 05_VERSION_DELTA.md §1 and §2.4 | MISSING |
+| DLT-COR-03 | P1 | Background compaction thresholds and channel retry cost rule | 05_VERSION_DELTA.md §2.4 | MISSING |
+| DLT-COR-04 | P2 | Shared tables and App Studio share caps match the delta | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-SUM-01 | P3 | Schema counts after migrations 79 to 91 | 05_VERSION_DELTA.md §1 | BLOCKED: Blocked: the delta gives counts from the reference schema; no spec row fixes the clean-room schema table count. |
+| DLT-SUM-02 | P3 | Reference release statistics (section 1 totals) | 05_VERSION_DELTA.md §1 | BLOCKED: Blocked: section 1 totals are reference statistics; no spec row makes them a requirement. |
