@@ -16942,6 +16942,21 @@
       ],
       "passes": true,
       "build_note": "server/accessibility-scan-caps.ts (red then green). tests/aud-04-068-b-scan-caps.test.ts"
+    },
+    {
+      "id": "AUD-04-067-A",
+      "title": "Verification scan limits: 12 frames, 1 s check, 15 s window, 3 s and 6 s allowances",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1456 (## File 04 Edge cases)",
+      "spec_line": "152",
+      "spec_text": "Verification and Hard Block Classification: Before failing or timing out snapshots, the page inspector scans up to 12 frames within a 1,000-millisecond per-check budget across a 15,000-millisecond total wait window (polling every 1,000 m...",
+      "acceptance": [
+        "At most 12 frames are scanned",
+        "Wait limit by page kind: interactive 15 s, non-interactive 3 s, click transition 6 s",
+        "Scan constants match the spec"
+      ],
+      "passes": true,
+      "build_note": "server/verification-scan.ts (red then green). tests/aud-04-067-a-verification-scan.test.ts"
     }
   ]
 }
