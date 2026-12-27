@@ -96,6 +96,15 @@ const graph: z.ZodType<Graph> = z.object({
     )
     .max(300),
 });
+// Message attachment caps (spec 04, section 1.2; 0.96.7 delta DLT-COR-02 keeps them unchanged).
+export const ATTACHMENT_FILE_MAX_BYTES = 104_857_600;
+export const ATTACHMENT_SUBMISSION_MAX_BYTES = 262_144_000;
+// Base64 of one maximum file plus a data-URL prefix allowance.
+const ATTACHMENT_CONTENT_MAX_CHARS = Math.ceil(ATTACHMENT_FILE_MAX_BYTES / 3) * 4 + 300;
+export function attachmentSubmissionOk(sizes: number[]) {
+  return sizes.reduce((total, n) => total + n, 0) <= ATTACHMENT_SUBMISSION_MAX_BYTES;
+}
+
 export const commandSchemas = {
   ...questionCommands,
   ...depthSchemas,
@@ -477,10 +486,10 @@ export const commandSchemas = {
                 (v) => !/[\\/\x00-\x1f]/.test(v) && v !== '.' && v !== '..',
                 'Use a plain attachment filename',
               ),
-            size: z.number().int().min(0).max(1000000),
+            size: z.number().int().min(0).max(ATTACHMENT_FILE_MAX_BYTES),
             content: z
               .string()
-              .max(1400000)
+              .max(ATTACHMENT_CONTENT_MAX_CHARS)
               .regex(
                 /^data:[a-zA-Z0-9!#$&^_.+\/-]*;base64,[a-zA-Z0-9+/=]*$/,
                 'Attachment must be a base64 data URL',
@@ -497,6 +506,10 @@ export const commandSchemas = {
           }, 'Attachment byte size must match its base64 content'),
       )
       .max(10)
+      .refine(
+        (list) => attachmentSubmissionOk(list.map((a) => a.size)),
+        'Attachments total more than 262,144,000 bytes per submission',
+      )
       .optional(),
   }),
   'message.pin': z.object({ id, pinned: z.boolean() }),

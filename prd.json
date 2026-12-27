@@ -20092,7 +20092,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "A test proves the per-file and per-submission caps are exactly these values."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "shared/contracts.ts: ATTACHMENT_FILE_MAX_BYTES 104857600, ATTACHMENT_SUBMISSION_MAX_BYTES 262144000, attachmentSubmissionOk; message.send size and content caps; src/components/Conversation.tsx client cap. Was 1,000,000 bytes per file. tests/delta-attachment-caps.test.ts (3 red, 1 green before fix); 86 attachment/message.send test files green."
     },
     {
       "id": "DLT-COR-03",

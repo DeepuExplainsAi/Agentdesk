@@ -1,3 +1,4 @@
+import { ATTACHMENT_FILE_MAX_BYTES } from '../../shared/contracts';
 import { narrationVisible } from '../../shared/response-style';
 import { latestFailure } from '../turn-notice';
 import BrowserActivity from './BrowserActivity';
@@ -318,7 +319,7 @@ export default function Conversation(props: {
   async function attach(files: FileList | null) {
     if (!files) return;
     for (const f of Array.from(files)) {
-      if (f.size > 1000000 || attachments().length >= 10) {
+      if (f.size > ATTACHMENT_FILE_MAX_BYTES || attachments().length >= 10) {
         notify(tr('m59177b6afda1'));
         continue;
       }
