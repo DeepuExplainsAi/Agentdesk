@@ -679,3 +679,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-028-A: size caps (server/recording-size-caps.ts; red then green). Parent 01-028 open: the 2-concurrent and 300 s caps exist in teach-recording-caps.ts and are not yet the recorder caps.
 - Checkpoint 99: full suite 590 files, 2029 passed, 2 skipped, 0 failed. tsc 0.
 - AUD-04-008-A: browser bounds (server/browser-bounds.ts; red then green). Parent 04-008 open: the stores (sidebar, tabs, extension servers) do not yet enforce these bounds.
+- AUD-01-033-A: frame flow helpers (server/frame-flow.ts; red then green). Parent 01-033 open: the socket 1008 close and the frame sockets are not wired.

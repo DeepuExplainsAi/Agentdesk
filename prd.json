@@ -16987,6 +16987,23 @@
       ],
       "passes": true,
       "build_note": "server/browser-bounds.ts (red then green). tests/aud-04-008-a-browser-bounds.test.ts"
+    },
+    {
+      "id": "AUD-01-033-A",
+      "title": "Frame capture fit, flow constants, dialog answer cap",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1050 (## File 01 Architectur)",
+      "spec_line": "89",
+      "spec_text": "Adaptive Frame Flow Control: Captures JPEG frames at quality 85 within responsive bounding boxes (1280x800 default up to 2048 pixels per axis, capped at 2,211,840 view pixels and downscaling captures larger than 4,194,304 raw pixels). En...",
+      "acceptance": [
+        "Flow constants match the spec",
+        "A capture within limits keeps its size",
+        "An axis over 2048 px is clamped within 2211840 pixels",
+        "Raw captures over 4194304 px are downscaled",
+        "Dialog answers capped at 256 bytes"
+      ],
+      "passes": true,
+      "build_note": "server/frame-flow.ts (red then green). Interpretation: over-limit captures scale proportionally. tests/aud-01-033-a-frame-flow.test.ts"
     }
   ]
 }
