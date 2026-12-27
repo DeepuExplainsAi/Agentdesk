@@ -290,7 +290,8 @@ export function Sites() {
             ref={(el) => el.setAttribute('webkitdirectory', '')}
             onChange={async (e) => {
               const all = [...(e.currentTarget.files || [])];
-              if (all.length > 100 || all.reduce((n, f) => n + f.size, 0) > 2000000) {
+              // 0.96.7 delta: at most 20 files and 10 MB per site.
+              if (all.length > 20 || all.reduce((n, f) => n + f.size, 0) > 10_000_000) {
                 notify(tr('ma5ce8c3390e5'));
                 return;
               }

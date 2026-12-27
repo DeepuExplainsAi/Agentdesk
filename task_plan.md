@@ -683,3 +683,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-019-A: proof (first-run pass) pinning the tab timings. Parent 01-019 blocked: the 2,000 ms page script check needs a live page.
 - Checkpoint 104: full suite 593 files, 2041 passed, 2 skipped, 0 failed. tsc 0.
 - 0.96.7 delta step 1-2: 197 stories added (DLT-*), 19 blocked (missing names/values). Crosswalk delta section appended. Step 3 corrections pending (DLT-MOD-01..03, COR-01..04 open).
+- DLT-MOD-03 done: site caps 10MB/10MB/20 files/10 active/30-day (tests/delta-site-caps.test.ts, red then green). Contract and WebFeatures UI updated with it. AUD-00-272/279, 03-097 notes superseded.

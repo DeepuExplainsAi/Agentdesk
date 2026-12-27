@@ -9300,7 +9300,8 @@
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
         "Build note (from the row): Held: static site publish with a 2 MB cap (server/web-features.ts:314-340). Absent: unpublish and passphrase on publish (src/components/WebFeatures.tsx:264-320), and dashboard refresh loops (no refresh timer for dashboards found). Build: unpublish, publish passphrase and a dashboard refresh schedule.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence.",
+        "0.96.7 delta correction (DLT-MOD-03): the static site cap is 10 MB total and 10 MB per file, 20 files, 10 active sites, 30-day expiration; the 2 MB text in the build note is superseded."
       ],
       "passes": false,
       "order": 417
@@ -9372,7 +9373,8 @@
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
         "Build note (from the row): Held: static site publish (server/web-features.ts:314-340). Absent: a deployment build-state event stream and terminal webhook flush (no site event stream hit). Build: a site event stream and a retry loop for terminal webhooks.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence.",
+        "0.96.7 delta correction (DLT-MOD-03): the static site cap is 10 MB total and 10 MB per file, 20 files, 10 active sites, 30-day expiration; the 2 MB text in the build note is superseded."
       ],
       "passes": false,
       "order": 421
@@ -10724,7 +10726,8 @@
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
         "Build note (from the row): Held: dashboard page (src/components/Dashboard.tsx:3-6) and site publish with a 2 MB total cap (server/web-features.ts:325-330). Absent: widget script registry, refresh intervals and cached result strings (0 hits for refreshInterval); published-page TTL expiration records not found in the publish path. Build: the widget registry and page TTL records.",
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
-        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
+        "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence.",
+        "0.96.7 delta correction (DLT-MOD-03): the static site cap is 10 MB total and 10 MB per file, 20 files, 10 active sites, 30-day expiration; the 2 MB text in the build note is superseded."
       ],
       "passes": false,
       "order": 496
@@ -19448,7 +19451,8 @@
         "At most 20 files and 10 active sites.",
         "Sites expire after 30 days."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/web-features.ts site.publish caps (10 MB total, 10 MB per file, 20 files, 10 active sites, 30-day expiry); shared/web-contracts.ts; src/components/WebFeatures.tsx. tests/delta-site-caps.test.ts (red then green)."
     },
     {
       "id": "DLT-MOD-04",

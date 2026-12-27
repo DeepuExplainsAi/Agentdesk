@@ -1676,7 +1676,7 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | DLT-ADD-41 | P3 | Addition: Indonesian locale | 05_VERSION_DELTA.md §3.1 item 13 | BLOCKED: Blocked: the delta names the language but no translated strings; 2,470 strings need a translation source decision. |
 | DLT-MOD-01 | P2 | Per-agent skill limit raised to 256 | 05_VERSION_DELTA.md §3.2 | MISSING |
 | DLT-MOD-02 | P2 | Local skill bundle cap 50 MB and 1,000 files | 05_VERSION_DELTA.md §3.2 | MISSING |
-| DLT-MOD-03 | P2 | Hosted static site caps: 10 MB total and 10 MB per file | 05_VERSION_DELTA.md §3.2 and §1 | MISSING |
+| DLT-MOD-03 | P2 | Hosted static site caps: 10 MB total and 10 MB per file | 05_VERSION_DELTA.md §3.2 and §1 | REAL: server/web-features.ts site.publish; tests/delta-site-caps.test.ts |
 | DLT-MOD-04 | P2 | Utility database host: index integrity check and 8 MB read-ahead | 05_VERSION_DELTA.md §3.2 | MISSING |
 | DLT-MOD-05 | P2 | Utility transcription host: voice-activity cache, silent-chunk skip, repeat-loop filter, no silent English fallback | 05_VERSION_DELTA.md §3.2 | BLOCKED: Blocked: the repeat-loop filter threshold and the voice-activity cache size are not named in the delta. |
 | DLT-MOD-06 | P2 | Utility speech host: bidirectional silence trim and faster high-speed steps | 05_VERSION_DELTA.md §3.2 | BLOCKED: Blocked: the delta does not name the trim threshold or the speed step values. |
