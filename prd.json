@@ -16910,6 +16910,23 @@
       ],
       "passes": true,
       "build_note": "server/remote-preflight.ts preflight(); PROOF: test and module written together, passed on first run. tests/aud-04-099-a-preflight.test.ts"
+    },
+    {
+      "id": "AUD-04-068-A",
+      "title": "Navigation timeouts, failure classes, paint nudges, quiet windows, frame reads",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1457 (## File 04 Edge cases)",
+      "spec_line": "155",
+      "spec_text": "Navigation and Settlement Recovery: Standard page navigation times out at 10,000 milliseconds (30,000 milliseconds on agent tab open with 5,000-millisecond settle budget). Distinguishes committed-document timeouts (page still streaming l...",
+      "acceptance": [
+        "Navigation timeouts 10000 ms standard and 30000 ms agent open",
+        "Committed timeout distinct from pre-commit failure",
+        "Paint nudges back off from 250 ms to 2000 ms",
+        "Quiet windows and busy and poll bounds",
+        "Gone or navigated frames skipped; depth limit 8"
+      ],
+      "passes": true,
+      "build_note": "server/navigation-settle.ts; PROOF: test and module written together, passed on first run. tests/aud-04-068-a-navigation-settle.test.ts"
     }
   ]
 }
