@@ -16766,6 +16766,23 @@
       ],
       "passes": true,
       "build_note": "server/quality-fallback.ts; PROOF: test and module written together, passed on first run. tests/aud-04-098-a-quality-marker.test.ts"
+    },
+    {
+      "id": "AUD-04-065-A",
+      "title": "Live view stream slots: cap 4, 429 on excess, 60 s reservation expiry",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1449 (## File 04 Edge cases)",
+      "spec_line": "144",
+      "spec_text": "Concurrent Stream Cap and Flow Control: Limits simultaneous live browser view streams to 4 sessions, rejecting excess opens with HTTP 429 resource limit error. Unconnected stream reservations expire after 60,000 milliseconds. Active stre...",
+      "acceptance": [
+        "Fifth open is rejected with 429",
+        "Connected reservations keep their slot",
+        "Unconnected reservations expire at 60000 ms",
+        "Expired reservations cannot connect",
+        "Release frees the slot"
+      ],
+      "passes": true,
+      "build_note": "server/stream-caps.ts StreamSlots; PROOF: test and module written together, passed on first run. tests/aud-04-065-a-stream-slots.test.ts"
     }
   ]
 }

@@ -661,3 +661,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-073-A: geolocation idle deny (server/permission-prompts.ts). Parent 04-073 closed (crosswalk row 73 updated). Parent 04-070 stays open until a browser caller exists.
 - AUD-04-100-A: consent gate (server/consent-gate.ts). Parent 04-100 closed; 100-A was a first-run pass (module and test written together, labelled as proof).
 - AUD-04-098-A: 24h marker (server/quality-fallback.ts; first-run proof). Parent 04-098 blocked: reduced values and recovered-frame count not in spec.
+- AUD-04-065-A: stream slots (server/stream-caps.ts; first-run proof). Parent 04-065 open: write-buffer and frame flow clauses remain.
