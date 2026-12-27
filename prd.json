@@ -5686,8 +5686,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 225
+      "passes": true,
+      "order": 225,
+      "build_note": "Closed: host consent gate with pending state and 30 s timeout refusal (100-A, first-run proof)."
     },
     {
       "id": "AUD-00-009",
@@ -16732,6 +16733,23 @@
       ],
       "passes": true,
       "build_note": "server/permission-prompts.ts PermissionPromptTracker; tests/aud-04-073-a-geolocation-timeout.test.ts"
+    },
+    {
+      "id": "AUD-04-100-A",
+      "title": "Host consent gate with pending state and 30 s timeout refusal",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1504 (## File 04 Edge cases)",
+      "spec_line": "226",
+      "spec_text": "Interactive Consent Timeout Gate: When the server policy \"Ask on this computer\" is active, remote connection attempts hold in a pending approval state on the host desktop; failing to receive explicit human confirmation within 30,000 mill...",
+      "acceptance": [
+        "No policy approves at once",
+        "With the policy a request is pending until confirmed",
+        "No confirmation within 30000 ms refuses with timeout reason",
+        "Late confirmation does not approve",
+        "Human decline refuses with declined reason"
+      ],
+      "passes": true,
+      "build_note": "server/consent-gate.ts ConsentGate. PROOF: test and module written in the same step; passed on first run. tests/aud-04-100-a-consent-gate.test.ts"
     }
   ]
 }
