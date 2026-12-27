@@ -671,3 +671,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-072-A: picker timing, poll round, secret refusal (server/element-picker.ts; red then green). Parent 04-072 closed as pure logic.
 - AUD-04-020-A: Windows graphics breaker (server/graphics-breaker.ts; red then green). Parent 04-020 closed as pure logic. Interpretation: one failure list, so 6-in-30-min fires first.
 - Checkpoint 94: full suite 585 files, 2007 passed, 2 skipped, 0 failed. tsc 0.
+- AUD-04-099-A: pre-flight (server/remote-preflight.ts; first-run proof). Parent 04-099 closed as pure logic.
+- AUD-04-021 not built: after the single automatic retry, the spec does not say what an unconfirmed boot does. Left open for a spec-owner decision; not blocked yet.
