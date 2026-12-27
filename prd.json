@@ -5560,8 +5560,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 218
+      "passes": true,
+      "order": 218,
+      "build_note": "Closed as pure logic (071-A). Capture feed is live and open elsewhere (01-027, 01-012)."
     },
     {
       "id": "AUD-04-072",
@@ -16833,6 +16834,23 @@
       ],
       "passes": true,
       "build_note": "server/permission-probes.ts (schedule and timeouts; red then green). Interpretation: stability is a predicate over healthy time; the driver is not wired. tests/aud-04-075-a-permission-probes.test.ts"
+    },
+    {
+      "id": "AUD-04-071-A",
+      "title": "Teach recording caps: 2 concurrent, 300 s, 100 MB per recording, 200 MB retained",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1460 (## File 04 Edge cases)",
+      "spec_line": "160",
+      "spec_text": "Teach Recording Safety Caps: Limits session recordings to 2 concurrent active recordings, 300,000 milliseconds maximum duration (5 minutes -> stops automatically with duration-limit reason), 104,857,600 bytes per recording (100 megabytes...",
+      "acceptance": [
+        "Third concurrent recording refused",
+        "Recording stops at 300000 ms with duration_limit",
+        "Recording stops past 104857600 bytes with size_limit",
+        "Retaining past 209715200 bytes refused",
+        "Closing a tab discards in-progress buffers only"
+      ],
+      "passes": true,
+      "build_note": "server/teach-recording-caps.ts TeachRecorders (red after test fix, then green). tests/aud-04-071-a-teach-caps.test.ts"
     }
   ]
 }
