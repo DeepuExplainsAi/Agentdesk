@@ -328,3 +328,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 79: 560 files, 1908 passed, 2 skipped, 0 failed. Self-verify 26/0/1. tsc 0. Last finished: AUD-00-267-A.
 - Checkpoint 80: 563 files, 1917 passed, 2 skipped, 0 failed. Self-verify 26/0/1. tsc 0. Last finished: AUD-04-025-B.
 - Checkpoint 81: 568 files, 1934 passed, 2 skipped, 0 failed. Self-verify 26/0/1. tsc 0. Last finished: AUD-04-024-C.
+- Checkpoint 82: 571 files, 1944 passed, 2 skipped, 0 failed. Self-verify 26/0/1. tsc 0. Blocked: spec ZIP download (sharebin.eu not reachable).
