@@ -681,3 +681,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-008-A: browser bounds (server/browser-bounds.ts; red then green). Parent 04-008 open: the stores (sidebar, tabs, extension servers) do not yet enforce these bounds.
 - AUD-01-033-A: frame flow helpers (server/frame-flow.ts; red then green). Parent 01-033 open: the socket 1008 close and the frame sockets are not wired.
 - AUD-01-019-A: proof (first-run pass) pinning the tab timings. Parent 01-019 blocked: the 2,000 ms page script check needs a live page.
+- Checkpoint 104: full suite 593 files, 2041 passed, 2 skipped, 0 failed. tsc 0.
