@@ -1537,18 +1537,18 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | DLT-MIG-089 | P1 | Migration 89 — Thread Message Recovery Index | 05_VERSION_DELTA.md §3.5 | MISSING |
 | DLT-MIG-090 | P1 | Migration 90 — Per-Thread Model Overrides | 05_VERSION_DELTA.md §3.5 | MISSING |
 | DLT-MIG-091 | P1 | Migration 91 — Thread Context Usage | 05_VERSION_DELTA.md §3.5 | MISSING |
-| DLT-PREF-01 | P3 | Preference store: Per-agent skill capacity limit (256 per agent) | 05_VERSION_DELTA.md §3.6 | MISSING |
-| DLT-PREF-02 | P3 | Preference store: App Studio enablement | 05_VERSION_DELTA.md §3.6 | MISSING |
-| DLT-PREF-03 | P3 | Preference store: Background compaction toggle (default off) | 05_VERSION_DELTA.md §3.6 | MISSING |
-| DLT-PREF-04 | P3 | Preference store: Computer Use signed-in browser profile access | 05_VERSION_DELTA.md §3.6 | MISSING |
-| DLT-PREF-05 | P3 | Preference store: Custom mobile home-screen widgets | 05_VERSION_DELTA.md §3.6 | MISSING |
-| DLT-PREF-06 | P3 | Preference store: Held code-host route state | 05_VERSION_DELTA.md §3.6 | MISSING |
-| DLT-PREF-07 | P3 | Preference store: Default skills for new agents | 05_VERSION_DELTA.md §3.6 | MISSING |
-| DLT-PREF-08 | P3 | Preference store: Data retention policy | 05_VERSION_DELTA.md §3.6 | MISSING |
-| DLT-PREF-09 | P3 | Preference store: Data retention progress checkpoint | 05_VERSION_DELTA.md §3.6 | MISSING |
-| DLT-PREF-10 | P3 | Preference store: Shared App Studio games registry | 05_VERSION_DELTA.md §3.6 | MISSING |
-| DLT-PREF-11 | P3 | Preference store: Global telemetry disable flag and install-ID clearing | 05_VERSION_DELTA.md §3.6 | MISSING |
-| DLT-PREF-12 | P3 | Preference store: Voice-audio forwarding toggle | 05_VERSION_DELTA.md §3.6 | MISSING |
+| DLT-PREF-01 | P3 | Preference store: Per-agent skill capacity limit (256 per agent) | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
+| DLT-PREF-02 | P3 | Preference store: App Studio enablement | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
+| DLT-PREF-03 | P3 | Preference store: Background compaction toggle (default off) | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
+| DLT-PREF-04 | P3 | Preference store: Computer Use signed-in browser profile access | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
+| DLT-PREF-05 | P3 | Preference store: Custom mobile home-screen widgets | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
+| DLT-PREF-06 | P3 | Preference store: Held code-host route state | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
+| DLT-PREF-07 | P3 | Preference store: Default skills for new agents | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
+| DLT-PREF-08 | P3 | Preference store: Data retention policy | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
+| DLT-PREF-09 | P3 | Preference store: Data retention progress checkpoint | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
+| DLT-PREF-10 | P3 | Preference store: Shared App Studio games registry | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
+| DLT-PREF-11 | P3 | Preference store: Global telemetry disable flag and install-ID clearing | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
+| DLT-PREF-12 | P3 | Preference store: Voice-audio forwarding toggle | 05_VERSION_DELTA.md §3.6 | REAL: server/preference-files.ts; tests/delta-preference-stores.test.ts |
 | DLT-ACT-001 | P1 | Action ID onboarding.chat.prompt | 05_VERSION_DELTA.md §3.4 | MISSING |
 | DLT-ACT-002 | P1 | Action ID onboarding.mobile.handoff | 05_VERSION_DELTA.md §3.4 | MISSING |
 | DLT-ACT-003 | P1 | Action ID auth.humancheck.open | 05_VERSION_DELTA.md §3.4 | MISSING |

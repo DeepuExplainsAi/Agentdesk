@@ -689,3 +689,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - DLT-COR-03 partial: policies built (server/background-compaction.ts, server/channel-retry-cost.ts), 3/3 green. Callers open: compaction loop not wired; messaging outbox uses five attempts (conflicts with 3-retry rule).
 - DLT-MOD-12 done (pure preflight guidance at macOS 27; caller wiring open, same as 04-099-A).
 - Checkpoint 105 (delta turn): full suite 598 files, 2058 passed, 2 skipped, 0 failed; tsc 0 at last slice. Delta progress: MOD-01, MOD-03, MOD-12, COR-02 passing; MOD-14, COR-03 partial; MOD-02, MOD-04, MOD-13 blocked.
+- DLT-PREF-01..12 done: server/preference-files.ts (12 stores, versioned atomic files), 17/17 green.

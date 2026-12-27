@@ -17247,7 +17247,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-PREF-02",
@@ -17262,7 +17263,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-PREF-03",
@@ -17277,7 +17279,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-PREF-04",
@@ -17292,7 +17295,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-PREF-05",
@@ -17307,7 +17311,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-PREF-06",
@@ -17322,7 +17327,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-PREF-07",
@@ -17337,7 +17343,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-PREF-08",
@@ -17352,7 +17359,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-PREF-09",
@@ -17367,7 +17375,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-PREF-10",
@@ -17382,7 +17391,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-PREF-11",
@@ -17397,7 +17407,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-PREF-12",
@@ -17412,7 +17423,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The store is versioned, written with the same atomic write as the other preference files, and read back after a restart in a test."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "server/preference-files.ts PREFERENCE_STORES entry (versioned, atomic temp+rename, mode 0600, corrupt and newer-version refused); tests/delta-preference-stores.test.ts 17/17 (module missing before write, then green). Feature callers that read this store are in their own rows."
     },
     {
       "id": "DLT-ACT-001",
