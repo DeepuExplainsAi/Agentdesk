@@ -722,3 +722,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-174-A passing: browser-proxy-store (add, edit, delete, sealed password, in-use guard). 3/3 red first (module missing). Parent open: command not registered (row-key source not wired), computer share, dialog UI.
 - Blocked with reasons: AUD-00-173 (no agent-profile field), 00-132 (no template version), 00-069 and 00-072 (live remote), 00-133 (dialog component open; cap built).
 - AUD-00-200-A passing: browser-profile-store (create, rename, recolour; accent set from schema). 3/3 red first (module missing). Parent open.
+- Blocked: AUD-00-135 (no grant action ID), 00-199 (no snooze values), 00-175 (live Chromium auth), 00-139 (no MCP key field), 00-190 (live Chromium menu).

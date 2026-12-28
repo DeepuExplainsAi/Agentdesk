@@ -11,7 +11,7 @@
     "total": 1208,
     "passes_true": 495,
     "passes_false": 713,
-    "blocked": 179,
+    "blocked": 184,
     "by_phase": {
       "review": 9,
       "P1": 490,
@@ -4443,7 +4443,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 161
+      "order": 161,
+      "blocked": true,
+      "reason": "Missing action ID: no action in file 02 names the write for a per-agent grant on an integration or MCP server (server/mcp-access.ts has a read model only)."
     },
     {
       "id": "AUD-00-136",
@@ -4479,7 +4481,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 163
+      "order": 163,
+      "blocked": true,
+      "reason": "Missing field: the spec and repo name no credential field for API-key marketplace MCP apps (mcp.save has no credential input)."
     },
     {
       "id": "AUD-00-140",
@@ -4569,7 +4573,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 167
+      "order": 167,
+      "blocked": true,
+      "reason": "Live: capturing HTTP Basic or Digest challenge credentials and the sign-in tab need a live Chromium auth challenge; not runnable in the sandbox."
     },
     {
       "id": "AUD-00-190",
@@ -4587,7 +4593,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 168
+      "order": 168,
+      "blocked": true,
+      "reason": "Live: the embedded browser page right-click menu is a Chromium context-menu event and the tab strip menu needs the live embedded tabs; not runnable in the sandbox."
     },
     {
       "id": "AUD-00-199",
@@ -4605,7 +4613,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 169
+      "order": 169,
+      "blocked": true,
+      "reason": "Missing values: the spec names no snooze durations for the extension sign-in snooze menu (build note: no snooze in repo)."
     },
     {
       "id": "AUD-00-200",
