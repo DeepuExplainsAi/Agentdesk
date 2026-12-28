@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 1198,
-    "passes_true": 480,
-    "passes_false": 718,
+    "passes_true": 482,
+    "passes_false": 716,
     "blocked": 162,
     "by_phase": {
       "review": 9,
@@ -5545,8 +5545,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 217
+      "passes": true,
+      "order": 217,
+      "build_note": "Closed: server/upload-staging.ts (070-A) builds the quotas: 10 inputs per tab, 250 MB per tab, 500 MB total, 100 MB per file, 5000 ms settle; tests/aud-04-070-a-upload-staging.test.ts green."
     },
     {
       "id": "AUD-04-071",
@@ -5620,8 +5621,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 221
+      "passes": true,
+      "order": 221,
+      "build_note": "Closed: server/permission-probes.ts (075-A) builds the probes (macOS 10000 ms, Linux compositor 4000 ms), rechecks 2, 5, 15, 30, 60 s and the 300000 ms stability window; tests/aud-04-075-a-permission-probes.test.ts green."
     },
     {
       "id": "AUD-04-097",
