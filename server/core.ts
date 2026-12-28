@@ -1496,6 +1496,11 @@ export class Core {
         result = { ok: true };
         break;
       }
+      case 'channelsettings.retry.control': {
+        const channel = this.require<any>('channels', input.id);
+        result = this.store.put('channels', { ...channel, retryPolicy: input.mode });
+        break;
+      }
       case 'conversation.activity.stopbackground': {
         // 0.96.7 delta: background tasks are deliveries on the task lane.
         for (const d of this.snapshot().deliveries.filter(

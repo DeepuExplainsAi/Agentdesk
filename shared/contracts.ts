@@ -529,6 +529,11 @@ export const commandSchemas = {
   'agent.interrupt': z.object({ id, conversationId: id.optional() }),
   // 0.96.7 delta (DLT-ACT-004): stop every background task (task-lane delivery) of a conversation.
   'conversation.activity.stopbackground': z.object({ conversationId: id }),
+  // 0.96.7 delta (DLT-ACT-068 / DLT-FEAT-12): retry policy mode for a channel's runs.
+  'channelsettings.retry.control': z.object({
+    id,
+    mode: z.enum(['retry_then_ask_lead', 'retry_then_backup_model', 'wait_for_me']),
+  }),
 } as const;
 export type CommandName = keyof typeof commandSchemas;
 export type CommandInput<K extends CommandName> = z.input<(typeof commandSchemas)[K]>;

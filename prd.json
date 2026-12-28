@@ -9,9 +9,9 @@
   ],
   "counts": {
     "total": 1198,
-    "passes_true": 476,
-    "passes_false": 722,
-    "blocked": 142,
+    "passes_true": 477,
+    "passes_false": 721,
+    "blocked": 147,
     "by_phase": {
       "review": 9,
       "P1": 485,
@@ -17640,7 +17640,9 @@
         "Action ID 'threads.archivefinished.act' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Same as DLT-ADD-25: the finished-thread rule is not defined, so the archive-finished action cannot be specified."
     },
     {
       "id": "DLT-ACT-013",
@@ -17656,7 +17658,9 @@
         "Action ID 'browser.sitedata.clear' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Browser site-data clear behaviour is not described by any delta feature row; its guard rules (DLT-ERR-09) are blocked."
     },
     {
       "id": "DLT-ACT-014",
@@ -17672,7 +17676,9 @@
         "Action ID 'browser.filechooser.upload' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Browser file-chooser upload action is not named in the delta or spec beyond the existing 5,000 ms interception; behaviour undefined."
     },
     {
       "id": "DLT-ACT-015",
@@ -17688,7 +17694,9 @@
         "Action ID 'browser.signin.restart' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Browser sign-in restart behaviour is not named in the delta or spec; no feature row describes it."
     },
     {
       "id": "DLT-ACT-016",
@@ -18536,7 +18544,8 @@
         "Action ID 'channelsettings.retry.control' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "channelsettings.retry.control: shared/contracts.ts enum of the three modes; server/core.ts stores retryPolicy on the channel. tests/delta-act-068.test.ts 2/2 (red before). UI control and auth role rule are open."
     },
     {
       "id": "DLT-ACT-069",
@@ -19213,7 +19222,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Archives every finished thread after confirmation."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "\"Finished thread\" is not defined in the delta or spec (thread_projection has active_turn_id; the threads store has no turn link); spec-owner rule needed."
     },
     {
       "id": "DLT-ADD-26",
