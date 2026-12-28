@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1213,
-    "passes_true": 500,
+    "total": 1214,
+    "passes_true": 501,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 216,
+      "P2": 217,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -5284,6 +5284,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 197,
+      "build_note": "Built: constants and fit (AUD-01-033-A), held-move coalescer and pointer check (AUD-01-033-B). Open: wire the coalescer and the 1008 close into the viewer socket handler; clipboard payload bound (no value named)."
+    },
+    {
+      "id": "AUD-01-033-B",
+      "title": "Held-move coalescing (1000 ms window) and pointer coordinate check (slice of AUD-01-033)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1050 (## File 01 Architectur)",
+      "spec_line": "89",
+      "spec_text": "Held-move frames coalesce for up to 1000 ms; mouse coordinates bounded to 100000; malformed frames close with 1008.",
+      "status": "passes",
+      "code_path": "server/frame-flow.ts",
+      "acceptance": [
+        "HeldMoveCoalescer keeps the latest held move and flushes after 1000 ms; pointerFrameAllowed bounds coordinates (tests/aud-01-033-b-coalesce.test.ts 3/3; red first: class and function missing)."
+      ],
+      "passes": true,
       "order": 197
     },
     {

@@ -731,3 +731,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - DLT-FEAT-05 blocked (parent): main chats, channel chats, automatic memories archive/delete rules not defined in spec 02 or 04; Storage UI needs a window. Built: policy, side, schedule, runs, routine runs.
 - AUD-04-008-B passing: entry checks in server/browser-bounds.ts, 5/5 red first. Parent open: wiring into handlers.
 - AUD-01-028 blocked: caps built (RecordingLimiter, recording-size-caps); live recorder caller needs Chromium.
+- AUD-01-033-B passing: HeldMoveCoalescer, pointerFrameAllowed in server/frame-flow.ts, 3/3 red first. Parent open: socket wiring; clipboard bound unnamed.

@@ -34,3 +34,39 @@ export function fitCapture(width: number, height: number): { width: number; heig
 export function dialogAnswerAllowed(answer: string): boolean {
   return Buffer.byteLength(answer, 'utf8') <= DIALOG_ANSWER_MAX_BYTES;
 }
+
+// AUD-01-033-B: held-move coalescing. The window opens at the first held move; later moves replace the pending one.
+export class HeldMoveCoalescer {
+  private pending: { x: number; y: number } | null = null;
+  private openedAt = 0;
+
+  /** Queues a held move. Nothing is emitted until the window closes or flush is called. */
+  push(point: { x: number; y: number }, now: number): { x: number; y: number }[] {
+    if (this.pending === null) this.openedAt = now;
+    this.pending = point;
+    return [];
+  }
+
+  /** Emits the pending move once heldMoveCoalesceMs has passed since the window opened. */
+  tick(now: number): { x: number; y: number }[] {
+    if (this.pending === null || now - this.openedAt < FRAME_FLOW.heldMoveCoalesceMs) return [];
+    return this.flush();
+  }
+
+  flush(): { x: number; y: number }[] {
+    if (this.pending === null) return [];
+    const out = [this.pending];
+    this.pending = null;
+    return out;
+  }
+}
+
+// Pointer coordinates must be finite and within the 100000 bound shared with the browser bounds.
+export function pointerFrameAllowed(point: { x: number; y: number }): boolean {
+  return (
+    Number.isFinite(point.x) &&
+    Number.isFinite(point.y) &&
+    Math.abs(point.x) <= 100_000 &&
+    Math.abs(point.y) <= 100_000
+  );
+}
