@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1208,
-    "passes_true": 495,
+    "total": 1209,
+    "passes_true": 496,
     "passes_false": 713,
     "blocked": 184,
     "by_phase": {
       "review": 9,
       "P1": 490,
-      "P2": 212,
+      "P2": 213,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -4929,6 +4929,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 182,
+      "build_note": "Partial. Slice AUD-01-016-A (pure cascade). Open: wire into the browser click, hover, type, fill and select path in server/browser.ts, and the 3-retry click loop."
+    },
+    {
+      "id": "AUD-01-016-A",
+      "title": "Target resolution cascade: generation-checked refs, selector, text, a11y; ambiguity; fingerprint check (slice of AUD-01-016)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1033 (## File 01 Architectur)",
+      "spec_line": "46",
+      "spec_text": "Ordered target cascade for click, hover, type, fill and select with timeouts 10000, 30000 and 120000 ms and 3 click retries.",
+      "status": "passes",
+      "code_path": "server/target-cascade.ts",
+      "acceptance": [
+        "resolveTarget and verifyFingerprint follow the cascade (tests/aud-01-016-a-target-cascade.test.ts 5/5; red first: module missing)."
+      ],
+      "passes": true,
       "order": 182
     },
     {
