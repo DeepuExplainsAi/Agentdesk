@@ -73,10 +73,13 @@ import { BrowserService } from './browser';
 import { Workflows } from './workflows';
 import { registerSettings } from './settings';
 import { storageAlertCode } from './busy-retry';
+import { RetentionScheduler } from './data-retention';
 // AUD-01-001-AZ: the boot plan is validated before any service starts (unknown or cyclic plans throw).
 bootOrder();
 const dir = resolve(process.env.AGENTDESK_DATA_DIR || '.agentdesk');
 export const core = new Core(await Store.open(dir));
+// DLT-FEAT-05: the daily side-thread retention pass (first pass 5 minutes after start; disabled by default).
+const retentionScheduler = new RetentionScheduler(core, dir, Date.now()).start();
 // Spec file 00, row 223: WAL checkpoints run on a worker thread, every 60 seconds, stopped at shutdown.
 const stopWalCheckpoints = startWalCheckpointer(join(dir, 'agentdesk.db'), 60000);
 // AUD-03-001: the automatic checkpoint rises to 8,000 frames while the checkpointer worker runs.
@@ -444,6 +447,7 @@ let closing = false;
 const shutdown = async () => {
   if (closing) return;
   closing = true;
+  retentionScheduler.stop();
   writeLogLine(logRecord('shutdown'));
   // Spec file 01, section 8.9: priority-ordered teardown; the database closes last.
   const teardown = new TeardownRegistry();

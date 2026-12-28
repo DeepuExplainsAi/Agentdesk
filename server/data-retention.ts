@@ -1,4 +1,5 @@
 import type { Core } from './core';
+import { PreferenceFile } from './preference-files';
 // 0.96.7 delta (DLT-FEAT-05): automatic data retention. Pure policy: scheduling, validation,
 // defaults, dry-run planning, checkpoint resume, and the side-thread pass (applySideThreadRetention).
 // The schedule, the other data kinds and the Storage screen are still open.
@@ -102,4 +103,50 @@ export function applySideThreadRetention(core: Core, policy: RetentionPolicy, no
     deleted.push(id);
   }
   return { archived, deleted, kept };
+}
+
+// DLT-FEAT-05: daily batched pass. First pass RETENTION_FIRST_PASS_MS after start, then every 24 hours.
+// The policy is read from the data-retention preference file; the last pass time lives in the progress file.
+export class RetentionScheduler {
+  private timer?: ReturnType<typeof setInterval>;
+  constructor(
+    private readonly core: Core,
+    private readonly dir: string,
+    private readonly startedAt: number,
+  ) {}
+
+  policy(): RetentionPolicy {
+    const saved = new PreferenceFile(this.dir, 'data-retention').read() as Partial<RetentionPolicy>;
+    const base = defaultRetentionPolicy();
+    return {
+      enabled: saved.enabled === true,
+      kinds: Array.isArray(saved.kinds) ? saved.kinds.filter((k) => (RETENTION_KINDS as readonly string[]).includes(k)) : base.kinds,
+      archiveDays: validateRetentionDays(saved.archiveDays as number) ? (saved.archiveDays as number) : base.archiveDays,
+      deleteDays: validateRetentionDays(saved.deleteDays as number) ? (saved.deleteDays as number) : base.deleteDays,
+      deleteFiles: saved.deleteFiles === true,
+    };
+  }
+
+  /** Runs the pass when it is due. Returns the pass result, or null when nothing ran. */
+  tick(now: number) {
+    const policy = this.policy();
+    if (!policy.enabled) return null;
+    const progress = new PreferenceFile(this.dir, 'data-retention-progress');
+    const lastPassAt = progress.read().lastPassAt as number | undefined;
+    if (now < nextRetentionPassAt(this.startedAt, lastPassAt)) return null;
+    const result = applySideThreadRetention(this.core, policy, now);
+    progress.write({ lastPassAt: now });
+    return result;
+  }
+
+  start(checkEveryMs = 60_000) {
+    this.timer = setInterval(() => this.tick(Date.now()), checkEveryMs);
+    this.timer.unref?.();
+    return this;
+  }
+
+  stop() {
+    if (this.timer) clearInterval(this.timer);
+    this.timer = undefined;
+  }
 }

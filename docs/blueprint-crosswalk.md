@@ -1626,7 +1626,7 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | DLT-FEAT-02 | P2 | Proactivity and Follow-Ups assistant | 05_VERSION_DELTA.md §3.1 | MISSING |
 | DLT-FEAT-03 | P2 | Shared Tables full-screen workspace | 05_VERSION_DELTA.md §3.1 | MISSING |
 | DLT-FEAT-04 | P2 | Local loopback tool bridge and cross-server links | 05_VERSION_DELTA.md §3.1 | MISSING |
-| DLT-FEAT-05 | P1 | Automatic data retention policy | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-05 | P1 | Automatic data retention policy | 05_VERSION_DELTA.md §3.1 | PARTIAL: server/data-retention.ts (pass, scheduler; wired in server/index.ts); other kinds and Storage UI open |
 | DLT-FEAT-06 | P3 | Read Aloud tab and operating-system selection speech popup | 05_VERSION_DELTA.md §3.1 | MISSING |
 | DLT-FEAT-07 | P2 | Online video meeting guest-call service | 05_VERSION_DELTA.md §3.1 | MISSING |
 | DLT-FEAT-08 | P2 | Expanded charts and interactive spreadsheet canvas editor | 05_VERSION_DELTA.md §3.1 | MISSING |
