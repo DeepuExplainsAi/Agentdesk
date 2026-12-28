@@ -8,13 +8,13 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1200,
-    "passes_true": 487,
+    "total": 1201,
+    "passes_true": 488,
     "passes_false": 713,
     "blocked": 164,
     "by_phase": {
       "review": 9,
-      "P1": 486,
+      "P1": 487,
       "P2": 208,
       "P3": 419,
       "P5": 65,
@@ -18758,7 +18758,22 @@
         "An interrupted run resumes from its checkpoint."
       ],
       "passes": false,
-      "build_note": "PARTIAL: server/data-retention.ts pure policy (schedule 5 min then 24 h, window 1-3650 days, defaults, dry-run plan, checkpoint resume); tests/delta-feat-05.test.ts 5/5. Open: runner that deletes or archives, delete-files behavior, Storage settings UI, progress checkpoint persistence (PREF-09 store exists)."
+      "build_note": "Partial. Slices built: pure policy and side-thread pass (FEAT-05-SIDE). Open: daily schedule (5 min first pass, 24 h), main chats, channel chats, automatic memories, routine and workflow history kinds, Storage settings UI, checkpoint persistence (PREF-09)."
+    },
+    {
+      "id": "DLT-FEAT-05-SIDE",
+      "title": "Side-thread retention pass (slice of DLT-FEAT-05)",
+      "phase": "P1",
+      "source": "05_VERSION_DELTA.md §3.1",
+      "spec_line": null,
+      "spec_text": "Side threads: archive after archiveDays idle, delete with messages after deleteDays; disabled by default; threads with queued or running work kept.",
+      "acceptance": [
+        "applySideThreadRetention archives, deletes and keeps per the policy (tests/delta-feat-05-pass.test.ts 3/3; the three tests red before)."
+      ],
+      "passes": true,
+      "build_note": "PARTIAL: server/data-retention.ts pure policy (schedule 5 min then 24 h, window 1-3650 days, defaults, dry-run plan, checkpoint resume); tests/delta-feat-05.test.ts 5/5. Open: runner that deletes or archives, delete-files behavior, Storage settings UI, progress checkpoint persistence (PREF-09 store exists).",
+      "status": "passes",
+      "code_path": "server/data-retention.ts"
     },
     {
       "id": "DLT-FEAT-06",

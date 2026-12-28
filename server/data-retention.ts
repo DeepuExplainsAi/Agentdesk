@@ -1,5 +1,7 @@
+import type { Core } from './core';
 // 0.96.7 delta (DLT-FEAT-05): automatic data retention. Pure policy: scheduling, validation,
-// defaults, dry-run planning and checkpoint resume. The runner and Storage screen are separate rows.
+// defaults, dry-run planning, checkpoint resume, and the side-thread pass (applySideThreadRetention).
+// The schedule, the other data kinds and the Storage screen are still open.
 export const RETENTION_FIRST_PASS_MS = 300_000;
 export const RETENTION_INTERVAL_MS = 24 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -55,4 +57,49 @@ export function resumeRetentionPass<T extends { id: string }>(items: T[], checkp
   const sorted = [...items].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   if (checkpointId === undefined) return sorted;
   return sorted.filter((item) => item.id > checkpointId);
+}
+
+// DLT-FEAT-05: one side-thread pass. Archives threads idle for archiveDays; deletes threads idle for deleteDays
+// together with their messages. A thread with queued, held or running work is kept. Files: messages hold their
+// attachments inline, so deleting the messages removes the content (there is no separate file to remove).
+const LIVE_STATES = ['queued', 'held', 'running', 'sending'];
+export function applySideThreadRetention(core: Core, policy: RetentionPolicy, now: number) {
+  if (!policy.enabled || !policy.kinds.includes('side_threads')) return { archived: [] as string[], deleted: [] as string[], kept: 0 };
+  const lastActivity = (conversationId: string) =>
+    (core.store.db
+      .prepare('SELECT MAX(created_at) AS t FROM messages WHERE conversation_id=?')
+      .get(conversationId) as { t: number | null } | undefined)?.t ?? 0;
+  const threads = core.store.all<any>('threads');
+  const busy = new Set(
+    core.store.all<any>('deliveries').filter((d) => LIVE_STATES.includes(d.status)).map((d) => d.conversationId),
+  );
+  const items = threads.map((t) => ({
+    id: t.id as string,
+    kind: 'side_threads',
+    updatedAt: Math.max(t.createdAt || 0, lastActivity(t.id)),
+  }));
+  const plan = retentionPlan(items, now, policy);
+  const archived: string[] = [];
+  const deleted: string[] = [];
+  let kept = plan.kept;
+  for (const id of plan.archive) {
+    if (busy.has(id)) {
+      kept++;
+      continue;
+    }
+    const t = core.store.get<any>('threads', id);
+    if (!t || t.archived) continue;
+    core.store.put('threads', { ...t, archived: true, archivedAt: now });
+    archived.push(id);
+  }
+  for (const id of plan.delete) {
+    if (busy.has(id)) {
+      kept++;
+      continue;
+    }
+    core.store.db.prepare('DELETE FROM messages WHERE conversation_id=?').run(id);
+    core.store.remove('threads', id);
+    deleted.push(id);
+  }
+  return { archived, deleted, kept };
 }
