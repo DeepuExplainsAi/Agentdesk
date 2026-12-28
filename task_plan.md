@@ -741,3 +741,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-024-A passing: teachingWithinLimits, TEACH_DURATION_LIMIT_MS in server/browser-teaching.ts, 2/2 red first.
 - AUD-01-018-A passing: dialogDecision (server/dialog-policy.ts), 3/3 red first. Spec scrubbing not defined; not built.
 - AUD-01-036-A passing: server/desktop-overlay-policy.ts, 4/4 red first.
+- AUD-01-010-A passing: server/offscreen-media-limits.ts, 4/4 red first.

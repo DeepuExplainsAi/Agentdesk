@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1222,
-    "passes_true": 509,
+    "total": 1223,
+    "passes_true": 510,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 225,
+      "P2": 226,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -4791,6 +4791,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 177,
+      "build_note": "Built: stage timeouts, file cap, keyframe size (AUD-01-010-A). Open: the decoder host window and media protocol partition (live Chromium)."
+    },
+    {
+      "id": "AUD-01-010-A",
+      "title": "Offscreen media decoder limits: stage timeouts, 500 MiB file cap, 768 px keyframe downscale (slice of AUD-01-010)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1022 (## File 01 Architectur)",
+      "spec_line": "30",
+      "spec_text": "Read 15 min, metadata 120 s, download 480 s, decode 2 min; media up to 500 MiB; keyframes long side 768 px.",
+      "status": "passes",
+      "code_path": "server/offscreen-media-limits.ts",
+      "acceptance": [
+        "mediaStageVerdict, mediaFileAllowed and keyframeSize follow MEDIA_LIMITS (tests/aud-01-010-a-media-limits.test.ts 4/4; red first: module missing)."
+      ],
+      "passes": true,
       "order": 177
     },
     {
