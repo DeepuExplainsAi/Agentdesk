@@ -416,8 +416,25 @@ export class Workflows {
             break;
           case 'agent': {
             if (!node.agentId) throw new PublicError('Choose an agent for this step');
+            // DLT-FEAT-10: an isolated-thread node runs in its own thread, one per workflow node.
+            const owner = c.store.get<any>('workflows', run.workflowId);
+            const isolated = (owner?.isolatedThreadNodes ?? []).includes(node.id);
+            let threadId: string | undefined;
+            if (isolated) {
+              threadId = `wf-thread-${run.workflowId}-${node.id}`;
+              if (!c.store.get<any>('threads', threadId))
+                c.store.put('threads', {
+                  id: threadId,
+                  agentId: node.agentId,
+                  name: `Workflow thread: ${owner?.name ?? 'Workflow'} / ${node.name}`,
+                  workflowThread: true,
+                  archived: false,
+                  createdAt: Date.now(),
+                });
+            }
             const d = c.enqueue({
               agentId: node.agentId,
+              conversationId: threadId,
               text: [node.text, input].filter(Boolean).join('\n\n') || 'Continue the workflow',
               clientMessageId: `${run.id}-${node.id}-${(run as any).attempt || 0}`.slice(0, 120),
               sender: 'workflow',
