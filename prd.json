@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1229,
-    "passes_true": 516,
+    "total": 1230,
+    "passes_true": 517,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 420,
+      "P3": 421,
       "P5": 65,
       "P4": 13
     }
@@ -12046,6 +12046,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 544,
+      "build_note": "Built: heartbeat and ready deadline rules (AUD-04-059-A). Open: applying the rules to the live sockets (phone link keepalive is separate, server/phone-link-socket.ts)."
+    },
+    {
+      "id": "AUD-04-059-A",
+      "title": "Socket heartbeat: ping every 30000 ms, abort after 10000 ms without pong, ready within 15000 ms (slice of AUD-04-059)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1443 (## File 04 Edge cases)",
+      "spec_line": "131",
+      "spec_text": "Ping every 30000 ms; abort if no pong within 10000 ms; handshake must reach ready within 15000 ms.",
+      "status": "passes",
+      "code_path": "server/heartbeat.ts",
+      "acceptance": [
+        "heartbeatAction and readyDeadlineExpired follow HEARTBEAT (tests/aud-04-059-a-heartbeat.test.ts 4/4; red first: module missing)."
+      ],
+      "passes": true,
       "order": 544
     },
     {
