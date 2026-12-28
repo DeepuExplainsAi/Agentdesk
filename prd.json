@@ -11,7 +11,7 @@
     "total": 1212,
     "passes_true": 499,
     "passes_false": 713,
-    "blocked": 184,
+    "blocked": 185,
     "by_phase": {
       "review": 9,
       "P1": 491,
@@ -18906,7 +18906,9 @@
         "An interrupted run resumes from its checkpoint."
       ],
       "passes": false,
-      "build_note": "Partial. Slices built: pure policy; side-thread pass (FEAT-05-SIDE); daily schedule (FEAT-05-SCHED); workflow run history (FEAT-05-RUNS); routine run history (FEAT-05-ROUTINE). Open: main chats, channel chats, automatic memories, Storage settings UI, resume from checkpoint during a pass."
+      "build_note": "Partial. Slices built: pure policy; side-thread pass (FEAT-05-SIDE); daily schedule (FEAT-05-SCHED); workflow run history (FEAT-05-RUNS); routine run history (FEAT-05-ROUTINE). Open: main chats, channel chats, automatic memories, Storage settings UI, resume from checkpoint during a pass.",
+      "blocked": true,
+      "reason": "Spec-owner decision: file 02 and file 04 do not define archive or delete behaviour for main chats, channel chats, or automatic memories (destructive); Storage settings UI needs a live window."
     },
     {
       "id": "DLT-FEAT-05-ROUTINE",

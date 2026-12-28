@@ -728,3 +728,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-015-A passing: debugger leases and frame limits (server/debugger-leases.ts), 3/3 red first. Parent open: browser.ts wiring.
 - DLT-FEAT-05-ROUTINE passing: applyRoutineRunRetention (server/data-retention.ts), wired in tick(). 1/1 red first (function missing). Parent open: main, channel, memories, Storage UI, checkpoint resume.
 - Checkpoint 110: 628 files passed, 2157 tests passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop110.log).
+- DLT-FEAT-05 blocked (parent): main chats, channel chats, automatic memories archive/delete rules not defined in spec 02 or 04; Storage UI needs a window. Built: policy, side, schedule, runs, routine runs.
