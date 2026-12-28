@@ -1631,7 +1631,7 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | DLT-FEAT-07 | P2 | Online video meeting guest-call service | 05_VERSION_DELTA.md §3.1 | MISSING |
 | DLT-FEAT-08 | P2 | Expanded charts and interactive spreadsheet canvas editor | 05_VERSION_DELTA.md §3.1 | MISSING |
 | DLT-FEAT-09 | P3 | Custom mobile home-screen widgets | 05_VERSION_DELTA.md §3.1 | MISSING |
-| DLT-FEAT-10 | P1 | Workflow email integration, concurrency controls and expanded runs drawer | 05_VERSION_DELTA.md §3.1 | MISSING |
+| DLT-FEAT-10 | P1 | Workflow email integration, concurrency controls and expanded runs drawer | 05_VERSION_DELTA.md §3.1 | PARTIAL: concurrency, isolated thread, runs drawer built; email clauses blocked (spec-owner) |
 | DLT-FEAT-11 | P1 | Conversational first-run onboarding and human verification gate | 05_VERSION_DELTA.md §3.1 | MISSING |
 | DLT-FEAT-12 | P1 | Channel parallelism, handoff limits and cost-aware retries | 05_VERSION_DELTA.md §3.1 | MISSING |
 | DLT-ADD-01 | P1 | Addition: Background compaction toggle (default off; prepares at 65 percent context fill; stops after 2 failures) | 05_VERSION_DELTA.md §3.1 item 13 | PARTIAL: pass and runner hook built; toggle writer missing (blocked) |

@@ -49,6 +49,9 @@ export default function Workflows() {
   const [undo, setUndo] = createSignal<Graph[]>([]);
   const [redo, setRedo] = createSignal<Graph[]>([]);
   const [showRuns, setShowRuns] = createSignal(false);
+  // DLT-FEAT-10: runs drawer search and status filter.
+  const [runQuery, setRunQuery] = createSignal('');
+  const [runStatus, setRunStatus] = createSignal('');
   const [newDialog, setNewDialog] = createSignal(false);
   const [nodeQuery, setNodeQuery] = createSignal('');
   const [requesting, setRequesting] = createSignal(false);
@@ -86,6 +89,14 @@ export default function Workflows() {
       ?.runs.filter((r) => r.workflowId === workflow()?.id)
       .sort((a, b) => b.createdAt - a.createdAt) || [];
   const run = () => runs()[0];
+  const filteredRuns = () => {
+    const q = runQuery().trim().toLowerCase();
+    return runs().filter(
+      (r) =>
+        (!runStatus() || r.status === runStatus()) &&
+        (!q || r.id.toLowerCase().includes(q) || r.status.includes(q)),
+    );
+  };
   const currentWorkflowId = createMemo(() => workflow()?.id);
   const isRunning = () => !!run() && ['running', 'approval'].includes(run()!.status);
   createEffect(
@@ -1381,10 +1392,36 @@ export default function Workflows() {
                 onClick={() => setShowRuns(false)}
               />
             </header>
-            <Show when={!runs().length}>
+            <input
+              class="runs-search"
+              type="search"
+              aria-label={tr('m5a1d0c3e7f21')}
+              placeholder={tr('m5a1d0c3e7f21')}
+              value={runQuery()}
+              onInput={(e) => setRunQuery(e.currentTarget.value)}
+            />
+            <select
+              class="runs-status"
+              aria-label={tr('m5a1d0c3e7f23')}
+              value={runStatus()}
+              onChange={(e) => setRunStatus(e.currentTarget.value)}
+            >
+              <option value="">{tr('m5a1d0c3e7f23')}</option>
+              <For each={['running', 'approval', 'done', 'failed', 'stopped']}>
+                {(st) => <option value={st}>{displayLabel(st)}</option>}
+              </For>
+            </select>
+            <button
+              class="runs-stop-all"
+              type="button"
+              onClick={() => void act('workflow.runs.drawer.act', { action: 'stopAll', workflowId: workflow()?.id })}
+            >
+              {tr('m5a1d0c3e7f22')}
+            </button>
+            <Show when={!filteredRuns().length}>
               <p class="runs-empty">{tr('m6b69f6e6e2ed')}</p>
             </Show>
-            <For each={runs()}>{(r) => <RunCard run={r} />}</For>
+            <For each={filteredRuns()}>{(r) => <RunCard run={r} />}</For>
           </aside>
         </Show>
       </div>
