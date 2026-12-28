@@ -104,3 +104,46 @@ export function startLoopbackRelay(options: RelayOptions): Promise<LoopbackRelay
     });
   });
 }
+
+// AUD-01-029-B: hop-by-hop headers are not forwarded (RFC 7230 section 6.1) and neither is any header the Connection
+// header names.
+const HOP_BY_HOP = [
+  'connection',
+  'keep-alive',
+  'proxy-authenticate',
+  'proxy-authorization',
+  'te',
+  'trailer',
+  'transfer-encoding',
+  'upgrade',
+];
+
+export function stripHopByHopHeaders(headers: Record<string, string>): Record<string, string> {
+  const named = Object.entries(headers)
+    .filter(([k]) => k.toLowerCase() === 'connection')
+    .flatMap(([, v]) => v.split(',').map((t) => t.trim().toLowerCase()))
+    .filter((t) => t.length > 0);
+  const drop = new Set([...HOP_BY_HOP, ...named]);
+  return Object.fromEntries(Object.entries(headers).filter(([k]) => !drop.has(k.toLowerCase())));
+}
+
+export const FAILED_DOMAIN_LIMIT = 64;
+
+// Failed target domains for error diagnostics. Re-adding a domain makes it the newest; the oldest is forgotten.
+export class FailedDomainMemory {
+  private domains: string[] = [];
+
+  add(domain: string): void {
+    this.domains = this.domains.filter((d) => d !== domain);
+    this.domains.push(domain);
+    if (this.domains.length > FAILED_DOMAIN_LIMIT) this.domains.splice(0, this.domains.length - FAILED_DOMAIN_LIMIT);
+  }
+
+  has(domain: string): boolean {
+    return this.domains.includes(domain);
+  }
+
+  list(): string[] {
+    return [...this.domains];
+  }
+}

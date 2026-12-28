@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1214,
-    "passes_true": 501,
+    "total": 1215,
+    "passes_true": 502,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 217,
+      "P2": 218,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -5212,6 +5212,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 193,
+      "build_note": "Built: listener limits (256 sockets, 64 KiB header, 30 s header deadline), SOCKS5 handshake 20 s, header stripping and failed-domain memory (AUD-01-029-B). Open: proxy auth retry cap wiring (8 answers exists in relay-limits.ts) and the live listener bound to the browser partition."
+    },
+    {
+      "id": "AUD-01-029-B",
+      "title": "Relay hop-by-hop header removal and 64-domain failure memory (slice of AUD-01-029)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1046 (## File 01 Architectur)",
+      "spec_line": "79",
+      "spec_text": "Hop-by-hop headers removed before forwarding; up to 64 failed target domains remembered for diagnostics.",
+      "status": "passes",
+      "code_path": "server/loopback-relay.ts",
+      "acceptance": [
+        "stripHopByHopHeaders removes RFC 7230 hop-by-hop and Connection-named headers; FailedDomainMemory keeps 64 newest (tests/aud-01-029-b-relay-headers.test.ts 2/2; red first: functions missing)."
+      ],
+      "passes": true,
       "order": 193
     },
     {
