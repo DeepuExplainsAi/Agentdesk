@@ -718,3 +718,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - DLT-FEAT-10-DRAWER passing: runs drawer search, status filter, stop-all (Workflows.tsx; 12 locales). 2/2 (red first). DLT-FEAT-10 blocked: email clauses need spec-owner decision (filter fields, node kind, send path).
 - AUD-00-020-A passing: preview mirror decision (desktop/pip-window.ts). 2/2 passed on first run (module written with test; labelled). AUD-00-020 blocked: compact size unnamed; BrowserWindow is live.
 - AUD-00-026-A passing: marquee rectangle clamped to display (desktop/capture-marquee.ts), 3/3, passed on first run (labelled). Blocked live (window parts): AUD-00-021, 023, 026, 027, 028 (also unnamed deep links), 031, 034, 035.
+- Checkpoint 109: 622 files, 2136 passed, 0 failed.
