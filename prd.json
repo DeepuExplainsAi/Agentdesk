@@ -11,7 +11,7 @@
     "total": 1198,
     "passes_true": 480,
     "passes_false": 718,
-    "blocked": 148,
+    "blocked": 155,
     "by_phase": {
       "review": 9,
       "P1": 485,
@@ -17528,7 +17528,9 @@
         "Action ID 'conversation.activity.history.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Conversation history toggle: no delta feature row or spec clause describes what it shows or hides."
     },
     {
       "id": "DLT-ACT-006",
@@ -17544,7 +17546,9 @@
         "Action ID 'conversation.link.copy' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Conversation link copy: the link format and what it addresses are not named in the delta or spec."
     },
     {
       "id": "DLT-ACT-007",
@@ -17560,7 +17564,9 @@
         "Action ID 'conversation.meet.command' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Meet command: depends on the online video meeting feature (DLT-FEAT-07), whose command grammar is not named."
     },
     {
       "id": "DLT-ACT-008",
@@ -17576,7 +17582,9 @@
         "Action ID 'conversation.meet.transcript.act' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Meet transcript action: depends on the online video meeting feature (DLT-FEAT-07); transcript action not named."
     },
     {
       "id": "DLT-ACT-009",
@@ -17592,7 +17600,9 @@
         "Action ID 'conversation.model.switchtiming' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Model switch timing: depends on DLT-MOD-08 (backup model switching at limit or percentage left), which is blocked on its threshold."
     },
     {
       "id": "DLT-ACT-010",
@@ -17608,7 +17618,9 @@
         "Action ID 'conversation.composer.attachment.reattach' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Composer attachment reattach: the failed-attachment state and reattach behaviour are not named in the delta or spec."
     },
     {
       "id": "DLT-ACT-011",
@@ -17624,7 +17636,9 @@
         "Action ID 'conversation.composer.voice.cancel' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Composer voice cancel: no delta feature row or spec clause names the cancel behaviour for composer voice input."
     },
     {
       "id": "DLT-ACT-012",

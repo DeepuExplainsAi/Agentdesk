@@ -699,3 +699,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - DLT-ACT-068 done (channelsettings.retry.control, 2/2). Blocked: ADD-25, ACT-012 (finished-thread rule undefined), ACT-013/014/015 (behaviour not named).
 - DLT-ACT-018 done (workflow.concurrency.configure, 2/2). Trigger path wiring open under FEAT-10.
 - DLT-ACT-017, ACT-020 done (2/2 each). DLT-ACT-016 blocked: email trigger filter fields not named. ACT-019 open (runs drawer, needs run store).
+- DLT-ACT-005..011 blocked: behaviour not named by any feature row (meet rows depend on FEAT-07; ACT-009 on MOD-08).
