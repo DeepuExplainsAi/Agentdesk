@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 1198,
-    "passes_true": 477,
-    "passes_false": 721,
+    "passes_true": 478,
+    "passes_false": 720,
     "blocked": 147,
     "by_phase": {
       "review": 9,
@@ -17744,7 +17744,8 @@
         "Action ID 'workflow.concurrency.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "workflow.concurrency.configure: shared/contracts.ts (mode skip|queue|parallel, limit 2-10 default 3); server/core.ts stores concurrency on the workflow; workflow.save keeps it. tests/delta-act-018.test.ts 2/2 (red before). Runtime trigger path does not read it yet (FEAT-10 open)."
     },
     {
       "id": "DLT-ACT-019",

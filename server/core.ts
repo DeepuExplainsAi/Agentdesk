@@ -1496,6 +1496,14 @@ export class Core {
         result = { ok: true };
         break;
       }
+      case 'workflow.concurrency.configure': {
+        const workflow = this.require<any>('workflows', input.id);
+        result = this.store.put('workflows', {
+          ...workflow,
+          concurrency: { mode: input.mode, limit: input.limit },
+        });
+        break;
+      }
       case 'channelsettings.retry.control': {
         const channel = this.require<any>('channels', input.id);
         result = this.store.put('channels', { ...channel, retryPolicy: input.mode });

@@ -697,3 +697,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 106: suite 603 files, 2090 passed, 2 skipped, 0 failed. Ledger 1198 / 475 true / 723 false / 142 blocked.
 - DLT-ACT-004 done (command conversation.activity.stopbackground, 2/2). DLT-ADD-28 partial: command done, UI button open.
 - DLT-ACT-068 done (channelsettings.retry.control, 2/2). Blocked: ADD-25, ACT-012 (finished-thread rule undefined), ACT-013/014/015 (behaviour not named).
+- DLT-ACT-018 done (workflow.concurrency.configure, 2/2). Trigger path wiring open under FEAT-10.
