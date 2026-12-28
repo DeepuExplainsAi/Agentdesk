@@ -747,3 +747,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-061-A passing: server/viewer-frame-buffer.ts, 2/2 red first. Overflow action unnamed: buffer refuses.
 - AUD-01-112-A passing: server/webrtc-bridge-policy.ts, 4/4 red first.
 - AUD-01-113-A passing: server/encoder-fallback-lock.ts, 1/1 red first.
+- AUD-01-030-A passing: server/egress-mux.ts, 3/3 red first. Window size not named: constructor argument.
