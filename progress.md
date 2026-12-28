@@ -331,3 +331,4 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 82: 571 files, 1944 passed, 2 skipped, 0 failed. Self-verify 26/0/1. tsc 0. Blocked: spec ZIP download (sharebin.eu not reachable).
 - Checkpoint 105: 598 files, 2058 passed, 2 skipped, 0 failed. tsc 0. Delta: MOD-01, MOD-03, MOD-12, COR-02 passing; MOD-14, COR-03 partial; MOD-02, MOD-04, MOD-13 blocked. Last finished: DLT-MOD-12.
 - Checkpoint 106: 603 files, 2090 passed, 2 skipped, 0 failed; ledger total 1198, passes_true 475, passes_false 723, blocked 142. tsc 0. Last finished: DLT-FEAT-10 (partial) and FEAT-12 (blocked).
+- Checkpoint 107: 608 files, 2100 passed, 2 skipped, 0 failed. Ledger after block round: 1198 total, 480 true, 718 false, 161 blocked. Last finished: DLT-ACT-017, ACT-020, ACT-018, ACT-068, ACT-004.

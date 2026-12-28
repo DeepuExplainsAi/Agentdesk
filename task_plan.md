@@ -701,3 +701,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - DLT-ACT-017, ACT-020 done (2/2 each). DLT-ACT-016 blocked: email trigger filter fields not named. ACT-019 open (runs drawer, needs run store).
 - DLT-ACT-005..011 blocked: behaviour not named by any feature row (meet rows depend on FEAT-07; ACT-009 on MOD-08).
 - Blocked: DLT-ADD-06 (migrations 88/90), DLT-FEAT-11 (threshold and recommendation rule not named), ACT-001..003 and REM-02 (depend on FEAT-11).
+- Checkpoint 107: suite 608 files, 2100 passed, 2 skipped, 0 failed.
