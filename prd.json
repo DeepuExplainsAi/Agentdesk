@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 1198,
-    "passes_true": 482,
-    "passes_false": 716,
+    "passes_true": 483,
+    "passes_false": 715,
     "blocked": 162,
     "by_phase": {
       "review": 9,
@@ -5489,8 +5489,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 214
+      "passes": true,
+      "order": 214,
+      "build_note": "Closed: server/browser-depth.ts challengeState has cleared, checking, needs-user and blocked (HTTP 403, bot-protection, access-denied) (tests/aud-04-067-b-blocked-state.test.ts 2/2); verification scan 067-A (12 frames, 1000 ms budget, 15000 ms wait, 3000/6000 ms allowances) green."
     },
     {
       "id": "AUD-04-068",

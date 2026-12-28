@@ -705,3 +705,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - DLT-ADD-04: end-time clause built (3/3); fixed-interval clause blocked on unit (not named).
 - DLT-ADD-01 partial: toggle default off from preference file, 65 percent step (3/3). Runner open.
 - AUD-04-070 and AUD-04-075 closed: build lines met by slices 070-A and 075-A (tests green).
+- AUD-04-067 closed: blocked state added (067-B, 2/2); 067-A covers the scan budgets.
