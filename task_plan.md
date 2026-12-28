@@ -745,3 +745,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-035-B passing: server/action-tap-timing.ts, 3/3 red first. Base64 compaction replacement unnamed.
 - Checkpoint 112: 639 files passed, 2191 tests passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop112.log).
 - AUD-01-061-A passing: server/viewer-frame-buffer.ts, 2/2 red first. Overflow action unnamed: buffer refuses.
+- AUD-01-112-A passing: server/webrtc-bridge-policy.ts, 4/4 red first.

@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1225,
-    "passes_true": 512,
+    "total": 1226,
+    "passes_true": 513,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 228,
+      "P2": 229,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -5586,6 +5586,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 204,
+      "build_note": "Built: bridge timing, backoff, liveness, early buffer (AUD-01-112-A). Open: the WebRTC peer connection itself (live network), relay of signals, dynamic trimming to wire body budget."
+    },
+    {
+      "id": "AUD-01-112-A",
+      "title": "Peer bridge timing: connect 30 s, host wait 60 s, backoff 500 ms to 30 s, RPC 630 s, liveness, early buffer (slice of AUD-01-112)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1159 (## File 01 Architectur)",
+      "spec_line": "330",
+      "spec_text": "Browser peer channels: 30 s connect limit, 60 s host wait, 500 ms to 30 s backoff, 630 s RPC deadline, 30 s liveness with 2 missed reconnects, 1024-frame and 8 MiB early buffer.",
+      "status": "passes",
+      "code_path": "server/webrtc-bridge-policy.ts",
+      "acceptance": [
+        "bridgeBackoffMs, livenessAction, EarlyEventBuffer and BRIDGE_TIMING follow the spec (tests/aud-01-112-a-bridge-timing.test.ts 4/4; red first: module missing). Backoff doubles per attempt (spec gives start and cap only)."
+      ],
+      "passes": true,
       "order": 204
     },
     {
