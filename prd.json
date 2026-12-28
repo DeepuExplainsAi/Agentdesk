@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1226,
-    "passes_true": 513,
+    "total": 1227,
+    "passes_true": 514,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 229,
+      "P2": 230,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -5620,6 +5620,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 205,
+      "build_note": "Built: 7-day encoder fallback lock (AUD-01-113-A). Open: frame health 30-frame recovery (meaning not named), the streamer capture process (live), OS permission surfacing (live)."
+    },
+    {
+      "id": "AUD-01-113-A",
+      "title": "Encoder fallback: software encoder locked for 7 days after a hardware failure (slice of AUD-01-113)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1160 (## File 01 Architectur)",
+      "spec_line": "331",
+      "spec_text": "Remote desktop capture applies 7-day software encoder fallback locks.",
+      "status": "passes",
+      "code_path": "server/encoder-fallback-lock.ts",
+      "acceptance": [
+        "encoderChoice returns software for 7 days after a hardware failure, then hardware (tests/aud-01-113-a-encoder-lock.test.ts 1/1; red first: module missing)."
+      ],
+      "passes": true,
       "order": 205
     },
     {
