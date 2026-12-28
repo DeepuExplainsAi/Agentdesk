@@ -734,3 +734,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-033-B passing: HeldMoveCoalescer, pointerFrameAllowed in server/frame-flow.ts, 3/3 red first. Parent open: socket wiring; clipboard bound unnamed.
 - AUD-01-029-B passing: stripHopByHopHeaders, FailedDomainMemory in server/loopback-relay.ts, 2/2 red first. Parent open: wiring; live listener needs Chromium.
 - AUD-01-032-A passing: server/live-view-slots.ts, 4/4 red first. Naming choice: bearer.<token> subprotocol entry.
+- AUD-03-096-A passing: appendTaughtStep (browser-teaching.ts), pipRectAllowed (browser-bounds.ts), 2/2 red first.

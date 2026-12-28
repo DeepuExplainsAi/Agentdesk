@@ -66,3 +66,12 @@ export function launchAllowed(input: { command: string; args: string[]; env: Rec
   if (pairs.length > BROWSER_BOUNDS.envPairs) return false;
   return pairs.every(([k, v]) => k.length <= BROWSER_BOUNDS.envKeyChars && v.length <= BROWSER_BOUNDS.envValueChars);
 }
+
+// AUD-03-096-A: a picture-in-picture rectangle has a positive size within the viewport limits, and its origin inside
+// the coordinate bound.
+export function pipRectAllowed(r: { x: number; y: number; width: number; height: number }): boolean {
+  if (!Number.isInteger(r.width) || !Number.isInteger(r.height)) return false;
+  if (r.width < 1 || r.height < 1) return false;
+  if (!coordinateAllowed(r.x) || !coordinateAllowed(r.y)) return false;
+  return viewportAllowed({ width: r.width, height: r.height, scale: 1 });
+}

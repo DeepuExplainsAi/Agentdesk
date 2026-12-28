@@ -160,3 +160,11 @@ export function recordingAttachment(
     ],
   });
 }
+
+// AUD-03-096-A: a teaching session keeps at most 200 interactive demonstration steps.
+export const TAUGHT_STEP_LIMIT = 200;
+
+export function appendTaughtStep<T>(steps: T[], step: T): { ok: boolean; steps: T[] } {
+  if (steps.length >= TAUGHT_STEP_LIMIT) return { ok: false, steps };
+  return { ok: true, steps: [...steps, step] };
+}
