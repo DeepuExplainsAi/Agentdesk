@@ -720,3 +720,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-026-A passing: marquee rectangle clamped to display (desktop/capture-marquee.ts), 3/3, passed on first run (labelled). Blocked live (window parts): AUD-00-021, 023, 026, 027, 028 (also unnamed deep links), 031, 034, 035.
 - Checkpoint 109: 622 files, 2136 passed, 0 failed.
 - AUD-00-174-A passing: browser-proxy-store (add, edit, delete, sealed password, in-use guard). 3/3 red first (module missing). Parent open: command not registered (row-key source not wired), computer share, dialog UI.
+- Blocked with reasons: AUD-00-173 (no agent-profile field), 00-132 (no template version), 00-069 and 00-072 (live remote), 00-133 (dialog component open; cap built).

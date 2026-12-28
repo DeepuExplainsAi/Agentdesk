@@ -11,7 +11,7 @@
     "total": 1207,
     "passes_true": 494,
     "passes_false": 713,
-    "blocked": 174,
+    "blocked": 179,
     "by_phase": {
       "review": 9,
       "P1": 490,
@@ -4363,7 +4363,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 157
+      "order": 157,
+      "blocked": true,
+      "reason": "Live: the remote desktop fullscreen overlay needs a live remote desktop session and an Electron window; not runnable in the sandbox."
     },
     {
       "id": "AUD-00-072",
@@ -4381,7 +4383,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 158
+      "order": 158,
+      "blocked": true,
+      "reason": "Live: the live remote stream viewer needs a live peer stream from a remote server; not runnable in the sandbox."
     },
     {
       "id": "AUD-00-132",
@@ -4399,7 +4403,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 159
+      "order": 159,
+      "blocked": true,
+      "reason": "Missing field: the marketplace template version and the installed agent version record are not defined in the repo or spec, so the version delta cannot be computed."
     },
     {
       "id": "AUD-00-133",
@@ -4417,7 +4423,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 160
+      "order": 160,
+      "blocked": true,
+      "reason": "Open part: the install scope dialog component is not built; the per-agent 256 skill cap is enforced in core (DLT-MOD-01, tests/delta-skill-limit.test.ts)."
     },
     {
       "id": "AUD-00-135",
@@ -4507,7 +4515,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 165
+      "order": 165,
+      "blocked": true,
+      "reason": "Missing field: the spec and repo define no agent-to-profile link for reassigning dependent agents to Shared on delete; clear-data wipes a live Chromium partition."
     },
     {
       "id": "AUD-00-174",
