@@ -105,6 +105,33 @@ export function applySideThreadRetention(core: Core, policy: RetentionPolicy, no
   return { archived, deleted, kept };
 }
 
+// DLT-FEAT-05 (routine_workflow_history, workflow runs part): finished runs are archived after archiveDays and
+// deleted after deleteDays, counted from creation. Running and approval runs are never touched.
+const FINISHED_RUN_STATES = ['done', 'failed', 'stopped'];
+export function applyWorkflowRunRetention(core: Core, policy: RetentionPolicy, now: number) {
+  if (!policy.enabled || !policy.kinds.includes('routine_workflow_history'))
+    return { archived: [] as string[], deleted: [] as string[], kept: 0 };
+  const runs = core.store.all<any>('runs').filter((r) => FINISHED_RUN_STATES.includes(r.status));
+  const plan = retentionPlan(
+    runs.map((r) => ({ id: r.id as string, kind: 'routine_workflow_history', updatedAt: r.createdAt || 0 })),
+    now,
+    policy,
+  );
+  const archived: string[] = [];
+  const deleted: string[] = [];
+  for (const id of plan.archive) {
+    const r = core.store.get<any>('runs', id);
+    if (!r || r.archived) continue;
+    core.store.put('runs', { ...r, archived: true, archivedAt: now });
+    archived.push(id);
+  }
+  for (const id of plan.delete) {
+    core.store.remove('runs', id);
+    deleted.push(id);
+  }
+  return { archived, deleted, kept: plan.kept };
+}
+
 // DLT-FEAT-05: daily batched pass. First pass RETENTION_FIRST_PASS_MS after start, then every 24 hours.
 // The policy is read from the data-retention preference file; the last pass time lives in the progress file.
 export class RetentionScheduler {
@@ -134,9 +161,10 @@ export class RetentionScheduler {
     const progress = new PreferenceFile(this.dir, 'data-retention-progress');
     const lastPassAt = progress.read().lastPassAt as number | undefined;
     if (now < nextRetentionPassAt(this.startedAt, lastPassAt)) return null;
-    const result = applySideThreadRetention(this.core, policy, now);
+    const threads = applySideThreadRetention(this.core, policy, now);
+    const runs = applyWorkflowRunRetention(this.core, policy, now);
     progress.write({ lastPassAt: now });
-    return result;
+    return { threads, runs };
   }
 
   start(checkEveryMs = 60_000) {
