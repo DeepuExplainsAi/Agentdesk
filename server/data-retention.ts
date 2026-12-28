@@ -132,6 +132,34 @@ export function applyWorkflowRunRetention(core: Core, policy: RetentionPolicy, n
   return { archived, deleted, kept: plan.kept };
 }
 
+// DLT-FEAT-05 (routine_workflow_history, routine runs part): finished routine runs are archived after archiveDays and
+// deleted after deleteDays, counted from the last update. Queued, running and needs-attention runs stay.
+const FINISHED_ROUTINE_RUN_STATES = ['succeeded', 'failed', 'interrupted', 'cancelled'];
+
+export function applyRoutineRunRetention(core: Core, policy: RetentionPolicy, now: number) {
+  if (!policy.enabled || !policy.kinds.includes('routine_workflow_history'))
+    return { archived: [] as string[], deleted: [] as string[], kept: 0 };
+  const runs = core.store.all<any>('routineRuns').filter((r) => FINISHED_ROUTINE_RUN_STATES.includes(r.status));
+  const plan = retentionPlan(
+    runs.map((r) => ({ id: r.id as string, kind: 'routine_workflow_history', updatedAt: r.updatedAt || 0 })),
+    now,
+    policy,
+  );
+  const archived: string[] = [];
+  const deleted: string[] = [];
+  for (const id of plan.archive) {
+    const r = core.store.get<any>('routineRuns', id);
+    if (!r || r.archived) continue;
+    core.store.put('routineRuns', { ...r, archived: true, archivedAt: now });
+    archived.push(id);
+  }
+  for (const id of plan.delete) {
+    core.store.remove('routineRuns', id);
+    deleted.push(id);
+  }
+  return { archived, deleted, kept: plan.kept };
+}
+
 // DLT-FEAT-05: daily batched pass. First pass RETENTION_FIRST_PASS_MS after start, then every 24 hours.
 // The policy is read from the data-retention preference file; the last pass time lives in the progress file.
 export class RetentionScheduler {
@@ -163,8 +191,9 @@ export class RetentionScheduler {
     if (now < nextRetentionPassAt(this.startedAt, lastPassAt)) return null;
     const threads = applySideThreadRetention(this.core, policy, now);
     const runs = applyWorkflowRunRetention(this.core, policy, now);
+    const routines = applyRoutineRunRetention(this.core, policy, now);
     progress.write({ lastPassAt: now });
-    return { threads, runs };
+    return { threads, runs, routines };
   }
 
   start(checkEveryMs = 60_000) {
