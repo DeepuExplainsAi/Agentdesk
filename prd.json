@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 1200,
-    "passes_true": 486,
-    "passes_false": 714,
+    "passes_true": 487,
+    "passes_false": 713,
     "blocked": 162,
     "by_phase": {
       "review": 9,
@@ -19336,8 +19336,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Stops every background task for the conversation via conversation.activity.stopbackground."
       ],
-      "passes": false,
-      "build_note": "PARTIAL: command built and tested (DLT-ACT-004). Open: the Stop background work button in src/components/Conversation.tsx (needs a locale key and placement)."
+      "passes": true,
+      "build_note": "Built: stop background work button in src/components/Conversation.tsx (composer, beside the stop control; class stop-background-button; label key m7c1e4a2b9f08 in all 12 locales) wired to conversation.activity.stopbackground (DLT-ACT-004). Tests: tests/delta-add-28-stop-background.test.ts 2/2 (red before), tests/delta-stopbackground.test.ts."
     },
     {
       "id": "DLT-ADD-29",

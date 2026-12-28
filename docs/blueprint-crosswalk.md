@@ -1661,7 +1661,7 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | DLT-ADD-25 | P1 | Addition: Archive finished threads dialog | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
 | DLT-ADD-26 | P3 | Addition: Close tabs to the left | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
 | DLT-ADD-27 | P2 | Addition: Teammate thread side pane | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
-| DLT-ADD-28 | P1 | Addition: Stop background work button | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-28 | P1 | Addition: Stop background work button | 05_VERSION_DELTA.md §3.1 item 13 | BUILT: src/components/Conversation.tsx:1574-1580; command tests/delta-stopbackground.test.ts; button test delta-add-28-stop-background 2/2 |
 | DLT-ADD-29 | P3 | Addition: Per-device ACP notes toggle | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
 | DLT-ADD-30 | P3 | Addition: Outbound link attribution toggle | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
 | DLT-ADD-31 | P3 | Addition: Turn-off-all-telemetry confirmation | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |

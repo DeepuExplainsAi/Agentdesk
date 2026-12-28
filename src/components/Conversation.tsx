@@ -1571,6 +1571,12 @@ export default function Conversation(props: {
                     void act('agent.interrupt', { id: props.agent.id, conversationId: cid() })
                   }
                 />
+                <IconButton
+                  icon="stop"
+                  label={tr('m7c1e4a2b9f08')}
+                  class="stop-background-button"
+                  onClick={() => void act('conversation.activity.stopbackground', { conversationId: cid() })}
+                />
                 <button
                   class="send-button"
                   type="submit"
