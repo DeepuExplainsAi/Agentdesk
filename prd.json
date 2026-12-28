@@ -18883,7 +18883,8 @@
         "Preparation starts at 65 percent context fill.",
         "Compaction halts after 2 failed preparations."
       ],
-      "passes": false
+      "passes": false,
+      "build_note": "PARTIAL: toggle read from the background-compaction preference file (default off) and fed into backgroundCompactionStep (65%). tests/delta-add-01.test.ts 3/3. Open: a background preparation runner that calls prepareTurnHistory ahead of a turn (not built)."
     },
     {
       "id": "DLT-ADD-02",
