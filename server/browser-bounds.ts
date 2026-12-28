@@ -37,3 +37,32 @@ export function viewportAllowed(v: { width: number; height: number; scale: numbe
 export function coordinateAllowed(value: number): boolean {
   return Math.abs(value) <= BROWSER_BOUNDS.coordinateMax;
 }
+
+// AUD-04-008-B: entry checks built on BROWSER_BOUNDS.
+export function sidebarSectionAllowed(input: { sectionCount: number; name: string }): boolean {
+  if (input.sectionCount >= BROWSER_BOUNDS.sidebarSections) return false;
+  return [...input.name].length >= 1 && [...input.name].length <= BROWSER_BOUNDS.sidebarSectionNameChars;
+}
+
+/** The count is the tabs already open in one profile; a new tab is allowed while fewer than the cap are open. */
+export function tabAllowed(openTabsInProfile: number): boolean {
+  return openTabsInProfile < BROWSER_BOUNDS.tabsPerProfile;
+}
+
+export function typedTextAllowed(text: string): boolean {
+  return [...text].length <= BROWSER_BOUNDS.typedTextChars;
+}
+
+/** The count is the custom extension servers the user already has. */
+export function extensionServerAllowed(serversForUser: number): boolean {
+  return serversForUser < BROWSER_BOUNDS.extensionServersPerUser;
+}
+
+export function launchAllowed(input: { command: string; args: string[]; env: Record<string, string> }): boolean {
+  if (input.command.length > BROWSER_BOUNDS.launchCommandChars) return false;
+  if (input.args.length > BROWSER_BOUNDS.launchArgs) return false;
+  if (input.args.some((a) => a.length > BROWSER_BOUNDS.launchArgChars)) return false;
+  const pairs = Object.entries(input.env);
+  if (pairs.length > BROWSER_BOUNDS.envPairs) return false;
+  return pairs.every(([k, v]) => k.length <= BROWSER_BOUNDS.envKeyChars && v.length <= BROWSER_BOUNDS.envValueChars);
+}
