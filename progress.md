@@ -334,3 +334,6 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Checkpoint 107: 608 files, 2100 passed, 2 skipped, 0 failed. Ledger after block round: 1198 total, 480 true, 718 false, 161 blocked. Last finished: DLT-ACT-017, ACT-020, ACT-018, ACT-068, ACT-004.
 - Checkpoint 108: 613 files, 2113 passed, 2 skipped, 0 failed. tsc 0. Last finished: DLT-ACT-019 (passing), AUD-04-008-C, AUD-04-067 closed.
 - Checkpoint 109: 622 files, 2136 passed, 2 skipped, 0 failed (/tmp/vitest_loop109.log). tsc 0 at last story. Since 108: DLT-FEAT-05 (SIDE, SCHED, RUNS), DLT-FEAT-10 (ISO, DRAWER, blocked on email), DLT-ADD-28, DLT-COR-03/ADD-01 blocked, AUD-00-020-A, AUD-00-026-A.
+
+## Checkpoint 110
+628 files, 2157 passed, 2 skipped, 0 failed. Ledger: 1212 total, 499 passing, 184 blocked.
