@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1206,
-    "passes_true": 493,
+    "total": 1207,
+    "passes_true": 494,
     "passes_false": 713,
     "blocked": 174,
     "by_phase": {
       "review": 9,
       "P1": 490,
-      "P2": 210,
+      "P2": 211,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -4525,6 +4525,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 166,
+      "build_note": "Partial. Slice AUD-00-174-A built (store). Open: the server.browserproxies.manage command (action ID not in contracts; row-key source not wired into core), computer-share dialog, and the dialog UI."
+    },
+    {
+      "id": "AUD-00-174-A",
+      "title": "Address proxy add, edit and delete with sealed password; in-use delete refused (slice of AUD-00-174)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L891 (## File 00 inventory,)",
+      "spec_line": "334",
+      "spec_text": "Add, edit and delete an address proxy (http, https, socks5), optional credentials sealed host-side.",
+      "status": "passes",
+      "code_path": "server/browser-proxy-store.ts",
+      "acceptance": [
+        "saveAddressProxy and deleteAddressProxy validate, seal, edit and guard (tests/aud-00-174-a-proxy-store.test.ts 3/3; red first: module missing). Round trip through proxyRouteForProfile."
+      ],
+      "passes": true,
       "order": 166
     },
     {
