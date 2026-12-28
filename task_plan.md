@@ -738,3 +738,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 111: 633 files passed, 2173 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop111.log).
 - AUD-01-034-A passing: daemon readiness and orphan timing, 3/3 red first.
 - AUD-01-023-A passing: scriptEvalPlan (server/cache-taint.ts), 2/2 red first. Choice: purge over refuse.
+- AUD-01-024-A passing: teachingWithinLimits, TEACH_DURATION_LIMIT_MS in server/browser-teaching.ts, 2/2 red first.

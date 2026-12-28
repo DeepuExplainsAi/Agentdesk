@@ -168,3 +168,10 @@ export function appendTaughtStep<T>(steps: T[], step: T): { ok: boolean; steps: 
   if (steps.length >= TAUGHT_STEP_LIMIT) return { ok: false, steps };
   return { ok: true, steps: [...steps, step] };
 }
+
+// AUD-01-024-A: a demonstration recording stops at 600 seconds or 200 user actions, whichever comes first.
+export const TEACH_DURATION_LIMIT_MS = 600_000;
+
+export function teachingWithinLimits(input: { actions: number; elapsedMs: number }): boolean {
+  return input.actions < TAUGHT_STEP_LIMIT && input.elapsedMs < TEACH_DURATION_LIMIT_MS;
+}
