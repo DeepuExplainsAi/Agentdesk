@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1231,
-    "passes_true": 518,
+    "total": 1232,
+    "passes_true": 519,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 422,
+      "P3": 423,
       "P5": 65,
       "P4": 13
     }
@@ -12240,6 +12240,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 553,
+      "build_note": "Built: five mail deadlines (AUD-04-080-A). Open: applying the deadlines to the live IMAP and SMTP clients (server/mail-pool-policy.ts exists for pool rules)."
+    },
+    {
+      "id": "AUD-04-080-A",
+      "title": "Mail operation deadlines: DNS 5 s, connect 20 s, IMAP command 60 s, SMTP send 90 s, logout 5 s (slice of AUD-04-080)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1474 (## File 04 Edge cases)",
+      "spec_line": "184",
+      "spec_text": "DNS 5000 ms for autoconfig and MX; IMAP and SMTP TCP and greeting 20000 ms; IMAP command 60000 ms; SMTP send 90000 ms; logout 5000 ms.",
+      "status": "passes",
+      "code_path": "server/mail-timeouts.ts",
+      "acceptance": [
+        "MAIL_TIMEOUTS and mailTimedOut follow the five deadlines (tests/aud-04-080-a-mail-timeouts.test.ts 2/2; red first: module missing)."
+      ],
+      "passes": true,
       "order": 553
     },
     {
