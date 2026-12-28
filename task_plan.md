@@ -724,3 +724,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-200-A passing: browser-profile-store (create, rename, recolour; accent set from schema). 3/3 red first (module missing). Parent open.
 - Blocked: AUD-00-135 (no grant action ID), 00-199 (no snooze values), 00-175 (live Chromium auth), 00-139 (no MCP key field), 00-190 (live Chromium menu).
 - AUD-01-016-A passing: pure target cascade (server/target-cascade.ts), 5/5 red first. Parent open: browser.ts wiring.
+- AUD-01-017-A passing: quiescence verdict (server/quiescence.ts), 6/6 red first. Interpretation: request in flight over 800 ms is long-running and does not hold settle. Parent open: browser.ts wiring.

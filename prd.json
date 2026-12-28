@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1209,
-    "passes_true": 496,
+    "total": 1210,
+    "passes_true": 497,
     "passes_false": 713,
     "blocked": 184,
     "by_phase": {
       "review": 9,
       "P1": 490,
-      "P2": 213,
+      "P2": 214,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -4963,6 +4963,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 183,
+      "build_note": "Partial. Slice AUD-01-017-A (pure verdict). Open: sample the live page at 25 ms and call settleVerdict in server/browser.ts after navigation and clicks; the initial-load sequence."
+    },
+    {
+      "id": "AUD-01-017-A",
+      "title": "Settle verdict: frame guard 1500 ms, DOM quiet 150 ms up to 30000 ms, network quiet 100 ms, busy 800 ms (slice of AUD-01-017)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1034 (## File 01 Architectur)",
+      "spec_line": "52",
+      "spec_text": "Settle verification thresholds after navigation or clicks; initial load timeouts 30000, 5000 settle, 5000 post-redirect, 2 redirect reads.",
+      "status": "passes",
+      "code_path": "server/quiescence.ts",
+      "acceptance": [
+        "settleVerdict and QUIESCENCE match the thresholds (tests/aud-01-017-a-quiescence.test.ts 6/6; red first: module missing)."
+      ],
+      "passes": true,
       "order": 183
     },
     {
