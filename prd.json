@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1210,
-    "passes_true": 497,
+    "total": 1211,
+    "passes_true": 498,
     "passes_false": 713,
     "blocked": 184,
     "by_phase": {
       "review": 9,
       "P1": 490,
-      "P2": 214,
+      "P2": 215,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -4911,6 +4911,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 181,
+      "build_note": "Partial. Slice AUD-01-015-A (pure lease and frame tracker). Open: attach the lease around browser actions in server/browser.ts."
+    },
+    {
+      "id": "AUD-01-015-A",
+      "title": "Debugger lease counter and frame tracking limits 12 sub-frames and 8 levels (slice of AUD-01-015)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1032 (## File 01 Architectur)",
+      "spec_line": "43",
+      "spec_text": "Reference-counted debugger lease per tab; holds for dialog listeners, geolocation and capture; nested frame tracking limits.",
+      "status": "passes",
+      "code_path": "server/debugger-leases.ts",
+      "acceptance": [
+        "DebuggerLeases counts leases and holds, caps frames at 12 and 8 levels, prunes closed frames (tests/aud-01-015-a-debugger-leases.test.ts 3/3; red first: module missing)."
+      ],
+      "passes": true,
       "order": 181
     },
     {
