@@ -756,3 +756,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-061-A passing: proof test, passed on first run (labelled). Values from AUD-01-112-A.
 - Checkpoint 114: 649 files passed, 2219 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop114.log).
 - AUD-04-004-A passing: server/prompt-limits.ts, 7/7 red first.
+- AUD-04-007-A passing: server/canvas-limits.ts, 4/4 red first.
