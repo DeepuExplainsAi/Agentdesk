@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1218,
-    "passes_true": 505,
+    "total": 1219,
+    "passes_true": 506,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 221,
+      "P2": 222,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -5070,6 +5070,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 187,
+      "build_note": "Built: purge plan (AUD-01-023-A). Open: call scriptEvalPlan from the browser script evaluation path and run the purge (live Chromium)."
+    },
+    {
+      "id": "AUD-01-023-A",
+      "title": "Cross-tab cache taint plan: purge a shared origin held by another agent before script runs (slice of AUD-01-023)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1040 (## File 01 Architectur)",
+      "spec_line": "69",
+      "spec_text": "Before script evaluation, other agents tabs on the same origin with Cache Storage or Service Workers cause a purge of that origin.",
+      "status": "passes",
+      "code_path": "server/cache-taint.ts",
+      "acceptance": [
+        "scriptEvalPlan returns purge when another agent shares the origin with caches or workers, otherwise allow (tests/aud-01-023-a-cache-taint.test.ts 2/2; red first: module missing). Choice: purge (spec allows refuse or purge)."
+      ],
+      "passes": true,
       "order": 187
     },
     {
