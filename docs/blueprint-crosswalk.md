@@ -1634,7 +1634,7 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | DLT-FEAT-10 | P1 | Workflow email integration, concurrency controls and expanded runs drawer | 05_VERSION_DELTA.md §3.1 | MISSING |
 | DLT-FEAT-11 | P1 | Conversational first-run onboarding and human verification gate | 05_VERSION_DELTA.md §3.1 | MISSING |
 | DLT-FEAT-12 | P1 | Channel parallelism, handoff limits and cost-aware retries | 05_VERSION_DELTA.md §3.1 | MISSING |
-| DLT-ADD-01 | P1 | Addition: Background compaction toggle (default off; prepares at 65 percent context fill; stops after 2 failures) | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
+| DLT-ADD-01 | P1 | Addition: Background compaction toggle (default off; prepares at 65 percent context fill; stops after 2 failures) | 05_VERSION_DELTA.md §3.1 item 13 | PARTIAL: pass and runner hook built; toggle writer missing (blocked) |
 | DLT-ADD-02 | P3 | Addition: Add-to-New-Agents skill default | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
 | DLT-ADD-03 | P2 | Addition: Memory archiving and restoration with least-recently-used auto-archive | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
 | DLT-ADD-04 | P1 | Addition: Routine optional end times and fixed interval schedules | 05_VERSION_DELTA.md §3.1 item 13 | MISSING |
@@ -1717,7 +1717,7 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | DLT-CAT-01 | P3 | Action ID catalog: 504 preserved plus 73 new, total 577, no duplicates | 05_VERSION_DELTA.md §1 and §3.4 | MISSING |
 | DLT-COR-01 | P3 | Corrected numeric references in Action ID descriptions | 05_VERSION_DELTA.md §2.3 | MISSING |
 | DLT-COR-02 | P1 | Message attachment caps are unchanged (proof) | 05_VERSION_DELTA.md §1 and §2.4 | REAL: shared/contracts.ts attachment caps; tests/delta-attachment-caps.test.ts |
-| DLT-COR-03 | P1 | Background compaction thresholds and channel retry cost rule | 05_VERSION_DELTA.md §2.4 | PARTIAL: server/background-compaction.ts, server/channel-retry-cost.ts; tests/delta-cor-03.test.ts; callers open |
+| DLT-COR-03 | P1 | Background compaction thresholds and channel retry cost rule | 05_VERSION_DELTA.md §2.4 | PARTIAL: compaction pass wired (server/background-compaction.ts; server/runner.ts). Channel cost rule has no retry loop (blocked) |
 | DLT-COR-04 | P2 | Shared tables and App Studio share caps match the delta | 05_VERSION_DELTA.md §3.1 | MISSING |
 | DLT-SUM-01 | P3 | Schema counts after migrations 79 to 91 | 05_VERSION_DELTA.md §1 | BLOCKED: Blocked: the delta gives counts from the reference schema; no spec row fixes the clean-room schema table count. |
 | DLT-SUM-02 | P3 | Reference release statistics (section 1 totals) | 05_VERSION_DELTA.md §1 | BLOCKED: Blocked: section 1 totals are reference statistics; no spec row makes them a requirement. |

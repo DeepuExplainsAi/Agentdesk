@@ -3,6 +3,12 @@ import { LaunchBreaker, LaunchGate } from './launch-gate';
 /** AUD-01-098: one host-wide cold-launch gate; each provider key gets its own crash breaker. */
 const coldLaunchGate = new LaunchGate();
 import { providerTiming } from './provider-timing';
+import {
+  backgroundCompactionFailures,
+  backgroundCompactionFromPreferences,
+  estimateHistoryFill,
+  runBackgroundCompactionPass,
+} from './background-compaction';
 import { recordSessionEvent } from './session-state';
 import { noteTurnToolCalls } from './compaction';
 import { turnHistory } from './turn-history';
@@ -1478,6 +1484,37 @@ export function registerRunner(core: Core, secrets: Secrets, runtime: Runtime) {
           },
         );
         completed = true;
+        // DLT-COR-03 / DLT-ADD-01: after a finished turn, prepare history at 65 percent fill when the toggle is on (default off).
+        if (
+          !signal?.aborted &&
+          backgroundCompactionFromPreferences(process.env.AGENTDESK_DATA_DIR || '.agentdesk').enabled
+        ) {
+          const conversationId = d.conversationId;
+          const fill = estimateHistoryFill(selectHistory(), context.historyBudget);
+          void runBackgroundCompactionPass({
+            enabled: true,
+            fill,
+            failedPrepares: backgroundCompactionFailures.get(conversationId) ?? 0,
+            prepare: async () => {
+              try {
+                await prepareTurnHistory(
+                  core,
+                  d,
+                  selectHistory,
+                  context.historyBudget,
+                  policy.mode !== 'model',
+                  1,
+                  compactTurn,
+                );
+                return true;
+              } catch {
+                return false;
+              }
+            },
+          })
+            .then((r) => backgroundCompactionFailures.set(conversationId, r.failedPrepares))
+            .catch(() => undefined);
+        }
       } finally {
         // A user cancel is not a provider error, so it does not count toward Failed (AUD-03-113).
         // AUD-01-083: the compaction guard reads this turn's tool-call count before the next handoff.

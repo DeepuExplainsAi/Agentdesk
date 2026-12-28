@@ -11,7 +11,7 @@
     "total": 1200,
     "passes_true": 487,
     "passes_false": 713,
-    "blocked": 162,
+    "blocked": 164,
     "by_phase": {
       "review": 9,
       "P1": 486,
@@ -18919,7 +18919,9 @@
         "Compaction halts after 2 failed preparations."
       ],
       "passes": false,
-      "build_note": "PARTIAL: toggle read from the background-compaction preference file (default off) and fed into backgroundCompactionStep (65%). tests/delta-add-01.test.ts 3/3. Open: a background preparation runner that calls prepareTurnHistory ahead of a turn (not built)."
+      "build_note": "Built: server/background-compaction.ts runBackgroundCompactionPass (65 percent, 2 consecutive failures halt), wired in server/runner.ts after a completed turn when the toggle is on. Blocked: toggle writer.",
+      "blocked": true,
+      "reason": "Missing handler: no Action ID or Settings control writes the background-compaction toggle (the delta names none). Read side, 65 percent pass and runner hook are built (tests/delta-cor-03-pass.test.ts)."
     },
     {
       "id": "DLT-ADD-02",
@@ -20256,7 +20258,9 @@
         "Channel retry is capped at 1 above 0.25 USD and at 3 otherwise."
       ],
       "passes": false,
-      "build_note": "PARTIAL: policies built and tested: server/background-compaction.ts (backgroundCompactionStep: off/wait/prepare/halt at 65% fill, halt after 2 failed preparations) and server/channel-retry-cost.ts (channelRetryLimit: 3, or 1 above 0.25 USD); tests/delta-cor-03.test.ts 3/3. Open: no caller yet. Background compaction loop (server/compaction-loop.ts, 0.75 turn trigger) is not wired; the outbox in server/messaging.ts uses five attempts, which conflicts with the 3-retry rule and needs a decision."
+      "build_note": "Compaction: server/background-compaction.ts; runner hook server/runner.ts. Channel cost rule: server/channel-retry-cost.ts (no caller; blocked).",
+      "blocked": true,
+      "reason": "Missing handler: no channel retry loop exists in server/ (channelsettings retryPolicy has no reader), and the delta does not name it. Compaction half built and wired (tests/delta-cor-03-pass.test.ts)."
     },
     {
       "id": "DLT-COR-04",

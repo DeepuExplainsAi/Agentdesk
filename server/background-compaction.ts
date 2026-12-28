@@ -22,3 +22,29 @@ export function backgroundCompactionFromPreferences(dir: string): { enabled: boo
   const saved = new PreferenceFile(dir, 'background-compaction').read();
   return { enabled: saved.enabled === true };
 }
+
+// Per-conversation failure count for the background pass (cleared by a successful preparation).
+export const backgroundCompactionFailures = new Map<string, number>();
+
+// Fill ratio: estimated history tokens (characters over four) over the history budget in tokens.
+export function estimateHistoryFill(history: Array<{ text: string }>, budget: number): number {
+  if (!(budget > 0)) return 0;
+  const tokens = history.reduce((n, m) => n + Math.ceil((m.text || '').length / 4), 0);
+  return tokens / budget;
+}
+
+// One background pass. A thrown or false preparation counts as a failure; a success clears the count.
+export async function runBackgroundCompactionPass(input: {
+  enabled: boolean;
+  fill: number;
+  failedPrepares: number;
+  prepare: () => Promise<boolean>;
+}): Promise<{ step: BackgroundCompactionStep; failedPrepares: number }> {
+  const step = backgroundCompactionStep(input);
+  if (step !== 'prepare') return { step, failedPrepares: input.failedPrepares };
+  const ok = await input.prepare().then(
+    (v) => v === true,
+    () => false,
+  );
+  return { step, failedPrepares: ok ? 0 : input.failedPrepares + 1 };
+}
