@@ -751,3 +751,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 113: 644 files passed, 2204 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop113.log).
 - AUD-04-058-A passing: server/push-reconnect.ts, 4/4 red first.
 - AUD-04-059-A passing: server/heartbeat.ts, 4/4 red first.
+- AUD-04-053-A passing: server/compaction-timeouts.ts, 4/4 red first.
