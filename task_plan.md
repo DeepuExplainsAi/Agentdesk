@@ -742,3 +742,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-018-A passing: dialogDecision (server/dialog-policy.ts), 3/3 red first. Spec scrubbing not defined; not built.
 - AUD-01-036-A passing: server/desktop-overlay-policy.ts, 4/4 red first.
 - AUD-01-010-A passing: server/offscreen-media-limits.ts, 4/4 red first.
+- AUD-01-035-B passing: server/action-tap-timing.ts, 3/3 red first. Base64 compaction replacement unnamed.

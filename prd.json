@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1223,
-    "passes_true": 510,
+    "total": 1224,
+    "passes_true": 511,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 226,
+      "P2": 227,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -5448,6 +5448,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 199,
+      "build_note": "Built: size caps (073-D), slow-call flag, screenshot LRU, pointer scale (AUD-01-035-B). Open: MITM proxy wiring to per-agent sockets (live daemon), tool-list filtering (diagnostic and experimental names not named), base64 compaction replacement rule not named."
+    },
+    {
+      "id": "AUD-01-035-B",
+      "title": "Action tap slow-call flag, 32-window screenshot LRU and HiDPI pointer scaling (slice of AUD-01-035)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1052 (## File 01 Architectur)",
+      "spec_line": "98",
+      "spec_text": "Flag calls slower than 5000 ms; 32-window LRU mapping window ids to captured screenshot widths; pointer coordinates scale to live width.",
+      "status": "passes",
+      "code_path": "server/action-tap-timing.ts",
+      "acceptance": [
+        "isSlowCall flags calls over 5000 ms; ScreenshotWidthLru keeps 32 entries with LRU eviction; scalePointer scales captured to live width (tests/aud-01-035-b-tap-lru.test.ts 3/3; red first: module missing). Image compaction not built: replacement rule not named."
+      ],
+      "passes": true,
       "order": 199
     },
     {
