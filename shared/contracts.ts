@@ -527,6 +527,8 @@ export const commandSchemas = {
   }),
   'queue.delete': z.object({ id }),
   'agent.interrupt': z.object({ id, conversationId: id.optional() }),
+  // 0.96.7 delta (DLT-ACT-004): stop every background task (task-lane delivery) of a conversation.
+  'conversation.activity.stopbackground': z.object({ conversationId: id }),
 } as const;
 export type CommandName = keyof typeof commandSchemas;
 export type CommandInput<K extends CommandName> = z.input<(typeof commandSchemas)[K]>;

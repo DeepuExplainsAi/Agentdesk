@@ -695,3 +695,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - DLT-FEAT-05 partial: server/data-retention.ts pure policy 5/5. DLT-REM-04 blocked: channel identifiers not named.
 - DLT-FEAT-10 partial (workflow-concurrency policy, 5/5 with FEAT-12 tests). DLT-FEAT-12 blocked: handoff-limit value and Agents-at-Once max not named (mode list built).
 - Checkpoint 106: suite 603 files, 2090 passed, 2 skipped, 0 failed. Ledger 1198 / 475 true / 723 false / 142 blocked.
+- DLT-ACT-004 done (command conversation.activity.stopbackground, 2/2). DLT-ADD-28 partial: command done, UI button open.

@@ -776,6 +776,7 @@ export class Auth {
       'queue.update',
       'queue.delete',
       'agent.interrupt',
+      'conversation.activity.stopbackground',
       'thread.create',
       'thread.update',
       'thread.delete',
@@ -831,6 +832,8 @@ export class Auth {
       } else if (command === 'agent.interrupt') agentIds.push(input.id);
     }
     if (input.conversationId) this.conversation(actor, input.conversationId);
+    // Conversation-scoped commands with no agent input are checked by conversation access alone.
+    if (command === 'conversation.activity.stopbackground') return;
     if (!agentIds.length || agentIds.some((id) => !this.visible(actor, id)))
       throw new AccessError('Agent access denied');
     if (input.sourceMessageId) {

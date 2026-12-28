@@ -1496,6 +1496,20 @@ export class Core {
         result = { ok: true };
         break;
       }
+      case 'conversation.activity.stopbackground': {
+        // 0.96.7 delta: background tasks are deliveries on the task lane.
+        for (const d of this.snapshot().deliveries.filter(
+          (d) =>
+            d.conversationId === input.conversationId &&
+            d.lane === 'task' &&
+            (d.status === 'running' || d.status === 'queued'),
+        )) {
+          this.delivery({ ...d, status: 'stopped' });
+          this.cancelPermissionWaits(d.id);
+        }
+        result = { ok: true };
+        break;
+      }
       case 'agent.interrupt': {
         this.require('agents', input.id);
         this.onInterrupt?.(input.id, input.conversationId);

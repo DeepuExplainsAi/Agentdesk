@@ -8,17 +8,17 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 979,
-    "passes_true": 425,
-    "passes_false": 554,
-    "blocked": 85,
+    "total": 1198,
+    "passes_true": 476,
+    "passes_false": 722,
+    "blocked": 142,
     "by_phase": {
       "review": 9,
-      "P1": 432,
-      "P2": 96,
-      "P3": 369,
+      "P1": 485,
+      "P2": 207,
+      "P3": 419,
       "P5": 65,
-      "P4": 8
+      "P4": 13
     }
   },
   "stories": [
@@ -752,7 +752,7 @@
       "passes": false,
       "order": 40,
       "blocked": true,
-      "blocked_reason": "Vault entries to environment variables: the spec gives no mapping (names or grants). Redaction and the runner secret environment are built and tested (AUD-01-044-C)."
+      "reason": "Vault entries to environment variables: the spec gives no mapping (names or grants). Redaction and the runner secret environment are built and tested (AUD-01-044-C)."
     },
     {
       "id": "AUD-01-045",
@@ -872,8 +872,7 @@
       "passes": false,
       "order": 46,
       "blocked": true,
-      "blocked_reason": "Spec-owner decision: 20-page sampling per table (node:sqlite has no page-level pragma) and the \"8 exception causes\" (the spec names only codes 11 and 26). Slices A, B, C built.",
-      "reason": "Spec-owner decision: the 20-page quick check per table (spec 01 row 1) has no page-level pragma in node:sqlite; the 8-cause classification is not fully named. Built: busy timeout (054-A, 004-F), per-table quick check, codes 11 and 26, spinner timer (054-B), desktop chain (054-C). Live part: the spinner on a real desktop launch."
+      "reason": "Spec-owner decision: 20-page sampling per table (node:sqlite has no page-level pragma) and the \"8 exception causes\" (the spec names only codes 11 and 26). Slices A, B, C built."
     },
     {
       "id": "AUD-01-055",
@@ -893,7 +892,6 @@
       "passes": true,
       "order": 47,
       "blocked": false,
-      "blocked_reason": "Design decision: node:sqlite reports WAL frame and page counts only from a checkpoint pass, so a count-based trigger needs a spec-owner choice. Slices A to E built.",
       "reason": null
     },
     {
@@ -914,8 +912,7 @@
       "passes": false,
       "order": 48,
       "blocked": true,
-      "blocked_reason": "Spec-owner decision: the spec does not define the skill usage count and recap statistics data fields. Slices A and B built.",
-      "reason": "Spec-owner decision: the spec does not define the data fields for skill usage counts or server recap statistics, so they cannot be built. Slice A (5,000 ms busy timeout) and B (old version 1 database opened by the worker) are built and tested."
+      "reason": "Spec-owner decision: the spec does not define the skill usage count and recap statistics data fields. Slices A and B built."
     },
     {
       "id": "AUD-01-073",
@@ -13994,12 +13991,12 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Chromium cannot be downloaded in this sandbox (Playwright download host not allowed).",
       "order": 46.31,
       "phase": "P5",
       "source": "Order 36 section 7 (user-directed): self-testing emulator harness",
       "spec_line": null,
-      "spec_text": "Self-testing emulator harness: local mock of external services, app run against it, API and browser checks"
+      "spec_text": "Self-testing emulator harness: local mock of external services, app run against it, API and browser checks",
+      "reason": "Chromium cannot be downloaded in this sandbox (Playwright download host not allowed)."
     },
     {
       "id": "AUD-01-001-AN",
@@ -17042,7 +17039,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-080",
@@ -17060,7 +17057,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-081",
@@ -17078,7 +17075,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-082",
@@ -17096,7 +17093,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-083",
@@ -17114,7 +17111,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-084",
@@ -17132,7 +17129,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-085",
@@ -17150,7 +17147,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-086",
@@ -17168,7 +17165,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-087",
@@ -17186,7 +17183,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-088",
@@ -17204,7 +17201,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-089",
@@ -17222,7 +17219,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-090",
@@ -17240,7 +17237,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-MIG-091",
@@ -17258,7 +17255,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
+      "reason": "Migration numbering: delta names 79-91 but the repo highest migration is 34 and the spec defines no migrations 35-78; spec-owner must map these to next free numbers and confirm the table schemas."
     },
     {
       "id": "DLT-PREF-01",
@@ -17514,7 +17511,8 @@
         "Action ID 'conversation.activity.stopbackground' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "conversation.activity.stopbackground: shared/contracts.ts schema; server/core.ts stops task-lane running or queued deliveries of the conversation; server/auth.ts allows it by conversation access. tests/delta-stopbackground.test.ts 2/2. Red (unknown command) before the change."
     },
     {
       "id": "DLT-ACT-005",
@@ -18832,7 +18830,7 @@
       "passes": false,
       "build_note": "PARTIAL: server/channel-retry-modes.ts (exactly three modes). Retry cost cap is in server/channel-retry-cost.ts (DLT-COR-03). Open: pause-all and continue-all over channel runs, and runtime wiring of the policy.",
       "blocked": true,
-      "blocked_reason": "Handoffs-per-Request stop-limit value and the Agents-at-Once maximum are not named in the delta or spec."
+      "reason": "Handoffs-per-Request stop-limit value and the Agents-at-Once maximum are not named in the delta or spec."
     },
     {
       "id": "DLT-ADD-01",
@@ -19260,7 +19258,8 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Stops every background task for the conversation via conversation.activity.stopbackground."
       ],
-      "passes": false
+      "passes": false,
+      "build_note": "PARTIAL: command built and tested (DLT-ACT-004). Open: the Stop background work button in src/components/Conversation.tsx (needs a locale key and placement)."
     },
     {
       "id": "DLT-ADD-29",
@@ -19479,7 +19478,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Local skill bundle handler not named in spec: the only bundle path is skill.import (manifest.json + SKILL.md, 2 files, 100000 bytes); the 50 MB / 1,000-file local bundle needs a spec-owner decision on which handler it applies to."
+      "reason": "Local skill bundle handler not named in spec: the only bundle path is skill.import (manifest.json + SKILL.md, 2 files, 100000 bytes); the 50 MB / 1,000-file local bundle needs a spec-owner decision on which handler it applies to."
     },
     {
       "id": "DLT-MOD-03",
@@ -19516,7 +19515,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Utility database host \"8 MB read-ahead\" mechanism is not named in the spec or delta (no SQLite pragma or handler given); the host also needs its index integrity and view/index authorizer spec. Spec-owner decision needed."
+      "reason": "Utility database host \"8 MB read-ahead\" mechanism is not named in the spec or delta (no SQLite pragma or handler given); the host also needs its index integrity and view/index authorizer spec. Spec-owner decision needed."
     },
     {
       "id": "DLT-MOD-05",
@@ -19669,7 +19668,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Default chords for the four new customizable commands (shortcut.previousagent, shortcut.nextagent, shortcut.toggledictation, shortcut.readselection) are not named in the delta or spec; repo has 9 customizable shortcuts, not 12. Needs spec-owner chords."
+      "reason": "Default chords for the four new customizable commands (shortcut.previousagent, shortcut.nextagent, shortcut.toggledictation, shortcut.readselection) are not named in the delta or spec; repo has 9 customizable shortcuts, not 12. Needs spec-owner chords."
     },
     {
       "id": "DLT-MOD-14",
@@ -19751,8 +19750,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "reason": "Blocked: the delta lists the categories of the 16 channels, not all 16 identifiers.",
-      "blocked_reason": "Removed channel identifiers not named (delta gives descriptions only), so the handler-registry absence test cannot name them."
+      "reason": "Removed channel identifiers not named (delta gives descriptions only), so the handler-registry absence test cannot name them."
     },
     {
       "id": "DLT-ERR-01",
@@ -19769,7 +19767,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Classification code and user-facing text for database-busy save refusal not named (busy-retry.ts already raises BusyStateError)."
+      "reason": "Classification code and user-facing text for database-busy save refusal not named (busy-retry.ts already raises BusyStateError)."
     },
     {
       "id": "DLT-ERR-02",
@@ -19786,7 +19784,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "macOS update signature rejection: classification code, halt behavior and text not named in delta or spec."
+      "reason": "macOS update signature rejection: classification code, halt behavior and text not named in delta or spec."
     },
     {
       "id": "DLT-ERR-03",
@@ -19802,8 +19800,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "reason": "Blocked: the delta names the safeguard but not its repetition threshold or window.",
-      "blocked_reason": "Repetition-loop turn stopper: count and window thresholds not named in delta or spec."
+      "reason": "Repetition-loop turn stopper: count and window thresholds not named in delta or spec."
     },
     {
       "id": "DLT-ERR-04",
@@ -19821,7 +19818,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Organization restriction and model-reroute notices: trigger codes and text not named."
+      "reason": "Organization restriction and model-reroute notices: trigger codes and text not named."
     },
     {
       "id": "DLT-ERR-05",
@@ -19838,7 +19835,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Low-memory queue hold: memory threshold values not named in delta or spec."
+      "reason": "Low-memory queue hold: memory threshold values not named in delta or spec."
     },
     {
       "id": "DLT-ERR-06",
@@ -19855,7 +19852,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Card disk-full safeguard: threshold values and affected card states not named."
+      "reason": "Card disk-full safeguard: threshold values and affected card states not named."
     },
     {
       "id": "DLT-ERR-07",
@@ -19872,7 +19869,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Deleted-folder hold: hold rules and release behavior not named in delta or spec."
+      "reason": "Deleted-folder hold: hold rules and release behavior not named in delta or spec."
     },
     {
       "id": "DLT-ERR-08",
@@ -19888,8 +19885,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "reason": "Blocked: the delta gives the count of the 5 causes but does not name them.",
-      "blocked_reason": "Five browser typing failure causes: cause names and messages not named."
+      "reason": "Five browser typing failure causes: cause names and messages not named."
     },
     {
       "id": "DLT-ERR-09",
@@ -19906,7 +19902,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Site-data guard: guard rules and trigger conditions not named."
+      "reason": "Site-data guard: guard rules and trigger conditions not named."
     },
     {
       "id": "DLT-ERR-10",
@@ -19923,7 +19919,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Unconfirmed desktop press warning: trigger condition and text not named."
+      "reason": "Unconfirmed desktop press warning: trigger condition and text not named."
     },
     {
       "id": "DLT-ERR-11",
@@ -19940,7 +19936,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Mail refusal and ambiguity states: state definitions and transitions not named."
+      "reason": "Mail refusal and ambiguity states: state definitions and transitions not named."
     },
     {
       "id": "DLT-ERR-12",
@@ -19957,7 +19953,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "blocked_reason": "Local MCP and server-link unconfirmed-call notices: notice definitions not named."
+      "reason": "Local MCP and server-link unconfirmed-call notices: notice definitions not named."
     },
     {
       "id": "DLT-ERR-13",
@@ -19973,8 +19969,7 @@
       ],
       "passes": false,
       "blocked": true,
-      "reason": "Blocked: the delta names the detector but not its threshold values.",
-      "blocked_reason": "Speech-decoder repeat-loop detector thresholds: values not named in delta or spec."
+      "reason": "Speech-decoder repeat-loop detector thresholds: values not named in delta or spec."
     },
     {
       "id": "DLT-ERR-14",
