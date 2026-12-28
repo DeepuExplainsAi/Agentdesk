@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1220,
-    "passes_true": 507,
+    "total": 1221,
+    "passes_true": 508,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 223,
+      "P2": 224,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -5013,6 +5013,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 184,
+      "build_note": "Built: dialog decision and text cut (AUD-01-018-A). Open: call from the page dialog handler in server/browser.ts (currently dismisses, not accepts); file chooser interception (live)."
+    },
+    {
+      "id": "AUD-01-018-A",
+      "title": "Dialog decision: accept unattended dialogs, cut alert text at 2000 characters, hold 5000 ms after human activity (slice of AUD-01-018)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1035 (## File 01 Architectur)",
+      "spec_line": "54",
+      "spec_text": "Unattended modal dialogs are acknowledged while idle; alert text truncated at 2000 characters; human activation holds priority for 5000 ms.",
+      "status": "passes",
+      "code_path": "server/dialog-policy.ts",
+      "acceptance": [
+        "dialogDecision accepts unattended dialogs, truncates text at 2000 characters, and holds for 5000 ms after human activity (tests/aud-01-018-a-dialog-policy.test.ts 3/3; red first: module missing). The \"scrubbed\" wording in the spec is not defined and is not built."
+      ],
+      "passes": true,
       "order": 184
     },
     {
