@@ -707,3 +707,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-070 and AUD-04-075 closed: build lines met by slices 070-A and 075-A (tests green).
 - AUD-04-067 closed: blocked state added (067-B, 2/2); 067-A covers the scan budgets.
 - AUD-04-008-C passing: browser address 8,192 (contracts browser.navigate/browser.open). Parent 04-008 open. Ledger: blocked 162 (HEAD matched), passes 484.
+- DLT-ACT-019 passing: workflow.runs.drawer.act (list with filters, stopAll reuses workflow.stop). tests/delta-act-019.test.ts 2/2 (red first). Fixture: engine closed so zero-node runs keep their seeded status. DLT-FEAT-10 UI still open.

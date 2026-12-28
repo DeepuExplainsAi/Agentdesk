@@ -1566,8 +1566,8 @@ Totals for this group: REAL 0, MOCK/STUB 0, MISSING 68, UNPROVEN 13. Phases P1 1
 | DLT-ACT-015 | P1 | Action ID browser.signin.restart | 05_VERSION_DELTA.md §3.4 | MISSING |
 | DLT-ACT-016 | P1 | Action ID workflow.email.trigger.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
 | DLT-ACT-017 | P1 | Action ID workflow.email.output.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
-| DLT-ACT-018 | P1 | Action ID workflow.concurrency.configure | 05_VERSION_DELTA.md §3.4 | MISSING |
-| DLT-ACT-019 | P1 | Action ID workflow.runs.drawer.act | 05_VERSION_DELTA.md §3.4 | MISSING |
+| DLT-ACT-018 | P1 | Action ID workflow.concurrency.configure | 05_VERSION_DELTA.md §3.4 | BUILT: shared/contracts.ts:397; server/core.ts:1515; test delta-act-018 2/2 |
+| DLT-ACT-019 | P1 | Action ID workflow.runs.drawer.act | 05_VERSION_DELTA.md §3.4 | BUILT: shared/contracts.ts:403; server/workflows.ts:127; test delta-act-019 2/2 |
 | DLT-ACT-020 | P1 | Action ID workflow.agent.runinthread.toggle | 05_VERSION_DELTA.md §3.4 | MISSING |
 | DLT-ACT-021 | P2 | Action ID email.accounts.allinboxes.select | 05_VERSION_DELTA.md §3.4 | MISSING |
 | DLT-ACT-022 | P2 | Action ID email.compose.bcc.edit | 05_VERSION_DELTA.md §3.4 | MISSING |

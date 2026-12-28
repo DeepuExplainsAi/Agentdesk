@@ -399,6 +399,13 @@ export const commandSchemas = {
     mode: z.enum(['skip', 'queue', 'parallel']),
     limit: z.number().int().min(2).max(10).default(3),
   }),
+  // DLT-ACT-019: runs drawer. list = search and filter runs; stopAll = stop every active run (optionally one workflow).
+  'workflow.runs.drawer.act': z.object({
+    action: z.enum(['list', 'stopAll']),
+    query: z.string().max(200).optional(),
+    status: z.enum(['running', 'approval', 'done', 'failed', 'stopped']).optional(),
+    workflowId: id.optional(),
+  }),
   'workflow.delete': z.object({ id }),
   'workflow.versions': z.object({ id }),
   'workflow.restore': z.object({ id, versionId: id, revision: z.number().int().min(0) }),

@@ -123,6 +123,31 @@ export class Workflows {
         updatedAt: Date.now(),
       });
     });
+    // DLT-ACT-019: runs drawer. Search and filter runs; stop-all reuses workflow.stop for each active run.
+    core.handlers.set('workflow.runs.drawer.act', async (input: any) => {
+      const nameOf = (workflowId: string) => {
+        try {
+          return core.require<any>('workflows', workflowId).name ?? '';
+        } catch {
+          return '';
+        }
+      };
+      const matches = (run: WorkflowRun) => {
+        if (input.workflowId && run.workflowId !== input.workflowId) return false;
+        if (input.status && run.status !== input.status) return false;
+        if (!input.query) return true;
+        const q = String(input.query).toLowerCase();
+        return [run.id, run.workflowId, nameOf(run.workflowId)].some((v) => String(v).toLowerCase().includes(q));
+      };
+      const runs = core.store.all<WorkflowRun>('runs').filter(matches);
+      if (input.action === 'list')
+        return {
+          runs: runs.map((r) => ({ id: r.id, workflowId: r.workflowId, workflowName: nameOf(r.workflowId), status: r.status })),
+        };
+      const active = runs.filter((r) => r.status === 'running' || r.status === 'approval');
+      for (const run of active) await core.execute('workflow.stop', { id: run.id });
+      return { stopped: active.length };
+    });
     core.handlers.set('workflow.delete', ({ id }) => {
       core.require('workflows', id);
       if (

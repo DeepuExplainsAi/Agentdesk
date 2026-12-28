@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 1199,
-    "passes_true": 484,
-    "passes_false": 715,
+    "passes_true": 485,
+    "passes_false": 714,
     "blocked": 162,
     "by_phase": {
       "review": 9,
@@ -17803,7 +17803,8 @@
         "Action ID 'workflow.runs.drawer.act' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": true,
+      "build_note": "workflow.runs.drawer.act: shared/contracts.ts:403 (action list|stopAll; query, status, workflowId filters); server/workflows.ts:127 (list with filters; stopAll reuses workflow.stop). tests/delta-act-019.test.ts 2/2 (schema test and handler test red before). UI drawer open under DLT-FEAT-10."
     },
     {
       "id": "DLT-ACT-020",
