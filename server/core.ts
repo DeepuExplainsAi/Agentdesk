@@ -1496,6 +1496,22 @@ export class Core {
         result = { ok: true };
         break;
       }
+      case 'workflow.agent.runinthread.toggle': {
+        const workflow = this.require<any>('workflows', input.id);
+        const current = new Set<string>(workflow.isolatedThreadNodes ?? []);
+        if (input.enabled) current.add(input.nodeId);
+        else current.delete(input.nodeId);
+        result = this.store.put('workflows', { ...workflow, isolatedThreadNodes: [...current].sort() });
+        break;
+      }
+      case 'workflow.email.output.configure': {
+        const workflow = this.require<any>('workflows', input.id);
+        result = this.store.put('workflows', {
+          ...workflow,
+          emailOutput: { action: input.action, delivery: input.delivery },
+        });
+        break;
+      }
       case 'workflow.concurrency.configure': {
         const workflow = this.require<any>('workflows', input.id);
         result = this.store.put('workflows', {

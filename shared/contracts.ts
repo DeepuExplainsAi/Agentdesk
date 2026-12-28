@@ -383,6 +383,14 @@ export const commandSchemas = {
     graph,
     paused: z.boolean().optional(),
   }),
+  // 0.96.7 delta (DLT-ACT-020): run a node in its own isolated thread.
+  'workflow.agent.runinthread.toggle': z.object({ id, nodeId: id, enabled: z.boolean() }),
+  // 0.96.7 delta (DLT-ACT-017): outbound email action and delivery mode.
+  'workflow.email.output.configure': z.object({
+    id,
+    action: z.enum(['reply', 'new_email']),
+    delivery: z.enum(['draft', 'auto_send']),
+  }),
   // 0.96.7 delta (DLT-ACT-018): overlap mode and parallel limit (2 to 10, default 3).
   'workflow.concurrency.configure': z.object({
     id,
