@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1215,
-    "passes_true": 502,
+    "total": 1216,
+    "passes_true": 503,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 218,
+      "P2": 219,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -5282,6 +5282,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 196,
+      "build_note": "Built: capacity and slot timeout, upgrade token check (AUD-01-032-A). Open: attach to the live WebSocket server; the server is not started by the entry point."
+    },
+    {
+      "id": "AUD-01-032-A",
+      "title": "Live-view capacity of 4 sessions, 60 s unconnected slot release, bearer subprotocol upgrade check (slice of AUD-01-032)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1049 (## File 01 Architectur)",
+      "spec_line": "88",
+      "spec_text": "Max 4 active live-view sessions; unconnected slots time out after 60 seconds; WebSocket handshake validates a bearer token in the subprotocol list; unauthorised upgrades get 401.",
+      "status": "passes",
+      "code_path": "server/live-view-slots.ts",
+      "acceptance": [
+        "LiveViewSlots caps at 4 and frees unconnected slots at 60 s; upgradeStatus returns 101 with the right bearer entry and 401 otherwise (tests/aud-01-032-a-live-view-slots.test.ts 4/4; red first: module missing). Naming choice: token travels as \"bearer.<token>\" (spec does not name the prefix)."
+      ],
+      "passes": true,
       "order": 196
     },
     {
