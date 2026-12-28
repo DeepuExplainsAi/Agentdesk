@@ -11,7 +11,7 @@
     "total": 1198,
     "passes_true": 480,
     "passes_false": 718,
-    "blocked": 155,
+    "blocked": 161,
     "by_phase": {
       "review": 9,
       "P1": 485,
@@ -17463,7 +17463,9 @@
         "Action ID 'onboarding.chat.prompt' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Depends on DLT-FEAT-11 (conversational onboarding), which is blocked on the repeated-request threshold."
     },
     {
       "id": "DLT-ACT-002",
@@ -17479,7 +17481,9 @@
         "Action ID 'onboarding.mobile.handoff' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Depends on DLT-FEAT-11 (mobile QR handoff in conversational onboarding), which is blocked."
     },
     {
       "id": "DLT-ACT-003",
@@ -17495,7 +17499,9 @@
         "Action ID 'auth.humancheck.open' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Depends on DLT-FEAT-11 (human-verification challenge window), which is blocked on the repeated-request threshold."
     },
     {
       "id": "DLT-ACT-004",
@@ -18838,7 +18844,9 @@
         "Starter agent recommendations come from recent local chats only.",
         "A repeated sign-in code request opens the verification challenge."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Repeated sign-in code threshold and starter-agent recommendation rule are not named in the delta or spec; conversational scene is UI work."
     },
     {
       "id": "DLT-FEAT-12",
@@ -18952,7 +18960,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "An override replaces the default model for that routine or thread only."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Per-routine and per-thread model overrides need migrations DLT-MIG-088 and DLT-MIG-090, which are blocked on migration numbering."
     },
     {
       "id": "DLT-ADD-07",
@@ -19747,7 +19757,9 @@
         "Legacy onboarding screens are not reachable.",
         "The reassign prompt is replaced by the retry policy controls (DLT-FEAT-12)."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Replacement of the static onboarding screens depends on DLT-FEAT-11, which is blocked."
     },
     {
       "id": "DLT-REM-03",
