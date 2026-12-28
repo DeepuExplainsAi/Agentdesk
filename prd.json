@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1198,
-    "passes_true": 483,
+    "total": 1199,
+    "passes_true": 484,
     "passes_false": 715,
     "blocked": 162,
     "by_phase": {
       "review": 9,
       "P1": 485,
-      "P2": 207,
+      "P2": 208,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -5414,6 +5414,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 210,
+      "build_note": "Slices built: 008-A (pure bounds) and 008-C (address limit). Other clauses open: sidebar, tabs, typed text, viewport, extension servers, launch and env."
+    },
+    {
+      "id": "AUD-04-008-C",
+      "title": "Browser address limit 8,192 characters (slice of AUD-04-008)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1367 (## File 04 Edge cases)",
+      "spec_line": "21",
+      "spec_text": "Browser address up to 8,192 characters per spec; repository had 2,000.",
+      "status": "passes",
+      "code_path": "shared/contracts.ts",
+      "acceptance": [
+        "browser.navigate and browser.open accept an 8,192-character address and refuse 8,193 (tests/aud-04-008-c-address-limit.test.ts 3/3)."
+      ],
+      "passes": true,
       "order": 210
     },
     {

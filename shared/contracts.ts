@@ -408,7 +408,7 @@ export const commandSchemas = {
   'workflow.decide': z.object({ id, nodeId: id, approved: z.boolean() }),
   'browser.open': z.object({
     agentId: id,
-    url: z.string().max(2000).default('agentdesk://welcome'),
+    url: z.string().max(8192).default('agentdesk://welcome'),
   }),
   'browser.close': z.object({ id }),
   'browser.agentClose': z.object({ id, agentId: id }),
@@ -438,7 +438,7 @@ export const commandSchemas = {
       (v) => Boolean(v.secret) !== Boolean(v.vaultId),
       'Choose either secure input or a saved login',
     ),
-  'browser.navigate': z.object({ id, url: z.string().max(2000) }),
+  'browser.navigate': z.object({ id, url: z.string().max(8192) }),
   'browser.takeover': z.object({ id, takeover: z.boolean() }),
   'browser.view': z.object({ id }),
   'browser.snapshot': z.object({ id }),

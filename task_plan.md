@@ -706,3 +706,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - DLT-ADD-01 partial: toggle default off from preference file, 65 percent step (3/3). Runner open.
 - AUD-04-070 and AUD-04-075 closed: build lines met by slices 070-A and 075-A (tests green).
 - AUD-04-067 closed: blocked state added (067-B, 2/2); 067-A covers the scan budgets.
+- AUD-04-008-C passing: browser address 8,192 (contracts browser.navigate/browser.open). Parent 04-008 open. Ledger: blocked 162 (HEAD matched), passes 484.
