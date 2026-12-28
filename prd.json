@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1233,
-    "passes_true": 520,
+    "total": 1234,
+    "passes_true": 521,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 424,
+      "P3": 425,
       "P5": 65,
       "P4": 13
     }
@@ -11492,6 +11492,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 514,
+      "build_note": "Built: prompt and DM limits, side question caps, structured prompt caps (AUD-04-004-A); message text 100000 in shared/contracts.ts. Open: applying paste conversion in the composer (UI) and side-question wiring."
+    },
+    {
+      "id": "AUD-04-004-A",
+      "title": "Conversation and structured prompt limits: paste attachment above 4000, DM 20000, side question, 32 questions, options, answers (slice of AUD-04-004)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1363 (## File 04 Edge cases)",
+      "spec_line": "17",
+      "spec_text": "Paste over 4000 characters becomes a virtual file; DM 20000; side questions 20 turns, 32000 per answer, 4000 summary; structured prompts 32 questions, 5 options, 120 and 2000 character fields, 32 answers, 100000 answer characters.",
+      "status": "passes",
+      "code_path": "server/prompt-limits.ts",
+      "acceptance": [
+        "pastedTextIsAttachment, dmTextAllowed, sideQuestionAllowed and structuredPromptAllowed enforce the spec limits (tests/aud-04-004-a-prompt-limits.test.ts 7/7; red first: module missing). The 100000 answer total is applied per prompt."
+      ],
+      "passes": true,
       "order": 514
     },
     {
