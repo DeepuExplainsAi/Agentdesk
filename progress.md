@@ -337,3 +337,6 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 
 ## Checkpoint 110
 628 files, 2157 passed, 2 skipped, 0 failed. Ledger: 1212 total, 499 passing, 184 blocked.
+
+## Checkpoint 111
+633 files, 2173 passed, 2 skipped, 0 failed.
