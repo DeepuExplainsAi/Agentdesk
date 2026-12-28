@@ -735,3 +735,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-029-B passing: stripHopByHopHeaders, FailedDomainMemory in server/loopback-relay.ts, 2/2 red first. Parent open: wiring; live listener needs Chromium.
 - AUD-01-032-A passing: server/live-view-slots.ts, 4/4 red first. Naming choice: bearer.<token> subprotocol entry.
 - AUD-03-096-A passing: appendTaughtStep (browser-teaching.ts), pipRectAllowed (browser-bounds.ts), 2/2 red first.
+- Checkpoint 111: 633 files passed, 2173 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop111.log).
+- AUD-01-034-A passing: daemon readiness and orphan timing, 3/3 red first.

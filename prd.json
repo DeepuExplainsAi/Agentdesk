@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1217,
-    "passes_true": 504,
+    "total": 1218,
+    "passes_true": 505,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 220,
+      "P2": 221,
       "P3": 419,
       "P5": 65,
       "P4": 13
@@ -5350,6 +5350,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 198,
+      "build_note": "Built: readiness and orphan timing (AUD-01-034-A). Socket path cap is in server/local-pipe.ts (104). Open: spawn of the bundled daemon, parent-liveness stdin, and the 0700 owner-locked socket (live)."
+    },
+    {
+      "id": "AUD-01-034-A",
+      "title": "Daemon readiness (200 ms poll, 20000 ms timeout) and orphan cleanup wait (2000 ms) (slice of AUD-01-034)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1051 (## File 01 Architectur)",
+      "spec_line": "95",
+      "spec_text": "Automation daemon supervision timing: readiness probe every 200 ms up to 20000 ms; orphan cleanup wait 2000 ms.",
+      "status": "passes",
+      "code_path": "server/automation-daemon-supervisor.ts",
+      "acceptance": [
+        "daemonReadiness and orphanCleanupDue follow DAEMON_TIMING (tests/aud-01-034-a-daemon-readiness.test.ts 3/3; red first: module missing)."
+      ],
+      "passes": true,
       "order": 198
     },
     {
