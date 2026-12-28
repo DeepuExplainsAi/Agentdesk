@@ -11,7 +11,7 @@
     "total": 1198,
     "passes_true": 480,
     "passes_false": 718,
-    "blocked": 161,
+    "blocked": 162,
     "by_phase": {
       "review": 9,
       "P1": 485,
@@ -18930,7 +18930,9 @@
         "Routines can end at a set time.",
         "Fixed interval schedules run at the set interval."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Fixed-interval schedule unit and minimum interval are not named in the delta or spec. End-time clause is built (routine.save endsAt, due run past end is not started, routine disabled; tests/delta-add-04.test.ts 3/3)."
     },
     {
       "id": "DLT-ADD-05",

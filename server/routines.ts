@@ -211,6 +211,11 @@ export class Routines {
       if (!candidate.enabled || candidate.nextRun > now) continue;
       const r = this.core.store.get<Routine>('routines', candidate.id);
       if (!r?.enabled) continue;
+      // 0.96.7 delta (DLT-ADD-04): a due run past the routine's end time is not started; the routine stops.
+      if ((r as any).endsAt !== undefined && r.nextRun > (r as any).endsAt) {
+        this.core.store.put('routines', { ...r, enabled: false });
+        continue;
+      }
       if ((r as any).browserLessonId) {
         this.core.store.put('routines', {
           ...r,

@@ -702,3 +702,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - DLT-ACT-005..011 blocked: behaviour not named by any feature row (meet rows depend on FEAT-07; ACT-009 on MOD-08).
 - Blocked: DLT-ADD-06 (migrations 88/90), DLT-FEAT-11 (threshold and recommendation rule not named), ACT-001..003 and REM-02 (depend on FEAT-11).
 - Checkpoint 107: suite 608 files, 2100 passed, 2 skipped, 0 failed.
+- DLT-ADD-04: end-time clause built (3/3); fixed-interval clause blocked on unit (not named).

@@ -233,6 +233,8 @@ export const commandSchemas = {
     cron: z.string().max(255).default('0 9 * * 1-5'),
     timezone: z.string().min(1).max(100),
     startAt: z.number().int().positive(),
+    // 0.96.7 delta (DLT-ADD-04): optional end time; a due run after it is not started.
+    endsAt: z.number().int().positive().optional(),
     enabled: z.boolean().default(true),
   }),
   'routine.toggle': z.object({ id, enabled: z.boolean() }),
