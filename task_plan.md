@@ -780,3 +780,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-093-A passing (4/4, red first). Parent blocked: live gateway; notice threshold not named.
 - Checkpoint 118: 670 files passed, 2301 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop118.log).
 - AUD-01-096-A, AUD-01-092-A, AUD-01-103-A passing (red first). Parents: 096 and 103 blocked (live and unnamed values); 092 open.
+- AUD-01-104-A passing (3/3, red first). Parent blocked: regex capability hints not named.

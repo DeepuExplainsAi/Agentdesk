@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1257,
-    "passes_true": 545,
+    "total": 1258,
+    "passes_true": 546,
     "passes_false": 712,
-    "blocked": 194,
+    "blocked": 195,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 446,
+      "P3": 447,
       "P5": 65,
       "P4": 13
     }
@@ -10519,6 +10519,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 454,
+      "blocked": true,
+      "reason": "Spec does not name the regex capability hints used to classify endpoints.",
+      "build_note": "Built: probe, payload, transcription timeout and reply buffer limits (AUD-01-104-A). Blocked: classification regex hints not named."
+    },
+    {
+      "id": "AUD-01-104-A",
+      "title": "Audio server limits: 8 s probe, 1 MiB payload, 120 s plus 1 s per audio second, 32 MiB reply buffer (slice of AUD-01-104)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1151 (## File 01 Architectur)",
+      "spec_line": "314",
+      "spec_text": "Self-Hosted Audio Server Bridge: Probes custom STT/TTS server model endpoints (8s timeout, 1 MiB model payload limit), auto-classifying endpoints by regex capability hints and applying scaled transcription timeouts (120s base + 1s per au...",
+      "status": "passes",
+      "code_path": "server/audio-server-limits.ts",
+      "acceptance": [
+        "server/audio-server-limits.ts: AUDIO_SERVER, transcriptionTimeoutMs, modelPayloadAllowed, replyBufferAllowed. tests/aud-01-104-a-audio-server-limits.test.ts 3/3 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 454
     },
     {
