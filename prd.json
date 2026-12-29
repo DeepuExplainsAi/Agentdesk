@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1266,
-    "passes_true": 554,
+    "total": 1267,
+    "passes_true": 555,
     "passes_false": 712,
     "blocked": 200,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 455,
+      "P3": 456,
       "P5": 65,
       "P4": 13
     }
@@ -12854,6 +12854,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 558,
+      "build_note": "Built: probe timeouts, schema depth cap, stale revision (AUD-04-085-A). Open: the error classes (command not found, unsupported schema, name conflict) and the 300000 ms invocation cap wiring."
+    },
+    {
+      "id": "AUD-04-085-A",
+      "title": "Extension probe limits: 2000 ms binary check, 60000 ms STDIO plus 60000 ms install wait, 30000 ms HTTP, schema depth 256, 409 stale revision (slice of AUD-04-085)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1479 (## File 04 Edge cases)",
+      "spec_line": "191",
+      "spec_text": "Extension Availability and Access Race Errors: Distinguishes command not found, missing executable binary path checks (2,000-millisecond probe), unsupported tool schema, pending schema check (halting circular schema traversal cleanly at ...",
+      "status": "passes",
+      "code_path": "server/extension-probes.ts",
+      "acceptance": [
+        "server/extension-probes.ts: EXTENSION_PROBE, probeTimeoutMs, schemaDepthAllowed, staleRevision. tests/aud-04-085-a-extension-probes.test.ts 4/4 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 558
     },
     {
