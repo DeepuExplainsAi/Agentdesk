@@ -794,3 +794,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 121: 685 files passed, 2355 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop121.log).
 - AUD-04-034-A passing: 504 was red (capacity) before the classifier change; provider group 90/90.
 - AUD-04-005-A passing (5/5, red first).
+- AUD-04-003-C passing (5/5, red first).
