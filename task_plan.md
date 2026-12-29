@@ -796,3 +796,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-005-A passing (5/5, red first).
 - AUD-04-003-C passing (5/5, red first).
 - AUD-04-030-B passing (4/4, red first). (Id -A was not used: the row was inserted as -B without checking -A first; AUD-04-030-A does not exist in the ledger.)
+- Checkpoint 122 (/tmp/vitest_loop122.log): 689 files, 2371 passed, 2 skipped, 0 failed, EXIT=0.
