@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1249,
-    "passes_true": 537,
+    "total": 1250,
+    "passes_true": 538,
     "passes_false": 712,
-    "blocked": 188,
+    "blocked": 189,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 231,
+      "P2": 232,
       "P3": 440,
       "P5": 65,
       "P4": 13
@@ -5238,6 +5238,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 191,
+      "blocked": true,
+      "reason": "Spec does not name the page title strings that signal recording transitions.",
+      "build_note": "Built: sequential flush through the one-permit lock (AUD-01-027-A proof). Blocked: title transition signal strings not named."
+    },
+    {
+      "id": "AUD-01-027-A",
+      "title": "Encoded media chunks flush sequentially through the one-permit lock (proof, slice of AUD-01-027)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1044 (## File 01 Architectur)",
+      "spec_line": "75",
+      "spec_text": "Encoded media chunks flush sequentially to disk through a 1-permit write lock, signaled via page title transitions.",
+      "status": "passes",
+      "code_path": "server/recording-writer.ts",
+      "acceptance": [
+        "tests/aud-01-027-a-sequential-flush.test.ts 1/1 PROOF TEST: passed on the first run (existing RecordingFileWriter from AUD-01-025-B). Concurrent appends land in submission order."
+      ],
+      "passes": true,
       "order": 191
     },
     {

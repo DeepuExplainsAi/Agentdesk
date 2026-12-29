@@ -773,3 +773,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-106-A/B passing: rule engine 3/3 (red first), timers 5/5 (module and test in one step, labelled). Parent open for the live IMAP loop.
 - AUD-04-082-A passing: watcher-bounds 4/4 (module and test in one step, labelled).
 - Checkpoint 117: 665 files passed, 2286 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop117.log).
+- AUD-01-027-A PROOF TEST (passed first run, labelled). Parent blocked: title signal strings not named.
