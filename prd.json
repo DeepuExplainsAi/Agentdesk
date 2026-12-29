@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1258,
-    "passes_true": 546,
+    "total": 1259,
+    "passes_true": 547,
     "passes_false": 712,
     "blocked": 195,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 447,
+      "P3": 448,
       "P5": 65,
       "P4": 13
     }
@@ -12450,6 +12450,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 545,
+      "build_note": "Built: close code actions and home node degradation (AUD-04-060-A). Open: wiring into the push-signaling socket client."
+    },
+    {
+      "id": "AUD-04-060-A",
+      "title": "WebSocket close codes: 1003/1008/1009 fresh ticket, 1013 backoff not a credential failure, 30 minute home node degradation (slice of AUD-04-060)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1444 (## File 04 Edge cases)",
+      "spec_line": "132",
+      "spec_text": "WebSocket Close Code Handling: Session Resume Refusal (1003, 1008, 1009): Discards cached resume grant tokens immediately and forces fresh ticket negotiation rather than looping on rejected resume state. Try Again Later (1013): Triggers ...",
+      "status": "passes",
+      "code_path": "server/socket-close-codes.ts",
+      "acceptance": [
+        "server/socket-close-codes.ts: closeCodeAction, homeNodeDegraded, HOME_NODE_DEGRADED_MS. tests/aud-04-060-a-close-codes.test.ts 2/2 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 545
     },
     {
