@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1264,
-    "passes_true": 552,
+    "total": 1265,
+    "passes_true": 553,
     "passes_false": 712,
-    "blocked": 198,
+    "blocked": 199,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 453,
+      "P3": 454,
       "P5": 65,
       "P4": 13
     }
@@ -12906,6 +12906,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 561,
+      "blocked": true,
+      "reason": "Spec does not name the media-busy and result-unavailable error codes, and the credit media service needs a paid live account.",
+      "build_note": "Built: cache, poll clamp, retry deadline, stalled resubmit, conflict adoption (AUD-04-089-A). Blocked: error codes not named; paid live account."
+    },
+    {
+      "id": "AUD-04-089-A",
+      "title": "Credit media timings: catalog cache 600000 and 60000 ms, poll clamp 2 to 30 s, 429 and 503 retry deadline, 200000 ms stalled resubmit, 409 adoption (slice of AUD-04-089)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1488 (## File 04 Edge cases)",
+      "spec_line": "203",
+      "spec_text": "Credit Media Service: Caches healthy model catalogs and pricing quotes for 600,000 milliseconds (10 minutes) while keeping failed fetches for only 60,000 milliseconds so recovery happens rapidly. Polls generation jobs dynamically between...",
+      "status": "passes",
+      "code_path": "server/credit-media-timing.ts",
+      "acceptance": [
+        "server/credit-media-timing.ts: CREDIT_MEDIA, catalogCacheMs, clampPollMs, retryAllowed, resubmitDue, conflictAction. tests/aud-04-089-a-credit-media.test.ts 6/6 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 561
     },
     {
