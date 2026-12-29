@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1252,
-    "passes_true": 540,
+    "total": 1253,
+    "passes_true": 541,
     "passes_false": 712,
     "blocked": 191,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 441,
+      "P3": 442,
       "P5": 65,
       "P4": 13
     }
@@ -10467,6 +10467,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 455,
+      "build_note": "Built: cache limits, LRU, snapshot debounce, prefetch and RAM cap (AUD-01-105-A). Open: the 2-pipeline IMAP sync (live IMAP), the disk snapshot writer and wiring into server/mail.ts."
+    },
+    {
+      "id": "AUD-01-105-A",
+      "title": "Mail sync cache limits: LRU, 5 s snapshot debounce, top 20 prefetch, 48 MB RAM cap (slice of AUD-01-105)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1152 (## File 01 Architectur)",
+      "spec_line": "317",
+      "spec_text": "Sync and Cache Architecture: Runs up to 2 concurrent IMAP synchronization pipelines feeding bounded LRU caches (5,000 message headers, 120 individual messages, 400 conversation threads capped at 48 MB RAM / 24 MB disk snapshot saved afte...",
+      "status": "passes",
+      "code_path": "server/mail-cache.ts",
+      "acceptance": [
+        "server/mail-cache.ts: MAIL_CACHE, LruCache, snapshotDue, prefetchTargets, ramWithinCap. tests/aud-01-105-a-mail-cache.test.ts 4/4 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 455
     },
     {
