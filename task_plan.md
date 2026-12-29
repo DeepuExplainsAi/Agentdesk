@@ -757,3 +757,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 114: 649 files passed, 2219 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop114.log).
 - AUD-04-004-A passing: server/prompt-limits.ts, 7/7 red first.
 - AUD-04-007-A passing: server/canvas-limits.ts, 4/4 red first.
+- Clone lost in sandbox reset; re-cloned from origin (branch at 52a6e726). Ledger helper rebuilt at /tmp/ledger.py.
+- AUD-04-049-A passing: proof test (passed first run, labelled).
