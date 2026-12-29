@@ -3,6 +3,7 @@
 // Open in this slice: plain HTTP request forwarding (non-CONNECT requests get 501) and the proxy credential challenge.
 import { createServer, connect, type Server, type Socket } from 'node:net';
 import { socks5Handshake, type Socks5Auth } from './socks5-handshake';
+import { relayFailureStatus } from './relay-failure-status';
 
 export const RELAY_LIMITS = { maxConnections: 256, maxHeaderBytes: 65536, headerDeadlineMs: 30000 } as const;
 
@@ -75,9 +76,11 @@ export function startLoopbackRelay(options: RelayOptions): Promise<LoopbackRelay
         upstream.once('error', reject);
       });
       await socks5Handshake(upstream, { host, port }, { auth: options.upstream.auth });
-    } catch {
+    } catch (e) {
       upstream.destroy();
-      respond(client, '502 Bad Gateway');
+      // AUD-04-066-A: a refused proxy login answers 407; any other upstream failure answers 502.
+      const loginRefused = (e as { reason?: string }).reason === 'login-refused';
+      respond(client, relayFailureStatus(loginRefused ? 'login-refused' : 'unreachable'));
       return;
     }
     client.write('HTTP/1.1 200 Connection Established\r\n\r\n');

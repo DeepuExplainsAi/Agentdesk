@@ -73,7 +73,7 @@ export async function socks5Handshake(
       if (!options.auth) throw new PublicError('SOCKS5 upstream asked for a login the client does not have');
       socket.write(buildUserPass(options.auth));
       const [, status] = await read(2);
-      if (status !== 0) throw new PublicError('SOCKS5 upstream refused the login');
+      if (status !== 0) throw Object.assign(new PublicError('SOCKS5 upstream refused the login'), { reason: 'login-refused' });
     } else if (method !== 0) {
       throw new PublicError('SOCKS5 upstream refused every offered method');
     }

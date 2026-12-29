@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1238,
-    "passes_true": 525,
+    "total": 1239,
+    "passes_true": 526,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 429,
+      "P3": 430,
       "P5": 65,
       "P4": 13
     }
@@ -12246,6 +12246,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 548,
+      "build_note": "Built: 407 and 502 relay statuses (AUD-04-066-A); SOCKS5 timeouts and caps were already built. Open: the Profiles settings row that shows the 407 (UI)."
+    },
+    {
+      "id": "AUD-04-066-A",
+      "title": "Relay failure statuses: refused proxy login answers 407, blocked or unreachable upstream answers 502 (slice of AUD-04-066)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1450 (## File 04 Edge cases)",
+      "spec_line": "145",
+      "spec_text": "Bad proxy credentials answer 407; blocked or unreachable upstream relays answer 502 without tearing down other tabs.",
+      "status": "passes",
+      "code_path": "server/relay-failure-status.ts",
+      "acceptance": [
+        "relayFailureStatus maps login-refused to 407 and other failures to 502; the loopback relay answers 407 for a refused login and 502 for a refused connection (tests/aud-04-066-a-relay-status.test.ts 3/3; red confirmed: module missing, and the 407 case failed against the original relay with 502). The SOCKS5 login error carries reason login-refused."
+      ],
+      "passes": true,
       "order": 548
     },
     {
