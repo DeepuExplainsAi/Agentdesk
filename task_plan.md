@@ -791,3 +791,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-085-A passing (4/4, red first).
 - AUD-04-084-A passing (4/4, red first).
 - AUD-04-092-A passing (5/5, red first). Parent blocked: timeout wording ambiguous; live model.
+- Checkpoint 121: 685 files passed, 2355 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop121.log).
