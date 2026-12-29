@@ -61,6 +61,8 @@ export function causeOfError(error: unknown): FailoverCause {
     const code = Number(status[1]);
     if (code === 429) return 'quota';
     if (code === 401 || code === 403) return 'auth';
+    // AUD-04-034-A: 408 and 504 are timeouts, failover-eligible as the spec's Timeout Failure row says.
+    if (code === 408 || code === 504) return 'timeout';
     if (code >= 500 && code <= 599) return 'capacity';
   }
   if (/could not be reached/.test(message)) return 'network';

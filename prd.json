@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1269,
-    "passes_true": 557,
+    "total": 1270,
+    "passes_true": 558,
     "passes_false": 712,
     "blocked": 201,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 458,
+      "P3": 459,
       "P5": 65,
       "P4": 13
     }
@@ -11912,6 +11912,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 524,
+      "build_note": "Built: 408 and 504 timeout classification and the HTTP kind table (AUD-04-034-A). Open: the 410 model-not-found and 429/503 rate-limit wiring into the failover causes, and the transport timeout clauses."
+    },
+    {
+      "id": "AUD-04-034-A",
+      "title": "HTTP status families: 408 and 504 timeouts in the failover classifier; kind table for 401, 403, 410, 429, 503, 5xx (slice of AUD-04-034)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1408 (## File 04 Edge cases)",
+      "spec_line": "79",
+      "spec_text": "Timeout Failure: HTTP 408 or 504, socket connection timed out, deadline exceeded, or timeout error instances.",
+      "status": "passes",
+      "code_path": "server/http-failure-kinds.ts",
+      "acceptance": [
+        "server/http-failure-kinds.ts: httpFailureKind. server/failover-causes.ts maps HTTP 408 and 504 to timeout. tests/aud-04-034-a-http-timeout.test.ts 2/2: the 504 assertion was red against the original classifier (capacity), the kind table red (module missing). Failover tests 90/90 in the provider group."
+      ],
+      "passes": true,
       "order": 524
     },
     {
