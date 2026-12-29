@@ -795,4 +795,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-034-A passing: 504 was red (capacity) before the classifier change; provider group 90/90.
 - AUD-04-005-A passing (5/5, red first).
 - AUD-04-003-C passing (5/5, red first).
-- AUD-04-030-B passing (4/4, red first). (ID -A was already taken; the module is named auth-recovery.)
+- AUD-04-030-B passing (4/4, red first). (Id -A was not used: the row was inserted as -B without checking -A first; AUD-04-030-A does not exist in the ledger.)
