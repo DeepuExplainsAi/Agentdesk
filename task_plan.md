@@ -768,3 +768,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-054-B passing: CompactionBreakers wired into compactTurn; 6/6 (red first). Parent AUD-04-054 stays open for the New chat prompt (UI).
 - AUD-04-049-B/C passing: usage limit gate + provider loop wiring. Retry-After left to providerCooldown (gate grace conflicted with AUD-04-081-B; known-reset not registered from Retry-After). Parent open for the live usage poll.
 - Checkpoint 116: 660 files passed, 2266 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop116.log).
+- AUD-01-109-A passing (5/5, red first). Parent AUD-01-109 blocked: backoff base step and script source not named.
