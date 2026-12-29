@@ -787,3 +787,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-062-A, AUD-04-074-A passing (red first). Parents blocked: unfocused states and socket fallback location not named.
 - Checkpoint 120: 680 files passed, 2331 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop120.log).
 - AUD-04-089-A passing (6/6, red first). Parent blocked: error codes not named; paid account.
+- AUD-04-078-A passing (5/5, red first). Parent blocked: rate threshold not named.

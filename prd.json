@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1265,
-    "passes_true": 553,
+    "total": 1266,
+    "passes_true": 554,
     "passes_false": 712,
-    "blocked": 199,
+    "blocked": 200,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 454,
+      "P3": 455,
       "P5": 65,
       "P4": 13
     }
@@ -12642,6 +12642,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 551,
+      "blocked": true,
+      "reason": "Spec does not name the rate threshold that triggers the self-chat pause.",
+      "build_note": "Built: buckets, retention, pause and pairing expiry (AUD-04-078-A). Blocked: rate threshold not named."
+    },
+    {
+      "id": "AUD-04-078-A",
+      "title": "Self-chat guard timings: 10 s buckets, 6 h retention, 600000 ms pause, 3600000 ms pairing expiry (slice of AUD-04-078)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1472 (## File 04 Edge cases)",
+      "spec_line": "180",
+      "spec_text": "Self-Chat Burst Loop Guard: Buckets automated replies across 10-second windows (retained up to 6 hours); exceeding rate thresholds pauses self-chat message ingestion for 600,000 milliseconds (10 minutes) to prevent infinite echo storms. ...",
+      "status": "passes",
+      "code_path": "server/self-chat-guard.ts",
+      "acceptance": [
+        "server/self-chat-guard.ts: SELF_CHAT, bucketStart, bucketRetained, pausedUntil, pairingExpired. tests/aud-04-078-a-self-chat-guard.test.ts 5/5 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 551
     },
     {
