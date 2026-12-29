@@ -766,3 +766,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-079-A passing: server/phone-bot-poll.ts, 4/4 red first.
 - AUD-04-040-B passing: silent retry wired into server/providers.ts account loop; wiring test 2/2 red first; AUD-03-115-C regex widened (order kept). Parent AUD-04-040 closed.
 - AUD-04-054-B passing: CompactionBreakers wired into compactTurn; 6/6 (red first). Parent AUD-04-054 stays open for the New chat prompt (UI).
+- AUD-04-049-B/C passing: usage limit gate + provider loop wiring. Retry-After left to providerCooldown (gate grace conflicted with AUD-04-081-B; known-reset not registered from Retry-After). Parent open for the live usage poll.

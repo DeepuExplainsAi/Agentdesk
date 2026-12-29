@@ -2,6 +2,7 @@ import { providerCooldown } from './provider-cooldown';
 import { backupCandidates } from './provider-holds';
 import { causeOfError, emptyAnswerError, failoverDecision } from './failover-causes';
 import { silentRetryAllowed } from './empty-answer-retry';
+import { usageLimitGate } from './usage-limit-gate';
 import {
   registerProviderPreferences,
   selectedAccount,
@@ -298,6 +299,12 @@ export function registerProviders(
         if (!account && keys.length) core.store.put('providerPools', state);
         // Spec file 04, row 185: a rate-limited account is held for its cooldown before it is tried again.
         const slot = `${p.id}:${account?.id ?? 'pool'}:${slotIndex}`;
+        // AUD-04-049-C: the usage limit gate is keyed by provider, account and model.
+        const gateAccount = account?.id ?? 'pool-' + slotIndex;
+        if (usageLimitGate.isHeld(p.id, gateAccount, candidate.model, Date.now())) {
+          lastError = new ProviderError(`${p.name} has a usage hold on ${candidate.model}; retry later`, 'rate_limited', p.name);
+          continue;
+        }
         if (providerCooldown.isHeld(slot)) {
           lastError = new ProviderError(
             `${p.name} is cooling down this account; retry in about ${Math.ceil(providerCooldown.remaining(slot) / 1000)} seconds`,
@@ -343,6 +350,14 @@ export function registerProviders(
             !signal.aborted
           )
             providerCooldown.hold(slot, e.retryAfterMs);
+          // AUD-04-049-C: register the hold for the tuple before failover moves on. A Retry-After delay is held per
+          // account slot by providerCooldown (AUD-04-081); the gate covers a rate limit that gives no reset time.
+          if (!signal.aborted && !emitted) {
+            if (e instanceof ProviderError && e.reason === 'rate_limited' && e.retryAfterMs === undefined)
+              usageLimitGate.register(p.id, gateAccount, candidate.model, { kind: 'missing-reset' }, Date.now());
+            else if (causeOfError(e) === 'auth')
+              usageLimitGate.registerCredentialFailure(p.id, gateAccount, candidate.model, Date.now());
+          }
           // AUD-03-115-B: the failover decision comes from the classifier (quota, capacity, network, timeout, auth).
           if (signal.aborted || emitted || !failoverDecision(causeOfError(e)).failover) throw e;
           lastError = e;

@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1242,
-    "passes_true": 530,
+    "total": 1244,
+    "passes_true": 532,
     "passes_false": 712,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 433,
+      "P3": 435,
       "P5": 65,
       "P4": 13
     }
@@ -11914,6 +11914,38 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 534,
+      "build_note": "Built: hold values (AUD-04-049-A), the gate keyed by provider, account and model (AUD-04-049-B), and its wiring into the provider loop (AUD-04-049-C). Open: the background usage poll loop (live provider usage endpoint)."
+    },
+    {
+      "id": "AUD-04-049-B",
+      "title": "Usage limit gate: entry per provider, account and model with 600000 ms cooldown, doubling credential hold to 3600000 ms, reset grace and 900000 ms poll bound (slice of AUD-04-049)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1423 (## File 04 Edge cases)",
+      "spec_line": "99",
+      "spec_text": "Usage Limit Gate and Reset Polling: When a provider, account, and model tuple hits usage exhaustion or repeated failures, the usage limit gate registers a limit entry keyed by provider, account identifier, and model. Failed-model cooldow...",
+      "status": "passes",
+      "code_path": "server/usage-limit-gate.ts",
+      "acceptance": [
+        "server/usage-limit-gate.ts: UsageLimitGate.register/isHeld/renewCredential/pollDelayMs/registerCredentialFailure; tests/aud-04-049-b-usage-limit-gate.test.ts 8/8. Red first for the first 7 (module missing); the registerCredentialFailure case was written in the same step as its method (not red first), and a test-side arithmetic fix (grace window) was logged."
+      ],
+      "passes": true,
+      "order": 534,
+      "build_note": "Hold values built (AUD-04-049-A, proof test passed first run). Open: the limit entry keyed by provider, account and model, and the background usage poll wiring (live provider)."
+    },
+    {
+      "id": "AUD-04-049-C",
+      "title": "Usage limit gate wired into the provider account loop (slice of AUD-04-049)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1423 (## File 04 Edge cases)",
+      "spec_line": "99",
+      "spec_text": "Usage Limit Gate and Reset Polling: When a provider, account, and model tuple hits usage exhaustion or repeated failures, the usage limit gate registers a limit entry keyed by provider, account identifier, and model. Failed-model cooldow...",
+      "status": "passes",
+      "code_path": "server/providers.ts",
+      "acceptance": [
+        "server/providers.ts skips a held tuple before the provider call and registers missing-reset on a rate limit with no reset time, and a doubling credential hold on auth failures. Retry-After stays with providerCooldown (AUD-04-081-B): the gate grace would have blocked that test, so known-reset is not registered from Retry-After. tests/aud-04-049-c-usage-gate-wiring.test.ts 3/3 (red first); provider, failover and cooldown tests 142/142."
+      ],
+      "passes": true,
       "order": 534,
       "build_note": "Hold values built (AUD-04-049-A, proof test passed first run). Open: the limit entry keyed by provider, account and model, and the background usage poll wiring (live provider)."
     },
