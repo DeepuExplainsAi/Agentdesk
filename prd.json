@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1245,
-    "passes_true": 533,
+    "total": 1246,
+    "passes_true": 534,
     "passes_false": 712,
-    "blocked": 187,
+    "blocked": 188,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 436,
+      "P3": 437,
       "P5": 65,
       "P4": 13
     }
@@ -10449,7 +10449,10 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 457
+      "order": 457,
+      "blocked": true,
+      "reason": "Spec names no zero-decimal currency list and no rule for which payment references are ignored.",
+      "build_note": "Blocked: zero-decimal currency list and ignored-reference rule are not named in the spec. Live processor poll needs an API key."
     },
     {
       "id": "AUD-01-108",
@@ -12578,6 +12581,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 559,
+      "build_note": "Built: status-to-banner mapping, 30000 ms timeout, USD default (AUD-04-086-A). Open: persistent banner storage and the live processor call."
+    },
+    {
+      "id": "AUD-04-086-A",
+      "title": "Payment connector error mapping: 30000 ms timeout, 401/403/429/other to banners, USD default currency (slice of AUD-04-086)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1480 (## File 04 Edge cases)",
+      "spec_line": "192",
+      "spec_text": "Payment Processor Connector Error Mapping: External payment sync enforces 30,000-millisecond request timeouts and maps HTTP 401 (invalid key), 403 (permission denied), 429 (rate limited), and any non-2xx failure (upstream failure) direct...",
+      "status": "passes",
+      "code_path": "server/payment-sync-errors.ts",
+      "acceptance": [
+        "server/payment-sync-errors.ts: PAYMENT_SYNC, syncBannerForStatus, accountCurrency. tests/aud-04-086-a-payment-sync-errors.test.ts 3/3 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 559
     },
     {
