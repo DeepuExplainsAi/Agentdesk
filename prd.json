@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1236,
-    "passes_true": 523,
+    "total": 1237,
+    "passes_true": 524,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 427,
+      "P3": 428,
       "P5": 65,
       "P4": 13
     }
@@ -11792,6 +11792,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 529,
+      "build_note": "Built: silent retry policy (AUD-04-040-A). Open: call it in the provider account loop in server/providers.ts before throw emptyAnswerError(); the current code fails over at once instead of retrying once."
+    },
+    {
+      "id": "AUD-04-040-A",
+      "title": "Empty answer silent retry policy: one automatic retry (slice of AUD-04-040)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1414 (## File 04 Edge cases)",
+      "spec_line": "85",
+      "spec_text": "An empty provider answer triggers 1 automatic silent retry before surfacing the failure.",
+      "status": "passes",
+      "code_path": "server/empty-answer-retry.ts",
+      "acceptance": [
+        "EMPTY_ANSWER_SILENT_RETRIES is 1 and silentRetryAllowed allows one retry (tests/aud-04-040-a-empty-retry.test.ts 2/2; red first: module missing, confirmed by moving the module aside)."
+      ],
+      "passes": true,
       "order": 529
     },
     {
