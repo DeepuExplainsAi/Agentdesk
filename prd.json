@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1241,
-    "passes_true": 529,
+    "total": 1242,
+    "passes_true": 530,
     "passes_false": 712,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 432,
+      "P3": 433,
       "P5": 65,
       "P4": 13
     }
@@ -12036,6 +12036,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 539,
+      "build_note": "Built: the three breaker rules (AUD-04-054-A) and their wiring into the compaction handoff (AUD-04-054-B). Open: the New chat prompt (UI)."
+    },
+    {
+      "id": "AUD-04-054-B",
+      "title": "Compaction circuit breakers wired into the handoff stage (slice of AUD-04-054)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1428 (## File 04 Edge cases)",
+      "spec_line": "112",
+      "spec_text": "Circuit Breakers Preventing Infinite Compaction Loops: Consecutive Failures Limit: Halts automatic compaction cleanly after 2 consecutive failed compaction attempts, preventing endless token waste. Ineffective Compaction Limit: Computes ...",
+      "status": "passes",
+      "code_path": "server/compaction.ts",
+      "acceptance": [
+        "CompactionBreakers in server/compaction-breakers.ts: 2 consecutive failures halt; 2 ineffective cycles at or above 70 percent halt; 2 triggers without a new user message halt (no user message, not counted). compactTurn skips the handoff when a breaker trips. tests/aud-04-054-b-compaction-breakers-wiring.test.ts 6/6 (red first: class missing, then compactTurn wiring case failed with 4 compacting phases vs 2). Related compaction tests 16/16."
+      ],
+      "passes": true,
       "order": 539,
       "build_note": "Built: the three breaker rules as pure checks (AUD-04-054-A). Open: wiring into server/compaction.ts and the New chat prompt (UI)."
     },

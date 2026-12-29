@@ -1,4 +1,9 @@
 import { CompactionLoopGuard, COMPACTION_LIMITS, compactionIsProductive } from './compaction-loop';
+import { CompactionBreakers } from './compaction-breakers';
+
+/** AUD-04-054-B: failure, ineffective-cycle and repeated-trigger breakers for the handoff stage. */
+const compactionBreakers = new CompactionBreakers(COMPACTION_LIMITS.originChats);
+const estimateTokens = (list: Message[]) => list.reduce((n, m) => n + Math.ceil(m.text.length / 4), 0);
 
 const compactionLoop = new CompactionLoopGuard();
 /** Tool calls made by the latest finished turn of each conversation, bounded like the guard's chat tracking. */
@@ -120,14 +125,25 @@ export async function compactTurn(
     validate();
     return compactHistory(core, delivery.conversationId, history, budget, persist);
   }
+  // AUD-04-054-B: a tripped breaker leaves only the deterministic trim, as the loop guard does.
+  const userKey = history.filter((m) => m.role === 'user').at(-1)?.id;
+  if (!compactionBreakers.allowHandoff(delivery.conversationId, userKey, budget)) {
+    validate();
+    return compactHistory(core, delivery.conversationId, history, budget, persist);
+  }
   core.delivery({ ...core.getDelivery(delivery.id), contextState: 'compacting' });
   core.changed();
   await new Promise<void>((resolve) => setImmediate(resolve));
+  const beforeTokens = estimateTokens(history);
   try {
     validate();
     const compacted = compactHistory(core, delivery.conversationId, history, budget, persist);
     compactionLoop.handoff(delivery.conversationId, toolCalls, now);
+    compactionBreakers.succeeded(delivery.conversationId, beforeTokens, estimateTokens(compacted));
     return compacted;
+  } catch (error) {
+    if (!(error instanceof HistoryChanged)) compactionBreakers.failed(delivery.conversationId);
+    throw error;
   } finally {
     if (persisted()) {
       core.delivery({ ...core.getDelivery(delivery.id), contextState: undefined });

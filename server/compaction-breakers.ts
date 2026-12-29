@@ -39,3 +39,47 @@ export function ineffectiveBreakerTripped(input: {
 export function repeatedBreakerTripped(triggersWithoutUserProgress: number): boolean {
   return triggersWithoutUserProgress >= COMPACTION_BREAKERS.repeatedTriggers;
 }
+
+/**
+ * AUD-04-054-B: per-conversation breaker state for the compaction handoff. A failed compaction counts toward the
+ * consecutive-failure breaker; each successful cycle records its before and after token counts. A trigger counts toward
+ * the repeated breaker only when the history has a user message, keyed by that message, so a new user message resets it.
+ */
+export class CompactionBreakers {
+  private readonly failures = new Map<string, number>();
+  private readonly cycles = new Map<string, { beforeTokens: number; afterTokens: number }[]>();
+  private readonly triggers = new Map<string, { userKey: string; count: number }>();
+
+  constructor(private readonly limit = 64) {}
+
+  private bounded<V>(map: Map<string, V>, key: string) {
+    if (!map.has(key) && map.size >= this.limit) map.delete(map.keys().next().value as string);
+  }
+
+  failed(conversationId: string): void {
+    this.bounded(this.failures, conversationId);
+    this.failures.set(conversationId, (this.failures.get(conversationId) ?? 0) + 1);
+  }
+
+  succeeded(conversationId: string, beforeTokens: number, afterTokens: number): void {
+    this.failures.delete(conversationId);
+    this.bounded(this.cycles, conversationId);
+    const list = this.cycles.get(conversationId) ?? [];
+    list.push({ beforeTokens, afterTokens });
+    this.cycles.set(conversationId, list.slice(-COMPACTION_BREAKERS.ineffectiveCycles));
+  }
+
+  /** True when the handoff may run. Counts the trigger when it runs. */
+  allowHandoff(conversationId: string, userKey: string | undefined, contextWindow: number): boolean {
+    if (failureBreakerTripped(this.failures.get(conversationId) ?? 0)) return false;
+    if (ineffectiveBreakerTripped({ cycles: this.cycles.get(conversationId) ?? [], contextWindow })) return false;
+    if (userKey !== undefined) {
+      const seen = this.triggers.get(conversationId);
+      const count = seen && seen.userKey === userKey ? seen.count : 0;
+      if (repeatedBreakerTripped(count)) return false;
+      this.bounded(this.triggers, conversationId);
+      this.triggers.set(conversationId, { userKey, count: count + 1 });
+    }
+    return true;
+  }
+}
