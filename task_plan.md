@@ -783,3 +783,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-104-A passing (3/3, red first). Parent blocked: regex capability hints not named.
 - AUD-04-060-A passing (2/2, red first). AUD-04-060 parent open for socket client wiring.
 - Checkpoint 119: 675 files passed, 2316 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop119.log).
+- AUD-04-083-A, AUD-04-091-A, AUD-04-090-A passing (red first). AUD-04-090 blocked: failure ceiling and credit phrases not named.

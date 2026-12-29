@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1259,
-    "passes_true": 547,
+    "total": 1262,
+    "passes_true": 550,
     "passes_false": 712,
-    "blocked": 195,
+    "blocked": 196,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 448,
+      "P3": 451,
       "P5": 65,
       "P4": 13
     }
@@ -12748,6 +12748,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 556,
+      "build_note": "Built: lifecycle timings, renewal lead, refused scope memory (AUD-04-083-A). Open: wiring into the extension OAuth client."
+    },
+    {
+      "id": "AUD-04-083-A",
+      "title": "OAuth timings: 10000 ms check, 45000 ms renew, 5000 ms revoke, 60000 ms refresh lead; refused scope memory (slice of AUD-04-083)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1477 (## File 04 Edge cases)",
+      "spec_line": "189",
+      "spec_text": "OAuth Lifecycle Timeouts and Scope Guards: Extension OAuth token checks enforce 10,000-millisecond timeouts, token renewals 45,000 milliseconds (preemptively refreshing 60,000 milliseconds prior to expiration), and token revocations 5,00...",
+      "status": "passes",
+      "code_path": "server/oauth-timing.ts",
+      "acceptance": [
+        "server/oauth-timing.ts: OAUTH_TIMING, renewalDue, ScopeRefusals. tests/aud-04-083-a-oauth-timing.test.ts 3/3 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 556
     },
     {
@@ -12872,6 +12888,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 562,
+      "blocked": true,
+      "reason": "Spec does not name the consecutive failure ceiling or the insufficient-credit phrases.",
+      "build_note": "Built: single-call timeout (AUD-04-090-A). Blocked: failure ceiling and credit phrases not named."
+    },
+    {
+      "id": "AUD-04-090-A",
+      "title": "Partner media single-call timeout 120000 ms (slice of AUD-04-090)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1489 (## File 04 Edge cases)",
+      "spec_line": "204",
+      "spec_text": "External Partner Media Providers: Enforces 120,000-millisecond single-call RPC timeouts; tolerates transient polling network glitches up to consecutive failure ceiling (resetting failure counter on every healthy poll tick) and maps insuf...",
+      "status": "passes",
+      "code_path": "server/partner-media-timing.ts",
+      "acceptance": [
+        "server/partner-media-timing.ts: PARTNER_MEDIA, partnerCallTimedOut. tests/aud-04-090-a-partner-rpc.test.ts 2/2 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 562
     },
     {
@@ -12890,6 +12924,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 563,
+      "build_note": "Built: synthesis, cloud and idle reap timings (AUD-04-091-A). Open: the 16-megabyte audio cap (MB versus MiB not settled), the idle host reaper wiring, and the redacted refusal alerts."
+    },
+    {
+      "id": "AUD-04-091-A",
+      "title": "TTS timings: 120000 ms local, 60000 ms cloud, 60000 ms idle reap (slice of AUD-04-091)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1490 (## File 04 Edge cases)",
+      "spec_line": "207",
+      "spec_text": "Text-to-Speech Utility Process: Enforces 120,000-millisecond local synthesis timeout (60,000 milliseconds for cloud speech endpoints; 16-megabyte response audio limit). Reaps idle synthesis host process automatically after 60,000 millise...",
+      "status": "passes",
+      "code_path": "server/tts-timing.ts",
+      "acceptance": [
+        "server/tts-timing.ts: TTS_TIMING, ttsTimeoutMs, ttsIdleReapDue. tests/aud-04-091-a-tts-timing.test.ts 3/3 (red first: module missing). The 16-megabyte audio cap is not built: MB versus MiB is not settled."
+      ],
+      "passes": true,
       "order": 563
     },
     {
