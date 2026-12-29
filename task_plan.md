@@ -789,3 +789,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-089-A passing (6/6, red first). Parent blocked: error codes not named; paid account.
 - AUD-04-078-A passing (5/5, red first). Parent blocked: rate threshold not named.
 - AUD-04-085-A passing (4/4, red first).
+- AUD-04-084-A passing (4/4, red first).

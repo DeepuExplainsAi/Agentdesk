@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1267,
-    "passes_true": 555,
+    "total": 1268,
+    "passes_true": 556,
     "passes_false": 712,
     "blocked": 200,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 456,
+      "P3": 457,
       "P5": 65,
       "P4": 13
     }
@@ -12836,6 +12836,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 557,
+      "build_note": "Built: header timeouts, initialize frame ceiling, port choice (AUD-04-084-A); body, redirect and POST limits already in oauth-proxy-limits.ts. Open: upstream HTTP 400 notification handling and wiring into the proxy server."
+    },
+    {
+      "id": "AUD-04-084-A",
+      "title": "Loopback proxy bounds: 300000 ms POST and 30000 ms GET/DELETE header timeouts, 65536-byte initialize frame, saved-port or ephemeral bind (slice of AUD-04-084)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1478 (## File 04 Edge cases)",
+      "spec_line": "190",
+      "spec_text": "Loopback Proxy Boundaries: Proxy HTTP server binds dynamically to loopback ephemeral port (retrying port zero if preferred saved port unavailable); enforces 300,000-millisecond header timeouts for POST tool requests, 30,000 milliseconds ...",
+      "status": "passes",
+      "code_path": "server/loopback-proxy-bounds.ts",
+      "acceptance": [
+        "server/loopback-proxy-bounds.ts: PROXY_BOUNDS, proxyHeaderTimeoutMs, initializeFrameOk, choosePort. tests/aud-04-084-a-proxy-boundaries.test.ts 4/4 (red first: module missing). Body, redirect and POST values were already in server/oauth-proxy-limits.ts."
+      ],
+      "passes": true,
       "order": 557
     },
     {
