@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1251,
-    "passes_true": 539,
+    "total": 1252,
+    "passes_true": 540,
     "passes_false": 712,
-    "blocked": 190,
+    "blocked": 191,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 440,
+      "P3": 441,
       "P5": 65,
       "P4": 13
     }
@@ -9961,6 +9961,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 428,
+      "blocked": true,
+      "reason": "Spec does not name the progressive lock-release backoff delays used between removal retries.",
+      "build_note": "Built: 0700 owner-bit restore and retry loop taking caller delays (AUD-01-041-A). Open: wiring into the workspace delete path (server/operations.ts). Blocked: the delays are not named."
+    },
+    {
+      "id": "AUD-01-041-A",
+      "title": "Safe directory removal: permission-error fallback restores 0700 owner bits recursively, then retries with caller delays (slice of AUD-01-041)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1063 (## File 01 Architectur)",
+      "spec_line": "125",
+      "spec_text": "Safe Directory Removal Recovery: Deleting an agent workspace falls back on permission errors by recursively restoring owner read/write/execute permission bits (0700) and retrying across progressive lock-release backoff delays if external...",
+      "status": "passes",
+      "code_path": "server/safe-remove.ts",
+      "acceptance": [
+        "server/safe-remove.ts: safeRemoveDir and OWNER_MODE. tests/aud-01-041-a-safe-remove.test.ts 3/3 (red first: module missing). The read-only subfolder case fails under plain rmSync with EACCES, so the fallback is exercised."
+      ],
+      "passes": true,
       "order": 428
     },
     {
