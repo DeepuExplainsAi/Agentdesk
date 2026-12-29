@@ -346,3 +346,6 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 
 ## Checkpoint 115
 654 files, 2240 passed, 2 skipped, 0 failed. Last story AUD-04-054-A. Next AUD-04-066-A (relay 407 mapping).
+
+## Checkpoint 116
+660 files, 2266 passed, 2 skipped, 0 failed. Stories since 115: AUD-04-066-A, AUD-04-079-A, AUD-04-040-B, AUD-04-054-B, AUD-04-049-B, AUD-04-049-C.
