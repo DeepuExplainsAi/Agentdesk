@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1254,
-    "passes_true": 542,
+    "total": 1257,
+    "passes_true": 545,
     "passes_false": 712,
-    "blocked": 192,
+    "blocked": 194,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 443,
+      "P3": 446,
       "P5": 65,
       "P4": 13
     }
@@ -10359,6 +10359,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 449,
+      "build_note": "Built: upload cap and backfill limits (AUD-01-092-A). Open: live channel WebSocket and REST driver, approval buttons (UI)."
+    },
+    {
+      "id": "AUD-01-092-A",
+      "title": "Channel driver limits: 100 MiB uploads, 5 backfill pages (slice of AUD-01-092)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1139 (## File 01 Architectur)",
+      "spec_line": "292",
+      "spec_text": "Channel Workspace Driver (Socket/Web API): Persistent WebSocket events + REST calls; splits oversized replies cleanly; renders interactive approval buttons; supports uploads up to 100 MiB and backfills up to 5 pages (200 messages/page).",
+      "status": "passes",
+      "code_path": "server/channel-driver-limits.ts",
+      "acceptance": [
+        "server/channel-driver-limits.ts: CHANNEL_DRIVER, uploadAllowed, backfillPagesAllowed. tests/aud-01-092-a-channel-limits.test.ts 3/3 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 449
     },
     {
@@ -10431,6 +10447,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 452,
+      "blocked": true,
+      "reason": "Webhook delivery needs the live Push-Signaling Hub and a cloud business account.",
+      "build_note": "Built: reply window, approvals, backoff (AUD-01-096-A). Blocked: live hub and cloud account."
+    },
+    {
+      "id": "AUD-01-096-A",
+      "title": "Messenger rules: 24-hour reply window, numbered approvals, 2 s to 60 s backoff (slice of AUD-01-096)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1143 (## File 01 Architectur)",
+      "spec_line": "300",
+      "spec_text": "Cloud Business Messenger Webhook Driver: Receives cloud webhooks via the Push-Signaling Hub; enforces 24-hour customer service reply windows, parses numbered text approvals (1/approve/yes, 2/deny/no), keeps 200-message sliding caches, an...",
+      "status": "passes",
+      "code_path": "server/messenger-rules.ts",
+      "acceptance": [
+        "server/messenger-rules.ts: MESSENGER, replyWindowOpen, parseApproval, deliveryBackoffMs. tests/aud-01-096-a-messenger-rules.test.ts 4/4 (red first: module missing). Backoff doubling is the recorded interpretation."
+      ],
+      "passes": true,
       "order": 452
     },
     {
@@ -10449,6 +10483,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 453,
+      "blocked": true,
+      "reason": "Script-aware whitespace joining is not named in the spec; live voice streaming needs a cloud speech key.",
+      "build_note": "Built: dictation timers (AUD-01-103-A). Blocked: joining rule not named; live speech key."
+    },
+    {
+      "id": "AUD-01-103-A",
+      "title": "Dictation timers: 15 s connect and idle, 10 s final commit, 1500 ms quiet end (slice of AUD-01-103)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1150 (## File 01 Architectur)",
+      "spec_line": "313",
+      "spec_text": "Cloud Real-Time Voice Dictation: Streams 16 kHz 32 KiB/s mono PCM frames over WebSockets (15s connect and idle timeouts, 10s final commit wait, 1,500 ms quiet end detection, script-aware whitespace joining).",
+      "status": "passes",
+      "code_path": "server/dictation-timers.ts",
+      "acceptance": [
+        "server/dictation-timers.ts: DICTATION_TIMING, endOfUtterance, finalCommitExpired. tests/aud-01-103-a-dictation-timers.test.ts 3/3 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 453
     },
     {
