@@ -349,3 +349,6 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 
 ## Checkpoint 116
 660 files, 2266 passed, 2 skipped, 0 failed. Stories since 115: AUD-04-066-A, AUD-04-079-A, AUD-04-040-B, AUD-04-054-B, AUD-04-049-B, AUD-04-049-C.
+
+## Checkpoint 117
+665 files, 2286 passed, 2 skipped, 0 failed. Stories since 116: AUD-01-109-A, AUD-04-086-A, AUD-01-106-A, AUD-01-106-B, AUD-04-082-A. P1 has no open unblocked story; next P2.
