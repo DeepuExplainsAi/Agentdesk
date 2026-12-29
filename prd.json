@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1268,
-    "passes_true": 556,
+    "total": 1269,
+    "passes_true": 557,
     "passes_false": 712,
-    "blocked": 200,
+    "blocked": 201,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 457,
+      "P3": 458,
       "P5": 65,
       "P4": 13
     }
@@ -13062,6 +13062,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 564,
+      "blocked": true,
+      "reason": "Spec wording \"maximum of 180000 ms or 1500 ms per audio second\" is ambiguous (ceiling or floor); the live recognizer needs a model.",
+      "build_note": "Built: WAV framing, PCM alignment, transcript cap, idle eviction (AUD-04-092-A). Blocked: timeout wording ambiguous; live recognizer model."
+    },
+    {
+      "id": "AUD-04-092-A",
+      "title": "Transcription input checks: RIFF/WAVE framing, even PCM length, 100000 character cap, idle eviction 300000 and 60000 ms (slice of AUD-04-092)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1491 (## File 04 Edge cases)",
+      "spec_line": "208",
+      "spec_text": "Speech Transcription Utility Process: Validates RIFF/WAVE header framing and PCM chunk modulo-2 byte alignment before inference; caps transcripts at 100,000 characters. Dynamically scales timeouts to audio duration in seconds (maximum of...",
+      "status": "passes",
+      "code_path": "server/transcription-input.ts",
+      "acceptance": [
+        "server/transcription-input.ts: TRANSCRIPTION, wavFramingOk, pcmAligned, transcriptWithinCap, idleEvictionDue. tests/aud-04-092-a-transcription-input.test.ts 5/5 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 564
     },
     {
