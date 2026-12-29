@@ -763,3 +763,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-054-A passing: server/compaction-breakers.ts, 5/5 red first.
 - Checkpoint 115: 654 files passed, 2240 passed, 2 skipped, 0 failed, exit 0 (/tmp/vitest_loop115.log).
 - AUD-04-066-A passing: relay 407/502 mapping, 3/3; 407 case confirmed red against original relay.
+- AUD-04-079-A passing: server/phone-bot-poll.ts, 4/4 red first.
