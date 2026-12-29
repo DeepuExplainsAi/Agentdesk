@@ -777,3 +777,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-062-A passing (3/3, red first). Parent blocked: PIN length, lifetime, header length not named; live encoder.
 - AUD-01-041-A passing (3/3, red first; EACCES confirmed for plain rm). Parent blocked: backoff delays not named.
 - AUD-01-105-A passing (4/4, red first).
+- AUD-01-093-A passing (4/4, red first). Parent blocked: live gateway; notice threshold not named.

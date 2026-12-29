@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1253,
-    "passes_true": 541,
+    "total": 1254,
+    "passes_true": 542,
     "passes_false": 712,
-    "blocked": 191,
+    "blocked": 192,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 442,
+      "P3": 443,
       "P5": 65,
       "P4": 13
     }
@@ -10377,6 +10377,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 450,
+      "blocked": true,
+      "reason": "Live gateway needs a bot token and a live guild; the rate-limit notice threshold (5 s) is not named in the spec.",
+      "build_note": "Built: history limits, reply split, redirect cap (AUD-01-093-A). Blocked: live gateway and the rate-limit notice threshold not named."
+    },
+    {
+      "id": "AUD-01-093-A",
+      "title": "Guild bot limits: 3 history pages, 7-day lookback, 1960-character reply chunks, 3 redirects (slice of AUD-01-093)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1140 (## File 01 Architectur)",
+      "spec_line": "293",
+      "spec_text": "Community Guild Bot Driver (Gateway WebSocket + REST): Shard gateway with heartbeats; fetches up to 3 history pages bounded strictly within a 7-day lookback window; splits replies inside 2,000-char ceiling (-40 buffer); handles rate limi...",
+      "status": "passes",
+      "code_path": "server/guild-bot-limits.ts",
+      "acceptance": [
+        "server/guild-bot-limits.ts: GUILD_BOT, historyPagesAllowed, keepHistoryMessage, splitReply, redirectAllowed. tests/aud-01-093-a-guild-limits.test.ts 4/4 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 450
     },
     {
