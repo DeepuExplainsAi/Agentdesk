@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1248,
-    "passes_true": 536,
+    "total": 1249,
+    "passes_true": 537,
     "passes_false": 712,
     "blocked": 188,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 439,
+      "P3": 440,
       "P5": 65,
       "P4": 13
     }
@@ -12540,6 +12540,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 555,
+      "build_note": "Built: rules for reconnect, periodic sync, raw fetch cap and template purge (AUD-04-082-A). Open: wiring the raw cap into server/mail.ts (its read cap is 2000000 bytes) and the template purge into the cleanup job, plus the live IMAP sync loop."
+    },
+    {
+      "id": "AUD-04-082-A",
+      "title": "Watcher backoff and data bounds: periodic sync 30000 to 300000 ms, raw fetch cap 5242880 bytes, 24 h template picture purge (slice of AUD-04-082)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1476 (## File 04 Edge cases)",
+      "spec_line": "186",
+      "spec_text": "Watcher Backoff and Data Bounds: Background IMAP watcher reconnects back off between 30,000 and 300,000 milliseconds; background periodic sync runs every 30,000 milliseconds when active and backs off to 300,000 milliseconds when idle. Fu...",
+      "status": "passes",
+      "code_path": "server/watcher-bounds.ts",
+      "acceptance": [
+        "server/watcher-bounds.ts: periodicSyncIntervalMs, rawFetchWithinCap, shouldPurgeTemplatePicture; reconnect reuses reconnectDelayMs. tests/aud-04-082-a-watcher-bounds.test.ts 4/4. NOT red first: module and test were written in the same step. Interpretation: idle sync doubles per idle round, as the timers do."
+      ],
+      "passes": true,
       "order": 555
     },
     {
