@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1240,
-    "passes_true": 527,
-    "passes_false": 713,
+    "total": 1241,
+    "passes_true": 529,
+    "passes_false": 712,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 431,
+      "P3": 432,
       "P5": 65,
       "P4": 13
     }
@@ -11783,7 +11783,7 @@
       "source": "docs/blueprint-crosswalk.md L1414 (## File 04 Edge cases)",
       "spec_line": "85",
       "spec_text": "Empty Answer: Provider completed turn normally with zero output text or tool calls, triggering 1 automatic silent retry before surfacing failure.",
-      "status": "MISSING",
+      "status": "passes",
       "code_path": "No",
       "acceptance": [
         "Spec clauses from the spec text are each implemented or proven absent with a test.",
@@ -11791,7 +11791,23 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
+      "passes": true,
+      "order": 529,
+      "build_note": "Built: silent retry policy (AUD-04-040-A) and its wiring into the provider account loop (AUD-04-040-B). Zero-output check uses emitted text only, as AUD-03-115-C does."
+    },
+    {
+      "id": "AUD-04-040-B",
+      "title": "Empty answer silent retry wired into the provider account loop (slice of AUD-04-040)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1414 (## File 04 Edge cases)",
+      "spec_line": "85",
+      "spec_text": "Empty Answer: Provider completed turn normally with zero output text or tool calls, triggering 1 automatic silent retry before surfacing failure.",
+      "status": "passes",
+      "code_path": "server/providers.ts",
+      "acceptance": [
+        "server/providers.ts runs one silent retry (no failover notice) before throw emptyAnswerError(); tests/aud-04-040-b-empty-retry-wiring.test.ts 2/2 (red first: wiring absent). tests/aud-03-115-c-empty-answer.test.ts regex widened to allow the retry between release and throw; order still asserted. Provider and failover tests 88/88."
+      ],
+      "passes": true,
       "order": 529,
       "build_note": "Built: silent retry policy (AUD-04-040-A). Open: call it in the provider account loop in server/providers.ts before throw emptyAnswerError(); the current code fails over at once instead of retrying once."
     },

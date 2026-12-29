@@ -1,6 +1,7 @@
 import { providerCooldown } from './provider-cooldown';
 import { backupCandidates } from './provider-holds';
 import { causeOfError, emptyAnswerError, failoverDecision } from './failover-causes';
+import { silentRetryAllowed } from './empty-answer-retry';
 import {
   registerProviderPreferences,
   selectedAccount,
@@ -261,6 +262,9 @@ export function registerProviders(
       primaryProvider?.models ?? [],
     );
     let attempt = 0;
+    // AUD-04-040-B: silent retries spent on empty answers for this turn.
+    let emptyRetries = 0;
+    let silentRetry = false;
     let lastError: unknown;
     for (const candidate of candidates) {
       const p = core.require<Provider>('providers', candidate.provider);
@@ -303,7 +307,8 @@ export function registerProviders(
           continue;
         }
         let emitted = false;
-        if (attempt++)
+        silentRetry = false;
+        if (attempt++ && !silentRetry)
           delta(`\n[Failover: retrying ${p.name} / ${candidate.model}, account slot ${i + 1}]\n`);
         try {
           await openAIStream(
@@ -319,6 +324,13 @@ export function registerProviders(
             key,
           );
           providerCooldown.release(slot);
+          // AUD-04-040-B: one silent retry (same loop, no failover notice) before an empty answer surfaces.
+          if (!emitted && !signal.aborted && silentRetryAllowed(emptyRetries)) {
+            emptyRetries++;
+            silentRetry = true;
+            i--;
+            continue;
+          }
           // AUD-03-115-C: a call that finished with no text is an empty answer; it fails over like the other eligible causes.
           if (!emitted && !signal.aborted) throw emptyAnswerError();
           if (core.store.db.prepare('SELECT id FROM deliveries WHERE id=?').get(d.id))

@@ -16,6 +16,7 @@ it('the empty cause fails over and reverts nothing and does not halt', () => {
 
 it('the cascade raises the empty answer after the account slot is released and before it returns', () => {
   const source = readFileSync(new URL('../server/providers.ts', import.meta.url), 'utf8');
-  expect(source).toMatch(/providerCooldown\.release\(slot\);\s*\n(\s*\/\/[^\n]*\n)?\s*if \(!emitted && !signal\.aborted\) throw emptyAnswerError\(\);/);
+  // AUD-04-040-B adds a silent retry between the release and the throw; the order is still release, then throw.
+  expect(source).toMatch(/providerCooldown\.release\(slot\);[\s\S]*?if \(!emitted && !signal\.aborted\) throw emptyAnswerError\(\);/);
   expect(source).toContain("import { causeOfError, emptyAnswerError, failoverDecision } from './failover-causes';");
 });
