@@ -760,3 +760,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Clone lost in sandbox reset; re-cloned from origin (branch at 52a6e726). Ledger helper rebuilt at /tmp/ledger.py.
 - AUD-04-049-A passing: proof test (passed first run, labelled).
 - AUD-04-040-A passing: server/empty-answer-retry.ts, 2/2 (red confirmed by moving module aside). Parent open: loop wiring in providers.ts.
+- AUD-04-054-A passing: server/compaction-breakers.ts, 5/5 red first.

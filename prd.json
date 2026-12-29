@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1237,
-    "passes_true": 524,
+    "total": 1238,
+    "passes_true": 525,
     "passes_false": 713,
     "blocked": 186,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 428,
+      "P3": 429,
       "P5": 65,
       "P4": 13
     }
@@ -12020,6 +12020,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 539,
+      "build_note": "Built: the three breaker rules as pure checks (AUD-04-054-A). Open: wiring into server/compaction.ts and the New chat prompt (UI)."
+    },
+    {
+      "id": "AUD-04-054-A",
+      "title": "Compaction circuit breakers: 2 consecutive failures, ineffective cycles at 70 percent, 2 repeated triggers (slice of AUD-04-054)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1428 (## File 04 Edge cases)",
+      "spec_line": "112",
+      "spec_text": "Halt after 2 consecutive failed compactions; ineffective compaction (minimum growth max of 1024 tokens or 5 percent, usage at or above 70 percent over 2 cycles); halt after 2 repeated triggers.",
+      "status": "passes",
+      "code_path": "server/compaction-breakers.ts",
+      "acceptance": [
+        "COMPACTION_BREAKERS values, minExpectedGrowth, failureBreakerTripped, ineffectiveBreakerTripped and repeatedBreakerTripped (tests/aud-04-054-a-compaction-breakers.test.ts 5/5; red first: module missing). Interpretation: a cycle is ineffective when its cut is below the minimum expected reduction."
+      ],
+      "passes": true,
       "order": 539
     },
     {
