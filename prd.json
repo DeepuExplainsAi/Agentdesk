@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1272,
-    "passes_true": 560,
+    "total": 1273,
+    "passes_true": 561,
     "passes_false": 712,
     "blocked": 201,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 233,
-      "P3": 461,
+      "P3": 462,
       "P5": 65,
       "P4": 13
     }
@@ -11856,6 +11856,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 519,
+      "build_note": "Built: the refresh-once decision (AUD-04-030-B). Open: calling the refresh from the provider loop with the account renewal path, and the invalid-key signal from providers."
+    },
+    {
+      "id": "AUD-04-030-B",
+      "title": "Authentication failure recovery: one transparent refresh on 401, invalid key or expired token, then fail (slice of AUD-04-030)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1404 (## File 04 Edge cases)",
+      "spec_line": "75",
+      "spec_text": "Authentication Failure: HTTP 401 or unauthorized, invalid key, or expired token signatures (after attempting 1 transparent token refresh cycle).",
+      "status": "passes",
+      "code_path": "server/auth-recovery.ts",
+      "acceptance": [
+        "server/auth-recovery.ts: TRANSPARENT_REFRESH_CYCLES and authFailureAction. tests/aud-04-030-a-auth-recovery.test.ts 4/4 (red first: module missing)."
+      ],
+      "passes": true,
       "order": 519
     },
     {
