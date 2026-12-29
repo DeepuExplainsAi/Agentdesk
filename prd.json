@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1246,
-    "passes_true": 534,
+    "total": 1248,
+    "passes_true": 536,
     "passes_false": 712,
     "blocked": 188,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 231,
-      "P3": 437,
+      "P3": 439,
       "P5": 65,
       "P4": 13
     }
@@ -10431,6 +10431,37 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 456,
+      "build_note": "Built: rule engine (AUD-01-106-A) and timers (AUD-01-106-B). Open: the live IMAP IDLE watcher loop that uses them."
+    },
+    {
+      "id": "AUD-01-106-A",
+      "title": "IDLE watcher rule engine: exact sender before longest domain suffix; 100-UID move batches (slice of AUD-01-106)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1153 (## File 01 Architectur)",
+      "spec_line": "318",
+      "spec_text": "IDLE Watcher and Rule Engine: Holds persistent IMAP mailbox watches using 1,000 ms event settle debounce, 120-second keepalive polls, and 30s to 300s reconnect backoff. Applies exact sender rules before longest-suffix domain matching in ...",
+      "status": "passes",
+      "code_path": "server/mail-rules.ts",
+      "acceptance": [
+        "server/mail-rules.ts: matchMailRule, batchUids, MAIL_RULE_BATCH. tests/aud-01-106-a-mail-rules.test.ts 3/3 (red first: module missing)."
+      ],
+      "passes": true,
+      "order": 456
+    },
+    {
+      "id": "AUD-01-106-B",
+      "title": "IDLE watcher timers: 1000 ms settle, 120 s keepalive, 30 s to 300 s reconnect, 60 s to 900 s throttle cooldown (slice of AUD-01-106)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1153 (## File 01 Architectur)",
+      "spec_line": "318",
+      "spec_text": "IDLE Watcher and Rule Engine: Holds persistent IMAP mailbox watches using 1,000 ms event settle debounce, 120-second keepalive polls, and 30s to 300s reconnect backoff. Applies exact sender rules before longest-suffix domain matching in ...",
+      "status": "passes",
+      "code_path": "server/idle-watcher-timing.ts",
+      "acceptance": [
+        "server/idle-watcher-timing.ts: settled, keepaliveDue, reconnectDelayMs, throttleCooldownMs. tests/aud-01-106-b-idle-timers.test.ts 5/5. NOT red first: module and test were written in the same step. Interpretation: both backoffs double; the spec names the range and says exponential but not the factor."
+      ],
+      "passes": true,
       "order": 456
     },
     {
