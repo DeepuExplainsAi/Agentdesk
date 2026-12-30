@@ -371,3 +371,6 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 - Stories this turn: AUD-00-267-B, AUD-01-018-B, AUD-01-016-B, AUD-01-033-C, AUD-01-036-B, AUD-01-034-B, AUD-01-030-B, AUD-01-035-C, AUD-03-096-B, AUD-04-004-B.
 - Blocked this turn: DLT-ADD-03 (delta spec file missing).
 - Next: remaining P2 browser rows (AUD-00-267 wiring, AUD-01-031, AUD-01-010/011), then P3.
+
+## Checkpoint 125
+704 files, 2435 passed, 2 skipped, 0 failed, EXIT=0. Stories since 124: AUD-04-061-B, AUD-04-039-A, AUD-04-033-B, AUD-03-051-B, AUD-03-060-B.
