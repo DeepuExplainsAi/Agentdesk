@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1312,
-    "passes_true": 601,
+    "total": 1313,
+    "passes_true": 602,
     "passes_false": 711,
     "blocked": 222,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 476,
+      "P3": 477,
       "P5": 65,
       "P4": 13
     }
@@ -9784,6 +9784,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 393,
+      "build_note": "Open: wire startLoopbackReceiver into the MCP OAuth login (mcp.oauthstart is held in the UI). Mechanism proven (231-A)."
+    },
+    {
+      "id": "AUD-00-231-A",
+      "title": "Ephemeral loopback receiver captures the MCP OAuth code (state match, one callback, timeout)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L955 (## File 00 inventory,)",
+      "spec_line": "648",
+      "spec_text": "Ephemeral localhost HTTP listener capturing OAuth authorization codes during interactive MCP server logins.",
+      "status": "passes",
+      "code_path": "server/loopback-callback.ts",
+      "acceptance": [
+        "startLoopbackReceiver binds 127.0.0.1 on an ephemeral port; a matching state returns the code; a wrong state gets 400 and keeps waiting; a second callback gets 410; no callback rejects after the timeout."
+      ],
+      "passes": true,
       "order": 393
     },
     {
