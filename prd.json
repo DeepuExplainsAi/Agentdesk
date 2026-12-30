@@ -11,7 +11,7 @@
     "total": 1314,
     "passes_true": 603,
     "passes_false": 711,
-    "blocked": 222,
+    "blocked": 223,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -9854,7 +9854,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 396
+      "order": 396,
+      "blocked": true,
+      "reason": "Live part: the relay carries traffic over WebRTC tunnels, which need a live peer transport and signalling that the sandbox cannot run. Built pieces: loopback HTTP relay (loopback-relay.ts), SOCKS5 handshake (socks5-handshake.ts), mux frame types and credit window (egress-mux.ts), reconnect timing (egress-reconnect.ts)."
     },
     {
       "id": "AUD-00-237",
