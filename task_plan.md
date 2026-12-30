@@ -869,3 +869,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-061-B: viewer cookie rule (server/viewer-cookie.ts), 3/3. Parent open: gateway mount under team API.
 - AUD-01-011 blocked: PNG thumbnail renderer needs Chromium.
 - AUD-00-174-B: row key = Secrets.rowSealKey() (32-byte master), round-trip proof (tests/aud-00-174-b-row-key.test.ts, 2/2). Parent open: server.browserproxies.manage handler.
+- AUD-00-236 blocked: no wire format in the spec (message schema for frames, DOM state, input).

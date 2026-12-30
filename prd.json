@@ -11,7 +11,7 @@
     "total": 1308,
     "passes_true": 596,
     "passes_false": 712,
-    "blocked": 220,
+    "blocked": 221,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -4715,7 +4715,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 171
+      "order": 171,
+      "blocked": true,
+      "reason": "Spec-owner decision: the spec names the frame, DOM-state and remote mouse and keyboard streams over WebSockets but gives no message schema, event names or DOM payload shape. The gateway (AUD-01-032-B), frame credits and move hold exist; the wire format needs to be chosen first."
     },
     {
       "id": "AUD-00-238",
