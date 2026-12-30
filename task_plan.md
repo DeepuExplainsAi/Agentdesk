@@ -864,3 +864,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-267-C: unloadIdle uses idleThresholdMs(pressure) (900 s normal, 300 s pressure). Test tests/aud-00-267-e-pressure-idle.test.ts. Pressure source still open (no RAM threshold in spec).
 - AUD-01-089: the two missing node kinds (asset, image) already exist in shared/contracts.ts; palette test passes. Build note was stale. Parent stays blocked on the live image provider.
 - AUD-03-096-C: recorder cap was 100 in browser.ts; now 200 via assertRecordingHasRoom and recordInteractiveStep (server/browser-teaching.ts). Tests: aud-03-096-c-recorder-cap, browser-teaching.
+- AUD-01-035-D: per-agent action-tap socket (server/action-tap-socket.ts), 3/3 on a real Unix socket. Daemon routing still open.
