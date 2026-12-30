@@ -391,3 +391,6 @@ AUD-01-001 launch, then AUD-00-046 wizard, then the shell (task-order steps 1a, 
 
 ## Checkpoint 128
 719 files, 2486 passed, 2 skipped, 0 failed, EXIT=0. Stories since 127: AUD-00-140-A, AUD-00-255-D, AUD-04-069-G, AUD-00-267-C. Reverted a duplicate (AUD-01-088). Mock self-verify 26 passed, 1 blocked.
+
+## Checkpoint 129
+724 files, 2497 passed, 2 skipped, 0 failed, EXIT=0. Stories since 128: AUD-03-096-C, AUD-01-035-D, AUD-01-032-B, AUD-01-061-B, AUD-00-174-B. Blocked: AUD-01-011 (Chromium renderer). AUD-01-082 and AUD-01-089 notes checked: busy producer built; kinds already exist.
