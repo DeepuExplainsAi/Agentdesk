@@ -836,3 +836,6 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 125: 704 files, 2435 passed, 2 skipped, 0 failed, EXIT=0.
 - AUD-03-093-B passing: library-folder-limits.ts. (First story after checkpoint 125.)
 - Last story: AUD-03-093-B.
+
+## Turn 37
+- AUD-01-026-A passing: display-capture-binding.ts. Last story. Next: P2 open rows.
