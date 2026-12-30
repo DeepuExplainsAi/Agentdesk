@@ -883,3 +883,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-262-A: image dimensions from headers (server/image-dimensions.ts), 5/5. Open: upload wiring, thumbnails, dedup.
 - AUD-00-263-A: storage usage scanner (server/storage-scan.ts), 1/1. Open: archive watcher; wiring.
 - AUD-00-279 blocked: spec gives no retry curve or event stream wire format for hosted sites.
+- AUD-00-224-B: thread-title FTS (migration 35, server/db.ts), worker generalized, 3/3. Migration 35 raised the supported version to 35; 33 older-DB simulations and version pins updated. Full suite green. Open: file-name index (224-C), route wiring.

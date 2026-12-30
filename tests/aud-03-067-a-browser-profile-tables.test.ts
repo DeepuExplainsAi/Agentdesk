@@ -112,7 +112,7 @@ it('an older database (version 33) gains the three browser tables on open', () =
   const dir = mkdtempSync(join(tmpdir(), 'ad-067-old-'));
   let store = new Store(dir);
   store.db.exec(
-    'DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DELETE FROM migrations WHERE version = 34;',
+    'DROP TABLE IF EXISTS browser_profile_links; DROP TABLE IF EXISTS browser_proxies; DROP TABLE IF EXISTS browser_profiles; DROP TRIGGER IF EXISTS thread_projection_title_insert; DROP TRIGGER IF EXISTS thread_projection_title_update; DROP TRIGGER IF EXISTS thread_projection_title_delete; DROP TABLE IF EXISTS thread_title_search; DROP TABLE IF EXISTS thread_title_search_map; DELETE FROM migrations WHERE version IN (34,35);',
   );
   store.close();
   store = new Store(dir);

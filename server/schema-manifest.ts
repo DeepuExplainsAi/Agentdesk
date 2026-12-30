@@ -36,10 +36,11 @@ export const SCHEMA_MANIFEST: Array<{ version: number; tables: string[] }> = [
   { version: 32, tables: ['agent_routine_schedules'] },
   { version: 33, tables: ['agent_routine_runs'] },
   { version: 34, tables: ['browser_profiles', 'browser_proxies', 'browser_profile_links'] },
+  { version: 35, tables: ['thread_title_search_map'] },
 ];
 
 /** Full-text search virtual tables by the migration that creates them. */
-export const FTS_VIRTUAL_TABLES: Record<number, string[]> = { 20: ['thread_message_search'], 31: ['agent_memory_search'] };
+export const FTS_VIRTUAL_TABLES: Record<number, string[]> = { 20: ['thread_message_search'], 31: ['agent_memory_search'], 35: ['thread_title_search'] };
 
 /** Bookkeeping table written by the migration runner itself. */
 export const BOOKKEEPING_TABLES = ['migrations'];

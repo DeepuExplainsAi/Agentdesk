@@ -12,7 +12,7 @@ it('the newer-schema notice names both versions and states that nothing was read
   try {
     new Store(dir).close();
     const raw = new DatabaseSync(join(dir, 'agentdesk.db'));
-    raw.prepare('INSERT INTO migrations VALUES(?,?)').run(35, 1);
+    raw.prepare('INSERT INTO migrations VALUES(?,?)').run(36, 1);
     raw.close();
     let error: unknown;
     try {
@@ -22,8 +22,8 @@ it('the newer-schema notice names both versions and states that nothing was read
     }
     expect(error).toBeInstanceOf(NewerDatabaseError);
     const message = (error as Error).message;
+    expect(message).toContain('36');
     expect(message).toContain('35');
-    expect(message).toContain('34');
     expect(message).toContain('nothing was read or changed');
   } finally {
     rmSync(dir, { recursive: true, force: true });

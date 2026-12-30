@@ -8,7 +8,7 @@ import { StatementCache } from './statement-cache';
 import { mapWriteFailure } from './busy-retry';
 import { RecoverableHandle } from './lost-handle';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
-export const HIGHEST_SUPPORTED_MIGRATION = 34;
+export const HIGHEST_SUPPORTED_MIGRATION = 35;
 
 export interface MigrationFinalization {
   checkpointBusy: number;
@@ -442,6 +442,32 @@ export class Store {
         CHECK(password_blob IS NULL OR username IS NOT NULL));
       CREATE UNIQUE INDEX browser_proxies_member ON browser_proxies(member_id) WHERE kind='computer';
       CREATE TABLE browser_profile_links(profile_id TEXT PRIMARY KEY REFERENCES browser_profiles(profile_id) ON DELETE CASCADE,proxy_id TEXT NOT NULL REFERENCES browser_proxies(proxy_id) ON DELETE CASCADE);
+    `,
+      );
+      // AUD-00-224 slice B: trigram title index over thread_projection for Global Search. Kept by triggers on insert,
+      // rename and delete; the existing rows are backfilled here.
+      this.migrate(
+        35,
+        `
+      CREATE VIRTUAL TABLE thread_title_search USING fts5(title, content='', contentless_delete=1, tokenize='trigram');
+      CREATE TABLE thread_title_search_map(search_row_id INTEGER PRIMARY KEY AUTOINCREMENT,thread_id TEXT NOT NULL UNIQUE);
+      CREATE TRIGGER thread_projection_title_insert AFTER INSERT ON thread_projection
+        BEGIN
+          INSERT INTO thread_title_search_map(thread_id) VALUES (NEW.thread_id);
+          INSERT INTO thread_title_search(rowid, title) SELECT search_row_id, NEW.title FROM thread_title_search_map WHERE thread_id = NEW.thread_id;
+        END;
+      CREATE TRIGGER thread_projection_title_update AFTER UPDATE OF title ON thread_projection
+        BEGIN
+          DELETE FROM thread_title_search WHERE rowid IN (SELECT search_row_id FROM thread_title_search_map WHERE thread_id = OLD.thread_id);
+          INSERT INTO thread_title_search(rowid, title) SELECT search_row_id, NEW.title FROM thread_title_search_map WHERE thread_id = NEW.thread_id;
+        END;
+      CREATE TRIGGER thread_projection_title_delete AFTER DELETE ON thread_projection
+        BEGIN
+          DELETE FROM thread_title_search WHERE rowid IN (SELECT search_row_id FROM thread_title_search_map WHERE thread_id = OLD.thread_id);
+          DELETE FROM thread_title_search_map WHERE thread_id = OLD.thread_id;
+        END;
+      INSERT INTO thread_title_search_map(thread_id) SELECT thread_id FROM thread_projection;
+      INSERT INTO thread_title_search(rowid, title) SELECT m.search_row_id, p.title FROM thread_title_search_map m JOIN thread_projection p ON p.thread_id = m.thread_id;
     `,
       );
       const versionAfterOpen = (

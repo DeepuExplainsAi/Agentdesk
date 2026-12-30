@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1317,
-    "passes_true": 606,
+    "total": 1318,
+    "passes_true": 607,
     "passes_false": 711,
     "blocked": 224,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 481,
+      "P3": 482,
       "P5": 65,
       "P4": 13
     }
@@ -9663,6 +9663,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 388,
+      "build_note": "Open: file-name index for Global Search, and wiring searchThreadTitles into the search route. Built: message search (224-A) and thread title search with migration 35 (224-B)."
+    },
+    {
+      "id": "AUD-00-224-B",
+      "title": "Global Search reaches thread titles: trigram title index with triggers and backfill (migration 35)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L948 (## File 00 inventory,)",
+      "spec_line": "639",
+      "spec_text": "Off-thread full-text search index executor powering instant Global Search across messages, threads, and files.",
+      "status": "passes",
+      "code_path": "server/db.ts; server/message-search-worker.ts; server/schema-manifest.ts",
+      "acceptance": [
+        "Migration 35 creates thread_title_search (fts5 trigram) and its map, kept by triggers on insert, rename and delete of thread_projection, and backfills existing threads. searchThreadTitles runs the same off-thread worker. An older database is migrated on open and its titles are searchable."
+      ],
+      "passes": true,
       "order": 388
     },
     {
