@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1292,
-    "passes_true": 580,
+    "total": 1293,
+    "passes_true": 581,
     "passes_false": 712,
     "blocked": 202,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 245,
+      "P2": 246,
       "P3": 469,
       "P5": 65,
       "P4": 13
@@ -4771,6 +4771,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 175,
+      "build_note": "Clauses proven by existing module (273-A). Open: encoder runtime, WebRTC gateway and live streamer process (live host needed)."
+    },
+    {
+      "id": "AUD-00-273-A",
+      "title": "Streamer port family proof: base ports 47989 by 32 to 65514; first free base; 32 UDP ports from 40000",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L997 (## File 00 inventory,)",
+      "spec_line": "698",
+      "spec_text": "Manages native desktop streaming server configuration, self-signed TLS certs, dynamic port-family probing, ha...",
+      "status": "passes",
+      "code_path": "tests/aud-00-273-a-streamer-ports.test.ts",
+      "acceptance": [
+        "tests/aud-00-273-a-streamer-ports.test.ts 3/3 (proof over server/streamer-ports.ts built under AUD-01-001-W; passed first run, no red step; an earlier draft used wrong names and was replaced)."
+      ],
+      "passes": true,
       "order": 175
     },
     {

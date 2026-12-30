@@ -841,3 +841,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-026-A passing: display-capture-binding.ts. Last story. Next: P2 open rows.
 - AUD-01-063-A passing: proof test (no code change; behaviour already built). Note: passed first run.
 - AUD-04-008-D passing: browser-bounds-text.ts.
+- AUD-00-273-A passing: proof test. Checkpoint 126 due (5 stories since 125).
