@@ -11,7 +11,7 @@
     "total": 1295,
     "passes_true": 583,
     "passes_false": 712,
-    "blocked": 202,
+    "blocked": 203,
     "by_phase": {
       "review": 9,
       "P1": 491,
@@ -11704,7 +11704,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 499
+      "order": 499,
+      "blocked": true,
+      "reason": "Spec-owner decision: the monthly free allowance threshold value is not in the spec (03 row 203 names it only); the call counters and media credit cap also need the cap value."
     },
     {
       "id": "AUD-03-106",
