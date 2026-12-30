@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1306,
-    "passes_true": 594,
+    "total": 1307,
+    "passes_true": 595,
     "passes_false": 712,
     "blocked": 219,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 255,
+      "P2": 256,
       "P3": 472,
       "P5": 65,
       "P4": 13
@@ -5847,6 +5847,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 201,
+      "build_note": "Open: the remote screen proxy gateway mounted under the team API (HTTP and WebSocket upgrades, viewer pages, cookie on responses). Built: grants (001-T), frame buffer (061-A), viewer cookie rule (061-B)."
+    },
+    {
+      "id": "AUD-01-061-B",
+      "title": "Viewer session cookie attributes",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1098 (## File 01 Architectur)",
+      "spec_line": "195",
+      "spec_text": "Remote Screen Proxy Gateway / HTTP + WebSocket upgrades mounted under Team API / Viewer Session Cookie (Same-Site Strict or Cross-Site Secure over HTTPS/tunnel) + WebRTC session header / Proxies viewer UI pages, auth handshake (60s grant...",
+      "status": "passes",
+      "code_path": "server/viewer-cookie.ts",
+      "acceptance": [
+        "Same-site viewer cookie is SameSite=Strict (Secure over HTTPS or a tunnel); cross-site is SameSite=None and Secure over a secure transport; cross-site over plain HTTP is refused."
+      ],
+      "passes": true,
       "order": 201,
       "build_note": "Built: frame buffer limits (AUD-01-061-A); clipboard paste cap (server/byte-budget.ts), 4 slots (stream-caps.ts), grant TTL (viewer-grants.ts). Open: the WebSocket listener mounted under the Team API (live server not started by entry point); overflow action not named."
     },
