@@ -11,7 +11,7 @@
     "total": 1307,
     "passes_true": 595,
     "passes_false": 712,
-    "blocked": 219,
+    "blocked": 220,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -4928,7 +4928,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 178
+      "order": 178,
+      "blocked": true,
+      "reason": "Live part: renders sandboxed agent HTML artifacts to PNG thumbnails, which needs a headless renderer (Chromium), not installable here. The only numeric rule in the spec is the 255-character suggested filename."
     },
     {
       "id": "AUD-01-012",
