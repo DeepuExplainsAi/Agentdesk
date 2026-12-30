@@ -11,7 +11,7 @@
     "total": 1308,
     "passes_true": 596,
     "passes_false": 712,
-    "blocked": 221,
+    "blocked": 222,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -4735,7 +4735,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 172
+      "order": 172,
+      "blocked": true,
+      "reason": "Spec-owner decision: the interceptor must redact and audit GUI driver actions, but the spec defines no redaction policy (which fields, which values, what the audit records). Transport is built as the per-agent action-tap socket (AUD-01-035-D); it can be attached once the policy is chosen."
     },
     {
       "id": "AUD-00-267",
