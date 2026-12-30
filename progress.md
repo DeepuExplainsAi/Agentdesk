@@ -380,3 +380,11 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 
 ## Checkpoint 127
 714 files, 2474 passed, 2 skipped, 0 failed, EXIT=0. Stories since 126: AUD-03-062-B, AUD-03-049-B, AUD-03-124-B, AUD-00-268-A, AUD-01-029-A (AUD-03-105 blocked).
+
+## Next (core path)
+AUD-01-001 launch, then AUD-00-046 wizard, then the shell (task-order steps 1a, 1b, 1c). Browser P2 rows are live-only and mostly blocked or partially built; see task_plan.md.
+
+## Since checkpoint 127
+- AUD-01-113 blocked (live capture and unnamed health recovery).
+- AUD-00-140-A done: server/oauth-app-form.ts, 3/3. Open: UI and OAuth flow.
+- Blocked elsewhere: AUD-04-069 (needs injected-script browser action), AUD-04-081 (spec gap on throttle responses).
