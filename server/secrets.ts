@@ -16,6 +16,10 @@ function secretAad(id: string): Buffer {
 
 export class Secrets {
   private key: Buffer;
+  /** AUD-00-174: the 32-byte master key that seals stored row values (proxy passwords). A copy, so callers cannot change it. */
+  rowSealKey(): Buffer {
+    return Buffer.from(this.key);
+  }
   constructor(readonly store: Store) {
     const desktopKey = process.env.AGENTDESK_DESKTOP_KEY;
     delete process.env.AGENTDESK_DESKTOP_KEY;

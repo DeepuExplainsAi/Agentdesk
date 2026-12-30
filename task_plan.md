@@ -868,3 +868,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-032-B: live-view gateway (server/live-view-gateway.ts) on a real http server, 401/503, slot release on close (my reading). Entry-server start and token source open.
 - AUD-01-061-B: viewer cookie rule (server/viewer-cookie.ts), 3/3. Parent open: gateway mount under team API.
 - AUD-01-011 blocked: PNG thumbnail renderer needs Chromium.
+- AUD-00-174-B: row key = Secrets.rowSealKey() (32-byte master), round-trip proof (tests/aud-00-174-b-row-key.test.ts, 2/2). Parent open: server.browserproxies.manage handler.

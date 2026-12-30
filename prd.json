@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1307,
-    "passes_true": 595,
+    "total": 1308,
+    "passes_true": 596,
     "passes_false": 712,
     "blocked": 220,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 256,
+      "P2": 257,
       "P3": 472,
       "P5": 65,
       "P4": 13
@@ -4571,6 +4571,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 166,
+      "build_note": "Open: the server.browserproxies.manage action (spec file 02 defines it: add, edit, share or stop sharing local internet with confirm, delete unused) is not in shared/contracts.ts and no handler is registered. Built: address store (174-A), row key source (174-B)."
+    },
+    {
+      "id": "AUD-00-174-B",
+      "title": "Proxy password row key is the secrets master key",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L891 (## File 00 inventory,)",
+      "spec_line": "334",
+      "spec_text": "Configures HTTP, HTTPS, or SOCKS5 host/port/optional username/password, toggles sharing host computer interne...",
+      "status": "passes",
+      "code_path": "server/secrets.ts",
+      "acceptance": [
+        "Secrets.rowSealKey() returns the 32-byte master key, the same on every open; a proxy password sealed with it is not plaintext in the row and reads back through the profile route."
+      ],
+      "passes": true,
       "order": 166,
       "build_note": "Partial. Slice AUD-00-174-A built (store). Open: the server.browserproxies.manage command (action ID not in contracts; row-key source not wired into core), computer-share dialog, and the dialog UI."
     },
