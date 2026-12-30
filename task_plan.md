@@ -834,3 +834,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-060-B passing: crm-bounds.ts. Checkpoint 125 due now (5 stories since 124).
 - Last story: AUD-03-060-B.
 - Checkpoint 125: 704 files, 2435 passed, 2 skipped, 0 failed, EXIT=0.
+- AUD-03-093-B passing: library-folder-limits.ts. (First story after checkpoint 125.)
+- Last story: AUD-03-093-B.
