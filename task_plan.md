@@ -819,3 +819,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Last story: AUD-01-035-C.
 - AUD-03-096-B passing: serialized-writer.ts. DLT-ADD-03 marked blocked (delta file missing; no threshold).
 - Last story: AUD-03-096-B.
+- AUD-04-004-B passing: structuredAnswersAllowed. Checkpoint 124 due now (5 stories since 123).
+- Last story: AUD-04-004-B.

@@ -52,3 +52,10 @@ export function structuredPromptAllowed(input: { questions: StructuredQuestion[]
   }
   return answerTotal <= L.answerChars;
 }
+
+/** Per question: at most 32 answers. Across all questions: at most 100,000 characters of answer text in total. */
+export function structuredAnswersAllowed(questions: string[][]): boolean {
+  if (questions.some((answers) => answers.length > STRUCTURED_PROMPT.answersPerQuestion)) return false;
+  const total = questions.reduce((sum, answers) => sum + answers.reduce((s, a) => s + a.length, 0), 0);
+  return total <= STRUCTURED_PROMPT.answerChars;
+}
