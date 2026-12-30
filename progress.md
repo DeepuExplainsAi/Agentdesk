@@ -394,3 +394,6 @@ AUD-01-001 launch, then AUD-00-046 wizard, then the shell (task-order steps 1a, 
 
 ## Checkpoint 129
 724 files, 2497 passed, 2 skipped, 0 failed, EXIT=0. Stories since 128: AUD-03-096-C, AUD-01-035-D, AUD-01-032-B, AUD-01-061-B, AUD-00-174-B. Blocked: AUD-01-011 (Chromium renderer). AUD-01-082 and AUD-01-089 notes checked: busy producer built; kinds already exist.
+
+## Checkpoint 130
+729 files, 2513 passed, 2 skipped, 0 failed, EXIT=0. Stories since 129: AUD-01-039-A, AUD-01-040-A, AUD-01-038-A, AUD-00-230-B, AUD-00-231-A. Blocked since 129: AUD-00-236, AUD-00-238. Reverted: duplicate AUD-00-224 search executor (existing message worker -A). Lesson: grep the code for the feature as well as checking the ledger id.
