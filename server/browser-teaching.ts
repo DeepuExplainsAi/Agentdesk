@@ -164,6 +164,16 @@ export function recordingAttachment(
 // AUD-03-096-A: a teaching session keeps at most 200 interactive demonstration steps.
 export const TAUGHT_STEP_LIMIT = 200;
 
+/** AUD-03-096: the recorder adds one interactive step; past TAUGHT_STEP_LIMIT it refuses rather than dropping steps. */
+export function assertRecordingHasRoom(recording: { steps: unknown[] }): void {
+  if (recording.steps.length >= TAUGHT_STEP_LIMIT) throw new PublicError('Recording limit reached');
+}
+
+export function recordInteractiveStep<T>(recording: { steps: T[] }, step: T): { steps: T[] } {
+  assertRecordingHasRoom(recording);
+  return { steps: [...recording.steps, step] };
+}
+
 export function appendTaughtStep<T>(steps: T[], step: T): { ok: boolean; steps: T[] } {
   if (steps.length >= TAUGHT_STEP_LIMIT) return { ok: false, steps };
   return { ok: true, steps: [...steps, step] };

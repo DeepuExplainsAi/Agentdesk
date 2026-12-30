@@ -1,4 +1,4 @@
-import { registerBrowserTeaching, recordingAttachment } from './browser-teaching';
+import { assertRecordingHasRoom, recordInteractiveStep, registerBrowserTeaching, recordingAttachment } from './browser-teaching';
 import { idleThresholdMs, reapCandidates } from './browser-reaper';
 import { browserProcedure, type BrowserProcedure } from '../shared/browser-teaching';
 import { rejectConsent, inspectChallenge, safeTabUrl } from './browser-depth';
@@ -378,7 +378,7 @@ export class BrowserService {
           core.store.get<any>('browserRecordings', input.id);
         let recorded: any;
         if (recording?.recording) {
-          if (recording.steps.length >= 100) throw new PublicError('Recording limit reached');
+          assertRecordingHasRoom(recording);
           let selector: string | undefined;
           let recordedTarget = target;
           if (!recordedTarget && input.kind === 'type') recordedTarget = page.locator(':focus');
@@ -494,7 +494,7 @@ export class BrowserService {
         if (recorded)
           core.store.put('browserRecordings', {
             ...recording,
-            steps: [...recording.steps, recorded],
+            steps: recordInteractiveStep(recording, recorded).steps,
           });
         return { ok: true };
       });
