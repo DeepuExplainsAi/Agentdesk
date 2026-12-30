@@ -388,3 +388,6 @@ AUD-01-001 launch, then AUD-00-046 wizard, then the shell (task-order steps 1a, 
 - AUD-01-113 blocked (live capture and unnamed health recovery).
 - AUD-00-140-A done: server/oauth-app-form.ts, 3/3. Open: UI and OAuth flow.
 - Blocked elsewhere: AUD-04-069 (needs injected-script browser action), AUD-04-081 (spec gap on throttle responses).
+
+## Checkpoint 128
+719 files, 2486 passed, 2 skipped, 0 failed, EXIT=0. Stories since 127: AUD-00-140-A, AUD-00-255-D, AUD-04-069-G, AUD-00-267-C. Reverted a duplicate (AUD-01-088). Mock self-verify 26 passed, 1 blocked.
