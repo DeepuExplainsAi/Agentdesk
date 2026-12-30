@@ -815,3 +815,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Last story: AUD-01-034-B.
 - AUD-01-030-B passing: egress-reconnect.ts.
 - Last story: AUD-01-030-B.
+- AUD-01-035-C passing: action-tap-safety.ts. Note: the 030-B module was written before its test in one step; red was then confirmed by moving the module aside.
+- Last story: AUD-01-035-C.
