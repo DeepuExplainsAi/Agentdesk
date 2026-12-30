@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1293,
-    "passes_true": 581,
+    "total": 1294,
+    "passes_true": 582,
     "passes_false": 712,
     "blocked": 202,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 246,
-      "P3": 469,
+      "P3": 470,
       "P5": 65,
       "P4": 13
     }
@@ -11385,6 +11385,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 484,
+      "build_note": "Built: source and ignored-ref field bounds (062-B). Open: the 2 tables, unique kind, and the cascade with the import path that skips deleted records."
+    },
+    {
+      "id": "AUD-03-062-B",
+      "title": "CRM sync sources and ignored refs: 32-char id, test mode 0/1, label 200, masked hint 8, state and error code enums, non-empty ignored source ref",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1255 (## File 03 Data and co)",
+      "spec_line": "119",
+      "spec_text": "Sources: Source ID (32 chars), Unique Kind; Ignored: Source Ref PK / Sources: Test Mode (0/1), Account Label (<= 200), Masked Key Hint (<= 8), State (syncing, ok, error), Error Code (invalid-key, permission, rate-limited, nullable), Sync...",
+      "status": "passes",
+      "code_path": "server/crm-sources-bounds.ts",
+      "acceptance": [
+        "server/crm-sources-bounds.ts SYNC_SOURCE_SCHEMA and IGNORED_REF_SCHEMA. tests/aud-03-062-b-crm-sources.test.ts 6/6 (red first: module missing). tsc 0 (fixed z.record key arg)."
+      ],
+      "passes": true,
       "order": 484
     },
     {
