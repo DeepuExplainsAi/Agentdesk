@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1279,
-    "passes_true": 567,
+    "total": 1280,
+    "passes_true": 568,
     "passes_false": 712,
     "blocked": 201,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 239,
+      "P2": 240,
       "P3": 462,
       "P5": 65,
       "P4": 13
@@ -5376,6 +5376,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 194,
+      "build_note": "Built: credit window and frame types (030-A), reconnect timing (030-B). Open: the WebRTC data channel and mux transport (live peer needed)."
+    },
+    {
+      "id": "AUD-01-030-B",
+      "title": "Egress channel reconnect: 1 s backoff doubling to 60 s, reset after 30 s healthy, 20 s connect timeout",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1047 (## File 01 Architectur)",
+      "spec_line": "81",
+      "spec_text": "Peer-to-Peer Browser Egress Multiplexer: Routes outbound TCP connections from Computer A's browser tabs across a teammate's Computer B over an encrypted peer-to-peer WebRTC data channel. Uses framed bidirectional Duplex multiplexing (ope...",
+      "status": "passes",
+      "code_path": "server/egress-reconnect.ts",
+      "acceptance": [
+        "server/egress-reconnect.ts egressReconnectDelayMs, egressHealthyReset, egressConnectTimedOut. tests/aud-01-030-b-egress-reconnect.test.ts 4/4 (red confirmed: module moved aside, Cannot find module). tsc 0."
+      ],
+      "passes": true,
       "order": 194,
       "build_note": "Built: frame type list and credit window (AUD-01-030-A). Open: frame codec (wire format not named), multiplexer over the WebRTC data channel (live), and the window size value (not named)."
     },

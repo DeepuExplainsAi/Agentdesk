@@ -813,3 +813,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 123: 694 files, 2395 passed, 2 skipped, 0 failed, EXIT=0 (after AUD-00-267-B, AUD-01-018-B, AUD-01-016-B, AUD-01-033-C, AUD-01-036-B).
 - AUD-01-034-B passing: local-endpoint.ts (pipe name, socket path cap, 0700 dir).
 - Last story: AUD-01-034-B.
+- AUD-01-030-B passing: egress-reconnect.ts.
+- Last story: AUD-01-030-B.
