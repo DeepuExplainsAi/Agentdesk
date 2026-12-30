@@ -11,7 +11,7 @@
     "total": 1299,
     "passes_true": 587,
     "passes_false": 712,
-    "blocked": 203,
+    "blocked": 218,
     "by_phase": {
       "review": 9,
       "P1": 491,
@@ -4754,7 +4754,9 @@
       ],
       "passes": false,
       "order": 174,
-      "build_note": "Built: display sleep lock with idle release (268-A). Open: the native daemon supervisor and accessibility/screen-recording probes (live host), and action tap audit wiring."
+      "build_note": "Built: display sleep lock with idle release (268-A). Open: the native daemon supervisor and accessibility/screen-recording probes (live host), and action tap audit wiring.",
+      "blocked": true,
+      "reason": "Live part only: native daemon supervisor and accessibility/screen-recording probes need a live host. Display sleep lock built (268-A)."
     },
     {
       "id": "AUD-00-268-A",
@@ -4788,7 +4790,9 @@
       ],
       "passes": false,
       "order": 175,
-      "build_note": "Clauses proven by existing module (273-A). Open: encoder runtime, WebRTC gateway and live streamer process (live host needed)."
+      "build_note": "Clauses proven by existing module (273-A). Open: encoder runtime, WebRTC gateway and live streamer process (live host needed).",
+      "blocked": true,
+      "reason": "Live part only: encoder runtime, WebRTC gateway and streamer process need a live host. Port family proven (273-A)."
     },
     {
       "id": "AUD-00-273-A",
@@ -4840,7 +4844,9 @@
       ],
       "passes": false,
       "order": 177,
-      "build_note": "Built: stage timeouts, file cap, keyframe size (AUD-01-010-A). Open: the decoder host window and media protocol partition (live Chromium)."
+      "build_note": "Built: stage timeouts, file cap, keyframe size (AUD-01-010-A). Open: the decoder host window and media protocol partition (live Chromium).",
+      "blocked": true,
+      "reason": "Live part only: decoder host window and isolated media protocol partition need Chromium. Pure stage timeouts, file cap and keyframe size built (010-A)."
     },
     {
       "id": "AUD-01-010-A",
@@ -5010,7 +5016,9 @@
       ],
       "passes": false,
       "order": 182,
-      "build_note": "Built: cascade and timeouts (016-A), focus-per-character and click retries (016-B). Open: live wiring of the engine (Chromium needed)."
+      "build_note": "Built: cascade and timeouts (016-A), focus-per-character and click retries (016-B). Open: live wiring of the engine (Chromium needed).",
+      "blocked": true,
+      "reason": "Live part only: wiring the cascade into the running browser engine needs Chromium. Cascade, timeouts, focus-per-character and click retries built (016-A/B)."
     },
     {
       "id": "AUD-01-016-B",
@@ -5094,7 +5102,9 @@
       ],
       "passes": false,
       "order": 184,
-      "build_note": "Built: dialog decision (018-A) and file chooser policy (018-B). Open: wiring the sub-session to the live page (Chromium needed)."
+      "build_note": "Built: dialog decision (018-A) and file chooser policy (018-B). Open: wiring the sub-session to the live page (Chromium needed).",
+      "blocked": true,
+      "reason": "Live part only: attaching the file-chooser sub-session to the live page needs Chromium. Dialog and chooser policies built (018-A/B)."
     },
     {
       "id": "AUD-01-018-B",
@@ -5183,7 +5193,9 @@
       ],
       "passes": false,
       "order": 187,
-      "build_note": "Built: purge plan (AUD-01-023-A). Open: call scriptEvalPlan from the browser script evaluation path and run the purge (live Chromium)."
+      "build_note": "Built: purge plan (AUD-01-023-A). Open: call scriptEvalPlan from the browser script evaluation path and run the purge (live Chromium).",
+      "blocked": true,
+      "reason": "Live part only: calling the script eval plan and running the purge in the browser needs Chromium. Purge plan built (023-A)."
     },
     {
       "id": "AUD-01-023-A",
@@ -5217,7 +5229,9 @@
       ],
       "passes": false,
       "order": 188,
-      "build_note": "Built: 200-action and 600 s limits (AUD-01-024-A). Open: takeover halt of agent input, element picker pins hidden, login cookie import (live browser)."
+      "build_note": "Built: 200-action and 600 s limits (AUD-01-024-A). Open: takeover halt of agent input, element picker pins hidden, login cookie import (live browser).",
+      "blocked": true,
+      "reason": "Live part only: takeover halt, picker pins and login cookie import need a live browser. 200-action and 600 s limits built (024-A)."
     },
     {
       "id": "AUD-01-024-A",
@@ -5391,7 +5405,9 @@
       ],
       "passes": false,
       "order": 193,
-      "build_note": "Clauses proven (029-A). Open: a live loopback listener over a real Chromium partition (live)."
+      "build_note": "Clauses proven (029-A). Open: a live loopback listener over a real Chromium partition (live).",
+      "blocked": true,
+      "reason": "Live part only: loopback listener over a real Chromium partition. Relay limits and header rules proven (029-A)."
     },
     {
       "id": "AUD-01-029-A",
@@ -5441,7 +5457,9 @@
       ],
       "passes": false,
       "order": 194,
-      "build_note": "Built: credit window and frame types (030-A), reconnect timing (030-B). Open: the WebRTC data channel and mux transport (live peer needed)."
+      "build_note": "Built: credit window and frame types (030-A), reconnect timing (030-B). Open: the WebRTC data channel and mux transport (live peer needed).",
+      "blocked": true,
+      "reason": "Live part only: WebRTC data channel and mux transport need a live peer. Credit window and reconnect timing built (030-A/B)."
     },
     {
       "id": "AUD-01-030-B",
@@ -5543,7 +5561,9 @@
       ],
       "passes": false,
       "order": 197,
-      "build_note": "Built: fit, pointer and dialog rules (033-A), coalesce (033-B), send gate and dimension history (033-C). Open: wiring to the live socket send path."
+      "build_note": "Built: fit, pointer and dialog rules (033-A), coalesce (033-B), send gate and dimension history (033-C). Open: wiring to the live socket send path.",
+      "blocked": true,
+      "reason": "Live part only: wiring the send gate to the live socket needs a running live-view server. Gate, coalesce and dimension rules built (033-A/B/C)."
     },
     {
       "id": "AUD-01-033-C",
@@ -5593,7 +5613,9 @@
       ],
       "passes": false,
       "order": 198,
-      "build_note": "Built: daemon timing (034-A), endpoint naming and owner-only directory (034-B). Open: spawning the bundled daemon with the live Windows pipe and the 2000 ms orphan cleanup wiring."
+      "build_note": "Built: daemon timing (034-A), endpoint naming and owner-only directory (034-B). Open: spawning the bundled daemon with the live Windows pipe and the 2000 ms orphan cleanup wiring.",
+      "blocked": true,
+      "reason": "Live part only: spawning the bundled daemon with the Windows named pipe needs a Windows host. Timing and endpoint naming built (034-A/B)."
     },
     {
       "id": "AUD-01-034-B",
@@ -5693,7 +5715,9 @@
       ],
       "passes": false,
       "order": 200,
-      "build_note": "Built: overlay limits, refresh and auto-hide (036-A), occlusion subtraction (036-B). Open: live OS window bounds feed (desktop run needed)."
+      "build_note": "Built: overlay limits, refresh and auto-hide (036-A), occlusion subtraction (036-B). Open: live OS window bounds feed (desktop run needed).",
+      "blocked": true,
+      "reason": "Live part only: live OS window bounds feed needs a desktop run. Overlay limits and occlusion built (036-A/B)."
     },
     {
       "id": "AUD-01-036-B",
@@ -5813,7 +5837,9 @@
       ],
       "passes": false,
       "order": 203,
-      "build_note": "Clauses proven by existing modules (063-A). Open: mounting the WebSocket upgrade listener on the live server (live server not started in tests)."
+      "build_note": "Clauses proven by existing modules (063-A). Open: mounting the WebSocket upgrade listener on the live server (live server not started in tests).",
+      "blocked": true,
+      "reason": "Live part only: mounting the WebSocket upgrade listener on the live server needs a running server. Gateway limits and token check proven (063-A)."
     },
     {
       "id": "AUD-01-063-A",
@@ -5847,7 +5873,9 @@
       ],
       "passes": false,
       "order": 204,
-      "build_note": "Built: bridge timing, backoff, liveness, early buffer (AUD-01-112-A). Open: the WebRTC peer connection itself (live network), relay of signals, dynamic trimming to wire body budget."
+      "build_note": "Built: bridge timing, backoff, liveness, early buffer (AUD-01-112-A). Open: the WebRTC peer connection itself (live network), relay of signals, dynamic trimming to wire body budget.",
+      "blocked": true,
+      "reason": "Live part only: WebRTC peer connection, signal relay and network need a live network. Bridge timing, backoff, liveness and early buffer built (112-A)."
     },
     {
       "id": "AUD-01-112-A",
@@ -6047,7 +6075,9 @@
       ],
       "passes": false,
       "order": 209,
-      "build_note": "Built: badge aggregation and approval promotion (124-B). Open: the live OS permission probe and the daemon state feed (live host)."
+      "build_note": "Built: badge aggregation and approval promotion (124-B). Open: the live OS permission probe and the daemon state feed (live host).",
+      "blocked": true,
+      "reason": "Live part only: OS permission probe and daemon state feed need a live host. Badge aggregation and approval promotion built (124-B)."
     },
     {
       "id": "AUD-03-124-B",
