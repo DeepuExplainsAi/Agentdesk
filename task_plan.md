@@ -802,3 +802,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-255: already done (provider-timing.ts 300 s / 600 s with env config, tests). Parent passes true.
 - AUD-00-267-B passing: screencast-pacer.ts (interval caller-supplied; spec has no number).
 - Last story: AUD-00-267-B. Next: AUD-00-267 remaining clauses, then P2 browser rows.
+- AUD-01-018-B passing: file-chooser-policy.ts (5000 ms, supply/wait/cancel). Parent open (live wiring).
+- Last story: AUD-01-018-B.

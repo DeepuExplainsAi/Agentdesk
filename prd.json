@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1274,
-    "passes_true": 562,
+    "total": 1275,
+    "passes_true": 563,
     "passes_false": 712,
     "blocked": 201,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 234,
+      "P2": 235,
       "P3": 462,
       "P5": 65,
       "P4": 13
@@ -5045,6 +5045,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 184,
+      "build_note": "Built: dialog decision (018-A) and file chooser policy (018-B). Open: wiring the sub-session to the live page (Chromium needed)."
+    },
+    {
+      "id": "AUD-01-018-B",
+      "title": "File chooser interception: approved paths supplied without the native picker, 5,000 ms wait limit, then cancel",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1035 (## File 01 Architectur)",
+      "spec_line": "54",
+      "spec_text": "Dialog and Native File-Chooser Interception: Unattended modal page dialogs (alerts, confirmations, prompts) are automatically acknowledged while idle so automated tabs never hang, truncating scrubbed alert text at 2,000 characters; durin...",
+      "status": "passes",
+      "code_path": "server/file-chooser-policy.ts",
+      "acceptance": [
+        "server/file-chooser-policy.ts fileChooserDecision and FILE_CHOOSER_WAIT_MS. tests/aud-01-018-b-file-chooser.test.ts 5/5 (red first: module missing). tsc 0."
+      ],
+      "passes": true,
       "order": 184,
       "build_note": "Built: dialog decision and text cut (AUD-01-018-A). Open: call from the page dialog handler in server/browser.ts (currently dismisses, not accepts); file chooser interception (live)."
     },
