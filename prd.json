@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1284,
-    "passes_true": 572,
+    "total": 1285,
+    "passes_true": 573,
     "passes_false": 712,
     "blocked": 202,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 242,
-      "P3": 464,
+      "P3": 465,
       "P5": 65,
       "P4": 13
     }
@@ -12208,6 +12208,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 528,
+      "build_note": "Built: context budget compaction (held, server/compaction.ts) and overflow classification and action (039-A). Open: wiring the action into the provider error path in server/providers.ts (no context-length class exists there today)."
+    },
+    {
+      "id": "AUD-04-039-A",
+      "title": "Context overflow: recognise context-length-exceeded provider strings; one emergency compaction, then fresh-session guidance",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1413 (## File 04 Edge cases)",
+      "spec_line": "84",
+      "spec_text": "Context Window Overflow: Context length exceeded strings trigger emergency compaction or fresh-session fallback guidance.",
+      "status": "passes",
+      "code_path": "server/context-overflow.ts",
+      "acceptance": [
+        "server/context-overflow.ts isContextOverflowText and contextOverflowAction. tests/aud-04-039-a-context-overflow.test.ts 4/4 (red first: module missing). tsc 0. Reading: one emergency compaction per overflow (spec gives no count)."
+      ],
+      "passes": true,
       "order": 528
     },
     {
