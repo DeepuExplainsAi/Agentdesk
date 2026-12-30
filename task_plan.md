@@ -862,3 +862,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-069-G: runInjectedScript (server/script-runner.ts), 4/4. Parent blocked: no agent-facing script action; needs Chromium.
 - AUD-04-003 open: caps are pure (agent-count-caps.ts, channel-memory-caps.ts) and unused; channel memory store does not exist yet.
 - AUD-00-267-C: unloadIdle uses idleThresholdMs(pressure) (900 s normal, 300 s pressure). Test tests/aud-00-267-e-pressure-idle.test.ts. Pressure source still open (no RAM threshold in spec).
+- AUD-01-089: the two missing node kinds (asset, image) already exist in shared/contracts.ts; palette test passes. Build note was stale. Parent stays blocked on the live image provider.
