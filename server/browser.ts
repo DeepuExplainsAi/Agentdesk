@@ -1,5 +1,5 @@
 import { registerBrowserTeaching, recordingAttachment } from './browser-teaching';
-import { reapCandidates } from './browser-reaper';
+import { idleThresholdMs, reapCandidates } from './browser-reaper';
 import { browserProcedure, type BrowserProcedure } from '../shared/browser-teaching';
 import { rejectConsent, inspectChallenge, safeTabUrl } from './browser-depth';
 import type { Secrets } from './secrets';
@@ -54,6 +54,8 @@ export class BrowserService {
   constructor(
     readonly core: Core,
     readonly secrets?: Secrets,
+    /** AUD-00-267: low system memory shortens the idle unload threshold from 900 s to 300 s. */
+    private readonly underPressure: () => boolean = () => false,
   ) {
     for (const tab of core.store.all<BrowserTab>('browserTabs'))
       if (tab.ephemeral) core.store.remove('browserTabs', tab.id);
@@ -615,7 +617,7 @@ export class BrowserService {
     if (focus && focus.tabId !== tab.id)
       throw new PublicError('Focus changed; choose the active tab');
   }
-  async unloadIdle(now = Date.now(), idle = BROWSER_IDLE_UNLOAD_MS) {
+  async unloadIdle(now = Date.now(), idle = idleThresholdMs(this.underPressure())) {
     const tabs = [...this.pages.keys()].flatMap((id) => {
       const tab = this.core.store.get<BrowserTab>('browserTabs', id);
       if (!tab) return [];

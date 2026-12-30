@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1302,
-    "passes_true": 590,
+    "total": 1303,
+    "passes_true": 591,
     "passes_false": 712,
     "blocked": 219,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 251,
+      "P2": 252,
       "P3": 472,
       "P5": 65,
       "P4": 13
@@ -4735,6 +4735,23 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 173,
+      "build_note": "Test first (red: unloaded false under pressure). Pressure source is injected, default no pressure. The RAM threshold that sets low memory is not in the spec; source still open.",
+      "reason": "Open: DOM stabilization, network idle, HTTP and challenge auth, element notes need Chromium to verify. Built: idle reaper (-A), screencast pacer (-B), pressure-aware idle threshold (-C). Pressure source needs a RAM threshold the spec does not give."
+    },
+    {
+      "id": "AUD-00-267-C",
+      "title": "Idle unload uses the 300 s threshold under low memory",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L991 (## File 00 inventory,)",
+      "spec_line": "692",
+      "spec_text": "Controls multi-profile embedded browser views via automated browser debugging protocol, paces screencast fram...",
+      "status": "passes",
+      "code_path": "server/browser.ts",
+      "acceptance": [
+        "unloadIdle uses idleThresholdMs(pressure): a 400 s idle tab stays awake at normal pressure and unloads under low memory (test: tests/aud-00-267-e-pressure-idle.test.ts)."
+      ],
+      "passes": true,
       "order": 173,
       "build_note": "Built: idle reaper (267-A, earlier) and screencast frame pacing (267-B). Open: DOM stabilization and network idle, HTTP and challenge auth, element notes, tab recording, debugger protocol wiring (live Chromium needed for the last)."
     },

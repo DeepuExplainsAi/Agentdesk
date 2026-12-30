@@ -861,3 +861,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-088 clamp was already built (-A timerSleepMs, -B scheduleTick wiring). My duplicate slice was reverted; build note stale. Parent stays blocked on flow links.
 - AUD-04-069-G: runInjectedScript (server/script-runner.ts), 4/4. Parent blocked: no agent-facing script action; needs Chromium.
 - AUD-04-003 open: caps are pure (agent-count-caps.ts, channel-memory-caps.ts) and unused; channel memory store does not exist yet.
+- AUD-00-267-C: unloadIdle uses idleThresholdMs(pressure) (900 s normal, 300 s pressure). Test tests/aud-00-267-e-pressure-idle.test.ts. Pressure source still open (no RAM threshold in spec).
