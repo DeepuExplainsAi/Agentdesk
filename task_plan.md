@@ -877,3 +877,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-224: an existing worker (-A, server/message-search-worker.ts) covers messages. My in-memory executor duplicated it and was reverted. Extend the existing worker to threads and files later.
 - AUD-00-230-B: calendar feed loopback listener (server/calendar-feed-listener.ts), 2/2. Open: entry-server start with persisted secret.
 - AUD-00-231-A: proof of the loopback receiver (existing row 233 mechanism), 3/3. Open: MCP login wiring.
+- AUD-00-240-A: push ingress socket (server/push-ingress.ts), 2/2. Open: entry-server start and onPing wiring.

@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1313,
-    "passes_true": 602,
+    "total": 1314,
+    "passes_true": 603,
     "passes_false": 711,
     "blocked": 222,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 477,
+      "P3": 478,
       "P5": 65,
       "P4": 13
     }
@@ -9890,6 +9890,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 398,
+      "build_note": "Open: start the ingress from the entry server and connect onPing to the push delivery path. Built: the socket and heartbeat (240-A)."
+    },
+    {
+      "id": "AUD-00-240-A",
+      "title": "Local push-signalling ingress socket: wake and webhook pings, heartbeat to each client",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L964 (## File 00 inventory,)",
+      "spec_line": "657",
+      "spec_text": "Persistent local socket receiving webhook/wake pings with periodic heartbeat timer.",
+      "status": "passes",
+      "code_path": "server/push-ingress.ts",
+      "acceptance": [
+        "startPushIngress listens on a local socket (0600 on POSIX); wake and webhook lines call onPing; other kinds and malformed lines are ignored; each connected client gets a heartbeat line on the timer (HEARTBEAT.pingEveryMs by default)."
+      ],
+      "passes": true,
       "order": 398
     },
     {
