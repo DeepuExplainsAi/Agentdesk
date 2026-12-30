@@ -879,3 +879,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-231-A: proof of the loopback receiver (existing row 233 mechanism), 3/3. Open: MCP login wiring.
 - AUD-00-240-A: push ingress socket (server/push-ingress.ts), 2/2. Open: entry-server start and onPing wiring.
 - AUD-00-235 blocked: WebRTC tunnel transport is live-only.
+- AUD-00-229-A: automation server (server/automation-server.ts), 1/1. Bearer on loopback is my scheme choice. Open: token from automation-token-files.ts; entry start.

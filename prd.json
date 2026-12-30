@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1314,
-    "passes_true": 603,
+    "total": 1315,
+    "passes_true": 604,
     "passes_false": 711,
     "blocked": 223,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 478,
+      "P3": 479,
       "P5": 65,
       "P4": 13
     }
@@ -9732,6 +9732,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 391,
+      "build_note": "Open: start the server from the entry with the token from automation-token-files.ts, and map real workspace tools to invoke. Built: the authenticated server (229-A)."
+    },
+    {
+      "id": "AUD-00-229-A",
+      "title": "Authenticated local automation server invokes workspace tools",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L953 (## File 00 inventory,)",
+      "spec_line": "646",
+      "spec_text": "Authenticated local HTTP/IPC server enabling local scripts and subagents to invoke workspace routines and too...",
+      "status": "passes",
+      "code_path": "server/automation-server.ts",
+      "acceptance": [
+        "startAutomationServer on 127.0.0.1: POST /v1/invoke with {tool, args}; a missing or wrong bearer token gets 401 (constant-time compare); a valid call returns the tool result; NOT_FOUND gives 404; bad JSON 400; other paths 404."
+      ],
+      "passes": true,
       "order": 391
     },
     {
