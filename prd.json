@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1301,
-    "passes_true": 589,
+    "total": 1302,
+    "passes_true": 590,
     "passes_false": 712,
     "blocked": 219,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 250,
+      "P2": 251,
       "P3": 472,
       "P5": 65,
       "P4": 13
@@ -6307,7 +6307,23 @@
       "passes": false,
       "order": 216,
       "blocked": true,
-      "reason": "Caps are built and unit-tested (server/script-limits.ts); enforcement needs an injected-script browser action, which the agent browser does not have."
+      "reason": "Caps built (server/script-limits.ts) and the runner that applies them is built (server/script-runner.ts, -G). Live part: the agent-facing script action in the browser tool surface and page evaluation, which needs Chromium; not verifiable here.",
+      "build_note": "Test first (red: module missing). Page is a fake here; no agent-facing script action is wired yet."
+    },
+    {
+      "id": "AUD-04-069-G",
+      "title": "Injected script runner under the source, sleep, timeout and result caps",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1458 (## File 04 Edge cases)",
+      "spec_line": "156",
+      "spec_text": "Script Evaluation and Sleep Bounds: Injected browser scripts cap sleep calls at 25,000 milliseconds, script source length at 20,000 characters, evaluated result size at 1,048,576 bytes, and execution timeout at 120,000 milliseconds. Idle...",
+      "status": "passes",
+      "code_path": "server/script-runner.ts",
+      "acceptance": [
+        "runInjectedScript refuses source past 20,000 characters before the page is touched; passes sleep cap 25,000 ms and clamped timeout (120,000 ms max); refuses results past 1,048,576 bytes without truncation."
+      ],
+      "passes": true,
+      "order": 216
     },
     {
       "id": "AUD-04-070",

@@ -859,3 +859,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 
 - AUD-00-255 parent passes. D: configured stall deadline proof (tests/aud-00-255-c-configured-stall.test.ts, passed first run).
 - AUD-01-088 clamp was already built (-A timerSleepMs, -B scheduleTick wiring). My duplicate slice was reverted; build note stale. Parent stays blocked on flow links.
+- AUD-04-069-G: runInjectedScript (server/script-runner.ts), 4/4. Parent blocked: no agent-facing script action; needs Chromium.
+- AUD-04-003 open: caps are pure (agent-count-caps.ts, channel-memory-caps.ts) and unused; channel memory store does not exist yet.
