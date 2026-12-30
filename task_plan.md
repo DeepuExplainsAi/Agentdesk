@@ -858,3 +858,6 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-140-A: server/oauth-app-form.ts, 3/3 test, tsc 0. Open: UI and OAuth flow.
 
 - AUD-00-255 parent passes. D: configured stall deadline proof (tests/aud-00-255-c-configured-stall.test.ts, passed first run).
+- AUD-01-088 slice B: 60 s sleep clamp and 2 s refire gap (server/routine-sleep-clamp.ts). Not wired into routines.ts yet. Flow links blocked on spec decision.
+- Note: server/routine-timer.ts already exists (do not overwrite). Check path before creating a file.
+- AUD-01-082 stays blocked: busy-session producer and retry built; live busy text not in spec.
