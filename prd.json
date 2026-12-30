@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1287,
-    "passes_true": 575,
+    "total": 1288,
+    "passes_true": 576,
     "passes_false": 712,
     "blocked": 202,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 242,
-      "P3": 467,
+      "P3": 468,
       "P5": 65,
       "P4": 13
     }
@@ -11269,6 +11269,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 482,
+      "build_note": "Built: CRM field bounds (060-B). Open: the 3-table store (customers.ts has no table or cascade today), the normalized search JSON and the partial unique index on the source reference."
+    },
+    {
+      "id": "AUD-03-060-B",
+      "title": "CRM field bounds: customer name 1 to 200, payment method enum or null, 3-letter uppercase currency, external text 500, notes 4000, revision >= 1; tag label 1 to 40; 32-char ids",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1253 (## File 03 Data and co)",
+      "spec_line": "117",
+      "spec_text": "Tags: Tag ID (32 chars); Customers: Customer ID (32 chars), Unique Number >= 1; Joins: (Customer, Tag) PK / Customers: Name (1..200), Status FK, Owner Agent ID, Payment Method (Card Processor, Bank Transfer, Crypto, Digital Wallet, Cash,...",
+      "status": "passes",
+      "code_path": "server/crm-bounds.ts",
+      "acceptance": [
+        "server/crm-bounds.ts CUSTOMER_SCHEMA and TAG_SCHEMA. tests/aud-03-060-b-crm-bounds.test.ts 6/6 (red first: module missing). tsc 0."
+      ],
+      "passes": true,
       "order": 482
     },
     {
