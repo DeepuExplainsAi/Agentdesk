@@ -11,7 +11,7 @@
     "total": 1317,
     "passes_true": 606,
     "passes_false": 711,
-    "blocked": 223,
+    "blocked": 224,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -10388,7 +10388,9 @@
         "0.96.7 delta correction (DLT-MOD-03): the static site cap is 10 MB total and 10 MB per file, 20 files, 10 active sites, 30-day expiration; the 2 MB text in the build note is superseded."
       ],
       "passes": false,
-      "order": 421
+      "order": 421,
+      "blocked": true,
+      "reason": "Spec owner: the blueprint gives no retry count, interval or cap for flushing pending hosted-site terminal webhooks, and no wire format for the deployment build-state event stream. The only webhook curve in the spec is the 60,000 ms code-host cap, which does not cover hosted sites. Also needs a live hosted-site service to test."
     },
     {
       "id": "AUD-01-009",
