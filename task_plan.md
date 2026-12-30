@@ -856,3 +856,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Mock e2e: tests/self-verify.mjs API checks 26 passed, 0 failed; browser flows blocked: no Chromium binary (playwright download host not allowed).
 
 - AUD-00-140-A: server/oauth-app-form.ts, 3/3 test, tsc 0. Open: UI and OAuth flow.
+
+- AUD-00-255 parent passes. D: configured stall deadline proof (tests/aud-00-255-c-configured-stall.test.ts, passed first run).
