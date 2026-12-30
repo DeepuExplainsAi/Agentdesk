@@ -11,7 +11,7 @@
     "total": 1299,
     "passes_true": 587,
     "passes_false": 712,
-    "blocked": 218,
+    "blocked": 219,
     "by_phase": {
       "review": 9,
       "P1": 491,
@@ -5909,7 +5909,9 @@
       ],
       "passes": false,
       "order": 205,
-      "build_note": "Built: 7-day encoder fallback lock (AUD-01-113-A). Open: frame health 30-frame recovery (meaning not named), the streamer capture process (live), OS permission surfacing (live)."
+      "build_note": "Built: 7-day encoder fallback lock (AUD-01-113-A). Open: frame health 30-frame recovery (meaning not named), the streamer capture process (live), OS permission surfacing (live).",
+      "blocked": true,
+      "reason": "Live part and spec gap: the streamer capture process needs a live host, and the 30-frame health recovery meaning is not named in the spec. 7-day encoder fallback lock built (113-A)."
     },
     {
       "id": "AUD-01-113-A",
