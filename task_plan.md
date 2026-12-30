@@ -821,3 +821,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Last story: AUD-03-096-B.
 - AUD-04-004-B passing: structuredAnswersAllowed. Checkpoint 124 due now (5 stories since 123).
 - Last story: AUD-04-004-B.
+- Checkpoint 124: 699 files, 2415 passed, 2 skipped, 0 failed, EXIT=0 (stories since 123: 034-B, 030-B, 035-C, 096-B, 04-004-B).
