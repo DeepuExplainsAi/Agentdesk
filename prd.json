@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1309,
-    "passes_true": 598,
+    "total": 1310,
+    "passes_true": 599,
     "passes_false": 711,
     "blocked": 222,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 473,
+      "P3": 474,
       "P5": 65,
       "P4": 13
     }
@@ -10416,6 +10416,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 427,
+      "build_note": "Open: call manifestWriteDenied from the pre-tool guard and the sandbox rule writer. Built: the pure shield (040-A)."
+    },
+    {
+      "id": "AUD-01-040-A",
+      "title": "Manifest shield denies writes to hidden segments below the writable root",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1062 (## File 01 Architectur)",
+      "spec_line": "124",
+      "spec_text": "Project Manifest Protection Shield: Even within authorized writable folders, pre-tool guards and kernel sandbox rules explicitly deny write access to local agent dot-directories and hidden configuration manifests inside repositories so a...",
+      "status": "passes",
+      "code_path": "server/manifest-shield.ts",
+      "acceptance": [
+        "manifestWriteDenied is true for any hidden segment below the root (.agents, .env, nested .cache), false for ordinary files and for a dot in the root itself; a path outside the root is refused."
+      ],
+      "passes": true,
       "order": 427
     },
     {

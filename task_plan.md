@@ -872,3 +872,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-236 blocked: no wire format in the spec (message schema for frames, DOM state, input).
 - AUD-00-238 blocked: redaction and audit policy not in spec. Transport exists (035-D).
 - AUD-01-039 parent passes: safePath refuses every link (stricter than 40 hops). Proof 039-A.
+- AUD-01-040-A: manifest shield (server/manifest-shield.ts), 3/3. Open: wire into pre-tool guard.
