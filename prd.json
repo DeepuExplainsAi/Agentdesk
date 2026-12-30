@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1295,
-    "passes_true": 583,
+    "total": 1296,
+    "passes_true": 584,
     "passes_false": 712,
     "blocked": 203,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 246,
+      "P2": 247,
       "P3": 471,
       "P5": 65,
       "P4": 13
@@ -6014,6 +6014,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 209,
+      "build_note": "Built: badge aggregation and approval promotion (124-B). Open: the live OS permission probe and the daemon state feed (live host)."
+    },
+    {
+      "id": "AUD-03-124-B",
+      "title": "Computer-use capability: six states aggregate to Ready, Setup Required or Unavailable; accessibility and screen recording approvals promote Permissions Required",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1332 (## File 03 Data and co)",
+      "spec_line": "268",
+      "spec_text": "Unsupported, Permissions Required, Restart Required, Starting, Ready, Error / Aggregates into Ready, Setup Required, or Unavailable capability badges; OS Accessibility and Screen Recording approvals promote Permissions Required to Restar...",
+      "status": "passes",
+      "code_path": "server/computer-use-capability.ts",
+      "acceptance": [
+        "server/computer-use-capability.ts capabilityBadge, promoteOnApprovals. tests/aud-03-124-b-computer-use-capability.test.ts 4 tests (red first: module missing). tsc 0. Reading: Starting maps to Setup Required."
+      ],
+      "passes": true,
       "order": 209
     },
     {

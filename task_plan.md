@@ -846,3 +846,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Last story: AUD-03-062-B.
 - AUD-03-049-B passing: routine-delivery-schema.ts.
 - AUD-03-105 blocked: free allowance threshold value not in spec.
+- AUD-03-124-B passing: computer-use-capability.ts. Stories since 126: 062-B, 049-B, 105 blocked, 124-B.
