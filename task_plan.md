@@ -858,3 +858,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-140-A: server/oauth-app-form.ts, 3/3 test, tsc 0. Open: UI and OAuth flow.
 
 - AUD-00-255 parent passes. D: configured stall deadline proof (tests/aud-00-255-c-configured-stall.test.ts, passed first run).
+- AUD-01-088 clamp was already built (-A timerSleepMs, -B scheduleTick wiring). My duplicate slice was reverted; build note stale. Parent stays blocked on flow links.
