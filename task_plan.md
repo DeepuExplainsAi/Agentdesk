@@ -871,3 +871,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-174-B: row key = Secrets.rowSealKey() (32-byte master), round-trip proof (tests/aud-00-174-b-row-key.test.ts, 2/2). Parent open: server.browserproxies.manage handler.
 - AUD-00-236 blocked: no wire format in the spec (message schema for frames, DOM state, input).
 - AUD-00-238 blocked: redaction and audit policy not in spec. Transport exists (035-D).
+- AUD-01-039 parent passes: safePath refuses every link (stricter than 40 hops). Proof 039-A.

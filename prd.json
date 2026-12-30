@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1308,
-    "passes_true": 596,
-    "passes_false": 712,
+    "total": 1309,
+    "passes_true": 598,
+    "passes_false": 711,
     "blocked": 222,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 472,
+      "P3": 473,
       "P5": 65,
       "P4": 13
     }
@@ -10379,7 +10379,25 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
+      "passes": true,
+      "order": 426,
+      "build_note": "Covered by refusing every symbolic link component in server/safe-path.ts (proof 039-A).",
+      "blocked": false,
+      "reason": null
+    },
+    {
+      "id": "AUD-01-039-A",
+      "title": "Symlink chains of any length, including 41 and circular pairs, are refused",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1061 (## File 01 Architectur)",
+      "spec_line": "123",
+      "spec_text": "40-Hop Symlink Traversal Defense: Before allowing writes or provisioning sandbox rules, every path resolves iteratively component-by-component via non-following link inspection. Resolution immediately aborts if link indirection reaches 4...",
+      "status": "passes",
+      "code_path": "server/safe-path.ts",
+      "acceptance": [
+        "safePath refuses a circular symlink pair and a 41-link chain with a Symbolic links error; a plain path resolves."
+      ],
+      "passes": true,
       "order": 426
     },
     {
