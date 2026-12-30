@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1310,
-    "passes_true": 599,
+    "total": 1311,
+    "passes_true": 600,
     "passes_false": 711,
     "blocked": 222,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 474,
+      "P3": 475,
       "P5": 65,
       "P4": 13
     }
@@ -10362,6 +10362,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 425,
+      "build_note": "Open: call authorizeExtraFolders and consolidateFolders from saveAgentConfinement (server/agent-confinement.ts) and the folder panel UI. Built: 038-A pure rules; caps and uniqueness already in agent-confinement.ts."
+    },
+    {
+      "id": "AUD-01-038-A",
+      "title": "Extra folder authorization: root, existence, writability, protected overlap; parent absorbs children",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1060 (## File 01 Architectur)",
+      "spec_line": "117",
+      "spec_text": "Additional Folder Authorization and Exclusions: Each agent gains write access to its own workspace directory, the Shared Root, active Channel folders, and up to 32 user-selected non-overlapping extra folders. Adding an extra folder verif...",
+      "status": "passes",
+      "code_path": "server/folder-authorization.ts",
+      "acceptance": [
+        "authorizeExtraFolders refuses a filesystem root, a missing or read-only folder, and a folder overlapping protected application directories in either direction; consolidateFolders keeps the parent and drops contained children (also for excluded subfolders)."
+      ],
+      "passes": true,
       "order": 425
     },
     {
