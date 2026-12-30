@@ -806,3 +806,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Last story: AUD-01-018-B.
 - AUD-01-016-B passing: target-verify.ts (typing focus check, 3 click attempts).
 - Last story: AUD-01-016-B.
+- AUD-01-033-C passing: frame-flow-gate.ts (send/hold/drop, rolling dimensions).
+- Last story: AUD-01-033-C.
