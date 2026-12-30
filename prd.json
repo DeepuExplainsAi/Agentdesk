@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1299,
-    "passes_true": 587,
+    "total": 1300,
+    "passes_true": 588,
     "passes_false": 712,
     "blocked": 219,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 249,
+      "P2": 250,
       "P3": 472,
       "P5": 65,
       "P4": 13
@@ -4501,6 +4501,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 164,
+      "build_note": "Built test-first; 3/3 passing; tsc 0. UI and OAuth flow still open."
+    },
+    {
+      "id": "AUD-00-140-A",
+      "title": "OAuth app registration field checks",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L857 (## File 00 inventory,)",
+      "spec_line": "296",
+      "spec_text": "Configures registered OAuth Client ID, Client Secret, Scopes, copies host-specific or local-relayed Redirect ...",
+      "status": "passes",
+      "code_path": "server/oauth-app-form.ts",
+      "acceptance": [
+        "Client id required and at most 1,024 characters; secret at most 4,096; scopes at most 2,048; the failing field is named."
+      ],
+      "passes": true,
       "order": 164
     },
     {

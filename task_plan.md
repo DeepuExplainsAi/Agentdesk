@@ -854,3 +854,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-250-A passing: proof test. Stories since checkpoint 127: 250-A.
 - Blocked live-only parents (pure parts built): 01-010, 01-016, 01-018, 01-023, 01-024, 01-029, 01-030, 01-033, 01-034, 01-036, 01-063, 01-112, 03-124, 00-268, 00-273, 01-113 (see prd reasons).
 - Mock e2e: tests/self-verify.mjs API checks 26 passed, 0 failed; browser flows blocked: no Chromium binary (playwright download host not allowed).
+
+- AUD-00-140-A: server/oauth-app-form.ts, 3/3 test, tsc 0. Open: UI and OAuth flow.
