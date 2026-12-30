@@ -827,3 +827,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Open clauses noted: AUD-04-059 (bot route limits, spec range only), AUD-04-080 (mail.ts 10 s vs spec 20 s, needs live socket test).
 - AUD-04-039-A passing: context-overflow.ts.
 - Last story: AUD-04-039-A (2nd story after checkpoint 124).
+- AUD-04-033-B passing: usage-limit-message.ts. (3 stories since checkpoint 124.)
+- Last story: AUD-04-033-B.
