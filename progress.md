@@ -364,3 +364,10 @@ Format: one entry per story: id, result, commit, focused test result, typecheck 
 
 ## Checkpoint 121
 685 files, 2355 passed, 2 skipped, 0 failed. Stories since 120: AUD-04-089-A, AUD-04-078-A, AUD-04-085-A, AUD-04-084-A, AUD-04-092-A.
+
+## Turn 36 status (short)
+- Ledger: total 1283, passes_true 571, passes_false 712 (incl. blocked 202).
+- Checkpoints: 122 (2371 passed), 123 (2395), 124 (2415), all 0 failed.
+- Stories this turn: AUD-00-267-B, AUD-01-018-B, AUD-01-016-B, AUD-01-033-C, AUD-01-036-B, AUD-01-034-B, AUD-01-030-B, AUD-01-035-C, AUD-03-096-B, AUD-04-004-B.
+- Blocked this turn: DLT-ADD-03 (delta spec file missing).
+- Next: remaining P2 browser rows (AUD-00-267 wiring, AUD-01-031, AUD-01-010/011), then P3.
