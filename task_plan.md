@@ -848,3 +848,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-03-105 blocked: free allowance threshold value not in spec.
 - AUD-03-124-B passing: computer-use-capability.ts. Stories since 126: 062-B, 049-B, 105 blocked, 124-B.
 - AUD-00-268-A passing: display-sleep-lock.ts. Stories since 126: 062-B, 049-B, 124-B, 268-A (+105 blocked).
+- AUD-01-029-A passing: proof test; fixed Proxy-Connection hop-by-hop removal in loopback-relay.ts.
+- Stories since 126: 062-B, 049-B, 124-B, 268-A, 029-A. Checkpoint 127 due now.

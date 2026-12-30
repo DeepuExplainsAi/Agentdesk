@@ -113,6 +113,7 @@ export function startLoopbackRelay(options: RelayOptions): Promise<LoopbackRelay
 const HOP_BY_HOP = [
   'connection',
   'keep-alive',
+  'proxy-connection',
   'proxy-authenticate',
   'proxy-authorization',
   'te',
