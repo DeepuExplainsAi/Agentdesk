@@ -12641,7 +12641,7 @@
       ],
       "passes": false,
       "order": 544,
-      "build_note": "Built: heartbeat and ready deadline rules (AUD-04-059-A). Open: applying the rules to the live sockets (phone link keepalive is separate, server/phone-link-socket.ts)."
+      "build_note": "Built: heartbeat and ready deadline rules (AUD-04-059-A). Open: applying them to live sockets (server/phone-link-socket.ts keepalive is separate). Open clause: route-specific ready and call limits 10,000 to 60,000 ms for bot and community bridges; the spec gives only the range, not the per-route mapping (spec-owner decision)."
     },
     {
       "id": "AUD-04-059-A",
@@ -12953,7 +12953,7 @@
       ],
       "passes": false,
       "order": 553,
-      "build_note": "Built: five mail deadlines (AUD-04-080-A). Open: applying the deadlines to the live IMAP and SMTP clients (server/mail-pool-policy.ts exists for pool rules)."
+      "build_note": "Built: five mail deadlines (AUD-04-080-A). Open: applying them to the live IMAP and SMTP clients. server/mail.ts L52 still uses 10,000 ms for connect and greeting (spec: 20,000 ms); the change needs a live socket test."
     },
     {
       "id": "AUD-04-080-A",

@@ -824,3 +824,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Checkpoint 124: 699 files, 2415 passed, 2 skipped, 0 failed, EXIT=0 (stories since 123: 034-B, 030-B, 035-C, 096-B, 04-004-B).
 - AUD-04-061-B passing: peer-fallback.ts.
 - Last story: AUD-04-061-B (story 2 after checkpoint 124).
+- Open clauses noted: AUD-04-059 (bot route limits, spec range only), AUD-04-080 (mail.ts 10 s vs spec 20 s, needs live socket test).
