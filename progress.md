@@ -397,3 +397,4 @@ AUD-01-001 launch, then AUD-00-046 wizard, then the shell (task-order steps 1a, 
 
 ## Checkpoint 130
 729 files, 2513 passed, 2 skipped, 0 failed, EXIT=0. Stories since 129: AUD-01-039-A, AUD-01-040-A, AUD-01-038-A, AUD-00-230-B, AUD-00-231-A. Blocked since 129: AUD-00-236, AUD-00-238. Reverted: duplicate AUD-00-224 search executor (existing message worker -A). Lesson: grep the code for the feature as well as checking the ledger id.
+- Checkpoint 131 at 0c814b20: 733 files, 2522 passed, 2 skipped, 0 failed, EXIT=0 (/tmp/checkpoint131.log).
