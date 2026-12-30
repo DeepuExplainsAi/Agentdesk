@@ -797,3 +797,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-003-C passing (5/5, red first).
 - AUD-04-030-B passing (4/4, red first). (Id -A was not used: the row was inserted as -B without checking -A first; AUD-04-030-A does not exist in the ledger.)
 - Checkpoint 122 (/tmp/vitest_loop122.log): 689 files, 2371 passed, 2 skipped, 0 failed, EXIT=0.
+
+## Turn 36 (new sandbox, re-cloned from origin 1d10764a)
+- AUD-00-255: already done (provider-timing.ts 300 s / 600 s with env config, tests). Parent passes true.
+- AUD-00-267-B passing: screencast-pacer.ts (interval caller-supplied; spec has no number).
+- Last story: AUD-00-267-B. Next: AUD-00-267 remaining clauses, then P2 browser rows.
