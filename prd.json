@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1278,
-    "passes_true": 566,
+    "total": 1279,
+    "passes_true": 567,
     "passes_false": 712,
     "blocked": 201,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 238,
+      "P2": 239,
       "P3": 462,
       "P5": 65,
       "P4": 13
@@ -5512,6 +5512,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 198,
+      "build_note": "Built: daemon timing (034-A), endpoint naming and owner-only directory (034-B). Open: spawning the bundled daemon with the live Windows pipe and the 2000 ms orphan cleanup wiring."
+    },
+    {
+      "id": "AUD-01-034-B",
+      "title": "Local IPC endpoint: UUID named pipe on Windows, owner-only socket path within the OS cap on POSIX, 0700 directory check",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1051 (## File 01 Architectur)",
+      "spec_line": "95",
+      "spec_text": "Daemon Supervision and Local Transport: Spawns the bundled compiled Desktop Automation Daemon monitored via standard-input parent liveness inheritance and socket readiness probing (200 ms polling intervals up to 20,000 ms startup timeout...",
+      "status": "passes",
+      "code_path": "server/local-endpoint.ts",
+      "acceptance": [
+        "server/local-endpoint.ts localEndpoint and socketDirModeOk. tests/aud-01-034-b-local-endpoint.test.ts 5/5 (red first: module missing). tsc 0."
+      ],
+      "passes": true,
       "order": 198,
       "build_note": "Built: readiness and orphan timing (AUD-01-034-A). Socket path cap is in server/local-pipe.ts (104). Open: spawn of the bundled daemon, parent-liveness stdin, and the 0700 owner-locked socket (live)."
     },
