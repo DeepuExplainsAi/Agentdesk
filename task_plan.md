@@ -874,3 +874,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-039 parent passes: safePath refuses every link (stricter than 40 hops). Proof 039-A.
 - AUD-01-040-A: manifest shield (server/manifest-shield.ts), 3/3. Open: wire into pre-tool guard.
 - AUD-01-038-A: folder authorization and consolidation (server/folder-authorization.ts), 5/5. Open: wire into saveAgentConfinement and the folder panel.
+- AUD-00-224: an existing worker (-A, server/message-search-worker.ts) covers messages. My in-memory executor duplicated it and was reverted. Extend the existing worker to threads and files later.
