@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1277,
-    "passes_true": 565,
+    "total": 1278,
+    "passes_true": 566,
     "passes_false": 712,
     "blocked": 201,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 237,
+      "P2": 238,
       "P3": 462,
       "P5": 65,
       "P4": 13
@@ -5580,6 +5580,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 200,
+      "build_note": "Built: overlay limits, refresh and auto-hide (036-A), occlusion subtraction (036-B). Open: live OS window bounds feed (desktop run needed)."
+    },
+    {
+      "id": "AUD-01-036-B",
+      "title": "Overlay occlusion: target minus occluding application rectangles leaves only unobstructed regions",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1053 (## File 01 Architectur)",
+      "spec_line": "103",
+      "spec_text": "Target Window Highlight Overlay and Permission Polling: Highlight Overlay Controller renders transparent, click-through bordered overlays (12 pixel corner radius) around up to 8 concurrent target OS windows (120 pixel minimum target dime...",
+      "status": "passes",
+      "code_path": "server/overlay-occlusion.ts",
+      "acceptance": [
+        "server/overlay-occlusion.ts visibleRegions. tests/aud-01-036-b-occlusion.test.ts 4/4 (red first: module missing). tsc 0."
+      ],
+      "passes": true,
       "order": 200,
       "build_note": "Built: overlay count and size, refresh, auto-hide, display lock release timing (AUD-01-036-A). Open: occlusion subtraction of rectangles; the native overlay window and permission polling (live desktop)."
     },
