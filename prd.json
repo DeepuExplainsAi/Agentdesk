@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1311,
-    "passes_true": 600,
+    "total": 1312,
+    "passes_true": 601,
     "passes_false": 711,
     "blocked": 222,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 475,
+      "P3": 476,
       "P5": 65,
       "P4": 13
     }
@@ -9750,6 +9750,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 392,
+      "build_note": "Open: start the listener from the entry server with the encrypted path secret kept in settings. Built: the feed (calendar-feed.ts) and the loopback listener (230-B)."
+    },
+    {
+      "id": "AUD-00-230-B",
+      "title": "Loopback-only calendar feed listener on 127.0.0.1 with the path secret",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L954 (## File 00 inventory,)",
+      "spec_line": "647",
+      "spec_text": "Local loopback HTTP server dynamically generating standard iCalendar subscription payloads for external calen...",
+      "status": "passes",
+      "code_path": "server/calendar-feed-listener.ts",
+      "acceptance": [
+        "startCalendarFeedListener binds 127.0.0.1 on an ephemeral port; GET /<secret>/routines.ics returns text/calendar; a wrong secret gets 404, POST 405, a foreign Host 421, a page Origin 403."
+      ],
+      "passes": true,
       "order": 392
     },
     {
