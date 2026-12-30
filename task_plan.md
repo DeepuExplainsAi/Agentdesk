@@ -865,3 +865,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-089: the two missing node kinds (asset, image) already exist in shared/contracts.ts; palette test passes. Build note was stale. Parent stays blocked on the live image provider.
 - AUD-03-096-C: recorder cap was 100 in browser.ts; now 200 via assertRecordingHasRoom and recordInteractiveStep (server/browser-teaching.ts). Tests: aud-03-096-c-recorder-cap, browser-teaching.
 - AUD-01-035-D: per-agent action-tap socket (server/action-tap-socket.ts), 3/3 on a real Unix socket. Daemon routing still open.
+- AUD-01-032-B: live-view gateway (server/live-view-gateway.ts) on a real http server, 401/503, slot release on close (my reading). Entry-server start and token source open.

@@ -14,6 +14,11 @@ export class LiveViewSlots {
     return 'ok';
   }
 
+  /** A session whose socket closed gives its slot back. */
+  release(sessionId: string): void {
+    this.slots.delete(sessionId);
+  }
+
   markConnected(sessionId: string): void {
     const s = this.slots.get(sessionId);
     if (s) s.connected = true;

@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1305,
-    "passes_true": 593,
+    "total": 1306,
+    "passes_true": 594,
     "passes_false": 712,
     "blocked": 219,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 254,
+      "P2": 255,
       "P3": 472,
       "P5": 65,
       "P4": 13
@@ -5575,6 +5575,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 196,
+      "build_note": "Open: start the gateway from the entry server (token source not in the spec). Built: 032-A slots and auth, 032-B attach gateway on a real socket."
+    },
+    {
+      "id": "AUD-01-032-B",
+      "title": "Live-view WebSocket server enforces the bearer token and 4-session cap on a real socket",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1049 (## File 01 Architectur)",
+      "spec_line": "88",
+      "spec_text": "Capacity and Auth: Max 4 active live-view sessions; unconnected slots time out after 60 seconds. WebSocket handshakes validate a custom bearer token transmitted in the WebSocket subprotocol list; unauthorized upgrades close immediately w...",
+      "status": "passes",
+      "code_path": "server/live-view-gateway.ts",
+      "acceptance": [
+        "attachLiveViewGateway refuses a missing or wrong bearer subprotocol with 401, refuses a fifth concurrent session with 503, and releases a slot when its socket closes."
+      ],
+      "passes": true,
       "order": 196,
       "build_note": "Built: capacity and slot timeout, upgrade token check (AUD-01-032-A). Open: attach to the live WebSocket server; the server is not started by the entry point."
     },
