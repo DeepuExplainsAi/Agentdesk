@@ -851,3 +851,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-029-A passing: proof test; fixed Proxy-Connection hop-by-hop removal in loopback-relay.ts.
 - Stories since 126: 062-B, 049-B, 124-B, 268-A, 029-A. Checkpoint 127 due now.
 - Checkpoint 127: 714 files, 2474 passed, 2 skipped, 0 failed, EXIT=0.
+- AUD-00-250-A passing: proof test. Stories since checkpoint 127: 250-A.
