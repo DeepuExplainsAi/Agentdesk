@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1290,
-    "passes_true": 578,
+    "total": 1291,
+    "passes_true": 579,
     "passes_false": 712,
     "blocked": 202,
     "by_phase": {
       "review": 9,
       "P1": 491,
-      "P2": 243,
+      "P2": 244,
       "P3": 469,
       "P5": 65,
       "P4": 13
@@ -5764,6 +5764,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 203,
+      "build_note": "Clauses proven by existing modules (063-A). Open: mounting the WebSocket upgrade listener on the live server (live server not started in tests)."
+    },
+    {
+      "id": "AUD-01-063-A",
+      "title": "Live browser view gateway proof: JPEG 85, 4 sessions, 60 s unconnected TTL, 4 in flight, 4 MiB buffer, 1 s coalesce, subprotocol token constant-time match",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1100 (## File 01 Architectur)",
+      "spec_line": "197",
+      "spec_text": "Live Browser View WebSocket Gateway / Mounted WebSocket upgrade listener / WebSocket subprotocol token extraction + constant-time match / Streams live JPEG 85-quality embedded browser frames (4 max sessions, 60s unconnected TTL, 4 frames...",
+      "status": "passes",
+      "code_path": "tests/aud-01-063-a-live-view-gateway.test.ts",
+      "acceptance": [
+        "tests/aud-01-063-a-live-view-gateway.test.ts 4/4 (proof test over server/live-view-slots.ts, frame-flow.ts, frame-flow-gate.ts; passed first run because the behaviour was already built; no red step)."
+      ],
+      "passes": true,
       "order": 203
     },
     {
