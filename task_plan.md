@@ -844,3 +844,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-273-A passing: proof test. Checkpoint 126 due (5 stories since 125).
 - AUD-03-062-B passing: crm-sources-bounds.ts.
 - Last story: AUD-03-062-B.
+- AUD-03-049-B passing: routine-delivery-schema.ts.

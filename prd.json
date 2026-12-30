@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1294,
-    "passes_true": 582,
+    "total": 1295,
+    "passes_true": 583,
     "passes_false": 712,
     "blocked": 202,
     "by_phase": {
       "review": 9,
       "P1": 491,
       "P2": 246,
-      "P3": 470,
+      "P3": 471,
       "P5": 65,
       "P4": 13
     }
@@ -11119,6 +11119,22 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
+      "order": 471,
+      "build_note": "Built: field and status shapes (049-B). Open: the 2 tables with cascade FKs, the status retry index, and the outbound dispatcher."
+    },
+    {
+      "id": "AUD-03-049-B",
+      "title": "Routine deliveries and destinations: six delivery statuses, attempts >= 0, destination routine id and platform",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1242 (## File 03 Data and co)",
+      "spec_line": "96",
+      "spec_text": "Destinations: Routine ID PK; Deliveries: Run ID PK / Destinations: Cascading FK to Agent Routines, Connection ID (FK), Platform, Connection & Place Metadata, Updated Timestamp. Deliveries: Cascading FK to Agent Routine Runs, Target Snaps...",
+      "status": "passes",
+      "code_path": "server/routine-delivery-schema.ts",
+      "acceptance": [
+        "server/routine-delivery-schema.ts DELIVERY_SCHEMA, DESTINATION_SCHEMA, DELIVERY_STATUSES. tests/aud-03-049-b-routine-deliveries.test.ts 4/4 (red confirmed: module moved aside, Cannot find module; restored). tsc 0."
+      ],
+      "passes": true,
       "order": 471
     },
     {
