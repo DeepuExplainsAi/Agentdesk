@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1346,
-    "passes_true": 637,
+    "total": 1347,
+    "passes_true": 638,
     "passes_false": 709,
     "blocked": 278,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 266,
       "P3": 495,
-      "P5": 71,
+      "P5": 72,
       "P4": 13
     }
   },
@@ -15166,7 +15166,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 607
+      "order": 607,
+      "build_note": "Built: quit protection mode decision (AUD-03-100-A). Open: persisted settings for the mode and the other toggles (launch at login, keep running, prevent sleep, keep awake on battery, hardware acceleration), and the desktop quit wiring."
+    },
+    {
+      "id": "AUD-03-100-A",
+      "title": "Quit Protection Guard mode: working (default) asks only while agents work; always asks; never does not ask; unknown mode refused",
+      "phase": "P5",
+      "source": "docs/blueprint-crosswalk.md L1298 (## File 03 Data and co)",
+      "spec_line": "193",
+      "spec_text": "OS Lifecycle and Quit Guard: Launch at Login Boolean, Keep Running in Background Boolean, Prevent System Sleep Toggle, Keep Awake on Battery Toggle, Use Hardware GPU Acceleration Toggle, and Quit Protection Guard (\"working\" default; alte...",
+      "status": "passes",
+      "code_path": "server/quit-guard.ts",
+      "acceptance": [
+        "quitGuard takes mode (default working). always asks with no agents; never quits without asking with agents working; unknown mode throws. Tests: tests/aud-03-100-a-quit-protection-mode.test.ts (4 tests); the 00-039-A quit guard test still passes (7/7 together)."
+      ],
+      "passes": true,
+      "order": 607,
+      "note": "Test-first: the always and never cases failed under the old decision (3 red). Persisting the mode setting, the toggles (launch at login, keep in background, sleep, GPU) and the desktop wiring remain open."
     },
     {
       "id": "AUD-03-107",
