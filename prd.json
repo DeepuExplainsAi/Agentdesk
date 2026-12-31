@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1320,
-    "passes_true": 609,
+    "total": 1321,
+    "passes_true": 610,
     "passes_false": 711,
     "blocked": 225,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 484,
+      "P3": 485,
       "P5": 65,
       "P4": 13
     }
@@ -13473,7 +13473,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 550
+      "order": 550,
+      "build_note": "Open: wiring disconnectAction into the messaging socket close path. Built: mapping and backoff (076-A)."
+    },
+    {
+      "id": "AUD-04-076-A",
+      "title": "Messaging disconnect mapping: 401 logout, 403/411 halt, 440 yield, 408 pairing restart, 428/500/503/515 backoff",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1470 (## File 04 Edge cases)",
+      "spec_line": "173",
+      "spec_text": "Protocol Disconnect Status Mapping: 401 Logged Out: Invalidates stored device keys immediately, halts background reconnects, and prompts user to re-link device. 403 Forbidden / 411 Multi-Device Mismatch: Halts reconnects with actionable ...",
+      "status": "passes",
+      "code_path": "server/disconnect-mapping.ts",
+      "acceptance": [
+        "disconnectAction maps the codes to the spec actions (pairing link wait 180 s, one restart); reconnectDelayMs runs 2,000 ms doubling to 30,000 ms, reset by 60 s stable uptime; unlisted codes map to none."
+      ],
+      "passes": true,
+      "order": 550,
+      "note": "Test first (red: module missing). Wiring into the messaging socket close handler is open."
     },
     {
       "id": "AUD-04-078",
