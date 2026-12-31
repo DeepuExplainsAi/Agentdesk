@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1349,
-    "passes_true": 640,
+    "total": 1350,
+    "passes_true": 641,
     "passes_false": 709,
     "blocked": 278,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 266,
       "P3": 495,
-      "P5": 74,
+      "P5": 75,
       "P4": 13
     }
   },
@@ -14812,7 +14812,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 593
+      "order": 593,
+      "build_note": "Built: packaged entry check with reasons (AUD-01-005-A). Open: native error dialog with installer recovery offer, headless exit path, and calling the check before the runtime import."
+    },
+    {
+      "id": "AUD-01-005-A",
+      "title": "Packaged entry check: package metadata present and parseable with name and main, and the main entry module exists; reasons reported",
+      "phase": "P5",
+      "source": "docs/blueprint-crosswalk.md L1017 (## File 01 Architectur)",
+      "spec_line": "20",
+      "spec_text": "Early Packaged Resource Check: Before importing the primary coordinator runtime, the minimal entry bootstrap verifies module readability. If syntax corruption or missing package configuration metadata is detected in a packaged build, The...",
+      "status": "passes",
+      "code_path": "desktop/packaged-entry-check.ts",
+      "acceptance": [
+        "checkPackagedEntry returns ok for a complete package; missing-package-metadata, corrupt-package-metadata (unparseable or no name or main), and missing-entry-module otherwise. Tests: tests/aud-01-005-a-packaged-entry-check.test.ts (4 tests)."
+      ],
+      "passes": true,
+      "order": 593,
+      "note": "Test-first: red run on the missing module, then green 4/4. The native OS error dialog, the headless exit code, and calling the check before the main runtime import remain open (need the packaged build and a display)."
     },
     {
       "id": "AUD-01-006",
