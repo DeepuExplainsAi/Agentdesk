@@ -5053,7 +5053,7 @@
       ],
       "passes": false,
       "order": 181,
-      "build_note": "Open: frame auto-attachment with 12 nested sub-frames and 8 focus levels, pruning closed frames. Built: lease counter (015-A)."
+      "build_note": "Open: wiring the lease counter into the browser engine action path (server/browser.ts uses the Playwright context; attaching the protocol needs Chromium to verify). Built: lease counter, retained holds, and 12 sub-frame and 8 focus-level limits with pruning (AUD-01-015-A, existing)."
     },
     {
       "id": "AUD-01-015-A",
