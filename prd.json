@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 1327,
-    "passes_true": 616,
-    "passes_false": 711,
+    "passes_true": 617,
+    "passes_false": 710,
     "blocked": 225,
     "by_phase": {
       "review": 9,
@@ -12746,9 +12746,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
+      "passes": true,
       "order": 525,
-      "build_note": "Proof: the stall timer in server/provider-pool.ts (checkStall, isStalled) and tests/aud-00-255-b-stall-idle-config.test.ts (5/5). The earlier note saying no stall deadline exists was stale."
+      "build_note": "Proof: the stall timer in server/provider-pool.ts (checkStall, isStalled) and tests/aud-00-255-b-stall-idle-config.test.ts (5/5). The earlier note saying no stall deadline exists was stale.",
+      "reason": "Stream stall clause built and tested: provider-pool.ts checkStall with isStalled; proof in tests/aud-00-255-b-stall-idle-config.test.ts (5/5), AUD-04-035-A."
     },
     {
       "id": "AUD-04-035-A",
