@@ -1,6 +1,6 @@
 // Spec file 01 row (AUD-01-007-A): keeps the run marker live. Clock and scheduler are injected so the
 // heartbeat is testable without real time. The marker is written on start, every 60 s, and on quit or crash.
-import { createRunMarker, heartbeat, recordCrash, requestQuit, RUN_MARKER_HEARTBEAT_MS, setLifecycle, writeRunMarker, type RunMarker } from './run-marker';
+import { createRunMarker, heartbeat, markOsShutdown, markSleep, markWake, recordCrash, requestQuit, RUN_MARKER_HEARTBEAT_MS, setLifecycle, writeRunMarker, type RunMarker } from './run-marker';
 
 export type Scheduled = { clear(): void };
 
@@ -31,6 +31,18 @@ export function startRunMarker(opts: {
     quit(reason: 'update' | 'session-end') {
       stop();
       marker = setLifecycle(requestQuit(marker, reason), 'exited');
+      writeRunMarker(opts.file, marker);
+    },
+    sleep() {
+      marker = markSleep(marker);
+      writeRunMarker(opts.file, marker);
+    },
+    wake() {
+      marker = markWake(marker);
+      writeRunMarker(opts.file, marker);
+    },
+    osShutdown() {
+      marker = markOsShutdown(marker);
       writeRunMarker(opts.file, marker);
     },
     crash(error: unknown) {
