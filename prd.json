@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1332,
-    "passes_true": 622,
+    "total": 1333,
+    "passes_true": 623,
     "passes_false": 710,
     "blocked": 230,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 260,
-      "P3": 493,
+      "P3": 494,
       "P5": 65,
       "P4": 13
     }
@@ -6836,7 +6836,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 235
+      "order": 235,
+      "build_note": "Built: menu bar model (037-A). Open: applying it through Electron Menu in desktop/main.ts and the Quit confirm dialog at runtime (a display is needed to verify)."
+    },
+    {
+      "id": "AUD-00-037-A",
+      "title": "Native menu bar model: Application, Edit, View and Window menus with macOS-only app items and the Quit confirm",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L747 (## File 00 inventory,)",
+      "spec_line": "59",
+      "spec_text": "OS top-level menu structure comprising:",
+      "status": "passes",
+      "code_path": "server/menu-bar-model.ts",
+      "acceptance": [
+        "buildMenuBarModel returns four menus in spec order; Hide, Hide Others and Unhide only on macOS; Quit on macOS carries a hold-or-active-agents confirm; hidden Close Developer Tools item."
+      ],
+      "passes": true,
+      "order": 235,
+      "note": "Test first (red: module missing). Accelerators (Settings CmdOrCtrl+comma, Quit, Escape for hidden close) are build choices. Live: applying the model with Electron Menu needs a display."
     },
     {
       "id": "AUD-00-038",
