@@ -111,3 +111,17 @@ export function readStartAttempts(file: string, appVersion: string): StartAttemp
   if (!existsSync(file)) return defaultStartAttempts(appVersion);
   return parseStartAttempts(readFileSync(file, 'utf8'), appVersion);
 }
+
+/** Counts one process start on disk. Returns whether the boot counter now needs recovery. */
+export function bootAttempt(file: string, appVersion: string, now: number): { recoveryNeeded: boolean; state: StartAttempts } {
+  const state = beginBoot(readStartAttempts(file, appVersion), appVersion, now);
+  writeStartAttempts(file, state);
+  return { recoveryNeeded: needsRecovery(state), state };
+}
+
+/** Called once the app is ready: the current boot reached running, so the count resets on disk. */
+export function bootReachedRunning(file: string, appVersion: string): void {
+  const current = readStartAttempts(file, appVersion);
+  if (!current.currentBoot) return;
+  writeStartAttempts(file, markRunning(current, appVersion));
+}
