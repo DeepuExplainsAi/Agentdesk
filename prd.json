@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1344,
-    "passes_true": 635,
+    "total": 1345,
+    "passes_true": 636,
     "passes_false": 709,
     "blocked": 278,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 265,
+      "P2": 266,
       "P3": 495,
       "P5": 70,
       "P4": 13
@@ -5174,7 +5174,23 @@
       ],
       "passes": false,
       "order": 183,
-      "build_note": "Partial. Slice AUD-01-017-A (pure verdict). Open: sample the live page at 25 ms and call settleVerdict in server/browser.ts after navigation and clicks; the initial-load sequence."
+      "build_note": "Built: thresholds and verdict (-A), settle loop with injected clock and sampler (AUD-01-017-B). Open: live page sampler and call sites in the browser engine (need Chromium)."
+    },
+    {
+      "id": "AUD-01-017-B",
+      "title": "Settle loop: samples the page every 25 ms and returns settled, waiting or timeout from settleVerdict, with an injected clock and sampler",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1034 (## File 01 Architectur)",
+      "spec_line": "52",
+      "spec_text": "Quiescence and Page Stabilization Synchronization: Following navigation or clicks, settle verification waits for an animation-frame repaint (1,500 ms frame drop guard), DOM mutation quiescence (150 ms quiet threshold up to 30,000 ms), an...",
+      "status": "passes",
+      "code_path": "server/page-settle.ts",
+      "acceptance": [
+        "awaitSettled returns settled on a quiet page after domQuietMs, timeout when the DOM never quiets at domMaxMs, settles after frameGuardMs without a repaint, and a request in flight past networkBusyMs does not hold. Tests: tests/aud-01-017-b-settle-loop.test.ts (4 tests) with -A at 10/10 together."
+      ],
+      "passes": true,
+      "order": 183,
+      "note": "Test-first: module written after the red run (module missing). The live sampler (page.evaluate for frames and DOM mutations, request events) and the call sites in the browser engine remain open; they need Chromium."
     },
     {
       "id": "AUD-01-017-A",
