@@ -419,6 +419,17 @@ export const commandSchemas = {
   }),
   'browser.close': z.object({ id }),
   'browser.agentClose': z.object({ id, agentId: id }),
+  // AUD-00-174-C: add, edit or delete an address proxy (share and stop-share are a later clause).
+  // One flat object (not a union) so the MCP tool schema stays type object; the store checks the fields per action.
+  'server.browserproxies.manage': z.object({
+    action: z.enum(['add', 'edit', 'delete']),
+    proxyId: z.string().regex(/^[0-9a-f]{32}$/).optional(),
+    scheme: z.enum(['socks5', 'http', 'https']).optional(),
+    host: z.string().min(1).max(255).optional(),
+    port: z.number().int().min(1).max(65535).optional(),
+    username: z.string().max(255).optional(),
+    password: z.string().max(4096).optional(),
+  }),
   'browser.focus': z.object({ id }),
   'browser.session': z.object({
     agentId: id,

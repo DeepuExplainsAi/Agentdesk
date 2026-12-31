@@ -65,6 +65,7 @@ import { bootOrder } from './boot-plan';
 import { registerWorkspaceDiscovery } from './workspace-discovery-command';
 import { registerThreadDeletions } from './thread-deletions';
 import { Secrets } from './secrets';
+import { registerBrowserProxyManage } from './browser-proxy-manage';
 import { registerProviders } from './providers';
 import { Routines } from './routines';
 import type { Routine } from '../shared/types';
@@ -105,6 +106,8 @@ const stallMonitor = startStallMonitor({
   onCapture: (episode) => stallLog.append(stallEpisodeLine(episode, Date.now())),
 });
 const secrets = new Secrets(core.store);
+// Spec file 02 (AUD-00-174-C): the browser proxy add, edit and delete action.
+registerBrowserProxyManage(core, secrets);
 // AUD-03-112: a provider with no credential holds its lanes at sign-in.
 runtime.providerSignedIn = (providerId) => providerSignedIn(core.store, secrets, providerId);
 registerProviders(core, secrets, runtime);

@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1330,
-    "passes_true": 620,
+    "total": 1331,
+    "passes_true": 621,
     "passes_false": 710,
-    "blocked": 228,
+    "blocked": 229,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 259,
+      "P2": 260,
       "P3": 492,
       "P5": 65,
       "P4": 13
@@ -4572,7 +4572,23 @@
       ],
       "passes": false,
       "order": 166,
-      "build_note": "Open: the server.browserproxies.manage action (spec file 02 defines it: add, edit, share or stop sharing local internet with confirm, delete unused) is not in shared/contracts.ts and no handler is registered. Built: address store (174-A), row key source (174-B)."
+      "build_note": "Built: address store (174-A), row key source (174-B), add/edit/delete action and contract (174-C). Open: share and stop-share of the local internet connection (peer egress bridge, live) with the confirm dialog, and the inline online/offline badge (live)."
+    },
+    {
+      "id": "AUD-00-174-C",
+      "title": "server.browserproxies.manage adds, edits and deletes an address proxy (contract and handler)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L891 (## File 00 inventory,)",
+      "spec_line": "334",
+      "spec_text": "Configures HTTP, HTTPS, or SOCKS5 host/port/optional username/password, toggles sharing host computer interne...",
+      "status": "passes",
+      "code_path": "server/browser-proxy-manage.ts",
+      "acceptance": [
+        "The action accepts add, edit and delete; the store seals the password and refuses to delete a proxy a profile uses. Tests: tests/aud-00-174-c-proxy-manage.test.ts (4 tests) and the 55 contract and MCP files."
+      ],
+      "passes": true,
+      "order": 166,
+      "note": "Test first (red: module missing). Share and stop-share of the local internet connection (peer egress bridge) stays open."
     },
     {
       "id": "AUD-00-174-B",
@@ -5619,7 +5635,9 @@
       ],
       "passes": false,
       "order": 196,
-      "build_note": "Open: start the gateway from the entry server (token source not in the spec). Built: 032-A slots and auth, 032-B attach gateway on a real socket."
+      "build_note": "Open: start the gateway from the entry server (token source not in the spec). Built: 032-A slots and auth, 032-B attach gateway on a real socket.",
+      "blocked": true,
+      "reason": "Spec-owner: the blueprint does not give the live-view gateway a route path or a bearer-token source. Wiring it from the entry server would add a route the blueprint does not define. Built: slots and auth (032-A) and the attach gateway on a real socket (032-B)."
     },
     {
       "id": "AUD-01-032-B",
