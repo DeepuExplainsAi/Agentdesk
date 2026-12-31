@@ -1,3 +1,4 @@
+import { manifestWriteDenied } from './manifest-shield';
 // Spec file 03 row 110 (AUD-03-110-A): per-agent filesystem confinement. Private workspace path, shared root, up to 32
 // authorized extra folders, excluded subfolders, and the workspace-only toggle. Decision (spec gives no default): the toggle
 // starts off.
@@ -89,4 +90,16 @@ export function checkAgentPath(confinement: AgentConfinement, target: string): P
     if (within(path, normal)) return { allowed: true, root: normal };
   }
   return { allowed: false, reason: 'Path is outside the agent folders' };
+}
+
+/**
+ * AUD-01-040-B: the write gate. A write must pass the confinement check, then the manifest shield for the root it
+ * landed under. Hidden segments below the root are refused for writes; reads use checkAgentPath alone.
+ */
+export function checkAgentWrite(confinement: AgentConfinement, target: string): PathCheck {
+  const check = checkAgentPath(confinement, target);
+  if (!check.allowed) return check;
+  if (manifestWriteDenied(target, check.root))
+    return { allowed: false, reason: 'Path is a protected manifest location' };
+  return check;
 }

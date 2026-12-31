@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1318,
-    "passes_true": 607,
+    "total": 1319,
+    "passes_true": 608,
     "passes_false": 711,
     "blocked": 224,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 482,
+      "P3": 483,
       "P5": 65,
       "P4": 13
     }
@@ -10549,7 +10549,23 @@
       ],
       "passes": false,
       "order": 427,
-      "build_note": "Open: call manifestWriteDenied from the pre-tool guard and the sandbox rule writer. Built: the pure shield (040-A)."
+      "build_note": "Open: callers. checkAgentWrite (040-B) is the write gate; the agent tool set (server/agent-tools.ts) has no file-write tool and no sandbox rule writer exists. Built: manifest shield (040-A) and write gate (040-B)."
+    },
+    {
+      "id": "AUD-01-040-B",
+      "title": "Write gate: confinement check then manifest shield (checkAgentWrite)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1062 (## File 01 Architectur)",
+      "spec_line": "124",
+      "spec_text": "Project Manifest Protection Shield: Even within authorized writable folders, pre-tool guards and kernel sandbox rules explicitly deny write access to local agent dot-directories and hidden configuration manifests inside repositories so a...",
+      "status": "passes",
+      "code_path": "server/agent-confinement.ts",
+      "acceptance": [
+        "checkAgentWrite runs checkAgentPath, then refuses a write whose path has a hidden segment below the root (manifestWriteDenied). Reads keep the path check alone."
+      ],
+      "passes": true,
+      "order": 427,
+      "note": "Test first (red: checkAgentWrite missing). The write gate has no production caller yet: the agent tool set has no file-write tool and no sandbox rule writer exists in server. Parent stays open until a caller uses the gate."
     },
     {
       "id": "AUD-01-040-A",
