@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1347,
-    "passes_true": 638,
+    "total": 1348,
+    "passes_true": 639,
     "passes_false": 709,
     "blocked": 278,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 266,
       "P3": 495,
-      "P5": 72,
+      "P5": 73,
       "P4": 13
     }
   },
@@ -14955,7 +14955,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 600
+      "order": 600,
+      "build_note": "Built: barrier collector with conservative missing-source rule (AUD-01-115-A). Open: live source for each of the 14 barriers, starting the watcher from the app, and the hosted-deferral wiring."
+    },
+    {
+      "id": "AUD-01-115-A",
+      "title": "Barrier sources: the 14 idle-restart barriers are read from their own sources; a barrier with no source counts as open",
+      "phase": "P5",
+      "source": "docs/blueprint-crosswalk.md L1162 (## File 01 Architectur)",
+      "spec_line": "335",
+      "spec_text": "14-Blocker Idle Restart Coordinator: Polls every 5 seconds waiting for all 14 active work barriers to clear (active turn, queued message, drain lock, routine run, channel task, provider process, remote desktop control, live browser view,...",
+      "status": "passes",
+      "code_path": "server/idle-barrier-sources.ts",
+      "acceptance": [
+        "collectOpenBarriers returns the open barriers in model order; a missing source counts as open; all clear gives an empty list. Tests: tests/aud-01-115-a-barrier-sources.test.ts (4 tests); idle-restart family 13/13 together."
+      ],
+      "passes": true,
+      "order": 600,
+      "note": "Test-first: module written after the red run (module missing). Live sources for each barrier and starting the watcher (watchIdleRestart has no callers) remain open."
     },
     {
       "id": "AUD-01-116",
