@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1348,
-    "passes_true": 639,
+    "total": 1349,
+    "passes_true": 640,
     "passes_false": 709,
     "blocked": 278,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 266,
       "P3": 495,
-      "P5": 73,
+      "P5": 74,
       "P4": 13
     }
   },
@@ -14830,7 +14830,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 594
+      "order": 594,
+      "build_note": "Built: graphics switch decision (AUD-01-006-A). Open: reading the hardware acceleration preference from disk, the driver-instability signal, and applying the switch in desktop/main.ts before whenReady."
+    },
+    {
+      "id": "AUD-01-006-A",
+      "title": "Graphics fallback decision: software rendering when hardware acceleration is off or the app recovers from driver instability; hardware otherwise",
+      "phase": "P5",
+      "source": "docs/blueprint-crosswalk.md L1018 (## File 01 Architectur)",
+      "spec_line": "21",
+      "spec_text": "Graphics Hardware Acceleration Fallback Guard: Prior to renderer initialization, the main process inspects the Hardware Graphics Acceleration preference stored on disk; if disabled or recovering from graphics driver instability, software...",
+      "status": "passes",
+      "code_path": "desktop/graphics-fallback.ts",
+      "acceptance": [
+        "graphicsSwitch returns hardware when enabled and not recovering, software when disabled, and software when recovering even if enabled. Tests: tests/aud-01-006-a-graphics-fallback.test.ts (3 tests)."
+      ],
+      "passes": true,
+      "order": 594,
+      "note": "Test-first NOT followed: the module and test were written together, and the first run was green. Logic is three cases only. Persisted preference read, the driver-instability signal, and the switch call in desktop/main.ts before whenReady remain open (no preference store exists yet)."
     },
     {
       "id": "AUD-01-007",
