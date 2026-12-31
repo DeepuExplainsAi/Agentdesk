@@ -1,64 +1,62 @@
-// AUD-01-015-A: per-tab debugger lease counter and frame tracking. Pure: the browser engine attaches the protocol.
-export const FRAME_LIMITS = { subFrames: 12, nestingLevels: 8 } as const;
+// Spec file 01 row (AUD-01-015), slice A: reference-counted debugger leases per tab. Instrumentation attaches lazily on the
+// first lease and detaches when the count returns to zero, unless a retained reason (dialog listener, geolocation
+// override, capture) still holds the tab open. Each lease handle releases once; repeats are no-ops.
+export type RetainReason = 'dialog' | 'geolocation' | 'capture';
 
-export type DebuggerHold = 'dialog-listener' | 'geolocation' | 'capture';
+export type LeaseHooks = {
+  attach: (tabId: string) => void;
+  detach: (tabId: string) => void;
+};
 
 export class DebuggerLeases {
-  private count = 0;
-  private holds = new Set<DebuggerHold>();
-  // frame id -> parent frame id (root frames point at 'root') and the nesting depth of each frame.
-  private parents = new Map<string, string>();
-  private depths = new Map<string, number>();
+  private readonly counts = new Map<string, number>();
+  private readonly retained = new Map<string, Set<RetainReason>>();
+  private readonly attached = new Set<string>();
 
-  acquire(): number {
-    this.count++;
-    return this.count;
+  constructor(private readonly hooks: LeaseHooks) {}
+
+  /** Takes one lease on the tab. The returned function releases it; calling it again does nothing. */
+  acquire(tabId: string): () => void {
+    this.counts.set(tabId, (this.counts.get(tabId) ?? 0) + 1);
+    this.settle(tabId);
+    let released = false;
+    return () => {
+      if (released) return;
+      released = true;
+      this.counts.set(tabId, Math.max(0, (this.counts.get(tabId) ?? 0) - 1));
+      this.settle(tabId);
+    };
   }
 
-  release(_token: number): void {
-    if (this.count > 0) this.count--;
+  /** Holds the tab open for a reason until the returned function is called. */
+  retain(tabId: string, reason: RetainReason): () => void {
+    const reasons = this.retained.get(tabId) ?? new Set<RetainReason>();
+    reasons.add(reason);
+    this.retained.set(tabId, reasons);
+    this.settle(tabId);
+    let ended = false;
+    return () => {
+      if (ended) return;
+      ended = true;
+      reasons.delete(reason);
+      if (reasons.size === 0) this.retained.delete(tabId);
+      this.settle(tabId);
+    };
   }
 
-  setHold(hold: DebuggerHold, on: boolean): void {
-    if (on) this.holds.add(hold);
-    else this.holds.delete(hold);
+  isAttached(tabId: string): boolean {
+    return this.attached.has(tabId);
   }
 
-  attached(): boolean {
-    return this.count > 0 || this.holds.size > 0;
-  }
-
-  addFrame(id: string, parent: string): boolean {
-    const parentDepth = parent === 'root' ? 0 : this.depths.get(parent);
-    if (parentDepth === undefined) return false;
-    const depth = parentDepth + 1;
-    if (depth > FRAME_LIMITS.nestingLevels) return false;
-    if (this.parents.size >= FRAME_LIMITS.subFrames) return false;
-    this.parents.set(id, parent);
-    this.depths.set(id, depth);
-    return true;
-  }
-
-  hasFrame(id: string): boolean {
-    return this.parents.has(id);
-  }
-
-  // A closed frame prunes its descendants.
-  removeFrame(id: string): void {
-    if (!this.parents.has(id)) return;
-    const doomed = new Set<string>([id]);
-    let grew = true;
-    while (grew) {
-      grew = false;
-      for (const [child, parent] of this.parents)
-        if (!doomed.has(child) && doomed.has(parent)) {
-          doomed.add(child);
-          grew = true;
-        }
-    }
-    for (const f of doomed) {
-      this.parents.delete(f);
-      this.depths.delete(f);
+  private settle(tabId: string) {
+    const wanted = (this.counts.get(tabId) ?? 0) > 0 || (this.retained.get(tabId)?.size ?? 0) > 0;
+    if (wanted && !this.attached.has(tabId)) {
+      this.attached.add(tabId);
+      this.hooks.attach(tabId);
+    } else if (!wanted && this.attached.has(tabId)) {
+      this.attached.delete(tabId);
+      this.counts.delete(tabId);
+      this.hooks.detach(tabId);
     }
   }
 }

@@ -885,3 +885,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-279 blocked: spec gives no retry curve or event stream wire format for hosted sites.
 - AUD-00-224-B: thread-title FTS (migration 35, server/db.ts), worker generalized, 3/3. Migration 35 raised the supported version to 35; 33 older-DB simulations and version pins updated. Full suite green. Open: file-name index (224-C), route wiring.
 - AUD-01-040-B: write gate checkAgentWrite (confinement then manifest shield), 3/3, tsc 0. Parent open: no write tool or sandbox rule writer to call it.
+- AUD-01-015-A: debugger lease counter (server/debugger-leases.ts), 4/4. Open: frame tree (B).

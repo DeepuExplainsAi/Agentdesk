@@ -5053,7 +5053,7 @@
       ],
       "passes": false,
       "order": 181,
-      "build_note": "Partial. Slice AUD-01-015-A (pure lease and frame tracker). Open: attach the lease around browser actions in server/browser.ts."
+      "build_note": "Open: frame auto-attachment with 12 nested sub-frames and 8 focus levels, pruning closed frames. Built: lease counter (015-A)."
     },
     {
       "id": "AUD-01-015-A",
