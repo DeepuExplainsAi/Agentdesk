@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1319,
-    "passes_true": 608,
+    "total": 1320,
+    "passes_true": 609,
     "passes_false": 711,
-    "blocked": 224,
+    "blocked": 225,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 483,
+      "P3": 484,
       "P5": 65,
       "P4": 13
     }
@@ -5053,7 +5053,9 @@
       ],
       "passes": false,
       "order": 181,
-      "build_note": "Open: wiring the lease counter into the browser engine action path (server/browser.ts uses the Playwright context; attaching the protocol needs Chromium to verify). Built: lease counter, retained holds, and 12 sub-frame and 8 focus-level limits with pruning (AUD-01-015-A, existing)."
+      "build_note": "Open: wiring the lease counter into the browser engine action path (server/browser.ts uses the Playwright context; attaching the protocol needs Chromium to verify). Built: lease counter, retained holds, and 12 sub-frame and 8 focus-level limits with pruning (AUD-01-015-A, existing).",
+      "blocked": true,
+      "reason": "Live part: attaching the lease counter to the browser engine action path needs a real Chromium protocol session to verify. Built: lease counter, retained holds, and 12 sub-frame and 8 focus-level limits (AUD-01-015-A)."
     },
     {
       "id": "AUD-01-015-A",
@@ -13785,7 +13787,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 560
+      "order": 560,
+      "build_note": "Open: wiring codeHostSkipReason into the code-host webhook path and recording skips in delivery history. Built: gates and offline merge (087-A)."
+    },
+    {
+      "id": "AUD-04-087-A",
+      "title": "Code-host anti-loop skip gates: filter, self, chain, refused; offline notice merge window",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1486 (## File 04 Edge cases)",
+      "spec_line": "199",
+      "spec_text": "Code-Host Webhook Anti-Loop Skips: Every inbound event evaluates deterministic skip gates recorded in delivery history: filter (branch, title, label, or bot mismatch), self (events triggered by own automation outputs within a 3,600,000-m...",
+      "status": "passes",
+      "code_path": "server/code-host-skips.ts",
+      "acceptance": [
+        "codeHostSkipReason returns filter, self (3,600,000 ms), chain (3 runs on one item inside 600,000 ms), or refused, in that order; offlineNoticeMerges merges notices within 120,000 ms."
+      ],
+      "passes": true,
+      "order": 560,
+      "note": "Test first (red: module missing). Pure gates. Wiring into the code-host webhook handler and recording skips in delivery history are open."
     },
     {
       "id": "AUD-04-089",
