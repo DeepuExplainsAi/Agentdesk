@@ -399,3 +399,4 @@ AUD-01-001 launch, then AUD-00-046 wizard, then the shell (task-order steps 1a, 
 729 files, 2513 passed, 2 skipped, 0 failed, EXIT=0. Stories since 129: AUD-01-039-A, AUD-01-040-A, AUD-01-038-A, AUD-00-230-B, AUD-00-231-A. Blocked since 129: AUD-00-236, AUD-00-238. Reverted: duplicate AUD-00-224 search executor (existing message worker -A). Lesson: grep the code for the feature as well as checking the ledger id.
 - Checkpoint 131 at 0c814b20: 733 files, 2522 passed, 2 skipped, 0 failed, EXIT=0 (/tmp/checkpoint131.log).
 - Checkpoint 132 at d619ce0d: 738 files, 2549 passed, 2 skipped, 0 failed, EXIT=0. Sandbox was reset mid-turn; repo re-cloned to /tmp/loop from origin. Slices since 131: 224-B, 040-B, 087-A, 076-A, 056-A.
+- Checkpoint 133 at 5420bc86: 742 files, 2560 passed, 2 skipped, 0 failed, EXIT=0. Slices since 132: 046-A, 038-A, 041-A, 036-A, 035-A (proof, parent passes). 003-J reverted (duplicate of 003-C).
