@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1339,
-    "passes_true": 630,
+    "total": 1340,
+    "passes_true": 631,
     "passes_false": 709,
     "blocked": 277,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 263,
       "P3": 495,
-      "P5": 67,
+      "P5": 68,
       "P4": 13
     }
   },
@@ -15013,7 +15013,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 605
+      "order": 605,
+      "build_note": "Built: halt marker schema, reasons, cause chain depth 8, atomic file (AUD-03-073-A). Open: wiring into the startup failure and newer-database paths."
+    },
+    {
+      "id": "AUD-03-073-A",
+      "title": "Startup halt marker: schema 1 atomic JSON, reason newer-database or startup-failed, time, cause chain to depth 8",
+      "phase": "P5",
+      "source": "docs/blueprint-crosswalk.md L1271 (## File 03 Data and co)",
+      "spec_line": "151",
+      "spec_text": "Schema Version 1; Atomic JSON / Halt Reason Enumeration (Newer Database Version or Startup Failed), Application Version, Halted Timestamp Epoch, and Error Cause Chain up to depth 8.",
+      "status": "passes",
+      "code_path": "server/start-halt.ts",
+      "acceptance": [
+        "createHaltMarker (refuses an unknown reason), causeChain to depth 8, atomic write, read and clear. Tests: tests/aud-03-073-a-start-halt.test.ts (5 tests)."
+      ],
+      "passes": true,
+      "order": 605,
+      "note": "Test-first: module written after the red run (module missing). Wiring into the startup failure path remains open."
     },
     {
       "id": "AUD-03-074",
