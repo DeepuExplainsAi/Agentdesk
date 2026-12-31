@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1355,
-    "passes_true": 646,
+    "total": 1356,
+    "passes_true": 647,
     "passes_false": 709,
     "blocked": 278,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 266,
+      "P2": 267,
       "P3": 496,
       "P5": 79,
       "P4": 13
@@ -6183,7 +6183,23 @@
       ],
       "passes": false,
       "order": 207,
-      "build_note": "Built: 200-step cap (096-A), serialized writer (096-B), recorder cap 100 (096-C), open tabs list projection (096-D). Open: the thread owner id (no thread on a tab) and the PiP overlay UI."
+      "build_note": "Built: open tabs projection (-B), D store, read-only owner command browser.openTabs (AUD-03-096-E). Open: PiP rectangle tracking, the PiP overlay and browser state screen (UI)."
+    },
+    {
+      "id": "AUD-03-096-E",
+      "title": "Open tabs read command: browser.openTabs returns the open tabs list (owner, read-only), with focus from the agent focus record and the profile key from the browser context",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1294 (## File 03 Data and co)",
+      "spec_line": "184",
+      "spec_text": "Serialized Single-Permit Disk Writes / Browser State: Open Tabs List (Tab ID, Profile ID, Owner Agent/Thread ID, URL, Focus/Active State, PiP Rectangle Coordinates). Taught Browsing: Saved user demonstration steps (max 200 interactive st...",
+      "status": "passes",
+      "code_path": "server/browser.ts",
+      "acceptance": [
+        "shared/contracts.ts defines browser.openTabs with no input; server/browser.ts registers the handler through openTabsList; server/auth.ts owner-only list and server/core.ts read-only list include it. Tests: tests/aud-03-096-e-open-tabs-command.test.ts (3 tests); contract, MCP, permission, browser and auth family 47 files, 175 passed."
+      ],
+      "passes": true,
+      "order": 207,
+      "note": "Test-first: the source wiring test was red (3 failed) before the four edits. Contract change: consumers (auth gate, core read-only list, MCP) were checked by the family run. PiP rectangles are not tracked on tabs yet, so pip stays undefined. The PiP overlay UI and the browser state screen remain open."
     },
     {
       "id": "AUD-03-096-D",

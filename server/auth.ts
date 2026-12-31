@@ -690,6 +690,7 @@ export class Auth {
           'browser.login',
           'browser.secureInput',
           'browser.loginRequests',
+          'browser.openTabs',
           'provider.accounts',
           'provider.accountAdd',
           'provider.accountAssign',

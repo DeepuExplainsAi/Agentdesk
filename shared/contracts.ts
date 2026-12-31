@@ -448,6 +448,8 @@ export const commandSchemas = {
       .optional(),
   }),
   'browser.loginRequests': z.object({}),
+  // AUD-03-096-E: the browser host's open tabs list (read-only, owner only).
+  'browser.openTabs': z.object({}),
   'browser.login': z.object({
     id,
     vaultId: id.optional(),

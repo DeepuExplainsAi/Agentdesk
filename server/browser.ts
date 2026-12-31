@@ -4,6 +4,7 @@ import { browserProcedure, type BrowserProcedure } from '../shared/browser-teach
 import { rejectConsent, inspectChallenge, safeTabUrl } from './browser-depth';
 import { coordinateAllowed, tabAllowed, typedTextAllowed } from './browser-bounds';
 import { openTabsInSameProfile } from './browser-tab-limit';
+import { openTabsList } from './browser-open-tabs';
 import type { Secrets } from './secrets';
 import { agentAccessLevel, currentActor } from './request-context';
 import { assertSpawnAllowed } from './safe-mode';
@@ -236,6 +237,18 @@ export class BrowserService {
         false,
       );
     });
+    // AUD-03-096-E: the open tabs list. Focus comes from the agent's focus record; PiP rectangles are not tracked yet.
+    core.handlers.set('browser.openTabs', () =>
+      openTabsList(
+        core.store.all<BrowserTab>('browserTabs').map((tab) => ({
+          id: tab.id,
+          agentId: tab.agentId,
+          url: tab.url,
+          focused: core.store.get<any>('browserFocus', tab.agentId)?.tabId === tab.id,
+        })),
+        (agentId) => this.contextKey(agentId),
+      ),
+    );
     core.handlers.set('browser.open', async ({ agentId, url }) => {
       core.require('agents', agentId);
       // AUD-04-008: the tab cap counts the tabs in the agent's profile (dedicated or shared).

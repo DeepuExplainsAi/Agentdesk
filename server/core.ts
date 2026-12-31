@@ -580,6 +580,7 @@ export class Core {
           'provider.agentBackups',
           'browser.snapshot',
           'browser.loginRequests',
+          'browser.openTabs',
           'provider.probe',
           'workflow.versions',
           'workspace.export',
