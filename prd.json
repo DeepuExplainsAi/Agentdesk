@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1353,
-    "passes_true": 644,
+    "total": 1354,
+    "passes_true": 645,
     "passes_false": 709,
     "blocked": 278,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 266,
       "P3": 495,
-      "P5": 78,
+      "P5": 79,
       "P4": 13
     }
   },
@@ -14968,7 +14968,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 597
+      "order": 597,
+      "build_note": "Built: read-only diagnostics surface, 405 for writes, port fallback (AUD-01-069-A). Open: admin recovery controls and the entry wiring that starts it on crash loop or newer database."
+    },
+    {
+      "id": "AUD-01-069-A",
+      "title": "Safe-mode recovery server: read-only diagnostics on GET, 405 for every other method, fallback to another port when the configured port is busy",
+      "phase": "P5",
+      "source": "docs/blueprint-crosswalk.md L1106 (## File 01 Architectur)",
+      "spec_line": "203",
+      "spec_text": "Server Safe-Mode Recovery HTTP Server / Configured host HTTP port (fallback on startup failure) / Read-only safe diagnostic surface + admin recovery controls / Prevents unreachable headless servers when consecutive crash loops (>= 3) or ...",
+      "status": "passes",
+      "code_path": "server/safe-mode-server.ts",
+      "acceptance": [
+        "startSafeModeServer serves diagnostics JSON on GET, refuses POST with 405 without calling anything, and falls back to an ephemeral port on EADDRINUSE. Tests: tests/aud-01-069-a-safe-mode-server.test.ts (2 tests, real sockets on 127.0.0.1)."
+      ],
+      "passes": true,
+      "order": 597,
+      "note": "Test-first: red run on the missing module, then green 2/2. Ephemeral fallback is my choice (spec does not name the fallback port). Admin recovery controls (retry, download versions, export diagnostics, open data folder, quit) are not built; the spec names them only through the 00-030 window. Entry wiring on crash-loop or newer database remains open."
     },
     {
       "id": "AUD-01-099",
