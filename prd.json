@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1333,
-    "passes_true": 623,
+    "total": 1334,
+    "passes_true": 624,
     "passes_false": 710,
     "blocked": 230,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 260,
-      "P3": 494,
+      "P3": 495,
       "P5": 65,
       "P4": 13
     }
@@ -6906,7 +6906,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 237
+      "order": 237,
+      "build_note": "Built: quit guard decision (039-A). Open: the renderer-hung reload dialog, the hold-to-quit reminder and shortcut hint (the hold length is not in the spec), the quit confirmation view, and the dialog rendering (display needed)."
+    },
+    {
+      "id": "AUD-00-039-A",
+      "title": "Quit guard: with agents working, Quit asks (Keep Running in Background or Quit) and warns that agents and routines pause",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L749 (## File 00 inventory,)",
+      "spec_line": "65",
+      "spec_text": "",
+      "status": "passes",
+      "code_path": "server/quit-guard.ts",
+      "acceptance": [
+        "quitGuard returns no prompt with zero active agents; with agents it returns the two choices and the pause warning."
+      ],
+      "passes": true,
+      "order": 237,
+      "note": "Process slip: module and test were written in the same step; the wording failure was caught on the first run, then fixed. Warning wording is a build choice. Live: the dialog and the hold-to-quit overlays need a display."
     },
     {
       "id": "AUD-00-042",
