@@ -11,7 +11,7 @@
     "total": 1340,
     "passes_true": 631,
     "passes_false": 709,
-    "blocked": 277,
+    "blocked": 278,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -14456,7 +14456,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 576
+      "order": 576,
+      "blocked": true,
+      "reason": "Spec-owner: the mandatory version threshold comes from an upstream update service that the spec does not name, so the startup and live-session check has no source to read from. Built: the decision (shared/minimum-version.ts minimumVersionDecision, tests aud-01-001-av-minimum-version-gate and aud-01-001-at-min-version-schedule); no caller yet."
     },
     {
       "id": "AUD-00-013",
