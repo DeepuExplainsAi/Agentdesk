@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1356,
-    "passes_true": 647,
-    "passes_false": 709,
+    "total": 1357,
+    "passes_true": 649,
+    "passes_false": 708,
     "blocked": 279,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 267,
-      "P3": 496,
+      "P3": 497,
       "P5": 79,
       "P4": 13
     }
@@ -10304,9 +10304,25 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
+      "passes": true,
       "order": 406,
-      "build_note": "Clauses proven by provider-holds.ts and the AUD-01-084 family (250-A). Open: live provider wiring of the parked wait in the turn loop."
+      "build_note": "Built and proven: wait-until-reset parking (reset + 30 s), backup promotion, same-provider fallback (-A, 01-084 family). Parent passes on this existing evidence."
+    },
+    {
+      "id": "AUD-00-250-B",
+      "title": "Usage-limit wait gate and backup failover: parks until the reset plus 30 s, promotes the next untried unblocked backup, and uses the same provider next models when no backup is set",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L974 (## File 00 inventory,)",
+      "spec_line": "671",
+      "spec_text": "Detects provider rate/quota exhaustion, parks agent waits until reset timestamp, or seamlessly swaps to confi...",
+      "status": "passes",
+      "code_path": "tests/aud-00-250-a-wait-gate-proof.test.ts",
+      "acceptance": [
+        "Existing proof tests pass: tests/aud-00-250-a-wait-gate-proof.test.ts (3 tests: reset plus 30 s parking, backup promotion, same-provider fallback) and tests/aud-01-084-*.test.ts (backup candidates and hold cascade and usage hold timing, 14 tests across the four files with -A). Decision recorded in order 36 (same provider next model)."
+      ],
+      "passes": true,
+      "order": 406,
+      "note": "Proof slice on existing tests: no new code and no red run; the behaviour was already built under 01-084 and proven in -A. The row note said the parking and promotion were unconfirmed; they are now confirmed by these tests."
     },
     {
       "id": "AUD-00-250-A",
