@@ -886,3 +886,4 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-00-224-B: thread-title FTS (migration 35, server/db.ts), worker generalized, 3/3. Migration 35 raised the supported version to 35; 33 older-DB simulations and version pins updated. Full suite green. Open: file-name index (224-C), route wiring.
 - AUD-01-040-B: write gate checkAgentWrite (confinement then manifest shield), 3/3, tsc 0. Parent open: no write tool or sandbox rule writer to call it.
 - AUD-04-003-J reverted: duplicated the existing host cap (server/agent-caps.ts, AUD-04-003-C). Lesson: grep tests and server for the constant name before writing a slice.
+- AUD-04-048 blocked: spec gives no retry count or delay for transient causes.

@@ -11,7 +11,7 @@
     "total": 1328,
     "passes_true": 618,
     "passes_false": 710,
-    "blocked": 225,
+    "blocked": 226,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -13042,7 +13042,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 533
+      "order": 533,
+      "blocked": true,
+      "reason": "Spec-owner decision: the blueprint gives no retry count, delay or cap for the transient causes (stalled, timeout, network, provider unavailable, rate limit). The only explicit count is the single empty-answer retry, already built in server/empty-answer-retry.ts (AUD-03-115-C)."
     },
     {
       "id": "AUD-04-049",
