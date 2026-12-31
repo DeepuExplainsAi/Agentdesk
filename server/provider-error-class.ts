@@ -10,3 +10,10 @@ export function providerErrorClass(input: { status?: number; message: string }):
   if (MODEL_NOT_FOUND.test(input.message)) return 'model-not-found';
   return 'other';
 }
+
+// AUD-04-041-A: a safety filter or content policy refusal. The routing to the safety rollback is a later slice.
+const CONTENT_BLOCKED = /content[_ ]filter|content[_ ]policy|safety (filter|system|block|violation)|blocked by safety/i;
+
+export function isContentBlocked(message: string): boolean {
+  return CONTENT_BLOCKED.test(message);
+}

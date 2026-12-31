@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1324,
-    "passes_true": 613,
+    "total": 1325,
+    "passes_true": 614,
     "passes_false": 711,
     "blocked": 225,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 488,
+      "P3": 489,
       "P5": 65,
       "P4": 13
     }
@@ -12902,7 +12902,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 530
+      "order": 530,
+      "build_note": "Open: routing isContentBlocked to the safety rollback (AUD-04-051) and the provider error path. Built: classification (041-A)."
+    },
+    {
+      "id": "AUD-04-041-A",
+      "title": "Content blocked class: safety filter or content policy refusal",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1415 (## File 04 Edge cases)",
+      "spec_line": "86",
+      "spec_text": "Content Blocked: Safety filter or content policy violation.",
+      "status": "passes",
+      "code_path": "server/provider-error-class.ts",
+      "acceptance": [
+        "isContentBlocked matches content filter, content policy, safety filter or system, and blocked by safety; unrelated messages are not blocked."
+      ],
+      "passes": true,
+      "order": 530,
+      "note": "Test first (red: function missing). Phrases are my reading. Routing to the safety rollback (AUD-04-051) and the provider error path are open."
     },
     {
       "id": "AUD-04-043",
