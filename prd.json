@@ -11,7 +11,7 @@
     "total": 1331,
     "passes_true": 621,
     "passes_false": 710,
-    "blocked": 229,
+    "blocked": 230,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -6671,7 +6671,10 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 226
+      "order": 226,
+      "blocked": true,
+      "build_note": "Built: deep-link router (server/deep-link-router.ts, routeDeepLink, deepLinksFromArgv) with tests aud-01-001-c and aud-01-001-ar, and desktop wiring (desktop/main.ts: setAsDefaultProtocolClient, open-url, second-instance forwarding). Blocked: the OS registration of the scheme and the forwarding from a real launch need an installed Electron build on a display; the sandbox has no display.",
+      "reason": "Built: deep-link router (server/deep-link-router.ts, routeDeepLink, deepLinksFromArgv) with tests aud-01-001-c and aud-01-001-ar, and desktop wiring (desktop/main.ts: setAsDefaultProtocolClient, open-url, second-instance forwarding). Blocked: the OS registration of the scheme and the forwarding from a real launch need an installed Electron build on a display; the sandbox has no display."
     },
     {
       "id": "AUD-00-016",
