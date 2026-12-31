@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1322,
-    "passes_true": 611,
+    "total": 1323,
+    "passes_true": 612,
     "passes_false": 711,
     "blocked": 225,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 486,
+      "P3": 487,
       "P5": 65,
       "P4": 13
     }
@@ -12921,7 +12921,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 532
+      "order": 532,
+      "build_note": "Open: wiring terminateGroup into runner.ts and provider-pool.ts shutdown in place of the direct SIGKILL, with a grace value for provider groups (spec names none; spec-owner decision). Built: terminateGroup (046-A)."
+    },
+    {
+      "id": "AUD-04-046-A",
+      "title": "Process group termination: graceful signal, then group hard kill after the grace window",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1420 (## File 04 Edge cases)",
+      "spec_line": "94",
+      "spec_text": "Process Group Termination: Subprocesses spawned in managed process groups receive graceful termination signals followed automatically by group-wide hard kill upon abort or application shutdown, preventing orphaned provider daemons.",
+      "status": "passes",
+      "code_path": "server/process-group.ts",
+      "acceptance": [
+        "terminateGroup sends SIGTERM to the group, polls liveness for the caller-supplied grace window, and sends SIGKILL if the group is still alive. Real process tests: a group that exits on TERM is not killed; one that traps TERM is killed."
+      ],
+      "passes": true,
+      "order": 532,
+      "note": "Test first (red: module missing). The spec names no grace value; callers pass theirs (MCP stdio uses 2,000 ms). Wiring into runner and provider-pool shutdown is open."
     },
     {
       "id": "AUD-04-048",
