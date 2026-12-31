@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1334,
-    "passes_true": 624,
+    "total": 1335,
+    "passes_true": 625,
     "passes_false": 710,
     "blocked": 230,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 260,
+      "P2": 261,
       "P3": 495,
       "P5": 65,
       "P4": 13
@@ -6287,7 +6287,23 @@
       ],
       "passes": false,
       "order": 210,
-      "build_note": "Built: constants and viewport, coordinate, sidebar, tab, typed text (schema 50,000 via 008-E), extension server, launch, address checks (008-A/B/C/E), text, header and inspection checks (008-D). Open: wiring tabAllowed (25 per profile; browser.open still caps 10 per agent), extension server and launch handlers."
+      "build_note": "Built: constants, viewport, coordinate, sidebar, tab cap per profile (008-F), typed text (008-E), address (008-C), entry limits (008-B), text and header checks (008-D). Open: the extension server and launch handler wiring."
+    },
+    {
+      "id": "AUD-04-008-F",
+      "title": "Browser tab cap counts per profile (25), not per agent (10): openTabsInSameProfile in browser.open",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1367 (## File 04 Edge cases)",
+      "spec_line": "21",
+      "spec_text": "Browser, Extension, and Sidebar Bounds: Maximum 100 sidebar sections (40-character names), 25 browser tabs per profile, 8,192-character browser addresses, 50,000-character typed browser text inputs, coordinates bounded to 100,000, viewpo...",
+      "status": "passes",
+      "code_path": "server/browser-tab-limit.ts",
+      "acceptance": [
+        "Dedicated profiles count their own agent tabs; shared profiles count together; browser.open refuses the 26th tab in a profile. Tests: tests/aud-04-008-f-profile-tab-cap.test.ts; 103 browser test files pass (427 tests)."
+      ],
+      "passes": true,
+      "order": 210,
+      "note": "Test first (red: module missing). The old cap was per agent with a different message; the handler now uses the profile key from contextKey."
     },
     {
       "id": "AUD-04-008-E",

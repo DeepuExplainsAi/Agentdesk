@@ -2,6 +2,8 @@ import { assertRecordingHasRoom, recordInteractiveStep, registerBrowserTeaching,
 import { idleThresholdMs, reapCandidates } from './browser-reaper';
 import { browserProcedure, type BrowserProcedure } from '../shared/browser-teaching';
 import { rejectConsent, inspectChallenge, safeTabUrl } from './browser-depth';
+import { tabAllowed } from './browser-bounds';
+import { openTabsInSameProfile } from './browser-tab-limit';
 import type { Secrets } from './secrets';
 import { agentAccessLevel, currentActor } from './request-context';
 import { assertSpawnAllowed } from './safe-mode';
@@ -236,10 +238,13 @@ export class BrowserService {
     });
     core.handlers.set('browser.open', async ({ agentId, url }) => {
       core.require('agents', agentId);
+      // AUD-04-008: the tab cap counts the tabs in the agent's profile (dedicated or shared).
       if (
-        core.store.all<BrowserTab>('browserTabs').filter((t) => t.agentId === agentId).length >= 10
+        !tabAllowed(
+          openTabsInSameProfile(core.store.all<BrowserTab>('browserTabs'), agentId, (id) => this.contextKey(id)),
+        )
       )
-        throw new PublicError('Up to 10 browser tabs per agent');
+        throw new PublicError('Up to 25 browser tabs per profile');
       const tab = {
         id: uid('tab'),
         agentId,
