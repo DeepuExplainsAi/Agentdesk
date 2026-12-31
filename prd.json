@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1342,
-    "passes_true": 633,
+    "total": 1343,
+    "passes_true": 634,
     "passes_false": 709,
     "blocked": 278,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 263,
+      "P2": 264,
       "P3": 495,
       "P5": 70,
       "P4": 13
@@ -6319,7 +6319,23 @@
       ],
       "passes": false,
       "order": 210,
-      "build_note": "Built: constants, viewport, coordinate, sidebar, tab cap per profile (008-F), typed text (008-E), address (008-C), entry limits (008-B), text and header checks (008-D). Open: the extension server and launch handler wiring."
+      "build_note": "Built: tab cap (wired in browser.open), typed-text cap (wired in browser type action, AUD-04-008-G), schema caps, profile cap. Open: sidebar and extension bounds clauses per spec row."
+    },
+    {
+      "id": "AUD-04-008-G",
+      "title": "Typed-text cap enforced in the browser type action: over-cap text is refused before the page is touched",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1367 (## File 04 Edge cases)",
+      "spec_line": "21",
+      "spec_text": "Browser, Extension, and Sidebar Bounds: Maximum 100 sidebar sections (40-character names), 25 browser tabs per profile, 8,192-character browser addresses, 50,000-character typed browser text inputs, coordinates bounded to 100,000, viewpo...",
+      "status": "passes",
+      "code_path": "server/browser.ts",
+      "acceptance": [
+        "browser.ts type branch calls typedTextAllowed first and throws PublicError when over the cap; the gate allows 50000 and refuses 50001. Tests: tests/aud-04-008-g-typed-text-wiring.test.ts (2 tests). Browser family 23 files, 81 passed."
+      ],
+      "passes": true,
+      "order": 210,
+      "note": "Test-first: wiring test red (gate not called), then guard added. Real typing needs Chromium (blocked), so the wiring check is in source."
     },
     {
       "id": "AUD-04-008-F",

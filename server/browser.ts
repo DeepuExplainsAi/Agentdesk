@@ -2,7 +2,7 @@ import { assertRecordingHasRoom, recordInteractiveStep, registerBrowserTeaching,
 import { idleThresholdMs, reapCandidates } from './browser-reaper';
 import { browserProcedure, type BrowserProcedure } from '../shared/browser-teaching';
 import { rejectConsent, inspectChallenge, safeTabUrl } from './browser-depth';
-import { tabAllowed } from './browser-bounds';
+import { tabAllowed, typedTextAllowed } from './browser-bounds';
 import { openTabsInSameProfile } from './browser-tab-limit';
 import type { Secrets } from './secrets';
 import { agentAccessLevel, currentActor } from './request-context';
@@ -445,6 +445,7 @@ export class BrowserService {
           else throw new PublicError('Click needs a ref or coordinates');
         }
         if (input.kind === 'type') {
+          if (!typedTextAllowed(input.text || '')) throw new PublicError('Typed text is too long');
           if (target) {
             const safe = await target.evaluate(
               (el: any) =>
