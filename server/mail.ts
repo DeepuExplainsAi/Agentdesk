@@ -15,6 +15,7 @@ class MailLoginRefused extends PublicError {}
 import { uid, type Core } from './core';
 import type { Secrets } from './secrets';
 import type { Depth } from './depth';
+import { MAIL_TIMEOUTS } from './mail-timeouts';
 type Config = {
   host: string;
   imapPort: number;
@@ -49,14 +50,14 @@ export class MailWire {
     socket.on('error', () => this.fail());
     socket.on('close', () => this.fail());
     socket.on('timeout', () => this.fail());
-    socket.setTimeout(10000);
+    socket.setTimeout(MAIL_TIMEOUTS.connectMs);
   }
   /** A parked pooled connection has no inactivity timeout; the pool sweep closes it. */
   park() {
     this.socket.setTimeout(0);
   }
   unpark() {
-    this.socket.setTimeout(10000);
+    this.socket.setTimeout(MAIL_TIMEOUTS.connectMs);
   }
   static async open(config: Config, port: number) {
     noLines(config.host);
