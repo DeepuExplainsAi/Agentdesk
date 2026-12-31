@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1323,
-    "passes_true": 612,
+    "total": 1324,
+    "passes_true": 613,
     "passes_false": 711,
     "blocked": 225,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 487,
+      "P3": 488,
       "P5": 65,
       "P4": 13
     }
@@ -12783,7 +12783,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 527
+      "order": 527,
+      "build_note": "Open: calling providerErrorClass from the provider error path in server/providers.ts. Built: model-not-found classes by 410 and message (038-A). HTTP 410 was already mapped in http-failure-kinds.ts."
+    },
+    {
+      "id": "AUD-04-038-A",
+      "title": "Model not found from HTTP 410 or a message naming an unrecognized model identifier",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1412 (## File 04 Edge cases)",
+      "spec_line": "83",
+      "spec_text": "Model Not Found: HTTP 410 or unrecognized model identifier.",
+      "status": "passes",
+      "code_path": "server/provider-error-class.ts",
+      "acceptance": [
+        "providerErrorClass returns model-not-found for status 410 or a message that names an unknown, unrecognized or missing model; other messages are other."
+      ],
+      "passes": true,
+      "order": 527,
+      "note": "Test first (red: module missing). The message wording is my reading of the spec phrase. HTTP 410 already maps to model-not-found in server/http-failure-kinds.ts (AUD-04-034-A). Wiring into the provider error path is open."
     },
     {
       "id": "AUD-04-039",
