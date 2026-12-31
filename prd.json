@@ -11,7 +11,7 @@
     "total": 1356,
     "passes_true": 647,
     "passes_false": 709,
-    "blocked": 278,
+    "blocked": 279,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -15657,7 +15657,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 625
+      "order": 625,
+      "blocked": true,
+      "reason": "Spec-owner: the phase watchdog needs deadline values for the checking, downloading and installing phases, and the spec text gives none. The update service phase model (Checking, Downloading, Downloaded, Installing, Idle) is also absent from desktop/update-manager.ts. Blocked until the spec owner gives the deadlines and the phase model."
     },
     {
       "id": "AUD-04-095",
