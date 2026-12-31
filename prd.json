@@ -11,7 +11,7 @@
     "total": 1329,
     "passes_true": 619,
     "passes_false": 710,
-    "blocked": 227,
+    "blocked": 228,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -4756,8 +4756,9 @@
       ],
       "passes": false,
       "order": 173,
-      "build_note": "Test first (red: unloaded false under pressure). Pressure source is injected, default no pressure. The RAM threshold that sets low memory is not in the spec; source still open.",
-      "reason": "Open: DOM stabilization, network idle, HTTP and challenge auth, element notes need Chromium to verify. Built: idle reaper (-A), screencast pacer (-B), pressure-aware idle threshold (-C). Pressure source needs a RAM threshold the spec does not give."
+      "build_note": "Built (pure): idle reaper (267-A), frame pacing (267-B), idle unload under pressure (267-C), DOM and network quiescence (server/quiescence.ts, 01-017-A), element picker timing (server/element-picker.ts), login challenge registration (server/browser-login.ts). Blocked: the debugger-protocol (CDP) wiring that drives the embedded views needs a running Chromium; the sandbox cannot install one (npx playwright install chromium fails with a download failure).",
+      "reason": "Built (pure): idle reaper (267-A), frame pacing (267-B), idle unload under pressure (267-C), DOM and network quiescence (server/quiescence.ts, 01-017-A), element picker timing (server/element-picker.ts), login challenge registration (server/browser-login.ts). Blocked: the debugger-protocol (CDP) wiring that drives the embedded views needs a running Chromium; the sandbox cannot install one (npx playwright install chromium fails with a download failure).",
+      "blocked": true
     },
     {
       "id": "AUD-00-267-C",
@@ -13945,7 +13946,7 @@
       ],
       "passes": false,
       "order": 560,
-      "build_note": "Open: wiring codeHostSkipReason into the code-host webhook path and recording skips in delivery history. Built: gates and offline merge (087-A)."
+      "build_note": "Built: gates (087-A, 7/7). Open: wiring. The repository trigger path (shared/workflow-event-adapters.ts repositoryEvent) yields only repo, branch and commit id, with no title, labels, actor or item id, so codeHostSkipReason has no input there. Needs a code-host item event first."
     },
     {
       "id": "AUD-04-087-A",
