@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1326,
-    "passes_true": 615,
+    "total": 1327,
+    "passes_true": 616,
     "passes_false": 711,
     "blocked": 225,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 490,
+      "P3": 491,
       "P5": 65,
       "P4": 13
     }
@@ -12747,7 +12747,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 525
+      "order": 525,
+      "build_note": "Proof: the stall timer in server/provider-pool.ts (checkStall, isStalled) and tests/aud-00-255-b-stall-idle-config.test.ts (5/5). The earlier note saying no stall deadline exists was stale."
+    },
+    {
+      "id": "AUD-04-035-A",
+      "title": "Stream stalled: no text delta or progress past the turn stall deadline fails the turn (proof)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1409 (## File 04 Edge cases)",
+      "spec_line": "80",
+      "spec_text": "Stream Stalled: Provider stopped emitting text deltas or progress events past the turn stall deadline without closing the stream cleanly.",
+      "status": "passes",
+      "code_path": "server/provider-pool.ts",
+      "acceptance": [
+        "Proof: a silent turn fails at the stall deadline and the silent process is retired; progress events keep a slow turn alive. Covered by tests/aud-00-255-b-stall-idle-config.test.ts (5/5). Server path: provider-pool.ts checkStall with isStalled."
+      ],
+      "passes": true,
+      "order": 525,
+      "note": "Proof slice: the existing 255-B test passed on first run. The build note that said no stall timer exists is stale."
     },
     {
       "id": "AUD-04-036",
