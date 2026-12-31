@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1329,
-    "passes_true": 619,
+    "total": 1330,
+    "passes_true": 620,
     "passes_false": 710,
     "blocked": 228,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 258,
+      "P2": 259,
       "P3": 492,
       "P5": 65,
       "P4": 13
@@ -6269,7 +6269,23 @@
       ],
       "passes": false,
       "order": 210,
-      "build_note": "Built: constants and viewport, coordinate, sidebar, tab, typed text, extension server, launch, address checks (008-A/B/C), and text, header and inspection checks (008-D). Open: wiring the checks into the sidebar, tab open, type, extension server and launch handlers (live UI)."
+      "build_note": "Built: constants and viewport, coordinate, sidebar, tab, typed text (schema 50,000 via 008-E), extension server, launch, address checks (008-A/B/C/E), text, header and inspection checks (008-D). Open: wiring tabAllowed (25 per profile; browser.open still caps 10 per agent), extension server and launch handlers."
+    },
+    {
+      "id": "AUD-04-008-E",
+      "title": "Typed browser text up to 50,000 characters on browser.action and browser.agentAction (schema)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1367 (## File 04 Edge cases)",
+      "spec_line": "21",
+      "spec_text": "Browser, Extension, and Sidebar Bounds: Maximum 100 sidebar sections (40-character names), 25 browser tabs per profile, 8,192-character browser addresses, 50,000-character typed browser text inputs, coordinates bounded to 100,000, viewpo...",
+      "status": "passes",
+      "code_path": "shared/contracts.ts",
+      "acceptance": [
+        "browser.action and browser.agentAction accept 50,000 typed characters and refuse 50,001; the old 10,000 schema cap is removed."
+      ],
+      "passes": true,
+      "order": 210,
+      "note": "Test first (red: 10,001 accepted under the old cap refused 50,001 only partly; both failed). 30 related test files pass (110 tests). Handler-side use of typedTextAllowed is still open."
     },
     {
       "id": "AUD-04-008-D",

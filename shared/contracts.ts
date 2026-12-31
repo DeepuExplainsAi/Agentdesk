@@ -454,7 +454,8 @@ export const commandSchemas = {
     kind: z.enum(['click', 'type', 'press', 'back', 'forward', 'reload', 'scroll']),
     x: z.number().min(0).max(1200).optional(),
     y: z.number().min(0).max(2000).optional(),
-    text: z.string().max(10000).optional(),
+    // AUD-04-008: typed browser text is up to 50,000 characters (spec).
+    text: z.string().max(50000).optional(),
     key: z.enum(['Enter', 'Tab', 'Escape', 'Backspace', 'ArrowDown', 'ArrowUp']).optional(),
     ref: z
       .string()
@@ -467,7 +468,8 @@ export const commandSchemas = {
     kind: z.enum(['click', 'type', 'press', 'scroll']),
     x: z.number().min(0).max(1200).optional(),
     y: z.number().min(0).max(2000).optional(),
-    text: z.string().max(10000).optional(),
+    // AUD-04-008: typed browser text is up to 50,000 characters (spec).
+    text: z.string().max(50000).optional(),
     key: z.enum(['Enter', 'Tab', 'Escape', 'Backspace', 'ArrowDown', 'ArrowUp']).optional(),
     ref: z
       .string()
