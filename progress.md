@@ -400,3 +400,4 @@ AUD-01-001 launch, then AUD-00-046 wizard, then the shell (task-order steps 1a, 
 - Checkpoint 131 at 0c814b20: 733 files, 2522 passed, 2 skipped, 0 failed, EXIT=0 (/tmp/checkpoint131.log).
 - Checkpoint 132 at d619ce0d: 738 files, 2549 passed, 2 skipped, 0 failed, EXIT=0. Sandbox was reset mid-turn; repo re-cloned to /tmp/loop from origin. Slices since 131: 224-B, 040-B, 087-A, 076-A, 056-A.
 - Checkpoint 133 at 5420bc86: 742 files, 2560 passed, 2 skipped, 0 failed, EXIT=0. Slices since 132: 046-A, 038-A, 041-A, 036-A, 035-A (proof, parent passes). 003-J reverted (duplicate of 003-C).
+- Checkpoint 134 at d83793ad: 746 files, 2575 passed, 2 skipped, 0 failed, EXIT=0. Since 133: 043-A, 026-B (proof), 008-E, 174-C, 038-A. Blocked: 267, 009, 032, 026 (live parts). 035 parent passes (proof).
