@@ -9,7 +9,7 @@ import { typedTextAllowed } from '../server/browser-bounds';
 const source = readFileSync(join(process.cwd(), 'server', 'browser.ts'), 'utf8');
 
 it('the type branch refuses over-cap text before any page call', () => {
-  expect(source).toContain("import { tabAllowed, typedTextAllowed } from './browser-bounds';");
+  expect(source).toMatch(/import \{[^}]*\btypedTextAllowed\b[^}]*\} from '\.\/browser-bounds';/);
   const branch = source.indexOf("if (input.kind === 'type') {");
   expect(branch).toBeGreaterThan(-1);
   const guard = source.indexOf('typedTextAllowed(input.text', branch);

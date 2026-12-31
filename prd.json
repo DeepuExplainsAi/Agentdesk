@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1343,
-    "passes_true": 634,
+    "total": 1344,
+    "passes_true": 635,
     "passes_false": 709,
     "blocked": 278,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 264,
+      "P2": 265,
       "P3": 495,
       "P5": 70,
       "P4": 13
@@ -6319,7 +6319,23 @@
       ],
       "passes": false,
       "order": 210,
-      "build_note": "Built: tab cap (wired in browser.open), typed-text cap (wired in browser type action, AUD-04-008-G), schema caps, profile cap. Open: sidebar and extension bounds clauses per spec row."
+      "build_note": "Built: tab cap, typed-text cap, click coordinate cap (wired in browser.ts), schema caps, profile cap. Absent (no create path in server/ to wire into): sidebar section caps, extension server caps, launch command caps; viewport has no input (fixed 1200x800). Open until those are built or spec-owner resolved."
+    },
+    {
+      "id": "AUD-04-008-H",
+      "title": "Click coordinates bounded to +/-100000 in the browser click action, before the mouse moves",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L1367 (## File 04 Edge cases)",
+      "spec_line": "21",
+      "spec_text": "Browser, Extension, and Sidebar Bounds: Maximum 100 sidebar sections (40-character names), 25 browser tabs per profile, 8,192-character browser addresses, 50,000-character typed browser text inputs, coordinates bounded to 100,000, viewpo...",
+      "status": "passes",
+      "code_path": "server/browser.ts",
+      "acceptance": [
+        "browser.ts click branch calls coordinateAllowed on x and y and throws PublicError when out of range; coordinateAllowed allows 100000 and refuses 100001 both ways. Tests: tests/aud-04-008-h-coordinate-wiring.test.ts (2 tests). Browser family 15 files, 59 passed. The contract schema (-10000..20000) is stricter; this gate is the authoritative bound."
+      ],
+      "passes": true,
+      "order": 210,
+      "note": "Test-first: wiring test red (gate not called), then guard added. 008-G import assertion loosened to a named-import match because the import line changed (same guard). Real clicking needs Chromium (blocked)."
     },
     {
       "id": "AUD-04-008-G",

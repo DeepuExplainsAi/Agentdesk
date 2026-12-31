@@ -2,7 +2,7 @@ import { assertRecordingHasRoom, recordInteractiveStep, registerBrowserTeaching,
 import { idleThresholdMs, reapCandidates } from './browser-reaper';
 import { browserProcedure, type BrowserProcedure } from '../shared/browser-teaching';
 import { rejectConsent, inspectChallenge, safeTabUrl } from './browser-depth';
-import { tabAllowed, typedTextAllowed } from './browser-bounds';
+import { coordinateAllowed, tabAllowed, typedTextAllowed } from './browser-bounds';
 import { openTabsInSameProfile } from './browser-tab-limit';
 import type { Secrets } from './secrets';
 import { agentAccessLevel, currentActor } from './request-context';
@@ -440,8 +440,10 @@ export class BrowserService {
         recheck();
         if (input.kind === 'click') {
           if (target) await target.click({ timeout: 3000 });
-          else if (input.x !== undefined && input.y !== undefined)
+          else if (input.x !== undefined && input.y !== undefined) {
+            if (!coordinateAllowed(input.x) || !coordinateAllowed(input.y)) throw new PublicError('Click coordinates are out of range');
             await page.mouse.click(input.x, input.y);
+          }
           else throw new PublicError('Click needs a ref or coordinates');
         }
         if (input.kind === 'type') {
