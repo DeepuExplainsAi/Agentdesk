@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1337,
-    "passes_true": 628,
+    "total": 1338,
+    "passes_true": 629,
     "passes_false": 709,
     "blocked": 277,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 263,
       "P3": 495,
-      "P5": 65,
+      "P5": 66,
       "P4": 13
     }
   },
@@ -14961,7 +14961,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 604
+      "order": 604,
+      "build_note": "Built: state transitions, threshold, atomic file (AUD-03-072-A). Open: startup wiring into the entry server and the damaged-database flag from the integrity worker."
+    },
+    {
+      "id": "AUD-03-072-A",
+      "title": "Start attempts counter: schema 1 atomic JSON, consecutive boot failures (threshold 3), last known good version, suspected loop version, OS-shutdown exemption",
+      "phase": "P5",
+      "source": "docs/blueprint-crosswalk.md L1270 (## File 03 Data and co)",
+      "spec_line": "150",
+      "spec_text": "Schema Version 1; Atomic JSON / Application Version, Consecutive Boot Failures Counter (>= 0; threshold 3), Last Failure Reason Category, Last Known Good App Version, Last Good Database Schema Version, Suspected Loop Version, Damaged Dat...",
+      "status": "passes",
+      "code_path": "server/start-attempts.ts",
+      "acceptance": [
+        "beginBoot counts an unfinished boot as a failure, markRunning resets and records the good version, recordFailure sets the suspected loop version at 3; corrupt or unknown files read as default; atomic write and read back. Tests: tests/aud-03-072-a-start-attempts.test.ts (7 tests)."
+      ],
+      "passes": true,
+      "order": 604,
+      "note": "Test-first: module written after the red run (module missing). Corrupt-file reading as default is my choice. Wiring into the app startup and the damaged-database flag remain open."
     },
     {
       "id": "AUD-03-073",
