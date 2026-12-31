@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1336,
-    "passes_true": 626,
+    "total": 1337,
+    "passes_true": 627,
     "passes_false": 710,
     "blocked": 230,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 262,
+      "P2": 263,
       "P3": 495,
       "P5": 65,
       "P4": 13
@@ -4698,7 +4698,23 @@
       ],
       "passes": false,
       "order": 170,
-      "build_note": "Partial. Slice AUD-00-200-A (store: create, rename, recolour). Open: the colour menu UI, bulk server-role assignment (roles not named), command registration of server.browserprofiles.manage."
+      "build_note": "Built: store (200-A), server.browserprofiles.manage create, rename, recolour and proxy assign or clear (200-C). Open: delete with dependent agents moved to shared, clear profile data with confirm (needs the name-hash to row mapping decided), and the colour menu and set-all popovers (UI)."
+    },
+    {
+      "id": "AUD-00-200-C",
+      "title": "server.browserprofiles.manage: create, rename, recolour and assign or clear a proxy (contract, handler, wiring)",
+      "phase": "P2",
+      "source": "docs/blueprint-crosswalk.md L917 (## File 00 inventory,)",
+      "spec_line": "366",
+      "spec_text": "Profile badge color menu and bulk permission assignment dropdown across server roles.",
+      "status": "passes",
+      "code_path": "server/browser-profile-manage.ts",
+      "acceptance": [
+        "manageBrowserProfile creates, renames, recolours a profile and links or unlinks a proxy; refuses an unknown profile, colour or proxy. Tests: tests/aud-00-200-c-profile-manage.test.ts (4 tests); 58 contract and MCP files pass (212 tests)."
+      ],
+      "passes": true,
+      "order": 170,
+      "note": "Test first (red: module missing). Delete (dependents to shared) and clear-data remain open: the runtime keys named profiles by name hash, the table by random id (spec-owner mapping decision)."
     },
     {
       "id": "AUD-00-200-A",

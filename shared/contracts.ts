@@ -430,6 +430,14 @@ export const commandSchemas = {
     username: z.string().max(255).optional(),
     password: z.string().max(4096).optional(),
   }),
+  // AUD-00-200-C: create, rename, recolour, or assign or clear a proxy for a browser profile.
+  'server.browserprofiles.manage': z.object({
+    action: z.enum(['create', 'rename', 'recolor', 'assign-proxy']),
+    profileId: z.string().regex(/^[0-9a-f]{32}$/).optional(),
+    name: z.string().min(1).max(80).optional(),
+    accentHue: z.number().int().optional(),
+    proxyId: z.string().regex(/^[0-9a-f]{32}$/).nullable().optional(),
+  }),
   'browser.focus': z.object({ id }),
   'browser.session': z.object({
     agentId: id,

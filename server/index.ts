@@ -66,6 +66,7 @@ import { registerWorkspaceDiscovery } from './workspace-discovery-command';
 import { registerThreadDeletions } from './thread-deletions';
 import { Secrets } from './secrets';
 import { registerBrowserProxyManage } from './browser-proxy-manage';
+import { registerBrowserProfileManage } from './browser-profile-manage';
 import { registerProviders } from './providers';
 import { Routines } from './routines';
 import type { Routine } from '../shared/types';
@@ -108,6 +109,8 @@ const stallMonitor = startStallMonitor({
 const secrets = new Secrets(core.store);
 // Spec file 02 (AUD-00-174-C): the browser proxy add, edit and delete action.
 registerBrowserProxyManage(core, secrets);
+// Spec file 02 (AUD-00-200-C): the browser profile create, rename, recolour and proxy actions.
+registerBrowserProfileManage(core);
 // AUD-03-112: a provider with no credential holds its lanes at sign-in.
 runtime.providerSignedIn = (providerId) => providerSignedIn(core.store, secrets, providerId);
 registerProviders(core, secrets, runtime);
