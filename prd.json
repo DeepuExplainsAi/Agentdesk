@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1325,
-    "passes_true": 614,
+    "total": 1326,
+    "passes_true": 615,
     "passes_false": 711,
     "blocked": 225,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 489,
+      "P3": 490,
       "P5": 65,
       "P4": 13
     }
@@ -12765,7 +12765,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 526
+      "order": 526,
+      "build_note": "Open: the connection-level classification path in providers.ts (the send call). Built: all network codes including unreachable and socket hang-up (036-A)."
+    },
+    {
+      "id": "AUD-04-036-A",
+      "title": "Network failure codes: host and network unreachable, and socket hang-up map to the network cause",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1410 (## File 04 Edge cases)",
+      "spec_line": "81",
+      "spec_text": "Network Failure: Connection reset, temporary DNS lookup retry error, host not found, connection refused, host or network unreachable, or socket hangup.",
+      "status": "passes",
+      "code_path": "server/failover-causes.ts",
+      "acceptance": [
+        "EHOSTUNREACH and ENETUNREACH join the network codes in failover-causes; the message socket hang up is a network failure."
+      ],
+      "passes": true,
+      "order": 526,
+      "note": "Test first (red: codes and message not mapped). Reset, DNS retry, not-found and refused codes were already mapped. Connection-level wiring is open."
     },
     {
       "id": "AUD-04-038",

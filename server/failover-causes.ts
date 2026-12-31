@@ -24,6 +24,8 @@ const NETWORK_CODES = new Set([
   'EAI_AGAIN',
   'EPIPE',
   'UND_ERR_SOCKET',
+  'EHOSTUNREACH',
+  'ENETUNREACH',
 ]);
 
 /** Maps a provider error reason (from providerErrorReason) or a transport error code to a failover cause. */
@@ -65,6 +67,6 @@ export function causeOfError(error: unknown): FailoverCause {
     if (code === 408 || code === 504) return 'timeout';
     if (code >= 500 && code <= 599) return 'capacity';
   }
-  if (/could not be reached/.test(message)) return 'network';
+  if (/could not be reached|socket hang up/.test(message)) return 'network';
   return 'other';
 }
