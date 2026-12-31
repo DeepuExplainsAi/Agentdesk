@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1341,
-    "passes_true": 632,
+    "total": 1342,
+    "passes_true": 633,
     "passes_false": 709,
     "blocked": 278,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 263,
       "P3": 495,
-      "P5": 69,
+      "P5": 70,
       "P4": 13
     }
   },
@@ -14800,7 +14800,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 595
+      "order": 595,
+      "build_note": "Built: live run marker service with 60 s heartbeat, clean quit and crash record (AUD-01-007-A). Open: wiring to the app lifecycle, OS sleep, wake and shutdown events."
+    },
+    {
+      "id": "AUD-01-007-A",
+      "title": "Live run marker: written on start as running, 60 s heartbeat through an injected scheduler, clean quit records reason and exited, crash records with cause chain",
+      "phase": "P5",
+      "source": "docs/blueprint-crosswalk.md L1019 (## File 01 Architectur)",
+      "spec_line": "22",
+      "spec_text": "Start Attempts Counter and Run Marker Tracking: The Run Marker persists a heartbeat timestamp every 60 seconds while active, tracking OS suspend, resume, wake, and OS shutdown flags, and keeping up to 10 recent crash diagnostics up to a ...",
+      "status": "passes",
+      "code_path": "server/run-marker-service.ts",
+      "acceptance": [
+        "startRunMarker writes the running marker; the scheduled tick updates the heartbeat at 60 s; quit(reason) clears the timer and writes exited; crash(error) appends a record with up to 3 causes. Tests: tests/aud-01-007-a-run-marker-service.test.ts (2 tests)."
+      ],
+      "passes": true,
+      "order": 595,
+      "note": "Test-first: module written after the red run (module missing). Injected clock and scheduler, so no real timers in tests. Wiring to the app lifecycle, OS sleep and wake events, and the quit path remain open."
     },
     {
       "id": "AUD-01-059",
