@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 1337,
-    "passes_true": 627,
-    "passes_false": 710,
+    "passes_true": 628,
+    "passes_false": 709,
     "blocked": 277,
     "by_phase": {
       "review": 9,
@@ -14923,8 +14923,9 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 602
+      "passes": true,
+      "order": 602,
+      "reason": "Built and tested: server/teardown-registry.ts (lock on quit, ascending 0 to 130, 10,000 ms cap per step, overdue steps to the abandoned tracker). Evidence: tests/aud-01-001-teardown-registry.test.ts, tests/aud-01-shutdown-priorities.test.ts, tests/aud-01-001-au-shutdown-teardown.test.ts (12 tests pass); AUD-01-117-A."
     },
     {
       "id": "AUD-03-071",
