@@ -20,6 +20,7 @@ import { mechanismRecorder } from './mechanism';
 import { assertSafeCommand } from './safe-mode';
 import { modelContent } from './model-context';
 import { PublicError } from './public-error';
+import { HOST_AGENT_CAP, hostAgentCreateAllowed } from './agent-count-caps';
 import { safePath } from './safe-path';
 import { randomUUID, createHash } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
@@ -809,6 +810,8 @@ export class Core {
         break;
       }
       case 'agent.create': {
+        if (!hostAgentCreateAllowed(this.store.all('agents').length))
+          throw new PublicError(`Agent limit reached: this host holds at most ${HOST_AGENT_CAP} agents`);
         const defaultProvider = this.store.get<any>('providers', 'openrouter-env');
         if (!(raw as any)?.provider && defaultProvider?.enabled) {
           input.provider = defaultProvider.id;

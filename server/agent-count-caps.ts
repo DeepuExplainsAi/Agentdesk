@@ -28,3 +28,10 @@ export function sharedTablesAllowed(count: number): boolean {
 export function tableNameOk(name: string): boolean {
   return name.length <= AGENT_COUNT_CAPS.tableNameMax;
 }
+
+/** AUD-04-003-J: the host-level agent limit. Creation is refused once the host holds this many agents. */
+export const HOST_AGENT_CAP = 500;
+
+export function hostAgentCreateAllowed(existingAgents: number): boolean {
+  return existingAgents < HOST_AGENT_CAP;
+}

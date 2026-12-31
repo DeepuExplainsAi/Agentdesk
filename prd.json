@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1323,
-    "passes_true": 612,
+    "total": 1324,
+    "passes_true": 613,
     "passes_false": 711,
     "blocked": 225,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 257,
-      "P3": 487,
+      "P3": 488,
       "P5": 65,
       "P4": 13
     }
@@ -12386,7 +12386,23 @@
       ],
       "passes": false,
       "order": 512,
-      "build_note": "Built: name, title, description, model, instruction and host 500 caps already present; count checks (AUD-04-003-D). Open: wiring the checks into skill and memory writes and shared table creation; the 100-agent list enforcement awaits the spec owner."
+      "build_note": "Open: 100-agent standard list display, 8,000-character About-Me and Rules, 64 memories per agent and 32 per channel wiring, 64 shared tables, skills 32 items (spec; the module says 256). Built: description and tier (B), host cap 500 at create (J)."
+    },
+    {
+      "id": "AUD-04-003-J",
+      "title": "Host-level agent cap: 500 agents, enforced at agent.create (refused create writes nothing)",
+      "phase": "P3",
+      "source": "docs/blueprint-crosswalk.md L1362 (## File 04 Edge cases)",
+      "spec_line": "14",
+      "spec_text": "Agent Configuration Caps: Maximum 100 agents in standard interface lists and 500 host-level agents; agent name up to 80 characters; agent job title up to 120 characters; agent description up to 2,000 characters; model identifier up to 16...",
+      "status": "passes",
+      "code_path": "server/agent-count-caps.ts; server/core.ts",
+      "acceptance": [
+        "HOST_AGENT_CAP is 500 and hostAgentCreateAllowed refuses at the cap; core agent.create throws the limit error before any write. Test: 500 seeded agents, the create is refused and the count stays 500."
+      ],
+      "passes": true,
+      "order": 512,
+      "note": "Test first (red: constant missing, create not refused). Creation is the enforcement point (my reading; spec says host-level 500). Still open: 100-agent standard list display, About-Me and Rules 8,000 characters, memory and skill count caps wiring."
     },
     {
       "id": "AUD-04-003-D",
