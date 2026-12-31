@@ -11,7 +11,7 @@
     "total": 1337,
     "passes_true": 627,
     "passes_false": 710,
-    "blocked": 230,
+    "blocked": 277,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -20089,7 +20089,9 @@
         "Action ID 'email.accounts.allinboxes.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-022",
@@ -20105,7 +20107,9 @@
         "Action ID 'email.compose.bcc.edit' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-023",
@@ -20121,7 +20125,9 @@
         "Action ID 'email.attachment.pdf.preview' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-024",
@@ -20137,7 +20143,9 @@
         "Action ID 'email.link.copy' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-025",
@@ -20153,7 +20161,9 @@
         "Action ID 'crm.review.approveall' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-026",
@@ -20169,7 +20179,9 @@
         "Action ID 'vault.card.limits.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-027",
@@ -20185,7 +20197,9 @@
         "Action ID 'marketplace.skill.newagents.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-028",
@@ -20201,7 +20215,9 @@
         "Action ID 'marketplace.app.agent.add' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-029",
@@ -20217,7 +20233,9 @@
         "Action ID 'preview.spreadsheet.cell.edit' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-030",
@@ -20233,7 +20251,9 @@
         "Action ID 'library.games.open' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-031",
@@ -20249,7 +20269,9 @@
         "Action ID 'studio.project.create' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-032",
@@ -20265,7 +20287,9 @@
         "Action ID 'studio.project.manage' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-033",
@@ -20281,7 +20305,9 @@
         "Action ID 'studio.preview.control' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-034",
@@ -20297,7 +20323,9 @@
         "Action ID 'studio.history.restore' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-035",
@@ -20313,7 +20341,9 @@
         "Action ID 'studio.export.save' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-036",
@@ -20329,7 +20359,9 @@
         "Action ID 'studio.share.publish' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-037",
@@ -20345,7 +20377,9 @@
         "Action ID 'tables.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-038",
@@ -20361,7 +20395,9 @@
         "Action ID 'tables.records.search' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-039",
@@ -20377,7 +20413,9 @@
         "Action ID 'tables.record.inspect' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-040",
@@ -20409,7 +20447,9 @@
         "Action ID 'modal.billing.customserver.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-042",
@@ -20425,7 +20465,9 @@
         "Action ID 'modal.billing.country.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-043",
@@ -20473,7 +20515,9 @@
         "Action ID 'modal.server.newidentity.confirm' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-046",
@@ -20489,7 +20533,9 @@
         "Action ID 'modal.mcp.installlink.confirm' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-047",
@@ -20537,7 +20583,9 @@
         "Action ID 'popup.selectionspeech.act' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-050",
@@ -20553,7 +20601,9 @@
         "Action ID 'settings.general.acpnotes.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-051",
@@ -20569,7 +20619,9 @@
         "Action ID 'settings.general.linkattribution.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-052",
@@ -20585,7 +20637,9 @@
         "Action ID 'settings.general.telemetry.disableall' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-053",
@@ -20601,7 +20655,9 @@
         "Action ID 'settings.appearance.textstyle.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-054",
@@ -20617,7 +20673,9 @@
         "Action ID 'settings.proactivity.tab.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-055",
@@ -20633,7 +20691,9 @@
         "Action ID 'settings.proactivity.topics.save' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-056",
@@ -20649,7 +20709,9 @@
         "Action ID 'settings.proactivity.item.act' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-057",
@@ -20665,7 +20727,9 @@
         "Action ID 'settings.proactivity.alerts.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-058",
@@ -20681,7 +20745,9 @@
         "Action ID 'settings.proactivity.sources.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-059",
@@ -20697,7 +20763,9 @@
         "Action ID 'settings.behavior.dock.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-060",
@@ -20713,7 +20781,9 @@
         "Action ID 'settings.computeruse.browserprofiles.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-061",
@@ -20729,7 +20799,9 @@
         "Action ID 'settings.readaloud.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-062",
@@ -20745,7 +20817,9 @@
         "Action ID 'server.providers.defaultmodel.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-063",
@@ -20761,7 +20835,9 @@
         "Action ID 'server.providers.agentmodels.bulkchange' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-064",
@@ -20777,7 +20853,9 @@
         "Action ID 'server.providers.voiceaudio.toggle' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-065",
@@ -20793,7 +20871,9 @@
         "Action ID 'server.mcp.access.manage' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-066",
@@ -20809,7 +20889,9 @@
         "Action ID 'server.links.manage' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-067",
@@ -20825,7 +20907,9 @@
         "Action ID 'server.storage.retention.configure' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-068",
@@ -20858,7 +20942,9 @@
         "Action ID 'shortcut.readselection' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-070",
@@ -20874,7 +20960,9 @@
         "Action ID 'shortcut.previousagent' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-071",
@@ -20890,7 +20978,9 @@
         "Action ID 'shortcut.nextagent' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-072",
@@ -20906,7 +20996,9 @@
         "Action ID 'shortcut.toggledictation' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-ACT-073",
@@ -20922,7 +21014,9 @@
         "Action ID 'shortcut.fixed.switchagent' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: the behaviour of this Action ID is defined only by a feature row of 05_VERSION_DELTA.md section 3.1, which is not among the blueprint sources in this workspace (the crosswalk cites the file; it is absent from the uploads). No ledger row describes this Action ID, so a catalog entry alone would be a stub."
     },
     {
       "id": "DLT-FEAT-01",

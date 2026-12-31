@@ -887,3 +887,5 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-01-040-B: write gate checkAgentWrite (confinement then manifest shield), 3/3, tsc 0. Parent open: no write tool or sandbox rule writer to call it.
 - AUD-04-003-J reverted: duplicated the existing host cap (server/agent-caps.ts, AUD-04-003-C). Lesson: grep tests and server for the constant name before writing a slice.
 - AUD-04-048 blocked: spec gives no retry count or delay for transient causes.
+
+- DLT-ACT spec-owner block (order 36): 47 Action ID rows with no description in the ledger; behaviour lives only in 05_VERSION_DELTA.md section 3.1, which is absent from the blueprint sources.
