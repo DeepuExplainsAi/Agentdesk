@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1350,
-    "passes_true": 641,
+    "total": 1351,
+    "passes_true": 642,
     "passes_false": 709,
     "blocked": 278,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 266,
       "P3": 495,
-      "P5": 75,
+      "P5": 76,
       "P4": 13
     }
   },
@@ -15024,7 +15024,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 601
+      "order": 601,
+      "build_note": "Built: alert state with 5-reading trigger, 5-point clear and 24 h repeat suppression (AUD-01-116-A). Open: the 60 s sampler (CPU, RAM, disk, per-process RSS, event-loop histogram, queues), the 15 min summary and 1 MiB rotating log, and recipient notification."
+    },
+    {
+      "id": "AUD-01-116-A",
+      "title": "Sustained machine alert: fires after 5 consecutive readings above threshold, clears 5 points below threshold, suppresses repeat fires for 24 hours",
+      "phase": "P5",
+      "source": "docs/blueprint-crosswalk.md L1163 (## File 01 Architectur)",
+      "spec_line": "336",
+      "spec_text": "System Resource & Machine Alert Watchdogs: Samples per-process RSS memory, 20 ms-bucket event-loop latency histograms, active queues, and disk usage every 60 seconds (15m summary saves, 1 MiB rotating sample log). Evaluates sustained 5-r...",
+      "status": "passes",
+      "code_path": "server/machine-alert.ts",
+      "acceptance": [
+        "observeAlert: fire on the fifth consecutive reading above the threshold; a reading at or below resets the count; the alert clears only below threshold minus 5; a repeat within 24 h is suppressed, after 24 h fires again. Tests: tests/aud-01-116-a-machine-alert.test.ts (5 tests)."
+      ],
+      "passes": true,
+      "order": 601,
+      "note": "Test-first: red run on the missing module, then green 5/5. Reading of \"5% clear hysteresis\" as 5 percentage points is my choice. Threshold values come from user sliders (not in the spec). The 60 s sampler, RAM and disk readings, and the notification to recipient members remain open."
     },
     {
       "id": "AUD-01-117",
