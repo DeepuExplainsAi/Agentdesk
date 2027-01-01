@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1371,
-    "passes_true": 666,
+    "total": 1372,
+    "passes_true": 667,
     "passes_false": 705,
     "blocked": 353,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 86,
+      "P5": 87,
       "P4": 13
     }
   },
@@ -15902,7 +15902,7 @@
       ],
       "passes": false,
       "order": 624,
-      "build_note": "Built: timing decisions (077-A). Open: wiring them into the messaging gateway loop (server/messaging.ts heartbeat, L562-568)."
+      "build_note": "Built: timing decisions (077-A) and wire-silence wiring in messaging (077-B). Open: 25 s keep-alive (platform sets its own heartbeat interval), 15 s health poll content, loop-stall counter and send ack wiring."
     },
     {
       "id": "AUD-04-077-A",
@@ -15918,6 +15918,22 @@
       "passes": true,
       "reason": null,
       "note": "Test-first: module missing (red). Pure timing slice; not yet wired into the messaging gateway (open on parent 04-077)."
+    },
+    {
+      "id": "AUD-04-077-B",
+      "title": "Gateway wire silence wired: every inbound frame refreshes the last-wire time; a 15 s check closes the socket after 90 s of complete silence; the check is cleared when the socket ends",
+      "phase": "P5",
+      "source": "derived from AUD-04-077 (Watchdogs and Stall Detection)",
+      "status": "passes",
+      "code_path": "server/messaging.ts",
+      "acceptance": [
+        "server/messaging.ts imports GATEWAY_WATCHDOG and wireSilenceDisconnect; lastWireAt set on each inbound frame",
+        "silence check on the 15 s cadence; cleared in end()",
+        "Tests: tests/aud-04-077-b-gateway-wiring.test.ts (4 passed); messaging and gateway family 27 files, 143 passed; tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: source wiring test red (4 failed) before the edit. The 25 s keep-alive is not wired: the platform sets its own heartbeat interval, so keep-alive stays open on the parent as a spec-owner question."
     },
     {
       "id": "AUD-04-094",

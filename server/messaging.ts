@@ -5,6 +5,7 @@ import express from 'express';
 import { uid, type Core } from './core';
 import type { Secrets } from './secrets';
 import { PublicError } from './public-error';
+import { GATEWAY_WATCHDOG, wireSilenceDisconnect } from './gateway-watchdog';
 import { assertSpawnAllowed } from './safe-mode';
 export type IncomingChat = {
   sender: string;
@@ -501,7 +502,12 @@ export class Messaging {
     const ws = new WebSocket(url, { maxPayload: 256000 });
     this.sockets.set(c.id, ws);
     let heartbeat: ReturnType<typeof setInterval> | undefined,
-      acknowledged = true;
+      acknowledged = true,
+      lastWireAt = Date.now();
+    // AUD-04-077-B: 90 s of complete wire silence starts disconnect recovery; checked on the 15 s health-poll cadence.
+    const silence = setInterval(() => {
+      if (wireSilenceDisconnect({ lastWireAt, now: Date.now() })) ws.close();
+    }, GATEWAY_WATCHDOG.healthPollMs);
     let gateway: any;
     try {
       gateway = JSON.parse(this.secrets.get('chat-gateway-' + c.id) || '{}');
@@ -509,6 +515,7 @@ export class Messaging {
       gateway = {};
     }
     ws.on('message', async (b) => {
+      lastWireAt = Date.now();
       try {
         const e = JSON.parse(b.toString());
         if (c.kind === 'slack') {
@@ -599,6 +606,7 @@ export class Messaging {
     });
     const end = () => {
       if (heartbeat) clearInterval(heartbeat);
+      if (silence) clearInterval(silence);
       this.sockets.delete(c.id);
     };
     ws.on('close', end);
