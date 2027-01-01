@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 1370,
-    "passes_true": 663,
-    "passes_false": 707,
+    "passes_true": 664,
+    "passes_false": 706,
     "blocked": 353,
     "by_phase": {
       "review": 9,
@@ -15015,8 +15015,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 592
+      "passes": true,
+      "order": 592,
+      "blocked": null,
+      "build_note": "Proven: priority-ordered TeardownRegistry (server/teardown-registry.ts, 10 s step timeout, abandoned-step wait) registers the section 8.9 steps in server/shutdown-steps.ts; the build note that said no registry existed was stale. Tests: teardown family 9 files, 28 passed."
     },
     {
       "id": "AUD-01-005",
