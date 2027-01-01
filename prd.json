@@ -11,7 +11,7 @@
     "total": 1367,
     "passes_true": 659,
     "passes_false": 708,
-    "blocked": 346,
+    "blocked": 347,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -12945,7 +12945,9 @@
       ],
       "passes": false,
       "order": 519,
-      "build_note": "Built: the refresh-once decision (AUD-04-030-B). Open: calling the refresh from the provider loop with the account renewal path, and the invalid-key signal from providers."
+      "build_note": "Built: the refresh-once decision (AUD-04-030-B). Open: calling the refresh from the provider loop with the account renewal path, and the invalid-key signal from providers.",
+      "blocked": true,
+      "reason": "Spec-owner: the transparent refresh needs a provider token endpoint, which the spec does not name (same gap as AUD-00-081); the refresh-once decision is built (030-B)."
     },
     {
       "id": "AUD-04-030-B",

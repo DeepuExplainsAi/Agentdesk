@@ -893,3 +893,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## Checkpoint 140 (order 36)
 - Full suite after five standing slices (072-C, 073-B, 01-007-C, 00-140-B, 01-012-A): 775 files, 773 passed, 2 failed, 2681 passed, 2 skipped. Failures: aud-00-222-b and aud-01-054-c asserted the exact text `new Core(await Store.open(dir))`, which AUD-03-073-B changed into a try block. Fixed by asserting the open precedes `new Core(openedStore)`. Re-run of the two files: 7 passed.
 - Decisions this stretch: AUD-00-174 blocked (spec names a confirm warning, not whether the server or the dialog closes tabs). AUD-01-002 blocked (hidden windows need Electron; spec gives sizes only for two). AUD-01-012 caps proven (proof slice), parent blocked on the capture host.
+
+## Checkpoint 141 (order 36)
+- Full suite after five standing slices (017-C, 038-B, 005-B, 004-C, 007-B): 780 files passed, 2705 passed, 2 skipped, 0 failed, EXIT 0. Log /tmp/checkpoint141.log.
+- Decisions: AUD-04-038-B keeps failover unchanged for 410 (spec names the class, no failover rule). AUD-04-005-B and AUD-04-004-C align contract limits to the spec (255-character name; 20,000 DM). AUD-04-007-B aligns graph caps to 200 nodes and 400 edges; node text (32,000 in the contract vs spec 20,000 body) left for the spec owner because the field also carries step input. AUD-04-030 blocked: provider token endpoint not named.
