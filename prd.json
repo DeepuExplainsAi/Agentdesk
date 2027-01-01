@@ -11,7 +11,7 @@
     "total": 1380,
     "passes_true": 676,
     "passes_false": 704,
-    "blocked": 354,
+    "blocked": 355,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -15826,7 +15826,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 617
+      "order": 617,
+      "blocked": true,
+      "reason": "Spec-owner: the automatic restart has no named relauncher or restart exit code (same gap as AUD-03-074); the 60 s monitor and once-per-boot guard decision exist in server/stuck-setup-marker.ts."
     },
     {
       "id": "AUD-04-019",
