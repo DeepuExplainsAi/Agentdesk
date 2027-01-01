@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1370,
-    "passes_true": 665,
+    "total": 1371,
+    "passes_true": 666,
     "passes_false": 705,
     "blocked": 353,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 85,
+      "P5": 86,
       "P4": 13
     }
   },
@@ -15901,7 +15901,23 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 624
+      "order": 624,
+      "build_note": "Built: timing decisions (077-A). Open: wiring them into the messaging gateway loop (server/messaging.ts heartbeat, L562-568)."
+    },
+    {
+      "id": "AUD-04-077-A",
+      "title": "Gateway watchdog timing: keep-alive 25 s, health poll 15 s, wire-silence disconnect 90 s, loop stall past 300 s with three inside one hour degraded, ack 10 s inside a 300 s send deadline, history sync stall 120 s",
+      "phase": "P5",
+      "source": "derived from AUD-04-077 (Watchdogs and Stall Detection)",
+      "status": "passes",
+      "code_path": "server/gateway-watchdog.ts",
+      "acceptance": [
+        "GATEWAY_WATCHDOG constants and pure decisions in server/gateway-watchdog.ts",
+        "Tests: tests/aud-04-077-a-gateway-watchdog.test.ts (9 passed); tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red). Pure timing slice; not yet wired into the messaging gateway (open on parent 04-077)."
     },
     {
       "id": "AUD-04-094",
