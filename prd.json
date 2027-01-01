@@ -11,7 +11,7 @@
     "total": 1390,
     "passes_true": 686,
     "passes_false": 704,
-    "blocked": 358,
+    "blocked": 359,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -13453,7 +13453,9 @@
       ],
       "passes": false,
       "order": 534,
-      "build_note": "Built: hold values (AUD-04-049-A), the gate keyed by provider, account and model (AUD-04-049-B), and its wiring into the provider loop (AUD-04-049-C). Open: the background usage poll loop (live provider usage endpoint)."
+      "build_note": "Built: hold values (AUD-04-049-A), the gate keyed by provider, account and model (AUD-04-049-B), and its wiring into the provider loop (AUD-04-049-C). Open: the background usage poll loop (live provider usage endpoint).",
+      "blocked": true,
+      "reason": "Live: the background usage poll needs the provider usage endpoint, which needs a real provider account; the gate, hold values and provider-loop wiring are built (049-A to 049-C)."
     },
     {
       "id": "AUD-04-049-B",
