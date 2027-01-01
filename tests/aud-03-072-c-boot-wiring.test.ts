@@ -13,7 +13,7 @@ it('the entry imports the boot accounting functions', () => {
 
 it('a start is counted before the store opens', () => {
   const count = source.indexOf('await bootAttempt(');
-  const open = source.indexOf('new Core(await Store.open(dir))');
+  const open = source.indexOf('await Store.open(dir)'); // the open moved into the try block in AUD-03-073-B
   expect(count).toBeGreaterThan(-1);
   expect(count).toBeLessThan(open);
 });

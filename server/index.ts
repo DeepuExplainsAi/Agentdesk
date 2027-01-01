@@ -56,7 +56,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve, join, dirname } from 'node:path';
 import { Core } from './core';
-import { Store } from './db';
+import { NewerDatabaseError, Store } from './db';
 import { queueCounts, startProcessMonitor } from './process-monitor';
 import { checkpointWal, startWalCheckpointer } from './wal-checkpointer';
 import { startCheckpointLoop } from './wal-checkpoint-wiring';
@@ -77,6 +77,7 @@ import { registerSettings } from './settings';
 import { storageAlertCode } from './busy-retry';
 import { RetentionScheduler } from './data-retention';
 import { bootAttempt, bootReachedRunning } from './start-attempts';
+import { clearHaltMarker, createHaltMarker, writeHaltMarker } from './start-halt';
 // AUD-01-001-AZ: the boot plan is validated before any service starts (unknown or cyclic plans throw).
 bootOrder();
 const dir = resolve(process.env.AGENTDESK_DATA_DIR || '.agentdesk');
@@ -87,7 +88,16 @@ const bootVersion = process.env.npm_package_version ?? 'unknown';
 const boot = await bootAttempt(startAttemptsFile, bootVersion, Date.now());
 if (boot.recoveryNeeded)
   writeLogLine(JSON.stringify({ event: 'crash-loop-recovery-needed', consecutiveBootFailures: boot.state.consecutiveBootFailures }));
-export const core = new Core(await Store.open(dir));
+// AUD-03-073-B: a failed open that is not a newer database writes the startup-failed halt marker, then rethrows.
+let openedStore: Store;
+try {
+  openedStore = await Store.open(dir);
+} catch (error) {
+  if (!(error instanceof NewerDatabaseError))
+    writeHaltMarker(join(dir, 'start-halt.json'), createHaltMarker({ reason: 'startup-failed', appVersion: bootVersion, now: Date.now(), error }));
+  throw error;
+}
+export const core = new Core(openedStore);
 // DLT-FEAT-05: the daily side-thread retention pass (first pass 5 minutes after start; disabled by default).
 const retentionScheduler = new RetentionScheduler(core, dir, Date.now()).start();
 // Spec file 00, row 223: WAL checkpoints run on a worker thread, every 60 seconds, stopped at shutdown.
@@ -451,6 +461,7 @@ const server = app.listen(
     writeLogLine(JSON.stringify({ event: 'ready', port: (server.address() as any)?.port }));
     // AUD-03-072-C: the boot reached running, so the start count resets on disk.
     bootReachedRunning(startAttemptsFile, bootVersion);
+    clearHaltMarker(join(dir, 'start-halt.json'));
   },
 );
 // Spec file 00 row 245 (AUD-00-245-J): the phone link state, pairing commands and WebSocket bridge.

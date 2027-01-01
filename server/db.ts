@@ -8,6 +8,8 @@ import { StatementCache } from './statement-cache';
 import { mapWriteFailure } from './busy-retry';
 import { RecoverableHandle } from './lost-handle';
 /** The persisted database is from a newer binary. This binary refuses it and does not change it. */
+import { createHaltMarker } from './start-halt';
+
 export const HIGHEST_SUPPORTED_MIGRATION = 35;
 
 export interface MigrationFinalization {
@@ -69,9 +71,15 @@ export class Store {
           }
         ).v;
         if (persisted > HIGHEST_SUPPORTED_MIGRATION) {
+          // AUD-03-073-B: schema-1 halt marker fields, plus the fields the newer-schema test reads.
+          const halt = createHaltMarker({
+            reason: 'newer-database',
+            appVersion: process.env.npm_package_version ?? 'unknown',
+            now: Date.now(),
+          });
           writeFileSync(
             join(dir, 'newer-database-halt.json'),
-            JSON.stringify({ persisted, supported: HIGHEST_SUPPORTED_MIGRATION, at: Date.now() }),
+            JSON.stringify({ ...halt, persisted, supported: HIGHEST_SUPPORTED_MIGRATION, at: Date.now() }),
             { mode: 0o600 },
           );
           throw new NewerDatabaseError(persisted, HIGHEST_SUPPORTED_MIGRATION);
