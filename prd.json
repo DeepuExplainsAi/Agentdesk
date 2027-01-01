@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1362,
-    "passes_true": 654,
+    "total": 1363,
+    "passes_true": 655,
     "passes_false": 708,
-    "blocked": 339,
+    "blocked": 342,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 269,
+      "P2": 270,
       "P3": 497,
       "P5": 82,
       "P4": 13
@@ -5216,7 +5216,9 @@
       ],
       "passes": false,
       "order": 183,
-      "build_note": "Built: thresholds and verdict (-A), settle loop with injected clock and sampler (AUD-01-017-B). Open: live page sampler and call sites in the browser engine (need Chromium)."
+      "build_note": "Built: thresholds (-A), settle loop (-B), live sampler (-C). Open: call sites (Chromium).",
+      "blocked": true,
+      "reason": "Live: the settle loop is not yet called from the browser engine read and click paths; that changes live browser behaviour and needs Chromium to verify."
     },
     {
       "id": "AUD-01-017-B",
@@ -5233,6 +5235,21 @@
       "passes": true,
       "order": 183,
       "note": "Test-first: module written after the red run (module missing). The live sampler (page.evaluate for frames and DOM mutations, request events) and the call sites in the browser engine remain open; they need Chromium."
+    },
+    {
+      "id": "AUD-01-017-C",
+      "title": "Live page sampler for the settle loop: page frame counter and DOM mutation age read from the page, request tracking from page events, navigation reinstall, failed reads keep the last sample",
+      "phase": "P2",
+      "source": "derived from AUD-01-017 (file 01 Quiescence and Page Stabilization)",
+      "status": "passes",
+      "code_path": "server/page-settle-sampler.ts",
+      "acceptance": [
+        "PAGE_SETTLE_INSTALL and PAGE_SETTLE_READ scripts; the sampler feeds settleVerdict through settlePage",
+        "Tests: tests/aud-01-017-c-page-sampler.test.ts (7 passed, fake page); with 017-A and 017-B families 17 passed; tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red) before the build. The page scripts run only in a real page; the fake page checks the sampler logic. Call sites in the browser engine are not wired (parent open)."
     },
     {
       "id": "AUD-01-017-A",
@@ -5690,7 +5707,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 195
+      "order": 195,
+      "blocked": true,
+      "reason": "Spec-owner: the team remote watch and control route, its upgrade path and the token rule are not named; the stream needs a live browser tab."
     },
     {
       "id": "AUD-01-032",
@@ -5983,7 +6002,9 @@
       ],
       "passes": false,
       "order": 201,
-      "build_note": "Open: the remote screen proxy gateway mounted under the team API (HTTP and WebSocket upgrades, viewer pages, cookie on responses). Built: grants (001-T), frame buffer (061-A), viewer cookie rule (061-B)."
+      "build_note": "Open: the remote screen proxy gateway mounted under the team API (HTTP and WebSocket upgrades, viewer pages, cookie on responses). Built: grants (001-T), frame buffer (061-A), viewer cookie rule (061-B).",
+      "blocked": true,
+      "reason": "Spec-owner: the redemption route and its exemption from the team API auth boundary are not named; viewer pages and the stream need a live screen."
     },
     {
       "id": "AUD-01-061-B",
