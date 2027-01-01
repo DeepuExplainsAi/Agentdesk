@@ -11,7 +11,7 @@
     "total": 1394,
     "passes_true": 691,
     "passes_false": 703,
-    "blocked": 359,
+    "blocked": 360,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -13606,7 +13606,9 @@
       ],
       "passes": false,
       "order": 538,
-      "build_note": "Built: compaction timeout family (AUD-04-053-A). Open: applying the verdicts inside server/compaction.ts compactTurn (transient retry path)."
+      "build_note": "Built: compaction timeout family (AUD-04-053-A). Open: applying the verdicts inside server/compaction.ts compactTurn (transient retry path).",
+      "blocked": true,
+      "reason": "Live: compactTurn has no provider step to time out (trimming only); the verdicts in compaction-timeouts.ts have no caller until a compaction provider step exists."
     },
     {
       "id": "AUD-04-053-A",
@@ -13795,7 +13797,8 @@
       ],
       "passes": false,
       "order": 544,
-      "build_note": "Built: heartbeat and ready deadline rules (AUD-04-059-A). Open: applying them to live sockets (server/phone-link-socket.ts keepalive is separate). Open clause: route-specific ready and call limits 10,000 to 60,000 ms for bot and community bridges; the spec gives only the range, not the per-route mapping (spec-owner decision)."
+      "build_note": "Built: heartbeat and ready deadline rules (AUD-04-059-A). Open: applying them to live sockets (server/phone-link-socket.ts keepalive is separate). Open clause: route-specific ready and call limits 10,000 to 60,000 ms for bot and community bridges; the spec gives only the range, not the per-route mapping (spec-owner decision).",
+      "note": "Parent open: route-specific ready and call limits for bot and community bridges (10,000 to 60,000 ms, no per-route mapping in spec)."
     },
     {
       "id": "AUD-04-059-A",
