@@ -11,7 +11,7 @@
     "total": 1389,
     "passes_true": 685,
     "passes_false": 704,
-    "blocked": 356,
+    "blocked": 358,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -14921,7 +14921,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 585
+      "order": 585,
+      "blocked": true,
+      "reason": "Spec-owner: the duplicate naming rule applied on import is not named in the spec; the archive preview and dialog are live UI."
     },
     {
       "id": "AUD-00-166",
@@ -14939,7 +14941,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 586
+      "order": 586,
+      "blocked": true,
+      "reason": "Spec-owner: the wallet spending policy fields (daily budget and allowed-agent rules) are undefined (same gap as AUD-03-086); the dialogs are live UI."
     },
     {
       "id": "AUD-00-227",
