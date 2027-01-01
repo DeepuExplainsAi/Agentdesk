@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 1370,
-    "passes_true": 664,
-    "passes_false": 706,
+    "passes_true": 665,
+    "passes_false": 705,
     "blocked": 353,
     "by_phase": {
       "review": 9,
@@ -14906,8 +14906,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 587
+      "passes": true,
+      "order": 587,
+      "blocked": null,
+      "build_note": "Proven: same worker as AUD-01-004 (worker 6). Policy server/stall-capture-policy.ts (AUD-01-004-B), monitor server/stall-monitor.ts started from server/index.ts (AUD-01-004-E), 256 KiB diagnostic log. The build note that said no sampler existed was stale. Tests: stall family 51 files, 244 passed."
     },
     {
       "id": "AUD-00-259",
