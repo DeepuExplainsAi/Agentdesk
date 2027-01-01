@@ -7,6 +7,7 @@ import { uid } from './core';
 import type { Runtime } from './runtime';
 import { demoStream } from './runtime';
 import type { Graph, Workflow, WorkflowRun, WorkflowNode, Agent, Delivery } from '../shared/types';
+import { canvasGraphAllowed } from './canvas-limits';
 export function validateGraph(graph: Graph, depth = 0) {
   if (depth > 3) throw new PublicError('Workflow nesting exceeds three levels');
   for (const n of graph.nodes)
@@ -93,6 +94,16 @@ export class Workflows {
     });
     core.handlers.set('workflow.save', (input) => {
       validateGraph(input.graph);
+      // AUD-04-007-B: the canvas caps (node, edge, serialized size and title) are applied before anything is stored.
+      if (
+        !canvasGraphAllowed({
+          nodes: input.graph.nodes.length,
+          edges: input.graph.edges.length,
+          serializedBytes: Buffer.byteLength(JSON.stringify(input.graph)),
+          title: input.name,
+        })
+      )
+        throw new PublicError('Canvas is over its limits: up to 200 nodes, 400 edges and 1 MiB');
       const old = core.require<Workflow>('workflows', input.id);
       if (old.revision !== input.revision)
         throw new PublicError('Revision conflict. Reload the workflow before saving.');

@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1366,
-    "passes_true": 658,
+    "total": 1367,
+    "passes_true": 659,
     "passes_false": 708,
     "blocked": 346,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 270,
-      "P3": 500,
+      "P3": 501,
       "P5": 82,
       "P4": 13
     }
@@ -12860,7 +12860,7 @@
       ],
       "passes": false,
       "order": 516,
-      "build_note": "Built: canvas graph, node, and ink caps (AUD-04-007-A). Open: applying the caps in the workflow save path (server/workflows.ts) and the 50-run history page size in the runs drawer."
+      "build_note": "Built: caps (007-A), save path caps and contract node/edge counts aligned to the spec (007-B). Open: node text body (contract 32,000 vs spec 20,000; also carries step input) and the 50-run page size in the runs drawer."
     },
     {
       "id": "AUD-04-007-A",
@@ -12876,6 +12876,21 @@
       ],
       "passes": true,
       "order": 516
+    },
+    {
+      "id": "AUD-04-007-B",
+      "title": "Canvas caps applied on the workflow save path: graph schema at 200 nodes and 400 edges (was 100 and 300), and the serialized 1 MiB and title cap refused before storage",
+      "phase": "P3",
+      "source": "derived from AUD-04-007 (file 04 Visual Workflows Canvas Limits)",
+      "status": "passes",
+      "code_path": "server/workflows.ts",
+      "acceptance": [
+        "shared/contracts.ts graph caps 200 nodes and 400 edges; workflow.save applies canvasGraphAllowed (serialized bytes and title)",
+        "Tests: tests/aud-04-007-b-canvas-save-caps.test.ts (4 passed); workflow, canvas, contract and graph family 17 files, 54 passed; tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: 3 of 4 red before the build (node cap at 100 in the contract; no byte cap). Open in parent: node text 32,000 in the contract vs the spec 20,000 body limit (the field also carries step input, so not changed without the spec owner); the 50-run history page size."
     },
     {
       "id": "AUD-04-018",

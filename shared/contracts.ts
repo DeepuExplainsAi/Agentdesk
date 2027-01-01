@@ -83,7 +83,8 @@ const graph: z.ZodType<Graph> = z.object({
         iterations: z.number().int().min(1).max(10).optional(),
       }),
     )
-    .max(100),
+    // AUD-04-007-B: the spec's canvas limits (200 nodes, 400 edges).
+    .max(200),
   edges: z
     .array(
       z.object({
@@ -94,7 +95,7 @@ const graph: z.ZodType<Graph> = z.object({
         branch: z.enum(['yes', 'no']).optional(),
       }),
     )
-    .max(300),
+    .max(400),
 });
 // Message attachment caps (spec 04, section 1.2; 0.96.7 delta DLT-COR-02 keeps them unchanged).
 export const ATTACHMENT_FILE_MAX_BYTES = 104_857_600;
