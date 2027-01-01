@@ -11,7 +11,7 @@
     "total": 1363,
     "passes_true": 655,
     "passes_false": 708,
-    "blocked": 342,
+    "blocked": 346,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -4520,7 +4520,9 @@
       ],
       "passes": false,
       "order": 164,
-      "build_note": "Built: server clauses in AUD-00-140-B (client secret, scopes, redirect rule). Open: dialog copy, minute countdown, browser launch, test step (renderer and live provider)."
+      "build_note": "Built: server clauses in AUD-00-140-B (client secret, scopes, redirect rule). Open: dialog copy, minute countdown, browser launch, test step (renderer and live provider).",
+      "blocked": true,
+      "reason": "Live UI: dialog copy, the minute countdown, the browser launch and the test step need a renderer and a live provider; server clauses built in 00-140-B."
     },
     {
       "id": "AUD-00-140-B",
@@ -5884,7 +5886,9 @@
       ],
       "passes": false,
       "order": 199,
-      "build_note": "Open: live daemon routing of the per-agent socket (the forwarder is injected; no daemon is wired). Built: 035-A/B/C and the socket server (035-D)."
+      "build_note": "Open: live daemon routing of the per-agent socket (the forwarder is injected; no daemon is wired). Built: 035-A/B/C and the socket server (035-D).",
+      "blocked": true,
+      "reason": "Live: the per-agent socket daemon routing needs a running daemon; the forwarder is injected and the socket server (035-D) is built."
     },
     {
       "id": "AUD-01-035-D",
@@ -6246,7 +6250,9 @@
       ],
       "passes": false,
       "order": 207,
-      "build_note": "Built: open tabs projection (-B), D store, read-only owner command browser.openTabs (AUD-03-096-E). Open: PiP rectangle tracking, the PiP overlay and browser state screen (UI)."
+      "build_note": "Built: open tabs projection (-B), D store, read-only owner command browser.openTabs (AUD-03-096-E). Open: PiP rectangle tracking, the PiP overlay and browser state screen (UI).",
+      "blocked": true,
+      "reason": "Live UI: the PiP overlay and browser state screen need a renderer; the tab projection, store and owner command are built (-B, -D, -E)."
     },
     {
       "id": "AUD-03-096-E",
@@ -6414,7 +6420,9 @@
       ],
       "passes": false,
       "order": 210,
-      "build_note": "Built: tab cap, typed-text cap, click coordinate cap (wired in browser.ts), schema caps, profile cap. Absent (no create path in server/ to wire into): sidebar section caps, extension server caps, launch command caps; viewport has no input (fixed 1200x800). Open until those are built or spec-owner resolved."
+      "build_note": "Built: tab cap, typed-text cap, click coordinate cap (wired in browser.ts), schema caps, profile cap. Absent (no create path in server/ to wire into): sidebar section caps, extension server caps, launch command caps; viewport has no input (fixed 1200x800). Open until those are built or spec-owner resolved.",
+      "blocked": true,
+      "reason": "Spec-owner: the sidebar section, extension server and launch command create paths are not built, so their caps cannot be wired; the spec gives 100 sections only. Tab, text and coordinate caps are built and wired."
     },
     {
       "id": "AUD-04-008-H",
