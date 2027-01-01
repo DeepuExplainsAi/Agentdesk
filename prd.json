@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1361,
-    "passes_true": 653,
+    "total": 1362,
+    "passes_true": 654,
     "passes_false": 708,
-    "blocked": 336,
+    "blocked": 339,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 268,
+      "P2": 269,
       "P3": 497,
       "P5": 82,
       "P4": 13
@@ -4590,7 +4590,9 @@
       ],
       "passes": false,
       "order": 166,
-      "build_note": "Built: address store (174-A), row key source (174-B), add/edit/delete action and contract (174-C). Open: share and stop-share of the local internet connection (peer egress bridge, live) with the confirm dialog, and the inline online/offline badge (live)."
+      "build_note": "Built: address store (174-A), row key source (174-B), add/edit/delete action and contract (174-C). Open: share and stop-share of the local internet connection (peer egress bridge, live) with the confirm dialog, and the inline online/offline badge (live).",
+      "blocked": true,
+      "reason": "Spec-owner: the spec names a confirm warning that open tabs close on proxy change, but not whether the server closes tabs on confirm or the dialog does; the share-internet bridge is live WebRTC and the badge is renderer-only."
     },
     {
       "id": "AUD-00-174-C",
@@ -4947,7 +4949,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 176
+      "order": 176,
+      "blocked": true,
+      "reason": "Live: the four hidden windows and the screen-ask overlay are Electron windows needing a display and capture; the spec gives sizes only for the decoder (320x240) and the recorder (1x1), so no catalog can be built without inventing the rest."
     },
     {
       "id": "AUD-01-010",
@@ -5021,7 +5025,25 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 179
+      "order": 179,
+      "blocked": true,
+      "reason": "Live: the hidden 1x1 capture host, per-session partition and the recording to the limiter need Electron and Chromium; the caps themselves are built and proven in AUD-01-012-A.",
+      "build_note": "Caps built and proven (01-025-A, 01-012-A). Open: the hidden capture host (live)."
+    },
+    {
+      "id": "AUD-01-012-A",
+      "title": "Video recorder caps proven at the limiter: two concurrent recordings (third refused), 300 s graceful stop, 90 MiB graceful stop, 100 MiB cutoff, combined 200 MiB cap",
+      "phase": "P2",
+      "source": "derived from AUD-01-012 (file 01 Offscreen Browser Tab Video Recorder)",
+      "status": "passes",
+      "code_path": "server/recording-limits.ts",
+      "acceptance": [
+        "RecordingLimiter enforces maxConcurrent 2, maxSeconds 300, gracefulStopBytes 90 MiB, hardCutoffBytes 100 MiB",
+        "Tests: tests/aud-01-012-a-recording-caps-proof.test.ts (4 passed); aud-01-025-a family passes; tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Proof slice: the caps were built under 01-025-A; the 01-012 build note saying no limits were found is stale. Test passed on first run (no new behaviour); recorded as a proof. Combined 200 MiB cap cannot bind alone with two permits and a 100 MiB cutoff."
     },
     {
       "id": "AUD-01-014",
