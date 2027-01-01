@@ -889,3 +889,7 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - AUD-04-048 blocked: spec gives no retry count or delay for transient causes.
 
 - DLT-ACT spec-owner block (order 36): 47 Action ID rows with no description in the ledger; behaviour lives only in 05_VERSION_DELTA.md section 3.1, which is absent from the blueprint sources.
+
+## Checkpoint 140 (order 36)
+- Full suite after five standing slices (072-C, 073-B, 01-007-C, 00-140-B, 01-012-A): 775 files, 773 passed, 2 failed, 2681 passed, 2 skipped. Failures: aud-00-222-b and aud-01-054-c asserted the exact text `new Core(await Store.open(dir))`, which AUD-03-073-B changed into a try block. Fixed by asserting the open precedes `new Core(openedStore)`. Re-run of the two files: 7 passed.
+- Decisions this stretch: AUD-00-174 blocked (spec names a confirm warning, not whether the server or the dialog closes tabs). AUD-01-002 blocked (hidden windows need Electron; spec gives sizes only for two). AUD-01-012 caps proven (proof slice), parent blocked on the capture host.

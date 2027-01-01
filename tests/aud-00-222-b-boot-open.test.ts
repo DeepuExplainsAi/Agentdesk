@@ -43,5 +43,7 @@ it('creates a store in a fresh folder', async () => {
 
 it('server boot awaits the verified open before the core is built', () => {
   const source = readFileSync(join(process.cwd(), 'server', 'index.ts'), 'utf8');
-  expect(source).toContain('new Core(await Store.open(dir))');
+  // AUD-03-073-B moved the open into a try block; the verified open still comes before the core is built.
+  expect(source).toContain('await Store.open(dir)');
+  expect(source.indexOf('await Store.open(dir)')).toBeLessThan(source.indexOf('new Core(openedStore)'));
 });

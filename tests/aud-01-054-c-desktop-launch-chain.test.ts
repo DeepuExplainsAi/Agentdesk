@@ -17,5 +17,8 @@ it('the desktop build bundles server/index.ts as the server entry', () => {
 });
 
 it('server boot opens the store through the verified path before the core is built', () => {
-  expect(read('server/index.ts')).toContain('new Core(await Store.open(dir))');
+  // AUD-03-073-B moved the open into a try block; the verified open still comes before the core is built.
+  const source = read('server/index.ts');
+  expect(source).toContain('await Store.open(dir)');
+  expect(source.indexOf('await Store.open(dir)')).toBeLessThan(source.indexOf('new Core(openedStore)'));
 });
