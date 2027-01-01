@@ -5,6 +5,7 @@ import { inspectCommand, runJsonLines, runnerSecretEnvironment, type Definition 
 import type { Core } from './core';
 import type { Secrets } from './secrets';
 import { PublicError } from './public-error';
+import { HungBinaries, probeUnlessHung } from './hung-binaries';
 export function findBinary(binary: string) {
   if (process.env.AGENTDESK_ADAPTERS_DISABLE_DETECTION === '1') return '';
   if (!/^[a-zA-Z0-9_-]+$/.test(binary)) return '';
@@ -23,6 +24,8 @@ export function findBinary(binary: string) {
   return '';
 }
 export function registerAdapters(core: Core, secrets: Secrets) {
+  // AUD-04-045-A: a version check that timed out is not repeated for the life of this process.
+  const hungBinaries = new HungBinaries();
   const definition = (id: string): Definition => {
     const a = adapters.find((a) => a.id === id);
     if (!a) throw new PublicError('Unknown adapter');
@@ -56,7 +59,10 @@ export function registerAdapters(core: Core, secrets: Secrets) {
     let result: any;
     try {
       const d = definition(id);
-      const version = await inspectCommand(d, ['--version']);
+      const probe = await probeUnlessHung(hungBinaries, d.command, () => inspectCommand(d, ['--version']));
+      if (probe.kind !== 'done')
+        throw probe.kind === 'skipped' ? new Error('Binary marked hung') : probe.error;
+      const version = probe.value;
       let signIn = 'unknown';
       if (a.auth.length) {
         try {

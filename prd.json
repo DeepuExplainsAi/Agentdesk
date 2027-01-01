@@ -8,16 +8,16 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1367,
-    "passes_true": 659,
+    "total": 1368,
+    "passes_true": 660,
     "passes_false": 708,
-    "blocked": 347,
+    "blocked": 349,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 82,
+      "P5": 83,
       "P4": 13
     }
   },
@@ -12692,7 +12692,9 @@
       ],
       "passes": false,
       "order": 512,
-      "build_note": "Built: name, title, description, model, instruction and host 500 caps already present; count checks (AUD-04-003-D). Open: wiring the checks into skill and memory writes and shared table creation; the 100-agent list enforcement awaits the spec owner."
+      "build_note": "Built: name, title, description, model, instruction and host 500 caps already present; count checks (AUD-04-003-D). Open: wiring the checks into skill and memory writes and shared table creation; the 100-agent list enforcement awaits the spec owner.",
+      "blocked": true,
+      "reason": "Absent paths and spec-owner: channel memory, shared table creation and per-agent skill assignment have no write path in server/; the 100-agent list cap awaits the spec owner. Memory per agent (64) is wired in memory.save."
     },
     {
       "id": "AUD-04-003-D",
@@ -12926,7 +12928,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 518
+      "order": 518,
+      "blocked": true,
+      "reason": "Spec-owner: the spec does not name the critical versioned settings files the three-tier fallback applies to; the loader has no file to serve without that list."
     },
     {
       "id": "AUD-04-030",
@@ -15781,7 +15785,24 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 621
+      "order": 621,
+      "build_note": "Built: hung marker and probe guard on adapter.inspect (045-A). Open: managed launch in place of the hung binary (044 resolution)."
+    },
+    {
+      "id": "AUD-04-045-A",
+      "title": "Hung executable guard: a version check that times out marks the binary for this process, and later probes of that binary skip it without spawning; other failures do not mark",
+      "phase": "P5",
+      "source": "derived from AUD-04-045 (file 04 Hung Executable Protection)",
+      "status": "passes",
+      "code_path": "server/hung-binaries.ts",
+      "acceptance": [
+        "HungBinaries and probeUnlessHung in server/hung-binaries.ts; only the timeout message marks",
+        "adapter.inspect routes its --version probe through probeUnlessHung (server/adapters.ts)",
+        "Tests: tests/aud-04-045-a-hung-binaries.test.ts (6 passed); adapter family 14 files, 77 passed; tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red) before the build. Open in parent: the managed launch that turns use instead of the hung binary (AUD-04-044, managed runtime resolution)."
     },
     {
       "id": "AUD-04-063",
