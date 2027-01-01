@@ -921,3 +921,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since 144: AUD-04-010-A (fatal corruption outcome), AUD-04-009-A (bootstrap trigger classifier; real Node loader errors in child processes), AUD-04-044-A (installed vs managed resolution), AUD-01-069-B (safe-mode entry decision), AUD-01-114-A (minimum-version gate).
 - Blocked: AUD-04-017 (same relauncher gap as AUD-03-074).
 - Open on parents: index.ts boot call for safe-mode entry (01-069); runner.ts PATH scan wiring (04-044); admin recovery controls (01-069, no control list in spec).
+
+## Checkpoint 146 (after 5 standing stories)
+- Full suite: 802 files passed; 2811 passed, 2 skipped, 0 failed; EXIT 0 (`/tmp/checkpoint146.log`).
+- Stories since 145: AUD-04-096-A (update management mapping), AUD-00-013-A (managed-update lock), AUD-00-011-A (barrier labels and summary), AUD-03-127-A (update phase machine; transitions are a build decision), AUD-00-051-A (30-day soft-deletion gate).
+- Blocked: AUD-00-043 (recovery retry actions unnamed).
+- Open on parents: detection methods for container, Linux package and Host Manager (04-096); restart relauncher (00-051 Restore, 03-074, 04-017).
