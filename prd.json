@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1375,
-    "passes_true": 671,
+    "total": 1376,
+    "passes_true": 672,
     "passes_false": 704,
     "blocked": 354,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 90,
+      "P5": 91,
       "P4": 13
     }
   },
@@ -16023,7 +16023,23 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 626
+      "order": 626,
+      "build_note": "Built: detection and cache purge (095-A). Open: startup wiring in desktop/main.ts (live Electron) and the failure counter record on launch."
+    },
+    {
+      "id": "AUD-04-095-A",
+      "title": "Failed install detection and updater cache purge: an installer launched for a pending version, relaunched on an older version, is a failed install; the updater cache is removed",
+      "phase": "P5",
+      "source": "derived from AUD-04-095 (Failed Install Cache Self-Healing)",
+      "status": "passes",
+      "code_path": "desktop/failed-install-recovery.ts",
+      "acceptance": [
+        "failedInstallDetected and purgeUpdaterCache in desktop/failed-install-recovery.ts",
+        "Tests: tests/aud-04-095-a-failed-install.test.ts (6 passed); tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red). Startup wiring (failure counter and purge on launch in desktop/main.ts) is open on parent 04-095; it needs the Electron startup."
     },
     {
       "id": "AUD-04-096",
