@@ -4,6 +4,7 @@ import { uid, type Core } from './core';
 import type { Secrets } from './secrets';
 import { customProviderFetch, resolvePublicUrl } from './network-policy';
 import { PublicError } from './public-error';
+import { OAUTH_TIMINGS } from './oauth-refresh';
 const hash = (s: string) => createHash('sha256').update(s).digest('base64url');
 export function registerMcpOAuth(core: Core, secrets: Secrets) {
   const renewal = new AccountRenewal({
@@ -81,7 +82,7 @@ export function registerMcpOAuth(core: Core, secrets: Secrets) {
         code_verifier: input.verifier,
         ...(clientSecret ? { client_secret: clientSecret } : {}),
       }),
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(OAUTH_TIMINGS.tokenTimeoutMs),
     });
     if (!response.ok) throw new PublicError('OAuth token exchange refused');
     const reader = response.body?.getReader();
