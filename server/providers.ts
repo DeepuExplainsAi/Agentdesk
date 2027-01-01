@@ -2,6 +2,7 @@ import { providerCooldown } from './provider-cooldown';
 import { backupCandidates } from './provider-holds';
 import { causeOfError, emptyAnswerError, failoverDecision } from './failover-causes';
 import { usageHoldReason } from './usage-limit-message';
+import { providerReasonFromText } from './provider-error-class';
 import { providerSendFailure } from './provider-send-failure';
 import { silentRetryAllowed } from './empty-answer-retry';
 import { usageLimitGate } from './usage-limit-gate';
@@ -362,6 +363,9 @@ export function registerProviders(
               Date.now(),
             );
             if (usageHold) usageLimitGate.register(p.id, gateAccount, candidate.model, usageHold, Date.now());
+            // AUD-04-038-C: a non-HTTP error whose text names an unknown model holds the candidate as a failed model.
+            else if (!(e instanceof ProviderError) && providerReasonFromText(e instanceof Error ? e.message : '') === 'model_not_found')
+              usageLimitGate.register(p.id, gateAccount, candidate.model, { kind: 'failed-model' }, Date.now());
             else if (e instanceof ProviderError && e.reason === 'rate_limited' && e.retryAfterMs === undefined)
               usageLimitGate.register(p.id, gateAccount, candidate.model, { kind: 'missing-reset' }, Date.now());
             else if (causeOfError(e) === 'auth')

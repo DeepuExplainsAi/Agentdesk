@@ -17,3 +17,8 @@ const CONTENT_BLOCKED = /content[_ ]filter|content[_ ]policy|safety (filter|syst
 export function isContentBlocked(message: string): boolean {
   return CONTENT_BLOCKED.test(message);
 }
+
+/** AUD-04-038-C: the reason for a non-HTTP provider error, from its message text only. */
+export function providerReasonFromText(message: string): 'model_not_found' | 'other' {
+  return providerErrorClass({ message }) === 'model-not-found' ? 'model_not_found' : 'other';
+}

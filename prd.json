@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1394,
-    "passes_true": 691,
+    "total": 1395,
+    "passes_true": 692,
     "passes_false": 703,
     "blocked": 360,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 270,
-      "P3": 505,
+      "P3": 506,
       "P5": 105,
       "P4": 13
     }
@@ -13224,7 +13224,22 @@
       ],
       "passes": false,
       "order": 527,
-      "build_note": "Built: classes (038-A), HTTP 410 reason on the provider path and stored turns (038-B). Open: message-text route from providerErrorClass on non-HTTP errors."
+      "build_note": "Built: classes (038-A), HTTP 410 reason and stored turns (038-B), text route for non-HTTP errors with failed-model hold (038-C)."
+    },
+    {
+      "id": "AUD-04-038-C",
+      "title": "Non-HTTP provider error message routes by text: an unrecognized-model message registers a failed-model hold on the tuple in the send path",
+      "phase": "P3",
+      "source": "derived from AUD-04-038 (message-text route from providerErrorClass on non-HTTP errors)",
+      "status": "passes",
+      "code_path": "server/provider-error-class.ts",
+      "acceptance": [
+        "providerReasonFromText in server/provider-error-class.ts; called in the send-failure branch of server/providers.ts to register failed-model",
+        "Tests: tests/aud-04-038-c-message-route.test.ts (3 passed; wiring red before the edit); provider, usage, gate, failover and model family 275 files, 1001 passed; tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: function missing and wiring absent (red). Uses the existing failed-model gate reason and its cooldown."
     },
     {
       "id": "AUD-04-038-B",
