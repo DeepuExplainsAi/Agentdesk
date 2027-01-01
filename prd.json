@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1365,
-    "passes_true": 657,
+    "total": 1366,
+    "passes_true": 658,
     "passes_false": 708,
     "blocked": 346,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 270,
-      "P3": 499,
+      "P3": 500,
       "P5": 82,
       "P4": 13
     }
@@ -12746,7 +12746,7 @@
       ],
       "passes": false,
       "order": 514,
-      "build_note": "Built: paste, DM, side question, structured limits (004-A) and answer totals (004-B). Open: enforcement at the chat send path and the structured prompt endpoint (wiring to the live UI)."
+      "build_note": "Built: limits (004-A), answer totals (004-B), DM limit aligned to 20,000 in the send path (004-C). Open: paste threshold (UI), structured prompt endpoint, side-question enforcement."
     },
     {
       "id": "AUD-04-004-B",
@@ -12763,6 +12763,21 @@
       "passes": true,
       "order": 514,
       "build_note": "Built: prompt and DM limits, side question caps, structured prompt caps (AUD-04-004-A); message text 100000 in shared/contracts.ts. Open: applying paste conversion in the composer (UI) and side-question wiring."
+    },
+    {
+      "id": "AUD-04-004-C",
+      "title": "Direct message text limit aligned with the spec: 20,000 characters (was 12,000) in the team ledger send path",
+      "phase": "P3",
+      "source": "derived from AUD-04-004 (file 04 Conversation and Prompt Limits)",
+      "status": "passes",
+      "code_path": "server/team-depth.ts",
+      "acceptance": [
+        "TeamLedger.send accepts up to DM_TEXT_CHARS (20,000) and refuses 20,001",
+        "Tests: tests/aud-04-004-c-dm-text-limit.test.ts (3 passed); team and DM family 3 files, 15 passed; tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: 20,000-character case failed (12,000 cap) before the fix. Open in parent: paste threshold (UI), structured prompt endpoint and side-question enforcement."
     },
     {
       "id": "AUD-04-004-A",
