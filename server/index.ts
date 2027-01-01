@@ -78,6 +78,7 @@ import { storageAlertCode } from './busy-retry';
 import { RetentionScheduler } from './data-retention';
 import { bootAttempt, bootReachedRunning } from './start-attempts';
 import { clearHaltMarker, createHaltMarker, writeHaltMarker } from './start-halt';
+import { startRunMarker } from './run-marker-service';
 // AUD-01-001-AZ: the boot plan is validated before any service starts (unknown or cyclic plans throw).
 bootOrder();
 const dir = resolve(process.env.AGENTDESK_DATA_DIR || '.agentdesk');
@@ -98,6 +99,16 @@ try {
   throw error;
 }
 export const core = new Core(openedStore);
+// AUD-01-007-C: the run marker keeps a live record of this run (written on start, every 60 s, and on quit).
+const runMarker = startRunMarker({
+  file: join(dir, 'run-marker.json'),
+  appVersion: bootVersion,
+  clock: () => Date.now(),
+  schedule: (fn, ms) => {
+    const handle = setInterval(fn, ms);
+    return { clear: () => clearInterval(handle) };
+  },
+});
 // DLT-FEAT-05: the daily side-thread retention pass (first pass 5 minutes after start; disabled by default).
 const retentionScheduler = new RetentionScheduler(core, dir, Date.now()).start();
 // Spec file 00, row 223: WAL checkpoints run on a worker thread, every 60 seconds, stopped at shutdown.
@@ -476,6 +487,8 @@ let closing = false;
 const shutdown = async () => {
   if (closing) return;
   closing = true;
+  // AUD-01-007-C: a normal quit records session-end in the run marker before the database closes.
+  runMarker.quit('session-end');
   retentionScheduler.stop();
   writeLogLine(logRecord('shutdown'));
   // Spec file 01, section 8.9: priority-ordered teardown; the database closes last.

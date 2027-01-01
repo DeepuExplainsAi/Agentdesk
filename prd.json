@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1359,
-    "passes_true": 651,
+    "total": 1360,
+    "passes_true": 652,
     "passes_false": 708,
     "blocked": 336,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 267,
       "P3": 497,
-      "P5": 81,
+      "P5": 82,
       "P4": 13
     }
   },
@@ -14952,7 +14952,7 @@
       ],
       "passes": false,
       "order": 595,
-      "build_note": "Built: live heartbeat, clean quit, crash record, and OS sleep, wake and shutdown flags (AUD-01-007-B). Open: wiring the OS power events from desktop/main.ts (powerMonitor) and the startup wiring into the entry."
+      "build_note": "Built: power flags (-A, -B), run marker wired into the entry with session-end quit (-C). Open: crash, sleep, wake and OS-shutdown hooks from the desktop main process."
     },
     {
       "id": "AUD-01-007-B",
@@ -14969,6 +14969,21 @@
       "passes": true,
       "order": 595,
       "note": "Test-first: red run (methods missing), then green. The OS power event sources (Electron powerMonitor suspend, resume, shutdown) and their calls into the service remain open (desktop wiring needs a display)."
+    },
+    {
+      "id": "AUD-01-007-C",
+      "title": "Run marker wired into the entry: started after the data folder is ready (run-marker.json, 60 s heartbeat), and the shutdown path records a session-end quit before the database closes",
+      "phase": "P5",
+      "source": "derived from AUD-01-007 (file 01 Run Marker)",
+      "status": "passes",
+      "code_path": "server/index.ts",
+      "acceptance": [
+        "startRunMarker runs with join(dir, run-marker.json), the app version and a real clock and interval",
+        "shutdown calls runMarker.quit(session-end) before closeStore. Tests: tests/aud-01-007-c-run-marker-wiring.test.ts (3 source wiring tests); run-marker, start-attempt, start-halt, stuck-setup and shutdown families 28 files, 93 passed; self-verify 26 passed, 0 failed, 1 blocked."
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: the wiring test was red (3 failed) before the edits. Crash, sleep, wake and OS-shutdown hooks from the service are not yet driven by the desktop main process (open in the parent)."
     },
     {
       "id": "AUD-01-007-A",
