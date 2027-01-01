@@ -19,3 +19,14 @@ export function mailTimedOut(operation: 'dns' | 'connect' | 'imapCommand' | 'smt
   };
   return elapsedMs >= limit[operation];
 }
+
+/** AUD-04-080-C: rejects with `message` when the operation does not settle inside the budget. Clears its timer. */
+export function withDeadline<T>(operation: Promise<T>, budgetMs: number, message: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const expired = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(message)), budgetMs);
+  });
+  return Promise.race([operation, expired]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}

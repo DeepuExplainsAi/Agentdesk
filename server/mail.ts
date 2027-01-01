@@ -15,7 +15,7 @@ class MailLoginRefused extends PublicError {}
 import { uid, type Core } from './core';
 import type { Secrets } from './secrets';
 import type { Depth } from './depth';
-import { MAIL_TIMEOUTS } from './mail-timeouts';
+import { MAIL_TIMEOUTS, withDeadline } from './mail-timeouts';
 type Config = {
   host: string;
   imapPort: number;
@@ -111,9 +111,11 @@ export class MailWire {
 }
 async function imapCommand(wire: MailWire, text: string) {
   const tag = 'a' + randomBytes(10).toString('hex');
-  const output = await wire.command(
-    tag + ' ' + text,
-    new RegExp(`(?:^|\\r\\n)${tag} (?:OK|NO|BAD) [^\\r\\n]*\\r\\n$`),
+  // AUD-04-080-C: each IMAP command is bounded by the 60 s budget.
+  const output = await withDeadline(
+    wire.command(tag + ' ' + text, new RegExp(`(?:^|\\r\\n)${tag} (?:OK|NO|BAD) [^\\r\\n]*\\r\\n$`)),
+    MAIL_TIMEOUTS.imapCommandMs,
+    'Mail server timed out',
   );
   if (!output.includes(tag + ' OK ')) throw new PublicError('Mail server refused operation');
   return output;
@@ -346,7 +348,8 @@ export class MailService {
     noLines(draft.to);
     const wire = await MailWire.open(c, c.smtpPort);
     const response = async (line: string, code: number) => {
-      const r = await wire.command(line, /(?:^|\r\n)\d{3} [^\r\n]*\r\n$/);
+      // AUD-04-080-C: the SMTP send is bounded by the 90 s budget; each step is one part of it.
+      const r = await withDeadline(wire.command(line, /(?:^|\r\n)\d{3} [^\r\n]*\r\n$/), MAIL_TIMEOUTS.smtpSendMs, 'SMTP server timed out');
       if (
         !r
           .trimEnd()
