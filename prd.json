@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1384,
-    "passes_true": 680,
+    "total": 1385,
+    "passes_true": 681,
     "passes_false": 704,
     "blocked": 355,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 99,
+      "P5": 100,
       "P4": 13
     }
   },
@@ -16186,7 +16186,23 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 627
+      "order": 627,
+      "build_note": "Built: mapping from detected signals to self-update, manual instructions or read-only (096-A). Open: detection of container, Linux package and Host Manager (no method named in spec); the UI."
+    },
+    {
+      "id": "AUD-04-096-A",
+      "title": "Update management classification: host-managed gives read-only; container or Linux system package gives manual instructions; development build gives read-only; otherwise self-update",
+      "phase": "P5",
+      "source": "derived from AUD-04-096 (External Management and Unsupported Builds)",
+      "status": "passes",
+      "code_path": "desktop/update-management.ts",
+      "acceptance": [
+        "updateManagement in desktop/update-management.ts",
+        "Tests: tests/aud-04-096-a-update-management.test.ts (5 passed); tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red). Pure mapping. Open on parent 04-096: container, Linux package and Host Manager detection (the spec names no detection method), and the badge and instruction UI."
     },
     {
       "id": "AUD-00-015",
