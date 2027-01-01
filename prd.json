@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1376,
-    "passes_true": 672,
+    "total": 1377,
+    "passes_true": 673,
     "passes_false": 704,
     "blocked": 354,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 91,
+      "P5": 92,
       "P4": 13
     }
   },
@@ -15710,7 +15710,23 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 615
+      "order": 615,
+      "build_note": "Built: recover-or-halt decision and loop-version record (015-A). Open: halt native dialog and startup wiring (live Electron)."
+    },
+    {
+      "id": "AUD-04-015-A",
+      "title": "Auto-update recovery vs halt decision: auto-download on and no matching recorded loop version recovers and records the loop version; otherwise halt",
+      "phase": "P5",
+      "source": "derived from AUD-04-015 (Auto-Update Recovery vs Halt)",
+      "status": "passes",
+      "code_path": "server/auto-recovery.ts",
+      "acceptance": [
+        "autoRecoveryAction and recordLoopVersion in server/auto-recovery.ts (start attempts record field suspectedLoopVersion)",
+        "Tests: tests/aud-04-015-a-auto-recovery.test.ts (5 passed); tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red). Pure decision; the native halt dialog (Download latest, Open troubleshooting guide, Quit) is live Electron and stays open on the parent 04-015."
     },
     {
       "id": "AUD-04-016",
