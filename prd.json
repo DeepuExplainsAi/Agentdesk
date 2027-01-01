@@ -8,14 +8,14 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1360,
-    "passes_true": 652,
+    "total": 1361,
+    "passes_true": 653,
     "passes_false": 708,
     "blocked": 336,
     "by_phase": {
       "review": 9,
       "P1": 492,
-      "P2": 267,
+      "P2": 268,
       "P3": 497,
       "P5": 82,
       "P4": 13
@@ -4520,7 +4520,23 @@
       ],
       "passes": false,
       "order": 164,
-      "build_note": "Built test-first; 3/3 passing; tsc 0. UI and OAuth flow still open."
+      "build_note": "Built: server clauses in AUD-00-140-B (client secret, scopes, redirect rule). Open: dialog copy, minute countdown, browser launch, test step (renderer and live provider)."
+    },
+    {
+      "id": "AUD-00-140-B",
+      "title": "MCP OAuth app clauses: client secret held in the vault and sent only on the token exchange; scopes validated and sent on the authorize request; redirect URI must be HTTPS or loopback HTTP with no fragment or credentials",
+      "phase": "P2",
+      "source": "derived from AUD-00-140 (file 00 MCP Sign-In and Custom OAuth App Registration Dialogs)",
+      "status": "passes",
+      "code_path": "server/mcp-oauth.ts",
+      "acceptance": [
+        "oauthstart accepts clientSecret and scopes and stores the secret under oauth-client-secret-<hash(state)>; the authorize URL carries scope when scopes are given",
+        "oauthfinish sends client_secret to the token endpoint once and removes it; a public client sends none",
+        "redirectUri refine in the contract. Tests: tests/aud-00-140-b-oauth-app-clauses.test.ts (9 passed); MCP, OAuth and contract family 73 files, 286 passed before the scope test added; tsc exit 0."
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: 5 of 8 red before the build. Dialog copy, minute countdown, browser launch and test step remain on the parent (renderer and live provider)."
     },
     {
       "id": "AUD-00-140-A",

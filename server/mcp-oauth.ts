@@ -40,10 +40,13 @@ export function registerMcpOAuth(core: Core, secrets: Secrets) {
     }
     const state = randomBytes(32).toString('hex'),
       verifier = randomBytes(48).toString('base64url');
+    // AUD-00-140-B: the client secret goes to the vault under the state key; the pending record keeps only the rest.
+    const { clientSecret, ...pending } = input;
     secrets.set(
       'oauth-' + hash(state),
-      JSON.stringify({ ...input, verifier, expiresAt: Date.now() + 300000 }),
+      JSON.stringify({ ...pending, verifier, expiresAt: Date.now() + 300000 }),
     );
+    if (clientSecret) secrets.set('oauth-client-secret-' + hash(state), clientSecret);
     const url = new URL(input.authorizeUrl);
     url.search = new URLSearchParams({
       response_type: 'code',
@@ -52,6 +55,7 @@ export function registerMcpOAuth(core: Core, secrets: Secrets) {
       state,
       code_challenge: hash(verifier),
       code_challenge_method: 'S256',
+      ...(input.scopes?.length ? { scope: input.scopes.join(' ') } : {}),
     }).toString();
     return { authorizeUrl: url.toString(), state, expiresIn: 300 };
   });
@@ -61,6 +65,10 @@ export function registerMcpOAuth(core: Core, secrets: Secrets) {
     if (!encoded) throw new PublicError('OAuth state expired or used');
     secrets.remove(key);
     const input = JSON.parse(encoded);
+    // AUD-00-140-B: the client secret is read once and removed with the state, whether or not the exchange succeeds.
+    const clientSecretKey = 'oauth-client-secret-' + hash(state);
+    const clientSecret = secrets.get(clientSecretKey);
+    secrets.remove(clientSecretKey);
     if (input.expiresAt < Date.now()) throw new PublicError('OAuth state expired');
     const response = await customProviderFetch(input.tokenUrl, {
       method: 'POST',
@@ -71,6 +79,7 @@ export function registerMcpOAuth(core: Core, secrets: Secrets) {
         redirect_uri: input.redirectUri,
         client_id: input.clientId,
         code_verifier: input.verifier,
+        ...(clientSecret ? { client_secret: clientSecret } : {}),
       }),
       signal: AbortSignal.timeout(10000),
     });

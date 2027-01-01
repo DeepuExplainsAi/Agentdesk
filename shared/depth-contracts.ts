@@ -254,7 +254,20 @@ export const depthSchemas = {
     revokeUrl: z.url().optional(),
     tokenUrl: z.url(),
     clientId: z.string().min(1).max(200),
-    redirectUri: z.url(),
+    // AUD-00-140-B: an optional confidential-client secret, held in the vault and sent only on the token exchange.
+    clientSecret: z.string().min(1).max(2000).optional(),
+    // AUD-00-140-B: RFC 6749 scope tokens (no spaces, quotes, backslashes or control characters).
+    scopes: z
+      .array(z.string().min(1).max(200).regex(/^[\x21\x23-\x5B\x5D-\x7E]+$/))
+      .max(50)
+      .optional(),
+    // AUD-00-140-B: absolute, no fragment, no credentials; HTTPS, or plain HTTP only on loopback (local relay).
+    redirectUri: z.url().refine((value) => {
+      const u = new URL(value);
+      if (u.hash || u.username || u.password) return false;
+      if (u.protocol === 'https:') return true;
+      return u.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(u.hostname);
+    }, 'redirect URI must be HTTPS or loopback HTTP, with no fragment or credentials'),
   }),
   'mcp.oauthfinish': z.object({
     state: z.string().min(1).max(200),
