@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 1375,
-    "passes_true": 670,
-    "passes_false": 705,
+    "passes_true": 671,
+    "passes_false": 704,
     "blocked": 354,
     "by_phase": {
       "review": 9,
@@ -15653,8 +15653,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 612
+      "passes": true,
+      "order": 612,
+      "blocked": null,
+      "build_note": "Proven: the start attempt record (server/start-attempts.ts, AUD-03-072-A/C) holds appVersion, consecutiveBootFailures, currentBoot with the osShutdown flag, suspectedLoopVersion and the needsRecovery gate at threshold 3. The build note that said no record existed was stale. Tests: attempt family 29 files, 125 passed."
     },
     {
       "id": "AUD-04-012",
