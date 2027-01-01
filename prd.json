@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1380,
-    "passes_true": 676,
+    "total": 1381,
+    "passes_true": 677,
     "passes_false": 704,
     "blocked": 355,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 95,
+      "P5": 96,
       "P4": 13
     }
   },
@@ -15618,7 +15618,23 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 610
+      "order": 610,
+      "build_note": "Built: trigger classifier (009-A) feeding fatalCorruptionOutcome (010-A). Open: wiring at the runtime entry in server/index.ts and desktop/main.ts."
+    },
+    {
+      "id": "AUD-04-009-A",
+      "title": "Packaged bootstrap guard classifier: a syntax failure or module-resolution failure while the runtime entry loads is a fatal corruption trigger; other failures are not",
+      "phase": "P5",
+      "source": "derived from AUD-04-009 (Trigger Condition)",
+      "status": "passes",
+      "code_path": "server/bootstrap-guard.ts",
+      "acceptance": [
+        "bootstrapTrigger in server/bootstrap-guard.ts (name or instance SyntaxError; ERR_MODULE_NOT_FOUND, MODULE_NOT_FOUND, ERR_PACKAGE_PATH_NOT_EXPORTED, ERR_UNSUPPORTED_DIR_IMPORT)",
+        "Tests: tests/aud-04-009-a-bootstrap-guard.test.ts (5 passed, two real Node loader failures in child processes); tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red). Vitest transform errors differ from Node loader errors, so the real-import tests run Node in a child process. Caller wiring at the entry is open on parent 04-009."
     },
     {
       "id": "AUD-04-010",
