@@ -9,8 +9,8 @@
   ],
   "counts": {
     "total": 1395,
-    "passes_true": 692,
-    "passes_false": 703,
+    "passes_true": 693,
+    "passes_false": 702,
     "blocked": 360,
     "by_phase": {
       "review": 9,
@@ -16059,8 +16059,10 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
-      "order": 618
+      "passes": true,
+      "order": 618,
+      "build_note": "Built: POSIX clean-exit watchdog (019-A, commit 427ddcdc): armed at the teardown commit, 10 s, SIGKILL if alive, handles file. Open: none in the spec clauses; parent closed on evidence (5 tests green).",
+      "blocked": null
     },
     {
       "id": "AUD-04-019-A",
