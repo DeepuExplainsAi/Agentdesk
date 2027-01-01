@@ -8,16 +8,16 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1368,
-    "passes_true": 660,
+    "total": 1369,
+    "passes_true": 661,
     "passes_false": 708,
-    "blocked": 349,
+    "blocked": 353,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 83,
+      "P5": 84,
       "P4": 13
     }
   },
@@ -14927,7 +14927,9 @@
       ],
       "passes": false,
       "order": 589,
-      "build_note": "Built: CPU, RAM and disk sampler on real host readings (AUD-00-275-A). Open: 60 s scheduler taking CPU snapshots, feed into the machine alert, per-process RSS and event-loop histograms."
+      "build_note": "Built: CPU, RAM and disk sampler on real host readings (AUD-00-275-A). Open: 60 s scheduler taking CPU snapshots, feed into the machine alert, per-process RSS and event-loop histograms.",
+      "blocked": true,
+      "reason": "Spec-owner: the CPU, RAM and disk alert thresholds are user sliders with no default value in the spec, so the sampler cannot be wired to a threshold without inventing one; the sample, alert state and hysteresis are built."
     },
     {
       "id": "AUD-00-275-A",
@@ -15276,7 +15278,9 @@
       ],
       "passes": false,
       "order": 601,
-      "build_note": "Built: alert state with 5-reading trigger, 5-point clear and 24 h repeat suppression (AUD-01-116-A). Open: the 60 s sampler (CPU, RAM, disk, per-process RSS, event-loop histogram, queues), the 15 min summary and 1 MiB rotating log, and recipient notification."
+      "build_note": "Built: alert state with 5-reading trigger, 5-point clear and 24 h repeat suppression (AUD-01-116-A). Open: the 60 s sampler (CPU, RAM, disk, per-process RSS, event-loop histogram, queues), the 15 min summary and 1 MiB rotating log, and recipient notification.",
+      "blocked": true,
+      "reason": "Spec-owner: the CPU, RAM and disk alert thresholds are user sliders with no default value in the spec, so the sampler cannot be wired to a threshold without inventing one; the sample, alert state and hysteresis are built."
     },
     {
       "id": "AUD-01-116-A",
@@ -15482,7 +15486,9 @@
       ],
       "passes": false,
       "order": 606,
-      "build_note": "Built: marker schema, atomic write, once-per-boot decision (AUD-03-074-A). Open: reading the OS boot identifier and wiring the 60 s poll into the headless boot path."
+      "build_note": "Built: marker schema, atomic write, once-per-boot decision (AUD-03-074-A). Open: reading the OS boot identifier and wiring the 60 s poll into the headless boot path.",
+      "blocked": true,
+      "reason": "Spec-owner: the forced self-restart has no relauncher or restart exit code in the spec or the repo (idle restart also stops at its decision); the OS boot-identifier read and 60 s poll are built later once the restart mechanism is named."
     },
     {
       "id": "AUD-03-074-A",
@@ -15551,7 +15557,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 608
+      "order": 608,
+      "blocked": true,
+      "reason": "Spec-owner: the CPU, RAM and disk alert thresholds are user sliders with no default value in the spec, so the sampler cannot be wired to a threshold without inventing one; the sample, alert state and hysteresis are built."
     },
     {
       "id": "AUD-03-127",
@@ -15732,6 +15740,22 @@
       ],
       "passes": false,
       "order": 618
+    },
+    {
+      "id": "AUD-04-019-A",
+      "title": "POSIX clean-exit watchdog: armed at the teardown commit; a detached child waits 10 s, then force-terminates a still-alive process and records it; skipped on Windows",
+      "phase": "P5",
+      "source": "derived from AUD-04-019 (clean-exit watchdog)",
+      "status": "passes",
+      "code_path": "server/clean-exit-watchdog.ts",
+      "acceptance": [
+        "cleanExitWatchdogPlan and watchdogScript in server/clean-exit-watchdog.ts; win32 skipped",
+        "Armed in server/index.ts after teardown.run and before process.exit; handles captured at arm time",
+        "Tests: tests/aud-04-019-clean-exit-watchdog.test.ts (5 passed, live SIGKILL of a sleeping target); shutdown family 37 files, 131 passed; tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red) before build. Open in parent: the UI process tracker clause (00-259)."
     },
     {
       "id": "AUD-04-022",

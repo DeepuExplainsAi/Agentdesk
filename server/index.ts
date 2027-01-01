@@ -77,6 +77,7 @@ import { registerSettings } from './settings';
 import { storageAlertCode } from './busy-retry';
 import { RetentionScheduler } from './data-retention';
 import { bootAttempt, bootReachedRunning } from './start-attempts';
+import { armCleanExitWatchdog } from './clean-exit-watchdog';
 import { clearHaltMarker, createHaltMarker, writeHaltMarker } from './start-halt';
 import { startRunMarker } from './run-marker-service';
 // AUD-01-001-AZ: the boot plan is validated before any service starts (unknown or cyclic plans throw).
@@ -531,6 +532,8 @@ const shutdown = async () => {
     },
   });
   await teardown.run();
+  // Spec file 04 (AUD-04-019-A): POSIX watchdog armed at the teardown commit point.
+  armCleanExitWatchdog({ platform: process.platform, pid: process.pid, dataDir: dir, handles: () => process.getActiveResourcesInfo() });
   process.exit();
 };
 process.on('SIGTERM', () => void shutdown());
