@@ -11,7 +11,7 @@
     "total": 1357,
     "passes_true": 649,
     "passes_false": 708,
-    "blocked": 279,
+    "blocked": 336,
     "by_phase": {
       "review": 9,
       "P1": 492,
@@ -4479,7 +4479,9 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 162
+      "order": 162,
+      "blocked": true,
+      "reason": "Spec-owner: the row names removing app credentials and an endpoint switch, but there is no server command or credential record for marketplace apps (only marketplace.install and marketplace.skill exist), and the spec gives no rule for which credentials are removed or what a switch replaces. Blocked until the spec owner defines them."
     },
     {
       "id": "AUD-00-139",
@@ -4698,7 +4700,9 @@
       ],
       "passes": false,
       "order": 170,
-      "build_note": "Built: store (200-A), server.browserprofiles.manage create, rename, recolour and proxy assign or clear (200-C). Open: delete with dependent agents moved to shared, clear profile data with confirm (needs the name-hash to row mapping decided), and the colour menu and set-all popovers (UI)."
+      "build_note": "Built: store (200-A), server.browserprofiles.manage create, rename, recolour and proxy assign or clear (200-C). Open: delete with dependent agents moved to shared, clear profile data with confirm (needs the name-hash to row mapping decided), and the colour menu and set-all popovers (UI).",
+      "blocked": true,
+      "reason": "Spec-owner: delete and clear-data need a decision on mapping the runtime name hash to table row ids (the runtime keys profiles by name hash; the table uses random 32-hex ids). Color and server-role popovers are built (AUD-00-200-A and -C)."
     },
     {
       "id": "AUD-00-200-C",
@@ -20768,7 +20772,9 @@
         "Action ID 'webclient.identity.trust' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ACT-041",
@@ -20820,7 +20826,9 @@
         "Action ID 'modal.billing.cancelreason.submit' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ACT-044",
@@ -20836,7 +20844,9 @@
         "Action ID 'modal.billing.license.reminder' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ACT-045",
@@ -20888,7 +20898,9 @@
         "Action ID 'modal.provider.region.select' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ACT-048",
@@ -20904,7 +20916,9 @@
         "Action ID 'modal.customprovider.recover' is registered once in the command catalog; no existing Action ID is renamed or removed.",
         "A command-schema test rejects malformed input for this Action ID."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ACT-049",
@@ -21370,7 +21384,9 @@
         "Exactly 4 starter templates.",
         "Share links expire and cap at 10 megabytes."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-FEAT-02",
@@ -21388,7 +21404,9 @@
         "Pull-request watches are capped at 5 per hour for 7 days.",
         "Closed items are kept 30 days."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-FEAT-03",
@@ -21403,7 +21421,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Search, pagination and the detail drawer work from the keyboard in a test."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-FEAT-04",
@@ -21421,7 +21441,9 @@
         "Budget and concurrency caps accept 1 to 1,000.",
         "Bearer credentials are 43 characters."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-FEAT-05",
@@ -21520,7 +21542,9 @@
         "Secrets are redacted before any cloud synthesis call.",
         "The offline voice pack is 145 MB."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-FEAT-07",
@@ -21538,7 +21562,9 @@
         "A call produces at most 12 output files.",
         "Transcript lines name the speaker."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-FEAT-08",
@@ -21556,7 +21582,9 @@
         "Viewport extent is 16,384.",
         "At most 4 worker handles stay open; the least recently used closes first."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-FEAT-09",
@@ -21574,7 +21602,9 @@
         "Two pictures of at most 1 MB each.",
         "Refresh cadence between 15 minutes and 24 hours."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-FEAT-10",
@@ -21698,7 +21728,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The default applies to newly created agents only."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-03",
@@ -21749,7 +21781,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The URL is treated as a secret and is not logged."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-06",
@@ -21781,7 +21815,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Toggle controls whether an agent may check in on its own."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-08",
@@ -21796,7 +21832,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Off by default; when on, the email sends without a confirmation prompt."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-09",
@@ -21811,7 +21849,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "One action changes the model for every selected agent."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-10",
@@ -21826,7 +21866,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The host has one default model row used when an agent has none."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-11",
@@ -21841,7 +21883,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Off by default; when on, raw audio is forwarded."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-12",
@@ -21856,7 +21900,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The confirmation appears only for streamable HTTP tools."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-13",
@@ -21873,7 +21919,9 @@
         "Latency probe runs before selection.",
         "Delivery notice states 12 to 48 hours."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-14",
@@ -21888,7 +21936,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The prompt asks for a billing country before VAT applies."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-15",
@@ -21903,7 +21953,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Reasons are submitted through modal.billing.cancelreason.submit."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-16",
@@ -21918,7 +21970,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The reminder shows through modal.billing.license.reminder."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-17",
@@ -21933,7 +21987,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Clearing requires confirmation through browser.sitedata.clear."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-18",
@@ -21948,7 +22004,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The sheet opens for a file-chooser request and uploads through browser.filechooser.upload."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-19",
@@ -21963,7 +22021,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Toggle controls whether Computer Use may use signed-in profiles."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-20",
@@ -21978,7 +22038,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Per-payment and daily limits are enforced in USD."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-21",
@@ -21995,7 +22057,9 @@
         "Bcc entries show as chips.",
         "PDF attachments preview and deep links copy."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-22",
@@ -22010,7 +22074,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "At most 10 code-host accounts; routing picks the right account."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-23",
@@ -22025,7 +22091,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The region choice goes through modal.provider.region.select."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-24",
@@ -22040,7 +22108,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "An unreadable endpoint is offered for recovery through modal.customprovider.recover."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-25",
@@ -22072,7 +22142,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Closes every tab left of the chosen tab."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-27",
@@ -22087,7 +22159,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "A side pane shows a teammate's thread."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-28",
@@ -22118,7 +22192,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Toggle per device; off by default."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-30",
@@ -22133,7 +22209,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Toggle adds or omits attribution on outbound links."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-31",
@@ -22148,7 +22226,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Turning off all telemetry asks for confirmation first."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-32",
@@ -22163,7 +22243,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Toggle hides or shows the app in the Dock on macOS."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-33",
@@ -22178,7 +22260,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Style rows change the chat font treatment."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-34",
@@ -22193,7 +22277,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Icons animate on hover without changing layout."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-35",
@@ -22208,7 +22294,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "A changed identity asks the user to trust it again through webclient.identity.trust."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-36",
@@ -22224,7 +22312,9 @@
         "Helper creates agents, edits profiles and instructions, and creates, reads, updates and deletes routines.",
         "An unauthorized reload is retried once."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-37",
@@ -22239,7 +22329,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The installer refuses to update when free disk space is short."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-38",
@@ -22254,7 +22346,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "A rejected signature halts the update with a message."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-39",
@@ -22269,7 +22363,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Startup recovers when security software blocks the window."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ADD-41",
@@ -22446,7 +22542,9 @@
         "The custom server accepts an optional bank name and API key.",
         "Only local HTTP or HTTPS endpoints are accepted."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-MOD-10",
@@ -22529,7 +22627,9 @@
         "Windows and Linux chord is Control+Shift+1..9."
       ],
       "passes": false,
-      "build_note": "PARTIAL: chord logic built in shared/user-behavior.ts (switchServerChord, switchServerIndex); tests/delta-switch-server-chord.test.ts 4/4 (module written before the first run, so no red observed). Open: keydown wiring in src/App.tsx and a server-switch target (no switch-by-number handler exists in the repo)."
+      "build_note": "PARTIAL: chord logic built in shared/user-behavior.ts (switchServerChord, switchServerIndex); tests/delta-switch-server-chord.test.ts 4/4 (module written before the first run, so no red observed). Open: keydown wiring in src/App.tsx and a server-switch target (no switch-by-number handler exists in the repo).",
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-REM-01",
@@ -22847,7 +22947,9 @@
         "A preview cannot reach the network.",
         "A tools-in-use block stops a change while tools run."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-ERR-16",
@@ -22878,7 +22980,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "The history search tool is exposed and returns matches from the message index."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-TOOL-02",
@@ -22910,7 +23014,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Each of the six standalone worker modules starts, runs its job and stops in a test."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-PROT-01",
@@ -22926,7 +23032,9 @@
         "The scheme serves assets only from the local engine folder.",
         "The proxy sink makes no network call."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-PROV-01",
@@ -22974,7 +23082,9 @@
         "The catalog has 577 unique Action IDs and no duplicates.",
         "No existing Action ID is renamed or removed."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-COR-01",
@@ -22989,7 +23099,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "Descriptions state 16 personal tabs, 20 server sections, 16 customizable shortcuts and 256 skills per agent."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-COR-02",
@@ -23039,7 +23151,9 @@
         "The row is recorded in docs/blueprint-crosswalk.md under the 0.96.7 delta section with file:line evidence.",
         "No cap in App Studio or shared tables conflicts with the feature rows."
       ],
-      "passes": false
+      "passes": false,
+      "blocked": true,
+      "reason": "Spec-owner: this row cites 05_VERSION_DELTA.md, which is not in the spec uploads (00 to 04 and the all-in-one doc), so its behaviour cannot be verified or built from the workspace. Blocked until the delta spec is supplied."
     },
     {
       "id": "DLT-SUM-01",
