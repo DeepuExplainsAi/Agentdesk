@@ -1,6 +1,7 @@
 import { providerCooldown } from './provider-cooldown';
 import { backupCandidates } from './provider-holds';
 import { causeOfError, emptyAnswerError, failoverDecision } from './failover-causes';
+import { usageHoldReason } from './usage-limit-message';
 import { providerSendFailure } from './provider-send-failure';
 import { silentRetryAllowed } from './empty-answer-retry';
 import { usageLimitGate } from './usage-limit-gate';
@@ -354,7 +355,14 @@ export function registerProviders(
           // AUD-04-049-C: register the hold for the tuple before failover moves on. A Retry-After delay is held per
           // account slot by providerCooldown (AUD-04-081); the gate covers a rate limit that gives no reset time.
           if (!signal.aborted && !emitted) {
-            if (e instanceof ProviderError && e.reason === 'rate_limited' && e.retryAfterMs === undefined)
+            // AUD-04-033-C: a usage-limit message holds the tuple at its known reset, or as missing-reset.
+            const usageHold = usageHoldReason(
+              e instanceof Error ? e.message : '',
+              e instanceof ProviderError ? e.retryAfterMs : undefined,
+              Date.now(),
+            );
+            if (usageHold) usageLimitGate.register(p.id, gateAccount, candidate.model, usageHold, Date.now());
+            else if (e instanceof ProviderError && e.reason === 'rate_limited' && e.retryAfterMs === undefined)
               usageLimitGate.register(p.id, gateAccount, candidate.model, { kind: 'missing-reset' }, Date.now());
             else if (causeOfError(e) === 'auth')
               usageLimitGate.registerCredentialFailure(p.id, gateAccount, candidate.model, Date.now());
