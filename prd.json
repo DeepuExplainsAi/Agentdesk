@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1391,
-    "passes_true": 687,
-    "passes_false": 704,
+    "total": 1392,
+    "passes_true": 689,
+    "passes_false": 703,
     "blocked": 359,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 270,
-      "P3": 502,
+      "P3": 503,
       "P5": 105,
       "P4": 13
     }
@@ -13069,9 +13069,25 @@
         "A focused test proves each clause; npx tsc --noEmit -p . exits 0.",
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
-      "passes": false,
+      "passes": true,
       "order": 524,
-      "build_note": "Built: 408 and 504 timeout classification and the HTTP kind table (AUD-04-034-A). Open: the 410 model-not-found and 429/503 rate-limit wiring into the failover causes, and the transport timeout clauses."
+      "build_note": "Built: 408 and 504 timeouts (034-A); 410, 429 and 503 failover mapping proven (034-B); transport timeouts in 036-B.",
+      "blocked": null
+    },
+    {
+      "id": "AUD-04-034-B",
+      "title": "Proof: HTTP 429 maps to quota and 503 to capacity (both failover-eligible); 410 stays other with no spec failover rule; the HTTP kind table agrees",
+      "phase": "P3",
+      "source": "derived from AUD-04-034 (Timeout Failure; rate-limit and model-not-found clauses)",
+      "status": "passes",
+      "code_path": "server/failover-causes.ts",
+      "acceptance": [
+        "Tests: tests/aud-04-034-b-failover-classes.test.ts (4 passed)",
+        "tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Proof slice: the behaviour was already built in failover-causes.ts and http-failure-kinds.ts, so the test passed on first run. Pinned so the mapping cannot drift."
     },
     {
       "id": "AUD-04-034-A",
