@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1372,
-    "passes_true": 667,
+    "total": 1373,
+    "passes_true": 668,
     "passes_false": 705,
     "blocked": 353,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 87,
+      "P5": 88,
       "P4": 13
     }
   },
@@ -15865,7 +15865,23 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 622
+      "order": 622,
+      "build_note": "Built: retry window, payload bound and catch-up buffer as pure bounds (063-A). Open: remote host event stream and reconnect banner (no stream exists in the repo)."
+    },
+    {
+      "id": "AUD-04-063-A",
+      "title": "Host restart retry window, 1,048,576-byte payload bound and 1,000-event catch-up buffer as pure bounds",
+      "phase": "P5",
+      "source": "derived from AUD-04-063 (Host Restart Wait and Event Buffering)",
+      "status": "passes",
+      "code_path": "server/host-event-buffer.ts",
+      "acceptance": [
+        "HOST_STREAM, restartRetryAllowed and HostEventBuffer in server/host-event-buffer.ts",
+        "Tests: tests/aud-04-063-a-host-buffer.test.ts (4 passed); tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red). Pure bounds; no remote host event stream exists, so banner and stream wiring stay open on the parent 04-063."
     },
     {
       "id": "AUD-04-064",
