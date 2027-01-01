@@ -412,3 +412,6 @@ AUD-01-001 launch, then AUD-00-046 wizard, then the shell (task-order steps 1a, 
 
 ## Last story: AUD-00-227 (closed, proven). Checkpoint 142 green.
 ## Next story: P5 open rows with server logic (AUD-04-077 stall detection, AUD-04-063 host restart buffering, AUD-00-276 failure report queue), then P3 rows.
+
+## Last story: AUD-04-016-A. Checkpoint 143 green (788 files, 2753 passed).
+## Next story: AUD-04-015 / AUD-04-017 / AUD-04-009-013 (recovery window slices), then P3 rows.

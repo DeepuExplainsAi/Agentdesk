@@ -904,3 +904,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Blocked: AUD-00-275, AUD-01-116, AUD-03-107 (CPU/RAM/disk alert thresholds have no spec default); AUD-03-074 (forced self-restart has no named relauncher).
 - Decision: AUD-04-036 parent closed; no DNS retry (spec names the class only).
 - Decision: test file `tests/aud-04-036-a-transport-classes.test.ts` belongs to AUD-04-036-B (ID collision with an earlier -A row).
+
+## Checkpoint 143 (after 5 standing stories)
+- Full suite: 788 files passed; 2753 passed, 2 skipped, 0 failed; EXIT 0 (`/tmp/checkpoint143.log`).
+- Stories: AUD-04-077-A (gateway timing), AUD-04-077-B (wire silence wired in messaging.ts), AUD-04-063-A (host buffer bounds), AUD-04-022-A (renderer reload breaker), AUD-04-016-A (workspace wait).
+- Blocked: AUD-00-276 (analytics and crash-report destination unnamed in spec).
+- Decision: AUD-04-077 keep-alive 25 s not wired; the platform sets its own heartbeat interval (spec-owner question).
