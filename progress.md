@@ -409,3 +409,6 @@ AUD-01-001 launch, then AUD-00-046 wizard, then the shell (task-order steps 1a, 
 - Self-verify (tests/self-verify.mjs) on fresh clone after npm ci: 26 passed, 0 failed, 1 blocked (browser, no Chromium). Log /tmp/selfverify2.log. Workspace was reset: re-cloned /tmp/loop from origin; helper at /tmp/tools/ledger.py (prd.json round trip verified).
 - Checkpoint 140: 775 files, 2681 passed, 2 skipped, 0 failed after the two-test fix (EXIT 0 on rerun of the affected files). Since 139: 072-C (boot counting), 073-B (halt marker), 01-007-C (run marker), 00-140-B (OAuth app clauses), 01-012-A (recorder caps proof). Self-verify 26 passed, 0 failed, 1 blocked. Next: AUD-01-017 live sampler (fake page tests), then P2 order.
 - Checkpoint 141: 780 files, 2705 passed, 2 skipped, 0 failed, EXIT 0. Since 140: 017-C (page sampler), 038-B (410 reason), 005-B (name 255), 004-C (DM 20,000), 007-B (canvas caps). Next: 04-003-D count checks, 04-027 settings fallback, P5 rows.
+
+## Last story: AUD-00-227 (closed, proven). Checkpoint 142 green.
+## Next story: P5 open rows with server logic (AUD-04-077 stall detection, AUD-04-063 host restart buffering, AUD-00-276 failure report queue), then P3 rows.

@@ -897,3 +897,10 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 ## Checkpoint 141 (order 36)
 - Full suite after five standing slices (017-C, 038-B, 005-B, 004-C, 007-B): 780 files passed, 2705 passed, 2 skipped, 0 failed, EXIT 0. Log /tmp/checkpoint141.log.
 - Decisions: AUD-04-038-B keeps failover unchanged for 410 (spec names the class, no failover rule). AUD-04-005-B and AUD-04-004-C align contract limits to the spec (255-character name; 20,000 DM). AUD-04-007-B aligns graph caps to 200 nodes and 400 edges; node text (32,000 in the contract vs spec 20,000 body) left for the spec owner because the field also carries step input. AUD-04-030 blocked: provider token endpoint not named.
+
+## Checkpoint 142 (after 5 standing stories)
+- Full suite: 783 files passed; 2727 passed, 2 skipped, 0 failed; EXIT 0 (`/tmp/checkpoint142.log`).
+- Stories since checkpoint 141: AUD-04-045-A (hung binary guard), AUD-04-019-A (POSIX clean-exit watchdog), AUD-04-036-B (timeout vs network send class), AUD-00-281 (closed: teardown registry proven), AUD-00-227 (closed: stall sampler is worker 6, proven).
+- Blocked: AUD-00-275, AUD-01-116, AUD-03-107 (CPU/RAM/disk alert thresholds have no spec default); AUD-03-074 (forced self-restart has no named relauncher).
+- Decision: AUD-04-036 parent closed; no DNS retry (spec names the class only).
+- Decision: test file `tests/aud-04-036-a-transport-classes.test.ts` belongs to AUD-04-036-B (ID collision with an earlier -A row).
