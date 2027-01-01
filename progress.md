@@ -418,3 +418,6 @@ AUD-01-001 launch, then AUD-00-046 wizard, then the shell (task-order steps 1a, 
 
 ## Last story: AUD-04-013-A. Checkpoint 144 green (792 files, 2772 passed).
 ## Next story: AUD-04-010 fatal-corruption exit (headless path), AUD-04-017, then P3 rows.
+
+## Last story: AUD-01-114-A. Checkpoint 145 green (797 files, 2793 passed).
+## Next story: AUD-04-096 / AUD-04-064 checks, then P3 rows with server logic.

@@ -915,3 +915,9 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Full suite: 792 files passed; 2772 passed, 2 skipped, 0 failed; EXIT 0 (`/tmp/checkpoint144.log`).
 - Stories since 143: AUD-04-011 (closed: start attempt record proven), AUD-04-095-A (failed-install detection and cache purge), AUD-04-015-A (recover-or-halt decision), AUD-04-012-A (recovery action rules and 520x640), AUD-04-013-A (fallback timer and actions).
 - Decision: recovery window, fallback dialog, and startup wiring stay open on parents; they need a live Electron window.
+
+## Checkpoint 145 (after 5 standing stories)
+- Full suite: 797 files passed; 2793 passed, 2 skipped, 0 failed; EXIT 0 (`/tmp/checkpoint145.log`).
+- Stories since 144: AUD-04-010-A (fatal corruption outcome), AUD-04-009-A (bootstrap trigger classifier; real Node loader errors in child processes), AUD-04-044-A (installed vs managed resolution), AUD-01-069-B (safe-mode entry decision), AUD-01-114-A (minimum-version gate).
+- Blocked: AUD-04-017 (same relauncher gap as AUD-03-074).
+- Open on parents: index.ts boot call for safe-mode entry (01-069); runner.ts PATH scan wiring (04-044); admin recovery controls (01-069, no control list in spec).
