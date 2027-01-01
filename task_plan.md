@@ -927,3 +927,10 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories since 145: AUD-04-096-A (update management mapping), AUD-00-013-A (managed-update lock), AUD-00-011-A (barrier labels and summary), AUD-03-127-A (update phase machine; transitions are a build decision), AUD-00-051-A (30-day soft-deletion gate).
 - Blocked: AUD-00-043 (recovery retry actions unnamed).
 - Open on parents: detection methods for container, Linux package and Host Manager (04-096); restart relauncher (00-051 Restore, 03-074, 04-017).
+
+## Checkpoint 147 (after 5 standing stories)
+- Full suite: 807 files passed; 2830 passed, 2 skipped, 0 failed; EXIT 0 (`/tmp/checkpoint147.log`).
+- Stories since 146: AUD-01-059-A (stack capture plan), AUD-04-083-B (MCP token timeout shared), AUD-04-034-B (proof, closes parent 034), AUD-04-033-C (usage hold from provider error path), AUD-04-080-C (IMAP and SMTP budgets).
+- Blocked: AUD-00-110 (duplicate naming unnamed), AUD-00-166 (wallet policy undefined), AUD-04-049 parent (live usage endpoint).
+- Decision: mail.ts raw-source cap is 5 MiB in spec (AUD-04-082); the 2,000,000-byte socket buffer and 128,000 listing cutoff are different limits. Not changed.
+- Open on parents: AUD-04-039 overflow wiring in the retry loop (deferred, risky); AUD-01-059 inspector frames.

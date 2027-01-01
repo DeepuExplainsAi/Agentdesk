@@ -424,3 +424,6 @@ AUD-01-001 launch, then AUD-00-046 wizard, then the shell (task-order steps 1a, 
 
 ## Last story: AUD-00-051-A. Checkpoint 146 green (802 files, 2811 passed).
 ## Next story: AUD-00-110 export/import duplicate rule (if pure), AUD-00-166 wallet dialog rules, P3 rows with server logic.
+
+## Last story: AUD-04-080-C. Checkpoint 147 green (807 files, 2830 passed).
+## Next story: AUD-04-039 retry-loop wiring or P3 rows with server logic (AUD-04-053, AUD-04-058, AUD-04-059).
