@@ -527,7 +527,7 @@ export const commandSchemas = {
             name: z
               .string()
               .min(1)
-              .max(200)
+              .max(255) // AUD-04-005-B: the spec's filename limit
               .refine(
                 (v) => !/[\\/\x00-\x1f]/.test(v) && v !== '.' && v !== '..',
                 'Use a plain attachment filename',

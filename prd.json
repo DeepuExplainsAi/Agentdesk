@@ -8,15 +8,15 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1364,
-    "passes_true": 656,
+    "total": 1365,
+    "passes_true": 657,
     "passes_false": 708,
     "blocked": 346,
     "by_phase": {
       "review": 9,
       "P1": 492,
       "P2": 270,
-      "P3": 498,
+      "P3": 499,
       "P5": 82,
       "P4": 13
     }
@@ -12796,7 +12796,7 @@
       ],
       "passes": false,
       "order": 515,
-      "build_note": "Built: the limit checks (AUD-04-005-A). Open: wiring into server/attachments.ts and the peer frame reader, and the 1024-frame early buffer."
+      "build_note": "Built: caps (005-A), name limit aligned to 255 in the send contract (005-B), per-message count and submission bytes already enforced in message.send. Open: peer frame reader and 1024-frame early buffer (live peer)."
     },
     {
       "id": "AUD-04-005-A",
@@ -12812,6 +12812,21 @@
       ],
       "passes": true,
       "order": 515
+    },
+    {
+      "id": "AUD-04-005-B",
+      "title": "Attachment filename limit aligned with the spec: the sent-message contract accepts up to 255 characters (was 200)",
+      "phase": "P3",
+      "source": "derived from AUD-04-005 (file 04 Attachments and Peer File Transfers)",
+      "status": "passes",
+      "code_path": "shared/contracts.ts",
+      "acceptance": [
+        "message.send attachment name max is 255, matching ATTACHMENT_CAPS.nameMax and the spec",
+        "Tests: tests/aud-04-005-b-attachment-name-cap.test.ts (3 passed; 255 accepted, 256 refused); message.send family 31 files, 115 passed; tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: the 255-character case failed on the contract (200) before the fix. Open in parent: the peer frame reader and the 1024-frame early buffer (live peer)."
     },
     {
       "id": "AUD-04-007",
