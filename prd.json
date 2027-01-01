@@ -8,8 +8,8 @@
     "file 02 rows are not in the blueprint table format and are not generated here; file 02 is closed"
   ],
   "counts": {
-    "total": 1377,
-    "passes_true": 673,
+    "total": 1378,
+    "passes_true": 674,
     "passes_false": 704,
     "blocked": 354,
     "by_phase": {
@@ -17,7 +17,7 @@
       "P1": 492,
       "P2": 270,
       "P3": 501,
-      "P5": 92,
+      "P5": 93,
       "P4": 13
     }
   },
@@ -15674,7 +15674,23 @@
         "The row in docs/blueprint-crosswalk.md is updated with the new status and file:line evidence."
       ],
       "passes": false,
-      "order": 613
+      "order": 613,
+      "build_note": "Built: action list and size rules (012-A). Open: the sandboxed window with strict CSP and button wiring (live Electron window)."
+    },
+    {
+      "id": "AUD-04-012-A",
+      "title": "Recovery window action list and fixed 520 by 640 size; Download Previous Version only when a distinct prior release exists and the database is not corrupt",
+      "phase": "P5",
+      "source": "derived from AUD-04-012 (Recovery Window Presentation)",
+      "status": "passes",
+      "code_path": "desktop/recovery-window.ts",
+      "acceptance": [
+        "RECOVERY_WINDOW and recoveryActions in desktop/recovery-window.ts",
+        "Tests: tests/aud-04-012-a-recovery-actions.test.ts (4 passed); tsc exit 0"
+      ],
+      "passes": true,
+      "reason": null,
+      "note": "Test-first: module missing (red). Pure rules. Open on parent 04-012: the sandboxed window, strict CSP and action buttons (live Electron)."
     },
     {
       "id": "AUD-04-013",
