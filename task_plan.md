@@ -910,3 +910,8 @@ Source of the backlog: docs/blueprint-crosswalk.md (file 00 items 201-281 in par
 - Stories: AUD-04-077-A (gateway timing), AUD-04-077-B (wire silence wired in messaging.ts), AUD-04-063-A (host buffer bounds), AUD-04-022-A (renderer reload breaker), AUD-04-016-A (workspace wait).
 - Blocked: AUD-00-276 (analytics and crash-report destination unnamed in spec).
 - Decision: AUD-04-077 keep-alive 25 s not wired; the platform sets its own heartbeat interval (spec-owner question).
+
+## Checkpoint 144 (after 5 standing stories)
+- Full suite: 792 files passed; 2772 passed, 2 skipped, 0 failed; EXIT 0 (`/tmp/checkpoint144.log`).
+- Stories since 143: AUD-04-011 (closed: start attempt record proven), AUD-04-095-A (failed-install detection and cache purge), AUD-04-015-A (recover-or-halt decision), AUD-04-012-A (recovery action rules and 520x640), AUD-04-013-A (fallback timer and actions).
+- Decision: recovery window, fallback dialog, and startup wiring stay open on parents; they need a live Electron window.
